@@ -13,7 +13,7 @@ on:
       - ".github/workflows/demo-auth-check.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   auth:
@@ -29,6 +29,18 @@ jobs:
         run: |
           set -euo pipefail
           python -m tools.auth_check --strict
+      - name: Publish sanitized result (no key material)
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f data/auth-check-result.json || echo '{"status":"step_failed"}' > data/auth-check-result.json
+          git config user.name  "savehumanity-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/auth-check-result.json data/connection-log.jsonl 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "ci: record sanitized demo auth result [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "::warning::push skipped"
+
       - name: Upload connection log
         if: always()
         uses: actions/upload-artifact@v4

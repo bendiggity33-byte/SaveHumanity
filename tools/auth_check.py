@@ -24,8 +24,18 @@ def main() -> int:
     c = KalshiDemoClient(s)
     r = c.auth_check()                      # GET /portfolio/balance only
     out = {"status": r.status, "endpoint": r.endpoint, "detail": r.detail,
-           "base": s.demo_base_url, "demo_only": True}
+           "base": s.demo_base_url, "demo_only": True,
+           "key_id_fingerprint": (s.kalshi_key_id[:4] + "…" +
+                                  str(len(s.kalshi_key_id)) + " chars")
+           if s.kalshi_key_id else "absent"}
     print(json.dumps(out, indent=2))
+    # publish a sanitized result so CI failures are diagnosable without logs
+    from pathlib import Path
+    p = Path("data/auth-check-result.json")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    import datetime as _dt
+    out["checked_at"] = _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+    p.write_text(json.dumps(out, indent=2))
     if r.status == "ok":
         print("AUTH OK — demo exchange reachable and signature accepted (read-only).")
         return 0
