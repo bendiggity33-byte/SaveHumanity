@@ -144,6 +144,12 @@ def trade_analysis_report(state: dict) -> str:
         ["Staked (units)", f"{stake:.2f}"],
         ["ROI (all, incl. synthetic)", _pct(pnl/stake if stake else None)],
         ["Executions verified on demo exchange", state.get("verified_trades", 0)],
+        ["Execution-path validation (write path, no position)",
+         (state.get("execution_check") or {}).get("status", "n/a")],
+        ["Demo markets discovered / tradeable / mapped",
+         f"{(state.get('live_markets') or {}).get('fetched', 0)} / "
+         f"{(state.get('live_markets') or {}).get('n_tradeable', 0)} / "
+         f"{(state.get('live_markets') or {}).get('mapped', 0)}"],
         ["Paper-unverified trades (flagged)", state.get("unverified_trades", 0)],
         ["1 unit =", _money(state.get("unit_dollars", 100))],
         ["Events evaluated", len(events)],

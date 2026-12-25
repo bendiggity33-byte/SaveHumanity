@@ -215,8 +215,27 @@ class KalshiDemoClient:
         self._auth_checked = (r.status == "ok")
         return r
 
-    def get_markets(self, limit: int = 50) -> KalshiResult:
-        return self._request("GET", f"/markets?limit={limit}")
+    def get_markets(self, limit: int = 50, status: str | None = None,
+                    series_ticker: str | None = None,
+                    cursor: str | None = None) -> KalshiResult:
+        q = [f"limit={limit}"]
+        if status:
+            q.append(f"status={status}")
+        if series_ticker:
+            q.append(f"series_ticker={series_ticker}")
+        if cursor:
+            q.append(f"cursor={cursor}")
+        return self._request("GET", "/markets?" + "&".join(q))
+
+    def get_events(self, limit: int = 200, status: str = "open",
+                   with_nested: bool = True) -> KalshiResult:
+        q = f"limit={limit}&status={status}"
+        if with_nested:
+            q += "&with_nested_markets=true"
+        return self._request("GET", "/events?" + q)
+
+    def cancel_order(self, order_id: str) -> KalshiResult:
+        return self._request("DELETE", f"/portfolio/orders/{order_id}")
     def get_market(self, ticker: str) -> KalshiResult:
         return self._request("GET", f"/markets/{ticker}")
     def get_orderbook(self, ticker: str) -> KalshiResult:

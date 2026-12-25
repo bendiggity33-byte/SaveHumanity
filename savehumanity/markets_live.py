@@ -80,40 +80,99 @@ def match_market(m: dict, home: str, away: str, league: str = "NBA") -> dict | N
         "_source": "kalshi_demo_live",
     }
 
-def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
-             limit: int = 400, out: str | Path = "data/markets-live.json") -> dict:
-    """Fetch open demo markets and map them onto the slate.
+SERIES_HINTS = {"NBA": ["KXNBAGAME", "KXNBA", "KXNBASERIES"],
+                "NFL": ["KXNFLGAME", "KXNFL"],
+                "NCAAF": ["KXNCAAFGAME", "KXCFB"],
+                "NCAAM": ["KXNCAAMBGAME", "KXNCAAMB"],
+                "NCAAW": ["KXNCAAWBGAME", "KXNCAAWB"]}
 
-    Returns {"status", "fetched", "mapped": [...], "unmapped_tickers": [...],
-    "sample": [...], "detail"}.
-    """
-    res = client.get_markets(limit=limit)
-    if res.status != "ok":
-        return {"status": res.status, "fetched": 0, "mapped": [],
-                "detail": res.detail, "note": "demo market feed unavailable"}
-    markets = res.data.get("markets", []) or []
+
+def _tradeable(m: dict) -> bool:
+    return (market_price(m) is not None) and int(m.get("volume") or 0) >= 1
+
+
+def fetch_all(client, pages: int = 4, limit: int = 1000) -> tuple[list[dict], str]:
+    """Page through open markets; also flatten /events?with_nested_markets."""
+    out, detail, cursor = [], "", None
+    for _ in range(pages):
+        r = client.get_markets(limit=limit, status="open", cursor=cursor)
+        if r.status != "ok":
+            detail = f"markets:{r.status} {r.detail}"
+            break
+        batch = r.data.get("markets", []) or []
+        out.extend(batch)
+        cursor = r.data.get("cursor")
+        if not cursor or not batch:
+            break
+    ev = client.get_events(limit=200, status="open", with_nested=True)
+    if ev.status == "ok":
+        for e in ev.data.get("events", []) or []:
+            for m in e.get("markets", []) or []:
+                out.append({**m, "event_ticker": m.get("event_ticker") or e.get("event_ticker")})
+    else:
+        detail += f" events:{ev.status}"
+    # de-duplicate by ticker
+    seen, uniq = set(), []
+    for m in out:
+        t = m.get("ticker")
+        if t and t not in seen:
+            seen.add(t); uniq.append(m)
+    return uniq, detail
+
+
+def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
+             out: str | Path = "data/markets-live.json",
+             pages: int = 4) -> dict:
+    """Fetch open demo markets, map them onto the slate, and pick a tradeable
+    candidate for the execution-path validation order."""
+    markets, detail = fetch_all(client, pages=pages)
+    if not markets:
+        return {"status": "unavailable", "fetched": 0, "mapped": [],
+                "detail": detail or "no markets returned",
+                "tradeable": [], "n_tradeable": 0}
+
     mapped, unmapped = [], []
     for home, away in slate:
         hits = [m for m in markets if match_market(m, home, away, league)]
-        if len(hits) >= 1:
-            # prefer the highest-volume candidate; log every candidate
+        if hits:
             best = max(hits, key=lambda m: int(m.get("volume") or 0))
             rec = match_market(best, home, away, league)
             rec["_candidates"] = [h["ticker"] for h in hits]
             mapped.append(rec)
         else:
             unmapped.append(f"{away}@{home}")
+
+    # series-targeted probe (in case the games are outside the first pages)
+    if not mapped:
+        for series in SERIES_HINTS.get(league, []):
+            r = client.get_markets(limit=200, status="open", series_ticker=series)
+            if r.status != "ok":
+                continue
+            found = r.data.get("markets", []) or []
+            markets.extend(found)
+            for home, away in slate:
+                for m in found:
+                    rec = match_market(m, home, away, league)
+                    if rec and (home, away) not in {(x["home"], x["away"]) for x in mapped}:
+                        mapped.append(rec)
+            if mapped:
+                break
+
+    tradeable = sorted([m for m in markets if _tradeable(m)],
+                       key=lambda m: int(m.get("volume") or 0), reverse=True)
     snapshot = {
-        "fetched_at_status": res.status,
+        "fetched_at_detail": detail,
         "n_markets": len(markets),
+        "n_tradeable": len(tradeable),
         "mapped": mapped,
         "unmapped_games": unmapped,
-        "sample_markets": [{k: m.get(k) for k in
-                            ("ticker", "title", "event_ticker", "status",
-                             "yes_bid", "yes_ask", "last_price", "volume")}
-                           for m in markets[:40]],
+        "tradeable_top": [{k: m.get(k) for k in
+                           ("ticker", "title", "event_ticker", "yes_bid", "yes_ask",
+                            "last_price", "volume", "status", "close_time")}
+                          for m in tradeable[:40]],
     }
     p = Path(out); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(snapshot, indent=2))
     return {"status": "ok", "fetched": len(markets), "mapped": mapped,
-            "unmapped": unmapped, "detail": "", "snapshot": str(p)}
+            "unmapped": unmapped, "detail": detail, "snapshot": str(p),
+            "tradeable": tradeable[:40], "n_tradeable": len(tradeable)}

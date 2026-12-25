@@ -221,6 +221,46 @@ def execute(client: KalshiDemoClient, accepted: list[dict], settings: Settings,
         logs.append({"ticker": a["ticker"], "status": status, "pick_hash": pub["pick_hash"]})
     return trades, conn, flags
 
+# ------------------------------------------ execution-path validation (demo) ----
+def execution_path_check(client, settings, live: dict, seen_ids: set[str]) -> dict:
+    """Prove the signed WRITE path works without taking a position.
+
+    Places one 1-contract YES limit order 5c BELOW the best bid on the most
+    liquid tradeable demo market (so it rests unfilled), confirms the exchange
+    accepted it, then cancels it. Clearly labelled: this is an execution-path
+    validation, not a strategy position, and it is excluded from all P&L.
+    """
+    out = {"attempted": False, "status": "skipped", "detail": ""}
+    if not settings.has_credentials:
+        out["detail"] = "no demo credentials"
+        return out
+    candidates = [m for m in (live.get("tradeable") or [])
+                  if isinstance(m.get("yes_bid"), int) and m["yes_bid"] >= 10
+                  and (m.get("yes_ask") is None or m["yes_ask"] - m["yes_bid"] <= 20)]
+    if not candidates:
+        out["detail"] = "no tradeable demo market with a usable quote"
+        return out
+    m = candidates[0]
+    price = max(1, int(m["yes_bid"]) - 5)
+    out.update({"attempted": True, "ticker": m["ticker"], "side": "yes",
+                "price_cents": price, "qty": 1,
+                "market_quote": {"yes_bid": m.get("yes_bid"),
+                                 "yes_ask": m.get("yes_ask"),
+                                 "volume": m.get("volume")}})
+    r = client.place_order(m["ticker"], "yes", price, 1, settings.slate_date, seen_ids)
+    out["status"] = r.status
+    out["detail"] = r.detail
+    order = (r.data or {}).get("order", {}) if r.status == "ok" else {}
+    oid = order.get("order_id")
+    out["order_id"] = oid
+    if r.status == "ok":
+        c = client.cancel_order(oid) if oid else None
+        out["cancel_status"] = getattr(c, "status", "no_order_id")
+        out["cancel_detail"] = getattr(c, "detail", "")
+        if out["cancel_status"] == "ok":
+            out["status"] = "accepted_and_cancelled"
+    return out
+
 # -------------------------------------------------------- backtest layer ----
 def backtest(settings: Settings, teams: dict, games: list[Game]) -> list[dict]:
     """Walk-forward over prior fixture game days.
@@ -360,6 +400,16 @@ def run(settings: Settings | None = None) -> dict:
     else:
         changes.append(f"Demo API unavailable ({conn['auth_detail'][:80]}); "
                        f"trades recorded as paper_unverified and flagged")
+
+    # 5b — execution-path validation (write path only; no position, no P&L)
+    exec_check = {"attempted": False, "status": "skipped",
+                  "detail": "demo unreachable"}
+    if conn["auth_ok"] and os.environ.get("PIPELINE_EXEC_CHECK", "1") == "1":
+        exec_check = execution_path_check(client, settings, live, seen_ids)
+        changes.append(f"Execution-path validation: {exec_check.get('status')} "
+                       f"({exec_check.get('ticker','-')} @ "
+                       f"{exec_check.get('price_cents','-')}c, qty 1, "
+                       f"cancel={exec_check.get('cancel_status','n/a')})")
 
     # 6 — walk-forward backtest on fixture finals (labelled synthetic)
     bt = backtest(settings, teams, games)
@@ -506,6 +556,15 @@ def run(settings: Settings | None = None) -> dict:
                     "why": "settlement stamps on backtest trades are FIXTURE-* and must not "
                            "be read as verified settlements",
                     "source": OFFICIAL_SOURCES["nba_schedule"]})
+    if exec_check.get("attempted"):
+        flagged.append({"item": "Execution-path validation order (not a strategy trade)",
+                        "why": f"demo write-path check on {exec_check.get('ticker')} at "
+                               f"{exec_check.get('price_cents')}c x1 -> "
+                               f"{exec_check.get('status')}, cancel="
+                               f"{exec_check.get('cancel_status','n/a')}. Deliberately "
+                               f"priced 5c below the bid so it rests unfilled; excluded "
+                               f"from every P&L figure.",
+                        "source": "data/connection-log.jsonl"})
     flagged.append({"item": "Parlay rho values are placeholder",
                     "why": "RHO_TABLE entries are documented defaults, not yet measured on "
                            "out-of-sample legs; both naive and rho prices are printed",
@@ -585,9 +644,11 @@ def run(settings: Settings | None = None) -> dict:
         ],
         "flagged": flagged, "limitations": limitations,
         "provenance": [p.__dict__ for p in provs],
+        "execution_check": exec_check,
         "live_markets": {"status": live.get("status"),
                          "fetched": live.get("fetched", 0),
                          "mapped": n_live,
+                         "n_tradeable": live.get("n_tradeable", 0),
                          "unmapped": live.get("unmapped", []),
                          "snapshot": live.get("snapshot", "")},
         "strategies": [s.__dict__ for s in REGISTRY],
