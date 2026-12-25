@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from savehumanity.collectors.provenance import Provenance
-from savehumanity.engine.weather_live import track_weather
+from savehumanity.engine.weather_live import parse_threshold, track_weather
 from savehumanity.engine.weather_strategy import score_weather_probs
 from savehumanity.models import MarketQuote
 
@@ -122,6 +122,43 @@ class TestWeatherPersistence(unittest.TestCase):
             self.assertEqual(s["probs_skipped_no_threshold"], 1)
             self.assertEqual(s["model_probs_tracked"], 0)
             self.assertFalse((base / "model_probs.jsonl").exists())
+
+
+class TestThresholdParsing(unittest.TestCase):
+    def test_directions(self):
+        self.assertEqual(parse_threshold("Will Chicago be above 32°?"), (32.0, True))
+        self.assertEqual(parse_threshold("32° or above"), (32.0, True))
+        self.assertEqual(parse_threshold("Will Chicago be below 32°?"), (32.0, False))
+        self.assertEqual(parse_threshold("32° or below"), (32.0, False))
+        self.assertEqual(parse_threshold("at least 85 degrees"), (85.0, True))
+        self.assertEqual(parse_threshold("under 40 degrees"), (40.0, False))
+
+    def test_ranges_refused(self):
+        self.assertIsNone(parse_threshold("Between 30° and 32°"))
+        self.assertIsNone(parse_threshold("Will Chicago see rain on Dec 26?"))
+
+    def test_below_market_tracks_with_direction(self):
+        q = _market(ticker="LOWCHI-26DEC26-T32",
+                    title="Will Chicago low temperature be below 32° on Dec 26?",
+                    subtitle="")
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / "weather"
+            snap = base / "snapshots"
+            state = {"i": 0}
+            def fake_fetch(lat, lon):
+                t = [30, 38][state["i"]]
+                state["i"] += 1
+                return (_hourly(t), _prov())
+            track_weather([q], {}, snap, fetch_fn=fake_fetch)
+            s2 = track_weather([q], {}, snap, fetch_fn=fake_fetch)
+            self.assertGreaterEqual(s2["material_revision_events"], 1)
+            ev = json.loads((base / "revision_events.jsonl").read_text(encoding="utf-8").splitlines()[0])
+            self.assertFalse(ev["threshold_above"])
+            self.assertLess(ev["shift"], 0)  # warming forecast -> below-prob falls
+            probs = [json.loads(x) for x in
+                     (base / "model_probs.jsonl").read_text(encoding="utf-8").strip().splitlines()]
+            self.assertFalse(probs[0]["threshold_above"])
+            self.assertGreater(probs[0]["prob_model"], probs[1]["prob_model"])
 
 
 if __name__ == "__main__":

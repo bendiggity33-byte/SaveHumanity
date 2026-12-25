@@ -88,6 +88,7 @@ class MarketQuote:
     expires_iso: str | None = None
     retrieved_iso: str = ""
     rules_primary: str = ""            # settlement rule text as returned (gate G10 evidence)
+    subtitle: str = ""                 # yes_sub_title as returned (strike/bracket text)
     provenance: dict = field(default_factory=dict)
 
     @property

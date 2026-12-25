@@ -45,7 +45,7 @@ def is_weather_market(q) -> bool:
 
 
 def city_of_market(q) -> str | None:
-    hay = f"{getattr(q, 'title', '')} {getattr(q, 'rules_primary', '')}".lower()
+    hay = f"{getattr(q, 'title', '')} {getattr(q, 'subtitle', '')} {getattr(q, 'rules_primary', '')}".lower()
     for city in CITY_COORDS:
         if city in hay:
             return city
@@ -58,14 +58,31 @@ def event_looks_weather(ev: dict) -> bool:
         or "KXHIGH" in text or "KXLOW" in text
 
 
-def parse_threshold_f(title: str) -> float | None:
-    """Heuristic threshold extraction ('above 32°', 'over 85 degrees').
-    Returns None when unparseable — caller must not guess (G10)."""
-    m = re.search(r"(?:above|over|exceed(?:s)?|at least|>=?)\s*(\d+(?:\.\d+)?)\s*(?:°|deg)", title.lower())
+def parse_threshold(text: str):
+    """(value_f, above) for clean single-threshold phrasings in market text
+    ('above 32°', '32° or above', 'below 32°', '32° or below').
+    Returns None for anything else — including range/bracket phrasings
+    ('between 30 and 32°'), which we refuse to guess at (G10 honesty)."""
+    t = (text or "").lower()
+    m = re.search(r"(?:above|over|exceed(?:s)?|at least|>=?)\s*(\d+(?:\.\d+)?)\s*(?:°|deg)", t)
     if m:
-        return float(m.group(1))
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:°f|degrees)\s*(?:or above|or higher|above)", title.lower())
-    return float(m.group(1)) if m else None
+        return float(m.group(1)), True
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:°f|degrees?|°)\s*(?:or above|or higher|above|or more)", t)
+    if m:
+        return float(m.group(1)), True
+    m = re.search(r"(?:below|under|at most|<=?)\s*(\d+(?:\.\d+)?)\s*(?:°|deg)", t)
+    if m:
+        return float(m.group(1)), False
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:°f|degrees?|°)\s*(?:or below|or lower|below|or less)", t)
+    if m:
+        return float(m.group(1)), False
+    return None
+
+
+def parse_threshold_f(title: str) -> float | None:
+    """Backward-compatible value-only wrapper."""
+    p = parse_threshold(title)
+    return p[0] if p else None
 
 
 def _parse_iso(s: str | None) -> datetime | None:
@@ -135,7 +152,7 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
                "model_probs_tracked": 0, "model_probs_total": 0,
                "probs_skipped_no_threshold": 0, "probs_skipped_no_valid": 0,
                "lag_events": [], "oos_weather": {"n": 0, "note": "no resolved tracked markets yet"},
-               "notes": [],
+               "subtitle_samples": [], "notes": [],
                "markets_scanned": len(markets),
                "categories_seen": dict(cat_counts.most_common(15)),
                "series_seen_top": dict(series_counts.most_common(15))}
@@ -150,6 +167,8 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
             summary["notes"].append(f"{q.ticker}: city not resolved from title (heuristic limit)")
             continue
         by_city.setdefault(city, []).append(q)
+        if getattr(q, "subtitle", "") and len(summary["subtitle_samples"]) < 5:
+            summary["subtitle_samples"].append({"ticker": q.ticker, "subtitle": q.subtitle})
     for city, qs in sorted(by_city.items()):
         lat, lon = CITY_COORDS[city]
         try:
@@ -178,18 +197,21 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
             summary["revisions_logged"] += 1
         source_url = getattr(prov, "source_url", "") or ""
         for q in qs:
-            thr = parse_threshold_f(f"{getattr(q, 'title', '')} {getattr(q, 'rules_primary', '')}")
-            if thr is None:
+            thr_info = parse_threshold(
+                f"{getattr(q, 'title', '')} {getattr(q, 'subtitle', '')} {getattr(q, 'rules_primary', '')}")
+            if thr_info is None:
                 summary["probs_skipped_no_threshold"] += 1
                 continue
+            thr, above = thr_info
             # Material per-market probability revisions (preregistered
             # threshold) become lag-harness events, persisted so later
             # runs can measure reaction once ticks span the window.
             if prev:
-                for rev in revision_events(prev, hourly, threshold_value=thr):
+                for rev in revision_events(prev, hourly, threshold_value=thr, above=above):
                     if abs(rev.shift) >= DEFAULT_REVISION_THRESHOLD:
                         _append_jsonl(rev_events_path, {
                             "ticker": q.ticker, "city": city, "threshold_f": thr,
+                            "threshold_above": above,
                             "valid_iso": rev.valid_iso, "issued_iso": issued,
                             "event_epoch_s": now_s, "event_time_note":
                                 "retrieval time approximates revision time (flagged)",
@@ -203,10 +225,11 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
                 summary["probs_skipped_no_valid"] += 1
                 continue
             valid_iso, temp_f = at
-            prob = prob_threshold_cross(temp_f, thr, above=True)
+            prob = prob_threshold_cross(temp_f, thr, above=above)
             _append_jsonl(probs_path, {
                 "ts_iso": issued, "ticker": q.ticker, "city": city,
-                "threshold_f": thr, "valid_iso": valid_iso, "forecast_f": temp_f,
+                "threshold_f": thr, "threshold_above": above,
+                "valid_iso": valid_iso, "forecast_f": temp_f,
                 "prob_model": round(prob, 4), "price_mid": q.mid,
                 "prob_source_url": source_url})
             summary["model_probs_tracked"] += 1

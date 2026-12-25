@@ -821,6 +821,10 @@ def cmd_weather_track(_args) -> int:
         lines.append(f"- Series seen (top): {summary['series_seen_top']}")
     if summary.get("raw_market_keys"):
         lines.append(f"- Raw market payload keys: {summary['raw_market_keys']}")
+    if summary.get("subtitle_samples"):
+        lines.append("- Subtitle samples (strike/bracket text as returned):")
+        for s in summary["subtitle_samples"]:
+            lines.append(f"  - `{s['ticker']}`: {s['subtitle']!r}")
     lines.append("")
     if summary["lag_events"]:
         lines += ["| Ticker | City | Material revisions | Measured (6h window elapsed) | Median half-reaction (min) |",
