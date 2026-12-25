@@ -103,17 +103,35 @@ class KalshiDemoClient:
     def list_fills(self): return self._request("GET", "/portfolio/fills")
 
     # --- trading (demo only; pipeline gates before calling) ---
+    # V2 Create Order (verified 2026-12-25 against official docs + SDK):
+    # POST /portfolio/events/orders, side bid=buy YES / ask=sell YES (= buy NO at 1-price),
+    # price = YES price as dollar string, count = dollar-string contracts,
+    # time_in_force + self_trade_prevention_type required, client_order_id idempotent.
+    # Legacy POST /portfolio/orders was removed (HTTP 410) June 2026.
+    # Sources: https://docs.kalshi.com/api-reference/orders/create-order-v2
+    #            https://dev.to/casatrick/kalshi-api-410-gone-how-to-move-your-bot-to-v2-orders-1fj4
     def place_order(self, ticker: str, side: str, count: int, limit_price_cents: int,
-                    client_order_id: str, order_path: str = "/portfolio/orders"):
-        body = {"ticker": ticker, "action": "buy", "side": side, "count": int(count),
-                "type": "limit", "client_order_id": client_order_id}
-        if side.lower() == "yes": body["yes_price"] = int(limit_price_cents)
-        else: body["no_price"] = int(limit_price_cents)
+                    client_order_id: str, order_path: str = "/portfolio/events/orders"):
+        body = build_v2_order_body(ticker, side, count, limit_price_cents, client_order_id)
         return self._request("POST", order_path, "", body)
 
     def cancel_order(self, order_id: str):
-        return self._request("DELETE", f"/portfolio/orders/{order_id}")
+        return self._request("DELETE", f"/portfolio/events/orders/{order_id}")
 
 def deterministic_client_order_id(ticker: str, side: str, reason_hash: str) -> str:
     """Idempotency: same signal+reason -> same id -> duplicate-safe retries."""
     return "sh2-" + hashlib.sha256(f"{ticker}|{side}|{reason_hash}".encode()).hexdigest()[:24]
+
+
+def build_v2_order_body(ticker: str, side: str, count: int, limit_price_cents: int, client_order_id: str) -> dict:
+    """Convert legacy (buy yes/no @ cents) intent to V2 body. Pure function — unit-tested.
+    Buy YES 56c -> bid @ "0.5600"; Buy NO 40c -> ask @ "0.6000" (YES price = 1 - NO price)."""
+    cents = max(1, min(99, int(limit_price_cents)))
+    if side.lower() == "yes":
+        return {"ticker": ticker, "side": "bid", "count": f"{int(count)}.00", "price": f"{cents/100:.4f}",
+                "time_in_force": "good_till_canceled", "self_trade_prevention_type": "taker_at_cross",
+                "client_order_id": client_order_id}
+    yes_cents = 100 - cents
+    return {"ticker": ticker, "side": "ask", "count": f"{int(count)}.00", "price": f"{yes_cents/100:.4f}",
+            "time_in_force": "good_till_canceled", "self_trade_prevention_type": "taker_at_cross",
+            "client_order_id": client_order_id}

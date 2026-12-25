@@ -98,3 +98,45 @@ def test_paper_trade_and_settlement_path():
     srow = c.execute("SELECT won, pnl_dollars FROM settlements").fetchone()
     home_won = g["home_score"] > g["away_score"]
     assert srow["won"] == (1 if home_won else 0)
+
+def test_v2_order_body_conversion():
+    from savehumanity.kalshi_client import build_v2_order_body
+    b = build_v2_order_body("T1", "yes", 10, 56, "cid1")
+    assert b["side"] == "bid" and b["price"] == "0.5600" and b["count"] == "10.00" and b["time_in_force"] and b["client_order_id"] == "cid1"
+    n = build_v2_order_body("T1", "no", 10, 40, "cid2")  # buy NO 40c = ask YES @ 0.6000
+    assert n["side"] == "ask" and n["price"] == "0.6000"
+
+def test_injury_parser_and_diff():
+    from savehumanity.data_feeds import parse_injury_pdf_text, store_injury_batch
+    text = "Smith, John, Boston Celtics, Ankle, Out\nDoe, Jane, Miami Heat, Knee, Questionable\n"
+    rows = parse_injury_pdf_text(text)
+    assert len(rows) == 2 and rows[0]["status"] == "Out"
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    ch1 = store_injury_batch(c, rows, "a.pdf", "sha1", "url")
+    rows2 = [dict(rows[0], status="Probable"), rows[1]]
+    # second batch must have a distinct fetched_epoch > first for prev-batch diff;
+    # store_injury_batch uses time.time() — force separation by direct epoch bump if same second
+    import time as _t
+    c.execute("UPDATE injuries SET fetched_epoch=fetched_epoch-10"); c.commit()
+    ch2 = store_injury_batch(c, rows2, "b.pdf", "sha2", "url")
+    assert any(ch["player"] == "Smith" and ch["to"] == "Probable" for ch in ch2)
+    assert c.execute("SELECT COUNT(*) n FROM injury_diffs").fetchone()["n"] >= 1
+
+def test_self_review_suggestion():
+    from savehumanity.analysis import suggest_improvements
+    import time as _t
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    for i in range(12):
+        pid = f"p{i}"; won = 1 if i < 6 else 0
+        c.execute("INSERT INTO picks(pick_id,sealed_epoch,payload,payload_sha256,prev_hash,chain_hash) VALUES(?,?,?,?,?,?)",
+                  (pid, _t.time(), "{}", "h", "p", "c"+str(i)))
+        c.execute("INSERT INTO settlements VALUES(?,?,?,?,?,?,?)", (f"t{i}", pid, _t.time(), won, won, 1.0 if won else -1.0, "test"))
+        # G02 fails on all winners, never on losers -> false-reject suspect
+        c.execute("INSERT INTO gate_results(pick_id,run_id,ts_epoch,gate_id,passed,detail,value) VALUES(?,?,?,?,?,?,?)",
+                  (pid, "r", _t.time(), "G02", 1 if not won else 0, "x", 0))
+    c.commit()
+    out = suggest_improvements(c, min_settled=10)
+    assert any(o["gate"] == "G02" for o in out)
+    assert c.execute("SELECT COUNT(*) n FROM suggestions WHERE title LIKE '%G02%'").fetchone()["n"] == 1
+    assert suggest_improvements(c, min_settled=10)  # idempotent-ish: still reports, no duplicate rows
+    assert c.execute("SELECT COUNT(*) n FROM suggestions WHERE title LIKE '%G02%'").fetchone()["n"] == 1

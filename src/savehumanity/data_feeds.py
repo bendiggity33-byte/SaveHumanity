@@ -136,3 +136,54 @@ def fetch_nba_team_stat_pages() -> dict:
         body, meta = fetch_bytes(url, headers={"Accept-Language": "en-US"})
         out[kind] = {"url": url, "bytes": len(body) if body else 0, "meta": meta, "ok": body is not None and len(body) > 2000}
     return out
+
+STATUS_KEYWORDS = ("Out", "Questionable", "Doubtful", "Probable", "Available")
+
+def parse_injury_pdf_text(text: str) -> list[dict]:
+    """Best-effort extraction from official NBA injury report PDF text.
+    Official format is tabular (player, team, injury/illness, status); after PDF text
+    extraction lines vary, so we only accept rows where a status keyword appears and a
+    comma-separated name precedes it. Parsed rows are flagged source='nba-pdf-parsed'
+    and gated by freshness — never treated as exact when parse confidence is low."""
+    rows = []
+    for line in text.splitlines():
+        up = line
+        status = next((k for k in STATUS_KEYWORDS if k in up and not up.strip().lower().startswith(k.lower() + "d")), None)
+        if not status: continue
+        head = up.split(status)[0].strip(" ,|")
+        parts = [x.strip() for x in head.replace("|", ",").split(",") if x.strip()]
+        if not parts: continue
+        player = parts[0][:60]
+        team = parts[1][:60] if len(parts) > 1 else ""
+        if len(player) < 3 or player.lower() in ("player", "team", "status"): continue
+        rows.append({"player": player, "team": team, "status": status, "reason": line.strip()[:200]})
+    # de-dupe by player keeping last
+    by = {}
+    for r in rows: by[r["player"]] = r
+    return list(by.values())
+
+def extract_pdf_text(pdf_path) -> tuple[str | None, str]:
+    try:
+        from pypdf import PdfReader
+        reader = PdfReader(str(pdf_path))
+        return "\n".join((pg.extract_text() or "") for pg in reader.pages), "pypdf"
+    except Exception as e:
+        return None, f"pypdf unavailable/failed: {type(e).__name__}: {e}"
+
+def store_injury_batch(c: sqlite3.Connection, rows: list[dict], pdf_path: str, pdf_sha: str, source_url: str) -> list[dict]:
+    """Insert current batch, diff vs previous batch, persist diffs. Returns changes."""
+    now = time.time()
+    prev = {}
+    prow = c.execute("SELECT MAX(fetched_epoch) m FROM injuries").fetchone()
+    if prow and prow["m"]:
+        for r in c.execute("SELECT player, team, status FROM injuries WHERE fetched_epoch=?", (prow["m"],)):
+            prev[r["player"]] = dict(r)
+    for r in rows:
+        c.execute("INSERT INTO injuries(fetched_epoch,report_epoch,league,game_id,player,team,status,reason,pdf_path,pdf_sha256,source_url) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                  (now, now, "NBA", "", r.get("player"), r.get("team"), r.get("status"), r.get("reason",""), str(pdf_path), pdf_sha, source_url))
+    changes = diff_injury_reports(list(prev.values()), rows)
+    for ch in changes:
+        c.execute("INSERT INTO injury_diffs(ts_epoch,player,team,from_status,to_status,source) VALUES(?,?,?,?,?,?)",
+                  (now, ch.get("player"), ch.get("team"), ch.get("from"), ch.get("to"), f"diff:{pdf_path}"))
+    c.commit()
+    return changes

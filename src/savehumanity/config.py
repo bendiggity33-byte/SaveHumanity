@@ -42,7 +42,7 @@ class Settings:
     schedule_max_age_hours: float = 48.0
     injury_max_age_hours: float = 14.0
     jump_usd: float = 0.10               # flag price moves >= $0.10
-    order_path: str = field(default_factory=lambda: os.environ.get("KALSHI_ORDER_PATH", "/portfolio/orders"))
+    order_path: str = field(default_factory=lambda: os.environ.get("KALSHI_ORDER_PATH", "/portfolio/events/orders"))
     allow_demo_trading: bool = field(default_factory=lambda: os.environ.get("KALSHI_ALLOW_DEMO_TRADES", "0") == "1")
     seed: int = 20261225
 

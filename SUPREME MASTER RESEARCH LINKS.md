@@ -6,6 +6,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 ## .github/
 
 - [.github/workflows/kalshi-demo-pipeline.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/.github/workflows/kalshi-demo-pipeline.yml) — file-id `80fedf5111eb`
+- [.github/workflows/kalshi-tick-collector.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/.github/workflows/kalshi-tick-collector.yml) — file-id `7baa2dd636dd`
 - [.github/workflows/pages.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/.github/workflows/pages.yml) — file-id `267452bb53d3`
 
 ## .gitignore/
@@ -30,6 +31,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 
 ## reports/
 
+- [reports/DAILY_SLATE_2026-12-25.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/DAILY_SLATE_2026-12-25.md) — file-id `3206ca0f4938`
 - [reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — file-id `194dcdb34d3b`
 
 ## requirements.txt/
@@ -39,8 +41,10 @@ Demo-only Kalshi system. Never enter credentials in this document.
 ## scripts/
 
 - [scripts/auth_check.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/auth_check.py) — file-id `3c35d5045207`
+- [scripts/collect_ticks.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/collect_ticks.py) — file-id `0db702016e89`
 - [scripts/file_identifiers.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/file_identifiers.py) — file-id `9a4cc2583696`
 - [scripts/run_pipeline.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/run_pipeline.py) — file-id `a9eacf96fd6d`
+- [scripts/settle.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/settle.py) — file-id `8dffea27adff`
 
 ## src/
 

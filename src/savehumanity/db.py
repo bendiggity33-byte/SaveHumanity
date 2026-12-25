@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS settlements(trade_id TEXT, pick_id TEXT, settled_epoc
 CREATE TABLE IF NOT EXISTS jump_flags(id INTEGER PRIMARY KEY AUTOINCREMENT, ticker TEXT, ts_epoch REAL,
   prev_mid REAL, mid REAL, delta REAL, news_search_url TEXT, headline TEXT);
 CREATE TABLE IF NOT EXISTS preregistrations(strategy_id TEXT PRIMARY KEY, frozen_epoch REAL, payload TEXT, digest TEXT);
+CREATE TABLE IF NOT EXISTS injury_diffs(id INTEGER PRIMARY KEY AUTOINCREMENT, ts_epoch REAL, player TEXT, team TEXT, from_status TEXT, to_status TEXT, source TEXT);
 CREATE TABLE IF NOT EXISTS suggestions(id INTEGER PRIMARY KEY AUTOINCREMENT, ts_epoch REAL, title TEXT, rationale TEXT,
   test_result TEXT, status TEXT);
 CREATE TABLE IF NOT EXISTS limitations_log(id INTEGER PRIMARY KEY AUTOINCREMENT, ts_epoch REAL, area TEXT, detail TEXT, workaround TEXT);

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install cryptography
+      - run: pip install cryptography pypdf
       - name: Read-only Kalshi demo auth check (must not trade)
         run: python scripts/auth_check.py
       - name: Run research pipeline (refresh -> gates -> simulate -> sealed picks -> gated demo/paper -> settle -> report)

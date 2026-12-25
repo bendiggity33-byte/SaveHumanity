@@ -84,3 +84,31 @@ QUESTIONS_DEFAULT = [
  "Is 1-unit confidence staking calibrated (units vs realized ROI by tier)?",
  "Which teams sit outside the luck noise band, and does refusing to lean on them improve OOS ROI?",
 ]
+
+def suggest_improvements(c: sqlite3.Connection, min_settled: int = 10) -> list[dict]:
+    """Self-improvement loop: compare gate-failure rates on settled winners vs losers.
+    A gate that fails disproportionately on winners is a false-reject suspect -> suggestion to ablate/re-tune OOS.
+    Rows are inserted into suggestions (deduped by title) for human review; nothing auto-changes thresholds."""
+    rows = c.execute("""SELECT p.pick_id, s.won FROM picks p JOIN settlements s ON s.pick_id=p.pick_id""").fetchall()
+    if len(rows) < min_settled: return []
+    winner_ids = {r["pick_id"] for r in rows if r["won"]}; loser_ids = {r["pick_id"] for r in rows if not r["won"]}
+    gates = c.execute("SELECT pick_id, gate_id, passed FROM gate_results").fetchall()
+    from collections import Counter
+    fw, fl = Counter(), Counter()
+    for g in gates:
+        if g["passed"]: continue
+        if g["pick_id"] in winner_ids: fw[g["gate_id"]] += 1
+        elif g["pick_id"] in loser_ids: fl[g["gate_id"]] += 1
+    out = []
+    for gid in sorted(set(fw) | set(fl)):
+        wr = fw[gid] / max(len(winner_ids), 1); lr = fl[gid] / max(len(loser_ids), 1)
+        if wr - lr >= 0.25 and fw[gid] >= 3:
+            title = f"Ablate/re-tune gate {gid}: fails on {fw[gid]} winners vs {fl[gid]} losers"
+            rationale = (f"Gate {gid} failure rate winners={wr:.0%} losers={lr:.0%} over n={len(rows)} settled. "
+                         "False-reject suspect: test relaxed threshold on out-of-sample walk-forward before any change; requires new pre-registration version.")
+            exists = c.execute("SELECT COUNT(*) n FROM suggestions WHERE title=?", (title,)).fetchone()["n"]
+            if not exists:
+                c.execute("INSERT INTO suggestions(ts_epoch,title,rationale,test_result,status) VALUES(?,?,?,?,?)",
+                          (time.time(), title, rationale, "pending OOS ablation test", "proposed"))
+            out.append({"gate": gid, "winner_failures": fw[gid], "loser_failures": fl[gid], "title": title})
+    c.commit(); return out

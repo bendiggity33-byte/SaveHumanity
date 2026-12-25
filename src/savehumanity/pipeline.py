@@ -226,6 +226,32 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
         summary["injury_pdfs"] = {"saved": len(inj["saved"]), "error": inj["page_meta"].get("error")}
         if not inj["saved"]:
             log_limitation(c, "injury-pdf", f"No injury PDFs saved ({inj['page_meta'].get('error')})", "Actions egress + official page parse; freshness gate will fail closed for prop/full-game bets until fresh.")
+        else:
+            newest = inj["saved"][0]
+            text, how = data_feeds.extract_pdf_text(newest["path"])
+            if text:
+                parsed = data_feeds.parse_injury_pdf_text(text)
+                changes = data_feeds.store_injury_batch(c, parsed, newest["path"], newest["sha256"], newest["url"])
+                summary["injury_pdfs"].update({"parsed_rows": len(parsed), "status_changes": changes, "extract": how, "newest_sha": newest["sha256"][:12]})
+            else:
+                log_limitation(c, "injury-pdf-parse", f"PDF text extraction failed: {how}", "Install pypdf in workflow; PDF bytes+sha still stored with timestamp.")
+        # Re-read the three official NBA team-stat pages (traditional/opponent/advanced); provenance-gated.
+        try:
+            pages = data_feeds.fetch_nba_team_stat_pages()
+            summary["nba_stat_pages"] = {k: {"ok": v["ok"], "bytes": v["bytes"]} for k, v in pages.items()}
+            if not all(v["ok"] for v in pages.values()):
+                log_limitation(c, "nba-stat-pages", f"Official stat page fetch incomplete: {summary['nba_stat_pages']}", "stats.nba.com often blocks bots; G01 freshness gate fails closed on stale inputs (see issue #38 Tier-A ingestion).")
+        except Exception as e:
+            summary["errors"].append(f"nba stat pages: {e}")
+        # Multi-league rolling slate refresh (projection inputs for all covered leagues).
+        summary["league_slates"] = {}
+        for lg in ("NBA","NFL","NCAAF","NCAA_WBB","NCAA_MBB"):
+            if lg == "NBA": continue
+            try:
+                rr = data_feeds.fetch_scoreboard(c, lg, utcnow())
+                summary["league_slates"][lg] = {"n_games": len(rr["games"]), "ok": rr["ok"]}
+            except Exception as e:
+                summary["league_slates"][lg] = {"ok": False, "error": str(e)[:200]}
     except Exception as e:
         summary["errors"].append(f"espn/injury: {e}")
     if mode == "synthetic" or not load_teams(c, "NBA"):
@@ -320,6 +346,12 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
         if not wx.get("ok"): log_limitation(c, "weather-nws", f"NWS fetch failed: {(wx.get('meta') or {}).get('error')}", "Actions egress; api.weather.gov requires UA header (set).")
     except Exception as e:
         summary["errors"].append(f"weather: {e}")
+    # Self-improvement loop: gate-ablation suggestions from settled outcomes (no-op until n>=10 settled).
+    try:
+        from .analysis import suggest_improvements
+        summary["self_review_suggestions"] = suggest_improvements(c, min_settled=10)
+    except Exception as e:
+        summary["errors"].append(f"self-review: {e}")
     summary["settlement"] = settle_trades(c)
     summary["ledger_verify"] = verify_chain(c)
     summary["finished_epoch"] = time.time()
@@ -356,8 +388,11 @@ def _execute(c, client, pick, sealed, settings: Settings, place_demo, entry_reas
     mode, status, order_id, raw = "paper", "paper", "", "{}"
     if do_demo and ticker:
         data, meta = client.place_order(ticker, pick["side"], contracts, price_cents, coid, order_path=settings.order_path)
-        if data and data.get("order_id"):
-            mode, status, order_id = "demo", "filled", str(data["order_id"]); raw = jdump(data)
+        _oid = None
+        if data:
+            _oid = data.get("order_id") or (((data.get("order") or {}).get("order_id")) if isinstance(data.get("order"), dict) else None)
+        if _oid:
+            mode, status, order_id = "demo", "filled", str(_oid); raw = jdump(data)
         else:
             log_limitation(c, "kalshi-order", f"Demo order failed ticker={ticker}: {meta.get('error')}", "Verify order_path/payload against current OpenAPI; recorded as PAPER fallback with full error.")
             raw = jdump(meta)

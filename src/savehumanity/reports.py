@@ -109,6 +109,8 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
     proj_rows = "".join(f"<tr><td>{html.escape(str(p['event_key']))}</td><td>{p['prob_a']}</td><td>{p['prob_b']}</td><td>{p['disagreement']}</td><td>{_ts(p['sealed_epoch'])}</td></tr>" for p in picks[:30])
     bet_rows = "".join(f"<tr><td>{html.escape(str(t['ticker']))}</td><td>{t['mode']}</td><td>{t['contracts']} @ {t['price_cents']}¢</td><td>{t['stake_units']}</td><td>{html.escape(str(t['status']))}</td></tr>" for t in trades[:30])
     _ir = c.execute("SELECT MAX(fetched_epoch) m, COUNT(*) n FROM injuries").fetchone()
+    _sr = c.execute("SELECT MAX(settled_epoch) m, COUNT(*) n FROM settlements").fetchone()
+    settle_stamp = (f"settlements: {_sr['n']}, latest stamp {_ts(_sr['m'])}" if _sr and _sr['m'] else "no settlements yet")
     inj_age = (f"latest injury rows: {_ir['n']} (newest fetched {_ts(_ir['m'])})" if _ir and _ir['m'] else "no injury reports stored yet — G07 fails closed until the official NBA PDF pipeline runs in GitHub Actions")
     html_doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SaveHumanity — Research Dashboard (Demo/Paper)</title>
 <style>body{{font-family:system-ui;margin:2rem;max-width:1100px}}table{{border-collapse:collapse}}td,th{{border:1px solid #ccc;padding:.35rem .6rem}}.proj{{background:#eef6ff;padding:1rem;border-radius:8px}}.bet{{background:#fff3e6;padding:1rem;border-radius:8px}}</style></head><body>
@@ -118,11 +120,57 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
 <section class="bet"><h2>BET surface (gated — ≥8/10 gates + hard gates, 1-unit staking)</h2>
 <p>Portfolio: P&amp;L ${stats['pnl_dollars']:.2f} · ROI {stats['roi_pct']:.1f}% · Settled {stats['n_settled']}/{stats['n_trades']}</p>
 <table><tr><th>Ticker/Event</th><th>Mode</th><th>Size @ price</th><th>Units</th><th>Status</th></tr>{bet_rows or '<tr><td colspan=5>No gated trades placed yet</td></tr>'}</table></section>
-<section><h2>Injuries banner</h2><p>Revision/retrieval times are stored per PDF in <code>data/injury_pdfs/</code> + DB; freshness gate G07 fails closed when stale. Latest: {inj_age}.</p></section>
+<section><h2>Injuries banner</h2><p>Revision/retrieval times are stored per PDF in <code>data/injury_pdfs/</code> + DB; freshness gate G07 fails closed when stale. Latest: {inj_age}.<br>Ledger settlement: {settle_stamp}.</p></section>
 <p><a href="../reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md">Full Trade Analysis &amp; Strategy Research report</a> · <a href="LIMITATIONS.md">Limitations</a></p>
 </body></html>"""
     (docs_dir / "index.html").write_text(html_doc, encoding="utf-8")
-    return {"report": str(main_path), "dashboard": str(docs_dir / "index.html"), "stats": stats, "chain": chain}
+    slate_path = build_daily_slate(c, summary)
+    return {"report": str(main_path), "dashboard": str(docs_dir / "index.html"), "daily_slate": str(slate_path), "stats": stats, "chain": chain}
+
+def build_daily_slate(c: sqlite3.Connection, summary: dict) -> Path:
+    """Day's slate across NBA/NFL/NCAAF/NCAA WBB+MBB: games, latest Kalshi prices in USD,
+    timestamps in epoch seconds (and seconds-ago), plus the injury banner times."""
+    reports_dir = ROOT / "reports"; reports_dir.mkdir(exist_ok=True)
+    today = datetime.now(timezone.utc).date().isoformat()
+    L = [f"# Daily Slate — {today} (price USD · time epoch seconds)", "",
+         f"Generated {_ts(time.time())} UTC · Demo/paper only.", ""]
+    _ir = c.execute("SELECT MAX(fetched_epoch) m, COUNT(*) n FROM injuries").fetchone()
+    L.append(f"Injury report: rows={_ir['n'] if _ir else 0}, newest retrieval {_ts(_ir['m']) if _ir and _ir['m'] else 'none stored'} (revision time = PDF fetched_epoch stored per row; see DB).")
+    diffs = c.execute("SELECT * FROM injury_diffs ORDER BY ts_epoch DESC LIMIT 10").fetchall()
+    for d in diffs:
+        L.append(f"- Injury change {_ts(d['ts_epoch'])}: {d['player']} ({d['team']}) {d['from_status']} -> {d['to_status']}")
+    L.append("")
+    for league in ("NBA","NFL","NCAAF","NCAA_WBB","NCAA_MBB"):
+        games = c.execute("SELECT * FROM games WHERE league=? AND (date>=? OR verified=1) ORDER BY date DESC LIMIT 25", (league, today)).fetchall()
+        L.append(f"## {league} ({len(games)} games)")
+        L.append("| Date | Away @ Home | Score (if final) | Status | Verified | Secs since fetch |")
+        L.append("|---|---|---|---|---|---|")
+        for g in games:
+            score = f"{g['away_score']}@{g['home_score']}" if g["verified"] else "—"
+            L.append(f"| {g['date']} | {g['away_team']} @ {g['home_team']} | {score} | {g['status']} | {g['verified']} | {int(time.time()-(g['fetched_epoch'] or time.time()))}s |")
+        if not games: L.append("| — | No games stored (feed unreachable/logged) | | | | |")
+        L.append("")
+    L.append("## Latest Kalshi prices (USD, epoch seconds)")
+    L.append("| Ticker | Series | Category | Yes mid $ | Bid $ | Ask $ | Ts epoch s | Secs ago |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    ticks = c.execute("SELECT * FROM price_ticks ORDER BY ts_epoch DESC LIMIT 40").fetchall()
+    # latest per ticker
+    seen = {}
+    for t in ticks: seen.setdefault(t["ticker"], t)
+    for t in list(seen.values())[:30]:
+        L.append(f"| {t['ticker']} | {t['series_ticker']} | {t['category']} | {t['yes_mid']} | {t['yes_bid']} | {t['yes_ask']} | {t['ts_epoch']:.0f} | {int(time.time()-t['ts_epoch'])}s |")
+    if not seen: L.append("| — | No ticks ingested yet (Kalshi reads run in GitHub Actions; see limitations) | | | | | | |")
+    L.append("")
+    L.append("## Player props — 9-of-10 candidates (latest cycle)")
+    props = (summary.get("props") or {}) if isinstance(summary, dict) else {}
+    for cand in (props.get("candidates") or [])[:20]:
+        L.append(f"- {cand['player']}: cleared {cand['cleared_last10']}/10 · line(proxy/live) {cand['line_median_proxy']} · MC over p={cand['mc_over_prob']}")
+    par = props.get("daily_parlay")
+    if par:
+        L.append(f"\nDaily parlay: copula fair P={par['fair_prob_copula']} vs naive {par['naive_product_prob']} (rho={par['rho_used']})")
+    out = reports_dir / f"DAILY_SLATE_{today}.md"
+    out.write_text("\n".join(L), encoding="utf-8")
+    return out
 
 def build_master_links(repo: str = "bendiggity33-byte/SaveHumanity", branch: str = "main") -> Path:
     """SUPREME MASTER RESEARCH LINKS — every file with a working GitHub link + file-id."""

@@ -1,0 +1,25 @@
+name: Kalshi Price-Time Tick Collector
+# 24/7-style price-as-function-of-time collection on demo public reads (no orders, no secrets needed).
+# GitHub cron is best-effort (min interval 5 min; delays possible) — a persistent WS host is issue #39.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+permissions: {contents: write}
+concurrency: {group: kalshi-write, cancel-in-progress: false}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install cryptography pypdf
+      - run: python scripts/collect_ticks.py
+      - name: Commit tick snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898267+github-actions[bot]@users.noreply.github.com"
+          git add data/savehumanity.sqlite3
+          if git diff --cached --quiet; then echo "no new ticks"; else git commit -m "ticks: price-time snapshot $(date -u +%FT%TZ) [skip ci]" && git push; fi

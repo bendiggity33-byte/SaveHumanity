@@ -8,6 +8,7 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | File | File-ID | Download-safe name |
 |---|---|---|
 | `.github/workflows/kalshi-demo-pipeline.yml` | `80fedf5111eb` | `kalshi-demo-pipeline.80fedf5111eb.yml` |
+| `.github/workflows/kalshi-tick-collector.yml` | `7baa2dd636dd` | `kalshi-tick-collector.7baa2dd636dd.yml` |
 | `.github/workflows/pages.yml` | `267452bb53d3` | `pages.267452bb53d3.yml` |
 | `.gitignore` | `bc37d034bad5` | `.gitignore.bc37d034bad5` |
 | `README.md` | `b33563055168` | `README.b33563055168.md` |
@@ -17,11 +18,14 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `docs/LIMITATIONS.md` | `4e136150c832` | `LIMITATIONS.4e136150c832.md` |
 | `docs/SUGGESTIONS.md` | `476d92404832` | `SUGGESTIONS.476d92404832.md` |
 | `docs/index.html` | `b04b38d4e36f` | `index.b04b38d4e36f.html` |
+| `reports/DAILY_SLATE_2026-12-25.md` | `3206ca0f4938` | `DAILY_SLATE_2026-12-25.3206ca0f4938.md` |
 | `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` | `194dcdb34d3b` | `TRADE_ANALYSIS_STRATEGY_RESEARCH.194dcdb34d3b.md` |
 | `requirements.txt` | `4d7c51b1efe9` | `requirements.4d7c51b1efe9.txt` |
 | `scripts/auth_check.py` | `3c35d5045207` | `auth_check.3c35d5045207.py` |
+| `scripts/collect_ticks.py` | `0db702016e89` | `collect_ticks.0db702016e89.py` |
 | `scripts/file_identifiers.py` | `9a4cc2583696` | `file_identifiers.9a4cc2583696.py` |
 | `scripts/run_pipeline.py` | `a9eacf96fd6d` | `run_pipeline.a9eacf96fd6d.py` |
+| `scripts/settle.py` | `8dffea27adff` | `settle.8dffea27adff.py` |
 | `src/savehumanity/__init__.py` | `05501b72be89` | `__init__.05501b72be89.py` |
 | `src/savehumanity/analysis.py` | `1e2b7c11187b` | `analysis.1e2b7c11187b.py` |
 | `src/savehumanity/arenas.py` | `abb9bb9f389a` | `arenas.abb9bb9f389a.py` |
