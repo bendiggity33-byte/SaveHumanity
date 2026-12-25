@@ -432,3 +432,20 @@ python3 tests/test_system.py                      # its 12 unit tests
 Its unique-id report is `reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md`;
 see `LIMITATIONS_AND_FLAGGED_REVIEW.md` for its flagged items. Both
 implementations enforce demo-only hosts and ≥75% gates.
+
+---
+
+## arena/dc1ff319-savehumanity pack (PR #61)
+
+This branch adds a second, independently-named implementation pack:
+dual estimators (disagreement headline), 10 gates/event ≥75%, 1-unit
+confidence staking, tamper-evident hash ledger + frozen
+pre-registrations (SH-SIM-GATE-v1, SH-EXIT-v1), Kalshi DEMO client
+(pure-Python Ed25519), native WS streaming, price-time tracker with
+≥$0.10 jump/exit flags, weather revision-lag backtest, totals/spread
+evaluation, gate ablation + OOS/by-league log-loss, and a split
+PROJECTION/BET dashboard. Master index with verified links:
+[SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md](SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md)
+(branch: arena/dc1ff319-savehumanity). Live demo execution remains
+gated on repo secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (owner
+actions #20/#33).
