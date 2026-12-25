@@ -79,3 +79,7 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 - The repository holds several overlapping, parallel-agent implementations (`savehumanity/`, `src/`, `sh_arena8804f45e/`, `sh8c4f2a9e1b7d6c/`, `savehumanity_534a81c9/`, `sh_c3c1f71f/`, `arena_11840982/`, `sh_030118ca/`) and about 30 overlapping workflow files. Consolidating them into one pipeline is a required manual-review decision and was not attempted.
 - Unverified items remaining: the 10-gates-per-event catalogue, the 75% gate-pass threshold, 1-unit staking per event, and the "9 of 10 games" parlay rule need source-backed backtests before they are treated as validated.
 - The SUPREME master-links document, GitHub Project board, and Pages deployment were not updated in this session.
+
+### 2026-12-25 fix: Deploy Dashboard workflow file was invalid
+- `.github/workflows/deploy_dashboard__sh05e56a7778408887.yml` declared `environment.url` at workflow level with `${{ steps.deployment.outputs.page_url }}`. The `steps` context is not available there, so every run failed in 0s with "workflow file issue" (runs 51861042447 and earlier on main).
+- Fix: moved `environment` into the `deploy` job, matching the working `pages.yml`. Verified by YAML parse only; the deploy itself still requires Settings > Pages > Source = GitHub Actions (flagged for manual check).
