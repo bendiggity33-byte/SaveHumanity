@@ -9,6 +9,9 @@ on:
     - cron: "7 * * * *"
 permissions:
   contents: write
+concurrency:
+  group: sh-settle-ledger
+  cancel-in-progress: false
 jobs:
   settle:
     runs-on: ubuntu-latest
@@ -29,4 +32,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add state reports dashboard || true
           git diff --cached --quiet || git commit -m "settle: official finals + ledger verify [skip ci]"
-          git push || echo "push skipped"
+          git pull --rebase origin main || echo "rebase skipped (diverged) — will retry next run"
+          git push || echo "push skipped (non-fast-forward) — next scheduled run retries"

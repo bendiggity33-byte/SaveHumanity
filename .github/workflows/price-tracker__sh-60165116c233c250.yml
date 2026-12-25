@@ -10,6 +10,9 @@ on:
     - cron: "*/5 * * * *"
 permissions:
   contents: write
+concurrency:
+  group: sh-price-tracker
+  cancel-in-progress: false
 jobs:
   track:
     runs-on: ubuntu-latest
@@ -25,4 +28,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add state/price-series__sh-98fac96a54f6fae7.jsonl || true
           git diff --cached --quiet || git commit -m "track: price-time rows [skip ci]"
-          git push || echo "push skipped"
+          git pull --rebase origin main || echo "rebase skipped (diverged) — will retry next run"
+          git push || echo "push skipped (non-fast-forward) — next scheduled run retries"
