@@ -31,9 +31,12 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
+          set +e
           python3 -m savehumanity.auth_check | tee auth-check.log
-          # auth_check exits 2 when secrets are absent — surface clearly, don't fake green
-          test ${PIPESTATUS[0]} -eq 0 || test ${PIPESTATUS[0]} -eq 2
+          code=${PIPESTATUS[0]}
+          echo "auth_check exit code: $code"
+          # exit 0 = authenticated; exit 2 = secrets absent (expected pre-setup, logged loudly)
+          test "$code" -eq 0 -o "$code" -eq 2
       - name: Upload log
         if: always()
         uses: actions/upload-artifact@v4
