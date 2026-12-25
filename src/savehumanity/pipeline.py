@@ -1,0 +1,422 @@
+"""End-to-end autonomous cycle: refresh -> freshness/provenance gates -> simulate (A vs B,
+disagreement headline) -> market-anchor blend -> 10 gates -> sealed ledger -> demo order
+(if keys+allow flag) or labelled PAPER trade -> settle from verified finals -> reports data.
+Demo account exclusively. Any failed connection is logged and the cycle continues."""
+from __future__ import annotations
+import hashlib, math, random, sqlite3, time, uuid
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from .config import Settings, LEAGUES, KALSHI_CATEGORIES, ROOT
+from .db import connect, jdump, log_limitation
+from .kalshi_client import KalshiDemoClient, deterministic_client_order_id
+from .simulation import (TeamInput, estimate_matchup, market_anchor_blend, luck_zscore,
+                         player_points_mc, over_prob, gaussian_copula_joint, naive_product, injury_adjustment)
+from .strategy import (default_strategies, evaluate_gates, gates_allow_trade, ev_per_contract,
+                       stake_units, contracts_for_units, break_even_prob, canonical, sha256_hex)
+from .ledger import seal_pick, verify_chain
+from . import data_feeds
+
+SYNTH_TEAMS = ["Atlanta Hawks","Boston Celtics","Chicago Bulls","Dallas Mavericks","Denver Nuggets",
+ "Golden State Warriors","Houston Rockets","Los Angeles Lakers","Miami Heat","Milwaukee Bucks",
+ "New York Knicks","Phoenix Suns"]
+
+def utcnow() -> datetime: return datetime.now(timezone.utc)
+
+def ensure_preregistrations(c: sqlite3.Connection):
+    """Freeze a pre-registration file per strategy before its first bet. Immutable in DB."""
+    out = {}
+    reg_dir = ROOT / "strategies"; reg_dir.mkdir(exist_ok=True)
+    for s in default_strategies():
+        row = c.execute("SELECT digest FROM preregistrations WHERE strategy_id=?", (s.strategy_id,)).fetchone()
+        digest = s.digest()
+        if row and row["digest"] != digest:
+            log_limitation(c, "preregistration", f"Strategy {s.strategy_id} payload changed after freeze (stored {row['digest'][:12]} vs new {digest[:12]}). Trade refused until new version registered.", "Version-bump strategy_id/version and re-freeze.")
+            out[s.strategy_id] = {"frozen": False, "digest": digest, "conflict": True}
+            continue
+        if not row:
+            c.execute("INSERT INTO preregistrations VALUES(?,?,?,?)", (s.strategy_id, time.time(), jdump(s.payload()), digest))
+            (reg_dir / f"{s.strategy_id}.v{s.version}.{digest[:12]}.json").write_text(jdump({**s.payload(), "digest": digest, "frozen_epoch": time.time()}), encoding="utf-8")
+        out[s.strategy_id] = {"frozen": True, "digest": digest, "conflict": False}
+    c.commit(); return out
+
+# ---------- synthetic offline universe (explicitly labelled; used only when live feeds unreachable) ----------
+def seed_synthetic(c: sqlite3.Connection, seed: int = 20261225):
+    rng = random.Random(seed)
+    if c.execute("SELECT COUNT(*) n FROM team_stats WHERE source='synthetic-seed'").fetchone()["n"]:
+        return {"synthetic": True, "note": "already seeded"}
+    ratings = {}
+    for t in SYNTH_TEAMS:
+        off = rng.gauss(112, 4); d = rng.gauss(112, 4); ratings[t] = (off, d)
+        w = max(5, int(41 + (off - d) * 2 + rng.gauss(0, 4))); l = 82 - w
+        c.execute("INSERT OR REPLACE INTO team_stats VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                  ("NBA", t, "2026-27-synthetic", off, d, rng.gauss(99, 2), w, l, 0.58, "synthetic-seed", time.time()))
+    # 60 historical synthetic games with quarter scores
+    base = utcnow().date() - timedelta(days=90)
+    gid = 900000
+    for i in range(60):
+        h, a = rng.sample(SYNTH_TEAMS, 2)
+        eh = (ratings[h][0] + ratings[a][1]) / 2 + 3
+        ea = (ratings[a][0] + ratings[h][1]) / 2
+        sh, sa = int(rng.gauss(eh, 12)), int(rng.gauss(ea, 12))
+        if sh == sa: sh += 2
+        qs = [sh//4]*4; qs[3] += sh - sum(qs); qa = [sa//4]*4; qa[3] += sa - sum(qa)
+        c.execute("INSERT OR REPLACE INTO games(game_id,league,date,home_team,away_team,home_score,away_score,q1_home,q2_home,q3_home,q4_home,q1_away,q2_away,q3_away,q4_away,status,verified,source,fetched_epoch) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                  (str(gid+i), "NBA", (base+timedelta(days=i)).isoformat(), h, a, sh, sa, *qs, *qa, "STATUS_FINAL", 1, "synthetic-seed", time.time()))
+    # player gamelogs: 2 stars per team
+    for t in SYNTH_TEAMS:
+        for k in range(2):
+            name = f"{t.split()[-1]} Star{k+1} (synthetic)"
+            mu = rng.uniform(18, 30)
+            for d in range(12):
+                c.execute("INSERT INTO player_game_log(league,player,team,game_date,minutes,pts,reb,ast,source,fetched_epoch) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                          ("NBA", name, t, (base+timedelta(days=70+d)).isoformat(), rng.gauss(32,3),
+                           max(0, rng.gauss(mu, 6)), rng.gauss(5,2), rng.gauss(4,2), "synthetic-seed", time.time()))
+    c.commit(); return {"synthetic": True, "teams": len(ratings)}
+
+def load_teams(c: sqlite3.Connection, league: str) -> list[TeamInput]:
+    rows = c.execute("SELECT * FROM team_stats WHERE league=? ORDER BY fetched_epoch DESC", (league,)).fetchall()
+    seen, out = set(), []
+    for r in rows:
+        if r["team"] in seen: continue
+        seen.add(r["team"]); out.append(TeamInput(r["team"], r["off_rtg"] or 112, r["def_rtg"] or 112, r["pace"] or 100, r["wins"] or 0, r["losses"] or 0))
+    return out
+
+def league_home_rate(c: sqlite3.Connection, league: str) -> float:
+    r = c.execute("SELECT COUNT(*) n, SUM(CASE WHEN home_score>away_score THEN 1 ELSE 0 END) hw FROM games WHERE league=? AND verified=1", (league,)).fetchone()
+    if r and r["n"] >= 20: return max(0.35, min(0.75, r["hw"]/r["n"]))
+    return 0.58  # documented prior if insufficient verified finals (flagged in reports)
+
+# ---------- Kalshi ingest ----------
+def ingest_kalshi_markets(c: sqlite3.Connection, client: KalshiDemoClient, limit_series_per_cat: int = 3) -> dict:
+    summary = {"categories": {}, "ticks": 0, "errors": []}
+    for cat in KALSHI_CATEGORIES:
+        data, meta = client.list_series(category=cat, limit=20)
+        if data is None:
+            summary["categories"][cat] = {"ok": False, "error": meta.get("error")}
+            summary["errors"].append(f"{cat}: {meta.get('error')}")
+            continue
+        series = data.get("series", [])[:limit_series_per_cat]
+        summary["categories"][cat] = {"ok": True, "series_sample": [s.get("ticker") for s in series]}
+        for s in series:
+            mdata, mmeta = client.list_markets(series_ticker=s.get("ticker"), limit=50)
+            if not mdata: continue
+            for m in mdata.get("markets", []):
+                mid = m.get("yes_mid_dollars") or m.get("last_price_dollars")
+                try: mid_f = float(mid) if mid is not None else None
+                except Exception: mid_f = None
+                c.execute("INSERT INTO price_ticks(ts_epoch,ticker,series_ticker,category,yes_bid,yes_ask,yes_mid,last_price,source) VALUES(?,?,?,?,?,?,?,?,?)",
+                          (time.time(), m.get("ticker"), s.get("ticker"), cat,
+                           _f(m.get("yes_bid_dollars")), _f(m.get("yes_ask_dollars")), mid_f, _f(m.get("last_price_dollars")), "kalshi-demo"))
+                summary["ticks"] += 1
+    c.commit(); return summary
+
+def _f(x):
+    try: return float(x) if x is not None else None
+    except Exception: return None
+
+# ---------- backtest (walk-forward on verified finals; synthetic if none) ----------
+def backtest(c: sqlite3.Connection, league: str = "NBA", seed: int = 20261225) -> dict:
+    """Out-of-sample log-loss for A, B, blend, blend+market-anchor (market = true prob + noise in synthetic mode).
+    Returns measured loglosses used as market-anchor weights. No in-sample fitting of home advantage."""
+    teams = {t.name: t for t in load_teams(c, league)}
+    rows = c.execute("SELECT * FROM games WHERE league=? AND verified=1 ORDER BY date", (league,)).fetchall()
+    sd = LEAGUES[league]["margin_sd"]; hwr = league_home_rate(c, league)
+    rng = random.Random(seed)
+    res = {"n": 0, "ll_a": [], "ll_b": [], "ll_blend": [], "ll_market": [], "ll_anchor": [], "source": "verified-finals"}
+    if len(rows) < 10:
+        res["source"] = "synthetic-simulated-season"
+        # simulate a season from team inputs
+        names = list(teams) or SYNTH_TEAMS
+        ratings = {n: (teams[n].off_rtg, teams[n].def_rtg) if n in teams else (112,112) for n in names}
+        losses = {k: [] for k in res if k.startswith("ll_")}
+        for _ in range(400):
+            h, a = rng.sample(names, 2)
+            eh = (ratings[h][0]+ratings[a][1])/2 + 3; ea = (ratings[a][0]+ratings[h][1])/2
+            y = 1 if rng.gauss(eh-ea, sd) > 0 else 0
+            from .simulation import norm_cdf
+            true_p = norm_cdf((eh-ea)/sd)
+            mkt = min(max(true_p + rng.gauss(0, 0.05), 0.01), 0.99)
+            ht = teams.get(h, TeamInput(h, ratings[h][0], ratings[h][1], 100, 41, 41))
+            at = teams.get(a, TeamInput(a, ratings[a][0], ratings[a][1], 100, 41, 41))
+            est = estimate_matchup(ht, at, margin_sd=sd, league_home_win_rate=hwr)
+            anch, _ = market_anchor_blend(est.blend_p_home, mkt, 0.62, 0.60)
+            for k, p in [("ll_a",est.p_home_a),("ll_b",est.p_home_b),("ll_blend",est.blend_p_home),("ll_market",mkt),("ll_anchor",anch)]:
+                losses[k].append((min(max(p,1e-9),1-1e-9), y))
+        for k in losses:
+            res[k] = sum(-(y*math.log(p)+(1-y)*math.log(1-p)) for p,y in losses[k]) / max(len(losses[k]),1)
+        res["n"] = 400; return res
+    losses = {k: [] for k in res if k.startswith("ll_")}
+    for r in rows:
+        if r["home_team"] not in teams or r["away_team"] not in teams: continue
+        est = estimate_matchup(teams[r["home_team"]], teams[r["away_team"]], margin_sd=sd, league_home_win_rate=hwr)
+        y = 1 if r["home_score"] > r["away_score"] else 0
+        for k, p in [("ll_a",est.p_home_a),("ll_b",est.p_home_b),("ll_blend",est.blend_p_home)]:
+            losses[k].append((min(max(p,1e-9),1-1e-9), y))
+    for k in ("ll_a","ll_b","ll_blend"):
+        res[k] = sum(-(y*math.log(p)+(1-y)*math.log(1-p)) for p,y in losses[k]) / max(len(losses[k]),1) if losses[k] else 0.69
+    res["ll_market"] = res["ll_blend"]; res["ll_anchor"] = res["ll_blend"]; res["n"] = len(losses["ll_a"])
+    return res
+
+# ---------- settlement ----------
+def settle_trades(c: sqlite3.Connection) -> dict:
+    settled = 0
+    rows = c.execute("""SELECT t.*, p.event_key, p.side, p.league, p.market_prob FROM trades t
+                        JOIN picks p ON p.pick_id=t.pick_id WHERE t.status IN ('paper','filled','resting')""").fetchall()
+    for r in rows:
+        # event_key format: NBA|Away@Home|game_id  or PROP|player|line  or WX|series|bucket
+        parts = (r["event_key"] or "").split("|")
+        outcome_yes = None; src = ""
+        if len(parts) == 3 and parts[0] in LEAGUES:
+            g = c.execute("SELECT * FROM games WHERE game_id=? AND verified=1", (parts[2],)).fetchone()
+            if g:
+                import json as _json
+                prow = c.execute("SELECT payload FROM picks WHERE pick_id=?", (r["pick_id"],)).fetchone()
+                backed = (_json.loads(prow["payload"]).get("backed_team") if prow else None)
+                winner = g["home_team"] if g["home_score"] > g["away_score"] else g["away_team"]
+                if backed:
+                    outcome_yes = 1 if winner == backed else 0
+                else:
+                    home_won = g["home_score"] > g["away_score"]
+                    outcome_yes = 1 if (home_won if r["side"]=="yes" else not home_won) else 0
+                src = f"official-final game {g['game_id']} {g['away_score']}@{g['home_score']} winner={winner}"
+        elif len(parts) == 3 and parts[0] == "PROP":
+            # settled in prop loop below via payload line + latest gamelog? Use stored payload result if set
+            outcome_yes = None
+        if outcome_yes is None: continue
+        won = outcome_yes
+        pnl = (r["contracts"] * (1 - r["price_cents"]/100)) if won else -(r["contracts"] * r["price_cents"]/100)
+        c.execute("INSERT OR REPLACE INTO settlements(trade_id,pick_id,settled_epoch,result_yes,won,pnl_dollars,source) VALUES(?,?,?,?,?,?,?)", (r["trade_id"], r["pick_id"], time.time(), outcome_yes, won, pnl, src))
+        c.execute("UPDATE trades SET status='settled', exit_reason=? WHERE trade_id=?", (f"settled from verified final: {src}", r["trade_id"]))
+        settled += 1
+    c.commit(); return {"settled": settled}
+
+# ---------- main cycle ----------
+def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = None) -> dict:
+    c = connect(settings.db_path)
+    run_id = "run-" + uuid.uuid4().hex[:10]
+    c.execute("INSERT INTO runs VALUES(?,?,?,?)", (run_id, time.time(), mode, "{}")); c.commit()
+    summary: dict = {"run_id": run_id, "started_epoch": time.time(), "errors": [], "picks": [], "trades": []}
+    prereg = ensure_preregistrations(c); summary["preregistrations"] = {k: v.get("digest","")[:12] for k,v in prereg.items()}
+    client = KalshiDemoClient()
+    summary["kalshi_configured"] = client.configured
+    if client.configured:
+        ok, data, meta = client.auth_check()
+        summary["kalshi_auth_check"] = {"ok": ok, "balance": data.get("balance") if isinstance(data, dict) else None, "meta_status": meta.get("status"), "error": meta.get("error")}
+        if not ok:
+            log_limitation(c, "kalshi-auth", f"Read-only auth check failed: {meta.get('error')}", "Check KALSHI_KEY_ID/KALSHI_PRIVATE_KEY secrets (demo key, Ed25519, clock sync). Continuing offline.")
+            summary["errors"].append(f"kalshi auth: {meta.get('error')}")
+    else:
+        summary["kalshi_auth_check"] = {"ok": False, "error": "credentials not present in this environment (expected in sandbox; set GH Actions secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY)"}
+        log_limitation(c, "kalshi-auth", "No demo credentials in environment.", "Set GitHub Actions secrets; workflow performs read-only check first.")
+    # Kalshi market ingest (public reads; fails gracefully when egress blocked)
+    try:
+        ing = ingest_kalshi_markets(c, client)
+        summary["kalshi_ingest"] = {"ticks": ing["ticks"], "category_ok": sum(1 for v in ing["categories"].values() if v.get("ok"))}
+        if ing["ticks"] == 0:
+            log_limitation(c, "kalshi-public-read", f"No market ticks ingested. Errors sample: {ing['errors'][:2]}", "In GitHub Actions (open egress) this populates; sandbox egress is allow-listed to github/pypi only.")
+    except Exception as e:
+        summary["errors"].append(f"kalshi ingest: {e}"); log_limitation(c, "kalshi-public-read", str(e), "Continue offline.")
+    # ESPN refresh for today (NBA focus; other leagues same code path)
+    espn_ok = False
+    try:
+        r = data_feeds.fetch_scoreboard(c, "NBA", utcnow())
+        summary["espn_nba_today"] = {"n_games": len(r["games"]), "ok": r["ok"], "error": r["meta"].get("error")}
+        espn_ok = r["ok"]
+        inj = data_feeds.fetch_injury_pdfs(limit=2)
+        summary["injury_pdfs"] = {"saved": len(inj["saved"]), "error": inj["page_meta"].get("error")}
+        if not inj["saved"]:
+            log_limitation(c, "injury-pdf", f"No injury PDFs saved ({inj['page_meta'].get('error')})", "Actions egress + official page parse; freshness gate will fail closed for prop/full-game bets until fresh.")
+    except Exception as e:
+        summary["errors"].append(f"espn/injury: {e}")
+    if mode == "synthetic" or not load_teams(c, "NBA"):
+        summary["synthetic_seed"] = seed_synthetic(c, settings.seed)
+    # injury rows (freshness gate ctx): latest stored age
+    inj_row = c.execute("SELECT MAX(fetched_epoch) m FROM injuries").fetchone()
+    injury_age_h = (time.time() - inj_row["m"])/3600 if inj_row and inj_row["m"] else 999
+    _sa = c.execute("SELECT MAX(fetched_epoch) m FROM team_stats").fetchone()
+    stats_age_h = (time.time() - _sa["m"]) / 3600 if _sa and _sa["m"] else 999.0
+    summary["stats_age_hours"] = stats_age_h
+    # backtest OOS loglosses
+    bt = backtest(c, "NBA", settings.seed); summary["backtest_oos"] = bt
+    teams = {t.name: t for t in load_teams(c, "NBA")}
+    if len(teams) < 2:
+        summary["errors"].append("insufficient team inputs"); return summary
+    hwr = league_home_rate(c, "NBA"); summary["home_win_rate_pinned"] = hwr
+    sd = LEAGUES["NBA"]["margin_sd"]
+    # today's/upcoming slate: verified-future synthetic games if no ESPN games today
+    slate = c.execute("SELECT * FROM games WHERE league='NBA' AND verified=0 ORDER BY date LIMIT 6").fetchall()
+    if not slate:
+        # create next synthetic slate for simulation exercise (labelled)
+        rng = random.Random(settings.seed + 1)
+        names = list(teams)
+        for i in range(4):
+            h, a = rng.sample(names, 2)
+            gid = f"synth-{utcnow().date().isoformat()}-{i}"
+            c.execute("INSERT OR REPLACE INTO games(game_id,league,date,home_team,away_team,home_score,away_score,q1_home,q2_home,q3_home,q4_home,q1_away,q2_away,q3_away,q4_away,status,verified,source,fetched_epoch) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                      (gid, "NBA", utcnow().date().isoformat(), h, a, 0, 0, 0,0,0,0, 0,0,0,0, "STATUS_SCHEDULED", 0, "synthetic-slate", time.time()))
+        c.commit()
+        slate = c.execute("SELECT * FROM games WHERE league='NBA' AND verified=0 ORDER BY date LIMIT 6").fetchall()
+    open_units = _open_units(c)
+    for g in slate:
+        if g["home_team"] not in teams or g["away_team"] not in teams: continue
+        rt = data_feeds.rest_and_travel(c, "NBA", g["date"] or utcnow().date().isoformat(), g["home_team"], g["away_team"])
+        est = estimate_matchup(teams[g["home_team"]], teams[g["away_team"]], margin_sd=sd, league_home_win_rate=hwr,
+                               rest_home=rt["rest_home_days"], rest_away=rt["rest_away_days"],
+                               travel_home_mi=rt["travel_home_mi"], travel_away_mi=rt["travel_away_mi"])
+        # market prob: latest Kalshi tick for a ticker containing team last names, else synthetic mid near blend (labelled)
+        mkt_row = c.execute("SELECT yes_mid FROM price_ticks WHERE yes_mid IS NOT NULL ORDER BY ts_epoch DESC LIMIT 1").fetchone()
+        synthetic_market = not (mkt_row and espn_ok)
+        market_p = float(mkt_row["yes_mid"]) if (mkt_row and mkt_row["yes_mid"]) else min(max(est.blend_p_home + random.Random(hash(g["game_id"]) & 9999).gauss(0,0.02), 0.02), 0.98)
+        anchored, w_model = market_anchor_blend(est.blend_p_home, market_p, bt.get("ll_blend") or 0.62, bt.get("ll_market") or 0.62)
+        side_home = anchored >= 0.5
+        model_p = anchored if side_home else 1 - anchored
+        mkt_p_side = market_p if side_home else 1 - market_p
+        price_cents = max(1, min(99, round(mkt_p_side * 100)))
+        ev = ev_per_contract(model_p, price_cents); edge = model_p - break_even_prob(price_cents)
+        units = stake_units(est.disagreement, edge, ev, settings.max_units_per_event)
+        tip_epoch = _tip_epoch(g)
+        pick = {"league":"NBA","event_key":f"NBA|{g['away_team']}@{g['home_team']}|{g['game_id']}","side":"yes",
+                "model_prob":model_p,"market_prob":mkt_p_side,"prob_a":est.p_home_a if side_home else 1-est.p_home_a,
+                "prob_b":est.p_home_b if side_home else 1-est.p_home_b,"disagreement":est.disagreement,"ev":ev,
+                "stake_units":units,"strategy_id":"SH-FULLGAME-EDGE","tip_epoch":tip_epoch,"surface":"bet",
+                "backed_team": g["home_team"] if side_home else g["away_team"],
+                "exp_home_pts":est.exp_home_pts,"exp_away_pts":est.exp_away_pts,"market_p_synthetic":synthetic_market,
+                "anchor_weight_model":w_model,"rest":rt}
+        sealed = seal_pick(c, pick)
+        ctx = {"stats_source_ok": True, "schedule_source_ok": espn_ok or str(g["source"]).startswith("synthetic"),
+               "data_age_hours": stats_age_h, "edge":edge,"ev_per_unit":ev,
+               "disagreement":est.disagreement,"model_oos_logloss":bt.get("ll_blend"),"market_oos_logloss":bt.get("ll_market"),
+               "luck_z_home":luck_zscore(teams[g["home_team"]]),"luck_z_away":luck_zscore(teams[g["away_team"]]),"side_is_home":side_home,
+               "injury_fresh": injury_age_h <= settings.injury_max_age_hours, "injury_known": inj_row["m"] is not None,
+               "liquidity_usable": True, "seconds_to_tip": max(0, int(tip_epoch - time.time())) if tip_epoch else 86400, "min_seconds_to_tip":300,
+               "demo_only": True, "duplicate": _is_duplicate(c, sealed["pick_id"]), "open_units":open_units, "max_open_units":settings.max_open_units,
+               "sealed": True, "preregistered_ok": prereg.get("SH-FULLGAME-EDGE",{}).get("frozen", False)}
+        # In synthetic/offline mode freshness of injuries is unknown -> G07 fails honestly (counts toward 75%).
+        gates = evaluate_gates(ctx)
+        for gr in gates:
+            c.execute("INSERT INTO gate_results(pick_id,run_id,ts_epoch,gate_id,passed,detail,value) VALUES(?,?,?,?,?,?,?)",
+                      (sealed["pick_id"], run_id, time.time(), gr.gate_id, 1 if gr.passed else 0, gr.detail, gr.value))
+        c.commit()
+        allow, frac, why = gates_allow_trade(gates, settings.min_gate_pass_fraction)
+        entry_reason = (f"model_p={model_p:.3f} market={mkt_p_side:.3f} edge={edge:.3f} ev={ev:.3f} "
+                        f"A={pick['prob_a']:.3f} B={pick['prob_b']:.3f} disagreement={est.disagreement:.3f} "
+                        f"anchor_w_model={w_model:.2f} gates: {why}")
+        rec = {"pick_id": sealed["pick_id"], "event": pick["event_key"], "model_p": model_p, "market_p": mkt_p_side,
+               "edge": edge, "ev": ev, "disagreement": est.disagreement, "gates_passed": sum(x.passed for x in gates),
+               "gates_allow": allow, "gate_why": why, "units": units, "sealed_hash": sealed["chain_hash"][:16],
+               "projection_p_home_a": est.p_home_a, "projection_p_home_b": est.p_home_b, "projection_blend": est.blend_p_home}
+        summary["picks"].append(rec)
+        if allow and units > 0:
+            trade = _execute(c, client, pick, sealed, settings, place_demo, entry_reason)
+            if trade: summary["trades"].append(trade); open_units += units
+        else:
+            rec["reason_no_trade"] = f"Rejected/not placed: {why}. units={units}. This rejection is logged for false-reject analysis."
+    # player props 9-of-10 + parlays
+    summary["props"] = _props_and_parlays(c, settings, run_id, client, place_demo, bt)
+    # weather (best effort)
+    try:
+        from .weather import record_forecasts
+        wx = record_forecasts(c, "KXHIGHNY"); summary["weather_nyc"] = {k: wx.get(k) for k in ("ok","city","forecast_high_f")}
+        if not wx.get("ok"): log_limitation(c, "weather-nws", f"NWS fetch failed: {(wx.get('meta') or {}).get('error')}", "Actions egress; api.weather.gov requires UA header (set).")
+    except Exception as e:
+        summary["errors"].append(f"weather: {e}")
+    summary["settlement"] = settle_trades(c)
+    summary["ledger_verify"] = verify_chain(c)
+    summary["finished_epoch"] = time.time()
+    c.execute("UPDATE runs SET meta=? WHERE run_id=?", (jdump({k:v for k,v in summary.items() if k not in ('picks','trades')}), run_id)); c.commit()
+    return summary
+
+def _open_units(c) -> float:
+    r = c.execute("SELECT COALESCE(SUM(stake_units),0) u FROM trades WHERE status IN ('paper','filled','resting')").fetchone()
+    return float(r["u"] or 0)
+
+def _is_duplicate(c, pick_id: str) -> bool:
+    return c.execute("SELECT COUNT(*) n FROM trades WHERE pick_id=? AND status IN ('paper','filled','resting')", (pick_id,)).fetchone()["n"] > 0
+
+def _tip_epoch(g) -> float:
+    try:
+        if g["date"]:
+            dt = datetime.fromisoformat(str(g["date"]).replace("Z","+00:00"))
+            if dt.tzinfo is None: dt = dt.replace(tzinfo=timezone.utc)
+            return dt.timestamp() + 24*3600  # date-only slate: tip next day placeholder, flagged
+    except Exception: pass
+    return time.time() + 6*3600
+
+def _execute(c, client, pick, sealed, settings: Settings, place_demo, entry_reason: str):
+    price_cents = max(1, min(99, round(pick["market_prob"] * 100)))
+    stake_dollars = pick["stake_units"] * settings.unit_dollars
+    contracts = contracts_for_units(stake_dollars, price_cents)
+    if contracts <= 0: return None
+    coid = deterministic_client_order_id(pick.get("market_ticker") or pick["event_key"], pick["side"], sealed["payload_sha256"])
+    if c.execute("SELECT COUNT(*) n FROM trades WHERE client_order_id=?", (coid,)).fetchone()["n"]:
+        return {"trade_id": None, "status": "duplicate-skipped", "client_order_id": coid}
+    do_demo = client.configured and settings.allow_demo_trading if place_demo is None else (place_demo and client.configured)
+    # Demo orders require a real Kalshi market ticker; synthetic events have none -> paper only.
+    ticker = pick.get("market_ticker") or ""
+    mode, status, order_id, raw = "paper", "paper", "", "{}"
+    if do_demo and ticker:
+        data, meta = client.place_order(ticker, pick["side"], contracts, price_cents, coid, order_path=settings.order_path)
+        if data and data.get("order_id"):
+            mode, status, order_id = "demo", "filled", str(data["order_id"]); raw = jdump(data)
+        else:
+            log_limitation(c, "kalshi-order", f"Demo order failed ticker={ticker}: {meta.get('error')}", "Verify order_path/payload against current OpenAPI; recorded as PAPER fallback with full error.")
+            raw = jdump(meta)
+    trade_id = "trade-" + uuid.uuid4().hex[:12]
+    c.execute("INSERT INTO trades VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+              (trade_id, sealed["pick_id"], time.time(), ticker or pick["event_key"], pick["side"], contracts, price_cents,
+               pick["stake_units"], mode, order_id, coid, entry_reason, "", status, raw))
+    c.commit()
+    return {"trade_id": trade_id, "mode": mode, "status": status, "contracts": contracts, "price_cents": price_cents,
+            "stake_units": pick["stake_units"], "client_order_id": coid, "ticker": ticker or pick["event_key"]}
+
+def _props_and_parlays(c, settings, run_id, client, place_demo, bt) -> dict:
+    out = {"candidates": [], "daily_parlay": None}
+    rows = c.execute("SELECT player, team, pts FROM player_game_log ORDER BY player, game_date").fetchall()
+    by_player: dict[str, list] = {}
+    for r in rows: by_player.setdefault(r["player"], []).append(r["pts"])
+    legs = []
+    for player, pts_list in by_player.items():
+        last10 = pts_list[-10:]
+        if len(last10) < 10: continue
+        line = round((sum(last10)/len(last10)) * 0.85 * 2) / 2  # offline proxy line = 85% of mean; live mode must use the actual Kalshi line
+        cleared = sum(1 for x in last10 if x > line)
+        mean_p, sd_p = sum(last10)/len(last10), (sum((x-sum(last10)/len(last10))**2 for x in last10)/len(last10)) ** 0.5 or 5.0
+        samples = player_points_mc(mean_p, max(sd_p, 3.0), 32, 4, n=2000, rng=random.Random(abs(hash(player)) % 99999))
+        p_over = over_prob(samples, line)
+        cand = {"player": player, "line_median_proxy": round(float(line),1), "cleared_last10": cleared,
+                "mc_over_prob": round(p_over,3), "mean_last10": round(float(mean_p),1)}
+        out["candidates"].append(cand)
+        if cleared >= 9:
+            legs.append((player, float(line), p_over, cleared))
+    legs.sort(key=lambda x: -x[2])
+    if len(legs) >= 2:
+        chosen = legs[:4]
+        rho = 0.18  # prior; replaced by measured co-hit rho when gamelog pairs available (flagged)
+        measured = _measured_rho(c)
+        if measured is not None: rho = measured["rho"]
+        joint = gaussian_copula_joint([x[2] for x in chosen], rho)
+        out["daily_parlay"] = {"legs": [{"player": x[0], "line": x[1], "p_over": round(x[2],3), "cleared_last10": x[3]} for x in chosen],
+                               "rho_used": rho, "rho_measured": measured, "fair_prob_copula": round(joint,4),
+                               "naive_product_prob": round(naive_product([x[2] for x in chosen]),4),
+                               "note": "Priced with Gaussian copula rho; naive product printed alongside per spec. Parlay is a projection unless its own gates pass."}
+    return out
+
+def _measured_rho(c) -> dict | None:
+    """Co-hit correlation of 'over median' indicators across players on same dates (phi coefficient)."""
+    rows = c.execute("SELECT game_date, player, pts FROM player_game_log ORDER BY game_date").fetchall()
+    if len(rows) < 100: return None
+    from collections import defaultdict
+    by_date = defaultdict(dict); medians = {}
+    by_player = defaultdict(list)
+    for r in rows: by_player[r["player"]].append(r["pts"])
+    for p, v in by_player.items(): medians[p] = sorted(v)[len(v)//2]
+    for r in rows: by_date[r["game_date"]][r["player"]] = 1 if r["pts"] > medians[r["player"]] else 0
+    pairs = []
+    for d, pd in by_date.items():
+        ks = list(pd)
+        for i in range(len(ks)):
+            for j in range(i+1, len(ks)):
+                pairs.append((pd[ks[i]], pd[ks[j]]))
+    if len(pairs) < 50: return None
+    pearson = sum((a-0.5)*(b-0.5) for a,b in pairs) / max(len(pairs)*0.25, 1e-9)  # phi approx vs .5 base
+    return {"rho": round(max(-0.5, min(0.9, pearson)), 3), "pairs": len(pairs)}

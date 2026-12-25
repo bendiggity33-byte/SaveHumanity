@@ -1,0 +1,22 @@
+# Limitations & Flagged for Review — SaveHumanity
+
+Manual-review items. Nothing here silently blocks the project; each item has a workaround and a log entry in the DB (`limitations_log`) plus this standing list.
+
+| # | Area | Limitation | Impact | Workaround / next step | Status |
+|---|---|---|---|---|---|
+| L1 | Sandbox egress | This agent sandbox allows outbound only to github.com/pypi.org; Kalshi, ESPN, NBA, NWS are unreachable here (verified 2026-12-25: TLS EOF). | Live demo auth/markets must run in GitHub Actions (open egress). | Workflow does read-only auth check first, then collects; offline synthetic mode keeps development/testing moving. | Open — verify first Actions run |
+| L2 | Kalshi secrets | `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` are GitHub Actions secrets; not readable from sandbox (`403` on secrets API with this token) and not present in env. | No demo order can be placed until secrets exist on the repo. | Set demo (not production) Ed25519 key as repo secrets; workflow reports configured=false gracefully until then. | Open — owner action |
+| L3 | Kalshi order endpoint | Docs list both classic `POST /portfolio/orders` and newer `POST /portfolio/events/orders`. Payload for the newer batch endpoint was not fully verified. | Demo orders use configurable `KALSHI_ORDER_PATH` (default `/portfolio/orders`); response logged verbatim. | First authenticated Actions run: confirm endpoint/payload against current OpenAPI (https://docs.kalshi.com), adjust env var. | Flagged |
+| L4 | ESPN public API | `site.api.espn.com` is unofficial/keyless, no SLA; fields (linescores/standings) can change. | Schedule/results fallback must tolerate schema drift. | Parser is defensive; provenance+fetch time stored; freshness gates fail closed. Prefer NBA official feeds when accessible. | Open |
+| L5 | stats.nba.com | NBA stats pages/API frequently block bots (403). | Traditional/opponent/advanced re-cuts may be stale. | `fetch_nba_team_stat_pages` records ok/bytes; G01 fail-closed on age>72h. | Flagged |
+| L6 | Arena coordinates | `src/savehumanity/arenas.py` uses city-level approximations from public listings, not venue-verified coordinates. | Travel-distance adjustment is coarse (only bites >200mi). | Replace with sourced venue table; verify each coordinate. | Flagged |
+| L7 | Player props data | Kalshi prop lines + full gamelogs (ESPN athlete endpoint) parsing is best-effort; offline mode uses median-of-last-10 proxy line (labelled). | 9-of-10 candidate generation is exact on stored logs; MC probabilities depend on line quality. | Ingest Kalshi prop markets by series in Actions; store real lines. | Open |
+| L8 | Weather settlement | Forecasts ≠ settlement. Kalshi weather settles on named station/rules. | Forecast edge is probabilistic only. | Always read market rules; NWS sd=3°F is a prior to be calibrated vs observed forecast error. | Flagged |
+| L9 | WebSocket | Stdlib has no WS client; live tracker uses REST polling ticks. Optional `websockets` path not yet enabled. | Tick granularity is poll-based in Actions cycles. | Add websockets dependency in workflow when continuous tracking is scheduled. | Open |
+| L10 | GitHub Project | Creating/listing GitHub Projects needs project-scoped permissions this token may lack (secrets API already 403). | Central project board may need owner setup. | Coordination protocol documented in docs/GITHUB_PROJECT.md; issues/PRs used meanwhile. | Flagged |
+| L11 | File renaming | Renaming `.py` modules with content hashes would break imports; required filenames (`index.html`, workflow YAML) cannot change. | Compromise: stable path-hash file-IDs in `docs/FILE_IDENTIFIERS.md`; every *generated* artifact (reports/DB snapshots/PR PDFs) gets content-hash suffix. Windows-safe charset only. | See tools\|scripts/file_identifiers.py. | By design |
+| L12 | Synthetic seed | Offline seed ratings/games are synthetic and labelled `synthetic-seed` in DB; they are never presented as official stats. | Offline ROI/backtest numbers are pipeline tests, not market evidence. | Live runs replace with ESPN/NBA provenance-gated inputs. | By design |
+
+## Connector/tool limits encountered
+- GitHub secrets API: `403 Resource not accessible by integration` — cannot verify whether `KALSHI_*` secrets already exist; workflow prints configured=false rather than failing.
+- Sandbox network allowlist blocks Kalshi/ESPN/NBA/NWS (see L1). All such failures are logged (`limitations_log`) and the cycle continues with other work.

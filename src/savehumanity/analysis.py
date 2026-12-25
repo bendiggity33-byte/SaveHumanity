@@ -1,0 +1,86 @@
+"""Performance analysis: ROI, log-loss, Brier, time-price correlation, jump flags, rankings."""
+from __future__ import annotations
+import math, sqlite3, time, urllib.parse
+from collections import defaultdict
+
+def logloss(probs: list[float], outcomes: list[int]) -> float:
+    eps = 1e-9; tot = 0.0
+    for p, y in zip(probs, outcomes):
+        p = min(max(p, eps), 1-eps); tot += -(y*math.log(p) + (1-y)*math.log(1-p))
+    return tot / max(len(probs),1)
+
+def brier(probs, outcomes) -> float:
+    return sum((p-y)**2 for p,y in zip(probs,outcomes)) / max(len(probs),1)
+
+def pearson(xs, ys) -> float:
+    n = len(xs)
+    if n < 3: return 0.0
+    mx, my = sum(xs)/n, sum(ys)/n
+    num = sum((x-mx)*(y-my) for x,y in zip(xs,ys))
+    den = math.sqrt(sum((x-mx)**2 for x in xs) * sum((y-my)**2 for y in ys))
+    return num/den if den else 0.0
+
+def trade_stats(c: sqlite3.Connection) -> dict:
+    rows = c.execute("""SELECT t.*, s.won, s.pnl_dollars FROM trades t LEFT JOIN settlements s ON s.trade_id=t.trade_id""").fetchall()
+    settled = [r for r in rows if r["won"] is not None]
+    stake = sum((r["contracts"] or 0) * (r["price_cents"] or 0)/100 for r in settled)
+    pnl = sum(r["pnl_dollars"] or 0 for r in settled)
+    by_strategy_pnl = defaultdict(float); by_event_pnl = defaultdict(float)
+    for r in settled:
+        by_strategy_pnl[r["trade_id"]] += 0  # placeholder replaced below via picks join
+    joined = c.execute("""SELECT t.ticker, p.strategy_id, s.won, s.pnl_dollars, t.stake_units, t.mode
+        FROM trades t JOIN picks p ON p.pick_id=t.pick_id JOIN settlements s ON s.trade_id=t.trade_id""").fetchall() if settled else []
+    by_strat = defaultdict(lambda: dict(n=0, pnl=0.0, stake=0.0))
+    by_ticker = defaultdict(lambda: dict(n=0, pnl=0.0))
+    for r in joined:
+        d = by_strat[r["strategy_id"]]; d["n"]+=1; d["pnl"]+=r["pnl_dollars"] or 0
+        by_ticker[r["ticker"]]["n"]+=1; by_ticker[r["ticker"]]["pnl"]+=r["pnl_dollars"] or 0
+    return {"n_trades": len(rows), "n_settled": len(settled), "pnl_dollars": pnl, "staked_dollars": stake,
+            "roi_pct": (100*pnl/stake if stake else 0.0), "win_rate": (sum(1 for r in settled if r["won"])/len(settled) if settled else 0.0),
+            "by_strategy": dict(by_strat), "by_ticker": dict(by_ticker),
+            "by_mode": _count_by(rows)}
+
+def _count_by(rows) -> dict:
+    out = defaultdict(int)
+    for r in rows: out[r["mode"]] += 1
+    return dict(out)
+
+def price_time_correlation(c: sqlite3.Connection, ticker: str) -> dict:
+    rows = c.execute("SELECT ts_epoch, yes_mid FROM price_ticks WHERE ticker=? AND yes_mid IS NOT NULL ORDER BY ts_epoch", (ticker,)).fetchall()
+    if len(rows) < 3: return {"ticker": ticker, "n": len(rows), "corr_time_price": None}
+    xs = [r["ts_epoch"] for r in rows]; ys = [r["yes_mid"] for r in rows]
+    return {"ticker": ticker, "n": len(rows), "corr_time_price": pearson(xs, ys),
+            "first_ts": xs[0], "last_ts": xs[-1], "first_price": ys[0], "last_price": ys[-1]}
+
+def flag_jumps(c: sqlite3.Connection, ticker: str, threshold: float = 0.10) -> list[dict]:
+    rows = c.execute("SELECT ts_epoch, yes_mid FROM price_ticks WHERE ticker=? AND yes_mid IS NOT NULL ORDER BY ts_epoch", (ticker,)).fetchall()
+    out = []
+    for a, b in zip(rows, rows[1:]):
+        d = b["yes_mid"] - a["yes_mid"]
+        if abs(d) >= threshold:
+            q = urllib.parse.quote(f"{ticker} Kalshi price move {b['ts_epoch']:.0f}")
+            url = f"https://html.duckduckgo.com/html/?q={q}"
+            c.execute("INSERT INTO jump_flags(ticker,ts_epoch,prev_mid,mid,delta,news_search_url) VALUES(?,?,?,?,?,?)",
+                      (ticker, b["ts_epoch"], a["yes_mid"], b["yes_mid"], d, url))
+            out.append({"ticker": ticker, "ts_epoch": b["ts_epoch"], "prev": a["yes_mid"], "mid": b["yes_mid"], "delta": d, "news_search_url": url})
+    c.commit(); return out
+
+def ranked_tables(c: sqlite3.Connection) -> dict:
+    s = trade_stats(c)
+    best_trades = sorted(s["by_ticker"].items(), key=lambda kv: -kv[1]["pnl"])[:10]
+    best_strats = sorted(s["by_strategy"].items(), key=lambda kv: -(kv[1]["pnl"]/kv[1]["n"] if kv[1]["n"] else 0))[:10]
+    return {"best_trades_by_ticker": [(k, v["pnl"], v["n"]) for k,v in best_trades],
+            "strategies_ranked": [(k, v["pnl"], v["n"]) for k,v in best_strats], "stats": s}
+
+QUESTIONS_DEFAULT = [
+ "Which gate(s) most often fail on eventual winners (false rejects)? Re-tune thresholds OOS, never in-sample.",
+ "Does estimator disagreement predict loss better than edge size? If so, tighten G04 cap below 0.12.",
+ "Is the market-anchored weight stable by league? Report model vs market log-loss per league weekly.",
+ "Do B2B/3-in-4 and travel adjustments improve log-loss OOS, or are the priors harmful? Ablate them.",
+ "Do injury-minute redistributions improve prop calibration, especially for starter OUT vs GTD?",
+ "What rho should price parlays by league pair (same-game props correlate via pace)? Measure co-hit rates.",
+ "Are weather-bucket edges real or forecast-sd misspecification? Compare NWS sd=3F vs observed forecast error.",
+ "Do >=$0.10 price jumps precede settlement direction (news) or mean-revert? Event-study the jump flags.",
+ "Is 1-unit confidence staking calibrated (units vs realized ROI by tier)?",
+ "Which teams sit outside the luck noise band, and does refusing to lean on them improve OOS ROI?",
+]

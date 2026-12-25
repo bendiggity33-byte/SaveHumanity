@@ -1,0 +1,43 @@
+# File Identifiers — SaveHumanity (Windows-safe, collision-resistant)
+
+ID = first 12 hex of sha256(repo-relative path). Download-safe renamed form: `name.<id>.ext`
+(only `[a-z0-9._-]`; no reserved Windows device names, no trailing dots/spaces, <240 chars).
+Code/layout-required filenames keep their names so imports/workflows/Pages keep working;
+generated artifacts created by the pipeline embed the *content* sha256[:12] in their filenames.
+
+| File | File-ID | Download-safe name |
+|---|---|---|
+| `.github/workflows/kalshi-demo-pipeline.yml` | `80fedf5111eb` | `kalshi-demo-pipeline.80fedf5111eb.yml` |
+| `.github/workflows/pages.yml` | `267452bb53d3` | `pages.267452bb53d3.yml` |
+| `.gitignore` | `bc37d034bad5` | `.gitignore.bc37d034bad5` |
+| `README.md` | `b33563055168` | `README.b33563055168.md` |
+| `SUPREME MASTER RESEARCH LINKS.md` | `6399ebfdb8f8` | `SUPREME MASTER RESEARCH LINKS.6399ebfdb8f8.md` |
+| `data/savehumanity.sqlite3` | `3bc105076fe9` | `savehumanity.3bc105076fe9.sqlite3` |
+| `docs/GITHUB_PROJECT.md` | `3e4bee906ad5` | `GITHUB_PROJECT.3e4bee906ad5.md` |
+| `docs/LIMITATIONS.md` | `4e136150c832` | `LIMITATIONS.4e136150c832.md` |
+| `docs/SUGGESTIONS.md` | `476d92404832` | `SUGGESTIONS.476d92404832.md` |
+| `docs/index.html` | `b04b38d4e36f` | `index.b04b38d4e36f.html` |
+| `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` | `194dcdb34d3b` | `TRADE_ANALYSIS_STRATEGY_RESEARCH.194dcdb34d3b.md` |
+| `requirements.txt` | `4d7c51b1efe9` | `requirements.4d7c51b1efe9.txt` |
+| `scripts/auth_check.py` | `3c35d5045207` | `auth_check.3c35d5045207.py` |
+| `scripts/file_identifiers.py` | `9a4cc2583696` | `file_identifiers.9a4cc2583696.py` |
+| `scripts/run_pipeline.py` | `a9eacf96fd6d` | `run_pipeline.a9eacf96fd6d.py` |
+| `src/savehumanity/__init__.py` | `05501b72be89` | `__init__.05501b72be89.py` |
+| `src/savehumanity/analysis.py` | `1e2b7c11187b` | `analysis.1e2b7c11187b.py` |
+| `src/savehumanity/arenas.py` | `abb9bb9f389a` | `arenas.abb9bb9f389a.py` |
+| `src/savehumanity/config.py` | `6dc01ae392e7` | `config.6dc01ae392e7.py` |
+| `src/savehumanity/data_feeds.py` | `4cb18441fc3b` | `data_feeds.4cb18441fc3b.py` |
+| `src/savehumanity/db.py` | `b1826f2187b7` | `db.b1826f2187b7.py` |
+| `src/savehumanity/http_util.py` | `18ca85992e87` | `http_util.18ca85992e87.py` |
+| `src/savehumanity/kalshi_client.py` | `561ed1211275` | `kalshi_client.561ed1211275.py` |
+| `src/savehumanity/ledger.py` | `40bdab249f90` | `ledger.40bdab249f90.py` |
+| `src/savehumanity/pipeline.py` | `ea6237e50009` | `pipeline.ea6237e50009.py` |
+| `src/savehumanity/reports.py` | `c7d1a7ef86f2` | `reports.c7d1a7ef86f2.py` |
+| `src/savehumanity/simulation.py` | `6a34510d2e36` | `simulation.6a34510d2e36.py` |
+| `src/savehumanity/strategy.py` | `54d00ab94e36` | `strategy.54d00ab94e36.py` |
+| `src/savehumanity/weather.py` | `01a6c1b06b13` | `weather.01a6c1b06b13.py` |
+| `strategies/SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.json` | `2cda519a2e32` | `SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.2cda519a2e32.json` |
+| `strategies/SH-PARLAY-COPULA.v0.1.0.78656012f4b1.json` | `85e49ae55267` | `SH-PARLAY-COPULA.v0.1.0.78656012f4b1.85e49ae55267.json` |
+| `strategies/SH-PROP-9OF10.v1.0.0.8f9ad5f548a1.json` | `3418edee7c81` | `SH-PROP-9OF10.v1.0.0.8f9ad5f548a1.3418edee7c81.json` |
+| `strategies/SH-WEATHER-FCST.v1.0.0.33bb4abfef79.json` | `65e148b6715d` | `SH-WEATHER-FCST.v1.0.0.33bb4abfef79.65e148b6715d.json` |
+| `tests/test_system.py` | `2b5417138dc4` | `test_system.2b5417138dc4.py` |

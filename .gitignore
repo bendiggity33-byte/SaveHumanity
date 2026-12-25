@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/injury_pdfs/*.pdf
+# NOTE: data/savehumanity.sqlite3 and reports/ are intentionally committed snapshots (audit trail)

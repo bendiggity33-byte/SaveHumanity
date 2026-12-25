@@ -1,0 +1,2 @@
+cryptography>=42
+# pytest only needed for tests: pip install pytest
