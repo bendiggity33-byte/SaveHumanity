@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import difflib
 import hashlib
+import re
+import zlib as _zlib
 import json
 import urllib.request
 from datetime import datetime
@@ -116,6 +118,59 @@ def diff_injury_reports(old: dict[str, str], new: dict[str, str]) -> list[dict]:
         if o != n:
             changes.append({"player": player, "from": o, "to": n})
     return changes
+
+
+def extract_pdf_text(raw: bytes) -> str:
+    """Stdlib PDF text extraction for injury-report PDFs: inflates
+    FlateDecode content streams and pulls text from Tj/TJ operators
+    (handles basic escaping + hex strings). Good enough for the
+    name/status line structure of official injury PDFs; full-layout
+    fidelity is NOT claimed (see Limitations L10)."""
+    texts: list[str] = []
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw, re.S):
+        data = m.group(1)
+        try:
+            data = _zlib.decompress(data)
+        except _zlib.error:
+            continue  # uncompressed or unsupported filter: skip stream
+        s = data.decode("latin-1", errors="ignore")
+        for lit in re.findall(r"(\((?:\\.|[^\\()])*\))\s*Tj", s):
+            texts.append(_unescape_pdf_string(lit[0] if isinstance(lit, tuple) else lit))
+        for arr in re.findall(r"\[(.*?)\]\s*TJ", s, re.S):
+            seg = ""
+            for tok in re.finditer(r"\((?:\\.|[^\\()])*\)|<([0-9A-Fa-f]+)>", arr):
+                g = tok.group(0)
+                seg += _unescape_pdf_string(g) if g.startswith("(") else _hex_to_text(tok.group(1))
+            if seg:
+                texts.append(seg)
+        for hexs in re.findall(r"<([0-9A-Fa-f]{4,})>\s*Tj", s):
+            texts.append(_hex_to_text(hexs))
+    return "\n".join(texts)
+
+
+def _unescape_pdf_string(lit: str) -> str:
+    inner = lit[1:-1] if lit.startswith("(") else lit
+    out, i = [], 0
+    while i < len(inner):
+        c = inner[i]
+        if c == "\\" and i + 1 < len(inner):
+            nxt = inner[i + 1]
+            out.append({"n": "\n", "r": "\r", "t": "\t", "(": "(", ")": ")", "\\": "\\"}.get(nxt, nxt))
+            i += 2
+        else:
+            out.append(c); i += 1
+    return "".join(out)
+
+
+def _hex_to_text(hexs: str) -> str:
+    try:
+        b = bytes.fromhex(hexs)
+        # UTF-16BE when it starts with a BOM or has obvious zero high bytes
+        if b[:2] == b"\xfe\xff" or (len(b) > 2 and b[0] == 0 and b[2] == 0):
+            return b.decode("utf-16-be", errors="ignore")
+        return b.decode("latin-1", errors="ignore")
+    except ValueError:
+        return ""
 
 
 def diff_text(old: str, new: str) -> list[str]:

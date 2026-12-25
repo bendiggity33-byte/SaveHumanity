@@ -217,3 +217,60 @@ def build_report(cycle, *, ledger_ok: str, weather: dict | None,
              "plan and its accept/remove decision with evidence.")
     L.append("")
     return "\n".join(L) + "\n"
+
+
+def gate_ablation_markdown(evals: list[dict], trades: list[dict]) -> str:
+    """Gate ablation on logged history: per-gate pass/win association and
+    counterfactual ROI at alternative pass thresholds. Small-n results are
+    labelled as such; threshold changes still require a NEW pre-registration."""
+    settled = [t for t in trades if t.get("outcome") is not None and t.get("pnl_demo_usd") is not None]
+    L = ["# Gate Ablation Report", "",
+         f"_Generated from {len(evals)} persisted candidate evaluations and {len(settled)} settled trades. "
+         "Counterfactuals only — live thresholds change solely via a new pre-registration._", ""]
+    L.append("## Counterfactual ROI by gate-pass threshold (settled trades only)")
+    L.append("")
+    rows = []
+    for thr in (0.70, 0.75, 0.80, 0.90, 1.00):
+        sub = [t for t in settled if t.get("gate_fraction", 0) >= thr]
+        staked = sum(t["contracts"] * t["price"] for t in sub)
+        pnl = sum(t["pnl_demo_usd"] for t in sub)
+        rows.append([f"{thr:.0%}", len(sub), round(pnl, 2), (round(pnl / staked, 4) if staked else "—")])
+    L.append(_md_table(["threshold", "n_settled", "demo_P&L", "ROI"], rows))
+    L.append("")
+    L.append("## Per-gate association with wins (settled trades)")
+    L.append("")
+    gate_names = []
+    for t in settled:
+        for g in t.get("gates", []):
+            if g["gate"] not in gate_names:
+                gate_names.append(g["gate"])
+    grows = []
+    for name in gate_names:
+        pw = pl = fw = fl = 0
+        for t in settled:
+            g = next((x for x in t.get("gates", []) if x["gate"] == name), None)
+            if g is None:
+                continue
+            win = t["outcome"] == 1
+            if g["passed"] and win: pw += 1
+            elif g["passed"]: pl += 1
+            elif win: fw += 1
+            else: fl += 1
+        grows.append([name, pw, pl, fw, fl])
+    L.append(_md_table(["gate", "pass&win", "pass&loss", "fail&win", "fail&loss"], grows))
+    L.append("")
+    cand = {}
+    for e in evals:
+        cand[e["game_id"]] = e  # latest evaluation per game wins
+    L.append(f"Candidates persisted: {len(cand)} unique games; "
+             f"allowed at 75%: {sum(1 for e in cand.values() if e.get('trade_allowed'))}.")
+    if len(settled) < 100:
+        L.append("")
+        L.append(f"**Small-n warning:** only {len(settled)} settled trades (<100). "
+                 "Ablation conclusions are provisional; do not change thresholds on this evidence.")
+    clvs = [t["clv_cents"] for t in settled if t.get("clv_cents") is not None]
+    if clvs:
+        L.append("")
+        L.append(f"Mean closing-line value: {sum(clvs)/len(clvs):+.2f}c over {len(clvs)} settled picks "
+                 "(positive = took a better price than the close).")
+    return "\n".join(L) + "\n"

@@ -24,7 +24,7 @@ from .engine import load_official_results, load_sample_slate, run_cycle, settle_
 from .ingest import attempt_live_refresh, diff_injury_reports, parse_injury_text
 from .kalshi import KalshiDemoClient
 from .ledger import Ledger, calibration_weights
-from .reports import build_report
+from .reports import build_report, gate_ablation_markdown
 from .schedule import load_arena_coordinates
 from .tracker import append_price_row, detect_jumps, load_series, summarize_series
 from .uid import unique_id
@@ -89,6 +89,12 @@ def cmd_run_cycle(args) -> int:
     cycle = run_cycle(games, arenas, ledger, cfg, client=client,
                       trade_log_path=TRADES_PATH, place_demo_orders=place,
                       exec_mode="live" if place else "paper")
+    # persist candidate evaluations (rejection log) for ablation research
+    evals_path = STATE / "evals__sh-d5ea40513a4d99b7.jsonl"
+    evals_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(evals_path, "a", encoding="utf-8") as fh:
+        for e in cycle.game_evals:
+            fh.write(json.dumps({**e, "run_ts": cycle.generated_at}) + "\n")
     cycle.sample_label = ("SAMPLE bundled snapshot — live official feeds + Kalshi demo prices "
                           "replace this in GitHub Actions; see limitations log."
                           if not (ingest and ingest.get("any_live")) else
@@ -127,6 +133,7 @@ def cmd_run_cycle(args) -> int:
         by_hash = {s["pick_hash"]: s for s in settlements}
         merged = [{**t, "outcome": by_hash[t["pick_hash"]]["outcome"],
                    "pnl_demo_usd": by_hash[t["pick_hash"]]["pnl_demo_usd"],
+                   "clv_cents": by_hash[t["pick_hash"]].get("clv_cents"),
                    "settled_at": by_hash[t["pick_hash"]]["settled_at"]} if t["pick_hash"] in by_hash else t
                   for t in all_trades]
         TRADES_PATH.write_text("".join(json.dumps(t) + "\n" for t in merged), encoding="utf-8")
@@ -136,7 +143,7 @@ def cmd_run_cycle(args) -> int:
     for t in cycle.trades:
         if t["pick_hash"] in settled_hashes:
             s = settled_hashes[t["pick_hash"]]
-            t.update({"outcome": s["outcome"], "pnl_demo_usd": s["pnl_demo_usd"]})
+            t.update({"outcome": s["outcome"], "pnl_demo_usd": s["pnl_demo_usd"], "clv_cents": s.get("clv_cents")})
 
     # calibration state: measured log-loss weights once settled picks exist
     settled_for_cal = []
@@ -171,6 +178,36 @@ def cmd_run_cycle(args) -> int:
     return 0
 
 
+def cmd_portfolio(_args) -> int:
+    """READ-ONLY demo portfolio: exchange balance/positions (signed) +
+    local ledger performance. Fails soft: local performance always prints."""
+    client = KalshiDemoClient()
+    print("auth/balance:", json.dumps(client.auth_check(), default=str)[:500])
+    try:
+        print("positions:", json.dumps(client.get_positions(), default=str)[:1500])
+    except Exception as exc:
+        print(f"positions unavailable: {type(exc).__name__}: {exc} (logged; continuing)")
+    trades = _read_jsonl(TRADES_PATH)
+    settled = [t for t in trades if t.get("outcome") is not None]
+    pnl = sum(t.get("pnl_demo_usd") or 0 for t in settled)
+    print(f"local ledger: {len(trades)} trades, {len(settled)} settled, demo P&L ${pnl:.2f}")
+    ok, msg = Ledger(LEDGER_PATH).verify_chain()
+    print("ledger:", ok, msg)
+    return 0
+
+
+def cmd_ablate(_args) -> int:
+    evals = _read_jsonl(STATE / "evals__sh-d5ea40513a4d99b7.jsonl")
+    trades = _read_jsonl(TRADES_PATH)
+    md = gate_ablation_markdown(evals, trades)
+    out = ROOT / "reports" / "gate-ablation__sh-f3b4ae53b822ebb1.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(md, encoding="utf-8")
+    print(md[:1200])
+    print(f"written: {out}")
+    return 0
+
+
 def cmd_settle(_args) -> int:
     ledger = Ledger(LEDGER_PATH)
     trades = _read_jsonl(TRADES_PATH)
@@ -197,6 +234,8 @@ def main(argv=None) -> int:
                    help="place DEMO orders only if read-only auth-check passes (never real money)")
     p.add_argument("--offline", action="store_true", help="skip live ingest attempts")
     sub.add_parser("settle").set_defaults(fn=cmd_settle)
+    sub.add_parser("portfolio").set_defaults(fn=cmd_portfolio)
+    sub.add_parser("ablate").set_defaults(fn=cmd_ablate)
     sub.add_parser("manifest").set_defaults(fn=cmd_manifest)
     args = ap.parse_args(argv)
     return args.fn(args)

@@ -182,6 +182,19 @@ class KalshiDemoClient:
         body["yes_price" if side == "yes" else "no_price"] = yes_price_cents
         return self._request("POST", "/portfolio/orders", body=body)
 
+    def get_balance(self) -> dict:
+        """READ-ONLY demo balance (same call auth_check uses)."""
+        return self._request("GET", "/portfolio/balance")
+
+    def get_positions(self) -> dict:
+        """READ-ONLY demo positions (open event exposure), signed."""
+        return self._request("GET", "/portfolio/positions")
+
+    def get_orders(self, status: str = "") -> dict:
+        """READ-ONLY demo order history (optionally filtered by status)."""
+        q = f"?status={status}" if status else ""
+        return self._request("GET", f"/portfolio/orders{q}")
+
     def ws_subscribe_hint(self) -> str:
         return (f"WebSocket (demo): {self.ws_url} — connect, send "
                 '{"id":1,"cmd":"subscribe","params":{"channels":["ticker","trade"]}} '

@@ -150,6 +150,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/flagged-for-review__sh-94dc70e0f74d1821.md"
     },
     {
+      "path": "reports/gate-ablation__sh-f3b4ae53b822ebb1.md",
+      "sh_uid": "518cc179872a5f6c",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/gate-ablation__sh-f3b4ae53b822ebb1.md"
+    },
+    {
       "path": "reports/limitations-log__sh-673245992b17c949.md",
       "sh_uid": "a87f7f50bdfc6492",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/limitations-log__sh-673245992b17c949.md"
@@ -215,6 +220,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/gates.py"
     },
     {
+      "path": "sh8c4f2a9e1b7d6c/ingame.py",
+      "sh_uid": "90265a17f9d84822",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/ingame.py"
+    },
+    {
       "path": "sh8c4f2a9e1b7d6c/ingest.py",
       "sh_uid": "348447e3eced69e6",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/ingest.py"
@@ -273,6 +283,11 @@
       "path": "state/calibration__sh-e9926bc3ec5d092e.json",
       "sh_uid": "79687cf202d06a1a",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/state/calibration__sh-e9926bc3ec5d092e.json"
+    },
+    {
+      "path": "state/evals__sh-d5ea40513a4d99b7.jsonl",
+      "sh_uid": "c794e6dae558c9b5",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/state/evals__sh-d5ea40513a4d99b7.jsonl"
     },
     {
       "path": "state/hash-ledger__sh-09207668e4014150.jsonl",

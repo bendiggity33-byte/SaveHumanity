@@ -176,3 +176,73 @@ class TestParlayStakingWeatherTracker(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestInGameSwing(unittest.TestCase):
+    def test_star_exit_swings_win_prob_down(self):
+        from sh8c4f2a9e1b7d6c.ingame import simulate_player_exit
+        star = PlayerInput("Star", "H", season_mean=28.0, season_sd=6.0, career_mean=27.0,
+                           minutes_per_game=36, replacement_mean=8.0, status="active", line=27.5)
+        s = simulate_player_exit(star, True, 4.0, 2.0, 2, SimConfig(), n_sims=2000)
+        self.assertLess(s.swing_probability_points, -0.05)
+        self.assertLess(s.swing_cents_at_fair, -5.0)
+        self.assertEqual(len(s.path_after_exit), 2)
+
+    def test_away_star_exit_helps_home(self):
+        from sh8c4f2a9e1b7d6c.ingame import simulate_player_exit
+        star = PlayerInput("AwayStar", "A", season_mean=28.0, season_sd=6.0, career_mean=27.0,
+                           minutes_per_game=36, replacement_mean=8.0, status="active")
+        s = simulate_player_exit(star, False, 0.0, 0.0, 3, SimConfig(), n_sims=2000)
+        self.assertLess(s.swing_probability_points, 0.0)  # away team's win prob falls
+
+
+class TestPdfExtraction(unittest.TestCase):
+    def test_tj_and_tj_array(self):
+        import zlib as _z
+        from sh8c4f2a9e1b7d6c.ingest import extract_pdf_text
+        content = b"BT (A. Reaves - Questionable) Tj [(B. Adebayo - Active)] TJ ET"
+        stream = _z.compress(content)
+        pdf = b"%PDF-1.4\nstream\n" + stream + b"\nendstream\n%%EOF"
+        text = extract_pdf_text(pdf)
+        self.assertIn("A. Reaves - Questionable", text)
+        self.assertIn("B. Adebayo - Active", text)
+
+
+class TestClvAndAblation(unittest.TestCase):
+    def test_clv_captured_at_settlement(self):
+        import tempfile as _tf
+        from sh8c4f2a9e1b7d6c.engine import settle_from_official_results
+        with _tf.TemporaryDirectory() as d:
+            led = Ledger(Path(d) / "l.jsonl")
+            led.freeze_preregistration("S", {"signal": "x"})
+            e = led.publish_pick("S", {"ticker": "T", "side": "yes"})
+            trade = {"ticker": "T", "pick_hash": e["hash"], "side": "yes", "price": 0.50,
+                     "contracts": 10, "matchup": "Away @ Home", "outcome": None}
+            results = [{"date": "2026-12-25", "home_team": "Home", "away_team": "Away",
+                        "final_home": "110", "final_away": "100", "status": "verified_official",
+                        "closing_yes_price": "0.97"}]
+            out = settle_from_official_results([trade], results, led)
+            self.assertEqual(len(out), 1)
+            self.assertAlmostEqual(out[0]["clv_cents"], 47.0, places=2)
+
+    def test_tie_never_settles(self):
+        import tempfile as _tf
+        from sh8c4f2a9e1b7d6c.engine import settle_from_official_results
+        with _tf.TemporaryDirectory() as d:
+            led = Ledger(Path(d) / "l.jsonl")
+            led.freeze_preregistration("S", {"signal": "x"})
+            e = led.publish_pick("S", {"ticker": "T", "side": "yes"})
+            trade = {"ticker": "T", "pick_hash": e["hash"], "side": "yes", "price": 0.50,
+                     "contracts": 10, "matchup": "Away @ Home", "outcome": None}
+            results = [{"date": "2026-12-25", "home_team": "Home", "away_team": "Away",
+                        "final_home": "100", "final_away": "100", "status": "verified_official"}]
+            self.assertEqual(settle_from_official_results([trade], results, led), [])
+
+    def test_ablation_report_renders(self):
+        from sh8c4f2a9e1b7d6c.reports import gate_ablation_markdown
+        trades = [{"outcome": 1, "pnl_demo_usd": 5.0, "contracts": 10, "price": 0.5,
+                   "gate_fraction": 0.9, "clv_cents": 3.0,
+                   "gates": [{"gate": "1_freshness", "passed": True}]}]
+        md = gate_ablation_markdown([], trades)
+        self.assertIn("Counterfactual ROI", md)
+        self.assertIn("Small-n warning", md)

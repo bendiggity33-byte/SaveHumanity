@@ -2,21 +2,22 @@
 
 Central index for **SaveHumanity** — autonomous research, simulation & Kalshi-**DEMO**-only trading system (NBA, NFL, NCAA football, NCAA men's & women's basketball; Kalshi demo categories incl. weather, crypto, politics, economics, commodities, finance, perps).
 
-> **Status honesty:** the sandbox running this build can reach only github.com/PyPI, so bundled data is a clearly-labelled SAMPLE snapshot and this cycle's trades are PAPER_SAMPLE (never live orders). Live official/Kalshi-demo refresh runs in GitHub Actions once repo secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` are set — see Flagged F1/F2. Every link below is a GitHub blob URL on branch `arena/dc1ff319-savehumanity`.
+> **Status honesty:** the sandbox running this build can reach only github.com/PyPI, so bundled data is a clearly-labelled SAMPLE snapshot and trades are PAPER_SAMPLE (never live orders). Live official/Kalshi-demo refresh runs in GitHub Actions once repo secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` are set — see Flagged F1/F2. Every link below is a GitHub blob URL on branch `arena/dc1ff319-savehumanity`.
 
 ## Start here
 - [Trade Analysis & Strategy Research report](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade-analysis__sh-fdbf453c83e9351d.md) — every trade/rejection with reasoning, ROI rankings, weather, questions
-- [Dashboard — PROJECTION surface](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/dashboard/index__sh-d01de4e0b8d2fc81.html) (safe to publish; also published via GitHub Pages by daily-cycle workflow)
-- [Dashboard — BET surface (gated)](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/dashboard/bets__sh-821c0f41514e4a15.html)
+- [Gate Ablation report](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/gate-ablation__sh-f3b4ae53b822ebb1.md) — counterfactual thresholds + per-gate win association
+- [Dashboard — PROJECTION](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/dashboard/index__sh-d01de4e0b8d2fc81.html) · [BET (gated)](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/dashboard/bets__sh-821c0f41514e4a15.html)
 - [Hypothesis & scientific method](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/hypothesis-and-scientific-method__sh-04049001f1ee8600.md)
-- [Limitations log (manual review)](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/limitations-log__sh-673245992b17c949.md) · [Flagged for Review](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/flagged-for-review__sh-94dc70e0f74d1821.md) · [Suggestions & changes](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/suggestions__sh-00991142a8fd2b69.md)
+- [Limitations log](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/limitations-log__sh-673245992b17c949.md) · [Flagged for Review](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/flagged-for-review__sh-94dc70e0f74d1821.md) · [Suggestions & changes](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/suggestions__sh-00991142a8fd2b69.md)
 - [GitHub Actions runbook](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/github-actions-runbook__sh-9445dee465f5f599.md) · [Kalshi demo API guide](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/kalshi-demo-api__sh-fea1553c200c2d03.md)
-- [Coordination board](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/github-project-board__sh-e99acc030098883f.md) · [Strategy pre-registrations](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/strategy-preregistrations__sh-a89d19bbc02c8381.md) · [Uniqueness scheme](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/uniqueness-scheme__sh-d952f74a4b4bbe12.md)
+- [Coordination board](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/github-project-board__sh-e99acc030098883f.md) · [Pre-registrations](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/strategy-preregistrations__sh-a89d19bbc02c8381.md) · [Uniqueness scheme](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/uniqueness-scheme__sh-d952f74a4b4bbe12.md)
 
 ## Root
 
 - [.gitignore](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/.gitignore) — `SH-UID 12879eceaa7d7eba`
 - [README.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/README.md) — `SH-UID f2e212eabc157118`
+- [SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md) — `SH-UID 37ffbf73411b97ec`
 - [SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md) — `SH-UID 10cee315f8e1669c`
 - [manifest__sh-59c41c167c0283d3.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/manifest__sh-59c41c167c0283d3.json) — `SH-UID 83e6789d63f1a743`
 - [run-cycle__sh-01c313618e7ea4c5.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/run-cycle__sh-01c313618e7ea4c5.py) — `SH-UID 7fb9aa648a8131ff`
@@ -33,6 +34,7 @@ Central index for **SaveHumanity** — autonomous research, simulation & Kalshi-
 - [sh8c4f2a9e1b7d6c/engine.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/engine.py) — `SH-UID 37856722e1c8d489`
 - [sh8c4f2a9e1b7d6c/estimators.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/estimators.py) — `SH-UID 99d22c2b82093514`
 - [sh8c4f2a9e1b7d6c/gates.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/gates.py) — `SH-UID d2f8b058636e7adc`
+- [sh8c4f2a9e1b7d6c/ingame.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/ingame.py) — `SH-UID 90265a17f9d84822`
 - [sh8c4f2a9e1b7d6c/ingest.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/ingest.py) — `SH-UID 348447e3eced69e6`
 - [sh8c4f2a9e1b7d6c/kalshi.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/kalshi.py) — `SH-UID 41e1620ddafc51d8`
 - [sh8c4f2a9e1b7d6c/ledger.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/ledger.py) — `SH-UID 9fa0a1e6fc763c1f`
@@ -59,6 +61,7 @@ Central index for **SaveHumanity** — autonomous research, simulation & Kalshi-
 ## state
 
 - [state/calibration__sh-e9926bc3ec5d092e.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/state/calibration__sh-e9926bc3ec5d092e.json) — `SH-UID 79687cf202d06a1a`
+- [state/evals__sh-d5ea40513a4d99b7.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/state/evals__sh-d5ea40513a4d99b7.jsonl) — `SH-UID c794e6dae558c9b5`
 - [state/hash-ledger__sh-09207668e4014150.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/state/hash-ledger__sh-09207668e4014150.jsonl) — `SH-UID c5cc19f4e5141c66`
 - [state/price-series__sh-98fac96a54f6fae7.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/state/price-series__sh-98fac96a54f6fae7.jsonl) — `SH-UID 50b218d805b6d24c`
 - [state/trades__sh-171d7d74b2e9da57.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/state/trades__sh-171d7d74b2e9da57.jsonl) — `SH-UID 91f00b867dbb068c`
@@ -66,6 +69,7 @@ Central index for **SaveHumanity** — autonomous research, simulation & Kalshi-
 ## reports
 
 - [reports/flagged-for-review__sh-94dc70e0f74d1821.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/flagged-for-review__sh-94dc70e0f74d1821.md) — `SH-UID 9bce5dde94852902`
+- [reports/gate-ablation__sh-f3b4ae53b822ebb1.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/gate-ablation__sh-f3b4ae53b822ebb1.md) — `SH-UID 518cc179872a5f6c`
 - [reports/limitations-log__sh-673245992b17c949.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/limitations-log__sh-673245992b17c949.md) — `SH-UID a87f7f50bdfc6492`
 - [reports/suggestions__sh-00991142a8fd2b69.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/suggestions__sh-00991142a8fd2b69.md) — `SH-UID edf50ee7d3f42ac8`
 - [reports/trade-analysis__sh-fdbf453c83e9351d.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade-analysis__sh-fdbf453c83e9351d.md) — `SH-UID 5952afbd947f21f6`

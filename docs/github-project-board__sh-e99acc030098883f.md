@@ -18,3 +18,4 @@ Status key: unclaimed / in-progress / done / needs-review. Claim by writing your
 
 ## Session claim log
 - arena/dc1ff319-savehumanity — claimed all rows above at build time; integration agent for this deliverable.
+- arena/dc1ff319-savehumanity (continuation) — claimed increment scope only: `sh8c4f2a9e1b7d6c/ingame.py`, PDF extraction in `ingest.py`, `cli.py` (portfolio/ablate/evals), CLV in `engine.py` settlement, ablation fn in `reports.py`, NCAAF sample game + arena rows + closing prices in `data/`, tests, integration docs (board/limitations/suggestions/flagged/master/manifest). No other session's files touched. Progress commented on Issues #17/#18/#19.

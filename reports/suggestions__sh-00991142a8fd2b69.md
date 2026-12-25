@@ -16,6 +16,8 @@ and low performers are removed only via a NEW strategy pre-registration (never s
 | S8 | Injuries propagate via minutes → replacement production in Estimator B + prop sims | "Out/questionable" must move win probability, not just flag | MC takes status distribution; unit test |
 | S9 | Edge-based two-sided selection (back YES or NO side with +edge) | Backing only favourites discards away value | Engine side logic; KC/Duke/SC paper trades |
 | S10 | Sample data can only PAPER-trade; live mode hard-blocks non-official provenance | Prevents synthetic data ever reaching an order path | Gate 2 waiver + blocker, engine `exec_mode` |
+| S11 | In-game injury swing module (quarter checkpoints, fair-price swing in cents) | Mid-game exits move price between tracker polls; swing quantifies the jump to expect/flag | `ingame.simulate_player_exit`; unit tests (star exit −24.8¢ fair at halftime, close game) |
+| S12 | Gate-ablation tooling + persisted eval rejection log + CLV capture at settlement | Threshold decisions need counterfactual evidence, not vibes | `cli ablate` → `reports/gate-ablation__sh-f3b4ae53b822ebb1.md`; `state/evals__sh-d5ea40513a4d99b7.jsonl`; CLV in settlements (sample: +3.0¢ mean) |
 
 ## Proposed — test first, then decide (owner: next agent session, see board)
 1. **Ablate each gate** on the rejection log once n≥100 settled: remove/keep decision per gate by Δlog-loss. (Question 2 in report §11.)
@@ -24,7 +26,7 @@ and low performers are removed only via a NEW strategy pre-registration (never s
 4. **Injury-revision latency decay**: measure edge vs hours-since-revision; tighten gate 7 age limit if decay is steep.
 5. **Weather revision-trading rule**: enter when forecast revision ≥1 SD and price gap persists >15 min (needs Actions WS data).
 6. **Closing-line value (CLV) tracking** as the primary model-quality metric once live demo prices flow.
-7. **PDF text extraction** (pypdf) step in refresh workflow for real injury PDFs (Limitation L10).
+7. ~~**PDF text extraction**~~ — DONE: stdlib `ingest.extract_pdf_text` (FlateDecode Tj/TJ), unit-tested; verify layout on first real PDF (L10).
 
 ## Removed / rejected ideas
 - *Single blended headline rating* — removed by design (S1): hides disagreement.

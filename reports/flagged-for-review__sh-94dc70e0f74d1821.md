@@ -9,7 +9,7 @@ Unverified / irregular items that do NOT block publication. Each carries its sou
 | F3 | Arena coordinates are venue-city approximations | Travel gate is coarse (±100 km class errors possible) | Official arena pages linked in `data/arena_coordinates__sh-f861e7a081d9186c.csv` |
 | F4 | Sample slate/results/props are synthetic | Labelled everywhere; never presented as live | `data/sample_slate__sh-1a84ae9b292b1d13.json` label field |
 | F5 | Jump "candidate cause" news links are unverified search URLs | Labelled UNVERIFIED in report/dashboard | Open link, confirm timestamped story precedes the jump |
-| F6 | GitHub Project board not creatable via available `gh` (no projects extension) | Board kept in-repo + Issues fallback | `gh project list` error (unknown command) — Limitation L4 |
+| F6 | GitHub Project creation FORBIDDEN for integration token (GraphQL `createProjectV2` → 403, attempted; reads work) | Board kept in-repo + Issues (#17–#19, #36) | Limitation L4; Issue #36 |
 | F7 | Weather sample series is synthetic; revision-lag conclusion needs live NWS+Kalshi data | Pipeline correct; parameters provisional | https://api.weather.gov (live refresh in Actions) |
 | F8 | Estimator B points proxy constants (0.55 damping, 110 anchor) are documented heuristics, not fitted | Pre-registered as v1; ablation queued (Suggestions #1) | `estimators.py` docstrings; report §11 Q3 |
 | F9 | Miami/New York sample final was edited to a decisive 108–104 (was a 104–104 tie in draft data) — settlement now correctly skips ties entirely | Guardrail added: ties never settle | `engine.settle_from_official_results` tie guard + test |

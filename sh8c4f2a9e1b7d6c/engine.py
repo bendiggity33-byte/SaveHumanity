@@ -310,7 +310,13 @@ def settle_from_official_results(trades: list[dict], results: list[dict],
         pnl = (t["contracts"] * 1.0 - cost) if outcome else -cost
         entry = ledger.settle_pick(t["pick_hash"], outcome,
                                    f"official results feed {row['date']} {away}@{home} {fa}-{fh} ({row['status']})")
-        settlements.append({**t, "outcome": outcome, "pnl_demo_usd": round(pnl, 2),
+        # CLV: closing-line value vs the price we took (positive = beat the close).
+        clv_cents = None
+        closing_yes = row.get("closing_yes_price")
+        if closing_yes not in (None, ""):
+            closing_side = float(closing_yes) if t.get("side", "yes") == "yes" else 1.0 - float(closing_yes)
+            clv_cents = round((closing_side - t["price"]) * 100, 2)
+        settlements.append({**t, "outcome": outcome, "pnl_demo_usd": round(pnl, 2), "clv_cents": clv_cents,
                             "settlement_ledger_hash": entry["hash"],
                             "settled_at": entry["ts"]})
     return settlements
