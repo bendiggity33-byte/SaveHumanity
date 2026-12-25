@@ -162,7 +162,7 @@ def _dashboard(fixture: Mapping[str, Any], assessments: list[Mapping[str, Any]],
 <p>These are synthetic model outputs, not official statistics or betting recommendations.</p>
 <table><thead><tr><th>Event</th><th>Type</th><th>Target probability</th><th>Synthetic</th></tr></thead><tbody>{projection_rows}</tbody></table></section>
 <section class="bet"><h2>Bet — gated surface</h2>
-<p>No order placement is implemented here. A candidate requires at least 75% of ten gates and mandatory provenance, risk, out-of-sample performance, and freshness gates.</p>
+<p>No order placement is implemented here. A candidate requires at least 75% of ten gates and mandatory provenance, positive value, risk, out-of-sample performance, and freshness gates.</p>
 <table><thead><tr><th>Event</th><th>Side</th><th>Gates</th><th>Decision</th><th>Concerns</th></tr></thead><tbody>{bet_rows}</tbody></table></section>
 <section><h2>Review questions</h2><ul><li>Do estimator disagreements predict out-of-sample error?</li><li>Which verified weather or injury revisions precede price moves?</li><li>Does one-unit sizing remain profitable after costs?</li><li>Can every pick hash be verified after official settlement?</li></ul></section>
 </body></html>"""

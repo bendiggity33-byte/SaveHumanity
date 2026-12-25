@@ -5,7 +5,7 @@
 ### Added
 
 - Standard-library research core with two estimators, measured home-rate prior, team luck z-scores, full-game Monte Carlo simulation, and current/career player-prop simulation.
-- Exactly ten validation gates with a configurable 75% threshold and mandatory provenance, risk, out-of-sample, and freshness gates.
+- Exactly ten validation gates with a configurable 75% threshold and mandatory provenance, positive value, risk, out-of-sample, and freshness gates.
 - Detailed accept/reject assessments with entry/exit reasoning fields, expected value, expected ROI, signal strength, concerns, and one-unit paper/demo sizing.
 - Hash-chained JSONL audit ledger, pre-registration store, verified official-result store, injury PDF storage/diff support, time/price analysis, parlay rho pricing, and market-anchored priors.
 - Read-only Kalshi DEMO Ed25519 client with strict demo-host validation and GET-only requests.
@@ -17,8 +17,8 @@
 
 ### Verification
 
-- `python3 arena_11840982/test_research_core__48ba7c959804.py`: 18 tests passed.
-- `python3 arena_11840982/test_research_features__7542b90c4814.py`: 6 tests passed (24 total).
+- `python3 arena_11840982/test_research_core__48ba7c959804.py`: 19 tests passed.
+- `python3 arena_11840982/test_research_features__7542b90c4814.py`: 6 tests passed (25 total).
 - `python3 arena_11840982/research_cli__c6d2f1480360.py demo`: completed with 2 synthetic assessments, 0 eligible candidates, 0 orders, and a valid ledger.
 - Ed25519 pre-sign text and base64 encoding tested with an injected signer; no live signature was claimed.
 - Ledger tamper detection, official-final settlement rules, pre-registration freezing, and PDF non-overwrite behavior tested.

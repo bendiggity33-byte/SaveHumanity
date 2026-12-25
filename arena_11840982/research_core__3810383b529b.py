@@ -555,9 +555,9 @@ def _gate(gate_id: str, passed: bool, reason: str, metrics: Mapping[str, Any], m
 def evaluate_validation_gates(context: Mapping[str, Any]) -> dict[str, Any]:
     """Evaluate exactly ten gates and apply the 75% eligibility policy.
 
-    At least 75% of all ten gates must pass. Provenance (G01), risk (G06),
-    out-of-sample performance (G07), and freshness/not-settled (G10) are
-    mandatory and cannot be waived by the ratio.
+    At least 75% of all ten gates must pass. Provenance (G01), positive value
+    (G04), risk (G06), out-of-sample performance (G07), and freshness/not-settled
+    (G10) are mandatory and cannot be waived by the ratio.
     """
     event = context.get("event", {})
     games = context.get("games", [])
@@ -571,7 +571,7 @@ def evaluate_validation_gates(context: Mapping[str, Any]) -> dict[str, Any]:
     assert now is not None
     gates: list[dict[str, Any]] = []
 
-    games_verified = all(
+    games_verified = bool(games) and all(
         bool(g.get("source_verified", False)) and not bool(g.get("synthetic", False))
         for g in games
     )
@@ -625,6 +625,7 @@ def evaluate_validation_gates(context: Mapping[str, Any]) -> dict[str, Any]:
         "G04_positive_value", ev_ok,
         "Expected value meets the configured threshold." if ev_ok else "Expected value is missing, negative, or below threshold.",
         {"expected_value": expected_value, "minimum": min_ev, "side": side},
+        mandatory=True,
     ))
 
     min_side_probability = float(context.get("min_side_probability", 0.60))
@@ -638,9 +639,13 @@ def evaluate_validation_gates(context: Mapping[str, Any]) -> dict[str, Any]:
     units = float(context.get("units", ONE_UNIT))
     max_units = float(risk.get("max_units", ONE_UNIT))
     max_notional = float(risk.get("max_notional_usd", 10.0))
-    contract_price = float(yes_price) if side == "YES" else 100.0 - float(yes_price or 0)
-    notional = units * contract_price / 100.0
-    risk_ok = 0 < units <= max_units and notional <= max_notional and contract_price >= 0
+    price_valid = yes_price is not None and 0 <= float(yes_price) <= 100
+    contract_price = (float(yes_price) if side == "YES" else 100.0 - float(yes_price)) if price_valid else None
+    notional = units * contract_price / 100.0 if contract_price is not None else None
+    risk_ok = bool(
+        price_valid and 0 < units <= max_units
+        and notional is not None and notional <= max_notional
+    )
     gates.append(_gate(
         "G06_risk_limit", risk_ok,
         "Position size and notional are inside risk limits." if risk_ok else "Position size/notional violates risk limits or is zero.",
@@ -732,7 +737,7 @@ def evaluate_validation_gates(context: Mapping[str, Any]) -> dict[str, Any]:
         "mandatory_gates_passed": mandatory_ok,
         "eligible": eligible,
         "failed_gate_ids": [g["gate_id"] for g in gates if not g["passed"]],
-        "policy": "At least 75% of ten gates; G01, G06, G07 and G10 are mandatory. No order is placed by this function.",
+        "policy": "At least 75% of ten gates; G01, G04, G06, G07 and G10 are mandatory. No order is placed by this function.",
     }
 
 
@@ -1151,8 +1156,17 @@ def save_injury_pdf(directory: str | Path, logical_name: str, content: bytes, re
         raise ValueError("injury report content must be a PDF")
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    # Include content identity so consecutive reports cannot overwrite one another.
-    path = directory / unique_filename(logical_name + "." + sha256_hex(content)[:12])
+    # Preserve the PDF extension and include content/retrieval identity so
+    # consecutive reports cannot overwrite one another.
+    logical_path = Path(logical_name)
+    identity = sha256_hex({
+        "content_sha256": sha256_hex(content),
+        "retrieved_at": retrieved_at,
+        "source_url": source_url,
+    })[:12]
+    suffix = logical_path.suffix.lower() or ".pdf"
+    named = f"{logical_path.stem}.{identity}{suffix}"
+    path = directory / unique_filename(named)
     with path.open("xb") as handle:
         handle.write(content)
     return {

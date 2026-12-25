@@ -200,6 +200,19 @@ class ResearchCoreTests(unittest.TestCase):
         self.assertIn("G03_estimator_disagreement", result["failed_gate_ids"])
         self.assertFalse(result["eligible"])
 
+    def test_missing_price_and_empty_history_fail_mandatory_gates(self):
+        context = passing_context()
+        context["side"] = "NO"
+        context["market"] = {"volume": 1000, "open_interest": 500}
+        result = evaluate_validation_gates(context)
+        self.assertIn("G06_risk_limit", result["failed_gate_ids"])
+        self.assertFalse(result["eligible"])
+        empty = passing_context()
+        empty["games"] = []
+        result = evaluate_validation_gates(empty)
+        self.assertIn("G01_verified_provenance", result["failed_gate_ids"])
+        self.assertFalse(result["eligible"])
+
     def test_synthetic_backtest_cannot_pass_out_of_sample_gate(self):
         context = passing_context()
         context["backtest"]["synthetic"] = True
@@ -296,6 +309,10 @@ class ResearchCoreTests(unittest.TestCase):
             pdf_two = save_injury_pdf(root / "injuries", "report.pdf", b"%PDF-1.4\ntwo", "2026-12-25T21:00:00Z", "https://official.example.test/injury")
             self.assertNotEqual(pdf_one["path"], pdf_two["path"])
             self.assertNotEqual(pdf_one["sha256"], pdf_two["sha256"])
+            self.assertTrue(pdf_one["path"].endswith(".pdf"))
+            pdf_three = save_injury_pdf(root / "injuries", "report.pdf", b"%PDF-1.4\none", "2026-12-25T22:00:00Z", "https://official.example.test/injury")
+            self.assertNotEqual(pdf_one["path"], pdf_three["path"])
+            self.assertTrue(Path(pdf_three["path"]).exists())
 
     def test_report_contains_rankings_questions_and_limitations(self):
         context = passing_context()

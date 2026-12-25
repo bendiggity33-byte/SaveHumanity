@@ -1,11 +1,11 @@
 {
   "dashboard": "arena_11840982/artifacts/dashboard__e48fda3a6bfd.html",
   "fixture_id": "SYNTHETIC-NOT-OFFICIAL-11840982",
-  "generated_at": "2026-12-25T21:15:26.984259Z",
+  "generated_at": "2026-12-25T21:18:48.475872Z",
   "ledger": {
-    "entries": 6,
+    "entries": 7,
     "errors": [],
-    "head_hash": "822de3750873520e681eea912e2c646a85ca4aa6815fab1ec27413673a8b55d4",
+    "head_hash": "5510f8f1932b126d94cb4461976d6a3d0f6671cd7199fc15e088acafd62ecdb1",
     "valid": true
   },
   "limitations": [

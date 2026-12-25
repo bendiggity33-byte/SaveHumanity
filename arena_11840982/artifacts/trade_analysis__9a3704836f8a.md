@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-Generated: 2026-12-25T21:15:26.983009Z
+Generated: 2026-12-25T21:18:48.472714Z
 Data as of: 2026-12-25T21:00:00Z
 Scope: isolated research session `arena-11840982-savehumanity`.
 **Research/paper only. No real-money trades. No order is placed by report generation.**
@@ -30,7 +30,7 @@ Every gate is shown, including passes, so the 75% calculation can be reproduced.
 | SYNTHETIC-NBA-001 | G01_verified_provenance | False | True | Verified non-synthetic provenance is missing; candidate is not eligible for a live/demo order. | {'event_source_verified': False, 'games_verified': False, 'simulation_verified': False} |
 | SYNTHETIC-NBA-001 | G02_minimum_history | True | False | Historical game count meets 30. | {'sample_size': 36, 'minimum': 30} |
 | SYNTHETIC-NBA-001 | G03_estimator_disagreement | False | False | Estimator or simulation disagreement is missing or exceeds the band; disagreement is the headline confidence signal. | {'disagreement': 0.048373133684742387, 'simulation_disagreement': 0.24437370134529512, 'maximum': 0.12} |
-| SYNTHETIC-NBA-001 | G04_positive_value | True | False | Expected value meets the configured threshold. | {'expected_value': 0.052373701345295176, 'minimum': 0.03, 'side': 'YES'} |
+| SYNTHETIC-NBA-001 | G04_positive_value | True | True | Expected value meets the configured threshold. | {'expected_value': 0.052373701345295176, 'minimum': 0.03, 'side': 'YES'} |
 | SYNTHETIC-NBA-001 | G05_confidence_floor | True | False | Selected side clears the confidence floor. | {'side_probability': 0.6323737013452951, 'minimum': 0.6} |
 | SYNTHETIC-NBA-001 | G06_risk_limit | True | True | Position size and notional are inside risk limits. | {'units': 1.0, 'max_units': 1.0, 'notional_usd': 0.58, 'max_notional_usd': 10.0} |
 | SYNTHETIC-NBA-001 | G07_out_of_sample_performance | False | True | A passing out-of-sample backtest is required; in-sample results do not qualify. | {'log_loss': 0.6, 'out_of_sample': True, 'source_verified': False, 'roi': 0.08, 'sample_size': 40, 'synthetic': True} |
@@ -40,7 +40,7 @@ Every gate is shown, including passes, so the 75% calculation can be reproduced.
 | SYNTHETIC-NFL-001 | G01_verified_provenance | False | True | Verified non-synthetic provenance is missing; candidate is not eligible for a live/demo order. | {'event_source_verified': False, 'games_verified': False, 'simulation_verified': False} |
 | SYNTHETIC-NFL-001 | G02_minimum_history | True | False | Historical game count meets 30. | {'sample_size': 36, 'minimum': 30} |
 | SYNTHETIC-NFL-001 | G03_estimator_disagreement | False | False | Estimator or simulation disagreement is missing or exceeds the band; disagreement is the headline confidence signal. | {'disagreement': 0.03515637888935763, 'simulation_disagreement': 0.13266460919776524, 'maximum': 0.12} |
-| SYNTHETIC-NFL-001 | G04_positive_value | False | False | Expected value is missing, negative, or below threshold. | {'expected_value': 0.0006646091977652313, 'minimum': 0.03, 'side': 'YES'} |
+| SYNTHETIC-NFL-001 | G04_positive_value | False | True | Expected value is missing, negative, or below threshold. | {'expected_value': 0.0006646091977652313, 'minimum': 0.03, 'side': 'YES'} |
 | SYNTHETIC-NFL-001 | G05_confidence_floor | False | False | Selected-side probability is below the confidence floor. | {'side_probability': 0.5206646091977652, 'minimum': 0.6} |
 | SYNTHETIC-NFL-001 | G06_risk_limit | True | True | Position size and notional are inside risk limits. | {'units': 1.0, 'max_units': 1.0, 'notional_usd': 0.52, 'max_notional_usd': 10.0} |
 | SYNTHETIC-NFL-001 | G07_out_of_sample_performance | False | True | A passing out-of-sample backtest is required; in-sample results do not qualify. | {'log_loss': 0.61, 'out_of_sample': True, 'source_verified': False, 'roi': 0.04, 'sample_size': 40, 'synthetic': True} |

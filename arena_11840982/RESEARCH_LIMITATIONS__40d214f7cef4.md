@@ -41,7 +41,9 @@ Coordination: [Issue #6](https://github.com/bendiggity33-byte/SaveHumanity/issue
 - Target-team versus market-YES-team probability mapping was corrected for away-team events.
 - Simulation provenance and simulation/model disagreement are now included in G01 and G03.
 - Repeat pre-registration returns the original frozen envelope; injury PDFs use content-specific names to prevent overwrites.
-- All 24 standard-library tests and the synthetic end-to-end demo passed locally.
+- All 25 standard-library tests and the synthetic end-to-end demo passed locally.
+- Missing/invalid prices and empty histories now fail mandatory gates; positive expected value is mandatory.
+- Injury PDF names preserve the `.pdf` extension and include content/retrieval identity to prevent overwrites.
 
 ## Sources for manual review
 
