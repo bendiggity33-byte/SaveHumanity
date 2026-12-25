@@ -13,7 +13,9 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
 - Gate reality: 80 signals, **0 bets allowed**; PROVENANCE alone would unlock 30 (37.5%), no second gate binds; NBA mean EV −$0.0798 (negative EV is a finding, not a bug to hide).
 - **Live verification (Actions, real demo API, run 51866276267):** 4,316 markets ingested, 162 with a two-sided book, 3,690 bid0/ask0, 246 bid0/ask100 → ticks written 162, **all live-book, 0 without a mid**. Confirms the 96% dead-book rate on fresh data and that the fix works end-to-end. Probe report is a self-updating comment on Issue #87 (agent sandboxes cannot read Actions logs/artifacts).
 - Demo trades placed this session: **0** — PROVENANCE still fails (official ingest has never landed) and sandbox egress to `*.kalshi.co` is blocked (TLS EOF). Last verified read-only auth: 2026-12-25T21:32:34Z.
-- Canonical workflow `51864640502` stayed `in_progress` (stale runner) — no claim of a green canonical cycle.
+- Canonical workflow `51864640502` (main) finished **success** at 23:43:43Z after ~12 min; my dispatched auth-check run was cancelled by the shared `savehumanity-write` concurrency group (parallel agents queueing) — no green canonical run is claimed for this branch.
+- **Why nothing trades (new evidence, Issue #97):** Actions source probe shows 15/21 official sources reachable (all ESPN scoreboards/standings/injuries, NWS, nflverse) while `stats.nba.com` times out and `official.nba.com` 403s. `_live_ingest` refuses Tier-B by design, so PROVENANCE stays red. The first live trade is blocked by a **policy decision**, not a data outage.
+- Opened **Issue #95** (duplicate gate taxonomies: `validation.py` persisted vs `gates.py` G01–G10 vs `config/*gates.json`) and **Issue #97** (Tier-A vs pre-registered Tier-B provenance policy). PR: https://github.com/bendiggity33-byte/SaveHumanity/pull/96
 
 ## Current status — branch `arena/3b07645c-savehumanity` (2026-12-25)
 

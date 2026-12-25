@@ -332,6 +332,10 @@ STATIC_QUESTIONS = [
      "Bin price-vs-model gap by seconds_to_close decile from price_ticks."),
     ("Luck band: do teams outside |z|>2 regress to the mean next 10 games?",
      "Track forward win% for flagged teams; if no reversion, widen band only via pre-registered strategy v2."),
+    ("Is Tier-B (ESPN) provenance an acceptable basis for gated DEMO bets, and at what stake cap?",
+     "Source probe from Actions (data/h7e0d2c9a441__source_probe.json): ESPN scoreboards/standings/injuries + NWS + nflverse all return 200; stats.nba.com times out and official.nba.com returns 403. So the first live trade is blocked by a POLICY choice (official-only provenance), not by data availability. Decide explicitly, record it in a pre-registered strategy version, and cap stake on Tier-B regardless."),
+    ("Which gates are actually the persisted ten?",
+     "validation.py (FRESHNESS..RISK_LIMITS) is persisted to validation_gates; gates.py emits a different G01..G10 set with REST_TRAVEL and no CONCENTRATION/SAMPLE_MC. Only the persisted set can be audited — see Issue #95."),
     ("9-of-10 legs: is last-10 hit rate persistent or noise (multiple testing)?",
      "Permutation test across all players; apply Bonferroni/BH before any parlay promotion."),
     ("Fee assumption: is 7% on p(1-p) accurate vs actual Kalshi fills?",
@@ -432,6 +436,12 @@ def _limitations_report(conn, cfg):
         "Historical ticks written before the dead-book fix still contain $0.00 / $0.50 pseudo-prices. They are "
         "retained for audit and are excluded by every analysis (run summaries from before 2026-12-25 therefore "
         "overstate the number of usable price observations).",
+        "Provenance blocker is a POLICY decision, not a data outage: an Actions source probe "
+        "(data/h7e0d2c9a441__source_probe.json, 2026-12-25) shows 15 of 21 sources reachable — ESPN NBA/NFL/NCAAF/"
+        "NCAAM/NCAAW scoreboards, standings and injury feeds, NWS forecasts and nflverse all return 200 — while "
+        "stats.nba.com ReadTimeout and official.nba.com 403. `_live_ingest` deliberately refuses Tier-B, so the "
+        "PROVENANCE gate stays red and zero bets are placed. Resolving this needs an owner decision plus a "
+        "pre-registered strategy version, not a code tweak: see Issue #97.",
         "Kalshi's 'no book' encoding is inferred from observed payloads (bid 0 / ask 0 and bid 0 / ask 100 cents); "
         "if the API adds a distinct empty-book marker field, `price_tracker.live_book_mid` should be updated to "
         "read it rather than infer from prices. Flagged for review, not blocking.",
