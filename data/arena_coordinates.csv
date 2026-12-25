@@ -1,0 +1,7 @@
+team,arena,lat,lon,verification_status,source_note
+SYN-BOS,TD Garden (Boston),42.3662,-71.0622,APPROXIMATE_VERIFY_BEFORE_LIVE,"Public arena address — verify against official team arena page before enabling travel gate in live mode"
+SYN-NYK,Madison Square Garden (New York),40.7505,-73.9934,APPROXIMATE_VERIFY_BEFORE_LIVE,"Verify before live use"
+SYN-DEN,Ball Arena (Denver),39.7487,-105.0077,APPROXIMATE_VERIFY_BEFORE_LIVE,"Verify before live use"
+SYN-LAL,Crypto.com Arena (Los Angeles),34.0433,-118.2673,APPROXIMATE_VERIFY_BEFORE_LIVE,"Verify before live use"
+SYN-OKC,Paycom Center (Oklahoma City),35.4634,-97.5152,APPROXIMATE_VERIFY_BEFORE_LIVE,"Verify before live use"
+SYN-DAL,American Airlines Center (Dallas),32.7905,-96.8103,APPROXIMATE_VERIFY_BEFORE_LIVE,"Verify before live use"

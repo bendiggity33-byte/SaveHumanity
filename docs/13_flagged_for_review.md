@@ -1,0 +1,14 @@
+# 13 — 🚩 Flagged for review (does not block publication)
+
+| ID | Item | Source / evidence | Action for reviewer |
+|---|---|---|---|
+| F1 | VERIFY_LIVE: V2 order payload field names/price format against first authenticated demo response | Public docs 2026 (docs/08); sandbox cannot reach Kalshi | Run auth-check workflow, then one dry-run→live demo order; paste response here |
+| F2 | VERIFY_LIVE: stats.nba.com leagueDashTeamStats JSON shape + scheduleLeagueV2 filename variant | docs/09; cloud-IP blanking documented by nba_api community | Confirm in refresh workflow logs; adjust templates if needed |
+| F3 | Arena coordinates approximate (travel gate) | data/arena_coordinates.csv verification_status column | Verify vs official arena pages, flip to VERIFIED |
+| F4 | Interpretation: "allow up to 75% gates" = *at least* 75% must pass | docs/02 note | Confirm or set GATE_PASS_FRACTION env |
+| F5 | Interpretation: hashed filenames = hashed export set; canonical names kept for Pages/tooling | docs/05 L10, hashname.py | Confirm; export via `hashname.export_hashed` |
+| F6 | NFL/NCAA official feeds not yet wired (NBA path complete) | docs/05 L7, docs/09 | Assign owner (docs/07) |
+| F7 | G05 luck evaluated on home team; side-team refinement proposed (S-001) | docs/02, docs/06 | Approve for prereg v2 |
+| F8 | Kalshi series tickers seeded from public docs; live `/series` discovery is truth | config.py SERIES_BY_CATEGORY | Reconcile on first live collect run |
+| F9 | Sample-mode dashboard/report in repo are SYNTHETIC (labelled) until first live/files run in CI | pipeline mode_note | Replace by CI run; never cite sample ROI as performance |
+| F10 | SUPREME_MASTER links point at `main` paths that exist only after this branch merges/PR | master links doc | After merge, re-verify every link (script in docs/07 workflow) |

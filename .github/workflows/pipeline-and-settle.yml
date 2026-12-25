@@ -1,0 +1,30 @@
+name: Pipeline, gates ledger & settlement
+on:
+  workflow_dispatch:
+  schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
+permissions: {contents: write}
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install cryptography
+      - name: Freeze preregistrations (tamper-evident index)
+        run: python3 tools/freeze_prereg.py
+      - name: Run pipeline (files mode if official games present, else sample-labelled)
+        run: |
+          if [ -s data/official/games.csv ] && [ $(wc -l < data/official/games.csv) -gt 1 ]; then MODE=files; else MODE=sample; fi
+          echo "MODE=$MODE"
+          PYTHONPATH=src python -m savehumanity.pipeline --mode $MODE --out-dir out
+      - name: Tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with: {name: pipeline-out, path: "out/**"}
+      - name: Commit generated report/dashboard (bot)
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports dashboard strategies/prereg 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore: pipeline report + ledger [skip ci]"
+          git push || echo "push skipped"

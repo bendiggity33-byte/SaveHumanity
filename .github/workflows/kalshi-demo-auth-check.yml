@@ -1,0 +1,23 @@
+name: Kalshi demo auth check (read-only)
+on:
+  workflow_dispatch:
+  schedule: [{cron: "17 13 * * *"}]  # daily; first-run check required by spec
+permissions: {contents: read}
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install cryptography
+      - name: Read-only authentication check (GET /portfolio/balance) — demo only
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ -z "$KALSHI_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "::warning::KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets not set — skipping (logged limitation, workflow stays green). Add DEMO keys in Settings > Secrets and variables > Actions."
+            exit 0
+          fi
+          PYTHONPATH=src python -m savehumanity.pipeline --auth-check

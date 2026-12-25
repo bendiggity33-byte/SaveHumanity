@@ -1,0 +1,76 @@
+name: Collect Kalshi demo prices (time-price)
+on:
+  workflow_dispatch:
+  schedule: [{cron: "*/5 * * * *"}]  # GitHub minimum cadence; NOT a persistent socket (see limitations)
+permissions: {contents: write}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install cryptography websockets
+      - name: Public demo market snapshots -> price ticks (price USD + time seconds)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import csv, os, json
+          from datetime import datetime, timezone
+          from savehumanity.kalshi_client import KalshiDemoClient
+          from savehumanity.config import SERIES_BY_CATEGORY
+          c = KalshiDemoClient(); os.makedirs("data/official/price_ticks", exist_ok=True)
+          now = datetime.now(timezone.utc); stamp = now.strftime("%Y%m%dT%H%M%SZ")
+          path = f"data/official/price_ticks/ticks__{stamp}.csv"; rows=[]; errors=[]
+          seen=set()
+          for cat, series_list in SERIES_BY_CATEGORY.items():
+              for s in series_list:
+                  if s in seen: continue
+                  seen.add(s)
+                  try:
+                      for m in c.get_markets(series_ticker=s, status="open", limit=100).get("markets", []):
+                          close = m.get("close_time",""); secs=None
+                          try:
+                              ct = datetime.fromisoformat(close.replace("Z","+00:00")); secs = (ct-now).total_seconds()
+                          except Exception: pass
+                          rows.append({"ticker": m.get("ticker"), "series_ticker": s, "category": cat,
+                                       "retrieved_at_utc": now.isoformat(), "seconds_to_close": secs,
+                                       "yes_bid_usd": m.get("yes_bid_dollars"), "yes_ask_usd": m.get("yes_ask_dollars"),
+                                       "last_price_usd": m.get("last_price_dollars"), "volume_fp": m.get("volume_fp"),
+                                       "status": m.get("status"), "result": m.get("result","")})
+                  except Exception as e: errors.append(f"{s}: {e}")
+          with open(path,"w",newline="") as f:
+              w=csv.DictWriter(f, fieldnames=["ticker","series_ticker","category","retrieved_at_utc","seconds_to_close","yes_bid_usd","yes_ask_usd","last_price_usd","volume_fp","status","result"]); w.writeheader(); w.writerows(rows)
+          print(f"wrote {len(rows)} ticks -> {path}; series errors: {errors[:5]}")
+          json.dump(errors, open("out_collect_errors.json","w"))
+          PY
+      - name: Sharp-move scan (>= $0.10 vs previous tick file)
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import glob, csv
+          files = sorted(glob.glob("data/official/price_ticks/ticks__*.csv"))
+          if len(files) >= 2:
+              def load(p):
+                  d={}
+                  for r in csv.DictReader(open(p)):
+                      try: d[r["ticker"]]=float(r["last_price_dollars"] or r["yes_bid_dollars"] or 0)
+                      except Exception: pass
+                  return d
+              a,b = load(files[-2]), load(files[-1]); moves=[]
+              for t in b:
+                  if t in a and abs(b[t]-a[t]) >= 0.10: moves.append((t,a[t],b[t],round(b[t]-a[t],4),"NEWS_LINK_REQUIRED"))
+              print("SHARP_MOVES", moves)
+              with open("data/official/price_ticks/sharp_moves.csv","a",newline="") as f:
+                  w=csv.writer(f)
+                  if f.tell()==0: w.writerow(["ticker","prev","curr","delta","news_status"])
+                  w.writerows(moves)
+          PY
+      - name: Commit ticks (bot)
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/official/price_ticks 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore: price ticks [skip ci]"
+          git push || echo "push skipped"

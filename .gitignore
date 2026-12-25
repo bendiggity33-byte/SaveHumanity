@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+out/
+exports_hashed/
+_site/
+data/official/price_ticks/ticks__*.csv
+!data/official/price_ticks/.gitkeep
+.env
+*.pem
+*.key

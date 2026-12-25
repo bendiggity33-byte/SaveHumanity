@@ -1,0 +1,3 @@
+# Core pipeline is stdlib-only. Optional (CI installs):
+cryptography>=42   # Kalshi Ed25519/RSA signing (openssl fallback works for Ed25519)
+websockets>=12     # live Kalshi WS collector transport (parser is stdlib-only)
