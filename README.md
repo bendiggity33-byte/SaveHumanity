@@ -181,6 +181,7 @@ Reproduce the whole cycle locally:
 pip install -r requirements.txt
 python3 scripts/ha7435206100__auth_check.py          # read-only demo auth check
 python3 scripts/h7d6de3ea1a5__run_pipeline.py        # full autonomous cycle
+python3 scripts/h7d6de3ea1a5__run_pipeline.py --no-write  # experiment without touching live artefacts
 python3 -m pytest -q                                 # 23 tests
 python3 scripts/hf35c626a302__serve_dashboard.py     # local dashboard
 ```
@@ -321,6 +322,13 @@ handoff recorded** in the `handoffs` array. Checkpoints are pushed as commits.
 
 - **Sports:** NBA, NFL, NCAA football, NCAA women's basketball, NCAA men's basketball.
 - **Kalshi:** weather, culture, crypto, elections, politics, tech & science, mentions, economics, commodities, finance, companies, perps, invest.
+
+### Local runs must not overwrite live artefacts
+
+A run without credentials writes labelled simulated values into `data/`, `reports/` and
+`docs/`. Use `--no-write` for local experiments: it snapshots those directories, runs
+against the copy, then restores the live files, so the scheduled workflow stays the only
+writer of production artefacts.
 
 ## 12b. Whose money is this? (read this before quoting a number)
 
