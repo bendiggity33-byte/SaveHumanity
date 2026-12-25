@@ -16,10 +16,6 @@
   "rho_adjusted": 0.2504432881239471,
   "rho": 0.1,
   "note": "Naive product assumes independence; rho-adjusted accounts for measured leg correlation.",
-<<<<<<< HEAD
-  "generated_at": 1798237402.646768,
-=======
-  "generated_at": 1798237328.0584335,
->>>>>>> origin/main
+  "generated_at": 1798237948.3589242,
   "projection_only": true
 }
