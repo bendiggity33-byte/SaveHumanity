@@ -1,18 +1,10 @@
 {
-<<<<<<< HEAD
-  "generated_at": 1798237402.5799153,
-=======
-  "generated_at": 1798237322.0840356,
->>>>>>> origin/main
+  "generated_at": 1798237826.6170032,
   "replay": true,
   "evaluations": [
     {
       "event_id": "BT-NBA-1000",
-<<<<<<< HEAD
-      "evaluated_at": 1798237401.792622,
-=======
-      "evaluated_at": 1798237321.6861238,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.1503747,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -95,11 +87,7 @@
     },
     {
       "event_id": "BT-NBA-1001",
-<<<<<<< HEAD
-      "evaluated_at": 1798237401.8327787,
-=======
-      "evaluated_at": 1798237321.70211,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.1689,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -182,11 +170,7 @@
     },
     {
       "event_id": "BT-NBA-1002",
-<<<<<<< HEAD
-      "evaluated_at": 1798237401.8684442,
-=======
-      "evaluated_at": 1798237321.7178886,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.1873517,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -269,11 +253,7 @@
     },
     {
       "event_id": "BT-NBA-1003",
-<<<<<<< HEAD
-      "evaluated_at": 1798237401.902327,
-=======
-      "evaluated_at": 1798237321.7338731,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.206009,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -356,11 +336,7 @@
     },
     {
       "event_id": "BT-NBA-1004",
-<<<<<<< HEAD
-      "evaluated_at": 1798237401.9425523,
-=======
-      "evaluated_at": 1798237321.7496924,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.2249346,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -372,7 +348,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0046 n=10000",
+          "evidence": "SE=0.0047 n=10000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -443,11 +419,7 @@
     },
     {
       "event_id": "BT-NBA-1005",
-<<<<<<< HEAD
-      "evaluated_at": 1798237401.9832702,
-=======
-      "evaluated_at": 1798237321.7655823,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.2438486,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -530,11 +502,7 @@
     },
     {
       "event_id": "BT-NBA-1006",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.0241203,
-=======
-      "evaluated_at": 1798237321.7814345,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.2625265,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -617,11 +585,7 @@
     },
     {
       "event_id": "BT-NBA-1007",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.0579228,
-=======
-      "evaluated_at": 1798237321.7974339,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.281068,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -704,11 +668,7 @@
     },
     {
       "event_id": "BT-NBA-1008",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.0863256,
-=======
-      "evaluated_at": 1798237321.8132915,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.2994862,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -791,11 +751,7 @@
     },
     {
       "event_id": "BT-NBA-1009",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.1133091,
-=======
-      "evaluated_at": 1798237321.8291962,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.3181272,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -878,11 +834,7 @@
     },
     {
       "event_id": "BT-NBA-1010",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.1517622,
-=======
-      "evaluated_at": 1798237321.845139,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.3365757,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -965,11 +917,7 @@
     },
     {
       "event_id": "BT-NBA-1011",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.1921194,
-=======
-      "evaluated_at": 1798237321.8609037,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.3551762,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1052,11 +1000,7 @@
     },
     {
       "event_id": "BT-NBA-1012",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.2339885,
-=======
-      "evaluated_at": 1798237321.87684,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.3738494,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1139,11 +1083,7 @@
     },
     {
       "event_id": "BT-NBA-1013",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.275585,
-=======
-      "evaluated_at": 1798237321.892527,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.3925,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1226,11 +1166,7 @@
     },
     {
       "event_id": "BT-NBA-1014",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.3044865,
-=======
-      "evaluated_at": 1798237321.9082959,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.4108922,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1313,11 +1249,7 @@
     },
     {
       "event_id": "BT-NBA-1015",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.3290832,
-=======
-      "evaluated_at": 1798237321.9240296,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.429521,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1329,7 +1261,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0048 n=10000",
+          "evidence": "SE=0.0049 n=10000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1400,11 +1332,7 @@
     },
     {
       "event_id": "BT-NBA-1016",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.352417,
-=======
-      "evaluated_at": 1798237321.9399858,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.448277,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1487,11 +1415,7 @@
     },
     {
       "event_id": "BT-NBA-1017",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.3747344,
-=======
-      "evaluated_at": 1798237321.955705,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.4668074,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1574,11 +1498,7 @@
     },
     {
       "event_id": "BT-NBA-1018",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.3995938,
-=======
-      "evaluated_at": 1798237321.971493,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.4852057,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1661,11 +1581,7 @@
     },
     {
       "event_id": "BT-NBA-1019",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.4250731,
-=======
-      "evaluated_at": 1798237321.987373,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.5035343,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1748,11 +1664,7 @@
     },
     {
       "event_id": "BT-NFL-2000",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.452879,
-=======
-      "evaluated_at": 1798237322.0033493,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.5225167,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1764,7 +1676,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0049 n=10000",
+          "evidence": "SE=0.0050 n=10000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1835,11 +1747,7 @@
     },
     {
       "event_id": "BT-NFL-2001",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.4776862,
-=======
-      "evaluated_at": 1798237322.0193636,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.5412679,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1922,11 +1830,7 @@
     },
     {
       "event_id": "BT-NFL-2002",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.5034306,
-=======
-      "evaluated_at": 1798237322.0355706,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.5603948,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1938,7 +1842,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0049 n=10000",
+          "evidence": "SE=0.0048 n=10000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -2009,11 +1913,7 @@
     },
     {
       "event_id": "BT-NFL-2003",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.529244,
-=======
-      "evaluated_at": 1798237322.051885,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.5789788,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2096,11 +1996,7 @@
     },
     {
       "event_id": "BT-NFL-2004",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.5553918,
-=======
-      "evaluated_at": 1798237322.067801,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.5979142,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2183,11 +2079,7 @@
     },
     {
       "event_id": "BT-NFL-2005",
-<<<<<<< HEAD
-      "evaluated_at": 1798237402.5796306,
-=======
-      "evaluated_at": 1798237322.0837922,
->>>>>>> origin/main
+      "evaluated_at": 1798237826.6167564,
       "gates": [
         {
           "gate": "data_freshness_provenance",
