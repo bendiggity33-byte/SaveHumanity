@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sh_030118ca (illustrative) — research &amp; analysis dashboard</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1f2937}
+table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{padding:0.5rem;border-bottom:1px solid #e5e7eb;text-align:left}
+th{background:#f3f4f6}.badge{display:inline-block;padding:0.2rem 0.5rem;border-radius:0.25rem;background:#fef3c7;color:#92400e;font-size:0.75rem}
+h1{color:#111827}.projection-surface{background:#eff6ff;border-left:4px solid #3b82f6;padding:1rem}
+.bet-surface{background:#fffbeb;border-left:4px solid #f59e0b;padding:1rem}
+</style></head><body>
+<h1>sh_030118ca (illustrative)</h1>
+<p><span class="badge">Session sh_030118ca (illustrative)</span> &middot; last updated 2026-12-25T21:12:15+00:00 &middot; demo environment only — NOT real-money trading</p>
+<div class="projection-surface">
+<h2>Projection (safe to publish)</h2>
+<p>Headline = disagreement between the two estimators. Blend underneath. Never auto-executed.</p>
+<table><thead><tr><th>Event</th><th>Type</th><th>Estimator 1</th><th>Estimator 2</th><th>Disagreement</th><th>Blend</th></tr></thead><tbody>
+<tr><td>nba_demo_001</td><td>nba</td><td>0.765</td><td>0.765</td><td>0.0pp</td><td>0.765</td></tr>
+<tr><td>nfl_demo_001</td><td>nfl</td><td>0.590</td><td>0.596</td><td>0.5pp</td><td>0.593</td></tr>
+<tr><td>ncaa_bb_demo_001</td><td>ncaa_bb</td><td>0.500</td><td>0.499</td><td>0.1pp</td><td>0.499</td></tr>
+</tbody></table>
+</div>
+<div class="bet-surface">
+<h2>Bet (gated)</h2>
+<p>Only trades whose gate pass-rate >= 75% appear here. Nothing executes automatically.</p>
+<table><thead><tr><th>Trade</th><th>Event</th><th>Market</th><th>Status</th><th>ROI</th></tr></thead><tbody>
+<tr><td>a1b2c3d4e5f60718</td><td>nba_demo_001</td><td>moneyline_home</td><td>open</td><td>—</td></tr>
+<tr><td>b1c2d3e4f5060718</td><td>nfl_demo_001</td><td>over</td><td>open</td><td>—</td></tr>
+</tbody></table>
+</div>
+<h2>Aggregate metrics</h2><ul>
+<li>Estimated projection events: 3</li>
+<li>Open trades: 2</li>
+<li>Settled trades: 0</li>
+<li>Avg ROI (settled): —</li>
+</ul>
+<h2>Flagged for review (not blocked)</h2>
+<p>See docs/limitations_log__d6eb2bd909e42f47.md — full log of unverified items. 
+Two-estimator disagreement is the headline; blended estimate is the secondary signal.</p>
+</body></html>
