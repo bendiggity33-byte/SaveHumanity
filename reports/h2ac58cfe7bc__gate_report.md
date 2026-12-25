@@ -23,6 +23,14 @@ accepted and rejected opportunities.
 
 | Event | Passed | Fraction | Decision | Reasoning |
 |-------|--------|----------|----------|-----------|
+<<<<<<< HEAD
+| SEED-NBA-0001 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.023, EV=+0.030, luck_z=+4.40 |
+| SEED-NBA-0002 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.026, luck_z=+1.61 |
+| SEED-NBA-0003 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.037, EV=+0.149, luck_z=+2.60 |
+| SEED-NBA-0004 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.210, EV=+0.003, luck_z=+1.09 |
+| SEED-NFL-1001 | 8/10 | 80% | TRADE | 8/10 gates passed (80% vs required 75%); disagreement=0.007, EV=+0.082, luck_z=+1.76 |
+| SEED-NFL-1002 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.105, EV=+0.084, luck_z=+3.55 |
+=======
 | ESPN-401909098 | 8/10 | 80% | TRADE | 8/10 gates passed (80% vs required 75%); disagreement=0.115, EV=+0.147, luck_z=+1.55 |
 | ESPN-401909099 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.042, EV=-0.067, luck_z=+2.24 |
 | ESPN-401873145 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.346, EV=+0.068, luck_z=-0.56 |
@@ -51,3 +59,4 @@ accepted and rejected opportunities.
 | ESPN-401923399 | 8/10 | 80% | TRADE | 8/10 gates passed (80% vs required 75%); disagreement=0.104, EV=+0.077, luck_z=+1.93 |
 | ESPN-401874433 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.206, EV=-0.214, luck_z=+1.32 |
 | ESPN-401912976 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.239, EV=+0.330, luck_z=+5.14 |
+>>>>>>> origin/main

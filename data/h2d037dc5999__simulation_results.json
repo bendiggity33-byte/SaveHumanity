@@ -1,9 +1,107 @@
 {
+<<<<<<< HEAD
+  "generated_at": 1798237402.651337,
+=======
   "generated_at": 1798237328.061411,
+>>>>>>> origin/main
   "results": [
     {
       "game_id": "ESPN-401909098",
       "league": "NBA",
+<<<<<<< HEAD
+      "market_ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
+      "yes_team": "BOS",
+      "estimator_a_win_prob": 0.6780533203838959,
+      "estimator_b_win_prob": 0.6551957722941337,
+      "disagreement": 0.022857548089762147,
+      "blend_win_prob": 0.6666245463390148,
+      "mc_win_prob": 0.64675,
+      "mc_standard_error": 0.007557520054554933,
+      "expected_margin": 5.948338854784206,
+      "margin_std": 15.352629825262417,
+      "expected_total": 227.65226090243604,
+      "total_std": 15.634027147600083,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [
+        {
+          "team": "NYK",
+          "player": "J. Brunson",
+          "points_delta": -0.67
+        }
+      ],
+      "agreement_ok": true,
+      "model_prob_side": 0.6666245463390148,
+      "expected_value": 0.030132546339014854
+    },
+    {
+      "game_id": "SEED-NBA-0002",
+      "league": "NBA",
+      "market_ticker": "KXNBAGAME-26DEC25LALGSW-LAL",
+      "yes_team": "LAL",
+      "estimator_a_win_prob": 0.5484595934415629,
+      "estimator_b_win_prob": 0.453992927354598,
+      "disagreement": 0.09446666608696491,
+      "blend_win_prob": 0.5012262603980805,
+      "mc_win_prob": 0.54875,
+      "mc_standard_error": 0.007868027667401786,
+      "expected_margin": 1.7708944644096751,
+      "margin_std": 15.575369314238518,
+      "expected_total": 235.05778777937726,
+      "total_std": 15.717524198382181,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [],
+      "agreement_ok": false,
+      "model_prob_side": 0.5012262603980805,
+      "expected_value": -0.026266739601919498
+    },
+    {
+      "game_id": "SEED-NBA-0003",
+      "league": "NBA",
+      "market_ticker": "KXNBAGAME-26DEC25DENPHX-DEN",
+      "yes_team": "DEN",
+      "estimator_a_win_prob": 0.7646777709526569,
+      "estimator_b_win_prob": 0.7278094319999054,
+      "disagreement": 0.036868338952751434,
+      "blend_win_prob": 0.7462436014762812,
+      "mc_win_prob": 0.732,
+      "mc_standard_error": 0.007003142151920094,
+      "expected_margin": 9.85734229526033,
+      "margin_std": 15.559765267619182,
+      "expected_total": 231.36613108760474,
+      "total_std": 15.569116160595156,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [
+        {
+          "team": "PHX",
+          "player": "D. Booker",
+          "points_delta": -1.24
+        }
+      ],
+      "agreement_ok": true,
+      "model_prob_side": 0.7462436014762812,
+      "expected_value": 0.1491916014762813
+    },
+    {
+      "game_id": "SEED-NBA-0004",
+      "league": "NBA",
+      "market_ticker": "KXNBAGAME-26DEC25MIAMIL-MIA",
+      "yes_team": "MIA",
+      "estimator_a_win_prob": 0.5951738540454663,
+      "estimator_b_win_prob": 0.38481967825849694,
+      "disagreement": 0.21035417578696936,
+      "blend_win_prob": 0.4899967661519816,
+      "mc_win_prob": 0.572,
+      "mc_standard_error": 0.007823298537062229,
+      "expected_margin": 2.9851396243547685,
+      "margin_std": 15.47937709932095,
+      "expected_total": 226.29600286925816,
+      "total_std": 15.28782027460692,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [],
+      "agreement_ok": false,
+      "model_prob_side": 0.4899967661519816,
+      "expected_value": 0.0025597661519816683
+=======
       "market_ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
       "yes_team": "MIA",
       "estimator_a_win_prob": 0.765195138649385,
@@ -21,10 +119,51 @@
       "agreement_ok": false,
       "model_prob_side": 0.17722661571311926,
       "expected_value": 0.14722661571311926
+>>>>>>> origin/main
     },
     {
       "game_id": "ESPN-401909099",
       "league": "NBA",
+<<<<<<< HEAD
+      "market_ticker": "KXNFLGAME-26DEC27SFSFEA-SF",
+      "yes_team": "SF",
+      "estimator_a_win_prob": 0.6459023191785096,
+      "estimator_b_win_prob": 0.6524210814452548,
+      "disagreement": 0.006518762266745193,
+      "blend_win_prob": 0.6491617003118821,
+      "mc_win_prob": 0.61625,
+      "mc_standard_error": 0.00768904964056027,
+      "expected_margin": 4.423947117282912,
+      "margin_std": 15.22753974477999,
+      "expected_total": 32.99609204386665,
+      "total_std": 15.671915883976308,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [],
+      "agreement_ok": true,
+      "model_prob_side": 0.6491617003118821,
+      "expected_value": 0.08183670031188206
+    },
+    {
+      "game_id": "SEED-NFL-1002",
+      "league": "NBA",
+      "market_ticker": "KXNFLGAME-26DEC27BUFKC-BUF",
+      "yes_team": "BUF",
+      "estimator_a_win_prob": 0.6443047332102527,
+      "estimator_b_win_prob": 0.5393255617203879,
+      "disagreement": 0.1049791714898648,
+      "blend_win_prob": 0.5918151474653204,
+      "mc_win_prob": 0.602,
+      "mc_standard_error": 0.0077394444245049016,
+      "expected_margin": 4.279304693901488,
+      "margin_std": 15.777575401058016,
+      "expected_total": 35.10125256263485,
+      "total_std": 15.234720372466306,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [],
+      "agreement_ok": false,
+      "model_prob_side": 0.5918151474653204,
+      "expected_value": 0.08432214746532041
+=======
       "market_ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
       "yes_team": "PHI",
       "estimator_a_win_prob": 0.7213525441806146,
@@ -588,6 +727,7 @@
       "agreement_ok": false,
       "model_prob_side": 0.8799216672907126,
       "expected_value": 0.3299216672907126
+>>>>>>> origin/main
     }
   ]
 }

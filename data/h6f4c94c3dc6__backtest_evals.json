@@ -1,10 +1,18 @@
 {
+<<<<<<< HEAD
+  "generated_at": 1798237402.5799153,
+=======
   "generated_at": 1798237322.0840356,
+>>>>>>> origin/main
   "replay": true,
   "evaluations": [
     {
       "event_id": "BT-NBA-1000",
+<<<<<<< HEAD
+      "evaluated_at": 1798237401.792622,
+=======
       "evaluated_at": 1798237321.6861238,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -28,7 +36,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1423 min_edge=0.03",
+          "evidence": "EV=0.1359 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -83,11 +91,15 @@
       "replay": true,
       "model_prob": 0.5223,
       "market_price": 0.37,
-      "expected_value": 0.1423
+      "expected_value": 0.1359
     },
     {
       "event_id": "BT-NBA-1001",
+<<<<<<< HEAD
+      "evaluated_at": 1798237401.8327787,
+=======
       "evaluated_at": 1798237321.70211,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -111,7 +123,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.1238 min_edge=0.03",
+          "evidence": "EV=-0.1310 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -166,11 +178,15 @@
       "replay": true,
       "model_prob": 0.4462,
       "market_price": 0.56,
-      "expected_value": -0.1238
+      "expected_value": -0.131
     },
     {
       "event_id": "BT-NBA-1002",
+<<<<<<< HEAD
+      "evaluated_at": 1798237401.8684442,
+=======
       "evaluated_at": 1798237321.7178886,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -194,7 +210,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0544 min_edge=0.03",
+          "evidence": "EV=0.0470 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -249,11 +265,15 @@
       "replay": true,
       "model_prob": 0.5344,
       "market_price": 0.47,
-      "expected_value": 0.0544
+      "expected_value": 0.047
     },
     {
       "event_id": "BT-NBA-1003",
+<<<<<<< HEAD
+      "evaluated_at": 1798237401.902327,
+=======
       "evaluated_at": 1798237321.7338731,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -277,7 +297,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.1541 min_edge=0.03",
+          "evidence": "EV=-0.1607 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -332,11 +352,15 @@
       "replay": true,
       "model_prob": 0.4659,
       "market_price": 0.61,
-      "expected_value": -0.1541
+      "expected_value": -0.1607
     },
     {
       "event_id": "BT-NBA-1004",
+<<<<<<< HEAD
+      "evaluated_at": 1798237401.9425523,
+=======
       "evaluated_at": 1798237321.7496924,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -360,7 +384,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1644 min_edge=0.03",
+          "evidence": "EV=0.1571 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -415,11 +439,15 @@
       "replay": true,
       "model_prob": 0.7344,
       "market_price": 0.56,
-      "expected_value": 0.1644
+      "expected_value": 0.1571
     },
     {
       "event_id": "BT-NBA-1005",
+<<<<<<< HEAD
+      "evaluated_at": 1798237401.9832702,
+=======
       "evaluated_at": 1798237321.7655823,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -443,7 +471,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0276 min_edge=0.03",
+          "evidence": "EV=-0.0350 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -498,11 +526,15 @@
       "replay": true,
       "model_prob": 0.4424,
       "market_price": 0.46,
-      "expected_value": -0.0276
+      "expected_value": -0.035
     },
     {
       "event_id": "BT-NBA-1006",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.0241203,
+=======
       "evaluated_at": 1798237321.7814345,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -526,7 +558,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.1594 min_edge=0.03",
+          "evidence": "EV=-0.1667 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -581,11 +613,15 @@
       "replay": true,
       "model_prob": 0.4006,
       "market_price": 0.55,
-      "expected_value": -0.1594
+      "expected_value": -0.1667
     },
     {
       "event_id": "BT-NBA-1007",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.0579228,
+=======
       "evaluated_at": 1798237321.7974339,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -609,7 +645,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=0.0275 min_edge=0.03",
+          "evidence": "EV=0.0205 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -664,11 +700,15 @@
       "replay": true,
       "model_prob": 0.4475,
       "market_price": 0.41,
-      "expected_value": 0.0275
+      "expected_value": 0.0205
     },
     {
       "event_id": "BT-NBA-1008",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.0863256,
+=======
       "evaluated_at": 1798237321.8132915,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -680,7 +720,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0047 n=10000",
+          "evidence": "SE=0.0048 n=10000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -692,7 +732,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1106 min_edge=0.03",
+          "evidence": "EV=0.1032 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -747,11 +787,15 @@
       "replay": true,
       "model_prob": 0.6406,
       "market_price": 0.52,
-      "expected_value": 0.1106
+      "expected_value": 0.1032
     },
     {
       "event_id": "BT-NBA-1009",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.1133091,
+=======
       "evaluated_at": 1798237321.8291962,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -775,7 +819,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1182 min_edge=0.03",
+          "evidence": "EV=0.1107 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -830,11 +874,15 @@
       "replay": true,
       "model_prob": 0.6182,
       "market_price": 0.49,
-      "expected_value": 0.1182
+      "expected_value": 0.1107
     },
     {
       "event_id": "BT-NBA-1010",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.1517622,
+=======
       "evaluated_at": 1798237321.845139,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -857,8 +905,8 @@
         },
         {
           "gate": "expected_value_edge",
-          "passed": true,
-          "evidence": "EV=0.0302 min_edge=0.03",
+          "passed": false,
+          "evidence": "EV=0.0228 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -898,26 +946,30 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 5,
+      "passed_count": 4,
       "total_gates": 10,
-      "pass_fraction": 0.5,
+      "pass_fraction": 0.4,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 6,
-      "effective_fraction": 0.6,
+      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 5,
+      "effective_fraction": 0.5,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.5702,
       "market_price": 0.53,
-      "expected_value": 0.0302
+      "expected_value": 0.0228
     },
     {
       "event_id": "BT-NBA-1011",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.1921194,
+=======
       "evaluated_at": 1798237321.8609037,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -941,7 +993,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0664 min_edge=0.03",
+          "evidence": "EV=0.0591 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -996,11 +1048,15 @@
       "replay": true,
       "model_prob": 0.6364,
       "market_price": 0.56,
-      "expected_value": 0.0664
+      "expected_value": 0.0591
     },
     {
       "event_id": "BT-NBA-1012",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.2339885,
+=======
       "evaluated_at": 1798237321.87684,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1024,7 +1080,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0829 min_edge=0.03",
+          "evidence": "EV=0.0770 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1079,11 +1135,15 @@
       "replay": true,
       "model_prob": 0.4429,
       "market_price": 0.35,
-      "expected_value": 0.0829
+      "expected_value": 0.077
     },
     {
       "event_id": "BT-NBA-1013",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.275585,
+=======
       "evaluated_at": 1798237321.892527,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1107,7 +1167,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.2206 min_edge=0.03",
+          "evidence": "EV=0.2131 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1162,11 +1222,15 @@
       "replay": true,
       "model_prob": 0.7106,
       "market_price": 0.48,
-      "expected_value": 0.2206
+      "expected_value": 0.2131
     },
     {
       "event_id": "BT-NBA-1014",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.3044865,
+=======
       "evaluated_at": 1798237321.9082959,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1190,7 +1254,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0353 min_edge=0.03",
+          "evidence": "EV=-0.0420 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1245,11 +1309,15 @@
       "replay": true,
       "model_prob": 0.5847,
       "market_price": 0.61,
-      "expected_value": -0.0353
+      "expected_value": -0.042
     },
     {
       "event_id": "BT-NBA-1015",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.3290832,
+=======
       "evaluated_at": 1798237321.9240296,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1273,7 +1341,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1103 min_edge=0.03",
+          "evidence": "EV=0.1036 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1328,11 +1396,15 @@
       "replay": true,
       "model_prob": 0.5103,
       "market_price": 0.39,
-      "expected_value": 0.1103
+      "expected_value": 0.1036
     },
     {
       "event_id": "BT-NBA-1016",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.352417,
+=======
       "evaluated_at": 1798237321.9399858,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1356,7 +1428,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.2281 min_edge=0.03",
+          "evidence": "EV=-0.2325 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1411,11 +1483,15 @@
       "replay": true,
       "model_prob": 0.4919,
       "market_price": 0.71,
-      "expected_value": -0.2281
+      "expected_value": -0.2325
     },
     {
       "event_id": "BT-NBA-1017",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.3747344,
+=======
       "evaluated_at": 1798237321.955705,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1439,7 +1515,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0397 min_edge=0.03",
+          "evidence": "EV=-0.0444 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1494,11 +1570,15 @@
       "replay": true,
       "model_prob": 0.6703,
       "market_price": 0.7,
-      "expected_value": -0.0397
+      "expected_value": -0.0444
     },
     {
       "event_id": "BT-NBA-1018",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.3995938,
+=======
       "evaluated_at": 1798237321.971493,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1522,7 +1602,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.2442 min_edge=0.03",
+          "evidence": "EV=0.2368 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1577,11 +1657,15 @@
       "replay": true,
       "model_prob": 0.7142,
       "market_price": 0.46,
-      "expected_value": 0.2442
+      "expected_value": 0.2368
     },
     {
       "event_id": "BT-NBA-1019",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.4250731,
+=======
       "evaluated_at": 1798237321.987373,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1605,7 +1689,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.2106 min_edge=0.03",
+          "evidence": "EV=0.2036 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1660,11 +1744,15 @@
       "replay": true,
       "model_prob": 0.6406,
       "market_price": 0.42,
-      "expected_value": 0.2106
+      "expected_value": 0.2036
     },
     {
       "event_id": "BT-NFL-2000",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.452879,
+=======
       "evaluated_at": 1798237322.0033493,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1688,7 +1776,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0244 min_edge=0.03",
+          "evidence": "EV=-0.0319 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1743,11 +1831,15 @@
       "replay": true,
       "model_prob": 0.4956,
       "market_price": 0.51,
-      "expected_value": -0.0244
+      "expected_value": -0.0319
     },
     {
       "event_id": "BT-NFL-2001",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.4776862,
+=======
       "evaluated_at": 1798237322.0193636,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1771,7 +1863,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0135 min_edge=0.03",
+          "evidence": "EV=-0.0209 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1826,11 +1918,15 @@
       "replay": true,
       "model_prob": 0.5365,
       "market_price": 0.54,
-      "expected_value": -0.0135
+      "expected_value": -0.0209
     },
     {
       "event_id": "BT-NFL-2002",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.5034306,
+=======
       "evaluated_at": 1798237322.0355706,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1854,7 +1950,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1848 min_edge=0.03",
+          "evidence": "EV=0.1775 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1909,11 +2005,15 @@
       "replay": true,
       "model_prob": 0.6448,
       "market_price": 0.45,
-      "expected_value": 0.1848
+      "expected_value": 0.1775
     },
     {
       "event_id": "BT-NFL-2003",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.529244,
+=======
       "evaluated_at": 1798237322.051885,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1937,7 +2037,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0807 min_edge=0.03",
+          "evidence": "EV=-0.0882 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1992,11 +2092,15 @@
       "replay": true,
       "model_prob": 0.4393,
       "market_price": 0.51,
-      "expected_value": -0.0807
+      "expected_value": -0.0882
     },
     {
       "event_id": "BT-NFL-2004",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.5553918,
+=======
       "evaluated_at": 1798237322.067801,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2020,7 +2124,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0622 min_edge=0.03",
+          "evidence": "EV=0.0548 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -2075,11 +2179,15 @@
       "replay": true,
       "model_prob": 0.6022,
       "market_price": 0.53,
-      "expected_value": 0.0622
+      "expected_value": 0.0548
     },
     {
       "event_id": "BT-NFL-2005",
+<<<<<<< HEAD
+      "evaluated_at": 1798237402.5796306,
+=======
       "evaluated_at": 1798237322.0837922,
+>>>>>>> origin/main
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2103,7 +2211,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0346 min_edge=0.03",
+          "evidence": "EV=-0.0420 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -2158,7 +2266,7 @@
       "replay": true,
       "model_prob": 0.4554,
       "market_price": 0.48,
-      "expected_value": -0.0346
+      "expected_value": -0.042
     }
   ]
 }

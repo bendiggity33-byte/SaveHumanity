@@ -1,6 +1,10 @@
 # RANKINGS — BEST TRADES & BEST EVENT TYPES
 
+<<<<<<<< HEAD:reports/snapshots/RANKINGS__sh-5d65d4ff16ffdd1d.md
+_Generated 2026-12-25 22:23:18Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+========
 _Generated 2026-12-25 22:19:13Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+>>>>>>>> origin/main:reports/snapshots/RANKINGS__sh-0a8279e94f34260c.md
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 

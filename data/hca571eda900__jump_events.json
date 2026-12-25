@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
+  "generated_at": 1798237402.64646,
+=======
   "generated_at": 1798237328.0582874,
+>>>>>>> origin/main
   "provenance": {
     "source": "simulated_seed",
     "note": "Price-vs-time seed paths generated deterministically from the seeded market prices so the time/price analytics and jump detector have input offline. Every row is labelled simulated_seed. Live runs replace this with real Kalshi demo orderbook snapshots from the WebSocket feed.",

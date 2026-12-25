@@ -19,10 +19,12 @@ from h3ddd1ed648b__config import (
     DATA_DIR,
     SPORTS_UNIVERSES,
     DOCS_DIR,
-    FEES_PER_CONTRACT,
+    FEE_MIN_PER_ORDER,
+    FEE_RATE,
     MEASURED_HOME_WIN_RATE,
     MIN_EDGE,
     MIN_LIQUIDITY_CONTRACTS,
+    MIN_MARKET_PRICE,
     MONTE_CARLO_SIMS,
     PROJECT_ROOT,
     REPORTS_DIR,
@@ -463,7 +465,11 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             seed=abs(hash(gid)) % 100000,
             injury_adjustments=adj,
         )
-        market_prob = market_price + FEES_PER_CONTRACT
+        # Kalshi fee: 0.07 x price x (1 - price) per contract, 1c minimum per order.
+        contracts_estimate = max(int((bankroll * 0.01) / max(market_price, 0.01)), 1)
+        fee_per_contract = max(FEE_RATE * market_price * (1.0 - market_price),
+                               FEE_MIN_PER_ORDER / contracts_estimate)
+        market_prob = market_price + fee_per_contract
         model_home = sim["blend_win_prob"]
         model_prob = model_home if side == "home" else 1.0 - model_home
         ev = model_prob - market_prob
@@ -484,7 +490,7 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
         injury_note = game.get("injury_note", "no key-player changes")
 
         liq = int(game.get("liquidity", 0))
-        liquidity_ok = liq >= MIN_LIQUIDITY_CONTRACTS
+        liquidity_ok = liq >= MIN_LIQUIDITY_CONTRACTS and market_price >= MIN_MARKET_PRICE
 
         sizing = size_position(
             bankroll=bankroll,
@@ -522,7 +528,7 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             rest_ok=rest_ok,
             rest_note=rest_note,
             liquidity_ok=liquidity_ok,
-            liquidity_note=f"book depth={liq} min={MIN_LIQUIDITY_CONTRACTS}",
+            liquidity_note=f"book depth={liq} min={MIN_LIQUIDITY_CONTRACTS}; price=${market_price:.2f} floor=${MIN_MARKET_PRICE:.2f}",
             reward_risk=sizing["reward_risk"],
             preregistration_exists=prereg_exists,
             ledger_hash_published=prereg_exists,
@@ -809,7 +815,8 @@ def run_backtest(stats: dict, results: dict, injuries: dict, n_sims: int = MONTE
         price = float(game.get("market_yes_price", 0.5))
         adj = [injury_adjustment(p, p["team"]) for p in injury_rows if p["team"] in (home["team"], away["team"])]
         sim = simulate_game(home, away, home_edge, price, n_sims=n_sims, seed=abs(hash(gid)) % 99991, injury_adjustments=adj)
-        ev = sim["blend_win_prob"] - (price + FEES_PER_CONTRACT)
+        bt_fee = max(FEE_RATE * price * (1.0 - price), FEE_MIN_PER_ORDER / max(int(round(1000 * 0.01 / max(price, 0.01))), 1))
+        ev = sim["blend_win_prob"] - (price + bt_fee)
         exp_home = expected_home_win_prob(home, away, home_edge) * home["home_games"]
         luck_home = luck_zscore(home["home_wins"], exp_home, home["home_games"])
         luck_away_games = max(away["season_games"] - away["home_games"], 1)

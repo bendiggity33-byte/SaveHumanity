@@ -7,7 +7,11 @@
   "settled_positions": 0,
   "realized_pnl_usd": 0,
   "win_rate": 0.0,
+<<<<<<< HEAD
+  "updated_at": 1798237402.6461198,
+=======
   "updated_at": 1798237328.0131505,
+>>>>>>> origin/main
   "demo_only": true,
   "order_mode": "demo_api",
   "exchange": {
