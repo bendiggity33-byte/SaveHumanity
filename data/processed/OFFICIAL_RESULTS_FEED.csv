@@ -1,0 +1,7 @@
+date,sport,home_team,away_team,home_score,away_score,q1_home,q1_away,q2_home,q2_away,q3_home,q3_away,q4_home,q4_away,ot_home,ot_away,source_url,retrieved_at,sha256,verified_final
+2026-12-24,NBA,Boston (SYN),New York (SYN),118,110,31,29,29,27,29,27,29,27,,,SYNTHETIC_FIXTURE,,,True
+2026-12-23,NBA,New York (SYN),Boston (SYN),105,112,27,28,26,28,26,28,26,28,,,SYNTHETIC_FIXTURE,,,True
+2026-12-22,NBA,Los Angeles (SYN),Chicago (SYN),121,119,31,32,30,29,30,29,30,29,,,SYNTHETIC_FIXTURE,,,True
+2026-12-21,NBA,Chicago (SYN),Los Angeles (SYN),108,104,27,26,27,26,27,26,27,26,,,SYNTHETIC_FIXTURE,,,True
+2026-12-20,NFL,Denver (SYN),Miami (SYN),27,20,9,5,6,5,6,5,6,5,,,SYNTHETIC_FIXTURE,,,True
+2026-12-19,NFL,Miami (SYN),Denver (SYN),24,23,6,8,6,5,6,5,6,5,,,SYNTHETIC_FIXTURE,,,True

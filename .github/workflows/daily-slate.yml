@@ -1,0 +1,43 @@
+name: Daily slate — simulate, gate, report
+
+# Daily: collect ESPN scoreboards/standings + Kalshi demo game markets,
+# run both estimators, apply the 10 validation gates, publish picks to the
+# ledger before start, write dry-run/demo orders per policy, regenerate
+# reports + dashboard data. Orders send ONLY if KALSHI_DEMO_LIVE=1 is set
+# as a repository variable AND demo secrets exist.
+# Rebuild happens inside the pipeline; opportunities whose data fails the
+# freshness/provenance gates are NO_TRADE — there is no ungated path.
+
+on:
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  slate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Freeze strategy pre-registrations (hash-stamped in ledger)
+        run: python3 -c "from savehumanity.strategies import DEFAULT_STRATEGIES, freeze_preregistrations; from savehumanity.ledger import Ledger; from pathlib import Path; print(freeze_preregistrations(DEFAULT_STRATEGIES, Path('.'), ledger=Ledger(Path('data'))))"
+      - name: Daily slate run (live demo collection)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_DEMO_LIVE: ${{ vars.KALSHI_DEMO_LIVE || '0' }}
+          NBA_INJURY_PDF_URL: ${{ vars.NBA_INJURY_PDF_URL || '' }}
+        run: python3 -m savehumanity.pipeline --mode live --branch ${{ github.ref_name }}
+      - name: Commit slate outputs
+        run: |
+          git config user.name "savehumanity-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "daily-slate: projections/gates + reports refresh [skip ci]" && git push; fi

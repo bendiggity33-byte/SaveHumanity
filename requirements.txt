@@ -1,0 +1,4 @@
+# SaveHumanity runtime dependencies. The core pipeline is stdlib-only except
+# Kalshi request signing (Ed25519/RSA-PSS), which needs `cryptography`.
+# GitHub Actions workflows install this file before every run.
+cryptography>=42.0

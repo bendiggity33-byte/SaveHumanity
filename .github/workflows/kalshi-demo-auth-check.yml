@@ -1,0 +1,38 @@
+name: Kalshi demo — read-only auth check (FIRST RUN)
+
+# Purpose: verify KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets authenticate
+# against the Kalshi DEMO API. Read-only only (balance + positions GETs).
+# No orders are ever placed by this workflow.
+# Run manually: Actions tab -> this workflow -> Run workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Read-only authentication check (demo only)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 -m savehumanity.auth_check | tee auth-check.log
+          # auth_check exits 2 when secrets are absent — surface clearly, don't fake green
+          test ${PIPESTATUS[0]} -eq 0 || test ${PIPESTATUS[0]} -eq 2
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auth-check-log
+          path: auth-check.log
+          if-no-files-found: ignore
