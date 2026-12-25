@@ -10,6 +10,11 @@ Frozen in the tamper-evident ledger (`state/hash-ledger__sh-09207668e4014150.jso
 - **Settlement:** official final score / Kalshi demo resolution; settle only after verified finals; ties never settle; stake returned per outcome on the backed side.
 - **Parlay rule:** 9-of-last-10-clearing players form candidates; price = Gaussian-copula at measured ρ, naive product printed alongside.
 
+## SH-EXIT-v1 (frozen; paper-evaluation only)
+- **Signal:** tracked backed-side price move ≥15¢ from entry (exit-review flag).
+- **Rule:** v1 entries still hold to settlement; exits are paper-evaluated against the hold counterfactual until ≥30 settled paper exits exist, then a reviewed v2 may go live under its own pre-registration.
+- **Settlement:** paper exit at flagged price; official-final settlement unchanged for counterfactual.
+
 ## Future (require new pre-registrations before any bet)
 - SH-SIM-GATE-v2: gate ablation outcome (Suggestions #1) — thresholds set only from ≥100 settled picks.
 - SH-WX-REV-v1: weather forecast-revision trading rule (Suggestions #5) — needs live NWS+Kalshi lag measurement first.

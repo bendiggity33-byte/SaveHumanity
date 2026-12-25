@@ -71,6 +71,8 @@ class MarketQuote:
     yes_ask: float | None = None
     close_time: datetime | None = None
     event_ticker: str = ""
+    total_line: float | None = None        # full-game totals line (points)
+    total_over_price: float | None = None  # market price for OVER the total""
     # provenance
     source: str = "sample"         # official | exchange | sample
     source_url: str = ""

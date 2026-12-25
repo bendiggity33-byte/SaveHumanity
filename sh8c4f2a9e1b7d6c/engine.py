@@ -40,6 +40,7 @@ from .simulation import (
     prop_over_probability,
     simulate_game,
     simulate_prop_mc,
+    total_over_probability,
 )
 from .staking import expected_value_per_unit, size_bet
 
@@ -53,6 +54,16 @@ PREREG_SPEC = {
                  "Kalshi demo: weather, culture, crypto, elections, politics, tech/science, mentions, economics, commodities, finance, companies, perps, invest"],
     "settlement_rule": "Official final score / Kalshi demo market result; settle only after verified finals; outcome_yes for the backed side.",
     "staking": "1-unit confidence system, 0.5-2.0 units (staking.py); demo dollars only.",
+}
+
+EXIT_PREREG_SPEC = {
+    "strategy_id": "SH-EXIT-v1",
+    "hypothesis": "Exits triggered at +/-15c adverse/favourable moves vs entry improve paper ROI vs hold-to-settle.",
+    "signal": "tracked backed-side price move >= 15c from entry (tracker.evaluate_exit_review, 15c variant)",
+    "thresholds": "flag at 15c; v1 (SH-SIM-GATE-v1) remains hold-to-settlement — flags are paper-evaluated only until this spec's own >=30 settled exits exist",
+    "universe": "same as SH-SIM-GATE-v1",
+    "settlement_rule": "paper exit at flagged price; settled picks still settle from official finals for the hold-to-settle counterfactual",
+    "staking": "same 1-unit confidence sizes as entry; no re-entry",
 }
 
 
@@ -85,6 +96,7 @@ def load_sample_slate(path: Path) -> tuple[list[GameInput], dict]:
                 ticker=m["ticker"], category=m["category"], yes_price=m["yes_price"],
                 yes_bid=m.get("yes_bid"), yes_ask=m.get("yes_ask"),
                 event_ticker=m.get("event_ticker", ""), source=m.get("source", "sample"),
+                total_line=m.get("total_line"), total_over_price=m.get("total_over_price"),
                 source_url=m.get("source_url", ""), retrieved_at=retrieved,
             ),
         ))
@@ -127,6 +139,7 @@ def run_cycle(games: list[GameInput], arenas: dict, ledger: Ledger,
     now = now or utcnow()
     res = CycleResult()
     ledger.freeze_preregistration(STRATEGY_ID, PREREG_SPEC)
+    ledger.freeze_preregistration("SH-EXIT-v1", EXIT_PREREG_SPEC)  # frozen before any exit evaluation
     open_tickers = {t["ticker"] for t in _read_jsonl(trade_log_path)
                     if t.get("status") in ("OPEN", "PAPER_SAMPLE")}
     all_players: list[PlayerInput] = []
@@ -189,6 +202,12 @@ def run_cycle(games: list[GameInput], arenas: dict, ledger: Ledger,
             "confidence": round(stake.confidence, 3),
             "kelly_fraction_reporting_only": round(stake.kelly_fraction, 4),
             "detail_a": est_a.detail, "detail_b": est_b.detail,
+            "totals": ({"total_line": game.market.total_line,
+                        "model_total_mean": round(sim.total_mean, 2),
+                        "p_over": round(total_over_probability(sim.total_mean, cfg.sim.total_sd, game.market.total_line), 4),
+                        "market_over_price": game.market.total_over_price,
+                        "edge_over": round(total_over_probability(sim.total_mean, cfg.sim.total_sd, game.market.total_line) - game.market.total_over_price, 4)}
+                       if (game.market and game.market.total_line is not None and game.market.total_over_price is not None) else None),
         }
         res.game_evals.append(decision)
 

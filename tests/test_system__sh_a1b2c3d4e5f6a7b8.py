@@ -333,3 +333,20 @@ class TestTimePriceAndWeatherLag(unittest.TestCase):
         out = revision_lag_backtest(rows, lags_minutes=(0, 180))
         self.assertEqual(out[0]["lag_minutes"], 0)
         self.assertGreater(out[0]["mean_edge_capture"], out[1]["mean_edge_capture"])
+
+
+class TestTotalsAndExitPrereg(unittest.TestCase):
+    def test_total_over_probability(self):
+        from sh8c4f2a9e1b7d6c.simulation import total_over_probability
+        self.assertAlmostEqual(total_over_probability(224.0, 18.0, 224.0), 0.5, places=9)
+        self.assertGreater(total_over_probability(224.0, 18.0, 210.0), 0.75)
+
+    def test_second_strategy_prereg_coexists(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as d:
+            led = Ledger(Path(d) / "l.jsonl")
+            led.freeze_preregistration("S1", {"signal": "a"})
+            led.freeze_preregistration("S2", {"signal": "b", "thresholds": "15c"})
+            ok, _ = led.verify_chain()
+            self.assertTrue(ok)
+            self.assertIsNotNone(led.preregistration("S2"))

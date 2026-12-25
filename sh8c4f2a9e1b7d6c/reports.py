@@ -106,6 +106,11 @@ def build_report(cycle, *, ledger_ok: str, weather: dict | None,
         L.append(f"- Blend (published underneath, never the headline): p={e['p_blend_beneath']}; "
                  f"market-anchored prior: p={e['p_market_anchored']}; market price: {e['market_price']}; "
                  f"edge {e['edge']:+}; EV per 1 unit: ${e['ev_per_1_unit_demo_usd']} demo.")
+        if e.get("totals"):
+            tt = e["totals"]
+            L.append(f"- **Totals market:** line {tt['total_line']} vs model total {tt['model_total_mean']} "
+                     f"-> P(over)={tt['p_over']} vs market over-price {tt['market_over_price']} (edge {tt['edge_over']:+}). "
+                     f"Entry still gated by the 10-gate verdict below (totals shown for signal research).")
         L.append(f"- Luck z-scores: home {e['luck_home_z']}, away {e['luck_away_z']} "
                  f"(gate refuses |z|>1.5). Rest home {e['rest_home']} / away {e['rest_away']}.")
         L.append(f"- Gate verdict: {e['gate_summary']} · stake {e['stake_units']} units ({e['stake_tier']}), "

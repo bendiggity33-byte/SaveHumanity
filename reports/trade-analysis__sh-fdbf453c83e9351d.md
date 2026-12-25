@@ -1,13 +1,13 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-_Generated 2026-12-25T22:52:13.493339+00:00 by the autonomous cycle (engine.run_cycle). Data provenance: **SAMPLE bundled snapshot — live official feeds + Kalshi demo prices replace this in GitHub Actions; see limitations log.**. Kalshi DEMO only — no real-money orders._
+_Generated 2026-12-25T22:53:15.318412+00:00 by the autonomous cycle (engine.run_cycle). Data provenance: **SAMPLE bundled snapshot — live official feeds + Kalshi demo prices replace this in GitHub Actions; see limitations log.**. Kalshi DEMO only — no real-money orders._
 
 ## 1. Headline result
 
 - Candidates evaluated: **7** games, **21** player props.
 - Demo trades placed/attempted: **6** (settled: 2; demo P&L $17.58; ROI on settled stake: 0.9053; hit rate: 1.0).
 - Kalshi demo auth check (read-only, always first): {'ok': False, 'error': 'KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set (in GitHub Actions these come from secrets)'}
-- Tamper-evident ledger: chain intact: 9 entries, head 042555e1086b...
+- Tamper-evident ledger: chain intact: 10 entries, head ca96ef606a7e...
 
 ## 2. Ranked tables
 
@@ -34,6 +34,7 @@ _Generated 2026-12-25T22:52:13.493339+00:00 by the autonomous cycle (engine.run_
 
 - **HEADLINE confidence signal — estimator disagreement: 0.1572** (A team-rating p=0.5316, B player-minutes p=0.6887).
 - Blend (published underneath, never the headline): p=0.6102; market-anchored prior: p=0.5591; market price: 0.44; edge +0.1191; EV per 1 unit: $2.62 demo.
+- **Totals market:** line 224.5 vs model total 223.86 -> P(over)=0.4858 vs market over-price 0.52 (edge -0.0342). Entry still gated by the 10-gate verdict below (totals shown for signal research).
 - Luck z-scores: home 0.8, away 0.67 (gate refuses |z|>1.5). Rest home {'rest_days': 2, 'back_to_back': False, 'games_last_4d': 2, 'third_game_in_four': False} / away {'rest_days': 0, 'back_to_back': True, 'games_last_4d': 3, 'third_game_in_four': True}.
 - Gate verdict: 7/10 gates passed (70%); allowed=False · stake 1.0 units (C (standard 1 unit)), confidence 0.538, full-Kelly (reporting only) 0.2127.
 
@@ -76,6 +77,7 @@ _Generated 2026-12-25T22:52:13.493339+00:00 by the autonomous cycle (engine.run_
 
 - **HEADLINE confidence signal — estimator disagreement: 0.0198** (A team-rating p=0.5629, B player-minutes p=0.5828).
 - Blend (published underneath, never the headline): p=0.5728; market-anchored prior: p=0.557; market price: 0.52; edge +0.037; EV per 1 unit: $0.7 demo.
+- **Totals market:** line 218.5 vs model total 224.12 -> P(over)=0.6225 vs market over-price 0.49 (edge +0.1325). Entry still gated by the 10-gate verdict below (totals shown for signal research).
 - Luck z-scores: home -0.07, away -0.16 (gate refuses |z|>1.5). Rest home {'rest_days': 3, 'back_to_back': False, 'games_last_4d': 2, 'third_game_in_four': False} / away {'rest_days': 2, 'back_to_back': False, 'games_last_4d': 2, 'third_game_in_four': False}.
 - Gate verdict: 9/10 gates passed (90%); allowed=True · stake 1.0 units (C (standard 1 unit)), confidence 0.585, full-Kelly (reporting only) 0.0771.
 
@@ -174,12 +176,12 @@ _Generated 2026-12-25T22:52:13.493339+00:00 by the autonomous cycle (engine.run_
 
 ## 4. Placed demo trades — entry/exit reasoning
 
-- **KXNBGAME-26DEC25GSWDEN-GSW** entry: entered: 9/10 gates passed (90%); allowed=True; backed NO (Denver Nuggets) anchored p=0.586 vs price 0.53 (edge +0.056); disagreement 0.074; sim p_home=0.422 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `c6d233a34bb3bf44...` client_order_id `sh-d3020e90425f7ad20ed1` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
-- **KXNBGAME-26DEC25NYKMIA-NYK** entry: entered: 9/10 gates passed (90%); allowed=True; backed YES (New York Knicks) anchored p=0.557 vs price 0.52 (edge +0.037); disagreement 0.020; sim p_home=0.559 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `0898543f3e954999...` client_order_id `sh-6e5e7bc609ef0c65bdd9` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
-- **KXNFLGAME-26DEC25KCBUF-KC** entry: entered: 10/10 gates passed (100%); allowed=True; backed NO (Buffalo Bills) anchored p=0.447 vs price 0.39 (edge +0.057); disagreement 0.035; sim p_home=0.541 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `5f5216e98305317f...` client_order_id `sh-994e0ae61cac15ecee91` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
-- **KXNCAAMBGAME-DUKEUCONN-DUKE** entry: entered: 10/10 gates passed (100%); allowed=True; backed NO (UConn Huskies) anchored p=0.410 vs price 0.34 (edge +0.070); disagreement 0.028; sim p_home=0.580 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `84336a2acbd3a8e0...` client_order_id `sh-33a531746125ea0582b3` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
-- **KXNCAAWBGAME-SCIOWA-SC** entry: entered: 9/10 gates passed (90%); allowed=True; backed NO (Iowa Hawkeyes) anchored p=0.335 vs price 0.26 (edge +0.075); disagreement 0.031; sim p_home=0.647 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `eb3daf4db3bb3578...` client_order_id `sh-bd7ca82a5fa5c349b11e` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
-- **KXNCAAGAME-26DEC25UGAOSU-UGA** entry: entered: 9/10 gates passed (90%); allowed=True; backed NO (Ohio State Buckeyes) anchored p=0.451 vs price 0.43 (edge +0.021); disagreement 0.047; sim p_home=0.562 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `8c0090e12dd64062...` client_order_id `sh-be314706d7fee24c9a5d` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
+- **KXNBGAME-26DEC25GSWDEN-GSW** entry: entered: 9/10 gates passed (90%); allowed=True; backed NO (Denver Nuggets) anchored p=0.586 vs price 0.53 (edge +0.056); disagreement 0.074; sim p_home=0.422 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `6681ded57996a878...` client_order_id `sh-d3020e90425f7ad20ed1` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
+- **KXNBGAME-26DEC25NYKMIA-NYK** entry: entered: 9/10 gates passed (90%); allowed=True; backed YES (New York Knicks) anchored p=0.557 vs price 0.52 (edge +0.037); disagreement 0.020; sim p_home=0.559 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `9f856409eadc56cd...` client_order_id `sh-6e5e7bc609ef0c65bdd9` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
+- **KXNFLGAME-26DEC25KCBUF-KC** entry: entered: 10/10 gates passed (100%); allowed=True; backed NO (Buffalo Bills) anchored p=0.447 vs price 0.39 (edge +0.057); disagreement 0.035; sim p_home=0.541 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `4c2c8c4f09cc9612...` client_order_id `sh-994e0ae61cac15ecee91` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
+- **KXNCAAMBGAME-DUKEUCONN-DUKE** entry: entered: 10/10 gates passed (100%); allowed=True; backed NO (UConn Huskies) anchored p=0.410 vs price 0.34 (edge +0.070); disagreement 0.028; sim p_home=0.580 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `03e4ce583c362a7f...` client_order_id `sh-33a531746125ea0582b3` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
+- **KXNCAAWBGAME-SCIOWA-SC** entry: entered: 9/10 gates passed (90%); allowed=True; backed NO (Iowa Hawkeyes) anchored p=0.335 vs price 0.26 (edge +0.075); disagreement 0.031; sim p_home=0.647 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `96383afcaccf25a7...` client_order_id `sh-bd7ca82a5fa5c349b11e` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
+- **KXNCAAGAME-26DEC25UGAOSU-UGA** entry: entered: 9/10 gates passed (90%); allowed=True; backed NO (Ohio State Buckeyes) anchored p=0.451 vs price 0.43 (edge +0.021); disagreement 0.047; sim p_home=0.562 Exit rule: settle at official final / Kalshi demo resolution; no discretionary early exit in v1 pre-registration Pick hash (published pre-tip): `4a4fb9f526c9fce4...` client_order_id `sh-be314706d7fee24c9a5d` order_result={'skipped': 'PAPER_SAMPLE: sample data never reaches the order path'}
 
 ### Exit review (informational flags; v1 rule = hold to settlement)
 
@@ -189,27 +191,27 @@ _No open position has moved >=10c for/against since entry in the tracked series.
 
 | player | team | line | status | adj_mean | p_over_analytic | p_over_MC | cleared_last_10 |
 |---|---|---|---|---|---|---|---|
-| L. James (SAMPLE) | Los Angeles Lakers | 24.5 | active | 25.8 | 0.5844 | 0.5235 | 9 |
-| A. Davis (SAMPLE) | Los Angeles Lakers | 23.5 | active | 24.6 | 0.5807 | 0.5312 | 8 |
-| A. Reaves (SAMPLE) | Los Angeles Lakers | 18.5 | questionable | 13.91 | 0.1389 | 0.1774 | 7 |
-| J. Tatum (SAMPLE) | Boston Celtics | 26.5 | active | 27.03 | 0.5355 | 0.4743 | 8 |
-| J. Brown (SAMPLE) | Boston Celtics | 22.5 | active | 23.38 | 0.5681 | 0.511 | 7 |
-| S. Curry (SAMPLE) | Golden State Warriors | 26.5 | active | 27.65 | 0.5713 | 0.5192 | 8 |
-| A. Wiggins (SAMPLE) | Golden State Warriors | 16.5 | out | 7.0 | 0.0088 | 0.0255 | 8 |
-| N. Jokic (SAMPLE) | Denver Nuggets | 27.5 | active | 28.55 | 0.5535 | 0.507 | 9 |
-| J. Murray (SAMPLE) | Denver Nuggets | 20.5 | active | 21.3 | 0.5611 | 0.5139 | 8 |
-| J. Brunson (SAMPLE) | New York Knicks | 25.5 | active | 26.0 | 0.5362 | 0.4819 | 8 |
-| K. Towns (SAMPLE) | New York Knicks | 22.5 | active | 23.67 | 0.5776 | 0.5272 | 8 |
-| T. Herro (SAMPLE) | Miami Heat | 21.5 | active | 22.47 | 0.573 | 0.523 | 8 |
-| B. Adebayo (SAMPLE) | Miami Heat | 18.5 | active | 19.02 | 0.5427 | 0.4917 | 7 |
-| P. Mahomes passing yards (SAMPLE) | Kansas City Chiefs | 249.5 | active | 259.75 | 0.5964 | 0.4863 | 9 |
-| J. Allen passing yards (SAMPLE) | Buffalo Bills | 259.5 | active | 271.0 | 0.5947 | 0.4897 | 9 |
-| C. Flagg-style FR (SAMPLE) | Duke Blue Devils | 18.5 | active | 19.35 | 0.5766 | 0.5208 | 9 |
-| Huskies lead G (SAMPLE) | UConn Huskies | 17.5 | active | 18.17 | 0.5654 | 0.5164 | 8 |
-| Gamecocks F (SAMPLE) | South Carolina Gamecocks | 16.5 | active | 17.67 | 0.6155 | 0.5641 | 10 |
-| Hawkeyes G (SAMPLE) | Iowa Hawkeyes | 20.5 | doubtful | 10.58 | 0.0065 | 0.0295 | 9 |
-| Bulldogs QB passing yards (SAMPLE) | Georgia Bulldogs | 259.5 | active | 270.75 | 0.5873 | 0.493 | 9 |
-| Buckeyes QB passing yards (SAMPLE) | Ohio State Buckeyes | 251.5 | active | 264.0 | 0.6049 | 0.5025 | 9 |
+| L. James (SAMPLE) | Los Angeles Lakers | 24.5 | active | 25.8 | 0.5844 | 0.5277 | 9 |
+| A. Davis (SAMPLE) | Los Angeles Lakers | 23.5 | active | 24.6 | 0.5807 | 0.5252 | 8 |
+| A. Reaves (SAMPLE) | Los Angeles Lakers | 18.5 | questionable | 13.91 | 0.1389 | 0.1822 | 7 |
+| J. Tatum (SAMPLE) | Boston Celtics | 26.5 | active | 27.03 | 0.5355 | 0.4827 | 8 |
+| J. Brown (SAMPLE) | Boston Celtics | 22.5 | active | 23.38 | 0.5681 | 0.5111 | 7 |
+| S. Curry (SAMPLE) | Golden State Warriors | 26.5 | active | 27.65 | 0.5713 | 0.5205 | 8 |
+| A. Wiggins (SAMPLE) | Golden State Warriors | 16.5 | out | 7.0 | 0.0088 | 0.0253 | 8 |
+| N. Jokic (SAMPLE) | Denver Nuggets | 27.5 | active | 28.55 | 0.5535 | 0.5129 | 9 |
+| J. Murray (SAMPLE) | Denver Nuggets | 20.5 | active | 21.3 | 0.5611 | 0.5119 | 8 |
+| J. Brunson (SAMPLE) | New York Knicks | 25.5 | active | 26.0 | 0.5362 | 0.4793 | 8 |
+| K. Towns (SAMPLE) | New York Knicks | 22.5 | active | 23.67 | 0.5776 | 0.5335 | 8 |
+| T. Herro (SAMPLE) | Miami Heat | 21.5 | active | 22.47 | 0.573 | 0.5254 | 8 |
+| B. Adebayo (SAMPLE) | Miami Heat | 18.5 | active | 19.02 | 0.5427 | 0.4993 | 7 |
+| P. Mahomes passing yards (SAMPLE) | Kansas City Chiefs | 249.5 | active | 259.75 | 0.5964 | 0.4914 | 9 |
+| J. Allen passing yards (SAMPLE) | Buffalo Bills | 259.5 | active | 271.0 | 0.5947 | 0.4954 | 9 |
+| C. Flagg-style FR (SAMPLE) | Duke Blue Devils | 18.5 | active | 19.35 | 0.5766 | 0.525 | 9 |
+| Huskies lead G (SAMPLE) | UConn Huskies | 17.5 | active | 18.17 | 0.5654 | 0.5183 | 8 |
+| Gamecocks F (SAMPLE) | South Carolina Gamecocks | 16.5 | active | 17.67 | 0.6155 | 0.5585 | 10 |
+| Hawkeyes G (SAMPLE) | Iowa Hawkeyes | 20.5 | doubtful | 10.58 | 0.0065 | 0.0286 | 9 |
+| Bulldogs QB passing yards (SAMPLE) | Georgia Bulldogs | 259.5 | active | 270.75 | 0.5873 | 0.4932 | 9 |
+| Buckeyes QB passing yards (SAMPLE) | Ohio State Buckeyes | 251.5 | active | 264.0 | 0.6049 | 0.5032 | 9 |
 
 9-of-10 parlay candidates: [{'player': 'Gamecocks F (SAMPLE)', 'team': 'South Carolina Gamecocks', 'line': 16.5, 'cleared_last_10': 10, 'hit_rate_last10': 1.0, 'status': 'active'}, {'player': 'Buckeyes QB passing yards (SAMPLE)', 'team': 'Ohio State Buckeyes', 'line': 251.5, 'cleared_last_10': 9, 'hit_rate_last10': 0.9, 'status': 'active'}, {'player': 'Bulldogs QB passing yards (SAMPLE)', 'team': 'Georgia Bulldogs', 'line': 259.5, 'cleared_last_10': 9, 'hit_rate_last10': 0.9, 'status': 'active'}, {'player': 'C. Flagg-style FR (SAMPLE)', 'team': 'Duke Blue Devils', 'line': 18.5, 'cleared_last_10': 9, 'hit_rate_last10': 0.9, 'status': 'active'}]
 **Priced with measured rho=-0.492: copula P(all hit)=0.1261 vs naive product=0.1261** (correlation adjustment 0.0). Both prices printed — the price is never withheld.
@@ -234,8 +236,8 @@ Revision-lag backtest (mean model-edge still available after the lag):
 
 ## 7. Settlement & resolutions
 
-- KXNBGAME-26DEC25GSWDEN-GSW: outcome_yes=1, P&L $8.46 demo, settled from official finals, ledger `2178fcc484ad1960...` at 2026-12-25T22:52:14.030873+00:00
-- KXNBGAME-26DEC25NYKMIA-NYK: outcome_yes=1, P&L $9.12 demo, settled from official finals, ledger `042555e1086bebee...` at 2026-12-25T22:52:14.030989+00:00
+- KXNBGAME-26DEC25GSWDEN-GSW: outcome_yes=1, P&L $8.46 demo, settled from official finals, ledger `adfc438cc45cd11e...` at 2026-12-25T22:53:15.881831+00:00
+- KXNBGAME-26DEC25NYKMIA-NYK: outcome_yes=1, P&L $9.12 demo, settled from official finals, ledger `ca96ef606a7e1987...` at 2026-12-25T22:53:15.881937+00:00
 - KXNBGAME-26DEC24LALBOS-LAL: resolved yes at 2026-12-25T05:30:00+00:00 — SAMPLE bundled snapshot — live runs settle from Kalshi demo market result + official finals
 
 ## 8. Price-as-a-function-of-time & sharp jumps (>= $0.10)

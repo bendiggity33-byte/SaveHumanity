@@ -167,7 +167,9 @@
         "yes_ask": 0.45,
         "event_ticker": "KXNBGAME-26DEC25LALBOS",
         "source": "sample",
-        "source_url": "KALSHI_DEMO_MARKET_SAMPLE"
+        "source_url": "KALSHI_DEMO_MARKET_SAMPLE",
+        "total_line": 224.5,
+        "total_over_price": 0.52
       }
     },
     {
@@ -449,7 +451,9 @@
         "yes_ask": 0.53,
         "event_ticker": "KXNBGAME-26DEC25NYKMIA",
         "source": "sample",
-        "source_url": "KALSHI_DEMO_MARKET_SAMPLE"
+        "source_url": "KALSHI_DEMO_MARKET_SAMPLE",
+        "total_line": 218.5,
+        "total_over_price": 0.49
       }
     },
     {

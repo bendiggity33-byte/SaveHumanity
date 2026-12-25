@@ -102,3 +102,8 @@ def simulate_prop_mc(p: PlayerInput, cfg: SimConfig) -> float:
         sd = max(cfg.player_sd_floor, p.season_sd)
         hits += 1 if rng.gauss(mu, sd) > p.line else 0
     return hits / cfg.n_sims
+
+
+def total_over_probability(total_mean: float, total_sd: float, line: float) -> float:
+    """Analytic P(combined score > totals line) under the normal total model."""
+    return 1.0 - norm_cdf((line - total_mean) / max(total_sd, 1e-9))
