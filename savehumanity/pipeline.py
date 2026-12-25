@@ -209,30 +209,8 @@ def _collect(conn, cfg, kalshi_client, summary) -> dict:
     client = kalshi_client or _client_from_env(summary, conn)
     fetched = 0
     if client is not None:
-        try:
-            resp = client.get_markets(status="open", limit=100)
-            for m in resp.get("markets", []):
-                ticker = m.get("ticker")
-                if not ticker:
-                    continue
-                to_c = lambda v: (v / 100.0) if isinstance(v, (int, float)) and v > 1 else v
-                conn.execute(
-                    "INSERT OR REPLACE INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
-                    "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,source,retrieved_at) "
-                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (ticker, m.get("event_ticker"), m.get("series_ticker"), m.get("title"),
-                     categorize_series(m.get("series_ticker") or ticker, cfg), None,
-                     to_c(m.get("yes_bid")), to_c(m.get("yes_ask")), to_c(m.get("yes_mid")),
-                     to_c(m.get("last_price")), m.get("open_interest"), m.get("volume"),
-                     m.get("close_time"), "kalshi_demo", time.time()))
-                fetched += 1
-            conn.commit()
-            summary["kalshi_markets_fetched"] = fetched
-        except Exception as e:
-            summary["errors"].append(f"Kalshi market fetch failed: {e}")
-            log_limitation(conn, "kalshi", f"collect-mode market fetch failed: {e}",
-                           "ticks recorded from last known markets only (stale)",
-                           "retry next poll; check demo host reachability", status="open")
+        from .kalshi_markets import ingest_kalshi_markets
+        fetched = ingest_kalshi_markets(conn, client, cfg, summary)
     _record_price_ticks(conn, client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
@@ -538,6 +516,9 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
             log_limitation(conn, "kalshi", f"live auth failed: {e}", "market ingest skipped",
                            "verify secrets; demo hosts reachable only from Actions egress", status="open")
             return False
+    if client is not None:  # real DEMO markets + prices (public endpoint, paged)
+        from .kalshi_markets import ingest_kalshi_markets
+        ingest_kalshi_markets(conn, client, cfg, summary)
     official_ok = False
     # Official NBA traditional/opponent/advanced re-cut (three pages per spec)
     try:
