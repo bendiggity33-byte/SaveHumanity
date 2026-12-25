@@ -60,7 +60,8 @@
 
 ## Coordination
 - GitHub Issues: https://github.com/bendiggity33-byte/SaveHumanity/issues (agent claims logged there + in docs/07)
-- GitHub Project board: to be created in web UI (Limitation L4, docs/05) — link it here when created.
+- GitHub Issues (coordination): #10 Kalshi demo auth verification https://github.com/bendiggity33-byte/SaveHumanity/issues/10 · #11 NFL/NCAA feeds + arena verification https://github.com/bendiggity33-byte/SaveHumanity/issues/11
+- GitHub Project board: createProjectV2 attempted 2026-12-25 -> FORBIDDEN (integration token lacks project scope, Limitation L4); create in web UI and link here.
 
 ## Verification
 Local link check (all relative targets exist) + 17 unit tests + sample pipeline run:
