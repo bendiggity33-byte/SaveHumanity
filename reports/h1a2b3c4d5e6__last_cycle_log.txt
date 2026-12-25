@@ -43,9 +43,9 @@
         }
       ],
       "balance_dollars": "9870.0237",
-      "portfolio_value": 450549,
-      "portfolio_value_dollars": "4505.4944",
-      "updated_ts": 1798238050
+      "portfolio_value": 449552,
+      "portfolio_value_dollars": "4495.5289",
+      "updated_ts": 1798238547
     }
   },
   "positions": {
@@ -4476,7 +4476,7 @@ otal_cost_shares_fp": "2.00"
           ]
         }
       },
-      "checked_at": 1798238212.6762404
+      "checked_at": 1798238709.9989989
     },
     "limitations_logged": 14,
     "time_price_events": 5,
