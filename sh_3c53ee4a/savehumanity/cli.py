@@ -699,16 +699,38 @@ def cmd_weather_track(_args) -> int:
 
     cfg = Config.from_env()
     store = _store()
+    raw_keys: list[str] = []
     try:
         client = KalshiDemoClient(cfg)
         markets = []
         cursor = None
         for _page in range(5):  # first page is illiquid parlays; weather sits deeper
             payload = client.list_markets(limit=200, cursor=cursor)
+            if not raw_keys and payload.get("markets"):
+                raw_keys = sorted(payload["markets"][0].keys())
             markets.extend(normalize_markets(payload))
             cursor = payload.get("cursor")
             if not cursor:
                 break
+        # Category often lives on the EVENT in current payloads (markets list
+        # category was empty x1000 in run 51860684540) — scan events too.
+        try:
+            ev_payload = client.list_events(limit=100)
+            seen_t = {q.ticker for q in markets}
+            ev_keys = sorted(ev_payload.get("events", [{}])[0].keys()) if ev_payload.get("events") else []
+            for ev in ev_payload.get("events", []) or []:
+                for m in ev.get("markets", []) or []:
+                    qs = normalize_markets({"markets": [m]})
+                    for q in qs:
+                        if q.ticker not in seen_t:
+                            if not q.category:
+                                q.category = str(ev.get("category", ""))
+                            markets.append(q)
+                            seen_t.add(q.ticker)
+            store.log_finding(now_iso(), "weather_track_events_scan",
+                              f"event_keys={ev_keys} markets_now={len(markets)}")
+        except Exception as e:
+            store.log_finding(now_iso(), "weather_track_events_failure", str(e))
     except Exception as e:
         store.log_finding(now_iso(), "weather_track_poll_failure", str(e))
         print(f"weather-track: Kalshi poll unavailable ({e}); nothing to track this run")
@@ -718,6 +740,7 @@ def cmd_weather_track(_args) -> int:
     tickers = [q.ticker for q in markets]
     ticks_by = {t: store.ticks(t) for t in tickers}
     summary = track_weather(markets, ticks_by, DATA / "weather" / "snapshots")
+    summary["raw_market_keys"] = raw_keys
     store.log_finding(now_iso(), "weather_track", json.dumps(summary, default=str)[:400])
     lines = ["# WEATHER TRACKING (NWS revisions × Kalshi demo weather markets)", "",
              f"_Generated {now_iso()} UTC · event-time approximation flagged in lag rows_",
@@ -729,6 +752,8 @@ def cmd_weather_track(_args) -> int:
         lines.append(f"- Categories seen: {summary['categories_seen']}")
     if summary.get("series_seen_top"):
         lines.append(f"- Series seen (top): {summary['series_seen_top']}")
+    if summary.get("raw_market_keys"):
+        lines.append(f"- Raw market payload keys: {summary['raw_market_keys']}")
     lines.append("")
     if summary["lag_events"]:
         lines += ["| Ticker | City | Revisions | Median half-reaction (min) |",

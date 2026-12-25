@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "24251147c2dc09a35492465713e30fde06041cd8280c03114e8466cebbc43e90",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-24251147c2dc09a3.json",
+      "sha256_full": "23cf0994f3254072413b094e262f3270b305837684f1a997e0b9daa631101174",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-23cf0994f3254072.json",
       "windows_safe": true
     },
     {
@@ -51,8 +51,8 @@
     },
     {
       "path": "data/official/results_feed.json",
-      "sha256_full": "391b7fcd8204d10c630cf75e7d5389cfb70285da7a54a6912010273daaf717df",
-      "uid_sibling_name": "results-feed__sh3c53ee4a-391b7fcd8204d10c.json",
+      "sha256_full": "a02d322a25968b68fe5543feafd93a3ef1406dc93ce0cd91d7d516dac05edc79",
+      "uid_sibling_name": "results-feed__sh3c53ee4a-a02d322a25968b68.json",
       "windows_safe": true
     },
     {
@@ -81,8 +81,8 @@
     },
     {
       "path": "data/runtime/findings.json",
-      "sha256_full": "dca8068a77462c86f8031670c3929c976ee3ffdf24f7c34fd37bf953e9290ebb",
-      "uid_sibling_name": "findings__sh3c53ee4a-dca8068a77462c86.json",
+      "sha256_full": "06ab4537537e7983b04815402335e6d88f2c7f72d32c9df7026ad1b33d34420b",
+      "uid_sibling_name": "findings__sh3c53ee4a-06ab4537537e7983.json",
       "windows_safe": true
     },
     {
@@ -137,6 +137,12 @@
       "path": "reports/daily-slate__sh3c53ee4a-10fc601b11f4ae76.md",
       "sha256_full": "10fc601b11f4ae76b7ac91469618a0280242bbcd95ba0b4a78874d7c6443bf8d",
       "uid_sibling_name": "daily-slate-sh3c53ee4a-10fc601b11f4ae76__sh3c53ee4a-10fc601b11f4ae76.md",
+      "windows_safe": true
+    },
+    {
+      "path": "reports/daily-slate__sh3c53ee4a-27ebc14c1e407435.md",
+      "sha256_full": "27ebc14c1e407435f8d4eae6aafca97619987c341eea404ac6a8574593d47234",
+      "uid_sibling_name": "daily-slate-sh3c53ee4a-27ebc14c1e407435__sh3c53ee4a-27ebc14c1e407435.md",
       "windows_safe": true
     },
     {
@@ -254,6 +260,18 @@
       "windows_safe": true
     },
     {
+      "path": "reports/trade-analysis-live-slate__sh3c53ee4a-f51ef282663a7a6d.md",
+      "sha256_full": "f51ef282663a7a6da8c1950af1a50f8dcb8787ccc692cb135b62b98f7eae08af",
+      "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-f51ef282663__sh3c53ee4a-f51ef282663a7a6d.md",
+      "windows_safe": true
+    },
+    {
+      "path": "reports/weather-track__sh3c53ee4a-636ed2cd3348faf0.md",
+      "sha256_full": "636ed2cd3348faf02c95d1af724acbb06d1456f1ef770adf5110d76e1497981d",
+      "uid_sibling_name": "weather-track-sh3c53ee4a-636ed2cd3348faf0__sh3c53ee4a-636ed2cd3348faf0.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/weather-track__sh3c53ee4a-a7495cdb5c5b22c8.md",
       "sha256_full": "a7495cdb5c5b22c89526d097c9811c015121dfa3e537fa889c548ac9f34bf143",
       "uid_sibling_name": "weather-track-sh3c53ee4a-a7495cdb5c5b22c8__sh3c53ee4a-a7495cdb5c5b22c8.md",
@@ -297,8 +315,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "90c6e97a53f415f8e7905c14bfd40c41d102ddac703ce16b2222a87bad04b684",
-      "uid_sibling_name": "cli__sh3c53ee4a-90c6e97a53f415f8.py",
+      "sha256_full": "02fbc00fa30f2a23cd8c21191fd14de08daefc0c56d445719e96087ad2aabeca",
+      "uid_sibling_name": "cli__sh3c53ee4a-02fbc00fa30f2a23.py",
       "windows_safe": true
     },
     {
@@ -573,20 +591,20 @@
     },
     {
       "path": "site/data/bets.json",
-      "sha256_full": "b0f58436225f6d1a83207b81ff897a48cc1c77bcb803dff9a2022eeb2cf56c06",
-      "uid_sibling_name": "bets__sh3c53ee4a-b0f58436225f6d1a.json",
+      "sha256_full": "5d064c1810853d61ddc83d635275b294412221bef88d55431092214c7c07a462",
+      "uid_sibling_name": "bets__sh3c53ee4a-5d064c1810853d61.json",
       "windows_safe": true
     },
     {
       "path": "site/data/projection.json",
-      "sha256_full": "105eac57178783646133839faf7b9adf73cc8665c22368eacdbf2e614e923e80",
-      "uid_sibling_name": "projection__sh3c53ee4a-105eac5717878364.json",
+      "sha256_full": "76cb292d760bc9a6e0057a7baff1c9a0068837b3cc6d42db4e179d7ba14a45dc",
+      "uid_sibling_name": "projection__sh3c53ee4a-76cb292d760bc9a6.json",
       "windows_safe": true
     },
     {
       "path": "site/data/trades.json",
-      "sha256_full": "a9358b3220d8d902e14f39cd0f20ab1eb1c7fd6fe552b14c8745bdc4ea1c536f",
-      "uid_sibling_name": "trades__sh3c53ee4a-a9358b3220d8d902.json",
+      "sha256_full": "ced9e1cd6e5f6aa23c90f1b890a463f009b8490d3334591a5309bda8f2f30f39",
+      "uid_sibling_name": "trades__sh3c53ee4a-ced9e1cd6e5f6aa2.json",
       "windows_safe": true
     },
     {
@@ -674,6 +692,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T22:56:36Z",
+  "generated_at": "2026-12-25T22:58:31Z",
   "session": "arena-3c53ee4a"
 }
