@@ -29,3 +29,14 @@
 {"at": "2026-12-25T21:16:02.305075+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T21:16:58.574128+00:00", "event": "refused_duplicate", "detail": "sh-5feeb50372b9f1e25ff1dccf", "demo_only": true}
 {"at": "2026-12-25T21:16:58.576051+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:18:33.540063+00:00", "event": "refused_duplicate", "detail": "sh-5feeb50372b9f1e25ff1dccf", "demo_only": true}
+{"at": "2026-12-25T21:18:33.541378+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:18:33+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:18:33+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:18:33+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "HTTPError: HTTP Error 503: Service Unavailable", "at": "2026-12-25T21:18:33+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:18:33+00:00", "demo_only": true}
+{"at": "2026-12-25T21:18:35.226948+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:18:35.428873+00:00", "event": "ws_reachable", "detail": "external-api-ws.demo.kalshi.co:443 TLS ok, cert CN verified", "demo_only": true}
+{"at": "2026-12-25T21:18:36.045037+00:00", "event": "ok", "detail": "GET /markets?limit=400", "demo_only": true}
+{"at": "2026-12-25T21:18:36.296989+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
