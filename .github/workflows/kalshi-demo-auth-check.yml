@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "0 6 * * *"  # daily 06:00 UTC; READ-ONLY (balance + exchange status only, never orders)
 permissions:
-  contents: read
+  contents: write  # only to commit the SANITIZED auth result file (no keys, no balances)
 jobs:
   auth-check:
     runs-on: ubuntu-latest
@@ -34,7 +34,7 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
-          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json
+          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json 2> /tmp/auth.err || echo "pipeline exited non-zero" >> /tmp/auth.err
           python - << 'PYEOF'
           import json, os
           d = json.load(open('/tmp/auth.json'))
@@ -53,3 +53,51 @@ jobs:
         if: steps.secrets.outputs.present == 'true'
         run: |
           python -c "import json; d=json.load(open('/tmp/auth.json')); assert d.get('authenticated'), 'Secrets present but Kalshi demo auth failed — see log'"
+      - name: Record sanitized auth result to repo (always; readable without Actions logs)
+        if: always()
+        env:
+          SECRETS_PRESENT: ${{ steps.secrets.outputs.present }}
+        run: |
+          mkdir -p data/auth_checks
+          python3 - <<'PYEOF'
+          import json, os, time
+          try:
+              d = json.load(open('/tmp/auth.json'))
+          except Exception as e:
+              d = {'authenticated': None, 'error': f'no auth output: {type(e).__name__}'}
+          # Last stderr line only (exception type + message), PEM content redacted.
+          try:
+              lines = [l for l in open('/tmp/auth.err').read().splitlines() if l.strip()]
+              last = lines[-1] if lines else ''
+              if '-----BEGIN' in last or 'PRIVATE' in last.upper():
+                  last = '[redacted]'
+              if last:
+                  d['error'] = ((d.get('error') or '') + ' | stderr: ' + last[:300]).strip(' |')
+          except Exception:
+              pass
+          out = {
+              'ts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+              'secrets_present': os.environ.get('SECRETS_PRESENT', ''),
+              'authenticated': d.get('authenticated'),
+              # Kalshi error bodies carry no key material; key/signature are never written.
+              'error': (d.get('error') or '')[:1000],
+              'exchange_status_ok': bool(d.get('exchange_status')),
+              'commit_ref': os.environ.get('GITHUB_SHA', ''),
+          }
+          json.dump(out, open('data/auth_checks/latest_auth_check.json', 'w'), indent=2)
+          print(json.dumps(out, indent=2))
+          PYEOF
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add data/auth_checks/latest_auth_check.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "auth-check: sanitized result $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git pull --rebase -q origin "$GITHUB_REF_NAME" || true
+          if git push origin "HEAD:$GITHUB_REF_NAME"; then echo "pushed sanitized result"; else echo "::warning::push of sanitized auth result was rejected (token write scope?) - see artifact kalshi-auth-check-sanitized"; fi
+      - name: Upload sanitized auth result artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kalshi-auth-check-sanitized
+          path: data/auth_checks/latest_auth_check.json
+          if-no-files-found: warn

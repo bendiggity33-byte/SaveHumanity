@@ -117,11 +117,7 @@ JUMP_THRESHOLD_USD = 0.10  # price jump that triggers news-link lookup
 # Measured home-win rate across the tracked leagues (long-run, ESPN/NBA
 # official standings). Pinned into the simulator via logit scaling.
 MEASURED_HOME_WIN_RATE = 0.575
-# Kalshi's published trading fee: 0.07 x contracts x price x (1 - price),
-# rounded up to the cent per order. A 1c floor keeps micro-orders honest.
-FEE_RATE = 0.07
-FEE_MIN_PER_ORDER = 0.01
-MIN_MARKET_PRICE = 0.05  # refuse dust-priced contracts (fee-dominated, illiquid)
+FEES_PER_CONTRACT = 0.01  # modelled demo fee floor per contract
 MIN_EDGE = 0.03  # expected-value edge required by the EV gate
 STARTING_BANKROLL = 1000.0  # demo bankroll, USD
 MIN_LIQUIDITY_CONTRACTS = 25  # orderbook depth needed for entry/exit

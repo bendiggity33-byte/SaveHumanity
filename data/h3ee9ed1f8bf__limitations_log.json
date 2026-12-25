@@ -5,190 +5,155 @@
       "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
       "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
       "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
-      "logged_at": 1798237995.1430023
+      "logged_at": 1798232944.509422
     },
     {
       "area": "kalshi_demo",
       "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
       "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
       "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
-      "logged_at": 1798237995.1431239
-    },
-    {
-      "area": "backtest",
-      "issue": "26 historical games replayed and settled offline (labelled replay)",
-      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
-      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
-      "logged_at": 1798237996.9781883
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "SEED-NFL-1001 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237997.0368783
+      "logged_at": 1798232944.509527
     },
     {
       "area": "data_collection",
       "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
       "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
       "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
-      "logged_at": 1798238276.5722394
+      "logged_at": 1798232979.510696
     },
     {
       "area": "kalshi_demo",
       "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
       "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
       "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
-      "logged_at": 1798238276.5723588
+      "logged_at": 1798232979.5108337
     },
     {
       "area": "backtest",
       "issue": "26 historical games replayed and settled offline (labelled replay)",
       "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
       "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
-      "logged_at": 1798238278.3977392
+      "logged_at": 1798232979.6340506
     },
     {
       "area": "duplicate_prevention",
       "issue": "SEED-NFL-1001 already traded",
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238278.4520555
+      "logged_at": 1798232979.6826599
     },
     {
       "area": "data_collection",
       "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
       "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
       "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
-      "logged_at": 1798238320.316469
+      "logged_at": 1798232987.0188265
     },
     {
       "area": "kalshi_demo",
       "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
       "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
       "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
-      "logged_at": 1798238320.3166049
+      "logged_at": 1798232987.0189724
     },
     {
       "area": "backtest",
       "issue": "26 historical games replayed and settled offline (labelled replay)",
       "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
       "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
-      "logged_at": 1798238322.1346614
+      "logged_at": 1798232987.6023273
     },
     {
       "area": "duplicate_prevention",
       "issue": "SEED-NFL-1001 already traded",
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238322.1811063
-    },
-    {
-      "area": "official_data_refresh",
-      "issue": "One or more official sources were unreachable or unverified; seed fallback used.",
-      "impact": "Freshness/provenance gate blocks dependent trades on this run.",
-      "mitigation_or_next_step": "Re-run the refresh job; check source URLs and egress.",
-      "logged_at": 1798238628.557164
+      "logged_at": 1798232987.6478927
     },
     {
       "area": "data_collection",
       "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
       "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
       "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
-      "logged_at": 1798238709.2778447
+      "logged_at": 1798232999.7403939
+    },
+    {
+      "area": "kalshi_demo",
+      "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
+      "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
+      "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
+      "logged_at": 1798232999.7405064
     },
     {
       "area": "backtest",
       "issue": "26 historical games replayed and settled offline (labelled replay)",
       "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
       "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
-      "logged_at": 1798238713.3785162
-    },
-    {
-      "area": "market_slate",
-      "issue": "Live demo slate built: 27 priced games from Kalshi demo + ESPN",
-      "impact": "Trades are evaluated on real demo markets with real official inputs.",
-      "mitigation_or_next_step": "Series coverage is logged per league in the live slate file.",
-      "logged_at": 1798238717.9654505
+      "logged_at": 1798233000.3496523
     },
     {
       "area": "duplicate_prevention",
-      "issue": "ESPN-401873145 already traded",
+      "issue": "SEED-NFL-1001 already traded",
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238717.9967113
+      "logged_at": 1798233000.3991704
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798233097.9166448
+    },
+    {
+      "area": "kalshi_demo",
+      "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
+      "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
+      "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
+      "logged_at": 1798233097.9167492
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798233098.5012183
     },
     {
       "area": "duplicate_prevention",
-      "issue": "ESPN-401873144 already traded",
+      "issue": "SEED-NFL-1001 already traded",
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.012101
+      "logged_at": 1798233098.547096
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798233107.4561722
+    },
+    {
+      "area": "kalshi_demo",
+      "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
+      "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
+      "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
+      "logged_at": 1798233107.4562845
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798233108.0596855
     },
     {
       "area": "duplicate_prevention",
-      "issue": "ESPN-401873142 already traded",
+      "issue": "SEED-NFL-1001 already traded",
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.0429964
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873149 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.0738082
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873150 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.089132
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873152 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.119652
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401915453 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.2257547
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401874423 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.2411942
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401874427 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.2568786
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401874429 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.3023384
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401923399 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798238718.3479278
+      "logged_at": 1798233108.1355855
     }
   ],
-  "updated_at": 1798238719.126326
+  "updated_at": 1798233108.1567175
 }

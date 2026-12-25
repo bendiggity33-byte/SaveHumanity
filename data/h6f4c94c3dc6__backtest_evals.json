@@ -1,10 +1,10 @@
 {
-  "generated_at": 1798238713.3761837,
+  "generated_at": 1798233108.0571544,
   "replay": true,
   "evaluations": [
     {
       "event_id": "BT-NBA-1000",
-      "evaluated_at": 1798238712.7418242,
+      "evaluated_at": 1798233107.4807312,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -28,7 +28,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1359 min_edge=0.03",
+          "evidence": "EV=0.1423 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -51,8 +51,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -68,26 +68,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 7,
-      "effective_fraction": 0.7,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.5223,
       "market_price": 0.37,
-      "expected_value": 0.1359
+      "expected_value": 0.1423
     },
     {
       "event_id": "BT-NBA-1001",
-      "evaluated_at": 1798238712.7669153,
+      "evaluated_at": 1798233107.504412,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -111,7 +111,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.1310 min_edge=0.03",
+          "evidence": "EV=-0.1238 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -134,8 +134,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -151,26 +151,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 5,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.5,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 6,
+      "effective_fraction": 0.6,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4462,
       "market_price": 0.56,
-      "expected_value": -0.131
+      "expected_value": -0.1238
     },
     {
       "event_id": "BT-NBA-1002",
-      "evaluated_at": 1798238712.792106,
+      "evaluated_at": 1798233107.5268078,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -194,7 +194,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0470 min_edge=0.03",
+          "evidence": "EV=0.0544 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -217,8 +217,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -234,26 +234,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 7,
-      "effective_fraction": 0.7,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.5344,
       "market_price": 0.47,
-      "expected_value": 0.047
+      "expected_value": 0.0544
     },
     {
       "event_id": "BT-NBA-1003",
-      "evaluated_at": 1798238712.8179443,
+      "evaluated_at": 1798233107.548729,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -277,7 +277,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.1607 min_edge=0.03",
+          "evidence": "EV=-0.1541 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -300,8 +300,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=310",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -317,26 +317,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 5,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.5,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 6,
-      "effective_fraction": 0.6,
+      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 7,
+      "effective_fraction": 0.7,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4659,
       "market_price": 0.61,
-      "expected_value": -0.1607
+      "expected_value": -0.1541
     },
     {
       "event_id": "BT-NBA-1004",
-      "evaluated_at": 1798238712.843165,
+      "evaluated_at": 1798233107.5705466,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -360,7 +360,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1571 min_edge=0.03",
+          "evidence": "EV=0.1644 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -383,8 +383,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=420",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -400,26 +400,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 7,
-      "effective_fraction": 0.7,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.7344,
       "market_price": 0.56,
-      "expected_value": 0.1571
+      "expected_value": 0.1644
     },
     {
       "event_id": "BT-NBA-1005",
-      "evaluated_at": 1798238712.868547,
+      "evaluated_at": 1798233107.5930197,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -443,7 +443,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0350 min_edge=0.03",
+          "evidence": "EV=-0.0276 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -466,8 +466,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -483,26 +483,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 5,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.5,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 6,
+      "effective_fraction": 0.6,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4424,
       "market_price": 0.46,
-      "expected_value": -0.035
+      "expected_value": -0.0276
     },
     {
       "event_id": "BT-NBA-1006",
-      "evaluated_at": 1798238712.8938572,
+      "evaluated_at": 1798233107.6150799,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -526,7 +526,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.1667 min_edge=0.03",
+          "evidence": "EV=-0.1594 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -549,8 +549,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=240",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -566,26 +566,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 5,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.5,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 6,
+      "effective_fraction": 0.6,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4006,
       "market_price": 0.55,
-      "expected_value": -0.1667
+      "expected_value": -0.1594
     },
     {
       "event_id": "BT-NBA-1007",
-      "evaluated_at": 1798238712.9197333,
+      "evaluated_at": 1798233107.6369157,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -609,7 +609,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=0.0205 min_edge=0.03",
+          "evidence": "EV=0.0275 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -632,97 +632,14 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=420",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
           "evidence": "reward:risk=1.44 min=1.0",
-          "reasoning": "Measured risk-reward must meet the minimum."
-        },
-        {
-          "gate": "preregistration_ledger",
-          "passed": true,
-          "evidence": "prereg=True hash_published=True",
-          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
-        }
-      ],
-      "passed_count": 4,
-      "total_gates": 10,
-      "pass_fraction": 0.4,
-      "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
-      "replay_waivers": 1,
-      "league": "NBA",
-      "event_type": "sports_full_game_backtest",
-      "replay": true,
-      "model_prob": 0.4475,
-      "market_price": 0.41,
-      "expected_value": 0.0205
-    },
-    {
-      "event_id": "BT-NBA-1008",
-      "evaluated_at": 1798238712.9452693,
-      "gates": [
-        {
-          "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=False provenance=False source=seed",
-          "reasoning": "Data must be fresh and from an official allowlisted source. [WAIVED IN REPLAY: historical provenance unavailable offline]",
-          "waived_replay": true
-        },
-        {
-          "gate": "simulation_convergence",
-          "passed": true,
-          "evidence": "SE=0.0047 n=10000",
-          "reasoning": "Monte Carlo standard error must be <= 0.01."
-        },
-        {
-          "gate": "estimator_agreement",
-          "passed": true,
-          "evidence": "disagreement=0.0749 A=0.678 B=0.603",
-          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
-        },
-        {
-          "gate": "expected_value_edge",
-          "passed": true,
-          "evidence": "EV=0.1032 min_edge=0.03",
-          "reasoning": "Expected value after fees must clear the minimum edge."
-        },
-        {
-          "gate": "luck_band",
-          "passed": false,
-          "evidence": "luck_z=4.40 band=|z|<2.0",
-          "reasoning": "Refuse strategies leaning on a team outside the noise band."
-        },
-        {
-          "gate": "injury_certainty",
-          "passed": false,
-          "evidence": "replay: injury snapshot from seed index",
-          "reasoning": "Key-player injury status must be certain or explicitly modeled."
-        },
-        {
-          "gate": "rest_travel_sanity",
-          "passed": true,
-          "evidence": "replay: rest not re-derived for historical rows",
-          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
-        },
-        {
-          "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
-          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
-        },
-        {
-          "gate": "risk_reward",
-          "passed": false,
-          "evidence": "reward:risk=0.92 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -745,13 +662,96 @@
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
+      "model_prob": 0.4475,
+      "market_price": 0.41,
+      "expected_value": 0.0275
+    },
+    {
+      "event_id": "BT-NBA-1008",
+      "evaluated_at": 1798233107.6581814,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": false,
+          "evidence": "fresh=False provenance=False source=seed",
+          "reasoning": "Data must be fresh and from an official allowlisted source. [WAIVED IN REPLAY: historical provenance unavailable offline]",
+          "waived_replay": true
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0048 n=10000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": true,
+          "evidence": "disagreement=0.0749 A=0.678 B=0.603",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.1106 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=4.40 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": false,
+          "evidence": "replay: injury snapshot from seed index",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "replay: rest not re-derived for historical rows",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=420",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.92 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 6,
+      "total_gates": 10,
+      "pass_fraction": 0.6,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 7,
+      "effective_fraction": 0.7,
+      "replay_waivers": 1,
+      "league": "NBA",
+      "event_type": "sports_full_game_backtest",
+      "replay": true,
       "model_prob": 0.6406,
       "market_price": 0.52,
-      "expected_value": 0.1032
+      "expected_value": 0.1106
     },
     {
       "event_id": "BT-NBA-1009",
-      "evaluated_at": 1798238712.9703321,
+      "evaluated_at": 1798233107.6804984,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -775,7 +775,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1107 min_edge=0.03",
+          "evidence": "EV=0.1182 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -798,8 +798,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=310",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -815,26 +815,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 8,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.8,
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 8,
-      "effective_fraction": 0.8,
+      "decision_reasoning": "9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 9,
+      "effective_fraction": 0.9,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.6182,
       "market_price": 0.49,
-      "expected_value": 0.1107
+      "expected_value": 0.1182
     },
     {
       "event_id": "BT-NBA-1010",
-      "evaluated_at": 1798238712.9954906,
+      "evaluated_at": 1798233107.7029595,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -857,8 +857,8 @@
         },
         {
           "gate": "expected_value_edge",
-          "passed": false,
-          "evidence": "EV=0.0228 min_edge=0.03",
+          "passed": true,
+          "evidence": "EV=0.0302 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -881,8 +881,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -898,26 +898,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 7,
+      "effective_fraction": 0.7,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.5702,
       "market_price": 0.53,
-      "expected_value": 0.0228
+      "expected_value": 0.0302
     },
     {
       "event_id": "BT-NBA-1011",
-      "evaluated_at": 1798238713.0207171,
+      "evaluated_at": 1798233107.725408,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -941,7 +941,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0591 min_edge=0.03",
+          "evidence": "EV=0.0664 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -964,8 +964,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=560",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -981,26 +981,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 7,
-      "effective_fraction": 0.7,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.6364,
       "market_price": 0.56,
-      "expected_value": 0.0591
+      "expected_value": 0.0664
     },
     {
       "event_id": "BT-NBA-1012",
-      "evaluated_at": 1798238713.0457902,
+      "evaluated_at": 1798233107.748414,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1024,7 +1024,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0770 min_edge=0.03",
+          "evidence": "EV=0.0829 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1047,8 +1047,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1064,26 +1064,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 5,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.5,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 6,
-      "effective_fraction": 0.6,
+      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 7,
+      "effective_fraction": 0.7,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4429,
       "market_price": 0.35,
-      "expected_value": 0.077
+      "expected_value": 0.0829
     },
     {
       "event_id": "BT-NBA-1013",
-      "evaluated_at": 1798238713.0709252,
+      "evaluated_at": 1798233107.770815,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1107,7 +1107,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.2131 min_edge=0.03",
+          "evidence": "EV=0.2206 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1130,8 +1130,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=560",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1147,26 +1147,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 8,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.8,
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 8,
-      "effective_fraction": 0.8,
+      "decision_reasoning": "9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 9,
+      "effective_fraction": 0.9,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.7106,
       "market_price": 0.48,
-      "expected_value": 0.2131
+      "expected_value": 0.2206
     },
     {
       "event_id": "BT-NBA-1014",
-      "evaluated_at": 1798238713.0960925,
+      "evaluated_at": 1798233107.7936332,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1190,7 +1190,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0420 min_edge=0.03",
+          "evidence": "EV=-0.0353 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1213,8 +1213,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=560",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1230,26 +1230,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 5,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.5,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 6,
+      "effective_fraction": 0.6,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.5847,
       "market_price": 0.61,
-      "expected_value": -0.042
+      "expected_value": -0.0353
     },
     {
       "event_id": "BT-NBA-1015",
-      "evaluated_at": 1798238713.121114,
+      "evaluated_at": 1798233107.8161306,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1273,7 +1273,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1036 min_edge=0.03",
+          "evidence": "EV=0.1103 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1296,8 +1296,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=310",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1313,26 +1313,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 7,
-      "effective_fraction": 0.7,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.5103,
       "market_price": 0.39,
-      "expected_value": 0.1036
+      "expected_value": 0.1103
     },
     {
       "event_id": "BT-NBA-1016",
-      "evaluated_at": 1798238713.1461823,
+      "evaluated_at": 1798233107.837829,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1356,7 +1356,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.2325 min_edge=0.03",
+          "evidence": "EV=-0.2281 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1379,8 +1379,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1396,26 +1396,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 5,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.5,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 6,
-      "effective_fraction": 0.6,
+      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 7,
+      "effective_fraction": 0.7,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4919,
       "market_price": 0.71,
-      "expected_value": -0.2325
+      "expected_value": -0.2281
     },
     {
       "event_id": "BT-NBA-1017",
-      "evaluated_at": 1798238713.1713295,
+      "evaluated_at": 1798233107.859616,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1439,7 +1439,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0444 min_edge=0.03",
+          "evidence": "EV=-0.0397 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1462,8 +1462,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=560",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1479,26 +1479,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 7,
-      "effective_fraction": 0.7,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.6703,
       "market_price": 0.7,
-      "expected_value": -0.0444
+      "expected_value": -0.0397
     },
     {
       "event_id": "BT-NBA-1018",
-      "evaluated_at": 1798238713.1965928,
+      "evaluated_at": 1798233107.8826218,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1522,7 +1522,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.2368 min_edge=0.03",
+          "evidence": "EV=0.2442 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1545,8 +1545,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=420",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1562,26 +1562,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 8,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.8,
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 8,
-      "effective_fraction": 0.8,
+      "decision_reasoning": "9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 9,
+      "effective_fraction": 0.9,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.7142,
       "market_price": 0.46,
-      "expected_value": 0.2368
+      "expected_value": 0.2442
     },
     {
       "event_id": "BT-NBA-1019",
-      "evaluated_at": 1798238713.2227514,
+      "evaluated_at": 1798233107.9044733,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1605,7 +1605,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.2036 min_edge=0.03",
+          "evidence": "EV=0.2106 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1628,8 +1628,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=560",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1645,26 +1645,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 7,
-      "effective_fraction": 0.7,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
       "replay_waivers": 1,
       "league": "NBA",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.6406,
       "market_price": 0.42,
-      "expected_value": 0.2036
+      "expected_value": 0.2106
     },
     {
       "event_id": "BT-NFL-2000",
-      "evaluated_at": 1798238713.2482378,
+      "evaluated_at": 1798233107.927567,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1688,7 +1688,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0319 min_edge=0.03",
+          "evidence": "EV=-0.0244 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1711,8 +1711,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=560",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1728,26 +1728,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 5,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.5,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 6,
+      "effective_fraction": 0.6,
       "replay_waivers": 1,
       "league": "NFL",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4956,
       "market_price": 0.51,
-      "expected_value": -0.0319
+      "expected_value": -0.0244
     },
     {
       "event_id": "BT-NFL-2001",
-      "evaluated_at": 1798238713.2736502,
+      "evaluated_at": 1798233107.9518979,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1771,7 +1771,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0209 min_edge=0.03",
+          "evidence": "EV=-0.0135 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1794,8 +1794,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=310",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1811,26 +1811,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 5,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.5,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 6,
+      "effective_fraction": 0.6,
       "replay_waivers": 1,
       "league": "NFL",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.5365,
       "market_price": 0.54,
-      "expected_value": -0.0209
+      "expected_value": -0.0135
     },
     {
       "event_id": "BT-NFL-2002",
-      "evaluated_at": 1798238713.2991889,
+      "evaluated_at": 1798233107.9779184,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1854,7 +1854,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1775 min_edge=0.03",
+          "evidence": "EV=0.1848 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1877,8 +1877,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=120",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1894,26 +1894,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 8,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.8,
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 8,
-      "effective_fraction": 0.8,
+      "decision_reasoning": "9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 9,
+      "effective_fraction": 0.9,
       "replay_waivers": 1,
       "league": "NFL",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.6448,
       "market_price": 0.45,
-      "expected_value": 0.1775
+      "expected_value": 0.1848
     },
     {
       "event_id": "BT-NFL-2003",
-      "evaluated_at": 1798238713.324674,
+      "evaluated_at": 1798233108.0046935,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1937,7 +1937,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0882 min_edge=0.03",
+          "evidence": "EV=-0.0807 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1960,8 +1960,8 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=180",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1977,26 +1977,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 4,
+      "passed_count": 5,
       "total_gates": 10,
-      "pass_fraction": 0.4,
+      "pass_fraction": 0.5,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 5,
-      "effective_fraction": 0.5,
+      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 6,
+      "effective_fraction": 0.6,
       "replay_waivers": 1,
       "league": "NFL",
       "event_type": "sports_full_game_backtest",
       "replay": true,
       "model_prob": 0.4393,
       "market_price": 0.51,
-      "expected_value": -0.0882
+      "expected_value": -0.0807
     },
     {
       "event_id": "BT-NFL-2004",
-      "evaluated_at": 1798238713.3503106,
+      "evaluated_at": 1798233108.0286934,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2020,7 +2020,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0548 min_edge=0.03",
+          "evidence": "EV=0.0622 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -2043,97 +2043,14 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
+          "passed": true,
+          "evidence": "book depth=560",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": false,
           "evidence": "reward:risk=0.89 min=1.0",
-          "reasoning": "Measured risk-reward must meet the minimum."
-        },
-        {
-          "gate": "preregistration_ledger",
-          "passed": true,
-          "evidence": "prereg=True hash_published=True",
-          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
-        }
-      ],
-      "passed_count": 5,
-      "total_gates": 10,
-      "pass_fraction": 0.5,
-      "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known",
-      "effective_passed": 6,
-      "effective_fraction": 0.6,
-      "replay_waivers": 1,
-      "league": "NFL",
-      "event_type": "sports_full_game_backtest",
-      "replay": true,
-      "model_prob": 0.6022,
-      "market_price": 0.53,
-      "expected_value": 0.0548
-    },
-    {
-      "event_id": "BT-NFL-2005",
-      "evaluated_at": 1798238713.3759148,
-      "gates": [
-        {
-          "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=False provenance=False source=seed",
-          "reasoning": "Data must be fresh and from an official allowlisted source. [WAIVED IN REPLAY: historical provenance unavailable offline]",
-          "waived_replay": true
-        },
-        {
-          "gate": "simulation_convergence",
-          "passed": true,
-          "evidence": "SE=0.0049 n=10000",
-          "reasoning": "Monte Carlo standard error must be <= 0.01."
-        },
-        {
-          "gate": "estimator_agreement",
-          "passed": false,
-          "evidence": "disagreement=0.2640 A=0.587 B=0.323",
-          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
-        },
-        {
-          "gate": "expected_value_edge",
-          "passed": false,
-          "evidence": "EV=-0.0420 min_edge=0.03",
-          "reasoning": "Expected value after fees must clear the minimum edge."
-        },
-        {
-          "gate": "luck_band",
-          "passed": true,
-          "evidence": "luck_z=1.73 band=|z|<2.0",
-          "reasoning": "Refuse strategies leaning on a team outside the noise band."
-        },
-        {
-          "gate": "injury_certainty",
-          "passed": true,
-          "evidence": "replay: injury snapshot from seed index",
-          "reasoning": "Key-player injury status must be certain or explicitly modeled."
-        },
-        {
-          "gate": "rest_travel_sanity",
-          "passed": true,
-          "evidence": "replay: rest not re-derived for historical rows",
-          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
-        },
-        {
-          "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=0",
-          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
-        },
-        {
-          "gate": "risk_reward",
-          "passed": true,
-          "evidence": "reward:risk=1.08 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -2156,9 +2073,92 @@
       "league": "NFL",
       "event_type": "sports_full_game_backtest",
       "replay": true,
+      "model_prob": 0.6022,
+      "market_price": 0.53,
+      "expected_value": 0.0622
+    },
+    {
+      "event_id": "BT-NFL-2005",
+      "evaluated_at": 1798233108.0568125,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": false,
+          "evidence": "fresh=False provenance=False source=seed",
+          "reasoning": "Data must be fresh and from an official allowlisted source. [WAIVED IN REPLAY: historical provenance unavailable offline]",
+          "waived_replay": true
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0050 n=10000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.2640 A=0.587 B=0.323",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0346 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.73 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "replay: injury snapshot from seed index",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "replay: rest not re-derived for historical rows",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=120",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=1.08 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 7,
+      "total_gates": 10,
+      "pass_fraction": 0.7,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known",
+      "effective_passed": 8,
+      "effective_fraction": 0.8,
+      "replay_waivers": 1,
+      "league": "NFL",
+      "event_type": "sports_full_game_backtest",
+      "replay": true,
       "model_prob": 0.4554,
       "market_price": 0.48,
-      "expected_value": -0.042
+      "expected_value": -0.0346
     }
   ]
 }

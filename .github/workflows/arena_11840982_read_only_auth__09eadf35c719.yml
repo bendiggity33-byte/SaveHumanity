@@ -1,0 +1,81 @@
+name: arena-11840982 read-only demo auth and research regression
+
+on:
+  workflow_dispatch:
+  pull_request:
+  schedule:
+    - cron: "23 4 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arena-11840982-read-only-research
+  cancel-in-progress: false
+
+jobs:
+  kalshi_demo_read_only_auth:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this isolated branch scope
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Ed25519 dependency
+        run: python3 -m pip install --disable-pip-version-check "cryptography>=42"
+      - name: Read-only Kalshi DEMO authentication check
+        id: auth_check
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -o pipefail
+          python3 arena_11840982/research_cli__c6d2f1480360.py auth-check | tee arena_11840982/auth_check_result__20ae77962eef.json
+      - name: Explain authentication limitations without exposing credentials
+        if: steps.auth_check.outcome != 'success'
+        run: echo "::warning::Kalshi demo auth did not verify. No order was attempted; see the sanitized auth-status artifact and RESEARCH_LIMITATIONS document."
+      - name: Upload sanitized authentication status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-11840982-auth-status
+          path: arena_11840982/auth_check_result__20ae77962eef.json
+          if-no-files-found: warn
+      - name: Add sanitized authentication status to job summary
+        if: always()
+        run: |
+          {
+            echo "### Kalshi DEMO read-only auth status"
+            echo '```json'
+            if [ -f arena_11840982/auth_check_result__20ae77962eef.json ]; then
+              cat arena_11840982/auth_check_result__20ae77962eef.json
+            else
+              echo '{"status":"error","reason":"auth status file was not produced"}'
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  synthetic_research_regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this isolated branch scope
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run standard-library tests
+        run: |
+          python3 arena_11840982/test_research_core__48ba7c959804.py
+          python3 arena_11840982/test_research_features__7542b90c4814.py
+      - name: Generate synthetic research artifacts
+        run: python3 arena_11840982/research_cli__c6d2f1480360.py demo --output arena_11840982/ci_artifacts
+      - name: Upload labeled synthetic report and dashboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-11840982-synthetic-research
+          path: arena_11840982/ci_artifacts/
+          if-no-files-found: error

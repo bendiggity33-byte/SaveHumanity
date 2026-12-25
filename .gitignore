@@ -1,5 +1,12 @@
 __pycache__/
 *.pyc
+.env
+*.pem
+*.key
+kalshi_private_key*
+auth-check.log
+cycle.log
+daily.log
 .pytest_cache/
 *.egg-info/
 .venv/
@@ -8,26 +15,8 @@ __pycache__/
 Thumbs.db
 node_modules/
 *.log
-.env
 .env.*
-*.pem
-*.key
-kalshi_private_key*
-auth-check.log
-cycle.log
-daily.log
-data/connector_failures.jsonl
-data/feeds/injuries/*.pdf.tmp
 # NOTE: data/savehumanity.db IS tracked on purpose — it carries the tamper-evident
 # ledger and the price-time series between GitHub Actions runs (system arena/0ce80721).
-
-# PR #13 (ea3c7a92) additions
-out/
-exports_hashed/
-_site/
-data/official/price_ticks/ticks__*.csv
-!data/official/price_ticks/.gitkeep
-
-# session arena/8804f45e additions (all additive; nothing removed)
-pipeline.out
-_site/
+data/connector_failures.jsonl
+data/feeds/injuries/*.pdf.tmp

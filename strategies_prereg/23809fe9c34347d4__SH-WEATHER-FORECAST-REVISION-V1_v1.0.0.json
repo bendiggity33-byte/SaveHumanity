@@ -1,0 +1,16 @@
+{
+  "strategy_id": "SH-WEATHER-FORECAST-REVISION-V1",
+  "version": "1.0.0",
+  "hypothesis": "Kalshi weather contracts underreact to forecast revisions and overreact to salient one-day forecasts; revisions vs settlement station observations create tradable drift.",
+  "universe": "Kalshi weather series (temperature/precipitation) with NWS forecast points",
+  "signal": "|forecast-implied prob - market prob| >= thresholds.edge AND revision direction persists >=2 forecast cycles",
+  "thresholds": {
+    "edge": 0.03,
+    "min_cycles": 2
+  },
+  "settlement_rule": "Kalshi official settlement (station observation per contract rules).",
+  "sport_or_family": "WEATHER",
+  "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
+  "frozen_at": "2026-12-25T21:12:23.854076+00:00",
+  "preregistration_sha256": "6e90e2d172d4a94c833bef167caa269c8470cda4955b74b903221a5bfcb3316b"
+}
