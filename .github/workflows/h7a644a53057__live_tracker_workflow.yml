@@ -48,6 +48,11 @@ jobs:
             echo "no changes"
           else
             git commit -m "data(live): price snapshots $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-            git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)
+            if git push; then echo "pushed"; else
+              for attempt in 1 2 3 4 5; do
+                sleep 10
+                git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+                git push && break || echo "push retry $attempt failed"
+              done
+            fi
           fi
