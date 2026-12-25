@@ -298,3 +298,13 @@ Registry: 261 files, 0 unique-id collisions, 10 identical-content duplicate pair
 - Scientific method: `reports/SCIENTIFIC_METHOD.md` · Coordination: `AGENT_COORDINATION.md`
 - Dashboard: `docs/index.html` (disagreement headline), `docs/projections.html`, `docs/bets.html`, `docs/trades.html`, `docs/injuries.html`
 - Workflows: `.github/workflows/ci.yml`, `kalshi-demo-auth-check.yml`, `daily-slate-refresh.yml`, `market-price-collector.yml`, `settle-and-report.yml`
+
+## Session arena-d6aa0ec7 addition (PR #12 merge)
+
+Parallel implementation merged 2026-12-25 under `savehumanity/arena_d6aa/` (self-contained subpackage; shared module names keep main's versions above):
+
+- [`savehumanity/arena_d6aa/`](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/d6aa0ec7-savehumanity/savehumanity/arena_d6aa) — dual Ed25519/RSA-PSS signing (`signing.py`), demo REST/WS clients, 10-gate engine, SQLite store, feeds, parlays, weather, reports
+- [`reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md) — its TRADE ANALYSIS & STRATEGY RESEARCH report (seed-fixture PAPER trades, labeled)
+- [`FILE_MANIFEST.json`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/FILE_MANIFEST.json) — Windows-safe `SH-` unique IDs for every file
+- Workflows: `tests.yml`, `kalshi-auth-check.yml`, `daily-slate.yml`, `live-tracking.yml`, `pages.yml` (commands point at `savehumanity.arena_d6aa.cli`)
+- Governance docs from that session: `LIMITATIONS_AND_FLAGGED_REVIEW.md`, `PROJECT_BOARD.md`, `RESEARCH_LOG.md` (note: `SCIENTIFIC_METHOD.md` / `SUGGESTIONS_AND_CHANGES.md` at root are main's versions from the parallel build)

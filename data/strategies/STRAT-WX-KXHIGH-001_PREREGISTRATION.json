@@ -1,0 +1,13 @@
+{
+  "strategy_id": "STRAT-WX-KXHIGH-001",
+  "frozen_at_ts": 1798232922.4003723,
+  "frozen_at_utc": "2026-12-25T21:08:42Z",
+  "event_type": "weather",
+  "signal": "NWS forecast distribution for daily high vs Kalshi KXHIGH threshold price; enter only when forecast revisions are <1.5\u00b0F/h (stable) and EV >= 3\u00a2.",
+  "gate_threshold": 0.75,
+  "universe": "Kalshi weather temperature markets for cities with NWS stations.",
+  "settlement_rule": "Settle from NWS observed daily high (station actuals) and/or Kalshi resolution; log forecast-vs-actual error either way.",
+  "sizing": "1 unit = 1% bankroll; cap 2u (weather model risk).",
+  "hypothesis": "Forecast-revision stability predicts when market prices overreact to transient forecast noise.",
+  "content_sha256": "a41df5e0d6a97b496cf55d60344a8011e1757ac8adb206eee42a83e008286387"
+}

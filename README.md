@@ -385,3 +385,20 @@ Design docs: `scientific_method_and_hypothesis_sh26ad35d317d9ce5e5.md`,
 `project_board_and_agent_coordination_sh2f1aef7046f3b9c5b.md`,
 `suggestions_and_changes_log_sh26f1100d18c2c5ee7.md`,
 `kalshi_demo_auth_runbook_sh2e5eff9aca1c23216.md`.
+
+## Parallel implementation (session arena-d6aa0ec7, PR #12 merge)
+
+PR #12 (branch `arena/d6aa0ec7-savehumanity`) was built in parallel with the
+implementation above. To merge without overwriting either system, its code
+lives in **`savehumanity/arena_d6aa/`** as a self-contained subpackage (own
+dual Ed25519/RSA-PSS signer, demo REST/WS clients, gates engine, SQLite store,
+report/dashboard generators). Shared module names take main's versions.
+
+```bash
+python3 -m savehumanity.arena_d6aa.cli run-demo   # offline seed pipeline (PAPER, labeled)
+python3 -m savehumanity.arena_d6aa.cli report     # its TRADE ANALYSIS report + dashboard
+python3 tests/test_system.py                      # its 12 unit tests
+```
+Its unique-id report is `reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md`;
+see `LIMITATIONS_AND_FLAGGED_REVIEW.md` for its flagged items. Both
+implementations enforce demo-only hosts and ≥75% gates.

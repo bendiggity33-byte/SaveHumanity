@@ -1,39 +1,29 @@
-name: Kalshi Demo Auth Check (read-only)
+name: kalshi-auth-check (READ-ONLY)
+# First run for this repo: proves the demo credentials sign correctly.
+# GET exchange/status + portfolio/balance only. No orders are placed here.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "src/core_kalshi_client_sh23ae7446bbc5be1f4.py"
-      - "src/core_ed25519_sh211d6fd41e36f43f2.py"
-      - ".github/workflows/kalshi-auth-check.yml"
+  schedule:
+    - cron: "17 6 * * 1"  # Mondays 06:17 UTC
 permissions:
   contents: read
 jobs:
   auth-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Unit tests (Ed25519 RFC 8032 vectors included)
-        run: python3 -m unittest discover -s tests -v
-      - name: Read-only Kalshi DEMO authentication check (balance + positions)
+      - name: Optional fast signer (pure-Python fallback works without it)
+        run: pip install cryptography || true
+      - name: Read-only authentication check against Kalshi DEMO
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
-          set +e
-          python3 src/run_pipeline_sh2e0bb46dd28ff7bf0.py --auth-check-only | tee auth-check.log
-          code=${PIPESTATUS[0]}
-          if [ "$code" -ne 0 ]; then
-            echo "::error::Kalshi demo auth check did not pass (exit $code). See log artifact. Do NOT retry with production keys."
+          if [ -z "$KALSHI_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "::error::KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are not set on this repo. Add an ED25519 or RSA demo key pair under Settings > Secrets > Actions."
             exit 1
           fi
-      - name: Upload auth-check log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kalshi-auth-check-log
-          path: auth-check.log
+          python3 -m savehumanity.arena_d6aa.cli auth-check

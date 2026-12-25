@@ -28,3 +28,5 @@ kalshi_private_key*
 auth-check.log
 cycle.log
 daily.log
+data/connector_failures.jsonl
+data/feeds/injuries/*.pdf.tmp
