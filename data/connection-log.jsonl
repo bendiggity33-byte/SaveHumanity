@@ -234,3 +234,5 @@
 {"at": "2026-12-25T21:30:44.523285+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
 {"at": "2026-12-25T21:30:44.548700+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
 {"at": "2026-12-25T21:30:44.549328+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T21:30:57.050019+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:30:57.411740+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
