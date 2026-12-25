@@ -2,8 +2,8 @@
   "file_count": 60,
   "files": {
     ".github/workflows/kalshi-demo-auth-check.yml": {
-      "bytes": 1137,
-      "uid": "db65a4a720e51226"
+      "bytes": 1573,
+      "uid": "1006ab5f14004d63"
     },
     ".github/workflows/live-tracker.yml": {
       "bytes": 1083,
@@ -26,8 +26,8 @@
       "uid": "ed65871ec0761eb8"
     },
     "SUPREME_MASTER_RESEARCH_LINKS.md": {
-      "bytes": 14152,
-      "uid": "44d09d7062bdbc81"
+      "bytes": 14243,
+      "uid": "cf7f61b03044fca2"
     },
     "data/arena_coordinates.csv": {
       "bytes": 2928,
@@ -183,27 +183,27 @@
     },
     "site/bet.html": {
       "bytes": 2448,
-      "uid": "3e9d8fc2e64a0c36"
+      "uid": "490a89bfcb168622"
     },
     "site/index.html": {
       "bytes": 6001,
-      "uid": "96b7d50bd748add3"
+      "uid": "d444e5092e75bcb8"
     },
     "site/injuries.html": {
       "bytes": 2017,
-      "uid": "bfe8af625c512867"
+      "uid": "e6723519858dc2cd"
     },
     "site/ledger.html": {
       "bytes": 3589,
-      "uid": "e3ce4b2c3adf16a3"
+      "uid": "9be1049619dd423a"
     },
     "site/limitations.html": {
       "bytes": 3435,
-      "uid": "6fdcea5ee24388ed"
+      "uid": "63d08f5ee547a787"
     },
     "site/markets.html": {
       "bytes": 3986,
-      "uid": "1f36be70c2fe6993"
+      "uid": "5d428d08afa5385e"
     },
     "site/site-state.c71a5afd3b9583b9.json": {
       "bytes": 29043,
@@ -211,11 +211,11 @@
     },
     "site/trades.html": {
       "bytes": 4185,
-      "uid": "c8f0f411566677d0"
+      "uid": "f4023f425ec961b4"
     },
     "site/weather.html": {
       "bytes": 2603,
-      "uid": "fc6fa1e448d5ece6"
+      "uid": "6e4b5d7deb434072"
     },
     "tests/test_core.py": {
       "bytes": 15390,

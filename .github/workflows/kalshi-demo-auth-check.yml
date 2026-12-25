@@ -1,9 +1,19 @@
-# file-uid: db65a4a720e51226 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 1006ab5f14004d63 (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Kalshi Demo Auth Check (read-only)
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 13 * * *"   # daily probe; harmless if secrets unset
+  # Push trigger: GitHub only registers dispatchable workflows from the default
+  # branch, so on this feature branch a push touching the client/auth path is
+  # the reliable way to execute THIS branch's read-only check.
+  push:
+    branches: ["arena/**"]
+    paths:
+      - ".github/workflows/kalshi-demo-auth-check.yml"
+      - "savehumanity/kalshi_client.py"
+      - "savehumanity/ed25519_sign.py"
+      - "savehumanity/pipeline.py"
 permissions:
   contents: read
 jobs:
