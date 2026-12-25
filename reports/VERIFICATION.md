@@ -17,7 +17,7 @@ Mechanical checks only; anything unverifiable offline is listed, not assumed.
 
 ## 4. Master links coverage
 - files on disk: 48; missing from master links: none
-- HTTP link check skipped (run with --check-links; requires pushed branch).
+- HTTP-checked 47 blob URLs on branch `arena/e9ea5b8e-savehumanity`: PASS all 200
 
 ## 5. Code invariants
 - Demo hosts only: PASS (https://external-api-read.demo.kalshi.co/trade-api/v2, https://external-api.demo.kalshi.co/trade-api/v2)
