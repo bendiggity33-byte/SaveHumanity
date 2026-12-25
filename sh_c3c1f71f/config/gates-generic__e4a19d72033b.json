@@ -1,0 +1,22 @@
+[
+  {"id": "data_freshness", "label": "Inputs fresh", "critical": false,
+   "params": {"max_age_s": 21600}},
+  {"id": "provenance", "label": "Inputs from registered sources", "critical": true,
+   "params": {}},
+  {"id": "estimator_agreement", "label": "Dual-estimator agreement", "critical": false,
+   "params": {"max_disagreement": 0.05}},
+  {"id": "edge_positive", "label": "Positive EV after fees", "critical": false,
+   "params": {"min_edge_c": 6.0}},
+  {"id": "price_band", "label": "Tradeable price band", "critical": false,
+   "params": {"min_price_c": 10, "max_price_c": 90}},
+  {"id": "liquidity_spread", "label": "Spread acceptable", "critical": false,
+   "params": {"max_spread_c": 5}},
+  {"id": "calibration", "label": "OOS calibration proven", "critical": false,
+   "params": {"max_brier": 0.20, "min_observations": 50}},
+  {"id": "sample_size", "label": "Simulation + history samples", "critical": false,
+   "params": {"min_sims": 2000, "min_history_games": 30}},
+  {"id": "signal_stability", "label": "Signal stable across sweeps", "critical": false,
+   "params": {"max_flips": 0}},
+  {"id": "risk_limits", "label": "Risk limits respected", "critical": true,
+   "params": {}}
+]

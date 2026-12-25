@@ -1,0 +1,230 @@
+{
+ "teams": {
+  "NBA": [
+   {
+    "arena": "OKC",
+    "def": 106.5,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 119.0,
+    "pace": 99.5,
+    "team": "OKC"
+   },
+   {
+    "arena": "BOS",
+    "def": 108.0,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 117.5,
+    "pace": 97.0,
+    "team": "BOS"
+   },
+   {
+    "arena": "DEN",
+    "def": 111.0,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 118.0,
+    "pace": 96.5,
+    "team": "DEN"
+   },
+   {
+    "arena": "LAX",
+    "def": 112.5,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 114.0,
+    "pace": 98.0,
+    "team": "LAL"
+   },
+   {
+    "arena": "NYC",
+    "def": 110.0,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 115.5,
+    "pace": 95.0,
+    "team": "NYK"
+   },
+   {
+    "arena": "CHI",
+    "def": 112.0,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 114.5,
+    "pace": 99.0,
+    "team": "MIL"
+   },
+   {
+    "arena": "LAX",
+    "def": 114.0,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 113.0,
+    "pace": 98.5,
+    "team": "PHX"
+   },
+   {
+    "arena": "NYC",
+    "def": 111.5,
+    "elo": 1500.0,
+    "league": "NBA",
+    "off": 112.0,
+    "pace": 96.0,
+    "team": "PHI"
+   }
+  ],
+  "NCAAF": [
+   {
+    "arena": "BHM",
+    "def": 15.0,
+    "elo": 1500.0,
+    "league": "NCAAF",
+    "off": 38.0,
+    "pace": 74.0,
+    "team": "ALA"
+   },
+   {
+    "arena": "ATL",
+    "def": 17.0,
+    "elo": 1500.0,
+    "league": "NCAAF",
+    "off": 33.0,
+    "pace": 73.0,
+    "team": "GEO"
+   },
+   {
+    "arena": "DTW",
+    "def": 20.0,
+    "elo": 1500.0,
+    "league": "NCAAF",
+    "off": 30.0,
+    "pace": 72.0,
+    "team": "MICH"
+   },
+   {
+    "arena": "CMH",
+    "def": 16.0,
+    "elo": 1500.0,
+    "league": "NCAAF",
+    "off": 35.0,
+    "pace": 75.0,
+    "team": "OSU"
+   }
+  ],
+  "NCAAM": [
+   {
+    "arena": "RDU",
+    "def": 66.0,
+    "elo": 1500.0,
+    "league": "NCAAM",
+    "off": 82.0,
+    "pace": 68.0,
+    "team": "DUKE"
+   },
+   {
+    "arena": "MCI",
+    "def": 68.0,
+    "elo": 1500.0,
+    "league": "NCAAM",
+    "off": 80.0,
+    "pace": 70.0,
+    "team": "KAN"
+   },
+   {
+    "arena": "BDL",
+    "def": 67.0,
+    "elo": 1500.0,
+    "league": "NCAAM",
+    "off": 78.0,
+    "pace": 66.0,
+    "team": "UCON"
+   },
+   {
+    "arena": "IAH",
+    "def": 62.0,
+    "elo": 1500.0,
+    "league": "NCAAM",
+    "off": 77.0,
+    "pace": 65.0,
+    "team": "HOU"
+   }
+  ],
+  "NCAAW": [
+   {
+    "arena": "CAE",
+    "def": 55.0,
+    "elo": 1500.0,
+    "league": "NCAAW",
+    "off": 76.0,
+    "pace": 66.0,
+    "team": "SC"
+   },
+   {
+    "arena": "BDL",
+    "def": 57.0,
+    "elo": 1500.0,
+    "league": "NCAAW",
+    "off": 74.0,
+    "pace": 67.0,
+    "team": "UCONW"
+   },
+   {
+    "arena": "DSM",
+    "def": 62.0,
+    "elo": 1500.0,
+    "league": "NCAAW",
+    "off": 72.0,
+    "pace": 68.0,
+    "team": "IOWA"
+   },
+   {
+    "arena": "BTR",
+    "def": 60.0,
+    "elo": 1500.0,
+    "league": "NCAAW",
+    "off": 71.0,
+    "pace": 65.0,
+    "team": "LSU"
+   }
+  ],
+  "NFL": [
+   {
+    "arena": "KC",
+    "def": 18.0,
+    "elo": 1500.0,
+    "league": "NFL",
+    "off": 28.5,
+    "pace": 63.0,
+    "team": "KC"
+   },
+   {
+    "arena": "BUF",
+    "def": 19.5,
+    "elo": 1500.0,
+    "league": "NFL",
+    "off": 27.0,
+    "pace": 62.0,
+    "team": "BUF"
+   },
+   {
+    "arena": "SFO",
+    "def": 20.0,
+    "elo": 1500.0,
+    "league": "NFL",
+    "off": 25.5,
+    "pace": 64.0,
+    "team": "SF"
+   },
+   {
+    "arena": "DAL",
+    "def": 22.0,
+    "elo": 1500.0,
+    "league": "NFL",
+    "off": 24.0,
+    "pace": 63.5,
+    "team": "DAL"
+   }
+  ]
+ }
+}

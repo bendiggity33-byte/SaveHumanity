@@ -1,0 +1,36 @@
+name: sh-c3c1f71f backtest + self-improvement
+# Weekly walk-forward out-of-sample backtest, calibration measurement,
+# bounded self-improvement (propose -> test -> apply/remove -> changelog),
+# and luck z-score audit. Structural ideas stay suggestions for review.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "33 5 * * 0"   # Sundays 05:33 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_c3c1f71f/requirements__fa593c2eb43a.txt
+      - name: Walk-forward OOS backtest
+        run: python -m sh_c3c1f71f backtest
+      - name: Self-improvement loop (bounded, evidence-logged)
+        run: python -m sh_c3c1f71f selfimprove
+      - name: Regenerate report with new calibration
+        run: python -m sh_c3c1f71f report --backend mock
+      - name: Commit calibration + changelog
+        run: |
+          git config user.name "sh-c3c1f71f-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add sh_c3c1f71f/data/generated sh_c3c1f71f/reports
+          git diff --cached --quiet || git commit -m "sh-c3c1f71f: weekly backtest + self-improvement changelog"
+          git push

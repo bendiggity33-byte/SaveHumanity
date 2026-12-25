@@ -1,0 +1,183 @@
+{
+ "daily_pnl_by_day": {
+  "2026-12-25": -9.75
+ },
+ "daily_pnl_dollars": -9.75,
+ "day_key": "2026-12-25",
+ "orders_placed": {
+  "2026-12-25": {
+   "KXDNBA-NYK-LAL-WIN": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNBA-NYK-LAL-WIN",
+    "count": 46,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 49,
+    "order_id": "8400704d",
+    "price_c": 49,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDNBA-NYK-LAL-WIN",
+    "time_in_force": "good_till_canceled"
+   },
+   "KXDNCAAM-HOU-UCON-WIN": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNCAAM-HOU-UCON-WIN",
+    "count": 12,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 49,
+    "order_id": "dbada9d7",
+    "price_c": 49,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDNCAAM-HOU-UCON-WIN",
+    "time_in_force": "good_till_canceled"
+   },
+   "KXDNCAAW-SC-IOWA-WIN": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNCAAW-SC-IOWA-WIN",
+    "count": 34,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 56,
+    "order_id": "c5fb6589",
+    "price_c": 56,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDNCAAW-SC-IOWA-WIN",
+    "time_in_force": "good_till_canceled"
+   },
+   "KXDPROP-NJokic-REBOUNDS": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDPROP-NJokic-REBOUNDS",
+    "count": 16,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 38,
+    "order_id": "5cffce99",
+    "price_c": 38,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDPROP-NJokic-REBOUNDS",
+    "time_in_force": "good_till_canceled"
+   },
+   "KXDWX-HOU-HIGH": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDWX-HOU-HIGH",
+    "count": 27,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 23,
+    "order_id": "cb92593e",
+    "price_c": 23,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDWX-HOU-HIGH",
+    "time_in_force": "good_till_canceled"
+   }
+  }
+ },
+ "trades": [
+  {
+   "context": {
+    "notional_dollars": 22.54,
+    "run_id": "2026-12-25-c756e1",
+    "units": 0.906
+   },
+   "day_key": "2026-12-25",
+   "order": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNBA-NYK-LAL-WIN",
+    "count": 46,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 49,
+    "order_id": "8400704d",
+    "price_c": 49,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDNBA-NYK-LAL-WIN",
+    "time_in_force": "good_till_canceled"
+   },
+   "ticker": "KXDNBA-NYK-LAL-WIN",
+   "ts_s": 1798234645
+  },
+  {
+   "context": {
+    "notional_dollars": 5.88,
+    "run_id": "2026-12-25-c756e1",
+    "units": 0.25
+   },
+   "day_key": "2026-12-25",
+   "order": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNCAAM-HOU-UCON-WIN",
+    "count": 12,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 49,
+    "order_id": "dbada9d7",
+    "price_c": 49,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDNCAAM-HOU-UCON-WIN",
+    "time_in_force": "good_till_canceled"
+   },
+   "ticker": "KXDNCAAM-HOU-UCON-WIN",
+   "ts_s": 1798234645
+  },
+  {
+   "context": {
+    "notional_dollars": 19.04,
+    "run_id": "2026-12-25-c756e1",
+    "units": 0.775
+   },
+   "day_key": "2026-12-25",
+   "order": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNCAAW-SC-IOWA-WIN",
+    "count": 34,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 56,
+    "order_id": "c5fb6589",
+    "price_c": 56,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDNCAAW-SC-IOWA-WIN",
+    "time_in_force": "good_till_canceled"
+   },
+   "ticker": "KXDNCAAW-SC-IOWA-WIN",
+   "ts_s": 1798234645
+  },
+  {
+   "context": {
+    "notional_dollars": 6.08,
+    "run_id": "2026-12-25-c756e1",
+    "units": 0.25
+   },
+   "day_key": "2026-12-25",
+   "order": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDPROP-NJokic-REBOUNDS",
+    "count": 16,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 38,
+    "order_id": "5cffce99",
+    "price_c": 38,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDPROP-NJokic-REBOUNDS",
+    "time_in_force": "good_till_canceled"
+   },
+   "ticker": "KXDPROP-NJokic-REBOUNDS",
+   "ts_s": 1798234645
+  },
+  {
+   "context": {
+    "notional_dollars": 6.21,
+    "run_id": "2026-12-25-c756e1",
+    "units": 0.25
+   },
+   "day_key": "2026-12-25",
+   "order": {
+    "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDWX-HOU-HIGH",
+    "count": 27,
+    "created_ts_s": 1798234645,
+    "fill_price_c": 23,
+    "order_id": "cb92593e",
+    "price_c": 23,
+    "side": "bid",
+    "status": "FILLED",
+    "ticker": "KXDWX-HOU-HIGH",
+    "time_in_force": "good_till_canceled"
+   },
+   "ticker": "KXDWX-HOU-HIGH",
+   "ts_s": 1798234645
+  }
+ ]
+}

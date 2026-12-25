@@ -1,0 +1,22 @@
+[
+  {"id": "data_freshness", "label": "Forecast fresh", "critical": false,
+   "params": {"max_age_s": 10800}},
+  {"id": "provenance", "label": "NWS/official forecast provenance", "critical": true,
+   "params": {}},
+  {"id": "estimator_agreement", "label": "Model vs market anchoring", "critical": false,
+   "params": {"max_disagreement": 0.22}},
+  {"id": "edge_positive", "label": "Positive EV after fees", "critical": false,
+   "params": {"min_edge_c": 5.0}},
+  {"id": "price_band", "label": "Tradeable price band", "critical": false,
+   "params": {"min_price_c": 5, "max_price_c": 95}},
+  {"id": "liquidity_spread", "label": "Spread acceptable", "critical": false,
+   "params": {"max_spread_c": 7}},
+  {"id": "calibration", "label": "Weather calibration in bounds", "critical": false,
+   "params": {"max_brier": 0.25, "min_observations": 20}},
+  {"id": "sample_size", "label": "Forecast error sample", "critical": false,
+   "params": {"min_sims": 4000, "min_history_games": 20}},
+  {"id": "forecast_revision", "label": "Forecast revision bounded", "critical": false,
+   "params": {"max_abs_revision_f": 6.0}},
+  {"id": "risk_limits", "label": "Risk limits respected", "critical": true,
+   "params": {}}
+]

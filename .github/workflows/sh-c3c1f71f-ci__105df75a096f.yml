@@ -1,0 +1,30 @@
+name: sh-c3c1f71f CI (tests + integrity)
+on:
+  push:
+    paths:
+      - "sh_c3c1f71f/**"
+      - ".github/workflows/sh-c3c1f71f-ci__105df75a096f.yml"
+  pull_request:
+    paths:
+      - "sh_c3c1f71f/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_c3c1f71f/requirements__fa593c2eb43a.txt
+      - name: Unique-filename audit (Windows-safe hash suffixes)
+        run: python -m sh_c3c1f71f verify
+      - name: Test suite (69 tests incl. end-to-end mock cycle)
+        run: python -m pytest sh_c3c1f71f/tests -q
+      - name: Smoke cycle on the offline mock exchange
+        run: python -m sh_c3c1f71f cycle --backend mock

@@ -1,0 +1,76 @@
+{
+ "reports": [
+  {
+   "entries": [
+    {
+     "detail": "right ankle; upgraded",
+     "player": "J. Tatum",
+     "status": "probable",
+     "team": "BOS"
+    },
+    {
+     "detail": "hamstring \u2014 status change triggers minutes/usage adjustment",
+     "player": "T. Maxey",
+     "status": "questionable",
+     "team": "PHI"
+    },
+    {
+     "detail": "returning from 2-game absence",
+     "player": "D. Mitchell",
+     "status": "probable",
+     "team": "MIL"
+    }
+   ],
+   "report_ts_s": 1798234191,
+   "source": "fixture://injury-report"
+  },
+  {
+   "entries": [
+    {
+     "detail": "right ankle; upgraded",
+     "player": "J. Tatum",
+     "status": "probable",
+     "team": "BOS"
+    },
+    {
+     "detail": "hamstring \u2014 status change triggers minutes/usage adjustment",
+     "player": "T. Maxey",
+     "status": "questionable",
+     "team": "PHI"
+    },
+    {
+     "detail": "returning from 2-game absence",
+     "player": "D. Mitchell",
+     "status": "probable",
+     "team": "MIL"
+    }
+   ],
+   "report_ts_s": 1798190991,
+   "source": "fixture://injury-report"
+  },
+  {
+   "entries": [
+    {
+     "detail": "right ankle; upgraded",
+     "player": "J. Tatum",
+     "status": "probable",
+     "team": "BOS"
+    },
+    {
+     "detail": "hamstring \u2014 status change triggers minutes/usage adjustment",
+     "player": "T. Maxey",
+     "status": "out",
+     "team": "PHI"
+    },
+    {
+     "detail": "returning from 2-game absence",
+     "player": "D. Mitchell",
+     "status": "probable",
+     "team": "MIL"
+    }
+   ],
+   "report_ts_s": 1798126191,
+   "source": "fixture://injury-report"
+  }
+ ]
+}

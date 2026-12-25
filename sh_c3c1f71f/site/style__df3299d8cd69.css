@@ -1,0 +1,39 @@
+:root {
+  --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3;
+  --muted: #8b949e; --good: #3fb950; --bad: #f85149; --accent: #58a6ff;
+  --warn: #d29922;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.banner { padding: 18px 24px; border-bottom: 2px solid var(--line); }
+.banner h1 { margin: 0 0 8px; font-size: 20px; }
+.banner p { margin: 4px 0; color: var(--muted); }
+.banner.projection h1 { color: var(--accent); }
+.banner.bets h1 { color: var(--warn); }
+.banner .env { color: var(--warn); }
+.banner .stamp { color: var(--good); font-weight: 600; }
+main { padding: 20px 24px; max-width: 1280px; margin: 0 auto; }
+section { margin-bottom: 34px; }
+h2 { font-size: 17px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; background: var(--panel); }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; font-size: 13px; }
+th { background: #1f2630; color: var(--muted); text-transform: uppercase; font-size: 11px; }
+td.good { color: var(--good); } td.bad { color: var(--bad); }
+td.k { color: var(--muted); } td.v { font-weight: 600; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: 12px 16px; margin: 10px 0; }
+.card h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+.card p { margin: 4px 0; color: var(--muted); font-size: 13px; }
+.card table { margin: 8px 0 2px; }
+.detail { border-left: 3px solid var(--accent); }
+button { background: #21262d; color: var(--accent); border: 1px solid var(--line);
+         border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 12px; }
+button:hover { background: #30363d; }
+.metric { font-size: 16px; color: var(--text); }
+.hint { color: var(--muted); font-size: 12px; }
+.error { color: var(--bad); font-weight: 600; padding: 12px; }
+footer { padding: 16px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+a { color: var(--accent); }
