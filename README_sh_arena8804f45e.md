@@ -51,3 +51,17 @@ rather than invent a price. The write path is proven with a labelled
 
 Runtime artefacts are namespaced (`data/sh-arena8804f45e-*`) so parallel sessions
 can never overwrite each other's ledger, logs or archives.
+
+## Shared repository contract (2026-12-25 merge)
+
+`main` also carries parallel sessions (`savehumanity/`, `src/`, `sh_030118ca/`,
+`sh_c3c1f71f/`, …). This session therefore touches **only its own files**: the
+`sh_arena8804f45e/` package, `data/sh-arena8804f45e-*`, `reports/h…__{trade-analysis,
+price-time,state,dashboard}-*`, `docs/sh_arena8804f45e_*`, its three root documents
+and its two workflows. Ownership is defined once in
+`sh_arena8804f45e/scope.py` and enforced by `tests/test_no_secrets.py`,
+`tests/test_scope.py` and `tools/verify_links.py`; the merge left
+**zero modifications or deletions of files `main` owns**. Manifests:
+`FILE_MANIFEST.md` (repo-wide, `main`'s) vs
+`FILE_MANIFEST_sh_arena8804f45e.md` (this session's 58 files). Details and the
+known cross-session frictions: `docs/sh_arena8804f45e_LIMITATIONS.md` §12.

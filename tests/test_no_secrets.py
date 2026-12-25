@@ -1,12 +1,20 @@
-"""Guards: no credential material anywhere in the tree; demo-only URLs only."""
+"""Guards: no credential material in this session's files; demo-only URLs only.
+
+Ownership lives in `sh_arena8804f45e.scope` — the repository is shared with the
+parallel sessions on `main`, and this session does not police their files
+(docs/sh_arena8804f45e_LIMITATIONS.md §12.3).
+"""
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "node_modules"}
-TEXT_EXT = {".py", ".md", ".yml", ".yaml", ".json", ".txt", ".html", ".jsonl", ".out"}
+from sh_arena8804f45e import scope
 
-PRIVATE_KEY_MARKER = b"-----BEGIN " + b"PRIVATE KEY-----"
+ROOT = Path(__file__).resolve().parents[1]
+TEXT_EXT = {".py", ".md", ".yml", ".yaml", ".json", ".txt", ".html", ".jsonl", ".out"}
+# This file and the verifier spell out the production hosts they forbid; that
+# deny-list is the guard, not a violation (same exemption the pre-merge guard had).
+DENYLIST_FILES = {"test_no_secrets.py", "verify_links.py"}
+
 PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{30,}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{30,}"),
@@ -18,19 +26,26 @@ PATTERNS = [
 
 def files():
     for p in ROOT.rglob("*"):
-        if p.is_dir() or any(s in p.parts for s in SKIP_DIRS):
-            continue
-        # the scanners and the RFC-8032 vector tests construct key *markers*
-        # deliberately; they hold no real key material.
-        if p.name in {"test_no_secrets.py", "test_signing.py", "test_ledger.py"}:
+        if p.is_dir() or any(s in p.parts for s in scope.SKIP_PARTS):
             continue
         if p.suffix.lower() in TEXT_EXT or p.name == ".gitignore":
             yield p
 
 
+def owned_files():
+    for p in scope.iter_owned(ROOT):
+        if p.suffix.lower() in TEXT_EXT or p.name in {".gitignore"}:
+            yield p
+
+
 def test_no_private_key_material_committed():
-    hits = [str(p.relative_to(ROOT)) for p in files() if PRIVATE_KEY_MARKER in p.read_bytes()]
-    assert hits == [], f"private key material found in: {hits}"
+    """Own files: no marker at all. Whole tree: no complete PEM key block."""
+    own_hits = [str(p.relative_to(ROOT)) for p in owned_files()
+                if scope.has_key_marker(p.name, p.read_bytes())]
+    block_hits = [str(p.relative_to(ROOT)) for p in files()
+                  if scope.PRIVATE_KEY_BLOCK.search(p.read_bytes())]
+    assert own_hits == [], f"private key material found in this session's files: {own_hits}"
+    assert block_hits == [], f"complete PEM private key block committed: {block_hits}"
 
 
 def test_no_token_patterns():
@@ -51,8 +66,8 @@ def test_no_production_kalshi_hosts_in_code():
     from sh_arena8804f45e.config import PROD_MARKERS
     allowed = set(PROD_MARKERS)
     bad = []
-    for p in files():
-        if p.suffix != ".py":
+    for p in owned_files():
+        if p.suffix != ".py" or p.name in DENYLIST_FILES:
             continue
         for line in p.read_text(errors="ignore").splitlines():
             if "demo" in line or "docs.kalshi.com" in line or "api-reference" in line:

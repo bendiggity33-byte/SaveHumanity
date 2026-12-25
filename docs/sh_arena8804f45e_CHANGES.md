@@ -44,6 +44,8 @@ suggestions that are implemented get a line here.
 | C-29 | Discovery: pagination + `/events` + series probes | demo books are thin | 4.8k–7.6k markets enumerated; per-series quote counts recorded | verified live |
 | C-30 | CI: shared write lock + rebase-retry, auth log separated | artefact pushes silently lost to concurrent writers | artefacts now land every run | verified |
 | C-31 | Venue & execution evidence block in report + dashboard | results must be readable without logs | rendered in every report | verified |
+| C-32 | Merge `origin/main` (`b0a1e41`) into `arena/8804f45e-savehumanity` | 2026-12-25 | Branch was `CONFLICTING` on 12 paths against `main`'s parallel sessions. This session's system was renamed to `sh_arena8804f45e` with namespaced artefacts (`data/sh-arena8804f45e-*`, `docs/sh_arena8804f45e_*.md`, `MASTER_LINKS_sh_arena8804f45e.md`, `README_sh_arena8804f45e.md`, `FILE_MANIFEST_sh_arena8804f45e.md`), our `pages.yml` deleted, cron moved to 6-hourly, and the 4 remaining add/add conflicts resolved in favour of `main`. Result: zero modifications/deletions of files `main` owns and both sessions' suites green (192 tests). Details in LIMITATIONS §12. |
+| C-33 | Add `sh_arena8804f45e/scope.py`; scope manifest, link verifier and secret guards to it | 2026-12-25 | Repo-wide guards would otherwise fail on other sessions' prose/fixtures and on their non-hash report names. `build_manifest` now lists this session's 58 files (the repo-wide manifest is `main`'s `FILE_MANIFEST.md`); `tools/verify_links.py` checks paths/hash-names/manifest/secrets in that scope; the PEM guard is prose-aware and still fails on any complete key block anywhere. New `tests/test_scope.py`. |
 
 ## Open proposals (not implemented — tracked, not claimed)
 

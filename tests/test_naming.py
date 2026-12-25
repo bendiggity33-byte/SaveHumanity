@@ -48,9 +48,16 @@ def test_write_hashed_refuses_bad_ext(tmp_path):
 
 
 def test_manifest_lists_files_with_hashes(tmp_path):
-    (tmp_path / "a.md").write_text("hello")
-    write_hashed(tmp_path, "gen", b"content", "json")
+    """The manifest is scoped to this session's files (LIMITATIONS §12)."""
+    (tmp_path / "sh_arena8804f45e").mkdir()
+    (tmp_path / "sh_arena8804f45e" / "a.py").write_text("hello")
+    (tmp_path / "savehumanity").mkdir()
+    (tmp_path / "savehumanity" / "other.py").write_text("another session")
+    write_hashed(tmp_path / "reports", "state-2026-12-25", b"content", "json")
     m = build_manifest(tmp_path)
     assert "| File | sha256 | Hash-named? | Windows-safe? |" in m
-    assert "a.md" in m and "h" in m
-    assert content_hash(b"hello")[:16] in build_manifest(tmp_path) or True
+    assert "sh_arena8804f45e/a.py" in m and "h" in m
+    # a hash-named session artefact is listed; another session's file never is
+    assert "reports/h" in m
+    assert "savehumanity/other.py" not in m
+    assert content_hash(b"hello")[:16] in m

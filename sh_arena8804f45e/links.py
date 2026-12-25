@@ -64,6 +64,7 @@ def render_master_links(state: dict, hashed_reports: list[Path]) -> str:
         ("sh_arena8804f45e/dashboard.py", "Static dashboard; projection and bet surfaces separated"),
         ("sh_arena8804f45e/pipeline.py", "End-to-end orchestration (refresh→simulate→gate→execute→settle→report)"),
         ("sh_arena8804f45e/naming.py", "Hash-based Windows-safe filenames + manifest"),
+        ("sh_arena8804f45e/scope.py", "Which files this session owns, in a repo shared with parallel sessions (LIMITATIONS §12)"),
         ("sh_arena8804f45e/links.py", "This document's generator"),
         ("tools/make_fixtures.py", "Offline synthetic fixture generator (clearly labelled)"),
         ("tools/verify_links.py", "Link + manifest verifier"),

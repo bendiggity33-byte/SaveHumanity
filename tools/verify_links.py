@@ -54,9 +54,13 @@ def check_paths() -> list[str]:
 
 
 def check_hashed_names() -> list[str]:
+    """Only *this session's* artefacts are policed; `reports/` is shared."""
     from sh_arena8804f45e.naming import is_windows_safe
+    from sh_arena8804f45e import scope
     bad = []
     for p in (ROOT / "reports").glob("*"):
+        if not scope.SESSION_ARTEFACT.match(p.name):
+            continue                      # another session's file, not ours
         if not re.match(r"h[0-9a-f]{16}__", p.name):
             bad.append(f"reports/{p.name} (missing hash prefix)")
         if not is_windows_safe(p.name):
@@ -73,30 +77,35 @@ def check_manifest() -> list[str]:
     mp = ROOT / "FILE_MANIFEST_sh_arena8804f45e.md"
     if not mp.exists():
         return ["FILE_MANIFEST_sh_arena8804f45e.md missing"]
+    from sh_arena8804f45e import scope
     text = mp.read_text()
-    missing = []
-    for p in ROOT.rglob("*"):
-        if p.is_dir() or ".git" in p.parts or any(
-                x in p.parts for x in ("__pycache__", ".pytest_cache", ".venv")):
-            continue
-        if str(p.relative_to(ROOT)) not in text:
-            missing.append(str(p.relative_to(ROOT)))
+    missing = [str(p.relative_to(ROOT)) for p in scope.iter_owned(ROOT)
+               if str(p.relative_to(ROOT)) not in text]
     return [f"not in manifest: {m}" for m in missing]
 
 
 def check_secrets() -> list[str]:
-    marker = b"-----BEGIN " + b"PRIVATE KEY-----"
+    """Own files: no PEM marker at all. Whole tree: no complete PEM key block.
+
+    Other sessions legitimately document the header in prose and build it inside
+    test fixtures (LIMITATIONS §12.3); a *complete* block anywhere is still a
+    hard failure.
+    """
+    from sh_arena8804f45e import scope
     bad = []
     for p in ROOT.rglob("*"):
-        if p.is_dir() or ".git" in p.parts or "__pycache__" in p.parts:
+        if p.is_dir() or any(s in p.parts for s in scope.SKIP_PARTS):
             continue
-        if p.suffix == ".pyc" or p.parent.name == "tests":
-            continue          # scanners and RFC-8032 vector tests build fake markers
+        rel = str(p.relative_to(ROOT))
         try:
-            if marker in p.read_bytes():
-                bad.append(str(p.relative_to(ROOT)))
+            data = p.read_bytes()
         except Exception:
-            pass
+            continue
+        owns = scope.owned(rel, ROOT)
+        if scope.PRIVATE_KEY_BLOCK.search(data) or (
+                owns and scope.PRIVATE_KEY_MARKER in data
+                and p.name not in scope.MARKER_FIXTURES):
+            bad.append(rel)
     return bad
 
 

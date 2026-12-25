@@ -137,3 +137,72 @@ Official **team statistics, schedule and standings** pages are reachable from
 Actions but are not yet parsed into the model: those inputs remain the
 `SYNTHETIC_FIXTURE` slate and every dependent number says so. Parsing them is
 the single highest-value next step (proposal S-09).
+
+## 12. 2026-12-25 merge reconciliation with `main` (how this session coexists)
+
+`main` moved from `dcd3279` to `b0a1e41` (120 commits) while this branch was open,
+carrying several *parallel* sessions that had independently built `savehumanity/`,
+`src/`, `sh_030118ca/`, `sh_c3c1f71f/`, their own workflows, reports and docs.
+The two trees collided on 12 paths, including the package name itself.
+
+Reconciliation rule actually applied — nothing of the other sessions was edited:
+
+| Shared path | Resolution | This session's equivalent |
+|---|---|---|
+| `savehumanity/*` | kept **`main`'s** package untouched | `sh_arena8804f45e/*` |
+| `README.md` | **`main`'s** | `README_sh_arena8804f45e.md` |
+| `SUPREME_MASTER_RESEARCH_LINKS.md` | **`main`'s** (repo-wide index) | `MASTER_LINKS_sh_arena8804f45e.md` |
+| `dashboard/index.html` | **`main`'s** | `reports/h…__dashboard-*.html`, `sh_arena8804f45e/dashboard.html` |
+| `FILE_MANIFEST.md` / `.json` | **`main`'s** (repo-wide) | `FILE_MANIFEST_sh_arena8804f45e.md` (58 files, session scope) |
+| `docs/*.html`, `reports/*.md` | **`main`'s** | `docs/sh_arena8804f45e_*`, `reports/h…__*` |
+| `.github/workflows/pages.yml` | **`main`'s** (main owns Pages) | — (deleted on this branch) |
+| `.gitignore` | `main`'s verbatim + 2 appended lines | — |
+| runtime artefacts | **`main`'s** `data/*` untouched | `data/sh-arena8804f45e-*` |
+
+`git diff --name-status origin/main` after the merge shows **no modification and
+no deletion of any file `main` owns** (`.gitignore` gains two appended lines and
+nothing else changes). This branch is purely additive, so the parallel sessions
+behave exactly as they do on `main`.
+
+### Ownership is defined once, in code
+
+`sh_arena8804f45e/scope.py` decides what is "this session's file": its package
+directory, `data/sh-arena8804f45e-*`, `docs/sh_arena8804f45e_*`, its three root
+documents, its two workflows, `reports/h<16 hex>__{trade-analysis,price-time,
+state,dashboard}-*`, and any `tests/`/`tools/` file that references the package
+by name. Guards import that module instead of guessing:
+
+* `sh_arena8804f45e.naming.build_manifest` → the session manifest only.
+* `tools/verify_links.py` → manifest / hash-naming / secret checks in that scope.
+* `tests/test_no_secrets.py` and the new `tests/test_scope.py` → same scope,
+  plus a repo-wide assertion that no *complete* PEM private-key block exists.
+
+### Known cross-session frictions (flagged, deliberately not "fixed" here)
+
+1. **`reports/` is shared.** `main`'s sessions publish `reports/DAILY_SLATE.md`,
+   `RANKINGS.md`, `TRADE_ANALYSIS_STRATEGY_RESEARCH.md`, … and this session
+   publishes only `reports/h…__{trade-analysis,price-time,state,dashboard}-*`.
+   Verified: this session's "every generated name starts with `h`" guard runs
+   against its **own run directory**, not the shared `reports/`, so the two
+   naming schemes coexist and `main`'s files are never renamed or re-checked.
+   This session's dashboard also lives at `sh_arena8804f45e/dashboard.html`.
+2. **The combined test suite mutates the published site.** `main`'s
+   `tests/test_system.py` / `test_pipeline_seed.py` run *their* pipeline against
+   the real `docs/` and `reports/` paths, so a local `pytest tests` rewrites those
+   HTML/MD files (timestamp-only diffs observed) and drops `reports/snapshots/…`.
+   This branch restores all of it before committing — restoring **only** the
+   files `main` owns, never a blanket `git checkout -- docs reports` (that also
+   reverts this session's own docs; it did once during this merge). The real fix
+   (temp directories) belongs to whoever owns those tests.
+3. **The secret scanner had to become session-aware.** Repo-wide, another session
+   legitimately documents the PEM private-key header in
+   `kalshi_demo_auth_runbook_sh2e5eff9aca1c23216.md` and builds the marker inside
+   `tests/test_naming_ed25519_sh2ce59e8f0b5161306.py`. Both were read by hand:
+   prose and a test fixture, **no key material**. The guard now fails on (a) a
+   header followed by key-shaped base64 or (b) a complete PEM block (header +
+   ≥3 base64 body lines + footer) anywhere in the tree, inside this session's
+   files or outside it.
+4. **Dependency gap:** `main`'s `tests/test_gates_staking_kalshi.py` needs
+   `cryptography`; without it the module fails to *collect* (pre-existing on
+   `main`, listed in `requirements.txt`, installed for the local run — not a
+   merge defect).
