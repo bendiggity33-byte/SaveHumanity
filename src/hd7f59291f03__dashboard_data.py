@@ -308,6 +308,7 @@ def render(d: dict) -> str:
       <div class="k">{d['ledger']['records']} sealed records</div></div>
   </div>
   <h3>Exchange reconciliation (Kalshi demo, authoritative)</h3>
+  <div class="surface">ACCOUNT-LEVEL. This demo account is shared with parallel sessions, so these figures include positions this strategy did not open. The strategy's own book is the ledger-based portfolio below; compare the two, never conflate them.</div>
   {_rows([{"k": k, "v": v} for k, v in d.get("exchange", {}).items() if k != "top_events"],
          [("k", "Field"), ("v", "Value")]) if d.get("exchange") else "<p class='sub'>No authenticated exchange read in this run.</p>"}
   <h3>Execution proof</h3>
