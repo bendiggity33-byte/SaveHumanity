@@ -334,7 +334,7 @@ def test_seed_pipeline_v2_tiers_and_exits_key(tmp_path):
     from savehumanity.pipeline import run_pipeline
     cfg = Config(); cfg.n_simulations = 800
     dbp = tmp_path / "pipe.db"
-    result = run_pipeline(mode="seed", db_path=dbp, cfg=cfg)
+    result = run_pipeline(mode="seed", db_path=dbp, cfg=cfg, artifact_root=tmp_path / "artifacts")
     assert result["errors"] == []
     assert "exits" in result
     conn = dbmod.connect(dbp)

@@ -146,7 +146,13 @@ class KalshiResult:
     at: str = ""
 
 class KalshiDemoClient:
-    def __init__(self, settings: Settings, log_path: str | Path = "data/sh-arena8804f45e-connection-log.jsonl"):
+    def __init__(self, settings: Settings, log_path: str | Path | None = None):
+        # Default log location can be redirected with SH_CONNECTION_LOG
+        # (tests/conftest.py points it at a tmp dir so pytest never appends
+        # to the tracked log in-tree; production behavior unchanged).
+        if log_path is None:
+            import os as _os
+            log_path = _os.environ.get("SH_CONNECTION_LOG", "data/sh-arena8804f45e-connection-log.jsonl")
         self.s = settings
         assert_demo_url(settings.demo_base_url)
         self.base = settings.demo_base_url.rstrip("/")
