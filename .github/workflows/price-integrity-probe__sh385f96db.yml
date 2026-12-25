@@ -1,0 +1,64 @@
+name: price-integrity-probe (read-only)
+
+# Verifies the 2026-12-25 dead-book fix on LIVE Kalshi DEMO data.
+# Read-only: contents: read, no orders, nothing committed. Uses its own
+# concurrency group so it never contends for the savehumanity-write lock that
+# the trading workflows share.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/385f96db-savehumanity"]
+    paths:
+      - "savehumanity/price_tracker.py"
+      - "scripts/h385f96db__price_integrity_probe.py"
+      - ".github/workflows/price-integrity-probe__sh385f96db.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: savehumanity-probe-sh385f96db
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install deps
+        run: pip install --no-cache-dir -r requirements.txt cryptography
+
+      - name: Collect one cycle into a throwaway DB (no commits)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python -m savehumanity.pipeline --mode collect --db /tmp/probe.db \
+            --artifact-root /tmp/probe_artifacts | tee /tmp/collect_summary.json
+
+      - name: Price-integrity stats (live book vs dead book, move scan)
+        run: |
+          set -euo pipefail
+          python scripts/h385f96db__price_integrity_probe.py /tmp/probe.db /tmp/probe_out
+
+      - name: Upload probe artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-integrity-probe-sh385f96db
+          path: |
+            /tmp/probe_out/
+            /tmp/collect_summary.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f /tmp/probe_out/PRICE_INTEGRITY_PROBE.md ]; then
+            cat /tmp/probe_out/PRICE_INTEGRITY_PROBE.md >> "$GITHUB_STEP_SUMMARY"
+          fi
