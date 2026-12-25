@@ -31,7 +31,7 @@
     "walk_forward": true
   },
   "bets": [],
-  "generated_at": "2026-12-25T21:30:13Z",
+  "generated_at": "2026-12-25T21:46:36Z",
   "injuries_banner": {
     "changes": [],
     "retrieved_at": null,
@@ -56,9 +56,9 @@
       "window_seconds": 300
     }
   ],
-  "latest_report": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.abb7b6a91fa005e1.md",
+  "latest_report": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.bbe157f919808c9b.md",
   "ledger": {
-    "entries": 27,
+    "entries": 36,
     "entries_list": [
       {
         "hash": "bbb2d59b558faf6d8e6b7060812f84cbb50791be81a2b62fb7d9a5334f2baac6",
@@ -653,9 +653,207 @@
         "prev_hash": "04f995e3c72d13327b737622297ef2ae6f5670c71fcb82ccacf20ec11e5c1ac4",
         "seq": 26,
         "ts": "2026-12-25T21:30:13Z"
+      },
+      {
+        "hash": "574f18a1dd057df6296645f92aabea8c9cb523bc40e12f5a1c8bfc1bc3bc8c28",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 0,
+            "decision_hash": "007f2051d695d93a195f7727666c9d17c64ddaf8574c066291531ff448b46b83",
+            "decision_id": 1,
+            "event_key": "NBA|2026-12-26|BOS@NYK",
+            "model_prob": 0.5245,
+            "price_usd": 0.53,
+            "selection": "Boston Sample (NO)",
+            "strategy_id": "STRAT-FULLGAME-SIM",
+            "units": 0
+          },
+          "pick_hash": "41e0b654cb52ea343681cddba02ff51e47a49249c8ad4a2ac427abc37d9612c1",
+          "tip_iso": "2026-12-26T19:30:00Z"
+        },
+        "prev_hash": "af71f0c01d8b34a1b7bca779d4fd1870a6e1a318a723c96a3016f7dc128739b1",
+        "seq": 27,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "19c6948b951f96ffb00017f2304ba53477e6e9269b1e2338f8690acefaa28dbc",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 51,
+            "decision_hash": "3f6f4f8f3e1e6a6150854514befd8d04cabd17a7cbb3fa2fee06ec32c3a68d7a",
+            "decision_id": 2,
+            "event_key": "NBA|2026-12-26|BOS@NYK",
+            "model_prob": 0.9028,
+            "price_usd": 0.58,
+            "selection": "Guard Alpha OVER 24.5 points",
+            "strategy_id": "STRAT-PROP-9OF10",
+            "units": 3.0
+          },
+          "pick_hash": "7f9a6dc318fd8b83662752897a2a3722539019006a0132982c4432d648c3c1d8",
+          "tip_iso": "2026-12-26T19:30:00Z"
+        },
+        "prev_hash": "574f18a1dd057df6296645f92aabea8c9cb523bc40e12f5a1c8bfc1bc3bc8c28",
+        "seq": 28,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "afd27fea02dcfd028901a1a61befe87e6fd03e6e0b5d37d8d5dc8eaafceef02a",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 49,
+            "decision_hash": "7e2c4275ffc871ed0b9249385a3659f57e2b765b3254c1932d5a9d18a39fddcf",
+            "decision_id": 3,
+            "event_key": "NBA|2026-12-26|BOS@NYK",
+            "model_prob": 0.8117,
+            "price_usd": 0.61,
+            "selection": "Forward Gamma OVER 8.5 rebounds",
+            "strategy_id": "STRAT-PROP-9OF10",
+            "units": 3.0
+          },
+          "pick_hash": "81d5b35a134b88797e35c8b176ebe13bbd1da47cd2e714f58b9d4fa5316f3e66",
+          "tip_iso": "2026-12-26T19:30:00Z"
+        },
+        "prev_hash": "19c6948b951f96ffb00017f2304ba53477e6e9269b1e2338f8690acefaa28dbc",
+        "seq": 29,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "efe91113d9215cbbf71a93c2c7c3c9b16cd80bec60db4a4f5f9987b15b20764c",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 0,
+            "decision_hash": "ee00f3da3b908d62a55b66076908df2967100bf5a12eff3d721476494f0dc19d",
+            "decision_id": 4,
+            "event_key": "NBA|2026-12-26|BOS@NYK",
+            "model_prob": 0.0045,
+            "price_usd": 0.55,
+            "selection": "Wing Beta OVER 18.5 points",
+            "strategy_id": "STRAT-PROP-9OF10",
+            "units": 0
+          },
+          "pick_hash": "5d8b14ef156c6c2246be0e7ef5bf04bb427330bb61715d82f352013ac22246a6",
+          "tip_iso": "2026-12-26T19:30:00Z"
+        },
+        "prev_hash": "afd27fea02dcfd028901a1a61befe87e6fd03e6e0b5d37d8d5dc8eaafceef02a",
+        "seq": 30,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "e2c0b0d7c02465d3c2dc33fd6625d8c6b658c11c141ce075ef72e672d3944e1e",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 48,
+            "decision_hash": "ea0cca75300e37f85cf13b134a815aa951a3a76e4cc9a007937ddbbcccd95c22",
+            "decision_id": 5,
+            "event_key": "NBA|2026-12-26|DAL@LAL",
+            "model_prob": 0.7264,
+            "price_usd": 0.62,
+            "selection": "Los Angeles Sample (YES)",
+            "strategy_id": "STRAT-FULLGAME-SIM",
+            "units": 3.0
+          },
+          "pick_hash": "9365d7080bba87f001a6d21309e947a7c6d08ca13e3b20a4b5af71617ba23e07",
+          "tip_iso": "2026-12-26T22:00:00Z"
+        },
+        "prev_hash": "efe91113d9215cbbf71a93c2c7c3c9b16cd80bec60db4a4f5f9987b15b20764c",
+        "seq": 31,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "633a5126df51fc797ccb841efde4c97f91abc48aecf0fcd7bc94323121e85f68",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 0,
+            "decision_hash": "5b4a9e486b738243d8bf6599fedaeb0b7a367c0df3a8c6e3c6606078a74c81ba",
+            "decision_id": 6,
+            "event_key": "NBA|2026-12-26|DAL@LAL",
+            "model_prob": 0.0,
+            "price_usd": 0.6,
+            "selection": "Star Delta OVER 28.5 points",
+            "strategy_id": "STRAT-PROP-9OF10",
+            "units": 0
+          },
+          "pick_hash": "da8a80cd3cf25b6399116bb98c69b10a56ad3ce20811c49cea2bef39414aba72",
+          "tip_iso": "2026-12-26T22:00:00Z"
+        },
+        "prev_hash": "e2c0b0d7c02465d3c2dc33fd6625d8c6b658c11c141ce075ef72e672d3944e1e",
+        "seq": 32,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "05aa99dd52ae9af6eeaab17a661e30c4ffc125bbffc49832cd0181a57fba13e3",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 52,
+            "decision_hash": "7587f388efc6a5d882e79fc0c019abaf92adcf78f367f1fd29403366acca3ada",
+            "decision_id": 7,
+            "event_key": "NBA|2026-12-26|DAL@LAL",
+            "model_prob": 0.992,
+            "price_usd": 0.57,
+            "selection": "Guard Epsilon OVER 21.5 points",
+            "strategy_id": "STRAT-PROP-9OF10",
+            "units": 3.0
+          },
+          "pick_hash": "584d616446cf464d00eda531f34fd092681a886c3958b84c92964b586bd49972",
+          "tip_iso": "2026-12-26T22:00:00Z"
+        },
+        "prev_hash": "633a5126df51fc797ccb841efde4c97f91abc48aecf0fcd7bc94323121e85f68",
+        "seq": 33,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "0a11f6545761caae82d9a795d1eeeec77406f7f2211cd9b12ea69fa66dcbc37a",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 0,
+            "decision_hash": "a1c45823b9a081359739c866f60d8859eb230c7e7edc42b25f2151a37b6ee08f",
+            "decision_id": 8,
+            "event_key": "NFL|2026-12-27|KC@BUF-sample",
+            "model_prob": 0.5576,
+            "price_usd": 0.55,
+            "selection": "Buffalo Sample (YES)",
+            "strategy_id": "STRAT-FULLGAME-SIM",
+            "units": 0
+          },
+          "pick_hash": "bb1de28a667f4685818e4415508ab49083e824dcf1eb0967d8f0999e95c4bc46",
+          "tip_iso": "2026-12-27T18:00:00Z"
+        },
+        "prev_hash": "05aa99dd52ae9af6eeaab17a661e30c4ffc125bbffc49832cd0181a57fba13e3",
+        "seq": 34,
+        "ts": "2026-12-25T21:46:36Z"
+      },
+      {
+        "hash": "2a8db8ecffcdeb78d8d10f90cc5493d9b7b2caf4b4eae44daefee845bcfd7870",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 68,
+            "decision_hash": "efd67b64bff0d65503941169d590652d46a7271b2ee6a799c339eb579736d26b",
+            "decision_id": 9,
+            "event_key": "KXHIGHNY-26DEC26-T55",
+            "model_prob": 0.8257,
+            "price_usd": 0.44,
+            "selection": "KXHIGHNY > 55F",
+            "strategy_id": "STRAT-WEATHER-REV",
+            "units": 3.0
+          },
+          "pick_hash": "392c673ab536642f5748da7ed16098d7c3ef819c9cf4b238eb33d7db8dee9d07",
+          "tip_iso": "2026-12-26T05:00:00Z"
+        },
+        "prev_hash": "0a11f6545761caae82d9a795d1eeeec77406f7f2211cd9b12ea69fa66dcbc37a",
+        "seq": 35,
+        "ts": "2026-12-25T21:46:36Z"
       }
     ],
-    "message": "chain intact: 27 entries",
+    "message": "chain intact: 36 entries",
     "valid": true
   },
   "limitations": [
@@ -787,7 +985,7 @@
       "event_key": "NBA|2026-12-26|BOS@NYK",
       "home_edge_points": 6.13,
       "home_win_rate": 0.675,
-      "ledger_pick_hash": "04b7ff575caadb0e227691f862c565bfffc43794db0d701e50e5002614651e96",
+      "ledger_pick_hash": "41e0b654cb52ea343681cddba02ff51e47a49249c8ad4a2ac427abc37d9612c1",
       "luck": {
         "away": 1.178,
         "home": 0.476
@@ -870,7 +1068,7 @@
       "event_key": "NBA|2026-12-26|DAL@LAL",
       "home_edge_points": 6.13,
       "home_win_rate": 0.675,
-      "ledger_pick_hash": "d61eb317474218a8cf4335b692345c23c1e5bd671b3d596b262e53a1fdb37c3e",
+      "ledger_pick_hash": "9365d7080bba87f001a6d21309e947a7c6d08ca13e3b20a4b5af71617ba23e07",
       "luck": {
         "away": -2.84,
         "home": 0.324
@@ -953,7 +1151,7 @@
       "event_key": "NFL|2026-12-27|KC@BUF-sample",
       "home_edge_points": 2.0,
       "home_win_rate": 0.5588,
-      "ledger_pick_hash": "3298ed79ef75eb2d4074cf5e2357dbf449881bb9b3c435c6ebbabbd9211bedd8",
+      "ledger_pick_hash": "bb1de28a667f4685818e4415508ab49083e824dcf1eb0967d8f0999e95c4bc46",
       "luck": {
         "away": 0.012,
         "home": 0.367
@@ -994,7 +1192,7 @@
   "provenance": {
     "bytes": 44100,
     "http_status": 200,
-    "retrieved_at": "2026-12-25T21:30:13Z",
+    "retrieved_at": "2026-12-25T21:46:36Z",
     "sha256": "9d4c82a00a8cdbf7de1ecaa7151483654fdbb038c0203ed6f9f3b460fa6c1459",
     "source_class": "BUNDLED_SAMPLE_NOT_OFFICIAL",
     "source_url": "repository:/home/runner/work/SaveHumanity/SaveHumanity/data/fixtures/sample_slate.json",
