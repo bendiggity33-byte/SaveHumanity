@@ -44,6 +44,19 @@ jobs:
           name: arena-11840982-auth-status
           path: arena_11840982/auth_check_result__20ae77962eef.json
           if-no-files-found: warn
+      - name: Add sanitized authentication status to job summary
+        if: always()
+        run: |
+          {
+            echo "### Kalshi DEMO read-only auth status"
+            echo '```json'
+            if [ -f arena_11840982/auth_check_result__20ae77962eef.json ]; then
+              cat arena_11840982/auth_check_result__20ae77962eef.json
+            else
+              echo '{"status":"error","reason":"auth status file was not produced"}'
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   synthetic_research_regression:
     runs-on: ubuntu-latest
