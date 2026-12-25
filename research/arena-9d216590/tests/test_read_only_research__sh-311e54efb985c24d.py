@@ -136,6 +136,25 @@ def test_error_sanitizer_removes_private_key_material():
     assert "REDACTED" in json.dumps(record)
 
 
+def test_payload_sanitizer_removes_account_order_and_cursor_identifiers():
+    payload = research.sanitize_payload(
+        {
+            "ticker": "KXNBAGAME-TEST",
+            "status": "resting",
+            "user_id": "account-identifier",
+            "client_order_id": "client-identifier",
+            "order_id": "order-identifier",
+            "cursor": "pagination-token",
+            "nested": {"key_id": "key-identifier", "yes_price_dollars": "0.5000"},
+        }
+    )
+    encoded = json.dumps(payload)
+    for identifier in ("account-identifier", "client-identifier", "order-identifier", "pagination-token", "key-identifier"):
+        assert identifier not in encoded
+    assert payload["ticker"] == "KXNBAGAME-TEST"
+    assert payload["nested"]["yes_price_dollars"] == "0.5000"
+
+
 def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     db_path = tmp_path / "historical.sqlite3"
     conn = connect(db_path)

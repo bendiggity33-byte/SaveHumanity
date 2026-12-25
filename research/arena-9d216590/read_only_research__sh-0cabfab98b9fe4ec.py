@@ -97,7 +97,8 @@ MOCK_MARKETS = (
 )
 
 _FORBIDDEN_PAYLOAD_KEY = re.compile(
-    r"(?i)(private.?key|access.?key|signature|secret|token|password|credential)"
+    r"(?i)(private.?key|access.?key|signature|secret|token|password|credential|"
+    r"user.?id|client.?order.?id|order.?id|cursor|pem|(?:^|_)key(?:$|_))"
 )
 _SAFE_PAYLOAD_KEY = re.compile(r"^[A-Za-z0-9_ .-]{1,80}$")
 
@@ -206,7 +207,7 @@ def sanitize_error(exc: BaseException | str) -> dict[str, Any]:
         flags=re.S,
     )
     text = re.sub(
-        r"(?i)(private.?key|access.?key|signature|secret|token|password)\s*[:=]\s*\S+",
+        r"(?i)(private.?key|access.?key|signature|secret|token|password|user.?id|client.?order.?id|order.?id|cursor)\s*[:=]\s*\S+",
         "[REDACTED]",
         text,
     )
@@ -346,7 +347,7 @@ def fetch_listing(
             errors.append(
                 error_record(
                     f"markets:{label}",
-                    f"repeated pagination cursor {cursor_key!r}; stopping to prevent a loop",
+                    "repeated pagination cursor; stopping to prevent a loop (cursor value withheld)",
                 )
             )
             truncated = True

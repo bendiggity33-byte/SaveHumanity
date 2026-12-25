@@ -20,7 +20,7 @@
 
 ## Verification performed
 
-- Isolated pytest suite: **8 passed** after the final degradation-labeling regression test.
+- Isolated pytest suite: **9 passed** after adding operational-identifier sanitization regression coverage.
 - Offline mock smoke run: 3 fictional markets, 3 priced rows, 3 parseable close times, 0 errors, 0 orders.
 - Local live-mode degradation run without credentials: logged incomplete credentials and blocked TLS connections for exchange status and markets; still wrote artifacts and placed 0 orders. This is an environment limitation, not a claim about Kalshi availability.
 - Existing `data/savehumanity.db` was opened read-only for inspection: 0 trades, 56 signals, 560 gate rows, 39,967 price ticks; game rows are labelled `SEED_SYNTHETIC`. No database writes were made.
@@ -31,11 +31,13 @@
 - Run `51865357264` (`kalshi-auth-check (READ-ONLY)`) completed successfully, but its shell wrapper can mask a CLI error; it is **not** counted as proof of authentication.
 - Run `51865429665` (`kalshi-auth-check`, direct exit-code client) failed before the test step. Actions log download is blocked by the sandbox egress policy, so the exact error is flagged rather than guessed.
 - Run `51865481743` (`sh-c3c1f71f auth-check`, direct exit-code client) completed successfully. Its CLI returns success only when `authenticated=true`; this verifies demo authentication through that independent client. It performed read-only GETs, placed no orders, and committed no files.
-- The new isolated workflow initially returned 404 because GitHub only registers new dispatch workflows from the default branch. A narrowly scoped session-branch push trigger was added; its own live capture result is still pending at this log entry.
+- The new isolated workflow initially returned 404 because GitHub only registers new dispatch workflows from the default branch. A narrowly scoped session-branch push trigger registered it.
+- Isolated workflow run `51865578690` completed successfully with secrets present. Its snapshot authenticated successfully and captured 920 demo markets with 0 orders, but was explicitly `KALSHI_DEMO_LIVE_PARTIAL` because the global listing was truncated. The first snapshot included operational account/order identifiers; those artifacts were removed from the current branch and the sanitizer was strengthened to remove user/order/client-order/cursor identifiers before the next capture. No private-key or signature patterns were found.
+- The next workflow run uses a bounded 12-page global listing to improve category/weather coverage; it must still report any truncation or rate-limit errors.
 
 ## Flagged for review / pending
 
-- Do not claim a live demo fill, fresh market capture, or portfolio performance result until the isolated workflow artifact confirms it. The successful independent auth check is not an order or performance verification.
+- The first isolated live capture is real demo data but partial and is being replaced by a sanitized, larger capture. Do not claim a live demo fill or portfolio performance result from this pack; the successful independent auth check is not an order or performance verification.
 - The local sandbox cannot reach Kalshi due TLS egress restrictions; the Actions run is the live verification channel.
 - The general provenance/backtest audit remains owned by Issue #64; canonical execution safety remains owned by Issue #63.
 - This pack is not a 24/7 WebSocket tracker. Repeated timestamped ticks and official news/forecast data are still required for causal time-price and weather conclusions.

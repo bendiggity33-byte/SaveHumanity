@@ -57,7 +57,7 @@ jobs:
           python3 research/arena-9d216590/read_only_research__sh-0cabfab98b9fe4ec.py \
             --mode live_demo \
             --include-sports-series \
-            --max-pages 3 --series-max-pages 2 --page-size 200 \
+            --max-pages 12 --series-max-pages 2 --page-size 200 \
             --db-path data/savehumanity.db \
             --output-dir research/arena-9d216590/artifacts
       - name: Synthetic fallback when demo secrets are absent
