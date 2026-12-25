@@ -1,0 +1,4 @@
+date,home_team,away_team,final_home,final_away,q1_home,q1_away,q2_home,q2_away,q3_home,q3_away,q4_home,q4_away,status,source,source_url,retrieved_at
+2026-12-24,Los Angeles Lakers,Boston Celtics,112,108,28,26,30,29,27,28,27,25,verified_sample,SAMPLE bundled snapshot (synthetic) — replaced by official finals in Actions,https://www.nba.com/scores,2026-12-25T12:00:00+00:00
+2026-12-24,Denver Nuggets,Golden State Warriors,101,99,25,27,26,24,24,25,26,23,verified_sample,SAMPLE bundled snapshot (synthetic) — replaced by official finals in Actions,https://www.nba.com/scores,2026-12-25T12:00:00+00:00
+2026-12-24,New York Knicks,Miami Heat,108,104,27,27,25,26,26,25,30,26,verified_sample_overtime_notes,SAMPLE bundled snapshot (synthetic) — replaced by official finals in Actions,https://www.nba.com/scores,2026-12-25T12:00:00+00:00

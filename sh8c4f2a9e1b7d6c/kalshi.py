@@ -1,0 +1,189 @@
+# SH-UID:unique_id('sh8c4f2a9e1b7d6c/kalshi.py')
+"""Kalshi DEMO client (REST + WebSocket endpoints), Ed25519 request
+signing implemented in pure Python per RFC 8032 (stdlib has no Ed25519;
+this avoids a hard dependency — GitHub Actions may swap in
+`cryptography` later behind the same interface).
+
+Safety invariants:
+- Hosts are allow-listed to demo hosts only; production URLs raise.
+- `auth_check()` is READ-ONLY and must pass before any order path runs.
+- Orders carry a deterministic client_order_id; the caller-side trade
+  log is checked first so a retry can never double-place (duplicate
+  prevention lives in engine.py + gate 10).
+Signing string (Kalshi v2):  timestamp_ms + METHOD.upper() + path
+where path excludes the query string and host.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+
+from .config import DEMO_ONLY_HOSTS, KALSHI_DEMO_REST, KALSHI_DEMO_WS
+
+# --- RFC 8032 Ed25519 (sign only; verify not needed client-side) -------
+_Q = 2**255 - 19
+_L = 2**252 + 27742317777372353535851937790883648493
+_D = (-121665 * pow(121666, _Q - 2, _Q)) % _Q
+_I = pow(2, (_Q - 1) // 4, _Q)
+
+
+def _decode_seed(seed32: bytes) -> tuple[int, bytes]:
+    h = hashlib.sha512(seed32).digest()
+    a = int.from_bytes(h[:32], "little")
+    a &= (1 << 254) - 8
+    a |= (1 << 254)
+    return a, h[32:]
+
+
+def _point_add(p, q):
+    x1, y1 = p; x2, y2 = q
+    denom = pow(1 + _D * x1 * x2 * y1 * y2, _Q - 2, _Q)
+    x3 = (x1 * y2 + x2 * y1) * denom % _Q
+    denom2 = pow(1 - _D * x1 * x2 * y1 * y2, _Q - 2, _Q)
+    y3 = (y1 * y2 + x1 * x2) * denom2 % _Q
+    return x3, y3
+
+
+def _scalarmult(p, e: int):
+    q = (0, 1)
+    while e > 0:
+        if e & 1:
+            q = _point_add(q, p)
+        p = _point_add(p, p)
+        e >>= 1
+    return q
+
+
+def _encode_point(p) -> bytes:
+    x, y = p
+    bits = [(y >> i) & 1 for i in range(255)] + [x & 1]
+    return bytes(sum(bits[i * 8 + j] << j for j in range(8)) for i in range(32))
+
+
+def _recover_x(y: int) -> int:
+    """x from curve equation -x^2 + y^2 = 1 + d x^2 y^2 (mod q), even x root."""
+    xx = ((y * y - 1) * pow(_D * y * y + 1, _Q - 2, _Q)) % _Q
+    x = pow(xx, (_Q + 3) // 8, _Q)
+    if (x * x - xx) % _Q != 0:
+        x = (x * _I) % _Q
+    if x & 1:
+        x = _Q - x
+    return x
+
+
+_BY = (4 * pow(5, _Q - 2, _Q)) % _Q
+_B = (_recover_x(_BY), _BY)
+
+
+def ed25519_sign(message: bytes, seed32: bytes) -> bytes:
+    a, prefix = _decode_seed(seed32)
+    pubkey = _encode_point(_scalarmult(_B, a))
+    r = int.from_bytes(hashlib.sha512(prefix + message).digest(), "little") % _L
+    r_enc = _encode_point(_scalarmult(_B, r))
+    k = int.from_bytes(hashlib.sha512(r_enc + pubkey + message).digest(), "little") % _L
+    s = (r + k * a) % _L
+    return r_enc + s.to_bytes(32, "little")
+
+
+def load_private_key(pem_or_b64: str) -> bytes:
+    """Accept: raw 32-byte seed (base64), 64-byte expanded, or PEM text
+    (extracts the base64 body). Returns the 32-byte seed."""
+    text = pem_or_b64.strip()
+    if "BEGIN" in text:
+        body = "".join(l for l in text.splitlines() if "-----" not in l)
+        raw = base64.b64decode(body)
+        # PKCS8 Ed25519: 16-byte header + 34-byte OCTET STRING wrapping seed
+        if len(raw) >= 50 and raw[16:18] == b"\x04\x22":
+            return raw[18:18 + 32]
+        return raw[-32:]
+    raw = base64.b64decode(text)
+    return raw[:32] if len(raw) >= 32 else raw
+
+
+@dataclass
+class KalshiDemoClient:
+    key_id: str | None = None
+    private_key_b64: str | None = None
+    base_url: str = KALSHI_DEMO_REST
+    ws_url: str = KALSHI_DEMO_WS
+    timeout: float = 20.0
+    dry_run: bool = True   # True until auth_check passes AND caller opts in
+
+    def __post_init__(self):
+        host = urllib.parse.urlparse(self.base_url).hostname or ""
+        if not any(host.endswith(d) for d in DEMO_ONLY_HOSTS):
+            raise ValueError(f"refusing non-demo Kalshi host: {host!r} (demo only, ever)")
+        if self.key_id is None:
+            self.key_id = os.environ.get("KALSHI_KEY_ID")
+        if self.private_key_b64 is None:
+            self.private_key_b64 = os.environ.get("KALSHI_PRIVATE_KEY")
+
+    @property
+    def configured(self) -> bool:
+        return bool(self.key_id and self.private_key_b64)
+
+    def _sign(self, method: str, path: str, ts_ms: int) -> str:
+        seed = load_private_key(self.private_key_b64 or "")
+        msg = f"{ts_ms}{method.upper()}{path}".encode()
+        return base64.b64encode(ed25519_sign(msg, seed)).decode()
+
+    def _request(self, method: str, path: str, body: dict | None = None,
+                 signed: bool = True) -> dict:
+        url = self.base_url.rstrip("/") + path
+        data = json.dumps(body).encode() if body else None
+        req = urllib.request.Request(url, data=data, method=method)
+        req.add_header("Content-Type", "application/json")
+        if signed:
+            ts = int(time.time() * 1000)
+            req.add_header("KALSHI-ACCESS-KEY-ID", self.key_id or "")
+            req.add_header("KALSHI-ACCESS-TIMESTAMP", str(ts))
+            req.add_header("KALSHI-ACCESS-SIGNATURE", self._sign(method, path, ts))
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310 (demo host allow-listed)
+            return json.loads(resp.read().decode())
+
+    def auth_check(self) -> dict:
+        """READ-ONLY: GET /portfolio/balance with demo credentials.
+        Run this first in every workflow; never place orders if it fails."""
+        if not self.configured:
+            return {"ok": False, "error": "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set (in GitHub Actions these come from secrets)"}
+        try:
+            bal = self._request("GET", "/portfolio/balance")
+            return {"ok": True, "balance": bal, "host": self.base_url}
+        except Exception as exc:  # logged by caller; cycle continues
+            return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+    def list_markets(self, series_ticker: str = "", limit: int = 100) -> dict:
+        """Public (unsigned) demo market listing."""
+        q = f"?limit={limit}" + (f"&series_ticker={series_ticker}" if series_ticker else "")
+        return self._request("GET", f"/markets{q}", signed=False)
+
+    def get_market(self, ticker: str) -> dict:
+        return self._request("GET", f"/markets/{ticker}", signed=False)
+
+    def place_order(self, *, ticker: str, side: str, count: int,
+                    yes_price_cents: int, client_order_id: str,
+                    time_in_force: str = "good_till_canceled") -> dict:
+        if self.dry_run:
+            return {"dry_run": True, "ticker": ticker, "side": side, "count": count,
+                    "yes_price_cents": yes_price_cents, "client_order_id": client_order_id,
+                    "note": "demo order NOT sent (dry_run): enable only after auth_check passes in Actions"}
+        body = {
+            "ticker": ticker, "action": "buy", "side": side, "count": count,
+            "type": "limit", "client_order_id": client_order_id,
+            "time_in_force": time_in_force,
+        }
+        # Kalshi v2: YES orders price via yes_price, NO orders via no_price.
+        body["yes_price" if side == "yes" else "no_price"] = yes_price_cents
+        return self._request("POST", "/portfolio/orders", body=body)
+
+    def ws_subscribe_hint(self) -> str:
+        return (f"WebSocket (demo): {self.ws_url} — connect, send "
+                '{"id":1,"cmd":"subscribe","params":{"channels":["ticker","trade"]}} '
+                "with signed headers; tracker.py records (ts, price) per ticker. "
+                "In the sandbox this endpoint is unreachable; GitHub Actions runs it.")

@@ -1,0 +1,33 @@
+# Suggestions, tests & implemented changes
+
+Review surface for improvement ideas. Rule: a suggestion is implemented only with a test,
+and low performers are removed only via a NEW strategy pre-registration (never silent edits).
+
+## Implemented (with evidence)
+| # | Change | Why | Test/evidence |
+|---|---|---|---|
+| S1 | Two independent estimators; disagreement is the headline, blend underneath | Single blended ratings hide model conflict | Dashboard/report headline = disagreement; gate 4 |
+| S2 | Home-court pinned to measured home-win rate (shrunk, 20-game prior) | Free-fitted HCA overfits | `schedule.measured_home_court_points`, unit test bounds |
+| S3 | Luck z-score gate (\|z\|>1.5 refused) | Pythagorean records outside noise band are luck, not skill | Gate 5, unit test |
+| S4 | Market-anchored prior, log-loss weighted once n≥30 settled | Model-only edges decay vs closing line | `ledger.calibration_weights` |
+| S5 | Parlay priced with measured rho (Gaussian copula) + naive printed alongside | Independence assumption mis-prices correlated legs | Gate 9, copula unit test, report §5 |
+| S6 | 1-unit confidence staking (0.5–2.0 units), Kelly reporting-only | Comparable sizing across leagues/categories | `staking.py`, unit test |
+| S7 | Hash-chained tamper-evident ledger + frozen pre-registrations | Retrospective threshold edits must be impossible | `ledger.py`, tamper unit test |
+| S8 | Injuries propagate via minutes → replacement production in Estimator B + prop sims | "Out/questionable" must move win probability, not just flag | MC takes status distribution; unit test |
+| S9 | Edge-based two-sided selection (back YES or NO side with +edge) | Backing only favourites discards away value | Engine side logic; KC/Duke/SC paper trades |
+| S10 | Sample data can only PAPER-trade; live mode hard-blocks non-official provenance | Prevents synthetic data ever reaching an order path | Gate 2 waiver + blocker, engine `exec_mode` |
+
+## Proposed — test first, then decide (owner: next agent session, see board)
+1. **Ablate each gate** on the rejection log once n≥100 settled: remove/keep decision per gate by Δlog-loss. (Question 2 in report §11.)
+2. **Per-league HCA pinning** (NBA/NFL/NCAA separately) if measured rates diverge >3 pts.
+3. **Continuous travel adjustment replacing the 2,500 km boolean** if ablation shows the boolean discards +EV cross-country spots.
+4. **Injury-revision latency decay**: measure edge vs hours-since-revision; tighten gate 7 age limit if decay is steep.
+5. **Weather revision-trading rule**: enter when forecast revision ≥1 SD and price gap persists >15 min (needs Actions WS data).
+6. **Closing-line value (CLV) tracking** as the primary model-quality metric once live demo prices flow.
+7. **PDF text extraction** (pypdf) step in refresh workflow for real injury PDFs (Limitation L10).
+
+## Removed / rejected ideas
+- *Single blended headline rating* — removed by design (S1): hides disagreement.
+- *Free-fitted home-court* — removed (S2): overfit risk.
+- *Naive-product parlay pricing* — kept ONLY as the printed comparison, never as the price (S5).
+- *Restrictions above 75% gate threshold* — config validates required_fraction ∈ [0.70, 0.75]; raising it needs a new pre-registration.

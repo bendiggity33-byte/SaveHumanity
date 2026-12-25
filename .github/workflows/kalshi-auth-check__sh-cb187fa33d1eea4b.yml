@@ -1,0 +1,25 @@
+# SH-UID:unique_id('.github/workflows/kalshi-auth-check.yml')
+# READ-ONLY Kalshi DEMO authentication check. Always the first thing run.
+# Uses repository secrets KALSHI_KEY_ID + KALSHI_PRIVATE_KEY (Ed25519).
+# Never places orders. Demo hosts only (enforced in kalshi.py).
+name: kalshi-auth-check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: read
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Read-only demo auth check (GET /portfolio/balance)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m sh8c4f2a9e1b7d6c.cli auth-check
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v

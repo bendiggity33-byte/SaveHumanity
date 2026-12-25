@@ -1,0 +1,15 @@
+team,arena,city,lat,lon,source,source_url
+Los Angeles Lakers,Crypto.com Arena,Los Angeles,34.0430,-118.2673,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/lakers/arena
+Boston Celtics,TD Garden,Boston,42.3662,-71.0147,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/celtics/arena
+Golden State Warriors,Chase Center,San Francisco,37.7680,-122.3877,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/warriors/arena
+Denver Nuggets,Ball Arena,Denver,39.7487,-105.0077,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/nuggets/arena
+New York Knicks,Madison Square Garden,New York,40.7505,-73.9934,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/knicks/arena
+Miami Heat,Kaseya Center,Miami,25.7814,-80.1799,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/heat/arena
+Dallas Mavericks,American Airlines Center,Dallas,32.7905,-96.8103,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/mavericks/arena
+Phoenix Suns,Footprint Center,Phoenix,33.4457,-112.0712,venue-city public listing (verify exact arena pin in Actions refresh),https://www.nba.com/suns/arena
+Kansas City Chiefs,Arrowhead Stadium,Kansas City,39.0489,-94.4839,stadium-city public coordinates,https://www.chiefs.com/stadium
+Buffalo Bills,Highmark Stadium,Orchard Park,42.7738,-78.7870,stadium-city public coordinates,https://www.buffalobills.com/stadium
+Duke Blue Devils,Cameron Indoor Stadium,Durham,36.0014,-78.9400,campus arena public coordinates,https://goduke.com/sports/mens-basketball
+UConn Huskies,Gampel Pavilion,Storrs,41.8068,-72.2518,campus arena public coordinates,https://uconnhuskies.com/sports/mens-basketball
+South Carolina Gamecocks,Colonial Life Arena,Columbia,34.0008,-81.0346,campus arena public coordinates,https://gamecocksonline.com/sports/womens-basketball
+Iowa Hawkeyes,Carver-Hawkeye Arena,Iowa City,41.6600,-91.5428,campus arena public coordinates,https://hawkeyesports.com/sports/wbball

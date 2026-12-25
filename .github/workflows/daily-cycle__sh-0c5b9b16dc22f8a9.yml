@@ -1,0 +1,49 @@
+# SH-UID:unique_id('.github/workflows/daily-cycle.yml')
+# Daily end-to-end cycle: tests -> READ-ONLY auth check -> simulation ->
+# 10 validation gates -> Kalshi DEMO orders ONLY if auth passed and
+# --live-demo (engine re-checks auth; demo hosts hard-enforced) ->
+# report + dashboard -> GitHub Pages publish.
+name: daily-cycle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 13 * * *"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tests (must pass before any trading path)
+        run: python -m unittest discover -s tests -v
+      - name: Read-only Kalshi demo auth check FIRST
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m sh8c4f2a9e1b7d6c.cli auth-check
+      - name: Run gated cycle (demo orders only when auth passed)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m sh8c4f2a9e1b7d6c.cli run-cycle --live-demo
+      - name: Commit cycle outputs
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state reports dashboard manifest__sh-59c41c167c0283d3.json || true
+          git diff --cached --quiet || git commit -m "cycle: gated demo trading + report [skip ci]"
+          git push || echo "push skipped"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dashboard }
+  deploy:
+    needs: cycle
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

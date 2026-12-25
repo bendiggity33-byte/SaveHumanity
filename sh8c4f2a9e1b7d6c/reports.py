@@ -1,0 +1,219 @@
+# SH-UID:unique_id('sh8c4f2a9e1b7d6c/reports.py')
+"""Generates the TRADE ANALYSIS & STRATEGY RESEARCH report: every trade
+with entry/exit reasoning, accepted AND rejected candidates with gate
+evidence, market conditions, ROI, correlations, ranked tables, weather
+deep-dive, open questions, limitations, and improvement suggestions.
+This report is the main focus of the dashboard."""
+from __future__ import annotations
+
+from collections import defaultdict
+
+
+def _md_table(headers: list[str], rows: list[list]) -> str:
+    out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
+    for r in rows:
+        out.append("| " + " | ".join(str(c) for c in r) + " |")
+    return "\n".join(out)
+
+
+def trade_roi(trades: list[dict]) -> dict:
+    settled = [t for t in trades if t.get("outcome") is not None and t.get("pnl_demo_usd") is not None]
+    staked = sum(t["contracts"] * t["price"] for t in settled)
+    pnl = sum(t["pnl_demo_usd"] for t in settled)
+    return {
+        "n_trades": len(trades), "n_settled": len(settled),
+        "demo_staked_settled": round(staked, 2), "demo_pnl": round(pnl, 2),
+        "roi_settled": round(pnl / staked, 4) if staked else None,
+        "hit_rate": round(sum(1 for t in settled if t["outcome"] == 1) / len(settled), 3) if settled else None,
+    }
+
+
+def rank_trades(trades: list[dict]) -> list[dict]:
+    settled = [t for t in trades if t.get("pnl_demo_usd") is not None]
+    return sorted(settled, key=lambda t: t["pnl_demo_usd"], reverse=True)
+
+
+def rank_event_types(evals: list[dict]) -> list[dict]:
+    agg: dict[str, dict] = defaultdict(lambda: {"n": 0, "edge_sum": 0.0, "allowed": 0})
+    for e in evals:
+        a = agg[e["league"]]
+        a["n"] += 1; a["edge_sum"] += e["edge"]; a["allowed"] += 1 if e["trade_allowed"] else 0
+    return sorted(
+        ({"event_type": k, **v, "avg_edge": round(v["edge_sum"] / v["n"], 4)} for k, v in agg.items()),
+        key=lambda d: d["avg_edge"], reverse=True)
+
+
+QUESTIONS = [
+    "Does the 75% gate threshold maximise out-of-sample log-loss vs 70%? (revisit only via a NEW pre-registration)",
+    "Which single gate adds/removes the most EV when ablated on settled picks?",
+    "Is estimator disagreement or blended probability the better confidence predictor once n>=100 settled?",
+    "Measured home-court: does the pinned HCA drift by league (NBA/NFL/NCAA) enough to need per-league pinning?",
+    "Travel cap: is 2,500 km the right boolean, or should travel enter as a continuous points adjustment only?",
+    "Injury revision latency: how many cents of edge decay per hour between injury-report revision and tip?",
+    "Parlay rho: does copula pricing beat naive-product pricing out-of-sample at measured rho>=0.3?",
+    "Weather: what lag (minutes) separates an NWS forecast revision from the Kalshi weather price response?",
+    "Price-time: is the >=$0.10 jump detector catching news or microstructure noise? (manual review of flagged links)",
+    "Staking: does the 0.5-2.0 unit confidence map beat flat 1-unit on ROI per unit risked?",
+    "Luck band: do teams outside |z|>1.5 revert at the Pythagorean rate the gate assumes?",
+    "Kalshi demo vs real liquidity: do demo spreads mislead gate 10 (fee/liquidity model needed before any real-money discussion — demo only here)?",
+]
+
+
+def build_report(cycle, *, ledger_ok: str, weather: dict | None,
+                 jumps: list[dict], series_summary: list[dict],
+                 resolutions: list[dict], auth: dict, ingest: dict | None) -> str:
+    roi = trade_roi(cycle.trades)
+    ranked = rank_trades(cycle.trades)
+    by_type = rank_event_types(cycle.game_evals)
+    L = []
+    L.append("# TRADE ANALYSIS & STRATEGY RESEARCH REPORT")
+    L.append("")
+    L.append(f"_Generated {cycle.generated_at} by the autonomous cycle (engine.run_cycle). "
+             f"Data provenance: **{cycle.sample_label}**. Kalshi DEMO only — no real-money orders._")
+    L.append("")
+    L.append("## 1. Headline result")
+    L.append("")
+    L.append(f"- Candidates evaluated: **{len(cycle.game_evals)}** games, **{len(cycle.prop_evals)}** player props.")
+    L.append(f"- Demo trades placed/attempted: **{len(cycle.trades)}** (settled: {roi['n_settled']}; "
+             f"demo P&L ${roi['demo_pnl']}; ROI on settled stake: {roi['roi_settled']}; hit rate: {roi['hit_rate']}).")
+    L.append(f"- Kalshi demo auth check (read-only, always first): {auth}")
+    L.append(f"- Tamper-evident ledger: {ledger_ok}")
+    L.append("")
+    L.append("## 2. Ranked tables")
+    L.append("")
+    L.append("### 2a. Best-performing settled trades (demo $)")
+    L.append("")
+    if ranked:
+        L.append(_md_table(["rank", "ticker", "price", "units", "outcome", "P&L demo $", "gate fraction"],
+                           [[i + 1, t["ticker"], t["price"], t["units"], t["outcome"], t["pnl_demo_usd"], t["gate_fraction"]] for i, t in enumerate(ranked)]))
+    else:
+        L.append("_No settled demo trades yet in this cycle — rankings populate after official finals settle picks (see §7)._")
+    L.append("")
+    L.append("### 2b. Event types ranked by average model edge")
+    L.append("")
+    L.append(_md_table(["event_type", "n", "avg_edge", "trades_allowed"],
+                       [[d["event_type"], d["n"], d["avg_edge"], d["allowed"]] for d in by_type]))
+    L.append("")
+    L.append("## 3. Every candidate: reasoning for entry, exit, and rejection")
+    L.append("")
+    for e in cycle.game_evals:
+        verdict_word = "TRADE PLACED (demo)" if e["trade_allowed"] else "NO TRADE"
+        L.append(f"### {e['matchup']} ({e['league']}, tip {e['tip_time']}) — {verdict_word}")
+        L.append("")
+        L.append(f"- **HEADLINE confidence signal — estimator disagreement: {e['disagreement_HEADLINE']}** "
+                 f"(A team-rating p={e['p_a_team_rating']}, B player-minutes p={e['p_b_player_minutes']}).")
+        L.append(f"- Blend (published underneath, never the headline): p={e['p_blend_beneath']}; "
+                 f"market-anchored prior: p={e['p_market_anchored']}; market price: {e['market_price']}; "
+                 f"edge {e['edge']:+}; EV per 1 unit: ${e['ev_per_1_unit_demo_usd']} demo.")
+        L.append(f"- Luck z-scores: home {e['luck_home_z']}, away {e['luck_away_z']} "
+                 f"(gate refuses |z|>1.5). Rest home {e['rest_home']} / away {e['rest_away']}.")
+        L.append(f"- Gate verdict: {e['gate_summary']} · stake {e['stake_units']} units ({e['stake_tier']}), "
+                 f"confidence {e['confidence']}, full-Kelly (reporting only) {e['kelly_fraction_reporting_only']}.")
+        L.append("")
+        L.append(_md_table(["gate", "passed", "evidence"],
+                           [[g["gate"], g["passed"], g["evidence"]] for g in e["gates"]]))
+        L.append("")
+        if not e["trade_allowed"]:
+            failed = [g["gate"] for g in e["gates"] if not g["passed"]]
+            L.append(f"**Why no position:** {len(failed)} gate(s) not passed ({', '.join(failed)}) and/or "
+                     f"gate fraction below the pre-registered threshold. Concern logged for strategy testing; "
+                     f"this candidate remains in the rejection log so threshold ablation can be measured.")
+            L.append("")
+    L.append("## 4. Placed demo trades — entry/exit reasoning")
+    L.append("")
+    if cycle.trades:
+        for t in cycle.trades:
+            L.append(f"- **{t['ticker']}** entry: {t['reasoning_entry']} Exit rule: {t['reasoning_exit_rule']} "
+                     f"Pick hash (published pre-tip): `{t['pick_hash'][:16]}...` "
+                     f"client_order_id `{t['client_order_id']}` order_result={t['order_result']}")
+    else:
+        L.append("_None this cycle — either no candidate cleared >=75% of gates with positive EV, or data was sample-only and provenance gate correctly refused._")
+    L.append("")
+    L.append("## 5. Player props & the 9-of-10 daily parlay")
+    L.append("")
+    L.append(_md_table(["player", "team", "line", "status", "adj_mean", "p_over_analytic", "p_over_MC", "cleared_last_10"],
+                       [[p["player"], p["team"], p["line"], p["status"], p["adj_mean"], p["p_over_analytic"], p["p_over_mc"], p["cleared_last_10"]] for p in cycle.prop_evals]))
+    L.append("")
+    if cycle.parlay:
+        pr = cycle.parlay
+        L.append(f"9-of-10 parlay candidates: {pr['candidates']}")
+        L.append(f"**Priced with measured rho={pr['rho_measured']}: copula P(all hit)={pr['p_all_hit_copula']} "
+                 f"vs naive product={pr['p_all_hit_naive']}** (correlation adjustment {pr['correlation_adjustment']}). "
+                 f"Both prices printed — the price is never withheld.")
+        L.append("")
+    L.append("## 6. Weather markets deep-dive")
+    L.append("")
+    if weather:
+        L.append(f"- Mean model-minus-price gap: **{weather['mean_model_minus_price_gap']}** "
+                 f"(positive => market underprices the forecast-implied probability).")
+        L.append(f"- Correlation(forecast revision, price move): **{weather['corr_forecast_revision_vs_price_move']}**")
+        L.append(f"- Forecast errors (actual − forecast): {weather['forecast_errors_actual_minus_forecast']}")
+        L.append(f"- Lesson: {weather['lesson']}")
+        L.append("- Mechanism: NWS forecast revisions move the true probability immediately; "
+                 "the contract price adjusts with a lag and around threshold round-numbers. "
+                 "Unexpected weather (heat bursts, storm tracks) creates the largest gaps — "
+                 "the tracker flags the resulting >=$0.10 jumps in §8.")
+    else:
+        L.append("_No weather series in this cycle._")
+    L.append("")
+    L.append("## 7. Settlement & resolutions")
+    L.append("")
+    if cycle.settlements:
+        for s in cycle.settlements:
+            L.append(f"- {s['ticker']}: outcome_yes={s['outcome']}, P&L ${s['pnl_demo_usd']} demo, "
+                     f"settled from official finals, ledger `{s['settlement_ledger_hash'][:16]}...` at {s['settled_at']}")
+    else:
+        L.append("- No picks settled this cycle (settlement occurs only after verified official finals; sample results are labelled and never silently treated as live).")
+    for line in resolutions:
+        L.append(f"- {line}")
+    L.append("")
+    L.append("## 8. Price-as-a-function-of-time & sharp jumps (>= $0.10)")
+    L.append("")
+    if series_summary:
+        L.append(_md_table(["ticker", "obs", "span_sec", "first_c", "last_c", "min_c", "max_c"],
+                           [[s["ticker"], s["observations"], s["span_seconds"], s["first_cents"], s["last_cents"], s["min_cents"], s["max_cents"]] for s in series_summary]))
+        L.append("")
+    if jumps:
+        for j in jumps:
+            L.append(f"- **{j['ticker']} {j['from_cents']}c -> {j['to_cents']}c ({j['delta_cents']:+}c)** "
+                     f"between epoch {j['from_epoch']} and {j['to_epoch']}. Candidate-cause search: {j['candidate_cause_search']} "
+                     f"(open, verify timestamp, then cite — currently UNVERIFIED).")
+    else:
+        L.append("- No >=$0.10 jumps detected in the tracked series this cycle.")
+    L.append("")
+    L.append("## 9. Correlations & lessons learned")
+    L.append("")
+    L.append("- Estimator disagreement vs outcome is logged per pick (calibration.json) so the "
+             "log-loss weighting can replace the provisional 50/50 blend after 30 settled picks.")
+    L.append("- Rest/travel and injury-minutes effects are applied identically in both estimators' "
+             "inputs where structural, but the estimators remain independent in their probability path "
+             "(ratings vs bottom-up player production) — that independence is what makes disagreement meaningful.")
+    L.append("- Rejected candidates are retained with full gate evidence: threshold ablation "
+             "(70% vs 75%) is measured on this rejection log, never by editing history.")
+    L.append("")
+    L.append("## 10. Ingest / freshness log")
+    L.append("")
+    if ingest:
+        for name, s in ingest.get("sources", {}).items():
+            L.append(f"- {name}: {'OK' if s['ok'] else 'FAILED — ' + str(s.get('error'))} ({s['url']})")
+        L.append(f"- Any live source succeeded: {ingest.get('any_live')} "
+                 f"(sandbox restricts egress to github/pypi; GitHub Actions performs live refresh).")
+    else:
+        L.append("- Live ingest not attempted this run (offline/sample mode).")
+    L.append("")
+    L.append("## 11. Questions to answer to significantly increase performance")
+    L.append("")
+    for i, q in enumerate(QUESTIONS, 1):
+        L.append(f"{i}. {q}")
+    L.append("")
+    L.append("## 12. Limitations (manual-review log)")
+    L.append("")
+    L.append("See `reports/limitations-log__sh-673245992b17c949.md` — every connector/tool limitation, "
+             "workaround attempted, and residual risk is logged there and mirrored in §10 above.")
+    L.append("")
+    L.append("## 13. Suggestions & implemented changes")
+    L.append("")
+    L.append("See `reports/suggestions__sh-00991142a8fd2b69.md` — each suggestion carries a test "
+             "plan and its accept/remove decision with evidence.")
+    L.append("")
+    return "\n".join(L) + "\n"

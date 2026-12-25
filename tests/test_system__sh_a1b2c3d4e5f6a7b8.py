@@ -1,0 +1,178 @@
+# SH-UID:unique_id('tests/test_system.py') — unittest/pytest compatible.
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from sh8c4f2a9e1b7d6c.config import GateConfig, SimConfig, StakingConfig, SystemConfig
+from sh8c4f2a9e1b7d6c.core import EstimatorResult, GameInput, MarketQuote, PlayerInput, TeamInput, utcnow
+from sh8c4f2a9e1b7d6c.gates import ALL_GATES, GateContext, evaluate_gates
+from sh8c4f2a9e1b7d6c.kalshi import KalshiDemoClient, ed25519_sign
+from sh8c4f2a9e1b7d6c.ledger import Ledger
+from sh8c4f2a9e1b7d6c.parlay import copula_joint_probability, measured_rho, price_parlay
+from sh8c4f2a9e1b7d6c.schedule import luck_zscore, measured_home_court_points, rest_features
+from sh8c4f2a9e1b7d6c.staking import kelly_fraction, size_bet
+from sh8c4f2a9e1b7d6c.tracker import detect_jumps
+from sh8c4f2a9e1b7d6c.uid import is_windows_safe, suffixed_name, unique_id
+from sh8c4f2a9e1b7d6c.weather import weather_probability
+
+
+def make_ctx(**over):
+    now = datetime(2026, 12, 25, 14, tzinfo=timezone.utc)
+    game = GameInput(
+        league="NBA", game_id="T1", tip_time=now + timedelta(hours=6),
+        source="official", source_url="https://stats.nba.com/x",
+        data_retrieved_at=now - timedelta(hours=2), retrieved_at=now - timedelta(hours=2),
+        injury_revision_at=now - timedelta(hours=3),
+        home=TeamInput("H", 5.0, wins=20, losses=10, point_diff_per_game=5.0, home_wins=12, home_games=15),
+        away=TeamInput("A", 2.0, wins=15, losses=15, point_diff_per_game=0.0, home_wins=8, home_games=15),
+        market=MarketQuote("TICK-1", "sports", 0.45, yes_bid=0.44, yes_ask=0.46, source="exchange",
+                           source_url="https://external-api.demo.kalshi.co/trade-api/v2/markets/TICK-1"),
+    )
+    kw = dict(
+        game=game,
+        est_a=EstimatorResult("A", 0.60, 4.0), est_b=EstimatorResult("B", 0.58, 3.0),
+        blended_p=0.59, anchored_p=0.59, disagreement=0.02,
+        luck={"home": luck_zscore(game.home), "away": luck_zscore(game.away)},
+        rest_home={"rest_days": 2, "third_game_in_four": False},
+        rest_away={"rest_days": 1, "third_game_in_four": False},
+        travel_home_km=100.0, travel_away_km=900.0,
+        max_minutes_impact=0.0, now=now, p_side=0.59, price_side=0.45,
+    )
+    kw.update(over)
+    return GateContext(**kw)
+
+
+class TestUID(unittest.TestCase):
+    def test_unique_and_windows_safe(self):
+        self.assertNotEqual(unique_id("a/b.py"), unique_id("a/c.py"))
+        self.assertNotEqual(unique_id("data/x.json"), unique_id("other/data/x.json"))
+        self.assertTrue(is_windows_safe(suffixed_name("data/sample_slate.json")))
+        self.assertFalse(is_windows_safe("CON.txt"))
+        self.assertFalse(is_windows_safe("bad:name.json"))
+
+
+class TestEd25519(unittest.TestCase):
+    def test_rfc8032_vector(self):
+        seed = bytes.fromhex("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+        sig = ed25519_sign(b"", seed)
+        self.assertTrue(sig.hex().startswith("e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155"))
+
+    def test_demo_host_only(self):
+        with self.assertRaises(ValueError):
+            KalshiDemoClient(base_url="https://api.elections.kalshi.com/trade-api/v2")
+
+
+class TestGates(unittest.TestCase):
+    def test_ten_gates_and_threshold(self):
+        self.assertEqual(len(ALL_GATES), 10)
+        v = evaluate_gates(make_ctx(), GateConfig())
+        self.assertGreaterEqual(v.passed_fraction, 0.75)
+        self.assertTrue(v.trade_allowed)
+
+    def test_threshold_capped_at_75(self):
+        with self.assertRaises(ValueError):
+            GateConfig(required_fraction=0.90).validate()
+
+    def test_duplicate_blocked(self):
+        v = evaluate_gates(make_ctx(open_tickers={"TICK-1"}), GateConfig())
+        self.assertIn("duplicate_order_prevented", v.blockers)
+        self.assertFalse(v.trade_allowed)
+
+    def test_negative_ev_blocked(self):
+        v = evaluate_gates(make_ctx(p_side=0.40, price_side=0.45), GateConfig())
+        self.assertIn("negative_expected_value", v.blockers)
+
+    def test_luck_outside_band_fails_gate5(self):
+        lucky = TeamInput("Lucky", 0.0, wins=29, losses=1, point_diff_per_game=0.1)
+        ctx = make_ctx(luck={"home": luck_zscore(lucky), "away": luck_zscore(lucky)})
+        res = {r.name: r for r in evaluate_gates(ctx, GateConfig()).results}
+        self.assertFalse(res["5_luck_band"].passed)
+
+
+class TestSchedule(unittest.TestCase):
+    def test_rest_b2b_and_3in4(self):
+        tip = datetime(2026, 12, 25, 20, tzinfo=timezone.utc)
+        sched = [tip - timedelta(days=1), tip - timedelta(days=3), tip - timedelta(days=4)]
+        r = rest_features(sched, tip)
+        self.assertTrue(r["back_to_back"])
+        self.assertTrue(r["third_game_in_four"])
+
+    def test_hca_pinned_between_bounds(self):
+        hca = measured_home_court_points(60, 100)
+        self.assertTrue(0.5 < hca < 10.0)
+
+    def test_luck_z_sign(self):
+        # 20-10 record with ~0 point diff => wins far above expectation => positive z
+        z = luck_zscore(TeamInput("X", 0, wins=20, losses=10, point_diff_per_game=0.5))["z"]
+        self.assertGreater(z, 1.5)
+
+
+class TestLedger(unittest.TestCase):
+    def test_chain_and_tamper(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "led.jsonl"
+            led = Ledger(path)
+            led.freeze_preregistration("S1", {"signal": "x"})
+            with self.assertRaises(ValueError):
+                led.freeze_preregistration("S1", {"signal": "CHANGED"})
+            e = led.publish_pick("S1", {"ticker": "T", "side": "yes"})
+            led.settle_pick(e["hash"], 1, "official feed")
+            ok, _ = led.verify_chain()
+            self.assertTrue(ok)
+            # tamper with disk copy
+            lines = path.read_text().splitlines()
+            lines[1] = lines[1].replace("yes", "no")
+            path.write_text("\n".join(lines))
+            ok2, msg = Ledger(path).verify_chain()
+            self.assertFalse(ok2)
+            self.assertIn("TAMPERED", msg)
+
+
+class TestParlayStakingWeatherTracker(unittest.TestCase):
+    def test_copula_vs_naive(self):
+        rho = 0.5
+        cop = copula_joint_probability([0.7, 0.7], rho)
+        self.assertGreater(cop, 0.49)  # above naive 0.49
+        out = price_parlay([("a", 0.7), ("b", 0.7)], rho)
+        self.assertGreater(out["p_all_hit_copula"], out["p_all_hit_naive"])
+
+    def test_measured_rho_identical_series(self):
+        s = [10, 20, 30, 40, 50, 60]
+        self.assertGreaterEqual(measured_rho(s, s), 0.99)
+
+    def test_staking_units_bounded(self):
+        st = size_bet(0.85, 0.50, 0.35, 0.01, 1.0, StakingConfig())
+        self.assertLessEqual(st.units, 2.0)
+        self.assertGreaterEqual(st.units, 0.5)
+        self.assertAlmostEqual(kelly_fraction(0.5, 0.5), 0.0, places=9)
+
+    def test_weather_probability(self):
+        self.assertAlmostEqual(weather_probability(88, 88, 2.5), 0.5, places=9)
+        self.assertGreater(weather_probability(92, 88, 2.5), 0.9)
+
+    def test_jump_detection_10c(self):
+        series = {"T": [
+            {"ticker": "T", "epoch_seconds": 1, "price_cents": 50},
+            {"ticker": "T", "epoch_seconds": 2, "price_cents": 61},
+            {"ticker": "T", "epoch_seconds": 3, "price_cents": 62},
+        ]}
+        jumps = detect_jumps(series, 10.0)
+        self.assertEqual(len(jumps), 1)
+        self.assertIn("google.com/search", jumps[0]["candidate_cause_search_alt"])
+
+    def test_injury_minutes_propagation(self):
+        from sh8c4f2a9e1b7d6c.simulation import adjusted_player_mean, prop_over_probability
+        p = PlayerInput("P", "T", season_mean=25.0, season_sd=5.0, career_mean=25.0,
+                        replacement_mean=5.0, status="out", line=20.0)
+        self.assertLess(prop_over_probability(p, SimConfig()), 0.05)
+        p2 = PlayerInput("P", "T", season_mean=25.0, season_sd=5.0, career_mean=25.0,
+                         replacement_mean=5.0, status="active", line=20.0)
+        self.assertGreater(prop_over_probability(p2, SimConfig()), 0.7)
+
+
+if __name__ == "__main__":
+    unittest.main()
