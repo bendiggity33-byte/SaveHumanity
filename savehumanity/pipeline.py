@@ -532,6 +532,16 @@ def _kalshi_game_quote(client: KalshiDemoClient, sport: str, home_abbr: str,
         except Exception:
             cache[series] = []
     for m in cache[series]:
+        # Skip markets already closed/expired (stale quotes near settlement
+        # otherwise poison edge/EV with ~0.99 prints).
+        ct = m.get("close_time") or m.get("latest_expiration_time") or ""
+        if ct:
+            try:
+                from datetime import datetime as _dt
+                if _dt.fromisoformat(ct.replace("Z", "+00:00")) <= datetime.now(timezone.utc):
+                    continue
+            except Exception:
+                pass
         et = (m.get("event_ticker") or "").upper()
         tk = (m.get("ticker") or "").upper()
         if home_abbr.upper() in et and away_abbr.upper() in et:
@@ -550,8 +560,11 @@ def _kalshi_game_quote(client: KalshiDemoClient, sport: str, home_abbr: str,
             if mid is None:
                 continue
             is_home_side = tk.endswith("-" + home_abbr.upper())
+            # price_dollars = matched market's own YES price (mid). The
+            # economically relevant HOME price is p_home below; the SIDE
+            # price for a NO bet is derived in live_opportunities.
             return {"ticker": m.get("ticker"), "p_home": mid if is_home_side else 1 - mid,
-                    "price_dollars": mid if is_home_side else round(1 - mid, 4),
+                    "price_dollars": mid,
                     "yes_bid": bid, "yes_ask": ask,
                     "spread_dollars": (ask - bid) if (bid is not None and ask is not None) else None,
                     "open_interest": _f("open_interest_fp"),
@@ -591,6 +604,9 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
              for r in feed_rows if r.get("home_score") not in (None, "")], league)
         for ev in data.get("events") or []:
             comp = (ev.get("competitions") or [{}])[0]
+            _st = (((comp.get("status") or {}).get("type") or {}).get("name", ""))
+            if _st in ("STATUS_FINAL", "STATUS_POST", "STATUS_END_PERIOD"):
+                continue  # already settled on the field; no pre-game edge exists
             sides = {}
             for c in comp.get("competitors") or []:
                 t = c.get("team") or {}
@@ -624,7 +640,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
                 "p_home_blend_underneath": round(sim["p_home_blend_underneath"], 4),
                 "home_court_points_pinned": sim["home_court_points_pinned"],
                 "luck_z_home": luck.get(hl["name"]), "luck_z_away": luck.get(al["name"]),
-                "market": ({"p_home": quote["p_home"], "price_dollars": quote["price_dollars"],
+                "market": ({"p_home": quote["p_home"], "price_dollars": round(quote["p_home"], 4),
                             "ts_s": quote["ts_s"], "ts": quote["ts"],
                             "source": "Kalshi demo public market quote"} if quote else
                            {"p_home": None, "price_dollars": None, "ts_s": int(now.timestamp()),
@@ -639,9 +655,10 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
             side = "yes" if p_home >= quote["p_home"] else "no"
             p_side = p_home if side == "yes" else 1 - p_home
             mkt_side = quote["p_home"] if side == "yes" else 1 - quote["p_home"]
+            side_price = round(mkt_side, 4)  # cost of backing OUR side (YES home or NO home)
             ctx = {"retrieved_at_iso": retrieved_iso, "provenance_ok": True,
                    "edge": p_side - mkt_side,
-                   "ev_per_contract": _ev_per_contract(p_side, quote["price_dollars"], 10,
+                   "ev_per_contract": _ev_per_contract(p_side, side_price, 10,
                                                         settings.risk.kalshi_fee_rate),
                    "estimator_disagreement": sim["disagreement"],
                    "luck_z_home": luck.get(hl["name"]), "luck_z_away": luck.get(al["name"]),
@@ -653,7 +670,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
                 ledger=ledger, settings=settings, client=client, label=label,
                 strategy_id="SH-FULLGAME-FADE-BLEND-V1", family=f"{sport}_FULL_GAME",
                 ticker=quote["ticker"], side=side, p_model_side=p_side,
-                market_p_side=mkt_side, price=quote["price_dollars"],
+                market_p_side=mkt_side, price=side_price,
                 disagreement=sim["disagreement"], confidence_tier=sim["confidence_tier"],
                 gate_ctx=ctx, as_of=now, mode="live", bankroll=bankroll, daily_units_used=0.0)
             records.append(rec)

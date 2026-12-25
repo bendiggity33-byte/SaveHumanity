@@ -317,6 +317,34 @@ class TestSimulatorAndWeather(unittest.TestCase):
         self.assertEqual(deltas[0]["delta_f"], 2.0)
 
 
+class TestLiveQuoteMatching(unittest.TestCase):
+    def test_away_market_price_semantics(self):
+        # Matched market is the AWAY team's (suffix -OKC): its YES mid is
+        # P(away)=0.385, so p_home=0.615 and price_dollars=0.385 (the matched
+        # YES price) — NO-side sizing must use side price 0.385, not 0.615.
+        from savehumanity.pipeline import _kalshi_game_quote
+        cache = {"KXNBAGAME": [{
+            "ticker": "KXNBAGAME-26DEC26OKCMIN-OKC",
+            "event_ticker": "KXNBAGAME-26DEC26OKCMIN",
+            "yes_bid_dollars": "0.37", "yes_ask_dollars": "0.40",
+            "last_price_dollars": "0.38", "open_interest_fp": "120",
+            "close_time": "2099-01-01T00:00:00Z"}]}
+        q = _kalshi_game_quote(None, "NBA", "MIN", "OKC", cache)
+        self.assertIsNotNone(q)
+        self.assertAlmostEqual(q["p_home"], 0.615, places=3)
+        self.assertAlmostEqual(q["price_dollars"], 0.385, places=3)
+
+    def test_closed_market_skipped(self):
+        from savehumanity.pipeline import _kalshi_game_quote
+        cache = {"KXNBAGAME": [{
+            "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+            "event_ticker": "KXNBAGAME-26DEC25MIABOS",
+            "yes_bid_dollars": "0.98", "yes_ask_dollars": "0.99",
+            "last_price_dollars": "0.99", "open_interest_fp": "10",
+            "close_time": "2020-01-01T00:00:00Z"}]}
+        self.assertIsNone(_kalshi_game_quote(None, "NBA", "BOS", "MIA", cache))
+
+
 class TestUniqueNames(unittest.TestCase):
     def test_windows_safe_and_unique(self):
         n1, n2 = unique_name("reports/A B:TEST?.md"), unique_name("reports/other.md")
