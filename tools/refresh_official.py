@@ -1,0 +1,97 @@
+# file-uid: 642d5c9ed068b0f0 (over content excluding this line; see FILE_IDENTIFIERS.json)
+"""Refresh official sources (GitHub Actions): NBA schedule + injury PDFs.
+
+- Schedule: cdn.nba.com scheduleLeagueV2.json -> data/live/scheduleLeagueV2.<uid>.json
+  plus a provenance sidecar. Only the latest is kept in-repo (git history retains prior).
+- Injuries: tries today's published marks (00/15/30/45 ET) newest-first at the
+  verified NBA CDN pattern; stores the first found PDF with revision+retrieval
+  metadata via sports_data.store_injury_pdf, diffs statuses vs the previous
+  stored report, and prints changes. Fails soft per source (logged, exit 0 if
+  at least the schedule refreshed; exit 2 if nothing refreshed).
+"""
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from savehumanity import sports_data  # noqa: E402
+from savehumanity.utils import uid_for_content  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+LIVE = ROOT / "data" / "live"
+INJ = ROOT / "data" / "injuries"
+
+
+def refresh_schedule() -> dict:
+    LIVE.mkdir(parents=True, exist_ok=True)
+    payload, prov = sports_data.fetch_json(sports_data.NBA_SCHEDULE_URL, "OFFICIAL")
+    body = json.dumps(payload, sort_keys=True).encode()
+    uid = uid_for_content(body)
+    path = LIVE / f"scheduleLeagueV2.{uid}.json"
+    if not path.exists():
+        path.write_bytes(body)
+    (LIVE / f"scheduleLeagueV2.{uid}.provenance.json").write_text(
+        json.dumps(prov, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    for old in LIVE.glob("scheduleLeagueV2.*.json"):
+        if old != path and "provenance" not in old.name:
+            old.unlink()
+    games = sports_data.parse_nba_schedule(payload)
+    return {"schedule_file": path.name, "games_parsed": len(games), "provenance": prov}
+
+
+def refresh_injuries() -> dict:
+    INJ.mkdir(parents=True, exist_ok=True)
+    # US Eastern approx: try marks for today/yesterday ET labels (pattern uses ET clock labels)
+    now_utc = datetime.now(timezone.utc)
+    labels = []
+    for day_offset in (0, 1):
+        d = (now_utc - timedelta(days=day_offset)).strftime("%Y-%m-%d")
+        for hh in range(23, -1, -1):
+            for mm in (45, 30, 15, 0):
+                ampm = "AM" if hh < 12 else "PM"
+                h12 = hh % 12 or 12
+                labels.append((d, f"{h12:02d}_{mm:02d}{ampm}"))
+    found = None
+    for date_s, time_s in labels[:120]:  # ~30h of marks max, then stop
+        url = sports_data.injury_pdf_url(date_s, time_s)
+        try:
+            body, status = sports_data.fetch_bytes(url)
+            if status == 200 and body[:4] == b"%PDF":
+                found = (f"{date_s}_{time_s}", body, url)
+                break
+        except Exception:
+            continue
+    if not found:
+        return {"injuries": "none_found_today_logged"}
+    label, body, url = found
+    meta = sports_data.store_injury_pdf(body, revision_label=label, directory=INJ)
+    # diff vs previous stored report (by filename sort, excluding this one)
+    prev_files = sorted(p for p in INJ.glob("injury-report.*.pdf") if p.name != meta["file"])
+    changes = []
+    if prev_files:
+        prev_text = sports_data.extract_pdf_text(prev_files[-1].read_bytes())
+        prev = sports_data.parse_injury_statuses(prev_text)
+        curr = sports_data.parse_injury_statuses(meta.get("_text_extracted", ""))
+        changes = sports_data.diff_injury_reports(prev, curr)
+    return {"injuries_file": meta["file"], "revision_label": label,
+            "retrieved_at": meta["retrieved_at"], "sha256": meta["sha256"],
+            "status_changes": changes}
+
+
+def main():
+    results = {}
+    try:
+        results.update(refresh_schedule())
+    except Exception as e:
+        results["schedule_error"] = str(e)
+    try:
+        results.update(refresh_injuries())
+    except Exception as e:
+        results["injuries_error"] = str(e)
+    print(json.dumps(results, indent=2, default=str))
+    return 0 if "schedule_file" in results or "injuries_file" in results else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

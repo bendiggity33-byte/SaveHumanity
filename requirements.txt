@@ -1,0 +1,8 @@
+# Runtime is stdlib-only by design (pure-Python Ed25519 signing included).
+# Optional extras used only when installed:
+#   cryptography  - RSA-PSS Kalshi key fallback (Ed25519 is the required path)
+#   pypdf         - injury PDF text extraction (diff quality)
+# Dev/test:
+pytest>=7
+cryptography>=41
+pypdf>=4

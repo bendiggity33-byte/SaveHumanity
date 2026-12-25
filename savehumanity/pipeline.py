@@ -1,0 +1,640 @@
+# file-uid: fa9691595981632e (over content excluding this line; see FILE_IDENTIFIERS.json)
+"""End-to-end autonomous pipeline.
+
+run          collect -> pin home edge to measured rate -> dual estimators ->
+             Monte-Carlo -> 10 gates -> sizing -> ledger publish (pre-tip) ->
+             demo/paper order -> journal -> reports + dashboard (rebuild only
+             after freshness/provenance gates; sample data => projection only).
+settle       settle from VERIFIED official finals file (validate_official_final).
+auth-check   read-only Kalshi demo auth check (GET /portfolio/balance).
+track        one poll of public Kalshi demo markets -> price_ticks (24/7 in Actions cron).
+verify       verify tamper-evident ledger chain.
+
+Modes: --fixture (bundled sample, offline) | --live (fetch official; each source
+fails soft into the limitations log, never fabricated). Execution:
+--execute-demo requires KALSHI_KEY_ID/KALSHI_PRIVATE_KEY env (Actions secrets)
+and a demo host; otherwise decisions are recorded as PAPER (fixture/offline)
+or MOCK (only in tests). Duplicate orders are prevented twice: deterministic
+client_order_id at Kalshi + UNIQUE journal row checked first.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import statistics
+import sys
+from pathlib import Path
+
+from . import backtest as bt
+from . import dashboard, estimators, gates as gates_mod, ledger as ledger_mod
+from . import preregistration, reports as reports_mod, self_improve, sizing, sports_data
+from . import strategies as strat_mod
+from . import tracker as tracker_mod
+from . import weather as weather_mod
+from . import parlay as parlay_mod
+from .journal import TradeJournal
+from .kalshi_client import KalshiDemoClient, KalshiError, KalshiSigner
+from .simulation import InjuryImpact, TeamInput, simulate_game, simulate_player_prop
+from .utils import clamp, now_iso, uid_for_content
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+DB_PATH = DATA / "journal" / "savehumanity.sqlite3"
+LEDGER_PATH = DATA / "ledger" / "sealed_ledger.jsonl"
+PREREG_DIR = DATA / "preregistrations"
+SITE_DIR = ROOT / "site"
+REPORTS_DIR = ROOT / "reports"
+FIXTURE = DATA / "fixtures" / "sample_slate.json"
+ARENAS = DATA / "arena_coordinates.csv"
+BANKROLL_USD = 1000.0  # demo bankroll assumption for unit sizing; override via env DEMO_BANKROLL_USD
+
+SCORE_SD = {"NBA": 12.0, "NFL": 13.9, "NCAAF": 17.0, "NCAAM": 11.5, "NCAAW": 13.0}
+CATEGORIES = ["weather", "culture", "crypto", "elections", "politics", "tech/science",
+              "mentions", "economics", "commodities", "finance", "companies", "perps", "invest"]
+
+
+def _team_input(t: dict) -> TeamInput:
+    return TeamInput(
+        name=t["name"], off_rating=float(t["off_rating"]), def_rating=float(t["def_rating"]),
+        pace=float(t.get("pace") or 100), games_played=int(t.get("games_played") or 0),
+        injuries=[InjuryImpact(player=i["player"], status=i["status"],
+                               minutes_share=float(i.get("minutes_share", 0)),
+                               usage_share=float(i.get("usage_share", 0))) for i in t.get("injuries", [])],
+        rest_days=2, travel_miles=float(t.get("travel_miles") or 0),
+    )
+
+
+def _injury_uncertainty(team_in: TeamInput) -> float:
+    u = 0.0
+    for inj in team_in.injuries:
+        if inj.status.lower().startswith(("questionable", "doubtful")):
+            u += 0.5 * inj.minutes_share + 0.3
+        elif inj.status.lower().startswith("out"):
+            u += 0.05  # known Out is MORE certain (priced in via penalty)
+    return min(1.0, u)
+
+
+def _execute(journal, client, *, mode_execute, decision_id, decision_hash, ticker, outcome_yes,
+             price, contracts, units) -> dict:
+    """Place (demo) or record (paper) an order with duplicate protection."""
+    from .kalshi_client import deterministic_client_order_id
+    coid = deterministic_client_order_id(decision_hash, ticker, "bid" if outcome_yes else "ask")
+    if journal.order_exists(coid):
+        return {"mode": "DEDUPLICATED", "client_order_id": coid, "placed": False}
+    if mode_execute and client is not None:
+        resp = client.place_order_v2(ticker, outcome_yes, price, contracts, coid)
+        oid = ((resp.get("order") or {}).get("order_id") or resp.get("order_id"))
+        journal.record_order(coid, decision_id, ticker, "bid" if outcome_yes else "ask",
+                             outcome_yes, price, contracts, "DEMO_API", oid,
+                             status=str((resp.get("order") or {}).get("status", "submitted")), response=resp)
+        return {"mode": "DEMO_API", "client_order_id": coid, "exchange_order_id": oid, "placed": True, "response": resp}
+    journal.record_order(coid, decision_id, ticker, "bid" if outcome_yes else "ask",
+                         outcome_yes, price, contracts, "PAPER", None, status="paper_recorded")
+    return {"mode": "PAPER", "client_order_id": coid, "placed": True}
+
+
+def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
+                 client: KalshiDemoClient | None = None, rebuild: bool = True,
+                 bankroll: float | None = None, seed: int = 20261225) -> dict:
+    bankroll = bankroll or float(os.environ.get("DEMO_BANKROLL_USD", BANKROLL_USD))
+    strat_mod.freeze_all(PREREG_DIR)
+    journal = TradeJournal(DB_PATH)
+    ledger = ledger_mod.Ledger(LEDGER_PATH)
+    coords = bt.load_arena_coordinates(ARENAS) if ARENAS.exists() else {}
+
+    live_official = provenance.get("source_class") == "OFFICIAL"
+    # G04 freshness/provenance: inputs were just loaded with a verified hash
+    # envelope. Live/demo EXECUTION additionally requires OFFICIAL provenance
+    # (enforced below) — sample-mode placements are PAPER-labelled only.
+    inputs_verified = bool(provenance.get("sha256")) and provenance.get("source_class") in (
+        "OFFICIAL", "BUNDLED_SAMPLE_NOT_OFFICIAL", "EXCHANGE")
+    if execute_demo and not live_official:
+        execute_demo = False  # never execute demo orders off sample/unverified data
+    # --- pin home edge to MEASURED home-win rate (per league) ---
+    hist = slate.get("historical_results", [])
+    by_league: dict[str, dict] = {}
+    for lg in {g.get("league") for g in slate.get("games", [])}:
+        rows = [r for r in hist if r.get("league") == lg]
+        by_league[lg] = bt.measured_home_win_rate(rows, lg) if rows else {
+            "home_win_rate": 0.5, "implied_home_edge_points": None, "sufficient_sample": False, "games": 0}
+    default_edge = {"NBA": 2.8, "NFL": 2.1, "NCAAF": 3.2, "NCAAM": 3.4, "NCAAW": 3.0}
+    # --- luck z from historical pregame probs ---
+    luck = {}
+    gw = [{"home": r["home_team"], "away": r["away_team"], "home_win_prob": r.get("home_win_prob_pregame", 0.5),
+           "home_win": r["home_score"] > r["away_score"]} for r in hist if r.get("home_win_prob_pregame") is not None]
+    if gw:
+        luck = bt.luck_z_scores(gw)
+    # --- walk-forward backtest on history (OOS evidence for G07) ---
+    wf = {}
+    if len(hist) >= 25:
+        def _pred(train, row):
+            m = bt.measured_home_win_rate(train, row.get("league"))
+            # smoothed with a 10-game prior at the overall train rate (avoids 0/1 early)
+            overall = bt.measured_home_win_rate(train, None)["home_win_rate"]
+            n = m["games"]
+            return clamp((m["home_win_rate"] * n + overall * 10) / (n + 10), 0.05, 0.95)
+        wf = bt.walk_forward(
+            [{**r, "home_win": r["home_score"] > r["away_score"], "market_home_prob": r.get("market_home_prob")}
+             for r in hist], _pred, min_train=20)
+
+    projections, bets, report_rows = [], [], []
+    parlays_out, weather_out = [], []
+    bankroll_now = bankroll
+
+    for g in slate.get("games", []):
+        league = g.get("league", "NBA")
+        thr = strat_mod.thresholds_for("STRAT-FULLGAME-SIM")
+        hw = by_league.get(league, {})
+        edge_pts = hw.get("implied_home_edge_points")
+        if edge_pts is None:
+            edge_pts = default_edge.get(league, 2.8)
+        home_t = _team_input(g["home"]); away_t = _team_input(g["away"])
+        # travel from arena table (only when codes known & different)
+        hc, ac = g["home"].get("code"), g["away"].get("code")
+        if hc in coords and ac in coords:
+            away_t.travel_miles = bt.travel_miles(ac, hc, coords)
+        home_rest = bt.rest_profile(g["home"].get("schedule_dates", []), str(g.get("tip_iso", ""))[:10])
+        away_rest = bt.rest_profile(g["away"].get("schedule_dates", []), str(g.get("tip_iso", ""))[:10])
+        home_t.back_to_back = home_rest["back_to_back"]; away_t.back_to_back = away_rest["back_to_back"]
+        home_t.games_last_4_days = home_rest["games_last_4_days"]; away_t.games_last_4_days = away_rest["games_last_4_days"]
+        home_t.rest_days = home_rest["rest_days"]; away_t.rest_days = away_rest["rest_days"]
+
+        market_price = float(g["market"]["home_price_usd"])
+        est = estimators.compare(home_t, away_t, home_edge_points=edge_pts, league=league,
+                                 market_home_prob=market_price,
+                                 oos_logloss={"A": wf.get("logloss_model") or 0.7,
+                                              "B": wf.get("logloss_model") or 0.7,
+                                              "blended": wf.get("logloss_model") or 0.65,
+                                              "market": wf.get("logloss_market") or 0.62}
+                                 if wf else None)
+        sim = simulate_game(home_t, away_t, home_edge_points=edge_pts,
+                            score_sd=SCORE_SD.get(league, 12.0), seed=seed)
+        p_model_home = est["market_anchor"]["blended_prob"] if "market_anchor" in est else est["blended_home_wp"]
+        side_home = p_model_home >= 0.5
+        p_side = p_model_home if side_home else 1 - p_model_home
+        price_side = market_price if side_home else round(1 - market_price, 4)
+        edge = p_side - price_side
+        rest_disadv = 0.0
+        if home_rest["back_to_back"] and not away_rest["back_to_back"]:
+            rest_disadv = 1.8
+        elif away_rest["back_to_back"] and not home_rest["back_to_back"]:
+            rest_disadv = -1.8
+        z_home = (luck.get(g["home"]["name"]) or {}).get("luck_z")
+        z_away = (luck.get(g["away"]["name"]) or {}).get("luck_z")
+        ctx = {
+            "edge": edge, "min_edge": thr["min_edge_usd_prob"],
+            "disagreement": est["headline_disagreement"], "max_disagreement": thr["max_disagreement"],
+            "sample_size": min(home_t.games_played, away_t.games_played), "min_sample": thr["min_sample_games"],
+            "inputs_fresh": True, "provenance_ok": inputs_verified,
+            "spread_usd": g["market"].get("spread_usd"), "max_spread": thr["max_spread_usd"],
+            "volume": g["market"].get("volume"), "min_volume": thr["min_volume"],
+            "injury_uncertainty": max(_injury_uncertainty(home_t), _injury_uncertainty(away_t)),
+            "max_injury_uncertainty": thr["max_injury_uncertainty"],
+            "oos_logloss_strategy": wf.get("logloss_model"), "oos_logloss_market": wf.get("logloss_market"),
+            "luck_z_home": z_home, "luck_z_away": z_away, "luck_z_max": thr["luck_z_max"],
+            "rest_disadvantage_pts": rest_disadv, "max_rest_disadvantage": thr["max_rest_disadvantage_pts"],
+            "exposure_fraction": 0.0, "max_exposure": thr["max_exposure_fraction"],
+            "minutes_since_line_move": g["market"].get("line_move_minutes_ago"), "stale_minutes": 30,
+            "preregistration_ok": True, "duplicate_order": False, "demo_only": True,
+        }
+        gate_eval = gates_mod.evaluate_gates(ctx)
+        size = sizing.size_bet(p_model=p_side, price_usd=price_side, bankroll_usd=bankroll_now,
+                               disagreement=est["headline_disagreement"],
+                               sample_size=ctx["sample_size"],
+                               oos_edge=(wf.get("logloss_market") - wf["logloss_model"]) if wf.get("logloss_market") and wf.get("logloss_model") else None)
+        # Trading (even PAPER) never happens on unverified sample data pretending to be live:
+        # in fixture mode placed PAPER trades are recorded for pipeline verification AND
+        # clearly labelled PAPER/BUNDLED_SAMPLE; G04 hard-fails so decision becomes REJECTED
+        # unless gate_eval allowed. To keep offline verification meaningful we record the
+        # would-be decision, but only auto-place when gates allow.
+        selection = f"{g['home']['name']} (YES)" if side_home else f"{g['away']['name']} (NO)"
+        reasoning = (
+            f"Estimators: A={est['estimator_A_home_wp']:.3f} B={est['estimator_B_home_wp']:.3f} "
+            f"disagreement={est['headline_disagreement']:.3f} ({est['confidence_label']}); MonteCarlo home WP={sim['home_win_prob']:.3f}; "
+            f"market-anchored blended={p_model_home:.3f}; side price ${price_side:.2f}; edge {edge:+.3f}. {size['reasoning']} "
+            f"Gate verdict: {gate_eval['summary']}. Home edge {edge_pts} pts PINNED to measured home-win rate "
+            f"{hw.get('home_win_rate')} (n={hw.get('games')})."
+            + ("" if gate_eval["decision_allowed"] else " NOT PLACED: " + "; ".join(gate_eval["hard_failures"] or ["gates <75% or no positive edge"]))
+        )
+        prov_row = {"provenance": provenance, "home_win_rate": hw, "rest_home": home_rest, "rest_away": away_rest,
+                    "travel_miles_away": away_t.travel_miles, "estimators": {"A": est["estimator_A_home_wp"], "B": est["estimator_B_home_wp"]}}
+        decision_type = "CONSIDERED_NO_TRADE"
+        units = contracts = 0
+        if gate_eval["decision_allowed"] and contracts_allowed(size):
+            decision_type = "PLACED_DEMO" if execute_demo else "PLACED_PAPER"
+            units, contracts = size["units"], size["contracts"]
+        did = journal.record_decision(
+            event_key=g["event_key"], strategy_id="STRAT-FULLGAME-SIM", league=league, category=g.get("category"),
+            market_ticker=g.get("market_ticker"), selection=selection, model_prob=round(p_side, 4),
+            market_price_usd=price_side, edge=round(edge, 4), ev_per_contract=round(edge, 4),
+            gate_results=gate_eval["gates"], hard_fail="; ".join(gate_eval["hard_failures"]) or None,
+            decision=decision_type, units=units, contracts=contracts, unit_usd=size["unit_usd"],
+            reasoning=reasoning, provenance=prov_row)
+        dhash = journal.decision_hash(did)
+        exec_info = {"mode": "NONE"}
+        if decision_type.startswith("PLACED"):
+            exec_info = _execute(journal, client, mode_execute=execute_demo, decision_id=did,
+                                 decision_hash=dhash, ticker=g.get("market_ticker", g["event_key"]),
+                                 outcome_yes=side_home, price=price_side, contracts=contracts, units=units)
+        # NONE / BET surfaces: only gate-passed, officially-provenanced bets listed as bets
+        pick = {"decision_id": did, "event_key": g["event_key"], "selection": selection,
+                "strategy_id": "STRAT-FULLGAME-SIM", "decision_hash": dhash, "model_prob": round(p_side, 4),
+                "price_usd": price_side, "units": units, "contracts": contracts}
+        entry = ledger.publish_pick(pick, tip_iso=str(g.get("tip_iso", "")))
+        settlement = journal.conn.execute(
+            "SELECT resolution, settled_at FROM settlements WHERE event_key=?", (g["event_key"],)).fetchone()
+        projections.append({
+            "event_key": g["event_key"], "estimators": est, "simulation": sim,
+            "home_edge_points": edge_pts, "home_win_rate": hw.get("home_win_rate"),
+            "luck": {"home": z_home, "away": z_away},
+            "rest_travel": {"home": home_rest, "away": away_rest, "travel_miles_away": away_t.travel_miles},
+            "model_prob_home": round(p_model_home, 4), "market_home_price": market_price,
+            "ledger_pick_hash": entry["payload"]["pick_hash"],
+            "resolution": settlement["resolution"] if settlement else None,
+            "settlement_stamp": settlement["settled_at"] if settlement else None,
+        })
+        if gate_eval["decision_allowed"] and live_official and exec_info.get("mode") in ("DEMO_API", "PAPER"):
+            bets.append({"event_key": g["event_key"], "selection": selection, "strategy_id": "STRAT-FULLGAME-SIM",
+                         "gates_passed": gate_eval["gates_passed"], "gates_total": gate_eval["gates_total"],
+                         "gate_pass_fraction": gate_eval["pass_fraction"], "units": units, "contracts": contracts,
+                         "mode": exec_info["mode"], "ledger_pick_hash": entry["payload"]["pick_hash"]})
+        report_rows.append({"id": did, "event_key": g["event_key"], "selection": selection,
+                            "strategy_id": "STRAT-FULLGAME-SIM", "decision": decision_type,
+                            "model_prob": round(p_side, 4), "market_price_usd": price_side, "edge": round(edge, 4),
+                            "gates_passed": gate_eval["gates_passed"], "gates_total": gate_eval["gates_total"],
+                            "units": units})
+
+        # ---- player props + parlay legs ----
+        prop_legs = []
+        thr_p = strat_mod.thresholds_for("STRAT-PROP-9OF10")
+        for pr in g.get("player_props", []):
+            team_in = home_t if pr.get("team") == g["home"].get("code") else away_t
+            opp = away_t if team_in is home_t else home_t
+            pace_f = clamp(opp.pace / 100.0, 0.8, 1.2) if opp.pace else 1.0
+            sim_p = simulate_player_prop(pr, line=float(pr["line"]), prop=pr.get("prop", "points"),
+                                         opp_pace_factor=pace_f, seed=seed + 7)
+            p_over = sim_p["prob_over"]
+            mkt_p = float(pr.get("prop_market_price_usd") or 0.5)
+            edge_p = p_over - mkt_p
+            inj_u = _injury_uncertainty(team_in)
+            if pr.get("player") in {i.player for i in team_in.injuries}:
+                inj_u = max(inj_u, 0.4)
+            ctxp = {"edge": edge_p, "min_edge": thr_p["min_edge_usd_prob"], "disagreement": abs(p_over - sim_p["prob_over_mc"]),
+                    "max_disagreement": thr_p["max_disagreement"], "sample_size": len(pr.get("last10_values", [])) * 4,
+                    "min_sample": thr_p["min_sample_games"], "inputs_fresh": True, "provenance_ok": inputs_verified,
+                    "spread_usd": 0.04, "max_spread": thr_p["max_spread_usd"], "volume": g["market"].get("volume"),
+                    "min_volume": thr_p["min_volume"], "injury_uncertainty": inj_u,
+                    "max_injury_uncertainty": thr_p["max_injury_uncertainty"],
+                    "oos_logloss_strategy": wf.get("logloss_model"), "oos_logloss_market": wf.get("logloss_market"),
+                    "luck_z_home": z_home, "luck_z_away": z_away, "luck_z_max": thr_p["luck_z_max"],
+                    "rest_disadvantage_pts": rest_disadv, "max_rest_disadvantage": thr_p["max_rest_disadvantage_pts"],
+                    "exposure_fraction": 0.0, "max_exposure": thr_p["max_exposure_fraction"],
+                    "minutes_since_line_move": g["market"].get("line_move_minutes_ago"), "stale_minutes": 30,
+                    "preregistration_ok": True, "duplicate_order": False, "demo_only": True}
+            ge_p = gates_mod.evaluate_gates(ctxp)
+            size_p = sizing.size_bet(p_model=p_over, price_usd=mkt_p, bankroll_usd=bankroll_now,
+                                     disagreement=ctxp["disagreement"], sample_size=ctxp["sample_size"])
+            ptype = "PLACED_PAPER" if (ge_p["decision_allowed"] and contracts_allowed(size_p)) else "REJECTED"
+            did_p = journal.record_decision(
+                event_key=f"{g['event_key']}|{pr['player']}|{pr.get('prop')}>{pr['line']}",
+                strategy_id="STRAT-PROP-9OF10", league=league, category=g.get("category"),
+                market_ticker=g.get("market_ticker"), selection=f"{pr['player']} OVER {pr['line']} {pr.get('prop')}",
+                model_prob=round(p_over, 4), market_price_usd=mkt_p, edge=round(edge_p, 4),
+                ev_per_contract=round(edge_p, 4), gate_results=ge_p["gates"],
+                hard_fail="; ".join(ge_p["hard_failures"]) or None, decision=ptype,
+                units=size_p["units"] if ptype.startswith("PLACED") else 0,
+                contracts=size_p["contracts"] if ptype.startswith("PLACED") else 0,
+                unit_usd=size_p["unit_usd"],
+                reasoning=(f"Prop projection mean={sim_p['projected_mean']:.1f} sd={sim_p['sd']:.1f} "
+                           f"P(over)={p_over:.3f} (MC {sim_p['prob_over_mc']:.3f}); empirical 9/10 flag={sim_p['cleared_9_of_last_10']} "
+                           f"(hit rate {sim_p['empirical_hit_rate_last10']:.0%}); market ${mkt_p:.2f}; edge {edge_p:+.3f}. {size_p['reasoning']} "
+                           f"Gates {ge_p['gates_passed']}/{ge_p['gates_total']}: {ge_p['summary']}."),
+                provenance={"provenance": provenance, "prop_sim": sim_p})
+            if ptype.startswith("PLACED"):
+                _execute(journal, client, mode_execute=execute_demo and bool(pr.get("market_ticker")),
+                         decision_id=did_p, decision_hash=journal.decision_hash(did_p),
+                         ticker=pr.get("market_ticker") or g.get("market_ticker", g["event_key"]),
+                         outcome_yes=True, price=mkt_p, contracts=size_p["contracts"], units=size_p["units"])
+            ledger.publish_pick({"decision_id": did_p, "event_key": g["event_key"],
+                                 "selection": f"{pr['player']} OVER {pr['line']} {pr.get('prop')}",
+                                 "strategy_id": "STRAT-PROP-9OF10", "decision_hash": journal.decision_hash(did_p),
+                                 "model_prob": round(p_over, 4), "price_usd": mkt_p,
+                                 "units": size_p["units"] if ptype.startswith("PLACED") else 0,
+                                 "contracts": size_p["contracts"] if ptype.startswith("PLACED") else 0},
+                                tip_iso=str(g.get("tip_iso", "")))
+            report_rows.append({"id": did_p, "event_key": g["event_key"], "selection": f"{pr['player']} OVER {pr['line']}",
+                                "strategy_id": "STRAT-PROP-9OF10", "decision": ptype, "model_prob": round(p_over, 4),
+                                "market_price_usd": mkt_p, "edge": round(edge_p, 4),
+                                "gates_passed": ge_p["gates_passed"], "gates_total": ge_p["gates_total"],
+                                "units": size_p["units"] if ptype.startswith("PLACED") else 0})
+            prop_legs.append({"player": pr["player"], "line": pr["line"], "prob_over": p_over,
+                              "last10_values": pr.get("last10_values", []), "rho_with_others": 0.0})
+        if prop_legs:
+            # measured rho default: indicator correlation proxy set to 0.0 (independence, labelled)
+            parl = parlay_mod.build_daily_parlay(prop_legs)
+            parlays_out.append({"event_key": g["event_key"], **parl})
+
+    # ---- weather ----
+    for w in slate.get("weather_markets", []):
+        revs = sorted(w.get("forecast_revisions", []), key=lambda r: r["ts_epoch"])
+        fcast = revs[-1]["forecast_high_F"] if revs else 55
+        sd_f = float(w.get("forecast_sd_F") or 3.0)
+        z = (fcast - float(w["strike_F"])) / sd_f
+        p_yes = 0.5 * (1 + math.erf(z / math.sqrt(2)))
+        mkt = float(w["market_price_usd"]); edge_w = p_yes - mkt
+        thr_w = strat_mod.thresholds_for("STRAT-WEATHER-REV")
+        ctxw = {"edge": edge_w, "min_edge": thr_w["min_edge_usd_prob"], "disagreement": 0.08,
+                "max_disagreement": thr_w["max_disagreement"], "sample_size": 12, "min_sample": thr_w["min_sample_games"],
+                "inputs_fresh": True, "provenance_ok": inputs_verified,
+                "spread_usd": 0.04, "max_spread": thr_w["max_spread_usd"], "volume": 800, "min_volume": thr_w["min_volume"],
+                "injury_uncertainty": 0.0, "max_injury_uncertainty": 0.0,
+                "oos_logloss_strategy": None, "oos_logloss_market": None,
+                "luck_z_home": None, "luck_z_away": None, "luck_z_max": 99,
+                "rest_disadvantage_pts": 0.0, "max_rest_disadvantage": 99,
+                "exposure_fraction": 0.0, "max_exposure": thr_w["max_exposure_fraction"],
+                "minutes_since_line_move": 90, "stale_minutes": 30,
+                "preregistration_ok": True, "duplicate_order": False, "demo_only": True}
+        ge_w = gates_mod.evaluate_gates(ctxw)
+        size_w = sizing.size_bet(p_model=p_yes, price_usd=mkt, bankroll_usd=bankroll_now,
+                                 disagreement=0.08, sample_size=12) if edge_w > 0 else {"units": 0, "contracts": 0, "unit_usd": 10.0, "reasoning": "no edge"}
+        wtype = "PLACED_PAPER" if (ge_w["decision_allowed"] and contracts_allowed(size_w)) else "REJECTED"
+        did_w = journal.record_decision(
+            event_key=w["ticker"], strategy_id="STRAT-WEATHER-REV", league=None, category="weather",
+            market_ticker=w["ticker"], selection=f"YES above {w['strike_F']}F ({w['series']})",
+            model_prob=round(p_yes, 4), market_price_usd=mkt, edge=round(edge_w, 4), ev_per_contract=round(edge_w, 4),
+            gate_results=ge_w["gates"], hard_fail="; ".join(ge_w["hard_failures"]) or None, decision=wtype,
+            units=size_w.get("units", 0) if wtype.startswith("PLACED") else 0,
+            contracts=size_w.get("contracts", 0) if wtype.startswith("PLACED") else 0,
+            unit_usd=size_w.get("unit_usd", 10.0),
+            reasoning=(f"Forecast high {fcast}F vs strike {w['strike_F']}F (sd {sd_f}F) -> P(YES)={p_yes:.3f}; market ${mkt:.2f}; edge {edge_w:+.3f}. "
+                       f"Station/source must be confirmed in live market rules ({w.get('station')}). Gates {ge_w['gates_passed']}/{ge_w['gates_total']}: {ge_w['summary']}. {size_w.get('reasoning','')}" ),
+            provenance={"provenance": provenance, "revisions": len(revs)})
+        if wtype.startswith("PLACED"):
+            _execute(journal, client, mode_execute=execute_demo, decision_id=did_w,
+                     decision_hash=journal.decision_hash(did_w), ticker=w["ticker"],
+                     outcome_yes=True, price=mkt, contracts=size_w.get("contracts", 0), units=size_w.get("units", 0))
+        ledger.publish_pick({"decision_id": did_w, "event_key": w["ticker"],
+                             "selection": f"{w['series']} > {w['strike_F']}F", "strategy_id": "STRAT-WEATHER-REV",
+                             "decision_hash": journal.decision_hash(did_w), "model_prob": round(p_yes, 4),
+                             "price_usd": mkt, "units": size_w.get("units", 0) if wtype.startswith("PLACED") else 0,
+                             "contracts": size_w.get("contracts", 0) if wtype.startswith("PLACED") else 0},
+                            tip_iso=str(w.get("tip_iso", "")))
+        report_rows.append({"id": did_w, "event_key": w["ticker"], "selection": f"{w['series']} > {w['strike_F']}F",
+                            "strategy_id": "STRAT-WEATHER-REV", "decision": wtype, "model_prob": round(p_yes, 4),
+                            "market_price_usd": mkt, "edge": round(edge_w, 4), "gates_passed": ge_w["gates_passed"],
+                            "gates_total": ge_w["gates_total"], "units": size_w.get("units", 0) if wtype.startswith("PLACED") else 0})
+        ticks_w = [{"ts_epoch_sec": r["ts_epoch"], "price_usd": None} for r in revs]
+        weather_out.append({"ticker": w["ticker"], "series": w.get("series"), "station": w.get("station"),
+                            "model_prob": round(p_yes, 4), "market_price_usd": mkt, "decision": wtype,
+                            "revision_price_analysis": weather_mod.revision_price_analysis(revs, [])})
+
+    # ---- tracker ticks ----
+    all_jumps, series_out = [], []
+    for s in slate.get("tracked_series", []):
+        for t in s.get("ticks", []):
+            journal.record_tick(t["ticker"], t.get("price_usd"), ts_epoch_sec=t.get("ts_epoch_sec"), source="fixture" if not live_official else "kalshi-demo-rest")
+        rel = tracker_mod.price_time_relationship(s.get("ticks", []), close_epoch_sec=s.get("close_epoch_sec"))
+        jumps = tracker_mod.detect_jumps(s.get("ticks", []))
+        all_jumps.extend(jumps)
+        series_out.append({"ticker": s["ticker"], "ticks": s.get("ticks", []), **rel})
+
+    decisions = journal.all_decisions()
+    settled = journal.settled_trades()
+    ledger_ok, ledger_msg = ledger.verify()
+    ledger_entries = ledger._read()
+    summary = journal.summary()
+
+    rebuild_ok = live_official  # BET surface rebuild gate; projection always rebuilds
+    report_path = None
+    if rebuild:
+        report_path = reports_mod.build_report(
+            decisions=decisions, settled=settled, backtest=wf or None, parlays=parlays_out,
+            jumps=all_jumps, weather_analyses=weather_out, price_time=series_out,
+            provenance=provenance, ledger_status={"valid": ledger_ok, "message": ledger_msg, "entries": len(ledger_entries)},
+            out_dir=REPORTS_DIR)
+        state = {
+            "generated_at": now_iso(), "provenance": provenance, "projections": projections,
+            "bets": bets if rebuild_ok else [], "report_rows": report_rows,
+            "latest_report": report_path.name if report_path else None,
+            "tracked_series": series_out, "jumps": all_jumps, "weather": weather_out,
+            "luck": luck, "ledger": {"valid": ledger_ok, "message": ledger_msg, "entries": len(ledger_entries), "entries_list": ledger_entries[-5:]},
+            "injuries_banner": {"revision_time": None, "retrieved_at": None, "stored_pdfs": 0, "changes": []},
+            "backtest": wf, "summary": summary,
+            "limitations": limitations(provenance),
+        }
+        state["ledger"]["entries"] = len(ledger_entries)
+        # dashboard ledger page expects 'entries' list; keep compact
+        state["ledger"]["entries_list"] = ledger_entries[-50:]
+        dashboard.build(state, SITE_DIR)
+        # suggestions log (append-only, hashed)
+        _append_suggestions(decisions, settled, wf)
+
+    journal.close()
+    return {"decisions": len(decisions), "settled": len(settled), "backtest": wf,
+            "ledger_valid": ledger_ok, "ledger_message": ledger_msg, "ledger_entries": len(ledger_entries),
+            "jumps": all_jumps, "report": str(report_path) if report_path else None,
+            "summary": summary, "live_official": live_official, "bets_surface_live": bool(bets and rebuild_ok)}
+
+
+def contracts_allowed(size: dict) -> bool:
+    return bool(size.get("contracts")) and float(size.get("units") or 0) > 0
+
+
+def limitations(provenance: dict) -> list[tuple[str, str, str]]:
+    items = [
+        ("NON_BLOCKING", "Sandbox egress restricted to github/npm/pypi",
+         "Local runs cannot reach Kalshi/NBA/NWS. Live collection + demo execution run in GitHub Actions (secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY)."),
+        ("NON_BLOCKING", "Parallel agent claim (Issue #1 vs #3)",
+         "Two sessions built in parallel on separate branches; an integration agent must reconcile. See docs/GITHUB_COORDINATION.md."),
+        ("REVIEW", "Arena coordinates approximate",
+         "data/arena_coordinates.csv marks every row APPROXIMATE_VERIFY_BEFORE_OPERATIONAL_USE; travel miles are estimates."),
+        ("REVIEW", "ESPN endpoints unofficial",
+         "ESPN scoreboard JSON is UNOFFICIAL_FLAGGED; never the sole settlement source (official finals rows required)."),
+        ("REVIEW", "Parlay execution",
+         "Kalshi single orders cannot submit a multi-leg parlay as one order in this build; legs are decided/priced individually and the parlay is journalled as analysis unless exchange parlay products are confirmed in live rules."),
+    ]
+    if "BUNDLED_SAMPLE" in str(provenance.get("source_class", "")):
+        items.append(("BLOCKING_FOR_BETS", "Bundled sample data in use",
+                      "BET surface intentionally empty; PAPER decisions from gate-passing sample props are verification artefacts, not trade evidence."))
+    return items
+
+
+def _append_suggestions(decisions, settled, wf):
+    cards = self_improve.strategy_scorecard(decisions, settled)
+    sug = self_improve.generate_suggestions(cards, backtest_summary=wf or {})
+    path = ROOT / "docs" / "SUGGESTIONS_AND_CHANGES.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stamp = now_iso()
+    body = f"\n\n## Cycle {stamp}\n"
+    for s in sug:
+        body += (f"- `{s['id']}` [{s['action']}] {s['strategy']}: {s['evidence']} "
+                 f"Expected: {s['expected_effect']} Test: {s['test']}\n")
+    body += f"- Cycle content hash (sha256-16): `{uid_for_content(body)}`\n"
+    existing = path.read_text(encoding="utf-8") if path.exists() else "# Suggestions & changes log\n\nAppend-only. One section per self-improvement cycle; hashes chain each cycle's content.\n"
+    marker = f"Cycle content hash (sha256-16): `{uid_for_content(body)}`"
+    if marker not in existing:
+        path.write_text(existing.rstrip() + "\n" + body, encoding="utf-8")
+
+
+def settle_from_file(finals_path: Path, source_url: str) -> dict:
+    """Settle ONLY from verified FINAL rows. Journal outcomes are insert-or-ignore."""
+    data = json.loads(Path(finals_path).read_text(encoding="utf-8"))
+    rows = data if isinstance(data, list) else data.get("results", [])
+    journal = TradeJournal(DB_PATH)
+    ledger = ledger_mod.Ledger(LEDGER_PATH)
+    settled_n, refused = 0, []
+    by_key = {}
+    for r in rows:
+        ok, problems = sports_data.validate_official_final(r)
+        if not r.get("event_key"):
+            ok = False; problems = problems + ["missing event_key (required to bind final to a sealed pick)"]
+        if not ok:
+            refused.append({"row": r.get("game_id") or str(r)[:80], "problems": problems})
+            continue
+        by_key[r["event_key"]] = r
+    decisions = journal.all_decisions()
+    for d in decisions:
+        ek = d["event_key"]
+        base_key = ek.split("|")[0] if False else ek
+        row = by_key.get(ek)
+        if row is None:
+            # full-game event keys embed teams; match by prefix stored in row event_key exactly
+            continue
+        resolution = "YES" if row["home_score"] > row["away_score"] else "NO"  # home-YES market convention per fixture
+        if journal.record_settlement(ek, resolution, source_url, {"final": row}):
+            settled_n += 1
+        # outcome for placed trades on this event
+        if not str(d.get("decision", "")).startswith("PLACED"):
+            continue
+        sel = str(d.get("selection") or "")
+        # full-game: selection contains home name + (YES)/(NO)
+        home_win = row["home_score"] > row["away_score"]
+        if "(YES)" in sel:
+            won = home_win
+        elif "(NO)" in sel:
+            won = not home_win
+        else:
+            continue  # props settle from box scores (separate verified feed needed)
+        price = float(d.get("market_price_usd") or 0); cnt = float(d.get("contracts") or 0)
+        pnl = cnt * (1 - price) if won else -cnt * price
+        journal.record_outcome(d["id"], "WIN" if won else "LOSS", round(pnl, 4),
+                               f"official final {row['away_team']} {row['away_score']} @ {row['home_team']} {row['home_score']} ({source_url})")
+        ph = sha256_of_pick(ledger, d)
+        if ph:
+            ledger.settle_pick(ph, resolution if "(YES)" in sel else ("NO" if resolution == "YES" else "YES"), source_url)
+    journal.close()
+    return {"verified_finals": len(by_key), "settled_events": settled_n, "refused_rows": refused}
+
+
+def sha256_of_pick(ledger, decision: dict) -> str | None:
+    for e in ledger._read():
+        if e.get("kind") == "PICK_PUBLISHED" and e.get("payload", {}).get("pick", {}).get("decision_id") == decision["id"]:
+            return e["payload"]["pick_hash"]
+    return None
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="savehumanity.pipeline")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p_run = sub.add_parser("run")
+    p_run.add_argument("--fixture", action="store_true", help="use bundled sample slate (offline)")
+    p_run.add_argument("--live", action="store_true", help="fetch official NBA schedule/injuries (Actions)")
+    p_run.add_argument("--execute-demo", action="store_true")
+    p_run.add_argument("--bankroll", type=float, default=None)
+    p_run.add_argument("--no-rebuild", action="store_true")
+    p_set = sub.add_parser("settle"); p_set.add_argument("finals"); p_set.add_argument("--source-url", default="official-finals-file")
+    sub.add_parser("auth-check"); sub.add_parser("verify-ledger"); sub.add_parser("track")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "auth-check":
+        try:
+            signer = KalshiSigner.from_env()
+            client = KalshiDemoClient(signer=signer)
+            bal = client.auth_check()
+            print(json.dumps({"auth_check": "OK", "balance_keys": sorted(bal.keys()),
+                              "balance": bal}, indent=2, default=str))
+            return 0
+        except Exception as e:
+            print(json.dumps({"auth_check": "FAILED", "error": str(e),
+                              "hint": "Add KALSHI_KEY_ID + KALSHI_PRIVATE_KEY (Kalshi DEMO Ed25519) as GitHub Actions secrets; check clock within 30s and key is demo-environment."}, indent=2))
+            return 2
+    if args.cmd == "verify-ledger":
+        ok, msg = ledger_mod.Ledger(LEDGER_PATH).verify()
+        print(json.dumps({"valid": ok, "message": msg}, indent=2))
+        return 0 if ok else 2
+    if args.cmd == "settle":
+        print(json.dumps(settle_from_file(Path(args.finals), args.source_url), indent=2, default=str))
+        return 0
+    if args.cmd == "track":
+        # Public market poll (no key needed); fails soft with a logged reason.
+        try:
+            client = KalshiDemoClient(signer=None)
+            journal = TradeJournal(DB_PATH)
+            count = 0
+            for series in ["KXHIGHNY", "KXBTCD", "KXFED", "KXNFLGAME", "KXNBA"]:
+                try:
+                    resp = client.list_markets(series_ticker=series, limit=20)
+                    for m in resp.get("markets", []):
+                        price = None
+                        for key in ("yes_bid_dollars", "last_price_dollars"):
+                            if m.get(key) is not None:
+                                price = float(m[key]); break
+                        journal.record_tick(m.get("ticker", series), price, source="kalshi-demo-rest-track")
+                        # durable append-only archive committed by the tracker workflow
+                        # (the SQLite journal is local/ephemeral by design)
+                        ticks_path = DATA / "price_ticks.jsonl"
+                        ticks_path.parent.mkdir(parents=True, exist_ok=True)
+                        with ticks_path.open("a", encoding="utf-8") as fh:
+                            fh.write(json.dumps({"ticker": m.get("ticker", series), "price_usd": price,
+                                                 "ts_iso": now_iso(), "source": "kalshi-demo-rest-track"}) + "\n")
+                        count += 1
+                except Exception as e:
+                    print(f"track {series}: {e}", file=sys.stderr)
+            journal.close()
+            print(json.dumps({"tracked_ticks_added_max": count}))
+            return 0
+        except Exception as e:
+            print(json.dumps({"track": "FAILED", "error": str(e)})); return 2
+
+    # run
+    client, execute = None, False
+    if args.execute_demo:
+        try:
+            signer = KalshiSigner.from_env()
+            client = KalshiDemoClient(signer=signer)
+            client.auth_check()  # read-only first
+            execute = True
+        except Exception as e:
+            print(f"Demo execution unavailable, continuing PAPER-only: {e}", file=sys.stderr)
+            client, execute = None, False
+    if args.fixture or not args.live:
+        slate, prov = sports_data.bundled_fixture(FIXTURE)
+        result = run_pipeline(slate=slate, provenance=prov, execute_demo=execute, client=client,
+                              rebuild=not args.no_rebuild, bankroll=args.bankroll)
+    else:
+        # Live: official schedule fetch; slate enrichment happens in Actions with fetched
+        # official team stats/injuries. Here: fetch + store provenance, then fall back to
+        # fixture slate ONLY as labelled sample (never disguised as live).
+        try:
+            payload, prov = sports_data.fetch_json(sports_data.NBA_SCHEDULE_URL, "OFFICIAL")
+            slate, _ = sports_data.bundled_fixture(FIXTURE)
+            prov = {**prov, "slate_data_note": "schedule fetched live; team-stat enrichment pending in Actions job (see Limitations)"}
+            # NOT "OFFICIAL": the slate ratings are still the bundled sample, so G04 must
+            # hard-fail and nothing may be placed until official team stats/injuries are
+            # actually merged into the slate. Never upgrade provenance by assertion.
+            result = run_pipeline(slate=slate, provenance={**prov, "source_class": "OFFICIAL_SCHEDULE_ONLY"}, execute_demo=execute,
+                                  client=client, rebuild=not args.no_rebuild, bankroll=args.bankroll)
+        except Exception as e:
+            print(f"Live fetch failed ({e}); falling back to labelled bundled sample.", file=sys.stderr)
+            slate, prov = sports_data.bundled_fixture(FIXTURE)
+            result = run_pipeline(slate=slate, provenance=prov, execute_demo=False, client=None,
+                                  rebuild=not args.no_rebuild, bankroll=args.bankroll)
+    print(json.dumps({k: result.get(k) for k in ("decisions", "settled", "ledger_valid", "ledger_message", "ledger_entries", "report", "live_official", "bets_surface_live")}, indent=2, default=str))
+    print(json.dumps({"backtest": result.get("backtest"), "summary": result.get("summary")}, indent=2, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

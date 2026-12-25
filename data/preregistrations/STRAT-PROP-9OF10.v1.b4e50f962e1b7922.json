@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-12-25T21:10:11Z",
+  "hypothesis": "Players who cleared a prop line in >=9 of their last 10 games have a persistent edge vs the market line when the model (minutes/pace-adjusted) agrees; daily parlays across independent legs price correctly with measured rho, not the naive product.",
+  "pre_registration_hash": "abb7e661a2bc594058f2959344585b9348d0b0ef13b877d07d8f18b4a7a176dd",
+  "required_gate_fraction": 0.75,
+  "settlement_rule": "Settle from OFFICIAL box scores: leg wins iff player stat > line (strictly, matches simulate_player_prop '>' convention). Parlay settles WIN only if all legs WIN.",
+  "signal": "simulate_player_prop cleared_9_of_10 flag + prob_over; parlay legs priced by parlay.price_parlay (copula rho; naive shown alongside)",
+  "sizing_rule": "1-unit confidence system, parlay exposure cap 2% bankroll total; never size a parlay off the naive product.",
+  "strategy_id": "STRAT-PROP-9OF10",
+  "thresholds": {
+    "luck_z_max": 2.0,
+    "max_disagreement": 0.15,
+    "max_exposure_fraction": 0.02,
+    "max_injury_uncertainty": 0.25,
+    "max_rest_disadvantage_pts": 2.5,
+    "max_spread_usd": 0.08,
+    "min_edge_usd_prob": 0.05,
+    "min_sample_games": 10,
+    "min_volume": 20
+  },
+  "universe": [
+    "NBA/NFL/NCAAF/NCAAM/NCAAW player props on Kalshi demo (points/rebounds/assists/pass/rush where listed)"
+  ],
+  "validation_gates": [
+    "G01_EDGE",
+    "G02_AGREEMENT",
+    "G03_SAMPLE",
+    "G04_FRESHNESS",
+    "G05_LIQUIDITY",
+    "G06_INJURY",
+    "G07_OOS_SKILL",
+    "G08_LUCK_BAND",
+    "G09_REST_TRAVEL",
+    "G10_RISK_STALE"
+  ],
+  "version": 1
+}

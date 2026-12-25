@@ -1,0 +1,43 @@
+# file-uid: 9e1ae77233d0fc0d (over content excluding this line; see FILE_IDENTIFIERS.json)
+name: Refresh Official Data, Rebuild, Settle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6h: schedule/standings inputs, injury PDFs, rebuild
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install optional extras (PDF text extraction)
+        run: pip install -q pypdf cryptography || true
+      - name: Refresh official schedule + injury PDFs (provenance-stamped)
+        run: python tools/refresh_official.py || echo "::warning::official refresh incomplete (logged in step output)"
+      - name: Run pipeline (live mode; demo execution only with secrets + official provenance + gates)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ -n "$KALSHI_KEY_ID" ]; then
+            python -m savehumanity.pipeline run --live --execute-demo || python -m savehumanity.pipeline run --live
+          else
+            echo "::warning::No Kalshi demo secrets; PAPER/projection mode only."
+            python -m savehumanity.pipeline run --live
+          fi
+      - name: Verify sealed ledger
+        run: python -m savehumanity.pipeline verify-ledger
+      - name: Commit refreshed artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports site docs SUPREME_MASTER_RESEARCH_LINKS.md FILE_IDENTIFIERS.json || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          python tools/file_uids.py manifest || true
+          git add FILE_IDENTIFIERS.json || true
+          git commit -m "chore(data): refresh official sources, rebuild dashboard, journal update" || true
+          git push || echo "::warning::push failed (concurrent branch updates?)"

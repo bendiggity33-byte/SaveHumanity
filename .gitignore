@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/journal/*.sqlite3
+data/journal/*.sqlite3-journal
+data/ledger/*.tmp
+kalshi_private_key.pem
+*.key
+.env

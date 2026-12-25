@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-12-25T21:10:11Z",
+  "hypothesis": "Kalshi temperature markets (KXHIGH*/KXLOW*) underprice forecast revisions: after a >=2F same-day revision in the settlement station forecast, contract prices lag the implied probability shift by a measurable window.",
+  "pre_registration_hash": "31ce37782f336236d197661ad25fcc7b0442fc95c3c4a251a518c2c08f1c9661",
+  "required_gate_fraction": 0.75,
+  "settlement_rule": "Settle ONLY from the source named in the live market rules (currently The Weather Company per Kalshi rules text); NWS CLI station is a cross-check, not settlement truth.",
+  "signal": "weather.revision_price_analysis slope/correlation + normal model of daily high vs strike; freshness gate requires forecast revision timestamp",
+  "sizing_rule": "1-unit confidence system; disagreement here = forecast-model vs market-implied probability gap stability.",
+  "strategy_id": "STRAT-WEATHER-REV",
+  "thresholds": {
+    "luck_z_max": 99.0,
+    "max_disagreement": 0.15,
+    "max_exposure_fraction": 0.03,
+    "max_injury_uncertainty": 0.0,
+    "max_rest_disadvantage_pts": 99.0,
+    "max_spread_usd": 0.06,
+    "min_edge_usd_prob": 0.06,
+    "min_sample_games": 8,
+    "min_volume": 50
+  },
+  "universe": [
+    "Kalshi weather: KXHIGH*/KXLOW* daily temperature series (confirm station in live market rules)"
+  ],
+  "validation_gates": [
+    "G01_EDGE",
+    "G02_AGREEMENT",
+    "G03_SAMPLE",
+    "G04_FRESHNESS",
+    "G05_LIQUIDITY",
+    "G06_INJURY",
+    "G07_OOS_SKILL",
+    "G08_LUCK_BAND",
+    "G09_REST_TRAVEL",
+    "G10_RISK_STALE"
+  ],
+  "version": 1
+}

@@ -1,0 +1,27 @@
+# file-uid: 6525a60cbfe5bc6a (over content excluding this line; see FILE_IDENTIFIERS.json)
+name: Kalshi Demo Auth Check (read-only)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 13 * * *"   # daily probe; harmless if secrets unset
+permissions:
+  contents: read
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Read-only demo auth check (GET /portfolio/balance)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ -z "$KALSHI_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "::warning::KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets not set — skipping live auth check (see docs/LIMITATIONS_AND_FLAGGED_REVIEW.md L1)."
+            ls data 2>/dev/null || true
+            exit 0
+          fi
+          python -m savehumanity.pipeline auth-check

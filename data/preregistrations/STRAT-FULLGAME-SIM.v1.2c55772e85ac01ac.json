@@ -1,0 +1,41 @@
+{
+  "frozen_at": "2026-12-25T21:10:11Z",
+  "hypothesis": "Full-game Monte Carlo simulation (two independent estimators) identifies mispriced Kalshi moneylines/spreads: when model WP - market price >= edge floor and estimators agree, the position has positive EV out-of-sample.",
+  "pre_registration_hash": "6cfc2411da580b9528f70b320f73857c3e02e573af24f9484949f2ca78466862",
+  "required_gate_fraction": 0.75,
+  "settlement_rule": "Settle from OFFICIAL final results only (validate_official_final). WIN if selected side wins the game outright; the sealed ledger pick_hash must match the pre-tip published hash.",
+  "signal": "simulate_game + estimators.compare; edge = blended model WP (market-anchored) - Kalshi YES price",
+  "sizing_rule": "1-unit confidence system (sizing.py): 1 unit = 1% demo bankroll, half-Kelly x confidence multiplier, capped 3 units, 0.25-unit steps.",
+  "strategy_id": "STRAT-FULLGAME-SIM",
+  "thresholds": {
+    "luck_z_max": 2.0,
+    "max_disagreement": 0.12,
+    "max_exposure_fraction": 0.04,
+    "max_injury_uncertainty": 0.35,
+    "max_rest_disadvantage_pts": 2.5,
+    "max_spread_usd": 0.06,
+    "min_edge_usd_prob": 0.04,
+    "min_sample_games": 15,
+    "min_volume": 50
+  },
+  "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAM",
+    "NCAAW full-game markets on Kalshi demo"
+  ],
+  "validation_gates": [
+    "G01_EDGE",
+    "G02_AGREEMENT",
+    "G03_SAMPLE",
+    "G04_FRESHNESS",
+    "G05_LIQUIDITY",
+    "G06_INJURY",
+    "G07_OOS_SKILL",
+    "G08_LUCK_BAND",
+    "G09_REST_TRAVEL",
+    "G10_RISK_STALE"
+  ],
+  "version": 1
+}

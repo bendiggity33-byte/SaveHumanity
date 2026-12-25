@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-12-25T21:10:11Z",
+  "hypothesis": "Contract jumps >= $0.10 in either direction that are NOT explained by fundamental news (checked via attached news links) revert: unexplained jumps are overreactions.",
+  "pre_registration_hash": "d2ee504e82f79e40dc977270c0da9b0448ac22b72872b64bce55b39141e9d4a0",
+  "required_gate_fraction": 0.75,
+  "settlement_rule": "Settle from Kalshi market finalization (result yes/no) cross-checked against the named settlement source in market rules.",
+  "signal": "tracker.detect_jumps + news_links review flag; enter only the side opposite the unexplained jump",
+  "sizing_rule": "1-unit confidence system, minimum confidence tier required (contested = no trade).",
+  "strategy_id": "STRAT-PRICEJUMP-NEWS",
+  "thresholds": {
+    "luck_z_max": 99.0,
+    "max_disagreement": 0.18,
+    "max_exposure_fraction": 0.02,
+    "max_injury_uncertainty": 1.0,
+    "max_rest_disadvantage_pts": 99.0,
+    "max_spread_usd": 0.06,
+    "min_edge_usd_prob": 0.05,
+    "min_sample_games": 0,
+    "min_volume": 100
+  },
+  "universe": [
+    "All tracked Kalshi demo series: sports, weather, culture, crypto, elections, politics, tech/science, mentions, economics, commodities, finance, companies, perps, invest"
+  ],
+  "validation_gates": [
+    "G01_EDGE",
+    "G02_AGREEMENT",
+    "G03_SAMPLE",
+    "G04_FRESHNESS",
+    "G05_LIQUIDITY",
+    "G06_INJURY",
+    "G07_OOS_SKILL",
+    "G08_LUCK_BAND",
+    "G09_REST_TRAVEL",
+    "G10_RISK_STALE"
+  ],
+  "version": 1
+}

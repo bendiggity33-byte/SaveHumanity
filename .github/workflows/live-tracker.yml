@@ -1,0 +1,26 @@
+# file-uid: 28978fe2deac67de (over content excluding this line; see FILE_IDENTIFIERS.json)
+name: Live Price Tracker (demo public markets)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"   # GitHub Actions minimum granularity; see Limitations L16 for true WS streaming
+permissions:
+  contents: write
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Poll demo markets -> price_ticks.jsonl (price as function of time)
+        run: python -m savehumanity.pipeline track
+      - name: Commit tick archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/price_ticks.jsonl || true
+          git diff --cached --quiet && echo "no new ticks" && exit 0 || true
+          git commit -m "chore(tracker): append demo price ticks" || true
+          git push || echo "::warning::push failed (concurrent updates?)"

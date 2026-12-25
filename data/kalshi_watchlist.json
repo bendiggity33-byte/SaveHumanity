@@ -1,0 +1,24 @@
+{
+  "environment": "kalshi-demo-only",
+  "rest_base": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "websocket_url": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+  "poll_seconds_note": "GitHub Actions cron minimum is 5 minutes; true second-resolution streaming requires the long-lived WS consumer (see Limitations L16).",
+  "categories": [
+    {"category": "sports", "series_examples": ["KXNFLGAME", "KXNBAGAME", "KXNCAAFGAME", "KXNCAAMGAME", "KXNCAAWGAME"], "note": "Confirm live series tickers via GET /markets?series_ticker=... in Actions; tickers rotate by season."},
+    {"category": "weather", "series_examples": ["KXHIGHNY", "KXHIGHCHI", "KXHIGHLAX", "KXHIGHAUS", "KXHIGHDEN", "KXHIGHPHIL", "KXHIGHMIA"], "note": "Confirm station + settlement source in live market rules before trading."},
+    {"category": "culture", "series_examples": [], "note": "Discover via /markets by category in Actions."},
+    {"category": "crypto", "series_examples": ["KXBTCD", "KXETHD"], "note": "Discover via /markets."},
+    {"category": "elections", "series_examples": [], "note": "Discover via /markets."},
+    {"category": "politics", "series_examples": [], "note": "Discover via /markets."},
+    {"category": "tech/science", "series_examples": [], "note": "Discover via /markets."},
+    {"category": "mentions", "series_examples": [], "note": "Discover via /markets."},
+    {"category": "economics", "series_examples": ["KXFED"], "note": "Discover via /markets."},
+    {"category": "commodities", "series_examples": [], "note": "Discover via /markets."},
+    {"category": "finance", "series_examples": [], "note": "Discover via /markets."},
+    {"category": "companies", "series_examples": [], "note": "Discover via /markets."},
+    {"category": "perps", "series_examples": [], "note": "Perpetual-style products: confirm availability/rules on demo before any tracking claims."},
+    {"category": "invest", "series_examples": [], "note": "Discover via /markets."}
+  ],
+  "jump_threshold_usd": 0.10,
+  "track_until": "final resolution (yes/no) reported by GET /markets/{ticker}"
+}

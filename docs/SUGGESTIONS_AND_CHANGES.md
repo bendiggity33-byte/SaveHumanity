@@ -1,0 +1,20 @@
+# file-uid: 1c2cfe11afc6d800 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# Suggestions & changes log
+
+Append-only. One section per self-improvement cycle (the pipeline appends
+automatically, hashed). Human/agent-entered design changes are recorded here
+with the test that judged them. Low-performing ideas are removed by retiring
+their pre-registration version; high-performing replacements ship only as new
+pre-registration versions after out-of-sample tests.
+
+## Initial build (2026-12-25, session arena-681a0b3d)
+- **Implemented: two-estimator disagreement as headline** (no blended headline anywhere). Test: `test_estimators_disagreement_headline`.
+- **Implemented: measured-rho parlay pricing with naive product printed alongside** (never withheld). A copula-tail bug was found by test and fixed; regression test retained.
+- **Implemented: idempotent pre-registration freeze** (duplicate files per run removed; content changes refused). Test: `test_preregistration_idempotent_and_immutable`.
+- **Implemented: demo-only host guard + deterministic client_order_id + UNIQUE journal rows** (duplicate orders structurally impossible). Tests: `test_kalshi_demo_only_guard`, `test_journal_duplicate_order_impossible`.
+- **Removed idea: placing trades on bundled-sample data as if live.** Sample-mode placements are PAPER-labelled; demo execution requires OFFICIAL provenance in code.
+
+
+## Cycle 2026-12-25T21:11:39Z
+- `SUG-2026-12-25-OOS` [MARKET_ANCHOR_WEIGHT_INCREASE_REVIEW] ALL: Walk-forward model log-loss 0.701 vs market 0.6598. Expected: Increase market-anchor weight (blend_with_market) until model beats market OOS. Test: Re-run walk-forward; ship only if blended log-loss < both components.
+- Cycle content hash (sha256-16): `aded3fcd1e48bf16`
