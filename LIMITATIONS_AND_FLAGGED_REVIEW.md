@@ -61,3 +61,11 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 
 
 | S10 | Merging `main` (unrelated root commit b0a1e41) brought in `tests/h5b2e8c4d071__test_live_sources.py`, whose 3 tests target a `KalshiDemoClient(force_simulated=...)` API absent on this branch. Marked xfail; owner of that test should reconcile. | pytest output after merge. | OPEN for owner review. |
+
+## Session sh98297a21 additions (2026-12-25)
+| # | Limitation / finding | Evidence | Workaround / status |
+|---|---|---|---|
+| L10 | Kalshi removed legacy `POST /portfolio/orders` (June 2026); repo client used it and every live order would have failed. | Official docs search 2026-12-25: CreateOrder V2 `POST /portfolio/events/orders`, bid/ask + dollar-string price. | **Fixed** in canonical `kalshi_client.py` + mock + exits conversion; regression tests in `tests/test_canonical__sh98297a21.py`. Other parallel trees (`src/`, `sh_*/`, `arena_*/`) still use legacy bodies — flagged, not modified (non-overlapping scope). |
+| L11 | Sandbox egress allowlist (github/pypi/npm only) blocks Kalshi/ESPN/NBA/NWS live verification from this environment. | TLS EOF to demo-api.kalshi.co + stats.nba.com; `--mode live` degraded with logged limitations, 0 bets. | Live verification runs in GitHub Actions via `canonical-cycle__sh98297a21.yml`. Never claim live success from sandbox runs. |
+| L12 | Bot artifact commits with `[skip ci]` do not trigger `pages.yml` (GitHub anti-recursion). | Platform rule; `pages.yml` triggers on push to main `docs/**`. | Dispatch `pages` workflow manually after bot commits, or push a docs-touching change from a user token. Flagged for manual review. |
+| L13 | Repo carries many parallel-agent duplicate implementations (700+ files). Canonical path is `savehumanity/`; others are historical/session trees. | `file_registry.json` count; diverged order-client semantics (see L10). | Do not extend legacy trees; new work goes in canonical package or a new `__sh<hash>` scoped tree with its own claim issue. |
