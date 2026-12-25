@@ -1,0 +1,58 @@
+name: arena-11840982 read-only demo auth and research regression
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arena-11840982-read-only-research
+  cancel-in-progress: false
+
+jobs:
+  kalshi_demo_read_only_auth:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this isolated branch scope
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Ed25519 dependency
+        run: python3 -m pip install --disable-pip-version-check "cryptography>=42"
+      - name: Read-only Kalshi DEMO authentication check
+        id: auth_check
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 arena_11840982/research_cli__c6d2f1480360.py auth-check
+      - name: Explain authentication limitations without exposing credentials
+        if: steps.auth_check.outcome != 'success'
+        run: echo "::warning::Kalshi demo auth did not verify. No order was attempted; see the step output and RESEARCH_LIMITATIONS document."
+
+  synthetic_research_regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this isolated branch scope
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run standard-library tests
+        run: |
+          python3 arena_11840982/test_research_core__48ba7c959804.py
+          python3 arena_11840982/test_research_features__7542b90c4814.py
+      - name: Generate synthetic research artifacts
+        run: python3 arena_11840982/research_cli__c6d2f1480360.py demo --output arena_11840982/ci_artifacts
+      - name: Upload labeled synthetic report and dashboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-11840982-synthetic-research
+          path: arena_11840982/ci_artifacts/
+          if-no-files-found: error
