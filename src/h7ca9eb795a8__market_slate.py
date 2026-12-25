@@ -35,15 +35,20 @@ SERIES_CANDIDATES = {
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"])}
 
-EVENT_RE = re.compile(r"^[A-Z]+-(\d{2})([A-Z]{3})(\d{2})([A-Z]{2,4})([A-Z]{2,4})$")
+EVENT_RE = re.compile(r"^[A-Z]+-(\d{2})([A-Z]{3})(\d{2})([A-Z]{4,8})$")
 
 
 def parse_event_ticker(event_ticker: str) -> Optional[dict]:
-    """`KXNBAGAME-26DEC26MEMLAC` -> {year, month, day, codes:['MEM','LAC']}."""
+    """`KXNBAGAME-26DEC26MEMLAC` -> {year, month, day, codes_raw:'MEMLAC'}.
+
+    The club codes are concatenated with no separator, and abbreviations are
+    not always three letters (`GS`, `NO`, `SF`, `TB`), so the split is decided
+    against the known abbreviation set by `split_codes`, not by a fixed width.
+    """
     m = EVENT_RE.match(event_ticker or "")
     if not m:
         return None
-    yy, mon, dd, first, second = m.groups()
+    yy, mon, dd, codes_raw = m.groups()
     if mon not in MONTHS:
         return None
     return {
@@ -51,8 +56,27 @@ def parse_event_ticker(event_ticker: str) -> Optional[dict]:
         "month": MONTHS[mon],
         "day": int(dd),
         "date": f"{2000 + int(yy)}-{MONTHS[mon]:02d}-{int(dd):02d}",
-        "codes": [first, second],
+        "codes_raw": codes_raw,
     }
+
+
+def split_codes(codes_raw: str, known: set[str]) -> Optional[list[str]]:
+    """Split `MILOKC` into two known club codes. Returns None if ambiguous."""
+    raw = (codes_raw or "").upper()
+    known = {k.upper() for k in known if k}
+    splits = []
+    for cut in range(2, len(raw) - 1):
+        first, second = raw[:cut], raw[cut:]
+        if first in known and second in known:
+            splits.append([first, second])
+    if len(splits) == 1:
+        return splits[0]
+    if splits:  # prefer the split whose parts are unique
+        return max(splits, key=lambda pair: (len(pair[0]) == 3) + (len(pair[1]) == 3))
+    # Unknown vocabulary: fall back to the conventional 3+3 layout.
+    if len(raw) == 6:
+        return [raw[:3], raw[3:]]
+    return None
 
 
 def _price(market: dict) -> Optional[float]:
@@ -181,6 +205,7 @@ def build_live_slate(
         by_date: dict[str, list[dict]] = {}
         for g in board_games:
             by_date.setdefault(g.get("date", "")[:10], []).append(g)
+        known_codes = {c for g in board_games for c in (g["home"], g["away"])}
 
         used_events: set[str] = set()
         for market in markets:
@@ -188,6 +213,11 @@ def build_live_slate(
             if not parsed or not market.get("yes_price"):
                 provenance["unmatched_markets"] += 1
                 continue
+            codes = split_codes(parsed.get("codes_raw", ""), known_codes)
+            if not codes:
+                provenance["unmatched_markets"] += 1
+                continue
+            parsed["codes"] = codes
             candidates = by_date.get(parsed["date"], [])
             match = None
             for game in candidates:

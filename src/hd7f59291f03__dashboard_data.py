@@ -63,6 +63,8 @@ def build_payload() -> dict:
     snapshots = _read(data_path("market_snapshots"), {"series": {}})
     summary = _read(DATA_DIR / "h9b3c1a7e50d__run_summary.json", {})
     parlays = _read(data_path("parlays"), {})
+    canary = _read(DATA_DIR / "h3f7c1d9b248__execution_canary.json", {"runs": []})
+    probe = _read(DATA_DIR / "h7e0d2c9a441__source_probe.json", {"results": {}})
     bt_chain = load_ledger(data_path("backtest_ledger"))
     bt_trades = [e for e in bt_chain if e.get("type") == "trade"]
 
@@ -121,6 +123,15 @@ def build_payload() -> dict:
             "market_brier": round(brier_score([t for t in bt_trades if "pnl_usd" in t], "market_price"), 4),
         },
         "parlays": parlays,
+        "exchange": (portfolio or {}).get("exchange", {}),
+        "execution_proof": {
+            "canary_runs": len(canary.get("runs", [])),
+            "last": (canary.get("runs") or [{}])[-1] if canary.get("runs") else {},
+        },
+        "source_reachability": {
+            name: {"status": v.get("status"), "ok": v.get("ok"), "error": (v.get("error") or "")[:120]}
+            for name, v in (probe.get("results") or {}).items()
+        },
         "ranked_trades": rank_trades([t for t in trades if "pnl_usd" in t] + [t for t in bt_trades if "pnl_usd" in t])[:10],
         "ranked_event_types": rank_event_types(trades),
         "gate_evaluations": gates,
@@ -296,6 +307,13 @@ def render(d: dict) -> str:
     <div class="card"><div class="k">Ledger integrity</div><div class="v"><span class="pill {'ok' if d['ledger']['ok'] else 'bad'}">{'intact' if d['ledger']['ok'] else 'BROKEN'}</span></div>
       <div class="k">{d['ledger']['records']} sealed records</div></div>
   </div>
+  <h3>Exchange reconciliation (Kalshi demo, authoritative)</h3>
+  {_rows([{"k": k, "v": v} for k, v in d.get("exchange", {}).items() if k != "top_events"],
+         [("k", "Field"), ("v", "Value")]) if d.get("exchange") else "<p class='sub'>No authenticated exchange read in this run.</p>"}
+  <h3>Execution proof</h3>
+  <p class="sub">Canary runs: <b>{d.get('execution_proof', {}).get('canary_runs', 0)}</b> ·
+  last order: <code>{html.escape(str((d.get('execution_proof', {}).get('last') or {}).get('placement', {}).get('order_id', 'n/a')))}</code> ·
+  cancelled: <b>{str((d.get('execution_proof', {}).get('last') or {}).get('cancel', {}).get('ok'))}</b></p>
   <h3>Portfolio (demo)</h3>
   <div class="grid">
     <div class="card"><div class="k">Bankroll</div><div class="v">${p.get('bankroll',0):,.2f}</div></div>
