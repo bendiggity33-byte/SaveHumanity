@@ -23,7 +23,7 @@ def main() -> int:
         return 0
     # separate log file: the full pipeline owns data/connection-log.jsonl, and
     # two writers to one append-only log caused rebase conflicts in CI.
-    c = KalshiDemoClient(s, log_path="data/auth-check-log.jsonl")
+    c = KalshiDemoClient(s, log_path="data/sh-arena8804f45e-auth-check-log.jsonl")
     r = c.auth_check()                      # GET /portfolio/balance only
     out = {"status": r.status, "endpoint": r.endpoint, "detail": r.detail,
            "base": s.demo_base_url, "demo_only": True,
@@ -33,7 +33,7 @@ def main() -> int:
     print(json.dumps(out, indent=2))
     # publish a sanitized result so CI failures are diagnosable without logs
     from pathlib import Path
-    p = Path("data/auth-check-result.json")
+    p = Path("data/sh-arena8804f45e-auth-check-result.json")
     p.parent.mkdir(parents=True, exist_ok=True)
     import datetime as _dt
     out["checked_at"] = _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()

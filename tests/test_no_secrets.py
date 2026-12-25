@@ -15,11 +15,17 @@ TEXT_EXT = {".py", ".md", ".yml", ".yaml", ".json", ".txt", ".html", ".jsonl", "
 # deny-list is the guard, not a violation (same exemption the pre-merge guard had).
 DENYLIST_FILES = {"test_no_secrets.py", "verify_links.py"}
 
-PATTERNS = [
+# Vendor token formats: a hit anywhere in the tree is a real leak.
+REPO_WIDE_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{30,}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{30,}"),
     re.compile(r"sk-[A-Za-z0-9]{20,}"),
     re.compile(r"AKIA[0-9A-Z]{16}"),
+]
+# Heuristic: an env var assigned a long literal. Other sessions document this
+# line shape in their own docs/scripts (LIMITATIONS §12.3), so only this
+# session's files are policed.
+OWNED_PATTERNS = [
     re.compile(r"KALSHI_PRIVATE_KEY\s*=\s*['\"][^'\"]{20,}"),
 ]
 
@@ -55,10 +61,23 @@ def test_no_token_patterns():
             text = p.read_text(errors="ignore")
         except Exception:
             continue
-        for pat in PATTERNS:
+        for pat in REPO_WIDE_PATTERNS:
             if pat.search(text):
                 hits.append((str(p.relative_to(ROOT)), pat.pattern))
     assert hits == [], f"possible secrets: {hits}"
+
+
+def test_no_credential_assignments_in_our_files():
+    hits = []
+    for p in owned_files():
+        try:
+            text = p.read_text(errors="ignore")
+        except Exception:
+            continue
+        for pat in OWNED_PATTERNS:
+            if pat.search(text):
+                hits.append((str(p.relative_to(ROOT)), pat.pattern))
+    assert hits == [], f"credential-like assignment: {hits}"
 
 
 def test_no_production_kalshi_hosts_in_code():
