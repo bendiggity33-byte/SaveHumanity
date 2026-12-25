@@ -1,7 +1,7 @@
 """Dashboard: projection and bet surfaces separated, escapes content, no secrets."""
 import re
 
-from savehumanity.dashboard import render
+from sh_arena8804f45e.dashboard import render
 
 
 def state():

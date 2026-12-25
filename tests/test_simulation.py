@@ -4,7 +4,7 @@ import statistics
 
 import pytest
 
-from savehumanity.simulation import (TeamStats, estimator_a_margin, estimator_b_margin,
+from sh_arena8804f45e.simulation import (TeamStats, estimator_a_margin, estimator_b_margin,
                                      home_advantage_points, simulate_game, luck_z,
                                      parlay_price, legs_clearing_rate,
                                      blend_with_market, confidence_units, LEAGUE,

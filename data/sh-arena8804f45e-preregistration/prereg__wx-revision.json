@@ -1,0 +1,16 @@
+{
+  "content_hash": "0d0bc9ceb8c68d82851ca7b946c6bdf81e1d18dce00305c9a29eeab87fc8e57b",
+  "frozen_at": "2026-12-25T22:48:03+00:00",
+  "locked": true,
+  "notice": "Frozen before first bet. Any change requires a NEW strategy_id.",
+  "settlement_rule": "NWS official observation at the station named in the Kalshi rules.",
+  "signal": "NWS forecast revised >= 2F toward the contract threshold within 3h",
+  "strategy_id": "WX-REVISION",
+  "thresholds": {
+    "min_edge": 0.04,
+    "min_revision_f": 2.0
+  },
+  "universe": [
+    "weather"
+  ]
+}

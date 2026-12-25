@@ -48,7 +48,7 @@ def test_no_token_patterns():
 
 def test_no_production_kalshi_hosts_in_code():
     """Production hosts may appear ONLY inside the documented deny-list."""
-    from savehumanity.config import PROD_MARKERS
+    from sh_arena8804f45e.config import PROD_MARKERS
     allowed = set(PROD_MARKERS)
     bad = []
     for p in files():

@@ -17,12 +17,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LINKS = ROOT / "SUPREME_MASTER_RESEARCH_LINKS.md"
+LINKS = ROOT / "MASTER_LINKS_sh_arena8804f45e.md"
 REPO_URL = "https://github.com/bendiggity33-byte/SaveHumanity"
 
 PATH_RE = re.compile(
     r"https://github\.com/bendiggity33-byte/SaveHumanity/(?:blob|tree)/([^)\s#]+)")
-ROOT_DIRS = {"savehumanity", "tools", "tests", "data", "docs", "reports",
+ROOT_DIRS = {"sh_arena8804f45e", "tools", "tests", "data", "docs", "reports",
              "dashboard", ".github"}
 ROOT_FILES = {"README.md", "SUPREME_MASTER_RESEARCH_LINKS.md", "FILE_MANIFEST.md",
               ".gitignore", ".gitattributes"}
@@ -54,7 +54,7 @@ def check_paths() -> list[str]:
 
 
 def check_hashed_names() -> list[str]:
-    from savehumanity.naming import is_windows_safe
+    from sh_arena8804f45e.naming import is_windows_safe
     bad = []
     for p in (ROOT / "reports").glob("*"):
         if not re.match(r"h[0-9a-f]{16}__", p.name):
@@ -70,9 +70,9 @@ def check_hashed_names() -> list[str]:
 
 
 def check_manifest() -> list[str]:
-    mp = ROOT / "FILE_MANIFEST.md"
+    mp = ROOT / "FILE_MANIFEST_sh_arena8804f45e.md"
     if not mp.exists():
-        return ["FILE_MANIFEST.md missing"]
+        return ["FILE_MANIFEST_sh_arena8804f45e.md missing"]
     text = mp.read_text()
     missing = []
     for p in ROOT.rglob("*"):

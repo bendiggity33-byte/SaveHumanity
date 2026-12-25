@@ -1,0 +1,18 @@
+{
+  "content_hash": "efb11d4222e6b450e2f3fc54b781f5604f0cf02267ac516974eeaea4a27ac7d8",
+  "frozen_at": "2026-12-25T22:48:03+00:00",
+  "locked": true,
+  "notice": "Frozen before first bet. Any change requires a NEW strategy_id.",
+  "settlement_rule": "Official final score per Kalshi market rules.",
+  "signal": "fade a team with luck z > +2 (over-performing) facing normal-rest opponent",
+  "strategy_id": "LUCK-REVERSION",
+  "thresholds": {
+    "min_abs_z": 2.0,
+    "min_edge": 0.05
+  },
+  "universe": [
+    "NBA",
+    "NCAAM",
+    "NCAAW"
+  ]
+}

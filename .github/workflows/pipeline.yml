@@ -5,7 +5,7 @@ name: pipeline (scheduled)
 # loop-proof manual trigger). DEMO ONLY — never a real-money order.
 on:
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches: ["arena/8804f45e-savehumanity", "main"]
@@ -43,7 +43,7 @@ jobs:
           PIPELINE_SEED: "42"
         run: |
           set -o pipefail
-          python -m savehumanity.pipeline 2>&1 | tee pipeline.out
+          python -m sh_arena8804f45e.pipeline 2>&1 | tee pipeline.out
 
       - name: Verify links and manifest
         run: python -m tools.verify_links
@@ -54,7 +54,7 @@ jobs:
           set -euo pipefail
           git config user.name  "savehumanity-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A reports data dashboard FILE_MANIFEST.md SUPREME_MASTER_RESEARCH_LINKS.md docs pipeline.out data/ci-tests.txt 2>/dev/null || true
+          git add -A reports data dashboard FILE_MANIFEST_sh_arena8804f45e.md MASTER_LINKS_sh_arena8804f45e.md docs pipeline.out data/ci-tests.txt 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(pipeline): refresh reports, ledger and dashboard [skip ci]"
           BR="${GITHUB_REF_NAME}"
           ok=0
@@ -78,7 +78,7 @@ jobs:
             reports/
             dashboard/
             data/
-            FILE_MANIFEST.md
-            SUPREME_MASTER_RESEARCH_LINKS.md
+            FILE_MANIFEST_sh_arena8804f45e.md
+            MASTER_LINKS_sh_arena8804f45e.md
             pipeline.out
           if-no-files-found: warn

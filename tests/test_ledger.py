@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from savehumanity.ledger import (Ledger, freeze_preregistration, preregistration_ok,
+from sh_arena8804f45e.ledger import (Ledger, freeze_preregistration, preregistration_ok,
                                  verify_pick_hash, sha)
 
 

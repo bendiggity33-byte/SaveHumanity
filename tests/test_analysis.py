@@ -1,5 +1,5 @@
 """Report content: evidence classes separated, rankings, questions, weather."""
-from savehumanity import analysis
+from sh_arena8804f45e import analysis
 
 
 def trade(kind, result="win", pnl=0.5, strat="SIM-FULLGAME-ML", edge=0.06):

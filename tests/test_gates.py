@@ -1,9 +1,9 @@
 """Gate behaviour: ten gates, 75 % rule, side pricing, reasons recorded."""
-from savehumanity.config import Settings
-from savehumanity.validation_gates import (sports_event_gates, weather_event_gates,
+from sh_arena8804f45e.config import Settings
+from sh_arena8804f45e.validation_gates import (sports_event_gates, weather_event_gates,
                                           evaluate, historical_event_gates,
                                           THRESHOLDS)
-from savehumanity.data_sources import Provenance
+from sh_arena8804f45e.data_sources import Provenance
 
 
 class Sim:
@@ -53,7 +53,7 @@ def test_all_good_inputs_trade(monkeypatch):
 
 def test_seventy_five_percent_threshold_is_the_boundary():
     # 7/10 = 70% -> NO_TRADE ; 8/10 = 80% -> TRADE
-    from savehumanity.validation_gates import _g
+    from sh_arena8804f45e.validation_gates import _g
     gates = [_g(f"G{i}", "x", i < 7, "r") for i in range(10)]
     assert evaluate(gates, 0.75)["decision"] == "NO_TRADE"
     gates = [_g(f"G{i}", "x", i < 8, "r") for i in range(10)]

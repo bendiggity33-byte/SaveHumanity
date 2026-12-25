@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from savehumanity.naming import (hash_name, slugify, is_windows_safe, write_hashed,
+from sh_arena8804f45e.naming import (hash_name, slugify, is_windows_safe, write_hashed,
                                  build_manifest, content_hash)
 
 

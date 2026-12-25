@@ -7,8 +7,8 @@ import json, sys
 
 
 def main() -> int:
-    from savehumanity.config import Settings
-    from savehumanity.kalshi_client import KalshiDemoClient
+    from sh_arena8804f45e.config import Settings
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient
 
     strict = "--strict" in sys.argv
     s = Settings.from_env()

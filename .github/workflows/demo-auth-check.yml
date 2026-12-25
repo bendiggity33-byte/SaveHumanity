@@ -7,8 +7,8 @@ on:
   push:
     branches: ["main", "arena/**"]
     paths:
-      - "savehumanity/kalshi_client.py"
-      - "savehumanity/config.py"
+      - "sh_arena8804f45e/kalshi_client.py"
+      - "sh_arena8804f45e/config.py"
       - "tools/auth_check.py"
       - ".github/workflows/demo-auth-check.yml"
 

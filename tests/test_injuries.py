@@ -1,5 +1,5 @@
 """Injury ingestion: archive with timestamp + sha256, consecutive diffs."""
-from savehumanity.data_sources import (diff_injury_reports, save_injury_pdf,
+from sh_arena8804f45e.data_sources import (diff_injury_reports, save_injury_pdf,
                                        rest_profile, travel_profile, travel_km,
                                        Game, provenance_gate, Provenance)
 
@@ -74,7 +74,7 @@ def test_provenance_gate_flags_missing_and_stale():
 
 
 def test_status_never_leaks_across_teams():
-    from savehumanity.data_sources import injury_impact_from_text
+    from sh_arena8804f45e.data_sources import injury_impact_from_text
     txt = "Jayson Tatum BOS Out ankle Jimmy Butler GSW Questionable knee"
     imp = injury_impact_from_text(txt, ["BOS", "GSW"])
     assert imp["BOS"]["status_counts"] == {"Out": 1}
@@ -82,7 +82,7 @@ def test_status_never_leaks_across_teams():
 
 
 def test_injury_pdf_url_matches_official_pattern():
-    from savehumanity.data_sources import injury_pdf_candidates
+    from sh_arena8804f45e.data_sources import injury_pdf_candidates
     urls = injury_pdf_candidates("2026-12-25")
     assert urls[0] == ("https://ak-static.cms.nba.com/referee/injury/"
                        "Injury-Report_2026-12-25_08_00AM.pdf")
@@ -90,6 +90,6 @@ def test_injury_pdf_url_matches_official_pattern():
 
 
 def test_pdf_text_extraction_is_best_effort_not_fabricated():
-    from savehumanity.data_sources import pdf_extract_text
+    from sh_arena8804f45e.data_sources import pdf_extract_text
     assert pdf_extract_text(b"not a pdf") == ""
     assert pdf_extract_text(b"%PDF-1.4 stream (BOS) Tj endstream") != ""

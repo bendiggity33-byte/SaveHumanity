@@ -2,9 +2,9 @@
 import base64
 import pytest
 
-from savehumanity.config import (Settings, assert_demo_url, is_demo_url,
+from sh_arena8804f45e.config import (Settings, assert_demo_url, is_demo_url,
                                  DEMO_WRITE_BASE)
-from savehumanity.kalshi_client import (ed25519_sign, _publickey, _seed_from_pem,
+from sh_arena8804f45e.kalshi_client import (ed25519_sign, _publickey, _seed_from_pem,
                                         sign_request_text, KalshiDemoClient)
 
 # RFC 8032 §7.1 TEST 1
@@ -103,7 +103,7 @@ def _pem(seed: bytes = SEED) -> str:
 
 
 def test_key_type_detection():
-    from savehumanity.kalshi_client import key_type
+    from sh_arena8804f45e.kalshi_client import key_type
     assert key_type(_pem()) == "ed25519"
 
 
@@ -129,7 +129,7 @@ def test_sign_path_ignores_query_string():
 
 # ---------------------------------------------------------------- V2 orders ---
 def test_v2_buy_yes_is_bid_on_yes_scale():
-    from savehumanity.kalshi_client import KalshiDemoClient as K
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient as K
     b = K.to_v2_order("T", "yes", 56, 1, "cid")
     assert b["side"] == "bid" and b["price"] == "0.5600"
     assert b["count"] == "1" and b["time_in_force"] == "good_till_canceled"
@@ -137,14 +137,14 @@ def test_v2_buy_yes_is_bid_on_yes_scale():
 
 
 def test_v2_buy_no_is_ask_at_one_minus_price():
-    from savehumanity.kalshi_client import KalshiDemoClient as K
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient as K
     for no_cents, yes_price in [(40, "0.6000"), (1, "0.9900"), (99, "0.0100")]:
         b = K.to_v2_order("T", "no", no_cents, 3, "cid")
         assert b["side"] == "ask" and b["price"] == yes_price
 
 
 def test_v2_rejects_out_of_range_price_and_side():
-    from savehumanity.kalshi_client import KalshiDemoClient as K
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient as K
     for bad in (0, 100, -5):
         try:
             K.to_v2_order("T", "yes", bad, 1, "cid"); raise AssertionError("price accepted")
@@ -157,7 +157,7 @@ def test_v2_rejects_out_of_range_price_and_side():
 
 
 def test_client_order_id_is_uuid_shaped_and_deterministic():
-    from savehumanity.kalshi_client import KalshiDemoClient as K
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient as K
     a = K.client_order_id("T", "yes", 55, 1, "2026-12-25")
     b = K.client_order_id("T", "yes", 55, 1, "2026-12-25")
     import re
@@ -166,8 +166,8 @@ def test_client_order_id_is_uuid_shaped_and_deterministic():
 
 
 def test_cancel_requires_ticker_for_shard_routing():
-    from savehumanity.config import Settings
-    from savehumanity.kalshi_client import KalshiDemoClient
+    from sh_arena8804f45e.config import Settings
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient
     c = KalshiDemoClient(Settings())
     r = c.cancel_order("", "T")
     assert r.status == "error"
@@ -175,8 +175,8 @@ def test_cancel_requires_ticker_for_shard_routing():
 
 # ------------------------------------------------------- shard transfers ----
 def test_shard_transfer_amount_is_centicents_and_never_crosses_accounts():
-    from savehumanity.config import Settings
-    from savehumanity.kalshi_client import KalshiDemoClient
+    from sh_arena8804f45e.config import Settings
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient
     c = KalshiDemoClient(Settings())          # no credentials -> no network
     # identical shards are refused before any request
     assert c.transfer_between_shards(3, 3, 100).status == "error"
@@ -187,14 +187,14 @@ def test_shard_transfer_amount_is_centicents_and_never_crosses_accounts():
 
 def test_shard_transfer_body_uses_centicents():
     import json
-    from savehumanity.config import Settings
-    from savehumanity.kalshi_client import KalshiDemoClient
+    from sh_arena8804f45e.config import Settings
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient
     sent = {}
 
     class Fake(KalshiDemoClient):
         def _request(self, method, path, body=None, timeout=15):
             sent.update({"method": method, "path": path, "body": body})
-            from savehumanity.kalshi_client import KalshiResult
+            from sh_arena8804f45e.kalshi_client import KalshiResult
             return KalshiResult("ok", path, {}, "", "")
 
     c = Fake(Settings(kalshi_key_id="k", kalshi_private_key_pem="x"))
@@ -212,7 +212,7 @@ class _HTTP429(Exception):
 
 
 def test_retry_policy_is_read_only_and_bounded():
-    from savehumanity.kalshi_client import KalshiDemoClient
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient
     assert KalshiDemoClient.RETRY_STATUSES == (429, 500, 502, 503, 504)
     import inspect
     src = inspect.getsource(KalshiDemoClient._request)
@@ -221,13 +221,13 @@ def test_retry_policy_is_read_only_and_bounded():
 
 
 def test_throttle_interval_configured():
-    from savehumanity.kalshi_client import KalshiDemoClient
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient
     assert 0 < KalshiDemoClient.MIN_INTERVAL_S <= 1.0
 
 
 def test_shard_balances_parses_dollar_strings_and_cents():
-    from savehumanity.config import Settings
-    from savehumanity.kalshi_client import KalshiDemoClient, KalshiResult
+    from sh_arena8804f45e.config import Settings
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient, KalshiResult
 
     class Fake(KalshiDemoClient):
         def _request(self, method, path, body=None, timeout=15, attempts=None):
@@ -245,8 +245,8 @@ def test_shard_balances_parses_dollar_strings_and_cents():
 
 def test_transfer_body_sends_uuid_client_transfer_id():
     import uuid as _uuid
-    from savehumanity.config import Settings
-    from savehumanity.kalshi_client import KalshiDemoClient, KalshiResult
+    from sh_arena8804f45e.config import Settings
+    from sh_arena8804f45e.kalshi_client import KalshiDemoClient, KalshiResult
     sent = {}
 
     class Fake(KalshiDemoClient):

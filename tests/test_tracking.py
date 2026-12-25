@@ -1,5 +1,5 @@
 """24/7 tracking: price×time slope, jump detection ≥ $0.10, news links."""
-from savehumanity.tracking import EventTrack, JUMP_THRESHOLD_CENTS, synthetic_series
+from sh_arena8804f45e.tracking import EventTrack, JUMP_THRESHOLD_CENTS, synthetic_series
 
 
 def mk(series):
