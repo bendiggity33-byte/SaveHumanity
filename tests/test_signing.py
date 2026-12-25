@@ -203,3 +203,21 @@ def test_shard_transfer_body_uses_centicents():
     assert sent["body"]["source_exchange_shard"] == 0
     assert sent["body"]["destination_exchange_shard"] == 3
     assert sent["body"]["source_account_type"] == "event_contract"
+
+
+class _HTTP429(Exception):
+    pass
+
+
+def test_retry_policy_is_read_only_and_bounded():
+    from savehumanity.kalshi_client import KalshiDemoClient
+    assert KalshiDemoClient.RETRY_STATUSES == (429, 500, 502, 503, 504)
+    import inspect
+    src = inspect.getsource(KalshiDemoClient._request)
+    assert "is_read and e.code in self.RETRY_STATUSES" in src
+    assert "is_read = method.upper() == \"GET\"" in src
+
+
+def test_throttle_interval_configured():
+    from savehumanity.kalshi_client import KalshiDemoClient
+    assert 0 < KalshiDemoClient.MIN_INTERVAL_S <= 1.0
