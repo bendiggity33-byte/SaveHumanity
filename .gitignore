@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+pipeline.out
+_site/
+.DS_Store
+Thumbs.db
+# never commit credentials
+*.pem
+*.key
+.env

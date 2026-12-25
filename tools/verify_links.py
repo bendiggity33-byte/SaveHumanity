@@ -1,0 +1,138 @@
+"""Verify the master links document, manifest and repository structure.
+
+Checks (all local — no network required):
+  1. Every repo-relative path referenced in SUPREME_MASTER_RESEARCH_LINKS.md
+     exists in the working tree.
+  2. Generated artefacts carry hash-prefixed, Windows-safe names.
+  3. FILE_MANIFEST.md lists every tracked file with a sha256.
+  4. No credential material in any file.
+  5. Optional --remote: HEAD each GitHub URL (requires egress) and report status.
+
+Exit code 1 if any hard check fails.
+"""
+from __future__ import annotations
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LINKS = ROOT / "SUPREME_MASTER_RESEARCH_LINKS.md"
+REPO_URL = "https://github.com/bendiggity33-byte/SaveHumanity"
+
+PATH_RE = re.compile(
+    r"https://github\.com/bendiggity33-byte/SaveHumanity/(?:blob|tree)/([^)\s#]+)")
+ROOT_DIRS = {"savehumanity", "tools", "tests", "data", "docs", "reports",
+             "dashboard", ".github"}
+ROOT_FILES = {"README.md", "SUPREME_MASTER_RESEARCH_LINKS.md", "FILE_MANIFEST.md",
+              ".gitignore", ".gitattributes"}
+
+
+def resolve_repo_path(tail: str) -> str | None:
+    """Branch names may contain slashes, so try each split point."""
+    parts = tail.rstrip("/").split("/")
+    for i in range(1, len(parts) + 1):
+        cand = "/".join(parts[i:])
+        if not cand:
+            continue
+        if cand.split("/")[0] in ROOT_DIRS or cand in ROOT_FILES:
+            return cand if (ROOT / cand).exists() else None
+    return None
+
+
+def check_paths() -> list[str]:
+    bad = []
+    text = LINKS.read_text()
+    for m in PATH_RE.finditer(text):
+        rel = m.group(1)
+        if resolve_repo_path(rel) is None:
+            bad.append(rel)
+    for rel in re.findall(r"\]\((?!http)([^)#]+)\)", text):
+        if not (ROOT / rel).exists():
+            bad.append(rel)
+    return bad
+
+
+def check_hashed_names() -> list[str]:
+    from savehumanity.naming import is_windows_safe
+    bad = []
+    for p in (ROOT / "reports").glob("*"):
+        if not re.match(r"h[0-9a-f]{16}__", p.name):
+            bad.append(f"reports/{p.name} (missing hash prefix)")
+        if not is_windows_safe(p.name):
+            bad.append(f"reports/{p.name} (not Windows-safe)")
+    for p in (ROOT / "data").rglob("*"):
+        if p.is_file() and p.suffix in (".pdf", ".json") and p.parent.name in (
+                "injuries", "preregistration"):
+            if not is_windows_safe(p.name):
+                bad.append(str(p.relative_to(ROOT)))
+    return bad
+
+
+def check_manifest() -> list[str]:
+    mp = ROOT / "FILE_MANIFEST.md"
+    if not mp.exists():
+        return ["FILE_MANIFEST.md missing"]
+    text = mp.read_text()
+    missing = []
+    for p in ROOT.rglob("*"):
+        if p.is_dir() or ".git" in p.parts or "__pycache__" in p.parts:
+            continue
+        if str(p.relative_to(ROOT)) not in text:
+            missing.append(str(p.relative_to(ROOT)))
+    return [f"not in manifest: {m}" for m in missing]
+
+
+def check_secrets() -> list[str]:
+    marker = b"-----BEGIN " + b"PRIVATE KEY-----"
+    bad = []
+    for p in ROOT.rglob("*"):
+        if p.is_dir() or ".git" in p.parts or "__pycache__" in p.parts:
+            continue
+        if p.suffix == ".pyc" or p.parent.name == "tests":
+            continue          # scanners and RFC-8032 vector tests build fake markers
+        try:
+            if marker in p.read_bytes():
+                bad.append(str(p.relative_to(ROOT)))
+        except Exception:
+            pass
+    return bad
+
+
+def remote_head() -> list[str]:
+    import urllib.request
+    bad = []
+    text = LINKS.read_text()
+    urls = sorted(set(re.findall(r"https://github\.com/[^\s\)]+", text)))[:40]
+    for u in urls:
+        try:
+            req = urllib.request.Request(u, method="HEAD")
+            with urllib.request.urlopen(req, timeout=10) as r:
+                code = r.status
+            if code >= 400:
+                bad.append(f"{u} -> {code}")
+        except Exception as e:
+            bad.append(f"{u} -> {type(e).__name__} (not checked)")
+    return bad
+
+
+def main() -> int:
+    problems = []
+    for name, fn in (("paths", check_paths), ("hashed names", check_hashed_names),
+                     ("manifest", check_manifest), ("secrets", check_secrets)):
+        res = fn()
+        print(f"[{'FAIL' if res else 'ok'}] {name}: {len(res)} issue(s)")
+        for r in res[:20]:
+            print("   -", r)
+        problems += res
+    if "--remote" in sys.argv:
+        res = remote_head()
+        print(f"[remote] {len(res)} unverified/failed URL(s)")
+        for r in res[:20]:
+            print("   -", r)
+    print("\nRESULT:", "FAIL" if problems else "PASS")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

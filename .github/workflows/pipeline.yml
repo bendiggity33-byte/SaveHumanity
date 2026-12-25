@@ -1,0 +1,66 @@
+name: pipeline (scheduled)
+
+# Full pipeline: refresh → simulate → gate → execute (DEMO) → settle → report.
+# Schedule hits every 2 hours so the slate refresh, price×time tracking and
+# settlement passes stay current; manual dispatch is available for testing.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install optional crypto backend
+        run: pip install --no-cache-dir cryptography
+
+      - name: Run tests
+        run: python -m pytest tests -q
+
+      - name: Run pipeline (demo only)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          PIPELINE_SEED: "42"
+        run: |
+          set -euo pipefail
+          python -m savehumanity.pipeline | tee pipeline.out
+          # Never echo secrets; only the demo-only summary is printed by the pipeline.
+
+      - name: Verify links and manifest
+        run: python -m tools.verify_links
+
+      - name: Commit artefacts
+        run: |
+          set -euo pipefail
+          git config user.name  "savehumanity-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports data dashboard FILE_MANIFEST.md SUPREME_MASTER_RESEARCH_LINKS.md docs || true
+          git diff --cached --quiet || git commit -m "chore(pipeline): refresh reports, ledger and dashboard [skip ci]"
+          git push || echo "::warning::push skipped (no changes or protected branch)"
+
+      - name: Upload artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-artefacts
+          path: |
+            reports/
+            dashboard/
+            data/
+            FILE_MANIFEST.md
+            SUPREME_MASTER_RESEARCH_LINKS.md
+            pipeline.out
+          if-no-files-found: warn

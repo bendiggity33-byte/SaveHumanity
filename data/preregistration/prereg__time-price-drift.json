@@ -1,0 +1,20 @@
+{
+  "content_hash": "0be979b7469386d2106e323b866350fd29770e49faf4fbcf555c30e338bbbc72",
+  "frozen_at": "2026-12-25T21:12:21+00:00",
+  "locked": true,
+  "notice": "Frozen before first bet. Any change requires a NEW strategy_id.",
+  "settlement_rule": "Contract resolution per Kalshi rules; time series archived.",
+  "signal": "hourly price series slope vs remaining-time decay curve",
+  "strategy_id": "TIME-PRICE-DRIFT",
+  "thresholds": {
+    "min_edge": 0.03,
+    "min_slope_z": 1.5
+  },
+  "universe": [
+    "crypto",
+    "economics",
+    "companies",
+    "finance",
+    "perps"
+  ]
+}

@@ -1,0 +1,95 @@
+"""Tests: Ed25519 against the RFC 8032 §7.1 vector, demo guard, duplicate guard."""
+import base64
+import pytest
+
+from savehumanity.config import (Settings, assert_demo_url, is_demo_url,
+                                 DEMO_WRITE_BASE)
+from savehumanity.kalshi_client import (ed25519_sign, _publickey, _seed_from_pem,
+                                        sign_request_text, KalshiDemoClient)
+
+# RFC 8032 §7.1 TEST 1
+SEED = bytes.fromhex("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
+PUB = "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+SIG = ("e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33ba"
+       "cc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b")
+
+
+def test_public_key_matches_rfc8032():
+    assert _publickey(SEED).hex() == PUB
+
+
+def test_signature_matches_rfc8032():
+    assert ed25519_sign(SEED, b"").hex() == SIG
+
+
+def test_sign_request_text_is_base64_64_bytes():
+    sig = sign_request_text(SEED, "1766620800000", "GET", "/trade-api/v2/portfolio/balance?limit=5")
+    raw = base64.b64decode(sig)
+    assert len(raw) == 64
+
+
+def test_query_string_stripped_before_signing():
+    a = sign_request_text(SEED, "1", "GET", "/x?foo=bar", ) if False else None
+    # deterministic message construction: same path with/without query -> same sig
+    s1 = sign_request_text(SEED, "1000", "GET", "/trade-api/v2/markets?limit=5")
+    s2 = sign_request_text(SEED, "1000", "GET", "/trade-api/v2/markets")
+    assert s1 == s2
+
+
+def test_seed_extraction_from_pkcs8_pem():
+    # minimal PKCS#8 Ed25519 PEM built around the RFC seed
+    der = bytes.fromhex("302e020100300506032b657004220420") + SEED
+    pem = ("-----BEGIN PRIVATE KEY-----\n" + base64.b64encode(der).decode()
+           + "\n-----END PRIVATE KEY-----\n")
+    assert _seed_from_pem(pem) == SEED
+
+
+@pytest.mark.parametrize("url", [
+    "https://external-api.kalshi.com/trade-api/v2",
+    "https://api.elections.kalshi.com/trade-api/v2",
+    "http://example.com/trade-api/v2",
+    "https://api.kalshi.com/trade-api/v2",
+])
+def test_non_demo_urls_refused(url):
+    assert not is_demo_url(url)
+    with pytest.raises(ValueError):
+        assert_demo_url(url)
+
+
+@pytest.mark.parametrize("url", [
+    DEMO_WRITE_BASE,
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    "https://demo-api.kalshi.co/trade-api/v2",
+])
+def test_demo_urls_allowed(url):
+    assert assert_demo_url(url) == url
+
+
+def test_settings_refuses_production_host(monkeypatch):
+    monkeypatch.setenv("KALSHI_DEMO_BASE_URL", "https://external-api.kalshi.com/trade-api/v2")
+    with pytest.raises(ValueError):
+        Settings.from_env()
+
+
+def test_client_order_id_deterministic_and_unique():
+    a = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
+    b = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
+    c = KalshiDemoClient.client_order_id("T", "no", 55, 1, "2026-12-25")
+    assert a == b and a != c and a.startswith("sh-") and len(a) == 27
+
+
+def test_duplicate_order_refused():
+    s = Settings(kalshi_key_id="k", kalshi_private_key_pem="")
+    c = KalshiDemoClient(s)
+    seen = set()
+    cid = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
+    seen.add(cid)
+    r = c.place_order("T", "yes", 55, 1, "2026-12-25", seen)
+    assert r.status == "refused_duplicate"
+
+
+def test_order_without_credentials_is_unavailable_not_an_order(tmp_path):
+    s = Settings()
+    c = KalshiDemoClient(s, tmp_path / "log.jsonl")
+    r = c.place_order("T", "yes", 55, 1, "2026-12-25", set())
+    assert r.status == "unavailable"

@@ -1,0 +1,37 @@
+"""Read-only Kalshi DEMO authentication check. Never places an order.
+
+Exit codes: 0 = authenticated (or secrets absent → skipped), 1 = auth error.
+"""
+from __future__ import annotations
+import json, sys
+
+
+def main() -> int:
+    from savehumanity.config import Settings
+    from savehumanity.kalshi_client import KalshiDemoClient
+
+    s = Settings.from_env()
+    if not s.has_credentials:
+        print(json.dumps({"status": "skipped",
+                          "detail": "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not configured",
+                          "demo_only": True}, indent=2))
+        return 0
+    c = KalshiDemoClient(s)
+    r = c.auth_check()                      # GET /portfolio/balance only
+    out = {"status": r.status, "endpoint": r.endpoint, "detail": r.detail,
+           "base": s.demo_base_url, "demo_only": True}
+    print(json.dumps(out, indent=2))
+    if r.status == "ok":
+        print("AUTH OK — demo exchange reachable and signature accepted (read-only).")
+        return 0
+    if r.status == "unavailable":
+        print("AUTH UNAVAILABLE — network blocked from this runner; logged, continuing.",
+              file=sys.stderr)
+        return 0
+    print("AUTH ERROR — check key id, key type (Ed25519) and clock skew.",
+          file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

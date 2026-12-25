@@ -1,0 +1,20 @@
+{
+  "content_hash": "277f2f064bd4c3318d449c77358c2f97daf7aa10d06a9a9669c2c152f3e7b60d",
+  "frozen_at": "2026-12-25T21:12:21+00:00",
+  "locked": true,
+  "notice": "Frozen before first bet. Any change requires a NEW strategy_id.",
+  "settlement_rule": "Official final score per Kalshi market rules.",
+  "signal": "disagreement <= 2 pts AND edge >= 6% (both estimators lean same way)",
+  "strategy_id": "AGREE-HIGHSHARP",
+  "thresholds": {
+    "max_disagreement_pts": 2.0,
+    "min_edge": 0.06
+  },
+  "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAM",
+    "NCAAW"
+  ]
+}

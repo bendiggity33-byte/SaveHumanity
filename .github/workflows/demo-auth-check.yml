@@ -1,0 +1,34 @@
+name: demo-auth-check (read-only)
+
+# Read-only authentication check against the Kalshi DEMO API.
+# Never places an order. Run this first to confirm the secrets work.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["savehumanity/kalshi_client.py", ".github/workflows/demo-auth-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Read-only demo auth check
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python -m tools.auth_check
+      - name: Upload connection log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: connection-log
+          path: data/connection-log.jsonl
+          if-no-files-found: ignore

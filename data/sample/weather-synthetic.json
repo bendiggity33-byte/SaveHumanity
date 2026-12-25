@@ -1,0 +1,38 @@
+[
+  {
+    "market": "KXHIGHNY-26DEC25-T40",
+    "station": "NYC Central Park",
+    "forecast": 41,
+    "revision_delta": 2.5,
+    "ensemble_spread": 2.1,
+    "price": 58,
+    "prob": 0.64,
+    "volume": 320,
+    "unexpected_events_modelled": true,
+    "unexpected_events": "wind advisory, lake-effect band",
+    "settlement_source": "https://www.weather.gov/okx/ (Central Park obs)",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "market": "KXHIGHCHI-26DEC25-T32",
+    "station": "Chicago O'Hare",
+    "forecast": 30,
+    "revision_delta": -1.5,
+    "ensemble_spread": 3.6,
+    "price": 44,
+    "prob": 0.51,
+    "volume": 90,
+    "unexpected_events_modelled": false,
+    "unexpected_events": "none modelled",
+    "settlement_source": "https://www.weather.gov/lot/ (O'Hare obs)",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  }
+]
