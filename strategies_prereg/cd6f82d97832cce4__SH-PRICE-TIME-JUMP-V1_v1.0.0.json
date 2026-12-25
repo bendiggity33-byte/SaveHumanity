@@ -1,0 +1,16 @@
+{
+  "strategy_id": "SH-PRICE-TIME-JUMP-V1",
+  "version": "1.0.0",
+  "hypothesis": "Sharp >=$0.10 price moves in <15min without matching fundamental news partially revert within 2h; moves with verified news persist.",
+  "universe": "Liquid Kalshi markets across sports/crypto/finance/politics with tick history",
+  "signal": "abs(delta_price)>=0.10 in window AND news-match classification per tracking module",
+  "thresholds": {
+    "jump_dollars": 0.1,
+    "window_seconds": 900
+  },
+  "settlement_rule": "Kalshi official result; internal study outcome = price 2h after jump.",
+  "sport_or_family": "PRICE_TIME",
+  "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
+  "frozen_at": "2026-12-25T21:12:23.854208+00:00",
+  "preregistration_sha256": "e260a6886ae7bf3b6fdb8f1a7b648a12748dc06f479a72c45f55500fd2bbc2e7"
+}

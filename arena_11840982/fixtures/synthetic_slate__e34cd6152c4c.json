@@ -1,0 +1,1052 @@
+{
+  "as_of": "2026-12-25T21:00:00Z",
+  "events": [
+    {
+      "away_team": "Synthetic Beta",
+      "backtest": {
+        "log_loss": 0.6,
+        "out_of_sample": true,
+        "source_verified": false,
+        "roi": 0.08,
+        "sample_size": 40,
+        "synthetic": true
+      },
+      "data_timestamp": "2026-12-25T21:00:00Z",
+      "event_id": "SYNTHETIC-NBA-001",
+      "event_type": "full_game",
+      "final_score_verified": false,
+      "home_team": "Synthetic Alpha",
+      "market": {
+        "open_interest": 200,
+        "volume": 500,
+        "yes_price_cents": 58
+      },
+      "risk": {
+        "max_notional_usd": 10,
+        "max_units": 1
+      },
+      "settled": false,
+      "source_verified": false,
+      "sport": "NBA",
+      "start_time": "2026-12-26T00:00:00Z",
+      "synthetic": true,
+      "target_is_home": true,
+      "target_team": "Synthetic Alpha"
+    },
+    {
+      "away_team": "Synthetic Delta",
+      "backtest": {
+        "log_loss": 0.61,
+        "out_of_sample": true,
+        "source_verified": false,
+        "roi": 0.04,
+        "sample_size": 40,
+        "synthetic": true
+      },
+      "data_timestamp": "2026-12-25T21:00:00Z",
+      "event_id": "SYNTHETIC-NFL-001",
+      "event_type": "full_game",
+      "final_score_verified": false,
+      "home_team": "Synthetic Gamma",
+      "market": {
+        "open_interest": 100,
+        "volume": 250,
+        "yes_price_cents": 52
+      },
+      "risk": {
+        "max_notional_usd": 10,
+        "max_units": 1
+      },
+      "settled": false,
+      "source_verified": false,
+      "sport": "NFL",
+      "start_time": "2026-12-27T01:00:00Z",
+      "synthetic": true,
+      "target_is_home": true,
+      "target_team": "Synthetic Gamma"
+    }
+  ],
+  "fixture_id": "SYNTHETIC-NOT-OFFICIAL-11840982",
+  "games": [
+    {
+      "away_score": 94,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-01",
+      "event_id": "SYNTHETIC-HIST-001",
+      "home_score": 99,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          22
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          26
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 105,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-02",
+      "event_id": "SYNTHETIC-HIST-002",
+      "home_score": 103,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          33
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          30
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 95,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-03",
+      "event_id": "SYNTHETIC-HIST-003",
+      "home_score": 110,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          23
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          37
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 106,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-04",
+      "event_id": "SYNTHETIC-HIST-004",
+      "home_score": 101,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          34
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          28
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 96,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-05",
+      "event_id": "SYNTHETIC-HIST-005",
+      "home_score": 105,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          24
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          32
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 107,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-06",
+      "event_id": "SYNTHETIC-HIST-006",
+      "home_score": 112,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          35
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          39
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 97,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-07",
+      "event_id": "SYNTHETIC-HIST-007",
+      "home_score": 103,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          25
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          30
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 108,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-08",
+      "event_id": "SYNTHETIC-HIST-008",
+      "home_score": 107,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          36
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          34
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 98,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-09",
+      "event_id": "SYNTHETIC-HIST-009",
+      "home_score": 114,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          26
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          41
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 109,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-10",
+      "event_id": "SYNTHETIC-HIST-010",
+      "home_score": 105,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          37
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          32
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 99,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-11",
+      "event_id": "SYNTHETIC-HIST-011",
+      "home_score": 109,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          27
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          36
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 110,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-12",
+      "event_id": "SYNTHETIC-HIST-012",
+      "home_score": 97,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          38
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          24
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 100,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-13",
+      "event_id": "SYNTHETIC-HIST-013",
+      "home_score": 107,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          28
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          34
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 111,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-14",
+      "event_id": "SYNTHETIC-HIST-014",
+      "home_score": 111,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          39
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          38
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 101,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-15",
+      "event_id": "SYNTHETIC-HIST-015",
+      "home_score": 99,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          29
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          26
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 112,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-16",
+      "event_id": "SYNTHETIC-HIST-016",
+      "home_score": 109,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          40
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          36
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 102,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-17",
+      "event_id": "SYNTHETIC-HIST-017",
+      "home_score": 113,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          30
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          40
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 113,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-18",
+      "event_id": "SYNTHETIC-HIST-018",
+      "home_score": 101,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          41
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          28
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 103,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-19",
+      "event_id": "SYNTHETIC-HIST-019",
+      "home_score": 111,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          31
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          38
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 114,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-20",
+      "event_id": "SYNTHETIC-HIST-020",
+      "home_score": 96,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          42
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          23
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 104,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-21",
+      "event_id": "SYNTHETIC-HIST-021",
+      "home_score": 103,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          32
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          30
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 94,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-22",
+      "event_id": "SYNTHETIC-HIST-022",
+      "home_score": 113,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          22
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          40
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 105,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-23",
+      "event_id": "SYNTHETIC-HIST-023",
+      "home_score": 98,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          33
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          25
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 95,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-24",
+      "event_id": "SYNTHETIC-HIST-024",
+      "home_score": 105,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          23
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          32
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 106,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-25",
+      "event_id": "SYNTHETIC-HIST-025",
+      "home_score": 115,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          34
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          42
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 96,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-26",
+      "event_id": "SYNTHETIC-HIST-026",
+      "home_score": 100,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          24
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          27
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 107,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-27",
+      "event_id": "SYNTHETIC-HIST-027",
+      "home_score": 107,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          35
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          34
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 97,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-28",
+      "event_id": "SYNTHETIC-HIST-028",
+      "home_score": 117,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          25
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          44
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 108,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-01",
+      "event_id": "SYNTHETIC-HIST-029",
+      "home_score": 102,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          36
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          29
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 98,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-02",
+      "event_id": "SYNTHETIC-HIST-030",
+      "home_score": 109,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          26
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          36
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 109,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-03",
+      "event_id": "SYNTHETIC-HIST-031",
+      "home_score": 100,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          37
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          27
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 99,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-04",
+      "event_id": "SYNTHETIC-HIST-032",
+      "home_score": 104,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          27
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          31
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 110,
+      "away_team": "Synthetic Beta",
+      "date": "2026-11-05",
+      "event_id": "SYNTHETIC-HIST-033",
+      "home_score": 111,
+      "home_team": "Synthetic Alpha",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          38
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          38
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 100,
+      "away_team": "Synthetic Gamma",
+      "date": "2026-11-06",
+      "event_id": "SYNTHETIC-HIST-034",
+      "home_score": 102,
+      "home_team": "Synthetic Beta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          28
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          29
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 111,
+      "away_team": "Synthetic Delta",
+      "date": "2026-11-07",
+      "event_id": "SYNTHETIC-HIST-035",
+      "home_score": 106,
+      "home_team": "Synthetic Gamma",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          39
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          33
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    },
+    {
+      "away_score": 101,
+      "away_team": "Synthetic Alpha",
+      "date": "2026-11-08",
+      "event_id": "SYNTHETIC-HIST-036",
+      "home_score": 113,
+      "home_team": "Synthetic Delta",
+      "quarter_scores": {
+        "away": [
+          23,
+          24,
+          25,
+          29
+        ],
+        "home": [
+          24,
+          25,
+          24,
+          40
+        ]
+      },
+      "source_url": "synthetic-fixture-not-official",
+      "source_verified": false,
+      "status": "final",
+      "synthetic": true
+    }
+  ],
+  "player_stats": {
+    "career_season": {
+      "minutes_per_game": 29.0,
+      "points_per_game": 18.0,
+      "points_std": 6.0
+    },
+    "current_season": {
+      "minutes_per_game": 32.0,
+      "points_per_game": 21.0,
+      "points_std": 5.0
+    },
+    "player_id": "SYNTHETIC-PLAYER-001",
+    "source_verified": false,
+    "synthetic": true
+  },
+  "price_observations": [
+    {
+      "event_id": "SYNTHETIC-NBA-001",
+      "price_cents": 50,
+      "timestamp": "2026-12-25T20:00:00Z"
+    },
+    {
+      "event_id": "SYNTHETIC-NBA-001",
+      "price_cents": 52,
+      "timestamp": "2026-12-25T20:10:00Z"
+    },
+    {
+      "event_id": "SYNTHETIC-NBA-001",
+      "price_cents": 55,
+      "timestamp": "2026-12-25T20:20:00Z"
+    },
+    {
+      "event_id": "SYNTHETIC-NBA-001",
+      "price_cents": 44,
+      "timestamp": "2026-12-25T20:30:00Z"
+    },
+    {
+      "event_id": "SYNTHETIC-NBA-001",
+      "price_cents": 54,
+      "timestamp": "2026-12-25T20:40:00Z"
+    }
+  ],
+  "source_verified": false,
+  "synthetic": true
+}
