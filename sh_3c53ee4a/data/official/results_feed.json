@@ -12,8 +12,8 @@
   "verified": false,
   "provenance": {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
-   "retrieved_at": "2026-12-25T23:06:25Z",
-   "sha256": "4be43fd0b1fdb1474e11d36e1e5acc0580f48e9f5303d084790f49f2174c05c3",
+   "retrieved_at": "2026-12-25T23:12:49Z",
+   "sha256": "4b4f5a634089f10869fe074202088fabcfa047e34eb6edf212c37367073182d6",
    "http_status": 200,
    "official": false,
    "note": "ESPN fallback (NBA official feed 403) \u2014 projections only, never settlement"
@@ -32,8 +32,8 @@
   "verified": false,
   "provenance": {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
-   "retrieved_at": "2026-12-25T23:06:25Z",
-   "sha256": "4be43fd0b1fdb1474e11d36e1e5acc0580f48e9f5303d084790f49f2174c05c3",
+   "retrieved_at": "2026-12-25T23:12:49Z",
+   "sha256": "4b4f5a634089f10869fe074202088fabcfa047e34eb6edf212c37367073182d6",
    "http_status": 200,
    "official": false,
    "note": "ESPN fallback (NBA official feed 403) \u2014 projections only, never settlement"

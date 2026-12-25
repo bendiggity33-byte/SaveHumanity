@@ -1,0 +1,11 @@
+head=03bf5c6
+ M sh_3c53ee4a/data/official/results_feed.json
+ M sh_3c53ee4a/data/runtime/findings.json
+ M sh_3c53ee4a/site/data/bets.json
+ M sh_3c53ee4a/site/data/projection.json
+ M sh_3c53ee4a/site/data/trades.json
+?? sh_3c53ee4a/data/runtime/commitback_status.txt
+?? sh_3c53ee4a/data/weather/
+?? sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-c20284a5d57f14e3.md
+?? sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-727ea74603b1efb8.md
+?? sh_3c53ee4a/reports/weather-track__sh3c53ee4a-594dfd2360674c47.md

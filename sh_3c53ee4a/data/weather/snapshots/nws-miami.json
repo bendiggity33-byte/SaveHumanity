@@ -1,0 +1,1263 @@
+{
+ "city": "miami",
+ "lat": 25.7617,
+ "lon": -80.1918,
+ "retrieved_iso": "2026-12-25T23:13:48Z",
+ "provenance": {
+  "source_url": "https://api.weather.gov/gridpoints/MFL/110,50/forecast/hourly",
+  "retrieved_at": "2026-12-25T23:13:48Z",
+  "sha256": "ba6ec09dfa4c9f2e79fb4444183ff2c917b88daa6dad47da2b44bcec5383e69a",
+  "http_status": 200,
+  "official": true
+ },
+ "hourly": [
+  {
+   "start_iso": "2026-12-25T18:00:00-05:00",
+   "temperature_f": 61,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "20 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-25T19:00:00-05:00",
+   "temperature_f": 60,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-25T20:00:00-05:00",
+   "temperature_f": 60,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-25T21:00:00-05:00",
+   "temperature_f": 60,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-25T22:00:00-05:00",
+   "temperature_f": 60,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "17 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-25T23:00:00-05:00",
+   "temperature_f": 60,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "17 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T00:00:00-05:00",
+   "temperature_f": 62,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "16 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T01:00:00-05:00",
+   "temperature_f": 62,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "16 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T02:00:00-05:00",
+   "temperature_f": 63,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "16 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T03:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "17 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T04:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "17 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T05:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T06:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T07:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T08:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T09:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Partly Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T10:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Partly Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T11:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T12:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "18 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T13:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "17 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T14:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "17 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T15:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "16 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T16:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T17:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-26T18:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-26T19:00:00-05:00",
+   "temperature_f": 75,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "14 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T20:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T21:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-26T22:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-26T23:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "14 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-27T00:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "13 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-27T01:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-27T02:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-27T03:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "10 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-27T04:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "9 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-27T05:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "7 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-27T06:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 7,
+   "wind_mph": "7 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-27T07:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 14,
+   "wind_mph": "6 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-27T08:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 14,
+   "wind_mph": "6 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-27T09:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 14,
+   "wind_mph": "6 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-27T10:00:00-05:00",
+   "temperature_f": 75,
+   "temp_unit": "F",
+   "pop_pct": 14,
+   "wind_mph": "6 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-27T11:00:00-05:00",
+   "temperature_f": 76,
+   "temp_unit": "F",
+   "pop_pct": 14,
+   "wind_mph": "6 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-27T12:00:00-05:00",
+   "temperature_f": 77,
+   "temp_unit": "F",
+   "pop_pct": 14,
+   "wind_mph": "6 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-27T13:00:00-05:00",
+   "temperature_f": 77,
+   "temp_unit": "F",
+   "pop_pct": 31,
+   "wind_mph": "6 mph",
+   "short_forecast": "Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-27T14:00:00-05:00",
+   "temperature_f": 77,
+   "temp_unit": "F",
+   "pop_pct": 31,
+   "wind_mph": "6 mph",
+   "short_forecast": "Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-27T15:00:00-05:00",
+   "temperature_f": 77,
+   "temp_unit": "F",
+   "pop_pct": 31,
+   "wind_mph": "6 mph",
+   "short_forecast": "Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-27T16:00:00-05:00",
+   "temperature_f": 77,
+   "temp_unit": "F",
+   "pop_pct": 31,
+   "wind_mph": "6 mph",
+   "short_forecast": "Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-27T17:00:00-05:00",
+   "temperature_f": 77,
+   "temp_unit": "F",
+   "pop_pct": 31,
+   "wind_mph": "7 mph",
+   "short_forecast": "Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-27T18:00:00-05:00",
+   "temperature_f": 76,
+   "temp_unit": "F",
+   "pop_pct": 31,
+   "wind_mph": "8 mph",
+   "short_forecast": "Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-27T19:00:00-05:00",
+   "temperature_f": 75,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "9 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-27T20:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "9 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-27T21:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "10 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-27T22:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "10 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-27T23:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T00:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T01:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T02:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "14 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T03:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "14 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T04:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T05:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T06:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 0,
+   "wind_mph": "15 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T07:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "15 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T08:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "14 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T09:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "13 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T10:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "12 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T11:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "12 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T12:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "12 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T13:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "12 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T14:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "12 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T15:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "10 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T16:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "10 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T17:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "10 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-28T18:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T19:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T20:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T21:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T22:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-28T23:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-29T00:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "7 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-29T01:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "7 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-29T02:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "7 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-29T03:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-29T04:00:00-05:00",
+   "temperature_f": 64,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-29T05:00:00-05:00",
+   "temperature_f": 63,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-29T06:00:00-05:00",
+   "temperature_f": 63,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T07:00:00-05:00",
+   "temperature_f": 63,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "9 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T08:00:00-05:00",
+   "temperature_f": 64,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "9 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T09:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "9 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T10:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "9 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T11:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "9 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T12:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T13:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 6,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T14:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 6,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T15:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 6,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T16:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 6,
+   "wind_mph": "8 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T17:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 6,
+   "wind_mph": "9 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-29T18:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 6,
+   "wind_mph": "9 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-29T19:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "10 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-29T20:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "10 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-29T21:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "12 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-29T22:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "12 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-29T23:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "12 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-30T00:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "13 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-30T01:00:00-05:00",
+   "temperature_f": 64,
+   "temp_unit": "F",
+   "pop_pct": 9,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-30T02:00:00-05:00",
+   "temperature_f": 63,
+   "temp_unit": "F",
+   "pop_pct": 9,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-30T03:00:00-05:00",
+   "temperature_f": 63,
+   "temp_unit": "F",
+   "pop_pct": 9,
+   "wind_mph": "14 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-30T04:00:00-05:00",
+   "temperature_f": 62,
+   "temp_unit": "F",
+   "pop_pct": 9,
+   "wind_mph": "14 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-30T05:00:00-05:00",
+   "temperature_f": 62,
+   "temp_unit": "F",
+   "pop_pct": 9,
+   "wind_mph": "14 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-30T06:00:00-05:00",
+   "temperature_f": 61,
+   "temp_unit": "F",
+   "pop_pct": 9,
+   "wind_mph": "13 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-30T07:00:00-05:00",
+   "temperature_f": 62,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "13 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-30T08:00:00-05:00",
+   "temperature_f": 64,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "13 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-30T09:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "12 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-30T10:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "12 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-30T11:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "13 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-30T12:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 10,
+   "wind_mph": "13 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2026-12-30T13:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "14 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T14:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "14 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T15:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "13 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T16:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "13 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T17:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "13 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T18:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T19:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 21,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T20:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 21,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T21:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 21,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T22:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 21,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-30T23:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 21,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T00:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 21,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T01:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 19,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T02:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 19,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T03:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 19,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T04:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 19,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T05:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 19,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T06:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 19,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T07:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T08:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T09:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T10:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T11:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "12 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T12:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 16,
+   "wind_mph": "13 mph",
+   "short_forecast": "Slight Chance Rain Showers"
+  },
+  {
+   "start_iso": "2026-12-31T13:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 13,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-31T14:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 13,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-31T15:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 13,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-31T16:00:00-05:00",
+   "temperature_f": 74,
+   "temp_unit": "F",
+   "pop_pct": 13,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-31T17:00:00-05:00",
+   "temperature_f": 73,
+   "temp_unit": "F",
+   "pop_pct": 13,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2026-12-31T18:00:00-05:00",
+   "temperature_f": 72,
+   "temp_unit": "F",
+   "pop_pct": 13,
+   "wind_mph": "12 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2026-12-31T19:00:00-05:00",
+   "temperature_f": 71,
+   "temp_unit": "F",
+   "pop_pct": 12,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-31T20:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 12,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-31T21:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 12,
+   "wind_mph": "10 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-31T22:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 12,
+   "wind_mph": "10 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2026-12-31T23:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 12,
+   "wind_mph": "10 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2027-01-01T00:00:00-05:00",
+   "temperature_f": 68,
+   "temp_unit": "F",
+   "pop_pct": 12,
+   "wind_mph": "10 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2027-01-01T01:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 11,
+   "wind_mph": "10 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2027-01-01T02:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 11,
+   "wind_mph": "10 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2027-01-01T03:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 11,
+   "wind_mph": "12 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2027-01-01T04:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 11,
+   "wind_mph": "12 mph",
+   "short_forecast": "Partly Cloudy"
+  },
+  {
+   "start_iso": "2027-01-01T05:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 11,
+   "wind_mph": "12 mph",
+   "short_forecast": "Partly Cloudy"
+  }
+ ]
+}
