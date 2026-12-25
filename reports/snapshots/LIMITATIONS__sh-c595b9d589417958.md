@@ -1,10 +1,6 @@
 # LIMITATIONS & CONNECTED-TOOL REVIEW LOG
 
-<<<<<<<< HEAD:reports/snapshots/LIMITATIONS__sh-e927aa32addaa7f0.md
-_Generated 2026-12-25 22:49:27Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
-========
-_Generated 2026-12-25 22:49:04Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
->>>>>>>> origin/main:reports/snapshots/LIMITATIONS__sh-e8c615f316ffa9e6.md
+_Generated 2026-12-25 22:53:48Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
