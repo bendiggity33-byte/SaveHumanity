@@ -88,12 +88,49 @@ def _seed_from_pem(pem: str) -> bytes:
     if i < 0:
         raise ValueError("PEM does not contain an Ed25519 PKCS#8 private key")
     return der[i + 4: i + 36]
-def sign_request_text(seed32: bytes, timestamp_ms: str, method: str, path: str) -> str:
+RSA_OID = bytes.fromhex("06092a864886f70d010101")      # rsaEncryption
+
+
+def key_type(pem: str) -> str:
+    """'ed25519' | 'rsa' | 'unknown' from a PEM body."""
+    body = "".join(l.strip() for l in pem.splitlines()
+                   if l.strip() and not l.startswith("-----"))
+    try:
+        der = base64.b64decode(body)
+    except Exception:
+        return "unknown"
+    if RSA_OID in der:
+        return "rsa"
+    if bytes.fromhex("06032b6570") in der or der.find(bytes.fromhex("04220420")) >= 0:
+        return "ed25519"
+    return "unknown"
+
+
+def sign_request_text(seed32: bytes | None, timestamp_ms: str, method: str,
+                      path: str, pem: str | None = None) -> str:
+    """Sign `timestamp + METHOD + full-path` (path INCLUDING /trade-api/v2).
+
+    Kalshi docs: sign the timestamp, method and path *with* the API prefix,
+    e.g. `/trade-api/v2/portfolio/balance`, and strip any query string.
+    """
     clean_path = path.split("?")[0]
     msg = f"{timestamp_ms}{method.upper()}{clean_path}".encode()
+    if pem and key_type(pem) == "rsa":
+        try:
+            from cryptography.hazmat.primitives import hashes, serialization
+            from cryptography.hazmat.primitives.asymmetric import padding
+        except ImportError as e:
+            raise RuntimeError("RSA key configured but `cryptography` is not "
+                               "installed on this runner") from e
+        key = serialization.load_pem_private_key(pem.encode(), password=None)
+        sig = key.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                                        salt_length=hashes.SHA256().digest_size),
+                       hashes.SHA256())
+        return base64.b64encode(sig).decode()
+    if seed32 is None:
+        raise RuntimeError("no usable private key material")
     try:
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-        from cryptography.hazmat.primitives import serialization
         key = Ed25519PrivateKey.from_private_bytes(seed32)
         return base64.b64encode(key.sign(msg)).decode()
     except ImportError:
@@ -117,8 +154,13 @@ class KalshiDemoClient:
         self._seed: bytes | None = None
         self._auth_checked = False
         if settings.kalshi_private_key_pem:
-            try: self._seed = _seed_from_pem(settings.kalshi_private_key_pem)
-            except Exception as e: self._log("key_parse_error", str(e))
+            self.key_kind = key_type(settings.kalshi_private_key_pem)
+            if self.key_kind == "ed25519":
+                try:
+                    self._seed = _seed_from_pem(settings.kalshi_private_key_pem)
+                except Exception as e:
+                    self._log("key_parse_error", str(e))
+            self._log("key_loaded", f"type={self.key_kind}")
         elif settings.kalshi_private_key_path:
             try: self._seed = _seed_from_pem(Path(settings.kalshi_private_key_path).read_text())
             except Exception as e: self._log("key_parse_error", str(e))
@@ -131,7 +173,11 @@ class KalshiDemoClient:
 
     def _headers(self, method: str, path: str) -> dict:
         ts = str(int(time.time() * 1000))
-        sig = sign_request_text(self._seed, ts, method, path)
+        # the signed path MUST include the API prefix (/trade-api/v2/...)
+        from urllib.parse import urlparse
+        api_prefix = urlparse(self.base).path.rstrip("/")
+        sig = sign_request_text(self._seed, ts, method, api_prefix + path,
+                                pem=self.s.kalshi_private_key_pem or None)
         return {"KALSHI-ACCESS-KEY": self.s.kalshi_key_id,
                 "KALSHI-ACCESS-TIMESTAMP": ts,
                 "KALSHI-ACCESS-SIGNATURE": sig,
@@ -140,7 +186,10 @@ class KalshiDemoClient:
     def _request(self, method: str, path: str, body: dict | None = None,
                  timeout: int = 15) -> KalshiResult:
         at = datetime.now(timezone.utc).isoformat()
-        if not self.s.has_credentials or self._seed is None:
+        usable = self._seed is not None or (
+            self.s.kalshi_private_key_pem
+            and key_type(self.s.kalshi_private_key_pem) == "rsa")
+        if not self.s.has_credentials or not usable:
             self._log("unavailable", f"{method} {path}: no demo credentials in env")
             return KalshiResult("unavailable", path, {}, "no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY", at)
         url = self.base + path

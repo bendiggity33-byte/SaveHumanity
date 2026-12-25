@@ -93,3 +93,34 @@ def test_order_without_credentials_is_unavailable_not_an_order(tmp_path):
     c = KalshiDemoClient(s, tmp_path / "log.jsonl")
     r = c.place_order("T", "yes", 55, 1, "2026-12-25", set())
     assert r.status == "unavailable"
+
+
+def _pem(seed: bytes = SEED) -> str:
+    der = bytes.fromhex("302e020100300506032b657004220420") + seed
+    return ("-----BEGIN PRIVATE KEY-----\n" + base64.b64encode(der).decode()
+            + "\n-----END PRIVATE KEY-----\n")
+
+
+def test_key_type_detection():
+    from savehumanity.kalshi_client import key_type
+    assert key_type(_pem()) == "ed25519"
+
+
+def test_client_signs_full_api_prefix_not_just_endpoint():
+    """Kalshi requires /trade-api/v2/... in the signed path (401 otherwise)."""
+    s = Settings(kalshi_key_id="KEYID", kalshi_private_key_pem=_pem())
+    c = KalshiDemoClient(s)
+    h = c._headers("GET", "/portfolio/balance")
+    ts = h["KALSHI-ACCESS-TIMESTAMP"]
+    expected = sign_request_text(SEED, ts, "GET",
+                                 "/trade-api/v2/portfolio/balance", pem=_pem())
+    wrong = sign_request_text(SEED, ts, "GET", "/portfolio/balance", pem=_pem())
+    assert h["KALSHI-ACCESS-SIGNATURE"] == expected
+    assert h["KALSHI-ACCESS-SIGNATURE"] != wrong
+    assert h["KALSHI-ACCESS-KEY"] == "KEYID"
+
+
+def test_sign_path_ignores_query_string():
+    a = sign_request_text(SEED, "5", "GET", "/trade-api/v2/markets?limit=9")
+    b = sign_request_text(SEED, "5", "GET", "/trade-api/v2/markets")
+    assert a == b
