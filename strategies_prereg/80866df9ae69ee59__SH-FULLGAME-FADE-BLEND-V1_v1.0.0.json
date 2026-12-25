@@ -1,0 +1,17 @@
+{
+  "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+  "version": "1.0.0",
+  "hypothesis": "Full-game simulation (two independent estimators) identifies mispriced Kalshi game markets; positions only when estimators agree and gates pass.",
+  "universe": "NBA, NFL, NCAAF, NCAAMB, NCAWB full-game moneyline-equivalent Kalshi markets",
+  "signal": "p_home_blend vs market p, edge>=thresholds.edge, disagreement<=thresholds.disagreement",
+  "thresholds": {
+    "edge": 0.03,
+    "disagreement": 0.15,
+    "luck_z_max": 2.0
+  },
+  "settlement_rule": "Kalshi official market result (yes/no). Internal PnL uses verified final score feed.",
+  "sport_or_family": "FULL_GAME",
+  "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
+  "frozen_at": "2026-12-25T21:12:23.853537+00:00",
+  "preregistration_sha256": "d9e08a036a4b4a5e80de3b87a117d64b4a787b2f7e735601267bfe2416ba5868"
+}

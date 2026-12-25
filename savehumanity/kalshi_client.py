@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -29,11 +30,29 @@ class KalshiError(Exception):
         self.payload = payload
 
 
+def normalize_pem(raw: str) -> str:
+    """Repair the usual damage from pasting a PEM into a GitHub secret:
+    literal ``\\n`` sequences, CRLF, wrapping quotes, the whole key on one line,
+    or bare base64 DER without armor. Never logs the key material."""
+    s = (raw or "").strip().strip('"').strip("'").strip()
+    s = s.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r\n", "\n").replace("\r", "\n")
+    m = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", s, re.S)
+    if m:
+        label, body = m.group(1), re.sub(r"[^A-Za-z0-9+/=]", "", m.group(2))
+        lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+        return f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n"
+    body = re.sub(r"[^A-Za-z0-9+/=]", "", s)
+    if not body:
+        raise KalshiError("private key secret is empty after normalization")
+    lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+    return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n"
+
+
 def load_signer(private_key_pem: str):
     """Return sign(message_bytes)->base64str for Ed25519/RSA/ECDSA PEMs."""
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import ed25519, padding, ec, rsa
-    key = serialization.load_pem_private_key(private_key_pem.encode(), password=None)
+    key = serialization.load_pem_private_key(normalize_pem(private_key_pem).encode(), password=None)
     if isinstance(key, ed25519.Ed25519PrivateKey):
         return lambda msg: base64.b64encode(key.sign(msg)).decode()
     if isinstance(key, rsa.RSAPrivateKey):
@@ -65,11 +84,22 @@ class KalshiClient:
         self.allow_live_trading = allow_live_trading
 
     # -- low level -----------------------------------------------------
+    def _sign_path(self, path: str) -> str:
+        """Kalshi signs the FULL request path, including the API prefix
+        (e.g. /trade-api/v2/portfolio/balance), without the query string.
+        Signing only the endpoint-relative path yields 401 on every signed call."""
+        from urllib.parse import urlparse
+        prefix = urlparse(self.base_url).path.rstrip("/")  # "/trade-api/v2"
+        clean = path.split("?", 1)[0]
+        if prefix and not clean.startswith(prefix):
+            clean = prefix + clean
+        return clean
+
     def _headers(self, method: str, path: str) -> dict:
         h = {"Accept": "application/json", "Content-Type": "application/json"}
         if self.key_id and self._signer:
             ts = str(int(time.time() * 1000))
-            msg = f"{ts}{method.upper()}{path}".encode()
+            msg = f"{ts}{method.upper()}{self._sign_path(path)}".encode()
             h["KALSHI-ACCESS-KEY"] = self.key_id
             h["KALSHI-ACCESS-TIMESTAMP"] = ts
             h["KALSHI-ACCESS-SIGNATURE"] = self._signer(msg)
@@ -100,7 +130,7 @@ class KalshiClient:
         return self.request("GET", "/exchange/status", signed=False)
 
     def get_markets(self, *, status="open", limit=100, cursor=None, series_ticker=None,
-                    event_ticker=None) -> dict:
+                    event_ticker=None, mve_filter=None) -> dict:
         q = f"?limit={limit}&status={status}"
         if cursor:
             q += f"&cursor={cursor}"
@@ -108,6 +138,8 @@ class KalshiClient:
             q += f"&series_ticker={series_ticker}"
         if event_ticker:
             q += f"&event_ticker={event_ticker}"
+        if mve_filter:  # "exclude" drops multivariate (combo/parlay) markets per Kalshi docs
+            q += f"&mve_filter={mve_filter}"
         return self.request("GET", f"/markets{q}", signed=False)
 
     def get_market(self, ticker: str) -> dict:

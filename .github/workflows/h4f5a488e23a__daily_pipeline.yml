@@ -51,10 +51,7 @@ jobs:
         continue-on-error: true
 
       - name: Read-only Kalshi demo auth check (never trades)
-        id: authcheck
-        run: |
-          set -o pipefail
-          python scripts/ha7435206100__auth_check.py 2>&1 | tee /tmp/auth.log
+        run: python scripts/ha7435206100__auth_check.py
 
       - name: Refresh official slate if freshness/provenance pass
         run: python scripts/h15856c230f3__refresh_official.py
@@ -64,22 +61,7 @@ jobs:
         run: |
           SIMS="${{ github.event.inputs.sims }}"
           SIMS="${SIMS:-6000}"
-          set -o pipefail
-          python scripts/h7d6de3ea1a5__run_pipeline.py --sims "$SIMS" 2>&1 | tee /tmp/cycle.log
-
-      - name: Persist cycle log (always, for diagnosis)
-        if: always()
-        run: |
-          mkdir -p reports
-          { echo "=== auth check ==="; cat /tmp/auth.log 2>/dev/null || echo "no auth log"; echo; echo "=== cycle ==="; tail -c 80000 /tmp/cycle.log 2>/dev/null || echo "no cycle log"; } > reports/h1a2b3c4d5e6__last_cycle_log.txt
-          git config user.name "savehumanity-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add reports/h1a2b3c4d5e6__last_cycle_log.txt data
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(log): cycle log $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-            git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)
-          fi
+          python scripts/h7d6de3ea1a5__run_pipeline.py --sims "$SIMS"
 
       - name: Verify tamper-evident ledger
         run: python -c "import sys,json; sys.path.insert(0,'src'); from hf6e67a8939c__ledger import verify_chain; from h3ddd1ed648b__config import data_path; print(json.dumps(verify_chain(data_path('trade_ledger'))))"
@@ -93,8 +75,7 @@ jobs:
             echo "no changes"
           else
             git commit -m "chore(cycle): autonomous run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-            git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)
+            git push
           fi
 
       - uses: actions/upload-artifact@v4

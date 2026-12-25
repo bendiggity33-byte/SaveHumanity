@@ -1,0 +1,39 @@
+name: Live tracker — price × time polling (24/7-capable, best-effort cron)
+
+# Polls configured Kalshi DEMO tickers, appends (price USD, epoch-seconds)
+# ticks, flags >=$0.10 jumps, settles resolved picks from the same poll.
+# Set repository variable TRACKED_TICKERS (space-separated tickers) in
+# Settings -> Secrets and variables -> Actions -> Variables.
+# NOTE: GitHub cron is best-effort (delays/drops). For continuous streaming
+# run the same pipeline on a persistent host instead. See limitations log.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Poll tracked Kalshi demo tickers + refresh data
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_DEMO_LIVE: "0"
+        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
+      - name: Commit refreshed tracking data and reports
+        run: |
+          git config user.name "savehumanity-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi

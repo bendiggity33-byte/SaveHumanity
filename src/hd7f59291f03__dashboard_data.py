@@ -63,8 +63,6 @@ def build_payload() -> dict:
     snapshots = _read(data_path("market_snapshots"), {"series": {}})
     summary = _read(DATA_DIR / "h9b3c1a7e50d__run_summary.json", {})
     parlays = _read(data_path("parlays"), {})
-    canary = _read(DATA_DIR / "h3f7c1d9b248__execution_canary.json", {"runs": []})
-    probe = _read(DATA_DIR / "h7e0d2c9a441__source_probe.json", {"results": {}})
     bt_chain = load_ledger(data_path("backtest_ledger"))
     bt_trades = [e for e in bt_chain if e.get("type") == "trade"]
 
@@ -123,15 +121,6 @@ def build_payload() -> dict:
             "market_brier": round(brier_score([t for t in bt_trades if "pnl_usd" in t], "market_price"), 4),
         },
         "parlays": parlays,
-        "exchange": (portfolio or {}).get("exchange", {}),
-        "execution_proof": {
-            "canary_runs": len(canary.get("runs", [])),
-            "last": (canary.get("runs") or [{}])[-1] if canary.get("runs") else {},
-        },
-        "source_reachability": {
-            name: {"status": v.get("status"), "ok": v.get("ok"), "error": (v.get("error") or "")[:120]}
-            for name, v in (probe.get("results") or {}).items()
-        },
         "ranked_trades": rank_trades([t for t in trades if "pnl_usd" in t] + [t for t in bt_trades if "pnl_usd" in t])[:10],
         "ranked_event_types": rank_event_types(trades),
         "gate_evaluations": gates,
@@ -307,14 +296,6 @@ def render(d: dict) -> str:
     <div class="card"><div class="k">Ledger integrity</div><div class="v"><span class="pill {'ok' if d['ledger']['ok'] else 'bad'}">{'intact' if d['ledger']['ok'] else 'BROKEN'}</span></div>
       <div class="k">{d['ledger']['records']} sealed records</div></div>
   </div>
-  <h3>Exchange reconciliation (Kalshi demo, authoritative)</h3>
-  <div class="surface">ACCOUNT-LEVEL. This demo account is shared with parallel sessions, so these figures include positions this strategy did not open. The strategy's own book is the ledger-based portfolio below; compare the two, never conflate them.</div>
-  {_rows([{"k": k, "v": v} for k, v in d.get("exchange", {}).items() if k != "top_events"],
-         [("k", "Field"), ("v", "Value")]) if d.get("exchange") else "<p class='sub'>No authenticated exchange read in this run.</p>"}
-  <h3>Execution proof</h3>
-  <p class="sub">Canary runs: <b>{d.get('execution_proof', {}).get('canary_runs', 0)}</b> ·
-  last order: <code>{html.escape(str((d.get('execution_proof', {}).get('last') or {}).get('placement', {}).get('order_id', 'n/a')))}</code> ·
-  cancelled: <b>{str((d.get('execution_proof', {}).get('last') or {}).get('cancel', {}).get('ok'))}</b></p>
   <h3>Portfolio (demo)</h3>
   <div class="grid">
     <div class="card"><div class="k">Bankroll</div><div class="v">${p.get('bankroll',0):,.2f}</div></div>
@@ -429,27 +410,12 @@ def render(d: dict) -> str:
 </main></body></html>"""
 
 
-MY_MARKER = "SaveHumanity — Autonomous Research &amp; Trading System"
-ANALYSIS_PAGE = "h4f2c1d8b601__trade_analysis_dashboard.html"
-
-
 def build() -> Path:
-    """Write the analysis dashboard.
-
-    The repository is shared with parallel sessions, so this builder owns a
-    uniquely-named page and only claims `index.html` when it is absent or
-    already ours. The parallel site hub at `index.html` is never overwritten.
-    """
     payload = build_payload()
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / "h4c1f9d2a7e6__dashboard_data.json").write_text(json.dumps(payload, indent=2, default=str))
-    html = render(payload)
-    out = DOCS_DIR / ANALYSIS_PAGE
-    out.write_text(html)
-    (DOCS_DIR / "parallel_b6744936_index.html").write_text(html)
-    index = DOCS_DIR / "index.html"
-    if not index.exists() or MY_MARKER in index.read_text(errors="ignore"):
-        index.write_text(html)
+    out = DOCS_DIR / "index.html"
+    out.write_text(render(payload))
     return out
 
 

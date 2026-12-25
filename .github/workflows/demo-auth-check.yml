@@ -1,0 +1,64 @@
+name: demo-auth-check (read-only)
+
+# Read-only authentication check against the Kalshi DEMO API.
+# Never places an order. Run this first to confirm the secrets work.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main", "arena/**"]
+    paths:
+      - "sh_arena8804f45e/kalshi_client.py"
+      - "sh_arena8804f45e/config.py"
+      - "tools/auth_check.py"
+      - ".github/workflows/demo-auth-check.yml"
+
+permissions:
+  contents: write
+
+# one writer at a time across workflows sharing the same group
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install crypto backend (supports RSA-PSS keys too)
+        run: pip install --no-cache-dir cryptography
+
+      - name: Read-only demo auth check
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python -m tools.auth_check --strict
+      - name: Publish sanitized result (no key material)
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f data/sh-arena8804f45e-auth-check-result.json || echo '{"status":"step_failed"}' > data/sh-arena8804f45e-auth-check-result.json
+          git config user.name  "savehumanity-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sh-arena8804f45e-auth-check-result.json data/sh-arena8804f45e-auth-check-log.jsonl 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "ci: record sanitized demo auth result [skip ci]"
+          BR="${GITHUB_REF_NAME}"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then
+              break
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 4))
+          done
+
+      - name: Upload connection log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: connection-log
+          path: data/connection-log.jsonl
+          if-no-files-found: ignore

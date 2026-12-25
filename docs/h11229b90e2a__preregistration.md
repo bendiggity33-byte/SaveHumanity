@@ -14,7 +14,7 @@ never edited afterwards.
 - **Sizing:** 1-unit confidence system (1 unit = 1% of the demo bankroll), Kelly capped at 25% of a unit
 - **Exit condition:** none discretionary — hold to resolution
 - **Settlement rule:** settled from the official per-game final-score feed; YES wins if the quoted team wins the game. Ties/abandoned games void the position and are logged.
-- **Price convention:** contract price in dollars per $1 payout. Fees use the published schedule, `0.07 × price × (1 − price)` per contract with a 1¢ minimum per order. Contracts priced below **$0.05** are refused: at that price the fee dominates and the book is too thin to exit.
+- **Price convention:** contract price in dollars per $1 payout; fees modelled at $0.01 per contract
 
 ## Parameters that are frozen
 
