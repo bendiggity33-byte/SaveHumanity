@@ -1,10 +1,10 @@
 {
-  "generated_at": 1798237088.8811169,
-  "generated_at_iso": "2026-12-25T22:18:08Z",
+  "generated_at": 1798237402.670131,
+  "generated_at_iso": "2026-12-25T22:23:22Z",
   "summary": {
     "session_id": "arena/b6744936-savehumanity",
-    "started_at": 1798237086.7893384,
-    "finished_at": 1798237088.864656,
+    "started_at": 1798237399.9486082,
+    "finished_at": 1798237402.6529057,
     "games_evaluated": 6,
     "trades_placed_this_run": 0,
     "trades_total": 6,
@@ -29,7 +29,7 @@
         "path": "/portfolio/positions",
         "payload": {}
       },
-      "checked_at": 1798237086.9870982
+      "checked_at": 1798237400.169803
     },
     "limitations_logged": 4,
     "time_price_events": 5,
@@ -47,7 +47,7 @@
     "settled_positions": 0,
     "realized_pnl_usd": 0,
     "win_rate": 0.0,
-    "updated_at": 1798237088.8562052,
+    "updated_at": 1798237402.6461198,
     "demo_only": true,
     "order_mode": "simulated_demo"
   },
@@ -58,10 +58,10 @@
       "estimator_b": 0.6552,
       "disagreement": 0.0229,
       "blend": 0.6666,
-      "mc_se": 0.00754,
-      "expected_margin": 6.18,
-      "expected_total": 227.56,
-      "expected_value": 0.0366,
+      "mc_se": 0.00756,
+      "expected_margin": 5.95,
+      "expected_total": 227.65,
+      "expected_value": 0.0301,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -70,10 +70,10 @@
       "estimator_b": 0.454,
       "disagreement": 0.0945,
       "blend": 0.5012,
-      "mc_se": 0.0079,
-      "expected_margin": 1.24,
-      "expected_total": 234.89,
-      "expected_value": -0.0188,
+      "mc_se": 0.00787,
+      "expected_margin": 1.77,
+      "expected_total": 235.06,
+      "expected_value": -0.0263,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -82,10 +82,10 @@
       "estimator_b": 0.7278,
       "disagreement": 0.0369,
       "blend": 0.7462,
-      "mc_se": 0.00688,
-      "expected_margin": 10.36,
-      "expected_total": 231.77,
-      "expected_value": 0.1562,
+      "mc_se": 0.007,
+      "expected_margin": 9.86,
+      "expected_total": 231.37,
+      "expected_value": 0.1492,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -95,9 +95,9 @@
       "disagreement": 0.2104,
       "blend": 0.49,
       "mc_se": 0.00782,
-      "expected_margin": 2.88,
-      "expected_total": 226.37,
-      "expected_value": 0.01,
+      "expected_margin": 2.99,
+      "expected_total": 226.3,
+      "expected_value": 0.0026,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -106,10 +106,10 @@
       "estimator_b": 0.6524,
       "disagreement": 0.0065,
       "blend": 0.6492,
-      "mc_se": 0.00771,
-      "expected_margin": 4.27,
-      "expected_total": 32.77,
-      "expected_value": 0.0892,
+      "mc_se": 0.00769,
+      "expected_margin": 4.42,
+      "expected_total": 33.0,
+      "expected_value": 0.0818,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -118,10 +118,10 @@
       "estimator_b": 0.5393,
       "disagreement": 0.105,
       "blend": 0.5918,
-      "mc_se": 0.00767,
-      "expected_margin": 4.83,
-      "expected_total": 35.21,
-      "expected_value": 0.0918,
+      "mc_se": 0.00774,
+      "expected_margin": 4.28,
+      "expected_total": 35.1,
+      "expected_value": 0.0843,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     }
   ],
@@ -964,7 +964,7 @@
     "rho_adjusted": 0.2504432881239471,
     "rho": 0.1,
     "note": "Naive product assumes independence; rho-adjusted accounts for measured leg correlation.",
-    "generated_at": 1798237088.8608546,
+    "generated_at": 1798237402.646768,
     "projection_only": true
   },
   "exchange": {},
@@ -1414,7 +1414,7 @@
   "gate_evaluations": [
     {
       "event_id": "SEED-NBA-0001",
-      "evaluated_at": 1798237088.8107026,
+      "evaluated_at": 1798237402.5946832,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1425,7 +1425,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0075 n=4000",
+          "evidence": "SE=0.0076 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1437,7 +1437,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0366 min_edge=0.03",
+          "evidence": "EV=0.0301 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1461,7 +1461,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=480 min=25",
+          "evidence": "book depth=480 min=25; price=$0.62 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1483,7 +1483,7 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.023, EV=+0.037, luck_z=+4.40",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.023, EV=+0.030, luck_z=+4.40",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
@@ -1492,11 +1492,11 @@
       "model_prob": 0.6666,
       "model_prob_home": 0.6666,
       "market_price": 0.62,
-      "expected_value": 0.0366
+      "expected_value": 0.0301
     },
     {
       "event_id": "SEED-NBA-0002",
-      "evaluated_at": 1798237088.8197026,
+      "evaluated_at": 1798237402.6044283,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1519,7 +1519,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0188 min_edge=0.03",
+          "evidence": "EV=-0.0263 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1543,7 +1543,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=390 min=25",
+          "evidence": "book depth=390 min=25; price=$0.51 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1565,7 +1565,7 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.019, luck_z=+1.61",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.026, luck_z=+1.61",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25LALGSW-LAL",
@@ -1574,11 +1574,11 @@
       "model_prob": 0.5012,
       "model_prob_home": 0.5012,
       "market_price": 0.51,
-      "expected_value": -0.0188
+      "expected_value": -0.0263
     },
     {
       "event_id": "SEED-NBA-0003",
-      "evaluated_at": 1798237088.828765,
+      "evaluated_at": 1798237402.6165435,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1589,7 +1589,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0069 n=4000",
+          "evidence": "SE=0.0070 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1601,7 +1601,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.1562 min_edge=0.03",
+          "evidence": "EV=0.1492 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1625,7 +1625,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=210 min=25",
+          "evidence": "book depth=210 min=25; price=$0.58 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1647,7 +1647,7 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.037, EV=+0.156, luck_z=+2.60",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.037, EV=+0.149, luck_z=+2.60",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25DENPHX-DEN",
@@ -1656,11 +1656,11 @@
       "model_prob": 0.7462,
       "model_prob_home": 0.7462,
       "market_price": 0.58,
-      "expected_value": 0.1562
+      "expected_value": 0.1492
     },
     {
       "event_id": "SEED-NBA-0004",
-      "evaluated_at": 1798237088.8377876,
+      "evaluated_at": 1798237402.6260154,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1683,7 +1683,7 @@
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=0.0100 min_edge=0.03",
+          "evidence": "EV=0.0026 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1707,7 +1707,7 @@
         {
           "gate": "market_liquidity",
           "passed": false,
-          "evidence": "book depth=18 min=25",
+          "evidence": "book depth=18 min=25; price=$0.47 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1729,7 +1729,7 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.210, EV=+0.010, luck_z=+1.09",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.210, EV=+0.003, luck_z=+1.09",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25MIAMIL-MIA",
@@ -1738,11 +1738,11 @@
       "model_prob": 0.49,
       "model_prob_home": 0.49,
       "market_price": 0.47,
-      "expected_value": 0.01
+      "expected_value": 0.0026
     },
     {
       "event_id": "SEED-NFL-1001",
-      "evaluated_at": 1798237088.8469148,
+      "evaluated_at": 1798237402.6365676,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1765,7 +1765,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0892 min_edge=0.03",
+          "evidence": "EV=0.0818 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1789,7 +1789,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=260 min=25",
+          "evidence": "book depth=260 min=25; price=$0.55 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1811,7 +1811,7 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.007, EV=+0.089, luck_z=+1.76",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.007, EV=+0.082, luck_z=+1.76",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27SFSFEA-SF",
@@ -1820,11 +1820,11 @@
       "model_prob": 0.6492,
       "model_prob_home": 0.6492,
       "market_price": 0.55,
-      "expected_value": 0.0892
+      "expected_value": 0.0818
     },
     {
       "event_id": "SEED-NFL-1002",
-      "evaluated_at": 1798237088.856008,
+      "evaluated_at": 1798237402.6459208,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1847,7 +1847,7 @@
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0918 min_edge=0.03",
+          "evidence": "EV=0.0843 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -1871,7 +1871,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=640 min=25",
+          "evidence": "book depth=640 min=25; price=$0.49 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -1893,7 +1893,7 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.105, EV=+0.092, luck_z=+3.55",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.105, EV=+0.084, luck_z=+3.55",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27BUFKC-BUF",
@@ -1902,7 +1902,7 @@
       "model_prob": 0.5918,
       "model_prob_home": 0.5918,
       "market_price": 0.49,
-      "expected_value": 0.0918
+      "expected_value": 0.0843
     }
   ],
   "jumps": [
@@ -1959,16 +1959,16 @@
   ],
   "suggestions": [
     {
-      "id": "sug-1798237088-gate",
+      "id": "sug-1798237402-gate",
       "idea": "Tighten or re-threshold gate 'data_freshness_provenance' (fails most often: 32x)",
       "rationale": "Most-failed gate is the binding constraint on trade flow.",
       "status": "implemented-candidate",
-      "created_at": 1798237088.8610735,
+      "created_at": 1798237402.6489167,
       "test": {
-        "suggestion_id": "sug-1798237088-gate",
+        "suggestion_id": "sug-1798237402-gate",
         "evidence_trades": 18,
         "verdict": "keep",
-        "tested_at": 1798237088.8611248,
+        "tested_at": 1798237402.6490629,
         "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
       }
     }
@@ -2596,6 +2596,34 @@
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
       "logged_at": 1798237088.8469267
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798237400.1696303
+    },
+    {
+      "area": "kalshi_demo",
+      "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
+      "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
+      "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
+      "logged_at": 1798237400.1698048
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798237402.5832453
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "SEED-NFL-1001 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798237402.6365826
     }
   ],
   "questions": [

@@ -4,10 +4,6 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 
 | Area | Issue | Impact | Next step |
 |------|-------|--------|-----------|
-| simulation | ESPN-401874428: ESPN standings missing UK/PSU | Game skipped; no invented inputs. | ESPN standings refresh. |
-| simulation | ESPN-401923399: ESPN standings missing NDSU/OHIO | Game skipped; no invented inputs. | ESPN standings refresh. |
-| simulation | ESPN-401874433: ESPN standings missing LT/MEM | Game skipped; no invented inputs. | ESPN standings refresh. |
-| simulation | ESPN-401912976: ESPN standings missing LSU/ALCN | Game skipped; no invented inputs. | ESPN standings refresh. |
 | market_slate | Live demo slate built: 0 priced games from Kalshi demo + ESPN | Trades are evaluated on real demo markets with real official inputs. | Series coverage is logged per league in the live slate file. |
 | market_slate | Live markets matched no usable games (team stats or prices missing) | Seed slate used instead; the provenance gate will fail accordingly. | Check the join diagnostics in data/h2b8d4f6a013__live_slate.json. |
 | duplicate_prevention | SEED-NFL-1001 already traded | No second order placed. | Fingerprint + game ledger check. |
@@ -36,6 +32,10 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 | duplicate_prevention | ESPN-401915453 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874423 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401923399 already traded | No second order placed. | Fingerprint + game ledger check. |
+| data_collection | Official endpoints unreachable from this runtime; labelled seed slate used | Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed. | GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls. |
+| kalshi_demo | No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime | Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted. | Actions workflow injects the secrets and runs the read-only auth check first. |
+| backtest | 26 historical games replayed and settled offline (labelled replay) | Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance. | Live rows accumulate in the demo ledger each scheduled run. |
+| duplicate_prevention | SEED-NFL-1001 already traded | No second order placed. | Fingerprint + game ledger check. |
 | data_collection | Official endpoints unreachable from this runtime; labelled seed slate used | Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed. | GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls. |
 | kalshi_demo | No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime | Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted. | Actions workflow injects the secrets and runs the read-only auth check first. |
 | backtest | 26 historical games replayed and settled offline (labelled replay) | Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance. | Live rows accumulate in the demo ledger each scheduled run. |

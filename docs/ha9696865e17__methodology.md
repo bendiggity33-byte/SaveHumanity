@@ -77,6 +77,14 @@ Replay (backtest) runs cannot re-fetch historical provenance offline, so exactly
 gate can be **explicitly waived**, printed as `waived_replay: true` on the gate record and
 counted in the decision reasoning. Nothing else is ever waived.
 
+## 5b. Fees and price floors
+
+Fees are not a constant. The modelled cost is Kalshi's published schedule,
+`0.07 × price × (1 − price)` per contract, with a 1¢ minimum per order, and it is
+subtracted from the market price before the expected-value gate sees it. Contracts below
+**$0.05** fail the liquidity gate outright: at that price the fee dominates the edge and
+the book is usually too thin to exit.
+
 ## 6. 1-unit confidence staking
 
 1 unit = 1% of the demo bankroll ($10 on $1,000).

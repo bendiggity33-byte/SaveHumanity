@@ -1,5 +1,5 @@
 {
-  "generated_at": 1798237088.8631632,
+  "generated_at": 1798237402.651337,
   "results": [
     {
       "game_id": "SEED-NBA-0001",
@@ -10,12 +10,12 @@
       "estimator_b_win_prob": 0.6551957722941337,
       "disagreement": 0.022857548089762147,
       "blend_win_prob": 0.6666245463390148,
-      "mc_win_prob": 0.65125,
-      "mc_standard_error": 0.007535307516949789,
-      "expected_margin": 6.176628001022111,
-      "margin_std": 15.420777733286155,
-      "expected_total": 227.5636643013404,
-      "total_std": 15.633573458930902,
+      "mc_win_prob": 0.64675,
+      "mc_standard_error": 0.007557520054554933,
+      "expected_margin": 5.948338854784206,
+      "margin_std": 15.352629825262417,
+      "expected_total": 227.65226090243604,
+      "total_std": 15.634027147600083,
       "n_sims": 4000,
       "injury_adjustments_applied": [
         {
@@ -26,7 +26,7 @@
       ],
       "agreement_ok": true,
       "model_prob_side": 0.6666245463390148,
-      "expected_value": 0.036624546339014796
+      "expected_value": 0.030132546339014854
     },
     {
       "game_id": "SEED-NBA-0002",
@@ -37,17 +37,17 @@
       "estimator_b_win_prob": 0.453992927354598,
       "disagreement": 0.09446666608696491,
       "blend_win_prob": 0.5012262603980805,
-      "mc_win_prob": 0.524,
-      "mc_standard_error": 0.007896581538868575,
-      "expected_margin": 1.2428144979507598,
-      "margin_std": 15.61147985441206,
-      "expected_total": 234.8856528559726,
-      "total_std": 15.584720689493384,
+      "mc_win_prob": 0.54875,
+      "mc_standard_error": 0.007868027667401786,
+      "expected_margin": 1.7708944644096751,
+      "margin_std": 15.575369314238518,
+      "expected_total": 235.05778777937726,
+      "total_std": 15.717524198382181,
       "n_sims": 4000,
       "injury_adjustments_applied": [],
       "agreement_ok": false,
       "model_prob_side": 0.5012262603980805,
-      "expected_value": -0.018773739601919526
+      "expected_value": -0.026266739601919498
     },
     {
       "game_id": "SEED-NBA-0003",
@@ -58,12 +58,12 @@
       "estimator_b_win_prob": 0.7278094319999054,
       "disagreement": 0.036868338952751434,
       "blend_win_prob": 0.7462436014762812,
-      "mc_win_prob": 0.7465,
-      "mc_standard_error": 0.0068781856255847006,
-      "expected_margin": 10.363638430149654,
-      "margin_std": 15.706504316106109,
-      "expected_total": 231.76690538833068,
-      "total_std": 15.264489927069018,
+      "mc_win_prob": 0.732,
+      "mc_standard_error": 0.007003142151920094,
+      "expected_margin": 9.85734229526033,
+      "margin_std": 15.559765267619182,
+      "expected_total": 231.36613108760474,
+      "total_std": 15.569116160595156,
       "n_sims": 4000,
       "injury_adjustments_applied": [
         {
@@ -74,7 +74,7 @@
       ],
       "agreement_ok": true,
       "model_prob_side": 0.7462436014762812,
-      "expected_value": 0.15624360147628125
+      "expected_value": 0.1491916014762813
     },
     {
       "game_id": "SEED-NBA-0004",
@@ -85,17 +85,17 @@
       "estimator_b_win_prob": 0.38481967825849694,
       "disagreement": 0.21035417578696936,
       "blend_win_prob": 0.4899967661519816,
-      "mc_win_prob": 0.5725,
-      "mc_standard_error": 0.007822144047510247,
-      "expected_margin": 2.8794640673965928,
-      "margin_std": 15.296662744354732,
-      "expected_total": 226.36880095815027,
-      "total_std": 15.966921423065763,
+      "mc_win_prob": 0.572,
+      "mc_standard_error": 0.007823298537062229,
+      "expected_margin": 2.9851396243547685,
+      "margin_std": 15.47937709932095,
+      "expected_total": 226.29600286925816,
+      "total_std": 15.28782027460692,
       "n_sims": 4000,
       "injury_adjustments_applied": [],
       "agreement_ok": false,
       "model_prob_side": 0.4899967661519816,
-      "expected_value": 0.00999676615198164
+      "expected_value": 0.0025597661519816683
     },
     {
       "game_id": "SEED-NFL-1001",
@@ -106,17 +106,17 @@
       "estimator_b_win_prob": 0.6524210814452548,
       "disagreement": 0.006518762266745193,
       "blend_win_prob": 0.6491617003118821,
-      "mc_win_prob": 0.61,
-      "mc_standard_error": 0.00771200363070454,
-      "expected_margin": 4.266515685266606,
-      "margin_std": 16.038640580532856,
-      "expected_total": 32.76894251594944,
-      "total_std": 15.611463659024082,
+      "mc_win_prob": 0.61625,
+      "mc_standard_error": 0.00768904964056027,
+      "expected_margin": 4.423947117282912,
+      "margin_std": 15.22753974477999,
+      "expected_total": 32.99609204386665,
+      "total_std": 15.671915883976308,
       "n_sims": 4000,
       "injury_adjustments_applied": [],
       "agreement_ok": true,
       "model_prob_side": 0.6491617003118821,
-      "expected_value": 0.08916170031188209
+      "expected_value": 0.08183670031188206
     },
     {
       "game_id": "SEED-NFL-1002",
@@ -127,17 +127,17 @@
       "estimator_b_win_prob": 0.5393255617203879,
       "disagreement": 0.1049791714898648,
       "blend_win_prob": 0.5918151474653204,
-      "mc_win_prob": 0.622,
-      "mc_standard_error": 0.007666746376397226,
-      "expected_margin": 4.832930372187082,
-      "margin_std": 15.46479095282968,
-      "expected_total": 35.20693919603026,
-      "total_std": 15.327214289920107,
+      "mc_win_prob": 0.602,
+      "mc_standard_error": 0.0077394444245049016,
+      "expected_margin": 4.279304693901488,
+      "margin_std": 15.777575401058016,
+      "expected_total": 35.10125256263485,
+      "total_std": 15.234720372466306,
       "n_sims": 4000,
       "injury_adjustments_applied": [],
       "agreement_ok": false,
       "model_prob_side": 0.5918151474653204,
-      "expected_value": 0.09181514746532038
+      "expected_value": 0.08432214746532041
     }
   ]
 }
