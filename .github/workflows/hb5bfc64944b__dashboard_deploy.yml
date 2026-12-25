@@ -8,11 +8,6 @@ on:
       - "src/hd7f59291f03__dashboard_data.py"
       - ".github/workflows/hb5bfc64944b__dashboard_deploy.yml"
   workflow_dispatch:
-  # Redeploy once the data-writing cycle has pushed, so Pages never serves the
-  # previous cycle's numbers because the deploy raced ahead of the data commit.
-  workflow_run:
-    workflows: ["Daily research, simulation & demo trading cycle"]
-    types: [completed]
 
 permissions:
   contents: read
@@ -36,12 +31,11 @@ jobs:
       - name: Rebuild dashboard from committed data
         run: python -c "import sys; sys.path.insert(0,'src'); import hd7f59291f03__dashboard_data as d; print(d.build())"
 
-      - name: Verify the dashboard files exist and are non-trivial
+      - name: Verify the dashboard file exists and is non-trivial
         run: |
           test -s docs/index.html
-          test -s docs/h4f2c1d8b601__trade_analysis_dashboard.html
-          wc -c docs/index.html docs/h4f2c1d8b601__trade_analysis_dashboard.html
-          grep -q "Flagged for Review" docs/h4f2c1d8b601__trade_analysis_dashboard.html
+          wc -c docs/index.html
+          grep -q "Flagged for Review" docs/index.html
 
       - uses: actions/configure-pages@v5
 

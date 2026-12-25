@@ -238,21 +238,8 @@ def _collect(conn, cfg, kalshi_client, summary) -> dict:
     client = kalshi_client or _client_from_env(summary, conn)
     fetched = 0
     if client is not None:
-        try:
-            try:
-                client.get_balance()
-                summary["kalshi_authenticated"] = True
-            except Exception as ae:
-                summary["errors"].append(f"Kalshi auth failed: {ae}")
-                log_limitation(conn, "kalshi", f"collect auth failed: {ae}",
-                               "market fetch still attempted unsigned where possible; ticks may be stale",
-                               "verify secrets in Actions", status="open")
-            fetched = _ingest_kalshi_markets(conn, cfg, client, summary)
-        except Exception as e:
-            summary["errors"].append(f"Kalshi market fetch failed: {e}")
-            log_limitation(conn, "kalshi", f"collect-mode market fetch failed: {e}",
-                           "ticks recorded from last known markets only (stale)",
-                           "retry next poll; check demo host reachability", status="open")
+        from .kalshi_markets import ingest_kalshi_markets
+        fetched = ingest_kalshi_markets(conn, client, cfg, summary)
     _record_price_ticks(conn, client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
@@ -509,7 +496,7 @@ def _oos_evaluation(conn, cfg):
 def _client_from_env(summary, conn):
     import os
     from .kalshi_client import KalshiClient, KalshiError
-    summary.setdefault("errors", [])
+    summary.setdefault("errors", [])  # auth-check summary had no 'errors' key -> KeyError crash
     key_id, pem = os.environ.get("KALSHI_KEY_ID"), os.environ.get("KALSHI_PRIVATE_KEY")
     if not key_id or not pem:
         msg = "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set (expected as GitHub Actions secrets); live trading skipped"
@@ -603,14 +590,10 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
             summary["errors"].append(f"Kalshi auth failed: {e}")
             log_limitation(conn, "kalshi", f"live auth failed: {e}", "market ingest skipped; sports ingest continues",
                            "verify secrets; demo hosts reachable only from Actions egress", status="open")
-    if kalshi_ok:
-        try:
-            _ingest_kalshi_markets(conn, cfg, client, summary)
-        except Exception as e:
-            summary["errors"].append(f"Kalshi market ingest failed: {e}")
-            log_limitation(conn, "kalshi", f"market ingest failed: {e}",
-                           "ticks from last known markets only (stale)",
-                           "retry next cycle; check demo host reachability", status="open")
+            return False
+    if client is not None:  # real DEMO markets + prices (public endpoint, paged)
+        from .kalshi_markets import ingest_kalshi_markets
+        ingest_kalshi_markets(conn, client, cfg, summary)
     official_ok = False
     try:
         from .sports_data import fetch_official_nba, link_markets_to_games

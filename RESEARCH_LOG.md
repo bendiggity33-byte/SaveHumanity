@@ -48,3 +48,14 @@ unless the repo/file was actually fetched.
 ## Known gaps (honest)
 - No paid/logged-in stats feeds are used; stats.nba.com-style endpoints that need API keys are out of scope until credentials exist.
 - Live 24/7 WS needs an always-on host; Actions provides scheduled polls + dispatch holds (L6).
+
+## 2026-12-25 — session arena/bb48ee4a-savehumanity (Kalshi DEMO connectivity + ingest)
+- **Read-only auth check on Kalshi DEMO (Ed25519 key)**: `authenticated: true`, exchange status OK.
+  Evidence: `data/auth_checks/latest_auth_check.json` (commit 9e56ba6 and later), workflow run 51851058104.
+- Sources used for the fix (official docs, fetched 2026-12-25):
+  API keys & signing https://docs.kalshi.com/getting_started/api_keys ;
+  Get Markets https://docs.kalshi.com/api-reference/market/get-markets .
+- Bugs found and fixed: signed-path mismatch (S1), PEM-secret crash (S2), legacy-cent price parsing (S3). See LIMITATIONS "Session arena/bb48ee4a".
+- Live ingest: 5,961 `kalshi_demo` market rows across the sports and weather universes (see S3).
+- Trades placed this session: **0**. Reason: official NBA stats timed out, so provenance failed and all 48 signals were REJECT (S4). No order was placed without gates passing.
+
