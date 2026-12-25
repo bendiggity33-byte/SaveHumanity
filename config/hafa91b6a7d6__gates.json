@@ -1,0 +1,58 @@
+{
+  "_provenance": {
+    "note": "The ten validation gates per event. A trade is allowed at >= 75% pass (8 of 10)."
+  },
+  "threshold": 0.75,
+  "gates": [
+    {
+      "n": 1,
+      "name": "data_freshness_provenance",
+      "protects_against": "stale or unofficial inputs"
+    },
+    {
+      "n": 2,
+      "name": "simulation_convergence",
+      "protects_against": "Monte Carlo noise dominating the edge"
+    },
+    {
+      "n": 3,
+      "name": "estimator_agreement",
+      "protects_against": "one model being confidently wrong"
+    },
+    {
+      "n": 4,
+      "name": "expected_value_edge",
+      "protects_against": "paying fees with no edge"
+    },
+    {
+      "n": 5,
+      "name": "luck_band",
+      "protects_against": "leaning on a team whose record is noise"
+    },
+    {
+      "n": 6,
+      "name": "injury_certainty",
+      "protects_against": "trading into unresolved key-player status"
+    },
+    {
+      "n": 7,
+      "name": "rest_travel_sanity",
+      "protects_against": "ignoring fatigue and travel"
+    },
+    {
+      "n": 8,
+      "name": "market_liquidity",
+      "protects_against": "being unable to exit"
+    },
+    {
+      "n": 9,
+      "name": "risk_reward",
+      "protects_against": "bad payoff geometry"
+    },
+    {
+      "n": 10,
+      "name": "preregistration_ledger",
+      "protects_against": "post-hoc rationalisation"
+    }
+  ]
+}

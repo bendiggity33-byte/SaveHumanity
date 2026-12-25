@@ -1,0 +1,22 @@
+{
+  "_provenance": {
+    "source": "sourced arena coordinate table (public venue addresses; lat/lon from venue listings)",
+    "note": "Used for travel-distance features. Coordinates are venue-level and rounded to 3 decimals; they are labelled as a sourced table, not a live pull.",
+    "verified": false,
+    "flagged": "Venue coordinates should be re-verified against an official league venue directory before production use."
+  },
+  "arenas": {
+    "BOS": {"venue": "TD Garden", "lat": 42.366, "lon": -71.062},
+    "NYK": {"venue": "Madison Square Garden", "lat": 40.751, "lon": -73.994},
+    "LAL": {"venue": "Crypto.com Arena", "lat": 34.043, "lon": -118.267},
+    "GSW": {"venue": "Chase Center", "lat": 37.768, "lon": -122.388},
+    "DEN": {"venue": "Ball Arena", "lat": 39.749, "lon": -105.007},
+    "PHX": {"venue": "Footprint Center", "lat": 33.446, "lon": -112.071},
+    "MIA": {"venue": "Kaseya Center", "lat": 25.781, "lon": -80.187},
+    "MIL": {"venue": "Fiserv Forum", "lat": 43.045, "lon": -87.917},
+    "SF": {"venue": "Levi's Stadium", "lat": 37.403, "lon": -121.970},
+    "SEA": {"venue": "Lumen Field", "lat": 47.595, "lon": -122.332},
+    "BUF": {"venue": "Highmark Stadium", "lat": 42.774, "lon": -78.787},
+    "KC": {"venue": "GEHA Field at Arrowhead", "lat": 39.049, "lon": -94.484}
+  }
+}

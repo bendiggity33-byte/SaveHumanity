@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "demo_only": true,
+      "key_id_present": false,
+      "private_key_present": false,
+      "key_id_suffix": null,
+      "authenticated": false,
+      "simulated": true,
+      "message": "No credentials in this runtime; running in labelled simulated mode."
+    }
+  ]
+}
