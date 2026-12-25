@@ -59,17 +59,60 @@ def pem_header(pem: str) -> str:
     return "(no PEM BEGIN line found)"
 
 
+def _try_der_variants(pem: str, serialization, errors: list[str]):
+    """Fallbacks for secrets stored as base64/DER rather than PEM text.
+
+    Tries, in order: base64-decoded DER (PKCS8), raw DER bytes of the
+    stripped text, and base64 body wrapped in PEM framing. Never logs
+    key material — only lengths and error class names.
+    """
+    import base64 as _b64
+
+    compact = "".join((pem or "").split()).strip("'\"")
+    candidates: list[bytes] = []
+    try:
+        candidates.append(_b64.b64decode(compact, validate=False))
+    except Exception as exc:
+        errors.append(f"b64decode: {type(exc).__name__}")
+    if candidates and b"BEGIN" in candidates[0]:
+        try:
+            return serialization.load_pem_private_key(candidates[0], password=None)
+        except Exception as exc:
+            errors.append(f"b64->PEM: {type(exc).__name__}")
+    for der in candidates:
+        try:
+            return serialization.load_der_private_key(der, password=None)
+        except Exception as exc:
+            errors.append(f"DER: {type(exc).__name__}")
+        # wrap the same bytes as a PKCS8 PEM block and retry
+        try:
+            body = _b64.b64encode(der).decode()
+            wrapped = ("-----BEGIN PRIVATE KEY-----\n"
+                       + "\n".join(body[i:i + 64] for i in range(0, len(body), 64))
+                       + "\n-----END PRIVATE KEY-----\n")
+            return serialization.load_pem_private_key(wrapped.encode(), password=None)
+        except Exception as exc:
+            errors.append(f"DER-as-PEM: {type(exc).__name__}")
+    errors.append(f"compact_len={len(compact)}")
+    return None
+
+
 def load_private_key(pem: str):
     """Load an Ed25519 or RSA private key from PEM text."""
     hashes, serialization, ed25519, padding, rsa = _load_cryptography()
+    errors: list[str] = []
     try:
         key = serialization.load_pem_private_key(normalize_pem(pem).encode("utf-8"), password=None)
     except Exception as exc:
+        errors.append(f"PEM: {type(exc).__name__}")
+        key = _try_der_variants(pem, serialization, errors)
+    if key is None:
         raise SigningUnavailable(
-            f"Could not parse private key PEM (header: {pem_header(pem)}; "
-            f"error: {type(exc).__name__}: {exc}). Re-copy the key from Kalshi "
+            f"Could not parse private key (header: {pem_header(pem)}; "
+            f"attempts failed: {'; '.join(errors)}). Re-copy the key from Kalshi "
             "demo API settings as a full PEM block "
-            "(-----BEGIN PRIVATE KEY----- ... -----END PRIVATE KEY-----).") from exc
+            "(-----BEGIN PRIVATE KEY----- ... -----END PRIVATE KEY-----), "
+            "or as the raw key file Kalshi downloads.")
     if not isinstance(key, (ed25519.Ed25519PrivateKey, rsa.RSAPrivateKey)):
         raise SigningUnavailable(
             f"Unsupported Kalshi key type: {type(key).__name__}. "
