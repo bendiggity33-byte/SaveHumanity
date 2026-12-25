@@ -77,9 +77,11 @@ def fetch_bytes(url: str, headers=None, timeout_s=30, retries: int = 3,
 
 
 def record_ingestion(conn, source: str, url: str, payload: bytes, kind: str, count: int,
-                     notes: str = "") -> dict:
+                     notes: str = "", retrieved_at: float | None = None) -> dict:
     digest = hashlib.sha256(payload).hexdigest()
-    ts = time.time()
+    # Callers ingesting a batch can pin the batch timestamp so every market
+    # row can later be tied to the exact hashed payload that produced it.
+    ts = time.time() if retrieved_at is None else float(retrieved_at)
     conn.execute("INSERT INTO ingestions(source,source_url,retrieved_at,payload_sha256,kind,record_count,notes) "
                  "VALUES(?,?,?,?,?,?,?)", (source, url, ts, digest, kind, count, notes))
     conn.commit()
@@ -180,7 +182,8 @@ def seed_into_db(conn, seed: dict, retrieved_at: float | None = None) -> dict:
         json.dumps(seed, sort_keys=True).encode()).hexdigest()
     record_ingestion(conn, src, "data/seed_slate.json",
                      json.dumps(seed, sort_keys=True).encode(), "seed_slate",
-                     len(seed.get("games", [])), "SYNTHETIC seed — fictional players; NOT real stats")
+                     len(seed.get("games", [])), "SYNTHETIC seed — fictional players; NOT real stats",
+                     retrieved_at=ts)
     for g in seed.get("games", []):
         conn.execute(
             "INSERT OR REPLACE INTO games(game_id,league,date,tip_time,away_team,home_team,status,"
@@ -616,7 +619,8 @@ def store_injury_report(blob: bytes, source_url: str, conn, *, league: str = "NB
         dest.write_bytes(blob)
     ts = time.time()
     record_ingestion(conn, "official.nba.com", source_url, blob, "injury_report_pdf", 1,
-                     f"league={league} report_time={report_time} stored={dest.as_posix()}")
+                     f"league={league} report_time={report_time} stored={dest.as_posix()}",
+                     retrieved_at=ts)
     return {"sha256": digest, "path": dest.as_posix(), "retrieved_at": ts}
 
 
@@ -685,32 +689,34 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     out = {"ok": False, "team_rows": 0, "fallback_team_rows": 0, "player_rows": 0,
            "games_stored": 0, "verified_finals": 0, "errors": []}
     payloads, digests = {}, {}
-    # Per-endpoint isolation (session sh0672a977): previously the FIRST
-    # timeout aborted the whole ingest. Traditional is required for rows;
-    # opponent/advanced enrich per-team fields and the parser tolerates
-    # their absence ({} -> None fields), so their failures are logged and
-    # ingest continues with what succeeded.
+    # One batch timestamp ties every successfully recorded endpoint to the
+    # exact hashed payloads.  Per-endpoint isolation prevents one timeout from
+    # aborting the other feeds, while official rows still require the
+    # traditional payload's hash.
+    ts = time.time()
     for key in ("nba_stats_traditional", "nba_stats_opponent", "nba_stats_advanced"):
         url = OFFICIAL_SOURCES[key]
         try:
             blob = fetch(url)
             payloads[key] = json.loads(blob.decode("utf-8", errors="replace"))
-            digests[key] = record_ingestion(conn, src, url, blob, key, 0)
+            digests[key] = record_ingestion(conn, src, url, blob, key, 0, retrieved_at=ts)
         except Exception as e:  # noqa: BLE001 - logged; partial ingest continues
             out["errors"].append(f"{key}: {e}")
             payloads[key] = {}
-    ts = time.time()
     rows, id_name = parse_team_stats_payloads(
         payloads.get("nba_stats_traditional") or {},
         payloads.get("nba_stats_opponent") or {},
         payloads.get("nba_stats_advanced") or {}, season)
-    if rows:
-        out["team_rows"] = upsert_team_stats(conn, rows, src,
-                                             digests["nba_stats_traditional"]["sha256"], ts)
+    traditional_digest = digests.get("nba_stats_traditional")
+    if rows and traditional_digest:
+        out["team_rows"] = upsert_team_stats(
+            conn, rows, src, traditional_digest["sha256"], ts)
     else:
-        # Tier-B fallback (ESPN standings): real measured pf/pa, honest
-        # source label, provenance gate STAYS official-only (ok=False) so
-        # fallback rows can drive projections but never bets.
+        if rows:
+            out["errors"].append(
+                "nba_stats_traditional: official rows lack a hashed batch; not stored")
+        # Tier-B fallback (ESPN standings) can drive projections only.  It
+        # never makes the official provenance gate pass.
         fb = _espn_fallback_team_rows(conn, season, ts, out)
         out["fallback_team_rows"] = fb
     out["id_name_map_size"] = len(id_name)
@@ -722,7 +728,8 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     try:
         purl = OFFICIAL_SOURCES["nba_player_stats"]
         pblob = fetch(purl)
-        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0)
+        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0,
+                                retrieved_at=ts)
         prows = parse_player_stats_payload(
             json.loads(pblob.decode("utf-8", errors="replace")), id_name)
         out["player_rows"] = upsert_players(conn, prows, src, ts)
@@ -745,7 +752,8 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
         url = SCOREBOARD_URL.format(date=gd)
         try:
             blob = fetch(url)
-            record_ingestion(conn, src, url, blob, "nba_scoreboard", 0, f"GameDate={gd}")
+            record_ingestion(conn, src, url, blob, "nba_scoreboard", 0, f"GameDate={gd}",
+                             retrieved_at=ts)
             payload = json.loads(blob.decode("utf-8", errors="replace"))
             games = merge_linescore(parse_scoreboard(payload, gd), payload, id_name)
             out["games_stored"] += upsert_games(conn, games, src, ts)
