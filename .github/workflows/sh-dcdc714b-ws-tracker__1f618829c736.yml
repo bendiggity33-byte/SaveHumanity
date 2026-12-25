@@ -1,0 +1,63 @@
+name: sh-dcdc714b ws-tracker (persistent segments)
+# Persistent Kalshi-demo streaming per coordination issue #39:
+# GitHub hosted jobs cap at 6h, so this runs 5h50m (350 min) segments on a
+# staggered 6-hour cron -> ~97% duty cycle (vs ~42% for the old
+# 50-min-per-2h window), reconnecting with backoff inside each segment.
+# Concurrency group prevents overlapping runs. Without secrets/egress the
+# daemon stops early with a recorded limitation — never fabricates ticks.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Segment budget in minutes (max 355)"
+        default: "350"
+      tickers:
+        description: "Comma-separated tickers (overrides track-list file)"
+        required: false
+  schedule:
+    - cron: "8 */6 * * *"   # 01:08, 07:08, 13:08, 19:08 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sh-dcdc714b-ws-tracker
+  cancel-in-progress: true
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_dcdc714b/requirements__56dc826ca827.txt
+      - name: Self-test against in-process mock exchange
+        run: |
+          python -m sh_dcdc714b self-test --budget-seconds 3
+          python -m sh_dcdc714b self-test --budget-seconds 3 --flaky-after 10
+      - name: Stream demo prices (persistent segment)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          MINS="${{ github.event.inputs.minutes || '350' }}"
+          python -m sh_dcdc714b run --budget-minutes "$MINS" \
+            --state-dir sh_dcdc714b/data/ws-state \
+            --tickers-file 'sh_dcdc714b/data/track-list__*.txt' \
+            ${{ github.event.inputs.tickers && format('--tickers {0}', github.event.inputs.tickers) || '' }} \
+            | tail -40
+      - name: Commit streamed state
+        run: |
+          git config user.name "sh-dcdc714b-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add sh_dcdc714b/data/ws-state 2>/dev/null || true
+          git diff --cached --quiet && echo "no new ticks to commit" && exit 0
+          git commit -m "sh-dcdc714b: ws-tracker segment state [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            echo "push retry $i"; sleep 10
+          done
