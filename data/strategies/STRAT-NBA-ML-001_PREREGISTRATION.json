@@ -1,0 +1,13 @@
+{
+  "strategy_id": "STRAT-NBA-ML-001",
+  "frozen_at_ts": 1798232922.3999755,
+  "frozen_at_utc": "2026-12-25T21:08:42Z",
+  "event_type": "sports_moneyline",
+  "signal": "Blended prob (A ratings + B Monte Carlo, market-anchored prior) minus Kalshi yes price >= 4\u00a2, with estimator disagreement <= 0.20.",
+  "gate_threshold": 0.75,
+  "universe": "NBA regular-season games; Kalshi KXN... moneyline markets; both teams >=15 games played.",
+  "settlement_rule": "Settle only from official final score feed (ESPN/BRef) after status=final; YES wins iff selected team wins outright. Kalshi market resolution used as cross-check if available.",
+  "sizing": "1 unit = 1% bankroll; units from \u00bd-Kelly penalized by disagreement, 0.25u steps, cap 3u.",
+  "hypothesis": "Full-game simulation probabilities deviate from Kalshi moneyline prices enough that gated entries earn positive EV out-of-sample.",
+  "content_sha256": "3b4c3fd98610ed82727e91e001566b548891447536617f4e0a0255f0503683fc"
+}

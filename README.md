@@ -19,7 +19,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
 ```bash
 pip install -r requirements.txt
 python -m pytest tests/ -q                      # 49 tests
-python -m savehumanity_ea3c7a92.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
+python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
 python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
 ```
 Seed mode uses **fictional** players/teams and is labeled SYNTHETIC everywhere;
@@ -38,9 +38,9 @@ RSA-PSS/ECDSA PEMs also auto-detected), then:
 
 Local live run (needs network egress to kalshi.com):
 ```bash
-python -m savehumanity_ea3c7a92.pipeline --mode auth-check   # read-only, never trades
-python -m savehumanity_ea3c7a92.pipeline --mode live         # gated demo orders only
-python -m savehumanity_ea3c7a92.pipeline --mode collect      # ticks + move alerts only
+python -m savehumanity.pipeline --mode auth-check   # read-only, never trades
+python -m savehumanity.pipeline --mode live         # gated demo orders only
+python -m savehumanity.pipeline --mode collect      # ticks + move alerts only
 ```
 
 ## How decisions are made
@@ -338,20 +338,85 @@ client refuses anything that is not a Kalshi demo host.
 dashboard is published to GitHub Pages by the deploy workflow; the ledger is verified on
 every run.*
 
-## Additional implementation merged via PR #13 (session arena/ea3c7a92-savehumanity)
+---
 
-A second, independently-built implementation of the same spec lives under
-`src/savehumanity_ea3c7a92/` (stdlib pipeline: two estimators with pinned HCA, 10 gates,
-1-unit sizing, hash-chain ledger, Kalshi demo client, official NBA collectors,
-rho-priced parlays, weather/time-price analysis). It does not replace the main
-`savehumanity/` package above; both are retained deliberately (see PR #13).
+## Additional pack — session `arena/814a7b9c-savehumanity` (PR #26, merged on top)
+
+A second, independently-built implementation of the same specification, kept
+additive (unique `__sh<16hex>` file names, see `FILE_MANIFEST.json`) so both
+packs coexist and can be compared/A-B tested by the integration agent:
+
+| Resource | What it is |
+|----------|------------|
+| [SUPREME_MASTER_RESEARCH_LINKS.md](SUPREME_MASTER_RESEARCH_LINKS.md) | This pack's master index (all relative links verified) |
+| [src/pipeline__sh49e7a8bb2f34a123.py](src/pipeline__sh49e7a8bb2f34a123.py) | End-to-end pipeline: collect → simulate (A/B) → 10 gates (≥75% + hard vetoes) → 1-unit staking → sealed ledger → settle → reports/dashboard |
+| [src/gates__sh95949396a3ae20e8.py](src/gates__sh95949396a3ae20e8.py) | 10 validation gates with hard-veto semantics |
+| [src/simulators__shf12fb27a7fc4b4a9.py](src/simulators__shf12fb27a7fc4b4a9.py) | Estimator A (ratings, pinned HCA) + Estimator B (player MC, injury redistribution); disagreement headline |
+| [src/staking__sh9e233c20fbcd23ae.py](src/staking__sh9e233c20fbcd23ae.py) | 1-unit confidence staking (quarter-Kelly, capped 1.00) |
+| [src/parlays__shb0ecbcb77b6be52c.py](src/parlays__shb0ecbcb77b6be52c.py) | Gaussian-copula parlay pricing at measured rho; naive product printed alongside |
+| [src/ledger__sh6f39a7d5818cde9b.py](src/ledger__sh6f39a7d5818cde9b.py) | Hash-chained publish-before-tip ledger + frozen preregistrations |
+| [src/kalshi_client__sh3540e5294dff36ee.py](src/kalshi_client__sh3540e5294dff36ee.py) | Demo-only signed REST + WS handlers, deterministic dedupe |
+| [src/auth_check__shd62a83eb3c927277.py](src/auth_check__shd62a83eb3c927277.py) | Read-only demo auth check (runs first; secrets `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`) |
+| [src/sports_data__sh16d241a67a536335.py](src/sports_data__sh16d241a67a536335.py) | Official finals feed (1 row/game), standings, 3-view stats, injury diffing |
+| [src/weather__shef4ba2d87e9dd91a.py](src/weather__shef4ba2d87e9dd91a.py) | NWS forecast revisions vs Kalshi price reaction latency |
+| [dashboard/index.html](dashboard/index.html) | Dual-surface (PROJECTION/BET) dashboard |
+| [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md) | Trade analysis report from verified 2026-12-25 seed run (G02 hard-veto demo) |
+| [docs/limitations_and_flagged_review__sh511671696d86147b.md](docs/limitations_and_flagged_review__sh511671696d86147b.md) | Limitations & flagged-for-review (Issue #20–#23 tracking) |
+
+Verified for this pack: 19/19 unit tests (`tests/test_system__sh3452af72c7c8dd7b.py`);
+offline pipeline on verified live seed (SA 93 @ NY 91 final; Kalshi demo
+KXNBAGAME Dec-29 $0.00 listings hard-vetoed, 0 bets, reasoned rejections).
+No demo credentials existed in its sandbox, so no executed trades are claimed.
+
+## SH2 parallel implementation (arena/37e08203, merged via PR #16)
+
+An independent second implementation of the same spec lives in `src/*_sh2*.py`
+(gates, sizing, estimators, simulation, ledger, Kalshi demo client with a
+pure-Python RFC 8032-verified Ed25519 signer, tracker, weather lane, props
+parlay pricing with measured rho, report/dashboard builders), with tests in
+`tests/test_*_sh2*.py`, pre-registrations in `strategies/`, dated reports in
+`reports/trade_analysis_report_*_sh2*.md`, and workflows
+`.github/workflows/cycle.yml` / `daily-settle-and-pages.yml` /
+`kalshi-auth-check.yml`. Its dashboard builds to `docs/sh2_dashboard.html`
+(does not overwrite this integrated `docs/index.html`). Run its tests with
+`python3 -m unittest discover -s tests` (stdlib only, no network/keys).
+Design docs: `scientific_method_and_hypothesis_sh26ad35d317d9ce5e5.md`,
+`limitations_and_review_log_sh2965a22b840fcc37c.md`,
+`project_board_and_agent_coordination_sh2f1aef7046f3b9c5b.md`,
+`suggestions_and_changes_log_sh26f1100d18c2c5ee7.md`,
+`kalshi_demo_auth_runbook_sh2e5eff9aca1c23216.md`.
+
+## Parallel implementation (session arena-d6aa0ec7, PR #12 merge)
+
+PR #12 (branch `arena/d6aa0ec7-savehumanity`) was built in parallel with the
+implementation above. To merge without overwriting either system, its code
+lives in **`savehumanity/arena_d6aa/`** as a self-contained subpackage (own
+dual Ed25519/RSA-PSS signer, demo REST/WS clients, gates engine, SQLite store,
+report/dashboard generators). Shared module names take main's versions.
 
 ```bash
-PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode sample   # labelled SYNTHETIC sample run
-PYTHONPATH=src python -m unittest discover -s tests_ea3c7a92   # its isolated test suite (subprocess-run by tests/test_ea3c7a92_src_isolated.py in main CI)
+python3 -m savehumanity.arena_d6aa.cli run-demo   # offline seed pipeline (PAPER, labeled)
+python3 -m savehumanity.arena_d6aa.cli report     # its TRADE ANALYSIS report + dashboard
+python3 tests/test_system.py                      # its 12 unit tests
+```
+Its unique-id report is `reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md`;
+see `LIMITATIONS_AND_FLAGGED_REVIEW.md` for its flagged items. Both
+implementations enforce demo-only hosts and ≥75% gates.
+
+## Additional implementation merged via PR #13 (session arena/ea3c7a92-savehumanity)
+
+A second implementation lives under `src/savehumanity_ea3c7a92/` (renamed to
+avoid shadowing the root `savehumanity/` package): two estimators (pinned HCA),
+10 gates, 1-unit sizing, hash-chain ledger, Kalshi demo client, official NBA
+collectors, rho-priced parlays, weather/time-price analysis.
+
+```bash
+PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode sample
+PYTHONPATH=src python -m unittest discover -s tests_ea3c7a92
 ```
 
-Its docs are `docs/01_*.md` … `docs/13_*.md`, dashboard at `dashboard/index.html`,
-frozen preregistrations at `strategies/prereg/`. Sample-mode outputs from this
-tree are written to `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md` so
-they never overwrite the main report above.
+Docs `docs/01_*.md`…`docs/13_*.md`; secondary dashboard
+`dashboard/index__ea3c7a92.html` (main dashboard/Pages live in `docs/`);
+frozen preregistrations in `strategies/prereg/`; its sample report is
+`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md` (never overwrites
+the canonical report above).

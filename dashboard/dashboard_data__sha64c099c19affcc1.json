@@ -1,0 +1,452 @@
+{
+  "generated_at": "2026-12-25T21:11:10.375259+00:00",
+  "mode": "offline",
+  "demo_only": true,
+  "hca_points_pinned": 3.0,
+  "home_win_rate": null,
+  "hca_source": "PRIOR_FALLBACK_UNMEASURED",
+  "headline": "Estimator disagreement (confidence) \u2014 see Projections",
+  "projections": [
+    {
+      "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+      "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+      "event_type": "sports_nba",
+      "title": "Oklahoma City wins",
+      "side": "yes",
+      "price": 0.0,
+      "yes_bid": 0.0,
+      "yes_ask": 0.0,
+      "p_a": null,
+      "p_b": null,
+      "p_market": null,
+      "disagreement": null,
+      "blended_p": null,
+      "seconds_since_open": 109,
+      "open_time": "2026-12-25T21:06:23Z",
+      "close_time": "2027-01-01T01:00:00Z",
+      "event_start": "2026-12-30T04:00:00Z",
+      "gates": [
+        {
+          "id": "G01_FRESHNESS_PROVENANCE",
+          "name": "Data fresh & from official/verified source",
+          "status": "PASS",
+          "evidence": {
+            "age_hours": 0.0,
+            "max_age_hours": 6,
+            "source_official": true
+          },
+          "detail": "Stale or unverified data must never produce a bet."
+        },
+        {
+          "id": "G02_PRICE_LIQUIDITY",
+          "name": "Tradable price with acceptable spread & liquidity",
+          "status": "FAIL",
+          "evidence": {
+            "bid": 0.0,
+            "ask": 0.0
+          },
+          "detail": "No usable two-sided price."
+        },
+        {
+          "id": "G03_NET_EDGE_AFTER_FEES",
+          "name": "Positive EV after fees & spread",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G04_ESTIMATOR_AGREEMENT",
+          "name": "Two independent estimators agree",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G05_OOS_STRATEGY_PRECISION",
+          "name": "Strategy precision proven out-of-sample",
+          "status": "NA",
+          "evidence": {
+            "n": null
+          },
+          "detail": "Insufficient OOS sample: evidence only, cannot pass."
+        },
+        {
+          "id": "G06_LUCK_NOT_OUTSIDE_NOISE",
+          "name": "Luck z-score inside noise band",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G07_REST_TRAVEL_INJURY",
+          "name": "Rest / travel / injury acceptable",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G08_MARKET_PRIOR_SANITY",
+          "name": "Model vs market sanity gap",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G09_DUPLICATE_EXPOSURE_SAFETY",
+          "name": "No duplicate order; exposure, demo-only & kill-switch safety",
+          "status": "PASS",
+          "evidence": {
+            "duplicate": false,
+            "demo_only": true,
+            "kill_switch": false,
+            "exposure_after": 0.5,
+            "max_exposure": 5.0
+          },
+          "detail": ""
+        },
+        {
+          "id": "G10_SIMULATION_SAMPLE_CALIBRATION",
+          "name": "Adequate simulation sample & OOS calibration beats baseline",
+          "status": "PASS",
+          "evidence": {
+            "n_simulations": 10000
+          },
+          "detail": ""
+        }
+      ],
+      "gate_pass_rate": 0.75,
+      "threshold": 0.75,
+      "failed_gates": [
+        "G02_PRICE_LIQUIDITY"
+      ],
+      "decision": "NO_TRADE",
+      "surface": "projection",
+      "prereg_ok": true,
+      "stake": null,
+      "reasoning": "No team ratings yet for Milwaukee/Oklahoma City (need >=3 verified finals each); projection only. | 3/4 applicable gates passed (75.0%); threshold 75%; hard-veto failures: ['G02_PRICE_LIQUIDITY']; decision=NO_TRADE.",
+      "snapshot": {
+        "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+        "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+        "title": "Oklahoma City wins",
+        "status": "active",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "mid_usd": 0.0,
+        "volume_fp": 0.0,
+        "open_interest_fp": 0.0,
+        "open_time": "2026-12-25T21:06:23Z",
+        "created_time": "2026-12-25T20:38:23.937548Z",
+        "close_time": "2027-01-01T01:00:00Z",
+        "retrieved_at": "2026-12-25T21:08:12+00:00",
+        "seconds_since_open": 109,
+        "seconds_since_created": 1788,
+        "seconds_to_close": null
+      },
+      "retrieved_at": "2026-12-25T21:08:12+00:00"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+      "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+      "event_type": "sports_nba",
+      "title": "Milwaukee wins",
+      "side": "yes",
+      "price": 0.0,
+      "yes_bid": 0.0,
+      "yes_ask": 0.0,
+      "p_a": null,
+      "p_b": null,
+      "p_market": null,
+      "disagreement": null,
+      "blended_p": null,
+      "seconds_since_open": 109,
+      "open_time": "2026-12-25T21:06:23Z",
+      "close_time": "2027-01-01T01:00:00Z",
+      "event_start": "2026-12-30T04:00:00Z",
+      "gates": [
+        {
+          "id": "G01_FRESHNESS_PROVENANCE",
+          "name": "Data fresh & from official/verified source",
+          "status": "PASS",
+          "evidence": {
+            "age_hours": 0.0,
+            "max_age_hours": 6,
+            "source_official": true
+          },
+          "detail": "Stale or unverified data must never produce a bet."
+        },
+        {
+          "id": "G02_PRICE_LIQUIDITY",
+          "name": "Tradable price with acceptable spread & liquidity",
+          "status": "FAIL",
+          "evidence": {
+            "bid": 0.0,
+            "ask": 0.0
+          },
+          "detail": "No usable two-sided price."
+        },
+        {
+          "id": "G03_NET_EDGE_AFTER_FEES",
+          "name": "Positive EV after fees & spread",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G04_ESTIMATOR_AGREEMENT",
+          "name": "Two independent estimators agree",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G05_OOS_STRATEGY_PRECISION",
+          "name": "Strategy precision proven out-of-sample",
+          "status": "NA",
+          "evidence": {
+            "n": null
+          },
+          "detail": "Insufficient OOS sample: evidence only, cannot pass."
+        },
+        {
+          "id": "G06_LUCK_NOT_OUTSIDE_NOISE",
+          "name": "Luck z-score inside noise band",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G07_REST_TRAVEL_INJURY",
+          "name": "Rest / travel / injury acceptable",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G08_MARKET_PRIOR_SANITY",
+          "name": "Model vs market sanity gap",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G09_DUPLICATE_EXPOSURE_SAFETY",
+          "name": "No duplicate order; exposure, demo-only & kill-switch safety",
+          "status": "PASS",
+          "evidence": {
+            "duplicate": false,
+            "demo_only": true,
+            "kill_switch": false,
+            "exposure_after": 0.5,
+            "max_exposure": 5.0
+          },
+          "detail": ""
+        },
+        {
+          "id": "G10_SIMULATION_SAMPLE_CALIBRATION",
+          "name": "Adequate simulation sample & OOS calibration beats baseline",
+          "status": "PASS",
+          "evidence": {
+            "n_simulations": 10000
+          },
+          "detail": ""
+        }
+      ],
+      "gate_pass_rate": 0.75,
+      "threshold": 0.75,
+      "failed_gates": [
+        "G02_PRICE_LIQUIDITY"
+      ],
+      "decision": "NO_TRADE",
+      "surface": "projection",
+      "prereg_ok": true,
+      "stake": null,
+      "reasoning": "No team ratings yet for Milwaukee/Oklahoma City (need >=3 verified finals each); projection only. | 3/4 applicable gates passed (75.0%); threshold 75%; hard-veto failures: ['G02_PRICE_LIQUIDITY']; decision=NO_TRADE.",
+      "snapshot": {
+        "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+        "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+        "title": "Milwaukee wins",
+        "status": "active",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "mid_usd": 0.0,
+        "volume_fp": 0.0,
+        "open_interest_fp": 0.0,
+        "open_time": "2026-12-25T21:06:23Z",
+        "created_time": "2026-12-25T20:38:23.937548Z",
+        "close_time": "2027-01-01T01:00:00Z",
+        "retrieved_at": "2026-12-25T21:08:12+00:00",
+        "seconds_since_open": 109,
+        "seconds_since_created": 1788,
+        "seconds_to_close": null
+      },
+      "retrieved_at": "2026-12-25T21:08:12+00:00"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+      "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+      "event_type": "sports_nba",
+      "title": "Los Angeles L wins",
+      "side": "yes",
+      "price": 1.0,
+      "yes_bid": 0.0,
+      "yes_ask": 1.0,
+      "p_a": null,
+      "p_b": null,
+      "p_market": null,
+      "disagreement": null,
+      "blended_p": null,
+      "seconds_since_open": 109,
+      "open_time": "2026-12-25T21:06:23Z",
+      "close_time": "2027-01-01T03:30:00Z",
+      "event_start": "2026-12-30T06:30:00Z",
+      "gates": [
+        {
+          "id": "G01_FRESHNESS_PROVENANCE",
+          "name": "Data fresh & from official/verified source",
+          "status": "PASS",
+          "evidence": {
+            "age_hours": 0.0,
+            "max_age_hours": 6,
+            "source_official": true
+          },
+          "detail": "Stale or unverified data must never produce a bet."
+        },
+        {
+          "id": "G02_PRICE_LIQUIDITY",
+          "name": "Tradable price with acceptable spread & liquidity",
+          "status": "FAIL",
+          "evidence": {
+            "bid": 0.0,
+            "ask": 1.0,
+            "spread": 1.0,
+            "liquid": false
+          },
+          "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
+        },
+        {
+          "id": "G03_NET_EDGE_AFTER_FEES",
+          "name": "Positive EV after fees & spread",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G04_ESTIMATOR_AGREEMENT",
+          "name": "Two independent estimators agree",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G05_OOS_STRATEGY_PRECISION",
+          "name": "Strategy precision proven out-of-sample",
+          "status": "NA",
+          "evidence": {
+            "n": null
+          },
+          "detail": "Insufficient OOS sample: evidence only, cannot pass."
+        },
+        {
+          "id": "G06_LUCK_NOT_OUTSIDE_NOISE",
+          "name": "Luck z-score inside noise band",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G07_REST_TRAVEL_INJURY",
+          "name": "Rest / travel / injury acceptable",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G08_MARKET_PRIOR_SANITY",
+          "name": "Model vs market sanity gap",
+          "status": "NA",
+          "evidence": {},
+          "detail": ""
+        },
+        {
+          "id": "G09_DUPLICATE_EXPOSURE_SAFETY",
+          "name": "No duplicate order; exposure, demo-only & kill-switch safety",
+          "status": "PASS",
+          "evidence": {
+            "duplicate": false,
+            "demo_only": true,
+            "kill_switch": false,
+            "exposure_after": 0.5,
+            "max_exposure": 5.0
+          },
+          "detail": ""
+        },
+        {
+          "id": "G10_SIMULATION_SAMPLE_CALIBRATION",
+          "name": "Adequate simulation sample & OOS calibration beats baseline",
+          "status": "PASS",
+          "evidence": {
+            "n_simulations": 10000
+          },
+          "detail": ""
+        }
+      ],
+      "gate_pass_rate": 0.75,
+      "threshold": 0.75,
+      "failed_gates": [
+        "G02_PRICE_LIQUIDITY"
+      ],
+      "decision": "NO_TRADE",
+      "surface": "projection",
+      "prereg_ok": true,
+      "stake": null,
+      "reasoning": "No team ratings yet for Houston/Los Angeles L (need >=3 verified finals each); projection only. | 3/4 applicable gates passed (75.0%); threshold 75%; hard-veto failures: ['G02_PRICE_LIQUIDITY']; decision=NO_TRADE.",
+      "snapshot": {
+        "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+        "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+        "title": "Los Angeles L wins",
+        "status": "active",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 1.0,
+        "last_price_usd": 0.0,
+        "mid_usd": 0.5,
+        "volume_fp": 0.0,
+        "open_interest_fp": 0.0,
+        "open_time": "2026-12-25T21:06:23Z",
+        "created_time": "2026-12-25T20:38:23.910073Z",
+        "close_time": "2027-01-01T03:30:00Z",
+        "retrieved_at": "2026-12-25T21:08:12+00:00",
+        "seconds_since_open": 109,
+        "seconds_since_created": 1788,
+        "seconds_to_close": null
+      },
+      "retrieved_at": "2026-12-25T21:08:12+00:00"
+    }
+  ],
+  "bets": [],
+  "rejected_count": 3,
+  "settled": [],
+  "ledger_chain": {
+    "ok": true,
+    "entries": 0,
+    "head_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "jumps": [],
+  "parlays": [],
+  "injury_banner": {},
+  "rankings": {},
+  "open_questions": [
+    "Does estimator disagreement predict losses better than gate pass-rate alone? (needs >=100 settled demo trades)",
+    "What is the measured rho between same-game player-prop legs, and does copula pricing beat naive-product pricing OOS?",
+    "How many seconds after an NWS forecast revision does the Kalshi weather price reach its new level (reaction latency)?",
+    "Is the 75% gate threshold optimal OOS, or does walk-forward evidence favour 70%/80%?",
+    "Does pinning HCA to the measured home-win rate beat freely-fitted HCA out-of-sample (log-loss)?",
+    "How large is the weather forecast-error sd by city/season, and does calibrating it improve weather-contract log-loss vs market?",
+    "Do back-to-back / 3-in-4 / travel-distance adjustments improve estimator B log-loss, or are they already in the market price?",
+    "Which injury-status changes (OUT->DOUBTFUL etc.) move prices >=$0.10, and how fast?",
+    "For NFL/NCAAF, does player-prop empirical hit-rate (last-10) beat the normal-model probability OOS?",
+    "Are sharp >=$0.10 jumps followed by reversal or continuation in the next hour? (price-time momentum vs overreaction)"
+  ],
+  "flagged": "See docs/limitations_and_flagged_review__sh511671696d86147b.md \u2014 flagged items are published, never hidden."
+}
