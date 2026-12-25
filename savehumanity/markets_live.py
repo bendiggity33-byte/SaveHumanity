@@ -211,9 +211,17 @@ def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
     }
     p = Path(out); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(snapshot, indent=2))
-    first_open = [m for m in markets
-                  if str(m.get("status", "open")) in ("open", "active")
-                  and m.get("ticker")]
+    def _rank(m: dict) -> int:
+        t = str(m.get("ticker", ""))
+        for i, hint in enumerate(("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
+                                  "KXNCAAMBGAME", "KXHIGHNY", "KXBTC", "KXCPI")):
+            if t.startswith(hint):
+                return i
+        return 99
+    first_open = sorted(
+        [m for m in markets
+         if str(m.get("status", "open")) in ("open", "active") and m.get("ticker")],
+        key=_rank)
     return {"status": "ok", "fetched": len(markets), "mapped": mapped,
             "series_probes": probes, "first_open": first_open[:400],
             "unmapped": unmapped, "detail": detail, "snapshot": str(p),

@@ -321,8 +321,10 @@ class KalshiDemoClient:
             "source_exchange_shard": int(source),
             "destination_exchange_shard": int(destination),
             "amount": int(amount_cents) * 100,          # centicents
-            "source_account_type": "event_contract",
-            "destination_account_type": "event_contract",
+            # the API validates `source`/`destination` as an exchange instance:
+            # "event_contract" (Predictions) or "margined"
+            "source": "event_contract",
+            "destination": "event_contract",
             # the API requires a real UUID; reuse only to retry the SAME request
             "client_transfer_id": client_transfer_id or str(uuid.uuid4()),
         }

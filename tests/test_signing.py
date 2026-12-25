@@ -202,7 +202,8 @@ def test_shard_transfer_body_uses_centicents():
     assert sent["body"]["amount"] == 10000     # centicents: 1 USD = 10,000
     assert sent["body"]["source_exchange_shard"] == 0
     assert sent["body"]["destination_exchange_shard"] == 3
-    assert sent["body"]["source_account_type"] == "event_contract"
+    assert sent["body"]["source"] == "event_contract"
+    assert sent["body"]["destination"] == "event_contract"
 
 
 class _HTTP429(Exception):
