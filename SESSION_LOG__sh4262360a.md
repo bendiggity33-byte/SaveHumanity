@@ -87,3 +87,20 @@ profitability. Paper and verified-demo surfaces are deliberately separate.
   assumptions requiring official out-of-sample calibration.
 - GitHub Pages deployment and central master-link integration are outside this claim;
   no deployment or central-link update is claimed.
+
+## GitHub PR/check addendum
+
+- Pushed commit `a2fd2a8` and opened [PR #93](https://github.com/bendiggity33-byte/SaveHumanity/pull/93).
+  GitHub API verification confirmed the branch-local index and session log are present.
+- GitHub reported five checks passing and the legacy `test` check failing. The failing
+  workflow is `.github/workflows/ci.yml`, which runs the full pytest suite; the local
+  equivalent has the single shared registry-freshness failure above. The remote failed
+  log download returned EOF, so the exact remote error was not independently read.
+- The auth-named job belongs to another agent's `arena-11840982` workflow and its auth
+  step uses `continue-on-error`. Its passing job status is **not** proof of Kalshi
+  authentication. The synthetic-regression job in that workflow is also not this
+  package's 22-test suite; the focused local result above is the verified result for
+  this harness.
+- No order, credential exposure, central master-link update, or Pages deployment was
+  performed. PR #93 remains open for integration review rather than being merged with
+  the known shared-suite failure.

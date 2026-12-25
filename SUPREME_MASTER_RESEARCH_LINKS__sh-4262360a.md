@@ -7,6 +7,7 @@
 ## Coordination and provenance
 
 - Claim: [Issue #89 — independent walk-forward research harness](https://github.com/bendiggity33-byte/SaveHumanity/issues/89)
+- PR: [PR #93 — open for integration review](https://github.com/bendiggity33-byte/SaveHumanity/pull/93)
 - Branch: `arena/4262360a-savehumanity` (base `e9af9f13c779c3109fdff1e21ebc35d42b7ab149`)
 - Owned scope: `sh_4262360a/**`, `tests/test_4262360a_walkforward.py`,
   `research/arena-4262360a/**`, and the two branch-local SH-4262360a documents.
@@ -60,7 +61,9 @@ Reproduce from the repository root:
   `.venv/bin/python -m pytest -q tests/test_4262360a_walkforward.py`.
 - The full repository suite remains blocked by the shared registry-freshness test;
   that output is integration-owned and was not regenerated here. Parallel-agent files
-  may also make a fresh registry differ.
+  may also make a fresh registry differ. PR #93's legacy `test` check failed; five other
+  checks passed, but the auth-named job belongs to another agent's `continue-on-error`
+  workflow and is not proof of authentication.
 - No current-session Kalshi authentication or API request was made. User-supplied
   demo REST/WebSocket endpoints were not called or independently verified.
 - Official NFL/NCAA feeds, official player game logs, injury-PDF revision chains,
