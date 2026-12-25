@@ -7,6 +7,11 @@ name: Kalshi demo — read-only auth check (FIRST RUN)
 
 on:
   workflow_dispatch:
+  push:
+    branches: ["arena/**"]
+    paths:
+      - ".github/workflows/kalshi-demo-auth-check.yml"
+      - "savehumanity/**"
 
 permissions:
   contents: read
