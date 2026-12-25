@@ -155,16 +155,27 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
             "g.source AS game_source FROM markets m "
             "LEFT JOIN games g ON g.game_id=m.game_id WHERE m.ticker=?",
             (r["ticker"],)).fetchone()
-        # Never carry synthetic linkage into a live row. For an existing live
-        # row, preserve only linkage that is not attached to a synthetic game.
+        # Never carry synthetic or orphaned linkage into a live row. Use an
+        # UPSERT rather than INSERT OR REPLACE so verified linkage can survive
+        # a refresh without being deleted and recreated implicitly.
         preserve = bool(existing and existing["source"] == "kalshi_demo"
                         and existing["game_id"] is not None
                         and existing["game_source"] not in (None, "SEED_SYNTHETIC"))
         conn.execute(
-            "INSERT OR REPLACE INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
+            "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
             "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,"
             "side_team,line,source,retrieved_at) "
-            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(ticker) DO UPDATE SET "
+            "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
+            "title=excluded.title, category=excluded.category, "
+            "league=COALESCE(excluded.league, markets.league), "
+            "yes_bid=excluded.yes_bid, yes_ask=excluded.yes_ask, yes_mid=excluded.yes_mid, "
+            "last_price=excluded.last_price, open_interest=excluded.open_interest, "
+            "volume=excluded.volume, close_time=excluded.close_time, "
+            "game_id=excluded.game_id, market_kind=excluded.market_kind, "
+            "side_team=excluded.side_team, line=excluded.line, "
+            "source=excluded.source, retrieved_at=excluded.retrieved_at",
             (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
              existing["league"] if preserve and existing["league"] else r["league"],
              r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],

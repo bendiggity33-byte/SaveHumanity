@@ -1,10 +1,6 @@
 # DAILY PARLAYS — 9-OF-10 LEGS, MEASURED-RHO PRICING
 
-<<<<<<<< HEAD:reports/snapshots/PARLAYS__sh-2e757f3c589be2b7.md
-_Generated 2026-12-25 22:53:48Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
-========
-_Generated 2026-12-25 22:53:24Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
->>>>>>>> origin/main:reports/snapshots/PARLAYS__sh-428fb906555d6b60.md
+_Generated 2026-12-25 23:24:27Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 

@@ -184,7 +184,7 @@ def test_market_refresh_clears_orphaned_linkage(tmp_path):
     conn = connect(tmp_path / "orphan.db")
     ticker = "KXNBAGAME-TEST"
     _insert_market(conn, ticker, "kalshi_demo")
-    conn.execute("UPDATE markets SET game_id=NULL WHERE ticker=?", (ticker,))
+    conn.execute("UPDATE markets SET game_id='MISSING' WHERE ticker=?", (ticker,))
     ingest_kalshi_markets(conn, _MarketClient(_raw_market(ticker)), CFG, {"errors": []})
     row = conn.execute("SELECT game_id,market_kind,side_team FROM markets WHERE ticker=?", (ticker,)).fetchone()
     assert tuple(row) == (None, None, None)
