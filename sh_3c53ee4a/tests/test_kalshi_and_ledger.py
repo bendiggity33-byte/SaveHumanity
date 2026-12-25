@@ -62,6 +62,39 @@ class TestKalshiSigning(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             KalshiDemoClient(Config(kalshi_base_url="https://external-api.kalshi.com/trade-api/v2"))
 
+    def test_load_private_key_encodings(self):
+        """Secret-storage variants seen in CI: plain PEM, literal-\\n PEM,
+        quoted PEM, base64(DER), base64(PEM) must all load (Ed25519)."""
+        import base64 as _b64
+
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        from cryptography.hazmat.primitives import serialization
+        from savehumanity.kalshi.signing import load_private_key
+
+        key = Ed25519PrivateKey.generate()
+        pem = key.private_bytes(serialization.Encoding.PEM,
+                                serialization.PrivateFormat.PKCS8,
+                                serialization.NoEncryption()).decode()
+        der = key.private_bytes(serialization.Encoding.DER,
+                                serialization.PrivateFormat.PKCS8,
+                                serialization.NoEncryption())
+        variants = {
+            "plain_pem": pem,
+            "literal_backslash_n": pem.replace("\n", "\\n"),
+            "quoted_pem": '"' + pem.replace("\n", "\\n") + '"',
+            "crlf_pem": pem.replace("\n", "\r\n"),
+            "base64_der": _b64.b64encode(der).decode(),
+            "base64_pem": _b64.b64encode(pem.encode()).decode(),
+        }
+        pub = key.public_key().public_bytes(
+            serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        for name, secret in variants.items():
+            with self.subTest(variant=name):
+                loaded = load_private_key(secret)
+                raw = loaded.public_key().public_bytes(
+                    serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+                self.assertEqual(raw, pub)
+
     def test_create_order_uses_v2_endpoint_and_id(self):
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
         from cryptography.hazmat.primitives import serialization

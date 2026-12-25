@@ -39,18 +39,76 @@ def build_auth_headers(key_id: str, private_key, method: str, path: str, timesta
     }
 
 
+def normalize_pem(pem: str) -> str:
+    """Repair common secret-storage mangling (literal \\n, quotes, CRLF).
+
+    Learned from CI evidence 2026-12-25: the repo's Kalshi secret needed
+    DER/base64 fallbacks and framing repair; plain-PEM-only loading failed
+    the auth-check step while other sessions' checks passed. Key material
+    is never logged — only framing is repaired.
+    """
+    text = (pem or "").strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ("'", '"'):
+        text = text[1:-1].strip()
+    text = text.replace("\\\\n", "\n")  # double-escaped first
+    while "\\n" in text:               # literal backslash-n
+        text = text.replace("\\n", "\n")
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
+    return "\n".join(lines) + "\n"
+
+
+def pem_header(pem: str) -> str:
+    """First PEM framing line (structural, safe to log)."""
+    for line in normalize_pem(pem).splitlines():
+        if "BEGIN" in line:
+            return line
+    return "(no PEM BEGIN line found)"
+
+
 def load_private_key(pem: str):
-    """Load a PEM private key (Ed25519 PKCS#8 or RSA PKCS#1/PKCS#8)."""
-    from cryptography.hazmat.primitives.serialization import load_pem_private_key
-    if pem.strip().startswith("-----"):
-        data = pem.encode("utf-8")
-    else:
-        # GitHub Actions secret may be stored base64-encoded or with literal \n
-        text = pem.replace("\\n", "\n")
+    """Load an Ed25519/RSA private key from PEM, literal-\\n PEM, base64(PEM),
+    or base64(DER) secret encodings. Raises ValueError with framing-only
+    diagnostics (never key material) when nothing parses."""
+    from cryptography.hazmat.primitives.serialization import (
+        load_der_private_key,
+        load_pem_private_key,
+    )
+
+    errors: list[str] = []
+    normalized = normalize_pem(pem)
+    try:
+        return load_pem_private_key(normalized.encode("utf-8"), password=None)
+    except Exception as exc:
+        errors.append(f"PEM: {type(exc).__name__}")
+    # Fallbacks: secrets stored as base64 (of DER or of PEM text)
+    compact = "".join((pem or "").split()).strip("'\"")
+    try:
+        decoded = base64.b64decode(compact, validate=False)
+    except Exception as exc:
+        decoded = b""
+        errors.append(f"b64decode: {type(exc).__name__}")
+    if decoded:
+        if b"BEGIN" in decoded:
+            try:
+                return load_pem_private_key(decoded, password=None)
+            except Exception as exc:
+                errors.append(f"b64->PEM: {type(exc).__name__}")
         try:
-            data = text.encode("utf-8")
-            load_pem_private_key(data, password=None)
-            return load_pem_private_key(data, password=None)
-        except Exception:
-            data = base64.b64decode(pem)
-    return load_pem_private_key(data, password=None)
+            return load_der_private_key(decoded, password=None)
+        except Exception as exc:
+            errors.append(f"DER: {type(exc).__name__}")
+        try:
+            body = base64.b64encode(decoded).decode()
+            wrapped = ("\n".join([
+                "-----BEGIN PRIVATE KEY-----",
+                *[body[i:i + 64] for i in range(0, len(body), 64)],
+                "-----END PRIVATE KEY-----", ""]))
+            return load_pem_private_key(wrapped.encode(), password=None)
+        except Exception as exc:
+            errors.append(f"DER-as-PEM: {type(exc).__name__}")
+    raise ValueError(
+        f"Could not parse Kalshi private key (header: {pem_header(pem)}; "
+        f"attempts: {'; '.join(errors)}; compact_len={len(compact)}). "
+        "Re-copy the full PEM block from Kalshi demo API settings."
+    )
