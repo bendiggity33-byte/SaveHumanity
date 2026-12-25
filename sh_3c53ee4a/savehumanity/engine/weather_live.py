@@ -62,8 +62,14 @@ def parse_threshold_f(title: str) -> float | None:
 def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir: Path,
                   *, fetch_fn=fetch_hourly_forecast) -> dict:
     snapshots_dir.mkdir(parents=True, exist_ok=True)
+    from collections import Counter
+    cat_counts = Counter((getattr(q, "category", "") or "(empty)") for q in markets)
+    series_counts = Counter((getattr(q, "series_ticker", "") or "(empty)") for q in markets)
     summary = {"weather_markets": 0, "snapshots": 0, "revision_events": 0,
-               "lag_events": [], "notes": []}
+               "lag_events": [], "notes": [],
+               "markets_scanned": len(markets),
+               "categories_seen": dict(cat_counts.most_common(15)),
+               "series_seen_top": dict(series_counts.most_common(15))}
     now_s = epoch_s(now_utc())
     seen_cities: dict[str, list] = {}
     by_city: dict[str, list] = {}

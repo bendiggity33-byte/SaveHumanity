@@ -723,7 +723,13 @@ def cmd_weather_track(_args) -> int:
              f"_Generated {now_iso()} UTC · event-time approximation flagged in lag rows_",
              f"- Weather markets seen: {summary['weather_markets']}",
              f"- NWS snapshots written: {summary['snapshots']}",
-             f"- Revision hourpoints (temp/PoP diffs): {summary['revision_events']}", ""]
+             f"- Revision hourpoints (temp/PoP diffs): {summary['revision_events']}",
+             f"- Markets scanned: {summary.get('markets_scanned', 0)}", ""]
+    if summary.get("categories_seen"):
+        lines.append(f"- Categories seen: {summary['categories_seen']}")
+    if summary.get("series_seen_top"):
+        lines.append(f"- Series seen (top): {summary['series_seen_top']}")
+    lines.append("")
     if summary["lag_events"]:
         lines += ["| Ticker | City | Revisions | Median half-reaction (min) |",
                   "|---|---|---:|---:|"]
