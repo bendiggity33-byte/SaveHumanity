@@ -2,11 +2,11 @@
  "city": "chicago",
  "lat": 41.8781,
  "lon": -87.6298,
- "retrieved_iso": "2026-12-25T23:13:47Z",
+ "retrieved_iso": "2026-12-25T23:30:40Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast/hourly",
-  "retrieved_at": "2026-12-25T23:13:47Z",
-  "sha256": "b65c196e9e8e2d18abe00688942c3b1800db2e13d55f6c9736bd765b61b1e579",
+  "retrieved_at": "2026-12-25T23:30:40Z",
+  "sha256": "dffcfa52369523b0733e050713c86595a9d0914cec33b331061db6759229a387",
   "http_status": 200,
   "official": true
  },
