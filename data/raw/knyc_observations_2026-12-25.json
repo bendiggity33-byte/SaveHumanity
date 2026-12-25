@@ -1,0 +1,179 @@
+{
+  "station": "KNYC (New York City, Central Park ASOS)",
+  "source_url": "https://api.weather.gov/stations/KNYC/observations?start=2026-12-25T05:00:00Z&end=2026-12-26T05:00:00Z",
+  "local_day": "2026-12-25 America/New_York (EST, UTC-5): 05:00Z to 05:00Z next day",
+  "retrieval_method": "fetch_page (Arena), chunks 0-9 read 2026-12-25 ~23:31Z. Feed starts at 05:11Z; no record between 05:00 and 05:11Z.",
+  "coverage_through_utc": "2026-12-25T22:51:00Z",
+  "not_covered": "22:51Z to 05:00Z next day (about 6 h, forecast to cool to ~33-37 F). The official NWS daily climate report (CLI) for Dec 25 is not yet read.",
+  "observed_max_f_so_far": 54,
+  "observed_max_c_so_far": 12.2,
+  "observed_max_time_utc": "2026-12-25T05:11:00Z",
+  "conversion": "F = C*9/5+32, then rounded to whole degrees; ASOS reports whole F, so 12.2 C -> 54 F",
+  "observations": [
+    {
+      "time_utc": "2026-12-25T05:11:00Z",
+      "temp_c": 12.2,
+      "temp_f": 54
+    },
+    {
+      "time_utc": "2026-12-25T05:28:00Z",
+      "temp_c": 11.7,
+      "temp_f": 53
+    },
+    {
+      "time_utc": "2026-12-25T05:42:00Z",
+      "temp_c": 11.1,
+      "temp_f": 52
+    },
+    {
+      "time_utc": "2026-12-25T05:51:00Z",
+      "temp_c": 10.6,
+      "temp_f": 51
+    },
+    {
+      "time_utc": "2026-12-25T06:10:00Z",
+      "temp_c": 10.6,
+      "temp_f": 51
+    },
+    {
+      "time_utc": "2026-12-25T06:22:00Z",
+      "temp_c": 10.6,
+      "temp_f": 51
+    },
+    {
+      "time_utc": "2026-12-25T06:29:00Z",
+      "temp_c": 10.6,
+      "temp_f": 51
+    },
+    {
+      "time_utc": "2026-12-25T06:51:00Z",
+      "temp_c": 10.0,
+      "temp_f": 50
+    },
+    {
+      "time_utc": "2026-12-25T07:07:00Z",
+      "temp_c": 10.0,
+      "temp_f": 50
+    },
+    {
+      "time_utc": "2026-12-25T07:14:00Z",
+      "temp_c": 10.0,
+      "temp_f": 50
+    },
+    {
+      "time_utc": "2026-12-25T07:39:00Z",
+      "temp_c": 9.4,
+      "temp_f": 49
+    },
+    {
+      "time_utc": "2026-12-25T07:51:00Z",
+      "temp_c": 8.9,
+      "temp_f": 48
+    },
+    {
+      "time_utc": "2026-12-25T08:40:00Z",
+      "temp_c": 7.8,
+      "temp_f": 46
+    },
+    {
+      "time_utc": "2026-12-25T08:51:00Z",
+      "temp_c": 7.2,
+      "temp_f": 45
+    },
+    {
+      "time_utc": "2026-12-25T09:13:00Z",
+      "temp_c": 7.2,
+      "temp_f": 45
+    },
+    {
+      "time_utc": "2026-12-25T09:47:00Z",
+      "temp_c": 7.0,
+      "temp_f": 45
+    },
+    {
+      "time_utc": "2026-12-25T09:51:00Z",
+      "temp_c": 6.7,
+      "temp_f": 44
+    },
+    {
+      "time_utc": "2026-12-25T10:29:00Z",
+      "temp_c": 6.7,
+      "temp_f": 44
+    },
+    {
+      "time_utc": "2026-12-25T11:00:00Z",
+      "temp_c": 5.6,
+      "temp_f": 42
+    },
+    {
+      "time_utc": "2026-12-25T11:51:00Z",
+      "temp_c": 5.0,
+      "temp_f": 41
+    },
+    {
+      "time_utc": "2026-12-25T12:51:00Z",
+      "temp_c": 5.0,
+      "temp_f": 41
+    },
+    {
+      "time_utc": "2026-12-25T13:29:00Z",
+      "temp_c": 4.4,
+      "temp_f": 40
+    },
+    {
+      "time_utc": "2026-12-25T13:40:00Z",
+      "temp_c": 4.4,
+      "temp_f": 40
+    },
+    {
+      "time_utc": "2026-12-25T13:51:00Z",
+      "temp_c": 4.4,
+      "temp_f": 40
+    },
+    {
+      "time_utc": "2026-12-25T14:51:00Z",
+      "temp_c": 2.8,
+      "temp_f": 37
+    },
+    {
+      "time_utc": "2026-12-25T15:51:00Z",
+      "temp_c": 2.2,
+      "temp_f": 36
+    },
+    {
+      "time_utc": "2026-12-25T16:51:00Z",
+      "temp_c": 3.3,
+      "temp_f": 38
+    },
+    {
+      "time_utc": "2026-12-25T17:51:00Z",
+      "temp_c": 3.9,
+      "temp_f": 39
+    },
+    {
+      "time_utc": "2026-12-25T18:51:00Z",
+      "temp_c": 2.8,
+      "temp_f": 37
+    },
+    {
+      "time_utc": "2026-12-25T19:51:00Z",
+      "temp_c": 2.8,
+      "temp_f": 37
+    },
+    {
+      "time_utc": "2026-12-25T20:51:00Z",
+      "temp_c": 2.8,
+      "temp_f": 37
+    },
+    {
+      "time_utc": "2026-12-25T21:51:00Z",
+      "temp_c": 2.8,
+      "temp_f": 37
+    },
+    {
+      "time_utc": "2026-12-25T22:51:00Z",
+      "temp_c": 2.8,
+      "temp_f": 37
+    }
+  ]
+}

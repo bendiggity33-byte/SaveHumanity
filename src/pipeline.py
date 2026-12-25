@@ -11,6 +11,7 @@ import argparse
 import json
 import logging
 import time
+from datetime import datetime, timezone
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -73,14 +74,24 @@ def run(allow_trading: bool = False, do_props: bool = True) -> dict:
     # 3. real Kalshi markets from the verified cache: no independent model => logged rejection
     markets = collect_kalshi_events(engine_fetcher())
     unmodelled = []
+    from src.prior import fit_blend_weight
+    blend_fit = fit_blend_weight([], [], [], min_n=100)   # no settled OOS pairs yet
     for mk in markets:
         mid = mk.mid
+        # The mid is used only as a placeholder so the decision is still logged. The
+        # edge is zero by construction, and the estimator gate rejects it.
         sim = {"estimator": {"prob_yes": mid, "confidence": 0.0, "disagreement": 1.0,
                              "agreement": 0.0, "estimators": {}}}
-        d = engine.decide(mk, "YES", mid, sim=sim, seconds_to_resolve=None, rho=0.0)
+        secs = None
+        if mk.close_time:
+            close = datetime.fromisoformat(mk.close_time.replace("Z", "+00:00"))
+            secs = (close - datetime.now(timezone.utc)).total_seconds()
+        d = engine.decide(mk, "YES", mid, sim=sim, seconds_to_resolve=secs, rho=0.0)
         res = executor.execute(d)
         unmodelled.append({"market": mk.ticker, "mid": round(mid, 4), "status": res.status,
-                           "reason": "no independent estimator for this market; estimator gate fails"})
+                           "reason": ("no independent estimator; market mid is the only prior, so edge = 0 by "
+                                      "construction. Market-anchored blend: "
+                                      + ("fitted" if blend_fit else "NO MEASURED WEIGHT (n<100 settled OOS)"))})
         LOG.info("kalshi %s -> %s", mk.ticker, res.status)
 
     # 4. weather: the only market family with an independent model in this build

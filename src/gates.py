@@ -7,7 +7,7 @@ value so the reasoning is auditable in the report.
 Rules enforced by :func:`evaluate`:
 
 * a strategy places a trade only when at least ``pass_fraction`` of its gates
-  pass (default 0.60) and **no hard gate** fails;
+  pass (default 0.75) and **no hard gate** fails;
 * ``MIN_GATES`` gates are required to even be considered (we aim for 10);
 * hard gates (``hard=True``) are vetoes - they can never be outvoted;
 * every evaluation is logged, including rejected opportunities, so the report
@@ -144,16 +144,26 @@ def price_gate(min_price: float = 0.10, max_price: float = 0.90) -> Gate:
 
 
 def uncertainty_gate(max_sigma: float = 0.18) -> Gate:
+    """Probability-scale uncertainty (sd of the win probability), NOT margin points.
+
+    Missing sigma fails (no estimate => no evidence of low uncertainty).
+    Value = 1 - sigma/max_sigma (unclamped), threshold 0 => pass iff sigma <= max_sigma.
+    """
     def _g(o: Opportunity):
-        sigma = o.stats.get("sigma", 0.0)
-        return max(0.0, 1.0 - sigma / max_sigma), 0.5, f"sigma {sigma:.4f}"
+        sigma = o.stats.get("sigma")
+        if sigma is None:
+            return -1.0, 0.0, "sigma missing (no probability-scale uncertainty)"
+        # unclamped: sigma above max gives a negative value, which fails
+        return 1.0 - sigma / max_sigma, 0.0, f"prob sd {sigma:.4f} (max {max_sigma})"
     _g.name = "uncertainty"
     return _g
 
 
 def rest_gate(min_rest: float = 0.5) -> Gate:
     def _g(o: Opportunity):
-        rest = o.stats.get("rest_factor", 1.0)
+        rest = o.stats.get("rest_factor")
+        if rest is None:
+            return 0.0, min_rest, "rest factor missing (no official schedule for this game)"
         return rest, min_rest, f"rest factor {rest:.3f}"
     _g.name = "rest"
     return _g
@@ -161,7 +171,9 @@ def rest_gate(min_rest: float = 0.5) -> Gate:
 
 def home_gate(min_home: float = 0.5) -> Gate:
     def _g(o: Opportunity):
-        home = o.stats.get("home_factor", 1.0)
+        home = o.stats.get("home_factor")
+        if home is None:
+            return 0.0, min_home, "home factor missing (no measured home-win rate)"
         return home, min_home, f"home factor {home:.3f}"
     _g.name = "home"
     return _g
@@ -169,7 +181,7 @@ def home_gate(min_home: float = 0.5) -> Gate:
 
 def sample_size_gate(min_n: int = 30) -> Gate:
     def _g(o: Opportunity):
-        n = o.stats.get("sample_n", 0)
+        n = o.stats.get("sample_n", 0) or 0
         return min(1.0, n / float(min_n)), 0.5, f"sample n={n}"
     _g.name = "sample_size"
     return _g
@@ -191,18 +203,26 @@ def concentration_gate(max_units: float = 1.0) -> Gate:
 
 
 def zscore_gate(max_abs_z: float = 2.0) -> Gate:
+    """Refuse to lean on a team outside the noise band: pass iff |luck z| <= max_abs_z.
+
+    Missing z fails. Value = 1 - |z|/max_abs_z (unclamped), threshold 0.
+    """
     def _g(o: Opportunity):
-        z = o.stats.get("luck_zscore", 0.0)
-        return 1.0 - min(1.0, abs(z) / max_abs_z), 0.5, f"luck z {z:.3f}"
+        z = o.stats.get("luck_zscore")
+        if z is None:
+            return -1.0, 0.0, "luck z missing (no team record for this market)"
+        # unclamped: |z| beyond the band gives a negative value, which fails
+        return 1.0 - abs(z) / max_abs_z, 0.0, f"luck z {z:.3f} (band +/-{max_abs_z})"
     _g.name = "luck_zscore"
     return _g
 
 
 def time_value_gate(min_seconds: float = 60.0) -> Gate:
+    """Pass iff there is a resolution horizon of at least ``min_seconds``. Missing fails."""
     def _g(o: Opportunity):
         secs = o.stats.get("seconds_to_resolve", None)
         if secs is None:
-            return 1.0, 0.5, "no resolution horizon"
+            return 0.0, 1.0, "resolution horizon missing (no close time)"
         return 1.0 if secs >= min_seconds else 0.0, 1.0, f"{secs:.0f}s to resolve"
     _g.name = "time_value"
     return _g
@@ -220,7 +240,13 @@ def correlation_gate(max_abs_rho: float = 0.70) -> Gate:
 # Default gate kit - ten gates per event
 # --------------------------------------------------------------------------
 def default_gate_kit() -> list[tuple[str, Gate, bool]]:
-    """Ten named gates; the third element is ``hard`` (veto)."""
+    """Ten named gates for a sports market; the third element is ``hard`` (veto).
+
+    v3 change (2026-12-25): ``confidence`` (duplicates estimator agreement) was
+    replaced by ``time_value`` (24/7 horizon), and ``home`` was replaced by
+    ``luck_zscore`` (the brief's noise-band refusal). Home advantage now enters
+    the model as a measured parameter, not as a gate.
+    """
     return [
         ("edge", edge_gate(0.05), True),
         ("ev", ev_gate(0.04), True),
@@ -229,9 +255,9 @@ def default_gate_kit() -> list[tuple[str, Gate, bool]]:
         ("price_band", price_gate(0.10, 0.90), False),
         ("uncertainty", uncertainty_gate(0.18), False),
         ("rest", rest_gate(0.50), False),
-        ("home", home_gate(0.50), False),
+        ("luck_zscore", zscore_gate(2.0), False),
         ("sample_size", sample_size_gate(30), False),
-        ("confidence", confidence_gate(0.55), False),
+        ("time_value", time_value_gate(60.0), False),
     ]
 
 

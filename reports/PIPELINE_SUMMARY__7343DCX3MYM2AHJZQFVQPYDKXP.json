@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-25T22:59:39+00:00",
+  "run_utc": "2026-12-25T23:36:47+00:00",
   "freshness": {
     "status": "PASS",
     "bet_surface": "open",
@@ -57,40 +57,40 @@
       "market": "KXELONMARS-99",
       "mid": 0.57,
       "status": "rejected",
-      "reason": "no independent estimator for this market; estimator gate fails"
+      "reason": "no independent estimator; market mid is the only prior, so edge = 0 by construction. Market-anchored blend: NO MEASURED WEIGHT (n<100 settled OOS)"
     },
     {
       "market": "KXNEXTNATOSECGEN-99-KIOH",
       "mid": 0.51,
       "status": "rejected",
-      "reason": "no independent estimator for this market; estimator gate fails"
+      "reason": "no independent estimator; market mid is the only prior, so edge = 0 by construction. Market-anchored blend: NO MEASURED WEIGHT (n<100 settled OOS)"
     },
     {
       "market": "KXNEXTNATOSECGEN-99-KKAL",
       "mid": 0.15,
       "status": "rejected",
-      "reason": "no independent estimator for this market; estimator gate fails"
+      "reason": "no independent estimator; market mid is the only prior, so edge = 0 by construction. Market-anchored blend: NO MEASURED WEIGHT (n<100 settled OOS)"
     },
     {
       "market": "KXNEXTNATOSECGEN-99-BWAL",
       "mid": 0.99,
       "status": "rejected",
-      "reason": "no independent estimator for this market; estimator gate fails"
+      "reason": "no independent estimator; market mid is the only prior, so edge = 0 by construction. Market-anchored blend: NO MEASURED WEIGHT (n<100 settled OOS)"
     }
   ],
   "weather": {
     "event_ticker": "KXHIGHNY-26DEC25",
     "event_date": "2026-12-25",
-    "mu_f": 41.0,
+    "mu_f": null,
     "sigma_f": 3.0,
-    "buckets": 2,
+    "buckets": 3,
     "two_sided_buckets": 0,
-    "sides_evaluated": 4,
+    "sides_evaluated": 0,
     "sides_allowed": 0,
     "orders_sent": 0,
     "observation_log": {
       "path": "data/weather/observations.jsonl",
-      "records": 21,
+      "records": 41,
       "valid": true,
       "broken_at": []
     },
@@ -103,11 +103,11 @@
     "method": "independent"
   },
   "ledger_integrity": {
-    "records": 56,
+    "records": 72,
     "valid": true,
     "broken_at": []
   },
   "report": "/home/user/SaveHumanity/reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.md",
   "weather_report": "/home/user/SaveHumanity/reports/WEATHER_MARKET_INVESTIGATION.md",
-  "elapsed_s": 0.18
+  "elapsed_s": 0.22
 }

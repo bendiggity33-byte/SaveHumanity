@@ -1,5 +1,7 @@
 # SaveHumanity — Supreme Master Research Links
 
+> **Master index of every resource:** [SUPREME_MASTER_RESEARCH_LINKS.md](SUPREME_MASTER_RESEARCH_LINKS.md)
+
 **GITHUB RESEARCH, SIMULATION & ANALYSIS PROJECT** — a self-improving research
 and trading system built on the Kalshi **demo** account. NBA, NFL, NCAA college
 football, and NCAA college basketball, plus Kalshi weather, culture, crypto,
@@ -51,7 +53,7 @@ organized repository structure. See §3 for the file tree.
 | --- | --- | --- |
 | `tools/seed_cache.py` | [link](tools/seed_cache.py) | Installs verified raw fetches into the content cache |
 | `tools/rename_unique.py` | [link](tools/rename_unique.py) | Renames deliverable files to unique content-addressed names |
-| `workflows/research-pipeline.yml` | [link](workflows/research-pipeline.yml) | GitHub Actions: auth check → pipeline → dashboard → Pages |
+| `.github/workflows/research-pipeline.yml` | [link](.github/workflows/research-pipeline.yml) | GitHub Actions: auth check → pipeline → dashboard → Pages |
 
 ## 4. Research Documents & Reports
 
@@ -116,18 +118,27 @@ pipeline.
 Ten gates per event; a trade is placed only when **no hard gate fails** and at
 least **75%** of gates pass (user brief: "allow up to 75% validation gates passed"):
 
-| Gate | Type | What it checks |
-| --- | --- | --- |
-| edge | hard | Model edge ≥ 0.05 |
-| ev | hard | Expected value/unit ≥ 0.04 |
-| estimator_agreement | hard | Two-estimator disagreement ≤ 0.20 |
-| liquidity | hard | Two-sided quote, spread ≤ 0.05 (last-trade prints never count) |
-| price_band | soft | Market price within 0.10–0.90 |
-| uncertainty | soft | Simulation σ within band |
-| rest | soft | Rest/schedule factor (sports; defaults to pass when no schedule data — flagged) |
-| home | soft | Measured home-court factor |
-| sample_size | soft | Enough historical sample |
-| confidence | soft | Estimator confidence |
+| Gate | Type | What it checks | Missing data |
+| --- | --- | --- | --- |
+| edge | hard | Model edge ≥ 0.05 | fails |
+| ev | hard | Expected value/unit ≥ 0.04 | fails |
+| estimator_agreement | hard | Two-estimator disagreement ≤ 0.20 | fails |
+| liquidity | hard | Two-sided quote, spread ≤ 0.05 (last-trade prints never count) | fails |
+| price_band | soft | Market price within 0.10–0.90 | fails |
+| uncertainty | soft | Probability-scale σ ≤ 0.18 (not margin points) | fails |
+| rest | soft | Rest/schedule factor from the official schedule | fails |
+| luck_zscore | soft | Team luck \|z\| ≤ 2.0 (noise band; refuses teams outside it) | fails |
+| sample_size | soft | Historical sample ≥ 30 | fails |
+| time_value | soft | Resolution horizon ≥ 60 s (24/7 horizon) | fails |
+
+v3 change (2026-12-25): `home` (home advantage now enters the model as a
+measured parameter) and `confidence` (duplicates estimator agreement) were
+replaced by `luck_zscore` and `time_value`. Before v3, `rest`, `home`, `uncertainty`,
+`luck_zscore`, and `time_value` defaulted to *pass* on missing data. They now fail.
+Weather uses its own ten-gate kit (`weather_gate_kit`) with `forecast_fresh`.
+
+**Flagged:** the home-advantage constants in `src/estimators.py` (0.60 NBA, etc.) are
+hard-coded placeholders, not measured home-win rates. They are not yet pinned to data.
 
 ## 10. Central GitHub Project & Parallel-Agent Coordination
 
@@ -138,23 +149,31 @@ dashboard, this index) are updated only by the designated integration agent.
 
 ## 11. Flagged for Review
 
-Irregularities and unverified items are published here (not blocking):
+Irregularities and unverified items. They do not block completion. Each has the evidence used.
 
-- **No live Kalshi order has been placed from the sandbox.** Sandbox egress to
-  `demo-api` is blocked and the demo key secrets are not present; trades can only
-  go through the GitHub Actions workflow with `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`.
-- **Weather standard deviations are assumptions**: 3 °F (NWS forecast error) and
-  7 °F (climatology). They must be calibrated against CLINYC history before any
-  weather bet is considered. Kalshi settles on The Weather Company's CLINYC reading, not the NWS grid point.
-- **Weather quotes are one-sided** (yes bid 0.00 / ask 1.00 on the two captured buckets) while last-trade prints show 0.99 on both. The last print is recorded but never used as an executable price.
-- **Sports markets have no independent estimator yet.** Kalshi sports markets are logged as rejections; no sports position can pass estimator agreement.
+**Weather, 2026-12-25 (KXHIGHNY-26DEC25)**
+- **The day's observed high was 54 °F, not the forecast 41 °F.** KNYC ASOS observations peak at 12.2 °C (54 °F) at 05:11Z (00:11 EST). Source: `data/raw/knyc_observations_2026-12-25.json` (fetched from the NWS observations API). The official NWS daily climate report for Dec 25 has **not** been read yet. The observed-max figure covers the day up to 22:51Z. The remaining hours were forecast to cool, but this is not verified.
+- **Estimator A used the wrong number.** It used "41 °F" from a daytime period whose endTime (18:00 local) is corroborated by the current feed, but whose startTime (17:00) was not re-verified. That period is not the day's high. The Dec 25 daytime period is no longer in the NWS feed, so no forecast estimator can be formed for that day. The pipeline now records `NO_NWS_DAYTIME_FORECAST` and decides nothing.
+- **Likely settlement: B53.5 (53–54 °F) YES; T51 and B51.5 NO.** Not traded. The B53.5 book is YES bid 0.00 / ask 0.01, derived from the NO side, so the yes quotes are not two-sided. It fails the price band and the two-sided liquidity gate. The settlement source is The Weather Company CLINYC, which may differ from the ASOS record by 1 °F.
+- **The quoted book is inconsistent.** T51 and B51.5 both show YES ask 0.99 and NO bid 0.01. Those are mutually exclusive outcomes, and the NO sides are quoted at 1.00. The last-trade prints (0.99) look stale. This is a data-quality flag, not a trading signal.
+- **Partial capture.** Only 3 buckets were read from the KXHIGHNY event (T51, B51.5, B53.5). The buckets above 53–54 were not read.
+- **Sigma values are assumptions**: 3 °F for the forecast and 7 °F for climatology. They are not calibrated against CLINYC history.
+- **The NOAA normal (42 °F)** is a 1991–2020 mean, not a same-day forecast.
+
+**Sports and general**
+- **No live Kalshi order has been placed from the sandbox.** Sandbox egress to Kalshi is blocked (TLS EOF) and the demo key secrets cannot be read (`gh secret list` returns 403). Orders can only come from the GitHub Actions workflow (`.github/workflows/research-pipeline.yml`) with `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`.
+- **Workflow path was wrong until this session.** The workflow lived at `workflows/`, which GitHub does not run. It now lives at `.github/workflows/`. Nothing in the workflow had run before the move.
+- **Home-advantage constants are not measured.** The NBA 0.60 and other values in `src/estimators.py` and `src/strategy.py` are placeholders, not pinned to measured home-win rates.
+- **Market-anchored prior is inert.** `src/prior.py` fits the closing-line blend weight by out-of-sample log-loss, but there are 0 settled out-of-sample pairs (minimum 100). Real Kalshi sports markets therefore have no measured blend weight and no independent estimator, so they are logged as rejections.
 - **Simulated fixtures are paper only.** The NBA "pairings" are not scheduled games and have no Kalshi market.
-- **Player props use a proxy line** (points − 1.5) because no sportsbook or per-game log feed is connected. Parlay prices are therefore not market prices.
-- **NFL team statistics page not yet fetched** (listed as `NOT_FETCHED`, non-blocking).
-- **Kansas men's schedule** is the 2026-27 season; NCAA football is the 2026 season (in progress 2026-12-25).
-- **Injury-report PDFs, official finals/quarter-score feed, persistent WebSocket tracker** are not yet connected (see issues #38, #39).
-- **Kalshi event pagination:** KXHIGHNY-26DEC25 was captured for 2 of its buckets with complete fields; the rest is only reachable through the live API in CI.
-- **Rename manifest** keeps the latest mapping per run. Older unique-named copies remain on disk as audit history.
+- **Player props use a proxy line** (points − 1.5), because no book line or per-game log feed is connected. Parlay prices are not market prices.
+- **Ledger count is cumulative.** `ledger_integrity.records` counts every record across all runs, not per run (8, then 16, then 64 as runs were appended). Rejections repeat on each run; only `filled` rows are orders.
+- **The ledger is not published.** `data/db/ledger.jsonl` and `savehumanity.db` are git-ignored runtime state. The hash-chained weather observation log is tracked.
+- **Kalshi WebSocket is not connected** (wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2 is listed, not verified). Issue #39.
+- **GitHub Pages is not verified live.** Enabling Pages is an owner action (#33).
+- **NFL team statistics page not fetched** (`NOT_FETCHED`, non-blocking).
+- **Injury-report PDFs and the official finals/quarter-score feed** are not connected (issues #38, #39; T-22/T-23).
+- **Rename manifest**: each run leaves a new hash-named copy of each generated report. Only the newest copy of each family is kept in `reports/`.
 
 ## 13. Changelog (session 80986f65, 2026-12-25)
 
@@ -169,6 +188,16 @@ Irregularities and unverified items are published here (not blocking):
 - **Dashboard:** freshness banner with per-source retrieval times, weather section, and a Flagged-for-Review list.
 - **Rename tool:** path-keyed snapshots excluded; manifest now merges history.
 - **Tests:** 34 passing (`python -m unittest discover -s tests`).
+
+### v3 (same session, later)
+- **Workflow moved** from `workflows/` to `.github/workflows/`, where GitHub reads it.
+- **Weather:** Dec 25 has no daytime forecast in the current NWS feed. The pipeline no longer crashes. It records `NO_NWS_DAYTIME_FORECAST` and decides nothing. Added an observed-max diagnostic (KNYC, 54 °F), which is not a trading input.
+- **Gates:** `rest`, `home`, `uncertainty`, `luck_zscore`, and `time_value` now **fail** on missing data (they previously passed). The z-score band is 2.0 (the code had a half-scale bug). Uncertainty is on a probability scale, not margin points. The sports kit is `edge, ev, estimator_agreement, liquidity, price_band, uncertainty, rest, luck_zscore, sample_size, time_value`. Fabricated `sample_n=30`, `home=0.60`, and `rest=1.0` defaults were removed.
+- **Prior:** `src/prior.py` fits the market-anchored blend weight by out-of-sample log-loss. It needs ≥100 settled pairs and returns `None` until then.
+- **Pre-registration** is write-once. The rewrite that changed `frozen_at` on each run is fixed.
+- **Master links:** `SUPREME_MASTER_RESEARCH_LINKS.md`, generated by `tools/build_master_links.py`. `tools/verify_links.py` checks the GitHub links.
+- **Raw data:** `kalshi_kxhighny_26dec25.json` and `nws_okx_34_45_forecast.json` were re-transcribed from the 2026-12-25 fetches. Their timestamps are now server-side or upper-bound, not self-set. New `knyc_observations_2026-12-25.json` (official NWS observations).
+- **Tests:** 45 passing (`python -m unittest discover -s tests`).
 
 ## 12. How to Run
 

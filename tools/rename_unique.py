@@ -38,6 +38,7 @@ PATH_KEYED = {
     "data/raw/kalshi_kxhighny_26dec25.json",
     "data/raw/nws_okx_34_45_forecast.json",
     "data/raw/noaa_central_park_dec_max_normals.json",
+    "data/raw/knyc_observations_2026-12-25.json",
 }
 
 EXCLUDE = {
@@ -58,7 +59,7 @@ EXCLUDE = {
     "src/unique_names.py",
     "tools/seed_cache.py",
     "tools/rename_unique.py",
-    "workflows/research-pipeline.yml",
+    ".github/workflows/research-pipeline.yml",
     "data/rename_manifest.json",
 }
 

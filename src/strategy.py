@@ -305,18 +305,19 @@ class StrategyEngine:
         side_taken_prob = prob_yes if side == "YES" else 1 - prob_yes
         side_taken_price = price_yes if side == "YES" else 1 - price_yes
         edge = side_taken_prob - side_taken_price
+        # Every stat is None unless it was MEASURED for this market. Gates treat
+        # None as a failure. (v3: removed fabricated defaults rest=1.0, home=0.60,
+        # sample_n=30, and the points-scale sigma that the uncertainty gate misread.)
+        sim = sim or {}
         stats = {
             "best_bid": market.yes_bid,
             "best_ask": market.yes_ask,
-            "sigma": (sim or {}).get("margin_sigma", LEAGUE.get("nba", {}).get("sigma", 10.0)),
-            "rest_factor": self.snapshots.get("", TeamSnapshotBuild(
-                name="", sport="nba", pts_for=0, pts_against=0, pace=100,
-                recent_ppg=0, recent_pa=0, home_win_rate=0.6, away_win_rate=0.4,
-                rest_factor=1.0, travel_penalty=0.0, luck_zscore=0.0, sample_n=0,
-                injuries_count=0, sigma=10.0)).rest_factor,
-            "home_factor": 0.60,
-            "sample_n": 30,
-            "confidence": (sim or {}).get("estimator", {}).get("confidence", 0.5),
+            "sigma": sim.get("prob_sd"),
+            "rest_factor": sim.get("rest_factor"),
+            "home_factor": sim.get("home_win_rate"),
+            "sample_n": sim.get("sample_n", 0),
+            "luck_zscore": sim.get("luck_zscore"),
+            "confidence": sim.get("estimator", {}).get("confidence", 0.0),
             "seconds_to_resolve": seconds_to_resolve,
             "rho": rho,
         }

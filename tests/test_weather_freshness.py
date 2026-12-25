@@ -106,9 +106,40 @@ class TestWeatherMath(unittest.TestCase):
 
     def test_day_parsing_and_stub_detection(self):
         self.assertEqual(weather._kalshi_day_to_iso("26DEC25"), "2026-12-25")
+        # synthetic: a daytime period lasting 1 hour is a stub
+        stub = {"periods": [{"isDaytime": True, "startTime": "2026-12-25T17:00:00-05:00",
+                             "endTime": "2026-12-25T18:00:00-05:00"}]}
+        self.assertTrue(weather._is_stub_period(stub, "2026-12-25"))
+        # real feed (23:30Z) no longer carries a Dec 25 daytime period
         nws = weather.load_nws()
-        self.assertTrue(weather._is_stub_period(nws, "2026-12-25"))
-        self.assertFalse(weather._is_stub_period(nws, "2026-12-26"))
+        self.assertNotIn("2026-12-25", weather.daytime_highs(nws))
+        self.assertFalse(weather._is_stub_period(nws, "2026-12-25"))
+        self.assertIn("2026-12-26", weather.daytime_highs(nws))
+
+    def test_observed_nowcast_matches_official_observations(self):
+        o = weather.observed_nowcast()
+        self.assertEqual(o["observed_max_f"], 54)
+        self.assertEqual(o["observed_max_c"], 12.2)
+        self.assertEqual(o["time_utc"], "2026-12-25T05:11:00Z")
+        # 12.2 C -> 53.96 F -> 54 F
+        self.assertEqual(round(12.2 * 9 / 5 + 32), 54)
+
+    def test_no_forecast_path_decides_nothing(self):
+        import tempfile
+        class Exec:
+            def execute(self, d):
+                raise AssertionError("must not execute when no forecast exists")
+        # run_weather appends to the observation log; point it at a temp file
+        tmp = Path(tempfile.mkdtemp()) / "obs.jsonl"
+        orig = weather.ObservationLog.__init__.__defaults__
+        weather.ObservationLog.__init__.__defaults__ = (tmp,)
+        try:
+            out = weather.run_weather(Exec(), now=datetime(2026, 12, 25, 23, 40, tzinfo=timezone.utc))
+        finally:
+            weather.ObservationLog.__init__.__defaults__ = orig
+        self.assertEqual(out["status"], "NO_NWS_DAYTIME_FORECAST")
+        self.assertEqual(out["sides_evaluated"], 0)
+        self.assertEqual(out["orders_sent"], 0)
 
     def test_weather_decision_never_allowed_without_independent_estimate(self):
         ev = weather.load_kalshi_event()

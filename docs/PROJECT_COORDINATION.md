@@ -21,7 +21,7 @@ repository; this document is the human-readable mirror and the claim protocol.
 | T-11 | Dashboard (projection vs bet) | done | session arena/80986f65 | `src/dashboard.py` | T-08, T-10 |
 | T-12 | End-to-end pipeline | done | session arena/80986f65 | `src/pipeline.py` | T-01–T-11 |
 | T-13 | Unique file identifiers | done | session arena/80986f65 | `src/unique_names.py`, `tools/rename_unique.py` | — |
-| T-14 | GitHub Actions workflow + Pages | done | session arena/80986f65 | `workflows/research-pipeline.yml` | T-01, T-12 |
+| T-14 | GitHub Actions workflow + Pages | done | session arena/80986f65 | `.github/workflows/research-pipeline.yml` | T-01, T-12 |
 | T-15 | Master research links index | done | session arena/80986f65 | `README.md` | all |
 | T-16 | Tests | done | session arena/80986f65 | `tests/test_system.py`, `tests/test_weather_freshness.py` | all |
 | T-17 | Current-season switch (NBA 2026-27, NCAA-MBB 2026-27) + prior kept as context | done | session arena/80986f65 | `src/sources.py`, `data/raw/nba_*_2027.md`, `data/raw/cbb_kansas_2027.md` | T-02 |

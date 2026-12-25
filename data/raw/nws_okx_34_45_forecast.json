@@ -1,154 +1,170 @@
 {
-  "retrieved_utc": "2026-12-25T22:52:03Z",
-  "retrieval_method": "fetch_page (Arena) chunk 0 of 2; periods 1-13 transcribed (period 14 cut by chunk boundary)",
+  "retrieved_utc": "2026-12-25T23:30:41Z",
+  "retrieval_note": "Server generatedAt from the fetched response (2026-12-25T23:30:41+00:00). Sandbox clock read 23:31:17Z after the fetch returned. Not self-set.",
+  "retrieval_method": "fetch_page (Arena), chunk 0 of 2, 2026-12-25; periods 1-13 transcribed verbatim (period 14 cut by chunk boundary)",
   "source_url": "https://api.weather.gov/gridpoints/OKX/34,45/forecast",
-  "generatedAt": "2026-12-25T22:52:03+00:00",
+  "generatedAt": "2026-12-25T23:30:41+00:00",
   "updateTime": "2026-12-25T19:34:01+00:00",
   "units": "us",
+  "station_note": "Grid forecast OKX 34,45 near Central Park. Kalshi KXHIGHNY settles on The Weather Company CLINYC, a different source.",
   "periods": [
     {
       "number": 1,
+      "name": "Tonight",
+      "startTime": "2026-12-25T18:00:00-05:00",
+      "endTime": "2026-12-26T06:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 34,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 0,
+      "shortForecast": "Mostly Clear"
+    },
+    {
+      "number": 2,
+      "name": "Saturday",
+      "startTime": "2026-12-26T06:00:00-05:00",
+      "endTime": "2026-12-26T18:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 45,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 1,
+      "shortForecast": "Mostly Sunny"
+    },
+    {
+      "number": 3,
+      "name": "Saturday Night",
+      "startTime": "2026-12-26T18:00:00-05:00",
+      "endTime": "2026-12-27T06:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 38,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 1,
+      "shortForecast": "Mostly Cloudy"
+    },
+    {
+      "number": 4,
+      "name": "Sunday",
+      "startTime": "2026-12-27T06:00:00-05:00",
+      "endTime": "2026-12-27T18:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 47,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 11,
+      "shortForecast": "Mostly Cloudy"
+    },
+    {
+      "number": 5,
+      "name": "Sunday Night",
+      "startTime": "2026-12-27T18:00:00-05:00",
+      "endTime": "2026-12-28T06:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 43,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 98,
+      "shortForecast": "Heavy Rain"
+    },
+    {
+      "number": 6,
+      "name": "Monday",
+      "startTime": "2026-12-28T06:00:00-05:00",
+      "endTime": "2026-12-28T18:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 48,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 98,
+      "shortForecast": "Heavy Rain"
+    },
+    {
+      "number": 7,
+      "name": "Monday Night",
+      "startTime": "2026-12-28T18:00:00-05:00",
+      "endTime": "2026-12-29T06:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 36,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 43,
+      "shortForecast": "Chance Light Rain"
+    },
+    {
+      "number": 8,
+      "name": "Tuesday",
+      "startTime": "2026-12-29T06:00:00-05:00",
+      "endTime": "2026-12-29T18:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 44,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 3,
+      "shortForecast": "Mostly Sunny"
+    },
+    {
+      "number": 9,
+      "name": "Tuesday Night",
+      "startTime": "2026-12-29T18:00:00-05:00",
+      "endTime": "2026-12-30T06:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 33,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 9,
+      "shortForecast": "Partly Cloudy"
+    },
+    {
+      "number": 10,
+      "name": "Wednesday",
+      "startTime": "2026-12-30T06:00:00-05:00",
+      "endTime": "2026-12-30T18:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 41,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 9,
+      "shortForecast": "Mostly Sunny"
+    },
+    {
+      "number": 11,
+      "name": "Wednesday Night",
+      "startTime": "2026-12-30T18:00:00-05:00",
+      "endTime": "2026-12-31T06:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 30,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 0,
+      "shortForecast": "Mostly Clear"
+    },
+    {
+      "number": 12,
+      "name": "Thursday",
+      "startTime": "2026-12-31T06:00:00-05:00",
+      "endTime": "2026-12-31T18:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 41,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 0,
+      "shortForecast": "Sunny"
+    },
+    {
+      "number": 13,
+      "name": "Thursday Night",
+      "startTime": "2026-12-31T18:00:00-05:00",
+      "endTime": "2027-01-01T06:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 31,
+      "temperatureUnit": "F",
+      "probabilityOfPrecipitation": 1,
+      "shortForecast": "Partly Cloudy"
+    }
+  ],
+  "expired_periods_NOT_IN_CURRENT_FEED": [
+    {
       "name": "Christmas Day",
-      "startTime": "2026-12-25T17:00:00-05:00",
       "isDaytime": true,
       "temperature": 41,
       "temperatureUnit": "F",
       "probabilityOfPrecipitation": 0,
       "shortForecast": "Partly Sunny",
-      "endTime": "2026-12-25T18:00:00-05:00"
-    },
-    {
-      "number": 2,
-      "name": "Tonight",
-      "startTime": "2026-12-25T18:00:00-05:00",
-      "isDaytime": false,
-      "temperature": 34,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 0,
-      "shortForecast": "Mostly Clear",
-      "endTime": "2026-12-26T06:00:00-05:00"
-    },
-    {
-      "number": 3,
-      "name": "Saturday",
-      "startTime": "2026-12-26T06:00:00-05:00",
-      "isDaytime": true,
-      "temperature": 45,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 1,
-      "shortForecast": "Mostly Sunny",
-      "endTime": "2026-12-26T18:00:00-05:00"
-    },
-    {
-      "number": 4,
-      "name": "Saturday Night",
-      "startTime": "2026-12-26T18:00:00-05:00",
-      "isDaytime": false,
-      "temperature": 38,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 1,
-      "shortForecast": "Mostly Cloudy",
-      "endTime": "2026-12-27T06:00:00-05:00"
-    },
-    {
-      "number": 5,
-      "name": "Sunday",
-      "startTime": "2026-12-27T06:00:00-05:00",
-      "isDaytime": true,
-      "temperature": 47,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 11,
-      "shortForecast": "Mostly Cloudy",
-      "endTime": "2026-12-27T18:00:00-05:00"
-    },
-    {
-      "number": 6,
-      "name": "Sunday Night",
-      "startTime": "2026-12-27T18:00:00-05:00",
-      "isDaytime": false,
-      "temperature": 43,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 98,
-      "shortForecast": "Heavy Rain",
-      "endTime": "2026-12-28T06:00:00-05:00"
-    },
-    {
-      "number": 7,
-      "name": "Monday",
-      "startTime": "2026-12-28T06:00:00-05:00",
-      "isDaytime": true,
-      "temperature": 48,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 98,
-      "shortForecast": "Heavy Rain",
-      "endTime": "2026-12-28T18:00:00-05:00"
-    },
-    {
-      "number": 8,
-      "name": "Monday Night",
-      "startTime": "2026-12-28T18:00:00-05:00",
-      "isDaytime": false,
-      "temperature": 36,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 43,
-      "shortForecast": "Chance Light Rain",
-      "endTime": "2026-12-29T06:00:00-05:00"
-    },
-    {
-      "number": 9,
-      "name": "Tuesday",
-      "startTime": "2026-12-29T06:00:00-05:00",
-      "isDaytime": true,
-      "temperature": 44,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 3,
-      "shortForecast": "Mostly Sunny",
-      "endTime": "2026-12-29T18:00:00-05:00"
-    },
-    {
-      "number": 10,
-      "name": "Tuesday Night",
-      "startTime": "2026-12-29T18:00:00-05:00",
-      "isDaytime": false,
-      "temperature": 33,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 9,
-      "shortForecast": "Partly Cloudy",
-      "endTime": "2026-12-30T06:00:00-05:00"
-    },
-    {
-      "number": 11,
-      "name": "Wednesday",
-      "startTime": "2026-12-30T06:00:00-05:00",
-      "isDaytime": true,
-      "temperature": 41,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 9,
-      "shortForecast": "Mostly Sunny",
-      "endTime": "2026-12-30T18:00:00-05:00"
-    },
-    {
-      "number": 12,
-      "name": "Wednesday Night",
-      "startTime": "2026-12-30T18:00:00-05:00",
-      "isDaytime": false,
-      "temperature": 30,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 0,
-      "shortForecast": "Mostly Clear",
-      "endTime": "2026-12-31T06:00:00-05:00"
-    },
-    {
-      "number": 13,
-      "name": "Thursday",
-      "startTime": "2026-12-31T06:00:00-05:00",
-      "isDaytime": true,
-      "temperature": 41,
-      "temperatureUnit": "F",
-      "probabilityOfPrecipitation": 0,
-      "shortForecast": "Sunny",
-      "endTime": "2026-12-31T18:00:00-05:00"
+      "endTime": "2026-12-25T18:00:00-05:00",
+      "endTime_check": "corroborated: the current feed's Tonight period starts 2026-12-25T18:00:00-05:00",
+      "startTime": "2026-12-25T17:00:00-05:00",
+      "startTime_check": "UNVERIFIED: this value came from an earlier retrieval and is no longer in the feed",
+      "status": "superseded: a 1-hour stub, so its temperature is not the day's high. Not used for estimator A."
     }
-  ],
-  "station_note": "Grid forecast OKX 34,45 near Central Park; Kalshi settles on The Weather Company CLINYC, a different source."
+  ]
 }
