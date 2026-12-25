@@ -24,6 +24,7 @@ import random
 from typing import Any
 
 from sh_3dcf8352.core import nba_reference_data__7ddece07ea63 as ref
+from sh_3dcf8352.core import self_improve_backtest__479e0cc946c3 as sib
 
 NBA_SIGMA_MARGIN = 11.4  # empirical NBA point-margin standard deviation
 NBA_SIGMA_TOTAL = 17.8
@@ -288,8 +289,14 @@ def simulate_player_prop(prop: dict[str, Any], n_sims: int = 10000, seed: int = 
     mu_adj = mu_raw * (1.0 + 0.55 * usage_boost)
     sigma = max(1.0, prop["std_dev"])
 
-    # Analytical normal tail vs Monte Carlo check
-    p_over_a = 1.0 - norm_cdf((line - mu_adj) / sigma)
+    # Self-improvement adopted: use exact Poisson CDF for discrete low-mean count props (AST, 3PM)
+    is_discrete_count = prop["market"].replace("_UNDER", "") in ("AST", "3PM")
+    if is_discrete_count:
+        p_over_a = sib.poisson_prob_over(line, mu_adj)
+        model_family = "POISSON_DISCRETE"
+    else:
+        p_over_a = 1.0 - norm_cdf((line - mu_adj) / sigma)
+        model_family = "GAUSSIAN_CONTINUOUS"
     rng = random.Random(f"{seed}:{prop['player']}:{prop['market']}")
     hits_over = sum(1 for _ in range(n_sims) if rng.gauss(mu_adj, sigma) > line)
     p_over_b = hits_over / n_sims
@@ -306,6 +313,7 @@ def simulate_player_prop(prop: dict[str, Any], n_sims: int = 10000, seed: int = 
         "team": prop["team"],
         "game_id": prop["game_id"],
         "market": prop["market"],
+        "model_family": model_family,
         "line": line,
         "season_avg": season_avg,
         "career_prior": career_prior,

@@ -137,6 +137,26 @@ def build_trade_analysis_md(ctx: dict[str, Any]) -> str:
         "| QUEUED | Calibrate dynamic `w_model` / `w_market` log-loss weights per league | Rolling 90-day expanding window via GitHub Actions | Market efficiency differs sharply between NBA sides, weather brackets, and CFB bowls |",
         "| QUEUED | Add live Kalshi WS tick logger in persistent runner | Measure bid-ask spread decay & jump half-life in seconds | True sub-minute execution edge requires tick-level fill modeling |",
         "",
+        "## 8B. Quantitative Self-Improvement Backtest Results (`OOS_SIM_BENCHMARK`)",
+        "",
+        f"- **Adopted Upgrade — Discrete Count Props (Poisson vs Gaussian):** Poisson won `{ctx['self_improve']['discrete_prop_poisson_vs_gaussian']['poisson_wins']}/{ctx['self_improve']['discrete_prop_poisson_vs_gaussian']['total_tested']}` low-mean count props (`AST`, `3PM`), eliminating impossible negative probability tails. **Status: IMPLEMENTED in `estimators_and_sim__59bb6fb2caef.py`.**",
+        f"- **Pinned 55.4% HCA vs Legacy +3.2 pt HCA (`n={ctx['self_improve']['hca_pinned_vs_legacy']['n_games']}`):** Log-loss `{ctx['self_improve']['hca_pinned_vs_legacy']['pinned_hca_log_loss']:.5f}` vs `{ctx['self_improve']['hca_pinned_vs_legacy']['legacy_hca_log_loss']:.5f}` (gain `{ctx['self_improve']['hca_pinned_vs_legacy']['log_loss_improvement']:+.5f}`).",
+        f"- **Market-Anchored Prior vs Raw Model (`n={ctx['self_improve']['market_anchor_vs_raw']['n_games']}`):** Log-loss `{ctx['self_improve']['market_anchor_vs_raw']['log_loss_anchored']:.5f}` vs raw `{ctx['self_improve']['market_anchor_vs_raw']['log_loss_raw_model']:.5f}` (gain `{ctx['self_improve']['market_anchor_vs_raw']['gain_vs_raw_model']:+.5f}`; weights `w_model={ctx['self_improve']['market_anchor_vs_raw']['weights']['w_model']}`, `w_market={ctx['self_improve']['market_anchor_vs_raw']['weights']['w_market']}`).",
+        "",
+        "| Gate Cutoff | Min Gates/10 | Trades Taken | Win Rate (%) | Total PnL (u) | Avg ROI (%) | Sharpe Proxy |",
+        "|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for sr in ctx["self_improve"]["gate_threshold_sweep"]:
+        lines.append(
+            f"| {sr['threshold_pct']}% | {sr['min_gates_of_10']}/10 | {sr['trades_taken']} | {sr['win_rate_pct']:.2f}% | {sr['total_units_pnl']:+.2f} | {sr['avg_roi_pct']:+.2f}% | {sr['sharpe_proxy']:+.2f} |"
+        )
+    lines += [
+        "",
+        "## 8C. Live Tracking & Verified Settled Wind Case Study (`NFL-20261225-GB-CHI`)",
+        "",
+        "- **Settled Paper Win:** `TRD-NFL-20261225-GB-CHI-U48` (10/10 gates, `PREREG-NFL-WIND-UNDER-V1`) entered pre-game at `$0.523` (`0.361 u`) and settled **WIN** at official final **CHI 21 – GB 19 (Total = `40`, `8.0` pts UNDER `48.0`)** → **`+0.329 u` (`+91.1%` ROI)**. Caleb Williams held to `120` passing yds in 20 mph Soldier Field wind; Chicago ran 37 times (`33:42` TOP).",
+        "- **Live In-Progress Snapshot (`NBA-20261225-MIA-BOS`):** `3Q 9:03` — **BOS 66, MIA 41** (BOS 99.5% live WP; `8/10 = 80% >= 75%` gated paper pick `BOS ML` tracking strongly in profit).",
+        "",
         "## 9. Critical Questions to Answer to Significantly Increase Performance",
         "",
         "1. **Injury Lead-Lag Alpha:** How many seconds/minutes after `ak-static.cms.nba.com/referee/injury/` publishes a new PDF revision do Kalshi sports markets finish repricing a `>= $0.10` star-player scratch (like Luka Dončić on Dec 25)?",
@@ -213,7 +233,27 @@ def build_gameday_props_md(ctx: dict[str, Any]) -> str:
         )
     lines += [
         "",
-        "> **NCAA Men's & Women's Basketball Status:** Holiday break leaves limited Dec 25–26 slate; live rolling GitHub Actions workflow (`sh_3dcf8352_rolling_refresh_and_settle.yml`) refreshes official `KXNCAAMB` / `KXNCAAWB` schedules, team ratings, and demo prices automatically once full conference play resumes.",
+        "## 4B. NCAA Men's & Women's Basketball Upcoming Slate (Dec 27–29, 2026)",
+        "",
+        "| League | Date | Matchup | Spread | Venue | TV | Source |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for m in ctx["ncaa_mbb_wbb_slate"]:
+        lines.append(
+            f"| {m['league']} | {m['date']} | {m['matchup']} | {m['spread']} | {m['venue']} | {m['tv']} | [source]({m['source_url']}) |"
+        )
+    lines += [
+        "",
+        "## 4C. Live In-Progress Snapshot & Settled NFL Weather Box Score Highlights",
+        "",
+    ]
+    for lv_snap in ctx["live_snapshots"]:
+        lines.append(
+            f"- **`{lv_snap['game_id']}` ({lv_snap['clock']}):** Away {lv_snap['away_score']} – Home {lv_snap['home_score']} | Live Home WP: `{lv_snap['live_home_win_prob']*100:.1f}%` | {lv_snap['leader_notes']} ([live box]({lv_snap['source_url']}))"
+        )
+    for st in ctx["nfl_settled_stats"]:
+        lines.append(f"- **{st['player']} ({st['team']}, `{st['stat']}`):** {st['value']} — {st['weather_note']}")
+    lines += [
         "",
         "## 5. Official Verified Game Results (Settlement Feed — 1 Row Per Game)",
         "",
@@ -373,12 +413,25 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
     )
 
     prop_rows = "\n".join(
-        f"<tr><td><b>{_esc(p['player'])}</b> ({_esc(p['team'])})</td><td><code>{_esc(p['market'])}</code> {p['line']}</td>"
+        f"<tr><td><b>{_esc(p['player'])}</b> ({_esc(p['team'])})</td><td><code>{_esc(p['market'])}</code> {p['line']} <span class='muted'>[{_esc(p.get('model_family',''))}]</span></td>"
         f"<td>{p['season_avg']} / {p['career_prior']}</td><td>{p['projected_mu_adj']} (σ={p['std_dev']})</td>"
         f"<td>{p['last10_hits']}/10</td><td>${p['price_yes_usd']:.3f}</td><td>{p['disagreement_p']:.4f}</td>"
         f"<td class='{('pos' if p['ev_per_contract_usd'] > 0 else 'neg')}'>${p['ev_per_contract_usd']:+.4f}</td>"
         f"<td>{_esc(p['outcome'] + ' (' + str(p['actual']) + ')') if p['settled'] else 'PENDING'}</td></tr>"
         for p in ctx["player_props"]
+    )
+
+    sweep_rows = "\n".join(
+        f"<tr><td><b>{r['threshold_pct']}%</b></td><td>{r['min_gates_of_10']}/10</td><td>{r['trades_taken']}</td>"
+        f"<td>{r['win_rate_pct']:.2f}%</td><td class='{('pos' if r['total_units_pnl'] > 0 else 'neg')}'>{r['total_units_pnl']:+.2f} u</td>"
+        f"<td>{r['avg_roi_pct']:+.2f}%</td><td>{r['sharpe_proxy']:+.2f}</td></tr>"
+        for r in ctx["self_improve"]["gate_threshold_sweep"]
+    )
+
+    ncaa_rows = "\n".join(
+        f"<tr><td>{_esc(m['league'])}</td><td>{_esc(m['date'])}</td><td><b>{_esc(m['matchup'])}</b></td>"
+        f"<td>{_esc(m['spread'])}</td><td>{_esc(m['venue'])}</td><td><a href='{_esc(m['source_url'])}' target='_blank' rel='noopener'>{_esc(m['tv'])} ↗</a></td></tr>"
+        for m in ctx["ncaa_mbb_wbb_slate"]
     )
 
     return f"""<!doctype html>
@@ -447,8 +500,9 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       <div class="card"><div class="muted">Pinned NBA Home-Court Rate</div><div class="kpi">55.4%</div><div class="muted">2025-26 BBRef (679/1,225) · +1.8 pt modern</div></div>
       <div class="card"><div class="muted">Validation Gate Policy</div><div class="kpi">≥ 75%</div><div class="muted">10 gates/event · Hard luck-band block |z|&gt;1.96</div></div>
       <div class="card"><div class="muted">Standardized Sizing Cap</div><div class="kpi">1.00 Unit</div><div class="muted">Quarter-Kelly × disagreement × gate ratio</div></div>
-      <div class="card"><div class="muted">Verified Settled Results</div><div class="kpi">{len(ctx['official_results'])} Games</div><div class="muted">HOU 17–13 PHI · SAS 93–91 NYK</div></div>
+      <div class="card"><div class="muted">Verified Settled Results</div><div class="kpi">{len(ctx['official_results'])} Games</div><div class="muted">HOU 17–13 PHI · SAS 93–91 NYK · CHI 21–19 GB</div></div>
     </div>
+    <div class="surface-banner banner-proj">LIVE &amp; SETTLED UPDATE — <b>GB@CHI Under 48.0 (10/10 gates) SETTLED WIN</b>: Final <b>CHI 21 – GB 19</b> (Total 40, +0.329 u, +91.1% ROI) · <b>MIA@BOS (8/10 = 80%)</b> live 3Q 9:03: <b>BOS 66–41</b> (99.5% WP) · <b>Poisson Discrete Prop Upgrade</b> adopted for AST/3PM!</div>
     <div class="card">
       <h2>Ranked Trades — Paper Simulation &amp; Top Pending Signals</h2>
       <div class="table-wrap"><table><thead><tr><th>Trade ID</th><th>Event Type</th><th>Selection</th><th>Decision</th><th>Gates</th><th>Price</th><th>Units</th><th>PnL / ROI</th><th>Reasoning</th></tr></thead><tbody>{bet_rows}</tbody></table></div>
@@ -464,9 +518,12 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
     <div class="card">
       <h2>High-Leverage Questions &amp; Implemented Self-Improvements</h2>
       <ul>
-        <li><b>Implemented:</b> Pinned 55.4% HCA; headline Estimator A/B disagreement; luck z-score hard refusal (<code>|z|&gt;1.96</code>); live TWC weather settlement check (<code>G10</code>); Gaussian-copula parlay pricing with measured <code>rho</code> beside naive product.</li>
-        <li><b>Next High-ROI Questions:</b> (1) Injury PDF drop → Kalshi repricing latency in seconds; (2) Discrete Poisson/NegBin error vs Gaussian on AST/3PM props; (3) TWC vs METAR vs NWS CLI rounding basis risk; (4) Optimal gate cutoff (75% vs 80% vs 90%) after 200+ settled demo fills.</li>
+        <li><b>Implemented (Turn 1):</b> Pinned 55.4% HCA; headline Estimator A/B disagreement; luck z-score hard refusal (<code>|z|&gt;1.96</code>); live TWC weather settlement check (<code>G10</code>); Gaussian-copula parlay pricing with measured <code>rho</code> beside naive product.</li>
+        <li><b>Implemented (Turn 2):</b> Exact <b>Poisson CDF</b> adopted for discrete count props (<code>AST</code>, <code>3PM</code>) after OOS simulation benchmark; settled <code>GB@CHI Under 48.0</code> paper win stamped in hash ledger (<code>+0.329 u, +91.1% ROI</code>); NCAA MBB/WBB Dec 27–29 slate added.</li>
+        <li><b>Next High-ROI Questions:</b> (1) Injury PDF drop → Kalshi repricing latency in seconds; (2) TWC vs METAR vs NWS CLI rounding basis risk; (3) Empirical NegBin overdispersion on player AST/3PM; (4) Live demo WS tick-level spread decay after secrets are configured.</li>
       </ul>
+      <h3>Quantitative Gate-Threshold Sweep (<code>OOS_SIM_BENCHMARK</code>, n=1,000 events)</h3>
+      <div class="table-wrap"><table><thead><tr><th>Cutoff</th><th>Min Gates</th><th>Trades</th><th>Win Rate</th><th>Total PnL</th><th>Avg ROI</th><th>Sharpe Proxy</th></tr></thead><tbody>{sweep_rows}</tbody></table></div>
     </div>
   </section>
 
@@ -477,8 +534,12 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       <div class="table-wrap"><table><thead><tr><th>Matchup</th><th>Headline Disagreement</th><th>Est A / Est B (MC 10k)</th><th>Blend Underneath</th><th>Market Line</th><th>Luck z (A/H) &amp; Travel</th><th>In-Game Swing</th></tr></thead><tbody>{proj_rows}</tbody></table></div>
     </div>
     <div class="card">
-      <h2>NBA Dec 25 Player Prop Baselines (75% Season + 25% Career Prior + Usage Shift)</h2>
+      <h2>NBA Dec 25 Player Prop Baselines (75% Season + 25% Career Prior + Poisson for AST/3PM)</h2>
       <div class="table-wrap"><table><thead><tr><th>Player</th><th>Prop</th><th>Season / Career</th><th>Adj Proj (σ)</th><th>L10</th><th>Price</th><th>Disag.</th><th>EV</th><th>Actual</th></tr></thead><tbody>{prop_rows}</tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>NCAA Men's &amp; Women's Basketball Upcoming Slate (Dec 27–29, 2026)</h2>
+      <div class="table-wrap"><table><thead><tr><th>League</th><th>Date</th><th>Matchup</th><th>Spread</th><th>Venue</th><th>TV</th></tr></thead><tbody>{ncaa_rows}</tbody></table></div>
     </div>
   </section>
 

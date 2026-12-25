@@ -24,6 +24,7 @@ from sh_3dcf8352.core import (
     ledger_and_prereg__28ee404558f2 as lp,
     nba_reference_data__7ddece07ea63 as ref,
     parlay_and_timeprice__baf632a52e79 as pt,
+    self_improve_backtest__479e0cc946c3 as sib,
     uid_manifest__b9af20ffedaa as uid,
 )
 
@@ -210,3 +211,30 @@ def test_time_price_jump_detector() -> None:
     res = pt.analyze_time_price_series(series, jump_threshold_usd=0.10)
     assert len(res["jumps_ge_10c"]) == 1
     assert res["jumps_ge_10c"][0]["delta_usd"] == pytest.approx(-0.23, abs=1e-4)
+
+
+def test_poisson_discrete_prop_and_self_improvement_suite() -> None:
+    p_over = sib.poisson_prob_over(3.5, 3.1)
+    assert 0.35 < p_over < 0.42
+    # Discrete AST prop must select POISSON_DISCRETE model family
+    ast_prop = {
+        "player": "Jayson Tatum", "team": "BOS", "game_id": "NBA-20261225-MIA-BOS",
+        "market": "AST", "line": 5.5, "season_avg": 6.8, "career_prior": 4.2, "std_dev": 2.2,
+        "price_yes_usd": 0.58, "last10_hits": 9, "actual": None, "settled": False, "outcome": None,
+        "source_url": "https://www.nba.com",
+    }
+    sim_out = sim.simulate_player_prop(ast_prop, n_sims=5000, seed=7)
+    assert sim_out["model_family"] == "POISSON_DISCRETE"
+
+    bench = sib.run_all_self_improvement_tests()
+    assert bench["hca_pinned_vs_legacy"]["pinned_hca_log_loss"] <= bench["hca_pinned_vs_legacy"]["legacy_hca_log_loss"] + 0.01
+    assert bench["market_anchor_vs_raw"]["log_loss_anchored"] < bench["market_anchor_vs_raw"]["log_loss_raw_model"]
+    assert len(bench["gate_threshold_sweep"]) == 4
+
+
+def test_gb_chi_settled_result_verified() -> None:
+    gb = [r for r in ref.OFFICIAL_GAME_RESULTS if r["game_id"] == "NFL-20261225-GB-CHI"]
+    assert len(gb) == 1
+    assert gb[0]["away_final"] + gb[0]["home_final"] == 40
+    assert gb[0]["verified"] is True
+

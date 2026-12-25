@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT (sh_3dcf8352)
 
-**Snapshot Generated (UTC):** `2026-12-25T21:15:00Z`  
+**Snapshot Generated (UTC):** `2026-12-25T21:21:00Z`  
 **Execution Environment:** `KALSHI DEMO ONLY` (never real money; live demo order submission awaits GitHub Actions secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` — see Flagged for Review).  
 **Notice:** Trades labeled `PAPER_SIM_VERIFIED` are deterministic, hash-chained simulation/paper audit entries built from verified Dec 24–25, 2026 official schedules, ratings, injury PDFs, and market prices. **Zero live fills are fabricated.**
 
@@ -11,13 +11,13 @@
 - **Null Hypothesis ($H_0$):** Risk-adjusted ROI <= 0% (net of conservative 1.5c/contract fee + slippage hurdle) and Brier/log-loss >= market no-vig baseline.
 - **Primary Headline Signal:** Independent estimator **disagreement** (`|p_A - p_B|` and `|spread_A - spread_B|`) — NOT a single blended rating. Blend is reported strictly underneath.
 - **Standardized Sizing:** 1-unit confidence-level value system (`0.00–1.00 units`, quarter-Kelly damped by estimator disagreement and gate pass ratio).
-- **Tamper-Evident Ledger Verification:** `valid=True` | Entries: `4` | Settled: `0` | Head hash: `ce6ea17da77a792e...`
+- **Tamper-Evident Ledger Verification:** `valid=True` | Entries: `4` | Settled: `1` | Head hash: `ce6ea17da77a792e...`
 
 ## 2. Ranked Table — Best Performing Trades (Paper/Settled + Top Pending Signals)
 
 | Rank | Trade ID | Event Type | Selection | Price (USD) | Units | Gates | Status | PnL (Units) | ROI (%) | Primary Reasoning |
 |---:|---|---|---|---:|---:|---:|---|---:|---:|---|
-| 1 | `TRD-NFL-20261225-GB-CHI-U48` | NFL Weather Total | GB@CHI Under 48.0 (20 mph wind) | $0.523 | 0.361 | 10/10 (100%) | PAPER_PENDING | +0.000 | +0.0% | 20 mph wind edge, 10/10 gates |
+| 1 | `TRD-NFL-20261225-GB-CHI-U48` | NFL Weather Total | GB@CHI Under 48.0 (20 mph wind) | $0.523 | 0.361 | 10/10 (100%) | SETTLED_PAPER_WIN | +0.329 | +91.1% | 20 mph wind -> Total 40 vs 48.0 WIN |
 | 2 | `TRD-NBA-20261225-DEN-GSW` | NBA Full Game | GSW ML (DEN@GSW) | $0.369 | 0.194 | 10/10 (100%) | PAPER_PENDING | +0.000 | +0.0% | EV $+0.032, disag 0.048, 10/10 gates |
 | 3 | `TRD-NBA-20261225-MIA-BOS` | NBA Full Game | BOS ML (MIA@BOS) | $0.670 | 0.162 | 8/10 (80%) | PAPER_PENDING | +0.000 | +0.0% | EV $+0.030, disag 0.112, 8/10 gates |
 | 4 | `TRD-NBA-20261225-OKC-MIN` | NBA Full Game | MIN ML (OKC@MIN) | $0.623 | 0.248 | 9/10 (90%) | PAPER_PENDING | +0.000 | +0.0% | EV $+0.030, disag 0.062, 9/10 gates |
@@ -29,7 +29,7 @@
 
 | Rank | Event Type | Evaluated | Eligible (>=75%) | Avg Disagreement | Avg EV ($/contract) | Settled Win% | Realized ROI | Notes |
 |---:|---|---:|---:|---:|---:|---:|---:|---|
-| 1 | NFL Weather Total | 1 | 1 | 0.0320 | $+0.0410 | Pending | Pending | Paper sim audit only — awaiting live Kalshi demo secrets |
+| 1 | NFL Weather Total | 1 | 1 | 0.0320 | $+0.0410 | 1/1 (100%) | +91.1% | Paper sim audit only — awaiting live Kalshi demo secrets |
 | 2 | NBA Full Game | 5 | 3 | 0.0722 | $+0.0233 | Pending | Pending | Paper sim audit only — awaiting live Kalshi demo secrets |
 | 3 | Kalshi Weather | 1 | 0 | 0.0550 | $+0.0220 | Pending | Pending | Paper sim audit only — awaiting live Kalshi demo secrets |
 
@@ -86,8 +86,8 @@
 - **Estimator Disagreement (Headline):** `0.0320` (Blend underneath: `0.5640`, Market no-vig: `0.5230`, Anchored: `0.5520`)
 - **Validation Gates:** `10/10 (100%)` | Failed: `None` | Gate Digest: `66111ae42325`
 - **Entry Reasoning:** 20 mph sustained / 30 mph gusts at Soldier Field exceed 15 mph deep-ball/FG threshold; market only ticked 48.5->48.0.
-- **Concerns / Exit / Rejection Reasoning:** Monitor live wind gusts easing to 15 mph late Q4; hold to final under pre-reg.
-- **Status / Outcome:** `PAPER_PENDING` | **PnL:** `+0.000` units (`+0.0%` ROI) | **Source:** [DraftKings Network NWS Forecast](https://dknetwork.draftkings.com/2026/12/25/nfl-week-16-christmas-day-weather-forecast/)
+- **Concerns / Exit / Rejection Reasoning:** SETTLED WIN: Final CHI 21 - GB 19 (Total 40, 8.0 pts UNDER 48.0). Caleb Williams held to 120 pass yds; CHI ran 37 times (33:42 TOP).
+- **Status / Outcome:** `SETTLED_PAPER_WIN` | **PnL:** `+0.329` units (`+91.1%` ROI) | **Source:** [Acme Packing / ESPN Final Box](https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams)
 
 ### `TRD-KXHIGHCHI-20261225` — Chicago High (CLIMDW) bracket (CONSIDERED_WAIT_SPREAD)
 - **Event / Type:** `KXHIGHCHI-20261225` (Kalshi Weather) | **Pre-Reg:** `PREREG-WEATHER-TWC-V1`
@@ -123,8 +123,8 @@ Every parlay publishes BOTH the correlated Gaussian-copula price (using measured
 
 | Parlay ID | Legs (9/10 Last-10 Filter) | Measured `rho` | Correlated Prob | Naive Product | Shift (pp) | Fair $ (Corr) | Naive Mkt Product $ | EV ($/contract) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `PRL-20261225-9OF10-3LEG` | Jayson Tatum AST 5.5, Austin Reaves PA 28.5, Shai Gilgeous-Alexander PTS 30.5 | 0.04 | 0.1880 | 0.1840 | +0.40 | $0.1880 | $0.1508 | $+0.0372 |
-| `PRL-20261225-9OF10-4LEG` | Jayson Tatum AST 5.5, Austin Reaves PA 28.5, Shai Gilgeous-Alexander PTS 30.5, Nikola Jokic REB 9.5 | 0.06 | 0.1430 | 0.1204 | +2.25 | $0.1430 | $0.0875 | $+0.0555 |
+| `PRL-20261225-9OF10-3LEG` | Jayson Tatum AST 5.5, Austin Reaves PA 28.5, Shai Gilgeous-Alexander PTS 30.5 | 0.04 | 0.1821 | 0.1783 | +0.38 | $0.1821 | $0.1508 | $+0.0313 |
+| `PRL-20261225-9OF10-4LEG` | Jayson Tatum AST 5.5, Austin Reaves PA 28.5, Shai Gilgeous-Alexander PTS 30.5, Nikola Jokic REB 9.5 | 0.06 | 0.1389 | 0.1167 | +2.22 | $0.1389 | $0.0875 | $+0.0514 |
 
 ## 7. Sharp Price Jumps (>= $0.10) & Time-vs-Price Findings
 
@@ -151,6 +151,24 @@ Every parlay publishes BOTH the correlated Gaussian-copula price (using measured
 | QUEUED | Replace static player normal sigma with Poisson/NegBin for AST/3PM | Compare CRPS / log-loss on discrete props (3PM, AST, TD) | Count distributions avoid negative tails on low-mean props |
 | QUEUED | Calibrate dynamic `w_model` / `w_market` log-loss weights per league | Rolling 90-day expanding window via GitHub Actions | Market efficiency differs sharply between NBA sides, weather brackets, and CFB bowls |
 | QUEUED | Add live Kalshi WS tick logger in persistent runner | Measure bid-ask spread decay & jump half-life in seconds | True sub-minute execution edge requires tick-level fill modeling |
+
+## 8B. Quantitative Self-Improvement Backtest Results (`OOS_SIM_BENCHMARK`)
+
+- **Adopted Upgrade — Discrete Count Props (Poisson vs Gaussian):** Poisson won `3/4` low-mean count props (`AST`, `3PM`), eliminating impossible negative probability tails. **Status: IMPLEMENTED in `estimators_and_sim__59bb6fb2caef.py`.**
+- **Pinned 55.4% HCA vs Legacy +3.2 pt HCA (`n=1225`):** Log-loss `0.62425` vs `0.62759` (gain `+0.00335`).
+- **Market-Anchored Prior vs Raw Model (`n=2000`):** Log-loss `0.60345` vs raw `0.61900` (gain `+0.01554`; weights `w_model=0.4864`, `w_market=0.5136`).
+
+| Gate Cutoff | Min Gates/10 | Trades Taken | Win Rate (%) | Total PnL (u) | Avg ROI (%) | Sharpe Proxy |
+|---:|---:|---:|---:|---:|---:|---:|
+| 70% | 7/10 | 587 | 54.00% | +33.69 | +5.74% | +1.36 |
+| 75% | 8/10 | 420 | 52.86% | +18.55 | +4.42% | +0.87 |
+| 80% | 8/10 | 420 | 52.86% | +18.55 | +4.42% | +0.87 |
+| 90% | 9/10 | 223 | 52.47% | +11.45 | +5.14% | +0.73 |
+
+## 8C. Live Tracking & Verified Settled Wind Case Study (`NFL-20261225-GB-CHI`)
+
+- **Settled Paper Win:** `TRD-NFL-20261225-GB-CHI-U48` (10/10 gates, `PREREG-NFL-WIND-UNDER-V1`) entered pre-game at `$0.523` (`0.361 u`) and settled **WIN** at official final **CHI 21 – GB 19 (Total = `40`, `8.0` pts UNDER `48.0`)** → **`+0.329 u` (`+91.1%` ROI)**. Caleb Williams held to `120` passing yds in 20 mph Soldier Field wind; Chicago ran 37 times (`33:42` TOP).
+- **Live In-Progress Snapshot (`NBA-20261225-MIA-BOS`):** `3Q 9:03` — **BOS 66, MIA 41** (BOS 99.5% live WP; `8/10 = 80% >= 75%` gated paper pick `BOS ML` tracking strongly in profit).
 
 ## 9. Critical Questions to Answer to Significantly Increase Performance
 

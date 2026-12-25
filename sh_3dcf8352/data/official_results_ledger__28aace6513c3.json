@@ -35,6 +35,75 @@
       "verified": true,
       "settlement_stamp_utc": "2026-12-25T20:25:00Z",
       "source_url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
+    },
+    {
+      "game_id": "NFL-20261225-GB-CHI",
+      "league": "NFL",
+      "date": "2026-12-25",
+      "away_team": "GB",
+      "home_team": "CHI",
+      "away_final": 19,
+      "home_final": 21,
+      "quarter_scores": {
+        "Q1": "0-7",
+        "Q2": "10-0",
+        "Q3": "0-7",
+        "Q4": "9-7"
+      },
+      "verified": true,
+      "settlement_stamp_utc": "2026-12-25T21:17:00Z",
+      "source_url": "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams"
+    }
+  ],
+  "live_in_progress": [
+    {
+      "game_id": "NBA-20261225-MIA-BOS",
+      "clock": "3Q 9:03",
+      "away_score": 41,
+      "home_score": 66,
+      "quarter_scores": {
+        "Q1": "24-33",
+        "Q2": "17-27",
+        "Q3": "0-6*"
+      },
+      "live_home_win_prob": 0.995,
+      "leader_notes": "Jayson Tatum 20 PTS, 4 REB, 5 AST (21 MIN); Giannis 10 PTS, 5 REB (20 MIN).",
+      "retrieved_utc": "2026-12-25T21:18:00Z",
+      "source_url": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_MIA@BOS/"
+    }
+  ],
+  "nfl_dec25_settled_stats": [
+    {
+      "player": "Caleb Williams",
+      "team": "CHI",
+      "game_id": "NFL-20261225-GB-CHI",
+      "stat": "PASS YDS",
+      "value": "120 (17/28, 1 TD, 0 INT)",
+      "weather_note": "Heavily suppressed by 20 mph wind"
+    },
+    {
+      "player": "Jordan Love",
+      "team": "GB",
+      "game_id": "NFL-20261225-GB-CHI",
+      "stat": "PASS YDS",
+      "value": "270 (21/37, 2 TD, 2 INT)",
+      "weather_note": "Late garbage-time rally; 2 INTs"
+    },
+    {
+      "player": "D'Andre Swift",
+      "team": "CHI",
+      "game_id": "NFL-20261225-GB-CHI",
+      "stat": "RUSH",
+      "value": "19 CAR, 63 YDS, 2 TD",
+      "weather_note": "CHI leaned run (37 team carries, 33:42 TOP)"
+    },
+    {
+      "player": "Savion Williams",
+      "team": "GB",
+      "game_id": "NFL-20261225-GB-CHI",
+      "stat": "REC",
+      "value": "6 REC, 105 YDS, 1 TD",
+      "weather_note": "First career 100-yd game"
     }
   ],
   "hash_chain_ledger": {
@@ -43,7 +112,7 @@
     "verification": {
       "valid": true,
       "entry_count": 4,
-      "settled_count": 0,
+      "settled_count": 1,
       "head_hash": "ce6ea17da77a792e768fc0b87f0590b6889a406305d9b17c4c2fc7da7200199e"
     },
     "entries": [
@@ -105,7 +174,14 @@
           "gate_digest": "66111ae42325"
         },
         "entry_hash": "ce6ea17da77a792e768fc0b87f0590b6889a406305d9b17c4c2fc7da7200199e",
-        "settlement": null
+        "settlement": {
+          "entry_hash": "ce6ea17da77a792e768fc0b87f0590b6889a406305d9b17c4c2fc7da7200199e",
+          "outcome": "WIN",
+          "final_score": "GB 19 - CHI 21 (Total 40 < 48.0)",
+          "source_url": "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams",
+          "settled_at_utc": "2026-12-25T21:17:00Z",
+          "settlement_sha256": "f7655c8919574419dbed7e911fd26fe2ba3cdd7aea82bb92d1854095ca2aef6b"
+        }
       }
     ]
   }

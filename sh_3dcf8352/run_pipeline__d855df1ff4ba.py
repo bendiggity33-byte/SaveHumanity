@@ -33,11 +33,12 @@ from sh_3dcf8352.core import (
     nba_reference_data__7ddece07ea63 as ref,
     parlay_and_timeprice__baf632a52e79 as pt,
     report_and_dashboard_builder__0edd0cad6b65 as rdb,
+    self_improve_backtest__479e0cc946c3 as sib,
     uid_manifest__b9af20ffedaa as uid,
 )
 
 BASE = REPO_ROOT / "sh_3dcf8352"
-GENERATED_UTC = "2026-12-25T21:15:00Z"
+GENERATED_UTC = "2026-12-25T21:21:00Z"
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -200,6 +201,7 @@ def main() -> int:
             "pass_ratio": eval_res["pass_ratio"],
             "failed_gates": eval_res["failed_gates"],
             "gate_digest": eval_res["gate_digest"],
+            "gate_details": eval_res["gates"],
             "ev_usd": round(anchored_ev, 4),
             "entry_reasoning": f"Dual-estimator anchored edge ${anchored_ev:+.4f}/ct, z={z_edge:+.3f}, disagreement={g['headline_disagreement']['prob_gap']:.4f} ({g['headline_disagreement']['confidence_tier']}), pinned HCA=55.4%.",
             "concerns_or_exit": (
@@ -246,6 +248,10 @@ def main() -> int:
         weather_note="NWS Soldier Field verified: 30F, WSW 20 mph sustained / 30 mph gusts (>15 mph wind threshold).",
     )
     wind_size = gs.standardize_one_unit_bet(0.564, 0.523, 0.032, wind_eval["pass_ratio"], max_units=0.75)
+    wind_units = wind_size["recommended_units"]
+    # VERIFIED OFFICIAL FINAL: CHI 21, GB 19 -> Total = 40 < 48.0 (8.0 pts UNDER!)
+    wind_pnl_units = round(wind_units * ((1.0 - 0.523) / 0.523), 3)
+    wind_roi_pct = round((wind_pnl_units / wind_units) * 100.0, 1) if wind_units else 0.0
     wind_trade = {
         "trade_id": "TRD-NFL-20261225-GB-CHI-U48",
         "event_id": "NFL-20261225-GB-CHI",
@@ -255,7 +261,7 @@ def main() -> int:
         "selection": "GB@CHI Under 48.0 (20 mph wind)",
         "decision": "ACCEPTED_PAPER_DEMO",
         "entry_price_usd": 0.523,
-        "units": wind_size["recommended_units"],
+        "units": wind_units,
         "confidence_grade": wind_size["confidence_grade"],
         "p_blend": 0.564,
         "p_market": 0.523,
@@ -265,20 +271,28 @@ def main() -> int:
         "pass_ratio": wind_eval["pass_ratio"],
         "failed_gates": wind_eval["failed_gates"],
         "gate_digest": wind_eval["gate_digest"],
+        "gate_details": wind_eval["gates"],
         "ev_usd": 0.041,
         "entry_reasoning": "20 mph sustained / 30 mph gusts at Soldier Field exceed 15 mph deep-ball/FG threshold; market only ticked 48.5->48.0.",
-        "concerns_or_exit": "Monitor live wind gusts easing to 15 mph late Q4; hold to final under pre-reg.",
-        "reason_short": "20 mph wind edge, 10/10 gates",
-        "status": "PAPER_PENDING",
-        "pnl_units": 0.0,
-        "roi_pct": 0.0,
-        "source_label": "DraftKings Network NWS Forecast",
-        "source_url": "https://dknetwork.draftkings.com/2026/12/25/nfl-week-16-christmas-day-weather-forecast/",
+        "concerns_or_exit": "SETTLED WIN: Final CHI 21 - GB 19 (Total 40, 8.0 pts UNDER 48.0). Caleb Williams held to 120 pass yds; CHI ran 37 times (33:42 TOP).",
+        "reason_short": "20 mph wind -> Total 40 vs 48.0 WIN",
+        "status": "SETTLED_PAPER_WIN",
+        "pnl_units": wind_pnl_units,
+        "roi_pct": wind_roi_pct,
+        "source_label": "Acme Packing / ESPN Final Box",
+        "source_url": "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams",
     }
     trade_journal.append(wind_trade)
-    ledger.append_pick(
-        {"trade_id": wind_trade["trade_id"], "event_id": wind_trade["event_id"], "selection": wind_trade["selection"], "price_usd": 0.523, "units": wind_trade["units"], "gate_digest": wind_eval["gate_digest"]},
+    wind_entry = ledger.append_pick(
+        {"trade_id": wind_trade["trade_id"], "event_id": wind_trade["event_id"], "selection": wind_trade["selection"], "price_usd": 0.523, "units": wind_units, "gate_digest": wind_eval["gate_digest"]},
         published_at_utc="2026-12-25T17:15:00Z",
+    )
+    ledger.settle_pick(
+        wind_entry["entry_hash"],
+        outcome="WIN",
+        final_score="GB 19 - CHI 21 (Total 40 < 48.0)",
+        source_url="https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams",
+        settled_at_utc="2026-12-25T21:17:00Z",
     )
 
     # Add settled historical weather rule-audit case (rejected because stale PDF rulebook check)
@@ -317,6 +331,7 @@ def main() -> int:
             "pass_ratio": wx_eval["pass_ratio"],
             "failed_gates": wx_eval["failed_gates"],
             "gate_digest": wx_eval["gate_digest"],
+            "gate_details": wx_eval["gates"],
             "ev_usd": 0.022,
             "entry_reasoning": "CLIMDW Midway station confirmed under TWC rule; bracket edge +2.2c before spread.",
             "concerns_or_exit": "G09 failed (7c bid-ask spread > 6c cap). Waiting for tighter demo orderbook depth in GitHub Actions WS feed.",
@@ -371,9 +386,15 @@ def main() -> int:
     ]
     time_price_summary = pt.analyze_time_price_series(time_price_series, jump_threshold_usd=0.10)
 
+    # 7. Run self-improvement scientific backtest suite (Poisson vs Gaussian, HCA, Market Anchor, Gate Sweep)
+    self_improve_results = sib.run_all_self_improvement_tests()
+    write_json(BASE / "data" / "self_improve_backtest_results__81cd5204fb18.json", self_improve_results)
+
     # Persist structured JSON datasets
     write_json(BASE / "data" / "official_results_ledger__28aace6513c3.json", {
         "official_results": ref.OFFICIAL_GAME_RESULTS,
+        "live_in_progress": ref.LIVE_IN_PROGRESS_SNAPSHOTS,
+        "nfl_dec25_settled_stats": ref.NFL_DEC25_SETTLED_STATS,
         "hash_chain_ledger": ledger.to_dict(),
     })
     write_json(BASE / "data" / "kalshi_weather_research__eec3c37cea6f.json", {
@@ -402,6 +423,10 @@ def main() -> int:
         "nba_games": nba_games,
         "nfl_games": ref.NFL_DEC25_SLATE,
         "cfb_slate": ref.NCAA_CFB_DEC26_SLATE,
+        "ncaa_mbb_wbb_slate": ref.NCAA_MBB_WBB_UPCOMING_SLATE,
+        "live_snapshots": ref.LIVE_IN_PROGRESS_SNAPSHOTS,
+        "nfl_settled_stats": ref.NFL_DEC25_SETTLED_STATS,
+        "self_improve": self_improve_results,
         "player_props": player_props,
         "official_results": ref.OFFICIAL_GAME_RESULTS,
         "injury_diff": injury_diff,
@@ -440,6 +465,8 @@ def main() -> int:
         "trades_logged": len(trade_journal),
         "parlays_priced": len(parlays),
         "injury_changes": injury_diff["change_count"],
+        "official_results_settled": len(ref.OFFICIAL_GAME_RESULTS),
+        "poisson_prop_wins": f"{self_improve_results['discrete_prop_poisson_vs_gaussian']['poisson_wins']}/{self_improve_results['discrete_prop_poisson_vs_gaussian']['total_tested']}",
         "manifest_total_files": manifest["total_files"],
         "all_windows_safe": manifest["all_windows_safe"],
         "all_uid_tagged": manifest["all_uid_tagged"],

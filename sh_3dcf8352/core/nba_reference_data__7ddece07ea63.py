@@ -327,6 +327,51 @@ OFFICIAL_GAME_RESULTS: list[dict[str, Any]] = [
         "settlement_stamp_utc": "2026-12-25T20:25:00Z",
         "source_url": "https://www.nba.com/game/sas-vs-nyk-0022600010",
     },
+    {
+        "game_id": "NFL-20261225-GB-CHI",
+        "league": "NFL",
+        "date": "2026-12-25",
+        "away_team": "GB", "home_team": "CHI",
+        "away_final": 19, "home_final": 21,
+        "quarter_scores": {"Q1": "0-7", "Q2": "10-0", "Q3": "0-7", "Q4": "9-7"},
+        "verified": True,
+        "settlement_stamp_utc": "2026-12-25T21:17:00Z",
+        "source_url": "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams",
+    },
+]
+
+# Live in-progress game snapshot retrieved 2026-12-25 ~21:17 UTC
+LIVE_IN_PROGRESS_SNAPSHOTS: list[dict[str, Any]] = [
+    {
+        "game_id": "NBA-20261225-MIA-BOS",
+        "clock": "3Q 9:03",
+        "away_score": 41, "home_score": 66,
+        "quarter_scores": {"Q1": "24-33", "Q2": "17-27", "Q3": "0-6*"},
+        "live_home_win_prob": 0.995,
+        "leader_notes": "Jayson Tatum 20 PTS, 4 REB, 5 AST (21 MIN); Giannis 10 PTS, 5 REB (20 MIN).",
+        "retrieved_utc": "2026-12-25T21:18:00Z",
+        "source_url": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_MIA@BOS/",
+    }
+]
+
+# Verified upcoming NCAA Men's & Women's Basketball slates (Dec 27-29, 2026)
+NCAA_MBB_WBB_UPCOMING_SLATE: list[dict[str, Any]] = [
+    {"league": "NCAA MBB", "date": "2026-12-29", "matchup": "#7 Virginia @ Clemson", "spread": "UVA -10.5", "venue": "Littlejohn Coliseum", "tv": "ESPN2", "source_url": "https://www.foxsports.com/college-basketball/schedule"},
+    {"league": "NCAA MBB", "date": "2026-12-29", "matchup": "Syracuse @ Florida State", "spread": "FSU -1.5", "venue": "Donald L. Tucker Civic Center", "tv": "ACCN", "source_url": "https://www.foxsports.com/college-basketball/schedule"},
+    {"league": "NCAA MBB", "date": "2026-12-29", "matchup": "NC State @ #18 Miami (FL)", "spread": "MIA -10.5", "venue": "Watsco Center", "tv": "ACCN", "source_url": "https://www.foxsports.com/college-basketball/schedule"},
+    {"league": "NCAA MBB", "date": "2026-12-29", "matchup": "San Diego State @ #10 UCLA", "spread": "UCLA -9.5", "venue": "Pauley Pavilion", "tv": "FS1", "source_url": "https://www.foxsports.com/college-basketball/schedule"},
+    {"league": "NCAA WBB", "date": "2026-12-27", "matchup": "Alcorn State @ #6 LSU", "spread": "TBD", "venue": "Pete Maravich Assembly Center", "tv": "SECN+", "source_url": "https://www.ncaawomensbasketball.com/"},
+    {"league": "NCAA WBB", "date": "2026-12-27", "matchup": "MVSU @ #21 Ole Miss", "spread": "TBD", "venue": "Sandy & John Black Pavilion", "tv": "SECN+", "source_url": "https://www.ncaawomensbasketball.com/"},
+    {"league": "NCAA WBB", "date": "2026-12-28", "matchup": "Gardner-Webb @ #1 South Carolina", "spread": "TBD", "venue": "Colonial Life Arena", "tv": "SECN+", "source_url": "https://www.ncaawomensbasketball.com/"},
+    {"league": "NCAA WBB", "date": "2026-12-28", "matchup": "Harvard @ #3 Texas", "spread": "TBD", "venue": "Moody Center", "tv": "SECN+", "source_url": "https://www.ncaawomensbasketball.com/"},
+]
+
+# Settled NFL Dec 25 player stats (GB@CHI Soldier Field 20 mph wind)
+NFL_DEC25_SETTLED_STATS: list[dict[str, Any]] = [
+    {"player": "Caleb Williams", "team": "CHI", "game_id": "NFL-20261225-GB-CHI", "stat": "PASS YDS", "value": "120 (17/28, 1 TD, 0 INT)", "weather_note": "Heavily suppressed by 20 mph wind"},
+    {"player": "Jordan Love", "team": "GB", "game_id": "NFL-20261225-GB-CHI", "stat": "PASS YDS", "value": "270 (21/37, 2 TD, 2 INT)", "weather_note": "Late garbage-time rally; 2 INTs"},
+    {"player": "D'Andre Swift", "team": "CHI", "game_id": "NFL-20261225-GB-CHI", "stat": "RUSH", "value": "19 CAR, 63 YDS, 2 TD", "weather_note": "CHI leaned run (37 team carries, 33:42 TOP)"},
+    {"player": "Savion Williams", "team": "GB", "game_id": "NFL-20261225-GB-CHI", "stat": "REC", "value": "6 REC, 105 YDS, 1 TD", "weather_note": "First career 100-yd game"},
 ]
 
 # Verified player props snapshot (Dec 25, 2026 — season baseline, recent form, career/prior, price USD)

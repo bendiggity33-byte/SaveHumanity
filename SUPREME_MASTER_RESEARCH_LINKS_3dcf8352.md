@@ -43,7 +43,8 @@
 | Pre-Registration Freezer & Hash-Chained Ledger | `ledger_and_prereg__28ee404558f2.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/ledger_and_prereg__28ee404558f2.py) |
 | 9-of-10 Parlay `rho` Pricer & Time-Price Jumps | `parlay_and_timeprice__baf632a52e79.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/parlay_and_timeprice__baf632a52e79.py) |
 | Report & Dual-Surface Dashboard Builder | `report_and_dashboard_builder__0edd0cad6b65.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/report_and_dashboard_builder__0edd0cad6b65.py) |
-| Pytest Verification Suite (12/12 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
+| Self-Improvement Backtest & Poisson Prop Engine | `self_improve_backtest__479e0cc946c3.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/self_improve_backtest__479e0cc946c3.py) |
+| Pytest Verification Suite (14/14 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
 
 ---
 
@@ -57,6 +58,7 @@
 | Kalshi Weather Station & TWC Switch Research | `kalshi_weather_research__eec3c37cea6f.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/kalshi_weather_research__eec3c37cea6f.json) |
 | Category Universe & Sharp Jumps (≥ $0.10) | `market_categories_and_jumps__55d013b776aa.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/market_categories_and_jumps__55d013b776aa.json) |
 | Trade Journal (Paper Sim Audit — Zero Fake Fills) | `trade_journal_simulated__edaf5985095c.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/trade_journal_simulated__edaf5985095c.json) |
+| Self-Improvement Backtest Results (`OOS_SIM_BENCHMARK`) | `self_improve_backtest_results__81cd5204fb18.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/self_improve_backtest_results__81cd5204fb18.json) |
 | Windows-Safe SHA-256 UID File Manifest | `uid_file_manifest__b90837a5da89.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/uid_file_manifest__b90837a5da89.json) |
 | Pre-Reg: NBA Sim Edge v1 | `prereg_nba_sim_edge_v1__7d5557bc0965.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nba_sim_edge_v1__7d5557bc0965.json) |
 | Pre-Reg: NFL Wind Under v1 | `prereg_nfl_wind_under_v1__258ba802d417.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nfl_wind_under_v1__258ba802d417.json) |
@@ -94,3 +96,7 @@
 - Polymarket/Kalshi Macro Weekly (Dec 19, 2026): https://reflectionsofreality.substack.com/p/polymarketkalshi-macro-weekly-2026-389
 - The Block — Prediction Markets 2026 Volume & OI ($2.28B Kalshi OI): https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563
 - Lucidate — Kalshi Crowd vs Fed Funds Futures: https://lucidate.substack.com/p/kalshis-crowd-makes-a-january-fed
+- Acme Packing Company — GB 19 @ CHI 21 Final Recap (Dec 25, 2026): https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams
+- CBS Sports — MIA @ BOS Live Box Score (3Q 9:03, BOS 66–41): https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_MIA@BOS/
+- FOX Sports — NCAA Men's Basketball Schedule (Dec 28–29, 2026): https://www.foxsports.com/college-basketball/schedule
+- NCAA Women's Basketball Schedule (Dec 27–28, 2026): https://www.ncaawomensbasketball.com/

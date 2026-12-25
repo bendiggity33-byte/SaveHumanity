@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "namespace": "savehumanity-3dcf8352",
-  "total_files": 25,
+  "total_files": 27,
   "all_windows_safe": true,
   "all_uid_tagged": true,
   "issues": {},
@@ -9,8 +9,8 @@
     {
       "relative_path": "sh_3dcf8352/core/estimators_and_sim__59bb6fb2caef.py",
       "filename": "estimators_and_sim__59bb6fb2caef.py",
-      "bytes": 14177,
-      "content_sha256": "2da2e0936d4adb414dc270e94419f3ce3af957b6c7237204995b1d737e6ca32e",
+      "bytes": 14597,
+      "content_sha256": "b412779c32b6574b7f2d22122d7dfabec5cdba0ec571ea7e3f57c98fb47278e2",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -49,8 +49,8 @@
     {
       "relative_path": "sh_3dcf8352/core/nba_reference_data__7ddece07ea63.py",
       "filename": "nba_reference_data__7ddece07ea63.py",
-      "bytes": 33171,
-      "content_sha256": "f8b72a1f1d8051ec72ea3059bafeb2ce33fa5c0873e50ecc2e4fd98640bc5998",
+      "bytes": 37089,
+      "content_sha256": "a67c091f573af7adc1e19a2639e6b1b8d04859d017892e0e055197c3586f8be4",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -65,8 +65,16 @@
     {
       "relative_path": "sh_3dcf8352/core/report_and_dashboard_builder__0edd0cad6b65.py",
       "filename": "report_and_dashboard_builder__0edd0cad6b65.py",
-      "bytes": 44340,
-      "content_sha256": "5ea9de177d18cd2243d6fa6a0977ab5efd804e859e340e93a29dedd68f6c5198",
+      "bytes": 49829,
+      "content_sha256": "b14970f148d4e4bb1af243477958fa8905e6f840779b672658d7c56e4da0a9a4",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/self_improve_backtest__479e0cc946c3.py",
+      "filename": "self_improve_backtest__479e0cc946c3.py",
+      "bytes": 9348,
+      "content_sha256": "58e1dc8d2b6b99411d0b584b913e38345bce4acd56b06524256752f5d9d28042",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -81,16 +89,16 @@
     {
       "relative_path": "sh_3dcf8352/dashboard/dashboard_index__6dbb781b99a6.html",
       "filename": "dashboard_index__6dbb781b99a6.html",
-      "bytes": 30693,
-      "content_sha256": "9a18814b56337ef16e5474612b714c5155232284829d5886f05eb8412acef4ba",
+      "bytes": 35063,
+      "content_sha256": "30e7fcfaea94d874533064a19611787b19add7fc700ca2a5cb14503e3eddb33c",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/data/dec25_2026_verified_slate__b946409d9571.json",
       "filename": "dec25_2026_verified_slate__b946409d9571.json",
-      "bytes": 28026,
-      "content_sha256": "41fe84aadc186d1dac34f6deb9cc974d59b32e9665cf8f1a4e5827c22fe3e31c",
+      "bytes": 28597,
+      "content_sha256": "11c6c0f19cb0b43a1fc1c38be2ea9e700759398290926ec2d558367234bcfb0c",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -106,7 +114,7 @@
       "relative_path": "sh_3dcf8352/data/kalshi_weather_research__eec3c37cea6f.json",
       "filename": "kalshi_weather_research__eec3c37cea6f.json",
       "bytes": 4502,
-      "content_sha256": "b3dbffe29820065f4184e2c1660dacff8d88c08c0afb9cbf5db45b2707b434c4",
+      "content_sha256": "4733a97275f3d4b0d03351a6cc69f552ddf98ec23fa763a952153e98d481d1b4",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -121,16 +129,24 @@
     {
       "relative_path": "sh_3dcf8352/data/official_results_ledger__28aace6513c3.json",
       "filename": "official_results_ledger__28aace6513c3.json",
-      "bytes": 3656,
-      "content_sha256": "e0762e69b8cc6ffb2d9d292a29287cbcf6c7fa7ad79295b7bccb36b26c7e72bd",
+      "bytes": 6261,
+      "content_sha256": "77622776ec8bc51db01c75e162b941e38e65b9f12870cf90c1588c0f5a7ddf1d",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/self_improve_backtest_results__81cd5204fb18.json",
+      "filename": "self_improve_backtest_results__81cd5204fb18.json",
+      "bytes": 3443,
+      "content_sha256": "41ae1d094a5e6fda2b195d6cf5b16607d9cce0b83b14fc7ba0258fb57c5413bd",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/data/trade_journal_simulated__edaf5985095c.json",
       "filename": "trade_journal_simulated__edaf5985095c.json",
-      "bytes": 13053,
-      "content_sha256": "2c5c81781306f9af9c28b8be05202cd3e9676976b2d4f6eb91d822c135579106",
+      "bytes": 32471,
+      "content_sha256": "eea9dea20d1fc8bfc9bdc9122f2d4e49272b5ccc185b46798dbe0eed496b2b6b",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -170,39 +186,39 @@
       "relative_path": "sh_3dcf8352/reports/flagged_and_limitations__8ec05476bd87.md",
       "filename": "flagged_and_limitations__8ec05476bd87.md",
       "bytes": 4716,
-      "content_sha256": "67277c2617eb235e0e83da1fc15790a4f30d1bcc9f7111ae00ad73e7568b1e2e",
+      "content_sha256": "76f4001b1cbcfec9a657dd1578bff60788ae12029fbbcf4870f2086910c3064e",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/reports/gameday_props_price_time_report__5fa19e160402.md",
       "filename": "gameday_props_price_time_report__5fa19e160402.md",
-      "bytes": 6554,
-      "content_sha256": "2b426e6077af17c40fb3d62bcfb944449bc12798f59119d8d7dd806105c9931b",
+      "bytes": 8598,
+      "content_sha256": "42772341ee779d0116cbd4e323d100693afe9b5f550ebcf73f6aa35fc7988f6c",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/reports/trade_analysis_strategy_report__3482325fb70a.md",
       "filename": "trade_analysis_strategy_report__3482325fb70a.md",
-      "bytes": 20718,
-      "content_sha256": "a62d20a80dff6aeb1a49f8ed41a172400ab46b75220c962e476a59f3d5691151",
+      "bytes": 22461,
+      "content_sha256": "914291d5e867906750c86f38b4d0c426a86cc9961f61b7874d7d35691b9ffb65",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/run_pipeline__d855df1ff4ba.py",
       "filename": "run_pipeline__d855df1ff4ba.py",
-      "bytes": 22836,
-      "content_sha256": "d18311aa7eb9979d4f1ef8b55cb2b7ee665be5af4b536e9f625d17b0523268d1",
+      "bytes": 24712,
+      "content_sha256": "0b49202adca8840ef31de9a535df7a8ef3bb50dba3e589d69ea9656ab9ce0544",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/tests/test_suite__5e96af9401b1.py",
       "filename": "test_suite__5e96af9401b1.py",
-      "bytes": 8659,
-      "content_sha256": "077422fccde8a9b4a00997e38580539f2e8b2234a850d882d811521304122621",
+      "bytes": 10001,
+      "content_sha256": "a9f2db9ccaec6f61b08459dbc5834d65ea4cf6ab059241c60600d720d3f15875",
       "uid_tagged": true,
       "windows_safe": true
     }
