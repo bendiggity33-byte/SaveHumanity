@@ -20,6 +20,7 @@ and low performers are removed only via a NEW strategy pre-registration (never s
 | S12 | Gate-ablation tooling + persisted eval rejection log + CLV capture at settlement | Threshold decisions need counterfactual evidence, not vibes | `cli ablate` → `reports/gate-ablation__sh-f3b4ae53b822ebb1.md`; `state/evals__sh-d5ea40513a4d99b7.jsonl`; CLV in settlements (sample: +3.0¢ mean) |
 | S13 | Native WebSocket streaming client + exit-review flags (informational, v1 hold-to-settle unchanged) | Cron polling misses sub-5-min jumps; exits need evidence before any rule change | `wsfeed.py` + `ws-tracker` workflow; `tracker.evaluate_exit_review`; smoke-tested soft-fail offline |
 | S14 | OOS log-loss by source (market/A/B/blend/anchored) inside ablation | Shows whether blending/anchoring actually beats the market line | sample n=2: B 0.488 < blend 0.526 < anchored 0.560 < market 0.644 (provisional) |
+| S15 | Time–price structure analytics + weather revision-lag backtest | Futures/forex/perps behaviour differs by structure (drift vs mean-reversion); revision trades live/die by lag | `tracker.time_price_relationship` (sample: NBA drift corr 0.92); `weather.revision_lag_backtest` (sample capture 0.32→0.24 over 0→360 min) |
 
 ## Proposed — test first, then decide (owner: next agent session, see board)
 1. **Ablate each gate** on the rejection log once n≥100 settled: remove/keep decision per gate by Δlog-loss. (Question 2 in report §11.)

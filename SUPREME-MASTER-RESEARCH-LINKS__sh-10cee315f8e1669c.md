@@ -5,7 +5,7 @@ Central index for **SaveHumanity** — autonomous research, simulation & Kalshi-
 > **Status honesty:** the sandbox running this build can reach only github.com/PyPI, so bundled data is a clearly-labelled SAMPLE snapshot and trades are PAPER_SAMPLE (never live orders). Live official/Kalshi-demo refresh runs in GitHub Actions once repo secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` are set — see Flagged F1/F2. Every link below is a GitHub blob URL on branch `arena/dc1ff319-savehumanity`.
 
 ## Start here
-- [Trade Analysis & Strategy Research report](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade-analysis__sh-fdbf453c83e9351d.md)
+- [Trade Analysis & Strategy Research report](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade-analysis__sh-fdbf453c83e9351d.md) — incl. time–price structure + weather revision-lag backtest
 - [Gate Ablation + OOS log-loss report](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/gate-ablation__sh-f3b4ae53b822ebb1.md)
 - [Dashboard — PROJECTION](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/dashboard/index__sh-d01de4e0b8d2fc81.html) · [BET (gated)](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/dashboard/bets__sh-821c0f41514e4a15.html)
 - [Hypothesis & scientific method](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/docs/hypothesis-and-scientific-method__sh-04049001f1ee8600.md)
@@ -95,6 +95,9 @@ Central index for **SaveHumanity** — autonomous research, simulation & Kalshi-
 ## tests
 
 - [tests/test_system__sh_a1b2c3d4e5f6a7b8.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/tests/test_system__sh_a1b2c3d4e5f6a7b8.py) — `SH-UID 7ef5bee5c88d09ae`
+
+## Verification
+- Link audit 2026-12-25: all manifest URLs + this document checked HTTP 200 (65/65).
 
 ## Machine-readable registry
 - [manifest__sh-59c41c167c0283d3.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/manifest__sh-59c41c167c0283d3.json) — every file → SH-UID → GitHub URL (regenerate: `python -m sh8c4f2a9e1b7d6c.cli manifest`)

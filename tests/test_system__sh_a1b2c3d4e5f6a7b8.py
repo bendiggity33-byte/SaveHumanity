@@ -312,3 +312,24 @@ class TestExitReviewAndDiscovery(unittest.TestCase):
         md = gate_ablation_markdown([], trades)
         self.assertIn("Out-of-sample log-loss", md)
         self.assertIn("A_team_rating", md)
+
+
+class TestTimePriceAndWeatherLag(unittest.TestCase):
+    def test_drift_detection(self):
+        from sh8c4f2a9e1b7d6c.tracker import time_price_relationship
+        series = {"KXTEST-A": [{"epoch_seconds": 1000 * i, "price_cents": 50 + 2 * i} for i in range(10)]}
+        out = time_price_relationship(series)
+        self.assertEqual(len(out), 1)
+        self.assertGreater(out[0]["corr_price_vs_time"], 0.9)
+        self.assertEqual(out[0]["group"], "KXTEST")
+
+    def test_revision_lag_capture_decays(self):
+        from sh8c4f2a9e1b7d6c.weather import revision_lag_backtest
+        rows = [
+            {"ts": "2026-12-25T12:00:00+00:00", "threshold": 88, "forecast_mean": 85.0, "forecast_sd": 2.5, "price_cents": 15},
+            {"ts": "2026-12-25T15:00:00+00:00", "threshold": 88, "forecast_mean": 90.0, "forecast_sd": 2.5, "price_cents": 16},
+            {"ts": "2026-12-25T18:00:00+00:00", "threshold": 88, "forecast_mean": 90.0, "forecast_sd": 2.5, "price_cents": 70},
+        ]
+        out = revision_lag_backtest(rows, lags_minutes=(0, 180))
+        self.assertEqual(out[0]["lag_minutes"], 0)
+        self.assertGreater(out[0]["mean_edge_capture"], out[1]["mean_edge_capture"])

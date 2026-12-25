@@ -58,3 +58,44 @@ def analyze_weather_series(rows: list[dict]) -> dict:
                    if pearson(revs, price_moves) not in (None, 0) else
                    "insufficient revision observations yet"),
     }
+
+
+def revision_lag_backtest(rows: list[dict], lags_minutes=(0, 60, 180, 360)) -> list[dict]:
+    """Strategy test: when the official forecast revises, model probability
+    jumps instantly but market price lags. For each lag, measure the edge
+    still available `lag` minutes after a revision (model_p_at_revision −
+    price_then). Positive capture at long lags = the revision trade survives
+    realistic detection delays; capture decaying to ~0 = price is efficient."""
+    from datetime import datetime, timedelta
+    def _ts(r):
+        v = r.get("ts")
+        if isinstance(v, datetime):
+            return v
+        return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    parsed = sorted(rows, key=_ts)
+    out = []
+    for lag in lags_minutes:
+        captures = []
+        for i in range(1, len(parsed)):
+            rev_t = _ts(parsed[i])
+            if parsed[i]["forecast_mean"] == parsed[i - 1]["forecast_mean"]:
+                continue
+            p_model = weather_probability(parsed[i]["forecast_mean"], parsed[i]["threshold"],
+                                          parsed[i]["forecast_sd"])
+            target = rev_t + timedelta(minutes=lag)
+            price_then = None
+            for r in parsed[i:]:
+                if _ts(r) >= target:
+                    price_then = r.get("price", r["price_cents"] / 100.0)
+                    break
+            if price_then is None:
+                price_then = parsed[-1].get("price", parsed[-1]["price_cents"] / 100.0)
+            captures.append(p_model - price_then)
+        out.append({
+            "lag_minutes": lag,
+            "n_revisions": len(captures),
+            "mean_edge_capture": (round(sum(captures) / len(captures), 4) if captures else None),
+            "note": ("edge survives this delay" if captures and sum(captures) / len(captures) > 0.02
+                     else "edge mostly gone by this delay"),
+        })
+    return out

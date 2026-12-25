@@ -26,9 +26,9 @@ from .kalshi import KalshiDemoClient
 from .ledger import Ledger, calibration_weights
 from .reports import build_report, gate_ablation_markdown
 from .schedule import load_arena_coordinates
-from .tracker import append_price_row, detect_jumps, evaluate_exit_review, load_series, summarize_series
+from .tracker import append_price_row, detect_jumps, evaluate_exit_review, load_series, summarize_series, time_price_relationship
 from .uid import unique_id
-from .weather import analyze_weather_series
+from .weather import analyze_weather_series, revision_lag_backtest
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -118,6 +118,7 @@ def cmd_run_cycle(args) -> int:
     # --- weather analysis
     wraw = json.loads((DATA / "sample_weather__sh-4cf25156022750dd.json").read_text(encoding="utf-8"))
     weather = analyze_weather_series(wraw["series"])
+    weather["lag_backtest"] = revision_lag_backtest(wraw["series"])
 
     # --- injury diff (consecutive reports)
     inj_dir = DATA / "sample_injuries"
@@ -157,7 +158,7 @@ def cmd_run_cycle(args) -> int:
     cal_path.write_text(json.dumps(cal, indent=2, default=str), encoding="utf-8")
     exit_reviews = evaluate_exit_review(_read_jsonl(TRADES_PATH), series)
     ok, chain_msg = ledger.verify_chain()
-    report = build_report(cycle, ledger_ok=chain_msg, weather=weather, jumps=jumps, exit_reviews=exit_reviews,
+    report = build_report(cycle, ledger_ok=chain_msg, weather=weather, jumps=jumps, exit_reviews=exit_reviews, time_price=time_price_relationship(series),
                           series_summary=series_summary,
                           resolutions=[f"{r['ticker']}: resolved {r['result']} at {r['resolved_at']} — {r['source']}" for r in resolutions],
                           auth=auth, ingest=ingest)

@@ -154,3 +154,45 @@ def evaluate_exit_review(trades: list[dict], series: dict[str, list[dict]],
                               "profit-lock exit rule out-of-sample instead of improvising one."),
             })
     return reviews
+
+
+def _pearson(xs, ys):
+    n = len(xs)
+    if n < 3:
+        return None
+    mx, my = sum(xs) / n, sum(ys) / n
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    den = (sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys)) ** 0.5
+    return round(num / den, 3) if den else None
+
+
+def time_price_relationship(series: dict[str, list[dict]]) -> list[dict]:
+    """Time-vs-price structure per ticker (futures/forex/contracts/perps alike):
+    corr(price, epoch) = drift toward/away from resolution; lag-1 autocorr of
+    changes ≈ 0 => random-walk-like, <0 => mean-reverting microstructure;
+    realised vol per sqrt(hour) from change dispersion. Grouped by ticker
+    prefix (e.g. KXNBGAME, KXBTCD, KXHIGHNY) for category comparison."""
+    out = []
+    for ticker, rows in sorted(series.items()):
+        pts = [(r["epoch_seconds"], r["price_cents"]) for r in rows if r.get("price_cents") is not None]
+        if len(pts) < 4:
+            continue
+        ts = [p[0] for p in pts]; xs = [p[1] for p in pts]
+        changes = [b - a for a, b in zip(xs, xs[1:])]
+        span_h = max((ts[-1] - ts[0]) / 3600.0, 1e-9)
+        mean_ch = sum(changes) / len(changes)
+        var = sum((c - mean_ch) ** 2 for c in changes) / max(len(changes) - 1, 1)
+        vol_per_sqrt_hour = round((var ** 0.5) * (len(changes) / span_h) ** 0.5 * 100 / 100, 3)
+        out.append({
+            "ticker": ticker,
+            "group": ticker.split("-")[0],
+            "n": len(pts),
+            "span_hours": round(span_h, 3),
+            "corr_price_vs_time": _pearson(ts, xs),
+            "lag1_autocorr_changes": _pearson(changes[:-1], changes[1:]) if len(changes) >= 4 else None,
+            "realized_vol_cents_per_sqrt_hour": vol_per_sqrt_hour,
+            "structure": ("drift" if (_pearson(ts, xs) or 0) > 0.5 else
+                          "mean-reverting" if (_pearson(changes[:-1], changes[1:]) or 0) < -0.3 else
+                          "random-walk-like"),
+        })
+    return out

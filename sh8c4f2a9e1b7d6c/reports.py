@@ -62,7 +62,7 @@ QUESTIONS = [
 def build_report(cycle, *, ledger_ok: str, weather: dict | None,
                  jumps: list[dict], series_summary: list[dict],
                  resolutions: list[dict], auth: dict, ingest: dict | None,
-                 exit_reviews: list[dict] | None = None) -> str:
+                 exit_reviews: list[dict] | None = None, time_price: list[dict] | None = None) -> str:
     roi = trade_roi(cycle.trades)
     ranked = rank_trades(cycle.trades)
     by_type = rank_event_types(cycle.game_evals)
@@ -159,6 +159,13 @@ def build_report(cycle, *, ledger_ok: str, weather: dict | None,
         L.append(f"- Correlation(forecast revision, price move): **{weather['corr_forecast_revision_vs_price_move']}**")
         L.append(f"- Forecast errors (actual − forecast): {weather['forecast_errors_actual_minus_forecast']}")
         L.append(f"- Lesson: {weather['lesson']}")
+        if weather.get("lag_backtest"):
+            L.append("")
+            L.append("Revision-lag backtest (mean model-edge still available after the lag):")
+            L.append("")
+            L.append(_md_table(["lag_minutes", "n_revisions", "mean_edge_capture", "note"],
+                               [[d["lag_minutes"], d["n_revisions"], d["mean_edge_capture"], d["note"]] for d in weather["lag_backtest"]]))
+            L.append("")
         L.append("- Mechanism: NWS forecast revisions move the true probability immediately; "
                  "the contract price adjusts with a lag and around threshold round-numbers. "
                  "Unexpected weather (heat bursts, storm tracks) creates the largest gaps — "
@@ -182,6 +189,12 @@ def build_report(cycle, *, ledger_ok: str, weather: dict | None,
     if series_summary:
         L.append(_md_table(["ticker", "obs", "span_sec", "first_c", "last_c", "min_c", "max_c"],
                            [[s["ticker"], s["observations"], s["span_seconds"], s["first_cents"], s["last_cents"], s["min_cents"], s["max_cents"]] for s in series_summary]))
+        L.append("")
+    if time_price:
+        L.append("Time–price relationship by ticker (drift / microstructure / realised vol):")
+        L.append("")
+        L.append(_md_table(["ticker", "group", "span_h", "corr(price,time)", "lag1_autocorr", "vol_c/sqrt(h)", "structure"],
+                           [[d["ticker"], d["group"], d["span_hours"], d["corr_price_vs_time"], d["lag1_autocorr_changes"], d["realized_vol_cents_per_sqrt_hour"], d["structure"]] for d in time_price]))
         L.append("")
     if jumps:
         for j in jumps:
