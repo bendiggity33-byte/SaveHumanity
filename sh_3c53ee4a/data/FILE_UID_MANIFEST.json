@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "632fc300ebc7176cb0271d3f7c781436c8b1cdb1b20c6c2271e480a16da085a0",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-632fc300ebc7176c.json",
+      "sha256_full": "4f860d1893707f0db5b01bd11fdcd4f3d453ebc8c65169b8398d3c34dab616f9",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-4f860d1893707f0d.json",
       "windows_safe": true
     },
     {
@@ -65,6 +65,12 @@
       "path": "data/preregistrations/STRAT-WEATHER-REV__v1.json",
       "sha256_full": "9829b1b61988d768a6afaaf07a728d3a34f4e46f6b0dab14f04ed1b99b196662",
       "uid_sibling_name": "strat-weather-rev-v1__sh3c53ee4a-9829b1b61988d768.json",
+      "windows_safe": true
+    },
+    {
+      "path": "data/runtime/decisions.json",
+      "sha256_full": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uid_sibling_name": "decisions__sh3c53ee4a-4f53cda18c2baa0c.json",
       "windows_safe": true
     },
     {
@@ -122,6 +128,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/daily-slate__sh3c53ee4a-61fcafd87bc293b1.md",
+      "sha256_full": "61fcafd87bc293b191f9e242dd80500c72910a6fb36cbee66823efb6a4d03ea2",
+      "uid_sibling_name": "daily-slate-sh3c53ee4a-61fcafd87bc293b1__sh3c53ee4a-61fcafd87bc293b1.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/daily-slate__sh3c53ee4a-7ccc8c69577696bd.md",
       "sha256_full": "7ccc8c69577696bdf406f1080100ba555ceb35452e843ccc88566e53c01c2662",
       "uid_sibling_name": "daily-slate-sh3c53ee4a-7ccc8c69577696bd__sh3c53ee4a-7ccc8c69577696bd.md",
@@ -164,6 +176,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/trade-analysis-live-slate__sh3c53ee4a-d7dc7170923783e4.md",
+      "sha256_full": "d7dc7170923783e4b1b6000ac4970b143a02b6c1485cdeb2e8313a8d7ca8252e",
+      "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-d7dc7170923__sh3c53ee4a-d7dc7170923783e4.md",
+      "windows_safe": true
+    },
+    {
       "path": "requirements.txt",
       "sha256_full": "419dc1a49ab08cd72d6c9a435a539702dcc22d8fe35deda51ebc78a74cc7fd29",
       "uid_sibling_name": "requirements__sh3c53ee4a-419dc1a49ab08cd7.txt",
@@ -189,8 +207,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "c3429889f2625b48ae0fe77e52484d469275f0ed0321c51d880911fa1a36805d",
-      "uid_sibling_name": "cli__sh3c53ee4a-c3429889f2625b48.py",
+      "sha256_full": "0b9e5b60644a873c75289e996ec2bc66bffcac72e8c38f2a61e909fc59e03559",
+      "uid_sibling_name": "cli__sh3c53ee4a-0b9e5b60644a873c.py",
       "windows_safe": true
     },
     {
@@ -447,20 +465,20 @@
     },
     {
       "path": "site/data/bets.json",
-      "sha256_full": "84493612cfdfd60f75316bcfe0f128ca9efebf3d99254c5261a6366fe514d358",
-      "uid_sibling_name": "bets__sh3c53ee4a-84493612cfdfd60f.json",
+      "sha256_full": "29fe6db9855dc88fbc12438534c218717addc1d3af24b37a3dcf31177cd417ea",
+      "uid_sibling_name": "bets__sh3c53ee4a-29fe6db9855dc88f.json",
       "windows_safe": true
     },
     {
       "path": "site/data/projection.json",
-      "sha256_full": "54753f17a06bd3c7d988c754858f7b0ff3da1bbba35a6323f856e0eefdab8d5e",
-      "uid_sibling_name": "projection__sh3c53ee4a-54753f17a06bd3c7.json",
+      "sha256_full": "5ac9f7a67b52110b11d1ffa358af711a39282b22168404b439ea46443f684195",
+      "uid_sibling_name": "projection__sh3c53ee4a-5ac9f7a67b52110b.json",
       "windows_safe": true
     },
     {
       "path": "site/data/trades.json",
-      "sha256_full": "c82bf45a9402a6a158c85018098dc72112afb461d85e9c0e89ebc631a67a161c",
-      "uid_sibling_name": "trades__sh3c53ee4a-c82bf45a9402a6a1.json",
+      "sha256_full": "3cba0c49ac6afaea35c46ad9e0b16b4d6f4da589109118d2c692e039003c3066",
+      "uid_sibling_name": "trades__sh3c53ee4a-3cba0c49ac6afaea.json",
       "windows_safe": true
     },
     {
@@ -542,6 +560,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T21:25:19Z",
+  "generated_at": "2026-12-25T21:27:56Z",
   "session": "arena-3c53ee4a"
 }

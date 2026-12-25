@@ -507,6 +507,13 @@ def cmd_live_slate(args) -> int:
     (PACK / "reports").mkdir(parents=True, exist_ok=True)
     (PACK / "reports" / rname).write_text(report_md, encoding="utf-8")
     print(f"Report: reports/{rname}; decisions={len(decisions)} markets={len(markets)}")
+    # Findings export: the SQLite DB is ephemeral per Actions run, so the
+    # audit-visible evidence must be a committed JSON (workflow adds runtime/).
+    try:
+        (RUNTIME / "findings.json").write_text(
+            json.dumps(store.findings(), indent=1, default=str)[:200000], encoding="utf-8")
+    except Exception as e:
+        print(f"findings export failed: {e}")
     store.close()
     return 0
 
