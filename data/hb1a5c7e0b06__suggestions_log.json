@@ -1,17 +1,17 @@
 {
-  "generated_at": 1798236540.6419735,
+  "generated_at": 1798236743.1627235,
   "suggestions": [
     {
-      "id": "sug-1798236540-gate",
-      "idea": "Tighten or re-threshold gate 'data_freshness_provenance' (fails most often: 32x)",
+      "id": "sug-1798236743-gate",
+      "idea": "Tighten or re-threshold gate 'market_liquidity' (fails most often: 31x)",
       "rationale": "Most-failed gate is the binding constraint on trade flow.",
       "status": "implemented-candidate",
-      "created_at": 1798236540.6419199,
+      "created_at": 1798236743.1626294,
       "test": {
-        "suggestion_id": "sug-1798236540-gate",
+        "suggestion_id": "sug-1798236743-gate",
         "evidence_trades": 18,
         "verdict": "keep",
-        "tested_at": 1798236540.6419652,
+        "tested_at": 1798236743.1627135,
         "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
       }
     }
