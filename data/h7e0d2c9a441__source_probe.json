@@ -1,12 +1,12 @@
 {
-  "probed_at": 1798235892.9865782,
+  "probed_at": 1798235988.7689989,
   "results": {
     "espn_nba_scoreboard": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 102360,
-      "latency_ms": 217,
+      "bytes": 102354,
+      "latency_ms": 29,
       "top_keys": [
         "day",
         "events",
@@ -21,7 +21,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 165287,
-      "latency_ms": 59,
+      "latency_ms": 41,
       "top_keys": [
         "abbreviation",
         "children",
@@ -40,8 +40,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 280171,
-      "latency_ms": 59,
+      "bytes": 280228,
+      "latency_ms": 171,
       "top_keys": [
         "events",
         "leagues",
@@ -56,7 +56,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 165474,
-      "latency_ms": 63,
+      "latency_ms": 34,
       "top_keys": [
         "abbreviation",
         "children",
@@ -77,7 +77,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 45992,
-      "latency_ms": 198,
+      "latency_ms": 29,
       "top_keys": [
         "day",
         "events",
@@ -93,7 +93,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 29588,
-      "latency_ms": 188,
+      "latency_ms": 30,
       "top_keys": [
         "day",
         "events",
@@ -108,7 +108,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 873678,
-      "latency_ms": 77,
+      "latency_ms": 51,
       "top_keys": [
         "events",
         "explainer",
@@ -133,8 +133,8 @@
       "url": "https://official.nba.com/injury-report",
       "status": 403,
       "content_type": "text/html",
-      "bytes": 423,
-      "latency_ms": 130,
+      "bytes": 425,
+      "latency_ms": 183,
       "ok": false
     },
     "espn_nba_injuries": {
@@ -142,7 +142,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 1280476,
-      "latency_ms": 133,
+      "latency_ms": 73,
       "top_keys": [
         "injuries",
         "season",
@@ -155,8 +155,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 8761323,
-      "latency_ms": 455,
+      "bytes": 8761125,
+      "latency_ms": 269,
       "top_keys": [
         "injuries",
         "season",
@@ -170,7 +170,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 178,
+      "latency_ms": 72,
       "top_keys": [
         "injuries",
         "season",
@@ -184,7 +184,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 108,
+      "latency_ms": 212,
       "top_keys": [
         "injuries",
         "season",
@@ -198,7 +198,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 28631,
-      "latency_ms": 116,
+      "latency_ms": 65,
       "top_keys": [
         "injuries",
         "season",
@@ -212,7 +212,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 111,
+      "latency_ms": 73,
       "top_keys": [
         "code",
         "message"
@@ -224,7 +224,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 145,
+      "latency_ms": 82,
       "top_keys": [
         "code",
         "message"
@@ -236,7 +236,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 3918,
-      "latency_ms": 160,
+      "latency_ms": 270,
       "top_keys": [
         "@context",
         "geometry",
@@ -251,7 +251,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 12827,
-      "latency_ms": 210,
+      "latency_ms": 305,
       "top_keys": [
         "@context",
         "geometry",
@@ -265,7 +265,7 @@
       "status": 200,
       "content_type": "text/plain; charset=utf-8",
       "bytes": 2197805,
-      "latency_ms": 341,
+      "latency_ms": 242,
       "ok": true
     },
     "ncaa_stats": {
@@ -273,7 +273,7 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 400,
-      "latency_ms": 125,
+      "latency_ms": 79,
       "ok": false
     }
   },
@@ -312,6 +312,18 @@
         "http_status": 404,
         "error": "HTTPError: 404 Client Error: Not Found for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/order",
         "body": "404 page not found"
+      }
+    },
+    "order_schema_probe": {
+      "snake_case": {
+        "ok": false,
+        "http_status": 400,
+        "body": "{\"error\":{\"code\":\"invalid_parameters\",\"message\":\"invalid parameters\",\"details\":\"Key: 'ecOrderRequest.CreateOrderV2Request.Side' Error:Field validation for 'Side' failed on the 'oneof' tag\"}}"
+      },
+      "camelCase": {
+        "ok": false,
+        "http_status": 400,
+        "body": "{\"error\":{\"code\":\"missing_parameters\",\"message\":\"missing parameters\",\"details\":\"Key: 'ecOrderRequest.CreateOrderV2Request.SelfTradePreventionType' Error:Field validation for 'SelfTradePreventionType' failed on the 'required' tag\\nKey: 'ecOrderRequest.CreateOrderV2Request.Side' Error:Field validation for 'Side' failed on the 'oneof' tag\\nKey: 'ecOrderRequest.CreateOrderV2Request.TimeInForce' Error:Field validation for 'TimeInForce' failed on the 'required' tag\"}}"
       }
     },
     "events_ok": true,
