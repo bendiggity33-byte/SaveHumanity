@@ -1,12 +1,12 @@
 {
-  "probed_at": 1798236294.4988196,
+  "probed_at": 1798236400.2300196,
   "results": {
     "espn_nba_scoreboard": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 101687,
-      "latency_ms": 49,
+      "bytes": 101685,
+      "latency_ms": 156,
       "top_keys": [
         "day",
         "events",
@@ -20,8 +20,8 @@
       "url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 165287,
-      "latency_ms": 47,
+      "bytes": 165306,
+      "latency_ms": 140,
       "top_keys": [
         "abbreviation",
         "children",
@@ -40,8 +40,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 280161,
-      "latency_ms": 40,
+      "bytes": 280082,
+      "latency_ms": 36,
       "top_keys": [
         "events",
         "leagues",
@@ -56,7 +56,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 165630,
-      "latency_ms": 40,
+      "latency_ms": 51,
       "top_keys": [
         "abbreviation",
         "children",
@@ -77,7 +77,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 45992,
-      "latency_ms": 31,
+      "latency_ms": 33,
       "top_keys": [
         "day",
         "events",
@@ -93,7 +93,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 29588,
-      "latency_ms": 49,
+      "latency_ms": 36,
       "top_keys": [
         "day",
         "events",
@@ -108,7 +108,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 873600,
-      "latency_ms": 36,
+      "latency_ms": 39,
       "top_keys": [
         "events",
         "explainer",
@@ -134,15 +134,15 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 425,
-      "latency_ms": 82,
+      "latency_ms": 183,
       "ok": false
     },
     "espn_nba_injuries": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 1280382,
-      "latency_ms": 92,
+      "bytes": 1280108,
+      "latency_ms": 147,
       "top_keys": [
         "injuries",
         "season",
@@ -155,8 +155,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 8761418,
-      "latency_ms": 56,
+      "bytes": 8759784,
+      "latency_ms": 57,
       "top_keys": [
         "injuries",
         "season",
@@ -170,7 +170,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 80,
+      "latency_ms": 59,
       "top_keys": [
         "injuries",
         "season",
@@ -184,7 +184,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 47,
+      "latency_ms": 58,
       "top_keys": [
         "injuries",
         "season",
@@ -198,7 +198,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 28631,
-      "latency_ms": 49,
+      "latency_ms": 61,
       "top_keys": [
         "injuries",
         "season",
@@ -212,7 +212,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 97,
+      "latency_ms": 66,
       "top_keys": [
         "code",
         "message"
@@ -224,7 +224,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 68,
+      "latency_ms": 58,
       "top_keys": [
         "code",
         "message"
@@ -236,7 +236,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 3918,
-      "latency_ms": 59,
+      "latency_ms": 114,
       "top_keys": [
         "@context",
         "geometry",
@@ -250,8 +250,8 @@
       "url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
       "status": 200,
       "content_type": "application/geo+json",
-      "bytes": 12827,
-      "latency_ms": 65,
+      "bytes": 12815,
+      "latency_ms": 215,
       "top_keys": [
         "@context",
         "geometry",
@@ -265,7 +265,7 @@
       "status": 200,
       "content_type": "text/plain; charset=utf-8",
       "bytes": 2197805,
-      "latency_ms": 177,
+      "latency_ms": 231,
       "ok": true
     },
     "ncaa_stats": {
@@ -273,7 +273,7 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 400,
-      "latency_ms": 140,
+      "latency_ms": 97,
       "ok": false
     }
   },
@@ -315,32 +315,37 @@
       }
     },
     "order_schema_probe": {
-      "count_int": {
+      "price_only_yes_price_fp": {
         "ok": false,
         "http_status": 400,
         "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid count_fp: must be a fixed-point decimal string with 0-2 decimal places\"}}"
       },
-      "count_str_nohyphen": {
+      "price_only_price_fp": {
         "ok": false,
         "http_status": 400,
         "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid count_fp: must be a fixed-point decimal string with 0-2 decimal places\"}}"
       },
-      "count_float": {
+      "count_plain": {
+        "ok": false,
+        "http_status": 400,
+        "body": "{\"code\":\"bad_request\",\"message\":\"bad request\",\"details\":\"json: cannot unmarshal number into Go struct field .count of type string\"}"
+      },
+      "count_fp_2dp_price": {
         "ok": false,
         "http_status": 400,
         "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid count_fp: must be a fixed-point decimal string with 0-2 decimal places\"}}"
       },
-      "count_int_price_fp": {
+      "count_fp_1dp": {
         "ok": false,
         "http_status": 400,
         "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid count_fp: must be a fixed-point decimal string with 0-2 decimal places\"}}"
       },
-      "count_int_yes_price_fp": {
+      "count_fp_int_string_no_dp": {
         "ok": false,
         "http_status": 400,
         "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid count_fp: must be a fixed-point decimal string with 0-2 decimal places\"}}"
       },
-      "count_int_yes_price_cents": {
+      "count_fp_and_price_string": {
         "ok": false,
         "http_status": 400,
         "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid count_fp: must be a fixed-point decimal string with 0-2 decimal places\"}}"
