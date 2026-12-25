@@ -1,4 +1,7 @@
-# Optional acceleration only — the whole system runs on the stdlib.
-# cryptography enables in-process Ed25519/RSA signing (openssl CLI fallback otherwise).
-cryptography>=42
-websockets>=12
+# Runtime deps for SaveHumanity (both packs). Core pack `arena/814a7b9c` also
+# runs on the stdlib alone; cryptography enables in-process Ed25519/RSA signing
+# (openssl CLI fallback otherwise).
+cryptography>=42.0.0
+requests>=2.31.0
+websockets>=12.0
+pytest>=8.0.0
