@@ -322,6 +322,17 @@ handoff recorded** in the `handoffs` array. Checkpoints are pushed as commits.
 - **Sports:** NBA, NFL, NCAA football, NCAA women's basketball, NCAA men's basketball.
 - **Kalshi:** weather, culture, crypto, elections, politics, tech & science, mentions, economics, commodities, finance, companies, perps, invest.
 
+## 12b. Whose money is this? (read this before quoting a number)
+
+The demo account is **shared** with other sessions working on this repository, so the
+exchange-level figures (balance, open exposure, fees, realized PnL) cover positions this
+strategy did not open. The dashboard shows both, clearly separated:
+
+- **Strategy book** — derived from this session's sealed ledger: 14 trades, 13 open, 1 settled, realized −$2.42, open exposure $43.78.
+- **Account** — read back from the exchange: dashboard balance, portfolio value, 100 open event positions, realized −$7.30, fees $167.68.
+
+Any performance claim must be quoted from the ledger, not the account.
+
 ## 13. Time <-> price research
 
 Every tracked market is sampled continuously (target 60 s) as `(market, timestamp, price)`.

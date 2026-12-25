@@ -33,7 +33,7 @@ a{color:var(--accent)}
 <header>
   <h1>SaveHumanity — Autonomous Research &amp; Trading System</h1>
   <div class="sub">Session <code>arena/b6744936-savehumanity</code> ·
-  generated 2026-12-25T22:33:17Z · Kalshi <b>DEMO ONLY</b> · never real money</div>
+  generated 2026-12-25T22:37:58Z · Kalshi <b>DEMO ONLY</b> · never real money</div>
 </header>
 <main>
 
@@ -49,6 +49,7 @@ a{color:var(--accent)}
       <div class="k">29 sealed records</div></div>
   </div>
   <h3>Exchange reconciliation (Kalshi demo, authoritative)</h3>
+  <div class="surface">ACCOUNT-LEVEL. This demo account is shared with parallel sessions, so these figures include positions this strategy did not open. The strategy's own book is the ledger-based portfolio below; compare the two, never conflate them.</div>
   <p class='sub'>No authenticated exchange read in this run.</p>
   <h3>Execution proof</h3>
   <p class="sub">Canary runs: <b>1</b> ·
@@ -56,7 +57,7 @@ a{color:var(--accent)}
   cancelled: <b>True</b></p>
   <h3>Portfolio (demo)</h3>
   <div class="grid">
-    <div class="card"><div class="k">Bankroll</div><div class="v">$997.58</div></div>
+    <div class="card"><div class="k">Bankroll</div><div class="v">$995.16</div></div>
     <div class="card"><div class="k">Open exposure</div><div class="v">$43.78</div></div>
     <div class="card"><div class="k">Open positions</div><div class="v">13</div></div>
     <div class="card"><div class="k">Win rate</div><div class="v">0%</div></div>
@@ -106,7 +107,7 @@ a{color:var(--accent)}
 <section>
   <h2>Projection surface <span class="pill ok">safe to publish</span></h2>
   <div class="surface">PROJECTION surface — never mixed with bets. Headline is the disagreement between the two independent estimators; the blend sits underneath.</div>
-  <table><thead><tr><th>Game</th><th>Estimator A</th><th>Estimator B</th><th>Disagreement (headline)</th><th>Blend (underneath)</th><th>MC SE</th><th>Exp. margin</th><th>Exp. total</th><th>EV</th></tr></thead><tbody><tr><td>SEED-NBA-0001</td><td>0.6781</td><td>0.6552</td><td>0.0229</td><td>0.6666</td><td>0.00752</td><td>6.22</td><td>227.56</td><td>0.0301</td></tr><tr><td>SEED-NBA-0002</td><td>0.5485</td><td>0.454</td><td>0.0945</td><td>0.5012</td><td>0.00789</td><td>1.56</td><td>234.79</td><td>-0.0263</td></tr><tr><td>SEED-NBA-0003</td><td>0.7647</td><td>0.7278</td><td>0.0369</td><td>0.7462</td><td>0.00684</td><td>10.18</td><td>232.28</td><td>0.1492</td></tr><tr><td>SEED-NBA-0004</td><td>0.5952</td><td>0.3848</td><td>0.2104</td><td>0.49</td><td>0.0078</td><td>3.47</td><td>226.7</td><td>0.0026</td></tr><tr><td>SEED-NFL-1001</td><td>0.6459</td><td>0.6524</td><td>0.0065</td><td>0.6492</td><td>0.00771</td><td>4.59</td><td>33.17</td><td>0.0818</td></tr><tr><td>SEED-NFL-1002</td><td>0.6443</td><td>0.5393</td><td>0.105</td><td>0.5918</td><td>0.00772</td><td>4.33</td><td>34.77</td><td>0.0843</td></tr></tbody></table>
+  <table><thead><tr><th>Game</th><th>Estimator A</th><th>Estimator B</th><th>Disagreement (headline)</th><th>Blend (underneath)</th><th>MC SE</th><th>Exp. margin</th><th>Exp. total</th><th>EV</th></tr></thead><tbody><tr><td>SEED-NBA-0001</td><td>0.6781</td><td>0.6552</td><td>0.0229</td><td>0.6666</td><td>0.00743</td><td>6.61</td><td>227.32</td><td>0.0301</td></tr><tr><td>SEED-NBA-0002</td><td>0.5485</td><td>0.454</td><td>0.0945</td><td>0.5012</td><td>0.00789</td><td>1.23</td><td>234.77</td><td>-0.0263</td></tr><tr><td>SEED-NBA-0003</td><td>0.7647</td><td>0.7278</td><td>0.0369</td><td>0.7462</td><td>0.00696</td><td>9.85</td><td>231.89</td><td>0.1492</td></tr><tr><td>SEED-NBA-0004</td><td>0.5952</td><td>0.3848</td><td>0.2104</td><td>0.49</td><td>0.00784</td><td>2.76</td><td>226.55</td><td>0.0026</td></tr><tr><td>SEED-NFL-1001</td><td>0.6459</td><td>0.6524</td><td>0.0065</td><td>0.6492</td><td>0.00774</td><td>4.53</td><td>32.89</td><td>0.0818</td></tr><tr><td>SEED-NFL-1002</td><td>0.6443</td><td>0.5393</td><td>0.105</td><td>0.5918</td><td>0.00771</td><td>4.29</td><td>34.52</td><td>0.0843</td></tr></tbody></table>
 </section>
 
 <section>
@@ -137,7 +138,7 @@ a{color:var(--accent)}
 
 <section>
   <h2>Limitations — for manual review</h2>
-  <table><thead><tr><th>Area</th><th>Issue</th><th>Impact</th><th>Next step</th></tr></thead><tbody><tr><td>data_collection</td><td>Official endpoints unreachable from this runtime; labelled seed slate used</td><td>Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.</td><td>GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.</td></tr><tr><td>kalshi_demo</td><td>No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime</td><td>Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.</td><td>Actions workflow injects the secrets and runs the read-only auth check first.</td></tr><tr><td>backtest</td><td>26 historical games replayed and settled offline (labelled replay)</td><td>Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.</td><td>Live rows accumulate in the demo ledger each scheduled run.</td></tr><tr><td>duplicate_prevention</td><td>SEED-NFL-1001 already traded</td><td>No second order placed.</td><td>Fingerprint + game ledger check.</td></tr></tbody></table>
+  <table><thead><tr><th>Area</th><th>Issue</th><th>Impact</th><th>Next step</th></tr></thead><tbody><tr><td>data_collection</td><td>Official endpoints unreachable from this runtime; labelled seed slate used</td><td>Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.</td><td>GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.</td></tr><tr><td>kalshi_demo</td><td>No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime</td><td>Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.</td><td>Actions workflow injects the secrets and runs the read-only auth check first.</td></tr><tr><td>backtest</td><td>26 historical games replayed and settled offline (labelled replay)</td><td>Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.</td><td>Live rows accumulate in the demo ledger each scheduled run.</td></tr><tr><td>duplicate_prevention</td><td>SEED-NFL-1001 already traded</td><td>No second order placed.</td><td>Fingerprint + game ledger check.</td></tr><tr><td>data_collection</td><td>Official endpoints unreachable from this runtime; labelled seed slate used</td><td>Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.</td><td>GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.</td></tr><tr><td>kalshi_demo</td><td>No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime</td><td>Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.</td><td>Actions workflow injects the secrets and runs the read-only auth check first.</td></tr><tr><td>backtest</td><td>26 historical games replayed and settled offline (labelled replay)</td><td>Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.</td><td>Live rows accumulate in the demo ledger each scheduled run.</td></tr><tr><td>duplicate_prevention</td><td>SEED-NFL-1001 already traded</td><td>No second order placed.</td><td>Fingerprint + game ledger check.</td></tr></tbody></table>
 </section>
 
 <section>
