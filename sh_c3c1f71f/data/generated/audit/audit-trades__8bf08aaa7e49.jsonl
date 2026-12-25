@@ -1,0 +1,10 @@
+{"contracts": 46, "event": "order-placed", "kind": "trades", "order_id": "8400704d", "price_c": 49, "run_id": "2026-12-25-c756e1", "status": "FILLED", "t_s": 1798234645, "ticker": "KXDNBA-NYK-LAL-WIN"}
+{"contracts": 12, "event": "order-placed", "kind": "trades", "order_id": "dbada9d7", "price_c": 49, "run_id": "2026-12-25-c756e1", "status": "FILLED", "t_s": 1798234645, "ticker": "KXDNCAAM-HOU-UCON-WIN"}
+{"contracts": 34, "event": "order-placed", "kind": "trades", "order_id": "c5fb6589", "price_c": 56, "run_id": "2026-12-25-c756e1", "status": "FILLED", "t_s": 1798234645, "ticker": "KXDNCAAW-SC-IOWA-WIN"}
+{"contracts": 16, "event": "order-placed", "kind": "trades", "order_id": "5cffce99", "price_c": 38, "run_id": "2026-12-25-c756e1", "status": "FILLED", "t_s": 1798234645, "ticker": "KXDPROP-NJokic-REBOUNDS"}
+{"contracts": 27, "event": "order-placed", "kind": "trades", "order_id": "cb92593e", "price_c": 23, "run_id": "2026-12-25-c756e1", "status": "FILLED", "t_s": 1798234645, "ticker": "KXDWX-HOU-HIGH"}
+{"event": "settled", "kind": "trades", "pnl_c": -2254, "result": "no", "t_s": 1798234646, "ticker": "KXDNBA-NYK-LAL-WIN"}
+{"event": "settled", "kind": "trades", "pnl_c": -588, "result": "no", "t_s": 1798234646, "ticker": "KXDNCAAM-HOU-UCON-WIN"}
+{"event": "settled", "kind": "trades", "pnl_c": 1496, "result": "yes", "t_s": 1798234646, "ticker": "KXDNCAAW-SC-IOWA-WIN"}
+{"event": "settled", "kind": "trades", "pnl_c": 992, "result": "yes", "t_s": 1798234646, "ticker": "KXDPROP-NJokic-REBOUNDS"}
+{"event": "settled", "kind": "trades", "pnl_c": -621, "result": "no", "t_s": 1798234646, "ticker": "KXDWX-HOU-HIGH"}

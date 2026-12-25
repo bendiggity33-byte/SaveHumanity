@@ -1,0 +1,517 @@
+{
+  "probed_at": 1798236497.9985113,
+  "results": {
+    "espn_nba_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 101685,
+      "latency_ms": 170,
+      "top_keys": [
+        "day",
+        "events",
+        "leagues",
+        "provider",
+        "season"
+      ],
+      "ok": true
+    },
+    "espn_nba_standings": {
+      "url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 165306,
+      "latency_ms": 81,
+      "top_keys": [
+        "abbreviation",
+        "children",
+        "id",
+        "isConference",
+        "links",
+        "name",
+        "season",
+        "seasons",
+        "shortName",
+        "uid"
+      ],
+      "ok": true
+    },
+    "espn_nfl_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 280131,
+      "latency_ms": 48,
+      "top_keys": [
+        "events",
+        "leagues",
+        "provider",
+        "season",
+        "week"
+      ],
+      "ok": true
+    },
+    "espn_nfl_standings": {
+      "url": "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 165630,
+      "latency_ms": 75,
+      "top_keys": [
+        "abbreviation",
+        "children",
+        "id",
+        "isConference",
+        "links",
+        "name",
+        "promoModule",
+        "season",
+        "seasons",
+        "shortName",
+        "uid"
+      ],
+      "ok": true
+    },
+    "espn_mens_cbb_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 45992,
+      "latency_ms": 80,
+      "top_keys": [
+        "day",
+        "events",
+        "eventsDate",
+        "groups",
+        "leagues",
+        "provider"
+      ],
+      "ok": true
+    },
+    "espn_womens_cbb_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 29588,
+      "latency_ms": 59,
+      "top_keys": [
+        "day",
+        "events",
+        "eventsDate",
+        "leagues",
+        "provider"
+      ],
+      "ok": true
+    },
+    "espn_cfb_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 873600,
+      "latency_ms": 80,
+      "top_keys": [
+        "events",
+        "explainer",
+        "leagues",
+        "provider",
+        "season",
+        "week"
+      ],
+      "ok": true
+    },
+    "nba_stats_scoreboard": {
+      "url": "https://stats.nba.com/stats/scoreboardv3?GameDate=2024-01-01&LeagueID=00",
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=25)"
+    },
+    "nba_stats_leaguedash": {
+      "url": "https://stats.nba.com/stats/leaguedashteamstats?Season=2024-25&SeasonType=Regular%20Season&PerMode=PerGame",
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=25)"
+    },
+    "nba_official_injury": {
+      "url": "https://official.nba.com/injury-report",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 425,
+      "latency_ms": 128,
+      "ok": false
+    },
+    "espn_nba_injuries": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 1280108,
+      "latency_ms": 83,
+      "top_keys": [
+        "injuries",
+        "season",
+        "status",
+        "timestamp"
+      ],
+      "ok": true
+    },
+    "espn_nfl_injuries": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 8759927,
+      "latency_ms": 124,
+      "top_keys": [
+        "injuries",
+        "season",
+        "status",
+        "timestamp"
+      ],
+      "ok": true
+    },
+    "espn_mcb_injuries": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/injuries",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 149,
+      "latency_ms": 115,
+      "top_keys": [
+        "injuries",
+        "season",
+        "status",
+        "timestamp"
+      ],
+      "ok": true
+    },
+    "espn_wcb_injuries": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/injuries",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 149,
+      "latency_ms": 101,
+      "top_keys": [
+        "injuries",
+        "season",
+        "status",
+        "timestamp"
+      ],
+      "ok": true
+    },
+    "espn_cfb_injuries": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 28631,
+      "latency_ms": 146,
+      "top_keys": [
+        "injuries",
+        "season",
+        "status",
+        "timestamp"
+      ],
+      "ok": true
+    },
+    "espn_nba_window": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=500",
+      "status": 400,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 55,
+      "latency_ms": 86,
+      "top_keys": [
+        "code",
+        "message"
+      ],
+      "ok": false
+    },
+    "espn_nfl_window": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=500",
+      "status": 400,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 55,
+      "latency_ms": 98,
+      "top_keys": [
+        "code",
+        "message"
+      ],
+      "ok": false
+    },
+    "nws_points": {
+      "url": "https://api.weather.gov/points/39.7491,-105.0017",
+      "status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 3918,
+      "latency_ms": 114,
+      "top_keys": [
+        "@context",
+        "geometry",
+        "id",
+        "properties",
+        "type"
+      ],
+      "ok": true
+    },
+    "nws_denver_forecast": {
+      "url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
+      "status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 12827,
+      "latency_ms": 93,
+      "top_keys": [
+        "@context",
+        "geometry",
+        "properties",
+        "type"
+      ],
+      "ok": true
+    },
+    "nflverse_schedule": {
+      "url": "https://github.com/nflverse/nfldata/raw/master/data/games.csv",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 2197805,
+      "latency_ms": 351,
+      "ok": true
+    },
+    "ncaa_stats": {
+      "url": "https://stats.ncaa.org/rankings/ranking_summary",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 400,
+      "latency_ms": 144,
+      "ok": false
+    }
+  },
+  "kalshi": {
+    "simulated": false,
+    "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "key_material": {
+      "present": true,
+      "length": 64,
+      "contains_begin": false,
+      "has_newlines": false,
+      "looks_base64": true,
+      "compact_length": 64
+    },
+    "order_endpoint_probe": {
+      "/portfolio/orders": {
+        "ok": false,
+        "http_status": 410,
+        "error": "HTTPError: 410 Client Error: Gone for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders",
+        "body": "{\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}"
+      },
+      "/portfolio/events/orders": {
+        "ok": false,
+        "http_status": 400,
+        "error": "HTTPError: 400 Client Error: Bad Request for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/events/orders",
+        "body": "{\"error\":{\"code\":\"missing_parameters\",\"message\":\"missing parameters\",\"details\":\"Key: 'ecOrderRequest.CreateOrderV2Request.SelfTradePreventionType' Error:Field validation for 'SelfTradePreventionType' failed on the 'required' tag\\nKey: 'ecOrderRequest.CreateOrderV2Request.Side' Error:Field validation for 'Side' failed on the 'required' tag\\nKey: 'ecOrderRequest.CreateOrderV2Request.Ticker' Error:Field validation for 'Ticker' failed on the 'required' tag\\nKey: 'ecOrderRequest.CreateOrderV2Request.TimeInForce' Error:Field validation for 'TimeInForce' failed on the 'required' tag\"}}"
+      },
+      "/portfolio/orders/v2": {
+        "ok": false,
+        "http_status": 404,
+        "error": "HTTPError: 404 Client Error: Not Found for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders/v2",
+        "body": "404 page not found"
+      },
+      "/portfolio/order": {
+        "ok": false,
+        "http_status": 404,
+        "error": "HTTPError: 404 Client Error: Not Found for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/order",
+        "body": "404 page not found"
+      }
+    },
+    "order_schema_probe": {
+      "count_str_no_price": {
+        "ok": false,
+        "http_status": 400,
+        "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid price: invalid decimal string: can't convert  to decimal\"}}"
+      },
+      "count_str_yes_price_str": {
+        "ok": false,
+        "http_status": 400,
+        "body": "{\"error\":{\"code\":\"invalid_order\",\"message\":\"invalid order\",\"details\":\"invalid price: invalid decimal string: can't convert  to decimal\"}}"
+      },
+      "count_str_price_str": {
+        "ok": true,
+        "http_status": null,
+        "body": ""
+      },
+      "count_str_price_cents_int": {
+        "ok": false,
+        "http_status": 400,
+        "body": "{\"code\":\"bad_request\",\"message\":\"bad request\",\"details\":\"json: cannot unmarshal number into Go struct field .price of type string\"}"
+      }
+    },
+    "events_ok": true,
+    "event_count": 200,
+    "series_prefixes": {
+      "KXCITYCHAMPS": 11,
+      "KXGDPYEAR": 7,
+      "KXUSCPIYEAR": 7,
+      "KXNOMGDPGROWTH": 7,
+      "KXU3EOY": 7,
+      "KXLFPRATEEOY": 7,
+      "KXFEDFUNDSYEAR": 7,
+      "KXNFLRETIRE": 7,
+      "KXMLBDEBUT": 5,
+      "KXTRADEDEFICIT": 3,
+      "KXSENATERACE": 3,
+      "KXNCAAFCOACHLEAVE": 3,
+      "KXMLBCAREERHRS": 2,
+      "KXNFLCAREERPASSYDS": 2,
+      "KXPGAFUTURE": 2,
+      "KXNEWROLEGS": 2,
+      "KXBTCD": 2,
+      "KXALSTATELEG": 2,
+      "KXMDSTATELEG": 2,
+      "KXELONMARS": 1,
+      "KXNEXTNATOSECGEN": 1,
+      "KXNEWPOPE": 1,
+      "KXWARMING": 1,
+      "KXMARSVRAIL": 1,
+      "KXERUPTSUPER": 1,
+      "KXCOLONIZEMARS": 1,
+      "KXMILLENNIUMNEXT": 1,
+      "KXMLBCAREERK": 1,
+      "KXPERSONPRESMAM": 1,
+      "KXNEXTDNCCHAIR": 1,
+      "KXPERSONPRESFUENTES": 1,
+      "KXLALEADEROUT": 1,
+      "KXG7LEADEROUT": 1,
+      "KXWCCAREERGOALS": 1,
+      "KXMLBCAREERHITS": 1,
+      "KXNFLCAREERRSHYDS": 1,
+      "KXNFLCAREERRECYDS": 1,
+      "KXNFLENDSTREAK": 1,
+      "KXMILLENNIUMALL": 1,
+      "KXRAMPBREX": 1
+    },
+    "game_event_sample": [
+      {
+        "event_ticker": "KXNCAAFCOACHLEAVE-26LRIL",
+        "title": "When will Lincoln Riley leave USC?",
+        "series_ticker": "KXNCAAFCOACHLEAVE",
+        "markets": [
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26LRIL-010127",
+            "yes_sub_title": "Before Jan 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "0.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26LRIL-020127",
+            "yes_sub_title": "Before Feb 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "0.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26LRIL-010128",
+            "yes_sub_title": "Before Jan 1, 2028",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "0.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNCAAFCOACHLEAVE-26DSWI",
+        "title": "When will Dabo Swinney leave Clemson?",
+        "series_ticker": "KXNCAAFCOACHLEAVE",
+        "markets": [
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-120126",
+            "yes_sub_title": "Before Dec 1, 2026",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "finalized"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-010127",
+            "yes_sub_title": "Before Jan 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-020127",
+            "yes_sub_title": "Before Feb 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-010128",
+            "yes_sub_title": "Before Jan 1, 2028",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.9000",
+            "volume_fp": "0.01",
+            "open_interest_fp": "0.01",
+            "status": "active"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNCAAFCOACHLEAVE-26BBEL",
+        "title": "When will Bill Belichick leave North Carolina?",
+        "series_ticker": "KXNCAAFCOACHLEAVE",
+        "markets": [
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-120126",
+            "yes_sub_title": "Before Dec 1, 2026",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "finalized"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-010127",
+            "yes_sub_title": "Before Jan 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-020127",
+            "yes_sub_title": "Before Feb 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-010128",
+            "yes_sub_title": "Before Jan 1, 2028",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.9000",
+            "volume_fp": "0.01",
+            "open_interest_fp": "0.01",
+            "status": "active"
+          }
+        ]
+      }
+    ]
+  }
+}

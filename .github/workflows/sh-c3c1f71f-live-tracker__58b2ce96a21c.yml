@@ -1,0 +1,46 @@
+name: sh-c3c1f71f live tracker (price x time, jumps, settlement)
+# 24/7 tracking: every 15 minutes records price (USD cents) and epoch time
+# for every open tracked market, detects >= $0.10 jumps (news links for
+# attribution), settles finished events from verified results, and
+# regenerates the report + dashboard.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_c3c1f71f/requirements__fa593c2eb43a.txt
+      - name: Sweep + settle + regenerate report
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set +e
+          if [ -n "$KALSHI_KEY_ID" ] && [ -n "$KALSHI_PRIVATE_KEY" ]; then
+            BACKEND=live
+          else
+            BACKEND=mock
+            echo "::warning::Secrets absent — tracker sweep runs on the mock exchange and is clearly stamped."
+          fi
+          python -m sh_c3c1f71f cycle --backend "$BACKEND" || true
+          python -m sh_c3c1f71f settle --backend "$BACKEND" || true
+          python -m sh_c3c1f71f report --backend "$BACKEND" || true
+      - name: Commit tracking series, settlements, reports
+        run: |
+          git config user.name "sh-c3c1f71f-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add sh_c3c1f71f/data/generated sh_c3c1f71f/reports
+          git diff --cached --quiet || git commit -m "sh-c3c1f71f: live tracker sweep (price x time, jumps, settlements)"
+          git push
