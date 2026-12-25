@@ -215,6 +215,6 @@ def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
                   if str(m.get("status", "open")) in ("open", "active")
                   and m.get("ticker")]
     return {"status": "ok", "fetched": len(markets), "mapped": mapped,
-            "series_probes": probes, "first_open": first_open[:60],
+            "series_probes": probes, "first_open": first_open[:400],
             "unmapped": unmapped, "detail": detail, "snapshot": str(p),
             "tradeable": tradeable[:40], "n_tradeable": len(tradeable)}

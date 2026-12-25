@@ -278,13 +278,29 @@ class KalshiDemoClient:
         out: dict[int, int] = {}
         if r.status != "ok":
             return out
+        def to_cents(v):
+            """balance_breakdown uses DOLLAR strings ('73.6864'); top-level
+            `balance` is integer cents. Normalise both to cents."""
+            if isinstance(v, bool):
+                raise ValueError("bool")
+            if isinstance(v, int):
+                return v
+            if isinstance(v, float):
+                return int(round(v * 100))
+            if isinstance(v, str):
+                return int(round(float(v.replace("$", "").replace(",", "")) * 100))
+            raise ValueError(f"unparseable balance {v!r}")
+
         for row in (r.data.get("balance_breakdown") or []):
             try:
-                out[int(row.get("exchange_index", 0))] = int(row.get("balance", 0))
+                out[int(row.get("exchange_index", 0))] = to_cents(row.get("balance", 0))
             except Exception:
                 continue
-        if not out and isinstance(r.data.get("balance"), int):
-            out[0] = int(r.data["balance"])
+        if not out and r.data.get("balance") is not None:
+            try:
+                out[0] = to_cents(r.data["balance"])
+            except Exception:
+                pass
         return out
 
     def transfer_between_shards(self, source: int, destination: int,
@@ -300,15 +316,16 @@ class KalshiDemoClient:
         if amount_cents <= 0:
             return KalshiResult("error", "/portfolio/intra_exchange_instance_transfer",
                                 {}, "amount must be positive")
+        import uuid
         body = {
             "source_exchange_shard": int(source),
             "destination_exchange_shard": int(destination),
             "amount": int(amount_cents) * 100,          # centicents
             "source_account_type": "event_contract",
             "destination_account_type": "event_contract",
+            # the API requires a real UUID; reuse only to retry the SAME request
+            "client_transfer_id": client_transfer_id or str(uuid.uuid4()),
         }
-        if client_transfer_id:
-            body["client_transfer_id"] = client_transfer_id
         return self._request("POST", "/portfolio/intra_exchange_instance_transfer", body)
 
     def get_positions(self) -> KalshiResult:

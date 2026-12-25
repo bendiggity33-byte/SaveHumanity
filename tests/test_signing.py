@@ -221,3 +221,38 @@ def test_retry_policy_is_read_only_and_bounded():
 def test_throttle_interval_configured():
     from savehumanity.kalshi_client import KalshiDemoClient
     assert 0 < KalshiDemoClient.MIN_INTERVAL_S <= 1.0
+
+
+def test_shard_balances_parses_dollar_strings_and_cents():
+    from savehumanity.config import Settings
+    from savehumanity.kalshi_client import KalshiDemoClient, KalshiResult
+
+    class Fake(KalshiDemoClient):
+        def _request(self, method, path, body=None, timeout=15, attempts=None):
+            return KalshiResult("ok", path, {
+                "balance": 19768, "balance_dollars": "197.6846",
+                "balance_breakdown": [
+                    {"exchange_index": 0, "balance": "73.6864"},
+                    {"exchange_index": 1, "balance": "0.0000"},
+                    {"exchange_index": 3, "balance": "50.0000"},
+                ]}, "", "")
+
+    b = Fake(Settings()).shard_balances()
+    assert b[0] == 7369 and b[1] == 0 and b[3] == 5000   # 73.6864 -> 7369c
+
+
+def test_transfer_body_sends_uuid_client_transfer_id():
+    import uuid as _uuid
+    from savehumanity.config import Settings
+    from savehumanity.kalshi_client import KalshiDemoClient, KalshiResult
+    sent = {}
+
+    class Fake(KalshiDemoClient):
+        def _request(self, method, path, body=None, timeout=15, attempts=None):
+            sent.update(body or {})
+            return KalshiResult("ok", path, {}, "", "")
+
+    Fake(Settings()).transfer_between_shards(0, 1, 35)
+    cid = sent["client_transfer_id"]
+    assert len(cid) == 36
+    _uuid.UUID(cid)                     # parses as a real UUID

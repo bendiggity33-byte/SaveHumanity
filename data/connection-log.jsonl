@@ -382,3 +382,11 @@
 {"at": "2026-12-25T21:41:23.608938+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
 {"at": "2026-12-25T21:41:24.626187+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T21:41:24.824057+00:00", "event": "http_error", "detail": "POST /portfolio/events/orders -> 404: {\"error\":{\"code\":\"insufficient_shard_balance\",\"message\":\"insufficient shard balance\",\"details\":\"This account has no balance on the exchange index (shard) this market trades on. API orders are not funded automatically: transfer funds to that exchange index with POST /portfolio/intra_exchange_instance", "demo_only": true}
+{"at": "2026-12-25T21:42:44.339349+00:00", "event": "refused_duplicate", "detail": "5feeb503-72b9-f1e2-5ff1-dccf29e3aa02", "demo_only": true}
+{"at": "2026-12-25T21:42:44.341239+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:42:44.360943+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:42:44.361414+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T21:42:50.335348+00:00", "event": "refused_duplicate", "detail": "5feeb503-72b9-f1e2-5ff1-dccf29e3aa02", "demo_only": true}
+{"at": "2026-12-25T21:42:50.336956+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:42:50.356078+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:42:50.356561+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}

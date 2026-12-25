@@ -279,9 +279,7 @@ def execution_path_check(client, settings, live: dict, seen_ids: set[str],
         if src == shard or balances.get(src, 0) < need_cents:
             out["funding"] = f"no source shard with >= {need_cents}c (source {src})"
         else:
-            t = client.transfer_between_shards(
-                src, shard, need_cents,
-                client_transfer_id=f"sh-{settings.slate_date}-{shard}")
+            t = client.transfer_between_shards(src, shard, need_cents)
             out["funding"] = f"transfer {src}->{shard} {need_cents}c: {t.status}"
             out["funding_detail"] = t.detail
             out["shard_balances_after"] = client.shard_balances()
