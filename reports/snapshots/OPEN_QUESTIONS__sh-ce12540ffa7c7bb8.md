@@ -1,10 +1,6 @@
 # OPEN QUESTIONS — ANSWERING THESE MOST INCREASES PERFORMANCE
 
-<<<<<<<< HEAD:reports/snapshots/OPEN_QUESTIONS__sh-20decf57f6bacaf3.md
-_Generated 2026-12-25 21:22:18Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
-========
-_Generated 2026-12-25 21:21:55Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
->>>>>>>> origin/main:reports/snapshots/OPEN_QUESTIONS__sh-64f656b0ea8533cb.md
+_Generated 2026-12-25 21:38:32Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 

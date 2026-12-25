@@ -175,10 +175,10 @@ class KalshiDemoClient:
         resp.raise_for_status()
         return resp.json()
 
-    def _request_safe(self, method: str, path: str) -> dict:
+    def _request_safe(self, method: str, path: str, payload: Optional[dict] = None) -> dict:
         """_request that never raises; returns the error where it happened."""
         try:
-            return {"ok": True, "data": self._request(method, path)}
+            return {"ok": True, "data": self._request(method, path, payload)}
         except Exception as exc:  # HTTP status, DNS, TLS, timeout
             status = getattr(getattr(exc, "response", None), "status_code", None)
             body = None
@@ -255,7 +255,28 @@ class KalshiDemoClient:
             "type": "limit",
             "post_only": True,
         }
-        result = self._request("POST", "/portfolio/orders", payload)
+        response = self._request_safe("POST", "/portfolio/orders", payload) if False else None
+        try:
+            result = self._request("POST", "/portfolio/orders", payload)
+            result = {"ok": True, "data": result}
+        except Exception as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            body = None
+            try:
+                body = exc.response.text[:600]  # type: ignore[union-attr]
+            except Exception:
+                body = None
+            result = {
+                "ok": False,
+                "error": f"{type(exc).__name__}: {exc}",
+                "http_status": status,
+                "response_body": body,
+                "demo_simulated": self.simulated,
+                "fingerprint": order_fingerprint,
+                "submitted_at": time.time(),
+            }
+            return result
+        result = result["data"]
         result.update({
             "status": "submitted",
             "fingerprint": order_fingerprint,
