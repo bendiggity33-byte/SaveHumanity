@@ -300,6 +300,32 @@ def _slate_report(conn, cfg):
                                [[m["ticker"], m["market_kind"], m["title"], m["yes_bid"], m["yes_ask"], m["yes_mid"],
                                  m["last_price"], _seconds_to_close(conn, m["ticker"], m["close_time"]), m["open_interest"]]
                                 for m in mkts]))
+    # ---- live-book market inventory (works without game linkage) -----------
+    live = rows(conn, """SELECT * FROM markets
+                         WHERE yes_bid > 0 AND yes_ask < 1 AND yes_bid <= yes_ask
+                         ORDER BY COALESCE(open_interest,0) DESC, ticker LIMIT 40""")
+    by_cat = rows(conn, """SELECT category, COUNT(*) n,
+                                  SUM(CASE WHEN yes_bid>0 AND yes_ask<1 AND yes_bid<=yes_ask THEN 1 ELSE 0 END) live
+                           FROM markets GROUP BY category ORDER BY n DESC""")
+    lines.append("\n### Market inventory by category (liquidity reality check)\n")
+    lines.append("A contract can only be traded, tracked or exited when it has a two-sided book. "
+                 "This table is why the '10,000 markets' headline means ~100 tradeable contracts per cycle.\n")
+    lines.append(_md_table(["Category", "Markets ingested", "With live two-sided book", "Live share"],
+                           [[b["category"], b["n"], b["live"] or 0,
+                             f"{(b['live'] or 0) / b['n']:.1%}" if b["n"] else "—"] for b in by_cat]))
+    lines.append("\n### Quoted markets now (top 40 by open interest) — price USD · seconds to close\n")
+    lines.append("Every row has a real bid/ask. `Secs to close` is the horizon the price has to converge over; "
+                 "`Spread` is what an exit costs. Markets not linked to a scheduled game still appear here "
+                 "because price × time is measurable for them regardless of the sports model.\n")
+    lines.append(_md_table(["Ticker", "Category", "Mid $", "Bid $", "Ask $", "Spread $", "OI", "Vol",
+                            "Secs to close", "Title"],
+                           [[m["ticker"], m["category"],
+                             round((m["yes_bid"] + m["yes_ask"]) / 2, 4), m["yes_bid"], m["yes_ask"],
+                             round(m["yes_ask"] - m["yes_bid"], 4), m["open_interest"], m["volume"],
+                             _seconds_to_close(conn, m["ticker"], m["close_time"]), (m["title"] or "")[:60]]
+                            for m in live]) if live else
+                 "No market currently has a two-sided book.\n")
+
     lines.append("\n### Completed / final (verified=1 required for settlement)\n")
     finals = rows(conn, "SELECT * FROM games WHERE status='final' ORDER BY date")
     lines.append(_md_table(["Game", "Date", "Away", "Home", "Final", "Q1 A-H", "Q2 A-H", "Q3 A-H", "Q4 A-H", "Verified"],
