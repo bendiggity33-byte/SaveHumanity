@@ -717,6 +717,7 @@ def cmd_weather_track(_args) -> int:
         # but list view does not nest markets -> fetch event details).
         try:
             from .engine.weather_live import event_looks_weather
+            seen_t = {q.ticker for q in markets}
             ev_payload = client.list_events(limit=100)
             # Category-filtered pass surfaces city-temperature series that
             # sit beyond the first generic page.
