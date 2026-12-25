@@ -1,12 +1,12 @@
 {
-  "probed_at": 1798235699.5829675,
+  "probed_at": 1798235796.0083044,
   "results": {
     "espn_nba_scoreboard": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 102348,
-      "latency_ms": 222,
+      "bytes": 102335,
+      "latency_ms": 113,
       "top_keys": [
         "day",
         "events",
@@ -21,7 +21,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 165287,
-      "latency_ms": 109,
+      "latency_ms": 105,
       "top_keys": [
         "abbreviation",
         "children",
@@ -40,8 +40,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 280152,
-      "latency_ms": 73,
+      "bytes": 280179,
+      "latency_ms": 84,
       "top_keys": [
         "events",
         "leagues",
@@ -56,7 +56,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 165474,
-      "latency_ms": 204,
+      "latency_ms": 138,
       "top_keys": [
         "abbreviation",
         "children",
@@ -77,7 +77,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 45992,
-      "latency_ms": 63,
+      "latency_ms": 84,
       "top_keys": [
         "day",
         "events",
@@ -93,7 +93,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 29588,
-      "latency_ms": 83,
+      "latency_ms": 160,
       "top_keys": [
         "day",
         "events",
@@ -108,7 +108,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 873600,
-      "latency_ms": 82,
+      "latency_ms": 384,
       "top_keys": [
         "events",
         "explainer",
@@ -133,8 +133,8 @@
       "url": "https://official.nba.com/injury-report",
       "status": 403,
       "content_type": "text/html",
-      "bytes": 423,
-      "latency_ms": 97,
+      "bytes": 425,
+      "latency_ms": 128,
       "ok": false
     },
     "espn_nba_injuries": {
@@ -142,7 +142,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 1280476,
-      "latency_ms": 84,
+      "latency_ms": 184,
       "top_keys": [
         "injuries",
         "season",
@@ -156,7 +156,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 8761800,
-      "latency_ms": 122,
+      "latency_ms": 135,
       "top_keys": [
         "injuries",
         "season",
@@ -170,7 +170,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 68,
+      "latency_ms": 179,
       "top_keys": [
         "injuries",
         "season",
@@ -184,7 +184,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 79,
+      "latency_ms": 190,
       "top_keys": [
         "injuries",
         "season",
@@ -198,7 +198,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 28631,
-      "latency_ms": 82,
+      "latency_ms": 147,
       "top_keys": [
         "injuries",
         "season",
@@ -212,7 +212,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 75,
+      "latency_ms": 118,
       "top_keys": [
         "code",
         "message"
@@ -224,7 +224,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 190,
+      "latency_ms": 184,
       "top_keys": [
         "code",
         "message"
@@ -236,7 +236,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 3918,
-      "latency_ms": 120,
+      "latency_ms": 172,
       "top_keys": [
         "@context",
         "geometry",
@@ -251,7 +251,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 12827,
-      "latency_ms": 90,
+      "latency_ms": 108,
       "top_keys": [
         "@context",
         "geometry",
@@ -265,7 +265,7 @@
       "status": 200,
       "content_type": "text/plain; charset=utf-8",
       "bytes": 2197805,
-      "latency_ms": 238,
+      "latency_ms": 249,
       "ok": true
     },
     "ncaa_stats": {
@@ -273,7 +273,7 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 400,
-      "latency_ms": 141,
+      "latency_ms": 174,
       "ok": false
     }
   },
