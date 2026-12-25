@@ -20,12 +20,14 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `docs/index.html` | `b04b38d4e36f` | `index.b04b38d4e36f.html` |
 | `reports/DAILY_SLATE_2026-12-25.md` | `3206ca0f4938` | `DAILY_SLATE_2026-12-25.3206ca0f4938.md` |
 | `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` | `194dcdb34d3b` | `TRADE_ANALYSIS_STRATEGY_RESEARCH.194dcdb34d3b.md` |
+| `reports/WEATHER_DEEP_DIVE.md` | `17c7e3b39a3b` | `WEATHER_DEEP_DIVE.17c7e3b39a3b.md` |
 | `requirements.txt` | `4d7c51b1efe9` | `requirements.4d7c51b1efe9.txt` |
 | `scripts/auth_check.py` | `3c35d5045207` | `auth_check.3c35d5045207.py` |
 | `scripts/collect_ticks.py` | `0db702016e89` | `collect_ticks.0db702016e89.py` |
 | `scripts/file_identifiers.py` | `9a4cc2583696` | `file_identifiers.9a4cc2583696.py` |
 | `scripts/run_pipeline.py` | `a9eacf96fd6d` | `run_pipeline.a9eacf96fd6d.py` |
 | `scripts/settle.py` | `8dffea27adff` | `settle.8dffea27adff.py` |
+| `scripts/ws_track.py` | `10409d89c166` | `ws_track.10409d89c166.py` |
 | `src/savehumanity/__init__.py` | `05501b72be89` | `__init__.05501b72be89.py` |
 | `src/savehumanity/analysis.py` | `1e2b7c11187b` | `analysis.1e2b7c11187b.py` |
 | `src/savehumanity/arenas.py` | `abb9bb9f389a` | `arenas.abb9bb9f389a.py` |
@@ -40,6 +42,7 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `src/savehumanity/simulation.py` | `6a34510d2e36` | `simulation.6a34510d2e36.py` |
 | `src/savehumanity/strategy.py` | `54d00ab94e36` | `strategy.54d00ab94e36.py` |
 | `src/savehumanity/weather.py` | `01a6c1b06b13` | `weather.01a6c1b06b13.py` |
+| `src/savehumanity/ws_tracker.py` | `bb939db0c2d9` | `ws_tracker.bb939db0c2d9.py` |
 | `strategies/SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.json` | `2cda519a2e32` | `SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.2cda519a2e32.json` |
 | `strategies/SH-PARLAY-COPULA.v0.1.0.78656012f4b1.json` | `85e49ae55267` | `SH-PARLAY-COPULA.v0.1.0.78656012f4b1.85e49ae55267.json` |
 | `strategies/SH-PROP-9OF10.v1.0.0.8f9ad5f548a1.json` | `3418edee7c81` | `SH-PROP-9OF10.v1.0.0.8f9ad5f548a1.3418edee7c81.json` |

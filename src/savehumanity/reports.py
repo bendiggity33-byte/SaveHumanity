@@ -124,8 +124,9 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
 <p><a href="../reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md">Full Trade Analysis &amp; Strategy Research report</a> · <a href="LIMITATIONS.md">Limitations</a></p>
 </body></html>"""
     (docs_dir / "index.html").write_text(html_doc, encoding="utf-8")
+    wx_path = build_weather_deep_dive(c)
     slate_path = build_daily_slate(c, summary)
-    return {"report": str(main_path), "dashboard": str(docs_dir / "index.html"), "daily_slate": str(slate_path), "stats": stats, "chain": chain}
+    return {"report": str(main_path), "dashboard": str(docs_dir / "index.html"), "daily_slate": str(slate_path), "weather_deep_dive": str(wx_path), "stats": stats, "chain": chain}
 
 def build_daily_slate(c: sqlite3.Connection, summary: dict) -> Path:
     """Day's slate across NBA/NFL/NCAAF/NCAA WBB+MBB: games, latest Kalshi prices in USD,
@@ -169,6 +170,44 @@ def build_daily_slate(c: sqlite3.Connection, summary: dict) -> Path:
     if par:
         L.append(f"\nDaily parlay: copula fair P={par['fair_prob_copula']} vs naive {par['naive_product_prob']} (rho={par['rho_used']})")
     out = reports_dir / f"DAILY_SLATE_{today}.md"
+    out.write_text("\n".join(L), encoding="utf-8")
+    return out
+
+
+def build_weather_deep_dive(c: sqlite3.Connection) -> Path:
+    """Weather markets: NWS forecast history + revisions, bucket probabilities for the latest
+    forecast, and price-tick correlation for weather tickers. Settlement is always the Kalshi
+    named station/rules — forecasts are inputs, never settlement (see LIMITATIONS L8)."""
+    from .weather import bucket_probs_normal
+    L = ["# Weather Deep Dive — forecasts vs prices (Kalshi demo)", "",
+         f"Generated {_ts(time.time())} UTC. Source: NWS api.weather.gov (official) stored in `forecasts`.", ""]
+    rows = c.execute("SELECT * FROM forecasts ORDER BY ts_epoch DESC LIMIT 100").fetchall()
+    if not rows:
+        L.append("No forecasts stored yet (NWS unreachable in sandbox; GitHub Actions populates). Collection is implemented in weather.record_forecasts.")
+    by_city: dict = {}
+    for r in rows: by_city.setdefault(r["series_ticker"], []).append(r)
+    for series, fcs in by_city.items():
+        L.append(f"## {series} — {fcs[0]['city']} ({len(fcs)} forecasts)")
+        L.append("| Ts epoch s | Forecast high °F | Revision Δ°F | Source |")
+        L.append("|---|---|---|---|")
+        prev = None
+        for f in reversed(fcs):
+            d = "" if prev is None else f"{f['forecast_high_f']-prev:+.1f}"
+            L.append(f"| {f['ts_epoch']:.0f} | {f['forecast_high_f']} | {d} | {f['source']} |")
+            prev = f["forecast_high_f"]
+        latest = fcs[0]["forecast_high_f"]
+        L.append(f"\nLatest forecast {latest}°F → normal bucket probs (sd=3°F prior, calibrate vs observed revision error):")
+        for k, v in bucket_probs_normal(latest).items(): L.append(f"- {k}: {v:.3f}")
+        # price correlation for tickers in this series
+        ticks = c.execute("SELECT ticker FROM price_ticks WHERE series_ticker=? GROUP BY ticker", (series,)).fetchall()
+        for (tk,) in [(x["ticker"],) for x in ticks]:
+            corr = price_time_correlation(c, tk)
+            L.append(f"\nTicker {tk}: n_ticks={corr['n']}, corr(time,price)={corr['corr_time_price']}")
+        L.append("")
+    L.append("## Lessons / method")
+    L.append("- Compare forecast revisions (Δ°F per epoch) against same-window mid-price changes for weather tickers once live ticks exist; a revision that does not move price is either already priced or the bucket grid is too coarse.")
+    L.append("- Unexpected-weather moves (≥$0.10 jumps) are flagged in the main report with news-search links; cross-check against NWS alerts/revisions at that epoch before attributing causality.")
+    out = ROOT / "reports" / "WEATHER_DEEP_DIVE.md"
     out.write_text("\n".join(L), encoding="utf-8")
     return out
 

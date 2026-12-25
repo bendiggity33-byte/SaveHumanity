@@ -190,6 +190,51 @@ def settle_trades(c: sqlite3.Connection) -> dict:
         settled += 1
     c.commit(); return {"settled": settled}
 
+
+# ---------- portfolio sync (demo account; read-only) ----------
+def sync_portfolio(c: sqlite3.Connection, client) -> dict:
+    if not getattr(client, "configured", False):
+        return {"ok": False, "error": "demo credentials not configured"}
+    bal, bm = client.get_balance(); pos, pm = client.get_positions(); fills, fm = client.list_fills(); ords, om = client.list_orders()
+    errs = [m.get("error") for m in (bm, pm, fm, om) if m.get("error")]
+    c.execute("INSERT INTO portfolio_snapshots(ts_epoch,balance_cents,positions,fills,orders,source) VALUES(?,?,?,?,?,?)",
+              (time.time(), (bal or {}).get("balance"), jdump(pos or {}), jdump(fills or {}), jdump(ords or {}), "kalshi-demo"))
+    c.commit()
+    return {"ok": not errs, "balance_cents": (bal or {}).get("balance"), "errors": errs[:3],
+            "n_fills": len((fills or {}).get("fills", [])) if isinstance(fills, dict) else 0}
+
+# ---------- closing-line capture (market-anchored prior vs closing line evidence) ----------
+def capture_closing_lines(c: sqlite3.Connection) -> dict:
+    rows = c.execute("SELECT pick_id, market_ticker, tip_epoch FROM picks WHERE tip_epoch IS NOT NULL AND tip_epoch<=? AND market_ticker IS NOT NULL AND market_ticker<>''", (time.time(),)).fetchall()
+    n = 0
+    for r in rows:
+        if c.execute("SELECT COUNT(*) x FROM closing_lines WHERE pick_id=?", (r["pick_id"],)).fetchone()["x"]: continue
+        tick = c.execute("SELECT ts_epoch, yes_mid, COUNT(*) OVER () n FROM price_ticks WHERE ticker=? AND ts_epoch<=? AND yes_mid IS NOT NULL ORDER BY ts_epoch DESC LIMIT 1",
+                         (r["market_ticker"], r["tip_epoch"])).fetchone()
+        if tick:
+            c.execute("INSERT OR REPLACE INTO closing_lines VALUES(?,?,?,?,?,?)",
+                      (r["pick_id"], r["market_ticker"], r["tip_epoch"], tick["yes_mid"], tick["ts_epoch"], tick["n"]))
+            n += 1
+    c.commit(); return {"captured": n}
+
+# ---------- exit review (reasoning logged; no auto-sell without explicit exit gate path) ----------
+def review_exits(c: sqlite3.Connection) -> list[dict]:
+    """Flag open trades whose latest same-event pick now shows model_p < market_p (edge gone).
+    Writes exit_reason review note; does NOT place sell orders (exits require their own gates)."""
+    flagged = []
+    rows = c.execute("""SELECT t.trade_id, t.pick_id, p.event_key FROM trades t JOIN picks p ON p.pick_id=t.pick_id
+                        WHERE t.status IN ('paper','filled','resting')""").fetchall()
+    for r in rows:
+        newer = c.execute("SELECT model_prob, market_prob, sealed_epoch FROM picks WHERE event_key=? ORDER BY sealed_epoch DESC LIMIT 1", (r["event_key"],)).fetchone()
+        my = c.execute("SELECT model_prob, market_prob, sealed_epoch FROM picks WHERE pick_id=?", (r["pick_id"],)).fetchone()
+        if newer and my and newer["sealed_epoch"] > my["sealed_epoch"] and newer["model_prob"] is not None and newer["market_prob"] is not None:
+            if newer["model_prob"] < newer["market_prob"]:
+                note = (f"EXIT REVIEW {time.strftime('%FT%TZ', time.gmtime())}: latest model_p={newer['model_prob']:.3f} < market_p={newer['market_prob']:.3f} "
+                        f"(was model_at_entry={my['model_prob']}, market_at_entry={my['market_prob']}). Edge gone on re-estimation; exit candidate for gated exit review — no auto-sell placed.")
+                c.execute("UPDATE trades SET exit_reason=? WHERE trade_id=?", (note, r["trade_id"]))
+                flagged.append({"trade_id": r["trade_id"], "event_key": r["event_key"], "note": note})
+    c.commit(); return flagged
+
 # ---------- main cycle ----------
 def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = None) -> dict:
     c = connect(settings.db_path)
@@ -208,6 +253,10 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
     else:
         summary["kalshi_auth_check"] = {"ok": False, "error": "credentials not present in this environment (expected in sandbox; set GH Actions secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY)"}
         log_limitation(c, "kalshi-auth", "No demo credentials in environment.", "Set GitHub Actions secrets; workflow performs read-only check first.")
+    try:
+        summary["portfolio_sync"] = sync_portfolio(c, client)
+    except Exception as e:
+        summary["portfolio_sync"] = {"ok": False, "error": str(e)[:300]}
     # Kalshi market ingest (public reads; fails gracefully when egress blocked)
     try:
         ing = ingest_kalshi_markets(c, client)
@@ -352,6 +401,11 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
         summary["self_review_suggestions"] = suggest_improvements(c, min_settled=10)
     except Exception as e:
         summary["errors"].append(f"self-review: {e}")
+    try:
+        summary["closing_lines"] = capture_closing_lines(c)
+        summary["exit_review"] = review_exits(c)
+    except Exception as e:
+        summary["errors"].append(f"closing/exit review: {e}")
     summary["settlement"] = settle_trades(c)
     summary["ledger_verify"] = verify_chain(c)
     summary["finished_epoch"] = time.time()

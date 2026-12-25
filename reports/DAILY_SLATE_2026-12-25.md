@@ -1,6 +1,6 @@
 # Daily Slate — 2026-12-25 (price USD · time epoch seconds)
 
-Generated 2026-12-25T21:23:29.120742+00:00 UTC · Demo/paper only.
+Generated 2026-12-25T22:51:44.372664+00:00 UTC · Demo/paper only.
 
 Injury report: rows=0, newest retrieval none stored (revision time = PDF fetched_epoch stored per row; see DB).
 
@@ -59,25 +59,25 @@ Injury report: rows=0, newest retrieval none stored (revision time = PDF fetched
 | — | No ticks ingested yet (Kalshi reads run in GitHub Actions; see limitations) | | | | | | |
 
 ## Player props — 9-of-10 candidates (latest cycle)
-- Bucks Star1 (synthetic): cleared 8/10 · line(proxy/live) 26.0 · MC over p=0.749
-- Bucks Star2 (synthetic): cleared 9/10 · line(proxy/live) 23.0 · MC over p=0.79
-- Bulls Star1 (synthetic): cleared 7/10 · line(proxy/live) 16.0 · MC over p=0.643
-- Bulls Star2 (synthetic): cleared 8/10 · line(proxy/live) 20.0 · MC over p=0.74
-- Celtics Star1 (synthetic): cleared 7/10 · line(proxy/live) 20.0 · MC over p=0.729
-- Celtics Star2 (synthetic): cleared 7/10 · line(proxy/live) 15.0 · MC over p=0.682
-- Hawks Star1 (synthetic): cleared 9/10 · line(proxy/live) 18.5 · MC over p=0.765
-- Hawks Star2 (synthetic): cleared 8/10 · line(proxy/live) 16.5 · MC over p=0.701
-- Heat Star1 (synthetic): cleared 6/10 · line(proxy/live) 15.0 · MC over p=0.647
-- Heat Star2 (synthetic): cleared 8/10 · line(proxy/live) 23.0 · MC over p=0.752
-- Knicks Star1 (synthetic): cleared 8/10 · line(proxy/live) 24.5 · MC over p=0.728
-- Knicks Star2 (synthetic): cleared 8/10 · line(proxy/live) 25.0 · MC over p=0.723
-- Lakers Star1 (synthetic): cleared 7/10 · line(proxy/live) 13.0 · MC over p=0.662
-- Lakers Star2 (synthetic): cleared 5/10 · line(proxy/live) 17.5 · MC over p=0.649
-- Mavericks Star1 (synthetic): cleared 6/10 · line(proxy/live) 19.0 · MC over p=0.692
-- Mavericks Star2 (synthetic): cleared 6/10 · line(proxy/live) 20.5 · MC over p=0.715
-- Nuggets Star1 (synthetic): cleared 8/10 · line(proxy/live) 17.0 · MC over p=0.693
-- Nuggets Star2 (synthetic): cleared 8/10 · line(proxy/live) 15.5 · MC over p=0.782
-- Rockets Star1 (synthetic): cleared 7/10 · line(proxy/live) 23.5 · MC over p=0.662
-- Rockets Star2 (synthetic): cleared 8/10 · line(proxy/live) 18.5 · MC over p=0.7
+- Bucks Star1 (synthetic): cleared 8/10 · line(proxy/live) 26.0 · MC over p=0.763
+- Bucks Star2 (synthetic): cleared 9/10 · line(proxy/live) 23.0 · MC over p=0.792
+- Bulls Star1 (synthetic): cleared 7/10 · line(proxy/live) 16.0 · MC over p=0.636
+- Bulls Star2 (synthetic): cleared 8/10 · line(proxy/live) 20.0 · MC over p=0.759
+- Celtics Star1 (synthetic): cleared 7/10 · line(proxy/live) 20.0 · MC over p=0.725
+- Celtics Star2 (synthetic): cleared 7/10 · line(proxy/live) 15.0 · MC over p=0.694
+- Hawks Star1 (synthetic): cleared 9/10 · line(proxy/live) 18.5 · MC over p=0.788
+- Hawks Star2 (synthetic): cleared 8/10 · line(proxy/live) 16.5 · MC over p=0.694
+- Heat Star1 (synthetic): cleared 6/10 · line(proxy/live) 15.0 · MC over p=0.668
+- Heat Star2 (synthetic): cleared 8/10 · line(proxy/live) 23.0 · MC over p=0.744
+- Knicks Star1 (synthetic): cleared 8/10 · line(proxy/live) 24.5 · MC over p=0.72
+- Knicks Star2 (synthetic): cleared 8/10 · line(proxy/live) 25.0 · MC over p=0.728
+- Lakers Star1 (synthetic): cleared 7/10 · line(proxy/live) 13.0 · MC over p=0.649
+- Lakers Star2 (synthetic): cleared 5/10 · line(proxy/live) 17.5 · MC over p=0.646
+- Mavericks Star1 (synthetic): cleared 6/10 · line(proxy/live) 19.0 · MC over p=0.659
+- Mavericks Star2 (synthetic): cleared 6/10 · line(proxy/live) 20.5 · MC over p=0.711
+- Nuggets Star1 (synthetic): cleared 8/10 · line(proxy/live) 17.0 · MC over p=0.719
+- Nuggets Star2 (synthetic): cleared 8/10 · line(proxy/live) 15.5 · MC over p=0.751
+- Rockets Star1 (synthetic): cleared 7/10 · line(proxy/live) 23.5 · MC over p=0.665
+- Rockets Star2 (synthetic): cleared 8/10 · line(proxy/live) 18.5 · MC over p=0.716
 
-Daily parlay: copula fair P=0.3919 vs naive 0.3882 (rho=0.028)
+Daily parlay: copula fair P=0.3988 vs naive 0.3939 (rho=0.028)

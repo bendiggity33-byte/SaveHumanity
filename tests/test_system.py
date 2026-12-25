@@ -140,3 +140,39 @@ def test_self_review_suggestion():
     assert c.execute("SELECT COUNT(*) n FROM suggestions WHERE title LIKE '%G02%'").fetchone()["n"] == 1
     assert suggest_improvements(c, min_settled=10)  # idempotent-ish: still reports, no duplicate rows
     assert c.execute("SELECT COUNT(*) n FROM suggestions WHERE title LIKE '%G02%'").fetchone()["n"] == 1
+
+def test_ws_parser():
+    from savehumanity.ws_tracker import parse_ticker_message
+    t = parse_ticker_message({"msg": {"market_ticker": "KXTEST-1", "yes_price_dollars": "0.5600"}})
+    assert t["ticker"] == "KXTEST-1" and abs(t["yes_mid_usd"] - 0.56) < 1e-9
+    t2 = parse_ticker_message({"market_ticker": "KXTEST-2", "yes_price": 61})  # legacy cents
+    assert abs(t2["yes_mid_usd"] - 0.61) < 1e-9
+    assert parse_ticker_message({"type": "subscribed"}) is None
+
+def test_portfolio_sync_stub():
+    from savehumanity.pipeline import sync_portfolio
+    import time as _t
+    class Stub:
+        configured = True
+        def get_balance(self): return {"balance": 100000}, {"error": None}
+        def get_positions(self): return {"positions": []}, {"error": None}
+        def list_fills(self): return {"fills": [{}, {}]}, {"error": None}
+        def list_orders(self): return {"orders": []}, {"error": None}
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    res = sync_portfolio(c, Stub())
+    assert res["ok"] and res["balance_cents"] == 100000 and res["n_fills"] == 2
+    assert c.execute("SELECT COUNT(*) n FROM portfolio_snapshots").fetchone()["n"] == 1
+
+def test_exit_review_flags_edge_gone():
+    from savehumanity.pipeline import review_exits
+    from savehumanity.ledger import seal_pick as _seal
+    import time as _t
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    base = {"event_key": "NBA|A@H|g1", "side": "yes", "strategy_id": "S", "surface": "bet", "tip_epoch": _t.time()+9999}
+    s1 = _seal(c, {**base, "model_prob": 0.7, "market_prob": 0.5, "sealed_epoch": 1000})
+    c.execute("INSERT INTO trades VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+              ("tr1", s1["pick_id"], 1001, "EV", "yes", 10, 50, 0.5, "paper", "", "coid1", "entry", "", "paper", "{}"))
+    c.commit()
+    _seal(c, {**base, "model_prob": 0.4, "market_prob": 0.6, "sealed_epoch": 2000})
+    flagged = review_exits(c)
+    assert len(flagged) == 1 and "EXIT REVIEW" in flagged[0]["note"]
