@@ -243,35 +243,40 @@ def to_model_inputs(team_rows: list[dict], league: str, league_means: Optional[d
 # ---------------------------------------------------------------------------
 # Schedule window (rest / back-to-back / 3-in-4) and Pythagorean luck
 # ---------------------------------------------------------------------------
-def collect_schedule_window(league: str, days: int = 8, end_date: str | None = None) -> tuple[dict, dict]:
-    """Scoreboard for a rolling date window, used for rest/B2B/3-in-4.
+def collect_schedule_window(league: str, days: int = 6, end_date: str | None = None) -> tuple[dict, dict]:
+    """Rolling window of official games, used for rest / back-to-back / 3-in-4.
 
-    ESPN accepts `?dates=YYYYMMDD-YYYYMMDD`.
+    ESPN rejects a date range on this endpoint with HTTP 400 (verified in
+    data/h7e0d2c9a441__source_probe.json), so the window is assembled from
+    single-day scoreboards. Games already in the report come back with final
+    scores, so the same call also feeds settlement.
     """
     from datetime import date, timedelta
 
     end = date.fromisoformat(end_date) if end_date else date.today()
-    start = end - timedelta(days=days)
     spec = LEAGUES[league]
-    attempts = [
-        (f"https://site.api.espn.com/apis/site/v2/sports/{spec['sport']}/{spec['league']}/scoreboard"
-         f"?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=500"),
-        (f"https://site.api.espn.com/apis/site/v2/sports/{spec['sport']}/{spec['league']}/scoreboard"
-         f"?dates={start:%Y%m%d}-{end:%Y%m%d}"),
-    ]
-    payload = None
-    url = attempts[0]
-    for candidate in attempts:
-        payload = _get_json(candidate, timeout=35)
-        if payload is not None:
-            url = candidate
-            break
-    if payload is None:
-        return {"games": [], "league": league}, _prov("espn", attempts[0], "schedule") | {"reachable": False}
-    return (
-        {"league": league, "games": parse_scoreboard(payload, league)},
-        _prov("espn", url, "schedule") | {"reachable": True, "window_days": days},
-    )
+    games: list[dict] = []
+    urls: list[str] = []
+    reachable = False
+    for offset in range(days + 1):
+        day = end - timedelta(days=offset)
+        url = (
+            f"https://site.api.espn.com/apis/site/v2/sports/{spec['sport']}/{spec['league']}/scoreboard"
+            f"?dates={day:%Y%m%d}"
+        )
+        urls.append(url)
+        payload = _get_json(url, timeout=30)
+        if payload is None:
+            continue
+        reachable = True
+        games.extend(parse_scoreboard(payload, league))
+    prov = _prov("espn", urls[0], "schedule") | {
+        "reachable": reachable,
+        "window_days": days,
+        "dates_requested": len(urls),
+        "games_found": len(games),
+    }
+    return {"league": league, "games": games}, prov
 
 
 def pythagorean_luck(ppg: float | None, opp_ppg: float | None, wins: int, games: int,

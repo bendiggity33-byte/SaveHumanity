@@ -1,6 +1,6 @@
 # SUGGESTIONS & CHANGE LOG
 
-_Generated 2026-12-25 21:42:47Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 21:49:20Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
