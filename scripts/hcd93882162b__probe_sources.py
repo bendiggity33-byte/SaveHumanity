@@ -85,6 +85,37 @@ def _probe_kalshi() -> dict:
             "body": (resp.get("response_body") or "")[:3000],
         }
 
+    # Second pass: satisfy the four required fields but omit price/count, so the
+    # API can only complain about schema, never fill anything.
+    sample_ticker = None
+    mk = client._request_safe("GET", "/markets?series_ticker=KXNBAGAME&status=open&limit=1")
+    if mk.get("ok"):
+        markets = (mk.get("data") or {}).get("markets") or []
+        sample_ticker = markets[0].get("ticker") if markets else None
+    if sample_ticker:
+        payloads = {
+            "snake_case": {
+                "ticker": sample_ticker,
+                "side": "yes",
+                "self_trade_prevention_type": "taker_at_cross",
+                "time_in_force": "good_till_canceled",
+            },
+            "camelCase": {
+                "ticker": sample_ticker,
+                "side": "yes",
+                "selfTradePreventionType": "taker_at_cross",
+                "timeInForce": "good_till_canceled",
+            },
+        }
+        info["order_schema_probe"] = {}
+        for label, payload in payloads.items():
+            resp = client._request_safe("POST", "/portfolio/events/orders", payload)
+            info["order_schema_probe"][label] = {
+                "ok": resp.get("ok"),
+                "http_status": resp.get("http_status"),
+                "body": (resp.get("response_body") or "")[:3000] or (resp.get("error") or "")[:300],
+            }
+
     ev = client._request_safe("GET", "/events?status=open&limit=200&with_nested_markets=true")
     info["events_ok"] = ev.get("ok")
     if not ev.get("ok"):
