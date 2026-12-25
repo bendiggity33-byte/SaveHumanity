@@ -1,25 +1,19 @@
 # WEATHER RESEARCH — FORECASTS, REVISIONS, ACTUALS → PRICES
 
-_Generated 2026-12-25 21:41:38Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 22:53:24Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
-> NOTE: 9 revision(s) below are SYNTHETIC_SEED demo data (method demonstration only, rows labeled in DB source).
+> NOTE: 3 revision(s) below are SYNTHETIC_SEED demo data (method demonstration only, rows labeled in DB source).
 
 ### KXHIGH-SEED-DEMO
-- Revisions: 9; usable event windows: 8
+- Revisions: 3; usable event windows: 2
 - Δprice per unit forecast revision (beta): None
 - Correlation(Δforecast, Δprice): None
 | Revision ts | Δforecast | Δprice (15m) |
 |---|---|---|
-| 1798225880.7891154 | 0.0 | 0.0 |
-| 1798225926.4921389 | 0.0 | 0.0 |
-| 1798229478.5686402 | 2.5 | 0.0 |
-| 1798229480.7891154 | 0.0 | 0.0 |
-| 1798229526.4921389 | 0.0 | 0.0 |
-| 1798233068.5686402 | -0.7999999999999972 | 0.0 |
-| 1798233070.7891154 | 0.0 | 0.0 |
-| 1798233116.4921389 | 0.0 | 0.0 |
+| 1798235604.1989493 | 2.5 | 0.0 |
+| 1798239194.1989493 | -0.7999999999999972 | 0.0 |
 - Interpretation: beta>0 with lag vs forecast timestamps implies slow incorporation (candidate drift signal SH-STRAT-004). Actual-vs-forecast misses resolve threshold contracts non-linearly — always price P(actual>threshold) from the forecast distribution (weather.threshold_prob), never a point forecast.
 
 ## Method
