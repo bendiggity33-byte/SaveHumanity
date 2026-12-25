@@ -5,6 +5,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  push:  # lets GitHub register/evaluate this workflow on the working branch (read-only, safe)
+    branches: ["arena/**"]
+    paths: [".github/workflows/sh8b3f2a9c_71f5ce97_kalshi-auth-check.yml",
+            "system/sh8b3f2a9c_898d2519_kalshi_client.py",
+            "system/sh8b3f2a9c_e08a1218_main.py"]
 permissions:
   contents: read
 jobs:
