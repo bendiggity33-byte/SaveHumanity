@@ -16,7 +16,7 @@
 - Added normalized USD prices and seconds-to-close, with mock rows labelled `SYNTHETIC_MOCK`.
 - Added an optional SQLite `mode=ro` historical view for trade reasoning, ROI/rankings, gate records, aligned EV correlations, and descriptive demo-tick price/time analysis.
 - Added content-addressed Windows-safe JSON, Markdown, limitations, and manifest artifacts.
-- Added a dispatch-only Actions workflow that commits only this session's artifact directory.
+- Added an isolated Actions workflow with dispatch and a narrowly scoped session-branch push trigger; it commits only this session's artifact directory.
 
 ## Verification performed
 
@@ -35,12 +35,12 @@
 - Isolated workflow run `51865578690` completed successfully with secrets present. Its snapshot authenticated successfully and captured 920 demo markets with 0 orders, but was explicitly `KALSHI_DEMO_LIVE_PARTIAL` because the global listing was truncated. The first snapshot included operational account/order identifiers; those artifacts were removed from the current branch and the sanitizer was strengthened to remove user/order/client-order/cursor identifiers before the next capture. No private-key or signature patterns were found.
 - Targeted discovery run `51865954215` completed successfully: 3,060 unique priced markets, 144 Weather, 200 Crypto, 21 DB-derived candidate series, zero errors, and zero new orders/write attempts. Two listings remained truncated, so the capture is still partial. Pattern inspection found none of the previously forbidden operational identifier patterns; this is not a guarantee against every possible identifier.
 - The read-only client now also removes `subaccount_number`, account ID/number, and account-identifier fields from sanitized payloads and errors. Two earlier live artifact sets containing that account field were removed from this branch with their manifests; earlier Git/run history may still retain them and must not be reused or published. The final live evidence must be regenerated; no new order is authorized.
-- The next live run uses 16 global pages and two pages per targeted series. It will retain explicit partial/universe and candidate-provenance labels if any listing remains truncated.
+- Final live run `51866263847` completed successfully at commit `aab9444`, producing evidence commit `91d3fd3`: **4,060 unique priced markets**, **400 Crypto**, **144 Weather**, 21 targeted candidates, zero errors, authenticated demo access, and zero new orders/write attempts. Global and `KXCRYPTOLEAD15M` listings remain truncated; data class is `KALSHI_DEMO_LIVE_PARTIAL`. The final branch-local artifact scan found no checked account/credential identifier patterns. Snapshot: `read_only_demo_snapshot__sh-0c1fc0ebc459fbc1.json`; manifest: `research_manifest__sh-6010f100259ca477.json`.
 - Separate dashboard deployment run `51865577385` is failed, has no job steps, and its log is unavailable (`log not found`). No cause is inferred and no dashboard/shared workflow file was modified.
 
 ## Flagged for review / pending
 
-- The first isolated live capture is real demo data but partial and is being replaced by a sanitized, larger capture. Do not claim a live demo fill or portfolio performance result from this pack; the successful independent auth check is not an order or performance verification.
+- The final live capture is real demo data but partial. Do not claim a live demo fill or portfolio performance result from this pack; the successful independent auth check and capture are not order or performance verification. Portfolio rows are pre-existing account state, not trades created by this session.
 - The local sandbox cannot reach Kalshi due TLS egress restrictions; the Actions run is the live verification channel.
 - The general provenance/backtest audit remains owned by Issue #64; canonical execution safety remains owned by Issue #63.
 - This pack is not a 24/7 WebSocket tracker. Repeated timestamped ticks and official news/forecast data are still required for causal time-price and weather conclusions.
