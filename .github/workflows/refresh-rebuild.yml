@@ -1,4 +1,4 @@
-# file-uid: a455d8db1d882f13 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: b47cb4ecdb788a0e (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Refresh Official Data, Rebuild, Settle
 on:
   workflow_dispatch:
@@ -30,6 +30,50 @@ jobs:
         run: pip install -q pypdf cryptography || true
       - name: Refresh official schedule + injury PDFs (provenance-stamped)
         run: python tools/refresh_official.py || echo "::warning::official refresh incomplete (logged in step output)"
+      - name: Probe enrichment stages (sanitized record; runner logs are not visible everywhere)
+        run: |
+          python - <<'PYEOF'
+          import json, datetime, traceback
+          from pathlib import Path
+          out = {"recorded_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "stages": {}}
+          try:
+              from savehumanity import sports_data
+              try:
+                  payload, prov = sports_data.fetch_json(sports_data.NBA_SCHEDULE_URL, "OFFICIAL")
+                  out["stages"]["schedule"] = {"ok": True, "http": prov.get("http_status")}
+              except Exception as e:
+                  out["stages"]["schedule"] = {"ok": False, "error": str(e)[:200]}
+              for cut, tmpl in sports_data.NBA_TEAM_STATS.items():
+                  try:
+                      p, prov = sports_data.fetch_json(tmpl.format(season="2026-27"), "OFFICIAL")
+                      rows = sports_data._stats_rows(p)
+                      out["stages"][f"stats_{cut}"] = {"ok": True, "rows": len(rows)}
+                  except Exception as e:
+                      out["stages"][f"stats_{cut}"] = {"ok": False, "error": str(e)[:200]}
+              try:
+                  p, prov = sports_data.fetch_json(sports_data.NBA_STANDINGS_URL.format(season="2026-27"), "OFFICIAL")
+                  out["stages"]["standings"] = {"ok": True, "rows": len(sports_data.parse_stats_result(p, 0))}
+              except Exception as e:
+                  out["stages"]["standings"] = {"ok": False, "error": str(e)[:200]}
+              try:
+                  from savehumanity.kalshi_client import KalshiDemoClient
+                  c = KalshiDemoClient(signer=None)
+                  counts = {}
+                  for s in ("KXNBAGAME", "KXN_MESSAGESAMPLE", "KXNBA", "KXNFLGAME"):
+                      try:
+                          r = c.list_markets(series_ticker=s, status="open", limit=100)
+                          counts[s] = len(r.get("markets", []))
+                      except Exception as e:
+                          counts[s] = f"err:{str(e)[:80]}"
+                  out["stages"]["kalshi_markets"] = counts
+              except Exception as e:
+                  out["stages"]["kalshi_markets"] = {"ok": False, "error": str(e)[:200]}
+          except Exception as e:
+              out["fatal"] = str(e)[:300]
+          Path("data").mkdir(exist_ok=True)
+          Path("data/live_enrichment_result.json").write_text(json.dumps(out, indent=2) + "\n")
+          print(json.dumps(out)[:500])
+          PYEOF
       - name: Run pipeline (live mode; demo execution only with secrets + official provenance + gates)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}

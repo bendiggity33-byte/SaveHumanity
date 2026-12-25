@@ -14,8 +14,8 @@
       "uid": "8a37a36e5ef1125f"
     },
     ".github/workflows/refresh-rebuild.yml": {
-      "bytes": 2633,
-      "uid": "a455d8db1d882f13"
+      "bytes": 5186,
+      "uid": "b47cb4ecdb788a0e"
     },
     ".gitignore": {
       "bytes": 147,
@@ -110,8 +110,8 @@
       "uid": "ed3fc773890848fd"
     },
     "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.e317c98cda387feb.md": {
-      "bytes": 25004,
-      "uid": "e317c98cda387feb"
+      "bytes": 25095,
+      "uid": "ab5e9d996cd40185"
     },
     "requirements.txt": {
       "bytes": 308,
@@ -206,40 +206,40 @@
       "uid": "a0da346ae9f3832b"
     },
     "site/bet.html": {
-      "bytes": 2432,
-      "uid": "211a6e467cf580ca"
+      "bytes": 2468,
+      "uid": "eb3578e2d6c9ec38"
     },
     "site/index.html": {
-      "bytes": 5985,
-      "uid": "7d4ad99338b421de"
+      "bytes": 6021,
+      "uid": "6b155eceb14aea8a"
     },
     "site/injuries.html": {
-      "bytes": 1981,
-      "uid": "20bc17f4ee77db9b"
+      "bytes": 2017,
+      "uid": "a0fba55bc0be3822"
     },
     "site/ledger.html": {
-      "bytes": 5138,
-      "uid": "8ab0d24165ef7515"
+      "bytes": 5174,
+      "uid": "282d2ef4ed61217c"
     },
     "site/limitations.html": {
-      "bytes": 3419,
-      "uid": "2464eb3dd9564feb"
+      "bytes": 3455,
+      "uid": "67e1511949402f5c"
     },
     "site/markets.html": {
-      "bytes": 3970,
-      "uid": "8f481b2dd7a0c984"
+      "bytes": 4006,
+      "uid": "730696827b56a9be"
     },
     "site/site-state.6d7b3e09c01ad798.json": {
       "bytes": 36953,
       "uid": "6d7b3e09c01ad798"
     },
     "site/trades.html": {
-      "bytes": 4169,
-      "uid": "eb1c6980cd0127b9"
+      "bytes": 4205,
+      "uid": "aa29ca9d79089083"
     },
     "site/weather.html": {
-      "bytes": 2587,
-      "uid": "1bea70a1d1af1454"
+      "bytes": 2623,
+      "uid": "f74eae43d2332a47"
     },
     "tests/test_core.py": {
       "bytes": 15390,
