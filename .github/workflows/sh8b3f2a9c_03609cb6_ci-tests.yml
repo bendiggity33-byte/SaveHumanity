@@ -1,0 +1,23 @@
+name: "sh8b3f2a9c CI — unit tests (no secrets needed)"
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/**", "main"]
+    paths: ["system/**", "tests/**", ".github/workflows/sh8b3f2a9c_03609cb6_ci-tests.yml"]
+  pull_request:
+    paths: ["system/**", "tests/**"]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Compile + unit tests (scoped to this session's hashed files)
+        run: |
+          python3 -m py_compile system/sh8b3f2a9c_*.py tests/sh8b3f2a9c_*.py
+          python3 -m unittest discover -s tests -p "sh8b3f2a9c_*test*.py" -v
+      - name: Ledger verify (committed chain must stay valid)
+        run: python3 system/sh8b3f2a9c_e08a1218_main.py verify-ledger

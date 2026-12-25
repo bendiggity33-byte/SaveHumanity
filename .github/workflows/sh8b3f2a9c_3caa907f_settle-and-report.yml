@@ -1,0 +1,32 @@
+name: "sh8b3f2a9c Settle from verified finals + rebuild reports"
+# Settlement ONLY after final scores are verified (completed + both scores +
+# quarter linescores). Store: one row per game (date, teams, final, quarters)
+# in the generated TRADE ANALYSIS report and data/*.jsonl via the pipeline.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"  # daily 06:00 UTC, after US evening games end
+permissions:
+  contents: write
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Settle + verify ledger + report
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 system/sh8b3f2a9c_e08a1218_main.py verify-ledger | tee ledger-verify.json
+          python3 system/sh8b3f2a9c_e08a1218_main.py settle | tee settle-summary.json
+          cat ledger-verify.json >> $GITHUB_STEP_SUMMARY
+      - name: Commit settlements + reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs dashboard registry || true
+          git commit -m "settlement run $(date -u +%F)" || echo "no changes"
+          git push || echo "push skipped"

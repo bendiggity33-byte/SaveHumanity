@@ -552,3 +552,18 @@ Official-ingest robustness (claim: [#80](https://github.com/bendiggity33-byte/Sa
 - Fixes in `savehumanity/sports_data.py` (headers/retries/per-endpoint isolation/ESPN Tier-B fallback) + `savehumanity/pipeline.py` (seed no longer shadows real rows)
 - Tests: [`tests/test_official_ingest__sh0672a977.py`](./tests/test_official_ingest__sh0672a977.py)
 - Dashboard: https://bendiggity33-byte.github.io/SaveHumanity/
+
+## Session arena/8b3f8f36-savehumanity — PR #60
+
+Stdlib-only parallel system (hashed filenames; blob links on branch
+`arena/8b3f8f36-savehumanity`). Integration agent: regenerate this file on
+`main` after merge to repoint absolute links and re-verify.
+
+- Main report: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_c145c342_TRADE_ANALYSIS_STRATEGY_RESEARCH.md
+- Daily slate report: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_4850f9b7_DAILY_SLATE_REPORT.md
+- Limitations log: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_a86a93dc_LIMITATIONS_AND_REVIEW_LOG.md
+- Hypothesis & method: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_f3539ed3_HYPOTHESIS_AND_SCIENTIFIC_METHOD.md
+- Orchestrator: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_e08a1218_main.py
+- Kalshi WS client: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_63e37a93_kalshi_ws.py
+- Tests (36): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/tests/sh8b3f2a9c_2b541713_test_system.py
+- All session files (tree): https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/8b3f8f36-savehumanity/system
