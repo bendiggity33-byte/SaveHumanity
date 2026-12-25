@@ -337,3 +337,33 @@ client refuses anything that is not a Kalshi demo host.
 *Last integration pass: every link above points at a file that exists on `main`; the
 dashboard is published to GitHub Pages by the deploy workflow; the ledger is verified on
 every run.*
+
+---
+
+## Additional pack — session `arena/814a7b9c-savehumanity` (PR #26, merged on top)
+
+A second, independently-built implementation of the same specification, kept
+additive (unique `__sh<16hex>` file names, see `FILE_MANIFEST.json`) so both
+packs coexist and can be compared/A-B tested by the integration agent:
+
+| Resource | What it is |
+|----------|------------|
+| [SUPREME_MASTER_RESEARCH_LINKS.md](SUPREME_MASTER_RESEARCH_LINKS.md) | This pack's master index (all relative links verified) |
+| [src/pipeline__sh49e7a8bb2f34a123.py](src/pipeline__sh49e7a8bb2f34a123.py) | End-to-end pipeline: collect → simulate (A/B) → 10 gates (≥75% + hard vetoes) → 1-unit staking → sealed ledger → settle → reports/dashboard |
+| [src/gates__sh95949396a3ae20e8.py](src/gates__sh95949396a3ae20e8.py) | 10 validation gates with hard-veto semantics |
+| [src/simulators__shf12fb27a7fc4b4a9.py](src/simulators__shf12fb27a7fc4b4a9.py) | Estimator A (ratings, pinned HCA) + Estimator B (player MC, injury redistribution); disagreement headline |
+| [src/staking__sh9e233c20fbcd23ae.py](src/staking__sh9e233c20fbcd23ae.py) | 1-unit confidence staking (quarter-Kelly, capped 1.00) |
+| [src/parlays__shb0ecbcb77b6be52c.py](src/parlays__shb0ecbcb77b6be52c.py) | Gaussian-copula parlay pricing at measured rho; naive product printed alongside |
+| [src/ledger__sh6f39a7d5818cde9b.py](src/ledger__sh6f39a7d5818cde9b.py) | Hash-chained publish-before-tip ledger + frozen preregistrations |
+| [src/kalshi_client__sh3540e5294dff36ee.py](src/kalshi_client__sh3540e5294dff36ee.py) | Demo-only signed REST + WS handlers, deterministic dedupe |
+| [src/auth_check__shd62a83eb3c927277.py](src/auth_check__shd62a83eb3c927277.py) | Read-only demo auth check (runs first; secrets `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`) |
+| [src/sports_data__sh16d241a67a536335.py](src/sports_data__sh16d241a67a536335.py) | Official finals feed (1 row/game), standings, 3-view stats, injury diffing |
+| [src/weather__shef4ba2d87e9dd91a.py](src/weather__shef4ba2d87e9dd91a.py) | NWS forecast revisions vs Kalshi price reaction latency |
+| [dashboard/index.html](dashboard/index.html) | Dual-surface (PROJECTION/BET) dashboard |
+| [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md) | Trade analysis report from verified 2026-12-25 seed run (G02 hard-veto demo) |
+| [docs/limitations_and_flagged_review__sh511671696d86147b.md](docs/limitations_and_flagged_review__sh511671696d86147b.md) | Limitations & flagged-for-review (Issue #20–#23 tracking) |
+
+Verified for this pack: 19/19 unit tests (`tests/test_system__sh3452af72c7c8dd7b.py`);
+offline pipeline on verified live seed (SA 93 @ NY 91 final; Kalshi demo
+KXNBAGAME Dec-29 $0.00 listings hard-vetoed, 0 bets, reasoned rejections).
+No demo credentials existed in its sandbox, so no executed trades are claimed.

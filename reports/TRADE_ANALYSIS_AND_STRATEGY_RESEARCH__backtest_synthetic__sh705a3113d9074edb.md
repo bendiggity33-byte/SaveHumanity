@@ -1,0 +1,3982 @@
+# SYNTHETIC BACKTEST — NOT REAL TRADES
+
+# TRADE ANALYSIS & STRATEGY RESEARCH REPORT
+
+Generated: 2026-12-25T21:11:10.298406+00:00  |  Trades in audit log: 300 (EXECUTED_DEMO=0, PAPER/dry-run=300)  |  Rejected/no-trade evaluations: 0
+
+> DEMO ONLY. Paper records are simulations, never presented as executed trades. Limitations & unverified items: docs/limitations_and_flagged_review__sh511671696d86147b.md
+
+## 1. Rankings — best/worst trades and event types (simple tables)
+
+### Roi by event type
+| Event type | n | Win rate | ROI | Profit USD |
+|---|---|---|---|---|
+| sports_NBA | 300 | 0.5967 | 0.1732 | 500.51 |
+
+### Best settled trades by ROI
+| Ticker | Type | Entry USD | ROI | Result |
+|---|---|---|---|---|
+| SYNTH-130 | sports_NBA | 0.4442447000607307 | 1.2510116606079815 | WIN |
+| SYNTH-239 | sports_NBA | 0.47030676358833845 | 1.1262717813586545 | WIN |
+| SYNTH-35 | sports_NBA | 0.4783539416200546 | 1.0905022682854295 | WIN |
+| SYNTH-2 | sports_NBA | 0.49637422165059575 | 1.0146090517648052 | WIN |
+| SYNTH-44 | sports_NBA | 0.4976307437102865 | 1.0095221459673034 | WIN |
+| SYNTH-290 | sports_NBA | 0.4990764785401949 | 1.0037009216002584 | WIN |
+| SYNTH-54 | sports_NBA | 0.5008384209882711 | 0.9966519302308449 | WIN |
+| SYNTH-204 | sports_NBA | 0.5047674426362683 | 0.9811103401940142 | WIN |
+| SYNTH-75 | sports_NBA | 0.5076052806995726 | 0.9700346667430604 | WIN |
+| SYNTH-158 | sports_NBA | 0.5079089348258211 | 0.9688568785326315 | WIN |
+
+### Worst settled trades by ROI
+| Ticker | Type | Entry USD | ROI | Result |
+|---|---|---|---|---|
+| SYNTH-0 | sports_NBA | 0.543717747121328 | -1.0 | LOSS |
+| SYNTH-3 | sports_NBA | 0.5454301016581116 | -1.0 | LOSS |
+| SYNTH-4 | sports_NBA | 0.57086413735261 | -1.0 | LOSS |
+| SYNTH-6 | sports_NBA | 0.5458365903487036 | -1.0 | LOSS |
+| SYNTH-8 | sports_NBA | 0.5917950469365758 | -1.0 | LOSS |
+| SYNTH-10 | sports_NBA | 0.49836933002805717 | -1.0 | LOSS |
+| SYNTH-12 | sports_NBA | 0.5038957933928265 | -1.0 | LOSS |
+| SYNTH-13 | sports_NBA | 0.5658908587436499 | -1.0 | LOSS |
+| SYNTH-18 | sports_NBA | 0.5146999791655809 | -1.0 | LOSS |
+| SYNTH-19 | sports_NBA | 0.4977111199674614 | -1.0 | LOSS |
+
+## 2. Validation-gate performance (out-of-sample)
+| Gate | PASS n | PASS precision | FAIL n | FAIL win rate | Lift |
+|---|---|---|---|---|---|
+| G01_FRESHNESS_PROVENANCE | 300 | 0.5967 | 0 | None | 0.5967 |
+| G02_PRICE_LIQUIDITY | 300 | 0.5967 | 0 | None | 0.5967 |
+| G03_NET_EDGE_AFTER_FEES | 96 | 0.6667 | 204 | 0.5637 | 0.103 |
+| G04_ESTIMATOR_AGREEMENT | 300 | 0.5967 | 0 | None | 0.5967 |
+| G05_OOS_STRATEGY_PRECISION | 0 | None | 0 | None | 0 |
+| G06_LUCK_NOT_OUTSIDE_NOISE | 300 | 0.5967 | 0 | None | 0.5967 |
+| G07_REST_TRAVEL_INJURY | 300 | 0.5967 | 0 | None | 0.5967 |
+| G08_MARKET_PRIOR_SANITY | 300 | 0.5967 | 0 | None | 0.5967 |
+| G09_DUPLICATE_EXPOSURE_SAFETY | 300 | 0.5967 | 0 | None | 0.5967 |
+| G10_SIMULATION_SAMPLE_CALIBRATION | 300 | 0.5967 | 0 | None | 0.5967 |
+
+Walk-forward threshold check: `{'evaluated_on_n': 150, 'candidates': {0.6: {'n': 150, 'profit_usd': 216.09}, 0.7: {'n': 150, 'profit_usd': 216.09}, 0.75: {'n': 150, 'profit_usd': 216.09}, 0.8: {'n': 150, 'profit_usd': 216.09}, 0.9: {'n': 47, 'profit_usd': 172.36}}, 'best_threshold_oos': 0.6, 'warning': 'Descriptive only until n is large; promote via new preregistration + walk-forward, never in-sample.'}`
+
+## 3. Every trade — reasoning (entries, exits, accept/reject)
+
+### Trade 1: SYNTH-0 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.543717747121328
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5568689382395009
+- **disagreement**: 0.04313106176049897
+- **units**: 0.8311
+- **contracts**: 30
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 2: SYNTH-1 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6415335376574063
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5928444097839617
+- **disagreement**: 0.007155590216038177
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 3: SYNTH-2 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.49637422165059575
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6065380652779337
+- **disagreement**: 0.00653806527793388
+- **units**: 1.0
+- **contracts**: 40
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 1.0141
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 4: SYNTH-3 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5454301016581116
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6693886178216886
+- **disagreement**: 0.0693886178216887
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 5: SYNTH-4 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.57086413735261
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5758368621495098
+- **disagreement**: 0.02416313785049007
+- **units**: 0.4386
+- **contracts**: 15
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 6: SYNTH-5 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5686199307844508
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6464954565384404
+- **disagreement**: 0.04649545653844056
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7579
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 7: SYNTH-6 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5458365903487036
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6099296220214117
+- **disagreement**: 0.009929622021411788
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 8: SYNTH-7 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6553576744097027
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5616201443979945
+- **disagreement**: 0.03837985560200541
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 9: SYNTH-8 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5917950469365758
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6062435473782911
+- **disagreement**: 0.006243547378291248
+- **units**: 0.3067
+- **contracts**: 10
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 10: SYNTH-9 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5784335439739696
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5354602042115411
+- **disagreement**: 0.06453979578845881
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 11: SYNTH-10 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.49836933002805717
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5999298954953212
+- **disagreement**: 7.0104504678703e-05
+- **units**: 1.0
+- **contracts**: 40
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 12: SYNTH-11 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6107762905422206
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5579325048295373
+- **disagreement**: 0.0420674951704626
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 13: SYNTH-12 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5038957933928265
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5817371455518879
+- **disagreement**: 0.01826285444811193
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 14: SYNTH-13 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5658908587436499
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5896156412877465
+- **disagreement**: 0.010384358712253405
+- **units**: 0.7373
+- **contracts**: 26
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 15: SYNTH-14 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5514571206811145
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6137528504592212
+- **disagreement**: 0.013752850459221366
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8127
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 16: SYNTH-15 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6402692765923147
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6257457357240829
+- **disagreement**: 0.025745735724083008
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 17: SYNTH-16 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6253208203575833
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5894610563527183
+- **disagreement**: 0.010538943647281585
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 18: SYNTH-17 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6155410844099294
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6285997569590767
+- **disagreement**: 0.028599756959076794
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 19: SYNTH-18 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5146999791655809
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6133456815670979
+- **disagreement**: 0.013345681567098033
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 20: SYNTH-19 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.4977111199674614
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6690569302639117
+- **disagreement**: 0.0690569302639118
+- **units**: 1.0
+- **contracts**: 40
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 21: SYNTH-20 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5712617856065931
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5527818053206682
+- **disagreement**: 0.04721819467933164
+- **units**: 0.1343
+- **contracts**: 4
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 22: SYNTH-21 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6303523619402196
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6083110857638828
+- **disagreement**: 0.008311085763882953
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 23: SYNTH-22 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5581695009823401
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5908681750200259
+- **disagreement**: 0.009131824979974001
+- **units**: 0.9337
+- **contracts**: 33
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7906
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 24: SYNTH-23 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.636045204203325
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.669970612247368
+- **disagreement**: 0.06997061224736811
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 25: SYNTH-24 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6249290323759039
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5701299487512363
+- **disagreement**: 0.02987005124876352
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 26: SYNTH-25 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5649623931425657
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6108303429749632
+- **disagreement**: 0.010830342974963325
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7695
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 27: SYNTH-26 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.562030888529657
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6344699101800522
+- **disagreement**: 0.0344699101800523
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7785
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 28: SYNTH-27 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5628317948529933
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6465937896815996
+- **disagreement**: 0.04659378968159977
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7757
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 29: SYNTH-28 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5341151129564103
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6082682328570721
+- **disagreement**: 0.008268232857072233
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8715
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 30: SYNTH-29 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.621264986065161
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5186342648620803
+- **disagreement**: 0.08136573513791956
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 31: SYNTH-30 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5415865590207106
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5935007719314472
+- **disagreement**: 0.006499228068552632
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8452
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 32: SYNTH-31 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6314045115895571
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.64456736455757
+- **disagreement**: 0.044567364557570155
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 33: SYNTH-32 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5905549505836749
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6115330044749565
+- **disagreement**: 0.011533004474956643
+- **units**: 0.4092
+- **contracts**: 13
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 34: SYNTH-33 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5645826815042002
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6490775580043316
+- **disagreement**: 0.04907755800433178
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7704
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 35: SYNTH-34 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5269222497563176
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.57165656690168
+- **disagreement**: 0.02834343309831988
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8965
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 36: SYNTH-35 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.4783539416200546
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5652696623241177
+- **disagreement**: 0.034730337675882184
+- **units**: 1.0
+- **contracts**: 41
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 1.0897
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 37: SYNTH-36 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5399525778250746
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.598588345899029
+- **disagreement**: 0.0014116541009708827
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8509
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 38: SYNTH-37 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6271820886169224
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6218409353117909
+- **disagreement**: 0.021840935311790988
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 39: SYNTH-38 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5721422590926625
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6158831649311802
+- **disagreement**: 0.01588316493118036
+- **units**: 0.9207
+- **contracts**: 32
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 40: SYNTH-39 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5635904865726092
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6061511094614886
+- **disagreement**: 0.00615110946148878
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 41: SYNTH-40 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5501688465743477
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5777797503346845
+- **disagreement**: 0.022220249665315328
+- **units**: 0.9479
+- **contracts**: 34
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 42: SYNTH-41 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5985344256453553
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5794562183294232
+- **disagreement**: 0.02054378167057669
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 43: SYNTH-42 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6158373446150442
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.601905742176791
+- **disagreement**: 0.0019057421767911809
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 44: SYNTH-43 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5636007634800347
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6452428200971789
+- **disagreement**: 0.04524282009717906
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 45: SYNTH-44 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.4976307437102865
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5956493041988796
+- **disagreement**: 0.004350695801120241
+- **units**: 1.0
+- **contracts**: 40
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 1.008
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 46: SYNTH-45 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5114456953678734
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6340141113365234
+- **disagreement**: 0.034014111336523545
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9539
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 47: SYNTH-46 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5810574207071503
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5936436775763144
+- **disagreement**: 0.006356322423685445
+- **units**: 0.4174
+- **contracts**: 14
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7199
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 48: SYNTH-47 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6524396436611996
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6272999684923116
+- **disagreement**: 0.027299968492311755
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 49: SYNTH-48 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.622662038492531
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5992559638737045
+- **disagreement**: 0.0007440361262953665
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 50: SYNTH-49 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5689724078190362
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5427824664322634
+- **disagreement**: 0.05721753356773651
+- **units**: 0.066
+- **contracts**: 2
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7391
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 51: SYNTH-50 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5842015319412278
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6305991202626495
+- **disagreement**: 0.03059912026264966
+- **units**: 0.8152
+- **contracts**: 27
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.711
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 52: SYNTH-51 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6044842434737759
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5810128830321942
+- **disagreement**: 0.01898711696780564
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 53: SYNTH-52 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6030280210299036
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5860364754899007
+- **disagreement**: 0.01396352451009919
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 54: SYNTH-53 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6047682911426938
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6081744174096717
+- **disagreement**: 0.008174417409671841
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 55: SYNTH-54 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5008384209882711
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5657365933097204
+- **disagreement**: 0.034263406690279496
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9959
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 56: SYNTH-55 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6028220815284757
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6143010276150177
+- **disagreement**: 0.014301027615017836
+- **units**: 0.1187
+- **contracts**: 3
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 57: SYNTH-56 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5923119118121917
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6241612147123501
+- **disagreement**: 0.02416121471235022
+- **units**: 0.5298
+- **contracts**: 17
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 58: SYNTH-57 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5608208251553025
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.605808604934371
+- **disagreement**: 0.0058086049343711865
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7821
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 59: SYNTH-58 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6296686940878652
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6034259103842432
+- **disagreement**: 0.003425910384243336
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 60: SYNTH-59 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5918879754490132
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6011091524770262
+- **disagreement**: 0.001109152477026365
+- **units**: 0.2357
+- **contracts**: 7
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6867
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 61: SYNTH-60 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5921883082942219
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.640337582620266
+- **disagreement**: 0.0403375826202661
+- **units**: 0.7429
+- **contracts**: 25
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.688
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 62: SYNTH-61 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6237023904280915
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.627050605322982
+- **disagreement**: 0.02705060532298209
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 63: SYNTH-62 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.7004869133282478
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.590976366828394
+- **disagreement**: 0.009023633171605816
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 64: SYNTH-63 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6050844452174191
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6245089255206101
+- **disagreement**: 0.024508925520610236
+- **units**: 0.1967
+- **contracts**: 6
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 65: SYNTH-64 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5987203486148723
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6270364233140452
+- **disagreement**: 0.02703642331404532
+- **units**: 0.4014
+- **contracts**: 13
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6688
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 66: SYNTH-65 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.7161584099078172
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6094434611487702
+- **disagreement**: 0.009443461148770371
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 67: SYNTH-66 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5877777451601622
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5874771345262343
+- **disagreement**: 0.012522865473765576
+- **units**: 0.1609
+- **contracts**: 5
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6949
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 68: SYNTH-67 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5817401089339924
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5928112399127693
+- **disagreement**: 0.007188760087230572
+- **units**: 0.3889
+- **contracts**: 13
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7173
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 69: SYNTH-68 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5684057351649894
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6042711734284105
+- **disagreement**: 0.004271173428410657
+- **units**: 0.8661
+- **contracts**: 30
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7585
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 70: SYNTH-69 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5550586688962983
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6135666548000183
+- **disagreement**: 0.013566654800018396
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8009
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 71: SYNTH-70 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5853139535174
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6211854978394947
+- **disagreement**: 0.02118549783949486
+- **units**: 0.668
+- **contracts**: 22
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7067
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 72: SYNTH-71 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6042829143630907
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5429147343904115
+- **disagreement**: 0.057085265609588376
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 73: SYNTH-72 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6007354960705793
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6184617288054697
+- **disagreement**: 0.018461728805469813
+- **units**: 0.2323
+- **contracts**: 7
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6588
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 74: SYNTH-73 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6538459235245002
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6584336887997144
+- **disagreement**: 0.058433688799714556
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 75: SYNTH-74 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5909908203011379
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5913149131380809
+- **disagreement**: 0.008685086861918934
+- **units**: 0.1271
+- **contracts**: 4
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 76: SYNTH-75 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5076052806995726
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5951945293783193
+- **disagreement**: 0.004805470621680574
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9687
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 77: SYNTH-76 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5828668589145332
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6015610471835018
+- **disagreement**: 0.001561047183501918
+- **units**: 0.4766
+- **contracts**: 16
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7131
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 78: SYNTH-77 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5162059981841887
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.593289139002813
+- **disagreement**: 0.006710860997186874
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9358
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 79: SYNTH-78 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.617014647134374
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6209168496727633
+- **disagreement**: 0.020916849672763416
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 80: SYNTH-79 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.532019367681951
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5921035982024686
+- **disagreement**: 0.00789640179753126
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 81: SYNTH-80 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5889694310538487
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6064985871409501
+- **disagreement**: 0.006498587140950196
+- **units**: 0.3841
+- **contracts**: 13
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 82: SYNTH-81 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5799474710990934
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6102353522432623
+- **disagreement**: 0.010235352243262441
+- **units**: 0.6614
+- **contracts**: 22
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 83: SYNTH-82 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5608945051188727
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5867134787410144
+- **disagreement**: 0.01328652125898544
+- **units**: 0.8173
+- **contracts**: 29
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 84: SYNTH-83 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6500820367530253
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5966075710641082
+- **disagreement**: 0.003392428935891645
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 85: SYNTH-84 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.547132190690025
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5258263925850586
+- **disagreement**: 0.07417360741494128
+- **units**: 0.3795
+- **contracts**: 13
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.8258
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 86: SYNTH-85 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5871920447988179
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5852228292842693
+- **disagreement**: 0.014777170715730592
+- **units**: 0.1463
+- **contracts**: 4
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 87: SYNTH-86 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5673932669208057
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5571672024352391
+- **disagreement**: 0.04283279756476077
+- **units**: 0.2854
+- **contracts**: 10
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7606
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 88: SYNTH-87 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5702308718068967
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.61158376044866
+- **disagreement**: 0.011583760448660163
+- **units**: 0.9129
+- **contracts**: 32
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7525
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 89: SYNTH-88 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6875466180013614
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5249349846163534
+- **disagreement**: 0.07506501538364652
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 90: SYNTH-89 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.492757761942352
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5750053315344693
+- **disagreement**: 0.024994668465530556
+- **units**: 1.0
+- **contracts**: 40
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 91: SYNTH-90 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6653885637582226
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5416544505436712
+- **disagreement**: 0.05834554945632864
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 92: SYNTH-91 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.642834862644117
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5782529742754354
+- **disagreement**: 0.02174702572456444
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 93: SYNTH-92 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6462685201596426
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6579558315664169
+- **disagreement**: 0.05795583156641704
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 94: SYNTH-93 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.514186025475516
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6706404682963182
+- **disagreement**: 0.07064046829631832
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9437
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 95: SYNTH-94 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5396761173512992
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5524579483137982
+- **disagreement**: 0.047542051686201625
+- **units**: 0.8656
+- **contracts**: 32
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 96: SYNTH-95 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.547008300385517
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6085659240599371
+- **disagreement**: 0.00856592405993728
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8274
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 97: SYNTH-96 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5762770344324447
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5917790409608064
+- **disagreement**: 0.00822095903919351
+- **units**: 0.513
+- **contracts**: 17
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7329
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 98: SYNTH-97 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6251308462963178
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5506135821988719
+- **disagreement**: 0.04938641780112796
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 99: SYNTH-98 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5711844363484714
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5608051495468203
+- **disagreement**: 0.03919485045317961
+- **units**: 0.238
+- **contracts**: 8
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7467
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 100: SYNTH-99 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5458538158036357
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5937379256523534
+- **disagreement**: 0.0062620743476464735
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 101: SYNTH-100 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5834336450123414
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5756226293155712
+- **disagreement**: 0.02437737068442869
+- **units**: 0.1178
+- **contracts**: 4
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 102: SYNTH-101 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5562869716075511
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6017216898569351
+- **disagreement**: 0.0017216898569352157
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 103: SYNTH-102 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6376173672420924
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6034162069795163
+- **disagreement**: 0.0034162069795163896
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 104: SYNTH-103 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5210491337903946
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6464491826414006
+- **disagreement**: 0.046449182641400744
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 105: SYNTH-104 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5706726677936563
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5649861937945643
+- **disagreement**: 0.035013806205435594
+- **units**: 0.304
+- **contracts**: 10
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7483
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 106: SYNTH-105 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5675180741315691
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6094201738865977
+- **disagreement**: 0.009420173886597882
+- **units**: 0.9501
+- **contracts**: 33
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7609
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 107: SYNTH-106 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5781601698266401
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5574432124462234
+- **disagreement**: 0.042556787553776454
+- **units**: 0.0187
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 108: SYNTH-107 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5781661298776736
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5951261398525257
+- **disagreement**: 0.004873860147474152
+- **units**: 0.5102
+- **contracts**: 17
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7276
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 109: SYNTH-108 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5672835371256142
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6853511750129386
+- **disagreement**: 0.08535117501293876
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7623
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 110: SYNTH-109 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5482607021550968
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6295659147218059
+- **disagreement**: 0.02956591472180603
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8228
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 111: SYNTH-110 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5997617649671744
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6011913572095758
+- **disagreement**: 0.0011913572095759717
+- **units**: 0.023
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 112: SYNTH-111 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5512293862639802
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5732527561561194
+- **disagreement**: 0.026747243843880497
+- **units**: 0.8672
+- **contracts**: 31
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 113: SYNTH-112 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6136929026116704
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6230950998896739
+- **disagreement**: 0.023095099889674064
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 114: SYNTH-113 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.582374038906657
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6015616006661528
+- **disagreement**: 0.0015616006661529624
+- **units**: 0.4892
+- **contracts**: 16
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7149
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 115: SYNTH-114 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5944274366491986
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5927563666714545
+- **disagreement**: 0.007243633328545385
+- **units**: 0.054
+- **contracts**: 1
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 116: SYNTH-115 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.611251601576435
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6362001216151798
+- **disagreement**: 0.03620012161517994
+- **units**: 0.1883
+- **contracts**: 6
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 117: SYNTH-116 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5617100184116831
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5867889098927018
+- **disagreement**: 0.01321109010729804
+- **units**: 0.7992
+- **contracts**: 28
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7789
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 118: SYNTH-117 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5099908530551331
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5777976538645941
+- **disagreement**: 0.022202346135405726
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9598
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 119: SYNTH-118 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.544733306004851
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6371391398558915
+- **disagreement**: 0.03713913985589168
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8349
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 120: SYNTH-119 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5668105718141716
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5746270476262738
+- **disagreement**: 0.025372952373726054
+- **units**: 0.5217
+- **contracts**: 18
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.763
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 121: SYNTH-120 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5700836790682847
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6073341244271533
+- **disagreement**: 0.007334124427153421
+- **units**: 0.8641
+- **contracts**: 30
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7534
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 122: SYNTH-121 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.607597591259688
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6049543845536421
+- **disagreement**: 0.004954384553642277
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 123: SYNTH-122 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5387178778754826
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5652379887771165
+- **disagreement**: 0.03476201122288336
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8556
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 124: SYNTH-123 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6064167280575066
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.614188078191902
+- **disagreement**: 0.014188078191902154
+- **units**: 0.0175
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 125: SYNTH-124 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.546718042381434
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5564090637102265
+- **disagreement**: 0.043590936289773397
+- **units**: 0.759
+- **contracts**: 27
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 126: SYNTH-125 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5867112982405516
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5778790916133194
+- **disagreement**: 0.02212090838668046
+- **units**: 0.0615
+- **contracts**: 2
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6949
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 127: SYNTH-126 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5113353966648833
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5854378392878208
+- **disagreement**: 0.014562160712179084
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9549
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 128: SYNTH-127 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5123885940949111
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6153493602755741
+- **disagreement**: 0.015349360275574209
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.951
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 129: SYNTH-128 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5967294962993444
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5814051279227456
+- **disagreement**: 0.0185948720772543
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 130: SYNTH-129 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5128138639617176
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6406797107516606
+- **disagreement**: 0.04067971075166077
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9487
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 131: SYNTH-130 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.4442447000607307
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6500545342668532
+- **disagreement**: 0.05005453426685336
+- **units**: 1.0
+- **contracts**: 44
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 1.2495
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 132: SYNTH-131 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6216034587743315
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5571748896228208
+- **disagreement**: 0.042825110377179065
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 133: SYNTH-132 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5408534174797688
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5736621705593679
+- **disagreement**: 0.02633782944063201
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 134: SYNTH-133 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.568561302192928
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6269812326328543
+- **disagreement**: 0.026981232632854457
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 135: SYNTH-134 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5713358441798387
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.623772836906585
+- **disagreement**: 0.02377283690658516
+- **units**: 1.0
+- **contracts**: 34
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.749
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 136: SYNTH-135 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6038468224479366
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5630856454781666
+- **disagreement**: 0.036914354521833226
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 137: SYNTH-136 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5516962435965675
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5653641874714747
+- **disagreement**: 0.03463581252852521
+- **units**: 0.7579
+- **contracts**: 27
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.8109
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 138: SYNTH-137 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6514279400254585
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6053595691402922
+- **disagreement**: 0.005359569140292342
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 139: SYNTH-138 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5704813188928074
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6273967190823708
+- **disagreement**: 0.027396719082370957
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7518
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 140: SYNTH-139 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6569217388141186
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5781993269970519
+- **disagreement**: 0.021800673002947968
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 141: SYNTH-140 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6030703994738088
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5645140925368024
+- **disagreement**: 0.035485907463197464
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 142: SYNTH-141 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5323332024878937
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6611959007398384
+- **disagreement**: 0.061195900739838494
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8772
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 143: SYNTH-142 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5111217753152238
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5884290280423922
+- **disagreement**: 0.0115709719576077
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 144: SYNTH-143 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5557548542479457
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5829581769533344
+- **disagreement**: 0.01704182304666546
+- **units**: 0.8875
+- **contracts**: 31
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7981
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 145: SYNTH-144 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5360718540727342
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5850921162975848
+- **disagreement**: 0.014907883702415026
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8649
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 146: SYNTH-145 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5915385870109379
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6343667850761409
+- **disagreement**: 0.03436678507614099
+- **units**: 0.6821
+- **contracts**: 23
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6887
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 147: SYNTH-146 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6122686095728193
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6165878094693705
+- **disagreement**: 0.016587809469370662
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 148: SYNTH-147 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5676190166996368
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5730700336373327
+- **disagreement**: 0.0269299663626672
+- **units**: 0.4822
+- **contracts**: 16
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 149: SYNTH-148 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5615598131179828
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5668438437823524
+- **disagreement**: 0.03315615621764745
+- **units**: 0.548
+- **contracts**: 19
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.779
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 150: SYNTH-149 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5764128641086261
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6059653853577336
+- **disagreement**: 0.005965385357733721
+- **units**: 0.6943
+- **contracts**: 24
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 151: SYNTH-150 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5194086567465096
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6614215605794921
+- **disagreement**: 0.06142156057949222
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9241
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 152: SYNTH-151 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6025778052466744
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5929989823523913
+- **disagreement**: 0.007001017647608521
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 153: SYNTH-152 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5633865388551098
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5659774231965532
+- **disagreement**: 0.03402257680344667
+- **units**: 0.4936
+- **contracts**: 17
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 154: SYNTH-153 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6503444352142017
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5947589339135815
+- **disagreement**: 0.005241066086418389
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 155: SYNTH-154 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6063123167066814
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5858842644554465
+- **disagreement**: 0.014115735544553365
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 156: SYNTH-155 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.560092521586408
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5761688716049554
+- **disagreement**: 0.02383112839504442
+- **units**: 0.7009
+- **contracts**: 25
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7844
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 157: SYNTH-156 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5869244259001968
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6130430956014259
+- **disagreement**: 0.013043095601426025
+- **units**: 0.5224
+- **contracts**: 17
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 158: SYNTH-157 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6127604589209701
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5950720747190887
+- **disagreement**: 0.004927925280911127
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 159: SYNTH-158 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5079089348258211
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6068417445605389
+- **disagreement**: 0.006841744560538987
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9677
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 160: SYNTH-159 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5966509786805058
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6114616129214518
+- **disagreement**: 0.01146161292145198
+- **units**: 0.2475
+- **contracts**: 8
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6736
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 161: SYNTH-160 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6024453128704617
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6023210679983999
+- **disagreement**: 0.0023210679984000393
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 162: SYNTH-161 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5724196382916034
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6104807702175492
+- **disagreement**: 0.01048077021754934
+- **units**: 0.8474
+- **contracts**: 29
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 163: SYNTH-162 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5597701105349362
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6106953408738753
+- **disagreement**: 0.01069534087387547
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 164: SYNTH-163 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5748014024645526
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6348783696122078
+- **disagreement**: 0.034878369612207916
+- **units**: 1.0
+- **contracts**: 34
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 165: SYNTH-164 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6371415089612388
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5888455289968847
+- **disagreement**: 0.011154471003115174
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 166: SYNTH-165 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5418661612099229
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5868539364553681
+- **disagreement**: 0.01314606354463177
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8443
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 167: SYNTH-166 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5269956562459248
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.618771690869159
+- **disagreement**: 0.018771690869159086
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 168: SYNTH-167 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5151818858832065
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6035463921707059
+- **disagreement**: 0.0035463921707060697
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9398
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 169: SYNTH-168 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6063736029935152
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5549449870234103
+- **disagreement**: 0.04505501297658954
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 170: SYNTH-169 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5912975782026623
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6403218278207605
+- **disagreement**: 0.04032182782076066
+- **units**: 0.7648
+- **contracts**: 25
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6903
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 171: SYNTH-170 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6368143060421245
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6125803753556762
+- **disagreement**: 0.012580375355676354
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 172: SYNTH-171 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.604117519367022
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5919927657830523
+- **disagreement**: 0.0080072342169476
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 173: SYNTH-172 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5511636081374265
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5962310942256263
+- **disagreement**: 0.00376890577437361
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8136
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 174: SYNTH-173 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5909274330336521
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5757323561684717
+- **disagreement**: 0.02426764383152813
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 175: SYNTH-174 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5909756992963225
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5897970799962821
+- **disagreement**: 0.010202920003717808
+- **units**: 0.1071
+- **contracts**: 3
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6854
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 176: SYNTH-175 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.581921989618077
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5377182525596833
+- **disagreement**: 0.06228174744031656
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 177: SYNTH-176 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5714997244640615
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5884787889696877
+- **disagreement**: 0.011521211030312117
+- **units**: 0.5874
+- **contracts**: 20
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 178: SYNTH-177 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6071220697584173
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6373600895865945
+- **disagreement**: 0.03736008958659465
+- **units**: 0.3168
+- **contracts**: 10
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 179: SYNTH-178 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5856912710167378
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6301630056222212
+- **disagreement**: 0.030163005622221295
+- **units**: 0.7733
+- **contracts**: 26
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.706
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 180: SYNTH-179 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6110474885244868
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5873005945095789
+- **disagreement**: 0.012699405490420923
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 181: SYNTH-180 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6132623554409371
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5819069309426765
+- **disagreement**: 0.01809306905732333
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 182: SYNTH-181 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6209129452107834
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6477637771420012
+- **disagreement**: 0.04776377714200131
+- **units**: 0.0797
+- **contracts**: 2
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 183: SYNTH-182 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5623096566517383
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6126564040441121
+- **disagreement**: 0.01265640404411228
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7776
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 184: SYNTH-183 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.544667517028825
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5887902283629597
+- **disagreement**: 0.011209771637040178
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 185: SYNTH-184 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6245458997692388
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5866679194054325
+- **disagreement**: 0.013332080594567364
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 186: SYNTH-185 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6064998440693469
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5651989080931599
+- **disagreement**: 0.03480109190684
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 187: SYNTH-186 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5369158944757232
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.699450507170912
+- **disagreement**: 0.09945050717091208
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8612
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 188: SYNTH-187 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.546300595482979
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6402733762495046
+- **disagreement**: 0.04027337624950478
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8293
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 189: SYNTH-188 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5618638807589166
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5951072523305588
+- **disagreement**: 0.004892747669441033
+- **units**: 0.9034
+- **contracts**: 32
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 190: SYNTH-189 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5904124971796697
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5760080446846674
+- **disagreement**: 0.02399195531533249
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 191: SYNTH-190 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5233888757179628
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6205107653593533
+- **disagreement**: 0.020510765359353478
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 192: SYNTH-191 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6147887253358779
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.619259378335139
+- **disagreement**: 0.019259378335139132
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 193: SYNTH-192 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5713511414325201
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5778152166221092
+- **disagreement**: 0.02218478337789065
+- **units**: 0.4522
+- **contracts**: 15
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7483
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 194: SYNTH-193 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5855254395631628
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5999861906615482
+- **disagreement**: 1.3809338451631348e-05
+- **units**: 0.3878
+- **contracts**: 13
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.706
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 195: SYNTH-194 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5734792614237184
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5881169031492646
+- **disagreement**: 0.011883096850735297
+- **units**: 0.5341
+- **contracts**: 18
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 196: SYNTH-195 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6454723073448144
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5885559319546353
+- **disagreement**: 0.011444068045364575
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 197: SYNTH-196 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5421729465964827
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5924981756108372
+- **disagreement**: 0.007501824389162692
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8433
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 198: SYNTH-197 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5941176679680673
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6153086408961185
+- **disagreement**: 0.015308640896118608
+- **units**: 0.3661
+- **contracts**: 12
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6807
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 199: SYNTH-198 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5908503968814391
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6799557720272335
+- **disagreement**: 0.07995577202723358
+- **units**: 1.0
+- **contracts**: 33
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.6914
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 200: SYNTH-199 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6317803168855842
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.649096133180928
+- **disagreement**: 0.04909613318092809
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 201: SYNTH-200 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5184167801833396
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6062457089710176
+- **disagreement**: 0.006245708971017727
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 202: SYNTH-201 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5236027013675308
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5977956390140677
+- **disagreement**: 0.00220436098593213
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9086
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 203: SYNTH-202 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5222320317596592
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6179701473342771
+- **disagreement**: 0.017970147334277264
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9144
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 204: SYNTH-203 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5791306691068324
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5866001376186072
+- **disagreement**: 0.01339986238139268
+- **units**: 0.3729
+- **contracts**: 12
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 205: SYNTH-204 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5047674426362683
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5867057999322265
+- **disagreement**: 0.013294200067773376
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9797
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 206: SYNTH-205 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6260310225034675
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6415766408175033
+- **disagreement**: 0.04157664081750345
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 207: SYNTH-206 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6717965908297483
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6600590131689557
+- **disagreement**: 0.06005901316895579
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 208: SYNTH-207 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6251005284719062
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5767503047848027
+- **disagreement**: 0.023249695215197153
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 209: SYNTH-208 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.553359675766943
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6058745700716437
+- **disagreement**: 0.005874570071643825
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8063
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 210: SYNTH-209 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6190053387739882
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5508802920518197
+- **disagreement**: 0.04911970794818021
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 211: SYNTH-210 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5665580398957741
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5818369375701904
+- **disagreement**: 0.018163062429809473
+- **units**: 0.6206
+- **contracts**: 21
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7632
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 212: SYNTH-211 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6087147921013776
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6238508488506196
+- **disagreement**: 0.02385084885061972
+- **units**: 0.0875
+- **contracts**: 2
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.626
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 213: SYNTH-212 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.593849325262087
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6081037831909653
+- **disagreement**: 0.008103783190965386
+- **units**: 0.2771
+- **contracts**: 9
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 214: SYNTH-213 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6039688330519988
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6410444006582238
+- **disagreement**: 0.0410444006582239
+- **units**: 0.4506
+- **contracts**: 14
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 215: SYNTH-214 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5402073321767791
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5932405508768309
+- **disagreement**: 0.006759449123168948
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 216: SYNTH-215 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5998299113855204
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5541197752172152
+- **disagreement**: 0.04588022478278464
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 217: SYNTH-216 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.566000971712216
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5899034452018744
+- **disagreement**: 0.010096554798125434
+- **units**: 0.7384
+- **contracts**: 26
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7651
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 218: SYNTH-217 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5901782671447141
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.65216850426114
+- **disagreement**: 0.05216850426114017
+- **units**: 0.9428
+- **contracts**: 31
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6931
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 219: SYNTH-218 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5468977987554962
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5975967086366953
+- **disagreement**: 0.002403291363304527
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 220: SYNTH-219 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6576944600896203
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.641574716341181
+- **disagreement**: 0.04157471634118115
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 221: SYNTH-220 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5577862416801291
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6069428907136625
+- **disagreement**: 0.006942890713662608
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7921
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 222: SYNTH-221 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6576383974824234
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6076985673939955
+- **disagreement**: 0.007698567393995659
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 223: SYNTH-222 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.55688542110444
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5960663486093698
+- **disagreement**: 0.003933651390630066
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7949
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 224: SYNTH-223 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6285509559485891
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6003065785030491
+- **disagreement**: 0.0003065785030492707
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 225: SYNTH-224 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6183628657435956
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5534628961555386
+- **disagreement**: 0.0465371038444613
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 226: SYNTH-225 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6049735745311915
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6155068123464504
+- **disagreement**: 0.015506812346450571
+- **units**: 0.0759
+- **contracts**: 2
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6393
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 227: SYNTH-226 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5929421818139265
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5657518321730288
+- **disagreement**: 0.03424816782697104
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 228: SYNTH-227 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5639144997209555
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5449901267057569
+- **disagreement**: 0.055009873294243006
+- **units**: 0.2178
+- **contracts**: 7
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7677
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 229: SYNTH-228 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5844571613567692
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6258876256330208
+- **disagreement**: 0.02588762563302094
+- **units**: 0.7492
+- **contracts**: 25
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.71
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 230: SYNTH-229 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6758398686827641
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6102019454599172
+- **disagreement**: 0.010201945459917372
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 231: SYNTH-230 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5723907288025019
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6503205520843863
+- **disagreement**: 0.05032055208438646
+- **units**: 1.0
+- **contracts**: 34
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7463
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 232: SYNTH-231 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6666895004223437
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5793129101016258
+- **disagreement**: 0.02068708989837409
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 233: SYNTH-232 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5922465879749819
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6287158766229453
+- **disagreement**: 0.02871587662294539
+- **units**: 0.5909
+- **contracts**: 19
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6874
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 234: SYNTH-233 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6219544871019461
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5957537350364589
+- **disagreement**: 0.004246264963540969
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 235: SYNTH-234 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6071931630716976
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5715185697563296
+- **disagreement**: 0.028481430243670225
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 236: SYNTH-235 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5699322226570447
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.568071075120803
+- **disagreement**: 0.03192892487919685
+- **units**: 0.3617
+- **contracts**: 12
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7518
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 237: SYNTH-236 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5554692041424579
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6065194781068279
+- **disagreement**: 0.006519478106828069
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7995
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 238: SYNTH-237 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5574434863262466
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6381885452267183
+- **disagreement**: 0.03818854522671844
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.793
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 239: SYNTH-238 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5631224508965073
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5563922009756266
+- **disagreement**: 0.043607799024373284
+- **units**: 0.3792
+- **contracts**: 13
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7735
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 240: SYNTH-239 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.47030676358833845
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5929068503331253
+- **disagreement**: 0.007093149666874576
+- **units**: 1.0
+- **contracts**: 42
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 1.1255
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 241: SYNTH-240 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6745851690347942
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6154530496075866
+- **disagreement**: 0.015453049607586755
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 242: SYNTH-241 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5601329998264986
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6061098044555935
+- **disagreement**: 0.006109804455593615
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 243: SYNTH-242 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.566006996973509
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5894122986371101
+- **disagreement**: 0.010587701362889779
+- **units**: 0.7319
+- **contracts**: 25
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 244: SYNTH-243 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5532946329250045
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6037910380590279
+- **disagreement**: 0.003791038059028029
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 245: SYNTH-244 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6190494056584763
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5630496659552894
+- **disagreement**: 0.03695033404471049
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 246: SYNTH-245 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5733393255709612
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5836334180514251
+- **disagreement**: 0.016366581948574765
+- **units**: 0.4789
+- **contracts**: 16
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7429
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 247: SYNTH-246 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6242734325346396
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6044630922114688
+- **disagreement**: 0.0044630922114689
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 248: SYNTH-247 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5237001264959628
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5585897882994897
+- **disagreement**: 0.04141021170051018
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9086
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 249: SYNTH-248 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5635182200979574
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6407227772115488
+- **disagreement**: 0.04072277721154893
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7739
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 250: SYNTH-249 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5700826878541975
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6167324825497322
+- **disagreement**: 0.016732482549732364
+- **units**: 0.9795
+- **contracts**: 34
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 251: SYNTH-250 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5774433513361329
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5708971554035599
+- **disagreement**: 0.02910284459643997
+- **units**: 0.2103
+- **contracts**: 7
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7284
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 252: SYNTH-251 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5911322009587182
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5928981272157428
+- **disagreement**: 0.007101872784257113
+- **units**: 0.1447
+- **contracts**: 4
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 253: SYNTH-252 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5853356812868495
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6573817670632435
+- **disagreement**: 0.057381767063243605
+- **units**: 1.0
+- **contracts**: 34
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7077
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 254: SYNTH-253 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6349610300860183
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6251948847235846
+- **disagreement**: 0.025194884723584776
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 255: SYNTH-254 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6188395060654825
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6203167304864572
+- **disagreement**: 0.020316730486457324
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 256: SYNTH-255 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5753364107174963
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5708569142291182
+- **disagreement**: 0.02914308577088165
+- **units**: 0.2631
+- **contracts**: 9
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7341
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 257: SYNTH-256 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5982318214641372
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5867129942930321
+- **disagreement**: 0.013287005706967725
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 258: SYNTH-257 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.676909367611323
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5992668733184554
+- **disagreement**: 0.0007331266815444604
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 259: SYNTH-258 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5560085668895431
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.562896530043226
+- **disagreement**: 0.03710346995677383
+- **units**: 0.6283
+- **contracts**: 22
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7974
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 260: SYNTH-259 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6032915110849768
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5942010210622917
+- **disagreement**: 0.005798978937708199
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 261: SYNTH-260 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6017880509988818
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5405692805563249
+- **disagreement**: 0.05943071944367495
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 262: SYNTH-261 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6323954866309954
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5934704838990974
+- **disagreement**: 0.006529516100902466
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 263: SYNTH-262 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5735371791985755
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5916081356297149
+- **disagreement**: 0.00839186437028494
+- **units**: 0.5785
+- **contracts**: 20
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7422
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 264: SYNTH-263 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6072768553986766
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.583965632701091
+- **disagreement**: 0.016034367298908836
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 265: SYNTH-264 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5432607634402575
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6257843982866195
+- **disagreement**: 0.025784398286619603
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 266: SYNTH-265 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5311070581989498
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5937257762806328
+- **disagreement**: 0.006274223719367034
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 267: SYNTH-266 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6308146136364197
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6243371441243912
+- **disagreement**: 0.024337144124391363
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 268: SYNTH-267 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5461060868928722
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.584185229112688
+- **disagreement**: 0.01581477088731187
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8302
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 269: SYNTH-268 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5519739942394545
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5660408248477969
+- **disagreement**: 0.033959175152202925
+- **units**: 0.7601
+- **contracts**: 27
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.8109
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 270: SYNTH-269 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6155326773819709
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6285665740543351
+- **disagreement**: 0.02856657405433527
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 271: SYNTH-270 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5397612752312345
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6393809003065739
+- **disagreement**: 0.03938090030657404
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 272: SYNTH-271 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5914877502081974
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5851258952951397
+- **disagreement**: 0.01487410470486017
+- **units**: 0.0306
+- **contracts**: 1
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 273: SYNTH-272 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6064077530752879
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6076738521672215
+- **disagreement**: 0.0076738521672216065
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 274: SYNTH-273 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5002546228708292
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5672958604127759
+- **disagreement**: 0.03270413958722396
+- **units**: 1.0
+- **contracts**: 39
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 275: SYNTH-274 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6520382574508368
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5735923258063739
+- **disagreement**: 0.026407674193625996
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 276: SYNTH-275 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6137034538615421
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6481931285592779
+- **disagreement**: 0.04819312855927804
+- **units**: 0.2866
+- **contracts**: 9
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6275
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 277: SYNTH-276 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5420080076343365
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5978491272528551
+- **disagreement**: 0.002150872747144761
+- **units**: 1.0
+- **contracts**: 36
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8443
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 278: SYNTH-277 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6081689391717705
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5305773542143972
+- **disagreement**: 0.06942264578560264
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 279: SYNTH-278 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5138010441738505
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6050281496452204
+- **disagreement**: 0.005028149645220581
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9457
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 280: SYNTH-279 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6215967844652598
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6342851893265208
+- **disagreement**: 0.034285189326520915
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 281: SYNTH-280 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6303575863949119
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6468377180167926
+- **disagreement**: 0.046837718016792707
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 282: SYNTH-281 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5650900727428319
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6382514743907955
+- **disagreement**: 0.03825147439079568
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 283: SYNTH-282 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5700826843086658
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6593388797209904
+- **disagreement**: 0.0593388797209905
+- **units**: 1.0
+- **contracts**: 35
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.7535
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 284: SYNTH-283 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6258507505204106
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6456578052862034
+- **disagreement**: 0.04565780528620356
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 285: SYNTH-284 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5294369205419148
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6968438796931756
+- **disagreement**: 0.09684387969317576
+- **units**: 1.0
+- **contracts**: 37
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.8878
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 286: SYNTH-285 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5189331624603541
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6322328173916121
+- **disagreement**: 0.03223281739161221
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 287: SYNTH-286 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6337787336046963
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5978504218205846
+- **disagreement**: 0.0021495781794153013
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 288: SYNTH-287 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5746163576045753
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.627899982255491
+- **disagreement**: 0.027899982255491174
+- **units**: 1.0
+- **contracts**: 34
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 289: SYNTH-288 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5517867896693299
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5566230722681593
+- **disagreement**: 0.04337692773184054
+- **units**: 0.6473
+- **contracts**: 23
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.811
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 290: SYNTH-289 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5206340378508576
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5798163780411238
+- **disagreement**: 0.02018362195887602
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: False
+- **roi**: -1.0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 291: SYNTH-290 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.4990764785401949
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6042186168277661
+- **disagreement**: 0.004218616827766253
+- **units**: 1.0
+- **contracts**: 40
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 1.003
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 292: SYNTH-291 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5751165791419344
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5649896435957715
+- **disagreement**: 0.03501035640422834
+- **units**: 0.193
+- **contracts**: 6
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7341
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 293: SYNTH-292 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5940169559500855
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6301873257417978
+- **disagreement**: 0.030187325741797943
+- **units**: 0.565
+- **contracts**: 19
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6814
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 294: SYNTH-293 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5858788332729047
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6073804238658452
+- **disagreement**: 0.007380423865845365
+- **units**: 0.4754
+- **contracts**: 16
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.7058
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 295: SYNTH-294 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6277791805262538
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5852484714280051
+- **disagreement**: 0.014751528571994799
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: False
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 296: SYNTH-295 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.599527388019508
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.6396229796332265
+- **disagreement**: 0.039622979633226585
+- **units**: 0.5475
+- **contracts**: 18
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0.6667
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 297: SYNTH-296 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5179135011309112
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5448555626957157
+- **disagreement**: 0.0551444373042842
+- **units**: 1.0
+- **contracts**: 38
+- **gate_pass_rate**: 1.0
+- **won**: True
+- **roi**: 0.9299
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 9/9 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=PASS; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 298: SYNTH-297 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6635560945215373
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5964412686606595
+- **disagreement**: 0.0035587313393403708
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 299: SYNTH-298 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.6249109874348271
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5976133204759301
+- **disagreement**: 0.0023866795240697902
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+### Trade 300: SYNTH-299 (sports_NBA) — PAPER_SYNTHETIC_BACKTEST
+- **price**: 0.5792988564217708
+- **p_a**: 0.5999999999999999
+- **p_b**: 0.5483836408302235
+- **disagreement**: 0.05161635916977636
+- **units**: 0.0
+- **contracts**: 0
+- **gate_pass_rate**: 0.8889
+- **won**: True
+- **roi**: 0
+- **Reasoning**: Synthetic backtest trade (seed 20261225). 8/9 applicable gates passed (88.9%); threshold 75%; hard-veto failures: none; decision=TRADE.
+- **Gates**: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=FAIL; G04_ESTIMATOR_AGREEMENT=PASS; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=PASS; G07_REST_TRAVEL_INJURY=PASS; G08_MARKET_PRIOR_SANITY=PASS; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
+
+## 4. Rejected opportunities — why we did NOT trade (kept for strategy testing)
+
+## 5. Correlations & lessons learned
+- Gate lift table (§2) is the primary correlation evidence: gates with PASS precision barely above FAIL win-rate add no information and are flagged by the self-improvement engine.
+- Estimator disagreement vs outcome, rest/travel vs margin residual, and weather-revision latency are tracked in the price-time archive; see open questions.
+
+## 6. Questions to answer to significantly increase performance
+- Does estimator disagreement predict losses better than gate pass-rate alone? (needs >=100 settled demo trades)
+- What is the measured rho between same-game player-prop legs, and does copula pricing beat naive-product pricing OOS?
+- How many seconds after an NWS forecast revision does the Kalshi weather price reach its new level (reaction latency)?
+- Is the 75% gate threshold optimal OOS, or does walk-forward evidence favour 70%/80%?
+- Does pinning HCA to the measured home-win rate beat freely-fitted HCA out-of-sample (log-loss)?
+- How large is the weather forecast-error sd by city/season, and does calibrating it improve weather-contract log-loss vs market?
+- Do back-to-back / 3-in-4 / travel-distance adjustments improve estimator B log-loss, or are they already in the market price?
+- Which injury-status changes (OUT->DOUBTFUL etc.) move prices >=$0.10, and how fast?
+- For NFL/NCAAF, does player-prop empirical hit-rate (last-10) beat the normal-model probability OOS?
+- Are sharp >=$0.10 jumps followed by reversal or continuation in the next hour? (price-time momentum vs overreaction)
+- G05_OOS_STRATEGY_PRECISION: only n=0 PASS observations — precision estimate is unreliable; collect more demo data before trusting it.
+
+## 7. Limitations
+- See docs/limitations_and_flagged_review__sh511671696d86147b.md (tool limits, unverified endpoints/fees, demo-liquidity caveats). Flagged items do not block publication but block *staking* confidence until resolved.

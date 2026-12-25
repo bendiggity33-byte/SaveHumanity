@@ -110,3 +110,23 @@ Registry: 73 files, 0 unique-id collisions, 9 identical-content duplicate pairs 
 - Scientific method: `reports/SCIENTIFIC_METHOD.md` · Coordination: `AGENT_COORDINATION.md`
 - Dashboard: `docs/index.html` (disagreement headline), `docs/projections.html`, `docs/bets.html`, `docs/trades.html`, `docs/injuries.html`
 - Workflows: `.github/workflows/ci.yml`, `kalshi-demo-auth-check.yml`, `daily-slate-refresh.yml`, `market-price-collector.yml`, `settle-and-report.yml`
+
+---
+
+## Appendix — pack `arena/814a7b9c-savehumanity` (PR #26, merged 2026-12-25)
+
+Appended during merge-conflict resolution (integration agent: regenerate this
+registry on `main` to include these files in the table above). Relative links
+below resolve inside the repo on any branch.
+
+- [src/pipeline__sh49e7a8bb2f34a123.py](src/pipeline__sh49e7a8bb2f34a123.py) — pipeline (collect → simulate A/B → 10 gates ≥75% + hard vetoes → 1-unit staking → sealed ledger → settle → reports/dashboard)
+- [src/gates__sh95949396a3ae20e8.py](src/gates__sh95949396a3ae20e8.py) · [src/simulators__shf12fb27a7fc4b4a9.py](src/simulators__shf12fb27a7fc4b4a9.py) · [src/core_stats__sh999739317a472127.py](src/core_stats__sh999739317a472127.py) (pinned HCA, luck z, rest/travel)
+- [src/staking__sh9e233c20fbcd23ae.py](src/staking__sh9e233c20fbcd23ae.py) · [src/parlays__shb0ecbcb77b6be52c.py](src/parlays__shb0ecbcb77b6be52c.py) (measured-rho copula + naive) · [src/ledger__sh6f39a7d5818cde9b.py](src/ledger__sh6f39a7d5818cde9b.py)
+- [src/kalshi_client__sh3540e5294dff36ee.py](src/kalshi_client__sh3540e5294dff36ee.py) · [src/auth_check__shd62a83eb3c927277.py](src/auth_check__shd62a83eb3c927277.py) · [src/sports_data__sh16d241a67a536335.py](src/sports_data__sh16d241a67a536335.py) · [src/weather__shef4ba2d87e9dd91a.py](src/weather__shef4ba2d87e9dd91a.py) · [src/price_time__sh3891f723be76232d.py](src/price_time__sh3891f723be76232d.py) · [src/self_improve__sh15ba10da3dc3101c.py](src/self_improve__sh15ba10da3dc3101c.py) · [src/reports__sh66562c7824ce6c1f.py](src/reports__sh66562c7824ce6c1f.py)
+- [dashboard/index.html](dashboard/index.html) — dual-surface PROJECTION/BET dashboard
+- [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md) — verified-seed trade analysis (SA 93@NY 91; $0.00 Kalshi demo listings G02-hard-vetoed)
+- [docs/hypothesis_and_scientific_method__shcc1b6dd9bc611656.md](docs/hypothesis_and_scientific_method__shcc1b6dd9bc611656.md) · [docs/validation_gates_catalogue__shf9dffcea0a89e2fe.md](docs/validation_gates_catalogue__shf9dffcea0a89e2fe.md) · [docs/staking_one_unit_policy__sh12146daf07d216ab.md](docs/staking_one_unit_policy__sh12146daf07d216ab.md) · [docs/limitations_and_flagged_review__sh511671696d86147b.md](docs/limitations_and_flagged_review__sh511671696d86147b.md) · [docs/coordination_and_project_board__sh35c2b737dbdd2b8b.md](docs/coordination_and_project_board__sh35c2b737dbdd2b8b.md)
+- [FILE_MANIFEST.json](FILE_MANIFEST.json) · [tests/test_system__sh3452af72c7c8dd7b.py](tests/test_system__sh3452af72c7c8dd7b.py) (19 tests)
+- Workflows: `.github/workflows/kalshi_demo_auth_check__she802f936cbd607fd.yml`, `collect_price_time__shf9888800952450f9.yml`, `refresh_and_rebuild__sh73a88f6795f10d73.yml`, `settle_finals__sh903b00adbe80e00c.yml`, `self_improve_weekly__shac34367ccdffc2cb.yml`, `deploy_dashboard__sh05e56a7778408887.yml`
+
+Flagged for this pack: Issues #20–#23 (owner secrets/Pages, ESPN stat schema, arena pins, live payload/fee/series verification). No demo order placed from its sandbox — paper records labelled as such.

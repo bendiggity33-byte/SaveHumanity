@@ -1,0 +1,60 @@
+{
+  "provenance": "Verified 2026-12-25 via ESPN public scoreboard API and Kalshi demo REST API (external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=3). Prices transcribed exactly as returned (all 0.0000 = no tradable demo book yet). This seed exists because the Arena sandbox bash egress cannot reach Kalshi/ESPN; GitHub Actions runs collect live instead.",
+  "fetched_at": "2026-12-25T21:08:12+00:00",
+  "markets": [
+    {
+      "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+      "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+      "title": "Oklahoma City wins",
+      "yes_sub_title": "Oklahoma City",
+      "status": "active",
+      "yes_bid_dollars": "0.0000", "yes_ask_dollars": "0.0000", "last_price_dollars": "0.0000",
+      "volume_fp": "0.00", "open_interest_fp": "0.00",
+      "open_time": "2026-12-25T21:06:23Z", "created_time": "2026-12-25T20:38:23.937548Z",
+      "close_time": "2027-01-01T01:00:00Z", "occurrence_datetime": "2026-12-30T04:00:00Z",
+      "rules_primary": "If Oklahoma City wins the Milwaukee vs Oklahoma City Pro Basketball game originally scheduled for Dec 29, 2026, then the market resolves to Yes.",
+      "_retrieved_at": "2026-12-25T21:08:12+00:00"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+      "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+      "title": "Milwaukee wins",
+      "yes_sub_title": "Milwaukee",
+      "status": "active",
+      "yes_bid_dollars": "0.0000", "yes_ask_dollars": "0.0000", "last_price_dollars": "0.0000",
+      "volume_fp": "0.00", "open_interest_fp": "0.00",
+      "open_time": "2026-12-25T21:06:23Z", "created_time": "2026-12-25T20:38:23.937548Z",
+      "close_time": "2027-01-01T01:00:00Z", "occurrence_datetime": "2026-12-30T04:00:00Z",
+      "rules_primary": "If Milwaukee wins the Milwaukee vs Oklahoma City Pro Basketball game originally scheduled for Dec 29, 2026, then the market resolves to Yes.",
+      "_retrieved_at": "2026-12-25T21:08:12+00:00"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+      "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+      "title": "Los Angeles L wins",
+      "yes_sub_title": "Los Angeles L",
+      "status": "active",
+      "yes_bid_dollars": "0.0000", "yes_ask_dollars": "1.0000", "last_price_dollars": "0.0000",
+      "volume_fp": "0.00", "open_interest_fp": "0.00",
+      "open_time": "2026-12-25T21:06:23Z", "created_time": "2026-12-25T20:38:23.910073Z",
+      "close_time": "2027-01-01T03:30:00Z", "occurrence_datetime": "2026-12-30T06:30:00Z",
+      "rules_primary": "If Los Angeles L wins the Houston vs Los Angeles L Pro Basketball game originally scheduled for Dec 29, 2026, then the market resolves to Yes.",
+      "_retrieved_at": "2026-12-25T21:08:12+00:00"
+    }
+  ],
+  "games": {
+    "finals": [
+      {
+        "game_id": "401909097", "league": "NBA", "date": "2026-12-25T17:00:00Z",
+        "home_team": "New York Knicks", "home_abbr": "NY",
+        "home_score": 91, "home_period_scores": [18, 24, 19, 30],
+        "away_team": "San Antonio Spurs", "away_abbr": "SA",
+        "away_score": 93, "away_period_scores": [21, 33, 14, 25],
+        "venue": "Madison Square Garden",
+        "status": "STATUS_FINAL (completed=true in ESPN feed chunk verified 2026-12-25)"
+      }
+    ],
+    "upcoming": []
+  },
+  "injuries": {}
+}
