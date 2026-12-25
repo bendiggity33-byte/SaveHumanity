@@ -56,3 +56,45 @@ def test_fingerprints_collected_for_duplicate_prevention(tmp_path):
     append_record(p, {"type": "trade", "fingerprint": "aaa"})
     append_record(p, {"type": "trade", "fingerprint": "bbb"})
     assert fingerprints(p) == {"aaa", "bbb"}
+
+
+# --- Kalshi key-material loader (kept with the ledger tests: both are the
+# --- "prove the artefact cannot be forged / prove the key is accepted" layer)
+import base64  # noqa: E402
+
+from h265218fff19__kalshi_client import describe_key_material, load_signer  # noqa: E402
+
+
+def _key_formats():
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    k = Ed25519PrivateKey.generate()
+    pub = k.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    pem = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                          serialization.NoEncryption()).decode()
+    der = k.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8,
+                          serialization.NoEncryption())
+    raw = k.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw,
+                          serialization.NoEncryption())
+    return pub, {"pem": pem, "pem_escaped": pem.replace("\n", "\\n"),
+                 "b64_der": base64.b64encode(der).decode(), "b64_raw": base64.b64encode(raw).decode()}
+
+
+def test_signer_accepts_every_common_secret_format():
+    from cryptography.hazmat.primitives import serialization
+
+    pub, formats = _key_formats()
+    for name, material in formats.items():
+        signer = load_signer(material)
+        derived = signer.public_key().public_bytes(
+            serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        assert derived == pub, f"{name} loaded a different key"
+
+
+def test_describe_key_material_never_leaks_the_key():
+    _, formats = _key_formats()
+    for material in formats.values():
+        info = describe_key_material(material)
+        assert isinstance(info["length"], int)
+        assert not any(material[:16] in str(v) for v in info.values())

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from h3ddd1ed648b__config import KALSHI_DEMO_REST_BASE, data_path  # noqa: E402
-from h265218fff19__kalshi_client import KalshiDemoClient  # noqa: E402
+from h265218fff19__kalshi_client import KalshiDemoClient, describe_key_material, load_signer  # noqa: E402
 
 
 def main() -> int:
@@ -28,23 +28,21 @@ def main() -> int:
         "key_id_present": bool(key_id),
         "private_key_present": bool(pem),
         "key_id_suffix": key_id[-4:] if key_id else None,
+        "key_material": describe_key_material(pem),
     }
+    if pem:
+        try:
+            load_signer(pem)
+            report["private_key_parses"] = True
+        except Exception as exc:
+            report["private_key_parses"] = False
+            report["private_key_error"] = f"{type(exc).__name__}: {exc}"
     try:
         client = KalshiDemoClient()
     except Exception as exc:  # malformed key, non-demo host, etc.
         report.update({"authenticated": False, "simulated": True, "error": str(exc)})
         print(json.dumps(report, indent=2))
         return 0
-
-    if not client.simulated:
-        try:
-            from cryptography.hazmat.primitives import serialization
-
-            serialization.load_pem_private_key(client.private_key_pem.encode(), password=None)
-            report["private_key_parses"] = True
-        except Exception as exc:
-            report["private_key_parses"] = False
-            report["private_key_error"] = f"{type(exc).__name__}: {exc}"
 
     if client.simulated:
         report.update({

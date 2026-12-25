@@ -212,7 +212,7 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
     except Exception as exc:  # malformed secret, crypto backend issue, etc.
         from h265218fff19__kalshi_client import KalshiDemoClient as _KDC
 
-        client = _KDC(key_id="", private_key_pem="")
+        client = _KDC(force_simulated=True)
         auth = {"authenticated": False, "simulated": True, "error": f"{type(exc).__name__}: {exc}"}
         log.add(
             "kalshi_demo",

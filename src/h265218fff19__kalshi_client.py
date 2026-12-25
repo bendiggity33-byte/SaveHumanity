@@ -50,6 +50,61 @@ def _normalise_pem(value: str) -> str:
     return text
 
 
+def load_signer(key_material: str):
+    """Load an Ed25519 private key from any of the formats people paste in.
+
+    Accepts, in order:
+      1. a PEM block (with or without a trailing newline, or with literal \\n),
+      2. base64-encoded DER (PKCS8, PKCS1-style or raw),
+      3. base64-encoded raw 32-byte Ed25519 seed (or 64-byte seed||pub).
+
+    Raising here is the caller's signal to fall back to simulated mode.
+    """
+    import base64 as _b64
+
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    text = (key_material or "").strip().strip('"').strip("'")
+    if not text:
+        raise ValueError("empty key material")
+    text = text.replace("\\r\\n", "\n").replace("\\n", "\n").strip()
+
+    if "BEGIN" in text:
+        return serialization.load_pem_private_key(text.encode(), password=None)
+
+    compact = "".join(text.split())
+    der = None
+    for decoder in (lambda v: _b64.b64decode(v, validate=True), lambda v: _b64.b64decode(v + "=" * (-len(v) % 4))):
+        try:
+            der = decoder(compact)
+            break
+        except Exception:
+            continue
+    if der is None:
+        raise ValueError("key is neither PEM nor valid base64")
+    try:
+        return serialization.load_der_private_key(der, password=None)
+    except Exception:
+        if len(der) >= 32:
+            return Ed25519PrivateKey.from_private_bytes(der[:32])
+        raise ValueError(f"unrecognised key length: {len(der)} bytes")
+
+
+def describe_key_material(key_material: str) -> dict:
+    """Non-sensitive diagnostics about the key material (never the key itself)."""
+    text = (key_material or "").strip()
+    compact = "".join(text.split())
+    return {
+        "present": bool(text),
+        "length": len(text),
+        "contains_begin": "BEGIN" in text,
+        "has_newlines": "\n" in text,
+        "looks_base64": bool(compact) and all(c.isalnum() or c in "+/=" for c in compact),
+        "compact_length": len(compact),
+    }
+
+
 def _is_demo_url(url: str) -> bool:
     return any(h in url for h in DEMO_HOSTS)
 
@@ -65,21 +120,21 @@ class KalshiDemoClient:
     simulated: bool = True
     _signer: Any = field(default=None, repr=False)
 
+    force_simulated: bool = False
+
     def __post_init__(self) -> None:
         if not _is_demo_url(self.base_url) or not _is_demo_url(self.ws_url):
             raise ValueError("Refusing non-demo Kalshi host. Demo-only policy.")
+        if self.force_simulated:
+            self.simulated = True
+            return
         if not self.key_id:
             self.key_id = env(KALSHI_KEY_ID_ENV)
         if not self.private_key_pem:
             self.private_key_pem = _normalise_pem(env(KALSHI_PRIVATE_KEY_ENV))
         self.simulated = not (self.key_id and self.private_key_pem)
         if not self.simulated:
-            from cryptography.hazmat.primitives import serialization
-
-            key = serialization.load_pem_private_key(
-                self.private_key_pem.encode(), password=None
-            )
-            self._signer = key
+            self._signer = load_signer(self.private_key_pem)
 
     # -- signing ---------------------------------------------------------
     def _sign(self, timestamp_ms: int, method: str, path: str) -> str:
