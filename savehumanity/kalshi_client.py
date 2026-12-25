@@ -120,16 +120,49 @@ class KalshiDemoClient:
 
     # -- orders (V2) ---------------------------------------------------------
     @staticmethod
+    def snap_price(price_dollars: float, price_ranges: list[dict] | None = None) -> float:
+        """Snap a price to the market's tradable grid (Kalshi price_ranges).
+
+        Verified live 2026-12-25: game/prop markets rejected half-cent
+        prices (HTTP 400 invalid_price) while whole-cent prices filled.
+        Ranges look like [{start, end, step}...] in dollar strings; we pick
+        the containing range (nearest range if outside all), round half-up
+        to its step, and clamp inside [start, end] ∩ [0.0001, 0.9999].
+        Without ranges we default to the centi grid (0.01) in [0.01, 0.99].
+        """
+        import math as _math
+        if not price_ranges:
+            snapped = _math.floor(price_dollars / 0.01 + 0.5) * 0.01
+            return round(min(max(snapped, 0.01), 0.99), 4)
+        best = None
+        for r in price_ranges:
+            try:
+                lo, hi, step = float(r["start"]), float(r["end"]), float(r["step"])
+            except Exception:
+                continue
+            if lo - 1e-9 <= price_dollars <= hi + 1e-9:
+                best = (lo, hi, step)
+                break
+            if best is None:
+                best = (lo, hi, step)
+        if best is None:
+            return round(min(max(price_dollars, 0.0001), 0.9999), 4)
+        lo, hi, step = best
+        snapped = _math.floor(price_dollars / step + 0.5) * step if step > 0 else price_dollars
+        return round(min(max(snapped, lo, 0.0001), hi, 0.9999), 4)
+
+    @staticmethod
     def build_order_body(ticker: str, client_order_id: str, intent: str,
                          price_dollars: float, count: int,
-                         time_in_force: str = "good_till_canceled") -> dict:
+                         time_in_force: str = "good_till_canceled",
+                         price_ranges: list[dict] | None = None) -> dict:
         """Map economic intent to the V2 single-book shape.
 
         intent "buy_yes": bid at price.  intent "buy_no": sell YES at (1-price),
         i.e. side="ask", price=(1-original).  intent "sell_yes": ask at price.
         intent "sell_no": bid at (1-price).
         """
-        p = round(float(price_dollars), 4)
+        p = KalshiDemoClient.snap_price(round(float(price_dollars), 4), price_ranges)
         if intent == "buy_yes":
             side, px = "bid", p
         elif intent == "sell_yes":

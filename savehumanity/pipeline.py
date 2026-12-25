@@ -65,7 +65,7 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
                           price: float, disagreement: float | None, confidence_tier: str | None,
                           gate_ctx: dict, as_of: datetime, mode: str,
                           bankroll: float, daily_units_used: float,
-                          extra: dict | None = None) -> dict:
+                          extra: dict | None = None, price_ranges: list[dict] | None = None) -> dict:
     """Gate -> size -> publish pick (hash before start) -> maybe order -> log."""
     risk = settings.risk
     gate_ctx = dict(gate_ctx)
@@ -122,11 +122,17 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
 
     if res["decision"] == "TRADE" and contracts > 0:
         intent = "buy_yes" if side == "yes" else "buy_no"
+        # Snap to the market grid BEFORE deriving the idempotency key, so a
+        # corrected-price retry is a genuinely new intent (not a duplicate),
+        # while an exact re-send is still deduped.
+        snapped_price = client.snap_price(price, price_ranges) if hasattr(client, "snap_price") \
+            else KalshiDemoClient.snap_price(price, price_ranges)
+        record["order_price_dollars_snapped"] = snapped_price
         sizing_key = hashlib.sha256(json.dumps(
             {"p": record["model_prob"], "u": units, "d": str(as_of.date())},
             sort_keys=True).encode()).hexdigest()[:12]
         coid = deterministic_client_order_id(strategy_id, ticker, intent,
-                                             f"{price:.4f}", sizing_key)
+                                             f"{snapped_price:.4f}", sizing_key)
         record["client_order_id"] = coid
         if coid in ledger.seen_client_order_ids():
             record["order_status"] = "DUPLICATE_PREVENTED"
@@ -134,7 +140,8 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
                                       "status": "DUPLICATE_PREVENTED",
                                       "reasoning": "client_order_id already in ledger; not resent."})
         else:
-            body = client.build_order_body(ticker, coid, intent, price, contracts)
+            body = client.build_order_body(ticker, coid, intent, snapped_price, contracts,
+                                           price_ranges=price_ranges)
             dry = (mode != "live") or (not settings.kalshi.live_demo)
             try:
                 resp = client.place_order(body, dry_run=dry)
@@ -648,12 +655,17 @@ def live_props(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                 "ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
                 "line": line, "mid": mid,
                 "spread": (ask - bid) if (bid is not None and ask is not None) else None,
-                "open_interest": _f("open_interest_fp"), "title": title})
+                "open_interest": _f("open_interest_fp"), "title": title,
+                "price_ranges": m.get("price_ranges")})
 
     summary_cache: dict = {}
     logs_by_player: dict[str, list[dict]] = {}
     evals_done = 0
-    for (player, stat_key), rungs in sorted(groups.items()):
+    # Prioritise groups whose closest rung trades near 50c (the real main
+    # lines) so the bounded evaluation budget reaches stars/mains first.
+    ordered_groups = sorted(groups.items(),
+                            key=lambda kv: min(abs(r["mid"] - 0.5) for r in kv[1]))
+    for (player, stat_key), rungs in ordered_groups:
         if evals_done >= max_evals:
             break
         tid = player_team.get(player)
@@ -702,13 +714,49 @@ def live_props(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
             label=f"NBA PROP: {player} {stat_key} {rung['line']} ({rung['event_ticker']})",
             strategy_id="SH-PROP-9OF10-V1", family="NBA_PLAYER_PROP",
             ticker=rung["ticker"], side=side, p_model_side=p_side, market_p_side=mkt_side,
-            price=round(mkt_side, 4), disagreement=abs(sim_p - clear_rate),
+            price=round(mkt_side, 4), price_ranges=rung.get("price_ranges"),
+            disagreement=abs(sim_p - clear_rate),
             confidence_tier=("HIGH_AGREEMENT" if abs(sim_p - clear_rate) <= 0.05 else
                              "MODERATE_AGREEMENT" if abs(sim_p - clear_rate) <= 0.15 else "LOW_AGREEMENT"),
             gate_ctx=ctx, as_of=now, mode="live", bankroll=bankroll, daily_units_used=daily_units)
         daily_units += rec.get("units") or 0.0
         records.append(rec)
         evals_done += 1
+
+    # Parlay candidate scan: among tradable rungs (50c..92c), the rung with
+    # the most last-10 clears — this is the "cleared 9 of last 10" pool the
+    # daily parlay builder selects from (display/pool only; gate-evaluated
+    # records above remain the median main lines).
+    _cand_added = 0
+    for (player, stat_key), rungs in ordered_groups:
+        if _cand_added >= 10:
+            break
+        logs = logs_by_player.get(player) or []
+        values = [lg[stat_key.upper()] for lg in logs if lg.get(stat_key.upper()) is not None]
+        if len(values) < 10:
+            continue
+        tradable = [r for r in rungs if 0.50 <= r["mid"] <= 0.92]
+        if not tradable:
+            continue
+        best_rung = max(tradable, key=lambda r: (sum(1 for v in values if v > r["line"]), -r["line"]))
+        clears = sum(1 for v in values if v > best_rung["line"])
+        if clears >= 9 and not any(p["player"] == player and p["stat"] == stat_key
+                                   and p["line"] == best_rung["line"] for p in props_out):
+            tid = player_team.get(player, "")
+            avg = lambda k: (sum(lg.get(k, 0.0) for lg in logs) / len(logs)) if logs else 0.0
+            pl = PlayerSeasonLine(name=player, team=team_names.get(tid, ""), minutes_per_game=avg("MIN"),
+                                  pts_per_game=avg("PTS"), reb_per_game=avg("REB"), ast_per_game=avg("AST"))
+            sim_c = simulate_player_prop(pl, stat_key, best_rung["line"], minutes=avg("MIN") or None,
+                                         n_sims=2000, seed=abs(hash((player, stat_key, best_rung["line"], "cand"))) % 100000)
+            props_out.append({
+                "player": player, "team": team_names.get(tid, ""), "stat": stat_key,
+                "line": best_rung["line"], "last_n_values": values,
+                "clears_last_10": clears, "clear_rate_last_10": clears / len(values),
+                "sim_p_over": round(sim_c["p_over"], 4), "market_price": round(best_rung["mid"], 4),
+                "ticker": best_rung["ticker"], "event_ticker": best_rung["event_ticker"],
+                "ts_s": int(now.timestamp()), "ts": now.isoformat(), "parlay_candidate": True,
+                "logs": [{"date": lg.get("date"), "value": lg.get(stat_key.upper())} for lg in logs]})
+            _cand_added += 1
 
     # Daily parlays: 9-of-10 legs, copula rho measured from shared-date hit co-movement.
     parlays = build_daily_parlays(
@@ -935,6 +983,7 @@ def _kalshi_game_quote(client: KalshiDemoClient, sport: str, home_abbr: str,
                     "yes_bid": bid, "yes_ask": ask,
                     "spread_dollars": (ask - bid) if (bid is not None and ask is not None) else None,
                     "open_interest": _f("open_interest_fp"),
+                    "price_ranges": m.get("price_ranges"),
                     "ts_s": int(time.time()), "ts": datetime.now(timezone.utc).isoformat()}
     return None
 
@@ -1103,6 +1152,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
                 strategy_id="SH-FULLGAME-FADE-BLEND-V1", family=f"{sport}_FULL_GAME",
                 ticker=quote["ticker"], side=side, p_model_side=p_side,
                 market_p_side=mkt_side, price=side_price,
+                price_ranges=quote.get("price_ranges"),
                 disagreement=sim["disagreement"], confidence_tier=sim["confidence_tier"],
                 gate_ctx=ctx, as_of=now, mode="live", bankroll=bankroll, daily_units_used=daily_units)
             daily_units += rec.get("units") or 0.0

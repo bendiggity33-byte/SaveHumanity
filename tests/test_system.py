@@ -401,6 +401,27 @@ class TestLiveParsers(unittest.TestCase):
         self.assertIsNone(match_final_outcome("garbage label", rows))
 
 
+class TestPriceSnapping(unittest.TestCase):
+    def test_centi_grid_default(self):
+        # Live-verified 2026-12-25: 0.5450 rejected (invalid_price), 0.55 fills.
+        self.assertEqual(KalshiDemoClient.snap_price(0.545), 0.55)
+        self.assertEqual(KalshiDemoClient.snap_price(0.615), 0.62)
+        self.assertEqual(KalshiDemoClient.snap_price(0.50), 0.50)
+        self.assertEqual(KalshiDemoClient.snap_price(0.001), 0.01)
+        self.assertEqual(KalshiDemoClient.snap_price(0.999), 0.99)
+
+    def test_range_aware_subpenny_center(self):
+        ranges = [{"start": "0.0000", "end": "0.0100", "step": "0.0001"},
+                  {"start": "0.0100", "end": "0.9900", "step": "0.0010"},
+                  {"start": "0.9900", "end": "1.0000", "step": "0.0001"}]
+        self.assertEqual(KalshiDemoClient.snap_price(0.5454, ranges), 0.545)
+        self.assertEqual(KalshiDemoClient.snap_price(0.00504, ranges), 0.005)
+
+    def test_order_body_snaps(self):
+        body = KalshiDemoClient.build_order_body("T", "cid", "buy_yes", 0.545, 5)
+        self.assertEqual(body["price"], "0.5500")
+
+
 class TestUniqueNames(unittest.TestCase):
     def test_windows_safe_and_unique(self):
         n1, n2 = unique_name("reports/A B:TEST?.md"), unique_name("reports/other.md")
