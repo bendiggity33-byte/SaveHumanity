@@ -9,7 +9,7 @@
     ]
   },
   "project": "SaveHumanity research & trading system",
-  "updated_utc": "2026-12-25T22:17:53Z",
+  "updated_utc": "2026-12-25T21:10:50Z",
   "sessions": [
     {
       "session_id": "arena/b6744936-savehumanity",
@@ -287,7 +287,7 @@
     {
       "id": "T18",
       "title": "Live credentials run: confirmed authenticated demo order placement with Kalshi secrets",
-      "status": "done",
+      "status": "needs review",
       "owner_session_id": "arena/b6744936-savehumanity",
       "files_touched": [
         "data/h8bfe51cf408__trade_ledger.json"
@@ -295,14 +295,14 @@
       "dependencies": [
         "T02"
       ],
-      "last_update_utc": "2026-12-25T22:17:53Z",
+      "last_update_utc": "2026-12-25T21:10:50Z",
       "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
-      "notes": "Authenticated demo session verified in Actions; v2 create-order and cancel proven by the execution canary (data/h3f7c1d9b248__execution_canary.json)."
+      "notes": "Requires KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in repository secrets. Until then orders are labelled simulated."
     },
     {
       "id": "T19",
       "title": "NCAA football / NCAA men's+women's basketball model inputs",
-      "status": "done",
+      "status": "needs review",
       "owner_session_id": "arena/b6744936-savehumanity",
       "files_touched": [
         "data/ha0b8734ddb0__team_stats_seed.json"
@@ -310,9 +310,9 @@
       "dependencies": [
         "T03"
       ],
-      "last_update_utc": "2026-12-25T22:17:53Z",
+      "last_update_utc": "2026-12-25T21:10:50Z",
       "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
-      "notes": "NCAA football and NCAA men's/women's basketball are live from ESPN (scoreboard, standings, injuries) and Kalshi demo series; inputs are no longer synthetic when credentials are present."
+      "notes": "Universes declared and wired; official NCAA endpoints need to be pulled live to populate real inputs."
     },
     {
       "id": "T20",
@@ -323,66 +323,87 @@
         "data/h04781b50083__coordination_board.json"
       ],
       "dependencies": [],
-      "last_update_utc": "2026-12-25T22:17:53Z",
+      "last_update_utc": "2026-12-25T21:10:50Z",
       "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
-      "notes": "gh 2.23.0 here has no `gh project`; the board is a committed JSON mirrored in the README. Migration path: Projects v2 GraphQL with GITHUB_TOKEN. Logged in the limitations report."
+      "notes": "gh 2.23.0 in the build sandbox has no `gh project` subcommand; board is committed as JSON and mirrored in README. Migrate to Projects v2 via API when available."
     },
     {
       "id": "T21",
-      "title": "Live market slate: Kalshi demo markets joined to ESPN official games",
+      "title": "Live demo execution via v2 order endpoint",
       "status": "done",
-      "owner_session_id": "arena/b6744936-savehumanity",
+      "owner": "arena/b6744936-savehumanity",
       "files_touched": [
-        "src/h7ca9eb795a8__market_slate.py",
-        "src/h8f181e3cf0f__espn_collectors.py"
+        "src/h265218fff19__kalshi_client.py",
+        "src/he0fa0164e29__pipeline.py"
       ],
-      "dependencies": [
-        "T02",
-        "T03"
-      ],
-      "last_update_utc": "2026-12-25T22:17:53Z",
-      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
-      "notes": "12 priced games joined in the last run; series coverage and unmatched counts are recorded in data/h2b8d4f6a013__live_slate.json."
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "POST /portfolio/events/orders with string count/price; 8 real demo order ids in the ledger."
     },
     {
       "id": "T22",
-      "title": "v2 create-order/cancel + execution canary",
+      "title": "Exchange reconciliation + execution proof on dashboard",
       "status": "done",
-      "owner_session_id": "arena/b6744936-savehumanity",
+      "owner": "arena/b6744936-savehumanity",
       "files_touched": [
-        "src/h265218fff19__kalshi_client.py",
+        "src/hd7f59291f03__dashboard_data.py",
         "scripts/h196ef31f000__execution_canary.py"
       ],
-      "dependencies": [
-        "T02"
-      ],
-      "last_update_utc": "2026-12-25T22:17:53Z",
-      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
-      "notes": "Endpoint and schema discovered from live validation responses; canary places 1 passive contract and cancels it."
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "Account-level figures labelled separately from the strategy ledger."
     },
     {
       "id": "T23",
-      "title": "Official-source reachability probe (which sources actually answer)",
+      "title": "Ticker <-> ESPN join fix (split_codes, unmatched_markets)",
       "status": "done",
-      "owner_session_id": "arena/b6744936-savehumanity",
+      "owner": "arena/b6744936-savehumanity",
       "files_touched": [
-        "scripts/hcd93882162b__probe_sources.py",
-        ".github/workflows/h9d1a4e7c260__source_probe.yml"
+        "src/h7ca9eb795a8__market_slate.py",
+        "tests/h5b2e8c4d071__test_live_sources.py"
       ],
-      "dependencies": [
-        "T03"
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "MILOKC/SFKC/NYKBOS resolve against club vocabulary; unmatched_markets counted."
+    },
+    {
+      "id": "T24",
+      "title": "Fix conflict-marker corruption in committed artefacts",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "tests/h9c4e2a7b803__test_data_integrity.py"
       ],
-      "last_update_utc": "2026-12-25T22:17:53Z",
-      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
-      "notes": "Results in data/h7e0d2c9a441__source_probe.json; drives which collector can satisfy the provenance gate."
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "Guards markers, JSON parse, ledger seals, payload keys, board shape."
+    },
+    {
+      "id": "T25",
+      "title": "Harden CI commits against concurrent pushes",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        ".github/workflows/*.yml",
+        ".gitattributes"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "pull --rebase --autostash + retry; merge=ours for generated artefacts."
+    },
+    {
+      "id": "T26",
+      "title": "Protect live artefacts from simulated local runs",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "scripts/h7d6de3ea1a5__run_pipeline.py",
+        ".github/workflows/hb5bfc64944b__dashboard_deploy.yml"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "Simulated runs auto-route to a throwaway copy; Pages redeploys after every cycle."
     }
   ],
   "handoffs": [
     {
-      "session_id": "parallel-agents",
-      "scope": "docs/index.html, docs/*.html, docs/dashboard_data.json, reports/snapshots/*",
-      "handoff": "Parallel sessions publish a multi-page site at docs/index.html. This session keeps its analysis dashboard at docs/h4f2c1d8b601__trade_analysis_dashboard.html and never overwrites the shared index; merge conflicts on generated files were resolved by keeping their site pages and my uniquely-named artefacts.",
-      "logged_at": "2026-12-25T22:17:53Z"
+      "session": "arena/b6744936-savehumanity",
+      "at": "2026-12-25T22:55:54Z",
+      "note": "Live demo execution verified: 8 real demo orders with ids, 1 trade settled from official finals (realized -$2.42), 29 sealed ledger rows. If you resolve a merge with --ours on data/, you can revert verified live numbers to seed numbers: run the cycle instead of hand-resolving."
     }
   ],
   "scope_rules": [

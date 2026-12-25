@@ -1,0 +1,976 @@
+[
+  {
+    "event_id": "KXBTC-26DEC25-T100000",
+    "title": "Crypto \u00b7 BTC above $100k",
+    "category": "crypto",
+    "ticker": "KXBTC-26DEC25-T100000",
+    "observations": [
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766620800,
+        "price_cents": 45.91,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766624400,
+        "price_cents": 46.17,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766628000,
+        "price_cents": 46.26,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766631600,
+        "price_cents": 46.58,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766635200,
+        "price_cents": 47.07,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766638800,
+        "price_cents": 46.97,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766642400,
+        "price_cents": 47.08,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766646000,
+        "price_cents": 47.92,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766649600,
+        "price_cents": 47.45,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766653200,
+        "price_cents": 47.61,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766656800,
+        "price_cents": 46.24,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766660400,
+        "price_cents": 45.18,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766664000,
+        "price_cents": 45.56,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766667600,
+        "price_cents": 45.53,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766671200,
+        "price_cents": 55.23,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766674800,
+        "price_cents": 54.57,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766678400,
+        "price_cents": 55.06,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766682000,
+        "price_cents": 54.94,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766685600,
+        "price_cents": 54.8,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766689200,
+        "price_cents": 54.29,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766692800,
+        "price_cents": 53.91,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766696400,
+        "price_cents": 54.57,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766700000,
+        "price_cents": 53.98,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXBTC-26DEC25-T100000",
+        "ts": 1766703600,
+        "price_cents": 54.01,
+        "volume": 80,
+        "source": "fixture-series"
+      }
+    ],
+    "resolution": null,
+    "resolved_at": null,
+    "news_links": [],
+    "settlement_source": "",
+    "time_price": {
+      "n": 24,
+      "span_hours": 23.0,
+      "slope_cents_per_hour": 0.469,
+      "resid_sd_cents": 2.335,
+      "slope_z": 6.82,
+      "last_price_cents": 54.01,
+      "range_cents": [
+        45.18,
+        55.23
+      ]
+    }
+  },
+  {
+    "event_id": "KXHIGHNY-26DEC25-T40",
+    "title": "Weather \u00b7 NYC high \u2265 40F",
+    "category": "weather",
+    "ticker": "KXHIGHNY-26DEC25-T40",
+    "observations": [
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766620800,
+        "price_cents": 59.22,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766624400,
+        "price_cents": 60.18,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766628000,
+        "price_cents": 59.31,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766631600,
+        "price_cents": 59.71,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766635200,
+        "price_cents": 58.64,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766638800,
+        "price_cents": 58.9,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766642400,
+        "price_cents": 59.6,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766646000,
+        "price_cents": 58.71,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766649600,
+        "price_cents": 59.06,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766653200,
+        "price_cents": 58.78,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766656800,
+        "price_cents": 58.43,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766660400,
+        "price_cents": 59.05,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766664000,
+        "price_cents": 58.51,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766667600,
+        "price_cents": 58.58,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766671200,
+        "price_cents": 58.45,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766674800,
+        "price_cents": 59.26,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766678400,
+        "price_cents": 58.89,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766682000,
+        "price_cents": 58.87,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766685600,
+        "price_cents": 57.88,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766689200,
+        "price_cents": 57.98,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766692800,
+        "price_cents": 57.89,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766696400,
+        "price_cents": 57.95,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766700000,
+        "price_cents": 57.6,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC25-T40",
+        "ts": 1766703600,
+        "price_cents": 57.87,
+        "volume": 80,
+        "source": "fixture-series"
+      }
+    ],
+    "resolution": null,
+    "resolved_at": null,
+    "news_links": [],
+    "settlement_source": "",
+    "time_price": {
+      "n": 24,
+      "span_hours": 23.0,
+      "slope_cents_per_hour": -0.075,
+      "resid_sd_cents": 0.376,
+      "slope_z": -6.73,
+      "last_price_cents": 57.87,
+      "range_cents": [
+        57.6,
+        60.18
+      ]
+    }
+  },
+  {
+    "event_id": "KXNBAGAME-26DEC25BOSMIA-BOS",
+    "title": "NBA \u00b7 BOS vs MIA",
+    "category": "sports",
+    "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+    "observations": [
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766620800,
+        "price_cents": 62.54,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766624400,
+        "price_cents": 62.36,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766628000,
+        "price_cents": 62.21,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766631600,
+        "price_cents": 61.8,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766635200,
+        "price_cents": 62.01,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766638800,
+        "price_cents": 62.2,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766642400,
+        "price_cents": 62.47,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766646000,
+        "price_cents": 63.2,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766649600,
+        "price_cents": 64.11,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766653200,
+        "price_cents": 63.96,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766656800,
+        "price_cents": 63.66,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766660400,
+        "price_cents": 63.96,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766664000,
+        "price_cents": 64.09,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766667600,
+        "price_cents": 64.1,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766671200,
+        "price_cents": 63.53,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766674800,
+        "price_cents": 62.87,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766678400,
+        "price_cents": 62.33,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766682000,
+        "price_cents": 62.05,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766685600,
+        "price_cents": 53.09,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766689200,
+        "price_cents": 53.2,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766692800,
+        "price_cents": 53.4,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766696400,
+        "price_cents": 52.91,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766700000,
+        "price_cents": 53.41,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+        "ts": 1766703600,
+        "price_cents": 54.12,
+        "volume": 0,
+        "source": "fixture-series"
+      }
+    ],
+    "resolution": null,
+    "resolved_at": null,
+    "news_links": [],
+    "settlement_source": "",
+    "time_price": {
+      "n": 24,
+      "span_hours": 23.0,
+      "slope_cents_per_hour": -0.423,
+      "resid_sd_cents": 3.048,
+      "slope_z": -4.71,
+      "last_price_cents": 54.12,
+      "range_cents": [
+        52.91,
+        64.11
+      ]
+    }
+  },
+  {
+    "event_id": "KXINXU-26DEC25-T6800",
+    "title": "Finance \u00b7 S&P above 6800",
+    "category": "finance",
+    "ticker": "KXINXU-26DEC25-T6800",
+    "observations": [
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766620800,
+        "price_cents": 41.44,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766624400,
+        "price_cents": 41.47,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766628000,
+        "price_cents": 41.63,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766631600,
+        "price_cents": 40.9,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766635200,
+        "price_cents": 42.49,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766638800,
+        "price_cents": 40.66,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766642400,
+        "price_cents": 39.69,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766646000,
+        "price_cents": 38.89,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766649600,
+        "price_cents": 38.9,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766653200,
+        "price_cents": 39.27,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766656800,
+        "price_cents": 38.87,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766660400,
+        "price_cents": 38.76,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766664000,
+        "price_cents": 38.46,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766667600,
+        "price_cents": 37.66,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766671200,
+        "price_cents": 37.55,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766674800,
+        "price_cents": 38.22,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766678400,
+        "price_cents": 37.57,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766682000,
+        "price_cents": 35.93,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766685600,
+        "price_cents": 36.4,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766689200,
+        "price_cents": 36.82,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766692800,
+        "price_cents": 37.0,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766696400,
+        "price_cents": 36.77,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766700000,
+        "price_cents": 35.57,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXINXU-26DEC25-T6800",
+        "ts": 1766703600,
+        "price_cents": 34.77,
+        "volume": 80,
+        "source": "fixture-series"
+      }
+    ],
+    "resolution": null,
+    "resolved_at": null,
+    "news_links": [],
+    "settlement_source": "",
+    "time_price": {
+      "n": 24,
+      "span_hours": 23.0,
+      "slope_cents_per_hour": -0.281,
+      "resid_sd_cents": 0.618,
+      "slope_z": -15.43,
+      "last_price_cents": 34.77,
+      "range_cents": [
+        34.77,
+        42.49
+      ]
+    }
+  },
+  {
+    "event_id": "KXETHMAXY-26DEC25-T4200",
+    "title": "Crypto perp \u00b7 ETH max > $4.2k",
+    "category": "perps",
+    "ticker": "KXETHMAXY-26DEC25-T4200",
+    "observations": [
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766620800,
+        "price_cents": 36.99,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766624400,
+        "price_cents": 37.96,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766628000,
+        "price_cents": 36.92,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766631600,
+        "price_cents": 36.93,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766635200,
+        "price_cents": 38.07,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766638800,
+        "price_cents": 37.14,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766642400,
+        "price_cents": 39.08,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766646000,
+        "price_cents": 52.34,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766649600,
+        "price_cents": 50.99,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766653200,
+        "price_cents": 50.3,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766656800,
+        "price_cents": 49.34,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766660400,
+        "price_cents": 49.24,
+        "volume": 5,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766664000,
+        "price_cents": 50.21,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766667600,
+        "price_cents": 50.2,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766671200,
+        "price_cents": 49.31,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766674800,
+        "price_cents": 49.49,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766678400,
+        "price_cents": 50.0,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766682000,
+        "price_cents": 49.39,
+        "volume": 20,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766685600,
+        "price_cents": 48.92,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766689200,
+        "price_cents": 48.16,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766692800,
+        "price_cents": 48.75,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766696400,
+        "price_cents": 49.12,
+        "volume": 80,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766700000,
+        "price_cents": 50.24,
+        "volume": 0,
+        "source": "fixture-series"
+      },
+      {
+        "ticker": "KXETHMAXY-26DEC25-T4200",
+        "ts": 1766703600,
+        "price_cents": 48.99,
+        "volume": 80,
+        "source": "fixture-series"
+      }
+    ],
+    "resolution": null,
+    "resolved_at": null,
+    "news_links": [
+      {
+        "_key": [
+          1766642400,
+          1766646000
+        ],
+        "from_ts": 1766642400,
+        "to_ts": 1766646000,
+        "delta_cents": 13.26,
+        "direction": "up",
+        "news_search": "https://news.google.com/search?q=Crypto+perp+%C2%B7+ETH+max+%3E+%244.2k+up",
+        "news_check": "unverified_search_url",
+        "note": "Headline attribution requires manual verification."
+      }
+    ],
+    "settlement_source": "",
+    "time_price": {
+      "n": 24,
+      "span_hours": 23.0,
+      "slope_cents_per_hour": 0.588,
+      "resid_sd_cents": 3.822,
+      "slope_z": 5.21,
+      "last_price_cents": 48.99,
+      "range_cents": [
+        36.92,
+        52.34
+      ]
+    }
+  }
+]

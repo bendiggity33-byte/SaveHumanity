@@ -1,0 +1,16 @@
+{
+  "strategy_id": "SH-PROP-9OF10-V1",
+  "version": "1.0.0",
+  "hypothesis": "Players who cleared a prop line in >=9 of the last 10 games remain mispriced when market line implies a materially lower probability.",
+  "universe": "NBA/NCAAMB/NCAWB player props with >=10-game logs from verified sources",
+  "signal": "clear_rate(last10)>=0.9 AND simulated p_over - market_implied >= thresholds.edge",
+  "thresholds": {
+    "min_clears_last_10": 9,
+    "edge": 0.03
+  },
+  "settlement_rule": "Official box score stat strictly greater than the Kalshi line.",
+  "sport_or_family": "PLAYER_PROP",
+  "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
+  "frozen_at": "2026-12-25T21:12:23.853942+00:00",
+  "preregistration_sha256": "749a19a56439d1a511f5789867df39431864336f38ab18c23936358ae3a0d7cc"
+}

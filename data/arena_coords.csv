@@ -1,0 +1,21 @@
+team,arena,lat,lon,source,verified
+Atlanta Hawks,State Farm Arena,33.7573,-84.3964,Public arena address geocode (approx),FALSE
+Boston Celtics,TD Garden,42.3663,-71.0622,Public arena address geocode (approx),FALSE
+Chicago Bulls,United Center,41.8807,-87.6742,Public arena address geocode (approx),FALSE
+Cleveland Cavaliers,Rocket Arena,41.4938,-81.6883,Public arena address geocode (approx),FALSE
+Dallas Mavericks,American Airlines Center,32.7871,-96.8103,Public arena address geocode (approx),FALSE
+Denver Nuggets,Ball Arena,39.7487,-105.0077,Public arena address geocode (approx),FALSE
+Golden State Warriors,Chase Center,37.7680,-122.3877,Public arena address geocode (approx),FALSE
+Houston Rockets,Toyota Center,29.7508,-95.3621,Public arena address geocode (approx),FALSE
+Los Angeles Lakers,Crypto.com Arena,34.0430,-118.2673,Public arena address geocode (approx),FALSE
+Memphis Grizzlies,FedExForum,35.1382,-90.0505,Public arena address geocode (approx),FALSE
+Miami Heat,Kaseya Center,25.7814,-80.1798,Public arena address geocode (approx),FALSE
+Milwaukee Bucks,Fiserv Forum,43.0451,-87.9174,Public arena address geocode (approx),FALSE
+New York Knicks,Madison Square Garden,40.7505,-73.9935,Public arena address geocode (approx),FALSE
+Phoenix Suns,Footprint Center,33.4457,-112.0713,Public arena address geocode (approx),FALSE
+Toronto Raptors,Scotiabank Arena,43.6435,-79.3791,Public arena address geocode (approx),FALSE
+Baltimore Ravens,M&T Bank Stadium,39.2780,-76.6227,Public stadium address geocode (approx),FALSE
+Cincinnati Bengals,Paycor Park,39.0955,-84.5164,Public stadium address geocode (approx),FALSE
+Denver Broncos,Empower Field,39.7443,-105.0200,Public stadium address geocode (approx),FALSE
+Los Angeles Rams,SoFi Stadium,33.9535,-118.3392,Public stadium address geocode (approx),FALSE
+Miami Dolphins,Hard Rock Stadium,25.9580,-80.2389,Public stadium address geocode (approx),FALSE

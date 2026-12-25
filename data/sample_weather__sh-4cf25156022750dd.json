@@ -1,0 +1,61 @@
+{
+  "label": "SAMPLE bundled snapshot (synthetic scenario for the weather-analysis pipeline; live Actions refresh pulls NWS api.weather.gov forecasts/observations and Kalshi demo weather market prices)",
+  "source": "sample",
+  "series": [
+    {
+      "ts": "2026-12-25T12:00:00+00:00",
+      "market": "KXHIGHNY-26DEC25-T88",
+      "city": "New York",
+      "threshold": 88,
+      "direction": "above",
+      "forecast_mean": 85.0,
+      "forecast_sd": 2.5,
+      "price_cents": 15,
+      "actual": null
+    },
+    {
+      "ts": "2026-12-25T15:00:00+00:00",
+      "market": "KXHIGHNY-26DEC25-T88",
+      "city": "New York",
+      "threshold": 88,
+      "direction": "above",
+      "forecast_mean": 87.0,
+      "forecast_sd": 2.5,
+      "price_cents": 22,
+      "actual": null
+    },
+    {
+      "ts": "2026-12-25T18:00:00+00:00",
+      "market": "KXHIGHNY-26DEC25-T88",
+      "city": "New York",
+      "threshold": 88,
+      "direction": "above",
+      "forecast_mean": 88.0,
+      "forecast_sd": 2.5,
+      "price_cents": 26,
+      "actual": null
+    },
+    {
+      "ts": "2026-12-25T21:00:00+00:00",
+      "market": "KXHIGHNY-26DEC25-T88",
+      "city": "New York",
+      "threshold": 88,
+      "direction": "above",
+      "forecast_mean": 90.0,
+      "forecast_sd": 2.5,
+      "price_cents": 34,
+      "actual": null
+    },
+    {
+      "ts": "2026-12-26T00:00:00+00:00",
+      "market": "KXHIGHNY-26DEC25-T88",
+      "city": "New York",
+      "threshold": 88,
+      "direction": "above",
+      "forecast_mean": 91.0,
+      "forecast_sd": 2.5,
+      "price_cents": 40,
+      "actual": 91.0
+    }
+  ]
+}

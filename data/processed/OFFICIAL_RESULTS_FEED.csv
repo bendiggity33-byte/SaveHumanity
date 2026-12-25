@@ -1,0 +1,9 @@
+date,sport,home_team,away_team,home_score,away_score,q1_home,q1_away,q2_home,q2_away,q3_home,q3_away,q4_home,q4_away,ot_home,ot_away,source_url,retrieved_at,sha256,verified_final
+2026-12-24,NBA,Boston (SYN),New York (SYN),118,110,31,29,29,27,29,27,29,27,,,SYNTHETIC_FIXTURE,,,True
+2026-12-23,NBA,New York (SYN),Boston (SYN),105,112,27,28,26,28,26,28,26,28,,,SYNTHETIC_FIXTURE,,,True
+2026-12-22,NBA,Los Angeles (SYN),Chicago (SYN),121,119,31,32,30,29,30,29,30,29,,,SYNTHETIC_FIXTURE,,,True
+2026-12-21,NBA,Chicago (SYN),Los Angeles (SYN),108,104,27,26,27,26,27,26,27,26,,,SYNTHETIC_FIXTURE,,,True
+2026-12-20,NFL,Denver (SYN),Miami (SYN),27,20,9,5,6,5,6,5,6,5,,,SYNTHETIC_FIXTURE,,,True
+2026-12-19,NFL,Miami (SYN),Denver (SYN),24,23,6,8,6,5,6,5,6,5,,,SYNTHETIC_FIXTURE,,,True
+2026-12-25,NBA,New York Knicks,San Antonio Spurs,91,93,18,21,24,33,19,14,30,25,,,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225,2026-12-25T21:18:25.810468+00:00,47e47e151ca68c02722b1670c1e7473c545a760ffc60e29ff1c01ce3fd5b29eb,True
+2026-12-25,NFL,Chicago Bears,Green Bay Packers,21,19,7,0,0,10,7,0,7,9,,,https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261225,2026-12-25T21:18:25.932855+00:00,dfc91e6d1667974e2b634a0325878ae5acd0b8301c1c6807e04328e5a92fe11c,True

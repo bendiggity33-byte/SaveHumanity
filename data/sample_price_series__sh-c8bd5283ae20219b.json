@@ -1,0 +1,17 @@
+{
+  "label": "SAMPLE bundled price-time snapshot (synthetic; live Actions poller appends real demo-exchange rows with epoch-second timestamps)",
+  "rows": [
+    {"ticker": "KXNBGAME-26DEC25LALBOS-LAL", "epoch_seconds": 1766668800, "price_cents": 54},
+    {"ticker": "KXNBGAME-26DEC25LALBOS-LAL", "epoch_seconds": 1766672400, "price_cents": 55},
+    {"ticker": "KXNBGAME-26DEC25LALBOS-LAL", "epoch_seconds": 1766676000, "price_cents": 67},
+    {"ticker": "KXNBGAME-26DEC25LALBOS-LAL", "epoch_seconds": 1766679600, "price_cents": 65},
+    {"ticker": "KXNBGAME-26DEC25LALBOS-LAL", "epoch_seconds": 1766683200, "price_cents": 71},
+    {"ticker": "KXBTCD-26DEC25", "epoch_seconds": 1766668800, "price_cents": 40},
+    {"ticker": "KXBTCD-26DEC25", "epoch_seconds": 1766672400, "price_cents": 41},
+    {"ticker": "KXBTCD-26DEC25", "epoch_seconds": 1766676000, "price_cents": 29},
+    {"ticker": "KXBTCD-26DEC25", "epoch_seconds": 1766683200, "price_cents": 33}
+  ],
+  "resolutions_sample": [
+    {"ticker": "KXNBGAME-26DEC24LALBOS-LAL", "result": "yes", "resolved_at": "2026-12-25T05:30:00+00:00", "source": "SAMPLE bundled snapshot — live runs settle from Kalshi demo market result + official finals"}
+  ]
+}

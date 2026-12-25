@@ -158,7 +158,25 @@ def main() -> int:
         help="Run against a throwaway copy of data/reports/docs so a local experiment "
              "cannot overwrite the live artefacts produced by the scheduled workflow.",
     )
+    ap.add_argument(
+        "--allow-simulated-write",
+        action="store_true",
+        help="DESTRUCTIVE: let an unauthenticated (simulated) run overwrite live artefacts.",
+    )
     args = ap.parse_args()
+
+    if not args.no_write and not args.allow_simulated_write:
+        import os
+
+        from h3ddd1ed648b__config import KALSHI_KEY_ID_ENV, KALSHI_PRIVATE_KEY_ENV
+
+        if not (os.environ.get(KALSHI_KEY_ID_ENV) and os.environ.get(KALSHI_PRIVATE_KEY_ENV)):
+            print(
+                "[guard] no demo credentials in the environment, so this run is simulated.\n"
+                "[guard] writing to a throwaway copy instead of the live artefacts "
+                "(pass --allow-simulated-write to override)."
+            )
+            args.no_write = True
 
     scratch = None
     if args.no_write:
@@ -187,7 +205,6 @@ def main() -> int:
                 shutil.copytree(saved, live)
         shutil.rmtree(scratch, ignore_errors=True)
         print("[--no-write] live artefacts restored")
-
     print(json.dumps({"summary": summary, "reports": [str(p) for p in reports], "dashboard": str(dash)}, indent=2, default=str))
     return 0
 

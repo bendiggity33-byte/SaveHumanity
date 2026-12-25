@@ -1,0 +1,97 @@
+[
+  {
+    "ticker": "KXNBAGAME-26DEC25BOSMIA-BOS",
+    "league": "NBA",
+    "event_id": "MIA@BOS",
+    "event_label": "MIA @ BOS",
+    "home": "BOS",
+    "away": "MIA",
+    "home_price": 0.59,
+    "spread_cents": 12,
+    "volume": 0,
+    "market_type": "moneyline",
+    "source_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "settlement_source": "Kalshi market rules (official final score)",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "ticker": "KXNBAGAME-26DEC25LALPHI-LAL",
+    "league": "NBA",
+    "event_id": "PHI@LAL",
+    "event_label": "PHI @ LAL",
+    "home": "LAL",
+    "away": "PHI",
+    "home_price": 0.69,
+    "spread_cents": 2,
+    "volume": 0,
+    "market_type": "moneyline",
+    "source_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "settlement_source": "Kalshi market rules (official final score)",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+    "league": "NBA",
+    "event_id": "MIN@OKC",
+    "event_label": "MIN @ OKC",
+    "home": "OKC",
+    "away": "MIN",
+    "home_price": 0.53,
+    "spread_cents": 3,
+    "volume": 0,
+    "market_type": "moneyline",
+    "source_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "settlement_source": "Kalshi market rules (official final score)",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "ticker": "KXNBAGAME-26DEC25GSWDEN-GSW",
+    "league": "NBA",
+    "event_id": "DEN@GSW",
+    "event_label": "DEN @ GSW",
+    "home": "GSW",
+    "away": "DEN",
+    "home_price": 0.39,
+    "spread_cents": 4,
+    "volume": 120,
+    "market_type": "moneyline",
+    "source_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "settlement_source": "Kalshi market rules (official final score)",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "ticker": "KXNBAGAME-26DEC25NYKSAS-NYK",
+    "league": "NBA",
+    "event_id": "SAS@NYK",
+    "event_label": "SAS @ NYK",
+    "home": "NYK",
+    "away": "SAS",
+    "home_price": 0.57,
+    "spread_cents": 4,
+    "volume": 0,
+    "market_type": "moneyline",
+    "source_url": "https://docs.kalshi.com/api-reference/market/get-markets",
+    "settlement_source": "Kalshi market rules (official final score)",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  }
+]

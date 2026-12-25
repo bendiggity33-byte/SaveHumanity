@@ -1,0 +1,16 @@
+{
+  "content_hash": "c922c78d61671f88a60035f1192f43e9c77a9c5d800929e1fbfd2f702c06f0fd",
+  "frozen_at": "2026-12-25T22:48:03+00:00",
+  "locked": true,
+  "notice": "Frozen before first bet. Any change requires a NEW strategy_id.",
+  "settlement_rule": "Official final score per Kalshi market rules.",
+  "signal": "opponent on 2nd of back-to-back or 3-in-4 with >=1500km travel",
+  "strategy_id": "REST-TRAVEL-FADE",
+  "thresholds": {
+    "min_edge": 0.03,
+    "min_travel_km": 1500
+  },
+  "universe": [
+    "NBA"
+  ]
+}

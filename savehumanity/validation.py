@@ -66,7 +66,9 @@ def evaluate_gates(*, cfg: Config, freshness_hours: dict, provenance_ok: bool,
     gates.append(g("CONCENTRATION", exposure_after_fraction <= cfg.max_event_exposure_fraction,
                    round(exposure_after_fraction, 4),
                    f"exposure<={cfg.max_event_exposure_fraction} of bankroll"))
-    risk_ok = (demo_only and units_planned >= 1
+    # standardized tiers stake fractional units (0.25/0.5/1.0): any positive
+    # planned stake passes the unit check; the daily cap still binds in units.
+    risk_ok = (demo_only and units_planned is not None and float(units_planned) > 0
                and units_used_today + units_planned <= cfg.max_daily_units
                and not duplicate_open_order)
     gates.append(g("RISK_LIMITS", risk_ok,

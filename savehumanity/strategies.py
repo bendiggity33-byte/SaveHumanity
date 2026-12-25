@@ -18,39 +18,52 @@ from .simulation import inverse_logloss_weights, log_loss
 
 
 def default_strategies(cfg: Config) -> list[dict]:
+    # v2 (session arena/3210d634): standardized 1-unit tiers replace the v1
+    # integer 0-5 ladder, and pre-registered exit rules are added. Per the
+    # freeze rule, changed specs get NEW strategy_ids; the v1 specs remain
+    # frozen in the preregistrations table / ledger as audit history.
     base = {
-        "settlement": "verified official final only (games.verified=1, status=final)",
-        "staking": "1-unit ladder: units=clamp(1+floor(edge_pct*20)-floor(disagreement*10),0,5)",
+        "settlement": "verified official final only (games.verified=1, status=final); totals push = no settle; props settle from player_game_stats verified rows only",
+        "staking": ("standardized 1-unit confidence tiers: High 1.0u if disagreement<=0.03 & EV>=$0.05; "
+                    "Medium 0.5u if disagreement<=0.08 & EV>=$0.02; Low 0.25u if EV>0; else 0. "
+                    "1 unit = 1% of bankroll; Kelly logged as cross-check, never sizes"),
+        "exits": ("pre-registered exit rules evaluated every cycle (exits.py): HARD_STOP held-side price <=50% of entry; "
+                  "STOP_LOSS adverse move >=$0.10; THESIS_INVALIDATED model EV<0 at current price; "
+                  "TAKE_PROFIT favorable move >=$0.30 or held-side price >=$0.90; first match wins, "
+                  "every exit logged with reasoning; re-entry must re-pass all gates"),
         "gates": ">=75% of 10 passed AND hard gates PROVENANCE+RISK_LIMITS",
         "account": "Kalshi DEMO only",
     }
+    tiers = {"tier_high": [cfg.tier_high_units, cfg.tier_high_max_disagreement, cfg.tier_high_min_ev_usd],
+             "tier_medium": [cfg.tier_medium_units, cfg.tier_med_max_disagreement, cfg.tier_med_min_ev_usd],
+             "tier_low": [cfg.tier_low_units]}
     return [
-        {"strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        {"strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
          "signal": "Estimator A (points, pinned HCA) vs B (player rotation) blend vs Kalshi moneyline price; EV>min",
          "universe": ["NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"],
          "market_kinds": ["moneyline"],
          "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd,
                         "max_disagreement": cfg.max_estimator_disagreement,
-                        "max_luck_z": cfg.max_luck_z},
+                        "max_luck_z": cfg.max_luck_z, **tiers},
          **base},
-        {"strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        {"strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
          "signal": "Simulated player points distribution vs prop line; |edge_z| and EV gates",
          "universe": ["NBA", "NCAA Men's Basketball", "NCAA Women's Basketball"],
          "market_kinds": ["player_prop"],
          "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd,
-                        "min_abs_edge_z": 0.5},
+                        "min_abs_edge_z": 0.5, **tiers},
          **base},
-        {"strategy_id": "SH-STRAT-003-parlay-rho-9of10",
+        {"strategy_id": "SH-STRAT-003-parlay-rho-9of10-v2",
          "signal": "Same-game parlay of legs cleared in 9/10 last games; priced at JOINT simulated prob (shared pace rho), naive product printed beside",
          "universe": ["NBA", "NCAA Men's Basketball", "NCAA Women's Basketball"],
          "market_kinds": ["parlay"],
-         "thresholds": {"min_leg_hit_rate_last10": "9/10", "max_legs": 4},
+         "thresholds": {"min_leg_hit_rate_last10": "9/10", "max_legs": 4, **tiers},
          **base},
-        {"strategy_id": "SH-STRAT-004-weather-revision-drift",
+        {"strategy_id": "SH-STRAT-004-weather-revision-drift-v2",
          "signal": "Kalshi weather contract price drift after NWS forecast revisions (event-study beta)",
          "universe": ["Weather"],
          "market_kinds": ["weather_threshold"],
-         "thresholds": {"min_abs_dprice_usd": 0.10, "window_s": 900},
+         "thresholds": {"min_abs_dprice_usd": 0.10, "window_s": 900, **tiers},
          **base},
     ]
 

@@ -1,0 +1,82 @@
+{"at": "2026-12-25T22:47:53.610016+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:47:53.612280+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:47:53.640047+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:47:53.640755+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T22:48:02.920674+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:48:02.922702+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:48:02.946602+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:48:02.947178+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:03+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:03+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:03+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:03+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:03+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "", "ok": false, "detail": "no PDF found (7 URLs tried)", "at": "2026-12-25T22:48:03+00:00", "demo_only": true}
+{"at": "2026-12-25T22:48:03.580851+00:00", "event": "ws_unavailable", "detail": "external-api-ws.demo.kalshi.co: SSLZeroReturnError: TLS/SSL connection has been closed (EOF) (_ssl.c:992)", "demo_only": true}
+{"at": "2026-12-25T22:48:03.581597+00:00", "event": "unavailable", "detail": "GET /markets?limit=1000&status=open: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:48:03.581780+00:00", "event": "unavailable", "detail": "GET /events?limit=200&status=open&with_nested_markets=true: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:48:03.655492+00:00", "event": "unavailable", "detail": "GET /portfolio/balance: no demo credentials in env", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:10+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:10+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:10+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:10+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T22:48:10+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "", "ok": false, "detail": "no PDF found (7 URLs tried)", "at": "2026-12-25T22:48:10+00:00", "demo_only": true}
+{"at": "2026-12-25T22:48:11.221589+00:00", "event": "ws_unavailable", "detail": "external-api-ws.demo.kalshi.co: SSLZeroReturnError: TLS/SSL connection has been closed (EOF) (_ssl.c:992)", "demo_only": true}
+{"at": "2026-12-25T22:48:11.222102+00:00", "event": "unavailable", "detail": "GET /markets?limit=1000&status=open: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:48:11.222340+00:00", "event": "unavailable", "detail": "GET /events?limit=200&status=open&with_nested_markets=true: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:48:11.287347+00:00", "event": "unavailable", "detail": "GET /portfolio/balance: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:48:13.597783+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:48:13.599651+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:48:13.620734+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:48:13.621237+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T22:53:24.628630+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:53:24.631122+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:53:24.635110+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:53:24.635694+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T22:53:26+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T22:53:26+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T22:53:26+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "HTTPError: HTTP Error 503: Service Unavailable", "at": "2026-12-25T22:53:26+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T22:53:26+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf", "ok": true, "detail": "89825 bytes", "at": "2026-12-25T22:53:27+00:00", "demo_only": true}
+{"at": "2026-12-25T22:53:27.004544+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:53:27.266601+00:00", "event": "ws_reachable", "detail": "external-api-ws.demo.kalshi.co:443 TLS ok, cert CN verified", "demo_only": true}
+{"at": "2026-12-25T22:53:28.114780+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open", "demo_only": true}
+{"at": "2026-12-25T22:53:28.953628+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open&cursor=CgwI_sS72QYQ4O-glAMSL0tYTkZMUEFTU1lEU1BSRUNJU0UtMjZERUMyNUJVRkRFTi1ERU5CTklYMTAtMjA4", "demo_only": true}
+{"at": "2026-12-25T22:53:29.936308+00:00", "event": "ok", "detail": "GET /events?limit=200&status=open&with_nested_markets=true", "demo_only": true}
+{"at": "2026-12-25T22:53:30.442156+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBAGAME", "demo_only": true}
+{"at": "2026-12-25T22:53:30.843114+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBA", "demo_only": true}
+{"at": "2026-12-25T22:53:31.107684+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBASERIES", "demo_only": true}
+{"at": "2026-12-25T22:53:31.579088+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBAGAME", "demo_only": true}
+{"at": "2026-12-25T22:53:32.055327+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNFLGAME", "demo_only": true}
+{"at": "2026-12-25T22:53:32.602067+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNCAAFGAME", "demo_only": true}
+{"at": "2026-12-25T22:53:33.073714+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNCAAMBGAME", "demo_only": true}
+{"at": "2026-12-25T22:53:33.400288+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXHIGHNY", "demo_only": true}
+{"at": "2026-12-25T22:53:33.961913+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXBTC", "demo_only": true}
+{"at": "2026-12-25T22:53:34.516173+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXCPI", "demo_only": true}
+{"at": "2026-12-25T22:53:35.102814+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T22:53:35.354189+00:00", "event": "http_error", "detail": "POST /portfolio/events/orders -> 404: {\"error\":{\"code\":\"not_found\",\"message\":\"not found\"}}", "demo_only": true}
+{"at": "2026-12-25T22:53:35.631731+00:00", "event": "http_error", "detail": "POST /portfolio/events/orders -> 404: {\"error\":{\"code\":\"not_found\",\"message\":\"not found\"}}", "demo_only": true}
+{"at": "2026-12-25T22:53:35.880721+00:00", "event": "http_error", "detail": "POST /portfolio/events/orders -> 404: {\"error\":{\"code\":\"not_found\",\"message\":\"not found\"}}", "demo_only": true}
+{"at": "2026-12-25T22:53:36.128916+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T22:53:36.369238+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
+{"at": "2026-12-25T22:53:37.614378+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T22:53:37.877023+00:00", "event": "ok", "detail": "POST /portfolio/events/orders", "demo_only": true}
+{"at": "2026-12-25T22:53:38.117607+00:00", "event": "ok", "detail": "DELETE /portfolio/events/orders/01a2af68-e568-76fd-be95-e0b11bb6d2d4?market_ticker=KXNBAGAME-26DEC27MINGSW-GSW", "demo_only": true}
+{"at": "2026-12-25T22:56:01.833855+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:56:01.836021+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:56:01.842274+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:56:01.843267+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T22:56:18.222865+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:56:18.226340+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:56:18.232138+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:56:18.232779+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T23:00:19.773335+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T23:00:19.776940+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T23:00:19.782058+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T23:00:19.782700+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T23:00:30.365856+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T23:00:30.368098+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T23:00:30.373567+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T23:00:30.374214+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}

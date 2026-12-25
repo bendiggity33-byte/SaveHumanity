@@ -27,6 +27,7 @@ OFFICIAL_SOURCES = {
     "nba_stats_traditional": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Base&PerMode=Totals&Season=2026-27&LeagueID=00",
     "nba_stats_opponent": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Opponent&PerMode=Totals&Season=2026-27&LeagueID=00",
     "nba_stats_advanced": "https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Advanced&PerMode=Totals&Season=2026-27&LeagueID=00",
+    "nba_player_stats": "https://stats.nba.com/stats/leaguedashplayerstats?MeasureType=Base&PerMode=PerGame&Season=2026-27&LeagueID=00",
     "nba_injuries_pdf": "https://official.nba.com/nba-injury-report/",
     "nfl_injuries": "https://operations.nfl.com/media/2026-player-injury-reports/",
     "nfl_schedule": "https://www.nfl.com/schedule/",
@@ -98,11 +99,17 @@ def parse_scoreboard(payload: dict, game_date: str) -> list[dict]:
         # header path when quarter headers exist for the displayed team.
         rows.append({
             "game_id": str(g("GAME_ID")), "date": game_date,
+            "home_team_id": str(g("HOME_TEAM_ID")), "away_team_id": str(g("VISITOR_TEAM_ID")),
             "home_team": team_names.get(str(g("HOME_TEAM_ID")), g("HOME_TEAM_ID")),
             "away_team": team_names.get(str(g("VISITOR_TEAM_ID")), g("VISITOR_TEAM_ID")),
             "home_score": hs, "away_score": vs,
+            # scoreboardV2 GAME_STATUS_ID: 1=scheduled, 2=in progress, 3=final
+            "status_id": g("GAME_STATUS_ID"),
+            "status": "final" if g("GAME_STATUS_ID") == 3 else "scheduled",
+            "q1_home": None, "q2_home": None, "q3_home": None, "q4_home": None,
+            "q1_away": None, "q2_away": None, "q3_away": None, "q4_away": None,
             "consistent": False, "verified_candidate": False,
-            "note": "quarter-level consistency requires LineScore resultSet; see parse_linescore",
+            "note": "quarter-level consistency requires LineScore resultSet; see merge_linescore",
         })
     return rows
 
@@ -199,4 +206,273 @@ def load_arena_coords(path: str | Path) -> dict[str, tuple[float, float]]:
     with open(path, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             out[row["team"]] = (float(row["lat"]), float(row["lon"]))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Official NBA parsers (live ingest). Pure functions over stats.nba.com
+# resultSets payloads so they are unit-testable offline; fetch_official_nba
+# wires them to the network. Every payload is hashed into ingestions.
+# ---------------------------------------------------------------------------
+
+def _resultset_rows(payload: dict) -> list[dict]:
+    """First resultSet of a stats.nba.com JSON payload -> list of dicts."""
+    sets = payload.get("resultSets") or []
+    if not sets:
+        return []
+    headers = sets[0].get("headers", [])
+    return [dict(zip(headers, raw)) for raw in sets[0].get("rowSet", [])]
+
+
+def parse_team_stats_payloads(trad_payload: dict, opp_payload: dict,
+                              adv_payload: dict, season: str) -> tuple[list[dict], dict[str, str]]:
+    """Merge the three official pages (traditional / opponent / advanced
+    leaguedashteamstats) by TEAM_ID into team_stats rows.
+
+    Returns (rows, {team_id: team_name}). PerMode=Totals is used for team
+    pages, so PTS is a season total; the pipeline derives per-game scoring
+    as points_for / games_played.
+    """
+    trad = {str(r.get("TEAM_ID")): r for r in _resultset_rows(trad_payload)}
+    opp = {str(r.get("TEAM_ID")): r for r in _resultset_rows(opp_payload)}
+    adv = {str(r.get("TEAM_ID")): r for r in _resultset_rows(adv_payload)}
+    id_name: dict[str, str] = {}
+    rows = []
+    for tid, t in trad.items():
+        name = t.get("TEAM_NAME") or (adv.get(tid) or {}).get("TEAM_NAME") or tid
+        id_name[tid] = name
+        o = opp.get(tid) or {}
+        a = adv.get(tid) or {}
+        rows.append({
+            "league": "NBA", "team": name, "season": season,
+            "games_played": t.get("GP"), "wins": t.get("W"), "losses": t.get("L"),
+            "team_id": tid,
+            "points_for": t.get("PTS"),
+            # opponent page: OPP_PTS = points opponents scored against this team
+            "points_against": o.get("OPP_PTS", o.get("PTS")),
+            "opp_points_for": o.get("PTS"),
+            "opp_points_against": o.get("OPP_PTS"),
+            "pace": a.get("PACE"), "off_rating": a.get("OFF_RATING"),
+            "def_rating": a.get("DEF_RATING"), "net_rating": a.get("NET_RATING"),
+        })
+    return rows, id_name
+
+
+def upsert_team_stats(conn, rows: list[dict], source: str, payload_sha256: str,
+                      retrieved_at: float) -> int:
+    n = 0
+    for t in rows:
+        if t.get("games_played") in (None, 0) or t.get("points_for") is None:
+            continue  # GP=0 rows would break per-game derivations downstream
+        conn.execute(
+            "INSERT OR REPLACE INTO team_stats(league,team,season,games_played,wins,losses,points_for,"
+            "points_against,opp_points_for,opp_points_against,pace,off_rating,def_rating,net_rating,source,retrieved_at,payload_sha256) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (t["league"], t["team"], t["season"], t["games_played"], t["wins"], t["losses"],
+             float(t["points_for"]),
+             float(t["points_against"]) if t.get("points_against") is not None else None,
+             float(t["opp_points_for"]) if t.get("opp_points_for") is not None else None,
+             float(t["opp_points_against"]) if t.get("opp_points_against") is not None else None,
+             t.get("pace"), t.get("off_rating"), t.get("def_rating"), t.get("net_rating"),
+             source, retrieved_at, payload_sha256))
+        n += 1
+    conn.commit()
+    return n
+
+
+def parse_player_stats_payload(payload: dict, id_name: dict[str, str],
+                               minutes_per_game_total: float = 240.0) -> list[dict]:
+    """leaguedashplayerstats (PerMode=PerGame) -> players rows.
+
+    season_sd is NOT available from season aggregates; it stays None and the
+    simulator falls back to sqrt(mean) — flagged in limitations. Team is
+    resolved TEAM_ID -> full TEAM_NAME via the team-stats id map, falling
+    back to TEAM_ABBREVIATION. minutes_share = MIN per game / 240 (5x48).
+    """
+    rows = []
+    for r in _resultset_rows(payload):
+        pid = r.get("PLAYER_ID")
+        if pid is None or r.get("GP") in (None, 0):
+            continue
+        tid = str(r.get("TEAM_ID")) if r.get("TEAM_ID") is not None else None
+        team = id_name.get(tid) if tid else None
+        if not team:
+            team = r.get("TEAM_ABBREVIATION") or "UNKNOWN"
+        minutes = r.get("MIN")
+        rows.append({
+            "player_id": f"NBA-{pid}", "league": "NBA", "team": team,
+            "name": r.get("PLAYER_NAME"), "position": None,
+            "season_ppg": r.get("PTS"), "season_sd": None,
+            "career_ppg": None,
+            "minutes_share": (float(minutes) / minutes_per_game_total) if minutes is not None else None,
+            "last10_over_counts": {},
+        })
+    return rows
+
+
+def upsert_players(conn, rows: list[dict], source: str, retrieved_at: float) -> int:
+    n = 0
+    for p in rows:
+        conn.execute(
+            "INSERT OR REPLACE INTO players(player_id,league,team,name,position,season_ppg,season_sd,"
+            "career_ppg,minutes_share,last10_over_counts,source,retrieved_at) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            (p["player_id"], p["league"], p["team"], p["name"], p.get("position"),
+             float(p["season_ppg"]) if p.get("season_ppg") is not None else None,
+             p.get("season_sd"), p.get("career_ppg"),
+             float(p["minutes_share"]) if p.get("minutes_share") is not None else None,
+             json.dumps(p.get("last10_over_counts") or {}), source, retrieved_at))
+        n += 1
+    conn.commit()
+    return n
+
+
+def merge_linescore(games: list[dict], payload: dict,
+                    id_name: dict[str, str]) -> list[dict]:
+    """Attach quarter scores + consistency flags from a scoreboardV2
+    payload's LineScore resultSet. A game is a verified_candidate only when
+    status is final AND all four quarters are present AND they sum exactly
+    to the reported final for BOTH teams (see settlement policy). Team ids
+    resolve to names via id_name (built from the team-stats pages), because
+    scoreboardV2 rows carry TEAM_IDs, not names.
+    """
+    lines = parse_linescore(payload)
+    for g in games:
+        by_team = lines.get(g["game_id"]) or {}
+        for side, tid_key, prefix in (("home", "home_team_id", "home"), ("away", "away_team_id", "away")):
+            tid = g.get(tid_key)
+            qs = by_team.get(tid) or by_team.get(int(tid) if str(tid).isdigit() else tid)
+            if qs and len(qs) == 4 and all(v is not None for v in qs):
+                for i, v in enumerate(qs, 1):
+                    g[f"q{i}_{prefix}"] = int(v)
+            if tid and str(tid) in id_name:
+                g[f"{side}_team"] = id_name[str(tid)]
+        hs, vs = g.get("home_score"), g.get("away_score")
+        qh = [g.get(f"q{i}_home") for i in range(1, 5)]
+        qa = [g.get(f"q{i}_away") for i in range(1, 5)]
+        g["consistent"] = bool(
+            hs is not None and vs is not None
+            and all(v is not None for v in qh + qa)
+            and sum(qh) == hs and sum(qa) == vs)
+        g["verified_candidate"] = bool(g["consistent"] and g.get("status") == "final")
+    return games
+
+
+def upsert_games(conn, games: list[dict], source: str,
+                 retrieved_at: float) -> int:
+    """One row per game (official results feed). verified=1 ONLY for
+    verified_candidate rows (final + quarter-consistent)."""
+    n = 0
+    for g in games:
+        if not g.get("home_team") or not g.get("away_team"):
+            continue
+        conn.execute(
+            "INSERT OR REPLACE INTO games(game_id,league,date,tip_time,away_team,home_team,status,"
+            "away_score,home_score,q1_away,q2_away,q3_away,q4_away,q1_home,q2_home,q3_home,q4_home,"
+            "source,verified,retrieved_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (f"NBA-{g['game_id']}", "NBA", g["date"], g.get("tip_time"),
+             g["away_team"], g["home_team"], g.get("status", "scheduled"),
+             g.get("away_score"), g.get("home_score"),
+             g.get("q1_away"), g.get("q2_away"), g.get("q3_away"), g.get("q4_away"),
+             g.get("q1_home"), g.get("q2_home"), g.get("q3_home"), g.get("q4_home"),
+             source, 1 if g.get("verified_candidate") else 0, retrieved_at))
+        n += 1
+    conn.commit()
+    return n
+
+
+def link_markets_to_games(conn) -> int:
+    """Best-effort linkage for live Kalshi markets: a market with no game_id
+    links to a scheduled game when BOTH team names appear in its title.
+    Conservative (both names required); unlinked markets still feed the
+    price-time tracker, they just cannot produce simulated signals."""
+    linked = 0
+    markets = conn.execute("SELECT ticker, title FROM markets WHERE game_id IS NULL").fetchall()
+    games = conn.execute("SELECT game_id, home_team, away_team, league FROM games WHERE status='scheduled'").fetchall()
+    for m in markets:
+        title = (m["title"] or "").lower()
+        for g in games:
+            if g["home_team"].lower() in title and g["away_team"].lower() in title:
+                conn.execute("UPDATE markets SET game_id=?, league=COALESCE(league,?) WHERE ticker=?",
+                             (g["game_id"], g["league"], m["ticker"]))
+                linked += 1
+                break
+    conn.commit()
+    return linked
+
+
+def store_injury_report(blob: bytes, source_url: str, conn, *, league: str = "NBA",
+                        report_time: str | None = None,
+                        base_dir: str | Path | None = None) -> dict:
+    """Persist one injury-report payload (PDF) verbatim, content-addressed
+    by its SHA-256, with retrieval timestamp + source URL recorded in
+    ingestions. Consecutive reports are diffed by diff_injuries() rows.
+    Returns {sha256, path, retrieved_at}."""
+    import hashlib as _hl
+    digest = _hl.sha256(blob).hexdigest()
+    root = Path(__file__).resolve().parents[1]
+    dest_dir = Path(base_dir) if base_dir else (root / "data" / "injury_reports")
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / f"{digest}.pdf"
+    if not dest.exists():
+        dest.write_bytes(blob)
+    ts = time.time()
+    record_ingestion(conn, "official.nba.com", source_url, blob, "injury_report_pdf", 1,
+                     f"league={league} report_time={report_time} stored={dest.as_posix()}")
+    return {"sha256": digest, "path": dest.as_posix(), "retrieved_at": ts}
+
+
+def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
+                       game_dates: list[str] | None = None) -> dict:
+    """Live official NBA ingest: three team-stat pages + player stats +
+    scoreboard (today/yesterday by default). Returns provenance summary;
+    ok=True only when team rows were parsed AND stored from official
+    payloads. Network failures raise to the caller (pipeline logs them).
+    `fetcher(url)->bytes` is injectable for offline tests."""
+    fetch = fetcher or fetch_bytes
+    src = "stats.nba.com"
+    out = {"ok": False, "team_rows": 0, "player_rows": 0, "games_stored": 0,
+           "verified_finals": 0, "errors": []}
+    payloads, digests = {}, {}
+    for key in ("nba_stats_traditional", "nba_stats_opponent", "nba_stats_advanced"):
+        url = OFFICIAL_SOURCES[key]
+        blob = fetch(url)
+        payloads[key] = json.loads(blob.decode("utf-8", errors="replace"))
+        digests[key] = record_ingestion(conn, src, url, blob, key, 0)
+    rows, id_name = parse_team_stats_payloads(
+        payloads["nba_stats_traditional"], payloads["nba_stats_opponent"],
+        payloads["nba_stats_advanced"], "2026-27")
+    ts = time.time()
+    out["team_rows"] = upsert_team_stats(conn, rows, src,
+                                         digests["nba_stats_traditional"]["sha256"], ts)
+    out["id_name_map_size"] = len(id_name)
+    # players (best-effort: stats feed must not lose team provenance)
+    try:
+        purl = OFFICIAL_SOURCES["nba_player_stats"]
+        pblob = fetch(purl)
+        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0)
+        prows = parse_player_stats_payload(
+            json.loads(pblob.decode("utf-8", errors="replace")), id_name)
+        out["player_rows"] = upsert_players(conn, prows, src, ts)
+    except Exception as e:  # noqa: BLE001 - logged, team ingest already ok
+        out["errors"].append(f"player stats: {e}")
+    # scoreboards: provided dates, else today + yesterday (ISO in storage;
+    # stats.nba accepts YYYY-MM-DD GameDate in current versions — if the
+    # endpoint rejects it, the error surfaces in out['errors']).
+    if game_dates is None:
+        import datetime as _dt
+        today = _dt.date.today()
+        game_dates = [today.isoformat(), (today - _dt.timedelta(days=1)).isoformat()]
+    for gd in game_dates:
+        url = SCOREBOARD_URL.format(date=gd)
+        try:
+            blob = fetch(url)
+            record_ingestion(conn, src, url, blob, "nba_scoreboard", 0, f"GameDate={gd}")
+            payload = json.loads(blob.decode("utf-8", errors="replace"))
+            games = merge_linescore(parse_scoreboard(payload, gd), payload, id_name)
+            out["games_stored"] += upsert_games(conn, games, src, ts)
+            out["verified_finals"] += sum(1 for g in games if g.get("verified_candidate"))
+        except Exception as e:  # noqa: BLE001
+            out["errors"].append(f"scoreboard {gd}: {e}")
+    out["ok"] = out["team_rows"] > 0
     return out

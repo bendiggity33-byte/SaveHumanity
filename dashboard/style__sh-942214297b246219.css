@@ -1,0 +1,10 @@
+
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:2rem auto;max-width:1150px;padding:0 1rem;color:#14202e;background:#f7f9fb}
+h1{font-size:1.6rem} h2{margin-top:2.2rem;border-bottom:2px solid #1b4f72;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;background:#fff}
+th,td{border:1px solid #c9d4de;padding:.35rem .5rem;font-size:.88rem;text-align:left}
+th{background:#dcebf5} .banner{background:#fff3cd;border:1px solid #d6b84f;padding:.7rem 1rem;border-radius:6px}
+.betbanner{background:#fdecea;border:1px solid #c0392b;padding:.7rem 1rem;border-radius:6px}
+.projbanner{background:#e8f6ec;border:1px solid #2e7d32;padding:.7rem 1rem;border-radius:6px}
+code{background:#eef2f5;padding:.1rem .3rem;border-radius:3px} .small{font-size:.82rem;color:#46586a}
+nav a{margin-right:1rem;font-weight:600}

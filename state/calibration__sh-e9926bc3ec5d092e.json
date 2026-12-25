@@ -1,0 +1,11 @@
+{
+  "n": 2,
+  "logloss_a": 0.566,
+  "logloss_b": 0.4879,
+  "estimator_weights": [
+    0.5,
+    0.5
+  ],
+  "market_weight": 0.3,
+  "note": "provisional 50/50 until n>=30 settled picks"
+}

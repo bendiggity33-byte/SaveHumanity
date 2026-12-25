@@ -67,3 +67,19 @@ def test_coordination_board_is_well_formed():
     for task in board["tasks"]:
         assert task["status"] in statuses, task["id"]
         assert task["files_touched"], task["id"]
+
+
+def test_main_never_ships_a_simulated_run_as_the_live_state():
+    """A merged offline run once replaced verified live numbers with seed numbers."""
+    import os
+
+    if os.environ.get("GITHUB_REF_NAME") not in (None, "main"):
+        return
+    path = DATA / "h9b3c1a7e50d__run_summary.json"
+    if not path.exists():
+        return
+    auth = json.loads(path.read_text()).get("auth_check") or {}
+    assert not auth.get("simulated"), (
+        "data/*__run_summary.json on main describes a simulated run - regenerate the "
+        "artefacts with the scheduled cycle instead of committing a local run"
+    )

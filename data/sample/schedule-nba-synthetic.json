@@ -1,0 +1,493 @@
+[
+  {
+    "date": "2026-12-11",
+    "home": "NYK",
+    "away": "SAS",
+    "home_score": 98,
+    "away_score": 117,
+    "quarters": {
+      "h": [
+        24,
+        24,
+        24,
+        26
+      ],
+      "a": [
+        29,
+        29,
+        29,
+        30
+      ]
+    },
+    "status": "final",
+    "venue": "NYK",
+    "tip_utc": "2026-12-11T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "home": "GSW",
+    "away": "DEN",
+    "home_score": 84,
+    "away_score": 106,
+    "quarters": {
+      "h": [
+        21,
+        21,
+        21,
+        21
+      ],
+      "a": [
+        26,
+        26,
+        26,
+        28
+      ]
+    },
+    "status": "final",
+    "venue": "GSW",
+    "tip_utc": "2026-12-12T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-13",
+    "home": "NYK",
+    "away": "SAS",
+    "home_score": 117,
+    "away_score": 128,
+    "quarters": {
+      "h": [
+        29,
+        29,
+        29,
+        30
+      ],
+      "a": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "status": "final",
+    "venue": "NYK",
+    "tip_utc": "2026-12-13T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-14",
+    "home": "LAL",
+    "away": "PHI",
+    "home_score": 112,
+    "away_score": 122,
+    "quarters": {
+      "h": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "a": [
+        30,
+        30,
+        30,
+        32
+      ]
+    },
+    "status": "final",
+    "venue": "LAL",
+    "tip_utc": "2026-12-14T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "home": "BOS",
+    "away": "MIA",
+    "home_score": 107,
+    "away_score": 101,
+    "quarters": {
+      "h": [
+        26,
+        26,
+        26,
+        29
+      ],
+      "a": [
+        25,
+        25,
+        25,
+        26
+      ]
+    },
+    "status": "final",
+    "venue": "BOS",
+    "tip_utc": "2026-12-15T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-16",
+    "home": "GSW",
+    "away": "DEN",
+    "home_score": 103,
+    "away_score": 128,
+    "quarters": {
+      "h": [
+        25,
+        25,
+        25,
+        28
+      ],
+      "a": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "status": "final",
+    "venue": "GSW",
+    "tip_utc": "2026-12-16T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "home": "GSW",
+    "away": "DEN",
+    "home_score": 123,
+    "away_score": 115,
+    "quarters": {
+      "h": [
+        30,
+        30,
+        30,
+        33
+      ],
+      "a": [
+        28,
+        28,
+        28,
+        31
+      ]
+    },
+    "status": "final",
+    "venue": "GSW",
+    "tip_utc": "2026-12-17T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "home": "OKC",
+    "away": "MIN",
+    "home_score": 151,
+    "away_score": 109,
+    "quarters": {
+      "h": [
+        37,
+        37,
+        37,
+        40
+      ],
+      "a": [
+        27,
+        27,
+        27,
+        28
+      ]
+    },
+    "status": "final",
+    "venue": "OKC",
+    "tip_utc": "2026-12-18T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "home": "OKC",
+    "away": "MIN",
+    "home_score": 119,
+    "away_score": 113,
+    "quarters": {
+      "h": [
+        29,
+        29,
+        29,
+        32
+      ],
+      "a": [
+        28,
+        28,
+        28,
+        29
+      ]
+    },
+    "status": "final",
+    "venue": "OKC",
+    "tip_utc": "2026-12-19T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "home": "BOS",
+    "away": "MIA",
+    "home_score": 109,
+    "away_score": 137,
+    "quarters": {
+      "h": [
+        27,
+        27,
+        27,
+        28
+      ],
+      "a": [
+        34,
+        34,
+        34,
+        35
+      ]
+    },
+    "status": "final",
+    "venue": "BOS",
+    "tip_utc": "2026-12-20T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "home": "NYK",
+    "away": "SAS",
+    "home_score": 130,
+    "away_score": 93,
+    "quarters": {
+      "h": [
+        32,
+        32,
+        32,
+        34
+      ],
+      "a": [
+        23,
+        23,
+        23,
+        24
+      ]
+    },
+    "status": "final",
+    "venue": "NYK",
+    "tip_utc": "2026-12-21T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "home": "LAL",
+    "away": "PHI",
+    "home_score": 107,
+    "away_score": 115,
+    "quarters": {
+      "h": [
+        26,
+        26,
+        26,
+        29
+      ],
+      "a": [
+        28,
+        28,
+        28,
+        31
+      ]
+    },
+    "status": "final",
+    "venue": "LAL",
+    "tip_utc": "2026-12-22T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "home": "OKC",
+    "away": "MIN",
+    "home_score": 121,
+    "away_score": 93,
+    "quarters": {
+      "h": [
+        30,
+        30,
+        30,
+        31
+      ],
+      "a": [
+        23,
+        23,
+        23,
+        24
+      ]
+    },
+    "status": "final",
+    "venue": "OKC",
+    "tip_utc": "2026-12-23T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "home": "LAL",
+    "away": "PHI",
+    "home_score": 84,
+    "away_score": 87,
+    "quarters": {
+      "h": [
+        21,
+        21,
+        21,
+        21
+      ],
+      "a": [
+        21,
+        21,
+        21,
+        24
+      ]
+    },
+    "status": "final",
+    "venue": "LAL",
+    "tip_utc": "2026-12-24T00:00:00Z",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "home": "BOS",
+    "away": "MIA",
+    "home_score": null,
+    "away_score": null,
+    "quarters": {},
+    "status": "scheduled",
+    "venue": "BOS",
+    "tip_utc": "2026-12-25T23:00:00Z",
+    "source_url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "home": "LAL",
+    "away": "PHI",
+    "home_score": null,
+    "away_score": null,
+    "quarters": {},
+    "status": "scheduled",
+    "venue": "LAL",
+    "tip_utc": "2026-12-25T23:00:00Z",
+    "source_url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "home": "OKC",
+    "away": "MIN",
+    "home_score": null,
+    "away_score": null,
+    "quarters": {},
+    "status": "scheduled",
+    "venue": "OKC",
+    "tip_utc": "2026-12-25T23:00:00Z",
+    "source_url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "home": "GSW",
+    "away": "DEN",
+    "home_score": null,
+    "away_score": null,
+    "quarters": {},
+    "status": "scheduled",
+    "venue": "GSW",
+    "tip_utc": "2026-12-25T23:00:00Z",
+    "source_url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "home": "NYK",
+    "away": "SAS",
+    "home_score": null,
+    "away_score": null,
+    "quarters": {},
+    "status": "scheduled",
+    "venue": "NYK",
+    "tip_utc": "2026-12-25T23:00:00Z",
+    "source_url": "https://official.nba.com/nba-injury-report-2025-26-season/",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  }
+]
