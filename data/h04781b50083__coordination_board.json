@@ -384,8 +384,8 @@
       "files_touched": [
         "tests/h9c4e2a7b803__test_data_integrity.py"
       ],
-      "updated_at": "2026-12-25T22:49:19Z",
-      "notes": "Integrity tests: no conflict markers, every data JSON parses, ledger rows sealed, dashboard payload keys present."
+      "updated_at": "2026-12-25T22:49:52Z",
+      "notes": "Integrity tests for markers/JSON/ledger seals/payload keys."
     },
     {
       "id": "T25",
@@ -396,7 +396,7 @@
         ".github/workflows/*.yml",
         ".gitattributes"
       ],
-      "updated_at": "2026-12-25T22:49:19Z",
+      "updated_at": "2026-12-25T22:49:52Z",
       "notes": "pull --rebase --autostash + retry; merge=ours for generated artefacts."
     },
     {
@@ -409,7 +409,7 @@
         ".github/workflows/hb5bfc64944b__dashboard_deploy.yml",
         "README.md"
       ],
-      "updated_at": "2026-12-25T22:49:19Z",
+      "updated_at": "2026-12-25T22:49:52Z",
       "notes": "--no-write snapshots and restores; Pages redeploys when the cycle completes."
     }
   ],
@@ -422,7 +422,7 @@
     },
     {
       "session": "arena/b6744936-savehumanity",
-      "at": "2026-12-25T22:49:19Z",
+      "at": "2026-12-25T22:49:52Z",
       "note": "Live demo execution verified end-to-end: 14 ledger trades, 8 real demo order ids, 1 settled from official finals (realized -$2.42), 29 sealed ledger records. Open: unmatched ticker joins, settlement volume 1/14."
     }
   ],
