@@ -1,0 +1,210 @@
+"""Offline regression tests for the isolated arena/9d216590 read-only pack."""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from savehumanity.db import connect
+from savehumanity.ids import validate_windows_safe
+from savehumanity.kalshi_client import KalshiError, MockKalshiTransport
+
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "read_only_research__sh-0cabfab98b9fe4ec.py"
+SPEC = importlib.util.spec_from_file_location("arena_9d216590_read_only_research", MODULE_PATH)
+research = importlib.util.module_from_spec(SPEC)
+assert SPEC.loader is not None
+SPEC.loader.exec_module(research)
+
+
+def test_inherited_order_method_is_rejected_before_transport():
+    transport = MockKalshiTransport()
+    client = research.ReadOnlyDemoClient(transport=transport)
+    with pytest.raises(KalshiError, match="read-only"):
+        client.place_order(
+            ticker="MOCK-NBA-GAME",
+            action="buy",
+            side="yes",
+            count=1,
+            yes_price_cents=53,
+            client_order_id="must-not-be-created",
+        )
+    assert transport.calls == []
+
+
+def test_only_exact_https_demo_hosts_are_accepted():
+    for bad in (
+        "https://demo.kalshi.co.evil.example/trade-api/v2",
+        "https://external-api.demo.kalshi.co/trade-api/v2.evil",
+        "http://demo-api.kalshi.co/trade-api/v2",
+        "https://demo-api.kalshi.co/other",
+    ):
+        with pytest.raises(KalshiError):
+            research.ReadOnlyDemoClient(base_url=bad)
+
+
+def test_mock_capture_is_get_only_and_labels_every_market_synthetic():
+    transport = MockKalshiTransport(
+        markets={m["ticker"]: m for m in research.MOCK_MARKETS}
+    )
+    client = research.ReadOnlyDemoClient(transport=transport)
+    captured_at = 1798241686.0
+    evidence = research.capture_read_only(
+        client,
+        mode="mock",
+        include_portfolio=False,
+        captured_at=captured_at,
+    )
+    assert evidence["data_class"] == "SYNTHETIC_MOCK"
+    assert evidence["orders_placed"] == 0
+    assert evidence["write_methods_attempted"] == []
+    assert evidence["authentication"]["authenticated"] is True
+    assert evidence["coverage"]["unique_markets"] == 3
+    assert all(m["source"] == "SYNTHETIC_MOCK" for m in evidence["markets"])
+    assert all(m["seconds_to_close_s"] is not None for m in evidence["markets"])
+    assert evidence["markets"][0]["yes_mid_usd"] is not None
+    assert transport.calls
+    assert all(call[0] == "GET" for call in transport.calls)
+    assert transport.calls[0][1].endswith("/portfolio/balance")
+
+
+def test_pagination_dedupes_forwards_series_and_stops_on_repeated_cursor():
+    class PagedClient:
+        def __init__(self):
+            self.calls = []
+
+        def get_markets(self, **kwargs):
+            self.calls.append(kwargs)
+            if kwargs.get("cursor") is None:
+                return {"markets": [{"ticker": "A"}, {"ticker": "A"}], "cursor": "next"}
+            return {"markets": [{"ticker": "A"}, {"ticker": "B"}], "cursor": "next"}
+
+    client = PagedClient()
+    errors = []
+    result = research.fetch_listing(
+        client,
+        label="KXNBAGAME",
+        series_ticker="KXNBAGAME",
+        max_pages=5,
+        page_size=200,
+        errors=errors,
+    )
+    assert [row["ticker"] for row in result["rows"]] == ["A", "B"]
+    # One duplicate within page one and one repeated ticker on page two.
+    assert result["duplicates"] == 2
+    assert result["truncated"] is True
+    assert client.calls[0]["series_ticker"] == "KXNBAGAME"
+    assert len(client.calls) == 2
+    assert any("repeated pagination cursor" in e["message"] for e in errors)
+
+
+def test_live_network_failure_is_degraded_and_still_read_only():
+    class FailingClient:
+        base_url = "https://demo-api.kalshi.co/trade-api/v2"
+        key_id = None
+        _signer = None
+
+        def exchange_status(self):
+            raise KalshiError("network unavailable")
+
+        def get_markets(self, **kwargs):
+            raise KalshiError("network unavailable")
+
+    evidence = research.capture_read_only(
+        FailingClient(),
+        mode="live_demo",
+        include_portfolio=False,
+        captured_at=1798241686.0,
+    )
+    assert evidence["data_class"] == "KALSHI_DEMO_LIVE_DEGRADED"
+    assert evidence["authentication"]["authenticated"] is False
+    assert evidence["orders_placed"] == 0
+    assert evidence["write_methods_attempted"] == []
+    assert len(evidence["errors"]) >= 2
+
+
+def test_error_sanitizer_removes_private_key_material():
+    secret = "DO-NOT-PUBLISH-THIS-PRIVATE-KEY"
+    exc = KalshiError(
+        "failed -----BEGIN PRIVATE KEY-----\n" + secret + "\n-----END PRIVATE KEY-----"
+    )
+    record = research.sanitize_error(exc)
+    assert secret not in json.dumps(record)
+    assert "REDACTED" in json.dumps(record)
+
+
+def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
+    db_path = tmp_path / "historical.sqlite3"
+    conn = connect(db_path)
+    conn.execute(
+        "INSERT INTO games(game_id,league,date,away_team,home_team,source,verified) VALUES(?,?,?,?,?,?,?)",
+        ("g1", "NBA", "2026-12-25", "A", "B", "SEED_SYNTHETIC", 0),
+    )
+    signal_ids = []
+    for i, (ev, pnl) in enumerate(((0.10, 0.40), (0.00, -0.20), (0.20, 0.60)), 1):
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,price_usd,ev_per_contract,units,decision,decision_reason) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            (float(i), "g1", f"T{i}", "test-strategy", "yes", 0.6, 0.5, ev, 0.25, "REJECT", "test"),
+        )
+        signal_ids.append(cur.lastrowid)
+        conn.execute(
+            "INSERT INTO trades(signal_id,ticker,side,contracts,price_usd,units,strategy_id,category,status,outcome,pnl_usd,source,entry_reason,exit_reason) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (cur.lastrowid, f"T{i}", "yes", 2, 0.5, 0.25, "test-strategy", "NBA", "settled", "win" if pnl > 0 else "loss", pnl, "kalshi_demo", "entry", "exit"),
+        )
+        conn.execute(
+            "INSERT INTO validation_gates(signal_id,gate_name,passed,value,detail) VALUES(?,?,?,?,?)",
+            (cur.lastrowid, "PROVENANCE", 0, "0", "synthetic"),
+        )
+    for seconds, price in ((3600, 0.4), (1800, 0.5), (0, 0.6)):
+        conn.execute(
+            "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
+            ("DEMO-TICK", seconds, seconds, price, "kalshi_demo"),
+        )
+    conn.execute(
+        "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
+        ("SEED-TICK", 1, 1, 0.99, "SEED_SYNTHETIC"),
+    )
+    conn.commit()
+    conn.close()
+    before = hashlib.sha256(db_path.read_bytes()).hexdigest()
+
+    result = research.historical_summary(db_path)
+
+    assert result["available"] is True
+    assert result["read_only"] is True
+    assert len(result["trades"]) == 3
+    assert result["ranked_trades"][0]["roi"] == pytest.approx(0.6)
+    assert result["event_type_ranking"][0]["category"] == "NBA"
+    assert result["signals"][0]["gate_count"] == 1
+    assert result["price_time"][0]["ticker"] == "DEMO-TICK"
+    assert result["price_time"][0]["n"] == 3
+    assert result["price_time"][0]["correlation_seconds_to_close_vs_price"] == pytest.approx(-1.0)
+    assert hashlib.sha256(db_path.read_bytes()).hexdigest() == before
+
+
+def test_artifacts_are_windows_safe_and_report_has_required_sections(tmp_path):
+    evidence = research.capture_read_only(
+        research._mock_client(),
+        mode="mock",
+        include_portfolio=False,
+        captured_at=1798241686.0,
+    )
+    paths = research.write_artifacts(evidence, {"available": False}, tmp_path)
+    for path in paths.values():
+        validate_windows_safe(Path(path).name)
+        assert Path(path).exists()
+    report = Path(paths["trade_analysis"]).read_text()
+    for section in (
+        "TRADE ANALYSIS & STRATEGY RESEARCH",
+        "Best performing trades and event types",
+        "Validation-gate record and 1-unit confidence staking",
+        "Questions to answer to significantly increase performance",
+        "Flagged for Review",
+    ):
+        assert section in report
+    snapshot = json.loads(Path(paths["snapshot"]).read_text())
+    assert snapshot["orders_placed"] == 0
+    assert snapshot["data_class"] == "SYNTHETIC_MOCK"

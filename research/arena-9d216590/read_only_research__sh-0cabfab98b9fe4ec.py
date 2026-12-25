@@ -1,0 +1,1156 @@
+#!/usr/bin/env python3
+"""Read-only Kalshi DEMO evidence collection for session arena/9d216590.
+
+This is deliberately a separate, non-integrating research pack.  It does not
+write the canonical SQLite database, reports, dashboard, registry, or ledger.
+The client wrapper rejects every non-GET request, including calls to inherited
+order methods, and only accepts the two exact HTTPS demo hosts.
+
+The optional historical view opens SQLite with URI mode=ro.  It renders existing
+records; it does not perform a new backtest or audit (Issue #64 owns that work).
+No live order is placed by this module, and mock output is always labelled
+SYNTHETIC_MOCK rather than presented as verified market evidence.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import statistics
+import sys
+import time
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+# Allow direct execution as ``python research/arena-9d216590/<file>.py`` while
+# keeping all imports pointed at the repository's existing canonical package.
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from savehumanity.config import Config, KALSHI_DEMO_BASE_URLS  # noqa: E402
+from savehumanity.ids import unique_filename  # noqa: E402
+from savehumanity.kalshi_client import (  # noqa: E402
+    KalshiClient,
+    KalshiError,
+    MockKalshiTransport,
+)
+from savehumanity.kalshi_markets import (  # noqa: E402
+    SPORTS_FULLGAME_SERIES,
+    row_from_market,
+)
+
+SESSION_ID = "arena/9d216590-savehumanity"
+ISSUE_URL = "https://github.com/bendiggity33-byte/SaveHumanity/issues/86"
+DEMO_HOSTS = frozenset({"external-api.demo.kalshi.co", "demo-api.kalshi.co"})
+API_PREFIX = "/trade-api/v2"
+# Reuse the canonical five-series list rather than maintaining a divergent
+# copy.  These are API identifiers to verify, not league names to infer.
+
+# A small, explicitly fictional mock universe.  These rows are never used in
+# live mode and are labelled as synthetic in every emitted artifact.
+MOCK_MARKETS = (
+    {
+        "ticker": "MOCK-NBA-GAME",
+        "event_ticker": "MOCK-NBA-EVENT",
+        "series_ticker": "KXNBAGAME",
+        "title": "SYNTHETIC NBA game example",
+        "status": "active",
+        "yes_bid_dollars": "0.5100",
+        "yes_ask_dollars": "0.5500",
+        "last_price_dollars": "0.5300",
+        "open_interest_fp": "25.00",
+        "volume_fp": "100.00",
+        "close_time": "2026-12-29T00:00:00Z",
+    },
+    {
+        "ticker": "MOCK-WEATHER-HIGH",
+        "event_ticker": "MOCK-WEATHER-EVENT",
+        "series_ticker": "KXHIGH",
+        "title": "SYNTHETIC weather threshold example",
+        "status": "active",
+        "yes_bid_dollars": "0.4000",
+        "yes_ask_dollars": "0.4400",
+        "last_price_dollars": "0.4200",
+        "open_interest_fp": "10.00",
+        "volume_fp": "50.00",
+        "close_time": "2026-12-26T12:00:00Z",
+    },
+    {
+        "ticker": "MOCK-CRYPTO-BTC",
+        "event_ticker": "MOCK-CRYPTO-EVENT",
+        "series_ticker": "KXBTC",
+        "title": "SYNTHETIC crypto contract example",
+        "status": "active",
+        "yes_bid_dollars": "0.6000",
+        "yes_ask_dollars": "0.6200",
+        "last_price_dollars": "0.6100",
+        "open_interest_fp": "5.00",
+        "volume_fp": "20.00",
+        "close_time": "2026-12-27T00:00:00Z",
+    },
+)
+
+_FORBIDDEN_PAYLOAD_KEY = re.compile(
+    r"(?i)(private.?key|access.?key|signature|secret|token|password|credential)"
+)
+_SAFE_PAYLOAD_KEY = re.compile(r"^[A-Za-z0-9_ .-]{1,80}$")
+
+
+class ReadOnlyDemoClient(KalshiClient):
+    """Kalshi client with an exact demo-host allowlist and GET-only transport.
+
+    The parent class remains useful for signing and response handling, but this
+    subclass makes the safety property independent of caller discipline.  An
+    inherited ``place_order`` call reaches ``request(POST)`` and is rejected
+    before any transport or network call can occur.
+    """
+
+    def __init__(self, *, base_url: str | None = None, **kwargs: Any):
+        base = (base_url or KALSHI_DEMO_BASE_URLS[0]).rstrip("/")
+        parsed = urlparse(base)
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname not in DEMO_HOSTS
+            or parsed.path.rstrip("/") != API_PREFIX
+            or parsed.query
+            or parsed.fragment
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.port not in (None, 443)
+        ):
+            raise KalshiError(
+                "refusing non-exact Kalshi DEMO base URL; real-money and lookalike hosts are disabled"
+            )
+        if kwargs.get("allow_live_trading") is True:
+            raise KalshiError("live trading is disabled in the read-only research client")
+        kwargs.pop("allow_live_trading", None)
+        super().__init__(base_url=base, **kwargs)
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        body: dict | None = None,
+        signed: bool = True,
+    ) -> dict:
+        if method.upper() != "GET" or body is not None:
+            raise KalshiError(
+                f"read-only client rejected {method.upper()} {path}; only bodyless GET requests are allowed"
+            )
+        return super().request(method, path, body=None, signed=signed)
+
+
+def utc_iso(epoch: float) -> str:
+    return dt.datetime.fromtimestamp(epoch, tz=dt.timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def parse_seconds_to_close(close_time: Any, captured_at: float) -> float | None:
+    """Return seconds from capture to close, or None for an unverifiable value."""
+    if close_time in (None, ""):
+        return None
+    try:
+        if isinstance(close_time, (int, float)):
+            close_epoch = float(close_time)
+        else:
+            text = str(close_time).strip()
+            if re.fullmatch(r"\d+(?:\.\d+)?", text):
+                close_epoch = float(text)
+            else:
+                parsed = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=dt.timezone.utc)
+                close_epoch = parsed.timestamp()
+        return round(close_epoch - captured_at, 3)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def sanitize_payload(value: Any, depth: int = 0) -> Any:
+    """Keep small scalar API fields while removing credential-like keys.
+
+    Raw request headers, signatures, private keys, and unknown nested objects
+    are never copied into evidence.  This is intentionally conservative: a
+    missing field is preferable to accidentally publishing a secret.
+    """
+    if depth > 4:
+        return "[truncated]"
+    if isinstance(value, dict):
+        out: dict[str, Any] = {}
+        for key, item in value.items():
+            key_text = str(key)
+            if not _SAFE_PAYLOAD_KEY.fullmatch(key_text) or _FORBIDDEN_PAYLOAD_KEY.search(key_text):
+                continue
+            out[key_text] = sanitize_payload(item, depth + 1)
+        return out
+    if isinstance(value, (list, tuple)):
+        return [sanitize_payload(item, depth + 1) for item in value[:100]]
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    text = str(value)
+    return text[:300]
+
+
+def sanitize_error(exc: BaseException | str) -> dict[str, Any]:
+    """Return a troubleshooting record without copying key material."""
+    text = str(exc)
+    text = re.sub(
+        r"-----BEGIN[^\n]*-----.*?-----END[^\n]*-----",
+        "[REDACTED_PRIVATE_KEY]",
+        text,
+        flags=re.S,
+    )
+    text = re.sub(
+        r"(?i)(private.?key|access.?key|signature|secret|token|password)\s*[:=]\s*\S+",
+        "[REDACTED]",
+        text,
+    )
+    return {
+        "error_type": type(exc).__name__ if isinstance(exc, BaseException) else "Error",
+        "status": getattr(exc, "status", None) if isinstance(exc, BaseException) else None,
+        "message": text[:500],
+    }
+
+
+def error_record(area: str, exc: BaseException | str) -> dict[str, Any]:
+    return {"area": area, **sanitize_error(exc)}
+
+
+def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
+    return {
+        "schema_version": 1,
+        "session_id": SESSION_ID,
+        "issue_url": ISSUE_URL,
+        "mode": mode,
+        "data_class": "SYNTHETIC_MOCK" if mode == "mock" else "KALSHI_DEMO_LIVE_ATTEMPT",
+        "captured_at_epoch_s": round(captured_at, 3),
+        "captured_at_utc": utc_iso(captured_at),
+        "base_url": KALSHI_DEMO_BASE_URLS[0],
+        "source_urls": [
+            KALSHI_DEMO_BASE_URLS[0] + "/portfolio/balance",
+            KALSHI_DEMO_BASE_URLS[0] + "/markets",
+            KALSHI_DEMO_BASE_URLS[0] + "/portfolio/positions",
+            KALSHI_DEMO_BASE_URLS[0] + "/portfolio/orders",
+        ],
+        "authentication": {"attempted": False, "authenticated": False},
+        "exchange_status": None,
+        "portfolio": {},
+        "markets": [],
+        "market_listings": [],
+        "coverage": {},
+        "errors": [],
+        "orders_placed": 0,
+        "write_methods_attempted": [],
+        "official_sports_provenance_verified": False,
+        "notes": [
+            "Read-only research capture; no orders, cancellations, or portfolio writes.",
+            "Market categories are series-prefix heuristics, not verified league classifications.",
+            "One capture cannot estimate a causal time-price relationship; repeated ticks are required.",
+        ],
+    }
+
+
+def normalize_market(
+    raw: dict[str, Any], captured_at: float, cfg: Config, *, market_source: str = "kalshi_demo"
+) -> dict[str, Any] | None:
+    if not isinstance(raw, dict) or not raw.get("ticker"):
+        return None
+    row = row_from_market(raw, cfg, captured_at)
+    if row is None:
+        return None
+    close_time = raw.get("close_time")
+    return {
+        "ticker": row["ticker"],
+        "event_ticker": row.get("event_ticker"),
+        "series_ticker": row.get("series_ticker"),
+        "title": row.get("title"),
+        "category": row.get("category") or "Other",
+        "league": row.get("league"),
+        "status": raw.get("status"),
+        "yes_bid_usd": row.get("yes_bid"),
+        "yes_ask_usd": row.get("yes_ask"),
+        "yes_mid_usd": row.get("yes_mid"),
+        "last_price_usd": row.get("last_price"),
+        "open_interest": row.get("open_interest"),
+        "volume": row.get("volume"),
+        "close_time": close_time,
+        "captured_at_epoch_s": round(captured_at, 3),
+        "seconds_to_close_s": parse_seconds_to_close(close_time, captured_at),
+        "source": market_source,
+    }
+
+
+def fetch_listing(
+    client: Any,
+    *,
+    label: str,
+    series_ticker: str | None,
+    max_pages: int,
+    page_size: int,
+    errors: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Fetch one cursor-paged listing with dedupe and repeated-cursor protection."""
+    rows: list[dict[str, Any]] = []
+    seen_tickers: set[str] = set()
+    seen_cursors: set[str] = set()
+    cursor: Any = None
+    pages = 0
+    duplicates = 0
+    truncated = False
+    while pages < max_pages:
+        kwargs: dict[str, Any] = {
+            "status": "open",
+            "limit": page_size,
+            "cursor": cursor,
+        }
+        if series_ticker:
+            kwargs["series_ticker"] = series_ticker
+        # Do not exclude multivariate markets by default: parlays are part of
+        # the requested research universe.  The caller can narrow by series.
+        try:
+            response = client.get_markets(**kwargs)
+        except Exception as exc:  # continue other listings after a failed feed
+            errors.append(error_record(f"markets:{label}", exc))
+            truncated = True
+            break
+        pages += 1
+        if not isinstance(response, dict):
+            errors.append(error_record(f"markets:{label}", "response was not a JSON object"))
+            truncated = True
+            break
+        page_rows = response.get("markets") or []
+        if not isinstance(page_rows, list):
+            errors.append(error_record(f"markets:{label}", "markets field was not a list"))
+            truncated = True
+            break
+        for raw in page_rows:
+            if not isinstance(raw, dict) or not raw.get("ticker"):
+                continue
+            ticker = str(raw["ticker"])
+            if ticker in seen_tickers:
+                duplicates += 1
+                continue
+            seen_tickers.add(ticker)
+            rows.append(raw)
+        next_cursor = response.get("cursor") or response.get("next_cursor") or None
+        if next_cursor in (None, ""):
+            truncated = False
+            break
+        cursor_key = str(next_cursor)
+        if cursor_key in seen_cursors:
+            errors.append(
+                error_record(
+                    f"markets:{label}",
+                    f"repeated pagination cursor {cursor_key!r}; stopping to prevent a loop",
+                )
+            )
+            truncated = True
+            break
+        seen_cursors.add(cursor_key)
+        cursor = next_cursor
+    else:
+        truncated = True
+    return {
+        "label": label,
+        "series_ticker": series_ticker,
+        "rows": rows,
+        "pages": pages,
+        "duplicates": duplicates,
+        "truncated": truncated,
+    }
+
+
+def collect_markets(
+    client: Any,
+    *,
+    captured_at: float,
+    include_sports_series: bool,
+    max_pages: int,
+    series_max_pages: int,
+    page_size: int,
+    errors: list[dict[str, Any]],
+    market_source: str = "kalshi_demo",
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
+    listings = [("global", None)]
+    if include_sports_series:
+        listings.extend((series, series) for series in SPORTS_FULLGAME_SERIES)
+    merged: dict[str, dict[str, Any]] = {}
+    stats: list[dict[str, Any]] = []
+    duplicate_count = 0
+    cfg = Config()
+    for label, series in listings:
+        result = fetch_listing(
+            client,
+            label=label,
+            series_ticker=series,
+            max_pages=series_max_pages if series else max_pages,
+            page_size=page_size,
+            errors=errors,
+        )
+        stats.append({k: v for k, v in result.items() if k != "rows"})
+        duplicate_count += result["duplicates"]
+        for raw in result["rows"]:
+            ticker = str(raw["ticker"])
+            if ticker in merged:
+                duplicate_count += 1
+                continue
+            merged[ticker] = raw
+    normalized: list[dict[str, Any]] = []
+    for raw in merged.values():
+        try:
+            row = normalize_market(raw, captured_at, cfg, market_source=market_source)
+        except Exception as exc:
+            errors.append(error_record(f"market-normalize:{raw.get('ticker', '?')}", exc))
+            continue
+        if row is not None:
+            normalized.append(row)
+    normalized.sort(key=lambda row: (row["category"], row["ticker"]))
+    return normalized, stats, duplicate_count
+
+
+def capture_read_only(
+    client: Any,
+    *,
+    mode: str = "live_demo",
+    include_sports_series: bool = False,
+    max_pages: int = 3,
+    series_max_pages: int = 2,
+    page_size: int = 200,
+    include_portfolio: bool = True,
+    captured_at: float | None = None,
+    initial_errors: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Collect sanitized evidence, always attempting authentication first."""
+    captured_at = captured_at if captured_at is not None else time.time()
+    evidence = base_evidence(mode, captured_at)
+    actual_base_url = getattr(client, "base_url", KALSHI_DEMO_BASE_URLS[0])
+    evidence["base_url"] = actual_base_url
+    evidence["source_urls"] = [
+        actual_base_url + "/portfolio/balance",
+        actual_base_url + "/markets",
+        actual_base_url + "/portfolio/positions",
+        actual_base_url + "/portfolio/orders",
+    ]
+    errors = list(initial_errors or [])
+    evidence["errors"] = errors
+
+    # Authentication is intentionally the first API operation.  In live mode
+    # with no complete key pair, record the skip and continue with public reads.
+    can_authenticate = mode == "mock" or bool(getattr(client, "key_id", None) and getattr(client, "_signer", None))
+    if can_authenticate:
+        try:
+            balance = client.get_balance()
+            evidence["authentication"] = {
+                "attempted": True,
+                "authenticated": True,
+                "balance": sanitize_payload(balance),
+            }
+        except Exception as exc:
+            errors.append(error_record("auth:GET:/portfolio/balance", exc))
+            evidence["authentication"] = {
+                "attempted": True,
+                "authenticated": False,
+                "error": sanitize_error(exc),
+            }
+    else:
+        errors.append(
+            error_record(
+                "auth",
+                "KALSHI_KEY_ID and KALSHI_PRIVATE_KEY are not both present; authenticated check skipped",
+            )
+        )
+
+    try:
+        evidence["exchange_status"] = sanitize_payload(client.exchange_status())
+    except Exception as exc:
+        errors.append(error_record("exchange:GET:/exchange/status", exc))
+
+    markets, listings, duplicates = collect_markets(
+        client,
+        captured_at=captured_at,
+        include_sports_series=include_sports_series,
+        max_pages=max_pages,
+        series_max_pages=series_max_pages,
+        page_size=page_size,
+        errors=errors,
+        market_source="SYNTHETIC_MOCK" if mode == "mock" else "kalshi_demo",
+    )
+    evidence["markets"] = markets
+    evidence["market_listings"] = listings
+    evidence["coverage"] = {
+        "unique_markets": len(markets),
+        "priced_markets": sum(
+            any(row.get(key) is not None for key in ("yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd"))
+            for row in markets
+        ),
+        "with_parseable_close_time": sum(row["seconds_to_close_s"] is not None for row in markets),
+        "duplicate_rows_removed": duplicates,
+        "listings_truncated": sum(bool(item["truncated"]) for item in listings),
+        "complete_universe": bool(listings) and not any(item["truncated"] for item in listings),
+    }
+
+    if include_portfolio and evidence["authentication"].get("authenticated"):
+        for label, method in (
+            ("positions", client.get_positions),
+            ("orders", client.get_orders),
+        ):
+            try:
+                evidence["portfolio"][label] = sanitize_payload(method())
+            except Exception as exc:
+                errors.append(error_record(f"portfolio:GET:/{label}", exc))
+    if evidence["authentication"].get("balance") is not None:
+        evidence["portfolio"]["balance"] = evidence["authentication"]["balance"]
+
+    if mode != "mock":
+        market_errors = [
+            e for e in errors
+            if str(e.get("area", "")).startswith("markets:")
+            or str(e.get("area", "")).startswith("market-normalize:")
+        ]
+        if not evidence["authentication"].get("authenticated") or market_errors:
+            evidence["data_class"] = "KALSHI_DEMO_LIVE_DEGRADED"
+        elif not markets:
+            evidence["data_class"] = "KALSHI_DEMO_LIVE_EMPTY"
+        elif evidence["coverage"]["listings_truncated"]:
+            evidence["data_class"] = "KALSHI_DEMO_LIVE_PARTIAL"
+        else:
+            evidence["data_class"] = "KALSHI_DEMO_LIVE_CAPTURED"
+
+    # These fields are invariants, not measurements of a successful trade.
+    evidence["orders_placed"] = 0
+    evidence["write_methods_attempted"] = []
+    evidence["errors"] = errors
+    return evidence
+
+
+def pearson(xs: list[float], ys: list[float]) -> float | None:
+    if len(xs) != len(ys) or len(xs) < 3:
+        return None
+    mx, my = statistics.fmean(xs), statistics.fmean(ys)
+    numerator = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    denominator = (
+        sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys)
+    ) ** 0.5
+    if denominator == 0:
+        return None
+    return round(numerator / denominator, 6)
+
+
+def _read_only_connection(path: str | Path) -> sqlite3.Connection:
+    resolved = Path(path).expanduser().resolve()
+    # as_uri also quotes spaces and other path characters correctly.
+    conn = sqlite3.connect(resolved.as_uri() + "?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def _table_exists(conn: sqlite3.Connection, table: str) -> bool:
+    return bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone()
+    )
+
+
+def _trade_view(row: dict[str, Any]) -> dict[str, Any]:
+    contracts = float(row.get("contracts") or 0)
+    price = float(row.get("price_usd") or 0)
+    cost = contracts * price
+    pnl = row.get("pnl_usd")
+    status = row.get("status")
+    realized = status in ("settled", "closed") and pnl is not None
+    return {
+        "id": row.get("id"),
+        "signal_id": row.get("signal_id"),
+        "ticker": row.get("ticker"),
+        "side": row.get("side"),
+        "strategy_id": row.get("strategy_id"),
+        "category": row.get("category") or "Other",
+        "league": row.get("league"),
+        "contracts": contracts,
+        "entry_price_usd": price,
+        "units": row.get("units"),
+        "status": status,
+        "outcome": row.get("outcome"),
+        "pnl_usd": pnl,
+        "cost_basis_usd": cost if realized else None,
+        "roi": (float(pnl) / cost if realized and cost > 0 else None),
+        "entry_reason": row.get("entry_reason"),
+        "exit_reason": row.get("exit_reason"),
+        "placed_at_epoch_s": row.get("placed_at"),
+        "placed_at_utc": utc_iso(float(row["placed_at"])) if row.get("placed_at") else None,
+        "source": row.get("source"),
+    }
+
+
+def _rank_bucket(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        grouped.setdefault(str(row.get(key) or "Other"), []).append(row)
+    output = []
+    for name, items in grouped.items():
+        realized = [r for r in items if r.get("roi") is not None]
+        cost = sum(float(r.get("cost_basis_usd") or 0) for r in realized)
+        pnl = sum(float(r.get("pnl_usd") or 0) for r in realized)
+        wins = sum(
+            1
+            for r in realized
+            if r.get("outcome") == "win" or (r.get("outcome") is None and float(r.get("pnl_usd") or 0) > 0)
+        )
+        output.append(
+            {
+                key: name,
+                "n": len(items),
+                "realized": len(realized),
+                "wins": wins,
+                "win_rate": wins / len(realized) if realized else None,
+                "pnl_usd": pnl,
+                "cost_basis_usd": cost,
+                "roi": pnl / cost if cost > 0 else None,
+                "reliable": len(realized) >= 5,
+            }
+        )
+    return sorted(output, key=lambda r: (r["roi"] is None, -(r["roi"] or 0), r[key]))
+
+
+def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
+    """Render existing DB records through a strictly read-only connection.
+
+    This is a descriptive historical view, not the provenance/backtest audit
+    owned by Issue #64.  Synthetic source labels are retained and surfaced.
+    """
+    if not db_path:
+        return {"available": False, "read_only": True, "reason": "no database supplied"}
+    result: dict[str, Any] = {
+        "available": False,
+        "read_only": True,
+        "database_label": Path(db_path).name,
+        "trades": [],
+        "signals": [],
+        "ranked_trades": [],
+        "event_type_ranking": [],
+        "strategy_ranking": [],
+        "correlations": {},
+        "price_time": [],
+        "source_counts": {},
+    }
+    try:
+        conn = _read_only_connection(db_path)
+    except Exception as exc:
+        result["error"] = sanitize_error(exc)
+        return result
+    try:
+        if _table_exists(conn, "trades"):
+            raw_trades = [dict(r) for r in conn.execute("SELECT * FROM trades ORDER BY id")]
+            result["trades"] = [_trade_view(r) for r in raw_trades]
+            realized = [r for r in result["trades"] if r["roi"] is not None]
+            result["ranked_trades"] = sorted(
+                realized,
+                key=lambda r: (r["roi"] is None, -(r["roi"] or 0), -(r["pnl_usd"] or 0)),
+            )
+            result["event_type_ranking"] = _rank_bucket(result["trades"], "category")
+            result["strategy_ranking"] = _rank_bucket(result["trades"], "strategy_id")
+            result["source_counts"]["trades"] = {
+                str(source): count
+                for source, count in conn.execute(
+                    "SELECT source, COUNT(*) FROM trades GROUP BY source"
+                ).fetchall()
+            }
+        if _table_exists(conn, "games"):
+            result["source_counts"]["games"] = {
+                str(source): count
+                for source, count in conn.execute(
+                    "SELECT source, COUNT(*) FROM games GROUP BY source"
+                ).fetchall()
+            }
+        if _table_exists(conn, "signals") and _table_exists(conn, "validation_gates"):
+            gate_rows = [dict(r) for r in conn.execute("SELECT * FROM validation_gates")]
+            by_signal: dict[int, list[dict[str, Any]]] = {}
+            for gate in gate_rows:
+                by_signal.setdefault(gate["signal_id"], []).append(gate)
+            signals = []
+            for row in conn.execute("SELECT * FROM signals ORDER BY id DESC"):
+                signal = dict(row)
+                gates = by_signal.get(signal["id"], [])
+                signals.append(
+                    {
+                        "id": signal["id"],
+                        "ticker": signal.get("ticker"),
+                        "strategy_id": signal.get("strategy_id"),
+                        "decision": signal.get("decision"),
+                        "decision_reason": signal.get("decision_reason"),
+                        "ev_per_contract": signal.get("ev_per_contract"),
+                        "model_prob": signal.get("model_prob"),
+                        "price_usd": signal.get("price_usd"),
+                        "units": signal.get("units"),
+                        "gate_count": len(gates),
+                        "passed_gates": sum(bool(g["passed"]) for g in gates),
+                        "failed_gates": [g["gate_name"] for g in gates if not g["passed"]],
+                    }
+                )
+            result["signals"] = signals
+        if _table_exists(conn, "trades") and _table_exists(conn, "signals"):
+            joined = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT t.id AS trade_id, t.contracts, t.pnl_usd, t.status,
+                              s.ev_per_contract, s.id AS signal_id
+                       FROM trades t JOIN signals s ON s.id=t.signal_id
+                       WHERE t.pnl_usd IS NOT NULL AND t.contracts > 0"""
+                )
+            ]
+            ev_x = [float(r["ev_per_contract"]) for r in joined if r.get("ev_per_contract") is not None]
+            ev_y = [
+                float(r["pnl_usd"]) / float(r["contracts"])
+                for r in joined
+                if r.get("ev_per_contract") is not None
+            ]
+            result["correlations"]["predicted_ev_vs_realized_pnl_per_contract"] = {
+                "n": len(ev_x),
+                "pearson": pearson(ev_x, ev_y),
+                "alignment": "signal_id",
+            }
+        if _table_exists(conn, "price_ticks"):
+            tick_rows = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT ticker, ts, seconds_to_close, yes_mid, last_price, source
+                       FROM price_ticks WHERE source='kalshi_demo'
+                       ORDER BY ticker, ts"""
+                )
+            ]
+            result["source_counts"]["price_ticks_demo"] = len(tick_rows)
+            by_ticker: dict[str, list[tuple[float, float]]] = {}
+            for tick in tick_rows:
+                seconds = tick.get("seconds_to_close")
+                price = tick.get("yes_mid")
+                if price is None:
+                    price = tick.get("last_price")
+                if seconds is None or price is None or float(seconds) < 0:
+                    continue
+                by_ticker.setdefault(str(tick["ticker"]), []).append((float(seconds), float(price)))
+            price_time = []
+            for ticker, points in by_ticker.items():
+                if len(points) < 3 or len({p[0] for p in points}) < 2:
+                    continue
+                xs = [p[0] for p in points]
+                ys = [p[1] for p in points]
+                corr = pearson(xs, ys)
+                mx, my = statistics.fmean(xs), statistics.fmean(ys)
+                variance = sum((x - mx) ** 2 for x in xs)
+                slope_per_second = (
+                    sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / variance
+                    if variance
+                    else None
+                )
+                price_time.append(
+                    {
+                        "ticker": ticker,
+                        "n": len(points),
+                        "correlation_seconds_to_close_vs_price": corr,
+                        "slope_usd_per_hour": slope_per_second * 3600 if slope_per_second is not None else None,
+                        "first_price_usd": ys[0],
+                        "last_price_usd": ys[-1],
+                        "first_seconds_to_close_s": xs[0],
+                        "last_seconds_to_close_s": xs[-1],
+                        "reliable": len(points) >= 10,
+                    }
+                )
+            result["price_time"] = sorted(
+                price_time,
+                key=lambda r: abs(r["correlation_seconds_to_close_vs_price"] or 0),
+                reverse=True,
+            )[:25]
+        result["available"] = True
+    except Exception as exc:
+        result["available"] = False
+        result["error"] = sanitize_error(exc)
+    finally:
+        conn.close()
+    return result
+
+
+def _cell(value: Any) -> str:
+    if value is None:
+        return "—"
+    if isinstance(value, float):
+        value = f"{value:.6f}".rstrip("0").rstrip(".")
+    return str(value).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+
+
+def _table(headers: list[str], rows: list[list[Any]]) -> str:
+    if not rows:
+        return "_No rows._\n"
+    lines = [
+        "| " + " | ".join(headers) + " |",
+        "|" + "|".join("---" for _ in headers) + "|",
+    ]
+    lines.extend("| " + " | ".join(_cell(value) for value in row) + " |" for row in rows)
+    return "\n".join(lines) + "\n"
+
+
+def _price(value: Any) -> str:
+    return f"{value:.4f}" if isinstance(value, (int, float)) else "—"
+
+
+def _pct(value: Any) -> str:
+    return f"{value:.2%}" if isinstance(value, (int, float)) else "—"
+
+
+def _question_list(historical: dict[str, Any] | None) -> list[str]:
+    questions = [
+        "Does estimator disagreement predict calibration error out-of-sample, rather than only in-sample?",
+        "Does the market-anchored blend beat model-only and market-only log-loss on held-out games?",
+        "Which validation gate blocks the most genuinely positive-EV signals, and is that a data or edge problem?",
+        "Does the pinned home-court estimate remain calibrated as official finals accumulate?",
+        "Do injury-report revisions change simulated minutes, game flow, and win probability by the predicted amount?",
+        "Are rest, back-to-back, three-in-four, and travel penalties calibrated out-of-sample?",
+        "Does rho-adjusted parlay pricing beat the naive product on held-out settled parlays?",
+        "How do NWS forecast revisions and unexpected weather affect contract prices and resolution?",
+        "Does price converge toward model probability as seconds-to-close approaches zero?",
+        "Are 9-of-10 player form screens persistent after multiple-testing correction?",
+        "Do actual Kalshi fees and spread at fills match the assumed EV formula?",
+        "What settled sample size is needed before ROI rankings are distinguishable from luck?",
+    ]
+    if historical and historical.get("available"):
+        n = len([t for t in historical.get("trades", []) if t.get("roi") is not None])
+        if n < 30:
+            questions.append(
+                f"Only {n} realized historical trade row(s) are available; should data collection take priority over threshold tuning?"
+            )
+        corr = historical.get("correlations", {}).get("predicted_ev_vs_realized_pnl_per_contract", {})
+        if corr.get("pearson") is not None:
+            questions.append(
+                f"Predicted EV versus realized PnL/contract has r={corr['pearson']} (n={corr['n']}); is the relationship stable out-of-sample?"
+            )
+    return questions
+
+
+def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = None) -> str:
+    """Render the main trade-analysis and market-evidence Markdown report."""
+    historical = historical or {"available": False}
+    lines = [
+        "# TRADE ANALYSIS & STRATEGY RESEARCH — arena/9d216590\n\n",
+        f"_Captured {evidence['captured_at_utc']} (epoch {evidence['captured_at_epoch_s']} s). Session: `{SESSION_ID}`._\n\n",
+        "> **READ-ONLY Kalshi DEMO RESEARCH — 0 orders placed.**  "
+        + (
+            "**SYNTHETIC_MOCK:** all market rows in this artifact are fictional; no live claim.\n\n"
+            if evidence["mode"] == "mock"
+            else f"Live demo attempt state: **{evidence['data_class']}**. Authentication and public market reads are reported separately; no official sports provenance is implied.\n\n"
+        ),
+        "This report is branch-local evidence for integration review. It does not modify the canonical database, dashboard, ledger, or shared reports.\n\n",
+        "## Capture and provenance\n\n",
+        _table(
+            ["Field", "Value"],
+            [
+                ["Mode", evidence["mode"]],
+                ["Data class", evidence["data_class"]],
+                ["Authenticated", evidence["authentication"].get("authenticated")],
+                ["Authentication attempted", evidence["authentication"].get("attempted")],
+                ["Unique markets", evidence["coverage"].get("unique_markets", 0)],
+                ["Priced markets", evidence["coverage"].get("priced_markets", 0)],
+                ["Parseable close times", evidence["coverage"].get("with_parseable_close_time", 0)],
+                ["Listings truncated", evidence["coverage"].get("listings_truncated", 0)],
+                ["Orders placed", evidence["orders_placed"]],
+                ["Official sports provenance verified", evidence["official_sports_provenance_verified"]],
+            ],
+        ),
+        "\n## Portfolio snapshot (demo only)\n\n",
+    ]
+    portfolio = evidence.get("portfolio") or {}
+    lines.append(
+        _table(
+            ["Component", "Sanitized payload / count"],
+            [
+                ["Balance", json.dumps(portfolio.get("balance"), sort_keys=True) if portfolio.get("balance") is not None else "—"],
+                ["Positions payload", json.dumps(portfolio.get("positions"), sort_keys=True) if portfolio.get("positions") is not None else "not fetched"],
+                ["Orders payload", json.dumps(portfolio.get("orders"), sort_keys=True) if portfolio.get("orders") is not None else "not fetched"],
+            ],
+        )
+    )
+    lines.append("\n## Market coverage by category\n\n")
+    by_category: dict[str, list[dict[str, Any]]] = {}
+    for market in evidence.get("markets", []):
+        by_category.setdefault(market["category"], []).append(market)
+    coverage_rows = []
+    for category, markets in sorted(by_category.items()):
+        seconds = [m["seconds_to_close_s"] for m in markets if m["seconds_to_close_s"] is not None]
+        coverage_rows.append(
+            [
+                category,
+                len(markets),
+                sum(m["yes_mid_usd"] is not None or m["last_price_usd"] is not None for m in markets),
+                round(statistics.median(seconds), 1) if seconds else "—",
+                min(seconds) if seconds else "—",
+                max(seconds) if seconds else "—",
+            ]
+        )
+    lines.append(_table(["Category (heuristic)", "Markets", "Priced", "Median sec to close", "Min sec", "Max sec"], coverage_rows))
+
+    lines.append("\n## Price USD and time in seconds — captured markets\n\n")
+    markets = evidence.get("markets", [])
+    detail_limit = 500
+    detail = markets[:detail_limit]
+    market_rows = [
+        [
+            m["ticker"],
+            m["category"],
+            m.get("title"),
+            _price(m.get("yes_bid_usd")),
+            _price(m.get("yes_ask_usd")),
+            _price(m.get("yes_mid_usd")),
+            _price(m.get("last_price_usd")),
+            m["captured_at_epoch_s"],
+            m.get("seconds_to_close_s"),
+            m.get("open_interest"),
+        ]
+        for m in detail
+    ]
+    lines.append(
+        _table(
+            ["Ticker", "Category", "Title", "Yes bid $", "Yes ask $", "Mid $", "Last $", "Captured epoch s", "Seconds to close", "OI"],
+            market_rows,
+        )
+    )
+    if len(markets) > detail_limit:
+        lines.append(f"\n_Showing {detail_limit} of {len(markets)} markets; the content-addressed JSON snapshot contains the complete captured list._\n")
+    if not markets:
+        lines.append("_No market rows captured. See the error table below; no prices are inferred._\n")
+
+    lines.append("\n## Historical trades — existing records only\n\n")
+    if not historical.get("available"):
+        lines.append("_No historical database was supplied or it could not be opened read-only. No trade performance is inferred._\n")
+    else:
+        trades = historical.get("trades", [])
+        realized = [t for t in trades if t.get("roi") is not None]
+        total_pnl = sum(float(t.get("pnl_usd") or 0) for t in realized)
+        total_cost = sum(float(t.get("cost_basis_usd") or 0) for t in realized)
+        lines.append(
+            _table(
+                ["Metric", "Value"],
+                [
+                    ["Database (read-only)", historical.get("database_label")],
+                    ["Trade rows", len(trades)],
+                    ["Realized rows", len(realized)],
+                    ["Realized PnL $", round(total_pnl, 4)],
+                    ["Cost basis $", round(total_cost, 4)],
+                    ["ROI on cost", f"{total_pnl / total_cost:.2%}" if total_cost else "—"],
+                    ["Synthetic game sources", historical.get("source_counts", {}).get("games", {})],
+                ],
+            )
+        )
+        if any("seed" in str(source).lower() or "synthetic" in str(source).lower() for source in historical.get("source_counts", {}).get("games", {})):
+            lines.append("\n> **Flagged:** the historical database contains synthetic game source labels. Its rows are not verified live performance.\n")
+        lines.append("\n### Every recorded trade and its reasoning\n\n")
+        trade_rows = [
+            [
+                t["id"], t["ticker"], t["side"], t["strategy_id"], t["status"], t["outcome"],
+                _price(t.get("entry_price_usd")), t.get("units"), t.get("pnl_usd"), _pct(t.get("roi")),
+                t.get("entry_reason"), t.get("exit_reason"), t.get("placed_at_utc"), t.get("source"),
+            ]
+            for t in trades
+        ]
+        lines.append(_table(["#", "Ticker", "Side", "Strategy", "Status", "Outcome", "Entry $", "Units", "PnL $", "ROI", "Entry reasoning", "Exit reasoning", "Placed UTC", "Source"], trade_rows))
+        if not trades:
+            lines.append("_No trades are present. Empty rankings are intentional; no synthetic bet is presented as a verified demo fill._\n")
+
+    lines.append("\n## Best performing trades and event types\n\n")
+    lines.append("### Ranked realized trades (ROI; small samples are provisional)\n\n")
+    lines.append(_table(["#", "Ticker", "Strategy", "PnL $", "ROI", "Outcome"], [[t["id"], t["ticker"], t["strategy_id"], t["pnl_usd"], _pct(t["roi"]), t["outcome"]] for t in historical.get("ranked_trades", [])]))
+    lines.append("\n### Event-type ranking\n\n")
+    lines.append(_table(["Event type", "Rows", "Realized", "Wins", "Win rate", "PnL $", "ROI", "Reliable (n>=5)"], [[r["category"], r["n"], r["realized"], r["wins"], _pct(r["win_rate"]), round(r["pnl_usd"], 4), _pct(r["roi"]), r["reliable"]] for r in historical.get("event_type_ranking", [])]))
+    lines.append("\n### Strategy ranking\n\n")
+    lines.append(_table(["Strategy", "Rows", "Realized", "Win rate", "PnL $", "ROI", "Reliable"], [[r["strategy_id"], r["n"], r["realized"], _pct(r["win_rate"]), round(r["pnl_usd"], 4), _pct(r["roi"]), r["reliable"]] for r in historical.get("strategy_ranking", [])]))
+
+    lines.append("\n## Validation-gate record and 1-unit confidence staking\n\n")
+    lines.append("The canonical policy is ten gates per signal, at least 75% passed, with PROVENANCE and RISK_LIMITS hard gates. This read-only pack does not create a new signal or relax any gate. Historical gate rows are rendered below for review; they are not re-evaluated or promoted. Historical rows may include frozen v1 strategy IDs and unit ladders; those values are audit history, not authorization for a new trade.\n\n")
+    signal_rows = [
+        [s["id"], s["ticker"], s["strategy_id"], s["decision"], f"{s['passed_gates']}/{s['gate_count']}", ", ".join(s["failed_gates"]) or "none", s["decision_reason"]]
+        for s in historical.get("signals", [])[:100]
+    ]
+    lines.append(_table(["Signal", "Ticker", "Strategy", "Decision", "Gates passed", "Failed gates", "Reason"], signal_rows))
+    if not historical.get("signals"):
+        lines.append("_No historical signals supplied. No new gate evaluation was performed in read-only mode._\n")
+    lines.append("\n**1 unit = 1% of demo bankroll.** Existing canonical tiers are High 1.0u, Medium 0.5u, Low 0.25u, and 0u when EV is non-positive; disagreement and after-fee EV determine the tier. This capture places **0 contracts and 0 units** because it has no model probabilities, verified official sports provenance, or order authorization. Fractional Kelly is never allowed to exceed the one-unit cap.\n")
+
+    lines.append("\n## Time-price research (observational)\n\n")
+    lines.append("The current capture supplies seconds-to-close for each market but only one timestamp per market. It therefore cannot estimate a time-price slope or claim causation. If a read-only historical DB was supplied, the table below uses only `source='kalshi_demo'` ticks, requires at least three points and two distinct times per ticker, and reports Pearson correlation plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
+    lines.append(_table(["Ticker", "n", "r(seconds,price)", "Slope USD/hour", "First price $", "Last price $", "First sec", "Last sec", "Reliable (n>=10)"], [[p["ticker"], p["n"], p["correlation_seconds_to_close_vs_price"], p["slope_usd_per_hour"], p["first_price_usd"], p["last_price_usd"], p["first_seconds_to_close_s"], p["last_seconds_to_close_s"], p.get("reliable", False)] for p in historical.get("price_time", [])]))
+    lines.append("_Three-point correlations are displayed only to expose data-quality questions; they are not reliable trading evidence. Require at least 10 points and out-of-sample validation before strategy use._\n")
+    correlations = historical.get("correlations", {})
+    lines.append("\n### Aligned trade correlations\n\n")
+    lines.append(_table(["Analysis", "n", "Pearson r", "Alignment"], [["Predicted EV vs realized PnL/contract", correlations.get("predicted_ev_vs_realized_pnl_per_contract", {}).get("n", 0), correlations.get("predicted_ev_vs_realized_pnl_per_contract", {}).get("pearson"), "signal_id"]]))
+    lines.append("_Correlations are descriptive, not causal; n<3 or zero variance yields no coefficient._\n")
+
+    weather = [m for m in markets if m["category"] == "Weather"]
+    lines.append("\n## Weather-market watchlist\n\n")
+    lines.append(_table(["Ticker", "Title", "Mid $", "Last $", "Seconds to close"], [[m["ticker"], m.get("title"), _price(m.get("yes_mid_usd")), _price(m.get("last_price_usd")), m.get("seconds_to_close_s")] for m in weather]))
+    lines.append("_No forecast revision or actual-weather series was collected by this pack. Forecast revisions, actual conditions, and news attribution remain required before a weather trading conclusion._\n")
+
+    lines.append("\n## Questions to answer to significantly increase performance\n\n")
+    for index, question in enumerate(_question_list(historical), 1):
+        lines.append(f"{index}. {question}\n")
+
+    lines.append("\n## Errors and Flagged for Review\n\n")
+    lines.append(_table(["Area", "Type", "HTTP", "Sanitized message"], [[e.get("area"), e.get("error_type"), e.get("status"), e.get("message")] for e in evidence.get("errors", [])]))
+    lines.append("\n- Live verification requires the Actions artifact/result; sandbox network restrictions are not evidence that Kalshi itself failed.\n- A single snapshot is not a 24/7 tracker and does not establish news causation.\n- Market category/league labels are heuristics until checked against official series metadata.\n- Historical synthetic rows, if present, are flagged and never used as verified performance.\n- See the sibling `RESEARCH_LIMITATIONS` artifact and GitHub Issue #86 for manual review and integration handoff.\n")
+    return "".join(lines)
+
+
+def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | None = None) -> str:
+    historical = historical or {"available": False}
+    lines = [
+        "# RESEARCH LIMITATIONS & FLAGGED FOR REVIEW — arena/9d216590\n\n",
+        "_Manual review is required for the items below. They do not authorize orders or suppress other research._\n\n",
+        "## Connected-tool and environment limitations\n\n",
+        _table(
+            ["Limitation", "Impact", "Workaround / status"],
+            [
+                ["Sandbox outbound allowlist", "Kalshi and official sports hosts may be unreachable locally", "Run the isolated Actions workflow; never claim local live verification without its result"],
+                ["GitHub Actions secrets", "Authenticated demo balance/positions may be unavailable", "Secrets presence is checked without printing values; missing secrets produce a labelled mock capture"],
+                ["WebSocket / 24/7 tracking", "This pack is a finite REST capture, not a persistent stream", "Persistent tracker ownership remains with Issue #83/#39; repeated REST ticks are required here"],
+                ["Pagination and rate limits", "The captured universe can be incomplete", "Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing"],
+                ["Official sports provenance", "No official schedule/stats/injury verification is performed by this pack", "PROVENANCE remains false for new signals; no order authorization"],
+                ["Historical DB provenance", "Seed/synthetic rows can contaminate performance interpretation", "SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis"],
+                ["Single-snapshot time-price analysis", "No causal or lagged relationship can be estimated", "Collect repeated timestamped ticks and news evidence before drawing conclusions"],
+                ["Shared-output coordination", "Another agent owns canonical integration and the general audit", "Only branch-local files are written; handoff through Issue #86 and Issue #64/#5"],
+            ],
+        ),
+        "\n## Capture errors requiring review\n\n",
+        _table(["Area", "Type", "HTTP", "Message"], [[e.get("area"), e.get("error_type"), e.get("status"), e.get("message")] for e in evidence.get("errors", [])]),
+        "\n## Manual review checklist\n\n",
+        "- [ ] Confirm the Actions run used the intended current branch and demo secrets.\n- [ ] Confirm no POST/order/cancel request appears in the capture evidence.\n- [ ] Verify any live market ticker against Kalshi's current official series metadata.\n- [ ] Verify official sports results and provenance before any future execution.\n- [ ] Reconcile this branch-local report with the integration agent's canonical report.\n- [ ] Review synthetic/source labels before using any historical ROI.\n",
+        "\n## Integration handoff\n\n",
+        f"Issue: {ISSUE_URL}. No shared data, dashboard, registry, or canonical source file was modified by this pack.\n",
+    ]
+    if historical.get("error"):
+        lines.append("\n## Historical read error\n\n" + _table(["Type", "Message"], [[historical["error"].get("error_type"), historical["error"].get("message")]]))
+    return "".join(lines)
+
+
+def write_artifacts(
+    evidence: dict[str, Any],
+    historical: dict[str, Any] | None,
+    output_dir: str | Path,
+) -> dict[str, str]:
+    """Write content-addressed, Windows-safe JSON/Markdown/manifest artifacts."""
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    snapshot_evidence = dict(evidence)
+    if historical and historical.get("available"):
+        # Make the artifact self-contained while retaining the read-only label.
+        snapshot_evidence["historical_view"] = historical
+    snapshot_bytes = (json.dumps(snapshot_evidence, indent=2, sort_keys=True, default=str) + "\n").encode()
+    snapshot_name = unique_filename("read_only_demo_snapshot", snapshot_bytes, "json")
+    (out / snapshot_name).write_bytes(snapshot_bytes)
+
+    report_text = render_report(evidence, historical)
+    report_name = unique_filename("TRADE_ANALYSIS_AND_STRATEGY_RESEARCH", report_text.encode(), "md")
+    (out / report_name).write_text(report_text, encoding="utf-8")
+
+    limitations_text = render_limitations(evidence, historical)
+    limitations_name = unique_filename("RESEARCH_LIMITATIONS", limitations_text.encode(), "md")
+    (out / limitations_name).write_text(limitations_text, encoding="utf-8")
+
+    manifest = {
+        "schema_version": 1,
+        "session_id": SESSION_ID,
+        "issue_url": ISSUE_URL,
+        "created_utc": utc_iso(time.time()),
+        "mode": evidence["mode"],
+        "orders_placed": 0,
+        "shared_outputs_modified": False,
+        "artifacts": {
+            "snapshot": snapshot_name,
+            "trade_analysis": report_name,
+            "limitations": limitations_name,
+        },
+        "sha256": {
+            snapshot_name: hashlib.sha256(snapshot_bytes).hexdigest(),
+            report_name: hashlib.sha256(report_text.encode()).hexdigest(),
+            limitations_name: hashlib.sha256(limitations_text.encode()).hexdigest(),
+        },
+    }
+    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+    manifest_name = unique_filename("research_manifest", manifest_bytes, "json")
+    (out / manifest_name).write_bytes(manifest_bytes)
+    return {
+        "snapshot": str(out / snapshot_name),
+        "trade_analysis": str(out / report_name),
+        "limitations": str(out / limitations_name),
+        "manifest": str(out / manifest_name),
+    }
+
+
+def _mock_client() -> ReadOnlyDemoClient:
+    markets = {m["ticker"]: m for m in MOCK_MARKETS}
+    return ReadOnlyDemoClient(transport=MockKalshiTransport(markets=markets))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("live_demo", "mock"), default="mock")
+    parser.add_argument("--output-dir", default="research/arena-9d216590/artifacts")
+    parser.add_argument("--db-path", help="optional existing SQLite DB; opened mode=ro")
+    parser.add_argument("--include-sports-series", action="store_true")
+    parser.add_argument("--max-pages", type=int, default=3)
+    parser.add_argument("--series-max-pages", type=int, default=2)
+    parser.add_argument("--page-size", type=int, default=200)
+    args = parser.parse_args(argv)
+    if min(args.max_pages, args.series_max_pages, args.page_size) < 1:
+        parser.error("page counts and page size must be positive")
+
+    captured_at = time.time()
+    initial_errors: list[dict[str, Any]] = []
+    client: ReadOnlyDemoClient | None = None
+    if args.mode == "mock":
+        client = _mock_client()
+    else:
+        key_id = os.environ.get("KALSHI_KEY_ID")
+        private_key = os.environ.get("KALSHI_PRIVATE_KEY")
+        try:
+            if key_id and private_key:
+                client = ReadOnlyDemoClient(key_id=key_id, private_key_pem=private_key)
+            else:
+                client = ReadOnlyDemoClient()
+                initial_errors.append(
+                    error_record("auth", "live credentials are incomplete; authenticated check will be skipped")
+                )
+        except Exception as exc:
+            initial_errors.append(error_record("client-construction", exc))
+            # Preserve meaningful public-market research even if key parsing
+            # fails; the fallback has no signer and cannot authenticate.
+            try:
+                client = ReadOnlyDemoClient()
+            except Exception as fallback_exc:
+                initial_errors.append(error_record("client-fallback", fallback_exc))
+
+    if client is None:
+        evidence = base_evidence(args.mode, captured_at)
+        evidence["errors"] = initial_errors
+    else:
+        evidence = capture_read_only(
+            client,
+            mode=args.mode,
+            include_sports_series=args.include_sports_series,
+            max_pages=args.max_pages,
+            series_max_pages=args.series_max_pages,
+            page_size=args.page_size,
+            include_portfolio=args.mode == "live_demo",
+            captured_at=captured_at,
+            initial_errors=initial_errors,
+        )
+    historical = historical_summary(args.db_path) if args.db_path else {"available": False}
+    output_dir = Path(args.output_dir)
+    if not output_dir.is_absolute():
+        output_dir = ROOT / output_dir
+    paths = write_artifacts(evidence, historical, output_dir)
+    print(json.dumps({"evidence": {k: evidence[k] for k in ("mode", "data_class", "captured_at_utc", "coverage", "orders_placed")}, "errors": len(evidence["errors"]), "artifacts": paths}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

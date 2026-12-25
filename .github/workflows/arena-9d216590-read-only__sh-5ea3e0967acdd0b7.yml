@@ -1,0 +1,84 @@
+name: arena 9d216590 — isolated Kalshi DEMO read-only evidence
+
+# Dispatch-only on purpose: this session must not add another shared-output
+# cron writer.  The workflow uses the current branch and commits only the
+# branch-local evidence directory.  It never runs pipeline live/trade mode.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-9d216590-read-only-evidence
+  cancel-in-progress: false
+
+jobs:
+  read-only-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test/runtime dependencies
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Isolated offline safety tests
+        run: python3 -m pytest research/arena-9d216590/tests/test_read_only_research__sh-311e54efb985c24d.py -q
+      - name: Check demo secret presence without printing values
+        id: secrets
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ -z "$KALSHI_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "Demo secrets are absent; the fallback capture will be labelled SYNTHETIC_MOCK."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Demo secrets are present; values will not be printed."
+          fi
+      - name: Live read-only authentication and market capture
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 research/arena-9d216590/read_only_research__sh-0cabfab98b9fe4ec.py \
+            --mode live_demo \
+            --include-sports-series \
+            --max-pages 3 --series-max-pages 2 --page-size 200 \
+            --db-path data/savehumanity.db \
+            --output-dir research/arena-9d216590/artifacts
+      - name: Synthetic fallback when demo secrets are absent
+        if: steps.secrets.outputs.present != 'true'
+        run: |
+          python3 research/arena-9d216590/read_only_research__sh-0cabfab98b9fe4ec.py \
+            --mode mock \
+            --include-sports-series \
+            --max-pages 2 --series-max-pages 1 --page-size 200 \
+            --db-path data/savehumanity.db \
+            --output-dir research/arena-9d216590/artifacts
+      - name: Upload sanitized evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-9d216590-read-only-evidence
+          path: research/arena-9d216590/artifacts
+          if-no-files-found: warn
+      - name: Commit only branch-local evidence
+        if: always()
+        run: |
+          git config user.name "arena-9d216590-bot"
+          git config user.email "arena-9d216590-bot@users.noreply.github.com"
+          if [ -d research/arena-9d216590/artifacts ]; then
+            git add -- research/arena-9d216590/artifacts
+          fi
+          if git diff --cached --quiet; then
+            echo "No branch-local evidence changes."
+            exit 0
+          fi
+          git commit -m "read-only demo evidence arena/9d216590 [skip ci]"
+          git pull --rebase -q origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

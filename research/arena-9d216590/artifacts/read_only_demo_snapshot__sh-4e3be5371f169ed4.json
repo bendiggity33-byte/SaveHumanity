@@ -1,0 +1,1429 @@
+{
+  "authentication": {
+    "attempted": true,
+    "authenticated": true,
+    "balance": {
+      "balance": 100000,
+      "updated_ts": 1798241772
+    }
+  },
+  "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "captured_at_epoch_s": 1798241772.786,
+  "captured_at_utc": "2026-12-25T23:36:12.785637Z",
+  "coverage": {
+    "complete_universe": true,
+    "duplicate_rows_removed": 0,
+    "listings_truncated": 0,
+    "priced_markets": 3,
+    "unique_markets": 3,
+    "with_parseable_close_time": 3
+  },
+  "data_class": "SYNTHETIC_MOCK",
+  "errors": [],
+  "exchange_status": {
+    "exchange_open": true,
+    "mock": true
+  },
+  "historical_view": {
+    "available": true,
+    "correlations": {
+      "predicted_ev_vs_realized_pnl_per_contract": {
+        "alignment": "signal_id",
+        "n": 0,
+        "pearson": null
+      }
+    },
+    "database_label": "savehumanity.db",
+    "event_type_ranking": [],
+    "price_time": [
+      {
+        "correlation_seconds_to_close_vs_price": -0.977348,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 166922.31449103355,
+        "last_price_usd": 0.42,
+        "last_seconds_to_close_s": 165651.2497563362,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.254654868542586,
+        "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENATRAUTMAN82-5"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.974083,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 166922.3084115982,
+        "last_price_usd": 0.52,
+        "last_seconds_to_close_s": 165651.24420571327,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5595586941198267,
+        "ticker": "KXNFLRSHYDS-26DEC25BUFDEN-DENJCOLEMAN20-35"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.972468,
+        "first_price_usd": 0.5,
+        "first_seconds_to_close_s": 188522.2443034649,
+        "last_price_usd": 0.51,
+        "last_seconds_to_close_s": 187251.18821835518,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -0.026784813089702875,
+        "ticker": "KXNBAREB-26DEC25DENGSW-GSWCBASSEY28-6"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": 0.972369,
+        "first_price_usd": 0.045,
+        "first_seconds_to_close_s": 168720.27205634117,
+        "last_price_usd": 0.015,
+        "last_seconds_to_close_s": 167449.5890402794,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": 0.08036167756391013,
+        "ticker": "KXNBAAST-26DEC25PHILAL-PHIABONA30-6"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.970487,
+        "first_price_usd": 0.26,
+        "first_seconds_to_close_s": 168720.07850384712,
+        "last_price_usd": 0.45999999999999996,
+        "last_seconds_to_close_s": 167449.4380917549,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -0.6025990859749776,
+        "ticker": "KXNBAPRA-26DEC25PHILAL-PHIABONA30-10"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.970265,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 188522.25548410416,
+        "last_price_usd": 0.505,
+        "last_seconds_to_close_s": 187251.1975824833,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5212419355089273,
+        "ticker": "KXNBA3PT-26DEC25DENGSW-GSWGSANTOS15-5"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.967798,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 166922.309787035,
+        "last_price_usd": 0.78,
+        "last_seconds_to_close_s": 165651.24524331093,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -2.356012243611511,
+        "ticker": "KXNFLRRYDS-26DEC25BUFDEN-DENJCOLEMAN20-45"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": 0.967004,
+        "first_price_usd": 0.45999999999999996,
+        "first_seconds_to_close_s": 168720.28094029427,
+        "last_price_usd": 0.315,
+        "last_seconds_to_close_s": 167449.59657883644,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": 0.4385399141017448,
+        "ticker": "KXNBA3PT-26DEC25PHILAL-LALSMAMUKELASHVILI54-1"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": 0.966383,
+        "first_price_usd": 0.495,
+        "first_seconds_to_close_s": 166922.31703591347,
+        "last_price_usd": 0.185,
+        "last_seconds_to_close_s": 165651.252399683,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": 0.9377889504458075,
+        "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENRHARVEY12-75"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.964901,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 166922.31577825546,
+        "last_price_usd": 0.58,
+        "last_seconds_to_close_s": 165651.2510690689,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.7573220199038346,
+        "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENEENGRAM1-5"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.96425,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 166922.3196811676,
+        "last_price_usd": 0.65,
+        "last_seconds_to_close_s": 165651.25484919548,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.9707540523553306,
+        "ticker": "KXNFLREC-26DEC25BUFDEN-BUFKCOLEMAN0-1"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.961159,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 166922.32031226158,
+        "last_price_usd": 0.495,
+        "last_seconds_to_close_s": 165651.2553770542,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5055650215580347,
+        "ticker": "KXNFLREC-26DEC25BUFDEN-DENATRAUTMAN82-1"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.961115,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 188522.24362301826,
+        "last_price_usd": 0.505,
+        "last_seconds_to_close_s": 187251.18761610985,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5360672192992613,
+        "ticker": "KXNBAREB-26DEC25DENGSW-GSWCBASSEY28-4"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.961115,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 188522.24496388435,
+        "last_price_usd": 0.505,
+        "last_seconds_to_close_s": 187251.18898177147,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.536067204756302,
+        "ticker": "KXNBAREB-26DEC25DENGSW-GSWCBASSEY28-8"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.961114,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 188522.25325798988,
+        "last_price_usd": 0.505,
+        "last_seconds_to_close_s": 187251.1958744526,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5360653442127292,
+        "ticker": "KXNBAPTS-26DEC25DENGSW-GSWCBASSEY28-15"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.961114,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 188522.25391888618,
+        "last_price_usd": 0.505,
+        "last_seconds_to_close_s": 187251.1964712143,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5360652554922283,
+        "ticker": "KXNBAPTS-26DEC25DENGSW-GSWCBASSEY28-5"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.960576,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 166922.32185530663,
+        "last_price_usd": 0.65,
+        "last_seconds_to_close_s": 165651.25645399094,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.9781641378312458,
+        "ticker": "KXNFLREC-26DEC25BUFDEN-DENEENGRAM1-1"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.958836,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 188519.99694514275,
+        "last_price_usd": 0.5,
+        "last_seconds_to_close_s": 187249.37454771996,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5250891745021153,
+        "ticker": "KXNBASTOCK-26DEC25DENGSW-DENDJONES5-4"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.958821,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 168720.26346564293,
+        "last_price_usd": 0.5,
+        "last_seconds_to_close_s": 167449.58203458786,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5250138180349624,
+        "ticker": "KXNBABLKPROT-26DEC25PHILAL-PHIABONA30-1"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.95882,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 168720.27628469467,
+        "last_price_usd": 0.5,
+        "last_seconds_to_close_s": 167449.59249520302,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.525010749774713,
+        "ticker": "KXNBABLK-26DEC25PHILAL-PHIABONA30-1"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.95882,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 168720.27688527107,
+        "last_price_usd": 0.5,
+        "last_seconds_to_close_s": 167449.59316682816,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -1.5250108216286289,
+        "ticker": "KXNBABLK-26DEC25PHILAL-PHIABONA30-2"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": -0.95882,
+        "first_price_usd": 0.0,
+        "first_seconds_to_close_s": 168720.28030729294,
+        "last_price_usd": 0.67,
+        "last_seconds_to_close_s": 167449.5959188938,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": -2.043513337152251,
+        "ticker": "KXNBABLK-26DEC25PHILAL-PHITMAXEY0-2"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": 0.958715,
+        "first_price_usd": 0.505,
+        "first_seconds_to_close_s": 166921.97371459007,
+        "last_price_usd": 0.5,
+        "last_seconds_to_close_s": 165650.97121715546,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": 0.015245963238685729,
+        "ticker": "KXNFLPASSYDSPRECISE-26DEC25BUFDEN-DENBNIX10-460"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": 0.958715,
+        "first_price_usd": 0.505,
+        "first_seconds_to_close_s": 166921.97441220284,
+        "last_price_usd": 0.5,
+        "last_seconds_to_close_s": 165650.97176980972,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": 0.015245961465883017,
+        "ticker": "KXNFLPASSYDSPRECISE-26DEC25BUFDEN-DENBNIX10-461"
+      },
+      {
+        "correlation_seconds_to_close_vs_price": 0.958715,
+        "first_price_usd": 0.505,
+        "first_seconds_to_close_s": 166921.97530388832,
+        "last_price_usd": 0.5,
+        "last_seconds_to_close_s": 165650.9722750187,
+        "n": 3,
+        "reliable": false,
+        "slope_usd_per_hour": 0.01524595680477061,
+        "ticker": "KXNFLPASSYDSPRECISE-26DEC25BUFDEN-DENBNIX10-462"
+      }
+    ],
+    "ranked_trades": [],
+    "read_only": true,
+    "signals": [
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$0.004/contract; tier=Low Low tier: disagreement=0.0779 EV=$0.0037/contract edge_pct=0.029 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.057; kelly=0.057. ",
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 56,
+        "model_prob": 0.6794376870436926,
+        "passed_gates": 7,
+        "price_usd": 0.66,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNCAAM-SEED-GLKPA",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; tier=Low Low tier: disagreement=0.1633 EV=$0.0508/contract edge_pct=0.145 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.129; kelly=0.129. ",
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "PROVENANCE",
+          "AGREEMENT"
+        ],
+        "gate_count": 10,
+        "id": 55,
+        "model_prob": 0.5382170287040378,
+        "passed_gates": 8,
+        "price_usd": 0.47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-HARLAK-HAR",
+        "units": 0.25
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, AGREEMENT, RISK_LIMITS; EV=$-0.075/contract; tier=None EV=$-0.0747 <= 0 after fees; no stake; kelly=0.000. ",
+        "ev_per_contract": -0.0746673342584728,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 54,
+        "model_prob": 0.5519856657415272,
+        "passed_gates": 6,
+        "price_usd": 0.61,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNFL-SEED-MTNSUM-MTN",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.2473/contract edge_pct=0.519 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.540; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0 Kelly cross-check 0.540 > 0.35 would size up, but the standardized 1-unit cap binds by design (Kelly never sizes).",
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 53,
+        "model_prob": 0.77475,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP",
+        "units": 0.25
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.526/contract; tier=None EV=$-0.5263 <= 0 after fees; no stake; kelly=0.000. prop Jamie Example 25 edge_z=-2.63 sim_mean=3.0 line=23.0",
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 52,
+        "model_prob": 0.0012,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP025-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.1036/contract edge_pct=0.237 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.247; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 51,
+        "model_prob": 0.63105,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP",
+        "units": 0.25
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.331/contract; tier=None EV=$-0.3306 <= 0 after fees; no stake; kelly=0.000. prop Robin Sample 1 edge_z=-0.85 sim_mean=17.3 line=24.0",
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 50,
+        "model_prob": 0.19685,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP001-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$-0.024/contract; tier=None EV=$-0.0236 <= 0 after fees; no stake; kelly=0.000. ",
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 49,
+        "model_prob": 0.5734519173919344,
+        "passed_gates": 7,
+        "price_usd": 0.58,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$0.004/contract; 1 + floor(0.029*20) - floor(0.078*10) = 1, clamped [0,5]; kelly=0.057. ",
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 48,
+        "model_prob": 0.6794376870436926,
+        "passed_gates": 7,
+        "price_usd": 0.66,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "PROVENANCE",
+          "AGREEMENT"
+        ],
+        "gate_count": 10,
+        "id": 47,
+        "model_prob": 0.5382170287040378,
+        "passed_gates": 8,
+        "price_usd": 0.47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR",
+        "units": 2
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, AGREEMENT, RISK_LIMITS; EV=$-0.075/contract; edge_pct -0.095 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.0746673342584728,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 46,
+        "model_prob": 0.5519856657415272,
+        "passed_gates": 6,
+        "price_usd": 0.61,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNFL-SEED-MTNSUM-MTN",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 45,
+        "model_prob": 0.77475,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP",
+        "units": 5
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.526/contract; edge_pct -0.998 <= minimum 0.0; kelly=0.000. prop Jamie Example 25 edge_z=-2.63 sim_mean=3.0 line=23.0",
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 44,
+        "model_prob": 0.0012,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP025-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 43,
+        "model_prob": 0.63105,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP",
+        "units": 4
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.331/contract; edge_pct -0.614 <= minimum 0.0; kelly=0.000. prop Robin Sample 1 edge_z=-0.85 sim_mean=17.3 line=24.0",
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 42,
+        "model_prob": 0.19685,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP001-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$-0.024/contract; edge_pct -0.011 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 41,
+        "model_prob": 0.5734519173919344,
+        "passed_gates": 7,
+        "price_usd": 0.58,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$0.004/contract; 1 + floor(0.029*20) - floor(0.078*10) = 1, clamped [0,5]; kelly=0.057. ",
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 40,
+        "model_prob": 0.6794376870436926,
+        "passed_gates": 7,
+        "price_usd": 0.66,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "PROVENANCE",
+          "AGREEMENT"
+        ],
+        "gate_count": 10,
+        "id": 39,
+        "model_prob": 0.5382170287040378,
+        "passed_gates": 8,
+        "price_usd": 0.47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR",
+        "units": 2
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, AGREEMENT, RISK_LIMITS; EV=$-0.075/contract; edge_pct -0.095 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.0746673342584728,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 38,
+        "model_prob": 0.5519856657415272,
+        "passed_gates": 6,
+        "price_usd": 0.61,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNFL-SEED-MTNSUM-MTN",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 37,
+        "model_prob": 0.77475,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP",
+        "units": 5
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.526/contract; edge_pct -0.998 <= minimum 0.0; kelly=0.000. prop Jamie Example 25 edge_z=-2.63 sim_mean=3.0 line=23.0",
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 36,
+        "model_prob": 0.0012,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP025-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 35,
+        "model_prob": 0.63105,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP",
+        "units": 4
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.331/contract; edge_pct -0.614 <= minimum 0.0; kelly=0.000. prop Robin Sample 1 edge_z=-0.85 sim_mean=17.3 line=24.0",
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 34,
+        "model_prob": 0.19685,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP001-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$-0.024/contract; edge_pct -0.011 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 33,
+        "model_prob": 0.5734519173919344,
+        "passed_gates": 7,
+        "price_usd": 0.58,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$0.004/contract; 1 + floor(0.029*20) - floor(0.078*10) = 1, clamped [0,5]; kelly=0.057. ",
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 32,
+        "model_prob": 0.6794376870436926,
+        "passed_gates": 7,
+        "price_usd": 0.66,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "PROVENANCE",
+          "AGREEMENT"
+        ],
+        "gate_count": 10,
+        "id": 31,
+        "model_prob": 0.5382170287040378,
+        "passed_gates": 8,
+        "price_usd": 0.47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR",
+        "units": 2
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, AGREEMENT, RISK_LIMITS; EV=$-0.075/contract; edge_pct -0.095 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.0746673342584728,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 30,
+        "model_prob": 0.5519856657415272,
+        "passed_gates": 6,
+        "price_usd": 0.61,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNFL-SEED-MTNSUM-MTN",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 29,
+        "model_prob": 0.77475,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP",
+        "units": 5
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.526/contract; edge_pct -0.998 <= minimum 0.0; kelly=0.000. prop Jamie Example 25 edge_z=-2.63 sim_mean=3.0 line=23.0",
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 28,
+        "model_prob": 0.0012,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP025-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 27,
+        "model_prob": 0.63105,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP",
+        "units": 4
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.331/contract; edge_pct -0.614 <= minimum 0.0; kelly=0.000. prop Robin Sample 1 edge_z=-0.85 sim_mean=17.3 line=24.0",
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 26,
+        "model_prob": 0.19685,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP001-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$-0.024/contract; edge_pct -0.011 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 25,
+        "model_prob": 0.5734519173919344,
+        "passed_gates": 7,
+        "price_usd": 0.58,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$0.004/contract; 1 + floor(0.029*20) - floor(0.078*10) = 1, clamped [0,5]; kelly=0.057. ",
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 24,
+        "model_prob": 0.6794376870436926,
+        "passed_gates": 7,
+        "price_usd": 0.66,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "PROVENANCE",
+          "AGREEMENT"
+        ],
+        "gate_count": 10,
+        "id": 23,
+        "model_prob": 0.5382170287040378,
+        "passed_gates": 8,
+        "price_usd": 0.47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR",
+        "units": 2
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, AGREEMENT, RISK_LIMITS; EV=$-0.075/contract; edge_pct -0.095 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.0746673342584728,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 22,
+        "model_prob": 0.5519856657415272,
+        "passed_gates": 6,
+        "price_usd": 0.61,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNFL-SEED-MTNSUM-MTN",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 21,
+        "model_prob": 0.77475,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP",
+        "units": 5
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.526/contract; edge_pct -0.998 <= minimum 0.0; kelly=0.000. prop Jamie Example 25 edge_z=-2.63 sim_mean=3.0 line=23.0",
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 20,
+        "model_prob": 0.0012,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP025-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 19,
+        "model_prob": 0.63105,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP",
+        "units": 4
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.331/contract; edge_pct -0.614 <= minimum 0.0; kelly=0.000. prop Robin Sample 1 edge_z=-0.85 sim_mean=17.3 line=24.0",
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 18,
+        "model_prob": 0.19685,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP001-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$-0.024/contract; edge_pct -0.011 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 17,
+        "model_prob": 0.5734519173919344,
+        "passed_gates": 7,
+        "price_usd": 0.58,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$0.004/contract; 1 + floor(0.029*20) - floor(0.078*10) = 1, clamped [0,5]; kelly=0.057. ",
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 16,
+        "model_prob": 0.6794376870436926,
+        "passed_gates": 7,
+        "price_usd": 0.66,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "PROVENANCE",
+          "AGREEMENT"
+        ],
+        "gate_count": 10,
+        "id": 15,
+        "model_prob": 0.5382170287040378,
+        "passed_gates": 8,
+        "price_usd": 0.47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR",
+        "units": 2
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, AGREEMENT, RISK_LIMITS; EV=$-0.075/contract; edge_pct -0.095 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.0746673342584728,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 14,
+        "model_prob": 0.5519856657415272,
+        "passed_gates": 6,
+        "price_usd": 0.61,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNFL-SEED-MTNSUM-MTN",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 13,
+        "model_prob": 0.77475,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP",
+        "units": 5
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.526/contract; edge_pct -0.998 <= minimum 0.0; kelly=0.000. prop Jamie Example 25 edge_z=-2.63 sim_mean=3.0 line=23.0",
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 12,
+        "model_prob": 0.0012,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP025-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 11,
+        "model_prob": 0.63105,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP",
+        "units": 4
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.331/contract; edge_pct -0.614 <= minimum 0.0; kelly=0.000. prop Robin Sample 1 edge_z=-0.85 sim_mean=17.3 line=24.0",
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 10,
+        "model_prob": 0.19685,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP001-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$-0.024/contract; edge_pct -0.011 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 9,
+        "model_prob": 0.5734519173919344,
+        "passed_gates": 7,
+        "price_usd": 0.58,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$0.004/contract; 1 + floor(0.029*20) - floor(0.078*10) = 1, clamped [0,5]; kelly=0.057. ",
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 8,
+        "model_prob": 0.6794376870436926,
+        "passed_gates": 7,
+        "price_usd": 0.66,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "PROVENANCE",
+          "AGREEMENT"
+        ],
+        "gate_count": 10,
+        "id": 7,
+        "model_prob": 0.5382170287040378,
+        "passed_gates": 8,
+        "price_usd": 0.47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR",
+        "units": 2
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, AGREEMENT, RISK_LIMITS; EV=$-0.075/contract; edge_pct -0.095 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.0746673342584728,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 6,
+        "model_prob": 0.5519856657415272,
+        "passed_gates": 6,
+        "price_usd": 0.61,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNFL-SEED-MTNSUM-MTN",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 5,
+        "model_prob": 0.77475,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP",
+        "units": 5
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.526/contract; edge_pct -0.998 <= minimum 0.0; kelly=0.000. prop Jamie Example 25 edge_z=-2.63 sim_mean=3.0 line=23.0",
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 4,
+        "model_prob": 0.0012,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP025-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "LIQUIDITY"
+        ],
+        "gate_count": 10,
+        "id": 3,
+        "model_prob": 0.63105,
+        "passed_gates": 8,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP",
+        "units": 4
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "6/10 gates (60%); hard_ok=False; failed: PROVENANCE, EDGE_EV, LIQUIDITY, RISK_LIMITS; EV=$-0.331/contract; edge_pct -0.614 <= minimum 0.0; kelly=0.000. prop Robin Sample 1 edge_z=-0.85 sim_mean=17.3 line=24.0",
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 2,
+        "model_prob": 0.19685,
+        "passed_gates": 6,
+        "price_usd": 0.51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP001-PROP",
+        "units": 0
+      },
+      {
+        "decision": "REJECT",
+        "decision_reason": "7/10 gates (70%); hard_ok=False; failed: PROVENANCE, EDGE_EV, RISK_LIMITS; EV=$-0.024/contract; edge_pct -0.011 <= minimum 0.0; kelly=0.000. ",
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "PROVENANCE",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "gate_count": 10,
+        "id": 1,
+        "model_prob": 0.5734519173919344,
+        "passed_gates": 7,
+        "price_usd": 0.58,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR",
+        "units": 0
+      }
+    ],
+    "source_counts": {
+      "games": {
+        "SEED_SYNTHETIC": 6
+      },
+      "price_ticks_demo": 39868,
+      "trades": {}
+    },
+    "strategy_ranking": [],
+    "trades": []
+  },
+  "issue_url": "https://github.com/bendiggity33-byte/SaveHumanity/issues/86",
+  "market_listings": [
+    {
+      "duplicates": 0,
+      "label": "global",
+      "pages": 1,
+      "series_ticker": null,
+      "truncated": false
+    }
+  ],
+  "markets": [
+    {
+      "captured_at_epoch_s": 1798241772.786,
+      "category": "Crypto",
+      "close_time": "2026-12-27T00:00:00Z",
+      "event_ticker": "MOCK-CRYPTO-EVENT",
+      "last_price_usd": 0.61,
+      "league": null,
+      "open_interest": 5.0,
+      "seconds_to_close_s": 87827.214,
+      "series_ticker": "KXBTC",
+      "source": "SYNTHETIC_MOCK",
+      "status": "active",
+      "ticker": "MOCK-CRYPTO-BTC",
+      "title": "SYNTHETIC crypto contract example",
+      "volume": 20.0,
+      "yes_ask_usd": 0.62,
+      "yes_bid_usd": 0.6,
+      "yes_mid_usd": 0.61
+    },
+    {
+      "captured_at_epoch_s": 1798241772.786,
+      "category": "NBA",
+      "close_time": "2026-12-29T00:00:00Z",
+      "event_ticker": "MOCK-NBA-EVENT",
+      "last_price_usd": 0.53,
+      "league": "NBA",
+      "open_interest": 25.0,
+      "seconds_to_close_s": 260627.214,
+      "series_ticker": "KXNBAGAME",
+      "source": "SYNTHETIC_MOCK",
+      "status": "active",
+      "ticker": "MOCK-NBA-GAME",
+      "title": "SYNTHETIC NBA game example",
+      "volume": 100.0,
+      "yes_ask_usd": 0.55,
+      "yes_bid_usd": 0.51,
+      "yes_mid_usd": 0.53
+    },
+    {
+      "captured_at_epoch_s": 1798241772.786,
+      "category": "Weather",
+      "close_time": "2026-12-26T12:00:00Z",
+      "event_ticker": "MOCK-WEATHER-EVENT",
+      "last_price_usd": 0.42,
+      "league": null,
+      "open_interest": 10.0,
+      "seconds_to_close_s": 44627.214,
+      "series_ticker": "KXHIGH",
+      "source": "SYNTHETIC_MOCK",
+      "status": "active",
+      "ticker": "MOCK-WEATHER-HIGH",
+      "title": "SYNTHETIC weather threshold example",
+      "volume": 50.0,
+      "yes_ask_usd": 0.44,
+      "yes_bid_usd": 0.4,
+      "yes_mid_usd": 0.42
+    }
+  ],
+  "mode": "mock",
+  "notes": [
+    "Read-only research capture; no orders, cancellations, or portfolio writes.",
+    "Market categories are series-prefix heuristics, not verified league classifications.",
+    "One capture cannot estimate a causal time-price relationship; repeated ticks are required."
+  ],
+  "official_sports_provenance_verified": false,
+  "orders_placed": 0,
+  "portfolio": {
+    "balance": {
+      "balance": 100000,
+      "updated_ts": 1798241772
+    }
+  },
+  "schema_version": 1,
+  "session_id": "arena/9d216590-savehumanity",
+  "source_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets",
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions",
+    "https://external-api.demo.kalshi.co/trade-api/v2/portfolio/orders"
+  ],
+  "write_methods_attempted": []
+}

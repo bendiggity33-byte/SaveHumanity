@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "limitations": "RESEARCH_LIMITATIONS__sh-754e0b9af8e59bb4.md",
+    "snapshot": "read_only_demo_snapshot__sh-4e3be5371f169ed4.json",
+    "trade_analysis": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh-dc5f209484b78e79.md"
+  },
+  "created_utc": "2026-12-25T23:36:12.976399Z",
+  "issue_url": "https://github.com/bendiggity33-byte/SaveHumanity/issues/86",
+  "mode": "mock",
+  "orders_placed": 0,
+  "schema_version": 1,
+  "session_id": "arena/9d216590-savehumanity",
+  "sha256": {
+    "RESEARCH_LIMITATIONS__sh-754e0b9af8e59bb4.md": "754e0b9af8e59bb4fb03460fadabc600a973c8ec9ea366f1c26026de627ea517",
+    "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh-dc5f209484b78e79.md": "dc5f209484b78e79e9a209aa25671f6b0c4b2cf1a0e29ec142b9ec0f6b15b90d",
+    "read_only_demo_snapshot__sh-4e3be5371f169ed4.json": "4e3be5371f169ed4094c9e315e7a15bc51d45da5f348144835a4b0a27c4321ee"
+  },
+  "shared_outputs_modified": false
+}
