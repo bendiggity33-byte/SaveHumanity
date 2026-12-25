@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from savehumanity.config import Settings, ROOT
 from savehumanity.db import connect
-from savehumanity.analysis import walkforward_oos
+from savehumanity.analysis import walkforward_oos, prop_walkforward
 
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--league", default="NBA"); a = ap.parse_args()
@@ -32,6 +32,15 @@ def main() -> int:
               "This report states the numbers; the promotion decision is recorded via a new pre-registration version, never by editing history."]
     else:
         L.append("Insufficient verified finals for walk-forward scoring (need prior-games per team ≥5 and ≥10 prior home games). Live Actions collection fills this.")
+    try:
+        pw = prop_walkforward(c, a.league)
+        L += ["", f"## Player-prop walk-forward — {a.league}", "",
+              f"- Scored prop-games: {pw.get('n_scored')} · log-loss {pw.get('ll_over_model')} · Brier {pw.get('brier_over_model')} · base over-rate {pw.get('base_rate_over')}",
+              f"- 9-of-10 flagged: {pw.get('flagged_9of10')}  vs unflagged: {pw.get('unflagged')}",
+              "Question answered by this table: does the 9-of-10 flag beat its own predicted probability out-of-sample? If realized < predicted, the flag is overfit to the proxy line."]
+        wf["prop_walkforward"] = pw
+    except Exception as e:
+        L += ["", f"Prop walk-forward unavailable: {e}"]
     out = ROOT / "reports" / "BACKTEST_OOS.md"; out.write_text("\n".join(L), encoding="utf-8")
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "backtest_latest.json").write_text(json.dumps(wf, indent=2), encoding="utf-8")

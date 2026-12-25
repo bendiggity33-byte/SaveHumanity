@@ -195,3 +195,22 @@ def test_walkforward_no_leakage():
     a = [s for s in wf2["scored"]]; b = [s for s in wf3["scored"]]
     # first scored rows (same sample size window) must be identical — future change cannot alter past preds
     assert a[:3] == b[:3]
+
+def test_prop_walkforward_and_gamelog_parser():
+    from savehumanity.analysis import prop_walkforward
+    from savehumanity.data_feeds import parse_espn_gamelog
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    seed_synthetic(c, 20261225)  # 12 games/player -> 2 scored per player at min_prior=10
+    pw = prop_walkforward(c, "NBA")
+    assert pw["n_scored"] >= 10 and pw["ll_over_model"] is not None
+    fix = {"events": {"1": {"gameDate": "2026-12-01", "competitions": [{"competitors": [
+        {"athlete": {"displayName": "Jane Star"}, "statistics": [{"name": "PTS", "value": 24}, {"name": "MIN", "value": 33}, {"name": "REB", "value": 7}, {"name": "AST", "value": 5}]}]}]}}}
+    rows = parse_espn_gamelog(fix, "Jane Star", "Boston Celtics")
+    assert len(rows) == 1 and rows[0]["pts"] == 24 and rows[0]["reb"] == 7
+    assert parse_espn_gamelog({}, "X", "Y") == []
+
+def test_injury_adj_zero_without_data():
+    from savehumanity.pipeline import _injury_adj_for_team
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    adj, outs = _injury_adj_for_team(c, "Boston Celtics")
+    assert adj == 0.0 and outs == []

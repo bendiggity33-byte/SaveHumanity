@@ -182,3 +182,49 @@ def walkforward_oos(c: sqlite3.Connection, league: str = "NBA", min_prior_games:
         out["mean_disagreement"] = round(sum(s["disagreement"] for s in scored)/len(scored), 4)
         out["scored"] = scored[:5]
     return out
+
+def prop_walkforward(c: sqlite3.Connection, league: str = "NBA", min_prior: int = 10) -> dict:
+    """Leakage-free player-prop calibration: for each logged game after the first `min_prior`
+    per player, line = round2(prior-mean * 0.85) (same proxy rule as the live candidate builder,
+    computed from PRIOR games only), MC-free normal approx P(over) from prior mean/sd,
+    scored vs the realized outcome. Reports log-loss/Brier + calibration of P(over)."""
+    from .simulation import norm_cdf
+    rows = c.execute("SELECT * FROM player_game_log WHERE league=? ORDER BY player, game_date", (league,)).fetchall()
+    by: dict[str, list] = {}
+    for r in rows: by.setdefault(r["player"], []).append(r)
+    scored = []
+    for player, games in by.items():
+        for i in range(min_prior, len(games)):
+            prior = [g["pts"] for g in games[:i] if g["pts"] is not None]
+            if len(prior) < min_prior: continue
+            mean = sum(prior)/len(prior)
+            sd = (sum((x-mean)**2 for x in prior)/len(prior))**0.5 or 5.0
+            line = round(mean*0.85*2)/2
+            p_over = 1 - norm_cdf((line-mean)/max(sd, 0.5))
+            y = 1 if games[i]["pts"] > line else 0
+            cleared_prior = sum(1 for x in prior[-10:] if x > line)
+            scored.append({"player": player, "date": games[i]["game_date"], "line": line,
+                           "p_over": p_over, "y": y, "cleared_prior10": cleared_prior})
+    def ll(p, y):
+        p = min(max(p, 1e-9), 1-1e-9); return -(y*math.log(p)+(1-y)*math.log(1-p))
+    out = {"league": league, "n_scored": len(scored), "source": "walkforward-prior-games-only",
+           "source_rows_note": "player_game_log (see source column in DB)"}
+    if scored:
+        out["ll_over_model"] = sum(ll(s["p_over"], s["y"]) for s in scored)/len(scored)
+        out["brier_over_model"] = sum((s["p_over"]-s["y"])**2 for s in scored)/len(scored)
+        out["base_rate_over"] = round(sum(s["y"] for s in scored)/len(scored), 4)
+        # Does the 9-of-10 flag actually predict? Compare realized over-rate for flagged vs not.
+        flagged = [s for s in scored if s["cleared_prior10"] >= 9]
+        unflagged = [s for s in scored if s["cleared_prior10"] < 9]
+        out["flagged_9of10"] = {"n": len(flagged), "realized_over_rate": round(sum(s["y"] for s in flagged)/len(flagged),4) if flagged else None,
+                                "mean_pred": round(sum(s["p_over"] for s in flagged)/len(flagged),4) if flagged else None}
+        out["unflagged"] = {"n": len(unflagged), "realized_over_rate": round(sum(s["y"] for s in unflagged)/len(unflagged),4) if unflagged else None}
+        bins = []
+        for lo in (0.0,0.2,0.4,0.5,0.6,0.8):
+            hi = lo+ (0.2 if lo in (0.0,0.2,0.8) else 0.1)
+            grp = [s for s in scored if lo <= s["p_over"] < hi]
+            if grp: bins.append({"bin": f"{lo:.1f}-{hi:.1f}", "n": len(grp),
+                                 "mean_pred": round(sum(s["p_over"] for s in grp)/len(grp),4),
+                                 "empirical": round(sum(s["y"] for s in grp)/len(grp),4)})
+        out["calibration"] = bins
+    return out

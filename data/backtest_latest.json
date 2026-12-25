@@ -108,5 +108,37 @@
       "blend": 0.3856848756183807,
       "disagreement": 0.0636774435444536
     }
-  ]
+  ],
+  "prop_walkforward": {
+    "league": "NBA",
+    "n_scored": 48,
+    "source": "walkforward-prior-games-only",
+    "source_rows_note": "player_game_log (see source column in DB)",
+    "ll_over_model": 0.5888308258368425,
+    "brier_over_model": 0.19562802596456885,
+    "base_rate_over": 0.75,
+    "flagged_9of10": {
+      "n": 10,
+      "realized_over_rate": 0.7,
+      "mean_pred": 0.799
+    },
+    "unflagged": {
+      "n": 38,
+      "realized_over_rate": 0.7632
+    },
+    "calibration": [
+      {
+        "bin": "0.6-0.7",
+        "n": 13,
+        "mean_pred": 0.6723,
+        "empirical": 0.6923
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 11,
+        "mean_pred": 0.8397,
+        "empirical": 0.7273
+      }
+    ]
+  }
 }

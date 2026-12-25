@@ -10,7 +10,7 @@ from .config import Settings, LEAGUES, KALSHI_CATEGORIES, ROOT
 from .db import connect, jdump, log_limitation
 from .kalshi_client import KalshiDemoClient, deterministic_client_order_id
 from .simulation import (TeamInput, estimate_matchup, market_anchor_blend, luck_zscore,
-                         player_points_mc, over_prob, gaussian_copula_joint, naive_product, injury_adjustment)
+                         player_points_mc, over_prob, gaussian_copula_joint, naive_product, injury_adjustment, quarter_winprob_path)
 from .strategy import (default_strategies, evaluate_gates, gates_allow_trade, ev_per_contract,
                        stake_units, contracts_for_units, break_even_prob, canonical, sha256_hex)
 from .ledger import seal_pick, verify_chain
@@ -246,6 +246,27 @@ def review_exits(c: sqlite3.Connection) -> list[dict]:
                 flagged.append({"trade_id": r["trade_id"], "event_key": r["event_key"], "note": note})
     c.commit(); return flagged
 
+
+def _injury_adj_for_team(c: sqlite3.Connection, team: str) -> tuple[float, list]:
+    """Expected-points adjustment from latest injury batch: OUT players' production redistributed
+    to teammates (injury_adjustment). Returns (adj_pts, out_names). Roster from player_game_log
+    last-10 averages; unknown roster -> adj 0 (never invents an adjustment)."""
+    try:
+        latest = c.execute("SELECT MAX(fetched_epoch) m FROM injuries").fetchone()
+        if not latest or not latest["m"]: return 0.0, []
+        outs = c.execute("SELECT player, status FROM injuries WHERE fetched_epoch=? AND team=? AND status='Out'", (latest["m"], team)).fetchall()
+        if not outs: return 0.0, []
+        roster = []
+        for r in c.execute("SELECT player, AVG(pts) p, AVG(minutes) m FROM player_game_log WHERE team=? GROUP BY player", (team,)):
+            roster.append({"name": r["player"], "minutes": r["m"] or 24.0, "pts_per_game": r["p"] or 10.0, "usage": (r["p"] or 10.0)})
+        avg = {x["name"]: x for x in roster}
+        out_players = [avg[o["player"]] for o in outs if o["player"] in avg]
+        if not out_players or not roster: return 0.0, [o["player"] for o in outs]
+        res = injury_adjustment(out_players, roster)
+        return float(res["adj_pts"]), [x["name"] for x in out_players]
+    except Exception:
+        return 0.0, []
+
 # ---------- main cycle ----------
 def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = None) -> dict:
     c = connect(settings.db_path)
@@ -346,9 +367,12 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
     for g in slate:
         if g["home_team"] not in teams or g["away_team"] not in teams: continue
         rt = data_feeds.rest_and_travel(c, "NBA", g["date"] or utcnow().date().isoformat(), g["home_team"], g["away_team"])
+        adj_h, out_h = _injury_adj_for_team(c, g["home_team"])
+        adj_a, out_a = _injury_adj_for_team(c, g["away_team"])
         est = estimate_matchup(teams[g["home_team"]], teams[g["away_team"]], margin_sd=sd, league_home_win_rate=hwr,
                                rest_home=rt["rest_home_days"], rest_away=rt["rest_away_days"],
-                               travel_home_mi=rt["travel_home_mi"], travel_away_mi=rt["travel_away_mi"])
+                               travel_home_mi=rt["travel_home_mi"], travel_away_mi=rt["travel_away_mi"],
+                               injury_adj_home_pts=adj_h, injury_adj_away_pts=adj_a)
         # market prob: latest Kalshi tick for a ticker containing team last names, else synthetic mid near blend (labelled)
         mkt_row = c.execute("SELECT yes_mid FROM price_ticks WHERE yes_mid IS NOT NULL ORDER BY ts_epoch DESC LIMIT 1").fetchone()
         synthetic_market = not (mkt_row and espn_ok)
@@ -367,7 +391,9 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
                 "stake_units":units,"strategy_id":"SH-FULLGAME-EDGE","tip_epoch":tip_epoch,"surface":"bet",
                 "backed_team": g["home_team"] if side_home else g["away_team"],
                 "exp_home_pts":est.exp_home_pts,"exp_away_pts":est.exp_away_pts,"market_p_synthetic":synthetic_market,
-                "anchor_weight_model":w_model,"rest":rt}
+                "anchor_weight_model":w_model,"rest":rt,
+                "injury_adj_home_pts":adj_h,"injury_adj_away_pts":adj_a,"injury_out_home":out_h,"injury_out_away":out_a,
+                "quarter_winprob_path_home": [round(x, 4) for x in quarter_winprob_path(est.exp_margin, sd)]}
         sealed = seal_pick(c, pick)
         ctx = {"stats_source_ok": True, "schedule_source_ok": espn_ok or str(g["source"]).startswith("synthetic"),
                "data_age_hours": stats_age_h, "edge":edge,"ev_per_unit":ev,

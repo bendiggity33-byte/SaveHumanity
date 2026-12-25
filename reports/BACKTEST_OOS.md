@@ -28,3 +28,9 @@ Leakage-free: every prediction uses only games before it. See docs/SCIENTIFIC_ME
 
 ## Verdict vs promotion rule (docs/SCIENTIFIC_METHOD.md)
 Promote only if n≥100, blend log-loss < min(A,B), and calibration bins (n≥20) within 0.08. This report states the numbers; the promotion decision is recorded via a new pre-registration version, never by editing history.
+
+## Player-prop walk-forward — NBA
+
+- Scored prop-games: 48 · log-loss 0.5888308258368425 · Brier 0.19562802596456885 · base over-rate 0.75
+- 9-of-10 flagged: {'n': 10, 'realized_over_rate': 0.7, 'mean_pred': 0.799}  vs unflagged: {'n': 38, 'realized_over_rate': 0.7632}
+Question answered by this table: does the 9-of-10 flag beat its own predicted probability out-of-sample? If realized < predicted, the flag is overfit to the proxy line.

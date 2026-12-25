@@ -187,3 +187,57 @@ def store_injury_batch(c: sqlite3.Connection, rows: list[dict], pdf_path: str, p
                   (now, ch.get("player"), ch.get("team"), ch.get("from"), ch.get("to"), f"diff:{pdf_path}"))
     c.commit()
     return changes
+
+# ---------- ESPN athlete gamelogs (player props inputs; defensive best-effort) ----------
+def parse_espn_gamelog(data: dict, player: str, team: str, league: str = "NBA") -> list[dict]:
+    """Parse ESPN gamelog JSON -> normalized rows. Pure function (unit-tested with fixtures).
+    ESPN shape (observed): {events: {eventId: {gameResult, competitions:[{competitors:[{athlete, stats:[...]}]}]}}}
+    variations are tolerated; unparseable payloads yield []."""
+    rows = []
+    if not isinstance(data, dict): return rows
+    events = data.get("events") or {}
+    # stats labels vary by sport; NBA gamelog uses names like 'PTS','MIN','REB','AST' in stat dicts or categories.
+    def statmap(comp_stats):
+        out = {}
+        for s in comp_stats or []:
+            if isinstance(s, dict):
+                name = (s.get("name") or s.get("label") or "").upper()
+                try: out[name] = float(s.get("value")) if s.get("value") is not None else None
+                except Exception: pass
+        return out
+    items = events.values() if isinstance(events, dict) else (events if isinstance(events, list) else [])
+    for ev in items:
+        if not isinstance(ev, dict): continue
+        date = str(ev.get("gameDate") or ev.get("date") or "")[:10]
+        for comp in ev.get("competitions", []) or []:
+            for c_ in comp.get("competitors", []) or []:
+                ath = c_.get("athlete") or {}
+                if (ath.get("displayName") or player) != player and ath.get("displayName"):
+                    continue
+                sm = statmap(c_.get("statistics") or c_.get("stats"))
+                # category-based shape: [{'name':'PTS','displayValue':'24'}, ...] handled by statmap via value/displayValue fallback below
+                if not sm:
+                    for s in c_.get("statistics", []) or []:
+                        if isinstance(s, dict) and s.get("name"):
+                            try: sm[str(s["name"]).upper()] = float(s.get("displayValue") or s.get("value") or 0)
+                            except Exception: pass
+                if sm.get("PTS") is None: continue
+                rows.append({"league": league, "player": player, "team": team, "game_date": date,
+                             "minutes": sm.get("MIN"), "pts": sm.get("PTS"), "reb": sm.get("REB"), "ast": sm.get("AST")})
+    rows.sort(key=lambda r: r["game_date"])
+    return rows
+
+def fetch_player_gamelog(athlete_id: str, player: str, team: str, league: str = "NBA", season: int = 2026) -> dict:
+    slug = LEAGUES[league]["espn_slug"]
+    url = f"{ESPN_BASE}/{slug}/athletes/{athlete_id}/gamelog?season={season}"
+    data, meta = fetch_json(url)
+    rows = parse_espn_gamelog(data, player, team, league) if data else []
+    return {"rows": rows, "meta": meta, "url": url, "ok": bool(rows)}
+
+def store_player_rows(c: sqlite3.Connection, rows: list[dict], source: str = "espn-gamelog"):
+    n = 0
+    for r in rows:
+        c.execute("INSERT INTO player_game_log(league,player,team,game_date,minutes,pts,reb,ast,source,fetched_epoch) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                  (r["league"], r["player"], r["team"], r["game_date"], r.get("minutes"), r.get("pts"), r.get("reb"), r.get("ast"), source, time.time()))
+        n += 1
+    c.commit(); return n
