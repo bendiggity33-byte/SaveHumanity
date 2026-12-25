@@ -1,0 +1,15 @@
+{
+  "prereg_id": "PREREG-PARLAY-9OF10-V1",
+  "created_utc": "2026-12-25T15:00:00Z",
+  "universe": "Daily NBA player props with >= 9/10 recent hit rate on active slate",
+  "signal": "Gaussian-copula correlated price using measured rho vs naive product price",
+  "thresholds": {
+    "min_last10_hits": 9,
+    "min_ev_vs_naive_usd": 0.01,
+    "min_gate_ratio": 0.75
+  },
+  "sizing_rule": "Max 0.35 units exploratory cap per multi-leg parlay",
+  "settlement_rule": "Official NBA.com box score stats; DNP void per Kalshi contract rules",
+  "freeze_sha256": "3f62dd4e32cceba762bf61bd3b8dbb553f49e85a43de568e90913f5fb349ada0",
+  "frozen": true
+}

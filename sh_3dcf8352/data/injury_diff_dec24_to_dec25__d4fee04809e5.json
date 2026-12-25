@@ -1,0 +1,91 @@
+{
+  "diff_id": "IR-DIFF-929f733fa37c60c7",
+  "previous_report_id": "NBA-IR-2026-12-24-2000ET",
+  "previous_pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-24_08_00PM.pdf",
+  "previous_revision_et": "2026-12-24 08:00 PM ET",
+  "current_report_id": "NBA-IR-2026-12-25-0800ET",
+  "current_pdf_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf",
+  "current_revision_et": "2026-12-25 08:00 AM ET",
+  "retrieved_utc": "2026-12-25T21:10:00Z",
+  "total_entries_prev": 35,
+  "total_entries_curr": 34,
+  "change_count": 7,
+  "changes": [
+    {
+      "team": "GSW",
+      "player": "Green, Draymond",
+      "game": "DEN@GSW",
+      "change_type": "CLEARED_OR_REMOVED",
+      "old_status": "Probable",
+      "new_status": "REMOVED_FROM_REPORT",
+      "reason": "Left Abdominal Injury Management",
+      "impact_estimate": null
+    },
+    {
+      "team": "GSW",
+      "player": "Melton, De'Anthony",
+      "game": "DEN@GSW",
+      "change_type": "CLEARED_OR_REMOVED",
+      "old_status": "Out",
+      "new_status": "REMOVED_FROM_REPORT",
+      "reason": "Left Knee Injury Management",
+      "impact_estimate": null
+    },
+    {
+      "team": "LAL",
+      "player": "Doncic, Luka",
+      "game": "PHI@LAL",
+      "change_type": "NEW_SUBMISSION",
+      "old_status": "NOT_LISTED",
+      "new_status": "Out",
+      "reason": "Right Quadriceps Contusion",
+      "impact_estimate": {
+        "spread_impact_pts": -7.2,
+        "wp_swing_est": -0.23,
+        "teammate_usage_boost_pct": 14.0,
+        "minutes_vacated": 36.5
+      }
+    },
+    {
+      "team": "LAL",
+      "player": "Grimes, Quentin",
+      "game": "PHI@LAL",
+      "change_type": "NEW_SUBMISSION",
+      "old_status": "NOT_LISTED",
+      "new_status": "Available",
+      "reason": "Right Finger Splint",
+      "impact_estimate": null
+    },
+    {
+      "team": "LAL",
+      "player": "Thiero, Adou",
+      "game": "PHI@LAL",
+      "change_type": "NEW_SUBMISSION",
+      "old_status": "NOT_LISTED",
+      "new_status": "Available",
+      "reason": "Face Mask",
+      "impact_estimate": null
+    },
+    {
+      "team": "LAL",
+      "player": "__TEAM_SUBMISSION__",
+      "game": "PHI@LAL",
+      "change_type": "CLEARED_OR_REMOVED",
+      "old_status": "NOT_YET_SUBMITTED",
+      "new_status": "REMOVED_FROM_REPORT",
+      "reason": "Pending filing",
+      "impact_estimate": null
+    },
+    {
+      "team": "OKC",
+      "player": "Sorber, Thomas",
+      "game": "OKC@MIN",
+      "change_type": "CLEARED_OR_REMOVED",
+      "old_status": "Out",
+      "new_status": "REMOVED_FROM_REPORT",
+      "reason": "Right Knee Surgery",
+      "impact_estimate": null
+    }
+  ],
+  "notes": "LAL transitioned from NOT YET SUBMITTED on Dec 24 08:00 PM ET to submitting Luka Doncic (Out) on Dec 25 08:00 AM ET, driving the ~23c implied win-probability swing on PHI@LAL. Note: Draymond Green (Probable -> removed) and De'Anthony Melton / Thomas Sorber were omitted from search-indexed excerpts of the Dec 25 08:00 AM PDF; automated GitHub Actions PDF parser verifies full raw binary pages directly."
+}

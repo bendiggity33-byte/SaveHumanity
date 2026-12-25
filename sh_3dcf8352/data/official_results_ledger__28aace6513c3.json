@@ -1,0 +1,112 @@
+{
+  "official_results": [
+    {
+      "game_id": "NFL-20261224-HOU-PHI",
+      "league": "NFL",
+      "date": "2026-12-24",
+      "away_team": "HOU",
+      "home_team": "PHI",
+      "away_final": 17,
+      "home_final": 13,
+      "quarter_scores": {
+        "Q1": "7-0",
+        "Q2": "3-7",
+        "Q3": "0-3",
+        "Q4": "7-3"
+      },
+      "verified": true,
+      "settlement_stamp_utc": "2026-12-25T05:00:00Z",
+      "source_url": "https://www.philadelphiaeagles.com/news/game-recap-texans-vs-eagles-nfl-week-16-2026-thursday-night-football-christmas-eve"
+    },
+    {
+      "game_id": "NBA-20261225-SAS-NYK",
+      "league": "NBA",
+      "date": "2026-12-25",
+      "away_team": "SAS",
+      "home_team": "NYK",
+      "away_final": 93,
+      "home_final": 91,
+      "quarter_scores": {
+        "Q1": "21-18",
+        "Q2": "33-24",
+        "Q3": "14-19",
+        "Q4": "25-30"
+      },
+      "verified": true,
+      "settlement_stamp_utc": "2026-12-25T20:25:00Z",
+      "source_url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
+    }
+  ],
+  "hash_chain_ledger": {
+    "schema_version": "1.0.0",
+    "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "verification": {
+      "valid": true,
+      "entry_count": 4,
+      "settled_count": 0,
+      "head_hash": "ce6ea17da77a792e768fc0b87f0590b6889a406305d9b17c4c2fc7da7200199e"
+    },
+    "entries": [
+      {
+        "seq": 1,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "published_at_utc": "2026-12-25T16:30:00Z",
+        "pick": {
+          "trade_id": "TRD-NBA-20261225-MIA-BOS",
+          "event_id": "NBA-20261225-MIA-BOS",
+          "selection": "BOS ML (MIA@BOS)",
+          "price_usd": 0.67,
+          "units": 0.162,
+          "gate_digest": "7fbd3be46ff2"
+        },
+        "entry_hash": "acb5ef116daa7c9ae2c5f767ffe98fca07ee91b4f9b5e4fd3b8cad4bc811a205",
+        "settlement": null
+      },
+      {
+        "seq": 2,
+        "prev_hash": "acb5ef116daa7c9ae2c5f767ffe98fca07ee91b4f9b5e4fd3b8cad4bc811a205",
+        "published_at_utc": "2026-12-25T16:30:00Z",
+        "pick": {
+          "trade_id": "TRD-NBA-20261225-OKC-MIN",
+          "event_id": "NBA-20261225-OKC-MIN",
+          "selection": "MIN ML (OKC@MIN)",
+          "price_usd": 0.623,
+          "units": 0.248,
+          "gate_digest": "422a309a2baf"
+        },
+        "entry_hash": "859fc89b0a521a81228b00edb79d70ecbc3b2e8afc34d3408f79c86ed9621468",
+        "settlement": null
+      },
+      {
+        "seq": 3,
+        "prev_hash": "859fc89b0a521a81228b00edb79d70ecbc3b2e8afc34d3408f79c86ed9621468",
+        "published_at_utc": "2026-12-25T16:30:00Z",
+        "pick": {
+          "trade_id": "TRD-NBA-20261225-DEN-GSW",
+          "event_id": "NBA-20261225-DEN-GSW",
+          "selection": "GSW ML (DEN@GSW)",
+          "price_usd": 0.369,
+          "units": 0.194,
+          "gate_digest": "8332fbf0fbec"
+        },
+        "entry_hash": "4487e0337a4af5da93c17a82f25510c16fc7fc817161ac20f4cae15b2a4cc444",
+        "settlement": null
+      },
+      {
+        "seq": 4,
+        "prev_hash": "4487e0337a4af5da93c17a82f25510c16fc7fc817161ac20f4cae15b2a4cc444",
+        "published_at_utc": "2026-12-25T17:15:00Z",
+        "pick": {
+          "trade_id": "TRD-NFL-20261225-GB-CHI-U48",
+          "event_id": "NFL-20261225-GB-CHI",
+          "selection": "GB@CHI Under 48.0 (20 mph wind)",
+          "price_usd": 0.523,
+          "units": 0.361,
+          "gate_digest": "66111ae42325"
+        },
+        "entry_hash": "ce6ea17da77a792e768fc0b87f0590b6889a406305d9b17c4c2fc7da7200199e",
+        "settlement": null
+      }
+    ]
+  }
+}
