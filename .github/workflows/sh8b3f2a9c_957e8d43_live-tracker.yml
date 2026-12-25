@@ -12,11 +12,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - name: Poll cycles (markets/candlesticks, >=$0.10 sharp-move flags + news search links)
+      - name: Poll cycles (open markets -> time-price rows; track until resolved yes/no)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python3 system/sh8b3f2a9c_e08a1218_main.py track-live | tee track-summary.json
+      - name: WebSocket capture (30s, signed demo handshake; paper-safe without secrets)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 system/sh8b3f2a9c_e08a1218_main.py ws-capture --seconds 30 | tee ws-summary.json || true
       - name: Commit time-price series
         run: |
           git config user.name "github-actions[bot]"

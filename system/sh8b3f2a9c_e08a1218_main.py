@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sh8b3f2a9c_0b133c93_config as cfg
 import sh8b3f2a9c_898d2519_kalshi_client as kc
+import sh8b3f2a9c_63e37a93_kalshi_ws as kws
 import sh8b3f2a9c_7a1e180c_data_collectors as coll
 import sh8b3f2a9c_7ddec100_estimators as est
 import sh8b3f2a9c_79264872_simulation as sim
@@ -37,6 +38,10 @@ LEDGER_PATH = cfg.DATA_DIR / "sh8b3f2a9c_a5c6a0ca_ledger_chain.jsonl"
 TRADES_PATH = cfg.DATA_DIR / "sh8b3f2a9c_978d6d34_trades.jsonl"
 CANDIDATES_PATH = cfg.DATA_DIR / "sh8b3f2a9c_bc333aa2_candidates.jsonl"
 TIMESERIES_PATH = cfg.DATA_DIR / "sh8b3f2a9c_8753329b_time_price.jsonl"
+RESULTS_HISTORY_PATH = cfg.DATA_DIR / "sh8b3f2a9c_edecd174_results_history.jsonl"
+TRACKER_STATE_PATH = cfg.DATA_DIR / "sh8b3f2a9c_96011d8c_tracker_state.json"
+RESOLUTIONS_PATH = cfg.DATA_DIR / "sh8b3f2a9c_74c494d2_resolutions.jsonl"
+PORTFOLIO_PATH = cfg.DATA_DIR / "sh8b3f2a9c_08f7e477_portfolio_snapshots.jsonl"
 
 def append_jsonl(path: Path, obj: dict):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -49,6 +54,15 @@ def load_arenas():
         return d.get("venues_keyed_by_team_abbrev", {})
     except Exception:
         return {}
+
+def _dedupe_results(rows: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for r in rows:
+        k = r.get("game_id") or f"{r.get('league')}|{r.get('date')}|{r.get('away')}@{r.get('home')}"
+        if k in seen:
+            continue
+        seen.add(k); out.append(r)
+    return out
 
 def collect_all(args) -> dict:
     log = []
@@ -64,6 +78,10 @@ def collect_all(args) -> dict:
                             "home_linescores": g.get("home_linescores"), "away_linescores": g.get("away_linescores")})
     fx = snapshot.get("synthetic_fixtures", {})
     results += list(fx.get("results", []))
+    history_rows = coll.load_results_history(RESULTS_HISTORY_PATH)
+    results += history_rows
+    log.append({"label": f"results history file ({len(history_rows)} rows)", "ok": True,
+                "retrieved_at": coll.now_iso(), "source_url": str(RESULTS_HISTORY_PATH), "error": ""})
     if not args.live_only:
         players = list(fx.get("synthetic_players", []))
         injuries = list(fx.get("injuries_synthetic", []))
@@ -88,32 +106,37 @@ def collect_all(args) -> dict:
                     if row not in results: results.append(row)
                 elif not g.get("completed"):
                     upcoming.append({**g, "fixture": False})
-    # Kalshi public markets (demo read host)
-    kalshi_markets = []
-    try:
-        mk = client.list_markets(series_ticker="KXNBAGAME", status="open", limit=20)
-        kalshi_markets = mk.get("markets", [])
-        log.append({"label": "Kalshi demo markets KXNBAGAME", "ok": True, "retrieved_at": coll.now_iso(),
-                    "source_url": cfg.KALSHI_READ_BASE + "/markets?series_ticker=KXNBAGAME&status=open", "error": ""})
-    except Exception as e:
-        log.append({"label": "Kalshi demo markets KXNBAGAME", "ok": False, "retrieved_at": coll.now_iso(),
-                    "source_url": cfg.KALSHI_READ_BASE + "/markets", "error": f"{type(e).__name__}: {e} (continuing with other sources)"})
+    # Kalshi public markets (demo read host): poll all candidate series
+    poll = coll.poll_market_prices(client, limit=50)
+    kalshi_markets = poll["markets"]
+    log.extend(poll["log"])
     # injury PDFs
     inj = coll.fetch_nba_injury_pdfs(cfg.DATA_DIR / "injuries")
     log.append({"label": "NBA injury PDFs", "ok": inj["index"].get("ok"), "retrieved_at": inj["index"].get("retrieved_at"),
                 "source_url": inj["index"]["url"], "error": inj.get("error", "")})
-    # NBA stats pages attempt (provenance)
-    st = coll.nba_stats_page("traditional")
-    log.append({"label": "NBA stats traditional page attempt", "ok": st.get("ok"), "retrieved_at": st.get("retrieved_at"),
-                "source_url": "https://stats.nba.com/stats/leagueLeaders", "error": st.get("error") or st.get("note", "")})
+    # Official NBA team-stat pages: traditional / opponent / advanced re-cut
+    stats_by_kind, team_inputs, external_diffs = {}, [], {}
+    for kind in ("traditional", "opponent", "advanced"):
+        stn = coll.fetch_nba_team_stats(kind)
+        log.append({"label": f"NBA stats {kind} page", "ok": stn.get("ok"), "retrieved_at": stn.get("retrieved_at"),
+                    "source_url": stn.get("source_url", ""), "error": stn.get("error") or stn.get("note", "")})
+        if stn.get("rows"):
+            stats_by_kind[kind] = stn["rows"]
+    if stats_by_kind:
+        team_inputs = coll.recut_team_inputs(stats_by_kind.get("traditional"), stats_by_kind.get("opponent"), stats_by_kind.get("advanced"))
+        external_diffs = {r["team"]: r["diff_recut"] for r in team_inputs if r.get("diff_recut") is not None}
     # NWS weather probe (Chicago)
     w = coll.nws_forecast(41.8781, -87.6298)
     log.append({"label": "NWS forecast Chicago", "ok": bool(w.get("ok")), "retrieved_at": w.get("retrieved_at"),
                 "source_url": w.get("source_url", "https://api.weather.gov/points/41.8781,-87.6298"), "error": w.get("error", "")})
+    results = _dedupe_results(results)
     return {"results": results, "upcoming": upcoming, "players": players, "injuries": injuries,
             "fixture_only": fixture_only and args.live_only is False and not any(not u.get("fixture") for u in upcoming),
             "stats_retrieved": stats_retrieved, "collection_log": log, "snapshot": snapshot,
-            "kalshi_markets": kalshi_markets, "injury_fetch": inj, "weather_probe": w, "client": client}
+            "kalshi_markets": kalshi_markets, "live_games": live_games,
+            "team_inputs": team_inputs, "external_diffs": external_diffs,
+            "market_poll_log": poll["log"],
+            "injury_fetch": inj, "weather_probe": w, "client": client}
 
 def run_pipeline(args) -> dict:
     cfg.DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -161,7 +184,7 @@ def run_pipeline(args) -> dict:
             settled_history=settled_history or None, exposure_usd=exposure,
             arenas=arenas, schedule=data["results"] + data["upcoming"],
             injuries=[i for i in data["injuries"] if i.get("team") in (game.get("home"), game.get("away"))],
-            existing_client_ids=existing_ids, n_sims=args.sims)
+            existing_client_ids=existing_ids, external_diffs=data.get("external_diffs") or None, n_sims=args.sims)
         # publish pick hash BEFORE tip (ledger append; hash committable)
         pick = {"ticker": ticker, "event": cand["event"], "p_model": cand["p_model_final"],
                 "price": price, "published_at": coll.now_iso(), "fixture": bool(game.get("fixture"))}
@@ -199,6 +222,19 @@ def run_pipeline(args) -> dict:
         for mv in coll.detect_sharp_moves(tp.get("rows", [])):
             sharp_moves.append({**mv, "ticker": m.get("ticker"),
                                 "news_search_url": coll.news_search_url(f"{m.get('ticker')} {m.get('title','')}")})
+    # ---- daily slate report + time-price analytics over stored series ----
+    rep.build_daily_slate_report(
+        games=data.get("live_games", []) + [u for u in data["upcoming"] if u.get("fixture")],
+        markets=data["kalshi_markets"], prop_rows=prop_rows,
+        team_inputs=data.get("team_inputs") or [], collection_log=data["collection_log"],
+        docs_dir=cfg.DOCS_DIR, retrieved_epoch=coll.ts_epoch())
+    tp_rows = []
+    if TIMESERIES_PATH.exists():
+        for line in TIMESERIES_PATH.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try: tp_rows.append(json.loads(line))
+                except Exception: pass
+    tp_analytics = coll.analyze_time_price(tp_rows)
     # ---- settlement from verified finals only ----
     verified = {f"{g['away']}@{g['home']}|{g['date']}": g for g in data["snapshot"].get("verified_finals", [])
                 if g.get("home_score") is not None and g.get("away_score") is not None}
@@ -229,13 +265,20 @@ def run_pipeline(args) -> dict:
         "# DAILY PARLAYS — players who cleared the line in 9+ of last 10\n\n" +
         (json.dumps(parlays, indent=2) if parlays else "_No player cleared 9/10 in current data._") +
         f"\n\nProp simulations (Normal vs empirical last-10):\n\n```json\n{json.dumps(prop_rows, indent=2)}\n```\n", encoding="utf-8")
+    tp_table = ("| Ticker | n obs | Span (s) | First $ | Last $ | Change $ | Diff SD | Lag-1 autocorr | Max drawdown | Sharp ≥$0.10 |\n"
+                "|" + "---|" * 10 + "\n" +
+                "\n".join(f"| {a['ticker']} | {a['n']} | {a['span_seconds']} | {a['first_price']} | {a['last_price']} | {a['change_usd']} | {a['realized_vol_diff_sd']} | {a['lag1_autocorr_diffs']} | {a['max_drawdown']} | {a['sharp_moves_ge_010']} |" for a in tp_analytics)
+                if tp_analytics else "_No time-price observations stored yet (live poll/WS in GitHub Actions populates data/sh8b3f2a9c_8753329b_time_price.jsonl)._")
     (cfg.DOCS_DIR / "sh8b3f2a9c_bb5034f2_TIME_PRICE_RELATIONSHIP.md").write_text(
         "# TIME–PRICE RELATIONSHIP\n\n" + f"Generated {coll.now_iso()}. Series stored in data/sh8b3f2a9c_8753329b_time_price.jsonl "
         f"(price USD + epoch seconds per observation, from Kalshi 1m candlesticks when reachable; "
         f"sandbox egress to Kalshi is blocked so local runs may collect 0 rows — Actions collects live).\n\n"
         f"Sharp moves >= ${cfg.SHARP_MOVE_USD}: {len(sharp_moves)}\n\n" +
         ("\n".join(f"- {m['ticker']}: ${m['from_price']}→${m['to_price']} ({m['change']}) [{m['from_ts']}..{m['to_ts']}] news: {m['news_search_url']}" for m in sharp_moves) or "_None detected this run._") +
-        "\n\n## Weather note\nSee WEATHER_MARKET_RESEARCH doc: forecast issuance/revision timestamps are aligned to candlestick ts to test revision-vs-level effects (Q6).\n", encoding="utf-8")
+        "\n\n## Analytics over stored series (price USD vs epoch seconds)\n" + tp_table +
+        "\n\nInterpretation guide: lag-1 autocorr of diffs near 0 = no simple serial edge in changes; "
+        "negative = mean reversion at sampling frequency; realized diff-SD scales with time-to-expiry (test Q3/Q6 by bucketing entries by seconds-to-expiry).\n"
+        "\n## Weather note\nSee WEATHER_MARKET_RESEARCH doc: forecast issuance/revision timestamps are aligned to candlestick ts to test revision-vs-level effects (Q6).\n", encoding="utf-8")
     (cfg.DOCS_DIR / "sh8b3f2a9c_96f47533_WEATHER_MARKET_RESEARCH.md").write_text(
         "# WEATHER MARKET RESEARCH\n\n"
         f"- NWS probe this run: ok={data['weather_probe'].get('ok')} at {data['weather_probe'].get('retrieved_at')} ({data['weather_probe'].get('error','')})\n"
@@ -259,16 +302,76 @@ def run_pipeline(args) -> dict:
            "settled": summary["n_settled"], "summary": summary, "ledger": led.verify_chain(LEDGER_PATH),
            "frozen_preregistrations": [str(p) for p in frozen], "parlays": parlays,
            "sharp_moves": len(sharp_moves), "collection_ok": sum(1 for c in data["collection_log"] if c.get("ok")),
-           "collection_total": len(data["collection_log"])}
+           "collection_total": len(data["collection_log"]),
+           "history_results": len(data["results"]), "kalshi_markets_polled": len(data["kalshi_markets"]),
+           "team_inputs_recut": len(data.get("team_inputs") or []), "time_price_observations": len(tp_rows)}
     print(json.dumps(out, indent=2)[:8000])
     return out
+
+def run_live_poll(args) -> dict:
+    """Lightweight live tracking (no simulation/trades): poll open markets,
+    append (price USD, epoch s) rows, track tickers until resolved yes/no
+    (resolution emitted once), then stop tracking resolved tickers."""
+    client = kc.KalshiDemoClient(dry_paper=getattr(args, "paper", False))
+    poll = coll.poll_market_prices(client, limit=100)
+    for row in poll["rows"]:
+        append_jsonl(TIMESERIES_PATH, row)
+    state = coll.load_json_file(TRACKER_STATE_PATH, {})
+    state, resolutions = coll.update_tracker_state(state, poll["markets"], coll.now_iso())
+    open_tickers = {m.get("ticker") for m in poll["markets"]}
+    checked = 0
+    for t, st in list(state.items()):
+        if st.get("resolved") or t in open_tickers or checked >= 100:
+            continue
+        checked += 1
+        try:
+            resp = client.get_market(t)
+            mm = resp.get("market", resp) if isinstance(resp, dict) else {}
+            if isinstance(mm, dict) and mm.get("ticker"):
+                state, res2 = coll.update_tracker_state(state, [mm], coll.now_iso())
+                resolutions.extend(res2)
+        except Exception:
+            pass  # logged via summary counts; other tickers continue
+    coll.save_json_file(TRACKER_STATE_PATH, state)
+    for r in resolutions:
+        append_jsonl(RESOLUTIONS_PATH, r)
+    out = {"ok": True, "mode": "live_poll", "markets_polled": len(poll["markets"]),
+           "rows_appended": len(poll["rows"]), "series_ok": sum(1 for c in poll["log"] if c.get("ok")),
+           "series_total": len(poll["log"]), "tracked_tickers": len(state),
+           "unresolved_tracked": sum(1 for s in state.values() if not s.get("resolved")),
+           "resolutions_this_poll": resolutions}
+    print(json.dumps(out, indent=2)[:4000])
+    return out
+
+def run_backfill(args) -> dict:
+    res = coll.backfill_results(["NBA", "NFL", "NCAAF", "NCAAM", "NCAAW"], args.days, RESULTS_HISTORY_PATH)
+    print(json.dumps(res, indent=2)[:4000])
+    return res
+
+def run_portfolio(args) -> dict:
+    client = kc.KalshiDemoClient(dry_paper=getattr(args, "paper", False))
+    snap = eng.snapshot_portfolio(client, PORTFOLIO_PATH)
+    print(json.dumps({k: snap[k] for k in snap if k not in ("positions", "fills_recent")}, indent=2)[:4000])
+    return snap
+
+def run_ws_capture(args) -> dict:
+    tickers = [t.strip() for t in (getattr(args, "tickers", "") or "").split(",") if t.strip()]
+    res = kws.capture_ws(cfg.kalshi_key_id(), cfg.kalshi_private_key_pem(),
+                         seconds=args.seconds, tickers=tickers or None, out_path=TIMESERIES_PATH)
+    print(json.dumps(res, indent=2)[:4000])
+    return res
 
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("--paper", action="store_true"); r.add_argument("--live-only", action="store_true")
     r.add_argument("--sims", type=int, default=cfg.DEFAULT_SIMS)
-    sub.add_parser("auth-check"); sub.add_parser("settle"); sub.add_parser("verify-ledger"); sub.add_parser("track-live"); sub.add_parser("daily-parlays")
+    sub.add_parser("auth-check"); sub.add_parser("settle"); sub.add_parser("verify-ledger"); sub.add_parser("daily-parlays")
+    tl = sub.add_parser("track-live"); tl.add_argument("--paper", action="store_true")
+    bf = sub.add_parser("backfill"); bf.add_argument("--days", type=int, default=7)
+    pf = sub.add_parser("portfolio"); pf.add_argument("--paper", action="store_true")
+    ws = sub.add_parser("ws-capture"); ws.add_argument("--seconds", type=float, default=30.0)
+    ws.add_argument("--tickers", default="", help="comma-separated market tickers for orderbook_delta")
     args = ap.parse_args()
     if args.cmd == "auth-check":
         client = kc.KalshiDemoClient()
@@ -282,7 +385,15 @@ def main():
         print(json.dumps(led.verify_chain(LEDGER_PATH), indent=2))
     elif args.cmd == "run":
         run_pipeline(args)
-    elif args.cmd in ("settle", "track-live", "daily-parlays"):
+    elif args.cmd == "track-live":
+        run_live_poll(args)
+    elif args.cmd == "backfill":
+        run_backfill(args)
+    elif args.cmd == "portfolio":
+        run_portfolio(args)
+    elif args.cmd == "ws-capture":
+        run_ws_capture(args)
+    elif args.cmd in ("settle", "daily-parlays"):
         args.paper = False; args.live_only = False; args.sims = cfg.DEFAULT_SIMS
         print(json.dumps(run_pipeline(args), indent=2)[:4000], f"({args.cmd} runs full pipeline incl. settlement/time-price/parlays)")
     return 0

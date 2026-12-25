@@ -1,19 +1,24 @@
 {
-  "provenance": "Arena city-centre coordinates (approximate, for travel-distance estimation only). Source for manual review: venue addresses are public; lat/lon below are city-level approximations and MUST be replaced with sourced arena coordinates (e.g. OpenStreetMap venue nodes) before travel-distance is used as a bet gate. Flagged in LIMITATIONS log.",
-  "retrieved_at": "2026-12-25",
-  "note": "Used only to compute great-circle travel distance between consecutive away games. Not used for ticket/weather claims.",
+  "provenance": {
+    "source": "OpenStreetMap Nominatim search API (Data (c) OpenStreetMap contributors, ODbL 1.0, http://osm.org/copyright). Each venue lat/lon below is the OSM way centroid returned for the named stadium/arena query; source_url per venue is the exact query used.",
+    "retrieved_at": "2026-12-25",
+    "retrieved_via": "fetch tool (sandbox egress blocks direct calls; GitHub Actions can re-verify with collectors.geocode_venue)",
+    "previous_version_note": "v1 used city-centre approximations (e.g. NY 40.7073,-74.0113). Replaced 2026-12-25 with sourced venue coordinates (NY Madison Square Garden 40.7505129,-73.9935159). PHX: 'Footprint Center' returns no OSM match (naming-rights change); current name Mortgage Matchup Center used.",
+    "usage": "Great-circle travel distance between consecutive games (estimators.rest_and_travel). Informational/regime flag; not a standalone bet gate."
+  },
   "venues_keyed_by_team_abbrev": {
-    "NY": {"city": "New York", "lat": 40.7073, "lon": -74.0113},
-    "SA": {"city": "San Antonio", "lat": 29.4271, "lon": -98.4914},
-    "CHI": {"city": "Chicago", "lat": 41.8781, "lon": -87.6298},
-    "GB": {"city": "Green Bay", "lat": 44.5133, "lon": -88.0158},
-    "DAL": {"city": "Dallas", "lat": 32.7767, "lon": -96.7970},
-    "HOU": {"city": "Houston", "lat": 29.7604, "lon": -95.3698},
-    "LAL": {"city": "Los Angeles", "lat": 34.0522, "lon": -118.2437},
-    "GS": {"city": "San Francisco", "lat": 37.7749, "lon": -122.4194},
-    "MIA": {"city": "Miami", "lat": 25.7617, "lon": -80.1918},
-    "BOS": {"city": "Boston", "lat": 42.3601, "lon": -71.0589},
-    "DEN": {"city": "Denver", "lat": 39.7392, "lon": -104.9903},
-    "PHX": {"city": "Phoenix", "lat": 33.4484, "lon": -112.0740}
+    "NY":  {"venue": "Madison Square Garden", "city": "New York", "lat": 40.7505129, "lon": -73.9935159, "osm_id": 138141251, "source_url": "https://nominatim.openstreetmap.org/search?q=Madison+Square+Garden,+New+York&format=jsonv2&limit=1"},
+    "SA":  {"venue": "Frost Bank Center", "city": "San Antonio", "lat": 29.4269205, "lon": -98.4375058, "osm_id": 25313089, "source_url": "https://nominatim.openstreetmap.org/search?q=Frost+Bank+Center,+San+Antonio&format=jsonv2&limit=1"},
+    "CHI": {"venue": "Soldier Field (NFL Bears)", "city": "Chicago", "lat": 41.8624515, "lon": -87.6167151, "osm_id": 24587933, "source_url": "https://nominatim.openstreetmap.org/search?q=Soldier+Field,+Chicago&format=jsonv2&limit=1"},
+    "CHI-NBA": {"venue": "United Center (NBA Bulls)", "city": "Chicago", "lat": 41.8806831, "lon": -87.6741851, "osm_id": 205221993, "source_url": "https://nominatim.openstreetmap.org/search?q=United+Center,+Chicago&format=jsonv2&limit=1"},
+    "GB":  {"venue": "Lambeau Field", "city": "Green Bay", "lat": 44.5009705, "lon": -88.0619681, "osm_id": 24772913, "source_url": "https://nominatim.openstreetmap.org/search?q=Lambeau+Field,+Green+Bay&format=jsonv2&limit=1"},
+    "DAL": {"venue": "American Airlines Center", "city": "Dallas", "lat": 32.7904894, "lon": -96.8102830, "osm_id": 25312698, "source_url": "https://nominatim.openstreetmap.org/search?q=American+Airlines+Center,+Dallas&format=jsonv2&limit=1"},
+    "HOU": {"venue": "Toyota Center", "city": "Houston", "lat": 29.7507473, "lon": -95.3622315, "osm_id": 25312761, "source_url": "https://nominatim.openstreetmap.org/search?q=Toyota+Center,+Houston&format=jsonv2&limit=1"},
+    "LAL": {"venue": "Crypto.com Arena", "city": "Los Angeles", "lat": 34.0429979, "lon": -118.2671352, "osm_id": 428021739, "source_url": "https://nominatim.openstreetmap.org/search?q=Crypto.com+Arena,+Los+Angeles&format=jsonv2&limit=1"},
+    "GS":  {"venue": "Chase Center", "city": "San Francisco", "lat": 37.7679001, "lon": -122.3874223, "osm_id": 579646390, "source_url": "https://nominatim.openstreetmap.org/search?q=Chase+Center,+San+Francisco&format=jsonv2&limit=1"},
+    "MIA": {"venue": "Kaseya Center", "city": "Miami", "lat": 25.7813595, "lon": -80.1879435, "osm_id": 25312625, "source_url": "https://nominatim.openstreetmap.org/search?q=Kaseya+Center,+Miami&format=jsonv2&limit=1"},
+    "BOS": {"venue": "TD Garden", "city": "Boston", "lat": 42.3662986, "lon": -71.0621622, "osm_id": 25123637, "source_url": "https://nominatim.openstreetmap.org/search?q=TD+Garden,+Boston&format=jsonv2&limit=1"},
+    "DEN": {"venue": "Ball Arena", "city": "Denver", "lat": 39.7486838, "lon": -105.0075440, "osm_id": 25312645, "source_url": "https://nominatim.openstreetmap.org/search?q=Ball+Arena,+Denver&format=jsonv2&limit=1"},
+    "PHX": {"venue": "Mortgage Matchup Center", "city": "Phoenix", "lat": 33.4460081, "lon": -112.0712386, "osm_id": 1577282988, "source_url": "https://nominatim.openstreetmap.org/search?q=Mortgage+Matchup+Center,+Phoenix&format=jsonv2&limit=1"}
   }
 }

@@ -192,5 +192,55 @@ def build_reports(*, candidates, trades, summary, parlays, sharp_moves, luck_tab
     for s in sug:
         S.append(f"## {s['id']}: {s['action']}\n- Evidence: {s['evidence']}\n- Status: {s['status']}")
     S.append("\n## Change log\n- 2026-12-25: initial system (two estimators, disagreement headline, 10 gates @75%, 1-unit sizing, hash-chained ledger, copula parlay pricing, projection/bet dashboard split).")
+    S.append("- 2026-12-25 phase-2: Kalshi WS client (signed handshake, ticker/trade/orderbook/lifecycle); lightweight live poll with once-only resolution tracking until yes/no; results backfill/history file; official 3-page NBA stats re-cut parser feeding estimator B; sourced OSM arena coordinates; demo portfolio snapshots; daily slate report (price USD + epoch seconds); time-price analytics (autocorrelation, realized vol, drawdown). Evidence: unit tests + local pipeline run; live WS/stats verification pending first Actions run with secrets (see LIMITATIONS).")
     w("sh8b3f2a9c_396e9e52_SUGGESTIONS_AND_CHANGES.md", "\n".join(S) + "\n")
     return {"suggestions": sug}
+
+PROP_KEYWORDS = ("points", "rebounds", "assists", "passing", "rushing", "receiving",
+                 "yards", "touchdown", "threes", "steals", "blocks", "sacks", "receptions")
+
+def build_daily_slate_report(*, games, markets, prop_rows, team_inputs, collection_log,
+                             docs_dir: Path, retrieved_epoch=None, generated_at=None):
+    """Daily slate: ESPN schedule/games + Kalshi full-game and prop-like markets
+    with price USD and observation time in epoch seconds. Coverage limits are
+    stated in the doc (series discovery + keyword filter), never implied complete."""
+    from datetime import datetime, timezone
+    docs_dir = Path(docs_dir); docs_dir.mkdir(parents=True, exist_ok=True)
+    generated_at = generated_at or datetime.now(timezone.utc).isoformat()
+    retrieved_epoch = retrieved_epoch if retrieved_epoch is not None else int(datetime.now(timezone.utc).timestamp())
+    L = [f"# DAILY SLATE REPORT — {generated_at[:10]}\n",
+         f"_Generated {generated_at}. Market observations at epoch seconds "
+         f"{retrieved_epoch} (Kalshi demo public poll). Prices in USD._\n"]
+    L.append("## ESPN schedule / games (official-scoreboard adapter; source per game)\n")
+    L.append(_md_table(["League", "Date", "Start UTC", "Game", "Status", "Venue", "Source"],
+                       [[g.get("league"), g.get("date"), g.get("start_utc") or g.get("date"), f"{g.get('away')} @ {g.get('home')}",
+                         g.get("status"), g.get("venue"), g.get("source_url", "")] for g in (games or [])]
+                       or [["—", "no games collected this run (see collection log below)", "", "", "", "", ""]]))
+    def _mrow(m):
+        return [m.get("ticker"), m.get("title"), m.get("status"),
+                m.get("yes_bid_dollars"), m.get("yes_ask_dollars"), m.get("last_price_dollars"),
+                m.get("volume_24h_fp"), retrieved_epoch]
+    L.append("\n## Kalshi full-game / event markets (demo public poll)\n")
+    L.append(_md_table(["Ticker", "Title", "Status", "Yes bid $", "Yes ask $", "Last $", "Vol 24h", "Obs epoch s"],
+                       [_mrow(m) for m in (markets or [])] or [["—", "no markets collected (egress/secrets; Actions collects live)", "", "", "", "", "", retrieved_epoch]]))
+    prop_markets = [m for m in (markets or []) if any(k in (m.get("title") or "").lower() or k in (m.get("ticker") or "").lower() for k in PROP_KEYWORDS)]
+    L.append("\n## Kalshi player-prop-like markets (keyword filter — discovery, not exhaustive)\n")
+    L.append(_md_table(["Ticker", "Title", "Yes bid $", "Yes ask $", "Last $", "Obs epoch s"],
+                       [[m.get("ticker"), m.get("title"), m.get("yes_bid_dollars"), m.get("yes_ask_dollars"), m.get("last_price_dollars"), retrieved_epoch] for m in prop_markets]
+                       or [["—", "none matched keyword filter this poll", "", "", "", retrieved_epoch]]))
+    L.append("\n## Audited player-prop simulations (Normal vs empirical last-10)\n")
+    L.append(_md_table(["Player", "Prop", "Line", "P(over) Normal", "P(over) last-10", "Cleared 9/10?", "Synthetic fixture?"],
+                       [[p.get("player"), p.get("prop"), p.get("line"), p.get("p_over_normal"), p.get("p_over_empirical_last10"),
+                         p.get("cleared_9_of_last_10"), p.get("synthetic")] for p in (prop_rows or [])]
+                       or [["—", "no prop inputs this run (live player logs pending; see LIMITATIONS)", "", "", "", "", ""]]))
+    L.append("\n## Official team-stat re-cut (traditional / opponent / advanced)\n")
+    L.append(_md_table(["Team", "GP", "PF/game", "PA/game", "Base diff", "Pace", "OffRtg", "DefRtg", "Rating diff", "diff_recut (model input)"],
+                       [[t.get("team"), t.get("gp"), t.get("pf_game"), t.get("pa_game"), t.get("base_diff"), t.get("pace"),
+                         t.get("off_rtg"), t.get("def_rtg"), t.get("rating_diff"), t.get("diff_recut")] for t in (team_inputs or [])]
+                       or [["—", "stats pages unreachable this run (403s logged below); estimator B falls back to results pf/pa", "", "", "", "", "", "", "", ""]]))
+    L.append("\n## Collection log\n")
+    for c in collection_log or []:
+        L.append(f"- {c.get('label')}: ok={c.get('ok')} at {c.get('retrieved_at')} {c.get('source_url','')} {c.get('error','')}".strip())
+    path = docs_dir / "sh8b3f2a9c_4850f9b7_DAILY_SLATE_REPORT.md"
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
+    return path

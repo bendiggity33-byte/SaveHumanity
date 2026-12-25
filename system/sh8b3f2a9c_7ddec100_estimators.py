@@ -86,9 +86,12 @@ class EloEstimator:
                 "n_games": len(_sorted_results(results, league))}
 
 class StatsEstimator:
-    """Independent of Elo: expected margin from pf-pa differentials."""
+    """Independent of Elo: expected margin from pf-pa differentials.
+    external_diffs (from collectors.recut_team_inputs on the official
+    traditional/opponent/advanced pages) overrides the results-derived
+    differential per team when present — that is the re-cut input path."""
     name = "B_stats_pfpa"
-    def predict(self, results, league, home, away) -> dict:
+    def predict(self, results, league, home, away, external_diffs=None) -> dict:
         edge = measured_home_edge_pts(results, league)["home_edge_pts"]
         sd = cfg.LEAGUE[league]["margin_sd"]
         agg: dict[str, dict] = {}
@@ -98,12 +101,15 @@ class StatsEstimator:
                 d = agg.setdefault(team, {"pf": 0, "pa": 0, "n": 0})
                 d["pf"] += pf; d["pa"] += pa; d["n"] += 1
         def diff(t):
+            if external_diffs and t in external_diffs and external_diffs[t] is not None:
+                return float(external_diffs[t])
             d = agg.get(t)
             return ((d["pf"] - d["pa"]) / d["n"]) if d and d["n"] else 0.0
         margin = 0.5 * (diff(home) - diff(away)) + edge
         return {"estimator": self.name, "expected_margin_home": margin,
                 "p_home_win": Phi(margin / sd),
                 "pfpa_home": diff(home), "pfpa_away": diff(away),
+                "external_diffs_used": bool(external_diffs),
                 "n_games": sum(1 for _ in _sorted_results(results, league))}
 
 def blend_with_market(p_model: float, p_market: float | None, w_model: float = 0.5) -> dict:

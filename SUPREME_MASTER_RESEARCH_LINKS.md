@@ -23,6 +23,7 @@ Base: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-save
 - TIME–PRICE RELATIONSHIP (+ ≥$0.10 sharp moves & news links): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_bb5034f2_TIME_PRICE_RELATIONSHIP.md
 - WEATHER MARKET RESEARCH (forecast vs actual vs revision): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_96f47533_WEATHER_MARKET_RESEARCH.md
 - HYPOTHESIS & SCIENTIFIC METHOD: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_f3539ed3_HYPOTHESIS_AND_SCIENTIFIC_METHOD.md
+- DAILY SLATE REPORT (games + Kalshi full-game/prop markets, price USD + epoch seconds): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_4850f9b7_DAILY_SLATE_REPORT.md
 
 ## Flagged for Review
 - LIMITATIONS & REVIEW LOG (15 tracked items; user action: set Kalshi demo secrets): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/docs/sh8b3f2a9c_a86a93dc_LIMITATIONS_AND_REVIEW_LOG.md
@@ -40,6 +41,7 @@ Base: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-save
 - dashboard (projection vs bet surfaces): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_f106ffa2_dashboard.py
 - main (orchestrator CLI): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_e08a1218_main.py
 - ledger (tamper-evident hash chain): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_b704e61f_ledger.py
+- kalshi_ws (demo WebSocket client: signed handshake, ticker/trade/orderbook/lifecycle): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_63e37a93_kalshi_ws.py
 - rename_manifest (unique hashed filenames): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_399afa56_rename_manifest.py
 - arena_coordinates.json: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_c5ccd47d_arena_coordinates.json
 - bundled_snapshot.json (verified finals + labelled fixtures): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/system/sh8b3f2a9c_c5d5b38b_bundled_snapshot.json
@@ -50,6 +52,10 @@ Base: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-save
 - Candidates (accepted+rejected reasoning): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/data/sh8b3f2a9c_bc333aa2_candidates.jsonl
 - Ledger chain: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/data/sh8b3f2a9c_a5c6a0ca_ledger_chain.jsonl
 - Time–price series (created on first live collect): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/data/sh8b3f2a9c_8753329b_time_price.jsonl
+- Results history (verified finals backfill; created on first backfill): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/data/sh8b3f2a9c_edecd174_results_history.jsonl
+- Live tracker state (created on first live poll): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/data/sh8b3f2a9c_96011d8c_tracker_state.json
+- Resolutions yes/no (created on first resolution): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/data/sh8b3f2a9c_74c494d2_resolutions.jsonl
+- Portfolio snapshots (created on first snapshot): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/data/sh8b3f2a9c_08f7e477_portfolio_snapshots.jsonl
 - Dashboard data JSON: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/dashboard/sh8b3f2a9c_970539f7_data.json
 - Dashboard HTML source: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/dashboard/sh8b3f2a9c_1a771c75_index.html
 - Pre-registrations: sim_edge_1unit https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/registry/sh8b3f2a9c_e1247b16_sim_edge_1unit__v1-2026-12-25.json · prop_9of10 https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/registry/sh8b3f2a9c_169f2bc8_prop_9of10_parlay_leg__v1-2026-12-25.json · weather https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/registry/sh8b3f2a9c_0275592c_weather_forecast_revision__v1-2026-12-25.json · time_price https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/registry/sh8b3f2a9c_d4dff042_time_price_sharp_move__v1-2026-12-25.json
@@ -60,6 +66,7 @@ Base: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-save
 - Live tracker: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/.github/workflows/sh8b3f2a9c_957e8d43_live-tracker.yml
 - Pages publish: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/.github/workflows/sh8b3f2a9c_267452bb_pages.yml
 - Settle & report: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/.github/workflows/sh8b3f2a9c_3caa907f_settle-and-report.yml
+- CI tests (push/PR): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/8b3f8f36-savehumanity/.github/workflows/sh8b3f2a9c_03609cb6_ci-tests.yml
 - All workflows: https://github.com/bendiggity33-byte/SaveHumanity/actions
 
 ## Official external sources used

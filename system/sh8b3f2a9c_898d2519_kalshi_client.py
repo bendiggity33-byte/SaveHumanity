@@ -192,10 +192,15 @@ class KalshiDemoClient:
     def auth_check(self) -> dict:
         bal = self._request("GET", cfg.KALSHI_READ_BASE, "/portfolio/balance", auth=True)
         return {"ok": True, "balance": bal, "mode": "demo-authenticated"}
+    def get_balance(self):
+        return self._request("GET", cfg.KALSHI_READ_BASE, "/portfolio/balance", auth=True)
     def get_positions(self):
         return self._request("GET", cfg.KALSHI_READ_BASE, "/portfolio/positions", auth=True)
     def get_fills(self):
         return self._request("GET", cfg.KALSHI_READ_BASE, "/portfolio/fills", auth=True)
+    def get_market(self, ticker: str):
+        """Public single-market read (used to check tracked tickers for resolution)."""
+        return self.public_get(f"/markets/{ticker}")
 
     def place_order(self, ticker: str, side: str, count: float, price: float,
                     client_order_id: str | None = None, dry_run: bool = False) -> dict:

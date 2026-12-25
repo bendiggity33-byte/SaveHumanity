@@ -10,6 +10,8 @@ import sh8b3f2a9c_692d2007_validation as val
 import sh8b3f2a9c_904d1cbe_strategies as strat
 import sh8b3f2a9c_8b1d5ef1_trading_engine as eng
 import sh8b3f2a9c_7a1e180c_data_collectors as coll
+import sh8b3f2a9c_63e37a93_kalshi_ws as kws
+import sh8b3f2a9c_c86ff9ba_reporting as repmod
 
 RESULTS = [
     {"league":"NBA","date":"2026-12-20","home":"NY","away":"SA","home_score":104,"away_score":101},
@@ -159,6 +161,144 @@ class TestLedgerAndDedup(unittest.TestCase):
         raw = kc.ed25519_sign(bytes(range(32)), b"test-message")
         self.assertEqual(len(raw), 64)
         self.assertEqual(len(base64.b64encode(raw).decode()), 88)
+
+class TestWebSocket(unittest.TestCase):
+    def test_accept_vector_rfc6455(self):
+        self.assertEqual(kws.compute_accept("dGhlIHNhbXBsZSBub25jZQ=="), "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=")
+
+    def test_frame_roundtrip_masked_and_unmasked(self):
+        payload = b'{"type":"ticker","msg":{"market_ticker":"T1"}}'
+        p = kws.FrameParser()
+        frames = p.feed(kws.encode_frame(payload, mask=True, mask_key=b"\x01\x02\x03\x04"))
+        self.assertEqual(frames, [(kws.OP_TEXT, payload)])
+        p2 = kws.FrameParser()
+        frames2 = p2.feed(kws.encode_frame(payload, mask=False))
+        self.assertEqual(frames2, [(kws.OP_TEXT, payload)])
+
+    def test_frame_fragmentation_reassembled(self):
+        p = kws.FrameParser()
+        blob = kws.encode_frame(b"Hello, ", opcode=kws.OP_TEXT, mask=False, fin=False)
+        blob += kws.encode_frame(b"World", opcode=kws.OP_CONT, mask=False, fin=True)
+        self.assertEqual(p.feed(blob), [(kws.OP_TEXT, b"Hello, World")])
+
+    def test_subscribe_payload_and_auth_headers(self):
+        sub = kws.build_subscribe(3, ["ticker", "trade"], ["KXBTC-1"])
+        self.assertEqual(sub["cmd"], "subscribe")
+        self.assertEqual(sub["params"]["market_tickers"], ["KXBTC-1"])
+        # deterministic Ed25519 PEM from a known seed (PKCS8 prefix + seed)
+        import base64 as _b64
+        der = bytes.fromhex("302e020100300506032b657004220420") + bytes(range(32))
+        b64 = _b64.b64encode(der).decode()
+        pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(b64[i:i+64] for i in range(0, len(b64), 64)) + "\n-----END PRIVATE KEY-----\n"
+        h = kws.ws_auth_headers("key-123", pem, ts_ms=1700000000000)
+        self.assertEqual(h["KALSHI-ACCESS-TIMESTAMP"], "1700000000000")
+        self.assertEqual(len(_b64.b64decode(h["KALSHI-ACCESS-SIGNATURE"])), 64)
+
+    def test_normalize_ticker_and_trade(self):
+        row = kws.normalize_message({"type": "ticker", "seq": 7, "msg": {"market_ticker": "T1",
+            "yes_bid_dollars": "0.4000", "yes_ask_dollars": "0.4400", "last_price_dollars": "0.4300"}}, ts_epoch=99)
+        self.assertEqual(row["ticker"], "T1"); self.assertAlmostEqual(row["price_usd"], 0.43); self.assertEqual(row["ts"], 99)
+        tr = kws.normalize_message({"type": "trade", "msg": {"market_ticker": "T1", "price_dollars": "0.4500", "count_fp": "3.00"}}, ts_epoch=100)
+        self.assertAlmostEqual(tr["price_usd"], 0.45)
+        ob = kws.normalize_message({"type": "orderbook_snapshot", "msg": {"market_ticker": "T1",
+            "yes_dollars_fp": [["0.4000", "10.00"], ["0.4200", "5.00"]]}}, ts_epoch=101)
+        self.assertAlmostEqual(ob["price_usd"], 0.42)
+
+    def test_capture_paper_without_credentials(self):
+        res = kws.capture_ws("", "", seconds=1)
+        self.assertFalse(res["ok"]); self.assertEqual(res["mode"], "paper")
+
+class TestCollectorsPhase2(unittest.TestCase):
+    def test_poll_and_tracker_resolution_once(self):
+        class FakeClient:
+            def list_markets(self, series_ticker=None, status="open", limit=100):
+                return {"markets": [{"ticker": "T1", "title": "t", "status": "active", "result": "",
+                                     "yes_ask_dollars": "0.5500", "yes_bid_dollars": "0.5300",
+                                     "last_price_dollars": "0.5400", "volume_24h_fp": "10.00"}]}
+        poll = coll.poll_market_prices(FakeClient(), series_tickers=["KXTEST"], limit=5)
+        self.assertEqual(len(poll["rows"]), 1); self.assertAlmostEqual(poll["rows"][0]["price_usd"], 0.55)
+        state, res = coll.update_tracker_state({}, poll["markets"], "2026-12-25T00:00:00Z")
+        self.assertEqual(res, []); self.assertFalse(state["T1"]["resolved"])
+        resolved = [{"ticker": "T1", "title": "t", "status": "determined", "result": "yes", "yes_ask_dollars": "1.0000"}]
+        state, res = coll.update_tracker_state(state, resolved, "2026-12-25T01:00:00Z")
+        self.assertEqual(len(res), 1); self.assertEqual(res[0]["resolved_yes_no"], "yes")
+        state, res2 = coll.update_tracker_state(state, resolved, "2026-12-25T02:00:00Z")
+        self.assertEqual(res2, [])  # emitted exactly once
+
+    def test_backfill_dedupes(self):
+        def fake_fetcher(league, date_str):
+            return {"ok": True, "games": [{"game_id": "g1", "league": league, "date": "2026-12-20",
+                    "home": "NY", "away": "SA", "home_score": 100, "away_score": 99,
+                    "home_linescores": [25, 25, 25, 25], "away_linescores": [24, 25, 25, 25],
+                    "completed": True, "status": "STATUS_FINAL"}]}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "hist.jsonl"
+            r1 = coll.backfill_results(["NBA"], 1, p, fetcher=fake_fetcher)
+            r2 = coll.backfill_results(["NBA"], 1, p, fetcher=fake_fetcher)
+            self.assertEqual(r1["added_to_history"], 1); self.assertEqual(r2["added_to_history"], 0)
+            self.assertEqual(len(coll.load_results_history(p)), 1)
+
+    def test_stats_recut_and_estimator_external_diff(self):
+        trad = [{"TEAM_ABBREVIATION": "NY", "GP": 10, "PTS": 1150},
+                {"TEAM_ABBREVIATION": "SA", "GP": 10, "PTS": 1120}]
+        opp = [{"TEAM_ABBREVIATION": "NY", "GP": 10, "PTS": 1100},
+               {"TEAM_ABBREVIATION": "SA", "GP": 10, "PTS": 1090}]
+        adv = [{"TEAM_ABBREVIATION": "NY", "GP": 10, "PACE": 100, "OFF_RATING": 118, "DEF_RATING": 112},
+               {"TEAM_ABBREVIATION": "SA", "GP": 10, "PACE": 100, "OFF_RATING": 116, "DEF_RATING": 111}]
+        recut = coll.recut_team_inputs(trad, opp, adv)
+        ny = [r for r in recut if r["team"] == "NY"][0]
+        self.assertAlmostEqual(ny["pf_game"], 115.0); self.assertAlmostEqual(ny["pa_game"], 110.0)
+        self.assertAlmostEqual(ny["base_diff"], 5.0)
+        diffs = {r["team"]: r["diff_recut"] for r in recut}
+        b = est.StatsEstimator().predict(RESULTS, "NBA", "NY", "SA", external_diffs=diffs)
+        self.assertTrue(b["external_diffs_used"])
+        self.assertAlmostEqual(b["pfpa_home"], diffs["NY"], places=3)
+
+    def test_parse_result_sets(self):
+        payload = {"resultSets": [{"name": "X", "headers": ["TEAM_ABBREVIATION", "PTS"],
+                                   "rowSet": [["NY", 1150]]}]}
+        sets = coll.parse_result_sets(payload)
+        self.assertEqual(sets[0]["rows"][0]["PTS"], 1150)
+
+    def test_geocode_parse(self):
+        hit = coll.parse_geocode_results([{"lat": "40.7505129", "lon": "-73.9935159",
+                                           "display_name": "MSG", "osm_id": 138141251, "licence": "ODbL"}])
+        self.assertAlmostEqual(hit["lat"], 40.7505129)
+        self.assertIsNone(coll.parse_geocode_results([]))
+
+    def test_time_price_analytics(self):
+        rows = [{"ticker": "T1", "ts": 1000 + i * 60, "price_usd": p}
+                for i, p in enumerate([0.50, 0.52, 0.51, 0.55, 0.53, 0.60, 0.62])]
+        a = coll.analyze_time_price(rows)
+        self.assertEqual(a[0]["n"], 7); self.assertEqual(a[0]["span_seconds"], 360)
+        self.assertAlmostEqual(a[0]["change_usd"], 0.12, places=4)
+
+    def test_portfolio_snapshot_fake_and_paper(self):
+        class FakeClient:
+            paper = False
+            def get_balance(self): return {"balance": 10000}
+            def get_positions(self): return {"market_positions": [{"ticker": "T1"}]}
+            def get_fills(self): return {"fills": []}
+        snap = eng.snapshot_portfolio(FakeClient())
+        self.assertTrue(snap["ok"]); self.assertEqual(snap["n_positions"], 1)
+        class Paper: paper = True
+        self.assertFalse(eng.snapshot_portfolio(Paper())["ok"])
+
+    def test_daily_slate_report_writes(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = repmod.build_daily_slate_report(
+                games=[{"league": "NBA", "date": "2026-12-26", "start_utc": "2026-12-26T00:00Z",
+                        "away": "SA", "home": "NY", "status": "STATUS_SCHEDULED", "venue": "MSG", "source_url": "x"}],
+                markets=[{"ticker": "T1", "title": "New York wins", "status": "active",
+                          "yes_bid_dollars": "0.50", "yes_ask_dollars": "0.54", "last_price_dollars": "0.52"}],
+                prop_rows=[{"player": "P", "prop": "points", "line": 24.5, "p_over_normal": 0.7,
+                            "p_over_empirical_last10": 1.0, "cleared_9_of_last_10": True, "synthetic": True}],
+                team_inputs=[{"team": "NY", "gp": 10, "pf_game": 115, "pa_game": 110, "base_diff": 5,
+                              "pace": 100, "off_rtg": 118, "def_rtg": 112, "rating_diff": 6, "diff_recut": 5.5}],
+                collection_log=[{"label": "test", "ok": True, "retrieved_at": "2026-12-25T00:00:00Z", "source_url": "u", "error": ""}],
+                docs_dir=Path(d), retrieved_epoch=1766700000, generated_at="2026-12-25T00:00:00Z")
+            text = p.read_text()
+            self.assertIn("T1", text); self.assertIn("1766700000", text); self.assertIn("diff_recut", text)
 
 if __name__ == "__main__":
     unittest.main()

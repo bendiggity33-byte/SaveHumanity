@@ -27,12 +27,14 @@ LOGICAL = [
     "docs/HYPOTHESIS_AND_SCIENTIFIC_METHOD.md", "docs/SUGGESTIONS_AND_CHANGES.md",
     "docs/WEATHER_MARKET_RESEARCH.md", "docs/TIME_PRICE_RELATIONSHIP.md",
     "docs/DAILY_PARLAYS.md", "docs/RANKINGS.md", "docs/OPEN_QUESTIONS.md",
-    "dashboard/index.html", "dashboard/data.json",
+    "dashboard/index.html", "dashboard/data.json", "docs/DAILY_SLATE_REPORT.md",
     ".github/workflows/kalshi-auth-check.yml", ".github/workflows/daily-research.yml",
     ".github/workflows/live-tracker.yml", ".github/workflows/pages.yml",
-    ".github/workflows/settle-and-report.yml",
+    ".github/workflows/settle-and-report.yml", ".github/workflows/ci-tests.yml",
+    "system/kalshi_ws.py",
     "data/trades.jsonl", "data/candidates.jsonl", "data/ledger_chain.jsonl",
-    "data/time_price.jsonl",
+    "data/time_price.jsonl", "data/results_history.jsonl", "data/tracker_state.json",
+    "data/resolutions.jsonl", "data/portfolio_snapshots.jsonl",
 ]
 
 def hashed_name(logical_path: str) -> str:

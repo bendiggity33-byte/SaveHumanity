@@ -39,10 +39,11 @@ def evaluate_game_candidate(*, game: dict, results: list[dict], price: float, ti
                             exposure_usd: float = 0.0, max_exposure_usd: float = 25.0,
                             arenas: dict | None = None, schedule: list[dict] | None = None,
                             injuries: list[dict] | None = None, existing_client_ids: set | None = None,
+                            external_diffs: dict | None = None,
                             n_sims: int = cfg.DEFAULT_SIMS) -> dict:
     league = game["league"]; home, away = game["home"], game["away"]
     elo = est.EloEstimator().predict(results, league, home, away)
-    stats = est.StatsEstimator().predict(results, league, home, away)
+    stats = est.StatsEstimator().predict(results, league, home, away, external_diffs=external_diffs)
     dis = est.disagreement(elo["p_home_win"], stats["p_home_win"])
     p_model_raw = 0.5 * (elo["p_home_win"] + stats["p_home_win"])
     # market-anchored prior; weight from settled-history log-loss when available
@@ -172,3 +173,28 @@ def save_trade(path: Path, trade: dict):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with Path(path).open("a", encoding="utf-8") as f:
         f.write(json.dumps(trade, sort_keys=True) + "\n")
+
+def snapshot_portfolio(client, path=None) -> dict:
+    """Read-only demo portfolio snapshot: balance + positions + fills counts.
+    Appends one JSONL row when path given. Paper mode / errors are returned
+    as logged dicts, never raised (pipeline continues other work)."""
+    if getattr(client, "paper", False):
+        return {"ok": False, "mode": "paper",
+                "error": "no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY — portfolio snapshot skipped"}
+    try:
+        bal = client.get_balance()
+        pos = client.get_positions()
+        fills = client.get_fills()
+    except Exception as e:
+        return {"ok": False, "mode": "demo", "error": f"{type(e).__name__}: {e}"}
+    positions = pos.get("market_positions") or pos.get("positions") or []
+    fill_rows = fills.get("fills") or []
+    snap = {"ts": datetime.now(timezone.utc).isoformat(), "mode": "demo",
+            "ok": True, "balance_response": bal,
+            "n_positions": len(positions), "n_fills": len(fill_rows),
+            "positions": positions, "fills_recent": fill_rows[:50]}
+    if path:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        with Path(path).open("a", encoding="utf-8") as f:
+            f.write(json.dumps(snap, sort_keys=True) + "\n")
+    return snap

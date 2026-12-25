@@ -18,6 +18,13 @@ jobs:
         with: { python-version: "3.11" }
       - name: Unit tests
         run: python3 -m unittest discover -s tests -p "*test*.py" -v
+      - name: Backfill verified finals into results history (7 days, deduped)
+        run: python3 system/sh8b3f2a9c_e08a1218_main.py backfill --days 7 | tee backfill-summary.json || true
+      - name: Demo portfolio snapshot (read-only; paper-safe without secrets)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 system/sh8b3f2a9c_e08a1218_main.py portfolio | tee portfolio-summary.json || true
       - name: Run pipeline (live collectors; demo orders only if secrets set + gates pass + not fixture)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}

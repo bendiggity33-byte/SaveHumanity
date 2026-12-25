@@ -37,6 +37,10 @@ python3 system/sh8b3f2a9c_e08a1218_main.py run --paper    # collectâ†’simulateâ†
 python3 system/sh8b3f2a9c_e08a1218_main.py auth-check     # read-only demo auth check (needs secrets)
 python3 system/sh8b3f2a9c_e08a1218_main.py settle          # settle from verified finals only
 python3 system/sh8b3f2a9c_e08a1218_main.py verify-ledger   # tamper-evident chain check
+python3 system/sh8b3f2a9c_e08a1218_main.py track-live      # lightweight poll: price vs time, track until resolved yes/no
+python3 system/sh8b3f2a9c_e08a1218_main.py ws-capture --seconds 30   # signed demo WebSocket capture (needs secrets)
+python3 system/sh8b3f2a9c_e08a1218_main.py backfill --days 30        # verified-finals history for the estimators
+python3 system/sh8b3f2a9c_e08a1218_main.py portfolio      # read-only demo balance/positions/fills snapshot
 ```
 No third-party packages required (Ed25519 signing is pure-Python RFC 8032;
 RSA keys use the openssl CLI). Runs on Python 3.11.
