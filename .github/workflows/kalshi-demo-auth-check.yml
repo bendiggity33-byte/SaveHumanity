@@ -1,4 +1,4 @@
-# file-uid: 1006ab5f14004d63 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 5ac7d569b46f09f7 (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Kalshi Demo Auth Check (read-only)
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ on:
       - "savehumanity/ed25519_sign.py"
       - "savehumanity/pipeline.py"
 permissions:
-  contents: read
+  contents: write   # only to commit the sanitized auth-result record below
 jobs:
   auth-check:
     runs-on: ubuntu-latest
@@ -36,4 +36,28 @@ jobs:
             ls data 2>/dev/null || true
             exit 0
           fi
-          python -m savehumanity.pipeline auth-check
+          set -o pipefail
+          python -m savehumanity.pipeline auth-check | tee /tmp/auth_out.json
+      - name: Record sanitized auth result (no keys/signatures/balances)
+        if: always()
+        run: |
+          python - <<'PYEOF'
+          import json, datetime
+          try:
+              raw = json.load(open("/tmp/auth_out.json"))
+          except Exception as e:
+              raw = {"auth_check": "UNPARSED", "error": str(e)[:200]}
+          rec = {"client": "savehumanity.pipeline",
+                 "recorded_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                 "auth_check": raw.get("auth_check"),
+                 "balance_keys": raw.get("balance_keys"),
+                 "error": (str(raw.get("error"))[:400] if raw.get("error") else None),
+                 "note": "Balance values, keys and signatures are intentionally never recorded."}
+          open("data/auth_check_result.json", "w").write(json.dumps(rec, indent=2) + "\n")
+          print(rec)
+          PYEOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/auth_check_result.json
+          git diff --cached --quiet || git commit -m "chore(auth): record sanitized demo auth-check result [skip ci]"
+          git push || echo "::warning::could not push auth result record"
