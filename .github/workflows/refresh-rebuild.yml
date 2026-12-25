@@ -86,4 +86,9 @@ jobs:
           python tools/file_uids.py manifest || true
           git add FILE_IDENTIFIERS.json || true
           git commit -m "chore(data): refresh official sources, rebuild dashboard, journal update" || true
-          git push || echo "::warning::push failed (concurrent branch updates?)"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            echo "push attempt $i rejected (concurrent commit); rebasing onto latest $GITHUB_REF_NAME"
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" || { git checkout --theirs .; git add -A; GIT_EDITOR=true git rebase --continue; }
+          done
+          git push || echo "::warning::push failed after retries"
