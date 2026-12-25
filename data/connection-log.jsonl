@@ -25,3 +25,5 @@
 {"at": "2026-12-25T21:15:44.067811+00:00", "event": "refused_duplicate", "detail": "sh-5feeb50372b9f1e25ff1dccf", "demo_only": true}
 {"at": "2026-12-25T21:15:49.603909+00:00", "event": "refused_duplicate", "detail": "sh-5feeb50372b9f1e25ff1dccf", "demo_only": true}
 {"at": "2026-12-25T21:15:49.605696+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:16:01.938050+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:16:02.305075+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
