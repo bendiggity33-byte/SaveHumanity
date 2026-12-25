@@ -1,3 +1,2 @@
-"""SaveHumanity — self-improving research & demo-trading system (Kalshi demo only)."""
+"""SaveHumanity — self-improving gated research/trading system (Kalshi DEMO only)."""
 __version__ = "1.0.0"
-__all__ = []

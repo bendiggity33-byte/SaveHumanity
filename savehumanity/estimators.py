@@ -1,103 +1,206 @@
-"""Blending, calibration, market-anchored prior, EV & 1-unit sizing.
+"""Two INDEPENDENT estimators. Their disagreement — not a blended rating —
+is the headline confidence signal.
 
-- Headline confidence = disagreement between Estimator A (ratings) and
-  Estimator B (Monte Carlo). The blend is published underneath, never alone.
-- Market-anchored prior: final = w*model + (1-w)*market, w from measured
-  out-of-sample log-loss of each (inverse-loss weighting). Before enough
-  settled history exists the prior is flagged UNCALIBRATED (w=0.5).
-- 1-unit confidence system: 1 unit = 1% of bankroll. Units per bet come
-  from edge and disagreement, then hard-capped. Every bet is an integer/
-  quarter-unit multiple — no ad-hoc dollar sizing.
+Estimator A (points/Elo-style): expected margin from team point-differential
+ratings + home-court advantage PINNED to the measured home-win rate (never
+freely fitted). Win prob from the normal margin distribution.
+
+Estimator B (player-rotation): expected team points are built bottom-up from
+player projections adjusted for injuries (minutes redistribution), rest,
+back-to-backs, 3-in-4 and travel distance. A shared pace factor makes legs
+of same-game props/parlays correlated with measured rho.
+
+Luck z-scores flag teams whose win% is far from their Pythagorean
+expectation; strategies leaning on teams outside the noise band are refused
+at the validation-gate stage.
 """
 from __future__ import annotations
 
 import math
 
-
-def log_loss(probs, outcomes) -> float:
-    eps = 1e-9
-    tot = 0.0
-    n = 0
-    for p, o in zip(probs, outcomes):
-        p = min(max(float(p), eps), 1 - eps)
-        tot += -(o * math.log(p) + (1 - o) * math.log(1 - p))
-        n += 1
-    return tot / n if n else float("nan")
-
-
-def inverse_loss_weights(ll_model: float, ll_market: float) -> float:
-    """Weight on model. Lower loss -> higher weight. Guards NaN/zero."""
-    def inv(x):
-        if x is None or (isinstance(x, float) and math.isnan(x)):
-            return 0.0
-        return 1.0 / max(float(x), 0.02)
-    a, b = inv(ll_model), inv(ll_market)
-    if a + b == 0:
-        return 0.5
-    return a / (a + b)
+# Typical margin standard deviations (points) by league — calibration inputs,
+# recorded in pre-registrations; re-estimate from official results when live.
+MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+# Pythagorean exponents (literature values; flagged VERIFY in limitations log).
+PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
+                         "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 
 
-def blend_with_market_prior(model_prob: float, market_prob: float,
-                            history: list | None) -> dict:
-    """history: settled rows with keys model_prob, market_prob, outcome(0/1)."""
-    if history and len(history) >= 20:
-        ll_m = log_loss([h["model_prob"] for h in history], [h["outcome"] for h in history])
-        ll_k = log_loss([h["market_prob"] for h in history], [h["outcome"] for h in history])
-        w = inverse_loss_weights(ll_m, ll_k)
-        calibrated = True
-    else:
-        ll_m = ll_k = float("nan")
-        w, calibrated = 0.5, False
-    final = w * model_prob + (1 - w) * market_prob
-    return {"model_prob": model_prob, "market_prob": market_prob, "final_prob": final,
-            "weight_on_model": w, "calibrated": calibrated,
-            "log_loss_model": ll_m, "log_loss_market": ll_k,
-            "n_history": len(history or [])}
+def norm_cdf(x: float) -> float:
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
 
 
-def expected_value(prob: float, price_cents: float, fee_per_contract_cents=0.0) -> float:
-    """EV per contract in cents. Betting YES at price p¢: win (100-p-fee) w.p. prob."""
-    return prob * (100 - price_cents) - (1 - prob) * price_cents - fee_per_contract_cents
+def norm_ppf(p: float) -> float:
+    """Acklam's rational approximation (adequate for 1e-9 < p < 1-1e-9)."""
+    if not 0.0 < p < 1.0:
+        raise ValueError("p must be in (0,1)")
+    a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285984469534e+02,
+         1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00]
+    b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+         6.680131188771972e+01, -1.328068155288572e+01]
+    c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+         -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00]
+    d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+         3.754408661907416e+00]
+    plow, phigh = 0.02425, 1 - 0.02425
+    if p < plow:
+        q = math.sqrt(-2 * math.log(p))
+        return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / \
+               ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
+    if p > phigh:
+        q = math.sqrt(-2 * math.log(1 - p))
+        return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / \
+               ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
+    q = p - 0.5
+    r = q * q
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / \
+           (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1)
 
 
-def kelly_fraction(prob: float, price_cents: float) -> float:
-    """Full Kelly fraction of bankroll for a binary contract."""
-    p = price_cents / 100.0
-    if p <= 0 or p >= 1:
+def pinned_home_court_points(home_win_rate: float, league: str) -> float:
+    """HCA in points derived from the MEASURED home-win rate:
+    P(home win) = Phi(HCA / sd)  =>  HCA = sd * Phi^-1(home_win_rate)."""
+    p = min(max(home_win_rate, 0.01), 0.99)
+    return MARGIN_SD.get(league, 12.0) * norm_ppf(p)
+
+
+def estimator_a(home: dict, away: dict, league: str, home_win_rate: float) -> dict:
+    """Points-differential estimator. home/away: team_stats-like dicts with
+    points_for/points_against per game (or totals + games_played)."""
+    def per_game(t, k):
+        if t.get("games_played"):
+            return float(t.get(k) or 0) / float(t["games_played"])
+        return float(t.get(k) or 0)
+    home_net = per_game(home, "points_for") - per_game(home, "points_against")
+    away_net = per_game(away, "points_for") - per_game(away, "points_against")
+    hca = pinned_home_court_points(home_win_rate, league)
+    exp_margin = (home_net - away_net) / 2.0 + hca
+    sd = MARGIN_SD.get(league, 12.0)
+    return {"expected_home_margin": exp_margin,
+            "home_win_prob": norm_cdf(exp_margin / sd),
+            "hca_points_pinned": hca, "sd": sd}
+
+
+def pythagorean_expected_wins(team: dict, league: str) -> float:
+    pf, pa = float(team.get("points_for") or 0), float(team.get("points_against") or 0)
+    n = int(team.get("games_played") or 0)
+    if n <= 0 or pf <= 0 or pa <= 0:
+        return float(team.get("wins") or 0)
+    exp = PYTH_EXPONENT.get(league, 10.0)
+    p = (pf ** exp) / (pf ** exp + pa ** exp)
+    return p * n
+
+
+def luck_zscore(team: dict, league: str) -> float:
+    """z = (actual_wins - expected_wins) / sqrt(n * p_exp * (1-p_exp))."""
+    n = int(team.get("games_played") or 0)
+    w = float(team.get("wins") or 0)
+    exp_w = pythagorean_expected_wins(team, league)
+    if n <= 0:
         return 0.0
-    b = (1 - p) / p          # net odds
-    q = 1 - prob
-    return max(0.0, (b * prob - q) / b)
+    p = min(max(exp_w / n, 0.01), 0.99)
+    se = math.sqrt(n * p * (1 - p))
+    return (w - exp_w) / se if se > 0 else 0.0
 
 
-def units_for_bet(*, prob: float, price_cents: float, disagreement: float,
-                  unit_fraction=0.01, max_units=3.0) -> dict:
-    """Standardized 1-unit confidence sizing.
-
-    raw = half-Kelly / 1-unit fraction, then penalized by estimator
-    disagreement (disagreement >= 0.15 halves size; >= 0.25 quarters it),
-    rounded DOWN to nearest 0.25 unit, floor 0.25 / cap max_units.
-    A bet with EV <= 0 sizes to 0 (gate G4 will also block it)."""
-    ev = expected_value(prob, price_cents)
-    if ev <= 0:
-        return {"units": 0.0, "ev_cents": ev, "kelly": 0.0, "reason": "non-positive EV"}
-    kel = kelly_fraction(prob, price_cents)
-    raw = (0.5 * kel) / unit_fraction
-    if disagreement >= 0.25:
-        raw *= 0.25
-    elif disagreement >= 0.15:
-        raw *= 0.5
-    units = math.floor(raw * 4) / 4.0
-    units = max(0.25, min(units, max_units))
-    return {"units": units, "ev_cents": ev, "kelly": kel,
-            "reason": f"½-Kelly × disagreement-penalty({disagreement:.3f}), rounded to 0.25u"}
+def rest_profile(schedule_dates: list[str], game_date: str) -> dict:
+    """Rest/back-to-back/3-in-4 computed from the official schedule dates
+    (ISO dates on or before game_date, excluding game_date itself)."""
+    from datetime import date, timedelta
+    def parse(s):
+        y, m, d = s[:10].split("-")
+        return date(int(y), int(m), int(d))
+    gd = parse(game_date)
+    prior = sorted(parse(s) for s in schedule_dates if parse(s) < gd)
+    if not prior:
+        return {"days_rest": 3, "back_to_back": False, "three_in_four": False, "games_last_4d": 0}
+    days_rest = (gd - prior[-1]).days
+    last4 = [d for d in prior if (gd - d).days <= 3]
+    return {"days_rest": days_rest,
+            "back_to_back": days_rest <= 1,
+            "three_in_four": len(last4) >= 2,  # 3rd game in 4 days incl. today
+            "games_last_4d": len(last4)}
 
 
-def confidence_tier(disagreement: float, edge: float) -> str:
-    if disagreement <= 0.05 and edge >= 0.08:
-        return "A (high: estimators agree, large edge)"
-    if disagreement <= 0.12 and edge >= 0.04:
-        return "B (medium)"
-    if disagreement <= 0.20:
-        return "C (low)"
-    return "D (avoid: estimators disagree strongly)"
+def fatigue_points(rest: dict, travel_miles: float = 0.0) -> float:
+    """Points penalty from rest + travel. Coefficients are documented
+    assumptions to be calibrated out-of-sample (flagged for review)."""
+    pen = 0.0
+    if rest.get("back_to_back"):
+        pen += 1.5
+    if rest.get("three_in_four"):
+        pen += 1.0
+    if rest.get("days_rest", 2) >= 3:
+        pen -= 0.5  # well-rested bonus (negative penalty)
+    if travel_miles > 1000:
+        pen += 0.4 * ((travel_miles - 1000) / 1000.0)
+    return pen
+
+
+def haversine_miles(lat1, lon1, lat2, lon2) -> float:
+    r = 3958.8
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(min(1.0, math.sqrt(a)))
+
+
+REPLACEMENT_EFFICIENCY = 0.85  # absorbed minutes produce at 85% of lost rate (assumption, calibrate OOS)
+
+
+def adjusted_player_minutes(players: list[dict], injuries: dict[str, str]) -> list[dict]:
+    """Redistribute minutes lost to injury across healthy teammates.
+
+    Healthy players absorb the lost minutes share but produce points at
+    REPLACEMENT_EFFICIENCY of the lost per-minute rate, so a star OUT
+    genuinely lowers expected team points (win-prob swing > 0).
+
+    players: [{player_id, team, season_ppg, minutes_share}]
+    injuries: {player_id or name: status}
+    Returns copies with `adj_minutes_share` and `adj_expected_points`."""
+    out = []
+    lost_share_by_team: dict[str, float] = {}
+    lost_points_by_team: dict[str, float] = {}
+    for p in players:
+        status = (injuries.get(p["player_id"]) or injuries.get(p["name"]) or "").upper()
+        factor = INJURY_MINUTES_FACTOR.get(status, 1.0)
+        share = float(p.get("minutes_share") or 0)
+        lost_share_by_team[p["team"]] = lost_share_by_team.get(p["team"], 0.0) + share * (1 - factor)
+        lost_points_by_team[p["team"]] = lost_points_by_team.get(p["team"], 0.0) + float(p.get("season_ppg") or 0) * (1 - factor)
+        out.append({**p, "injury_status": status,
+                    "adj_minutes_share": share * factor,
+                    "_factor": factor})
+    healthy_share = {}
+    for p in out:
+        if p["_factor"] >= 0.95:
+            healthy_share[p["team"]] = healthy_share.get(p["team"], 0.0) + p["adj_minutes_share"]
+    for p in out:
+        ppg = float(p.get("season_ppg") or 0)
+        if p["_factor"] >= 0.95:
+            hs = healthy_share.get(p["team"], 0.0)
+            weight = (p["adj_minutes_share"] / hs) if hs > 0 else 0.0
+            p["adj_minutes_share"] = p["adj_minutes_share"] + lost_share_by_team[p["team"]] * weight
+            absorbed = lost_points_by_team[p["team"]] * weight * REPLACEMENT_EFFICIENCY
+            p["adj_expected_points"] = ppg + absorbed
+        else:
+            p["adj_expected_points"] = ppg * p["_factor"]
+        p.pop("_factor", None)
+    return out
+
+
+def estimator_b_expected_points(team_players: list[dict], base_team_ppg: float) -> float:
+    """Bottom-up expected points: roster sum rescaled to team baseline so
+    partial rosters still anchor to measured team scoring level."""
+    roster_sum = sum(p.get("adj_expected_points", float(p.get("season_ppg") or 0))
+                     for p in team_players)
+    coverage = sum(float(p.get("minutes_share") or 0) for p in team_players)
+    if roster_sum <= 0:
+        return base_team_ppg
+    if coverage >= 0.95:
+        return roster_sum
+    # rescale uncovered share at team-average rate
+    return roster_sum + (1 - coverage) * base_team_ppg

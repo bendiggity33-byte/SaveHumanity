@@ -1,6 +1,17 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+*.egg-info/
 .venv/
+.venv*/
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
 .env
+*.pem
+.env.*
+# NOTE: data/savehumanity.db IS tracked on purpose — it carries the tamper-evident
+# ledger and the price-time series between GitHub Actions runs (system arena/0ce80721).
 data/connector_failures.jsonl
 data/feeds/injuries/*.pdf.tmp

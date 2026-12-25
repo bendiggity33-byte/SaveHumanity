@@ -26,4 +26,4 @@ jobs:
             echo "::error::KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are not set on this repo. Add an ED25519 or RSA demo key pair under Settings > Secrets > Actions."
             exit 1
           fi
-          python3 -m savehumanity.cli auth-check
+          python3 -m savehumanity.arena_d6aa.cli auth-check

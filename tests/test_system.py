@@ -3,16 +3,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from savehumanity.config import assert_demo_url, Settings
-from savehumanity.estimators import units_for_bet, blend_with_market_prior, expected_value
-from savehumanity.feeds import haversine_miles, parse_injury_lines, diff_injury_reports, compute_rest_travel
-from savehumanity.gates import evaluate_gates
-from savehumanity.naming import windows_safe, unique_name, file_uid
-from savehumanity.parlays import price_parlay, hit_correlation
-from savehumanity.preregistration import preregister
-from savehumanity.signing import ed25519_sign, ed25519_verify, ed25519_public_key
-from savehumanity.simulation import PlayerInput, TeamInput, simulate_matchup
-from savehumanity.store import Store
+from savehumanity.arena_d6aa.config import assert_demo_url, Settings
+from savehumanity.arena_d6aa.estimators import units_for_bet, blend_with_market_prior, expected_value
+from savehumanity.arena_d6aa.feeds import haversine_miles, parse_injury_lines, diff_injury_reports, compute_rest_travel
+from savehumanity.arena_d6aa.gates import evaluate_gates
+from savehumanity.arena_d6aa.naming import windows_safe, unique_name, file_uid
+from savehumanity.arena_d6aa.parlays import price_parlay, hit_correlation
+from savehumanity.arena_d6aa.preregistration import preregister
+from savehumanity.arena_d6aa.signing import ed25519_sign, ed25519_verify, ed25519_public_key
+from savehumanity.arena_d6aa.simulation import PlayerInput, TeamInput, simulate_matchup
+from savehumanity.arena_d6aa.store import Store
 from datetime import date
 import tempfile
 

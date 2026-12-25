@@ -1,0 +1,157 @@
+{
+  "generated_at": 1798233108.1559472,
+  "results": [
+    {
+      "game_id": "SEED-NBA-0001",
+      "league": "NBA",
+      "estimator_a_win_prob": 0.6780533203838959,
+      "estimator_b_win_prob": 0.6551957722941337,
+      "disagreement": 0.022857548089762147,
+      "blend_win_prob": 0.6666245463390148,
+      "mc_win_prob": 0.6455,
+      "mc_standard_error": 0.00756355984308976,
+      "expected_margin": 6.095840744959306,
+      "margin_std": 15.738533849829226,
+      "expected_total": 227.23535864931188,
+      "total_std": 15.517399515534722,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [
+        {
+          "team": "BOS",
+          "player": "J. Tatum",
+          "points_delta": 0.0
+        },
+        {
+          "team": "NYK",
+          "player": "J. Brunson",
+          "points_delta": -0.67
+        }
+      ],
+      "agreement_ok": true,
+      "expected_value": 0.036624546339014796
+    },
+    {
+      "game_id": "SEED-NBA-0002",
+      "league": "NBA",
+      "estimator_a_win_prob": 0.5484595934415629,
+      "estimator_b_win_prob": 0.453992927354598,
+      "disagreement": 0.09446666608696491,
+      "blend_win_prob": 0.5012262603980805,
+      "mc_win_prob": 0.5385,
+      "mc_standard_error": 0.00788222287809727,
+      "expected_margin": 1.1251260918668928,
+      "margin_std": 15.430550570466453,
+      "expected_total": 234.46693296483227,
+      "total_std": 15.694488543755321,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [
+        {
+          "team": "LAL",
+          "player": "L. Doncic",
+          "points_delta": 0.0
+        },
+        {
+          "team": "GSW",
+          "player": "S. Curry",
+          "points_delta": 0.0
+        }
+      ],
+      "agreement_ok": false,
+      "expected_value": -0.018773739601919526
+    },
+    {
+      "game_id": "SEED-NBA-0003",
+      "league": "NBA",
+      "estimator_a_win_prob": 0.7646777709526569,
+      "estimator_b_win_prob": 0.7278094319999054,
+      "disagreement": 0.036868338952751434,
+      "blend_win_prob": 0.7462436014762812,
+      "mc_win_prob": 0.73975,
+      "mc_standard_error": 0.006937577702267557,
+      "expected_margin": 9.88221690366643,
+      "margin_std": 15.527466132903278,
+      "expected_total": 232.0979116105803,
+      "total_std": 15.634559097022509,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [
+        {
+          "team": "DEN",
+          "player": "N. Jokic",
+          "points_delta": 0.0
+        },
+        {
+          "team": "PHX",
+          "player": "D. Booker",
+          "points_delta": -1.24
+        }
+      ],
+      "agreement_ok": true,
+      "expected_value": 0.15624360147628125
+    },
+    {
+      "game_id": "SEED-NBA-0004",
+      "league": "NBA",
+      "estimator_a_win_prob": 0.5951738540454663,
+      "estimator_b_win_prob": 0.38481967825849694,
+      "disagreement": 0.21035417578696936,
+      "blend_win_prob": 0.4899967661519816,
+      "mc_win_prob": 0.57425,
+      "mc_standard_error": 0.007818039036420834,
+      "expected_margin": 2.914517188800484,
+      "margin_std": 15.417679458364418,
+      "expected_total": 226.4130352820869,
+      "total_std": 15.476873484367308,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [
+        {
+          "team": "MIA",
+          "player": "B. Adebayo",
+          "points_delta": 0.0
+        },
+        {
+          "team": "MIL",
+          "player": "G. Antetokounmpo",
+          "points_delta": 0.0
+        }
+      ],
+      "agreement_ok": false,
+      "expected_value": 0.00999676615198164
+    },
+    {
+      "game_id": "SEED-NFL-1001",
+      "league": "NBA",
+      "estimator_a_win_prob": 0.6459023191785096,
+      "estimator_b_win_prob": 0.6524210814452548,
+      "disagreement": 0.006518762266745193,
+      "blend_win_prob": 0.6491617003118821,
+      "mc_win_prob": 0.6145,
+      "mc_standard_error": 0.007695611574137561,
+      "expected_margin": 4.457959965270269,
+      "margin_std": 15.529573986155752,
+      "expected_total": 33.09543421248248,
+      "total_std": 15.505367669574099,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [],
+      "agreement_ok": true,
+      "expected_value": 0.08916170031188209
+    },
+    {
+      "game_id": "SEED-NFL-1002",
+      "league": "NBA",
+      "estimator_a_win_prob": 0.6443047332102527,
+      "estimator_b_win_prob": 0.5393255617203879,
+      "disagreement": 0.1049791714898648,
+      "blend_win_prob": 0.5918151474653204,
+      "mc_win_prob": 0.60625,
+      "mc_standard_error": 0.007725136527919749,
+      "expected_margin": 4.432869115025854,
+      "margin_std": 15.962333454962184,
+      "expected_total": 34.830755297946176,
+      "total_std": 15.729353446705684,
+      "n_sims": 4000,
+      "injury_adjustments_applied": [],
+      "agreement_ok": false,
+      "expected_value": 0.09181514746532038
+    }
+  ]
+}

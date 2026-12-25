@@ -1,0 +1,259 @@
+# TRADE ANALYSIS & STRATEGY RESEARCH
+
+Every trade with reasoning, verified demo trades, validation gates passed.
+Demo account only. No real-money trades.
+
+## Summary
+
+- Trades recorded: 13 (live demo: 1, replay: 12)
+- Settled trades: 12
+- Total PnL (demo): $38.25
+- ROI (demo): 57.39%
+- Gate evaluations logged: 32
+- Sharp jumps (>= $0.10) detected: 4
+
+## Best performing trades (ranked)
+
+| # | Event | Side | Price | Stake | PnL | ROI |
+|---|-------|------|-------|-------|-----|-----|
+| 1 | BT-NFL-2002 (replay) | yes | $0.45 | $9.90 | $12.10 | 122.2% |
+| 2 | BT-NBA-1004 (replay) | yes | $0.56 | $9.52 | $7.48 | 78.6% |
+| 3 | BT-NBA-1011 (replay) | yes | $0.56 | $9.52 | $7.48 | 78.6% |
+| 4 | BT-NBA-1018 (replay) | yes | $0.46 | $4.60 | $5.40 | 117.4% |
+| 5 | BT-NBA-1009 (replay) | yes | $0.49 | $4.90 | $5.10 | 104.1% |
+| 6 | BT-NBA-1015 (replay) | yes | $0.39 | $2.34 | $3.66 | 156.4% |
+| 7 | BT-NBA-1002 (replay) | yes | $0.47 | $2.35 | $2.65 | 112.8% |
+| 8 | BT-NFL-2005 (replay) | yes | $0.48 | $2.40 | $2.60 | 108.3% |
+| 9 | BT-NBA-1017 (replay) | yes | $0.70 | $2.10 | $0.90 | 42.9% |
+| 10 | BT-NBA-1019 (replay) | yes | $0.42 | $2.10 | $-2.10 | -100.0% |
+
+## Best performing event types (ranked)
+
+| Event type | Trades | PnL | ROI |
+|------------|--------|-----|-----|
+| sports_full_game_backtest | 12 | $38.25 | 67.4% |
+| sports_full_game | 1 | $0.00 | 0.0% |
+
+## Every trade: reasoning
+
+### SEED-NFL-1001 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNFLGAME-26DEC27SFSFEA-SF` — yes
+- **Entry reasoning:** Model blend 0.649 vs market 0.55 (EV +0.089); estimators A=0.646 B=0.652, disagreement 0.007; 1.0 unit (High confidence); pick hash 92c91004e9426ad3 published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.007, EV=+0.089, luck_z=+1.76
+- **Price / time:** $0.55 at 2026-12-25T21:09:04Z
+- **Outcome:** open | PnL: $0.00
+
+### BT-NBA-1000 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1000-MIA` — yes
+- **Entry reasoning:** Replay: model 0.522 vs market 0.37 (EV +0.142); A=0.647 B=0.398, disagreement 0.249; 0.25u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.37 at 2026-12-25T21:09:47Z
+- **Outcome:** no | PnL: $-2.22 | final 101-105
+
+### BT-NBA-1002 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1002-LAL` — yes
+- **Entry reasoning:** Replay: model 0.534 vs market 0.47 (EV +0.054); A=0.619 B=0.450, disagreement 0.169; 0.25u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.47 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $2.65 | final 124-102
+
+### BT-NBA-1004 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1004-DEN` — yes
+- **Entry reasoning:** Replay: model 0.734 vs market 0.56 (EV +0.164); A=0.739 B=0.730, disagreement 0.009; 1.0u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.56 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $7.48 | final 131-101
+
+### BT-NBA-1009 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1009-MIL` — yes
+- **Entry reasoning:** Replay: model 0.618 vs market 0.49 (EV +0.118); A=0.642 B=0.594, disagreement 0.048; 0.5u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 8 passed — 9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.49 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $5.10 | final 114-101
+
+### BT-NBA-1011 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1011-MIL` — yes
+- **Entry reasoning:** Replay: model 0.636 vs market 0.56 (EV +0.066); A=0.642 B=0.631, disagreement 0.011; 1.0u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.56 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $7.48 | final 116-102
+
+### BT-NBA-1013 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1013-BOS` — yes
+- **Entry reasoning:** Replay: model 0.711 vs market 0.48 (EV +0.221); A=0.749 B=0.673, disagreement 0.076; 0.5u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 8 passed — 9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.48 at 2026-12-25T21:09:47Z
+- **Outcome:** no | PnL: $-4.80 | final 108-117
+
+### BT-NBA-1015 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1015-GSW` — yes
+- **Entry reasoning:** Replay: model 0.510 vs market 0.39 (EV +0.110); A=0.663 B=0.358, disagreement 0.305; 0.25u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.39 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $3.66 | final 117-104
+
+### BT-NBA-1017 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1017-GSW` — yes
+- **Entry reasoning:** Replay: model 0.670 vs market 0.70 (EV -0.040); A=0.685 B=0.655, disagreement 0.030; 0.25u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.70 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $0.90 | final 114-89
+
+### BT-NBA-1018 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1018-DEN` — yes
+- **Entry reasoning:** Replay: model 0.714 vs market 0.46 (EV +0.244); A=0.741 B=0.687, disagreement 0.053; 0.5u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 8 passed — 9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.46 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $5.40 | final 108-104
+
+### BT-NBA-1019 — TRADE [REPLAY]
+
+- **Market / side:** `KXNBAGAME-NBA-1019-NYK` — yes
+- **Entry reasoning:** Replay: model 0.641 vs market 0.42 (EV +0.211); A=0.722 B=0.560, disagreement 0.162; 0.25u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.42 at 2026-12-25T21:09:47Z
+- **Outcome:** no | PnL: $-2.10 | final 113-117
+
+### BT-NFL-2002 — TRADE [REPLAY]
+
+- **Market / side:** `KXNFLGAME-NFL-2002-KC` — yes
+- **Entry reasoning:** Replay: model 0.645 vs market 0.45 (EV +0.185); A=0.649 B=0.640, disagreement 0.009; 1.0u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 8 passed — 9/10 gates effective (90%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.45 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $12.10 | final 27-14
+
+### BT-NFL-2005 — TRADE [REPLAY]
+
+- **Market / side:** `KXNFLGAME-NFL-2005-SEA` — yes
+- **Entry reasoning:** Replay: model 0.455 vs market 0.48 (EV -0.035); A=0.587 B=0.323, disagreement 0.264; 0.25u
+- **Exit reasoning:** Settled from the recorded final score at replay end.
+- **Gates:** 7 passed — 8/10 gates effective (80%) after 1 replay waiver(s); replay game, settlement known
+- **Price / time:** $0.48 at 2026-12-25T21:09:47Z
+- **Outcome:** yes | PnL: $2.60 | final 31-19
+
+## Rejected opportunities (why we did not trade)
+
+- SEED-NBA-0001: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.023, EV=+0.037, luck_z=+4.40
+- SEED-NBA-0002: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.019, luck_z=+1.61
+- SEED-NBA-0003: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.037, EV=+0.156, luck_z=+2.60
+- SEED-NBA-0004: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 6/10 gates passed (60% vs required 75%); disagreement=0.210, EV=+0.010, luck_z=+1.09
+- SEED-NFL-1002: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band'] — 7/10 gates passed (70% vs required 75%); disagreement=0.105, EV=+0.092, luck_z=+3.55
+- BT-NBA-1001: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1003: failed gates ['data_freshness_provenance', 'expected_value_edge', 'luck_band', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1005: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'injury_certainty'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1006: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1007: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'injury_certainty'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1008: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1010: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1012: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'injury_certainty'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1014: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'injury_certainty', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1016: failed gates ['data_freshness_provenance', 'expected_value_edge', 'luck_band', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
+- BT-NFL-2000: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NFL-2001: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NFL-2003: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NFL-2004: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
+
+## Daily parlay — players clearing the line in 9 of their last 10
+
+Qualifiers: 2 · legs priced using measured rho = 0.10
+
+| Leg | Line | P(over) |
+|-----|------|---------|
+| J. Tatum | 26.5 | 0.536 |
+| N. Jokic | 27.5 | 0.530 |
+
+**Naive product (independence assumed): 0.2840** · **Rho-adjusted price: 0.2504**
+
+Naive product assumes independence; rho-adjusted accounts for measured leg correlation.
+
+The naive product overstates the joint probability whenever legs are positively correlated;
+the rho-adjusted price is the one used for any gated parlay position.
+
+
+## Sharp jumps (>= $0.10) with news links
+
+- KXNBAGAME-26DEC25LALGSW-LAL: $0.41 -> $0.51 (+0.10) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXHIGHNY-26DEC25-T45: $0.45 -> $0.58 (+0.13) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNBAGAME-26DEC25LALGSW-LAL: $0.41 -> $0.51 (+0.10) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXHIGHNY-26DEC25-T45: $0.45 -> $0.58 (+0.13) — sources: https://www.weather.gov, https://www.noaa.gov
+
+## Questions to significantly increase performance
+
+1. Which gate fails most often, and does tightening it improve out-of-sample ROI?
+2. Does estimator disagreement predict losses better than the blended probability?
+3. What is the measured rho between parlay legs, and does rho-pricing beat naive pricing?
+4. Do weather forecast revisions lead contract price moves, and by how many seconds?
+5. Does the market-anchored prior improve log-loss out-of-sample vs the pure model?
+6. Which event types have positive ROI after fees, and which should be removed from the universe?
+7. Does injury news move prices before the official report timestamp?
+8. What is the optimal unit fraction: does 1.0 unit beat 0.5 units on a risk-adjusted basis?
+9. Do back-to-back / 3-in-4 teams underperform their simulated win probability?
+10. How long does a >= $0.10 jump take to mean-revert, and can that be traded?
+11. Does travel distance correlate with upset frequency after controlling for team strength?
+12. Are player props with 9-of-10 form more profitable than full-game markets?
+
+## Limitations
+
+See the limitations & manual review report. Offline runs use labelled seed data;
+live pulls happen in GitHub Actions with full internet access.
+
+
+# HYPOTHESIS TEST — full-game simulation -> position hypothesis (replay sample)
+
+**H1:** full-game simulation results provide a usable basis for entering a position in a sports market.
+
+**Falsification criteria (pre-registered):** the strategy is rejected if, over a settled sample,
+  (a) ROI after fees <= 0, or
+  (b) the model Brier score is worse than the market's Brier score, or
+  (c) realized win rate sits outside the calibration band (|realized - predicted| > 0.10 in any bucket).
+
+## Sample
+
+- Settled trades: 12
+- Staked: $56.75 · PnL: $38.25 · ROI: 67.40%
+- Win rate: 75.0%
+- Model Brier: 0.2172 · Market Brier: 0.2332 (model better)
+
+## Calibration
+
+| Bucket | n | Predicted | Realized | Gap |
+|--------|---|-----------|----------|-----|
+| 0.4-0.6 | 4 | 0.506 | 0.750 | +0.244 |
+| 0.6-0.8 | 8 | 0.671 | 0.750 | +0.079 |
+
+## ROI by entry price
+
+| Price band | n | Win rate | ROI |
+|------------|---|----------|-----|
+| $0.00-$0.40 | 2 | 50.0% | 31.58% |
+| $0.40-$0.50 | 7 | 71.4% | 67.47% |
+| $0.50-$0.60 | 2 | 100.0% | 78.57% |
+| $0.60-$0.80 | 1 | 100.0% | 42.86% |
+
+## Verdict
+
+**insufficient sample — collect more settled games** (sample n=12)
+
+Nothing here is claimed as verified performance: the offline rows are labelled replay/seed data.

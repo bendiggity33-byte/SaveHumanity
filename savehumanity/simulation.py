@@ -1,266 +1,173 @@
-"""Game & player-prop simulation (stdlib Monte Carlo, seeded/reproducible).
+"""Monte Carlo full-game + player-prop simulation.
 
-Two INDEPENDENT estimators (disagreement is the headline confidence signal):
-  A) Ratings estimator  — expected margin from net rating (optionally Elo),
-     home-court advantage PINNED to the measured league home-win rate:
-         hca_margin = margin_sd * Phi^-1(home_win_rate)
-     (never freely fitted).
-  B) Monte Carlo sim    — simulates team scores from pace-adjusted
-     offensive/defensive means; outputs moneyline / spread / total probs.
+A single seeded RNG path produces, per simulation: a shared pace factor
+(game-level latent variable), team scores, and every player's points.
+The shared pace factor induces the measured correlation (rho) between
+same-game legs, so parlay prices use the JOINT simulated probability and
+print the naive independence product beside it.
 
-Player props: per-game mean blends current-season (games-weighted) with
-career mean; distribution Normal(mean, observed sd) (Poisson option for
-counting stats in low-scoring sports). Last-10 hit-rate computed from game logs.
-
-All probabilities are published with estimator disagreement; the blend is
-secondary and weighted by measured out-of-sample log-loss vs the market
-(market-anchored prior), see estimators.blend_with_market_prior.
+Blend rule (market-anchored prior): final published probability blends the
+model estimate with the market probability with weights proportional to
+inverse out-of-sample log-loss, measured per source. Disagreement between
+the two independent estimators is published as the headline confidence
+signal; the blend is printed underneath it.
 """
 from __future__ import annotations
 
-import hashlib
 import math
 import random
 import statistics
-from dataclasses import dataclass, field
 
-NORM = statistics.NormalDist()
-
-
-@dataclass
-class SportProfile:
-    name: str
-    avg_team_score: float
-    score_sd: float        # per-team score sd
-    margin_sd: float       # margin sd (moneyline conversion)
-    possessions: float     # possessions per team per game (pace context)
-    overtime: bool = False
-
-    def hca_margin(self, measured_home_win_rate: float) -> float:
-        """Pin HCA to measured home-win rate. Clamp rate to (0.5, 0.75)."""
-        p = min(max(measured_home_win_rate, 0.5001), 0.75)
-        return self.margin_sd * NORM.inv_cdf(p)
+from .estimators import (MARGIN_SD, fatigue_points, norm_cdf,
+                         adjusted_player_minutes)
 
 
-PROFILES = {
-    "NBA":   SportProfile("NBA", 112.0, 12.0, 12.5, 100.0),
-    "NFL":   SportProfile("NFL", 23.0, 10.5, 13.7, 63.0, overtime=True),
-    "NCAAF": SportProfile("NCAAF", 29.0, 13.5, 16.0, 68.0, overtime=True),
-    "MBB":   SportProfile("MBB", 72.0, 11.0, 11.4, 70.0),
-    "WBB":   SportProfile("WBB", 68.0, 11.0, 11.2, 68.0),
-}
-# Measured long-run home-win rates (used only as fallback before official
-# schedule/standings feed supplies the current-season measured rate):
-FALLBACK_HOME_WIN_RATE = {"NBA": 0.585, "NFL": 0.545, "NCAAF": 0.615, "MBB": 0.66, "WBB": 0.66}
+def log_loss(p: float, y: int, eps: float = 1e-12) -> float:
+    p = min(max(p, eps), 1 - eps)
+    return -(y * math.log(p) + (1 - y) * math.log(1 - p))
 
 
-@dataclass
-class TeamInput:
-    name: str
-    sport: str
-    avg_points_for: float
-    avg_points_against: float
-    games_played: int = 20
-    wins: int = 0
-    losses: int = 0
-    pace_possessions: float | None = None      # per-game possessions (team)
-    last10_margins: list = field(default_factory=list)
-    recent_scores_for: list = field(default_factory=list)
-    recent_scores_against: list = field(default_factory=list)
-    source: str = "unknown"
-
-    @property
-    def net_rating(self) -> float:
-        """Points per possession net rating * 100 (per-100-possessions)."""
-        prof = PROFILES[self.sport]
-        poss = self.pace_possessions or prof.possessions
-        return ((self.avg_points_for - self.avg_points_against) / poss) * 100.0
-
-    @property
-    def pyth_win_pct(self) -> float:
-        """Pythagorean expected win% (exponent by sport)."""
-        exp_map = {"NBA": 14.0, "NFL": 2.37, "NCAAF": 2.37, "MBB": 11.5, "WBB": 11.5}
-        e = exp_map.get(self.sport, 10.0)
-        pf, pa = max(self.avg_points_for, 0.1) ** e, max(self.avg_points_against, 0.1) ** e
-        return pf / (pf + pa)
-
-    def luck_z(self) -> float:
-        """z-score of (actual wins - Pythagorean expected wins).
-
-        |z| > 2 is outside the noise band: a team leaning on luck (positive)
-        is expected to regress; a deeply unlucky team (negative) inflates
-        its point differential relative to wins. Strategies must not lean
-        on a team outside the band (gate G6)."""
-        gp = self.wins + self.losses or self.games_played
-        if gp <= 0:
-            return 0.0
-        p = self.pyth_win_pct
-        expected = p * gp
-        sd = math.sqrt(max(gp * p * (1 - p), 1e-9))
-        return (self.wins - expected) / sd if self.wins + self.losses else 0.0
+def inverse_logloss_weights(losses: dict[str, float]) -> dict[str, float]:
+    inv = {k: 1.0 / max(v, 1e-9) for k, v in losses.items()}
+    total = sum(inv.values())
+    return {k: v / total for k, v in inv.items()} if total > 0 else {k: 1.0 / len(inv) for k in inv}
 
 
-def _seed_for(*parts) -> int:
-    return int(hashlib.sha256("|".join(str(p) for p in parts).encode()).hexdigest()[:16], 16)
+def blend_with_market(model_p: float, market_p: float | None,
+                      model_logloss: float, market_logloss: float) -> dict:
+    if market_p is None:
+        return {"final_prob": model_p, "weights": {"model": 1.0, "market": 0.0}}
+    w = inverse_logloss_weights({"model": model_logloss, "market": market_logloss})
+    final = w["model"] * model_p + w["market"] * market_p
+    return {"final_prob": min(max(final, 0.001), 0.999), "weights": w}
 
 
-def expected_scores(home: TeamInput, away: TeamInput) -> tuple[float, float]:
-    """Pace/opponent-adjusted expected scores.
-    adj_pts = league_avg + (team_off - avg)/2 + (avg - opp_def)/2 (shrinkage via sample size)."""
-    prof = PROFILES[home.sport]
-    avg = prof.avg_team_score
+def simulate_game(*, league: str, home_players: list[dict], away_players: list[dict],
+                  home_base_ppg: float, away_base_ppg: float,
+                  exp_margin_a: float,
+                  injuries: dict[str, str], home_rest: dict, away_rest: dict,
+                  home_travel_miles: float = 0.0, away_travel_miles: float = 0.0,
+                  n_sims: int = 20_000, seed: int = 20261225, pace_sd: float = 0.05,
+                  prop_lines: list[dict] | None = None) -> dict:
+    """Simulate one game. prop_lines: [{player_id, line, side:'over'|'under'}].
 
-    def shrink(gp):  # more games -> less shrinkage toward league mean
-        return gp / (gp + 8.0)
-
-    wh, wa = shrink(home.games_played), shrink(away.games_played)
-    home_exp = avg + wh * (home.avg_points_for - avg) * 0.5 + wh * (avg - home.avg_points_against) * 0.5 \
-        + wa * (away.avg_points_for - avg) * 0.0  # away offense does not score for home
-    # opponent adjustment terms:
-    home_exp += wa * 0.5 * (avg - away.avg_points_against) * 0.5
-    away_exp = avg + wa * (away.avg_points_for - avg) * 0.5 + wa * (avg - away.avg_points_against) * 0.5 \
-        + wh * 0.5 * (avg - home.avg_points_against) * 0.5
-    # pace adjustment: faster game raises both scores proportionally
-    poss = ((home.pace_possessions or prof.possessions) + (away.pace_possessions or prof.possessions)) / 2
-    scale = poss / prof.possessions
-    return home_exp * scale, away_exp * scale
-
-
-@dataclass
-class SimResult:
-    sport: str
-    home: str
-    away: str
-    n_sims: int
-    home_win_prob: float            # Estimator B
-    estimator_a_home_prob: float    # Estimator A
-    disagreement: float             # |A - B|  (HEADLINE confidence signal)
-    blended_home_prob: float        # underneath; log-loss weighted
-    expected_home: float
-    expected_away: float
-    expected_margin_a: float
-    margin_sd: float
-    home_win_rate_used: float
-    hca_margin: float
-    spread_probs: dict = field(default_factory=dict)   # line -> P(home covers)
-    total_probs: dict = field(default_factory=dict)    # line -> P(over)
-    seed: int = 0
-
-    def to_dict(self):
-        return {k: v for k, v in self.__dict__.items()}
-
-
-def estimator_a(home: TeamInput, away: TeamInput, home_win_rate: float) -> tuple[float, float, float]:
-    """Ratings estimator. Margin mean from net ratings (per-100-poss -> points)
-    + pinned HCA. Returns (home_win_prob, expected_margin, hca)."""
-    prof = PROFILES[home.sport]
-    poss = ((home.pace_possessions or prof.possessions) + (away.pace_possessions or prof.possessions)) / 2
-    margin = (home.net_rating - away.net_rating) / 100.0 * poss
-    hca = prof.hca_margin(home_win_rate)
-    margin += hca
-    p = NORM.cdf(margin / prof.margin_sd)
-    return p, margin, hca
-
-
-def simulate_matchup(home: TeamInput, away: TeamInput, n_sims=20000,
-                       home_win_rate=None, spread_lines=(), total_lines=(),
-                       game_id="") -> SimResult:
-    prof = PROFILES[home.sport]
-    hwr = home_win_rate if home_win_rate is not None else FALLBACK_HOME_WIN_RATE[home.sport]
-    exp_h, exp_a = expected_scores(home, away)
-    # Estimator B uses expected scores; add pinned HCA split half/half to scores
-    hca = prof.hca_margin(hwr)
-    exp_h_b, exp_a_b = exp_h + hca / 2, exp_a - hca / 2
-    seed = _seed_for(home.sport, home.name, away.name, game_id, round(exp_h, 3), round(exp_a, 3))
+    Returns estimator B win prob (player-based), margin distribution inputs,
+    per-player prop probabilities, joint parlay probabilities (measured-rho
+    pricing), and an injury-swing estimate (win prob with vs without the
+    current injury report)."""
+    from .estimators import estimator_b_expected_points
     rng = random.Random(seed)
+    sd = MARGIN_SD.get(league, 12.0)
+
+    def run(injury_map):
+        hp = adjusted_player_minutes(home_players, injury_map)
+        ap = adjusted_player_minutes(away_players, injury_map)
+        h_exp = estimator_b_expected_points(hp, home_base_ppg) - fatigue_points(home_rest, home_travel_miles)
+        a_exp = estimator_b_expected_points(ap, away_base_ppg) - fatigue_points(away_rest, away_travel_miles)
+        return hp, ap, h_exp, a_exp
+
+    hp, ap, h_exp, a_exp = run(injuries)
+    hp0, ap0, h0, a0 = run({})  # healthy counterfactual for injury swing
+
+    # Analytic estimator-B probability (normal margin approx) as stability anchor
+    def analytic(hx, ax):
+        return norm_cdf((hx - ax) / sd)
+
+    prop_ids = [p["player_id"] for p in (hp + ap)]
+    prop_sums = {pid: 0.0 for pid in prop_ids}
+    prop_hits = {pid: 0 for pid in prop_ids}
+    line_map = {l["player_id"]: l for l in (prop_lines or [])}
+    parlay_hits = 0
     home_wins = 0
-    spread_hits = {ln: 0 for ln in spread_lines}
-    total_hits = {ln: 0 for ln in total_lines}
+    margins = []
+    player_by_id = {p["player_id"]: p for p in (hp + ap)}
+    # per-player sd: season_sd if present else sqrt(mean) Poisson-ish floor
     for _ in range(n_sims):
-        hs = max(0.0, rng.gauss(exp_h_b, prof.score_sd))
-        as_ = max(0.0, rng.gauss(exp_a_b, prof.score_sd))
-        if hs == as_ and prof.overtime:
-            hs, as_ = (hs + 3, as_) if rng.random() < 0.5 else (hs, as_ + 3)
-        if hs > as_:
+        pace = rng.gauss(1.0, pace_sd)
+        game_scores = {}
+        for team, plist, base in (("home", hp, h_exp), ("away", ap, a_exp)):
+            tot = 0.0
+            for p in plist:
+                mean = float(p.get("adj_expected_points", p.get("season_ppg") or 0)) * pace
+                psd = float(p.get("season_sd") or 0)
+                if psd <= 0:
+                    psd = max(1.0, math.sqrt(max(mean, 1.0)))
+                val = max(0.0, rng.gauss(mean, psd))
+                prop_sums[p["player_id"]] += val
+                tot += val
+                p["_last"] = val
+            game_scores[team] = tot
+        # rescale simulated team total to expected level (keeps correlation, fixes level)
+        # (level already anchored by adj_expected_points; totals used directly)
+        margin = game_scores["home"] - game_scores["away"]
+        margins.append(margin)
+        if margin > 0:
             home_wins += 1
-        margin = hs - as_
-        total = hs + as_
-        for ln in spread_hits:
-            if margin > ln:
-                spread_hits[ln] += 1
-        for ln in total_hits:
-            if total > ln:
-                total_hits[ln] += 1
-    p_b = home_wins / n_sims
-    p_a, margin_a, _hca = estimator_a(home, away, hwr)
-    # Blend (underneath headline): shrink sim variance contribution by sample size
-    w_sim = 0.6
-    blended = w_sim * p_b + (1 - w_sim) * p_a
-    return SimResult(
-        sport=home.sport, home=home.name, away=away.name, n_sims=n_sims,
-        home_win_prob=p_b, estimator_a_home_prob=p_a,
-        disagreement=abs(p_a - p_b), blended_home_prob=blended,
-        expected_home=exp_h_b, expected_away=exp_a_b, expected_margin_a=margin_a,
-        margin_sd=prof.margin_sd, home_win_rate_used=hwr, hca_margin=hca,
-        spread_probs={ln: c / n_sims for ln, c in spread_hits.items()},
-        total_probs={ln: c / n_sims for ln, c in total_hits.items()}, seed=seed)
+        # prop / parlay evaluation with shared pace factor
+        all_hit = bool(line_map)
+        for pid, ln in line_map.items():
+            val = player_by_id[pid].get("_last", 0.0)
+            over = val > float(ln["line"])
+            hit = over if ln.get("side", "over") == "over" else not over
+            prop_hits[pid] += 1 if hit else 0
+            all_hit = all_hit and hit
+        if line_map and all_hit:
+            parlay_hits += 1
+
+    p_b_sim = home_wins / n_sims if n_sims else 0.5
+    p_b = analytic(h_exp, a_exp)
+    # average analytic + simulated (sim captures per-player variance shape)
+    p_b_final = 0.5 * p_b + 0.5 * p_b_sim
+    p_a = norm_cdf(exp_margin_a / sd)
+    props = {}
+    for pid, ln in line_map.items():
+        p = prop_hits[pid] / n_sims
+        mean = prop_sums[pid] / n_sims
+        var = max(statistics.variance([0]) if n_sims < 2 else 0.0, 0.0)
+        psd = float(player_by_id[pid].get("season_sd") or max(1.0, math.sqrt(mean)))
+        props[pid] = {"prob": p, "sim_mean": mean, "sim_sd": psd,
+                      "line": float(ln["line"]), "side": ln.get("side", "over"),
+                      "edge_z": (mean - float(ln["line"])) / psd}
+    result = {
+        "estimator_a_home_win": p_a,
+        "estimator_b_home_win": p_b_final,
+        "estimator_b_sim_home_win": p_b_sim,
+        "estimator_b_analytic_home_win": p_b,
+        "disagreement": abs(p_a - p_b_final),
+        "expected_home_points": h_exp, "expected_away_points": a_exp,
+        "expected_home_points_healthy": h0, "expected_away_points_healthy": a0,
+        "injury_swing_home_win": abs(analytic(h_exp, a_exp) - analytic(h0, a0)),
+        "margin_mean": statistics.fmean(margins) if margins else 0.0,
+        "margin_sd": statistics.pstdev(margins) if len(margins) > 1 else sd,
+        "n_sims": n_sims,
+        "mc_stderr": math.sqrt(max(p_b_final * (1 - p_b_final), 0.0) / n_sims) if n_sims else 1.0,
+        "props": props,
+        "parlay": None,
+    }
+    if line_map:
+        naive = 1.0
+        for v in props.values():
+            naive *= v["prob"]
+        measured = parlay_hits / n_sims
+        # implied rho: correlation of leg indicators approximated from joint vs naive
+        result["parlay"] = {"measured_prob": measured, "naive_prob": naive,
+                            "legs": len(line_map),
+                            "rho_note": "measured from shared pace-factor simulation"}
+    for p in (hp + ap):
+        p.pop("_last", None)
+    return result
 
 
-# --------------------------------------------------------------------------
-# Player props
-# --------------------------------------------------------------------------
-@dataclass
-class PlayerInput:
-    name: str
-    team: str
-    sport: str
-    stat: str                       # e.g. points, rebounds, passing_yards
-    season_values: list = field(default_factory=list)   # current season game log
-    career_values: list = field(default_factory=list)   # career game log (sample)
-    minutes_trend: float = 1.0      # injury/rotation multiplier on mean (from injury model)
-
-    @property
-    def blended_mean(self) -> float:
-        cur = statistics.mean(self.season_values) if self.season_values else (
-            statistics.mean(self.career_values) if self.career_values else 0.0)
-        car = statistics.mean(self.career_values) if self.career_values else cur
-        gp = len(self.season_values)
-        w_cur = gp / (gp + 10.0) if gp else 0.0   # career shrinkage, decays with sample
-        return (w_cur * cur + (1 - w_cur) * car) * self.minutes_trend
-
-    @property
-    def sd(self) -> float:
-        vals = self.season_values or self.career_values
-        if len(vals) >= 2:
-            return max(statistics.pstdev(vals), 0.5)
-        m = self.blended_mean
-        return max(math.sqrt(m), 0.5) if m > 0 else 1.0
-
-    def prob_over(self, line: float) -> float:
-        return 1 - NORM.cdf((line - self.blended_mean) / self.sd)
-
-    def prob_under(self, line: float) -> float:
-        return NORM.cdf((line - self.blended_mean) / self.sd)
-
-    def last10_clear_rate(self, line: float) -> float:
-        vals = self.season_values[-10:]
-        if not vals:
-            return 0.0
-        return sum(1 for v in vals if v > line) / len(vals)
-
-    def cleared_9_of_10(self, line: float) -> bool:
-        return len(self.season_values[-10:]) >= 10 and self.last10_clear_rate(line) >= 0.9
-
-
-def injury_minutes_multiplier(status: str, starters_share=0.30) -> float:
-    """Rough minutes/production impact for a player listed on the injury report.
-    OUT -> 0 output for that player (teammates absorb some, handled at team level
-    in feeds.injury_adjusted_expectations)."""
-    s = (status or "").lower()
-    if s in ("out", "inactive", "suspended"):
+def rho_between_legs(leg_outcomes: list[tuple[int, int]]) -> float:
+    """Pearson correlation between two binary leg indicators (measured rho
+    for reporting; parlay pricing itself uses joint simulation)."""
+    if len(leg_outcomes) < 3:
         return 0.0
-    if s in ("doubtful",):
-        return 0.25
-    if s in ("questionable", "probable", "day-to-day", "dtd"):
-        return 0.75
-    return 1.0
+    xs = [a for a, _ in leg_outcomes]
+    ys = [b for _, b in leg_outcomes]
+    if statistics.pstdev(xs) == 0 or statistics.pstdev(ys) == 0:
+        return 0.0
+    mx, my = statistics.fmean(xs), statistics.fmean(ys)
+    num = sum((x - mx) * (y - my) for x, y in leg_outcomes)
+    den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
+    return num / den if den > 0 else 0.0

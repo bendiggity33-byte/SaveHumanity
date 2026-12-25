@@ -1,149 +1,190 @@
-"""Kalshi DEMO REST client (stdlib urllib + dual Ed25519/RSA-PSS signing).
+"""Kalshi DEMO API client (REST). Real-money trading is hard-disabled.
 
-Hard guarantees:
-- Demo hosts only (config.assert_demo_url); production hosts raise.
-- place_order() requires an idempotency key; the caller-supplied ledger
-  (store.py) is checked by the engine before any POST, and a stable
-  client_order_id derived from that key is sent, so retries never duplicate.
-- Read-only operations (balance/status/markets) need credentials only for
-  signed endpoints; public market reads work unsigned where Kalshi allows.
-Failure mode: raises KalshiError with status/body; callers log and continue
-with other work (never crash the pipeline on one failed call).
+Auth (per Kalshi docs): sign ``timestamp_ms + METHOD + path`` with the API
+key's private key; send headers KALSHI-ACCESS-KEY, KALSHI-ACCESS-TIMESTAMP,
+KALSHI-ACCESS-SIGNATURE (base64). Supported key types auto-detected from the
+PEM: Ed25519 (as specified for this project), RSA-PSS/SHA-256, ECDSA P-256.
+Secrets come from env KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (GitHub Actions
+secrets) and are never logged.
+
+Transport is injectable so the whole order path is unit-testable offline
+with a mock; live mode degrades gracefully (structured errors, no crash)
+when the demo hosts are unreachable.
 """
 from __future__ import annotations
 
-import hashlib
+import base64
 import json
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 
-from .config import Settings, assert_demo_url
-from .signing import Signer, kalshi_message
+from .config import ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS
 
 
-class KalshiError(RuntimeError):
-    def __init__(self, message, status=None, body=""):
+class KalshiError(Exception):
+    def __init__(self, message, status=None, payload=None):
         super().__init__(message)
         self.status = status
-        self.body = body
+        self.payload = payload
 
 
-class KalshiDemoClient:
-    def __init__(self, settings: Settings, timeout: float = 20.0):
-        self.settings = settings
-        self.base = assert_demo_url(settings.http_base)
-        self.timeout = timeout
-        self._signer = None
-        self._last_call = 0.0
+def load_signer(private_key_pem: str):
+    """Return sign(message_bytes)->base64str for Ed25519/RSA/ECDSA PEMs."""
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ed25519, padding, ec, rsa
+    key = serialization.load_pem_private_key(private_key_pem.encode(), password=None)
+    if isinstance(key, ed25519.Ed25519PrivateKey):
+        return lambda msg: base64.b64encode(key.sign(msg)).decode()
+    if isinstance(key, rsa.RSAPrivateKey):
+        return lambda msg: base64.b64encode(key.sign(
+            msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                             salt_length=padding.PSS.DIGEST_LENGTH),
+            hashes.SHA256())).decode()
+    if isinstance(key, ec.EllipticCurvePrivateKey):
+        from cryptography.hazmat.primitives.asymmetric.utils import (
+            encode_dss_signature, decode_dss_signature)
+        def _sign(msg):
+            der = key.sign(msg, ec.ECDSA(hashes.SHA256()))
+            r, s = decode_dss_signature(der)
+            return base64.b64encode(r.to_bytes(32, "big") + s.to_bytes(32, "big")).decode()
+        return _sign
+    raise KalshiError(f"unsupported private key type: {type(key).__name__}")
 
-    # -- auth -------------------------------------------------------------
-    @property
-    def signer(self) -> Signer:
-        if self._signer is None:
-            if not self.settings.has_credentials:
-                raise KalshiError("KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set (env or Actions secrets)")
-            self._signer = Signer(self.settings.kalshi_private_key)
-        return self._signer
 
-    def headers(self, method: str, path: str) -> dict:
-        ts = str(int(time.time() * 1000))
-        sig = self.signer.sign(kalshi_message(ts, method, path))
-        return {
-            "Content-Type": "application/json",
-            "KALSHI-ACCESS-KEY": self.settings.kalshi_key_id,
-            "KALSHI-ACCESS-SIGNATURE": sig,
-            "KALSHI-ACCESS-TIMESTAMP": ts,
-        }
+class KalshiClient:
+    def __init__(self, *, key_id=None, private_key_pem=None, base_url=None,
+                 timeout_s: float = 15.0, transport=None, allow_live_trading=False):
+        self.key_id = key_id
+        self.base_url = (base_url or KALSHI_DEMO_BASE_URLS[0]).rstrip("/")
+        if "demo" not in self.base_url and allow_live_trading is not True:
+            raise KalshiError("refusing non-demo base_url: real-money hosts are disabled in this project")
+        self.timeout_s = timeout_s
+        self.transport = transport  # callable(method, url, headers, body_bytes)->(status, dict)
+        self._signer = load_signer(private_key_pem) if private_key_pem else None
+        self.allow_live_trading = allow_live_trading
 
-    def _throttle(self):
-        now = time.time()
-        if now - self._last_call < 0.1:
-            time.sleep(0.1 - (now - self._last_call))
-        self._last_call = time.time()
+    # -- low level -----------------------------------------------------
+    def _headers(self, method: str, path: str) -> dict:
+        h = {"Accept": "application/json", "Content-Type": "application/json"}
+        if self.key_id and self._signer:
+            ts = str(int(time.time() * 1000))
+            msg = f"{ts}{method.upper()}{path}".encode()
+            h["KALSHI-ACCESS-KEY"] = self.key_id
+            h["KALSHI-ACCESS-TIMESTAMP"] = ts
+            h["KALSHI-ACCESS-SIGNATURE"] = self._signer(msg)
+        return h
 
-    # -- transport --------------------------------------------------------
-    def request(self, method: str, path: str, params=None, body=None, signed=True):
-        qs = ""
-        if params:
-            clean = {k: v for k, v in params.items() if v is not None}
-            qs = "?" + urllib.parse.urlencode(clean)
-        url = self.base + path + qs
+    def request(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
+        url = f"{self.base_url}{path}"
+        headers = self._headers(method, path) if signed else {"Accept": "application/json"}
         data = json.dumps(body).encode() if body is not None else None
-        headers = {"Accept": "application/json"}
-        if signed:
-            headers.update(self.headers(method, path))
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        self._throttle()
+        if self.transport is not None:
+            status, payload = self.transport(method, url, headers, data)
+            if status >= 400:
+                raise KalshiError(f"HTTP {status} {method} {path}", status, payload)
+            return payload or {}
+        req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                return json.loads(resp.read().decode() or "{}")
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                raw = resp.read().decode()
+                return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
-            body_text = e.read().decode(errors="replace")[:2000] if e.fp else ""
-            raise KalshiError(f"{method} {path} -> HTTP {e.code}: {body_text}", status=e.code, body=body_text)
-        except Exception as e:  # DNS/TLS/timeout in restricted sandboxes
-            raise KalshiError(f"{method} {path} transport failure: {type(e).__name__}: {e}")
+            body_txt = e.read().decode(errors="replace")[:500]
+            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt}", e.code) from e
+        except Exception as e:  # network/TLS/DNS — caller logs + continues
+            raise KalshiError(f"network failure {method} {path}: {e}") from e
 
-    # -- read-only --------------------------------------------------------
+    # -- endpoints (v2) -------------------------------------------------
+    def exchange_status(self) -> dict:
+        return self.request("GET", "/exchange/status", signed=False)
+
+    def get_markets(self, *, status="open", limit=100, cursor=None, series_ticker=None,
+                    event_ticker=None) -> dict:
+        q = f"?limit={limit}&status={status}"
+        if cursor:
+            q += f"&cursor={cursor}"
+        if series_ticker:
+            q += f"&series_ticker={series_ticker}"
+        if event_ticker:
+            q += f"&event_ticker={event_ticker}"
+        return self.request("GET", f"/markets{q}", signed=False)
+
+    def get_market(self, ticker: str) -> dict:
+        return self.request("GET", f"/markets/{ticker}", signed=False)
+
+    def get_events(self, *, status="open", limit=100, cursor=None, series_ticker=None) -> dict:
+        q = f"?limit={limit}&status={status}"
+        if cursor:
+            q += f"&cursor={cursor}"
+        if series_ticker:
+            q += f"&series_ticker={series_ticker}"
+        return self.request("GET", f"/events{q}", signed=False)
+
+    def get_balance(self) -> dict:
+        """Read-only authentication check target."""
+        return self.request("GET", "/portfolio/balance")
+
+    def get_positions(self) -> dict:
+        return self.request("GET", "/portfolio/positions")
+
+    def get_orders(self, *, status="resting") -> dict:
+        return self.request("GET", f"/portfolio/orders?status={status}")
+
+    def place_order(self, *, ticker: str, action: str, side: str, count: int,
+                    yes_price_cents: int, client_order_id: str,
+                    time_in_force: str = "good_till_cancelled") -> dict:
+        if ALLOW_REAL_MONEY and not self.allow_live_trading:
+            raise KalshiError("real-money trading is disabled by project policy")
+        if "demo" not in self.base_url:
+            raise KalshiError("refusing to place order on non-demo host")
+        if action not in ("buy", "sell") or side not in ("yes", "no"):
+            raise KalshiError(f"invalid action/side: {action}/{side}")
+        if count <= 0 or not (1 <= yes_price_cents <= 99):
+            raise KalshiError("invalid count/price for Kalshi contracts (cents 1..99)")
+        body = {"ticker": ticker, "action": action, "side": side, "count": count,
+                "yes_price": yes_price_cents, "type": "limit",
+                "time_in_force": time_in_force, "client_order_id": client_order_id}
+        return self.request("POST", "/portfolio/orders", body=body)
+
     def auth_check(self) -> dict:
-        """Read-only authentication check (first run in Actions)."""
-        status = self.request("GET", "/trade-api/v2/exchange/status")
-        balance = self.request("GET", "/trade-api/v2/portfolio/balance")
-        return {"exchange_status": status, "balance": balance,
-                "key_type": self.signer.kind, "demo_base": self.base}
+        """First step of every live run: prove credentials WITHOUT trading."""
+        bal = self.get_balance()
+        return {"authenticated": True, "balance": bal}
 
-    def get_balance(self):
-        return self.request("GET", "/trade-api/v2/portfolio/balance")
 
-    def get_positions(self):
-        return self.request("GET", "/trade-api/v2/portfolio/positions")
+class MockKalshiTransport:
+    """Deterministic in-memory Kalshi demo for offline tests/pipeline.
+    Enforces the same idempotency rule as the real API: a repeated
+    client_order_id returns the original order instead of duplicating."""
 
-    def list_markets(self, series_ticker=None, status="open", limit=100, cursor=None):
-        params = {"status": status, "limit": limit, "series_ticker": series_ticker, "cursor": cursor}
-        return self.request("GET", "/trade-api/v2/markets", params=params, signed=False) \
-            if not self.settings.has_credentials else \
-            self.request("GET", "/trade-api/v2/markets", params=params)
+    def __init__(self, markets=None, balance_cents=100_000):
+        self.markets = markets or {}
+        self.balance_cents = balance_cents
+        self.orders: dict[str, dict] = {}
+        self.calls: list[tuple] = []
 
-    def get_market(self, ticker: str):
-        return self.request("GET", f"/trade-api/v2/markets/{urllib.parse.quote(ticker)}", signed=False)
-
-    def get_orderbook(self, ticker: str):
-        return self.request("GET", f"/trade-api/v2/markets/{urllib.parse.quote(ticker)}/orderbook", signed=False)
-
-    def get_market_trades(self, ticker: str, limit=100):
-        return self.request("GET", "/trade-api/v2/markets/trades",
-                            params={"ticker": ticker, "limit": limit}, signed=False)
-
-    # -- demo execution ---------------------------------------------------
-    @staticmethod
-    def client_order_id(idempotency_key: str) -> str:
-        return "sh-" + hashlib.sha256(idempotency_key.encode()).hexdigest()[:32]
-
-    def place_order(self, *, ticker: str, side: str, action: str, count: float,
-                    type_: str = "limit", yes_price_cents=None, no_price_cents=None,
-                    idempotency_key: str) -> dict:
-        """Place a DEMO order. `side` in {yes,no}; `action` in {buy,sell}.
-
-        Kalshi v2 order payload uses yes_price/no_price in cents (limit).
-        Fractional/perp contracts may use count_fp — callers pass count and
-        we send the integer `count` field Kalshi currently documents for
-        standard contracts; fp contracts are handled by passing count as the
-        documented field in `extra`.
-        """
-        if side not in ("yes", "no") or action not in ("buy", "sell"):
-            raise ValueError(f"bad side/action: {side}/{action}")
-        body = {
-            "ticker": ticker, "action": action, "side": side,
-            "type": type_, "count": count,
-            "client_order_id": self.client_order_id(idempotency_key),
-        }
-        if type_ == "limit":
-            if side == "yes" and yes_price_cents is not None:
-                body["yes_price"] = int(yes_price_cents)
-            if side == "no" and no_price_cents is not None:
-                body["no_price"] = int(no_price_cents)
-        return self.request("POST", "/trade-api/v2/portfolio/orders", body=body)
-
-    def cancel_order(self, order_id: str):
-        return self.request("DELETE", f"/trade-api/v2/portfolio/orders/{order_id}")
+    def __call__(self, method, url, headers, body):
+        self.calls.append((method, url, headers, body))
+        path = url.split("/trade-api/v2", 1)[-1]
+        if method == "GET" and path.startswith("/markets/"):
+            t = path.split("/")[-1].split("?")[0]
+            m = self.markets.get(t)
+            return (200, {"market": m}) if m else (404, {"error": "not found"})
+        if method == "GET" and path.startswith("/markets"):
+            return 200, {"markets": list(self.markets.values()), "cursor": ""}
+        if method == "GET" and path == "/portfolio/balance":
+            return 200, {"balance": self.balance_cents, "updated_ts": int(time.time())}
+        if method == "GET" and path.startswith("/portfolio/orders"):
+            return 200, {"orders": list(self.orders.values())}
+        if method == "POST" and path == "/portfolio/orders":
+            payload = json.loads(body.decode())
+            coid = payload.get("client_order_id")
+            if coid in self.orders:
+                return 200, {"order": self.orders[coid], "duplicate_prevented": True}
+            order = {"order_id": f"mock-{len(self.orders)+1}", "status": "resting", **payload}
+            self.orders[coid] = order
+            return 201, {"order": order}
+        if method == "GET" and path == "/exchange/status":
+            return 200, {"exchange_open": True, "mock": True}
+        return 404, {"error": f"unmocked {method} {path}"}

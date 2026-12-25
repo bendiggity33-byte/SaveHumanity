@@ -36,15 +36,15 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           TICKERS=$(python3 -c "import json,pathlib; p=pathlib.Path('data/watchlist.json'); print(' '.join(json.loads(p.read_text()).get('tickers',[])) if p.exists() else '')")
-          if [ -n "$TICKERS" ]; then python3 -m savehumanity.cli track --seconds 180 --tickers $TICKERS || true;
+          if [ -n "$TICKERS" ]; then python3 -m savehumanity.arena_d6aa.cli track --seconds 180 --tickers $TICKERS || true;
           else echo "no data/watchlist.json tickers yet - collecting broad market snapshot instead";
-               python3 -m savehumanity.cli markets --limit 100 || true; fi
+               python3 -m savehumanity.arena_d6aa.cli markets --limit 100 || true; fi
       - name: WebSocket hold (dispatch mode)
         if: github.event_name == 'workflow_dispatch' && inputs.ws_seconds > 0
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-        run: python3 -m savehumanity.cli track-ws --seconds ${{ inputs.ws_seconds }} || true
+        run: python3 -m savehumanity.arena_d6aa.cli track-ws --seconds ${{ inputs.ws_seconds }} || true
       - name: Commit ticks
         run: |
           git config user.name "savehumanity-actions[bot]"

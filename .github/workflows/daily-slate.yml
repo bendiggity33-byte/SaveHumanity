@@ -29,7 +29,7 @@ jobs:
         run: |
           Y=$(date -u -d yesterday +%Y%m%d); T=$(date -u +%Y%m%d)
           for D in $Y $T; do for S in NBA NFL NCAAF MBB WBB; do
-            python3 -m savehumanity.cli refresh-feeds --sport $S --date $D || true
+            python3 -m savehumanity.arena_d6aa.cli refresh-feeds --sport $S --date $D || true
           done; done
       - name: Collect Kalshi demo market prices (price-time ticks)
         env:
@@ -37,7 +37,7 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           for SER in KXNBAGAME KXNFLGAME KXNCAAFGAME KXBTCD KXETHD; do
-            python3 -m savehumanity.cli markets --series $SER --limit 100 || true
+            python3 -m savehumanity.arena_d6aa.cli markets --series $SER --limit 100 || true
           done
       - name: Live slate — simulate, gate, (optionally execute on demo)
         env:
@@ -45,17 +45,17 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           if [ "${{ inputs.execute }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
-            python3 -m savehumanity.cli live-slate --execute || true
+            python3 -m savehumanity.arena_d6aa.cli live-slate --execute || true
           else
-            python3 -m savehumanity.cli live-slate || true
+            python3 -m savehumanity.arena_d6aa.cli live-slate || true
           fi
       - name: Settle from verified finals only
-        run: python3 -m savehumanity.cli settle || true
+        run: python3 -m savehumanity.arena_d6aa.cli settle || true
       - name: Rebuild report + dashboard + master links + ledger verify
         run: |
-          python3 -m savehumanity.cli report || true
-          python3 -m savehumanity.cli master-links || true
-          python3 -m savehumanity.cli verify-ledger || true
+          python3 -m savehumanity.arena_d6aa.cli report || true
+          python3 -m savehumanity.arena_d6aa.cli master-links || true
+          python3 -m savehumanity.arena_d6aa.cli verify-ledger || true
       - name: Commit refreshed data/report/dashboard
         run: |
           git config user.name "savehumanity-actions[bot]"

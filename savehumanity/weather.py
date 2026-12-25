@@ -1,80 +1,94 @@
-"""Weather markets deep-dive: NWS forecasts vs actuals vs Kalshi prices.
+"""Weather-market research: forecasts, revisions, actuals -> price impact.
 
-Tracked relationships (per market/city):
-- forecast high (issue time t0) vs forecast revisions (Δ per hour)
-- forecast vs observed actual (NWS station observations after the fact)
-- revisions/actual surprises vs Kalshi yes-price moves (price-time data)
-Sources: api.weather.gov (NWS public JSON, no key). In locked sandboxes this
-feed is unreachable; the pipeline logs it and continues (see LIMITATIONS).
+Event-study design: for each forecast revision at time t, measure the
+contract's price change over [t, t+window] vs the pre-revision drift over
+[t-window, t]. Revisions that move prices systematically (and beyond what
+the forecast change mechanically implies) are candidate trading signals;
+the regression of Δprice on Δforecast quantifies forecast-revision beta.
+
+Live fetches use the National Weather Service API (api.weather.gov, no key)
+from GitHub Actions; offline runs use seeded observations labeled synthetic.
 """
 from __future__ import annotations
 
 import json
+import math
+import statistics
 import time
-import urllib.parse
 import urllib.request
 
-from .feeds import fetch_json, UA
+NWS_BASE = "https://api.weather.gov"
 
 
-def nws_forecast(lat: float, lon: float) -> dict:
-    pts = fetch_json(f"https://api.weather.gov/points/{lat:.4f},{lon:.4f}")
-    forecast_url = pts["data"]["properties"]["forecast"]
-    fc = fetch_json(forecast_url)
-    periods = fc["data"]["properties"]["periods"]
-    return {"source_url": forecast_url, "fetched_at": fc["fetched_at"],
-            "sha256": fc["sha256"], "periods": periods,
-            "generated_at": fc["data"]["properties"].get("generatedAt")}
+def fetch_nws_forecast(lat: float, lon: float, timeout_s: float = 20) -> dict:
+    req = urllib.request.Request(
+        f"{NWS_BASE}/points/{lat},{lon}/forecast",
+        headers={"User-Agent": "SaveHumanityResearch/1.0 (research)", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout_s) as r:
+        return json.loads(r.read().decode())
 
 
-def nws_observations(station_id: str, limit=50) -> dict:
-    url = (f"https://api.weather.gov/stations/{station_id}/observations"
-           f"?limit={limit}")
-    return fetch_json(url)
+def fetch_nws_observations(station_id: str, timeout_s: float = 20) -> dict:
+    req = urllib.request.Request(
+        f"{NWS_BASE}/stations/{station_id}/observations?limit=5",
+        headers={"User-Agent": "SaveHumanityResearch/1.0 (research)", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout_s) as r:
+        return json.loads(r.read().decode())
 
 
-def forecast_revisions(snapshots: list) -> list:
-    """snapshots: [{fetched_at, periods:[{startTime,name,temperature,temperatureUnit}]}]
-    Align by period name; report temperature change between consecutive issues."""
-    revs = []
-    by_name = {}
-    for snap in snapshots:
-        for p in snap.get("periods", []):
-            key = p.get("name") or p.get("startTime")
-            temp = p.get("temperature")
-            if key in by_name and temp is not None and by_name[key][0] is not None:
-                prev_temp, prev_ts = by_name[key]
-                revs.append({"period": key, "from_temp": prev_temp, "to_temp": temp,
-                             "delta": temp - prev_temp,
-                             "from_ts": prev_ts, "to_ts": snap["fetched_at"],
-                             "revision_per_hour": (temp - prev_temp) /
-                             max((snap["fetched_at"] - prev_ts) / 3600, 0.01)})
-            by_name[key] = (temp, snap["fetched_at"])
-    return revs
+def price_at(conn, ticker: str, ts: float) -> float | None:
+    row = conn.execute(
+        "SELECT yes_mid, last_price FROM price_ticks WHERE ticker=? AND ts<=? ORDER BY ts DESC LIMIT 1",
+        (ticker, ts)).fetchone()
+    if not row:
+        return None
+    return row["yes_mid"] if row["yes_mid"] is not None else row["last_price"]
 
 
-def observed_high(observations: dict, date_iso: str):
-    """Max observed temperatureF on a date from NWS observations payload."""
-    vals = []
-    for f in observations.get("features", []):
-        props = f.get("properties", {})
-        ts = props.get("timestamp", "")
-        if ts[:10] == date_iso:
-            t = ((props.get("temperature") or {}).get("value"))
-            if t is not None:
-                vals.append(t * 9 / 5 + 32)  # NWS reports Celsius
-    return max(vals) if vals else None
-
-
-def weather_price_impact(forecast_revisions_list, price_ticks):
-    """Join revision timestamps to Kalshi yes-price ticks; compute price
-    change in the 60 minutes after each revision >= 2°F."""
-    impacts = []
-    for rev in forecast_revisions_list:
-        if abs(rev.get("delta", 0)) < 2:
+def revision_event_study(conn, ticker: str, window_s: float = 900.0) -> dict:
+    """Δprice around each forecast revision + Δforecast→Δprice regression."""
+    revs = conn.execute(
+        "SELECT ts, forecast_value FROM weather_revisions WHERE ticker=? ORDER BY ts",
+        (ticker,)).fetchall()
+    events = []
+    xs, ys = [], []
+    prev_f = None
+    for r in revs:
+        p_pre = price_at(conn, ticker, r["ts"] - 1)
+        p_post = price_at(conn, ticker, r["ts"] + window_s)
+        if p_pre is None or p_post is None or prev_f is None:
+            prev_f = r["forecast_value"]
             continue
-        before = [t for t in price_ticks if t["ts"] <= rev["to_ts"]]
-        after = [t for t in price_ticks if rev["to_ts"] < t["ts"] <= rev["to_ts"] + 3600]
-        if before and after and before[-1].get("yes_last") is not None and after[-1].get("yes_last") is not None:
-            impacts.append({**rev, "price_change_1h": after[-1]["yes_last"] - before[-1]["yes_last"]})
-    return impacts
+        dprice = p_post - p_pre
+        dfore = r["forecast_value"] - prev_f
+        events.append({"ts": r["ts"], "d_forecast": dfore, "d_price": round(dprice, 4)})
+        xs.append(dfore)
+        ys.append(dprice)
+        prev_f = r["forecast_value"]
+    beta = corr = None
+    if len(xs) >= 3 and statistics.pstdev(xs) > 0 and statistics.pstdev(ys) > 0:
+        mx, my = statistics.fmean(xs), statistics.fmean(ys)
+        beta = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+        corr = (sum((x - mx) * (y - my) for x, y in zip(xs, ys)) /
+                math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys)))
+    return {"ticker": ticker, "n_revisions": len(revs), "n_events": len(events),
+            "events": events, "beta_price_per_forecast_unit": beta,
+            "correlation": corr, "window_s": window_s}
+
+
+def threshold_prob(forecast_value: float, threshold: float, sigma: float, above: bool = True) -> float:
+    """P(actual crosses threshold) under Normal(forecast, sigma) — the
+    forecast market's analogue of a model probability for weather contracts."""
+    from .estimators import norm_cdf
+    z = (forecast_value - threshold) / sigma if sigma > 0 else 0.0
+    p_above = norm_cdf(z)
+    return p_above if above else 1 - p_above
+
+
+def record_revision(conn, ticker, forecast_value, source, ts=None) -> int:
+    ts = time.time() if ts is None else ts
+    cur = conn.execute(
+        "INSERT INTO weather_revisions(ticker,ts,forecast_value,source) VALUES(?,?,?,?)",
+        (ticker, ts, forecast_value, source))
+    conn.commit()
+    return cur.lastrowid
