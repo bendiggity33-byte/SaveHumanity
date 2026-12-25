@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-25T21:50:44+00:00 · slate 2026-12-25 · mode: **live** · demo account only_
+_Generated 2026-12-25T21:52:57+00:00 · slate 2026-12-25 · mode: **live** · demo account only_
 
 > **Scope.** This is the primary dashboard surface. It documents every trade (placed or paper), the reasoning for entry and exit, why opportunities were rejected, market conditions, P&L, ROI, correlations, and lessons learned.
 
@@ -41,9 +41,9 @@ _Generated 2026-12-25T21:50:44+00:00 · slate 2026-12-25 · mode: **live** · de
 | Slate games mapped to live tickers | 0 |
 | Signed write-path validation | accepted_and_cancelled |
 | Validation order | KXNBAGAME-26DEC27MINGSW-GSW · YES @ 10c · qty 1 |
-| Order id (demo) | 01a2af2f-5320-7805-b1fe-5bf5eb4d0d2d |
+| Order id (demo) | 01a2af31-5aa8-7971-90dd-c3d557d9de1b |
 | Cancel result | ok |
-| Funding | already_funded |
+| Funding | transfer 2->0 35c: ok |
 
 Strategy positions require a market price to beat. On the demo venue every probed series returned markets with **no bid, no ask and no last price**, so the price-based gates (G05 edge, G06 spread, G07 volume) cannot be satisfied and the system correctly refuses to trade rather than inventing a price. The write path itself is verified end-to-end on a real NBA market (create → 201 + order_id → cancel).
 
