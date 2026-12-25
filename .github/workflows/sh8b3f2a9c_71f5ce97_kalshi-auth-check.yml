@@ -1,0 +1,32 @@
+name: "sh8b3f2a9c Kalshi demo auth check (read-only first)"
+# Uses GitHub Actions secrets KALSHI_KEY_ID + KALSHI_PRIVATE_KEY (DEMO keys only).
+# First run is READ-ONLY: GET /portfolio/balance. No orders are placed here.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  push:  # lets GitHub register/evaluate this workflow on the working branch (read-only, safe)
+    branches: ["arena/**"]
+    paths: [".github/workflows/sh8b3f2a9c_71f5ce97_kalshi-auth-check.yml",
+            "system/sh8b3f2a9c_898d2519_kalshi_client.py",
+            "system/sh8b3f2a9c_e08a1218_main.py"]
+permissions:
+  contents: read
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Read-only authentication check
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 system/sh8b3f2a9c_e08a1218_main.py auth-check | tee auth-result.json
+          echo "## Kalshi demo auth check" >> $GITHUB_STEP_SUMMARY
+          cat auth-result.json >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kalshi-auth-result, path: auth-result.json }

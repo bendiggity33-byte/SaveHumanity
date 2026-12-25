@@ -59,3 +59,11 @@ unless the repo/file was actually fetched.
 - Live ingest: 5,961 `kalshi_demo` market rows across the sports and weather universes (see S3).
 - Trades placed this session: **0**. Reason: official NBA stats timed out, so provenance failed and all 48 signals were REJECT (S4). No order was placed without gates passing.
 
+## Session arena/3b07645c (2026-12-25) — integrity + linker
+- Full report: `reports/SESSION_2026-12-25__sh3b07645c__REGISTRY_LINKER_INTEGRITY.md`; claim #65.
+- `file_registry.json` was committed invalid (281 conflict hunks, absolute paths from sandbox+Actions) — root cause of repeated merge corruption. Registry now repo-relative + deterministic; integrity test rebuilds and compares.
+- 9 conflicted `reports/snapshots/*.md` deleted (clean hash-matching twins kept).
+- Test isolation: `run_pipeline(artifact_root=...)` + `tests/conftest.py` (SH_CONNECTION_LOG=tmp). Full pytest no longer dirties the tree (S7).
+- Market linker v2: Kalshi tickers encode date+club codes (`KXNBAGAME-26DEC29MILOKC-OKC`); v1 required both full names in title ("Oklahoma City wins") so 0/5,961 live markets linked. V2 parses event tickers against a sourced TEAM_ABBREVIATION map (new `team_abbreviations` table), refuses ambiguous splits/dates, sets moneyline `side_team`. Verified on a DB copy: 42 real markets linked.
+- Per-series sports fetch (KXNBAGAME etc.) after global listing; Kalshi auth failure no longer aborts sports ingest; away-YES moneyline can no longer be priced as P(home).
+- No demo trade placed this session (sandbox egress blocked; secrets list 403). Last live auth evidence: data/auth_checks/latest_auth_check.json 2026-12-25T21:32:34Z authenticated=true.

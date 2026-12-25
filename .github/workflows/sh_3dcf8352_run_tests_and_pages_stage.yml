@@ -1,0 +1,48 @@
+name: sh_3dcf8352 Tests, UID Audit & Dashboard Stage
+
+on:
+  push:
+    branches:
+      - "arena/3dcf8352-savehumanity"
+    paths:
+      - "sh_3dcf8352/**"
+      - ".github/workflows/sh_3dcf8352_*.yml"
+  pull_request:
+    paths:
+      - "sh_3dcf8352/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-stage-dashboard:
+    name: Verify tests, hash ledger, Windows UIDs & stage dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install "cryptography>=42.0.0" "pytest>=8.0.0"
+
+      - name: Run pytest suite
+        run: pytest -v sh_3dcf8352/tests/test_suite__5e96af9401b1.py
+
+      - name: Verify pre-registrations & rebuild pipeline
+        run: python sh_3dcf8352/run_pipeline__d855df1ff4ba.py
+
+      - name: Stage static dashboard artifact (ready for integration agent Pages promotion)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh_3dcf8352-dashboard-html
+          path: |
+            sh_3dcf8352/dashboard/dashboard_index__6dbb781b99a6.html
+            sh_3dcf8352/reports/
+          retention-days: 30

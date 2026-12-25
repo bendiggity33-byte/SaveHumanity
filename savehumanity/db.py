@@ -32,6 +32,10 @@ CREATE TABLE IF NOT EXISTS team_stats (
   pace REAL, off_rating REAL, def_rating REAL, net_rating REAL,
   source TEXT, retrieved_at REAL, payload_sha256 TEXT,
   UNIQUE(league, team, season));
+CREATE TABLE IF NOT EXISTS team_abbreviations (
+  league TEXT NOT NULL, abbrev TEXT NOT NULL, team_name TEXT NOT NULL,
+  source TEXT, retrieved_at REAL,
+  PRIMARY KEY(league, abbrev));
 CREATE TABLE IF NOT EXISTS injuries (
   id INTEGER PRIMARY KEY AUTOINCREMENT, league TEXT, team TEXT, player TEXT,
   status TEXT, reason TEXT, report_time TEXT, retrieved_at REAL,
