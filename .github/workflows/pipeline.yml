@@ -56,8 +56,18 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A reports data dashboard FILE_MANIFEST.md SUPREME_MASTER_RESEARCH_LINKS.md docs pipeline.out data/ci-tests.txt 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore(pipeline): refresh reports, ledger and dashboard [skip ci]"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "::warning::push skipped"
+          BR="${GITHUB_REF_NAME}"
+          ok=0
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin "$BR"; then
+              if git push origin "HEAD:$BR"; then ok=1; break; fi
+            else
+              git rebase --abort || true
+            fi
+            echo "::warning::push attempt $attempt failed, retrying"
+            sleep $((attempt * 5))
+          done
+          [ "$ok" = "1" ] || echo "::warning::artefacts committed locally but not pushed after 4 attempts"
 
       - name: Upload artefacts
         if: always()
