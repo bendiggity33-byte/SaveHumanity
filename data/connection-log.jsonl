@@ -115,3 +115,29 @@
 {"at": "2026-12-25T21:24:47.998873+00:00", "event": "http_error", "detail": "POST /portfolio/orders -> 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}", "demo_only": true}
 {"at": "2026-12-25T21:24:48.090220+00:00", "event": "http_error", "detail": "POST /portfolio/orders -> 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}", "demo_only": true}
 {"at": "2026-12-25T21:24:48.175362+00:00", "event": "http_error", "detail": "POST /portfolio/orders -> 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}", "demo_only": true}
+{"at": "2026-12-25T21:26:12.971281+00:00", "event": "refused_duplicate", "detail": "5feeb503-72b9-f1e2-5ff1-dccf29e3aa02", "demo_only": true}
+{"at": "2026-12-25T21:26:12.973200+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:26:16.914339+00:00", "event": "refused_duplicate", "detail": "5feeb503-72b9-f1e2-5ff1-dccf29e3aa02", "demo_only": true}
+{"at": "2026-12-25T21:26:16.916244+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:17+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:17+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:17+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:17+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:17+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "", "ok": false, "detail": "no PDF found (7 URLs tried)", "at": "2026-12-25T21:26:17+00:00", "demo_only": true}
+{"at": "2026-12-25T21:26:17.591619+00:00", "event": "ws_unavailable", "detail": "external-api-ws.demo.kalshi.co: SSLZeroReturnError: TLS/SSL connection has been closed (EOF) (_ssl.c:992)", "demo_only": true}
+{"at": "2026-12-25T21:26:17.592124+00:00", "event": "unavailable", "detail": "GET /markets?limit=1000&status=open: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:26:17.592372+00:00", "event": "unavailable", "detail": "GET /events?limit=200&status=open&with_nested_markets=true: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:26:17.663663+00:00", "event": "unavailable", "detail": "GET /portfolio/balance: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:26:25.316896+00:00", "event": "refused_duplicate", "detail": "5feeb503-72b9-f1e2-5ff1-dccf29e3aa02", "demo_only": true}
+{"at": "2026-12-25T21:26:25.318964+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:25+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:25+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:25+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:25+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": false, "detail": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>", "at": "2026-12-25T21:26:25+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "", "ok": false, "detail": "no PDF found (7 URLs tried)", "at": "2026-12-25T21:26:25+00:00", "demo_only": true}
+{"at": "2026-12-25T21:26:25.979257+00:00", "event": "ws_unavailable", "detail": "external-api-ws.demo.kalshi.co: SSLZeroReturnError: TLS/SSL connection has been closed (EOF) (_ssl.c:992)", "demo_only": true}
+{"at": "2026-12-25T21:26:25.979811+00:00", "event": "unavailable", "detail": "GET /markets?limit=1000&status=open: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:26:25.980065+00:00", "event": "unavailable", "detail": "GET /events?limit=200&status=open&with_nested_markets=true: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:26:26.049832+00:00", "event": "unavailable", "detail": "GET /portfolio/balance: no demo credentials in env", "demo_only": true}

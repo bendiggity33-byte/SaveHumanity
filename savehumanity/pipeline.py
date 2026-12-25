@@ -263,7 +263,7 @@ def execution_path_check(client, settings, live: dict, seen_ids: set[str]) -> di
     oid = order.get("order_id")
     out["order_id"] = oid
     if r.status == "ok":
-        c = client.cancel_order(oid) if oid else None
+        c = client.cancel_order(oid, m["ticker"]) if oid else None
         out["cancel_status"] = getattr(c, "status", "no_order_id")
         out["cancel_detail"] = getattr(c, "detail", "")
         if out["cancel_status"] == "ok":

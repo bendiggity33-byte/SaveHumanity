@@ -247,33 +247,81 @@ class KalshiDemoClient:
     def get_fills(self) -> KalshiResult:
         return self._request("GET", "/portfolio/fills")
 
-    # --- orders with duplicate prevention -----------------------------------
+    # --- orders (V2 only) ---------------------------------------------------
+    # Kalshi retired the legacy mutation endpoints in June 2026: POST
+    # /portfolio/orders now returns 410 deprecated_v1_order_endpoint. V2 keeps a
+    # single YES book: buy YES = bid at p, buy NO = ask at (1 - p); price and
+    # count are strings; time_in_force and self_trade_prevention_type required.
     @staticmethod
     def client_order_id(ticker: str, side: str, price_cents: int, qty: int, day: str) -> str:
         raw = f"{ticker}|{side}|{price_cents}|{qty}|{day}".encode()
-        return "sh-" + hashlib.sha256(raw).hexdigest()[:24]
+        h = hashlib.sha256(raw).hexdigest()
+        # uuid-shaped so the exchange accepts it; deterministic so retries are safe
+        return (f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:32]}")
+
+    @staticmethod
+    def to_v2_order(ticker: str, side: str, price_cents: int, qty: int,
+                    client_order_id: str,
+                    tif: str = "good_till_canceled") -> dict:
+        """Map (outcome, price-of-that-outcome) onto the V2 YES-scale book.
+
+        buy YES at 56c -> bid  0.5600
+        buy NO  at 40c -> ask  0.6000   (1 - 0.40)
+        """
+        if side not in ("yes", "no"):
+            raise ValueError("side must be 'yes' or 'no'")
+        if not (1 <= int(price_cents) <= 99):
+            raise ValueError("price must be 1..99 cents")
+        if side == "yes":
+            v2_side, yes_cents = "bid", int(price_cents)
+        else:
+            v2_side, yes_cents = "ask", 100 - int(price_cents)
+        return {
+            "ticker": ticker,
+            "side": v2_side,
+            "count": f"{qty:.0f}",
+            "price": f"{yes_cents / 100:.4f}",
+            "time_in_force": tif,
+            "self_trade_prevention_type": "taker_at_cross",
+            "client_order_id": client_order_id,
+        }
 
     def place_order(self, ticker: str, side: str, price_cents: int, qty: int,
-                    day: str, seen_ids: set[str]) -> KalshiResult:
+                    day: str, seen_ids: set[str],
+                    tif: str = "good_till_canceled") -> KalshiResult:
+        """Place a demo order through the V2 endpoint. Returns status ok only on
+        a 2xx acceptance (201)."""
         cid = self.client_order_id(ticker, side, price_cents, qty, day)
         if cid in seen_ids:
             self._log("refused_duplicate", cid)
-            return KalshiResult("refused_duplicate", "/portfolio/orders", {"client_order_id": cid},
-                                "duplicate order prevented", datetime.now(timezone.utc).isoformat())
+            return KalshiResult("refused_duplicate", "/portfolio/events/orders",
+                                {"client_order_id": cid},
+                                "duplicate order prevented",
+                                datetime.now(timezone.utc).isoformat())
         if not self._auth_checked:
             chk = self.auth_check()
             if chk.status != "ok":
-                return KalshiResult("unavailable", "/portfolio/orders", {},
+                return KalshiResult("unavailable", "/portfolio/events/orders", {},
                                     f"auth check failed first: {chk.detail}",
                                     datetime.now(timezone.utc).isoformat())
-        body = {"ticker": ticker, "client_order_id": cid, "side": side,
-                "type": "limit", "count": qty, "yes_price": price_cents if side == "yes" else None,
-                "no_price": price_cents if side == "no" else None,
-                "time_in_force": "good_till_canceled"}
-        body = {k: v for k, v in body.items() if v is not None}
-        r = self._request("POST", "/portfolio/orders", body)
-        if r.status == "ok": seen_ids.add(cid)
+        body = self.to_v2_order(ticker, side, price_cents, qty, cid, tif)
+        r = self._request("POST", "/portfolio/events/orders", body)
+        if r.status == "ok":
+            seen_ids.add(cid)
+            order_id = (r.data or {}).get("order_id")
+            r.data = {"order_id": order_id, "raw": r.data}
+            r.detail = f"accepted order_id={order_id}"
         return r
+
+    def cancel_order(self, order_id: str, market_ticker: str) -> KalshiResult:
+        """Cancel a V2 order. The ticker routes the cancel to the right shard;
+        without it a 404 does not mean the order is gone."""
+        if not order_id:
+            return KalshiResult("error", "/portfolio/events/orders", {},
+                                "no order_id")
+        return self._request(
+            "DELETE", f"/portfolio/events/orders/{order_id}"
+                      f"?market_ticker={market_ticker}")
 
     def ws_connect_check(self) -> KalshiResult:
         """Best-effort WebSocket handshake check (stdlib has no ws client;

@@ -75,7 +75,7 @@ def test_client_order_id_deterministic_and_unique():
     a = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
     b = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
     c = KalshiDemoClient.client_order_id("T", "no", 55, 1, "2026-12-25")
-    assert a == b and a != c and a.startswith("sh-") and len(a) == 27
+    assert a == b and a != c and len(a) == 36
 
 
 def test_duplicate_order_refused():
@@ -124,3 +124,49 @@ def test_sign_path_ignores_query_string():
     a = sign_request_text(SEED, "5", "GET", "/trade-api/v2/markets?limit=9")
     b = sign_request_text(SEED, "5", "GET", "/trade-api/v2/markets")
     assert a == b
+
+
+# ---------------------------------------------------------------- V2 orders ---
+def test_v2_buy_yes_is_bid_on_yes_scale():
+    from savehumanity.kalshi_client import KalshiDemoClient as K
+    b = K.to_v2_order("T", "yes", 56, 1, "cid")
+    assert b["side"] == "bid" and b["price"] == "0.5600"
+    assert b["count"] == "1" and b["time_in_force"] == "good_till_canceled"
+    assert b["self_trade_prevention_type"] == "taker_at_cross"
+
+
+def test_v2_buy_no_is_ask_at_one_minus_price():
+    from savehumanity.kalshi_client import KalshiDemoClient as K
+    for no_cents, yes_price in [(40, "0.6000"), (1, "0.9900"), (99, "0.0100")]:
+        b = K.to_v2_order("T", "no", no_cents, 3, "cid")
+        assert b["side"] == "ask" and b["price"] == yes_price
+
+
+def test_v2_rejects_out_of_range_price_and_side():
+    from savehumanity.kalshi_client import KalshiDemoClient as K
+    for bad in (0, 100, -5):
+        try:
+            K.to_v2_order("T", "yes", bad, 1, "cid"); raise AssertionError("price accepted")
+        except ValueError:
+            pass
+    try:
+        K.to_v2_order("T", "maybe", 50, 1, "cid"); raise AssertionError("side accepted")
+    except ValueError:
+        pass
+
+
+def test_client_order_id_is_uuid_shaped_and_deterministic():
+    from savehumanity.kalshi_client import KalshiDemoClient as K
+    a = K.client_order_id("T", "yes", 55, 1, "2026-12-25")
+    b = K.client_order_id("T", "yes", 55, 1, "2026-12-25")
+    import re
+    assert a == b
+    assert re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", a)
+
+
+def test_cancel_requires_ticker_for_shard_routing():
+    from savehumanity.config import Settings
+    from savehumanity.kalshi_client import KalshiDemoClient
+    c = KalshiDemoClient(Settings())
+    r = c.cancel_order("", "T")
+    assert r.status == "error"

@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-25T21:24:48+00:00 · slate 2026-12-25 · mode: **live** · demo account only_
+_Generated 2026-12-25T21:26:26+00:00 · slate 2026-12-25 · mode: **degraded** · demo account only_
 
 > **Scope.** This is the primary dashboard surface. It documents every trade (placed or paper), the reasoning for entry and exit, why opportunities were rejected, market conditions, P&L, ROI, correlations, and lessons learned.
 
@@ -26,11 +26,11 @@ _Generated 2026-12-25T21:24:48+00:00 · slate 2026-12-25 · mode: **live** · de
 | ROI (all, incl. synthetic) | 12.6% |
 | Executions verified on demo exchange | 0 |
 | Execution-path validation (write path, no position) | skipped |
-| Demo markets discovered / tradeable / mapped | 6239 / 0 / 0 |
+| Demo markets discovered / tradeable / mapped | 0 / 0 / 0 |
 | Paper-unverified trades (flagged) | 5 |
 | 1 unit = | $100.00 |
 | Events evaluated | 5 |
-| Events passing ≥75% of gates (this run) | 3 |
+| Events passing ≥75% of gates (this run) | 0 |
 
 ## 2. Strategy performance (ROI-ranked)
 ### 2.1 Live surface (demo executions + paper fallbacks)
@@ -225,8 +225,11 @@ _Generated 2026-12-25T21:24:48+00:00 · slate 2026-12-25 · mode: **live** · de
 ## 4. Opportunities considered and rejected
 | Ticker | Event | Why rejected | Concerns |
 |---|---|---|---|
+| KXNBAGAME-26DEC25BOSMIA-BOS | MIA @ BOS | duplicate — an identical pick was already published in the ledger for this slate; a repeat order is blocked | no double exposure; wait for settlement or a new slate |
 | KXNBAGAME-26DEC25LALPHI-LAL | PHI @ LAL | duplicate — an identical pick was already published in the ledger for this slate; a repeat order is blocked | no double exposure; wait for settlement or a new slate |
 | KXNBAGAME-26DEC25OKCMIN-OKC | MIN @ OKC | duplicate — an identical pick was already published in the ledger for this slate; a repeat order is blocked | no double exposure; wait for settlement or a new slate |
+| KXNBAGAME-26DEC25GSWDEN-GSW | DEN @ GSW | duplicate — an identical pick was already published in the ledger for this slate; a repeat order is blocked | no double exposure; wait for settlement or a new slate |
+| KXNBAGAME-26DEC25NYKSAS-NYK | SAS @ NYK | duplicate — an identical pick was already published in the ledger for this slate; a repeat order is blocked | no double exposure; wait for settlement or a new slate |
 
 ## 5. Ranking tables
 
@@ -253,7 +256,7 @@ _Generated 2026-12-25T21:24:48+00:00 · slate 2026-12-25 · mode: **live** · de
 ### 5.3 By event type (all evaluated events)
 | Category | Events | Traded | Settled | Hit | Net (u) | Brier |
 |---|---|---|---|---|---|---|
-| NBA | 5 | 3 | 0 | n/a | +0.000 | n/a |
+| NBA | 5 | 0 | 0 | n/a | +0.000 | n/a |
 
 ## 6. Correlation & calibration analysis
 | Relationship | Pearson r | Interpretation |
@@ -268,34 +271,30 @@ Calibration: mean model probability 45.6% vs realised hit rate 50.0% (gap 4.4%).
 _How forecasts, actual conditions, forecast revisions, and unexpected events move contract prices._
 | Market | Forecast | Revision (F) | Ensemble spread | Price | Model | Edge | Gates | Decision |
 |---|---|---|---|---|---|---|---|---|
-| KXHIGHNY-26DEC25-T40 | 41F | 2.5 | 2.1 | 58c | 64.0% | 6.0% | 10/10 | TRADE |
-| KXHIGHCHI-26DEC25-T32 | 30F | -1.5 | 3.6 | 44c | 51.0% | 7.0% | 8/10 | TRADE |
+| KXHIGHNY-26DEC25-T40 | 41F | 2.5 | 2.1 | 58c | 64.0% | 6.0% | 9/10 | TRADE |
+| KXHIGHCHI-26DEC25-T32 | 30F | -1.5 | 3.6 | 44c | 51.0% | 7.0% | 7/10 | NO_TRADE |
 
 Observed mechanics to test next: (a) revisions within 3h of issuance move prices before the ensemble updates; (b) unexpected warnings (wind, storm) produce the largest jumps; (c) settlement-station mismatch is the dominant tail risk.
 
 ## 8. Questions to answer to significantly increase performance
-1. 1 connection failures this run — should we add a retry/backoff or an alternate demo host?
+1. 7 connection failures this run — should we add a retry/backoff or an alternate demo host?
 2. 2 trades are paper-unverified — what exchange-side evidence (fills endpoint) is needed to confirm them?
-3. Gate G04 failed 1× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
-4. Gate G06 failed 1× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
-5. Gate G07 failed 2× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
-6. Does estimator disagreement predict realised error? Fit error ~ disagreement and report R² on out-of-sample slates.
-7. Is the 4-cent edge threshold optimal, or does ROI peak at 6–8c with fewer trades? Sweep and report the curve.
-8. How much does the closing line beat the model (log-loss), and does a 0.7 market weight improve the blend?
-9. What is the realised rho between legs of the 9-of-10 prop parlay versus the table value?
-10. Do back-to-back fades hold after controlling for opponent strength? (interaction term test)
-11. How large is the injury-report revision surprise effect on price within 15 minutes of release?
-12. For weather: what is the hit-rate of contract price vs the NWS revision 3h before settlement?
-13. Which market types have the worst fill quality (slippage model vs quoted price)?
-14. Does luck z-score reversion survive a 10-game look-ahead bias check?
-15. What share of ROI comes from the top 5% of trades (concentration / tail risk)?
-16. Are the two estimators independent, or do they share inputs that inflate apparent agreement?
-17. What is the minimum sample to distinguish ROI=0 from ROI=+5% at 80% power?
+3. Does estimator disagreement predict realised error? Fit error ~ disagreement and report R² on out-of-sample slates.
+4. Is the 4-cent edge threshold optimal, or does ROI peak at 6–8c with fewer trades? Sweep and report the curve.
+5. How much does the closing line beat the model (log-loss), and does a 0.7 market weight improve the blend?
+6. What is the realised rho between legs of the 9-of-10 prop parlay versus the table value?
+7. Do back-to-back fades hold after controlling for opponent strength? (interaction term test)
+8. How large is the injury-report revision surprise effect on price within 15 minutes of release?
+9. For weather: what is the hit-rate of contract price vs the NWS revision 3h before settlement?
+10. Which market types have the worst fill quality (slippage model vs quoted price)?
+11. Does luck z-score reversion survive a 10-game look-ahead bias check?
+12. What share of ROI comes from the top 5% of trades (concentration / tail risk)?
+13. Are the two estimators independent, or do they share inputs that inflate apparent agreement?
+14. What is the minimum sample to distinguish ROI=0 from ROI=+5% at 80% power?
 
 ## 9. Suggestions — proposed, tested, implemented
 | ID | Action | Target | Why | Test | Status |
 |---|---|---|---|---|---|
-| S-02 | loosen_or_fix | G07 | fails most often (2 events) | A/B the gate at 0.5x threshold on out-of-sample slates | proposed |
 | S-04 | add | closing-line weight | market prior is the strongest single predictor in sports | log-loss comparison of blend weights 0.3/0.5/0.7 OOS | proposed |
 | S-05 | add | injury in-game minutes redistribution | requires per-player minutes model, currently aggregate only | simulate win-prob swings with/without redistribution | proposed |
 
@@ -308,10 +307,8 @@ Observed mechanics to test next: (a) revisions within 3h of issuance move prices
 - gh project CLI unavailable (gh 2.23.0) — issue-based claims are the fallback.
 
 ## 11. Flagged for Review
-- **order KXNBAGAME-26DEC25BOSMIA-BOS** — demo execution not confirmed: error HTTP 410: {"error":{"code":"deprecated_v1_order_endpoint","message":"Please switch to the V2 endpoints","details":"https://docs.kalshi.com/api-reference/orders/create-order-v2"}} · [source](data/connection-log.jsonl)
-- **order KXNBAGAME-26DEC25NYKSAS-NYK** — demo execution not confirmed: error HTTP 410: {"error":{"code":"deprecated_v1_order_endpoint","message":"Please switch to the V2 endpoints","details":"https://docs.kalshi.com/api-reference/orders/create-order-v2"}} · [source](data/connection-log.jsonl)
-- **order KXNBAGAME-26DEC25GSWDEN-GSW** — demo execution not confirmed: error HTTP 410: {"error":{"code":"deprecated_v1_order_endpoint","message":"Please switch to the V2 endpoints","details":"https://docs.kalshi.com/api-reference/orders/create-order-v2"}} · [source](data/connection-log.jsonl)
-- **Official-source refresh (schedule/stats/standings/injuries)** — 1/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC · [source](data/connection-log.jsonl) · `data/sample/`
+- **Official-source refresh (schedule/stats/standings/injuries)** — 6/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC · [source](data/connection-log.jsonl) · `data/sample/`
+- **Kalshi demo authentication** — read-only auth check returned 'unavailable': no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY · [source](https://docs.kalshi.com/getting_started/demo_env)
 - **Fixture finals are not verified official scores** — settlement stamps on backtest trades are FIXTURE-* and must not be read as verified settlements · [source](https://official.nba.com/nba-injury-report-2025-26-season/)
 - **Parlay rho values are placeholder** — RHO_TABLE entries are documented defaults, not yet measured on out-of-sample legs; both naive and rho prices are printed · [source](savehumanity/simulation.py#RHO_TABLE)
 

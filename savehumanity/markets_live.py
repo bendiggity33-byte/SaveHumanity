@@ -80,6 +80,10 @@ def match_market(m: dict, home: str, away: str, league: str = "NBA") -> dict | N
         "_source": "kalshi_demo_live",
     }
 
+PROBE_SERIES = ["KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME", "KXNCAAMBGAME",
+                "KXHIGHNY", "KXHIGHCHI", "KXHIGHLAX", "KXHIGHDEN",
+                "KXBTC", "KXBTCD", "KXBTC15M", "KXETH", "KXETHMAXY",
+                "KXCPI", "KXINXU", "KXPAYROLLS", "KXGDP", "KXFED"]
 SERIES_HINTS = {"NBA": ["KXNBAGAME", "KXNBA", "KXNBASERIES"],
                 "NFL": ["KXNFLGAME", "KXNFL"],
                 "NCAAF": ["KXNCAAFGAME", "KXCFB"],
@@ -158,12 +162,43 @@ def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
             if mapped:
                 break
 
+    # targeted series probes: the demo book is thin, and a market only becomes
+    # tradeable once somebody quotes it, so probe known-active series directly.
+    probes = []
+    for series in PROBE_SERIES:
+        r = client.get_markets(limit=200, status="open", series_ticker=series)
+        if r.status != "ok":
+            probes.append({"series": series, "status": r.status, "n": 0, "n_quoted": 0})
+            continue
+        found = r.data.get("markets", []) or []
+        quoted = [m for m in found if market_price(m) is not None]
+        probes.append({"series": series, "status": "ok", "n": len(found),
+                       "n_quoted": len(quoted),
+                       "best": (max(quoted, key=lambda m: int(m.get("volume") or 0))
+                                .get("ticker") if quoted else None)})
+        markets.extend(found)
+        if not mapped:
+            for home, away in slate:
+                for m in found:
+                    rec = match_market(m, home, away, league)
+                    if rec and (home, away) not in {(x["home"], x["away"]) for x in mapped}:
+                        mapped.append(rec)
+
+    # de-duplicate again after probes
+    seen, uniq = set(), []
+    for m in markets:
+        t = m.get("ticker")
+        if t and t not in seen:
+            seen.add(t); uniq.append(m)
+    markets = uniq
+
     tradeable = sorted([m for m in markets if _tradeable(m)],
                        key=lambda m: int(m.get("volume") or 0), reverse=True)
     snapshot = {
         "fetched_at_detail": detail,
         "n_markets": len(markets),
         "n_tradeable": len(tradeable),
+        "series_probes": probes,
         "mapped": mapped,
         "unmapped_games": unmapped,
         "tradeable_top": [{k: m.get(k) for k in
@@ -174,5 +209,6 @@ def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
     p = Path(out); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(snapshot, indent=2))
     return {"status": "ok", "fetched": len(markets), "mapped": mapped,
+            "series_probes": probes,
             "unmapped": unmapped, "detail": detail, "snapshot": str(p),
             "tradeable": tradeable[:40], "n_tradeable": len(tradeable)}
