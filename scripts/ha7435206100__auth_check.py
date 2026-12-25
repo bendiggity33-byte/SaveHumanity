@@ -55,8 +55,8 @@ def main() -> int:
         report.update({
             "authenticated": bool(check.get("authenticated")),
             "simulated": False,
-            "balance_response_keys": sorted((check.get("balance") or {}).keys()),
-            "positions_response_keys": sorted((check.get("positions") or {}).keys()),
+            "balance": check.get("balance"),
+            "positions": check.get("positions"),
         })
     from h3ddd1ed648b__config import DATA_DIR
 

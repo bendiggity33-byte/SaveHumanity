@@ -9,6 +9,24 @@
       "authenticated": false,
       "simulated": true,
       "message": "No credentials in this runtime; running in labelled simulated mode."
+    },
+    {
+      "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "demo_only": true,
+      "key_id_present": true,
+      "private_key_present": false,
+      "key_id_suffix": "test",
+      "key_material": {
+        "present": false,
+        "length": 0,
+        "contains_begin": false,
+        "has_newlines": false,
+        "looks_base64": false,
+        "compact_length": 0
+      },
+      "authenticated": false,
+      "simulated": true,
+      "message": "No credentials in this runtime; running in labelled simulated mode."
     }
   ]
 }

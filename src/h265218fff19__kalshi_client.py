@@ -165,13 +165,44 @@ class KalshiDemoClient:
         resp.raise_for_status()
         return resp.json()
 
+    def _request_safe(self, method: str, path: str) -> dict:
+        """_request that never raises; returns the error where it happened."""
+        try:
+            return {"ok": True, "data": self._request(method, path)}
+        except Exception as exc:  # HTTP status, DNS, TLS, timeout
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            body = None
+            try:
+                body = exc.response.text[:400]  # type: ignore[union-attr]
+            except Exception:
+                body = None
+            return {
+                "ok": False,
+                "error": f"{type(exc).__name__}: {exc}",
+                "http_status": status,
+                "response_body": body,
+            }
+
     def auth_check(self) -> dict:
-        """Read-only authentication check: balance + positions. No orders."""
-        balance = self._request("GET", "/portfolio/balance")
-        positions = self._request("GET", "/portfolio/positions")
+        """Read-only authentication check: balance + positions. No orders.
+
+        Never raises: a failure is reported in the returned record so the
+        pipeline can log the limitation and keep working.
+        """
+        if self.simulated:
+            return {
+                "authenticated": False,
+                "simulated": True,
+                "balance": {"simulated": True, "path": "/portfolio/balance", "payload": {}},
+                "positions": {"simulated": True, "path": "/portfolio/positions", "payload": {}},
+                "checked_at": time.time(),
+            }
+        balance = self._request_safe("GET", "/portfolio/balance")
+        positions = self._request_safe("GET", "/portfolio/positions")
+        authenticated = bool(balance.get("ok")) and bool(positions.get("ok"))
         return {
-            "authenticated": not self.simulated,
-            "simulated": self.simulated,
+            "authenticated": authenticated,
+            "simulated": False,
             "balance": balance,
             "positions": positions,
             "checked_at": time.time(),
