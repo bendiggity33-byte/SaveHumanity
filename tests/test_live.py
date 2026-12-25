@@ -1,4 +1,4 @@
-# file-uid: b46de37c57f492f2 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 085a7dba22ea51bc (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -367,3 +367,21 @@ def test_report_props_section_lists_markets(tmp_path):
     assert "Today's player props" in text
     assert "KXNBAPTS-26DEC26DALLAL-LALLJAMES23-25" in text and "$0.51" in text
     assert "UNPRICED" in text
+
+
+def test_refresh_record_merges_existing_keys(tmp_path):
+    import importlib.util
+    root = os.path.join(os.path.dirname(__file__), "..")
+    spec = importlib.util.spec_from_file_location("refresh_official", os.path.join(root, "tools/refresh_official.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.LIVE = tmp_path / "live"
+    mod.LIVE.mkdir(parents=True)
+    (mod.LIVE / "refresh_result.json").write_text(
+        json.dumps({"schedule_file": "sched.json", "injuries_file": "inj.pdf", "recorded_at_utc": "old"}),
+        encoding="utf-8")
+    mod._record({"cdn_ok": True, "official_finals_rows": 3})
+    merged = json.loads((mod.LIVE / "refresh_result.json").read_text(encoding="utf-8"))
+    assert merged["schedule_file"] == "sched.json"  # 6h keys survive 10-min records
+    assert merged["cdn_ok"] is True and merged["official_finals_rows"] == 3
+    assert merged["recorded_at_utc"] != "old"

@@ -1,4 +1,4 @@
-# file-uid: 8597cdb351d5f44c (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 10e9f4fc1da2411d (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Live Price Tracker (demo public markets)
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Poll demo markets -> price_ticks.jsonl (price as function of time)
-        run: python -m savehumanity.pipeline track
+        run: python -m savehumanity.pipeline track || echo "::warning::track poll failed; continuing to finals/settle"
       - name: Refresh finals (CDN official + flagged ESPN) and weather forecast revisions
         run: python tools/refresh_official.py --finals-only || echo "::warning::finals-only refresh incomplete (logged in refresh_result.json)"
       - name: Settle prior picks from verified finals (official + flagged-ESPN evidence)
