@@ -5,8 +5,8 @@ Out-of-sample confirmation runs in the scheduled workflow before a change is pro
 
 | Suggestion | Status | Rationale | Test verdict |
 |------------|--------|-----------|--------------|
-| Tighten or re-threshold gate 'estimator_agreement' (fails most often: 38x) | implemented-candidate | Most-failed gate is the binding constraint on trade flow. | keep |
+| Tighten or re-threshold gate 'estimator_agreement' (fails most often: 39x) | implemented-candidate | Most-failed gate is the binding constraint on trade flow. | keep |
 
 ## Implemented changes
 
-- Tighten or re-threshold gate 'estimator_agreement' (fails most often: 38x) — promoted for out-of-sample validation.
+- Tighten or re-threshold gate 'estimator_agreement' (fails most often: 39x) — promoted for out-of-sample validation.

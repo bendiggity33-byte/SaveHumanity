@@ -1,13 +1,13 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798241151.869914,
-  "finished_at": 1798241253.17263,
+  "started_at": 1798243076.2201312,
+  "finished_at": 1798243167.0329986,
   "games_evaluated": 27,
   "trades_placed_this_run": 0,
   "trades_total": 12,
   "trades_settled": 0,
   "realized_pnl_usd": 0,
-  "gates_passed_avg": 7.26,
+  "gates_passed_avg": 7.15,
   "jumps_detected": 4,
   "parlay_legs": 2,
   "suggestions": 1,
@@ -43,15 +43,15 @@
           }
         ],
         "balance_dollars": "9859.4193",
-        "portfolio_value": 449000,
-        "portfolio_value_dollars": "4490.0099",
-        "updated_ts": 1798241232
+        "portfolio_value": 451768,
+        "portfolio_value_dollars": "4517.6842",
+        "updated_ts": 1798243156
       }
     },
     "positions": {
       "ok": true,
       "data": {
-        "cursor": "ChBLWFJBSU5BVVNNLTI2REVDIgwI-_is2QYQ6MnV_QI",
+        "cursor": "ChBLWFJBSU5EQUxNLTI2REVDIgwI5cSs2QYQuPjilAI",
         "event_positions": [
           {
             "event_exposure_dollars": "48.900800",
@@ -196,14 +196,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "18.720000",
             "total_cost_shares_fp": "36.00"
-          },
-          {
-            "event_exposure_dollars": "0.050000",
-            "event_ticker": "KXMILLENNIUMNEXT-46",
-            "fees_paid_dollars": "0.003500",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "0.050000",
-            "total_cost_shares_fp": "5.00"
           },
           {
             "event_exposure_dollars": "97.270000",
@@ -852,6 +844,14 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "0.790000",
             "total_cost_shares_fp": "1.00"
+          },
+          {
+            "event_exposure_dollars": "0.670000",
+            "event_ticker": "KXRAINDALM-26DEC",
+            "fees_paid_dollars": "0.015500",
+            "realized_pnl_dollars": "0.000000",
+            "total_cost_dollars": "0.670000",
+            "total_cost_shares_fp": "1.00"
           }
         ],
         "market_positions": [
@@ -1305,17 +1305,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXRAINSHARD2-26DEC25-PHX",
             "total_traded_dollars": "3.120000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.003500",
-            "last_updated_ts": "2026-12-25T21:58:49.667773Z",
-            "market_exposure_dollars": "0.050000",
-            "netting_enabled": false,
-            "position_fp": "-5.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXMILLENNIUMNEXT-46-BSD",
-            "total_traded_dollars": "0.050000"
           },
           {
             "exchange_index": 0,
@@ -2581,13 +2570,24 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXRAINAUSM-26DEC-1",
             "total_traded_dollars": "0.790000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.015500",
+            "last_updated_ts": "2026-12-23T01:22:45.580435Z",
+            "market_exposure_dollars": "0.670000",
+            "netting_enabled": false,
+            "position_fp": "-1.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXRAINDALM-26DEC-1",
+            "total_traded_dollars": "0.670000"
           }
         ]
       }
     },
-    "checked_at": 1798241233.1403115
+    "checked_at": 1798243157.3600788
   },
-  "limitations_logged": 14,
+  "limitations_logged": 13,
   "time_price_events": 5,
   "backtest_games": 26,
   "backtest_trades": 12,
