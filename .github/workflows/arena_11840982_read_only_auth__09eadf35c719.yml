@@ -2,6 +2,7 @@ name: arena-11840982 read-only demo auth and research regression
 
 on:
   workflow_dispatch:
+  pull_request:
   schedule:
     - cron: "23 4 * * *"
 
