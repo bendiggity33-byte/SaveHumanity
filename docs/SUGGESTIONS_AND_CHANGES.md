@@ -38,3 +38,8 @@ pre-registration versions after out-of-sample tests.
 ## Cycle 2026-12-25T22:53:01Z
 - `SUG-2026-12-25-OOS` [MARKET_ANCHOR_WEIGHT_INCREASE_REVIEW] ALL: Walk-forward model log-loss 0.701 vs market 0.6598. Expected: Increase market-anchor weight (blend_with_market) until model beats market OOS. Test: Re-run walk-forward; ship only if blended log-loss < both components.
 - Cycle content hash (sha256-16): `7a437e16118f84ab`
+
+
+## Cycle 2026-12-25T22:55:15Z
+- `SUG-2026-12-25-NONE` [NO_CHANGE] ALL: No thresholds crossed this cycle. Expected: Keep collecting settlements. Test: Next cycle after new settlements arrive.
+- Cycle content hash (sha256-16): `5807fe9ab053c4fe`

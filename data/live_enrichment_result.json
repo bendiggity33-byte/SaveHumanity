@@ -1,8 +1,15 @@
 {
-  "recorded_at_utc": "2026-12-25T22:53:01Z",
-  "errors": {
-    "official": "HTTP Error 403: Forbidden",
-    "espn_fallback": "ESPN fallback matched no games (skipped 11)"
-  },
-  "fallback": "BUNDLED_SAMPLE_NOT_OFFICIAL"
+  "recorded_at_utc": "2026-12-25T22:55:11.624492+00:00",
+  "stages": {
+    "schedule": {
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "kalshi_markets": {
+      "KXNBAGAME": 62,
+      "KXN_MESSAGESAMPLE": 0,
+      "KXNBA": 30,
+      "KXNFLGAME": 68
+    }
+  }
 }
