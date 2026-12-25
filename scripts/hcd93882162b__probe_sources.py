@@ -82,7 +82,7 @@ def _probe_kalshi() -> dict:
             "ok": resp.get("ok"),
             "http_status": resp.get("http_status"),
             "error": (resp.get("error") or "")[:200],
-            "body": (resp.get("response_body") or "")[:400],
+            "body": (resp.get("response_body") or "")[:3000],
         }
 
     ev = client._request_safe("GET", "/events?status=open&limit=200&with_nested_markets=true")
