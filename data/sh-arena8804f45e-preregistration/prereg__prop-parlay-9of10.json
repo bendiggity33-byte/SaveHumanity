@@ -1,0 +1,21 @@
+{
+  "content_hash": "41706754056da7f763e4063947cc843223452de871c0cab71770ad317927a199",
+  "frozen_at": "2026-12-25T22:48:03+00:00",
+  "locked": true,
+  "notice": "Frozen before first bet. Any change requires a NEW strategy_id.",
+  "settlement_rule": "Each leg settles on official box score; parlay wins only if all legs win.",
+  "signal": "player cleared the line in >=9 of last 10 games; parlay priced with measured rho",
+  "strategy_id": "PROP-PARLAY-9of10",
+  "thresholds": {
+    "max_legs": 4,
+    "min_clears": 9,
+    "min_legs": 2
+  },
+  "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAM",
+    "NCAAW"
+  ]
+}
