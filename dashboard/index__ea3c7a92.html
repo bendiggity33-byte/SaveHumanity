@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaveHumanity — Research &amp; Demo-Trading System</title>
+<style>
+:root{--bg:#0b1220;--card:#111a2e;--ink:#e8eefc;--mut:#9fb0d0;--acc:#ffb454;--ok:#4ade80;--bad:#f87171;--line:#24314f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:22px 18px;border-bottom:1px solid var(--line)}h1{margin:0 0 6px;font-size:24px}h2{font-size:18px;margin:22px 0 8px}h3{font-size:15px;margin:14px 0 6px}
+.mut{color:var(--mut)}.wrap{max-width:1100px;margin:auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.warn{border-left:5px solid var(--acc)} .bad{border-left:5px solid var(--bad)} .ok{border-left:5px solid var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}th{color:var(--mut)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px}
+.pill.pass{color:var(--ok);border-color:var(--ok)} .pill.fail{color:var(--bad);border-color:var(--bad)} .pill.na{color:var(--mut)}
+details{background:#0e1730;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}
+.tabs button{background:#1b2947;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-right:8px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--acc);color:#111;font-weight:700}
+canvas{width:100%;height:220px;background:#0a1020;border-radius:8px}
+a{color:#7dd3fc}code{background:#0a1020;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<header><div class="wrap"><h1>SaveHumanity — self-improving research &amp; demo-trading system</h1>
+<div class="mut">Kalshi <b>demo only</b> · 10 validation gates (≥75% of applicable + hard gates) · standardized <b>1-unit</b> stakes · tamper-evident ledger · every accepted <i>and rejected</i> opportunity carries full reasoning.</div>
+<div id="mode" class="mut"></div></div></header>
+<main class="wrap">
+<div id="injuryBanner" class="card warn"><b>Injuries:</b> loading revision / retrieval stamps…</div>
+<div class="card warn"><b>⚠️ Data mode:</b> <span id="dataMode">—</span><br><span class="mut">Sample-mode rows are SYNTHETIC and labelled; they are never official statistics. Live/official runs carry provenance (source URL, retrieval time, sha256) per file.</span></div>
+
+<div class="tabs" role="tablist">
+<button id="tabProj" role="tab" aria-selected="true">PROJECTION surface (safe to publish)</button>
+<button id="tabBet" role="tab" aria-selected="false">BET surface (gated only)</button>
+</div>
+
+<section id="surfaceProj">
+<h2>Projection surface — headline = estimator disagreement</h2>
+<div class="mut">The single blended rating is <b>never</b> the headline. Blend appears underneath only.</div>
+<div id="projections"></div>
+<h3>Daily parlay — players clearing the line in 9 of last 10</h3><div id="parlay" class="card"></div>
+<h3>Player props (today's slate, measured SD, no blended headline)</h3><div id="props"></div>
+<h3>Injury → in-game flow scenario</h3><div id="flow" class="card"></div>
+<h3>Sharp moves ≥ $0.10 &amp; time↔price</h3><canvas id="chart" width="1000" height="220"></canvas><div id="sharp"></div>
+<h3>Weather markets — forecast vs actual vs price</h3><div id="weather"></div>
+</section>
+
+<section id="surfaceBet" hidden>
+<h2>Bet surface — gated trades only (1-unit standardized)</h2>
+<div class="mut">Never mixed with projections. A trade appears here only if ≥75% of applicable gates pass and hard gates G01/G10 pass. Rejected opportunities are still logged with reasoning (counterfactual tracked, no stake).</div>
+<div id="bets"></div>
+<h2>Ranking — best performing trades (staked, settled)</h2><div id="rankTrades"></div>
+<h2>Ranking — event types</h2><div id="rankEvents"></div>
+<h2>Every opportunity — gates &amp; reasoning</h2><div id="allTrades"></div>
+</section>
+
+<h2>Questions to answer to significantly increase performance</h2><ol id="questions"></ol>
+<h2>Self-improvement suggestions (evidence-based, logged)</h2><div id="suggestions" class="card"></div>
+<h2>Limitations &amp; flagged items</h2><div class="card bad">See <code>docs/05_limitations_manual_review.md</code> and <code>docs/13_flagged_for_review.md</code> in the repo. Key limits: sandbox has no Kalshi secrets/network to Kalshi/Official sites (GitHub Actions is the execution host); stats.nba.com may blank cloud IPs; GitHub scheduled workflows are ≥5-min cadence, not true 24/7 sockets; demo order V2 payload must be verified on first authenticated run.</div>
+<div class="card"><b>Ledger:</b> <span id="ledger"></span><br><b>Settlement:</b> only from verified official finals in live/files mode (stamp shown per trade); sample mode stamps synthetic finals and labels them as such.</div>
+<p class="mut">Full report: <a href="../reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md">TRADE_ANALYSIS_STRATEGY_RESEARCH.md</a> · Master links: <a href="../SUPREME_MASTER_RESEARCH_LINKS.md">SUPREME_MASTER_RESEARCH_LINKS.md</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pct=x=>x==null?"—":(x*100).toFixed(1)+"%";
+function table(cols,rows){let h="<table><tr>"+cols.map(c=>"<th>"+c+"</th>").join("")+"</tr>";for(const r of rows)h+="<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>";return h+"</table>";}
+function tabs(){
+  const proj=$("tabProj").getAttribute("aria-selected")==="true";
+  $("surfaceProj").hidden=!proj; $("surfaceBet").hidden=proj;
+  $("tabProj").setAttribute("aria-selected",proj); $("tabBet").setAttribute("aria-selected",!proj);
+}
+$("tabProj").onclick=()=>{$("tabProj").setAttribute("aria-selected","true");tabs();};
+$("tabBet").onclick=()=>{$("tabBet").setAttribute("aria-selected","true");tabs();};
+fetch("dashboard_data.json").then(r=>{if(!r.ok)throw new Error("dashboard_data.json missing — run: PYTHONPATH=src python3 -m savehumanity.pipeline --mode sample");return r.json();}).then(d=>{
+  $("mode").textContent="Generated "+d.generated_at_utc+" · mode="+d.mode;
+  $("dataMode").textContent=d.mode_note;
+  const ib=d.injury_banner||{};$("injuryBanner").innerHTML="<b>Injuries:</b> report revision: <code>"+(ib.revision_time||"—")+"</code> · retrieved: <code>"+(ib.retrieval_time_utc||"—")+"</code><br><span class='mut'>"+(ib.note||"")+"</span>";
+  $("projections").innerHTML=(d.projections_surface||[]).map(p=>`<div class="card"><b>${p.home} vs ${p.away}</b> <span class="pill">${p.event_type}</span><br><b>Disagreement (HEADLINE): ${p.disagreement}</b> · Estimator A ${p.p_a} · Estimator B ${p.p_b}<br><span class="mut">Blend underneath only: ${p.blend_p} · luck_z=${p.luck_z_home} outside_band=${p.luck_outside_band_home}</span></div>`).join("");
+  const par=d.daily_parlay_9of10||{};$("parlay").innerHTML="<b>Legs (9/10):</b> "+(par.legs_9of10||[]).map(l=>l.player+" "+l.stat+" "+l.line+" p="+l.p_over).join("; ")+"<br><b>Naive product:</b> "+par.naive_product+" &nbsp; <b>ρ-adjusted (measured ρ="+(par.measured_rho_leg1_leg2??"—")+"):</b> "+par.rho_adjusted+"<div class='mut'>"+(par.note||"")+"</div>";
+  $("props").innerHTML=table(["Player","Stat","Line","P(over)","SD meas.","Cleared last10","Market p","Gates"],(d.player_props||[]).map(p=>[p.player,p.stat,p.line,p.p_over,p.sd_measured,p.cleared_in_last10+"/10"+(p.is_9_of_last10?" ★9/10":""),p.market_p_over,pct(p.gates_pass_fraction)+" allowed="+p.allowed]));
+  const f=d.injury_flow_scenario||{};$("flow").innerHTML=`<b>${f.scenario||"—"}</b>: healthy P(home)=${f.healthy_p_home} → star-out P(home)=${f.star_out_p_home} (<b>swing ${f.win_prob_swing}</b>)<br><span class="mut">${f.note||""} By quarter healthy=${JSON.stringify(f.healthy_by_quarter||[])} star-out=${JSON.stringify(f.star_out_by_quarter||[])}</span>`;
+  // chart: first series ticks price vs seconds_to_close
+  const ticks=d.ticks||[]; const by={}; ticks.forEach(t=>{(by[t.ticker]=by[t.ticker]||[]).push(t);});
+  const first=Object.values(by)[0]||[]; const cv=$("chart"),ctx=cv.getContext("2d");
+  if(first.length){ctx.strokeStyle="#ffb454";ctx.lineWidth=2;ctx.beginPath();
+    first.forEach((t,i)=>{const x=i/(first.length-1)*960+20,y=200-(t.price_usd)*180;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+    ctx.fillStyle="#9fb0d0";ctx.font="12px sans-serif";ctx.fillText("price USD vs time → (seconds-to-close falling)  first series",20,16);}
+  $("sharp").innerHTML="<b>Sharp moves ≥$0.10:</b>"+((d.price_time||{}).sharp_moves_ge_0_10||[]).map(m=>`<div class="card warn"><code>${m.ticker}</code> $${m.from_price} → $${m.to_price} (Δ ${m.delta_usd}) ${m.from_ts}→${m.to_ts} · news: <b>${m.news_status}</b> ${m.news_url||""}</div>`).join("")||" none";
+  $("weather").innerHTML=table(["Event","Final fc °F","Actual °F","Error °F","Corr |rev| vs |Δprice|"],((d.weather||{}).events||[]).map(e=>[e.event_ticker,e.final_forecast_f,e.actual_f??"pending",e.forecast_error_f??"pending",e["corr_|revision|_vs_|price_move|"]]));
+  const bets=d.bet_surface_gated_only||[];
+  $("bets").innerHTML=bets.map(t=>`<div class="card ok"><b>${t.trade_id}</b> ${t.home} vs ${t.away} (${t.event_type}) — <b>disagreement ${t.disagreement}</b> · entry $${t.entry_price} · stake $${t.stake_usd} (1 unit) · ${t.contracts} contracts<br><span class="mut">Blend underneath: ${t.blend_p} · settlement: ${t.settlement} @ ${t.settlement_stamp_utc||"—"} (${t.settlement_source||""}) score ${t.final_score||""}</span></div>`).join("")||"<div class='card'>No gated bets this run.</div>";
+  const settled=bets.filter(t=>t.settlement==="SETTLED");
+  $("rankTrades").innerHTML=table(["Trade","Event","Entry","Model p (side)","Disagr.","Stake","Won","Score"],settled.map(t=>[t.trade_id,t.event_type,t.entry_price,t.model_p,t.disagreement,t.stake_usd,t.won,t.final_score||""]));
+  $("rankEvents").innerHTML=table(["Event type","n","Win%","ROI","Brier"],(d.event_type_ranking||[]).map(r=>[r.event_type,r.n,pct(r.win_rate),pct(r.roi),r.brier]));
+  $("allTrades").innerHTML=(d.all_opportunities_with_reasoning||[]).map(t=>`<details><summary><b>${t.trade_id}</b> ${t.home} vs ${t.away} — ${t.status_note} — disagreememt ${t.disagreement} — ${t.gate_decision? t.gate_decision.reasoning:""}</summary>`+(t.gates||[]).map(g=>`<div><span class="pill ${g.status}">${g.gate_id} ${g.status}</span> <b>${g.name}</b>: ${g.reasoning} <span class="mut">[${JSON.stringify(g.value)}]</span></div>`).join("")+`<div class="mut">${t.extra_reasoning||""} · settlement stamp: ${t.settlement_stamp_utc||"—"} (${t.settlement_source||""})</div></details>`).join("");
+  $("questions").innerHTML=(d.questions||[]).map(q=>"<li>"+q+"</li>").join("");
+  const s=d.self_improvement||{};$("suggestions").innerHTML=(s.gates||[]).map(g=>`<div><span class="pill">${g.gate_id}</span> lift=${g.lift??"—"} (pass n=${g.n_pass} win%=${g.winrate_pass??"—"} vs fail n=${g.n_fail} win%=${g.winrate_fail??"—"}) → <b>${g.proposal}</b></div>`).join("")+"<div class='mut'>Settled n="+s.settled_n+". Changes require evidence + log entry (docs/06); nothing is silently removed.</div>";
+  $("ledger").innerHTML="<code>"+JSON.stringify(d.ledger_verify||{})+"</code><br>Published hashes (before tip): "+(d.published_hashes||[]).map(h=>"<code>"+h.pick_id+" "+String(h.hash).slice(0,12)+"…</code>").join(" ");
+}).catch(e=>{document.querySelector("main").insertAdjacentHTML("afterbegin","<div class='card bad'><b>Dashboard data unavailable:</b> "+e.message+"</div>");});
+</script></body></html>

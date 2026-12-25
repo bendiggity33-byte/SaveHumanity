@@ -1,0 +1,34 @@
+name: Refresh Official Data & Rebuild (freshness-gated)
+# UID: refresh_and_rebuild__sh73a88f6795f10d73
+# Refreshes official schedule/standings/team-stats (traditional/opponent/advanced)/
+# injuries, then rebuilds projections ONLY after freshness+provenance gates pass
+# (pipeline enforces G01; dashboard data keeps last-good on failure).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */2 * * *"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Refresh + simulate + gates + reports (paper unless explicitly executed elsewhere)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 src/pipeline__sh49e7a8bb2f34a123.py --mode live --limit 30
+      - name: Commit rebuilt outputs
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data reports dashboard || true
+          git diff --cached --quiet || git commit -m "refresh: official data + rebuild $(date -u +%FT%TZ) [skip ci]"
+          git push || true

@@ -1,0 +1,21 @@
+{
+  "legs": [
+    {
+      "player": "J. Tatum",
+      "line": 26.5,
+      "p_over": 0.5357193801750924
+    },
+    {
+      "player": "N. Jokic",
+      "line": 27.5,
+      "p_over": 0.5301940156377535
+    }
+  ],
+  "all_qualifiers": 2,
+  "naive_product": 0.2840352094300005,
+  "rho_adjusted": 0.2504432881239471,
+  "rho": 0.1,
+  "note": "Naive product assumes independence; rho-adjusted accounts for measured leg correlation.",
+  "generated_at": 1798234238.0921571,
+  "projection_only": true
+}

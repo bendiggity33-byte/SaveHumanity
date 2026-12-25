@@ -1,0 +1,48 @@
+name: Refresh official schedule/standings/stats/injuries
+on:
+  workflow_dispatch:
+  schedule: [{cron: "23 */6 * * *"}]  # every 6h rolling slate refresh
+permissions: {contents: write}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Fetch NBA schedule + team stats (traditional/opponent/advanced) + injury PDFs with provenance
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import json, os
+          from savehumanity_ea3c7a92.official_data import fetch_nba_team_stats, fetch_nba_schedule, fetch_nba_injury_pdfs
+          from savehumanity_ea3c7a92.provenance import freshness_gate
+          results = {}
+          for name, fn in [("schedule", fetch_nba_schedule), ("team_stats", fetch_nba_team_stats)]:
+              try: results[name] = fn()
+              except Exception as e: results[name] = {"status": "FAILED", "error": str(e)}
+              print(name, json.dumps(results[name], default=str)[:800])
+          try: results["injuries"] = fetch_nba_injury_pdfs()
+          except Exception as e: results["injuries"] = {"status": "FAILED", "error": str(e)}
+          print("injuries", json.dumps(results["injuries"], default=str)[:800])
+          ok = [m for v in results.values() for m in (v if isinstance(v, list) else [v]) if isinstance(m, dict) and m.get("sha256")]
+          gate = freshness_gate(ok, max_age_hours=48) if ok else {"pass": False, "reasoning": "no successful fetch"}
+          print("FRESHNESS_GATE", gate["pass"], gate.get("reasoning", ""))
+          os.makedirs("out", exist_ok=True)
+          json.dump({"results": results, "freshness_gate_pass": gate["pass"]}, open("out/official_refresh.json", "w"), indent=2, default=str)
+          PY
+      - name: Rebuild pipeline only if freshness+provenance gate passes
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('out/official_refresh.json'))['freshness_gate_pass'] else 1)"; then
+            echo "Gate passed — running files-mode pipeline"
+            PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode files --out-dir out || true
+          else
+            echo "::warning::Freshness/provenance gate FAILED — rebuild blocked (by design). Sample dashboard remains last-good."
+          fi
+      - uses: actions/upload-artifact@v4
+        with: {name: official-refresh, path: "out/**"}
+      - name: Commit refreshed official data (bot)
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/official out/official_refresh.json reports dashboard/dashboard_data.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore: refresh official data + provenance [skip ci]"
+          git push || echo "push skipped (no changes or protected branch)"

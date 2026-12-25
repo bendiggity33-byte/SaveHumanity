@@ -1,0 +1,3299 @@
+{
+  "generated_at_utc": "2026-12-25T21:22:00.840567+00:00",
+  "mode": "sample",
+  "mode_note": "SAMPLE mode: deterministic SYNTHETIC universe for end-to-end verification. NOT official data. No Kalshi order sent (dry-run default).",
+  "limitations": [],
+  "live_markets_sample": [],
+  "injury_banner": {
+    "revision_time": "SEE_OFFICIAL_PAGE_PER_RUN (sample mode: n/a)",
+    "retrieval_time_utc": "2026-12-25T21:22:00.840567+00:00",
+    "note": "Live runs stamp official injury-report revision label + retrieval time here (docs/09)."
+  },
+  "projections_surface": [
+    {
+      "home": "SYN-BOS",
+      "away": "SYN-NYK",
+      "event_type": "NBA_full_game",
+      "p_a": 0.6235,
+      "p_b": 0.2983,
+      "disagreement": 0.3252,
+      "blend_p": 0.4609,
+      "luck_z_home": 3.797,
+      "luck_outside_band_home": true,
+      "surface": "PROJECTION_SAFE_TO_PUBLISH",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00"
+    },
+    {
+      "home": "SYN-DEN",
+      "away": "SYN-LAL",
+      "event_type": "NBA_full_game",
+      "p_a": 0.6966,
+      "p_b": 0.6292,
+      "disagreement": 0.0674,
+      "blend_p": 0.6629,
+      "luck_z_home": 0.457,
+      "luck_outside_band_home": false,
+      "surface": "PROJECTION_SAFE_TO_PUBLISH",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00"
+    },
+    {
+      "home": "SYN-OKC",
+      "away": "SYN-DAL",
+      "event_type": "NBA_full_game",
+      "p_a": 0.6952,
+      "p_b": 0.65,
+      "disagreement": 0.0452,
+      "blend_p": 0.6726,
+      "luck_z_home": 1.706,
+      "luck_outside_band_home": false,
+      "surface": "PROJECTION_SAFE_TO_PUBLISH",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00"
+    },
+    {
+      "home": "SYN-KC",
+      "away": "SYN-PHI",
+      "event_type": "NFL_full_game",
+      "p_a": 0.6101,
+      "p_b": 0.5385,
+      "disagreement": 0.0716,
+      "blend_p": 0.5743,
+      "luck_z_home": 1.636,
+      "luck_outside_band_home": false,
+      "surface": "PROJECTION_SAFE_TO_PUBLISH",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00"
+    },
+    {
+      "home": "SYN-BUF",
+      "away": "SYN-MIA",
+      "event_type": "NFL_full_game",
+      "p_a": 0.6243,
+      "p_b": 0.5667,
+      "disagreement": 0.0576,
+      "blend_p": 0.5955,
+      "luck_z_home": 0.94,
+      "luck_outside_band_home": false,
+      "surface": "PROJECTION_SAFE_TO_PUBLISH",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00"
+    },
+    {
+      "home": "SYN-NYK",
+      "away": "SYN-BOS",
+      "event_type": "NBA_full_game",
+      "p_a": 0.5457,
+      "p_b": 0.442,
+      "disagreement": 0.1037,
+      "blend_p": 0.4938,
+      "luck_z_home": 2.491,
+      "luck_outside_band_home": true,
+      "surface": "PROJECTION_SAFE_TO_PUBLISH",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00"
+    }
+  ],
+  "bet_surface_gated_only": [
+    {
+      "trade_id": "T-001",
+      "pick_id": "PICK-001-SYN-BOSvsSYN-NYK-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-BOS",
+      "away": "SYN-NYK",
+      "home_win": false,
+      "p_a": 0.6235,
+      "p_b": 0.2983,
+      "disagreement": 0.3252,
+      "blend_p": 0.4609,
+      "market_p": 0.62,
+      "prior_adj_p": 0.5404,
+      "entry_price": 0.38,
+      "spread": 0.03,
+      "model_p": 0.5391,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "pass",
+          "value": 0.1426,
+          "reasoning": "model_p=0.539 market_p=0.380 exp_fee\u22480.0165 EV/contract=+0.1426.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "fail",
+          "value": 0.3252,
+          "reasoning": "Disagreement=0.325 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0072,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0072 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "fail",
+          "value": 3.797,
+          "reasoning": "luck_z=+3.80; OUTSIDE |z|>=2 band \u2014 refuse to lean on this team.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.03,
+            "volume_24h": 4200
+          },
+          "reasoning": "spread=0.03 (max 0.06), vol24h=4200 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.1591,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.159. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 26,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 26,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-BOS",
+        "away": "SYN-NYK",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 3.776,
+          "p_home": 0.6235
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": -3.649,
+          "p_home": 0.2983,
+          "p_home_analytic": 0.3805,
+          "expected_home": 105.397,
+          "expected_away": 111.622,
+          "win_prob_mc": 0.2983,
+          "win_prob_by_quarter": [
+            0.394,
+            0.3578,
+            0.326,
+            0.2983
+          ],
+          "se": 0.0072
+        },
+        "disagreement_headline": 0.3252,
+        "blend_underneath_only": 0.4609,
+        "rest_home": {
+          "rest_days": 1,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=1d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0072
+      },
+      "luck_home": {
+        "actual_wins": 41,
+        "expected_wins": 26.64,
+        "luck_z": 3.797,
+        "outside_noise_band_2sigma": true,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=1d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "2385e6584ff69ec2dc63ece2647bd89e8fca7f9848dc9676b37caf988afaa214",
+      "settlement": "SETTLED",
+      "won": false,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.868178+00:00",
+      "final_score": "SYN-NYK 110 @ SYN-BOS 118",
+      "_pnl_usd": -10.0,
+      "_roi": -1.0
+    },
+    {
+      "trade_id": "T-002",
+      "pick_id": "PICK-002-SYN-DENvsSYN-LAL-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-DEN",
+      "away": "SYN-LAL",
+      "home_win": true,
+      "p_a": 0.6966,
+      "p_b": 0.6292,
+      "disagreement": 0.0674,
+      "blend_p": 0.6629,
+      "market_p": 0.66,
+      "prior_adj_p": 0.6615,
+      "entry_price": 0.66,
+      "spread": 0.09,
+      "model_p": 0.6629,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.0128,
+          "reasoning": "model_p=0.663 market_p=0.660 exp_fee\u22480.0157 EV/contract=-0.0128.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.0674,
+          "reasoning": "Disagreement=0.067 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0076,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0076 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "pass",
+          "value": 0.457,
+          "reasoning": "luck_z=+0.46; inside |z|<2 noise band.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "fail",
+          "value": {
+            "spread": 0.09,
+            "volume_24h": 3100
+          },
+          "reasoning": "spread=0.09 (max 0.06), vol24h=3100 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0029,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.003. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 15,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 15,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-DEN",
+        "away": "SYN-LAL",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 6.176,
+          "p_home": 0.6966
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 6.486,
+          "p_home": 0.6292,
+          "p_home_analytic": 0.7056,
+          "expected_home": 115.038,
+          "expected_away": 111.128,
+          "win_prob_mc": 0.6292,
+          "win_prob_by_quarter": [
+            0.5733,
+            0.5982,
+            0.6052,
+            0.6292
+          ],
+          "se": 0.0076
+        },
+        "disagreement_headline": 0.0674,
+        "blend_underneath_only": 0.6629,
+        "rest_home": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=2d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0076
+      },
+      "luck_home": {
+        "actual_wins": 40,
+        "expected_wins": 38.36,
+        "luck_z": 0.457,
+        "outside_noise_band_2sigma": false,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "ec832a815937bf0f6fe3804dc74b12feccc81dc052b8f480f4971bbee8118cee",
+      "settlement": "SETTLED",
+      "won": false,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.883388+00:00",
+      "final_score": "SYN-LAL 115 @ SYN-DEN 112",
+      "_pnl_usd": -10.0,
+      "_roi": -1.0
+    },
+    {
+      "trade_id": "T-003",
+      "pick_id": "PICK-003-SYN-OKCvsSYN-DAL-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-OKC",
+      "away": "SYN-DAL",
+      "home_win": true,
+      "p_a": 0.6952,
+      "p_b": 0.65,
+      "disagreement": 0.0452,
+      "blend_p": 0.6726,
+      "market_p": 0.74,
+      "prior_adj_p": 0.7063,
+      "entry_price": 0.74,
+      "spread": 0.02,
+      "model_p": 0.6726,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.0809,
+          "reasoning": "model_p=0.673 market_p=0.740 exp_fee\u22480.0135 EV/contract=-0.0809.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.0452,
+          "reasoning": "Disagreement=0.045 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0075,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0075 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "pass",
+          "value": 1.706,
+          "reasoning": "luck_z=+1.71; inside |z|<2 noise band.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.02,
+            "volume_24h": 5200
+          },
+          "reasoning": "spread=0.02 (max 0.06), vol24h=5200 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0674,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.067. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.8889,
+        "passes": 8,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "8/9 applicable gates passed (89% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 13,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 13,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-OKC",
+        "away": "SYN-DAL",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 6.126,
+          "p_home": 0.6952
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 7.097,
+          "p_home": 0.65,
+          "p_home_analytic": 0.7229,
+          "expected_home": 113.487,
+          "expected_away": 108.966,
+          "win_prob_mc": 0.65,
+          "win_prob_by_quarter": [
+            0.5807,
+            0.6105,
+            0.6362,
+            0.65
+          ],
+          "se": 0.0075
+        },
+        "disagreement_headline": 0.0452,
+        "blend_underneath_only": 0.6726,
+        "rest_home": {
+          "rest_days": 3,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 3,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=3d away=3d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0075
+      },
+      "luck_home": {
+        "actual_wins": 45,
+        "expected_wins": 38.92,
+        "luck_z": 1.706,
+        "outside_noise_band_2sigma": false,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=3d away=3d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "79f9b742110fdda4b63a8be7ba7c3d629aa741c90b177528ae8e3f7865c96fdf",
+      "settlement": "SETTLED",
+      "won": true,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.901408+00:00",
+      "final_score": "SYN-DAL 104 @ SYN-OKC 121",
+      "_pnl_usd": 3.0,
+      "_roi": 0.3
+    },
+    {
+      "trade_id": "T-004",
+      "pick_id": "PICK-004-SYN-KCvsSYN-PHI-NFL_full_game",
+      "event_type": "NFL_full_game",
+      "sport": "football",
+      "home": "SYN-KC",
+      "away": "SYN-PHI",
+      "home_win": true,
+      "p_a": 0.6101,
+      "p_b": 0.5385,
+      "disagreement": 0.0716,
+      "blend_p": 0.5743,
+      "market_p": 0.58,
+      "prior_adj_p": 0.5772,
+      "entry_price": 0.58,
+      "spread": 0.03,
+      "model_p": 0.5743,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.0228,
+          "reasoning": "model_p=0.574 market_p=0.580 exp_fee\u22480.0171 EV/contract=-0.0228.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.0716,
+          "reasoning": "Disagreement=0.072 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "fail",
+          "value": {
+            "se": 0.0079,
+            "n": 14
+          },
+          "reasoning": "MC SE=0.0079 (<=0.03 required), effective n=14 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "pass",
+          "value": 1.636,
+          "reasoning": "luck_z=+1.64; inside |z|<2 noise band.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.03,
+            "volume_24h": 6800
+          },
+          "reasoning": "spread=0.03 (max 0.06), vol24h=6800 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0057,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.006. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 17,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 17,
+      "estimator_detail": {
+        "sport": "football",
+        "home": "SYN-KC",
+        "away": "SYN-PHI",
+        "hca_points_pinned": 1.526,
+        "home_win_rate_measured": 0.545,
+        "estimator_a_pointdiff": {
+          "margin": 3.776,
+          "p_home": 0.6101
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 2.87,
+          "p_home": 0.5385,
+          "p_home_analytic": 0.5842,
+          "expected_home": 15.969,
+          "expected_away": 14.625,
+          "win_prob_mc": 0.5385,
+          "win_prob_by_quarter": [
+            0.5172,
+            0.5215,
+            0.5255,
+            0.5385
+          ],
+          "se": 0.0079
+        },
+        "disagreement_headline": 0.0716,
+        "blend_underneath_only": 0.5743,
+        "rest_home": {
+          "rest_days": 6,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 6,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0079
+      },
+      "luck_home": {
+        "actual_wins": 11,
+        "expected_wins": 7.98,
+        "luck_z": 1.636,
+        "outside_noise_band_2sigma": false,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "db078092d929cdb6504daffb7515a2eb7aa54df650620dd71c73e3185fbf9e4b",
+      "settlement": "SETTLED",
+      "won": true,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.915542+00:00",
+      "final_score": "SYN-PHI 24 @ SYN-KC 27",
+      "_pnl_usd": 7.0,
+      "_roi": 0.7
+    },
+    {
+      "trade_id": "T-006",
+      "pick_id": "PICK-006-SYN-NYKvsSYN-BOS-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-NYK",
+      "away": "SYN-BOS",
+      "home_win": false,
+      "p_a": 0.5457,
+      "p_b": 0.442,
+      "disagreement": 0.1037,
+      "blend_p": 0.4938,
+      "market_p": 0.41,
+      "prior_adj_p": 0.4519,
+      "entry_price": 0.59,
+      "spread": 0.04,
+      "model_p": 0.5062,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.1007,
+          "reasoning": "model_p=0.506 market_p=0.590 exp_fee\u22480.0169 EV/contract=-0.1007.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.1037,
+          "reasoning": "Disagreement=0.104 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0079,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0079 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "fail",
+          "value": 2.491,
+          "reasoning": "luck_z=+2.49; OUTSIDE |z|>=2 band \u2014 refuse to lean on this team.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.04,
+            "volume_24h": 3900
+          },
+          "reasoning": "spread=0.04 (max 0.06), vol24h=3900 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0838,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.084. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 16,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 16,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-NYK",
+        "away": "SYN-BOS",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 1.376,
+          "p_home": 0.5457
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 0.701,
+          "p_home": 0.442,
+          "p_home_analytic": 0.5233,
+          "expected_home": 111.622,
+          "expected_away": 113.497,
+          "win_prob_mc": 0.442,
+          "win_prob_by_quarter": [
+            0.4785,
+            0.4572,
+            0.4485,
+            0.442
+          ],
+          "se": 0.0079
+        },
+        "disagreement_headline": 0.1037,
+        "blend_underneath_only": 0.4938,
+        "rest_home": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 1,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=2d away=1d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0079
+      },
+      "luck_home": {
+        "actual_wins": 38,
+        "expected_wins": 28.55,
+        "luck_z": 2.491,
+        "outside_noise_band_2sigma": true,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=1d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "625ef3a634f384b4edac1977a9c1cc0a405454fae5d6364c65314b4ae22a2c5a",
+      "settlement": "SETTLED",
+      "won": true,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.942615+00:00",
+      "final_score": "SYN-BOS 109 @ SYN-NYK 103",
+      "_pnl_usd": 6.0,
+      "_roi": 0.6
+    }
+  ],
+  "all_opportunities_with_reasoning": [
+    {
+      "trade_id": "T-001",
+      "pick_id": "PICK-001-SYN-BOSvsSYN-NYK-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-BOS",
+      "away": "SYN-NYK",
+      "home_win": false,
+      "p_a": 0.6235,
+      "p_b": 0.2983,
+      "disagreement": 0.3252,
+      "blend_p": 0.4609,
+      "market_p": 0.62,
+      "prior_adj_p": 0.5404,
+      "entry_price": 0.38,
+      "spread": 0.03,
+      "model_p": 0.5391,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "pass",
+          "value": 0.1426,
+          "reasoning": "model_p=0.539 market_p=0.380 exp_fee\u22480.0165 EV/contract=+0.1426.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "fail",
+          "value": 0.3252,
+          "reasoning": "Disagreement=0.325 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0072,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0072 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "fail",
+          "value": 3.797,
+          "reasoning": "luck_z=+3.80; OUTSIDE |z|>=2 band \u2014 refuse to lean on this team.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.03,
+            "volume_24h": 4200
+          },
+          "reasoning": "spread=0.03 (max 0.06), vol24h=4200 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.1591,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.159. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 26,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 26,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-BOS",
+        "away": "SYN-NYK",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 3.776,
+          "p_home": 0.6235
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": -3.649,
+          "p_home": 0.2983,
+          "p_home_analytic": 0.3805,
+          "expected_home": 105.397,
+          "expected_away": 111.622,
+          "win_prob_mc": 0.2983,
+          "win_prob_by_quarter": [
+            0.394,
+            0.3578,
+            0.326,
+            0.2983
+          ],
+          "se": 0.0072
+        },
+        "disagreement_headline": 0.3252,
+        "blend_underneath_only": 0.4609,
+        "rest_home": {
+          "rest_days": 1,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=1d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0072
+      },
+      "luck_home": {
+        "actual_wins": 41,
+        "expected_wins": 26.64,
+        "luck_z": 3.797,
+        "outside_noise_band_2sigma": true,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=1d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "2385e6584ff69ec2dc63ece2647bd89e8fca7f9848dc9676b37caf988afaa214",
+      "settlement": "SETTLED",
+      "won": false,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.868178+00:00",
+      "final_score": "SYN-NYK 110 @ SYN-BOS 118",
+      "_pnl_usd": -10.0,
+      "_roi": -1.0
+    },
+    {
+      "trade_id": "T-002",
+      "pick_id": "PICK-002-SYN-DENvsSYN-LAL-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-DEN",
+      "away": "SYN-LAL",
+      "home_win": true,
+      "p_a": 0.6966,
+      "p_b": 0.6292,
+      "disagreement": 0.0674,
+      "blend_p": 0.6629,
+      "market_p": 0.66,
+      "prior_adj_p": 0.6615,
+      "entry_price": 0.66,
+      "spread": 0.09,
+      "model_p": 0.6629,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.0128,
+          "reasoning": "model_p=0.663 market_p=0.660 exp_fee\u22480.0157 EV/contract=-0.0128.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.0674,
+          "reasoning": "Disagreement=0.067 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0076,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0076 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "pass",
+          "value": 0.457,
+          "reasoning": "luck_z=+0.46; inside |z|<2 noise band.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "fail",
+          "value": {
+            "spread": 0.09,
+            "volume_24h": 3100
+          },
+          "reasoning": "spread=0.09 (max 0.06), vol24h=3100 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0029,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.003. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 15,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 15,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-DEN",
+        "away": "SYN-LAL",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 6.176,
+          "p_home": 0.6966
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 6.486,
+          "p_home": 0.6292,
+          "p_home_analytic": 0.7056,
+          "expected_home": 115.038,
+          "expected_away": 111.128,
+          "win_prob_mc": 0.6292,
+          "win_prob_by_quarter": [
+            0.5733,
+            0.5982,
+            0.6052,
+            0.6292
+          ],
+          "se": 0.0076
+        },
+        "disagreement_headline": 0.0674,
+        "blend_underneath_only": 0.6629,
+        "rest_home": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=2d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0076
+      },
+      "luck_home": {
+        "actual_wins": 40,
+        "expected_wins": 38.36,
+        "luck_z": 0.457,
+        "outside_noise_band_2sigma": false,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "ec832a815937bf0f6fe3804dc74b12feccc81dc052b8f480f4971bbee8118cee",
+      "settlement": "SETTLED",
+      "won": false,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.883388+00:00",
+      "final_score": "SYN-LAL 115 @ SYN-DEN 112",
+      "_pnl_usd": -10.0,
+      "_roi": -1.0
+    },
+    {
+      "trade_id": "T-003",
+      "pick_id": "PICK-003-SYN-OKCvsSYN-DAL-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-OKC",
+      "away": "SYN-DAL",
+      "home_win": true,
+      "p_a": 0.6952,
+      "p_b": 0.65,
+      "disagreement": 0.0452,
+      "blend_p": 0.6726,
+      "market_p": 0.74,
+      "prior_adj_p": 0.7063,
+      "entry_price": 0.74,
+      "spread": 0.02,
+      "model_p": 0.6726,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.0809,
+          "reasoning": "model_p=0.673 market_p=0.740 exp_fee\u22480.0135 EV/contract=-0.0809.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.0452,
+          "reasoning": "Disagreement=0.045 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0075,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0075 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "pass",
+          "value": 1.706,
+          "reasoning": "luck_z=+1.71; inside |z|<2 noise band.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.02,
+            "volume_24h": 5200
+          },
+          "reasoning": "spread=0.02 (max 0.06), vol24h=5200 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0674,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.067. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.8889,
+        "passes": 8,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "8/9 applicable gates passed (89% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 13,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 13,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-OKC",
+        "away": "SYN-DAL",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 6.126,
+          "p_home": 0.6952
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 7.097,
+          "p_home": 0.65,
+          "p_home_analytic": 0.7229,
+          "expected_home": 113.487,
+          "expected_away": 108.966,
+          "win_prob_mc": 0.65,
+          "win_prob_by_quarter": [
+            0.5807,
+            0.6105,
+            0.6362,
+            0.65
+          ],
+          "se": 0.0075
+        },
+        "disagreement_headline": 0.0452,
+        "blend_underneath_only": 0.6726,
+        "rest_home": {
+          "rest_days": 3,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 3,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=3d away=3d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0075
+      },
+      "luck_home": {
+        "actual_wins": 45,
+        "expected_wins": 38.92,
+        "luck_z": 1.706,
+        "outside_noise_band_2sigma": false,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=3d away=3d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "79f9b742110fdda4b63a8be7ba7c3d629aa741c90b177528ae8e3f7865c96fdf",
+      "settlement": "SETTLED",
+      "won": true,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.901408+00:00",
+      "final_score": "SYN-DAL 104 @ SYN-OKC 121",
+      "_pnl_usd": 3.0,
+      "_roi": 0.3
+    },
+    {
+      "trade_id": "T-004",
+      "pick_id": "PICK-004-SYN-KCvsSYN-PHI-NFL_full_game",
+      "event_type": "NFL_full_game",
+      "sport": "football",
+      "home": "SYN-KC",
+      "away": "SYN-PHI",
+      "home_win": true,
+      "p_a": 0.6101,
+      "p_b": 0.5385,
+      "disagreement": 0.0716,
+      "blend_p": 0.5743,
+      "market_p": 0.58,
+      "prior_adj_p": 0.5772,
+      "entry_price": 0.58,
+      "spread": 0.03,
+      "model_p": 0.5743,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.0228,
+          "reasoning": "model_p=0.574 market_p=0.580 exp_fee\u22480.0171 EV/contract=-0.0228.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.0716,
+          "reasoning": "Disagreement=0.072 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "fail",
+          "value": {
+            "se": 0.0079,
+            "n": 14
+          },
+          "reasoning": "MC SE=0.0079 (<=0.03 required), effective n=14 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "pass",
+          "value": 1.636,
+          "reasoning": "luck_z=+1.64; inside |z|<2 noise band.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.03,
+            "volume_24h": 6800
+          },
+          "reasoning": "spread=0.03 (max 0.06), vol24h=6800 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0057,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.006. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 17,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 17,
+      "estimator_detail": {
+        "sport": "football",
+        "home": "SYN-KC",
+        "away": "SYN-PHI",
+        "hca_points_pinned": 1.526,
+        "home_win_rate_measured": 0.545,
+        "estimator_a_pointdiff": {
+          "margin": 3.776,
+          "p_home": 0.6101
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 2.87,
+          "p_home": 0.5385,
+          "p_home_analytic": 0.5842,
+          "expected_home": 15.969,
+          "expected_away": 14.625,
+          "win_prob_mc": 0.5385,
+          "win_prob_by_quarter": [
+            0.5172,
+            0.5215,
+            0.5255,
+            0.5385
+          ],
+          "se": 0.0079
+        },
+        "disagreement_headline": 0.0716,
+        "blend_underneath_only": 0.5743,
+        "rest_home": {
+          "rest_days": 6,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 6,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0079
+      },
+      "luck_home": {
+        "actual_wins": 11,
+        "expected_wins": 7.98,
+        "luck_z": 1.636,
+        "outside_noise_band_2sigma": false,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "db078092d929cdb6504daffb7515a2eb7aa54df650620dd71c73e3185fbf9e4b",
+      "settlement": "SETTLED",
+      "won": true,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.915542+00:00",
+      "final_score": "SYN-PHI 24 @ SYN-KC 27",
+      "_pnl_usd": 7.0,
+      "_roi": 0.7
+    },
+    {
+      "trade_id": "T-005",
+      "pick_id": "PICK-005-SYN-BUFvsSYN-MIA-NFL_full_game",
+      "event_type": "NFL_full_game",
+      "sport": "football",
+      "home": "SYN-BUF",
+      "away": "SYN-MIA",
+      "home_win": true,
+      "p_a": 0.6243,
+      "p_b": 0.5667,
+      "disagreement": 0.0576,
+      "blend_p": 0.5955,
+      "market_p": 0.63,
+      "prior_adj_p": 0.6128,
+      "entry_price": 0.63,
+      "spread": 0.12,
+      "model_p": 0.5955,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.0508,
+          "reasoning": "model_p=0.596 market_p=0.630 exp_fee\u22480.0163 EV/contract=-0.0508.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.0576,
+          "reasoning": "Disagreement=0.058 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "fail",
+          "value": {
+            "se": 0.0078,
+            "n": 14
+          },
+          "reasoning": "MC SE=0.0078 (<=0.03 required), effective n=14 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "pass",
+          "value": 0.94,
+          "reasoning": "luck_z=+0.94; inside |z|<2 noise band.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "fail",
+          "value": {
+            "spread": 0.12,
+            "volume_24h": 2400
+          },
+          "reasoning": "spread=0.12 (max 0.06), vol24h=2400 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0345,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.034. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": false,
+        "pass_fraction": 0.6667,
+        "passes": 6,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "6/9 applicable gates passed (67% vs required 75%); hard gates pass -> NO TRADE"
+      },
+      "sizing": {
+        "units": 0,
+        "stake_usd": 0,
+        "contracts": 0,
+        "mode": "no-trade"
+      },
+      "stake_usd": 0,
+      "contracts": 0,
+      "estimator_detail": {
+        "sport": "football",
+        "home": "SYN-BUF",
+        "away": "SYN-MIA",
+        "hca_points_pinned": 1.526,
+        "home_win_rate_measured": 0.545,
+        "estimator_a_pointdiff": {
+          "margin": 4.276,
+          "p_home": 0.6243
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 3.714,
+          "p_home": 0.5667,
+          "p_home_analytic": 0.6084,
+          "expected_home": 16.25,
+          "expected_away": 14.062,
+          "win_prob_mc": 0.5667,
+          "win_prob_by_quarter": [
+            0.5373,
+            0.55,
+            0.5607,
+            0.5667
+          ],
+          "se": 0.0078
+        },
+        "disagreement_headline": 0.0576,
+        "blend_underneath_only": 0.5955,
+        "rest_home": {
+          "rest_days": 6,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 6,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0078
+      },
+      "luck_home": {
+        "actual_wins": 10,
+        "expected_wins": 8.28,
+        "luck_z": 0.94,
+        "outside_noise_band_2sigma": false,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "REJECTED_BY_GATES (counterfactual tracked, no stake)",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "ad99330390bfb01dd9e249a2921f213143a61eb3d0bc3f1ef649800229c53447",
+      "settlement": "SETTLED",
+      "won": false,
+      "settlement_source": "REJECTED_COUNTERFACTUAL_SYNTHETIC",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.928987+00:00",
+      "final_score": "SYN-MIA 31 @ SYN-BUF 24"
+    },
+    {
+      "trade_id": "T-006",
+      "pick_id": "PICK-006-SYN-NYKvsSYN-BOS-NBA_full_game",
+      "event_type": "NBA_full_game",
+      "sport": "basketball",
+      "home": "SYN-NYK",
+      "away": "SYN-BOS",
+      "home_win": false,
+      "p_a": 0.5457,
+      "p_b": 0.442,
+      "disagreement": 0.1037,
+      "blend_p": 0.4938,
+      "market_p": 0.41,
+      "prior_adj_p": 0.4519,
+      "entry_price": 0.59,
+      "spread": 0.04,
+      "model_p": 0.5062,
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "Data freshness & provenance",
+          "status": "pass",
+          "value": 0.0,
+          "reasoning": "Official data age=0.0h within limit; provenance manifest present.",
+          "hard": true
+        },
+        {
+          "gate_id": "G02",
+          "name": "Positive EV after fees/spread",
+          "status": "fail",
+          "value": -0.1007,
+          "reasoning": "model_p=0.506 market_p=0.590 exp_fee\u22480.0169 EV/contract=-0.1007.",
+          "hard": false
+        },
+        {
+          "gate_id": "G03",
+          "name": "Two-estimator agreement",
+          "status": "pass",
+          "value": 0.1037,
+          "reasoning": "Disagreement=0.104 (threshold 0.15). Disagreement is the headline confidence signal.",
+          "hard": false
+        },
+        {
+          "gate_id": "G04",
+          "name": "Simulation uncertainty & sample size",
+          "status": "pass",
+          "value": {
+            "se": 0.0079,
+            "n": 58
+          },
+          "reasoning": "MC SE=0.0079 (<=0.03 required), effective n=58 (min 30).",
+          "hard": false
+        },
+        {
+          "gate_id": "G05",
+          "name": "Luck z-score inside noise band",
+          "status": "fail",
+          "value": 2.491,
+          "reasoning": "luck_z=+2.49; OUTSIDE |z|>=2 band \u2014 refuse to lean on this team.",
+          "hard": false
+        },
+        {
+          "gate_id": "G06",
+          "name": "Injury availability verified & adjusted",
+          "status": "pass",
+          "value": {
+            "verified": true,
+            "adjusted": true
+          },
+          "reasoning": "Injury report (with revision+retrieval times) checked; minutes/production adjustment applied in Estimator B.",
+          "hard": false
+        },
+        {
+          "gate_id": "G07",
+          "name": "Liquidity: spread & volume",
+          "status": "pass",
+          "value": {
+            "spread": 0.04,
+            "volume_24h": 3900
+          },
+          "reasoning": "spread=0.04 (max 0.06), vol24h=3900 (min 10).",
+          "hard": false
+        },
+        {
+          "gate_id": "G08",
+          "name": "Rest/back-to-back/3-in-4 & travel accounted",
+          "status": "pass",
+          "value": {
+            "rest": true,
+            "travel": true
+          },
+          "reasoning": "Rest computed from official schedule; travel distance from arena-coordinate table (haversine).",
+          "hard": false
+        },
+        {
+          "gate_id": "G09",
+          "name": "Market-anchored prior calibrated by OOS log-loss",
+          "status": "na",
+          "value": 0.0838,
+          "reasoning": "Uncalibrated (no OOS log-loss yet); |model-market|=0.084. Provisional only.",
+          "hard": false
+        },
+        {
+          "gate_id": "G10",
+          "name": "Risk limits, duplicate & demo-only guard",
+          "status": "pass",
+          "value": {
+            "duplicate": false,
+            "demo_only": true
+          },
+          "reasoning": "No duplicate; demo host only; price sane; within 1-unit exposure limits.",
+          "hard": true
+        }
+      ],
+      "gate_decision": {
+        "allowed": true,
+        "pass_fraction": 0.7778,
+        "passes": 7,
+        "applicable": 9,
+        "required_fraction": 0.75,
+        "hard_gates_pass": true,
+        "reasoning": "7/9 applicable gates passed (78% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+      },
+      "sizing": {
+        "units": 1.0,
+        "unit_usd": 10.0,
+        "stake_usd": 10.0,
+        "contracts": 16,
+        "mode": "standardized_1unit",
+        "reasoning": "Standardized 1-unit stake for every gated trade (comparable ROI)."
+      },
+      "stake_usd": 10.0,
+      "contracts": 16,
+      "estimator_detail": {
+        "sport": "basketball",
+        "home": "SYN-NYK",
+        "away": "SYN-BOS",
+        "hca_points_pinned": 2.576,
+        "home_win_rate_measured": 0.585,
+        "estimator_a_pointdiff": {
+          "margin": 1.376,
+          "p_home": 0.5457
+        },
+        "estimator_b_efficiency_mc": {
+          "margin": 0.701,
+          "p_home": 0.442,
+          "p_home_analytic": 0.5233,
+          "expected_home": 111.622,
+          "expected_away": 113.497,
+          "win_prob_mc": 0.442,
+          "win_prob_by_quarter": [
+            0.4785,
+            0.4572,
+            0.4485,
+            0.442
+          ],
+          "se": 0.0079
+        },
+        "disagreement_headline": 0.1037,
+        "blend_underneath_only": 0.4938,
+        "rest_home": {
+          "rest_days": 2,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "rest_away": {
+          "rest_days": 1,
+          "back_to_back": false,
+          "three_in_four": false
+        },
+        "travel_km_diff_away_minus_home": 0.0,
+        "adjustment_notes": [
+          "travel_km_diff(away-home)=0",
+          "rest home=2d away=1d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False"
+        ],
+        "sim_se": 0.0079
+      },
+      "luck_home": {
+        "actual_wins": 38,
+        "expected_wins": 28.55,
+        "luck_z": 2.491,
+        "outside_noise_band_2sigma": true,
+        "note": "Refuse to publish a strategy leaning on a team with |z|>=2 (outside noise band)."
+      },
+      "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
+      "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=1d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
+      "data_mode": "sample",
+      "published_hash": "625ef3a634f384b4edac1977a9c1cc0a405454fae5d6364c65314b4ae22a2c5a",
+      "settlement": "SETTLED",
+      "won": true,
+      "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
+      "settlement_stamp_utc": "2026-12-25T21:22:00.942615+00:00",
+      "final_score": "SYN-BOS 109 @ SYN-NYK 103",
+      "_pnl_usd": 6.0,
+      "_roi": 0.6
+    }
+  ],
+  "player_props": [
+    {
+      "player": "SYN-STAR-A",
+      "team": "SYN-BOS",
+      "stat": "PTS",
+      "line": 27.5,
+      "last10": [
+        31,
+        29,
+        29,
+        33,
+        28,
+        30,
+        24,
+        32,
+        29,
+        28
+      ],
+      "career": [
+        26.1,
+        25.4,
+        24.8,
+        23.9,
+        22.7,
+        21.5,
+        26.1,
+        25.4,
+        24.8,
+        23.9,
+        22.7,
+        21.5,
+        26.1,
+        25.4,
+        24.8,
+        23.9,
+        22.7,
+        21.5,
+        26.1,
+        25.4,
+        24.8,
+        23.9,
+        22.7,
+        21.5,
+        26.1,
+        25.4,
+        24.8,
+        23.9,
+        22.7,
+        21.5,
+        26.1,
+        25.4,
+        24.8,
+        23.9,
+        22.7,
+        21.5
+      ],
+      "market_p_over": 0.58,
+      "event_type": "NBA_player_prop",
+      "p_over": 0.7377,
+      "p_under": 0.2623,
+      "mu": 29.3,
+      "sd_measured": 2.829,
+      "n_last10": 10,
+      "n_career": 36,
+      "cleared_in_last10": 9,
+      "is_9_of_last10": true,
+      "gates_pass_fraction": 1.0,
+      "allowed": true,
+      "reasoning": "9-of-last-10=True (cleared 9/10); sd measured from last10+career; gates 9/9 applicable gates passed (100% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+    },
+    {
+      "player": "SYN-WING-B",
+      "team": "SYN-BOS",
+      "stat": "REB",
+      "line": 7.5,
+      "last10": [
+        9,
+        8,
+        10,
+        7,
+        9,
+        11,
+        8,
+        9,
+        10,
+        8
+      ],
+      "career": [
+        7.9,
+        8.2,
+        7.6,
+        8.0,
+        7.4,
+        7.9,
+        8.2,
+        7.6,
+        8.0,
+        7.4,
+        7.9,
+        8.2,
+        7.6,
+        8.0,
+        7.4,
+        7.9,
+        8.2,
+        7.6,
+        8.0,
+        7.4,
+        7.9,
+        8.2,
+        7.6,
+        8.0,
+        7.4,
+        7.9,
+        8.2,
+        7.6,
+        8.0,
+        7.4,
+        7.9,
+        8.2,
+        7.6,
+        8.0,
+        7.4
+      ],
+      "market_p_over": 0.55,
+      "event_type": "NBA_player_prop",
+      "p_over": 0.9688,
+      "p_under": 0.0312,
+      "mu": 8.9,
+      "sd_measured": 0.751,
+      "n_last10": 10,
+      "n_career": 35,
+      "cleared_in_last10": 9,
+      "is_9_of_last10": true,
+      "gates_pass_fraction": 0.9,
+      "allowed": true,
+      "reasoning": "9-of-last-10=True (cleared 9/10); sd measured from last10+career; gates 9/10 applicable gates passed (90% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+    },
+    {
+      "player": "SYN-GUARD-C",
+      "team": "SYN-DEN",
+      "stat": "PTS",
+      "line": 24.5,
+      "last10": [
+        22,
+        20,
+        27,
+        19,
+        23,
+        21,
+        26,
+        18,
+        22,
+        24
+      ],
+      "career": [
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5,
+        22.8,
+        21.9,
+        20.5
+      ],
+      "market_p_over": 0.47,
+      "event_type": "NBA_player_prop",
+      "p_over": 0.0702,
+      "p_under": 0.9298,
+      "mu": 22.2,
+      "sd_measured": 1.56,
+      "n_last10": 10,
+      "n_career": 36,
+      "cleared_in_last10": 2,
+      "is_9_of_last10": false,
+      "gates_pass_fraction": 0.8,
+      "allowed": true,
+      "reasoning": "9-of-last-10=False (cleared 2/10); sd measured from last10+career; gates 8/10 applicable gates passed (80% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+    },
+    {
+      "player": "SYN-QB-D",
+      "team": "SYN-KC",
+      "stat": "PASSYDSPROT",
+      "line": 249.5,
+      "last10": [
+        281,
+        244,
+        301,
+        267,
+        229,
+        288,
+        255,
+        276,
+        240,
+        292
+      ],
+      "career": [
+        262,
+        251,
+        248,
+        259,
+        243,
+        262,
+        251,
+        248,
+        259,
+        243,
+        262,
+        251,
+        248,
+        259,
+        243,
+        262,
+        251,
+        248,
+        259,
+        243,
+        262,
+        251,
+        248,
+        259,
+        243,
+        262,
+        251,
+        248,
+        259,
+        243,
+        262,
+        251,
+        248,
+        259,
+        243
+      ],
+      "market_p_over": 0.6,
+      "event_type": "NFL_player_prop",
+      "p_over": 0.8967,
+      "p_under": 0.1033,
+      "mu": 267.3,
+      "sd_measured": 14.095,
+      "n_last10": 10,
+      "n_career": 35,
+      "cleared_in_last10": 7,
+      "is_9_of_last10": false,
+      "gates_pass_fraction": 0.9,
+      "allowed": true,
+      "reasoning": "9-of-last-10=False (cleared 7/10); sd measured from last10+career; gates 9/10 applicable gates passed (90% vs required 75%); hard gates pass -> TRADE ALLOWED (subject to demo execution check)"
+    }
+  ],
+  "daily_parlay_9of10": {
+    "legs_9of10": [
+      {
+        "p_over": 0.7377,
+        "player": "SYN-STAR-A",
+        "stat": "PTS",
+        "line": 27.5
+      },
+      {
+        "p_over": 0.9688,
+        "player": "SYN-WING-B",
+        "stat": "REB",
+        "line": 7.5
+      }
+    ],
+    "note": "Daily parlay candidates = players clearing line in >=9 of last 10.",
+    "naive_product": 0.714684,
+    "rho_adjusted": 0.71615,
+    "legs": [
+      0.7377,
+      0.9688
+    ],
+    "fair_price_naive_decimal_odds": 1.399,
+    "fair_price_rho_decimal_odds": 1.396,
+    "measured_rho_leg1_leg2": 0.0112
+  },
+  "price_time": {
+    "sharp_moves_ge_0_10": [
+      {
+        "ticker": "SYN-KXNBAGAME-BOSNYK",
+        "from_ts": "2026-12-25T11:00:00Z",
+        "to_ts": "2026-12-25T12:00:00Z",
+        "from_price": 0.47,
+        "to_price": 0.58,
+        "delta_usd": 0.11,
+        "seconds_between": null,
+        "news_url": "",
+        "news_headline": "",
+        "news_status": "NEWS_LINK_REQUIRED",
+        "note": ">= $0.10 sharp move. Attach a verified news URL; never invent one."
+      }
+    ],
+    "series": [
+      {
+        "ticker": "SYN-KXNBAGAME-BOSNYK",
+        "n_ticks": 25,
+        "first_price": 0.54,
+        "last_price": 0.55,
+        "range_usd": 0.15,
+        "corr_seconds_to_close_vs_price": -0.3579,
+        "volatility_sd": 0.0403
+      },
+      {
+        "ticker": "SYN-KXHIGHNY-REALWEATHER",
+        "n_ticks": 25,
+        "first_price": 0.42,
+        "last_price": 0.31,
+        "range_usd": 0.16,
+        "corr_seconds_to_close_vs_price": 0.91,
+        "volatility_sd": 0.0497
+      },
+      {
+        "ticker": "SYN-KXBTCD",
+        "n_ticks": 25,
+        "first_price": 0.49,
+        "last_price": 0.4,
+        "range_usd": 0.09,
+        "corr_seconds_to_close_vs_price": 0.6811,
+        "volatility_sd": 0.0228
+      }
+    ],
+    "threshold_usd": 0.1
+  },
+  "ticks": [
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T00:00:00Z",
+      "seconds_to_close": 86400,
+      "price_usd": 0.54
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T01:00:00Z",
+      "seconds_to_close": 82944,
+      "price_usd": 0.54
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T02:00:00Z",
+      "seconds_to_close": 79488,
+      "price_usd": 0.54
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T03:00:00Z",
+      "seconds_to_close": 76032,
+      "price_usd": 0.56
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T04:00:00Z",
+      "seconds_to_close": 72576,
+      "price_usd": 0.53
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T05:00:00Z",
+      "seconds_to_close": 69120,
+      "price_usd": 0.54
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T06:00:00Z",
+      "seconds_to_close": 65664,
+      "price_usd": 0.53
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T07:00:00Z",
+      "seconds_to_close": 62208,
+      "price_usd": 0.5
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T08:00:00Z",
+      "seconds_to_close": 58752,
+      "price_usd": 0.49
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T09:00:00Z",
+      "seconds_to_close": 55296,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T10:00:00Z",
+      "seconds_to_close": 51840,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T11:00:00Z",
+      "seconds_to_close": 48384,
+      "price_usd": 0.47
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T12:00:00Z",
+      "seconds_to_close": 44928,
+      "price_usd": 0.58
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T13:00:00Z",
+      "seconds_to_close": 41472,
+      "price_usd": 0.59
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T14:00:00Z",
+      "seconds_to_close": 38016,
+      "price_usd": 0.61
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T15:00:00Z",
+      "seconds_to_close": 34560,
+      "price_usd": 0.58
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T16:00:00Z",
+      "seconds_to_close": 31104,
+      "price_usd": 0.6
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T17:00:00Z",
+      "seconds_to_close": 27648,
+      "price_usd": 0.59
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T18:00:00Z",
+      "seconds_to_close": 24192,
+      "price_usd": 0.56
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T19:00:00Z",
+      "seconds_to_close": 20736,
+      "price_usd": 0.55
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T20:00:00Z",
+      "seconds_to_close": 17280,
+      "price_usd": 0.56
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T21:00:00Z",
+      "seconds_to_close": 13824,
+      "price_usd": 0.56
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T22:00:00Z",
+      "seconds_to_close": 10368,
+      "price_usd": 0.55
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T23:00:00Z",
+      "seconds_to_close": 6912,
+      "price_usd": 0.56
+    },
+    {
+      "ticker": "SYN-KXNBAGAME-BOSNYK",
+      "ts_utc": "2026-12-25T24:00:00Z",
+      "seconds_to_close": 3456,
+      "price_usd": 0.55
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T00:00:00Z",
+      "seconds_to_close": 43200,
+      "price_usd": 0.42
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T01:00:00Z",
+      "seconds_to_close": 41472,
+      "price_usd": 0.41
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T02:00:00Z",
+      "seconds_to_close": 39744,
+      "price_usd": 0.43
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T03:00:00Z",
+      "seconds_to_close": 38016,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T04:00:00Z",
+      "seconds_to_close": 36288,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T05:00:00Z",
+      "seconds_to_close": 34560,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T06:00:00Z",
+      "seconds_to_close": 32832,
+      "price_usd": 0.44
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T07:00:00Z",
+      "seconds_to_close": 31104,
+      "price_usd": 0.41
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T08:00:00Z",
+      "seconds_to_close": 29376,
+      "price_usd": 0.38
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T09:00:00Z",
+      "seconds_to_close": 27648,
+      "price_usd": 0.37
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T10:00:00Z",
+      "seconds_to_close": 25920,
+      "price_usd": 0.36
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T11:00:00Z",
+      "seconds_to_close": 24192,
+      "price_usd": 0.35
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T12:00:00Z",
+      "seconds_to_close": 22464,
+      "price_usd": 0.34
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T13:00:00Z",
+      "seconds_to_close": 20736,
+      "price_usd": 0.34
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T14:00:00Z",
+      "seconds_to_close": 19008,
+      "price_usd": 0.34
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T15:00:00Z",
+      "seconds_to_close": 17280,
+      "price_usd": 0.33
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T16:00:00Z",
+      "seconds_to_close": 15552,
+      "price_usd": 0.35
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T17:00:00Z",
+      "seconds_to_close": 13824,
+      "price_usd": 0.34
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T18:00:00Z",
+      "seconds_to_close": 12096,
+      "price_usd": 0.33
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T19:00:00Z",
+      "seconds_to_close": 10368,
+      "price_usd": 0.32
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T20:00:00Z",
+      "seconds_to_close": 8640,
+      "price_usd": 0.33
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T21:00:00Z",
+      "seconds_to_close": 6912,
+      "price_usd": 0.33
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T22:00:00Z",
+      "seconds_to_close": 5184,
+      "price_usd": 0.3
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T23:00:00Z",
+      "seconds_to_close": 3456,
+      "price_usd": 0.3
+    },
+    {
+      "ticker": "SYN-KXHIGHNY-REALWEATHER",
+      "ts_utc": "2026-12-25T24:00:00Z",
+      "seconds_to_close": 1728,
+      "price_usd": 0.31
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T00:00:00Z",
+      "seconds_to_close": 3600,
+      "price_usd": 0.49
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T01:00:00Z",
+      "seconds_to_close": 3456,
+      "price_usd": 0.48
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T02:00:00Z",
+      "seconds_to_close": 3312,
+      "price_usd": 0.48
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T03:00:00Z",
+      "seconds_to_close": 3168,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T04:00:00Z",
+      "seconds_to_close": 3024,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T05:00:00Z",
+      "seconds_to_close": 2880,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T06:00:00Z",
+      "seconds_to_close": 2736,
+      "price_usd": 0.47
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T07:00:00Z",
+      "seconds_to_close": 2592,
+      "price_usd": 0.49
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T08:00:00Z",
+      "seconds_to_close": 2448,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T09:00:00Z",
+      "seconds_to_close": 2304,
+      "price_usd": 0.48
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T10:00:00Z",
+      "seconds_to_close": 2160,
+      "price_usd": 0.48
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T11:00:00Z",
+      "seconds_to_close": 2016,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T12:00:00Z",
+      "seconds_to_close": 1872,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T13:00:00Z",
+      "seconds_to_close": 1728,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T14:00:00Z",
+      "seconds_to_close": 1584,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T15:00:00Z",
+      "seconds_to_close": 1440,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T16:00:00Z",
+      "seconds_to_close": 1296,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T17:00:00Z",
+      "seconds_to_close": 1152,
+      "price_usd": 0.45
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T18:00:00Z",
+      "seconds_to_close": 1008,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T19:00:00Z",
+      "seconds_to_close": 864,
+      "price_usd": 0.47
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T20:00:00Z",
+      "seconds_to_close": 720,
+      "price_usd": 0.46
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T21:00:00Z",
+      "seconds_to_close": 576,
+      "price_usd": 0.43
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T22:00:00Z",
+      "seconds_to_close": 432,
+      "price_usd": 0.43
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T23:00:00Z",
+      "seconds_to_close": 288,
+      "price_usd": 0.4
+    },
+    {
+      "ticker": "SYN-KXBTCD",
+      "ts_utc": "2026-12-25T24:00:00Z",
+      "seconds_to_close": 144,
+      "price_usd": 0.4
+    }
+  ],
+  "weather": {
+    "events": [
+      {
+        "event_ticker": "SYN-KXHIGHNY-2026-12-25",
+        "revisions": [
+          {
+            "from": "2026-12-24T12:00:00Z",
+            "to": "2026-12-24T18:00:00Z",
+            "forecast_revision_f": 3.0,
+            "price_move_usd": 0.14
+          },
+          {
+            "from": "2026-12-24T18:00:00Z",
+            "to": "2026-12-25T06:00:00Z",
+            "forecast_revision_f": 3.0,
+            "price_move_usd": 0.17
+          },
+          {
+            "from": "2026-12-25T06:00:00Z",
+            "to": "2026-12-25T12:00:00Z",
+            "forecast_revision_f": -1.0,
+            "price_move_usd": -0.03
+          }
+        ],
+        "corr_|revision|_vs_|price_move|": 0.9791,
+        "final_forecast_f": 43.0,
+        "actual_f": 45,
+        "forecast_error_f": 2.0,
+        "lesson": "Compare final forecast error to settlement band; large revisions with no price move = lagged market; price move with no revision = look for non-forecast news (flag, verify URL)."
+      },
+      {
+        "event_ticker": "SYN-KXHIGHCHI-2026-12-25",
+        "revisions": [
+          {
+            "from": "2026-12-24T12:00:00Z",
+            "to": "2026-12-25T06:00:00Z",
+            "forecast_revision_f": -1.0,
+            "price_move_usd": 0.03
+          },
+          {
+            "from": "2026-12-25T06:00:00Z",
+            "to": "2026-12-25T12:00:00Z",
+            "forecast_revision_f": 5.0,
+            "price_move_usd": 0.14
+          }
+        ],
+        "corr_|revision|_vs_|price_move|": 0.0,
+        "final_forecast_f": 34.0,
+        "actual_f": 33,
+        "forecast_error_f": -1.0,
+        "lesson": "Compare final forecast error to settlement band; large revisions with no price move = lagged market; price move with no revision = look for non-forecast news (flag, verify URL)."
+      }
+    ]
+  },
+  "injury_flow_scenario": {
+    "scenario": "SYN-STAR-A out (minutes_share=0) vs healthy",
+    "healthy_p_home": 0.5435,
+    "star_out_p_home": 0.2905,
+    "win_prob_swing": 0.253,
+    "healthy_by_quarter": [
+      0.535,
+      0.543,
+      0.553,
+      0.5435
+    ],
+    "star_out_by_quarter": [
+      0.406,
+      0.355,
+      0.3325,
+      0.2905
+    ],
+    "note": "Injury reduces expected score net of 55% replacement production; quarter path shows flow impact."
+  },
+  "event_type_ranking": [
+    {
+      "event_type": "NFL_full_game",
+      "n": 1,
+      "wins": 1,
+      "pnl": 7.0,
+      "stake": 10.0,
+      "brier_sum": 0.18122048999999998,
+      "win_rate": 1.0,
+      "roi": 0.7,
+      "brier": 0.1812
+    },
+    {
+      "event_type": "NBA_full_game",
+      "n": 4,
+      "wins": 2,
+      "pnl": -11.0,
+      "stake": 40.0,
+      "brier_sum": 1.0810944200000001,
+      "win_rate": 0.5,
+      "roi": -0.275,
+      "brier": 0.2703
+    }
+  ],
+  "questions": [
+    "1 opportunities were rejected by gates \u2014 what were their would-be outcomes? (counterfactual tracking is required to know if gates help or hurt; log outcome of every rejected signal.)",
+    "1 trade(s) had estimator disagreement >0.15 \u2014 did disagreement predict losses? What data (pace, injuries, rest) explains each divergence?",
+    "2 trade(s) exceeded 0.06 spread \u2014 what would ROI be net of realistic fills at ask (not mid)? Should min-volume rise?",
+    "1 sharp moves \u2265$0.10 detected \u2014 how many have VERIFIED news links vs NEWS_LINK_REQUIRED? What led price: forecast/schedule news or flow?",
+    "What is measured OOS log-loss of model vs market per event type (need \u226530 settled per type before trusting the market-anchor weight)?",
+    "Are Kalshi demo fills at the quoted ask with realistic partial fills, or is paper ROI overstating edge by assuming mid-price fills?",
+    "Which single gate has the largest win-rate lift (pass vs fail buckets) \u2014 and which gate is dead weight that should be removed per docs/06 rules?",
+    "For 9-of-last-10 player props: does the streak persist OOS, or is it selection on noise? What is the base rate of 9/10 streaks by chance?"
+  ],
+  "self_improvement": {
+    "settled_n": 6,
+    "gates": [
+      {
+        "gate_id": "G01",
+        "n_pass": 6,
+        "winrate_pass": 0.5,
+        "n_fail": 0,
+        "winrate_fail": null,
+        "lift": null,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G02",
+        "n_pass": 1,
+        "winrate_pass": 0.0,
+        "n_fail": 5,
+        "winrate_fail": 0.6,
+        "lift": -0.6,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G03",
+        "n_pass": 5,
+        "winrate_pass": 0.6,
+        "n_fail": 1,
+        "winrate_fail": 0.0,
+        "lift": 0.6,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G04",
+        "n_pass": 4,
+        "winrate_pass": 0.5,
+        "n_fail": 2,
+        "winrate_fail": 0.5,
+        "lift": 0.0,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G05",
+        "n_pass": 4,
+        "winrate_pass": 0.5,
+        "n_fail": 2,
+        "winrate_fail": 0.5,
+        "lift": 0.0,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G06",
+        "n_pass": 6,
+        "winrate_pass": 0.5,
+        "n_fail": 0,
+        "winrate_fail": null,
+        "lift": null,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G07",
+        "n_pass": 4,
+        "winrate_pass": 0.75,
+        "n_fail": 2,
+        "winrate_fail": 0.0,
+        "lift": 0.75,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G08",
+        "n_pass": 6,
+        "winrate_pass": 0.5,
+        "n_fail": 0,
+        "winrate_fail": null,
+        "lift": null,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G09",
+        "n_pass": 0,
+        "winrate_pass": null,
+        "n_fail": 0,
+        "winrate_fail": null,
+        "lift": null,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      },
+      {
+        "gate_id": "G10",
+        "n_pass": 6,
+        "winrate_pass": 0.5,
+        "n_fail": 0,
+        "winrate_fail": null,
+        "lift": null,
+        "proposal": "INSUFFICIENT_DATA: keep gate, collect more settled samples (counterfactuals of rejected trades required)"
+      }
+    ],
+    "rules": [
+      "Remove low performers only with n>=20/bucket and negative lift; log every change in docs/06.",
+      "New strategy ideas must beat the market-prior blend on OOS log-loss before replacing an estimator."
+    ]
+  },
+  "ledger_verify": {
+    "ok": true,
+    "entries": 6,
+    "tip_hash": "625ef3a634f384b4edac1977a9c1cc0a405454fae5d6364c65314b4ae22a2c5a"
+  },
+  "published_hashes": [
+    {
+      "pick_id": "PICK-001-SYN-BOSvsSYN-NYK-NBA_full_game",
+      "hash": "2385e6584ff69ec2dc63ece2647bd89e8fca7f9848dc9676b37caf988afaa214",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00",
+      "event_start_utc": "2026-12-25T20:00:00Z"
+    },
+    {
+      "pick_id": "PICK-002-SYN-DENvsSYN-LAL-NBA_full_game",
+      "hash": "ec832a815937bf0f6fe3804dc74b12feccc81dc052b8f480f4971bbee8118cee",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00",
+      "event_start_utc": "2026-12-25T20:00:00Z"
+    },
+    {
+      "pick_id": "PICK-003-SYN-OKCvsSYN-DAL-NBA_full_game",
+      "hash": "79f9b742110fdda4b63a8be7ba7c3d629aa741c90b177528ae8e3f7865c96fdf",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00",
+      "event_start_utc": "2026-12-25T20:00:00Z"
+    },
+    {
+      "pick_id": "PICK-004-SYN-KCvsSYN-PHI-NFL_full_game",
+      "hash": "db078092d929cdb6504daffb7515a2eb7aa54df650620dd71c73e3185fbf9e4b",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00",
+      "event_start_utc": "2026-12-25T20:00:00Z"
+    },
+    {
+      "pick_id": "PICK-005-SYN-BUFvsSYN-MIA-NFL_full_game",
+      "hash": "ad99330390bfb01dd9e249a2921f213143a61eb3d0bc3f1ef649800229c53447",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00",
+      "event_start_utc": "2026-12-25T20:00:00Z"
+    },
+    {
+      "pick_id": "PICK-006-SYN-NYKvsSYN-BOS-NBA_full_game",
+      "hash": "625ef3a634f384b4edac1977a9c1cc0a405454fae5d6364c65314b4ae22a2c5a",
+      "published_at_utc": "2026-12-25T21:22:00.840567+00:00",
+      "event_start_utc": "2026-12-25T20:00:00Z"
+    }
+  ],
+  "settlement_note": "Settlement stamp per trade: settlement_stamp_utc. Official mode settles ONLY on verified finals."
+}

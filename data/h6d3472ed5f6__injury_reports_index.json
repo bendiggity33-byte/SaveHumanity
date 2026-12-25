@@ -1,0 +1,82 @@
+{
+  "_provenance": {
+    "source": "seed",
+    "note": "Injury report index shape. Live runs store the actual NBA injury PDF bytes per revision (sha256 + bytes) and diff consecutive revisions. Player statuses below are illustrative seed rows, labelled seed_fallback, and are never marked verified.",
+    "seed_fallback": true
+  },
+  "revision_time": null,
+  "retrieval_time": 1798234156.134409,
+  "reports": [
+    {
+      "sha256": "c28bd7cd990f3b61496cbd1ed23eda631195d4f97623ccb024e64758cb9cc528",
+      "bytes": 1047,
+      "revision_time": null,
+      "retrieval_time": 1798233548.3443437,
+      "stored_at": 1798233548.3445528
+    },
+    {
+      "sha256": "58efc1b78fdc83aa45a5141f17501e7f3f3f09a27e16fd928f27c3a80440a88e",
+      "bytes": 1248,
+      "revision_time": null,
+      "retrieval_time": 1798233945.503679,
+      "stored_at": 1798233945.503903
+    },
+    {
+      "sha256": "68c4e900dfea3f9e0479136196e731adebfd669efe34f9be26f5794d24a9dc9f",
+      "bytes": 1434,
+      "revision_time": null,
+      "retrieval_time": 1798234156.134409,
+      "stored_at": 1798234156.1346912
+    }
+  ],
+  "players": [
+    {
+      "name": "J. Tatum",
+      "team": "BOS",
+      "status": "active",
+      "minutes_share": 0.86
+    },
+    {
+      "name": "J. Brunson",
+      "team": "NYK",
+      "status": "questionable",
+      "minutes_share": 0.84
+    },
+    {
+      "name": "L. Doncic",
+      "team": "LAL",
+      "status": "active",
+      "minutes_share": 0.9
+    },
+    {
+      "name": "S. Curry",
+      "team": "GSW",
+      "status": "active",
+      "minutes_share": 0.82
+    },
+    {
+      "name": "N. Jokic",
+      "team": "DEN",
+      "status": "active",
+      "minutes_share": 0.88
+    },
+    {
+      "name": "D. Booker",
+      "team": "PHX",
+      "status": "doubtful",
+      "minutes_share": 0.83
+    },
+    {
+      "name": "B. Adebayo",
+      "team": "MIA",
+      "status": "active",
+      "minutes_share": 0.81
+    },
+    {
+      "name": "G. Antetokounmpo",
+      "team": "MIL",
+      "status": "active",
+      "minutes_share": 0.87
+    }
+  ]
+}

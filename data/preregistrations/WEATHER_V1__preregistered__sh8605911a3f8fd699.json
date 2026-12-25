@@ -1,0 +1,20 @@
+{
+  "frozen_at": "2026-12-25T21:10:14.383276+00:00",
+  "rule": "This file must exist, unchanged, before the first bet of this strategy version.",
+  "spec": {
+    "settlement_rule": "Official observed weather as specified in Kalshi rules_primary (station/network named there); classifier must match before settlement.",
+    "signal": "NWS forecast distribution P(threshold) vs Kalshi price; forecast revision timestamps aligned to price-time archive; edge >=0.03 after fees and G01 freshness (revision <6h)",
+    "strategy": "WEATHER_V1",
+    "thresholds": {
+      "gate_pass_rate": 0.75,
+      "max_forecast_age_hours": 6,
+      "max_units": 1.0,
+      "min_edge": 0.03
+    },
+    "universe": [
+      "Kalshi weather (temperature/precipitation) demo markets with NWS gridpoint coverage"
+    ],
+    "version": 1
+  },
+  "spec_hash": "a146c306591dd3210583d3d1fc3d3a068c5d541b4c5ef8db3796bf2e1874125b"
+}

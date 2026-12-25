@@ -1,0 +1,55 @@
+name: Publish dashboard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "src/hd7f59291f03__dashboard_data.py"
+      - ".github/workflows/hb5bfc64944b__dashboard_deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rebuild dashboard from committed data
+        run: python -c "import sys; sys.path.insert(0,'src'); import hd7f59291f03__dashboard_data as d; print(d.build())"
+
+      - name: Verify the dashboard files exist and are non-trivial
+        run: |
+          test -s docs/index.html
+          test -s docs/h4f2c1d8b601__trade_analysis_dashboard.html
+          wc -c docs/index.html docs/h4f2c1d8b601__trade_analysis_dashboard.html
+          grep -q "Flagged for Review" docs/h4f2c1d8b601__trade_analysis_dashboard.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
