@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-25T21:43:42+00:00 · slate 2026-12-25 · mode: **live** · demo account only_
+_Generated 2026-12-25T21:45:40+00:00 · slate 2026-12-25 · mode: **live** · demo account only_
 
 > **Scope.** This is the primary dashboard surface. It documents every trade (placed or paper), the reasoning for entry and exit, why opportunities were rejected, market conditions, P&L, ROI, correlations, and lessons learned.
 
@@ -25,7 +25,7 @@ _Generated 2026-12-25T21:43:42+00:00 · slate 2026-12-25 · mode: **live** · de
 | Staked (units) | 11.27 |
 | ROI (all, incl. synthetic) | 12.6% |
 | Executions verified on demo exchange | 0 |
-| Execution-path validation (write path, no position) | error |
+| Execution-path validation (write path, no position) | accepted_and_cancelled |
 | Demo markets discovered / tradeable / mapped | 4795 / 0 / 0 |
 | Paper-unverified trades (flagged) | 5 |
 | 1 unit = | $100.00 |
@@ -309,7 +309,7 @@ Observed mechanics to test next: (a) revisions within 3h of issuance move prices
 ## 11. Flagged for Review
 - **Official-source refresh (schedule/stats/standings/injuries)** — 1/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC · [source](data/connection-log.jsonl) · `data/sample/`
 - **Fixture finals are not verified official scores** — settlement stamps on backtest trades are FIXTURE-* and must not be read as verified settlements · [source](https://official.nba.com/nba-injury-report-2025-26-season/)
-- **Execution-path validation order (not a strategy trade)** — demo write-path check on KXMVEONEMISS-S2026AMMB2BIZRA2EQGEB-ZPCILIDGK at 10c x1 -> error, cancel=n/a. Deliberately priced 5c below the bid so it rests unfilled; excluded from every P&L figure. · [source](data/connection-log.jsonl)
+- **Execution-path validation order (not a strategy trade)** — demo write-path check on KXNBAGAME-26DEC27MINGSW-GSW at 10c x1 -> accepted_and_cancelled, cancel=ok. Deliberately priced 5c below the bid so it rests unfilled; excluded from every P&L figure. · [source](data/connection-log.jsonl)
 - **Parlay rho values are placeholder** — RHO_TABLE entries are documented defaults, not yet measured on out-of-sample legs; both naive and rho prices are printed · [source](savehumanity/simulation.py#RHO_TABLE)
 
 ---
