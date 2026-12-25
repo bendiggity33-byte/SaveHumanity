@@ -1,0 +1,34 @@
+{
+  "session": "44a2717e",
+  "generated_at": "2026-12-25 22:52:19Z",
+  "source": "scratch seed-mode run (SYNTHETIC_SEED)",
+  "signals": 8,
+  "gates_logged": 80,
+  "simulations": 4,
+  "scheduled_games": 4,
+  "final_games": 2,
+  "markets": 8,
+  "price_ticks": 17,
+  "weather_events": 1,
+  "weather_revisions": 3,
+  "signals_at_75pct": 3,
+  "signals_at_80pct": 3,
+  "signals_passing_hard_gates": 0,
+  "decided_bet_would_be": 0,
+  "gate_block_frequency": {
+    "EDGE_EV": 5,
+    "PROVENANCE": 8,
+    "RISK_LIMITS": 5,
+    "LIQUIDITY": 4,
+    "AGREEMENT": 2
+  },
+  "best_signal_by_ev": "KXNRA-SEEDP026-PROP",
+  "best_signal_ev": 0.24725700000000003,
+  "today_units": 11,
+  "max_daily_units": 20,
+  "notes": [
+    "Seed mode: all signals REJECTED (PROVENANCE hard gate fails by design \u2014 anti-hallucination guard).",
+    "No demo trades placed by this session. No shared outputs modified.",
+    "No live data was fetched from this sandbox (egress blocked); Actions is the live source of truth."
+  ]
+}

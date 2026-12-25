@@ -1,0 +1,26 @@
+[
+  {
+    "ts": "2026-12-25T21:11:10.372157+00:00",
+    "source": "preregistrations",
+    "ok": true,
+    "detail": "{'FULLGAME_V1': {'ok': True, 'spec_hash': '6c953d5f32563e6c584ac076b8c1d8e0e9b41adf1f18c3d55adce467b9eccc36', 'frozen_at': '2026-12-25T21:10:14.382819+00:00'}, 'PROPS_9OF10_V1': {'ok': True, 'spec_hash': 'ccc296aa94fc96862b46e19fc5caee40aac11ddbc72aac7ffaa373e847772ea1', 'frozen_at': '2026-12-25T21:10:14.383109+00:00'}, 'WEATHER_V1': {'ok': True, 'spec_hash': 'a146c306591dd3210583d3d1fc3d3a068c5d541b4c5ef8db3796bf2e1874125b', 'frozen_at': '2026-12-25T21:10:14.383276+00:00'}}"
+  },
+  {
+    "ts": "2026-12-25T21:11:10.372237+00:00",
+    "source": "offline_seed",
+    "ok": true,
+    "detail": "3 markets, 1 finals (verified snapshot 2026-12-25)"
+  },
+  {
+    "ts": "2026-12-25T21:11:10.372713+00:00",
+    "source": "hca_pinned",
+    "ok": true,
+    "detail": "home_win_rate=None n=1 HCA=3.00 pts source=PRIOR_FALLBACK_3.0_UNMEASURED_insufficient_finals (never fitted)"
+  },
+  {
+    "ts": "2026-12-25T21:11:10.372793+00:00",
+    "source": "ledger_chain",
+    "ok": true,
+    "detail": "{'ok': True, 'entries': 0, 'head_hash': '0000000000000000000000000000000000000000000000000000000000000000'}"
+  }
+]

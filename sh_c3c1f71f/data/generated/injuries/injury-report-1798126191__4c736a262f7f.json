@@ -1,0 +1,36 @@
+{
+ "entries": [
+  {
+   "detail": "right ankle; upgraded",
+   "player": "J. Tatum",
+   "report_ts_s": 0,
+   "status": "probable",
+   "team": "BOS"
+  },
+  {
+   "detail": "hamstring \u2014 status change triggers minutes/usage adjustment",
+   "player": "T. Maxey",
+   "report_ts_s": 0,
+   "status": "out",
+   "team": "PHI"
+  },
+  {
+   "detail": "returning from 2-game absence",
+   "player": "D. Mitchell",
+   "report_ts_s": 0,
+   "status": "probable",
+   "team": "MIL"
+  }
+ ],
+ "report_ts_s": 1798126191,
+ "retrieved_ts_s": 1798234689,
+ "revision_time_iso": "2026-12-24T15:29:51Z",
+ "source": {
+  "detail": "",
+  "fetched_at_s": 1798126191,
+  "source_id": "fixture-injury",
+  "status": "fixture",
+  "trust": "synthetic",
+  "url": "fixture://injury-report"
+ }
+}

@@ -1,0 +1,5 @@
+# Git-required infrastructure file; deliverables use unique hashed names.
+__pycache__/
+*.py[cod]
+ci_artifacts/
+auth_check_result__*.json

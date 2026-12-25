@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sh_c3c1f71f — Projection Surface (safe to publish)</title>
+<link rel="stylesheet" href="style__df3299d8cd69.css">
+</head>
+<body data-surface="projection">
+<header class="banner projection">
+  <h1>PROJECTION SURFACE — safe to publish now</h1>
+  <p>Model estimates only (dual-estimator disagreement as the headline signal,
+     simulation outputs, weather fair values, parlay pricing). This surface
+     contains <strong>no order, trade, or ledger data</strong> and is never
+     mixed with the gated bet surface.</p>
+  <p class="env" id="env-banner"></p>
+</header>
+<main>
+  <section id="headline">
+    <h2>Estimator disagreement (primary confidence signal)</h2>
+    <p id="disagreement-summary" class="metric"></p>
+  </section>
+
+  <section>
+    <h2>Projection board — every evaluated market</h2>
+    <table id="candidates-table">
+      <thead><tr>
+        <th>market</th><th>type</th><th>price</th><th>p power (A)</th>
+        <th>p market-anchored (B)</th><th>disagreement</th><th>blend</th>
+        <th>edge vs price</th><th>sims</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">Blend is published UNDERNEATH the disagreement, never as
+    the headline. Edge shown here is a projection, not an order.</p>
+  </section>
+
+  <section>
+    <h2>Weather fair values (forecast vs market)</h2>
+    <table id="weather-table">
+      <thead><tr><th>city</th><th>threshold</th><th>forecast</th><th>bias corr.</th>
+      <th>P(over)</th><th>market</th><th>fair edge</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Parlay projections (9-of-10 clearers, rho-priced)</h2>
+    <div id="parlays"></div>
+  </section>
+</main>
+<footer>
+  <p>sh_c3c1f71f pack · session arena-c3c1f71f-savehumanity · demo research
+  only · generated <span id="gen-at"></span></p>
+</footer>
+<script src="app__1c3dd5546036.js"></script>
+</body>
+</html>

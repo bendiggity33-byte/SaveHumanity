@@ -1,0 +1,19 @@
+{
+  "preregistration": {
+    "demo_only": true,
+    "frozen_at": "2026-12-25T21:11:07.162662Z",
+    "settlement_rule": "synthetic research only; no bet and no settlement",
+    "signal": "synthetic two-estimator disagreement and Monte Carlo output; no live signal",
+    "strategy_id": "synthetic_research_only_11840982",
+    "thresholds": {
+      "maximum_gates": 10,
+      "required_gate_pass_ratio": 0.75,
+      "units": 1
+    },
+    "universe": [
+      "SYNTHETIC-NBA-001",
+      "SYNTHETIC-NFL-001"
+    ]
+  },
+  "sha256": "ec839dcb056b95bc359989e11e480d1ce8eff62b875afda6c70210a95bc6ce52"
+}

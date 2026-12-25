@@ -1,0 +1,520 @@
+{
+ "backtest_summary": {
+  "blend_weights": {
+   "market_anchored": 0.504,
+   "power": 0.496
+  },
+  "brier_A_power": 0.2491,
+  "brier_B_market": 0.2449,
+  "brier_blend": 0.2422,
+  "by_league": {
+   "NBA": {
+    "brier": 0.2538,
+    "n": 58
+   },
+   "NCAAF": {
+    "brier": 0.2315,
+    "n": 29
+   },
+   "NCAAM": {
+    "brier": 0.2332,
+    "n": 29
+   },
+   "NCAAW": {
+    "brier": 0.2411,
+    "n": 29
+   },
+   "NFL": {
+    "brier": 0.2401,
+    "n": 29
+   }
+  },
+  "calibration_bins": [
+   {
+    "bin": "0.2-0.4",
+    "mean_pred": 0.366,
+    "n": 4,
+    "observed_rate": 0.25
+   },
+   {
+    "bin": "0.4-0.6",
+    "mean_pred": 0.527,
+    "n": 130,
+    "observed_rate": 0.585
+   },
+   {
+    "bin": "0.6-0.8",
+    "mean_pred": 0.628,
+    "n": 40,
+    "observed_rate": 0.6
+   }
+  ],
+  "log_loss_blend": 0.6775,
+  "roi_total": {
+   "pnl_c": 2962,
+   "roi_pct": 3.87,
+   "staked_c": 76538
+  }
+ },
+ "environment": "mock-sandbox",
+ "flagged": [
+  {
+   "detail": "WS auth verified structurally from Kalshi official starter code (signed GET /trade-api/ws/v2 headers on handshake), but not exercised against the live demo endpoint from this sandbox.",
+   "id": "FLAG-WS-AUTH",
+   "source": "https://github.com/Kalshi/kalshi-starter-code-python",
+   "title": "WebSocket v2 login handshake"
+  },
+  {
+   "detail": "Modern unified-book payload (POST /portfolio/events/orders, bid/ask, price in dollars) is primary; a legacy yes/no payload fallback exists. Which schema the demo host accepts is confirmed by the first live Actions run (auth-check + one 1-contract probe).",
+   "id": "FLAG-ORDER-SCHEMA",
+   "source": "https://github.com/ryanfrigo/kalshi-ai-trading-bot",
+   "title": "Demo order payload schema"
+  },
+  {
+   "detail": "Coordinates compiled from general venue knowledge, not re-fetched from an official source in this sandbox; refresh task queued in the data-refresh workflow.",
+   "id": "FLAG-ARENA-COORDS",
+   "source": "sh_c3c1f71f/data/arena-coordinates CSV",
+   "title": "Arena coordinate table provenance"
+  },
+  {
+   "detail": "Price jumps >= $0.10 are logged with candidate news-search links; automated attribution needs a search API key not present.",
+   "id": "FLAG-NEWS-LINKS",
+   "source": "tracker module",
+   "title": "Jump news attribution"
+  }
+ ],
+ "gate_stats": [],
+ "generated_at_s": 1798234689,
+ "jumps": [
+  {
+   "attribution_status": "pending-news-review",
+   "delta_c": -12,
+   "event_type": "sports-fullgame",
+   "from_c": 44,
+   "news_links": [
+    {
+     "source": "google-news",
+     "url": "https://news.google.com/search?q=KAN+beats+DUKE+(NCAAM)+today"
+    },
+    {
+     "source": "google-news-ticker",
+     "url": "https://news.google.com/search?q=%22KAN+beats+DUKE+(NCAAM)%22"
+    },
+    {
+     "source": "reddit-prediction-markets",
+     "url": "https://www.reddit.com/r/PredictionsTop/"
+    }
+   ],
+   "t_iso": "2026-12-26T05:37:25Z",
+   "t_s": 1798263445,
+   "ticker": "KXDNCAAM-KAN-DUKE-WIN",
+   "title": "KAN beats DUKE (NCAAM)",
+   "to_c": 32
+  },
+  {
+   "attribution_status": "pending-news-review",
+   "delta_c": 18,
+   "event_type": "weather",
+   "from_c": 21,
+   "news_links": [
+    {
+     "source": "google-news",
+     "url": "https://news.google.com/search?q=HOU+daily+high+>=+72F+today"
+    },
+    {
+     "source": "google-news-ticker",
+     "url": "https://news.google.com/search?q=%22HOU+daily+high+>=+72F%22"
+    },
+    {
+     "source": "reddit-prediction-markets",
+     "url": "https://www.reddit.com/r/PredictionsTop/"
+    }
+   ],
+   "t_iso": "2026-12-26T05:37:25Z",
+   "t_s": 1798263445,
+   "ticker": "KXDWX-HOU-HIGH",
+   "title": "HOU daily high >= 72F",
+   "to_c": 39
+  },
+  {
+   "attribution_status": "pending-news-review",
+   "delta_c": 16,
+   "event_type": "weather",
+   "from_c": 55,
+   "news_links": [
+    {
+     "source": "google-news",
+     "url": "https://news.google.com/search?q=LAX+daily+high+>=+66F+today"
+    },
+    {
+     "source": "google-news-ticker",
+     "url": "https://news.google.com/search?q=%22LAX+daily+high+>=+66F%22"
+    },
+    {
+     "source": "reddit-prediction-markets",
+     "url": "https://www.reddit.com/r/PredictionsTop/"
+    }
+   ],
+   "t_iso": "2026-12-26T05:37:25Z",
+   "t_s": 1798263445,
+   "ticker": "KXDWX-LAX-HIGH",
+   "title": "LAX daily high >= 66F",
+   "to_c": 71
+  },
+  {
+   "attribution_status": "pending-news-review",
+   "delta_c": 21,
+   "event_type": "weather",
+   "from_c": 64,
+   "news_links": [
+    {
+     "source": "google-news",
+     "url": "https://news.google.com/search?q=MIA+daily+high+>=+76F+today"
+    },
+    {
+     "source": "google-news-ticker",
+     "url": "https://news.google.com/search?q=%22MIA+daily+high+>=+76F%22"
+    },
+    {
+     "source": "reddit-prediction-markets",
+     "url": "https://www.reddit.com/r/PredictionsTop/"
+    }
+   ],
+   "t_iso": "2026-12-26T05:37:25Z",
+   "t_s": 1798263445,
+   "ticker": "KXDWX-MIA-HIGH",
+   "title": "MIA daily high >= 76F",
+   "to_c": 85
+  },
+  {
+   "attribution_status": "pending-news-review",
+   "delta_c": -16,
+   "event_type": "weather",
+   "from_c": 47,
+   "news_links": [
+    {
+     "source": "google-news",
+     "url": "https://news.google.com/search?q=NYC+daily+high+>=+45F+today"
+    },
+    {
+     "source": "google-news-ticker",
+     "url": "https://news.google.com/search?q=%22NYC+daily+high+>=+45F%22"
+    },
+    {
+     "source": "reddit-prediction-markets",
+     "url": "https://www.reddit.com/r/PredictionsTop/"
+    }
+   ],
+   "t_iso": "2026-12-26T05:37:25Z",
+   "t_s": 1798263445,
+   "ticker": "KXDWX-NYC-HIGH",
+   "title": "NYC daily high >= 45F",
+   "to_c": 31
+  }
+ ],
+ "ledger": {
+  "export": {
+   "head_hash": "0b17938a8d4fad49a81e9906830cf8379532db2e8b040f7de8e863360623a7c4",
+   "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/ledger/trade-ledger__8313f7f0cd1e.jsonl",
+   "records": 18,
+   "types": {
+    "order": 5,
+    "pick": 5,
+    "prereg": 3,
+    "settle": 5
+   }
+  },
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-25T21:38:09Z",
+  "verify": {
+   "breaks": [],
+   "chain_ok": true,
+   "head_hash": "0b17938a8d4fad49a81e9906830cf8379532db2e8b040f7de8e863360623a7c4",
+   "records": 18,
+   "sealed_before_close_violations": [],
+   "tamper_free": true,
+   "verified_at_s": 1798234689
+  }
+ },
+ "limitations": [
+  {
+   "detail": "Outbound network from this build sandbox is restricted to github.com/api.github.com/codeload.github.com/PyPI hosts. https://external-api.demo.kalshi.co and https://demo-api.kalshi.co both failed (connection refused/DNS blocked). Live demo calls therefore run only inside GitHub Actions workflows with repo secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY; the in-sandbox pipeline runs the identical code path against the local mock exchange and stamps every artifact environment=mock-sandbox.",
+   "id": "LIM-EGRESS-KALSHI",
+   "status": "open",
+   "title": "Sandbox cannot reach the Kalshi demo API",
+   "workaround": "Actions workflows (auth-check / research-cycle / live-tracker) execute live; artifacts committed back carry environment=live-actions."
+  },
+  {
+   "detail": "gh secret list returns HTTP 403 (token lacks admin:secrets via API from this integration token). The repo owner must add the two secrets once; workflows then authenticate for real. No secret values are ever committed.",
+   "id": "LIM-SECRETS",
+   "status": "open",
+   "title": "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY repo secrets not settable from sandbox",
+   "workaround": "Manual one-time secret setup by repo owner; auth-check workflow verifies and reports."
+  },
+  {
+   "detail": "stats.nba.com / site.api.espn.com / api.weather.gov are not reachable from the sandbox; collectors ship with recorded fixtures (clearly labeled status=fixture) and run live inside GitHub Actions (data-refresh workflow).",
+   "id": "LIM-SPORTS-EGRESS",
+   "status": "open",
+   "title": "Official sports/ weather feeds unreachable from sandbox",
+   "workaround": "data-refresh workflow runs collectors with full egress and records per-source status."
+  },
+  {
+   "detail": "gh 2.23 has no `gh project` command and the GraphQL token in the sandbox does not expose projectsV2. Issue #35 (and per-task issues) serve as the coordination board with status labels; flagged for manual Project import.",
+   "id": "LIM-GH-PROJECTS",
+   "status": "open",
+   "title": "GitHub Projects (v2) board creation unavailable in this sandbox CLI",
+   "workaround": "Issues used as coordination records; integration agent may create the Project."
+  }
+ ],
+ "luck": {
+  "ALA": {
+   "expected_wins": 4.67,
+   "wins": 7,
+   "z": 1.562
+  },
+  "BOS": {
+   "expected_wins": 8.21,
+   "wins": 6,
+   "z": -1.072
+  },
+  "BUF": {
+   "expected_wins": 9.01,
+   "wins": 10,
+   "z": 0.49
+  },
+  "DAL": {
+   "expected_wins": 8.65,
+   "wins": 11,
+   "z": 1.25
+  },
+  "DEN": {
+   "expected_wins": 7.95,
+   "wins": 8,
+   "z": 0.023
+  },
+  "DUKE": {
+   "expected_wins": 8.37,
+   "wins": 9,
+   "z": 0.312
+  },
+  "GEO": {
+   "expected_wins": 9.26,
+   "wins": 11,
+   "z": 0.81
+  },
+  "HOU": {
+   "expected_wins": 6.59,
+   "wins": 7,
+   "z": 0.222
+  },
+  "IOWA": {
+   "expected_wins": 5.55,
+   "wins": 5,
+   "z": -0.333
+  },
+  "KAN": {
+   "expected_wins": 10.21,
+   "wins": 11,
+   "z": 0.385
+  },
+  "KC": {
+   "expected_wins": 5.63,
+   "wins": 5,
+   "z": -0.352
+  },
+  "LAL": {
+   "expected_wins": 9.06,
+   "wins": 10,
+   "z": 0.436
+  },
+  "LSU": {
+   "expected_wins": 8.29,
+   "wins": 10,
+   "z": 0.873
+  },
+  "MICH": {
+   "expected_wins": 8.6,
+   "wins": 6,
+   "z": -1.282
+  },
+  "MIL": {
+   "expected_wins": 6.98,
+   "wins": 3,
+   "z": -2.094
+  },
+  "NYK": {
+   "expected_wins": 7.23,
+   "wins": 8,
+   "z": 0.421
+  },
+  "OKC": {
+   "expected_wins": 5.13,
+   "wins": 5,
+   "z": -0.082
+  },
+  "OSU": {
+   "expected_wins": 7.47,
+   "wins": 6,
+   "z": -0.774
+  },
+  "PHI": {
+   "expected_wins": 7.83,
+   "wins": 9,
+   "z": 0.637
+  },
+  "PHX": {
+   "expected_wins": 7.6,
+   "wins": 11,
+   "z": 1.868
+  },
+  "SC": {
+   "expected_wins": 8.77,
+   "wins": 9,
+   "z": 0.11
+  },
+  "SF": {
+   "expected_wins": 6.71,
+   "wins": 4,
+   "z": -1.474
+  },
+  "UCON": {
+   "expected_wins": 4.84,
+   "wins": 3,
+   "z": -1.176
+  },
+  "UCONW": {
+   "expected_wins": 7.39,
+   "wins": 6,
+   "z": -0.729
+  }
+ },
+ "portfolio": {
+  "balance_dollars": 9985.05,
+  "environment": "mock",
+  "fetched_at_s": 1798234689,
+  "n_filled": 5,
+  "n_orders": 5,
+  "n_settled": 5,
+  "roi_pct": -0.15,
+  "settled_trades": [
+   {
+    "pnl_c": -2254,
+    "result": "no",
+    "ticker": "KXDNBA-NYK-LAL-WIN"
+   },
+   {
+    "pnl_c": -588,
+    "result": "no",
+    "ticker": "KXDNCAAM-HOU-UCON-WIN"
+   },
+   {
+    "pnl_c": 1496,
+    "result": "yes",
+    "ticker": "KXDNCAAW-SC-IOWA-WIN"
+   },
+   {
+    "pnl_c": 992,
+    "result": "yes",
+    "ticker": "KXDPROP-NJokic-REBOUNDS"
+   },
+   {
+    "pnl_c": -621,
+    "result": "no",
+    "ticker": "KXDWX-HOU-HIGH"
+   }
+  ],
+  "starting_balance_dollars": 10000.0,
+  "total_pnl_dollars": -14.95,
+  "total_staked_dollars": 59.75,
+  "win_rate": 0.4
+ },
+ "questions": [
+  "Which gate, when relaxed by one notch, adds the most OOS ROI without raising log-loss? (run the ablation table in the backtest module)",
+  "Is the market-anchored estimator's stat adjustment weight (0.045) optimal per league, or should it shrink to zero for NCAAW where data is thin?",
+  "Does the pinned home-advantage point value differ by league beyond noise (measure sigma of the home-win-rate estimate per league)?",
+  "Do forecast revisions > 2F within 12h of market close predict underreaction profits out-of-sample, or only in-sample?",
+  "What is the realized half-life of price dislocation after a jump >= $0.10, and does entering mean-reversion at t+15min beat entering immediately?",
+  "Would pricing parlays with game-level rho (same-game legs) instead of player-history rho materially change the top-3 parlay EVs?",
+  "Is the 60/40 season/career blend for props optimal per stat type (points vs assists have different career stability)?",
+  "Does the 9-of-10 clearance rule survive a base-rate correction (players near .900 true rates regress; check the shrinkage-adjusted EV)?",
+  "NBA has the worst OOS Brier (0.2538) over 58 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
+  "NCAAW has the worst OOS Brier (0.2411) over 29 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
+  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
+  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
+ ],
+ "rejections": [
+  {
+   "concerns": [
+    "no model mapping for this market \u2014 flagged for review"
+   ],
+   "disagreement": null,
+   "edge_c": null,
+   "event_type": "generic",
+   "gate_ratio": null,
+   "gates_detail": [],
+   "league": null,
+   "p_blend": null,
+   "p_market_anchored": null,
+   "p_power": null,
+   "price_c": 52,
+   "side": "?",
+   "ticker": "KXTEST-DUP",
+   "title": "test market"
+  }
+ ],
+ "selfimprove": {
+  "applied": [
+   {
+    "current": 1.0,
+    "decision": "applied",
+    "evidence": "NBA OOS ROI 0.91% / 12 trades",
+    "id": "P-SLOPE-NBA",
+    "kind": "bounded",
+    "param": "slope:NBA",
+    "proposed": 1.009,
+    "rationale": "size up winning event types, down losers (1-unit standardization preserved)",
+    "tested_against": {
+     "log_loss_blend": 0.6775,
+     "roi_pct": 3.87
+    }
+   },
+   {
+    "current": 1.0,
+    "decision": "applied",
+    "evidence": "NCAAF OOS ROI 13.26% / 10 trades",
+    "id": "P-SLOPE-NCAAF",
+    "kind": "bounded",
+    "param": "slope:NCAAF",
+    "proposed": 1.133,
+    "rationale": "size up winning event types, down losers (1-unit standardization preserved)",
+    "tested_against": {
+     "log_loss_blend": 0.6775,
+     "roi_pct": 3.87
+    }
+   }
+  ],
+  "overrides": {
+   "calibration_slopes": {
+    "NBA": 1.009,
+    "NCAAF": 1.133
+   }
+  },
+  "overrides_path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/config-overrides__4e3e7cdc6923.json",
+  "rejected": [],
+  "suggestions": [
+   {
+    "current": {
+     "market_anchored": 0.504,
+     "power": 0.496
+    },
+    "evidence": "weights near coin-flip: {'power': 0.496, 'market_anchored': 0.504}",
+    "id": "P-BLEND",
+    "kind": "suggestion-only",
+    "param": null,
+    "proposed": null,
+    "rationale": "estimators are redundant; consider replacing estimator B's stat input with an independent tempo model (structural change)"
+   }
+  ]
+ },
+ "surface": "bet",
+ "trades": []
+}

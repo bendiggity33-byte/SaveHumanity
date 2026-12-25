@@ -1,0 +1,22 @@
+[
+  {"id": "data_freshness", "label": "Inputs fresh", "critical": false,
+   "params": {"max_age_s": 21600}},
+  {"id": "provenance", "label": "Inputs from registered sources", "critical": true,
+   "params": {}},
+  {"id": "estimator_agreement", "label": "Dual-estimator agreement", "critical": false,
+   "params": {"max_disagreement": 0.08}},
+  {"id": "edge_positive", "label": "Positive EV after fees", "critical": false,
+   "params": {"min_edge_c": 3.0}},
+  {"id": "price_band", "label": "Tradeable price band", "critical": false,
+   "params": {"min_price_c": 5, "max_price_c": 95}},
+  {"id": "liquidity_spread", "label": "Spread acceptable", "critical": false,
+   "params": {"max_spread_c": 6}},
+  {"id": "calibration", "label": "OOS calibration in bounds", "critical": false,
+   "params": {"max_brier": 0.30, "min_observations": 20}},
+  {"id": "sample_size", "label": "Simulation + history samples", "critical": false,
+   "params": {"min_sims": 2000, "min_history_games": 10}},
+  {"id": "injury_stability", "label": "Injury report stable/adjusted", "critical": false,
+   "params": {"change_window_h": 12}},
+  {"id": "risk_limits", "label": "Risk limits respected", "critical": true,
+   "params": {}}
+]

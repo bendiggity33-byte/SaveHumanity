@@ -1,0 +1,22 @@
+{
+  "content_hash": "9c91508401427fe495b5ef51ebcce025ee9af76e55a586a5108c2e898021e2c6",
+  "frozen_at": "2026-12-25T22:48:03+00:00",
+  "locked": true,
+  "notice": "Frozen before first bet. Any change requires a NEW strategy_id.",
+  "settlement_rule": "Market resolves per Kalshi rules on official final score; win if official winner matches the purchased side, else loss.",
+  "signal": "blend(A efficiency margin, B score-distribution Monte Carlo) minus market price",
+  "strategy_id": "SIM-FULLGAME-ML",
+  "thresholds": {
+    "max_disagreement_pts": 6.0,
+    "max_units": 3.0,
+    "min_edge": 0.04,
+    "min_games": 8
+  },
+  "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAM",
+    "NCAAW"
+  ]
+}
