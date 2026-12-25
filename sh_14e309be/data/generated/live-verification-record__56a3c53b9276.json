@@ -1,6 +1,6 @@
 {
  "session": "arena-14e309be-savehumanity",
- "ran_at": "2026-12-25T23:02:59Z",
+ "ran_at": "2026-12-25T23:05:11Z",
  "environment": "github-actions",
  "espn_anchors": [
   {
@@ -10,7 +10,7 @@
    "ok": true,
    "venue_full_name": "Toyota Center (Houston)",
    "venue_id": "1394",
-   "matches_table": false
+   "matches_table": true
   },
   {
    "check": "espn-anchor",
@@ -135,15 +135,15 @@
   {
    "check": "registry-probe",
    "id": "nba-venue-by-id",
-   "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/10",
-   "responds": false,
-   "bytes": 0,
-   "error": "HTTPError: HTTP Error 404: Not Found"
+   "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/1394",
+   "responds": true,
+   "bytes": 425,
+   "error": null
   }
  ],
  "summary": {
   "checks": 16,
-  "passed": 9,
+  "passed": 10,
   "network_reachable": true
  }
 }
