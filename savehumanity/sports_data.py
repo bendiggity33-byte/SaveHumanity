@@ -1,4 +1,4 @@
-# file-uid: e2a1b963fb5a92a1 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 0727510810318197 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -50,9 +50,12 @@ ESPN_SCOREBOARDS = {  # UNOFFICIAL_FLAGGED convenience endpoints
     "NBAW": "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard",
 }
 _BROWSER_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SaveHumanityResearch/1.0",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Referer": "https://www.nba.com/",
     "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "x-nba-stats-origin": "stats",
+    "x-nba-stats-token": "true",
 }
 
 
@@ -64,16 +67,29 @@ def envelope(source_url: str, source_class: str, body: bytes, status: int) -> di
     }
 
 
-def fetch_bytes(url: str, timeout: int = 25, headers: dict | None = None) -> tuple[bytes, int]:
+def fetch_bytes(url: str, timeout: int = 30, headers: dict | None = None) -> tuple[bytes, int]:
     req = urllib.request.Request(url, headers=headers or _BROWSER_HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read(), resp.status
 
 
-def fetch_json(url: str, source_class: str = "OFFICIAL", timeout: int = 25,
+def fetch_json(url: str, source_class: str = "OFFICIAL", timeout: int = 30,
                headers: dict | None = None) -> tuple[object, dict]:
     body, status = fetch_bytes(url, timeout=timeout, headers=headers)
     return json.loads(body.decode("utf-8")), envelope(url, source_class, body, status)
+
+
+def fetch_json_retry(url: str, source_class: str = "OFFICIAL", timeout: int = 75,
+                     attempts: int = 2) -> tuple[object, dict]:
+    """stats.nba.com is slow/blocky from datacenter IPs (observed timeouts on
+    GitHub runners, 2026-12-25). Retry once with a long timeout before failing."""
+    last = None
+    for _ in range(attempts):
+        try:
+            return fetch_json(url, source_class, timeout=timeout)
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise last
 
 
 def injury_pdf_url(date_yyyymmdd: str, hh_mm_ampm: str) -> str:
@@ -277,8 +293,10 @@ def ratings_from_stat_cuts(traditional: list[dict], opponent: list[dict],
 
 
 def fetch_team_stats_all(season: str, code_map_path: str | Path,
-                         fetcher=fetch_json) -> tuple[dict, dict]:
+                         fetcher=None) -> tuple[dict, dict]:
     """Fetch ALL THREE official cuts. completeness requires all 3 fetched."""
+    if fetcher is None:
+        fetcher = lambda url, sc="OFFICIAL", **kw: fetch_json_retry(url, sc, timeout=75, attempts=2)  # noqa: E731
     cuts, provs = {}, {}
     for name, template in NBA_TEAM_STATS.items():
         url = template.format(season=season)
@@ -294,7 +312,9 @@ def fetch_team_stats_all(season: str, code_map_path: str | Path,
     return ratings, meta
 
 
-def fetch_standings(season: str, code_map_path: str | Path, fetcher=fetch_json) -> tuple[dict, dict]:
+def fetch_standings(season: str, code_map_path: str | Path, fetcher=None) -> tuple[dict, dict]:
+    if fetcher is None:
+        fetcher = lambda url, sc="OFFICIAL", **kw: fetch_json_retry(url, sc, timeout=75, attempts=2)  # noqa: E731
     payload, prov = fetcher(NBA_STANDINGS_URL.format(season=season), "OFFICIAL")
     code_map = team_code_map(code_map_path)
     out = {}

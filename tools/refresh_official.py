@@ -1,4 +1,4 @@
-# file-uid: c8acc687acae3e32 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 2e3338b47e910257 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Refresh official sources (GitHub Actions): NBA schedule + injury PDFs.
 
 - Schedule: cdn.nba.com scheduleLeagueV2.json -> data/live/scheduleLeagueV2.<uid>.json
@@ -98,7 +98,7 @@ def refresh_finals() -> dict:
         d = datetime.now(timezone.utc) - timedelta(days=offset)
         url = sports_data.NBA_SCOREBOARD_URL.format(mm_dd_yyyy=d.strftime("%m/%d/%Y"))
         try:
-            payload, _prov = sports_data.fetch_json(url, "OFFICIAL")
+            payload, _prov = sports_data.fetch_json_retry(url, "OFFICIAL", timeout=75, attempts=2)
         except Exception:
             continue
         for row in sports_data.parse_official_finals_scoreboard(payload):

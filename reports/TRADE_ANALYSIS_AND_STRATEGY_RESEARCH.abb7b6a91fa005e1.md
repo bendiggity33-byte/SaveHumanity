@@ -1,8 +1,9 @@
+# file-uid: ab5e9d996cd40185 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: `2026-12-25T21:30:13Z`
-- Provenance: `{"bytes": 44100, "http_status": 200, "retrieved_at": "2026-12-25T21:30:13Z", "sha256": "9d4c82a00a8cdbf7de1ecaa7151483654fdbb038c0203ed6f9f3b460fa6c1459", "source_class": "BUNDLED_SAMPLE_NOT_OFFICIAL", "source_url": "repository:/home/runner/work/SaveHumanity/SaveHumanity/data/fixtures/sample_slate.json", "warning": "Bundled sample for offline code-path verification only. Values are illustrative, NOT official statistics. Live runs in GitHub Actions replace this with fetched official data."}`
-- Ledger: `{"entries": 27, "message": "chain intact: 27 entries", "valid": true}`
+- Generated: `2026-12-25T21:26:23Z`
+- Provenance: `{"bytes": 44100, "http_status": 200, "retrieved_at": "2026-12-25T21:26:23Z", "sha256": "9d4c82a00a8cdbf7de1ecaa7151483654fdbb038c0203ed6f9f3b460fa6c1459", "source_class": "BUNDLED_SAMPLE_NOT_OFFICIAL", "source_url": "repository:/home/runner/work/SaveHumanity/SaveHumanity/data/fixtures/sample_slate.json", "warning": "Bundled sample for offline code-path verification only. Values are illustrative, NOT official statistics. Live runs in GitHub Actions replace this with fetched official data."}`
+- Ledger: `{"entries": 18, "message": "chain intact: 18 entries", "valid": true}`
 - Mode note: trades are labelled PAPER / DEMO_API / MOCK in every row. Paper fills assume the quoted price; they are not evidence of executable edge.
 
 ## 1. Executive summary
@@ -252,4 +253,4 @@ _No rows._
 15. Demo-vs-live behaviour: do Kalshi demo books have enough volume for G05 liquidity to pass honestly, or is paper trading inflating fill assumptions?
 16. No settled trades yet in this journal: which upcoming events will provide the first settlement-grade evidence, and are their pre-tip ledger hashes published?
 
-_Report content hash (sha256-16): 74780b54005bff6c_
+_Report content hash (sha256-16): 49fa56d92315ac5c_

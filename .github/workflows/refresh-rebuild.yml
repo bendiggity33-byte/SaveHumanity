@@ -1,4 +1,4 @@
-# file-uid: b47cb4ecdb788a0e (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 0e4aca14810816b1 (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Refresh Official Data, Rebuild, Settle
 on:
   workflow_dispatch:
@@ -45,13 +45,13 @@ jobs:
                   out["stages"]["schedule"] = {"ok": False, "error": str(e)[:200]}
               for cut, tmpl in sports_data.NBA_TEAM_STATS.items():
                   try:
-                      p, prov = sports_data.fetch_json(tmpl.format(season="2026-27"), "OFFICIAL")
+                      p, prov = sports_data.fetch_json_retry(tmpl.format(season="2026-27"), "OFFICIAL", timeout=75, attempts=2)
                       rows = sports_data._stats_rows(p)
                       out["stages"][f"stats_{cut}"] = {"ok": True, "rows": len(rows)}
                   except Exception as e:
                       out["stages"][f"stats_{cut}"] = {"ok": False, "error": str(e)[:200]}
               try:
-                  p, prov = sports_data.fetch_json(sports_data.NBA_STANDINGS_URL.format(season="2026-27"), "OFFICIAL")
+                  p, prov = sports_data.fetch_json_retry(sports_data.NBA_STANDINGS_URL.format(season="2026-27"), "OFFICIAL", timeout=75, attempts=2)
                   out["stages"]["standings"] = {"ok": True, "rows": len(sports_data.parse_stats_result(p, 0))}
               except Exception as e:
                   out["stages"]["standings"] = {"ok": False, "error": str(e)[:200]}

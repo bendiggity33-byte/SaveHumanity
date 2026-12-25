@@ -1,5 +1,5 @@
 {
-  "file_count": 68,
+  "file_count": 66,
   "files": {
     ".github/workflows/kalshi-demo-auth-check.yml": {
       "bytes": 2979,
@@ -14,8 +14,8 @@
       "uid": "8a37a36e5ef1125f"
     },
     ".github/workflows/refresh-rebuild.yml": {
-      "bytes": 5186,
-      "uid": "b47cb4ecdb788a0e"
+      "bytes": 5246,
+      "uid": "0e4aca14810816b1"
     },
     ".gitignore": {
       "bytes": 147,
@@ -43,7 +43,7 @@
     },
     "data/injuries/injury-report.2026-12-25_04_15PM.b566a3e6c2eb021a.meta.json": {
       "bytes": 426,
-      "uid": "33ee19b3ba4e92b9"
+      "uid": "1f7284477ca3ac03"
     },
     "data/injuries/injury-report.2026-12-25_04_15PM.b566a3e6c2eb021a.pdf": {
       "bytes": 89532,
@@ -54,28 +54,20 @@
       "uid": "0dd90894cfe0f3dc"
     },
     "data/ledger/sealed_ledger.jsonl": {
-      "bytes": 17636,
-      "uid": "e0dd99e2d4d94b29"
+      "bytes": 11754,
+      "uid": "afc605b746df9a08"
     },
     "data/live/official_finals.jsonl": {
       "bytes": 0,
       "uid": "e3b0c44298fc1c14"
     },
-    "data/live/scheduleLeagueV2.02b71a008b8b1363.json": {
+    "data/live/scheduleLeagueV2.e2c08d44d2a3e5dc.json": {
       "bytes": 4572041,
-      "uid": "02b71a008b8b1363"
-    },
-    "data/live/scheduleLeagueV2.02b71a008b8b1363.provenance.json": {
-      "bytes": 281,
-      "uid": "b05fd4d7c806a757"
+      "uid": "e2c08d44d2a3e5dc"
     },
     "data/live/scheduleLeagueV2.e2c08d44d2a3e5dc.provenance.json": {
       "bytes": 281,
       "uid": "7a5a9032ffd01d66"
-    },
-    "data/live_enrichment_result.json": {
-      "bytes": 646,
-      "uid": "6d0beb75ad3f7ae2"
     },
     "data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json": {
       "bytes": 1570,
@@ -110,16 +102,16 @@
       "uid": "412300ca6c2c6a0a"
     },
     "docs/SUGGESTIONS_AND_CHANGES.md": {
-      "bytes": 2510,
-      "uid": "d7d9535cd49b63fe"
+      "bytes": 2140,
+      "uid": "85005baf383bb90c"
     },
     "reports/LATEST.txt": {
       "bytes": 57,
-      "uid": "cc67802b5901b810"
+      "uid": "ed3fc773890848fd"
     },
-    "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.abb7b6a91fa005e1.md": {
-      "bytes": 25004,
-      "uid": "abb7b6a91fa005e1"
+    "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.e317c98cda387feb.md": {
+      "bytes": 25095,
+      "uid": "ab5e9d996cd40185"
     },
     "requirements.txt": {
       "bytes": 308,
@@ -194,8 +186,8 @@
       "uid": "6b13d3672141922d"
     },
     "savehumanity/sports_data.py": {
-      "bytes": 18492,
-      "uid": "e2a1b963fb5a92a1"
+      "bytes": 19425,
+      "uid": "0727510810318197"
     },
     "savehumanity/strategies.py": {
       "bytes": 6114,
@@ -214,40 +206,40 @@
       "uid": "a0da346ae9f3832b"
     },
     "site/bet.html": {
-      "bytes": 2432,
-      "uid": "7f2ecfc124fe84f0"
+      "bytes": 2468,
+      "uid": "55eb29adb5e61b84"
     },
     "site/index.html": {
-      "bytes": 5985,
-      "uid": "1bfdacafb95515c4"
+      "bytes": 6021,
+      "uid": "3789b162d8d6613b"
     },
     "site/injuries.html": {
-      "bytes": 1981,
-      "uid": "20bc17f4ee77db9b"
+      "bytes": 2017,
+      "uid": "bfe8af625c512867"
     },
     "site/ledger.html": {
-      "bytes": 6722,
-      "uid": "b79c95a1145de017"
+      "bytes": 5174,
+      "uid": "5c3c822991e46dc0"
     },
     "site/limitations.html": {
-      "bytes": 3419,
-      "uid": "91792a433441a727"
+      "bytes": 3455,
+      "uid": "805b586e7bc63b1e"
     },
     "site/markets.html": {
-      "bytes": 3970,
-      "uid": "bcd128f61496197f"
+      "bytes": 4006,
+      "uid": "9dd982e61070d899"
     },
-    "site/site-state.2f03fd249845745b.json": {
-      "bytes": 44842,
-      "uid": "2f03fd249845745b"
+    "site/site-state.6d7b3e09c01ad798.json": {
+      "bytes": 36953,
+      "uid": "6d7b3e09c01ad798"
     },
     "site/trades.html": {
-      "bytes": 4169,
-      "uid": "27de85d8d903f706"
+      "bytes": 4205,
+      "uid": "5803dd468260a464"
     },
     "site/weather.html": {
-      "bytes": 2587,
-      "uid": "188061b555f28c4f"
+      "bytes": 2623,
+      "uid": "f2fcbe176a59ee96"
     },
     "tests/test_core.py": {
       "bytes": 15390,
@@ -270,8 +262,8 @@
       "uid": "751c390ffce61c5b"
     },
     "tools/refresh_official.py": {
-      "bytes": 5681,
-      "uid": "c8acc687acae3e32"
+      "bytes": 5711,
+      "uid": "2e3338b47e910257"
     }
   },
   "scheme": "sha256-first-16-hex-of-content-excluding-file-uid-line"
