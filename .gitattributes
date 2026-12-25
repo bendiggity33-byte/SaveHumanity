@@ -1,0 +1,8 @@
+# Generated artefacts are rewritten on every cycle, so a merge driver that keeps
+# the current branch's copy avoids line-level corruption of JSON/HTML/MD.
+# Enable it locally with:  git config merge.ours.driver true
+data/*.json      merge=ours
+docs/*.html      merge=ours
+docs/*.json      merge=ours
+reports/*.md     merge=ours
+reports/snapshots/* merge=ours
