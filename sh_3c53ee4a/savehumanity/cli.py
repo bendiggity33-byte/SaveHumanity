@@ -701,7 +701,14 @@ def cmd_weather_track(_args) -> int:
     store = _store()
     try:
         client = KalshiDemoClient(cfg)
-        markets = normalize_markets(client.list_markets(limit=200))
+        markets = []
+        cursor = None
+        for _page in range(5):  # first page is illiquid parlays; weather sits deeper
+            payload = client.list_markets(limit=200, cursor=cursor)
+            markets.extend(normalize_markets(payload))
+            cursor = payload.get("cursor")
+            if not cursor:
+                break
     except Exception as e:
         store.log_finding(now_iso(), "weather_track_poll_failure", str(e))
         print(f"weather-track: Kalshi poll unavailable ({e}); nothing to track this run")

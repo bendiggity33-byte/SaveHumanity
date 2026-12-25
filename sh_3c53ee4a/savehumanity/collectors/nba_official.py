@@ -88,7 +88,7 @@ def fetch_team_stats(measure: str, season: str = "2026-27") -> tuple[list[dict],
            f"&SeasonType=Regular%20Season&MeasureType={measure}&PerMode=Per100Possessions"
            f"&PlusMinus=N&DateFrom=&DateTo=&GameSegment=&LastNGames=0&Month=0"
            f"&OpponentTeamID=0&VsConference=&VsDivision=&Conference=&Division=&GameScope=")
-    payload, prov = fetch_json(url, headers=NBA_HEADERS)
+    payload, prov = fetch_json(url, headers=NBA_HEADERS, timeout=12)
     rows = _rows(payload)
     if not rows:
         raise CollectorError(f"Team stats ({measure}) returned no rows")
@@ -213,7 +213,7 @@ def fetch_scoreboard_finals(game_date_mmddyyyy: str) -> tuple[list[dict], Proven
     may be reachable from Actions runners even when the CDN is 403)."""
     url = (f"{STATS}/scoreboardv3?GameDate={game_date_mmddyyyy}&LeagueID=00"
            f"&DayOffset=0&IsApprox=true")
-    payload, prov = fetch_json(url, headers=NBA_HEADERS)
+    payload, prov = fetch_json(url, headers=NBA_HEADERS, timeout=12)
     return parse_scoreboard_finals(payload, prov), prov
 
 

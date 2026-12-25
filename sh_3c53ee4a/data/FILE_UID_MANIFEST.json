@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "ae68d9c5eac78dfa8c0a49d755fd9f147a1bb288f05da291ce9e89bd167185b4",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-ae68d9c5eac78dfa.json",
+      "sha256_full": "943756f83fb4c000ec5505269ea66580bead577e665b10d57dd85eca10b94ff7",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-943756f83fb4c000.json",
       "windows_safe": true
     },
     {
@@ -50,6 +50,12 @@
       "windows_safe": true
     },
     {
+      "path": "data/official/results_feed.json",
+      "sha256_full": "8a19889343ebb4ab63ac4307ff5df6b749548cb0c8747781875187a41ba960a2",
+      "uid_sibling_name": "results-feed__sh3c53ee4a-8a19889343ebb4ab.json",
+      "windows_safe": true
+    },
+    {
       "path": "data/preregistrations/STRAT-NBA-GAME-SIM__v1.json",
       "sha256_full": "794e6bac13b9ed1e627df571e6f318b34d5c43da809a3c1a37e9305478851b8a",
       "uid_sibling_name": "strat-nba-game-sim-v1__sh3c53ee4a-794e6bac13b9ed1e.json",
@@ -75,8 +81,8 @@
     },
     {
       "path": "data/runtime/findings.json",
-      "sha256_full": "e08e654b53eabc56237dc8d4079b7572b12e2ec81d15d951aeaaaa1f2a51e4cf",
-      "uid_sibling_name": "findings__sh3c53ee4a-e08e654b53eabc56.json",
+      "sha256_full": "4eb908a354508e973783144ab77215c7439882961e9a5cc51cb0c7e6267ea4b5",
+      "uid_sibling_name": "findings__sh3c53ee4a-4eb908a354508e97.json",
       "windows_safe": true
     },
     {
@@ -140,6 +146,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/daily-slate__sh3c53ee4a-5d9f6bea38aac45d.md",
+      "sha256_full": "5d9f6bea38aac45d2f24f557c3d77b80daf29d07d30c38155c8c41ff4e9b4247",
+      "uid_sibling_name": "daily-slate-sh3c53ee4a-5d9f6bea38aac45d__sh3c53ee4a-5d9f6bea38aac45d.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/daily-slate__sh3c53ee4a-61fcafd87bc293b1.md",
       "sha256_full": "61fcafd87bc293b191f9e242dd80500c72910a6fb36cbee66823efb6a4d03ea2",
       "uid_sibling_name": "daily-slate-sh3c53ee4a-61fcafd87bc293b1__sh3c53ee4a-61fcafd87bc293b1.md",
@@ -194,6 +206,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/trade-analysis-live-slate__sh3c53ee4a-2f41155cf8633b60.md",
+      "sha256_full": "2f41155cf8633b60120f83bb110ef7c05bcf9ab28490f6d541ab20b188a8e00d",
+      "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-2f41155cf86__sh3c53ee4a-2f41155cf8633b60.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/trade-analysis-live-slate__sh3c53ee4a-49beccc5ad6188a3.md",
       "sha256_full": "49beccc5ad6188a3ea62759084b31b71eab784b528d9d505cc5505cd2c8ccac6",
       "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-49beccc5ad6__sh3c53ee4a-49beccc5ad6188a3.md",
@@ -209,6 +227,12 @@
       "path": "reports/trade-analysis-live-slate__sh3c53ee4a-d7dc7170923783e4.md",
       "sha256_full": "d7dc7170923783e4b1b6000ac4970b143a02b6c1485cdeb2e8313a8d7ca8252e",
       "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-d7dc7170923__sh3c53ee4a-d7dc7170923783e4.md",
+      "windows_safe": true
+    },
+    {
+      "path": "reports/weather-track__sh3c53ee4a-a9593b288648775b.md",
+      "sha256_full": "a9593b288648775b72cebd281894423099e418f4e78f2caf2c3fa9f3292a13e9",
+      "uid_sibling_name": "weather-track-sh3c53ee4a-a9593b288648775b__sh3c53ee4a-a9593b288648775b.md",
       "windows_safe": true
     },
     {
@@ -237,8 +261,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "9136481204019a27ea8370061be8c1545ba942290d1ae5ed34dc1bf90fe326e6",
-      "uid_sibling_name": "cli__sh3c53ee4a-9136481204019a27.py",
+      "sha256_full": "a24d3248abf6d2cd20a36a159881636885796e0df616bdafc8f0ae9ce4586c70",
+      "uid_sibling_name": "cli__sh3c53ee4a-a24d3248abf6d2cd.py",
       "windows_safe": true
     },
     {
@@ -279,8 +303,8 @@
     },
     {
       "path": "savehumanity/collectors/nba_official.py",
-      "sha256_full": "2bc69ecb64a1b819b84243122ca6e48cf5cbca22eabbc2e4070eff20575a87c4",
-      "uid_sibling_name": "nba-official__sh3c53ee4a-2bc69ecb64a1b819.py",
+      "sha256_full": "c083087d1ce5281ba018eabb848a7101c448fd912e1b116d5d9c0aac8189e93a",
+      "uid_sibling_name": "nba-official__sh3c53ee4a-c083087d1ce5281b.py",
       "windows_safe": true
     },
     {
@@ -513,20 +537,20 @@
     },
     {
       "path": "site/data/bets.json",
-      "sha256_full": "6c01f73dbf7300e2694625402d9104bf70f3f263436afcaaf84e8a69eea4c16e",
-      "uid_sibling_name": "bets__sh3c53ee4a-6c01f73dbf7300e2.json",
+      "sha256_full": "e5243ebdabd5acddaf9806dd87ba6a559cda536a5838761b107ae669b7c3d8e0",
+      "uid_sibling_name": "bets__sh3c53ee4a-e5243ebdabd5acdd.json",
       "windows_safe": true
     },
     {
       "path": "site/data/projection.json",
-      "sha256_full": "0b9ee5fd386008008c9e1b69bc2c67997b6c73d3c81cbfca578f404f393374b6",
-      "uid_sibling_name": "projection__sh3c53ee4a-0b9ee5fd38600800.json",
+      "sha256_full": "b832ba93551cf3277f333493d4307ede1462ef6c4c6c491c638bb957da227548",
+      "uid_sibling_name": "projection__sh3c53ee4a-b832ba93551cf327.json",
       "windows_safe": true
     },
     {
       "path": "site/data/trades.json",
-      "sha256_full": "d53af80e5fed080c2bfb238d12de155ed3000b9c1313f9485dbb6685b5d4d732",
-      "uid_sibling_name": "trades__sh3c53ee4a-d53af80e5fed080c.json",
+      "sha256_full": "5e059a2c8c235c8991a486fea61c1ffc034ce0c594cdd5bd7f89ebc6215fdb17",
+      "uid_sibling_name": "trades__sh3c53ee4a-5e059a2c8c235c89.json",
       "windows_safe": true
     },
     {
@@ -614,6 +638,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T22:48:24Z",
+  "generated_at": "2026-12-25T22:52:14Z",
   "session": "arena-3c53ee4a"
 }
