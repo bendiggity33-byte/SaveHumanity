@@ -8,3 +8,5 @@
 {"at": "2026-12-25T21:45:56.684854+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T21:50:06.029173+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
 {"at": "2026-12-25T21:50:06.196825+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T22:51:28.132648+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:51:28.427919+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
