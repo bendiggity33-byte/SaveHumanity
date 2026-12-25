@@ -26,7 +26,7 @@ from .kalshi import KalshiDemoClient
 from .ledger import Ledger, calibration_weights
 from .reports import build_report, gate_ablation_markdown
 from .schedule import load_arena_coordinates
-from .tracker import append_price_row, detect_jumps, load_series, summarize_series
+from .tracker import append_price_row, detect_jumps, evaluate_exit_review, load_series, summarize_series
 from .uid import unique_id
 from .weather import analyze_weather_series
 
@@ -155,8 +155,9 @@ def cmd_run_cycle(args) -> int:
     cal_path = STATE / "calibration__sh-e9926bc3ec5d092e.json"
     cal_path.parent.mkdir(parents=True, exist_ok=True)
     cal_path.write_text(json.dumps(cal, indent=2, default=str), encoding="utf-8")
+    exit_reviews = evaluate_exit_review(_read_jsonl(TRADES_PATH), series)
     ok, chain_msg = ledger.verify_chain()
-    report = build_report(cycle, ledger_ok=chain_msg, weather=weather, jumps=jumps,
+    report = build_report(cycle, ledger_ok=chain_msg, weather=weather, jumps=jumps, exit_reviews=exit_reviews,
                           series_summary=series_summary,
                           resolutions=[f"{r['ticker']}: resolved {r['result']} at {r['resolved_at']} — {r['source']}" for r in resolutions],
                           auth=auth, ingest=ingest)
@@ -208,6 +209,17 @@ def cmd_ablate(_args) -> int:
     return 0
 
 
+def cmd_ws_track(args) -> int:
+    """Stream Kalshi DEMO ticker/trade messages for --seconds, appending
+    price-time rows. Connection failure is logged and exit-neutral
+    (the workflow cron is the supervisor/retry)."""
+    from .wsfeed import run_ws_loop
+    watchlist = [w.strip() for w in args.tickers.split(",") if w.strip()]
+    result = run_ws_loop(watchlist, args.seconds, PRICE_PATH)
+    print(json.dumps(result, default=str))
+    return 0 if result.get("ok") else 2
+
+
 def cmd_settle(_args) -> int:
     ledger = Ledger(LEDGER_PATH)
     trades = _read_jsonl(TRADES_PATH)
@@ -236,6 +248,9 @@ def main(argv=None) -> int:
     sub.add_parser("settle").set_defaults(fn=cmd_settle)
     sub.add_parser("portfolio").set_defaults(fn=cmd_portfolio)
     sub.add_parser("ablate").set_defaults(fn=cmd_ablate)
+    p = sub.add_parser("ws-track"); p.set_defaults(fn=cmd_ws_track)
+    p.add_argument("--seconds", type=int, default=120)
+    p.add_argument("--tickers", default="KXNBGAME-26DEC25LALBOS-LAL,KXNBGAME-26DEC25GSWDEN-GSW,KXNBGAME-26DEC25NYKMIA-NYK")
     sub.add_parser("manifest").set_defaults(fn=cmd_manifest)
     args = ap.parse_args(argv)
     return args.fn(args)

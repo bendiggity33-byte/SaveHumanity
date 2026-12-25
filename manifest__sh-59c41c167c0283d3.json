@@ -30,6 +30,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/.github/workflows/settle-ledger__sh-607184c3c507bccb.yml"
     },
     {
+      "path": ".github/workflows/ws-tracker__sh-411b692f6e42df65.yml",
+      "sh_uid": "648686fc1a4e3060",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/.github/workflows/ws-tracker__sh-411b692f6e42df65.yml"
+    },
+    {
       "path": ".gitignore",
       "sh_uid": "12879eceaa7d7eba",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/.gitignore"
@@ -278,6 +283,11 @@
       "path": "sh8c4f2a9e1b7d6c/weather.py",
       "sh_uid": "8d68b2084497e6e2",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/weather.py"
+    },
+    {
+      "path": "sh8c4f2a9e1b7d6c/wsfeed.py",
+      "sh_uid": "650e501e61bc78d1",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/sh8c4f2a9e1b7d6c/wsfeed.py"
     },
     {
       "path": "state/calibration__sh-e9926bc3ec5d092e.json",

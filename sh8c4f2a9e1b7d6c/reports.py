@@ -61,7 +61,8 @@ QUESTIONS = [
 
 def build_report(cycle, *, ledger_ok: str, weather: dict | None,
                  jumps: list[dict], series_summary: list[dict],
-                 resolutions: list[dict], auth: dict, ingest: dict | None) -> str:
+                 resolutions: list[dict], auth: dict, ingest: dict | None,
+                 exit_reviews: list[dict] | None = None) -> str:
     roi = trade_roi(cycle.trades)
     ranked = rank_trades(cycle.trades)
     by_type = rank_event_types(cycle.game_evals)
@@ -128,6 +129,15 @@ def build_report(cycle, *, ledger_ok: str, weather: dict | None,
                      f"client_order_id `{t['client_order_id']}` order_result={t['order_result']}")
     else:
         L.append("_None this cycle — either no candidate cleared >=75% of gates with positive EV, or data was sample-only and provenance gate correctly refused._")
+    L.append("")
+    L.append("### Exit review (informational flags; v1 rule = hold to settlement)")
+    L.append("")
+    if exit_reviews:
+        for r in exit_reviews:
+            L.append(f"- **{r['ticker']}** ({r['side']}): entry {r['entry_price']} -> latest backed-side {r['latest_backed_price']} "
+                     f"({r['move_cents']:+}c). {r['flag']}. {r['reasoning']}")
+    else:
+        L.append("_No open position has moved >=10c for/against since entry in the tracked series._")
     L.append("")
     L.append("## 5. Player props & the 9-of-10 daily parlay")
     L.append("")
@@ -268,6 +278,33 @@ def gate_ablation_markdown(evals: list[dict], trades: list[dict]) -> str:
         L.append("")
         L.append(f"**Small-n warning:** only {len(settled)} settled trades (<100). "
                  "Ablation conclusions are provisional; do not change thresholds on this evidence.")
+    # out-of-sample log-loss: market vs A vs B vs blend vs anchored (home perspective)
+    from .core import log_loss as _ll
+    def _home_p(t, kind):
+        if t.get("est_a_p_home") is None:
+            return None
+        a, b = t["est_a_p_home"], t["est_b_p_home"]
+        if kind == "A": return a
+        if kind == "B": return b
+        if kind == "blend": return 0.5 * (a + b)
+        if kind == "anchored": return t["anchored_p"] if t.get("side", "yes") == "yes" else 1 - t["anchored_p"]
+        if kind == "market": return t["price"] if t.get("side", "yes") == "yes" else 1 - t["price"]
+        return None
+    ll_rows = []
+    for kind in ("market", "A_team_rating", "B_player_minutes", "blend", "anchored"):
+        key = {"A_team_rating": "A", "B_player_minutes": "B"}.get(kind, kind)
+        vals = []
+        for t in settled:
+            p = _home_p(t, key)
+            if p is not None:
+                y = t["outcome"] if t.get("side", "yes") == "yes" else 1 - t["outcome"]
+                vals.append(_ll(p, y))
+        ll_rows.append([kind, len(vals), (round(sum(vals) / len(vals), 4) if vals else "—")])
+    L.append("")
+    L.append("## Out-of-sample log-loss by probability source (settled picks, home perspective)")
+    L.append("")
+    L.append(_md_table(["source", "n", "mean_log_loss (lower=better)"], ll_rows))
+    L.append("")
     clvs = [t["clv_cents"] for t in settled if t.get("clv_cents") is not None]
     if clvs:
         L.append("")

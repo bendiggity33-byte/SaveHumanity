@@ -1,0 +1,35 @@
+# SH-UID:unique_id('.github/workflows/ws-tracker.yml')
+# Streaming price tracker: connects to the Kalshi DEMO WebSocket
+# (wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2), subscribes to
+# ticker/trade channels, appends (epoch_seconds, price) rows for up to
+# 50 minutes per run, then commits the series. Manual or every-2-hours
+# schedule; failures logged, never fatal to other workflows.
+name: ws-tracker
+on:
+  workflow_dispatch:
+    inputs:
+      seconds: { description: "Stream seconds (<=3000)", default: "3000" }
+  schedule:
+    - cron: "13 */2 * * *"
+permissions:
+  contents: write
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Stream demo prices (WS) into price-time series
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m sh8c4f2a9e1b7d6c.cli ws-track --seconds ${{ github.event.inputs.seconds || '3000' }}
+      - name: Commit streamed rows
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/price-series__sh-98fac96a54f6fae7.jsonl || true
+          git diff --cached --quiet || git commit -m "ws-track: streamed price-time rows [skip ci]"
+          git push || echo "push skipped"

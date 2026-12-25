@@ -14,3 +14,4 @@ Unverified / irregular items that do NOT block publication. Each carries its sou
 | F8 | Estimator B points proxy constants (0.55 damping, 110 anchor) are documented heuristics, not fitted | Pre-registered as v1; ablation queued (Suggestions #1) | `estimators.py` docstrings; report §11 Q3 |
 | F9 | Miami/New York sample final was edited to a decisive 108–104 (was a 104–104 tie in draft data) — settlement now correctly skips ties entirely | Guardrail added: ties never settle | `engine.settle_from_official_results` tie guard + test |
 | F10 | Python `hash()`-seeded RNG replaced with crc32 for cross-run reproducibility | Fixed during build after first-run failure | `simulation.py` (zlib.crc32 seeds) |
+| F11 | WS client handshake/message shapes untested against the live demo endpoint | Codec unit-tested; live connection impossible from sandbox | `wsfeed.py`; first Actions `ws-tracker` run is the verification (soft-fail otherwise) |

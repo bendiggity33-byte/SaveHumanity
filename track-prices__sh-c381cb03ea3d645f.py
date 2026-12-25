@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sh8c4f2a9e1b7d6c.kalshi import KalshiDemoClient
-from sh8c4f2a9e1b7d6c.tracker import append_price_row, detect_jumps, load_series
+from sh8c4f2a9e1b7d6c.tracker import append_price_row, detect_jumps, extract_market_rows, load_series
 
 ROOT = Path(__file__).resolve().parent
 PRICE_PATH = ROOT / "state" / "price-series__sh-98fac96a54f6fae7.jsonl"
@@ -33,6 +33,14 @@ def main() -> int:
             appended += 1
         except Exception as exc:
             print(f"WARN poll failed {ticker}: {type(exc).__name__}: {exc} (logged; continuing)")
+    # generic discovery poll: first page of the public demo listing (all categories)
+    try:
+        listing = client.list_markets(limit=100)
+        for ticker, cents in extract_market_rows(listing):
+            append_price_row(PRICE_PATH, ticker, cents, "kalshi_demo_listing")
+            appended += 1
+    except Exception as exc:
+        print(f"WARN listing poll failed: {type(exc).__name__}: {exc} (logged; continuing)")
     series = load_series(PRICE_PATH)
     jumps = detect_jumps(series, 10.0)
     print(f"appended={appended} jumps_total={len(jumps)}")

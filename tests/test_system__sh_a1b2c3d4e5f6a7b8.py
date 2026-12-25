@@ -246,3 +246,69 @@ class TestClvAndAblation(unittest.TestCase):
         md = gate_ablation_markdown([], trades)
         self.assertIn("Counterfactual ROI", md)
         self.assertIn("Small-n warning", md)
+
+
+class TestWsFeed(unittest.TestCase):
+    def test_frame_roundtrip_masked(self):
+        from sh8c4f2a9e1b7d6c.wsfeed import decode_server_frames, encode_client_frame, OP_TEXT
+        payload = b'{"hello": "world", "n": 42}'
+        wire = encode_client_frame(payload, OP_TEXT, mask_key=b"\x01\x02\x03\x04")
+        frames, rest = decode_server_frames(wire)
+        self.assertEqual(rest, b"")
+        self.assertEqual(len(frames), 1)
+        self.assertEqual(frames[0][1], payload)
+        self.assertTrue(frames[0][2])
+
+    def test_frame_partial_buffer(self):
+        from sh8c4f2a9e1b7d6c.wsfeed import decode_server_frames, encode_client_frame, OP_TEXT
+        wire = encode_client_frame(b"x" * 300, OP_TEXT, mask_key=b"\x09\x09\x09\x09")
+        frames, rest = decode_server_frames(wire[:10])
+        self.assertEqual(frames, [])
+        frames, rest = decode_server_frames(rest + wire[10:])
+        self.assertEqual(frames[0][1], b"x" * 300)
+
+    def test_rows_from_message_cents_and_dollars(self):
+        import json as _j
+        from sh8c4f2a9e1b7d6c.wsfeed import rows_from_message
+        rows = rows_from_message(_j.dumps({"market_ticker": "T1", "yes_ask": 55}).encode())
+        self.assertEqual(rows[0]["price_cents"], 55)
+        rows = rows_from_message(_j.dumps({"market_ticker": "T2", "yes_ask_dollars": 0.61}).encode())
+        self.assertAlmostEqual(rows[0]["price_cents"], 61.0, places=6)
+        self.assertEqual(rows_from_message(b"not json"), [])
+
+
+class TestExitReviewAndDiscovery(unittest.TestCase):
+    def test_exit_review_against(self):
+        from sh8c4f2a9e1b7d6c.tracker import evaluate_exit_review
+        trades = [{"ticker": "T", "side": "yes", "price": 0.60, "outcome": None}]
+        series = {"T": [{"price_cents": 48}]}
+        out = evaluate_exit_review(trades, series)
+        self.assertEqual(len(out), 1)
+        self.assertIn("EXIT-REVIEW", out[0]["flag"])
+        self.assertAlmostEqual(out[0]["move_cents"], -12.0, places=2)
+
+    def test_exit_review_none_when_flat_or_settled(self):
+        from sh8c4f2a9e1b7d6c.tracker import evaluate_exit_review
+        trades = [{"ticker": "T", "side": "yes", "price": 0.60, "outcome": None},
+                  {"ticker": "U", "side": "yes", "price": 0.50, "outcome": 1}]
+        series = {"T": [{"price_cents": 58}], "U": [{"price_cents": 10}]}
+        self.assertEqual(evaluate_exit_review(trades, series), [])
+
+    def test_extract_market_rows(self):
+        from sh8c4f2a9e1b7d6c.tracker import extract_market_rows
+        data = {"markets": [
+            {"ticker": "A", "yes_ask": 55},
+            {"ticker": "B", "yes_ask_dollars": 0.61},
+            {"ticker": "C"},
+            {"yes_ask": 50},
+        ]}
+        self.assertEqual(extract_market_rows(data), [("A", 55), ("B", 61.0)])
+
+    def test_ablation_logloss_section(self):
+        from sh8c4f2a9e1b7d6c.reports import gate_ablation_markdown
+        trades = [{"outcome": 1, "side": "yes", "pnl_demo_usd": 5.0, "contracts": 10, "price": 0.5,
+                   "gate_fraction": 0.9, "anchored_p": 0.6, "est_a_p_home": 0.55, "est_b_p_home": 0.65,
+                   "gates": [{"gate": "1_freshness", "passed": True}]}]
+        md = gate_ablation_markdown([], trades)
+        self.assertIn("Out-of-sample log-loss", md)
+        self.assertIn("A_team_rating", md)

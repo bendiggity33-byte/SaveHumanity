@@ -31,4 +31,15 @@ Candidates persisted: 7 unique games; allowed at 75%: 6.
 
 **Small-n warning:** only 2 settled trades (<100). Ablation conclusions are provisional; do not change thresholds on this evidence.
 
+## Out-of-sample log-loss by probability source (settled picks, home perspective)
+
+| source | n | mean_log_loss (lower=better) |
+|---|---|---|
+| market | 2 | 0.6444 |
+| A_team_rating | 2 | 0.566 |
+| B_player_minutes | 2 | 0.4879 |
+| blend | 2 | 0.526 |
+| anchored | 2 | 0.56 |
+
+
 Mean closing-line value: +3.00c over 2 settled picks (positive = took a better price than the close).
