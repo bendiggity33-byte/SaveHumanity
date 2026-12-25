@@ -1,6 +1,6 @@
 # SUPREME MASTER RESEARCH LINKS
 
-Central index for **SaveHumanity** — every repository file, report, dataset, workflow and dashboard resource, with unique identifiers. Generated 2026-12-25T21:12:25.222250+00:00 by `savehumanity/reports.py:write_master_links`. Links are verified against files present on disk at generation time; missing targets are flagged, never faked.
+Central index for **SaveHumanity** — every repository file, report, dataset, workflow and dashboard resource, with unique identifiers. Generated 2026-12-25T21:18:28.363313+00:00 by `savehumanity/reports.py:write_master_links`. Links are verified against files present on disk at generation time; missing targets are flagged, never faked.
 
 > Naming: content artifacts carry `<sha256-16>__<name>` Windows-safe unique names; code/entry-points keep tool-required stable names (see `savehumanity/unique_names.py`). Demo-only trading: no real-money orders are ever placed by this system.
 

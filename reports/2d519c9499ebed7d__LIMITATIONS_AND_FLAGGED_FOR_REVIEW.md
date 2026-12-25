@@ -1,6 +1,6 @@
 # LIMITATIONS LOG & FLAGGED-FOR-REVIEW
 
-- Generated: 2026-12-25T21:12:25.207462+00:00
+- Generated: 2026-12-25T21:18:28.324324+00:00
 
 Anything unverified is listed here, never silently dropped. Items do not block the dashboard/report publication; they block *trading claims* until resolved.
 
@@ -13,7 +13,12 @@ Anything unverified is listed here, never silently dropped. Items do not block t
 - GitHub Projects board could not be provisioned from the build sandbox (gh build lacks `project`, token lacked secrets scope — HTTP 403 observed); GitHub Issues + docs/LIMITATIONS_AND_REVIEW_LOG.md coordination table is the fallback of record.
 - Unique (<sha256-16>__name>) filenames apply to all content artifacts; tool-required entry-point names (index.html, workflow YAML, __init__.py) stay stable but are UID-registered in data/<uid>__FILE_REGISTRY.json.
 - Live Estimator-B shooting splits default to a documented approximation when official splits are unavailable (flagged per-projection); football drive profile is derived from points/game.
-- Sample mode run: all statistics/market prices are SYNTHETIC fixtures; no network calls, no orders sent. Run --mode live for real collection.
+- NBA official injury PDF unavailable: NBA_INJURY_PDF_URL not configured; official injury PDF URL rotates daily and must be set by the refresh workflow.. Injuries surface will show the retrieval banner with this failure rather than stale/guessed statuses (gate G07 -> NA/FAIL).
+- NBA: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NFL: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NCAAF: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NCAAMB: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NCAWB: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
 
 ## Flagged for manual review
 - Arena coordinates table (data/arena_coords.csv) uses approximate public-address geocodes — verify each arena before using travel gates for real stakes.

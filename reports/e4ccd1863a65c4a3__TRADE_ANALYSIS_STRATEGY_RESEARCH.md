@@ -1,8 +1,8 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: 2026-12-25T21:12:25.207462+00:00
-- Run mode: **SAMPLE**  (SYNTHETIC fixture data — pipeline mechanics verified; NOT real stats or real quotes.)
-- Ledger entries: 39 · tip hash `3d417650b9c166ea…` · chain verification: **OK**
+- Generated: 2026-12-25T21:18:28.324324+00:00
+- Run mode: **LIVE**  (Live demo collection. Orders only if KALSHI_DEMO_LIVE=1 with credentials.)
+- Ledger entries: 50 · tip hash `959a7cefd57bf6d4…` · chain verification: **OK**
 - Evaluations: 10 · trades (gate-passing): 9 · rejections: 1 · settled: 6
 
 > **How to read this report.** Every evaluated opportunity appears below — accepted (gates passed ≥75%) and rejected — with the full gate table as reasoning. Projections (model probabilities) and Bets (gated decisions) are reported in separate sections and are never mixed. Unrealised rows are labelled; nothing here is presented as settled unless a verified final exists.
@@ -58,8 +58,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.4 | \|z\|<=2.0 | Worst \|luck z\| = 0.40; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 120.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.04, 'open_interest': 500.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - **Settled:** outcome_yes=True, PnL $6.8501, ROI 0.695 (fees estimated $0.2899).
 - Order: DRY_RUN (client_order_id `4b477b39-96e8-5ac0-88e1-4b75d618b4fd`)
@@ -79,8 +79,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.4 | \|z\|<=2.0 | Worst \|luck z\| = 0.40; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 120.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.04, 'open_interest': 500.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - **Settled:** outcome_yes=False, PnL $-15.4217, ROI -1.038 (fees estimated $0.5717).
 - Order: DRY_RUN (client_order_id `93129a45-77cd-59b6-9c57-e01671845cd7`)
@@ -100,8 +100,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.4 | \|z\|<=2.0 | Worst \|luck z\| = 0.40; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 120.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.04, 'open_interest': 500.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - **Settled:** outcome_yes=False, PnL $15.6912, ROI 1.588 (fees estimated $0.4288).
 - Order: DRY_RUN (client_order_id `11cbe2f8-5b10-5a87-8d6b-4f1a366dce5c`)
@@ -121,8 +121,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.4 | \|z\|<=2.0 | Worst \|luck z\| = 0.40; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 120.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.04, 'open_interest': 500.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - **Settled:** outcome_yes=True, PnL $21.5784, ROI 1.458 (fees estimated $0.6216).
 - Order: DRY_RUN (client_order_id `dfd04f7c-a090-5acf-ac35-92dfc05dc6e2`)
@@ -142,8 +142,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.4 | \|z\|<=2.0 | Worst \|luck z\| = 0.40; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 120.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.04, 'open_interest': 500.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - **Settled:** outcome_yes=True, PnL $7.7881, ROI 0.787 (fees estimated $0.3119).
 - Order: DRY_RUN (client_order_id `c9eeb0c5-3952-5a7f-bb43-030bd304910b`)
@@ -163,8 +163,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.4 | \|z\|<=2.0 | Worst \|luck z\| = 0.40; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 120.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.04, 'open_interest': 500.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - **Settled:** outcome_yes=True, PnL $18.4536, ROI 1.234 (fees estimated $0.5864).
 - Order: DRY_RUN (client_order_id `b8d7d1f2-c764-5953-b085-d3459bf74cf7`)
@@ -184,8 +184,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.852 | \|z\|<=2.0 | Worst \|luck z\| = 0.85; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.05, 'open_interest': 750.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 750.0, 'spread': 0.05} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `d9a31444-5b2c-5f03-b984-4f18c6d69db9`)
@@ -205,8 +205,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.093 | \|z\|<=2.0 | Worst \|luck z\| = 0.09; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.05, 'open_interest': 750.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 750.0, 'spread': 0.05} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.80 (8/10 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -225,8 +225,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.279 | \|z\|<=2.0 | Worst \|luck z\| = 0.28; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.05, 'open_interest': 750.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 750.0, 'spread': 0.05} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `d3a94236-db57-5692-8062-1c418db86e05`)
@@ -246,31 +246,16 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.0 | \|z\|<=2.0 | Worst \|luck z\| = 0.00; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | PASS | True | True | Injury status known and priced into simulation. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.05, 'open_interest': 750.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 750.0, 'spread': 0.05} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `38560a31-f12b-5e24-bfe9-ee19f61c320f`)
 
 ## 6. Weather markets — forecast vs actual vs price (deep dive)
 
-**SYNTHETIC_FIXTURE weather study** — arithmetic is real, inputs are invented:
-
-| Forecast issued (UTC) | Forecast high °F | Revision Δ °F |
-|---|---|---|
-| 2026-12-24T06:00:00Z | 44.0 | — |
-| 2026-12-24T18:00:00Z | 46.0 | +2.0 |
-| 2026-12-25T06:00:00Z | 47.0 | +1.0 |
-
-Price reaction (nearest tick after each revision):
-
-| Revision | Price before | Price after | Δ | Seconds to tick |
-|---|---|---|---|---|
-| 2026-12-24T18:00:00Z | 0.44 | 0.52 | +0.08 | 43200 |
-| 2026-12-25T06:00:00Z | 0.52 | 0.5 | -0.02 | 43200 |
-- Mean |price move| after a revision (fixture): 0.05
-- Fixture reading: the warmer revisions coincide with the 'above' bracket rising (0.41→0.52) — the *mechanism* the live study tests with real NWS issues + Kalshi demo ticks + settlement actuals. Live runs replace every number above; forecast errors (actual − forecast) accumulate per city.
-- Kalshi weather contracts name a specific settlement station/source in their rules (read rules_primary on the market before trading). This module stores the NWS point forecast for the city coordinates the operator configures; matching the exact settlement station is gate G02 provenance work, listed under Flagged for Review until each series' rules are read and recorded.
+Live weather study accumulates: NWS forecasts per issue (api.weather.gov), settlement actuals, and Kalshi demo price ticks in data/processed/.
+Tracked tickers this run: (none configured).
 
 ## 7. Price-vs-time & live-event tracking
 
@@ -315,6 +300,11 @@ Sample mode: no live polls executed. Live mode polls configured Kalshi demo tick
 - GitHub Projects board could not be provisioned from the build sandbox (gh build lacks `project`, token lacked secrets scope — HTTP 403 observed); GitHub Issues + docs/LIMITATIONS_AND_REVIEW_LOG.md coordination table is the fallback of record.
 - Unique (<sha256-16>__name>) filenames apply to all content artifacts; tool-required entry-point names (index.html, workflow YAML, __init__.py) stay stable but are UID-registered in data/<uid>__FILE_REGISTRY.json.
 - Live Estimator-B shooting splits default to a documented approximation when official splits are unavailable (flagged per-projection); football drive profile is derived from points/game.
-- Sample mode run: all statistics/market prices are SYNTHETIC fixtures; no network calls, no orders sent. Run --mode live for real collection.
+- NBA official injury PDF unavailable: NBA_INJURY_PDF_URL not configured; official injury PDF URL rotates daily and must be set by the refresh workflow.. Injuries surface will show the retrieval banner with this failure rather than stale/guessed statuses (gate G07 -> NA/FAIL).
+- NBA: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NFL: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NCAAF: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NCAAMB: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
+- NCAWB: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
 
 _Full limitation detail: LIMITATIONS_AND_FLAGGED_FOR_REVIEW report + dashboard 'Limitations' surface._
