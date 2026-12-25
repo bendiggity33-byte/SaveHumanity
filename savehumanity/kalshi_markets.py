@@ -92,11 +92,13 @@ def _num(v):
         return None
 
 
-def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200):
-    """Return (rows, pages_fetched, truncated). Dedupes by ticker. Demo-only client."""
+def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exclude_mve: bool = True):
+    """Return (rows, pages_fetched, truncated). Dedupes by ticker. Demo-only client.
+    exclude_mve drops multivariate combo markets (mostly unpriced) so single-event markets are sampled."""
     seen, out, cursor, pages = set(), [], None, 0
     while pages < max_pages:
-        resp = client.get_markets(status="open", limit=page_size, cursor=cursor)
+        kw = {"mve_filter": "exclude"} if exclude_mve else {}
+        resp = client.get_markets(status="open", limit=page_size, cursor=cursor, **kw)
         pages += 1
         for m in resp.get("markets", []) or []:
             if m.get("ticker") and m["ticker"] not in seen:

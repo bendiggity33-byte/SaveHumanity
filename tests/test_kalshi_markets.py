@@ -12,7 +12,7 @@ class FakeClient:
         self.calls = []
 
     def get_markets(self, *, status="open", limit=100, cursor=None, **kw):
-        self.calls.append((status, limit, cursor))
+        self.calls.append((status, limit, cursor, kw.get("mve_filter")))
         if self.fail:
             raise RuntimeError("boom")
         idx = 0 if cursor is None else int(cursor)
@@ -65,7 +65,7 @@ def test_paging_follows_cursor_and_dedupes():
     rows, pages, truncated = fetch_open_markets(client, max_pages=5)
     assert [m["ticker"] for m in rows] == ["A-1", "B-1", "C-1"]
     assert pages == 2 and truncated is False
-    assert client.calls[0] == ("open", 200, None)
+    assert client.calls[0] == ("open", 200, None, "exclude")  # combos excluded by default
 
 
 def test_truncation_reported_when_pages_exhausted():

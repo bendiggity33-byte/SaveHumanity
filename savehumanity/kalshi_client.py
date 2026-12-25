@@ -130,7 +130,7 @@ class KalshiClient:
         return self.request("GET", "/exchange/status", signed=False)
 
     def get_markets(self, *, status="open", limit=100, cursor=None, series_ticker=None,
-                    event_ticker=None) -> dict:
+                    event_ticker=None, mve_filter=None) -> dict:
         q = f"?limit={limit}&status={status}"
         if cursor:
             q += f"&cursor={cursor}"
@@ -138,6 +138,8 @@ class KalshiClient:
             q += f"&series_ticker={series_ticker}"
         if event_ticker:
             q += f"&event_ticker={event_ticker}"
+        if mve_filter:  # "exclude" drops multivariate (combo/parlay) markets per Kalshi docs
+            q += f"&mve_filter={mve_filter}"
         return self.request("GET", f"/markets{q}", signed=False)
 
     def get_market(self, ticker: str) -> dict:
