@@ -193,7 +193,7 @@ class KalshiDemoClient:
             status = getattr(getattr(exc, "response", None), "status_code", None)
             body = None
             try:
-                body = exc.response.text[:400]  # type: ignore[union-attr]
+                body = exc.response.text[:2000]  # type: ignore[union-attr]
             except Exception:
                 body = None
             return {
@@ -273,7 +273,7 @@ class KalshiDemoClient:
             status = getattr(getattr(exc, "response", None), "status_code", None)
             body = None
             try:
-                body = exc.response.text[:600]  # type: ignore[union-attr]
+                body = exc.response.text[:2000]  # type: ignore[union-attr]
             except Exception:
                 body = None
             result = {
