@@ -24,9 +24,13 @@ def main() -> int:
     bad = 0
     for u in urls:
         if "github.com/bendiggity33-byte/SaveHumanity" in u:
-            # map .../tree/<branch>/<path> or .../blob/<branch>/<path>
-            m = re.search(r"/(?:tree|blob)/[^/]+/(.+)$", u)
-            rel = m.group(1) if m else ""
+            # map .../tree/<owner-branch-with-slash>/<path>: drop first two
+            # segments after /tree/ or /blob/ (e.g. arena/3c53ee4a-savehumanity)
+            m = re.search(r"/(?:tree|blob)/(.+)$", u)
+            rel = ""
+            if m:
+                parts = m.group(1).split("/")
+                rel = "/".join(parts[2:]) if len(parts) > 2 else ""
             exists = (ROOT / rel).exists() if rel else "root"
             print(f"{'OK ' if exists else 'MISS'} {u} -> {rel}")
             if exists is False:

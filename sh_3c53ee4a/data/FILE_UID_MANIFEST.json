@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "533faf7110f2f372e68b9be8a746166030d0c186fc3797260ea59680f3ff699c",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-533faf7110f2f372.json",
+      "sha256_full": "fc56e2fb3629cd16fbf4288a4e41e9c115eed135ded8d2ef47017e82ad3caa75",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-fc56e2fb3629cd16.json",
       "windows_safe": true
     },
     {
@@ -465,11 +465,11 @@
     },
     {
       "path": "tools/verify_links.py",
-      "sha256_full": "7c6ff056aa66eb93fd745d07757faab4ceee7691f5f334306366cade183c230d",
-      "uid_sibling_name": "verify-links__sh3c53ee4a-7c6ff056aa66eb93.py",
+      "sha256_full": "85c03dfe099a007a9d90123e3bf26992b3ce922a394702e76ac4907b14bd228c",
+      "uid_sibling_name": "verify-links__sh3c53ee4a-85c03dfe099a007a.py",
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T21:13:42Z",
+  "generated_at": "2026-12-25T21:13:58Z",
   "session": "arena-3c53ee4a"
 }
