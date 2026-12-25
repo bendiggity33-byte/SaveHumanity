@@ -100,9 +100,12 @@ def _probe_kalshi() -> dict:
             "time_in_force": "good_till_canceled",
         }
         payloads = {
-            "count_only": {**base, "count_fp": "1.00"},
-            "count_and_price_fp": {**base, "count_fp": "1.00", "price_fp": "0.01"},
-            "count_and_yes_price_fp": {**base, "count_fp": "1.00", "yes_price_fp": "0.01"},
+            "count_int": {**base, "count_fp": 1},
+            "count_str_nohyphen": {**base, "count_fp": "1"},
+            "count_float": {**base, "count_fp": 1.0},
+            "count_int_price_fp": {**base, "count_fp": 1, "price_fp": "0.01"},
+            "count_int_yes_price_fp": {**base, "count_fp": 1, "yes_price_fp": "0.01"},
+            "count_int_yes_price_cents": {**base, "count_fp": 1, "yes_price": 1},
         }
         info["order_schema_probe"] = {}
         for label, payload in payloads.items():
