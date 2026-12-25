@@ -37,6 +37,23 @@ def _table(headers: list[str], rows: list[list[Any]]) -> str:
     return "".join(out)
 
 
+def resolve_deliverable(rel: str) -> str:
+    """Return the current on-disk path for a deliverable after unique renaming.
+
+    ``tools/rename_unique.py`` writes ``data/rename_manifest.json`` mapping the
+    original relative path to its unique name, so links never go stale.
+    """
+    mf = ROOT / "data" / "rename_manifest.json"
+    if mf.exists():
+        try:
+            m = json.loads(mf.read_text(encoding="utf-8"))
+        except ValueError:
+            m = {}
+        if rel in m:
+            return f"{Path(rel).parent.as_posix()}/{m[rel]}"
+    return rel
+
+
 def build_dashboard(ledger: Ledger | None = None, path: Path | None = None) -> Path:
     ledger = ledger or Ledger()
     q = ledger.queries()
@@ -105,6 +122,51 @@ def build_dashboard(ledger: Ledger | None = None, path: Path | None = None) -> P
     if summary.exists():
         summary_json = summary.read_text(encoding="utf-8")
 
+    # --- freshness banner (projection and bet surfaces both show it) -----
+    from src.freshness import evaluate_freshness
+    fresh = evaluate_freshness()
+    rows_html = "".join(
+        f"<tr><td>{_esc(r['key'])}</td><td>{_esc(r['season_label'] or '-')}</td>"
+        f"<td>{_esc(r['retrieved'])}</td><td>{_esc(r['status'])}</td></tr>"
+        for r in fresh["rows"])
+    banner_cls = "ok" if fresh["status"] == "PASS" else "bad"
+    fresh_banner = (
+        f'<div class="grid"><div class="card"><div class="k">Freshness gate</div>'
+        f'<div class="v"><span class="pill {banner_cls}">{_esc(fresh["status"])}</span></div>'
+        f'<div class="note">bet surface: {_esc(fresh["bet_surface"])} · checked {_esc(fresh["checked_at_utc"])}</div></div></div>'
+        f'<details><summary>Source retrieval times and season labels</summary>'
+        f'<table><tr><th>Source</th><th>Season</th><th>Retrieved</th><th>Status</th></tr>{rows_html}</table></details>'
+    )
+
+    # --- weather markets (fair value + quotes; bets remain gated) --------
+    weather_block = '<div class="note">Weather investigation has not run yet.</div>'
+    summ_path = DASH.parent / "reports" / "PIPELINE_SUMMARY.json"
+    if summ_path.exists():
+        try:
+            summ = json.loads(summ_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            summ = {}
+        wx = summ.get("weather", {})
+        if wx:
+            weather_block = (
+                f'<div class="note">{_esc(wx.get("event_ticker", ""))} · forecast high '
+                f'{_esc(wx.get("mu_f", ""))} °F · sd {_esc(wx.get("sigma_f", ""))} °F (assumption) · '
+                f'two-sided quotes: {_esc(wx.get("two_sided_buckets", ""))} of {_esc(wx.get("buckets", ""))} · '
+                f'sides evaluated {_esc(wx.get("sides_evaluated", ""))}, allowed '
+                f'{_esc(wx.get("sides_allowed", ""))}, orders sent {_esc(wx.get("orders_sent", ""))}. '
+                f'Full analysis: {resolve_deliverable("reports/WEATHER_MARKET_INVESTIGATION.md")}.</div>')
+
+    flagged = (
+        "<ul>"
+        "<li>Trades are NOT placed from the sandbox: Kalshi demo secrets are not available here. "
+        "Orders go only through the GitHub Actions workflow.</li>"
+        "<li>Sports markets have no independent estimator yet: those are logged as rejections.</li>"
+        "<li>Weather sd values (3 °F forecast, 7 °F climatology) are assumptions until calibrated.</li>"
+        "<li>NBA and NCAA-MBB current-season data is the 2026-27 season; NFL and college football are the 2026 season.</li>"
+        "<li>Injury-report PDFs, live play-by-play and the WebSocket tracker are not connected yet.</li>"
+        "</ul>")
+    flagged_block = f"<h2>Flagged for Review</h2>{flagged}"
+
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>SaveHumanity — Research &amp; Trading Dashboard</title>
@@ -138,6 +200,7 @@ def build_dashboard(ledger: Ledger | None = None, path: Path | None = None) -> P
   tamper-evident ledger · dual-estimator disagreement as the headline signal</div>
 </header>
 
+{fresh_banner}
 <div class="grid">
   <div class="card"><div class="k">Ledger records</div><div class="v">{integrity.get('records',0)}</div></div>
   <div class="card"><div class="k">Chain integrity</div>
@@ -174,6 +237,11 @@ def build_dashboard(ledger: Ledger | None = None, path: Path | None = None) -> P
 <h2>Price as a Function of Time</h2>
 <div class="note">Live 24/7 tracking target: price vs. time for sports, crypto and financial markets.</div>
 {_table(["Time","Market","Yes","No"], time_rows) if time_rows else '<div class="note">No price series yet.</div>'}
+
+<h2>Weather Markets (Kalshi KXHIGHNY)</h2>
+{weather_block}
+
+{flagged_block}
 
 <h2>Pipeline Summary</h2>
 <pre><code>{_esc(summary_json[:4000]) if summary_json else '(run the pipeline to generate a summary)'}</code></pre>

@@ -23,7 +23,15 @@ repository; this document is the human-readable mirror and the claim protocol.
 | T-13 | Unique file identifiers | done | session arena/80986f65 | `src/unique_names.py`, `tools/rename_unique.py` | — |
 | T-14 | GitHub Actions workflow + Pages | done | session arena/80986f65 | `workflows/research-pipeline.yml` | T-01, T-12 |
 | T-15 | Master research links index | done | session arena/80986f65 | `README.md` | all |
-| T-16 | Tests | done | session arena/80986f65 | `tests/test_system.py` | all |
+| T-16 | Tests | done | session arena/80986f65 | `tests/test_system.py`, `tests/test_weather_freshness.py` | all |
+| T-17 | Current-season switch (NBA 2026-27, NCAA-MBB 2026-27) + prior kept as context | done | session arena/80986f65 | `src/sources.py`, `data/raw/nba_*_2027.md`, `data/raw/cbb_kansas_2027.md` | T-02 |
+| T-18 | Freshness + provenance gate | done | session arena/80986f65 | `src/freshness.py` | T-17 |
+| T-19 | Integrity fixes (circular prior, synthetic-as-trade, unstable seed, liquidity gate, 75% threshold, CBB parser, seed markers) | done | session arena/80986f65 | `src/pipeline.py`, `src/gates.py`, `src/collectors.py` | T-06, T-12 |
+| T-20 | Weather-market investigation (KXHIGHNY, NWS, NOAA normals, observation log, prereg v2) | in progress | session arena/80986f65 | `src/weather.py`, `data/weather/`, `reports/WEATHER_MARKET_INVESTIGATION*` | T-01, T-02 |
+| T-21 | Dashboard freshness banner + weather section + flagged list | done | session arena/80986f65 | `src/dashboard.py`, `dashboard/index.html` | T-11, T-18, T-20 |
+| T-22 | Official injury-report PDF store + diff | unclaimed | — | — | — |
+| T-23 | Official finals / quarter-score result feed + settlement stamp | unclaimed | — | — | — |
+| T-24 | Persistent WebSocket tracker (issue #39) | unclaimed | — | — | — |
 
 ## Claim Protocol
 

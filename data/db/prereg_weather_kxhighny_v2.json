@@ -1,0 +1,41 @@
+{
+  "strategy": "weather_bucket_normal_v2",
+  "hypothesis": "Two independent normal estimators (NWS forecast and NOAA climatology) give bucket probabilities that beat executable two-sided quotes after costs, and their disagreement predicts forecast-error size.",
+  "supersedes": "prereg_weather_kxhighny.json (v1, single estimator; no bets placed under v1)",
+  "signal": "NWS OKX 34,45 daytime high vs NOAA climatological normal high, both for the event date (degrees F)",
+  "model": {
+    "estimator_A": {
+      "distribution": "normal",
+      "mean": "NWS OKX 34,45 daytime high",
+      "sigma_f": 3.0,
+      "sigma_status": "ASSUMPTION - calibrate from forecast-error history"
+    },
+    "estimator_B": {
+      "distribution": "normal",
+      "mean": "NOAA Central Park 1991-2020 daily max normal",
+      "sigma_f": 7.0,
+      "sigma_status": "ASSUMPTION - calibrate from CLINYC daily-max history"
+    },
+    "continuity_correction": 0.5
+  },
+  "disagreement": "publish |P_A(yes) - P_B(yes)| per bucket; gate needs <= 0.20",
+  "universe": "Kalshi demo series KXHIGHNY, two-sided quotes only",
+  "thresholds": {
+    "edge_min": 0.05,
+    "ev_min": 0.04,
+    "estimator_disagreement_max": 0.2,
+    "confidence_definition": "1 - disagreement",
+    "spread_max": 0.05,
+    "price_band": [
+      0.1,
+      0.9
+    ],
+    "forecast_age_max_h": 6.0,
+    "seconds_to_close_min": 3600.0,
+    "sample_n_min": 30,
+    "confidence_min": 0.55,
+    "pass_fraction": 0.75
+  },
+  "settlement_rule": "Settles YES if CLINYC max temperature (The Weather Company) falls in the bucket, NO otherwise; verify against the Kalshi result field, then the official source before counting the outcome.",
+  "sha256": "26be3a79dd723a8b5e08b17badfd1b412047c25078bdeb90e893483b57a936ab"
+}

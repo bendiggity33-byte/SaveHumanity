@@ -1,0 +1,27 @@
+{
+  "strategy": "full_game_sim",
+  "frozen_at": 1798234322.7137437,
+  "signal": "dual-estimator disagreement + Monte-Carlo win probability",
+  "thresholds": {
+    "pass_fraction": 0.6,
+    "min_gates": 10,
+    "min_edge": 0.05,
+    "min_ev": 0.04,
+    "max_disagreement": 0.2
+  },
+  "universe": {
+    "sports": [
+      "NBA",
+      "NFL",
+      "NCAA-CFB",
+      "NCAA-CBB-M",
+      "NCAA-CBB-W"
+    ],
+    "markets": [
+      "full game",
+      "player props"
+    ]
+  },
+  "settle_rule": "Binary market settles to YES if the modelled outcome occurs; settlement confirmed against the official final score / Kalshi result. PnL = units * (1 - entry_price) on YES win, -units * entry_price on loss.",
+  "unit_system": "1-unit confidence-level value bet, fractional-Kelly sized"
+}

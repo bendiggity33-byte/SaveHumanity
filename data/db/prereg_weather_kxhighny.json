@@ -1,0 +1,29 @@
+{
+  "strategy": "weather_bucket_normal_v1",
+  "hypothesis": "A normal model centred on the NWS daytime high, with SIGMA_F, prices Kalshi KXHIGHNY buckets better than executable quotes after costs, when every gate passes.",
+  "signal": "NWS OKX 34,45 daytime high (degrees F) for the event date",
+  "model": {
+    "distribution": "normal",
+    "sigma_f": 3.0,
+    "continuity_correction": 0.5,
+    "sigma_status": "ASSUMPTION - to be calibrated from forecast-error history"
+  },
+  "universe": "Kalshi demo series KXHIGHNY, two-sided quotes only",
+  "thresholds": {
+    "edge_min": 0.05,
+    "ev_min": 0.04,
+    "estimator_disagreement_max": 0.2,
+    "spread_max": 0.05,
+    "price_band": [
+      0.1,
+      0.9
+    ],
+    "forecast_age_max_h": 6.0,
+    "seconds_to_close_min": 3600.0,
+    "sample_n_min": 30,
+    "confidence_min": 0.55,
+    "pass_fraction": 0.75
+  },
+  "settlement_rule": "Settles YES if CLINYC max temperature (The Weather Company) falls in the bucket, NO otherwise; verify against the Kalshi result field, then the official source before counting the outcome.",
+  "sha256": "5a34e6138df2bcb9f2129c15cf367d81d602e7dae5127b6bb67f2f89999221a5"
+}

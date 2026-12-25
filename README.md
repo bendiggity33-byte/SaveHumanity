@@ -61,7 +61,8 @@ Deliverable files carry content-addressed unique names (see
 | Report | Location | Purpose |
 | --- | --- | --- |
 | **TRADE ANALYSIS & STRATEGY RESEARCH** | `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__*.md` | Every trade, entry/exit reasoning, rejections, ROI, correlations, weather investigation, questions, suggestions, limitations |
-| **Pipeline Summary** | `reports/PIPELINE_SUMMARY__*.json` | Machine-readable run summary + ledger integrity |
+| **WEATHER MARKET INVESTIGATION** | `reports/WEATHER_MARKET_INVESTIGATION__*.md` | Kalshi KXHIGHNY (NYC daily high) buckets vs NWS forecast and NOAA climatology: per-side reasoning, data-quality findings, forecast-revision status, limitations, questions |
+| **Pipeline Summary** | `reports/PIPELINE_SUMMARY__*.json` | Machine-readable run summary: freshness gate, weather summary, ledger integrity |
 
 ## 5. Dashboard
 
@@ -79,17 +80,26 @@ Published via GitHub Pages when the workflow runs on `main`.
 | Content cache | `data/cache/` | Deterministic, reproducible source cache |
 | Tamper-evident ledger | `data/db/ledger.jsonl` | Hash-chained pick log (publish-before-bet) |
 | Analytics DB | `data/db/savehumanity.db` | SQLite store: trades, price points, jumps, events |
-| Pre-registration | `data/db/prereg_full_game_sim.json` | Frozen signal/thresholds/universe/settlement rule |
+| Pre-registration (sports) | `data/db/prereg_full_game_sim.json` | Frozen signal/thresholds/universe/settlement rule |
+| Pre-registration (weather v2) | `data/db/prereg_weather_kxhighny_v2.json` | Two-estimator weather strategy, frozen before any bet (v1 kept at `prereg_weather_kxhighny.json`, superseded, no bets) |
+| Weather observation log | `data/weather/observations.jsonl` | Append-only, hash-chained NWS forecast snapshots and Kalshi bucket quotes (forecast-revision and price-time source) |
+| Weather raw snapshots | `data/raw/kalshi_kxhighny_26dec25.json`, `data/raw/nws_okx_34_45_forecast.json`, `data/raw/noaa_central_park_dec_max_normals.json` | Transcribed verified snapshots; kept at fixed names because code reads them by path |
 
 ## 7. Provenance (verified sources)
 
 All data is retrieved from official publishers and verified. Provenance is
 recorded in `src/sources.py` and embedded in every collected record.
 
-- **NBA** — Basketball-Reference.com (2025-26 standings, per-game player stats)
-- **NFL** — Pro-Football-Reference.com (2026 standings)
-- **NCAA football / basketball** — Sports-Reference.com (team schedules/results)
-- **Kalshi markets** — Kalshi demo REST API (`external-api.demo.kalshi.co`)
+- **NBA (CURRENT, 2026-27)** — Basketball-Reference.com `NBA_2027` standings and per-game stats (retrieved 2026-12-25)
+- **NBA (prior, 2025-26)** — Basketball-Reference.com `NBA_2026`; context only, never used as current
+- **NFL** — Pro-Football-Reference.com 2026 standings (2026 season is in progress on 2026-12-25)
+- **NCAA men's basketball (CURRENT, 2026-27)** — Sports-Reference.com Kansas `2027-schedule`
+- **NCAA football** — Sports-Reference.com Georgia 2026 schedule
+- **Weather** — NWS `api.weather.gov` OKX 34,45 forecast; NOAA/NWS Central Park 1991-2020 daily max normals (`DailyMaxTNormals.pdf`)
+- **Kalshi markets** — Kalshi demo REST API (`external-api.demo.kalshi.co`), KXHIGHNY series
+
+The **freshness gate** (`src/freshness.py`) checks every source's season label and
+retrieval age on each run. Any STALE/MISSING source locks the bet surface.
 
 ## 8. Kalshi Demo API
 
@@ -104,17 +114,17 @@ pipeline.
 ## 9. Validation Gates
 
 Ten gates per event; a trade is placed only when **no hard gate fails** and at
-least **60%** of gates pass:
+least **75%** of gates pass (user brief: "allow up to 75% validation gates passed"):
 
 | Gate | Type | What it checks |
 | --- | --- | --- |
 | edge | hard | Model edge ≥ 0.05 |
 | ev | hard | Expected value/unit ≥ 0.04 |
 | estimator_agreement | hard | Two-estimator disagreement ≤ 0.20 |
-| liquidity | soft | Orderbook spread |
+| liquidity | hard | Two-sided quote, spread ≤ 0.05 (last-trade prints never count) |
 | price_band | soft | Market price within 0.10–0.90 |
 | uncertainty | soft | Simulation σ within band |
-| rest | soft | Rest/schedule factor |
+| rest | soft | Rest/schedule factor (sports; defaults to pass when no schedule data — flagged) |
 | home | soft | Measured home-court factor |
 | sample_size | soft | Enough historical sample |
 | confidence | soft | Estimator confidence |
@@ -130,10 +140,35 @@ dashboard, this index) are updated only by the designated integration agent.
 
 Irregularities and unverified items are published here (not blocking):
 
-- NCAA generic stats index pages returned fetch errors; NCAA snapshots use
-  team-specific schedule pages (see report §9 Limitations).
-- No official injury-report source is connected; injury counts default to 0.
-- Kalshi event dumps exceed single-response size; snapshots are depth-limited.
+- **No live Kalshi order has been placed from the sandbox.** Sandbox egress to
+  `demo-api` is blocked and the demo key secrets are not present; trades can only
+  go through the GitHub Actions workflow with `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`.
+- **Weather standard deviations are assumptions**: 3 °F (NWS forecast error) and
+  7 °F (climatology). They must be calibrated against CLINYC history before any
+  weather bet is considered. Kalshi settles on The Weather Company's CLINYC reading, not the NWS grid point.
+- **Weather quotes are one-sided** (yes bid 0.00 / ask 1.00 on the two captured buckets) while last-trade prints show 0.99 on both. The last print is recorded but never used as an executable price.
+- **Sports markets have no independent estimator yet.** Kalshi sports markets are logged as rejections; no sports position can pass estimator agreement.
+- **Simulated fixtures are paper only.** The NBA "pairings" are not scheduled games and have no Kalshi market.
+- **Player props use a proxy line** (points − 1.5) because no sportsbook or per-game log feed is connected. Parlay prices are therefore not market prices.
+- **NFL team statistics page not yet fetched** (listed as `NOT_FETCHED`, non-blocking).
+- **Kansas men's schedule** is the 2026-27 season; NCAA football is the 2026 season (in progress 2026-12-25).
+- **Injury-report PDFs, official finals/quarter-score feed, persistent WebSocket tracker** are not yet connected (see issues #38, #39).
+- **Kalshi event pagination:** KXHIGHNY-26DEC25 was captured for 2 of its buckets with complete fields; the rest is only reachable through the live API in CI.
+- **Rename manifest** keeps the latest mapping per run. Older unique-named copies remain on disk as audit history.
+
+## 13. Changelog (session 80986f65, 2026-12-25)
+
+- **Current season switched** from NBA 2025-26 to 2026-27 (`NBA_2027` standings and per-game stats) and NCAA Kansas to 2026-27. Prior seasons are kept as context.
+- **Freshness + provenance gate** added (`src/freshness.py`) and wired into the pipeline. Trading requires PASS.
+- **Gate threshold** changed to 75% (was 60%). Liquidity gate fixed: it used to pass only at zero spread.
+- **Parser fixes:** NBA standings seed markers stripped (`Boston Celtics(1)`); Sports-Reference CBB schedule opponent/home-away columns corrected (the opponent was the conference).
+- **Circular prior removed:** markets were priced with `prior = market mid`, so the model had zero edge by construction. Those markets are now logged as rejections.
+- **Synthetic fixtures no longer sealed as trades:** the 0.55 "market line" was invented and is now paper-only.
+- **Non-deterministic seed fixed:** `hash()` changed between processes; a SHA-256 seed is used.
+- **Weather module** (`src/weather.py`): two independent normal estimators (NWS forecast, NOAA climatology), disagreement-gated, hash-chained observation log, pre-registration v2, and the investigation report.
+- **Dashboard:** freshness banner with per-source retrieval times, weather section, and a Flagged-for-Review list.
+- **Rename tool:** path-keyed snapshots excluded; manifest now merges history.
+- **Tests:** 34 passing (`python -m unittest discover -s tests`).
 
 ## 12. How to Run
 
@@ -149,4 +184,4 @@ python tools/rename_unique.py     # rename deliverables to unique ids
 
 ---
 
-_Last updated: 2026-12-25. This document is kept current as new resources are added._
+_Last updated: 2026-12-25 (session 80986f65). This document is kept current as new resources are added._

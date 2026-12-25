@@ -21,11 +21,17 @@ RAW = ROOT / "data" / "raw"
 
 # key in SOURCES -> filename in data/raw
 MANIFEST = {
-    "nba_standings": "nba_standings_2026.md",
-    "nba_per_game": "nba_per_game_2026.md",
+    # current season (2026-27)
+    "nba_standings": "nba_standings_2027.md",
+    "nba_per_game": "nba_per_game_2027.md",
+    "cbb_kansas_schedule": "cbb_kansas_2027.md",
+    # prior season (context only)
+    "nba_standings_prior": "nba_standings_2026.md",
+    "nba_per_game_prior": "nba_per_game_2026.md",
+    "cbb_kansas_schedule_prior": "cbb_kansas_2026.md",
+    # 2026 season (football is in-season in Dec 2026)
     "nfl_standings": "nfl_standings_2026.md",
     "cfb_georgia_schedule": "cfb_georgia_2026.md",
-    "cbb_kansas_schedule": "cbb_kansas_2026.md",
 }
 
 KALSHI_ROOT_URL = SOURCES["kalshi_root"].url

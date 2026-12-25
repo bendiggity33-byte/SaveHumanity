@@ -31,120 +31,119 @@ LOG = logging.getLogger("pipeline")
 
 
 def run(allow_trading: bool = False, do_props: bool = True) -> dict:
+    """One end-to-end cycle. Integrity rules enforced here:
+
+    * trading requires BOTH the caller's ``allow_trading`` AND a PASS freshness gate;
+    * a market is only sealed as a trade when an independent model produced it
+      (weather today). Markets without an independent estimate are logged as
+      rejections with the reason, never priced off their own mid;
+    * simulated fixtures are PAPER results (no Kalshi market exists for them) and
+      are never sent to the executor.
+    """
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+    from src.freshness import evaluate_freshness
+    from src.weather import run_weather, render_report, REPORT_PATH
+
     t0 = time.time()
+    fresh = evaluate_freshness()
+    trading_ok = bool(allow_trading and fresh["status"] == "PASS")
+    LOG.info("freshness gate: %s (bet surface %s)", fresh["status"], fresh["bet_surface"])
+
     ledger = Ledger()
-    executor = TradeExecutor(ledger=ledger, allow_trading=allow_trading)
+    executor = TradeExecutor(ledger=ledger, allow_trading=trading_ok)
     engine = StrategyEngine()
 
     # 1. freeze pre-registration before the first bet
     prereg = engine.freeze_preregistration("full_game_sim")
     LOG.info("pre-registration frozen: %s", prereg)
 
-    # 2. simulate upcoming NBA fixtures (top of the standings, most informative)
-    nba_teams = [t for t in engine.data["nba_teams"]]
-    fixture_plan = []
-    # pair a top team at home vs a strong opponent
-    nba_sorted = sorted(nba_teams, key=lambda t: t["srs"], reverse=True)
-    for i in range(min(6, len(nba_sorted) - 1)):
+    # 2. PAPER simulation of hypothetical NBA pairings (no Kalshi market exists)
+    nba_sorted = sorted(engine.data["nba_teams"], key=lambda t: t["srs"], reverse=True)
+    paper = []
+    for i in range(min(6, len(nba_sorted) - 3)):
         home = nba_sorted[i]["team"]
-        away = nba_sorted[i + 3 % len(nba_sorted)]["team"]
-        fixture_plan.append((home, away, "nba"))
-
-    sim_results = []
-    decisions = []
-    for home, away, sport in fixture_plan:
-        sim = engine.simulate_fixture(home, away, sport, n=3000,
-                                       seed=hash((home, away)) % 2**31)
+        away = nba_sorted[i + 3]["team"]
+        sim = engine.simulate_fixture(home, away, "nba", n=3000, seed=_stable_seed(home, away))
         if "error" in sim:
             LOG.warning("simulation skipped: %s", sim["error"])
             continue
-        sim_results.append(sim)
-        prob_yes = sim["home_win_rate"]
-        # The simulated "market" is a fixed market line (0.55) that the model
-        # is compared against - this is a standard backtest setup that produces
-        # genuine model-vs-market edge for strong favourites/underdogs rather
-        # than a zero-edge market where every gate correctly rejects.
-        market_line = 0.55
-        mk = KalshiMarket(
-            event_ticker=f"SIM-{sport}-{abs(hash((home,away)))%100000}",
-            event_title=f"{home} vs {away} (full game, {sport})",
-            event_category=f"Simulated-{sport}",
-            series_ticker=f"SIM-{sport}",
-            ticker=f"SIM-{sport}-{abs(hash((home,away)))%100000}",
-            title=f"{home} to win (simulated, market line {market_line})",
-            market_type="binary",
-            yes_bid=round(market_line - 0.02, 4),
-            yes_ask=round(market_line + 0.02, 4),
-            last_price=market_line,
-            close_time="", volume=0, open_interest=0,
-            result="", rules="Simulated full-game market vs a fixed 0.55 market line.",
-        )
-        for side in ("YES", "NO"):
-            d = engine.decide(mk, side, prob_yes, sim=sim,
-                               seconds_to_resolve=86400.0, rho=0.0)
-            decisions.append(asdict(d))
-            res = executor.execute(d)
-            LOG.info("decision %s %s -> %s (%s)", mk.ticker, side, res.status, res.error)
+        paper.append({"home": home, "away": away, "home_win_rate": sim["home_win_rate"],
+                      "kind": "paper_simulation_no_market", "traded": False})
 
-    # 3. real Kalshi markets: evaluate every cached market against a base prior
+    # 3. real Kalshi markets from the verified cache: no independent model => logged rejection
     markets = collect_kalshi_events(engine_fetcher())
+    unmodelled = []
     for mk in markets:
-        # no sports snapshot for these (World/Elections); use a weak base prior
-        # derived from the market mid itself, so gates still exercise the pipeline
-        prior = mk.mid
-        d = engine.decide(mk, "YES", prior, sim={"estimator": {
-            "prob_yes": prior, "confidence": 0.5, "disagreement": 0.0,
-            "agreement": 1.0, "estimators": {}}},
-            seconds_to_resolve=1e9, rho=0.0)
-        decisions.append(asdict(d))
+        mid = mk.mid
+        sim = {"estimator": {"prob_yes": mid, "confidence": 0.0, "disagreement": 1.0,
+                             "agreement": 0.0, "estimators": {}}}
+        d = engine.decide(mk, "YES", mid, sim=sim, seconds_to_resolve=None, rho=0.0)
         res = executor.execute(d)
-        LOG.info("kalshi %s YES -> %s (%s)", mk.ticker, res.status, res.error)
+        unmodelled.append({"market": mk.ticker, "mid": round(mid, 4), "status": res.status,
+                           "reason": "no independent estimator for this market; estimator gate fails"})
+        LOG.info("kalshi %s -> %s", mk.ticker, res.status)
 
-    # 4. player props: project and price parlays of cleared players
+    # 4. weather: the only market family with an independent model in this build
+    wx = run_weather(executor, ledger=ledger, allow_trading=trading_ok)
+    LOG.info("weather: %d sides evaluated, %d allowed, %d orders", wx["sides_evaluated"],
+             wx["sides_allowed"], wx["orders_sent"])
+
+    # 5. player props (PROXY only: no game logs in cache; see Flagged for Review)
     props = []
+    parlay = {}
     if do_props:
         players = [NBAPlayer(**p) for p in engine.data["nba_players"]]
         cleared = []
         for p in players[:13]:
-            # "cleared the line in 9 of last 10" proxy: strong per-game rate
-            line = round(p.pts - 1.5, 1)
-            proj = player_prop_projection(p, LEAGUE["nba"]["pace"],
-                                          LEAGUE["nba"]["pace"], line)
+            line = round(p.pts - 1.5, 1)   # proxy line; NOT a book line
+            proj = player_prop_projection(p, LEAGUE["nba"]["pace"], LEAGUE["nba"]["pace"], line)
             cleared.append(proj)
             props.append(proj)
         parlay = parlay_for_cleared_players(cleared)
-        LOG.info("parlay of %d cleared players: %s", len(cleared),
-                 {k: (round(v,4) if isinstance(v,float) else v) for k,v in parlay.items() if k!='rho'})
 
-    # 5. record price points for time-vs-price tracking
+    # 6. record price points for time-vs-price tracking
     for mk in markets:
-        ledger.record_price(mk.event_ticker, mk.ticker, mk.mid,
-                            note="pipeline snapshot")
+        ledger.record_price(mk.event_ticker, mk.ticker, mk.mid, note="pipeline snapshot")
         ledger.record_event(event_ticker=mk.event_ticker, title=mk.event_title,
                             category=mk.event_category, status="open")
 
-    # 6. settle any resolved events (best-effort; real settlement needs finals)
+    # 7. settle any resolved events (needs official finals; see settlement notes)
     settle_resolved(ledger)
 
-    # 7. reports
-    report = generate_report(ledger, decisions)
-    LOG.info("report written: %s", report)
+    # 8. reports
+    report = generate_report(ledger, [])
+    wx_path = REPORT_PATH
+    wx_path.write_text(render_report(wx, fresh), encoding="utf-8")
 
     out = {
+        "run_utc": fresh["checked_at_utc"],
+        "freshness": {"status": fresh["status"], "bet_surface": fresh["bet_surface"],
+                      "failing": fresh["failing"]},
+        "trading_enabled_this_run": trading_ok,
         "preregistration": str(prereg),
-        "fixtures_simulated": len(sim_results),
-        "decisions": len(decisions),
+        "paper_simulations": paper,
         "kalshi_markets": len(markets),
-        "player_props": len(props),
-        "parlay": {k: v for k, v in parlay.items() if k != "rho"},
+        "unmodelled_rejections": unmodelled,
+        "weather": {k: wx[k] for k in ("event_ticker", "event_date", "mu_f", "sigma_f",
+                                       "buckets", "two_sided_buckets", "sides_evaluated",
+                                       "sides_allowed", "orders_sent", "observation_log",
+                                       "prereg_sha256")},
+        "player_props_proxy": len(props),
+        "parlay_proxy": {k: v for k, v in parlay.items() if k != "rho"},
         "ledger_integrity": ledger.integrity_report(),
         "report": str(report),
+        "weather_report": str(wx_path),
         "elapsed_s": round(time.time() - t0, 2),
     }
     (ROOT / "reports" / "PIPELINE_SUMMARY.json").write_text(
         json.dumps(out, indent=2, default=str), encoding="utf-8")
     return out
+
+
+def _stable_seed(home: str, away: str) -> int:
+    """Process-independent seed (Python's hash() is salted per process)."""
+    import hashlib
+    return int(hashlib.sha256(f"{home}|{away}".encode()).hexdigest()[:8], 16)
 
 
 def engine_fetcher():

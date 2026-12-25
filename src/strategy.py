@@ -234,12 +234,16 @@ class StrategyEngine:
         """Freeze signal, thresholds, universe and exact settlement rule."""
         path = path or (ROOT / "data" / "db" / f"prereg_{strategy}.json")
         path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            # write-once: a frozen pre-registration is never rewritten
+            return path
         reg = {
             "strategy": strategy,
+            "version": 2,
             "frozen_at": time.time(),
             "signal": "dual-estimator disagreement + Monte-Carlo win probability",
             "thresholds": {
-                "pass_fraction": 0.60,
+                "pass_fraction": 0.75,
                 "min_gates": 10,
                 "min_edge": 0.05,
                 "min_ev": 0.04,

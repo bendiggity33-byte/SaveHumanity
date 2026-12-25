@@ -1,0 +1,50 @@
+{
+  "retrieved_utc": "2026-12-25T22:54:00Z",
+  "retrieval_method": "fetch_page (Arena) chunk 0 of 5; fields transcribed verbatim; markets truncated by chunk boundary are NOT included",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events?series_ticker=KXHIGHNY&status=open&with_nested_markets=true&limit=5",
+  "series_ticker": "KXHIGHNY",
+  "event_ticker": "KXHIGHNY-26DEC25",
+  "settlement_source": "The Weather Company, NYC (CLINYC) daily maximum temperature (rules_primary)",
+  "close_time": "2026-12-26T04:59:00Z",
+  "markets": [
+    {
+      "ticker": "KXHIGHNY-26DEC25-T51",
+      "title": "Will the maximum temperature be <51° on Dec 25, 2026?",
+      "strike_type": "less",
+      "floor_strike": null,
+      "cap_strike": 51,
+      "yes_sub_title": "50° or below",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "previous_price_dollars": "0.1100",
+      "volume_fp": "245.00",
+      "volume_24h_fp": "190.00",
+      "open_interest_fp": "199.00",
+      "status": "active",
+      "result": ""
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC25-B51.5",
+      "title": "Will the maximum temperature be 51-52° on Dec 25, 2026?",
+      "strike_type": "between",
+      "floor_strike": 51,
+      "cap_strike": 52,
+      "yes_sub_title": "51° to 52°",
+      "yes_bid_dollars": "0.0000",
+      "yes_ask_dollars": "1.0000",
+      "no_bid_dollars": "0.0000",
+      "no_ask_dollars": "1.0000",
+      "last_price_dollars": "0.9900",
+      "previous_price_dollars": "0.1200",
+      "volume_fp": "136.00",
+      "volume_24h_fp": "95.00",
+      "open_interest_fp": "117.00",
+      "status": "active",
+      "result": ""
+    }
+  ],
+  "truncated_market_note": "A third bucket (no_sub_title 53-54 degrees, last 0.01, no_bid 0.99 => yes_ask 0.01) was partially visible; its ticker and yes_bid were cut off by the chunk boundary, so it is excluded from the verified set."
+}

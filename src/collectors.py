@@ -30,7 +30,14 @@ def _num(s: str, default: float = 0.0) -> float:
 
 
 def _team_from_cell(cell: str) -> str:
-    return clean(cell)
+    """Team display name without playoff/seed markers.
+
+    Standings pages add seed markers such as ``Boston Celtics(1)`` (2026-27 page)
+    or ``*`` / ``+`` (older pages). Both are stripped so the name matches the
+    schedule and snapshot keys.
+    """
+    name = clean(cell).replace("*", "").replace("+", "")
+    return re.sub(r"\s*\(\d+\)$", "", name).strip()
 
 
 # --------------------------------------------------------------------------
@@ -64,7 +71,7 @@ def collect_nba_standings(fetcher: Fetcher) -> list[NBATeam]:
             cells = [clean(c) for c in row]
             if not cells or not cells[0]:
                 continue
-            team = cells[0].replace("*", "").replace("+", "").strip()
+            team = _team_from_cell(cells[0])
             if team.lower() in {"western conference", "eastern conference"}:
                 continue
             try:
@@ -183,7 +190,7 @@ def collect_nfl_standings(fetcher: Fetcher) -> list[NFLTeam]:
             cells = [clean(c) for c in row]
             if not cells or not cells[0]:
                 continue
-            team = cells[0].replace("*", "").replace("+", "").strip()
+            team = _team_from_cell(cells[0])
             if team.lower() in {"afc", "nfc"} or team.endswith("East") or team.endswith("North") \
                or team.endswith("South") or team.endswith("West"):
                 continue
@@ -263,25 +270,40 @@ def _parse_cfb_schedule(text: str, source: str) -> list[GameResult]:
 
 
 def _parse_cbb_schedule(text: str, source: str) -> list[GameResult]:
+    """Parse a Sports-Reference men's/women's schedule table.
+
+    Column layout (verified against the 2026-27 Kansas page, 2026-12-25):
+      0 G | 1 Date | 2 Time | 3 Type | 4 loc ('' home, '@' away, 'N' neutral)
+      5 Opponent | 6 Conf | 7 SRS | 8 W/L | 9 Tm (Kansas pts) | 10 Opp pts
+      11 OT | 12 W | 13 L | 14 Streak | 15 Arena
+    ``Tm``/``Opp`` are from the school's perspective, so the home/away assignment
+    depends on the ``loc`` column.
+    """
     out: list[GameResult] = []
     for table in parse_tables(text):
         if not table or "Opponent" not in table[0]:
             continue
         for row in table[1:]:
             cells = [clean(c) for c in row]
-            if len(cells) < 16 or not cells[6]:
+            if len(cells) < 16 or not cells[5]:
                 continue
-            opp = cells[6].replace("(", "").replace(")", "").strip()
-            neutral = "N" in cells[4]
-            venue = cells[15] if len(cells) > 15 else ""
+            opp = cells[5].replace("(", "").replace(")", "").strip()
+            opp = re.sub(r"\d+$", "", opp).strip()  # drop AP rank suffix, e.g. "Kentucky24"
+            loc = cells[4].strip()
+            neutral = loc == "N"
+            venue = cells[15]
             try:
-                home_pts = int(_num(cells[9])) if cells[9].strip() else None
-                away_pts = int(_num(cells[10])) if cells[10].strip() else None
+                tm = int(_num(cells[9])) if cells[9].strip() else None
+                op = int(_num(cells[10])) if cells[10].strip() else None
             except (ValueError, IndexError):
-                home_pts = away_pts = None
+                tm = op = None
+            if loc == "@":
+                home, away, home_pts, away_pts = opp, "Kansas", op, tm
+            else:
+                home, away, home_pts, away_pts = "Kansas", opp, tm, op
             out.append(
                 GameResult(
-                    date=cells[1], home="Kansas", away=opp,
+                    date=cells[1], home=home, away=away,
                     home_pts=home_pts, away_pts=away_pts,
                     neutral=neutral, venue=venue, source=source,
                 )

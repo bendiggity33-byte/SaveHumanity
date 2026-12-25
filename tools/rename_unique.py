@@ -33,6 +33,13 @@ TARGET_DIRS = [
 ]
 
 # files excluded from renaming (must stay at a known path for the pipeline)
+# raw snapshots that code reads by fixed path (renaming would break them)
+PATH_KEYED = {
+    "data/raw/kalshi_kxhighny_26dec25.json",
+    "data/raw/nws_okx_34_45_forecast.json",
+    "data/raw/noaa_central_park_dec_max_normals.json",
+}
+
 EXCLUDE = {
     "README.md",
     "src/pipeline.py",
@@ -67,6 +74,12 @@ def main() -> None:
     args = ap.parse_args()
     root = Path(args.root)
     manifest: dict[str, str] = {}
+    prev = root / "data" / "rename_manifest.json"
+    if prev.exists():
+        try:
+            manifest = dict(json.loads(prev.read_text(encoding="utf-8")))  # merge history
+        except ValueError:
+            manifest = {}
 
     for rel in TARGET_DIRS:
         d = root / rel
@@ -76,7 +89,7 @@ def main() -> None:
             if not p.is_file():
                 continue
             relpath = p.relative_to(root).as_posix()
-            if relpath in EXCLUDE:
+            if relpath in EXCLUDE or relpath in PATH_KEYED:
                 continue
             if is_already_unique(p.stem):
                 continue

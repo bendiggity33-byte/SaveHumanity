@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Iterable
 
 MIN_GATES = 10          # project requirement: up to ten gates per event
-PASS_FRACTION = 0.60    # required fraction of gates to pass to trade
+PASS_FRACTION = 0.75    # user brief: allow up to 75% of gates passed to place a trade
 HARD_VETO = True
 
 
@@ -117,13 +117,19 @@ def disagreement_gate(max_disagreement: float = 0.20) -> Gate:
     return _g
 
 
-def liquidity_gate(min_cents: float = 0.01, depth_ok: float = 1.0) -> Gate:
+def liquidity_gate(max_spread: float = 0.05) -> Gate:
+    """Pass only when a two-sided quote exists with spread <= ``max_spread``.
+
+    Value is ``1 - spread`` and the threshold is ``1 - max_spread`` so the gate
+    is ``value >= threshold``. A missing bid or ask counts as spread 1.0 (fail).
+    """
     def _g(o: Opportunity):
         bid = o.stats.get("best_bid", 0.0)
         ask = o.stats.get("best_ask", 0.0)
-        spread = (ask - bid) if ask and bid else 1.0
-        value = 1.0 - min(1.0, spread / 0.20)
-        return value, depth_ok, f"spread {spread:.3f}, best bid/ask {bid:.2f}/{ask:.2f}"
+        spread = (ask - bid) if (ask and bid) else 1.0
+        return 1.0 - min(1.0, spread), 1.0 - max_spread, (
+            f"spread {spread:.3f} (max {max_spread}), best bid/ask {bid:.2f}/{ask:.2f}"
+        )
     _g.name = "liquidity"
     return _g
 
@@ -219,7 +225,7 @@ def default_gate_kit() -> list[tuple[str, Gate, bool]]:
         ("edge", edge_gate(0.05), True),
         ("ev", ev_gate(0.04), True),
         ("estimator_agreement", disagreement_gate(0.20), True),
-        ("liquidity", liquidity_gate(0.01, 0.75), False),
+        ("liquidity", liquidity_gate(0.05), True),
         ("price_band", price_gate(0.10, 0.90), False),
         ("uncertainty", uncertainty_gate(0.18), False),
         ("rest", rest_gate(0.50), False),
