@@ -93,14 +93,16 @@ def _probe_kalshi() -> dict:
         markets = (mk.get("data") or {}).get("markets") or []
         sample_ticker = markets[0].get("ticker") if markets else None
     if sample_ticker:
+        base = {
+            "ticker": sample_ticker,
+            "side": "bid",
+            "self_trade_prevention_type": "taker_at_cross",
+            "time_in_force": "good_till_canceled",
+        }
         payloads = {
-            f"side_{candidate}": {
-                "ticker": sample_ticker,
-                "side": candidate,
-                "self_trade_prevention_type": "taker_at_cross",
-                "time_in_force": "good_till_canceled",
-            }
-            for candidate in ("buy", "sell", "yes", "no", "bid", "ask")
+            "count_only": {**base, "count_fp": "1.00"},
+            "count_and_price_fp": {**base, "count_fp": "1.00", "price_fp": "0.01"},
+            "count_and_yes_price_fp": {**base, "count_fp": "1.00", "yes_price_fp": "0.01"},
         }
         info["order_schema_probe"] = {}
         for label, payload in payloads.items():
