@@ -174,6 +174,11 @@ def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
         quoted = [m for m in found if market_price(m) is not None]
         probes.append({"series": series, "status": "ok", "n": len(found),
                        "n_quoted": len(quoted),
+                       "sample": [{k: m.get(k) for k in
+                                   ("ticker", "title", "event_ticker", "status",
+                                    "close_time", "yes_bid", "yes_ask", "last_price",
+                                    "volume", "price_ranges")}
+                                  for m in found[:6]],
                        "best": (max(quoted, key=lambda m: int(m.get("volume") or 0))
                                 .get("ticker") if quoted else None)})
         markets.extend(found)
@@ -208,7 +213,10 @@ def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
     }
     p = Path(out); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(snapshot, indent=2))
+    first_open = [m for m in markets
+                  if str(m.get("status", "open")) in ("open", "active")
+                  and m.get("ticker")]
     return {"status": "ok", "fetched": len(markets), "mapped": mapped,
-            "series_probes": probes,
+            "series_probes": probes, "first_open": first_open[:60],
             "unmapped": unmapped, "detail": detail, "snapshot": str(p),
             "tradeable": tradeable[:40], "n_tradeable": len(tradeable)}

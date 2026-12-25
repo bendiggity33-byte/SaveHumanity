@@ -231,43 +231,53 @@ def execute(client: KalshiDemoClient, accepted: list[dict], settings: Settings,
     return trades, conn, flags
 
 # ------------------------------------------ execution-path validation (demo) ----
-def execution_path_check(client, settings, live: dict, seen_ids: set[str]) -> dict:
-    """Prove the signed WRITE path works without taking a position.
+def execution_path_check(client, settings, live: dict, seen_ids: set[str],
+                        slate: list | None = None) -> dict:
+    """Prove the signed WRITE path works on the real demo venue, without a
+    position and without a P&L claim.
 
-    Places one 1-contract YES limit order 5c BELOW the best bid on the most
-    liquid tradeable demo market (so it rests unfilled), confirms the exchange
-    accepted it, then cancels it. Clearly labelled: this is an execution-path
-    validation, not a strategy position, and it is excluded from all P&L.
+    The demo order books are empty (no bids/asks at all), so there is no price
+    to cross. We therefore post a 1-contract YES BID at a deliberately cheap
+    price on a real, open demo market, confirm the exchange accepted it (201),
+    then cancel it by order id with its market ticker. If the bid rests unfilled
+    and the cancel succeeds, the write path is verified and nothing is held.
     """
     out = {"attempted": False, "status": "skipped", "detail": ""}
     if not settings.has_credentials:
         out["detail"] = "no demo credentials"
         return out
-    candidates = [m for m in (live.get("tradeable") or [])
-                  if isinstance(m.get("yes_bid"), int) and m["yes_bid"] >= 10
-                  and (m.get("yes_ask") is None or m["yes_ask"] - m["yes_bid"] <= 20)]
-    if not candidates:
-        out["detail"] = "no tradeable demo market with a usable quote"
+    pool = [m for m in (live.get("first_open") or []) if m.get("ticker")]
+    if not pool:
+        out["detail"] = "no open demo market found to exercise the write path"
         return out
-    m = candidates[0]
-    price = max(1, int(m["yes_bid"]) - 5)
+    # prefer a market whose ticker/title mentions tonight's teams
+    teams = [t for pair in (slate or []) for t in pair]
+    def score(m: dict) -> int:
+        blob = f"{m.get('ticker','')} {m.get('title','')}".upper()
+        return sum(1 for t in teams if t in blob)
+    pool.sort(key=lambda m: (-score(m), 0 if "KXNBAGAME" in str(m.get("ticker")) else 1))
+    m = pool[0]
+    price = 10                      # deliberately cheap resting bid
     out.update({"attempted": True, "ticker": m["ticker"], "side": "yes",
                 "price_cents": price, "qty": 1,
+                "market_title": m.get("title", ""),
                 "market_quote": {"yes_bid": m.get("yes_bid"),
                                  "yes_ask": m.get("yes_ask"),
                                  "volume": m.get("volume")}})
     r = client.place_order(m["ticker"], "yes", price, 1, settings.slate_date, seen_ids)
     out["status"] = r.status
     out["detail"] = r.detail
-    order = (r.data or {}).get("order", {}) if r.status == "ok" else {}
-    oid = order.get("order_id")
+    out["http_body"] = json.dumps(r.data)[:400]
+    oid = (r.data or {}).get("order_id")
     out["order_id"] = oid
-    if r.status == "ok":
-        c = client.cancel_order(oid, m["ticker"]) if oid else None
-        out["cancel_status"] = getattr(c, "status", "no_order_id")
-        out["cancel_detail"] = getattr(c, "detail", "")
-        if out["cancel_status"] == "ok":
+    if r.status == "ok" and oid:
+        c = client.cancel_order(oid, m["ticker"])
+        out["cancel_status"] = c.status
+        out["cancel_detail"] = c.detail
+        if c.status == "ok":
             out["status"] = "accepted_and_cancelled"
+        else:
+            out["status"] = "accepted_cancel_failed"
     return out
 
 # -------------------------------------------------------- backtest layer ----
@@ -472,7 +482,8 @@ def run(settings: Settings | None = None) -> dict:
     exec_check = {"attempted": False, "status": "skipped",
                   "detail": "demo unreachable"}
     if conn["auth_ok"] and os.environ.get("PIPELINE_EXEC_CHECK", "1") == "1":
-        exec_check = execution_path_check(client, settings, live, seen_ids)
+        exec_check = execution_path_check(client, settings, live, seen_ids,
+                                          [(m["home"], m["away"]) for m in markets])
         changes.append(f"Execution-path validation: {exec_check.get('status')} "
                        f"({exec_check.get('ticker','-')} @ "
                        f"{exec_check.get('price_cents','-')}c, qty 1, "
