@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798233107.3088272,
-  "finished_at": 1798233108.157077,
+  "started_at": 1798233945.6498666,
+  "finished_at": 1798234027.5218534,
   "games_evaluated": 6,
   "trades_placed_this_run": 0,
   "trades_total": 1,
@@ -15,20 +15,22 @@
   "ledger_records": 2,
   "auth_check": {
     "authenticated": false,
-    "simulated": true,
+    "simulated": false,
     "balance": {
-      "simulated": true,
-      "path": "/portfolio/balance",
-      "payload": {}
+      "ok": false,
+      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
+      "http_status": 401,
+      "response_body": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
     },
     "positions": {
-      "simulated": true,
-      "path": "/portfolio/positions",
-      "payload": {}
+      "ok": false,
+      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions",
+      "http_status": 401,
+      "response_body": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
     },
-    "checked_at": 1798233107.4562833
+    "checked_at": 1798234026.7975612
   },
-  "limitations_logged": 4,
+  "limitations_logged": 3,
   "time_price_events": 5,
   "backtest_games": 26,
   "backtest_trades": 12,

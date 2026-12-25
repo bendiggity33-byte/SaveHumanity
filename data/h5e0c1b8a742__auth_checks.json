@@ -27,6 +27,36 @@
       "authenticated": false,
       "simulated": true,
       "message": "No credentials in this runtime; running in labelled simulated mode."
+    },
+    {
+      "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "demo_only": true,
+      "key_id_present": true,
+      "private_key_present": true,
+      "key_id_suffix": "974f",
+      "key_material": {
+        "present": true,
+        "length": 64,
+        "contains_begin": false,
+        "has_newlines": false,
+        "looks_base64": true,
+        "compact_length": 64
+      },
+      "private_key_parses": true,
+      "authenticated": false,
+      "simulated": false,
+      "balance": {
+        "ok": false,
+        "error": "HTTPError: 401 Client Error: Unauthorized for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
+        "http_status": 401,
+        "response_body": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
+      },
+      "positions": {
+        "ok": false,
+        "error": "HTTPError: 401 Client Error: Unauthorized for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions",
+        "http_status": 401,
+        "response_body": "{\"error\":{\"code\":\"authentication_error\",\"message\":\"We could not authenticate your request\",\"details\":\"INCORRECT_API_KEY_SIGNATURE\"}}"
+      }
     }
   ]
 }
