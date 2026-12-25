@@ -108,3 +108,15 @@ class TestKalshiPriceWeatherHash(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class TestReportRanking(unittest.TestCase):
+    def test_rejected_counterfactual_excluded_from_roi_ranking(self):
+        from savehumanity.reports import rank_event_types, rank_trades
+        trades=[
+            {"trade_id":"A","event_type":"NBA_full_game","settlement":"SETTLED","stake_usd":10,"entry_price":0.5,"contracts":20,"won":True,"model_p":0.6},
+            {"trade_id":"B","event_type":"NBA_full_game","settlement":"SETTLED","stake_usd":0,"entry_price":0.5,"contracts":0,"won":False,"model_p":0.6},
+        ]
+        ranked=rank_trades([dict(t) for t in trades])
+        self.assertEqual([t["trade_id"] for t in ranked],["A"])
+        ev=rank_event_types(ranked)
+        self.assertEqual(ev[0]["n"],1); self.assertEqual(ev[0]["stake"],10)

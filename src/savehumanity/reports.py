@@ -23,7 +23,7 @@ def rank_trades(trades: list[dict]) -> list[dict]:
 def rank_event_types(trades: list[dict]) -> list[dict]:
     agg = {}
     for t in trades:
-        if t.get("settlement") != "SETTLED": continue
+        if t.get("settlement") != "SETTLED" or float(t.get("stake_usd") or 0) <= 0: continue
         k = t.get("event_type","unknown"); a = agg.setdefault(k, {"event_type":k,"n":0,"wins":0,"pnl":0.0,"stake":0.0,"brier_sum":0.0})
         a["n"] += 1; a["wins"] += 1 if t.get("won") else 0
         a["pnl"] += float(t.get("_pnl_usd") or 0); a["stake"] += float(t.get("stake_usd") or 0)

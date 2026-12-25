@@ -1,9 +1,9 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-_Generated: 2026-12-25T21:09:32.796779+00:00_  
+_Generated: 2026-12-25T21:10:09.283237+00:00_  
 _SAMPLE mode: deterministic SYNTHETIC universe for end-to-end verification. NOT official data. No Kalshi order sent (dry-run default)._
 
-**Ledger verification:** `{'ok': True, 'entries': 6, 'tip_hash': '349fb2c8b38d84826b6793505d778ac763f1dcbff55bb77befab37a284a745b8'}`
+**Ledger verification:** `{'ok': True, 'entries': 6, 'tip_hash': '23f6bcbd2cad6b90e715cb9af3534a5d987991ce777df10b1b7bcd586c9b5f04'}`
 
 ## Headline confidence rule
 Projections publish **estimator disagreement** as the headline; the blend is shown underneath only. Bet surface = gated trades only (≥75% of applicable gates + hard gates). Projection and bet surfaces are never mixed.
@@ -22,7 +22,7 @@ Projections publish **estimator disagreement** as the headline; the blend is sho
 
 | Event type | n | Wins | Win% | Stake $ | PnL $ | ROI | Brier |
 |---|---|---|---|---|---|---|---|
-| NFL_full_game | 2 | 1 | 50.0% | 10.00 | 7.00 | 70.0% | 0.2679 |
+| NFL_full_game | 1 | 1 | 100.0% | 10.00 | 7.00 | 70.0% | 0.1812 |
 | NBA_full_game | 4 | 2 | 50.0% | 40.00 | -11.00 | -27.5% | 0.2703 |
 
 ## Every opportunity — reasoning (accepted AND rejected)
