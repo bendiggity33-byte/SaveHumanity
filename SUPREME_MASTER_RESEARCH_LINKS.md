@@ -528,6 +528,15 @@ Parallel implementation merged 2026-12-25 under `savehumanity/arena_d6aa/` (self
 - Workflows: `tests.yml`, `kalshi-auth-check.yml`, `daily-slate.yml`, `live-tracking.yml`, `pages.yml` (commands point at `savehumanity.arena_d6aa.cli`)
 - Governance docs from that session: `LIMITATIONS_AND_FLAGGED_REVIEW.md`, `PROJECT_BOARD.md`, `RESEARCH_LOG.md` (note: `SCIENTIFIC_METHOD.md` / `SUGGESTIONS_AND_CHANGES.md` at root are main's versions from the parallel build)
 
+## Session arena/98297a21 addition (2026-12-25)
+Canonical consolidation on branch `arena/98297a21-savehumanity` (claim: [#68](https://github.com/bendiggity33-byte/SaveHumanity/issues/68)):
+
+- Session log: [`SESSION_LOG__sh98297a21.md`](./SESSION_LOG__sh98297a21.md)
+- Canonical workflow (auth-check → collect/live → gated demo trades → reports): [`.github/workflows/canonical-cycle__sh98297a21.yml`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/98297a21-savehumanity/.github/workflows/canonical-cycle__sh98297a21.yml)
+- Regression tests: [`tests/test_canonical__sh98297a21.py`](./tests/test_canonical__sh98297a21.py)
+- Fixed: `savehumanity/__main__.py` entrypoint, CreateOrder-V2 client (`savehumanity/kalshi_client.py`), NO-side exit pricing (`savehumanity/exits.py`), live-ingest continuation + linkage-preserving upsert (`savehumanity/pipeline.py`, `savehumanity/kalshi_markets.py`)
+- Dashboard (projection/bet split): https://bendiggity33-byte.github.io/SaveHumanity/ · Trade analysis: [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](./reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · Rankings: [`reports/RANKINGS.md`](./reports/RANKINGS.md)
+
 ## Session arena/8b3f8f36-savehumanity — PR #60
 
 Stdlib-only parallel system (hashed filenames; blob links on branch

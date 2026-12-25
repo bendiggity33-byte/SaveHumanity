@@ -105,7 +105,29 @@ class KalshiClient:
             h["KALSHI-ACCESS-SIGNATURE"] = self._signer(msg)
         return h
 
+    # Retry policy (session sh98297a21, after a live HTTP 429 on
+    # GET /portfolio/balance in the canonical Actions cycle 2026-12-25):
+    # idempotent GETs retry on 429/5xx with exponential backoff; POSTs are
+    # NEVER retried automatically (duplicate-order risk) — callers retry
+    # with the same deterministic client_order_id instead.
+    _RETRY_STATUSES = (429, 500, 502, 503, 504)
+    _MAX_GET_ATTEMPTS = 4
+    _BACKOFF_BASE_S = 1.0
+
     def request(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
+        attempts = self._MAX_GET_ATTEMPTS if method.upper() == "GET" else 1
+        last_exc: Exception | None = None
+        for attempt in range(attempts):
+            try:
+                return self._request_once(method, path, body, signed)
+            except KalshiError as e:
+                last_exc = e
+                if attempt + 1 >= attempts or e.status not in self._RETRY_STATUSES:
+                    raise
+                time.sleep(self._BACKOFF_BASE_S * (2 ** attempt))
+        raise last_exc  # unreachable; keeps type-checkers happy
+
+    def _request_once(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
         url = f"{self.base_url}{path}"
         headers = self._headers(method, path) if signed else {"Accept": "application/json"}
         data = json.dumps(body).encode() if body is not None else None
@@ -163,9 +185,25 @@ class KalshiClient:
     def get_orders(self, *, status="resting") -> dict:
         return self.request("GET", f"/portfolio/orders?status={status}")
 
+    # CreateOrder V2 book-side mapping (verified against the official Kalshi
+    # API docs, 2026-12-25 session sh98297a21): the legacy
+    # POST /portfolio/orders endpoint (action/side/count/yes_price cents) was
+    # REMOVED in June 2026. The canonical endpoint is
+    # POST /portfolio/events/orders with a single bid/ask book:
+    #   buy YES / sell NO  -> side="bid"   buy NO / sell YES -> side="ask"
+    # price is ALWAYS in Yes terms as a dollar string; count is a
+    # fixed-point string; time_in_force + self_trade_prevention_type required.
+    _V2_SIDE = {("buy", "yes"): "bid", ("sell", "no"): "bid",
+                ("buy", "no"): "ask", ("sell", "yes"): "ask"}
+
     def place_order(self, *, ticker: str, action: str, side: str, count: int,
                     yes_price_cents: int, client_order_id: str,
-                    time_in_force: str = "good_till_cancelled") -> dict:
+                    time_in_force: str = "good_till_canceled") -> dict:
+        """Place a limit order via CreateOrder V2. ``yes_price_cents`` is the
+        YES-side price in cents (1..99) — for NO-side exposure pass
+        ``100 - held_price_cents``; callers dealing in held-side prices must
+        convert first (see exits.apply_exit). Returns a normalized envelope
+        ``{"order": {...}}`` regardless of the wire shape."""
         if ALLOW_REAL_MONEY and not self.allow_live_trading:
             raise KalshiError("real-money trading is disabled by project policy")
         if "demo" not in self.base_url:
@@ -174,10 +212,17 @@ class KalshiClient:
             raise KalshiError(f"invalid action/side: {action}/{side}")
         if count <= 0 or not (1 <= yes_price_cents <= 99):
             raise KalshiError("invalid count/price for Kalshi contracts (cents 1..99)")
-        body = {"ticker": ticker, "action": action, "side": side, "count": count,
-                "yes_price": yes_price_cents, "type": "limit",
-                "time_in_force": time_in_force, "client_order_id": client_order_id}
-        return self.request("POST", "/portfolio/orders", body=body)
+        tif = "good_till_canceled" if time_in_force == "good_till_cancelled" else time_in_force
+        body = {"ticker": ticker, "side": self._V2_SIDE[(action, side)],
+                "count": f"{int(count)}.00",
+                "price": f"{yes_price_cents / 100.0:.4f}",
+                "time_in_force": tif,
+                "self_trade_prevention_type": "taker_at_cross",
+                "client_order_id": client_order_id}
+        resp = self.request("POST", "/portfolio/events/orders", body=body)
+        if isinstance(resp, dict) and "order" not in resp and resp.get("order_id"):
+            resp = {"order": resp}  # V2 responses may be flat; normalize
+        return resp
 
     def auth_check(self) -> dict:
         """First step of every live run: prove credentials WITHOUT trading."""
@@ -209,7 +254,7 @@ class MockKalshiTransport:
             return 200, {"balance": self.balance_cents, "updated_ts": int(time.time())}
         if method == "GET" and path.startswith("/portfolio/orders"):
             return 200, {"orders": list(self.orders.values())}
-        if method == "POST" and path == "/portfolio/orders":
+        if method == "POST" and path in ("/portfolio/orders", "/portfolio/events/orders"):
             payload = json.loads(body.decode())
             coid = payload.get("client_order_id")
             if coid in self.orders:

@@ -12,6 +12,45 @@
       "settlement_rule": "settled from the official per-game final score feed; yes = quoted team wins",
       "frozen_at": 1798232942.0360336,
       "frozen_before_first_bet": true
+    },
+    {
+      "strategy_id": "full-game-sim-v1::NFL",
+      "signal": "blend of pace/possession estimator and market-anchored rating estimator",
+      "thresholds": {
+        "gate_pass_fraction": 0.75,
+        "min_edge": 0.03,
+        "disagreement_max": 0.08
+      },
+      "universe": "NFL full-game moneyline",
+      "settlement_rule": "settled from the official per-game final score feed; yes = quoted team wins",
+      "frozen_at": 1798240457.1646185,
+      "frozen_before_first_bet": true
+    },
+    {
+      "strategy_id": "full-game-sim-v1::NCAA_FOOTBALL",
+      "signal": "blend of pace/possession estimator and market-anchored rating estimator",
+      "thresholds": {
+        "gate_pass_fraction": 0.75,
+        "min_edge": 0.03,
+        "disagreement_max": 0.08
+      },
+      "universe": "NCAA_FOOTBALL full-game moneyline",
+      "settlement_rule": "settled from the official per-game final score feed; yes = quoted team wins",
+      "frozen_at": 1798240458.4426746,
+      "frozen_before_first_bet": true
+    },
+    {
+      "strategy_id": "full-game-sim-v1::NCAA_WOMENS_BASKETBALL",
+      "signal": "blend of pace/possession estimator and market-anchored rating estimator",
+      "thresholds": {
+        "gate_pass_fraction": 0.75,
+        "min_edge": 0.03,
+        "disagreement_max": 0.08
+      },
+      "universe": "NCAA_WOMENS_BASKETBALL full-game moneyline",
+      "settlement_rule": "settled from the official per-game final score feed; yes = quoted team wins",
+      "frozen_at": 1798240459.536362,
+      "frozen_before_first_bet": true
     }
   ]
 }

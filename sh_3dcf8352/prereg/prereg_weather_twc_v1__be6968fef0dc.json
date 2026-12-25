@@ -1,0 +1,15 @@
+{
+  "prereg_id": "PREREG-WEATHER-TWC-V1",
+  "created_utc": "2026-12-25T15:00:00Z",
+  "universe": "Kalshi daily temperature markets KXHIGHNY, KXHIGHCHI, KXHIGHDEN, KXHIGHLAX",
+  "signal": "Live contract-verified TWC station obs + NWS CLI day-boundary check + METAR running max lock",
+  "thresholds": {
+    "min_buffer_deg_f": 1.0,
+    "min_gate_ratio": 0.75,
+    "require_live_rules_text": true
+  },
+  "sizing_rule": "Max 0.50 units per city-day bracket",
+  "settlement_rule": "First non-preliminary value on The Weather Company Kalshi portal (weather.com/kalshi) for named CLI station (e.g. CLIMDW, NOT KORD)",
+  "freeze_sha256": "14703d922686781cca5ad07052dd4bda3fad5c8090ffbf4dccec995868ca406a",
+  "frozen": true
+}

@@ -1,0 +1,344 @@
+{
+  "updated_utc": "2026-12-25T23:08:00Z",
+  "nba_2026_27_three_table_stats": {
+    "SAS": {
+      "record": "26-6",
+      "trad_ppg": 116.3,
+      "opp_ppg": 105.9,
+      "ortg": 118.5,
+      "drtg": 108.4,
+      "nrtg": 10.2,
+      "adj_nrtg": 10.2,
+      "pace": 97.5,
+      "ts_pct": 57.4,
+      "threep_ar": 41.6,
+      "source_url": "https://app.hooplifenba.com/nba/stats/teams?view=advanced"
+    },
+    "NYK": {
+      "record": "15-15",
+      "trad_ppg": 109.0,
+      "opp_ppg": 107.1,
+      "ortg": 114.34,
+      "drtg": 112.11,
+      "nrtg": 2.23,
+      "adj_nrtg": 1.12,
+      "pace": 95.5,
+      "ts_pct": 56.5,
+      "threep_ar": 40.1,
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027_ratings.html"
+    },
+    "BOS": {
+      "record": "22-8",
+      "trad_ppg": 113.8,
+      "opp_ppg": 104.7,
+      "ortg": 117.44,
+      "drtg": 108.05,
+      "nrtg": 9.4,
+      "adj_nrtg": 8.34,
+      "pace": 95.9,
+      "ts_pct": 57.7,
+      "threep_ar": 49.5,
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027_ratings.html"
+    },
+    "MIN": {
+      "record": "21-10",
+      "trad_ppg": 115.9,
+      "opp_ppg": 108.8,
+      "ortg": 115.97,
+      "drtg": 108.9,
+      "nrtg": 7.07,
+      "adj_nrtg": 6.06,
+      "pace": 98.8,
+      "ts_pct": 58.1,
+      "threep_ar": 40.5,
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027_ratings.html"
+    },
+    "LAL": {
+      "record": "23-7",
+      "trad_ppg": 117.4,
+      "opp_ppg": 112.4,
+      "ortg": 118.59,
+      "drtg": 113.77,
+      "nrtg": 4.83,
+      "adj_nrtg": 4.02,
+      "pace": 98.0,
+      "ts_pct": 60.2,
+      "threep_ar": 45.3,
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027_ratings.html"
+    },
+    "OKC": {
+      "record": "16-14",
+      "trad_ppg": 113.3,
+      "opp_ppg": 110.9,
+      "ortg": 116.67,
+      "drtg": 114.36,
+      "nrtg": 2.32,
+      "adj_nrtg": 1.46,
+      "pace": 96.4,
+      "ts_pct": 56.7,
+      "threep_ar": 35.5,
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027_ratings.html"
+    },
+    "MIA": {
+      "record": "20-10",
+      "trad_ppg": 118.8,
+      "opp_ppg": 117.1,
+      "ortg": 116.97,
+      "drtg": 115.16,
+      "nrtg": 1.81,
+      "adj_nrtg": 0.97,
+      "pace": 100.6,
+      "ts_pct": 58.9,
+      "threep_ar": 45.9,
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027_ratings.html"
+    },
+    "DEN": {
+      "record": "16-12",
+      "trad_ppg": 116.0,
+      "opp_ppg": 114.8,
+      "ortg": 116.63,
+      "drtg": 115.58,
+      "nrtg": 1.05,
+      "adj_nrtg": 1.21,
+      "pace": 98.8,
+      "ts_pct": 59.6,
+      "threep_ar": 37.7,
+      "source_url": "https://www.basketball-reference.com/leagues/NBA_2027_ratings.html"
+    },
+    "GSW": {
+      "record": "15-15",
+      "trad_ppg": 113.2,
+      "opp_ppg": 113.7,
+      "ortg": 116.3,
+      "drtg": 116.9,
+      "nrtg": -0.5,
+      "adj_nrtg": -0.5,
+      "pace": 97.3,
+      "ts_pct": 58.0,
+      "threep_ar": 47.8,
+      "source_url": "https://app.hooplifenba.com/nba/stats/teams?view=advanced"
+    },
+    "PHI": {
+      "record": "19-11",
+      "trad_ppg": 110.3,
+      "opp_ppg": 112.4,
+      "ortg": 114.1,
+      "drtg": 116.3,
+      "nrtg": -2.2,
+      "adj_nrtg": -2.2,
+      "pace": 96.6,
+      "ts_pct": 56.7,
+      "threep_ar": 38.5,
+      "source_url": "https://app.hooplifenba.com/nba/stats/teams?view=advanced"
+    }
+  },
+  "recut_dec25_matchups": [
+    {
+      "game_id": "NBA-20261225-SAS-NYK",
+      "matchup": "SAS @ NYK",
+      "away_adj_nrtg": 10.2,
+      "home_adj_nrtg": 1.12,
+      "expected_pace": 96.5,
+      "recut_home_margin_raw": -7.43,
+      "recut_home_margin_inj_adj": -6.33,
+      "recut_total_pts": 218.7,
+      "market_total_pts": 212.5,
+      "total_delta_vs_market": 6.2,
+      "away_ts_pct": 57.4,
+      "home_ts_pct": 56.5
+    },
+    {
+      "game_id": "NBA-20261225-MIA-BOS",
+      "matchup": "MIA @ BOS",
+      "away_adj_nrtg": 0.97,
+      "home_adj_nrtg": 8.34,
+      "expected_pace": 98.25,
+      "recut_home_margin_raw": 8.97,
+      "recut_home_margin_inj_adj": 8.97,
+      "recut_total_pts": 224.8,
+      "market_total_pts": 226.5,
+      "total_delta_vs_market": -1.7,
+      "away_ts_pct": 58.9,
+      "home_ts_pct": 57.7
+    },
+    {
+      "game_id": "NBA-20261225-PHI-LAL",
+      "matchup": "PHI @ LAL",
+      "away_adj_nrtg": -2.2,
+      "home_adj_nrtg": 4.02,
+      "expected_pace": 97.3,
+      "recut_home_margin_raw": 7.75,
+      "recut_home_margin_inj_adj": 3.65,
+      "recut_total_pts": 225.1,
+      "market_total_pts": 219.5,
+      "total_delta_vs_market": 5.6,
+      "away_ts_pct": 56.7,
+      "home_ts_pct": 60.2
+    },
+    {
+      "game_id": "NBA-20261225-OKC-MIN",
+      "matchup": "OKC @ MIN",
+      "away_adj_nrtg": 1.46,
+      "home_adj_nrtg": 6.06,
+      "expected_pace": 97.6,
+      "recut_home_margin_raw": 6.15,
+      "recut_home_margin_inj_adj": 6.95,
+      "recut_total_pts": 222.5,
+      "market_total_pts": 223.5,
+      "total_delta_vs_market": -1.0,
+      "away_ts_pct": 56.7,
+      "home_ts_pct": 58.1
+    },
+    {
+      "game_id": "NBA-20261225-DEN-GSW",
+      "matchup": "DEN @ GSW",
+      "away_adj_nrtg": 1.21,
+      "home_adj_nrtg": -0.5,
+      "expected_pace": 98.05,
+      "recut_home_margin_raw": -0.17,
+      "recut_home_margin_inj_adj": -2.87,
+      "recut_total_pts": 228.2,
+      "market_total_pts": 236.5,
+      "total_delta_vs_market": -8.3,
+      "away_ts_pct": 59.6,
+      "home_ts_pct": 58.0
+    }
+  ],
+  "weather_regime_benchmarks": [
+    {
+      "study": "Crosier (arXiv:2609.23969, Sep 2026)",
+      "sample": "7,590 city-days (7 US cities, 2021\u20132026)",
+      "key_finding": "Kalshi beats NBM by 10% RMSE at T-24h (2.4\u00b0F vs 2.7\u00b0F) & 11% at target morning (1.9\u00b0F vs 2.1\u00b0F). NBM travels 4x farther toward Kalshi than Kalshi toward NBM.",
+      "trading_implication": "Never bet raw NWS/NBM deltas against the ladder; anchor heavily to market implied mean (w_market >= 0.50).",
+      "source_url": "https://arxiv.org/pdf/2609.23969"
+    },
+    {
+      "study": "Kalshi Research \u2014 Hedging Climate Risk (Aug 2026)",
+      "sample": "69,600\u201373,300 resolved daily weather contracts",
+      "key_finding": "Favorite hit-rate rises sharply by horizon: T-24h 83.3% \u2192 T-12h 88.3% \u2192 T-4h 97.7% \u2192 T-1h 98.6% \u2192 Close 98.7%.",
+      "trading_implication": "Maximum mispricing window is T-24h to T-6h; T-4h+ is terminal convergence with asymmetric jump risk.",
+      "source_url": "https://kalshi.com/research/insights/hedging-climate-risk"
+    },
+    {
+      "study": "OddsReference Weather Convergence Study (Apr 2026)",
+      "sample": "804,248 hypothetical trades / 1,506 NYC high-temp events",
+      "key_finding": "Rank-1 bracket jumps 50\u00a2 (T-6h) \u2192 70\u00a2 (T-4h). 2\u00b0F NWS revision moves price 1\u20132\u00a2 at T-12h vs 4\u20136\u00a2 at T-3h. Typical update moves 1\u20133\u00a2 vs 3\u20133.5\u00a2 round-trip taker fees.",
+      "trading_implication": "Taker orders lose to fees on typical NWS updates; V2 post_only maker limit orders are mandatory (G09).",
+      "source_url": "https://oddsreference.com/predictions/research/weather-price-convergence"
+    },
+    {
+      "study": "kalshi-weather Regime Decay Backtest (Oct 2026)",
+      "sample": "1,368 days across Regimes A (2022\u201325), B (2023\u201325), C (2023\u201326)",
+      "key_finding": "Mean bracket spread compressed 15.2\u00a2 (2023) \u2192 4.9\u00a2 (2026). Standalone NWS edge decayed +2.9\u00a2 (2023) \u2192 +1.3\u00a2 (2025) \u2192 -1.5\u00a2 (2026, t=-4.1).",
+      "trading_implication": "Only trade regime-C weather when forecast disagreement spikes (>2.5\u00b0F cold-front timing) AND post_only fill clears fee buffer.",
+      "source_url": "https://github.com/Deivid-Negoita/kalshi-weather"
+    }
+  ],
+  "weather_horizon_sensitivity": [
+    {
+      "horizon": "T-24h",
+      "nws_revision_f": 2.0,
+      "expected_price_move_usd": 0.012,
+      "kalshi_benchmark_acc_pct": 83.3,
+      "entry_price_usd": 0.5,
+      "raw_edge_usd": 0.012,
+      "taker_fee_rt_usd": 0.032,
+      "maker_fee_rt_usd": 0.01,
+      "taker_net_ev_usd": -0.02,
+      "maker_net_ev_usd": 0.002,
+      "taker_viable": false,
+      "maker_viable": false,
+      "recommended_order_mode": "SKIP_BELOW_FEE_BUFFER"
+    },
+    {
+      "horizon": "T-12h",
+      "nws_revision_f": 2.0,
+      "expected_price_move_usd": 0.018,
+      "kalshi_benchmark_acc_pct": 88.3,
+      "entry_price_usd": 0.5,
+      "raw_edge_usd": 0.018,
+      "taker_fee_rt_usd": 0.032,
+      "maker_fee_rt_usd": 0.01,
+      "taker_net_ev_usd": -0.014,
+      "maker_net_ev_usd": 0.008,
+      "taker_viable": false,
+      "maker_viable": false,
+      "recommended_order_mode": "SKIP_BELOW_FEE_BUFFER"
+    },
+    {
+      "horizon": "T-6h",
+      "nws_revision_f": 3.0,
+      "expected_price_move_usd": 0.065,
+      "kalshi_benchmark_acc_pct": 94.0,
+      "entry_price_usd": 0.5,
+      "raw_edge_usd": 0.065,
+      "taker_fee_rt_usd": 0.032,
+      "maker_fee_rt_usd": 0.01,
+      "taker_net_ev_usd": 0.033,
+      "maker_net_ev_usd": 0.055,
+      "taker_viable": true,
+      "maker_viable": true,
+      "recommended_order_mode": "POST_ONLY_MAKER"
+    },
+    {
+      "horizon": "T-4h",
+      "nws_revision_f": 2.5,
+      "expected_price_move_usd": 0.055,
+      "kalshi_benchmark_acc_pct": 97.7,
+      "entry_price_usd": 0.5,
+      "raw_edge_usd": 0.055,
+      "taker_fee_rt_usd": 0.032,
+      "maker_fee_rt_usd": 0.01,
+      "taker_net_ev_usd": 0.023,
+      "maker_net_ev_usd": 0.045,
+      "taker_viable": true,
+      "maker_viable": true,
+      "recommended_order_mode": "POST_ONLY_MAKER"
+    },
+    {
+      "horizon": "T-3h",
+      "nws_revision_f": 2.0,
+      "expected_price_move_usd": 0.05,
+      "kalshi_benchmark_acc_pct": 98.1,
+      "entry_price_usd": 0.5,
+      "raw_edge_usd": 0.05,
+      "taker_fee_rt_usd": 0.032,
+      "maker_fee_rt_usd": 0.01,
+      "taker_net_ev_usd": 0.018,
+      "maker_net_ev_usd": 0.04,
+      "taker_viable": true,
+      "maker_viable": true,
+      "recommended_order_mode": "POST_ONLY_MAKER"
+    }
+  ],
+  "cross_asset_time_price_matrix": [
+    {
+      "asset_class": "Kalshi Weather (High-Temp Ladder)",
+      "horizon_decay_profile": "Slow until T-6h (50\u00a2), steep T-6h\u2192T-4h (70\u00a2), 97.7% accurate by T-4h",
+      "typical_catalyst_jump_usd": "$0.04\u2013$0.08 (3\u00b0F cold-front shift at T-3h to T-6h)",
+      "round_trip_fee_drag_usd": "$0.030\u2013$0.035 (taker) vs $0.00\u2013$0.012 (post_only maker)",
+      "recommended_execution": "post_only maker limit only; skip tight <4\u00a2 regimes"
+    },
+    {
+      "asset_class": "NBA Full-Game ML (Injury-Sensitive)",
+      "horizon_decay_profile": "Step-function repricing at 1:30\u20134:30 PM ET PDF injury revisions",
+      "typical_catalyst_jump_usd": "$0.10\u2013$0.22 (e.g., Luka Doncic Out, Chet/Edwards Out)",
+      "round_trip_fee_drag_usd": "$0.014\u2013$0.035 (quadratic p*(1-p) fee curve)",
+      "recommended_execution": "Hash-stamped pre-tip entry; monitor injury PDF diff cron"
+    },
+    {
+      "asset_class": "NFL Wind Totals (Outdoor Weather-Linked)",
+      "horizon_decay_profile": "Gradual drift T-48h\u2192T-3h as HRRR wind gusts stabilize >15 mph",
+      "typical_catalyst_jump_usd": "$0.06\u2013$0.14 (sustained wind crossing 18\u201320 mph threshold)",
+      "round_trip_fee_drag_usd": "$0.014\u2013$0.035",
+      "recommended_execution": "Pre-registered wind-under trigger (e.g., GB@CHI 20 mph \u2192 Total 40 WIN)"
+    },
+    {
+      "asset_class": "Crypto / Macro Binary Events (BTC, Fed, CPI)",
+      "horizon_decay_profile": "Continuous Brownian diffusion + discontinuous release-second cliffs",
+      "typical_catalyst_jump_usd": "$0.12\u2013$0.45 (FOMC surprise, CPI miss, BTC breakout)",
+      "round_trip_fee_drag_usd": "$0.015\u2013$0.035",
+      "recommended_execution": "Track 24/7 WebSocket tick log; avoid market orders during spikes"
+    }
+  ]
+}
