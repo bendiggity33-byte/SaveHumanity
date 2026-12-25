@@ -11,6 +11,7 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
 - **New analysis surfaces:** `reports/PRICE_TIME_RESEARCH.md` (move audit, book-quality audit, time-to-close volatility, 5 hypotheses), `reports/RANKINGS.md` (event-type ranking at settled-n=0, gate funnel, single/two-gate repair counterfactual that never patches a hard gate), `docs/integrity.html` (new dashboard page).
 - **New tests:** [tests/test_price_move_integrity__sh385f96.py](tests/test_price_move_integrity__sh385f96.py) — 7 tests, all passing; full suite green after the registry rebuild.
 - Gate reality: 80 signals, **0 bets allowed**; PROVENANCE alone would unlock 30 (37.5%), no second gate binds; NBA mean EV −$0.0798 (negative EV is a finding, not a bug to hide).
+- **Live verification (Actions, real demo API, run 51866276267):** 4,316 markets ingested, 162 with a two-sided book, 3,690 bid0/ask0, 246 bid0/ask100 → ticks written 162, **all live-book, 0 without a mid**. Confirms the 96% dead-book rate on fresh data and that the fix works end-to-end. Probe report is a self-updating comment on Issue #87 (agent sandboxes cannot read Actions logs/artifacts).
 - Demo trades placed this session: **0** — PROVENANCE still fails (official ingest has never landed) and sandbox egress to `*.kalshi.co` is blocked (TLS EOF). Last verified read-only auth: 2026-12-25T21:32:34Z.
 - Canonical workflow `51864640502` stayed `in_progress` (stale runner) — no claim of a green canonical cycle.
 

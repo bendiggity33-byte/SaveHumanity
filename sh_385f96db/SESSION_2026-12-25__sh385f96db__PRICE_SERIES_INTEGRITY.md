@@ -95,7 +95,32 @@ Historical rows are retained as audit trail (never deleted) and are excluded fro
 
 ---
 
-## 4. Live-trading state (unchanged, and why)
+## 4. LIVE verification (GitHub Actions → real Kalshi DEMO API, 2026-12-25T23:50Z)
+
+The fix was verified against the live demo API, not just fixtures. Workflow:
+`.github/workflows/price-integrity-probe__sh385f96db.yml` (read-only, its own concurrency group,
+`permissions: contents: read`), run
+[51866276267](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/51866276267).
+
+| Live probe metric | Value |
+|---|---|
+| Markets ingested this cycle | 4,316 |
+| Markets with a two-sided book | **162 (3.8%)** |
+| Markets with bid 0 / ask 0 | 3,690 (85.5%) |
+| Markets with bid 0 / ask 100¢ | 246 (5.7%) |
+| Ticks written | **162 — every one a live-book quote, 0 without a mid** |
+| Move scan | 162 scanned / 0 logged / 162 `thin_series` (first observation, correctly not a move) |
+
+This closes the loop on the diagnosis: on fresh live data **96.2 % of listed markets have no book**, and before
+this fix every one of them produced a fake $0.00 / $0.50 price every 15 minutes. The probe also confirms the
+Kalshi DEMO API and the Actions secrets work end-to-end (markets were ingested successfully from the runner).
+
+Because agent sandboxes cannot read Actions logs or artifacts (Azure blob egress is blocked), the probe
+publishes its report as a **self-updating, marker-tagged comment on Issue #87** — verified readable via the API.
+
+---
+
+## 5. Live-trading state (unchanged, and why)
 
 - Zero demo trades placed, by design: `PROVENANCE` fails 0/56 on committed signals (official ingest has never
   landed — `stats.nba.com` times out from Actions too, see `LIMITATIONS.md`), and the sandbox has **no egress**
@@ -107,7 +132,7 @@ Historical rows are retained as audit trail (never deleted) and are excluded fro
 
 ---
 
-## 5. Open questions raised by this work (added to `reports/OPEN_QUESTIONS.md` reasoning)
+## 6. Open questions raised by this work (added to `reports/OPEN_QUESTIONS.md` reasoning)
 
 1. With a ~2 % live-book rate, what is the true tradeable universe per cycle? Should the collector follow
    *game-linked* markets only, so ticks concentrate where signal generation happens?
@@ -120,7 +145,7 @@ Historical rows are retained as audit trail (never deleted) and are excluded fro
 
 ---
 
-## 6. Next actions (for the next session, in order)
+## 7. Next actions (for the next session, in order)
 
 1. Confirm the canonical cycle's book-quality table appears in `docs/integrity.html` and that
    `price_move_scan` counters show `open_book > 0` and `logged` small — that is the fix proving itself on live data.
