@@ -1,0 +1,49 @@
+name: SH2 Daily Settlement, Verification & Pages
+on:
+  schedule:
+    - cron: "17 7 * * *"   # daily ~07:17 UTC, after finals settle
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+      - name: Settle from official finals, verify sealed ledger, rebuild report+dashboard+master links
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_TRADING_ENABLED: "0"   # settlement job never places trades
+        run: |
+          python3 src/run_pipeline_sh2e0bb46dd28ff7bf0.py --dry-run | tee daily.log
+          python3 src/build_dashboard_sh25a1e5437c29e97f3.py
+          python3 src/build_master_links_sh2e4f6035fede8a426.py
+      - name: Commit daily artifacts
+        run: |
+          git config user.name "sh2-automation[bot]"
+          git config user.email "sh2-automation@users.noreply.github.com"
+          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "SH2 daily settlement/verification $(date -u +%FT%TZ) [demo-only]"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: daily
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

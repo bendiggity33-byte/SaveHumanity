@@ -1,0 +1,22 @@
+{
+  "entry": "daily parlay legs only; each leg priced naive + rho-adjusted (copula)",
+  "estimators": "hit-rate + Gaussian-copula rho from overlapping dates",
+  "exit": "hold to settlement of the underlying game/prop market",
+  "preregistered_at_epoch": 1798233031.9318697,
+  "preregistration_sha256": "0ab8e5688ad941566921067142c37eaed3b52c438680fe532a58593701ea261f",
+  "settlement_rule": "official player game log / final box score for each leg",
+  "signal": "player cleared prop line in >=9 of last 10 official games",
+  "sizing": "standardized_1unit_confidence_v1 applied to the parlay as one position",
+  "strategy_id": "SH2-PROP-9OF10-001",
+  "thresholds": {
+    "games_window": 10,
+    "min_hit_rate_last10": 0.9
+  },
+  "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAMB",
+    "NCAAWB"
+  ]
+}
