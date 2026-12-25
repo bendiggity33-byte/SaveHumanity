@@ -50,6 +50,7 @@ This index covers only the non-overlapping scope claimed in Issue #6. The shared
 ## Verification and flagged items
 
 - Local synthetic tests and demo generation are verified; see the [change log](CHANGE_LOG__a3998442624d.md).
+- [Final-head Actions run #51849487353](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/51849487353) completed both jobs at the workflow level; the synthetic regression passed. The Kalshi auth step emitted an error annotation, so authentication is **not verified**.
 - The report records **0 eligible candidates and 0 orders**. No real-money or demo trade is claimed.
 - Kalshi authentication, official sports/weather/injury data, WebSocket tracking, live settlement, and shared Pages publication remain flagged for review; see the [limitations register](RESEARCH_LIMITATIONS__40d214f7cef4.md).
-- All 17 GitHub links in this index returned HTTP 200 on 2026-12-25; the integration agent should recheck them after merging into the canonical branch.
+- All GitHub links in this index returned HTTP 200 on 2026-12-25; the integration agent should recheck them after merging into the canonical branch.

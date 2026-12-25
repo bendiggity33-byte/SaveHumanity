@@ -45,6 +45,12 @@ Coordination: [Issue #6](https://github.com/bendiggity33-byte/SaveHumanity/issue
 - Missing/invalid prices and empty histories now fail mandatory gates; positive expected value is mandatory.
 - Injury PDF names preserve the `.pdf` extension and include content/retrieval identity to prevent overwrites.
 
+## CI verification and authentication warning
+
+- Final-head PR #42 Actions run [#51849487353](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/51849487353) completed both jobs at the workflow level; the synthetic regression job passed.
+- The Kalshi auth step emitted an error annotation stating that demo auth did not verify. A green workflow/check result means the workflow executed and handled the failure; it does **not** mean Kalshi authenticated.
+- The run produced sanitized `arena-11840982-auth-status` and synthetic-research artifacts plus a job-summary JSON. This sandbox could not download the Azure-hosted log/artifact archives, so the exact remote auth error remains flagged for manual review.
+
 ## Sources for manual review
 
 - [Kalshi API Keys documentation](https://docs.kalshi.com/getting_started/api_keys)

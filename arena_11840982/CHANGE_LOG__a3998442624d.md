@@ -22,6 +22,7 @@
 - `python3 arena_11840982/research_cli__c6d2f1480360.py demo`: completed with 2 synthetic assessments, 0 eligible candidates, 0 orders, and a valid ledger.
 - Ed25519 pre-sign text and base64 encoding tested with an injected signer; no live signature was claimed.
 - Ledger tamper detection, official-final settlement rules, pre-registration freezing, and PDF non-overwrite behavior tested.
+- Final-head Actions run [#51849487353](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/51849487353): both jobs completed at the workflow level and synthetic regression passed. Kalshi auth emitted an error annotation and remains unverified; see the limitations register.
 
 ### Flagged / not completed
 
