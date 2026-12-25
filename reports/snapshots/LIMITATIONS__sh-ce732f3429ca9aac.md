@@ -1,6 +1,6 @@
 # LIMITATIONS & CONNECTED-TOOL REVIEW LOG
 
-_Generated 2026-12-25 21:11:21Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 21:12:07Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -9,6 +9,7 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 |---|---|---|---|---|---|
 | 1 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
 | 2 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
+| 3 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
 
 ## Standing known limits (documented at build time)
 - Sandbox egress allowlist blocks kalshi.com + official sports hosts (TLS reset observed 2026-12-25): live calls run in GitHub Actions; pipeline degrades gracefully offline.

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T21:11:21Z",
-  "signals": 16,
+  "generated_at": "2026-12-25T21:12:07Z",
+  "signals": 24,
   "bets": 0,
   "trades": 0,
   "latest_sims": [
@@ -59,6 +59,20 @@
       "estimator_b_home_win": 0.5128105877927474,
       "disagreement": 0.108186493982243,
       "final_home_win": 0.5734519173919344
+    },
+    {
+      "game_id": "SEED-NCAA-20261228-GLK-PAC",
+      "estimator_a_home_win": 0.7378189776338702,
+      "estimator_b_home_win": 0.6599317705409,
+      "disagreement": 0.07788720709297015,
+      "final_home_win": 0.6794376870436926
+    },
+    {
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "estimator_a_home_win": 0.5247696736911881,
+      "estimator_b_home_win": 0.6880984411249632,
+      "disagreement": 0.1633287674337751,
+      "final_home_win": 0.5382170287040378
     }
   ]
 }
