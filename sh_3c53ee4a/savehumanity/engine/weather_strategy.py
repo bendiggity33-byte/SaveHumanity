@@ -44,6 +44,36 @@ def prob_threshold_cross(forecast_value: float, threshold: float, *, above: bool
     return clamp(norm_cdf(z) if above else norm_cdf(-z), 0.001, 0.999)
 
 
+def prob_interval_cross(forecast_value: float, lo: float, hi: float, *,
+                        sd: float = DEFAULT_FORECAST_SD_F) -> float:
+    """P(lo <= observed < hi) under Normal(forecast, sd).
+
+    Boundary inclusivity is immaterial under the continuous model; the
+    market's own rules text governs settlement (gate G10)."""
+    if sd <= 0 or hi <= lo:
+        raise ValueError("need sd>0 and hi>lo")
+    p = norm_cdf((hi - forecast_value) / sd) - norm_cdf((lo - forecast_value) / sd)
+    return clamp(p, 0.001, 0.999)
+
+
+def revision_events_interval(old_forecast: list[dict], new_forecast: list[dict], *,
+                             lo: float, hi: float,
+                             sd: float = DEFAULT_FORECAST_SD_F,
+                             value_key: str = "temperature_f") -> list[RevisionEvent]:
+    """Per-valid-time interval-probability revisions between two issues."""
+    def idx(rows: list[dict]) -> dict[str, float]:
+        return {r["start_iso"]: float(r[value_key]) for r in rows
+                if r.get("start_iso") and r.get(value_key) is not None}
+    o, n = idx(old_forecast), idx(new_forecast)
+    out: list[RevisionEvent] = []
+    for t in sorted(set(o) & set(n)):
+        p_old = prob_interval_cross(o[t], lo, hi, sd=sd)
+        p_new = prob_interval_cross(n[t], lo, hi, sd=sd)
+        out.append(RevisionEvent(valid_iso=t, issued_iso="", old_prob=p_old, new_prob=p_new,
+                                 shift=p_new - p_old))
+    return out
+
+
 def revision_events(old_forecast: list[dict], new_forecast: list[dict], *,
                     threshold_value: float, above: bool = True,
                     sd: float = DEFAULT_FORECAST_SD_F,

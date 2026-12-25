@@ -8,8 +8,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from savehumanity.collectors.provenance import Provenance
-from savehumanity.engine.weather_live import parse_threshold, track_weather
-from savehumanity.engine.weather_strategy import score_weather_probs
+from savehumanity.engine.weather_live import parse_interval, parse_threshold, track_weather
+from savehumanity.engine.weather_strategy import prob_interval_cross, score_weather_probs
 from savehumanity.models import MarketQuote
 
 
@@ -159,6 +159,44 @@ class TestThresholdParsing(unittest.TestCase):
                      (base / "model_probs.jsonl").read_text(encoding="utf-8").strip().splitlines()]
             self.assertFalse(probs[0]["threshold_above"])
             self.assertGreater(probs[0]["prob_model"], probs[1]["prob_model"])
+
+
+class TestIntervalMarkets(unittest.TestCase):
+    def test_parse_interval(self):
+        self.assertEqual(parse_interval("50° to 51°"), (50.0, 51.0))
+        self.assertEqual(parse_interval("50°-51°"), (50.0, 51.0))
+        self.assertIsNone(parse_interval("52° or above"))
+        self.assertIsNone(parse_interval("51° to 50°"))  # lo>=hi refused
+        self.assertIsNone(parse_interval("no numbers here"))
+
+    def test_prob_interval_value(self):
+        # f=50.5, sd=3.5: Phi(0.143)-Phi(-0.143) ~= 0.1136
+        self.assertAlmostEqual(prob_interval_cross(50.5, 50, 51), 0.1136, places=3)
+
+    def test_interval_market_tracks_and_revises(self):
+        q = _market(ticker="KXHIGHNY-26DEC26-B50.5",
+                    title="Will New York City high temperature be in the 50s on Dec 26?",
+                    subtitle="50° to 51°")
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / "weather"
+            snap = base / "snapshots"
+            state = {"i": 0}
+            def fake_fetch(lat, lon):
+                t = [44, 50.5][state["i"]]
+                state["i"] += 1
+                return ([{"start_iso": "2026-12-26T18:00:00Z", "temperature_f": t,
+                          "pop_pct": 0}], _prov())
+            s1 = track_weather([q], {}, snap, fetch_fn=fake_fetch)
+            self.assertEqual(s1["model_probs_tracked"], 1)
+            s2 = track_weather([q], {}, snap, fetch_fn=fake_fetch)
+            self.assertGreaterEqual(s2["material_revision_events"], 1)
+            ev = json.loads((base / "revision_events.jsonl").read_text(encoding="utf-8").splitlines()[0])
+            self.assertEqual(ev["kind"], "interval")
+            self.assertEqual((ev["lo_f"], ev["hi_f"]), (50.0, 51.0))
+            probs = [json.loads(x) for x in
+                     (base / "model_probs.jsonl").read_text(encoding="utf-8").strip().splitlines()]
+            self.assertEqual(probs[1]["kind"], "interval")
+            self.assertGreater(probs[1]["prob_model"], probs[0]["prob_model"])
 
 
 if __name__ == "__main__":

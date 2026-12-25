@@ -17,7 +17,8 @@ from pathlib import Path
 from ..collectors.weather_nws import diff_revisions, fetch_hourly_forecast
 from ..timeutil import epoch_s, now_iso, now_utc
 from .weather_strategy import (DEFAULT_REVISION_THRESHOLD, measure_lags,
-                               prob_threshold_cross, revision_events,
+                               prob_interval_cross, prob_threshold_cross,
+                               revision_events, revision_events_interval,
                                score_weather_probs)
 
 # Approximate city centroids used ONLY to resolve an NWS gridpoint
@@ -83,6 +84,19 @@ def parse_threshold_f(title: str) -> float | None:
     """Backward-compatible value-only wrapper."""
     p = parse_threshold(title)
     return p[0] if p else None
+
+
+def parse_interval(text: str):
+    """(lo_f, hi_f) for explicit bracket text actually returned by the
+    exchange ('50° to 51°'). Returns None unless both bounds are stated
+    as temperatures with lo<hi — we never infer bounds from tickers
+    (verified: ticker T51 carries text '52° or above')."""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:°f|degrees?|°)\s*(?:to|–|—|-)\s*"
+                  r"(\d+(?:\.\d+)?)\s*(?:°f|degrees?|°)", (text or "").lower())
+    if not m:
+        return None
+    lo, hi = float(m.group(1)), float(m.group(2))
+    return (lo, hi) if lo < hi else None
 
 
 def _parse_iso(s: str | None) -> datetime | None:
@@ -197,21 +211,31 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
             summary["revisions_logged"] += 1
         source_url = getattr(prov, "source_url", "") or ""
         for q in qs:
-            thr_info = parse_threshold(
-                f"{getattr(q, 'title', '')} {getattr(q, 'subtitle', '')} {getattr(q, 'rules_primary', '')}")
-            if thr_info is None:
+            text = (f"{getattr(q, 'title', '')} {getattr(q, 'subtitle', '')} "
+                    f"{getattr(q, 'rules_primary', '')}")
+            thr_info = parse_threshold(text)
+            interval = None if thr_info else parse_interval(text)
+            if thr_info is None and interval is None:
                 summary["probs_skipped_no_threshold"] += 1
                 continue
-            thr, above = thr_info
+            kind = "threshold" if thr_info else "interval"
+            spec: dict = {}
+            if thr_info:
+                spec = {"threshold_f": thr_info[0], "threshold_above": thr_info[1]}
+            else:
+                spec = {"lo_f": interval[0], "hi_f": interval[1]}
             # Material per-market probability revisions (preregistered
             # threshold) become lag-harness events, persisted so later
             # runs can measure reaction once ticks span the window.
             if prev:
-                for rev in revision_events(prev, hourly, threshold_value=thr, above=above):
+                revs = (revision_events(prev, hourly, threshold_value=thr_info[0],
+                                        above=thr_info[1])
+                        if thr_info else
+                        revision_events_interval(prev, hourly, lo=interval[0], hi=interval[1]))
+                for rev in revs:
                     if abs(rev.shift) >= DEFAULT_REVISION_THRESHOLD:
                         _append_jsonl(rev_events_path, {
-                            "ticker": q.ticker, "city": city, "threshold_f": thr,
-                            "threshold_above": above,
+                            "ticker": q.ticker, "city": city, "kind": kind, **spec,
                             "valid_iso": rev.valid_iso, "issued_iso": issued,
                             "event_epoch_s": now_s, "event_time_note":
                                 "retrieval time approximates revision time (flagged)",
@@ -225,10 +249,11 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
                 summary["probs_skipped_no_valid"] += 1
                 continue
             valid_iso, temp_f = at
-            prob = prob_threshold_cross(temp_f, thr, above=above)
+            prob = (prob_threshold_cross(temp_f, thr_info[0], above=thr_info[1])
+                    if thr_info else
+                    prob_interval_cross(temp_f, interval[0], interval[1]))
             _append_jsonl(probs_path, {
-                "ts_iso": issued, "ticker": q.ticker, "city": city,
-                "threshold_f": thr, "threshold_above": above,
+                "ts_iso": issued, "ticker": q.ticker, "city": city, "kind": kind, **spec,
                 "valid_iso": valid_iso, "forecast_f": temp_f,
                 "prob_model": round(prob, 4), "price_mid": q.mid,
                 "prob_source_url": source_url})
