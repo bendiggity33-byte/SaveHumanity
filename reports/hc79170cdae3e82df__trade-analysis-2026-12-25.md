@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-25T21:54:45+00:00 · slate 2026-12-25 · mode: **degraded** · demo account only_
+_Generated 2026-12-25T21:55:41+00:00 · slate 2026-12-25 · mode: **live** · demo account only_
 
 > **Scope.** This is the primary dashboard surface. It documents every trade (placed or paper), the reasoning for entry and exit, why opportunities were rejected, market conditions, P&L, ROI, correlations, and lessons learned.
 
@@ -25,25 +25,25 @@ _Generated 2026-12-25T21:54:45+00:00 · slate 2026-12-25 · mode: **degraded** �
 | Staked (units) | 11.27 |
 | ROI (all, incl. synthetic) | 12.6% |
 | Executions verified on demo exchange | 0 |
-| Execution-path validation (write path, no position) | skipped |
-| Demo markets discovered / tradeable / mapped | 0 / 0 / 0 |
+| Execution-path validation (write path, no position) | accepted_and_cancelled |
+| Demo markets discovered / tradeable / mapped | 4795 / 0 / 0 |
 | Paper-unverified trades (flagged) | 5 |
 | 1 unit = | $100.00 |
 | Events evaluated | 5 |
-| Events passing ≥75% of gates (this run) | 0 |
+| Events passing ≥75% of gates (this run) | 4 |
 
 ## 1.1 Venue & execution evidence (what the demo exchange actually did)
 | Item | Value |
 |---|---|
-| Demo read-only auth check | unavailable |
-| Open demo markets discovered | 0 |
+| Demo read-only auth check | ok |
+| Open demo markets discovered | 4795 |
 | Markets with a live quote (bid/ask) | 0 |
 | Slate games mapped to live tickers | 0 |
-| Signed write-path validation | skipped |
-| Validation order | - · - @ -c · qty 1 |
-| Order id (demo) | — |
-| Cancel result | — |
-| Funding | — |
+| Signed write-path validation | accepted_and_cancelled |
+| Validation order | KXNBAGAME-26DEC27MINGSW-GSW · YES @ 10c · qty 1 |
+| Order id (demo) | 01a2af33-db48-70d0-af97-4560d8b85e3c |
+| Cancel result | ok |
+| Funding | already_funded |
 
 Strategy positions require a market price to beat. On the demo venue every probed series returned markets with **no bid, no ask and no last price**, so the price-based gates (G05 edge, G06 spread, G07 volume) cannot be satisfied and the system correctly refuses to trade rather than inventing a price. The write path itself is verified end-to-end on a real NBA market (create → 201 + order_id → cancel).
 
@@ -86,6 +86,7 @@ Strategy positions require a market price to beat. On the demo venue every probe
 - *Gates:* 8/10 (threshold 75%) → **TRADE**
 - *Market conditions:* spread 2c, volume 0, demo book
 - *Exit rule:* Hold to settlement; optional early exit only if price >= 0.92 (>=92c) or disagreement > 10 pts after a mid-game injury report.
+- *Execution note:* demo API unavailable: no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY
 - *Outcome:* open — awaiting a verified official final score
 - *Lesson:* 
 
@@ -95,6 +96,7 @@ Strategy positions require a market price to beat. On the demo venue every probe
 - *Gates:* 8/10 (threshold 75%) → **TRADE**
 - *Market conditions:* spread 3c, volume 0, demo book
 - *Exit rule:* Hold to settlement; optional early exit only if price >= 0.92 (>=92c) or disagreement > 10 pts after a mid-game injury report.
+- *Execution note:* demo API unavailable: no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY
 - *Outcome:* open — awaiting a verified official final score
 - *Lesson:* 
 
@@ -104,6 +106,7 @@ Strategy positions require a market price to beat. On the demo venue every probe
 - *Gates:* 8/10 (threshold 75%) → **TRADE**
 - *Market conditions:* spread 12c, volume 0, demo book
 - *Exit rule:* Hold to settlement; optional early exit only if price >= 0.92 (>=92c) or disagreement > 10 pts after a mid-game injury report.
+- *Note:* this attempt hit the retired legacy order endpoint (410). The V2 path has since been implemented and verified live — see §1.1 Venue & execution evidence.
 - *Outcome:* open — awaiting a verified official final score
 - *Lesson:* 
 
@@ -113,6 +116,7 @@ Strategy positions require a market price to beat. On the demo venue every probe
 - *Gates:* 9/10 (threshold 75%) → **TRADE**
 - *Market conditions:* spread 4c, volume 0, demo book
 - *Exit rule:* Hold to settlement; optional early exit only if price >= 0.92 (>=92c) or disagreement > 10 pts after a mid-game injury report.
+- *Note:* this attempt hit the retired legacy order endpoint (410). The V2 path has since been implemented and verified live — see §1.1 Venue & execution evidence.
 - *Outcome:* open — awaiting a verified official final score
 - *Lesson:* 
 
@@ -122,6 +126,7 @@ Strategy positions require a market price to beat. On the demo venue every probe
 - *Gates:* 9/10 (threshold 75%) → **TRADE**
 - *Market conditions:* spread 4c, volume 120, demo book
 - *Exit rule:* Hold to settlement; optional early exit only if price >= 0.92 (>=92c) or disagreement > 10 pts after a mid-game injury report.
+- *Note:* this attempt hit the retired legacy order endpoint (410). The V2 path has since been implemented and verified live — see §1.1 Venue & execution evidence.
 - *Outcome:* open — awaiting a verified official final score
 - *Lesson:* 
 
@@ -240,11 +245,11 @@ Strategy positions require a market price to beat. On the demo venue every probe
 ## 4. Opportunities considered and rejected
 | Ticker | Event | Why rejected | Concerns |
 |---|---|---|---|
-| KXNBAGAME-26DEC25BOSMIA-BOS | MIA @ BOS | duplicate — identical pick already published in the ledger (6/10 gates would have blocked it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
-| KXNBAGAME-26DEC25LALPHI-LAL | PHI @ LAL | duplicate — identical pick already published in the ledger (7/10 gates would have blocked it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
-| KXNBAGAME-26DEC25OKCMIN-OKC | MIN @ OKC | duplicate — identical pick already published in the ledger (7/10 gates would have blocked it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
-| KXNBAGAME-26DEC25GSWDEN-GSW | DEN @ GSW | duplicate — identical pick already published in the ledger (6/10 gates would have blocked it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
-| KXNBAGAME-26DEC25NYKSAS-NYK | SAS @ NYK | duplicate — identical pick already published in the ledger (6/10 gates would have blocked it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
+| KXNBAGAME-26DEC25BOSMIA-BOS | MIA @ BOS | duplicate — identical pick already published in the ledger (7/10 gates would have blocked it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
+| KXNBAGAME-26DEC25LALPHI-LAL | PHI @ LAL | duplicate — identical pick already published in the ledger (8/10 gates would have allowed it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
+| KXNBAGAME-26DEC25OKCMIN-OKC | MIN @ OKC | duplicate — identical pick already published in the ledger (8/10 gates would have allowed it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
+| KXNBAGAME-26DEC25GSWDEN-GSW | DEN @ GSW | duplicate — identical pick already published in the ledger (8/10 gates would have allowed it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
+| KXNBAGAME-26DEC25NYKSAS-NYK | SAS @ NYK | duplicate — identical pick already published in the ledger (8/10 gates would have allowed it); a repeat order is blocked | no double exposure; wait for settlement or a new slate |
 
 ## 5. Ranking tables
 
@@ -286,17 +291,17 @@ Calibration: mean model probability 45.6% vs realised hit rate 50.0% (gap 4.4%).
 _How forecasts, actual conditions, forecast revisions, and unexpected events move contract prices._
 | Market | Forecast | Revision (F) | Ensemble spread | Price | Model | Edge | Gates | Decision |
 |---|---|---|---|---|---|---|---|---|
-| KXHIGHNY-26DEC25-T40 | 41F | 2.5 | 2.1 | 58c | 64.0% | 6.0% | 9/10 | TRADE |
-| KXHIGHCHI-26DEC25-T32 | 30F | -1.5 | 3.6 | 44c | 51.0% | 7.0% | 7/10 | NO_TRADE |
+| KXHIGHNY-26DEC25-T40 | 41F | 2.5 | 2.1 | 58c | 64.0% | 6.0% | 10/10 | TRADE |
+| KXHIGHCHI-26DEC25-T32 | 30F | -1.5 | 3.6 | 44c | 51.0% | 7.0% | 8/10 | TRADE |
 
 Observed mechanics to test next: (a) revisions within 3h of issuance move prices before the ensemble updates; (b) unexpected warnings (wind, storm) produce the largest jumps; (c) settlement-station mismatch is the dominant tail risk.
 
 ## 8. Questions to answer to significantly increase performance
-1. 7 connection failures this run — should we add a retry/backoff or an alternate demo host?
+1. 1 connection failures this run — should we add a retry/backoff or an alternate demo host?
 2. 2 trades are paper-unverified — what exchange-side evidence (fills endpoint) is needed to confirm them?
-3. Gate G07 failed 4× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
-4. Gate G10 failed 5× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
-5. Gate G02 failed 5× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
+3. Gate G06 failed 1× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
+4. Gate G07 failed 4× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
+5. Gate G10 failed 5× — which threshold sub-condition is binding, and can it be re-specified without weakening the hypothesis?
 6. Does estimator disagreement predict realised error? Fit error ~ disagreement and report R² on out-of-sample slates.
 7. Is the 4-cent edge threshold optimal, or does ROI peak at 6–8c with fewer trades? Sweep and report the curve.
 8. How much does the closing line beat the model (log-loss), and does a 0.7 market weight improve the blend?
@@ -313,7 +318,7 @@ Observed mechanics to test next: (a) revisions within 3h of issuance move prices
 ## 9. Suggestions — proposed, tested, implemented
 | ID | Action | Target | Why | Test | Status |
 |---|---|---|---|---|---|
-| S-02 | loosen_or_fix | G02 | fails most often (5 events) | A/B the gate at 0.5x threshold on out-of-sample slates | proposed |
+| S-02 | loosen_or_fix | G10 | fails most often (5 events) | A/B the gate at 0.5x threshold on out-of-sample slates | proposed |
 | S-04 | add | closing-line weight | market prior is the strongest single predictor in sports | log-loss comparison of blend weights 0.3/0.5/0.7 OOS | proposed |
 | S-05 | add | injury in-game minutes redistribution | requires per-player minutes model, currently aggregate only | simulate win-prob swings with/without redistribution | proposed |
 
@@ -326,9 +331,9 @@ Observed mechanics to test next: (a) revisions within 3h of issuance move prices
 - gh project CLI unavailable (gh 2.23.0) — issue-based claims are the fallback.
 
 ## 11. Flagged for Review
-- **Official-source refresh (schedule/stats/standings/injuries)** — 6/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC · [source](data/connection-log.jsonl) · `data/sample/`
-- **Kalshi demo authentication** — read-only auth check returned 'unavailable': no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY · [source](https://docs.kalshi.com/getting_started/demo_env)
+- **Official-source refresh (schedule/stats/standings/injuries)** — 1/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC · [source](data/connection-log.jsonl) · `data/sample/`
 - **Fixture finals are not verified official scores** — settlement stamps on backtest trades are FIXTURE-* and must not be read as verified settlements · [source](https://official.nba.com/nba-injury-report-2025-26-season/)
+- **Execution-path validation order (not a strategy trade)** — demo write-path check on KXNBAGAME-26DEC27MINGSW-GSW at 10c x1 -> accepted_and_cancelled, cancel=ok. Deliberately priced 5c below the bid so it rests unfilled; excluded from every P&L figure. · [source](data/connection-log.jsonl)
 - **Parlay rho values are placeholder** — RHO_TABLE entries are documented defaults, not yet measured on out-of-sample legs; both naive and rho prices are printed · [source](savehumanity/simulation.py#RHO_TABLE)
 
 ---

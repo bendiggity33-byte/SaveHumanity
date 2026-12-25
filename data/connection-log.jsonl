@@ -566,3 +566,36 @@
 {"at": "2026-12-25T21:52:57.086997+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T21:52:57.281504+00:00", "event": "ok", "detail": "POST /portfolio/events/orders", "demo_only": true}
 {"at": "2026-12-25T21:52:57.480884+00:00", "event": "ok", "detail": "DELETE /portfolio/events/orders/01a2af31-5aa8-7971-90dd-c3d557d9de1b?market_ticker=KXNBAGAME-26DEC27MINGSW-GSW", "demo_only": true}
+{"at": "2026-12-25T21:55:31.009187+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T21:55:31.010417+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:55:31.012744+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:55:31.013088+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:55:31+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:55:31+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:55:31+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "HTTPError: HTTP Error 503: Service Unavailable", "at": "2026-12-25T21:55:31+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:55:31+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf", "ok": true, "detail": "89825 bytes", "at": "2026-12-25T21:55:33+00:00", "demo_only": true}
+{"at": "2026-12-25T21:55:33.996957+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:55:34.007449+00:00", "event": "ws_reachable", "detail": "external-api-ws.demo.kalshi.co:443 TLS ok, cert CN verified", "demo_only": true}
+{"at": "2026-12-25T21:55:34.091621+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open", "demo_only": true}
+{"at": "2026-12-25T21:55:34.285535+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open&cursor=CgwI8Za72QYQkLSlswMSLEtYTVZFT05FTUlTUy1TMjAyNlNHRUlXMzdKWkhPU0ZUTDItU04zNjJDQUg2", "demo_only": true}
+{"at": "2026-12-25T21:55:34.546377+00:00", "event": "ok", "detail": "GET /events?limit=200&status=open&with_nested_markets=true", "demo_only": true}
+{"at": "2026-12-25T21:55:34.628979+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBAGAME", "demo_only": true}
+{"at": "2026-12-25T21:55:34.829677+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBA", "demo_only": true}
+{"at": "2026-12-25T21:55:35.027594+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBASERIES", "demo_only": true}
+{"at": "2026-12-25T21:55:35.227642+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBAGAME", "demo_only": true}
+{"at": "2026-12-25T21:55:35.430580+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNFLGAME", "demo_only": true}
+{"at": "2026-12-25T21:55:35.633074+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNCAAFGAME", "demo_only": true}
+{"at": "2026-12-25T21:55:35.830892+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNCAAMBGAME", "demo_only": true}
+{"at": "2026-12-25T21:55:36.026842+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXHIGHNY", "demo_only": true}
+{"at": "2026-12-25T21:55:36.238180+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXBTC", "demo_only": true}
+{"at": "2026-12-25T21:55:36.440742+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXCPI", "demo_only": true}
+{"at": "2026-12-25T21:55:36.667765+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:55:36.866535+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
+{"at": "2026-12-25T21:55:37.884199+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
+{"at": "2026-12-25T21:55:39.902302+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:55:40.097106+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
+{"at": "2026-12-25T21:55:41.115387+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:55:41.311330+00:00", "event": "ok", "detail": "POST /portfolio/events/orders", "demo_only": true}
+{"at": "2026-12-25T21:55:41.512766+00:00", "event": "ok", "detail": "DELETE /portfolio/events/orders/01a2af33-db48-70d0-af97-4560d8b85e3c?market_ticker=KXNBAGAME-26DEC27MINGSW-GSW", "demo_only": true}
