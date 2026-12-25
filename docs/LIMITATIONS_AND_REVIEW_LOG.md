@@ -14,6 +14,11 @@ human-maintained source that pipeline runs append context to.
    market collection works; the read-only auth-check workflow is the first
    run in Actions; orders remain dry-run until secrets + `KALSHI_DEMO_LIVE=1`.
    *Action for reviewer:* add repo secrets, run the auth-check workflow.
+1b. **Demo ORDER placement needs one maintainer toggle.** Read-only auth is
+   VERIFIED working in Actions (2026-12-25, `AUTHENTICATED`). Actual order
+   sending additionally requires repo variable `KALSHI_DEMO_LIVE=1`; the
+   build token could not set it (403 + no `gh variable` in this build).
+   Until set, live runs place DRY_RUN orders (logged, deduped). See issue #37.
 2. **Sandbox network allowlist.** In the build environment, direct `curl` to
    Kalshi/ESPN was blocked (only package registries + GitHub reachable from
    bash). The Kalshi demo public API *was* verified reachable via the fetch

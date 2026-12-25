@@ -557,8 +557,8 @@ def _kalshi_game_quote(client: KalshiDemoClient, sport: str, home_abbr: str,
                 mid = (bid + ask) / 2
             elif last is not None:
                 mid = last
-            if mid is None:
-                continue
+            if mid is None or mid < 0.02 or mid > 0.98:
+                continue  # near-settled/locked market: no tradable pre-event price
             is_home_side = tk.endswith("-" + home_abbr.upper())
             # price_dollars = matched market's own YES price (mid). The
             # economically relevant HOME price is p_home below; the SIDE
@@ -605,8 +605,10 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
         for ev in data.get("events") or []:
             comp = (ev.get("competitions") or [{}])[0]
             _st = (((comp.get("status") or {}).get("type") or {}).get("name", ""))
-            if _st in ("STATUS_FINAL", "STATUS_POST", "STATUS_END_PERIOD"):
-                continue  # already settled on the field; no pre-game edge exists
+            if _st not in ("", "STATUS_SCHEDULED"):
+                # STATUS_IN_PROGRESS / FINAL / POST: no clean pre-game edge
+                # exists (live prices near settlement poison EV/edge).
+                continue
             sides = {}
             for c in comp.get("competitors") or []:
                 t = c.get("team") or {}
