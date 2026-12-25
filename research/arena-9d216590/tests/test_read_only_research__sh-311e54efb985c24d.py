@@ -71,6 +71,20 @@ def test_mock_capture_is_get_only_and_labels_every_market_synthetic():
     assert transport.calls[0][1].endswith("/portfolio/balance")
 
 
+def test_specific_crypto_series_gets_explicit_heuristic_category():
+    row = research.normalize_market(
+        {
+            "ticker": "KXCRYPTOLEAD15M-26DEC260015-BTC",
+            "series_ticker": "KXCRYPTOLEAD15M",
+            "yes_bid_dollars": "0.5000",
+            "yes_ask_dollars": "0.5200",
+        },
+        1798241686.0,
+        research.Config(),
+    )
+    assert row["category"] == "Crypto"
+
+
 def test_pagination_dedupes_forwards_series_and_stops_on_repeated_cursor():
     class PagedClient:
         def __init__(self):
@@ -186,6 +200,18 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
         "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
         ("SEED-TICK", 1, 1, 0.99, "SEED_SYNTHETIC"),
     )
+    conn.execute(
+        "INSERT INTO markets(ticker,series_ticker,category) VALUES(?,?,?)",
+        ("WEATHER-CANDIDATE", "KXHIGHCEHAM", "Weather"),
+    )
+    conn.execute(
+        "INSERT INTO markets(ticker,series_ticker,category) VALUES(?,?,?)",
+        ("CRYPTO-CANDIDATE", "KXCRYPTOLEAD15M", "Other"),
+    )
+    conn.execute(
+        "INSERT INTO markets(ticker,series_ticker,category) VALUES(?,?,?)",
+        ("NBA-NOT-CANDIDATE", "KXNBAGAME", "NBA"),
+    )
     conn.commit()
     conn.close()
     before = hashlib.sha256(db_path.read_bytes()).hexdigest()
@@ -201,6 +227,7 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     assert result["price_time"][0]["ticker"] == "DEMO-TICK"
     assert result["price_time"][0]["n"] == 3
     assert result["price_time"][0]["correlation_seconds_to_close_vs_price"] == pytest.approx(-1.0)
+    assert research.discover_targeted_series(db_path) == ["KXCRYPTOLEAD15M", "KXHIGHCEHAM"]
     assert hashlib.sha256(db_path.read_bytes()).hexdigest() == before
 
 

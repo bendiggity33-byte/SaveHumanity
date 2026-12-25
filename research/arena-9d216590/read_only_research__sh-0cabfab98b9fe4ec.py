@@ -49,6 +49,9 @@ SESSION_ID = "arena/9d216590-savehumanity"
 ISSUE_URL = "https://github.com/bendiggity33-byte/SaveHumanity/issues/86"
 DEMO_HOSTS = frozenset({"external-api.demo.kalshi.co", "demo-api.kalshi.co"})
 API_PREFIX = "/trade-api/v2"
+# Observed demo series whose names are more specific than the canonical
+# prefix map.  This remains a heuristic label, not official league metadata.
+CATEGORY_PREFIX_OVERRIDES = {"KXCRYPTOLEAD15M": "Crypto"}
 # Reuse the canonical five-series list rather than maintaining a divergent
 # copy.  These are API identifiers to verify, not league names to infer.
 
@@ -243,6 +246,7 @@ def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
         "portfolio": {},
         "markets": [],
         "market_listings": [],
+        "targeted_series_candidates": [],
         "coverage": {},
         "errors": [],
         "orders_placed": 0,
@@ -265,12 +269,18 @@ def normalize_market(
     if row is None:
         return None
     close_time = raw.get("close_time")
+    category = row.get("category") or "Other"
+    series = str(row.get("series_ticker") or row.get("ticker") or "").upper()
+    for prefix, override in CATEGORY_PREFIX_OVERRIDES.items():
+        if series.startswith(prefix):
+            category = override
+            break
     return {
         "ticker": row["ticker"],
         "event_ticker": row.get("event_ticker"),
         "series_ticker": row.get("series_ticker"),
         "title": row.get("title"),
-        "category": row.get("category") or "Other",
+        "category": category,
         "league": row.get("league"),
         "status": raw.get("status"),
         "yes_bid_usd": row.get("yes_bid"),
@@ -376,10 +386,16 @@ def collect_markets(
     page_size: int,
     errors: list[dict[str, Any]],
     market_source: str = "kalshi_demo",
+    extra_series: list[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
     listings = [("global", None)]
     if include_sports_series:
         listings.extend((series, series) for series in SPORTS_FULLGAME_SERIES)
+    existing_series = {series for _, series in listings if series}
+    for series in extra_series or []:
+        if series and series not in existing_series:
+            listings.append((f"extra:{series}", series))
+            existing_series.add(series)
     merged: dict[str, dict[str, Any]] = {}
     stats: list[dict[str, Any]] = []
     duplicate_count = 0
@@ -419,6 +435,7 @@ def capture_read_only(
     *,
     mode: str = "live_demo",
     include_sports_series: bool = False,
+    extra_series: list[str] | None = None,
     max_pages: int = 3,
     series_max_pages: int = 2,
     page_size: int = 200,
@@ -439,6 +456,11 @@ def capture_read_only(
     ]
     errors = list(initial_errors or [])
     evidence["errors"] = errors
+    evidence["targeted_series_candidates"] = list(extra_series or [])
+    if extra_series:
+        evidence["notes"].append(
+            "Additional series are candidates discovered from a read-only existing demo DB; current API rows are live demo data, but series provenance still requires verification. Zero rows do not prove absence."
+        )
 
     # Authentication is intentionally the first API operation.  In live mode
     # with no complete key pair, record the skip and continue with public reads.
@@ -480,6 +502,7 @@ def capture_read_only(
         page_size=page_size,
         errors=errors,
         market_source="SYNTHETIC_MOCK" if mode == "mock" else "kalshi_demo",
+        extra_series=extra_series,
     )
     evidence["markets"] = markets
     evidence["market_listings"] = listings
@@ -548,6 +571,31 @@ def _read_only_connection(path: str | Path) -> sqlite3.Connection:
     conn = sqlite3.connect(resolved.as_uri() + "?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def discover_targeted_series(db_path: str | Path) -> list[str]:
+    """Read candidate weather/crypto series without modifying the source DB.
+
+    These are candidates only.  The subsequent live API response, not the DB
+    row's existence, determines whether a current market is captured.
+    """
+    conn = _read_only_connection(db_path)
+    try:
+        rows = conn.execute(
+            """
+            SELECT DISTINCT series_ticker FROM markets
+            WHERE series_ticker IS NOT NULL AND (
+                category = 'Weather'
+                OR series_ticker LIKE 'KXHIGH%'
+                OR series_ticker LIKE 'KXLOW%'
+                OR series_ticker = 'KXCRYPTOLEAD15M'
+            )
+            ORDER BY series_ticker
+            """
+        ).fetchall()
+        return [str(row[0]) for row in rows if row[0]]
+    finally:
+        conn.close()
 
 
 def _table_exists(conn: sqlite3.Connection, table: str) -> bool:
@@ -855,6 +903,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
                 ["Priced markets", evidence["coverage"].get("priced_markets", 0)],
                 ["Parseable close times", evidence["coverage"].get("with_parseable_close_time", 0)],
                 ["Listings truncated", evidence["coverage"].get("listings_truncated", 0)],
+                ["Targeted series candidates", len(evidence.get("targeted_series_candidates", []))],
                 ["Orders placed", evidence["orders_placed"]],
                 ["Official sports provenance verified", evidence["official_sports_provenance_verified"]],
             ],
@@ -1014,6 +1063,7 @@ def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | No
                 ["GitHub Actions secrets", "Authenticated demo balance/positions may be unavailable", "Secrets presence is checked without printing values; missing secrets produce a labelled mock capture"],
                 ["WebSocket / 24/7 tracking", "This pack is a finite REST capture, not a persistent stream", "Persistent tracker ownership remains with Issue #83/#39; repeated REST ticks are required here"],
                 ["Pagination and rate limits", "The captured universe can be incomplete", "Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing"],
+                ["Targeted series candidates", "Weather/crypto candidates may be stale or return zero rows", "Candidates come from a read-only existing demo DB; verify current Kalshi series metadata before interpretation"],
                 ["Official sports provenance", "No official schedule/stats/injury verification is performed by this pack", "PROVENANCE remains false for new signals; no order authorization"],
                 ["Historical DB provenance", "Seed/synthetic rows can contaminate performance interpretation", "SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis"],
                 ["Single-snapshot time-price analysis", "No causal or lagged relationship can be estimated", "Collect repeated timestamped ticks and news evidence before drawing conclusions"],
@@ -1096,7 +1146,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mode", choices=("live_demo", "mock"), default="mock")
     parser.add_argument("--output-dir", default="research/arena-9d216590/artifacts")
     parser.add_argument("--db-path", help="optional existing SQLite DB; opened mode=ro")
+    parser.add_argument(
+        "--series-from-db",
+        help="discover weather/crypto candidate series from an existing DB opened mode=ro",
+    )
     parser.add_argument("--include-sports-series", action="store_true")
+    parser.add_argument(
+        "--series",
+        action="append",
+        default=[],
+        help="additional exact Kalshi series ticker; repeat for targeted candidate captures",
+    )
     parser.add_argument("--max-pages", type=int, default=3)
     parser.add_argument("--series-max-pages", type=int, default=2)
     parser.add_argument("--page-size", type=int, default=200)
@@ -1129,14 +1189,23 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as fallback_exc:
                 initial_errors.append(error_record("client-fallback", fallback_exc))
 
+    extra_series = list(args.series)
+    if args.series_from_db:
+        try:
+            extra_series.extend(discover_targeted_series(args.series_from_db))
+        except Exception as exc:
+            initial_errors.append(error_record("series-discovery", exc))
+
     if client is None:
         evidence = base_evidence(args.mode, captured_at)
         evidence["errors"] = initial_errors
+        evidence["targeted_series_candidates"] = extra_series
     else:
         evidence = capture_read_only(
             client,
             mode=args.mode,
             include_sports_series=args.include_sports_series,
+            extra_series=extra_series,
             max_pages=args.max_pages,
             series_max_pages=args.series_max_pages,
             page_size=args.page_size,

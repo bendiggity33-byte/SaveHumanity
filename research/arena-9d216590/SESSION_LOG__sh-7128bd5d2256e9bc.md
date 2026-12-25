@@ -20,7 +20,7 @@
 
 ## Verification performed
 
-- Isolated pytest suite: **9 passed** after adding operational-identifier sanitization regression coverage.
+- Isolated pytest suite: **10 passed** after adding read-only series discovery and crypto-category regression coverage.
 - Offline mock smoke run: 3 fictional markets, 3 priced rows, 3 parseable close times, 0 errors, 0 orders.
 - Local live-mode degradation run without credentials: logged incomplete credentials and blocked TLS connections for exchange status and markets; still wrote artifacts and placed 0 orders. This is an environment limitation, not a claim about Kalshi availability.
 - Existing `data/savehumanity.db` was opened read-only for inspection: 0 trades, 56 signals, 560 gate rows, 39,967 price ticks; game rows are labelled `SEED_SYNTHETIC`. No database writes were made.
@@ -33,7 +33,7 @@
 - Run `51865481743` (`sh-c3c1f71f auth-check`, direct exit-code client) completed successfully. Its CLI returns success only when `authenticated=true`; this verifies demo authentication through that independent client. It performed read-only GETs, placed no orders, and committed no files.
 - The new isolated workflow initially returned 404 because GitHub only registers new dispatch workflows from the default branch. A narrowly scoped session-branch push trigger registered it.
 - Isolated workflow run `51865578690` completed successfully with secrets present. Its snapshot authenticated successfully and captured 920 demo markets with 0 orders, but was explicitly `KALSHI_DEMO_LIVE_PARTIAL` because the global listing was truncated. The first snapshot included operational account/order identifiers; those artifacts were removed from the current branch and the sanitizer was strengthened to remove user/order/client-order/cursor identifiers before the next capture. No private-key or signature patterns were found.
-- The next workflow run uses a bounded 12-page global listing to improve category/weather coverage; it must still report any truncation or rate-limit errors.
+- The next workflow run uses a bounded 12-page global listing plus read-only-discovered weather/crypto series candidates to improve category coverage; it must still report candidate provenance, truncation, and rate-limit errors.
 
 ## Flagged for review / pending
 
