@@ -193,7 +193,8 @@ def _prepare_live_events(live: dict, injuries: dict, arenas: dict, home_edge: fl
         # Injuries from the official feed; unknown statuses fail the gate.
         if league not in injury_cache:
             injury_cache[league] = collect_injuries(league)
-        inj_rows, inj_prov = injury_cache[league]
+        inj_payload, inj_prov = injury_cache[league]
+        inj_rows = inj_payload.get("players", []) if isinstance(inj_payload, dict) else []
         relevant = [p for p in inj_rows if p.get("team") in (game["home"], game["away"])]
         injury_certainty = bool(inj_prov.get("reachable")) and all(
             p["status"] in ("out", "active") for p in relevant
