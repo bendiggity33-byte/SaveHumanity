@@ -81,9 +81,7 @@ def match_market(m: dict, home: str, away: str, league: str = "NBA") -> dict | N
     }
 
 PROBE_SERIES = ["KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME", "KXNCAAMBGAME",
-                "KXHIGHNY", "KXHIGHCHI", "KXHIGHLAX", "KXHIGHDEN",
-                "KXBTC", "KXBTCD", "KXBTC15M", "KXETH", "KXETHMAXY",
-                "KXCPI", "KXINXU", "KXPAYROLLS", "KXGDP", "KXFED"]
+                "KXHIGHNY", "KXBTC", "KXCPI"]
 SERIES_HINTS = {"NBA": ["KXNBAGAME", "KXNBA", "KXNBASERIES"],
                 "NFL": ["KXNFLGAME", "KXNFL"],
                 "NCAAF": ["KXNCAAFGAME", "KXCFB"],
@@ -95,7 +93,7 @@ def _tradeable(m: dict) -> bool:
     return (market_price(m) is not None) and int(m.get("volume") or 0) >= 1
 
 
-def fetch_all(client, pages: int = 4, limit: int = 1000) -> tuple[list[dict], str]:
+def fetch_all(client, pages: int = 2, limit: int = 1000) -> tuple[list[dict], str]:
     """Page through open markets; also flatten /events?with_nested_markets."""
     out, detail, cursor = [], "", None
     for _ in range(pages):
@@ -126,7 +124,7 @@ def fetch_all(client, pages: int = 4, limit: int = 1000) -> tuple[list[dict], st
 
 def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
              out: str | Path = "data/markets-live.json",
-             pages: int = 4) -> dict:
+             pages: int = 2) -> dict:
     """Fetch open demo markets, map them onto the slate, and pick a tradeable
     candidate for the execution-path validation order."""
     markets, detail = fetch_all(client, pages=pages)

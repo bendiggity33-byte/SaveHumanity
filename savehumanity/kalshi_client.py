@@ -183,8 +183,20 @@ class KalshiDemoClient:
                 "KALSHI-ACCESS-SIGNATURE": sig,
                 "Content-Type": "application/json"}
 
+    # Read requests retry on 429/5xx with backoff; WRITE requests (POST/DELETE)
+    # are never retried — an unacknowledged order must be looked up, not resent.
+    RETRY_STATUSES = (429, 500, 502, 503, 504)
+    MIN_INTERVAL_S = 0.2
+
+    def _throttle(self):
+        last = getattr(self, "_last_at", 0.0)
+        wait = self.MIN_INTERVAL_S - (time.time() - last)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_at = time.time()
+
     def _request(self, method: str, path: str, body: dict | None = None,
-                 timeout: int = 15) -> KalshiResult:
+                 timeout: int = 15, attempts: int | None = None) -> KalshiResult:
         at = datetime.now(timezone.utc).isoformat()
         usable = self._seed is not None or (
             self.s.kalshi_private_key_pem
@@ -192,22 +204,33 @@ class KalshiDemoClient:
         if not self.s.has_credentials or not usable:
             self._log("unavailable", f"{method} {path}: no demo credentials in env")
             return KalshiResult("unavailable", path, {}, "no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY", at)
-        url = self.base + path
-        data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(url, data=data, method=method,
-                                     headers=self._headers(method, path))
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                payload = json.loads(r.read().decode() or "{}")
-            self._log("ok", f"{method} {path}")
-            return KalshiResult("ok", path, payload, "", at)
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode()[:300] if hasattr(e, "read") else str(e)
-            self._log("http_error", f"{method} {path} -> {e.code}: {detail}")
-            return KalshiResult("error", path, {}, f"HTTP {e.code}: {detail}", at)
-        except Exception as e:  # network blocked / DNS / TLS etc.
-            self._log("unavailable", f"{method} {path}: {type(e).__name__}: {e}")
-            return KalshiResult("unavailable", path, {}, f"{type(e).__name__}: {e}", at)
+        is_read = method.upper() == "GET"
+        n = attempts if attempts is not None else (3 if is_read else 1)
+        for i in range(n):
+            self._throttle()
+            url = self.base + path
+            data = json.dumps(body).encode() if body is not None else None
+            req = urllib.request.Request(url, data=data, method=method,
+                                         headers=self._headers(method, path))
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    payload = json.loads(r.read().decode() or "{}")
+                self._log("ok", f"{method} {path}")
+                return KalshiResult("ok", path, payload, "", at)
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode()[:300] if hasattr(e, "read") else str(e)
+                self._log("http_error", f"{method} {path} -> {e.code}: {detail}")
+                if is_read and e.code in self.RETRY_STATUSES and i + 1 < n:
+                    time.sleep(2 ** i)
+                    continue
+                return KalshiResult("error", path, {}, f"HTTP {e.code}: {detail}", at)
+            except Exception as e:  # network blocked / DNS / TLS etc.
+                self._log("unavailable", f"{method} {path}: {type(e).__name__}: {e}")
+                if is_read and i + 1 < n:
+                    time.sleep(2 ** i)
+                    continue
+                return KalshiResult("unavailable", path, {}, f"{type(e).__name__}: {e}", at)
+        return KalshiResult("error", path, {}, "exhausted retries", at)
 
     # --- read-only auth check MUST pass before any order --------------------
     def auth_check(self) -> KalshiResult:
