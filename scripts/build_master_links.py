@@ -36,7 +36,7 @@ def main():
         f"- Code (this branch): https://github.com/{REPO}/tree/{branch}",
         f"- Issues board (coordination): https://github.com/{REPO}/issues",
         f"- Actions: https://github.com/{REPO}/actions",
-        f"- Dashboard (GitHub Pages, /docs): https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/",
+        f"- Dashboard (GitHub Pages; repo currently configured main:/ so dashboard is at /docs/ — or switch Pages source to /docs in Settings): https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/docs/",
         "",
         "## How to use (for human or agent takeover)",
         "1. Read this file top-to-bottom, then `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` (main focus).",
