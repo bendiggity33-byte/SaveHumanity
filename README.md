@@ -1,3 +1,95 @@
+# SaveHumanity — self-improving gated research & trading system
+
+A research-first system that turns full-game Monte Carlo simulations into
+**gated, logged, demo-only** Kalshi trades — and learns from every accept
+*and* every rejection. The main output is not predictions; it is the
+**Trade Analysis & Strategy Research report** with reasoning for every
+decision, ROI by event type, correlations, lessons, and open questions.
+
+> **Kalshi DEMO only.** Real-money trading is hard-disabled in code
+> (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
+
+## Start here (new human or agent)
+1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
+2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
+3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
+4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+
+## Quickstart (offline, no keys, no network)
+```bash
+pip install -r requirements.txt
+python -m pytest tests/ -q                      # 49 tests
+python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
+python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
+```
+Seed mode uses **fictional** players/teams and is labeled SYNTHETIC everywhere;
+its PROVENANCE gate fails by design, so it produces projections and logged
+rejections — never bets. That is the anti-hallucination guard working.
+
+## Live DEMO (GitHub Actions, secrets required)
+Set repo secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` (Ed25519 demo key;
+RSA-PSS/ECDSA PEMs also auto-detected), then:
+- **Kalshi DEMO auth check** workflow — read-only `GET /portfolio/balance` first.
+- **Daily slate refresh** (12:00 UTC) — official NBA stats (traditional/opponent/advanced),
+  Kalshi demo markets, simulations, 10-gate evaluation, gated demo orders, reports+dashboard committed back.
+- **Market price collector** (every 15 min) — price ticks (price USD × seconds-to-close),
+  flags moves ≥ $0.10 with news links.
+- **Settle and report** (13:30 UTC) — settles ONLY verified official finals; verifies sealed ledger.
+
+Local live run (needs network egress to kalshi.com):
+```bash
+python -m savehumanity.pipeline --mode auth-check   # read-only, never trades
+python -m savehumanity.pipeline --mode live         # gated demo orders only
+python -m savehumanity.pipeline --mode collect      # ticks + move alerts only
+```
+
+## How decisions are made
+- **Two independent estimators**: A = points-differential with home-court
+  *pinned* to the measured home-win rate; B = player-rotation Monte Carlo
+  (injuries redistribute minutes at 85% replacement efficiency; rest/B2B/
+  3-in-4 + travel fatigue). **Their disagreement is the headline confidence
+  signal**; the market-anchored blend (inverse OOS log-loss weights) prints underneath.
+- **10 validation gates per signal** (freshness, provenance, EV, agreement,
+  luck band, sample/MC error, injury risk, liquidity, concentration, risk limits).
+  Bet requires **≥75% passed incl. hard gates** (PROVENANCE + RISK_LIMITS).
+- **1-unit confidence staking**: 1 unit = 1% bankroll; units rise with edge,
+  fall with disagreement (max 5). Idempotent orders — duplicates impossible by construction.
+- **Tamper-evident ledger**: every pick hash-chained and published before tip;
+  strategies pre-registered (frozen thresholds) before their first bet.
+- **Parlays** priced at the *joint* simulated probability (shared pace factor =
+  measured rho) with the naive product printed beside it. Daily legs: players
+  clearing their line in 9 of last 10.
+- **Weather**: NWS forecast revisions → price event study (Δprice per revision unit),
+  threshold probs from the forecast distribution, actuals vs forecasts.
+
+Universes: NBA, NFL, NCAA football, NCAA M/W basketball (games + player props);
+Kalshi weather, culture, crypto, elections/politics, tech/science, mentions,
+economics, commodities, finance, companies, perps/invest via the price collector + rankings.
+
+## Layout
+`savehumanity/` code · `tests/` · `data/` (seed slate, arena coords, pre-registrations, DB) ·
+`reports/` (generated analysis + content-addressed snapshots) · `docs/` (Pages dashboard:
+projections vs bets strictly separated) · `.github/workflows/` · `file_registry.json`
+(repo-wide SHA-256 registry; generated artifacts use Windows-safe
+`<slug>__sh-<hash>.<ext>` names — see `savehumanity/ids.py`).
+
+## Honest limitations
+Sandbox egress here cannot reach Kalshi/official sports hosts, and repo secrets
+can't be listed with this token — live behavior is proven by mock-transport tests
+and must be confirmed by the Actions auth-check run. Calibration constants are
+flagged VERIFY in `reports/LIMITATIONS.md`. Nothing is claimed verified without a check.
+
+---
+
+# Appendix — parallel implementation merged from PR #34 (session arena/b6744936-savehumanity)
+
+> Merged into `main` first (commit 8d8c091), then integrated with the
+> arena/0ce80721 implementation (PR #29) via merge. Both systems coexist:
+> theirs lives in `src/h*__*.py` + `scripts/h*__*.py` with hashed filenames;
+> the arena/0ce80721 system lives in `savehumanity/*.py` with reports in
+> `reports/*.md` and dashboard in `docs/*.html`. Their original README
+> (titled SUPREME MASTER RESEARCH LINKS) is preserved verbatim below.
+
 # SUPREME MASTER RESEARCH LINKS
 
 **SaveHumanity — autonomous GitHub research, simulation & analysis system.**
@@ -245,3 +337,86 @@ client refuses anything that is not a Kalshi demo host.
 *Last integration pass: every link above points at a file that exists on `main`; the
 dashboard is published to GitHub Pages by the deploy workflow; the ledger is verified on
 every run.*
+
+---
+
+## Additional pack — session `arena/814a7b9c-savehumanity` (PR #26, merged on top)
+
+A second, independently-built implementation of the same specification, kept
+additive (unique `__sh<16hex>` file names, see `FILE_MANIFEST.json`) so both
+packs coexist and can be compared/A-B tested by the integration agent:
+
+| Resource | What it is |
+|----------|------------|
+| [SUPREME_MASTER_RESEARCH_LINKS.md](SUPREME_MASTER_RESEARCH_LINKS.md) | This pack's master index (all relative links verified) |
+| [src/pipeline__sh49e7a8bb2f34a123.py](src/pipeline__sh49e7a8bb2f34a123.py) | End-to-end pipeline: collect → simulate (A/B) → 10 gates (≥75% + hard vetoes) → 1-unit staking → sealed ledger → settle → reports/dashboard |
+| [src/gates__sh95949396a3ae20e8.py](src/gates__sh95949396a3ae20e8.py) | 10 validation gates with hard-veto semantics |
+| [src/simulators__shf12fb27a7fc4b4a9.py](src/simulators__shf12fb27a7fc4b4a9.py) | Estimator A (ratings, pinned HCA) + Estimator B (player MC, injury redistribution); disagreement headline |
+| [src/staking__sh9e233c20fbcd23ae.py](src/staking__sh9e233c20fbcd23ae.py) | 1-unit confidence staking (quarter-Kelly, capped 1.00) |
+| [src/parlays__shb0ecbcb77b6be52c.py](src/parlays__shb0ecbcb77b6be52c.py) | Gaussian-copula parlay pricing at measured rho; naive product printed alongside |
+| [src/ledger__sh6f39a7d5818cde9b.py](src/ledger__sh6f39a7d5818cde9b.py) | Hash-chained publish-before-tip ledger + frozen preregistrations |
+| [src/kalshi_client__sh3540e5294dff36ee.py](src/kalshi_client__sh3540e5294dff36ee.py) | Demo-only signed REST + WS handlers, deterministic dedupe |
+| [src/auth_check__shd62a83eb3c927277.py](src/auth_check__shd62a83eb3c927277.py) | Read-only demo auth check (runs first; secrets `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`) |
+| [src/sports_data__sh16d241a67a536335.py](src/sports_data__sh16d241a67a536335.py) | Official finals feed (1 row/game), standings, 3-view stats, injury diffing |
+| [src/weather__shef4ba2d87e9dd91a.py](src/weather__shef4ba2d87e9dd91a.py) | NWS forecast revisions vs Kalshi price reaction latency |
+| [dashboard/index.html](dashboard/index.html) | Dual-surface (PROJECTION/BET) dashboard |
+| [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md) | Trade analysis report from verified 2026-12-25 seed run (G02 hard-veto demo) |
+| [docs/limitations_and_flagged_review__sh511671696d86147b.md](docs/limitations_and_flagged_review__sh511671696d86147b.md) | Limitations & flagged-for-review (Issue #20–#23 tracking) |
+
+Verified for this pack: 19/19 unit tests (`tests/test_system__sh3452af72c7c8dd7b.py`);
+offline pipeline on verified live seed (SA 93 @ NY 91 final; Kalshi demo
+KXNBAGAME Dec-29 $0.00 listings hard-vetoed, 0 bets, reasoned rejections).
+No demo credentials existed in its sandbox, so no executed trades are claimed.
+
+## SH2 parallel implementation (arena/37e08203, merged via PR #16)
+
+An independent second implementation of the same spec lives in `src/*_sh2*.py`
+(gates, sizing, estimators, simulation, ledger, Kalshi demo client with a
+pure-Python RFC 8032-verified Ed25519 signer, tracker, weather lane, props
+parlay pricing with measured rho, report/dashboard builders), with tests in
+`tests/test_*_sh2*.py`, pre-registrations in `strategies/`, dated reports in
+`reports/trade_analysis_report_*_sh2*.md`, and workflows
+`.github/workflows/cycle.yml` / `daily-settle-and-pages.yml` /
+`kalshi-auth-check.yml`. Its dashboard builds to `docs/sh2_dashboard.html`
+(does not overwrite this integrated `docs/index.html`). Run its tests with
+`python3 -m unittest discover -s tests` (stdlib only, no network/keys).
+Design docs: `scientific_method_and_hypothesis_sh26ad35d317d9ce5e5.md`,
+`limitations_and_review_log_sh2965a22b840fcc37c.md`,
+`project_board_and_agent_coordination_sh2f1aef7046f3b9c5b.md`,
+`suggestions_and_changes_log_sh26f1100d18c2c5ee7.md`,
+`kalshi_demo_auth_runbook_sh2e5eff9aca1c23216.md`.
+
+## Parallel implementation (session arena-d6aa0ec7, PR #12 merge)
+
+PR #12 (branch `arena/d6aa0ec7-savehumanity`) was built in parallel with the
+implementation above. To merge without overwriting either system, its code
+lives in **`savehumanity/arena_d6aa/`** as a self-contained subpackage (own
+dual Ed25519/RSA-PSS signer, demo REST/WS clients, gates engine, SQLite store,
+report/dashboard generators). Shared module names take main's versions.
+
+```bash
+python3 -m savehumanity.arena_d6aa.cli run-demo   # offline seed pipeline (PAPER, labeled)
+python3 -m savehumanity.arena_d6aa.cli report     # its TRADE ANALYSIS report + dashboard
+python3 tests/test_system.py                      # its 12 unit tests
+```
+Its unique-id report is `reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md`;
+see `LIMITATIONS_AND_FLAGGED_REVIEW.md` for its flagged items. Both
+implementations enforce demo-only hosts and ≥75% gates.
+
+## Additional implementation merged via PR #13 (session arena/ea3c7a92-savehumanity)
+
+A second implementation lives under `src/savehumanity_ea3c7a92/` (renamed to
+avoid shadowing the root `savehumanity/` package): two estimators (pinned HCA),
+10 gates, 1-unit sizing, hash-chain ledger, Kalshi demo client, official NBA
+collectors, rho-priced parlays, weather/time-price analysis.
+
+```bash
+PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode sample
+PYTHONPATH=src python -m unittest discover -s tests_ea3c7a92
+```
+
+Docs `docs/01_*.md`…`docs/13_*.md`; secondary dashboard
+`dashboard/index__ea3c7a92.html` (main dashboard/Pages live in `docs/`);
+frozen preregistrations in `strategies/prereg/`; its sample report is
+`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md` (never overwrites
+the canonical report above).

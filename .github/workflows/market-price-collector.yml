@@ -1,0 +1,38 @@
+name: Market price collector (15-min ticks, >=$0.10 move alerts)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"  # every 15 min (GitHub Actions practical minimum cadence)
+permissions:
+  contents: write
+concurrency:
+  group: price-collector
+  cancel-in-progress: true  # collector runs are disposable; newest wins
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Collect Kalshi DEMO price ticks + detect >=$0.10 moves (news-linked when possible)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python -m savehumanity.pipeline --mode collect > /tmp/collect-summary.json || echo "collect reported errors; see summary"
+          python -c "import json; d=json.load(open('/tmp/collect-summary.json')); print({k: d.get(k) for k in ('kalshi_markets_fetched','price_ticks_recorded','price_moves_flagged','errors')})"
+      - name: Commit tick DB only (reports rebuild daily)
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add -f data/savehumanity.db file_registry.json || true
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: price ticks $(date -u +%FT%TZ) [skip ci]"
+            git push
+          fi

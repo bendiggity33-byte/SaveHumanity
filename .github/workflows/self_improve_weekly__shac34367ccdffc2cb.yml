@@ -1,0 +1,25 @@
+name: Self-Improvement (weekly)
+# UID: self_improve_weekly__shac34367ccdffc2cb — gate lift, ROI rankings, suggestions.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 8 * * 1"
+permissions:
+  contents: write
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - name: Rebuild reports + suggestions from settled audit log
+        run: python3 src/pipeline__sh49e7a8bb2f34a123.py --mode live --limit 10
+      - name: Commit self-improvement outputs
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/processed reports dashboard || true
+          git diff --cached --quiet || git commit -m "self-improve: weekly gate/ROI review [skip ci]"
+          git push || true

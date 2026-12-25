@@ -1,4 +1,6 @@
-# Pinned, minimal runtime for the SaveHumanity research system.
+# Runtime deps for both merged implementations (savehumanity/ and src/ trees).
+# The arena/814a7b9c pack also runs on the stdlib alone; cryptography enables
+# in-process Ed25519/RSA signing (openssl CLI fallback otherwise).
 cryptography>=42.0.0
 requests>=2.31.0
 websockets>=12.0

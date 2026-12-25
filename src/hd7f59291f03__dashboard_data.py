@@ -410,12 +410,27 @@ def render(d: dict) -> str:
 </main></body></html>"""
 
 
+MY_MARKER = "SaveHumanity — Autonomous Research &amp; Trading System"
+ANALYSIS_PAGE = "h4f2c1d8b601__trade_analysis_dashboard.html"
+
+
 def build() -> Path:
+    """Write the analysis dashboard.
+
+    The repository is shared with parallel sessions, so this builder owns a
+    uniquely-named page and only claims `index.html` when it is absent or
+    already ours. The parallel site hub at `index.html` is never overwritten.
+    """
     payload = build_payload()
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / "h4c1f9d2a7e6__dashboard_data.json").write_text(json.dumps(payload, indent=2, default=str))
-    out = DOCS_DIR / "index.html"
-    out.write_text(render(payload))
+    html = render(payload)
+    out = DOCS_DIR / ANALYSIS_PAGE
+    out.write_text(html)
+    (DOCS_DIR / "parallel_b6744936_index.html").write_text(html)
+    index = DOCS_DIR / "index.html"
+    if not index.exists() or MY_MARKER in index.read_text(errors="ignore"):
+        index.write_text(html)
     return out
 
 

@@ -1,0 +1,13 @@
+{
+  "strategy_id": "STRAT-PROP-9OF10-001",
+  "frozen_at_ts": 1798232922.400256,
+  "frozen_at_utc": "2026-12-25T21:08:42Z",
+  "event_type": "player_prop",
+  "signal": "Player cleared the prop line in >=9 of last 10 games AND blended (current-season/career) model prob_over implies EV >= 3\u00a2 at offered price.",
+  "gate_threshold": 0.75,
+  "universe": "NBA/NFL/NCAAF/MBB/WBB player props with >=10-game logs from official stats.",
+  "settlement_rule": "Settle from official final player box score only (never from live partial stats).",
+  "sizing": "1 unit = 1% bankroll; \u00bd-Kelly, disagreement-penalized, cap 3u.",
+  "hypothesis": "Recent clear-rate persistence (9/10) plus season/career blended distribution beats the market's implied prob.",
+  "content_sha256": "9866789e4c61c021d76ec23a129907fb15cf612bbd8b2974e8f49c5f1520e91c"
+}

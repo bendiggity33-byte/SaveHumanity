@@ -1,0 +1,29 @@
+{
+  "frozen_at": "2026-12-25T21:10:14.382819+00:00",
+  "rule": "This file must exist, unchanged, before the first bet of this strategy version.",
+  "spec": {
+    "kill_switch": "Any hard-veto gate failure, ledger/prereg mismatch, or non-demo host halts betting.",
+    "settlement_rule": "Official final score only (ESPN league feed, STATUS_FINAL). Home win => home leg wins. No settlement from Kalshi price alone.",
+    "signal": "Estimator A (team rating, HCA pinned to measured home-win rate) and Estimator B (player MC) disagreement <=0.15; blended P vs market edge >=0.03 after fees",
+    "strategy": "FULLGAME_V1",
+    "thresholds": {
+      "gate_pass_rate": 0.75,
+      "luck_limit": 1.96,
+      "max_disagreement": 0.15,
+      "max_spread": 0.1,
+      "max_units": 1.0,
+      "min_edge": 0.03,
+      "min_simulations": 10000,
+      "unit_usd": 20.0
+    },
+    "universe": [
+      "NBA",
+      "NFL",
+      "NCAAF",
+      "NCAAM",
+      "NCAAW full-game moneyline vs Kalshi demo"
+    ],
+    "version": 1
+  },
+  "spec_hash": "6c953d5f32563e6c584ac076b8c1d8e0e9b41adf1f18c3d55adce467b9eccc36"
+}
