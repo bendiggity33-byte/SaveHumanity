@@ -1,6 +1,10 @@
 # PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)
 
+<<<<<<<< HEAD:reports/snapshots/PRICE_TIME_RESEARCH__sh-82bc23c15bc635bc.md
+_Generated 2026-12-25 21:22:18Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+========
 _Generated 2026-12-25 21:21:55Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+>>>>>>>> origin/main:reports/snapshots/PRICE_TIME_RESEARCH__sh-a74fe55a0d5e19fe.md
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 

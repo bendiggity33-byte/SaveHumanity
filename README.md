@@ -402,3 +402,21 @@ python3 tests/test_system.py                      # its 12 unit tests
 Its unique-id report is `reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md`;
 see `LIMITATIONS_AND_FLAGGED_REVIEW.md` for its flagged items. Both
 implementations enforce demo-only hosts and ≥75% gates.
+
+## Additional implementation merged via PR #13 (session arena/ea3c7a92-savehumanity)
+
+A second implementation lives under `src/savehumanity_ea3c7a92/` (renamed to
+avoid shadowing the root `savehumanity/` package): two estimators (pinned HCA),
+10 gates, 1-unit sizing, hash-chain ledger, Kalshi demo client, official NBA
+collectors, rho-priced parlays, weather/time-price analysis.
+
+```bash
+PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode sample
+PYTHONPATH=src python -m unittest discover -s tests_ea3c7a92
+```
+
+Docs `docs/01_*.md`…`docs/13_*.md`; secondary dashboard
+`dashboard/index__ea3c7a92.html` (main dashboard/Pages live in `docs/`);
+frozen preregistrations in `strategies/prereg/`; its sample report is
+`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md` (never overwrites
+the canonical report above).

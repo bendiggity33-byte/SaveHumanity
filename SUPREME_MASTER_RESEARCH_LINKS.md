@@ -308,3 +308,14 @@ Parallel implementation merged 2026-12-25 under `savehumanity/arena_d6aa/` (self
 - [`FILE_MANIFEST.json`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/FILE_MANIFEST.json) — Windows-safe `SH-` unique IDs for every file
 - Workflows: `tests.yml`, `kalshi-auth-check.yml`, `daily-slate.yml`, `live-tracking.yml`, `pages.yml` (commands point at `savehumanity.arena_d6aa.cli`)
 - Governance docs from that session: `LIMITATIONS_AND_FLAGGED_REVIEW.md`, `PROJECT_BOARD.md`, `RESEARCH_LOG.md` (note: `SCIENTIFIC_METHOD.md` / `SUGGESTIONS_AND_CHANGES.md` at root are main's versions from the parallel build)
+
+## PR #13 additions (session arena/ea3c7a92-savehumanity)
+
+- Implementation: `src/savehumanity_ea3c7a92/` (pipeline, simulation, gates, sizing, ledger, kalshi_client, kalshi_ws, official_data, provenance, price_time, weather, reports, self_improve, hashname, sample_data, config)
+- Docs: `docs/01_hypothesis_scientific_method.md`, `02_validation_gates.md`, `03_trade_analysis_strategy_development.md`, `04_weather_markets.md`, `05_limitations_manual_review.md`, `06_suggestions_and_changes.md`, `07_github_project_coordination.md`, `08_kalshi_demo_api.md`, `09_official_data_sources.md`, `10_parlays_time_price.md`, `11_risk_1unit.md`, `13_flagged_for_review.md`
+- Secondary dashboard: `dashboard/index__ea3c7a92.html` + `dashboard/dashboard_data.json` (main Pages dashboard is `docs/`, deployed by `.github/workflows/pages.yml`)
+- Strategies (frozen): `strategies/prereg/STRAT-A_full_game_simulation_basketball__PREREG_v1.json`, `STRAT-B_full_game_simulation_football__PREREG_v1.json`, `STRAT-C_player_prop_9of10_parlay__PREREG_v1.json`, `PREREG_INDEX.csv`
+- Sample report (ea3c7a92 tree, SYNTHETIC-labelled): `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md`
+- Tests: `tests_ea3c7a92/` + wrapper `tests/test_ea3c7a92_src_isolated.py`
+- Workflows: `.github/workflows/pipeline-and-settle.yml`, `refresh-official-data.yml`, `collect-prices.yml`
+- Coordination: Issues #10/#11; Project v2 blocked by token scope (docs/05 L4)

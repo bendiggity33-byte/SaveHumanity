@@ -1,0 +1,15 @@
+{
+  "strategy_id": "STRAT-C", "version": "v1", "status": "FROZEN_BEFORE_FIRST_DEMO_BET", "frozen_at_utc": "2026-12-25T00:00:00Z",
+  "hypothesis": "Players clearing a Kalshi prop line in >=9 of last 10 games (measured SD from last-10 + career season values, minutes/injury-adjusted centre) are mispriced vs model P(over); correlated legs must be priced with measured rho, not the naive product.",
+  "universe": ["NBA props KXNBAPTS/KXNBAREB/KXNBAAST/KXNBA3PT/KXNBAPRA (+PROT variants where listed)",
+               "NFL props (RECYDS/RSHYDS/PASSYDS/PASSTDS/TD families, discover live)",
+               "NCAA FB/MBB/WBB props where Kalshi lists them (discover live)"],
+  "signal": "P(over line) from prop_probability(); daily parlay legs = cleared >=9/10 only",
+  "thresholds": {"gate_pass_fraction_min": 0.75, "hard_gates_must_pass": ["G01","G10"],
+                 "did_not_play_rule": "READ SERIES TERMS before first bet: plain vs PROT settlement differs if player DNP / exits early (public recon: plain may settle at pre-game fair price). Gate G06 blocks unverified availability."},
+  "parlay_pricing": "Gaussian-copula Monte Carlo with measured pairwise rho from co-movement in game logs; naive product printed alongside, always.",
+  "sizing": {"mode": "standardized_1unit", "unit_usd_default": 10.0, "note": "parlay = 1 unit total, not per leg"},
+  "settlement_rule_exact": "Official player game log / league stats for that game + Kalshi settled result. A leg wins iff player stat > line (strike_type greater; read terms for = pushes/DNP).",
+  "kill_criteria": "Pause if 9/10 cohort OOS hit-rate <= cohort base-rate implied by market prices over >=30 legs, or parlay ROI <= naive-product baseline over >=30 parlays.",
+  "first_bet_gate": "Prereg sha256 published + Kalshi demo auth-check green + series terms read and logged in docs/13."
+}

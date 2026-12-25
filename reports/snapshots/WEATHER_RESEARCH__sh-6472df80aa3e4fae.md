@@ -1,6 +1,10 @@
 # WEATHER RESEARCH — FORECASTS, REVISIONS, ACTUALS → PRICES
 
+<<<<<<<< HEAD:reports/snapshots/WEATHER_RESEARCH__sh-828b929d0fab085d.md
+_Generated 2026-12-25 21:22:18Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+========
 _Generated 2026-12-25 21:21:55Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+>>>>>>>> origin/main:reports/snapshots/WEATHER_RESEARCH__sh-6472df80aa3e4fae.md
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -12,8 +16,13 @@ _Generated 2026-12-25 21:21:55Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 - Correlation(Δforecast, Δprice): None
 | Revision ts | Δforecast | Δprice (15m) |
 |---|---|---|
+<<<<<<<< HEAD:reports/snapshots/WEATHER_RESEARCH__sh-828b929d0fab085d.md
+| 1798230137.8570895 | 2.5 | 0.0 |
+| 1798233727.8570895 | -0.7999999999999972 | 0.0 |
+========
 | 1798230115.3625214 | 2.5 | 0.0 |
 | 1798233705.3625214 | -0.7999999999999972 | 0.0 |
+>>>>>>>> origin/main:reports/snapshots/WEATHER_RESEARCH__sh-6472df80aa3e4fae.md
 - Interpretation: beta>0 with lag vs forecast timestamps implies slow incorporation (candidate drift signal SH-STRAT-004). Actual-vs-forecast misses resolve threshold contracts non-linearly — always price P(actual>threshold) from the forecast distribution (weather.threshold_prob), never a point forecast.
 
 ## Method
