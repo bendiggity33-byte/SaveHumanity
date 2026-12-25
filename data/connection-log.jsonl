@@ -494,3 +494,35 @@
 {"at": "2026-12-25T21:47:59.318962+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
 {"at": "2026-12-25T21:48:00.497862+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T21:48:00.688308+00:00", "event": "http_error", "detail": "POST /portfolio/events/orders -> 409: {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}", "demo_only": true}
+{"at": "2026-12-25T21:50:33.588439+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T21:50:33.589903+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:50:33.592541+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:50:33.592944+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:50:33+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:50:33+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:50:33+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "HTTPError: HTTP Error 503: Service Unavailable", "at": "2026-12-25T21:50:33+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:50:33+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf", "ok": true, "detail": "89825 bytes", "at": "2026-12-25T21:50:36+00:00", "demo_only": true}
+{"at": "2026-12-25T21:50:36.859035+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:50:36.979334+00:00", "event": "ws_reachable", "detail": "external-api-ws.demo.kalshi.co:443 TLS ok, cert CN verified", "demo_only": true}
+{"at": "2026-12-25T21:50:37.462273+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open", "demo_only": true}
+{"at": "2026-12-25T21:50:37.878764+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open&cursor=CgwIxZO72QYQoIbx5QESMktYTVZFQ1JPU1NDQVRFR09SWS1TMjAyNlFNTjVUT1QyNlAyV1BNQkUtS1JNREEzRjMz", "demo_only": true}
+{"at": "2026-12-25T21:50:38.380535+00:00", "event": "ok", "detail": "GET /events?limit=200&status=open&with_nested_markets=true", "demo_only": true}
+{"at": "2026-12-25T21:50:38.645633+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBAGAME", "demo_only": true}
+{"at": "2026-12-25T21:50:38.837519+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBA", "demo_only": true}
+{"at": "2026-12-25T21:50:38.982048+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBASERIES", "demo_only": true}
+{"at": "2026-12-25T21:50:39.290392+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBAGAME", "demo_only": true}
+{"at": "2026-12-25T21:50:39.532527+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNFLGAME", "demo_only": true}
+{"at": "2026-12-25T21:50:39.781297+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNCAAFGAME", "demo_only": true}
+{"at": "2026-12-25T21:50:40.031204+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNCAAMBGAME", "demo_only": true}
+{"at": "2026-12-25T21:50:40.206784+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXHIGHNY", "demo_only": true}
+{"at": "2026-12-25T21:50:40.499397+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXBTC", "demo_only": true}
+{"at": "2026-12-25T21:50:40.786674+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXCPI", "demo_only": true}
+{"at": "2026-12-25T21:50:41.197046+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:50:41.391256+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
+{"at": "2026-12-25T21:50:42.525813+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:50:42.726348+00:00", "event": "http_error", "detail": "GET /portfolio/balance -> 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}", "demo_only": true}
+{"at": "2026-12-25T21:50:43.849888+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:50:44.065430+00:00", "event": "ok", "detail": "POST /portfolio/events/orders", "demo_only": true}
+{"at": "2026-12-25T21:50:44.247429+00:00", "event": "ok", "detail": "DELETE /portfolio/events/orders/01a2af2f-5320-7805-b1fe-5bf5eb4d0d2d?market_ticker=KXNBAGAME-26DEC27MINGSW-GSW", "demo_only": true}
