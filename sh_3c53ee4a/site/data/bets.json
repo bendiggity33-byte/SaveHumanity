@@ -1,7 +1,7 @@
 {
   "bets": [],
   "data_label": "LIVE SLATE (Actions) \u2014 demo/evaluate-only unless SH_EXECUTE=1",
-  "generated_at": "2026-12-25T23:33:41Z",
+  "generated_at": "2026-12-25T23:39:38Z",
   "settlements": [],
   "surface": "bet (gated: >=75% of 10 gates + mandatory gates)"
 }
