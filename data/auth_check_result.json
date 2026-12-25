@@ -1,0 +1,8 @@
+{
+  "client": "savehumanity.pipeline",
+  "recorded_at_utc": "2026-12-25T21:22:40.824294+00:00",
+  "auth_check": "FAILED",
+  "balance_keys": null,
+  "error": "Could not load Kalshi private key. Ed25519 error: Unrecognised private key format (expected PKCS#8 PEM or 32-byte seed); RSA fallback unavailable/failed: Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming",
+  "note": "Balance values, keys and signatures are intentionally never recorded."
+}
