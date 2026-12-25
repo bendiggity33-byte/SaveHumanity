@@ -1,0 +1,25 @@
+name: Settle From Official Finals
+# UID: settle_finals__sh903b00adbe80e00c — one row per game; settle only verified finals.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 7 * * *"   # daily after US game windows
+permissions:
+  contents: write
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - name: Refresh finals feed and settle sealed ledger
+        run: python3 src/pipeline__sh49e7a8bb2f34a123.py --mode live --limit 5
+      - name: Commit settlements (stamp visible in dashboard + audit log)
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/finals data/ledger data/processed reports dashboard || true
+          git diff --cached --quiet || git commit -m "settle: official finals + ledger settlement [skip ci]"
+          git push || true

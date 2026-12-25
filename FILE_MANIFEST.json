@@ -1,0 +1,322 @@
+{
+  "exceptions": [
+    "FILE_MANIFEST.json",
+    "README.md",
+    "SUPREME_MASTER_RESEARCH_LINKS.md",
+    "audit_log.json",
+    "collection_log.json",
+    "dedupe_store.json",
+    "index.html",
+    "kalshi_auth_check_latest.json",
+    "official_finals_feed.csv",
+    "price_time_snapshots.jsonl",
+    "requirements.txt",
+    "sealed_ledger.jsonl",
+    "seed_snapshot.json",
+    "suggestions.json"
+  ],
+  "files": [
+    {
+      "conforms": true,
+      "expected_uid_name": "README.md",
+      "path": "./README.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "requirements.txt",
+      "path": "./requirements.txt",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
+      "path": "./SUPREME_MASTER_RESEARCH_LINKS.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "FILE_MANIFEST.json",
+      "path": "./FILE_MANIFEST.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "staking__sh9e233c20fbcd23ae.py",
+      "path": "./src/staking__sh9e233c20fbcd23ae.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "gates__sh95949396a3ae20e8.py",
+      "path": "./src/gates__sh95949396a3ae20e8.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "core_stats__sh999739317a472127.py",
+      "path": "./src/core_stats__sh999739317a472127.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "parlays__shb0ecbcb77b6be52c.py",
+      "path": "./src/parlays__shb0ecbcb77b6be52c.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "ledger__sh6f39a7d5818cde9b.py",
+      "path": "./src/ledger__sh6f39a7d5818cde9b.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "simulators__shf12fb27a7fc4b4a9.py",
+      "path": "./src/simulators__shf12fb27a7fc4b4a9.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "sports_data__sh16d241a67a536335.py",
+      "path": "./src/sports_data__sh16d241a67a536335.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "kalshi_client__sh3540e5294dff36ee.py",
+      "path": "./src/kalshi_client__sh3540e5294dff36ee.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "weather__shef4ba2d87e9dd91a.py",
+      "path": "./src/weather__shef4ba2d87e9dd91a.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "price_time__sh3891f723be76232d.py",
+      "path": "./src/price_time__sh3891f723be76232d.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "self_improve__sh15ba10da3dc3101c.py",
+      "path": "./src/self_improve__sh15ba10da3dc3101c.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "auth_check__shd62a83eb3c927277.py",
+      "path": "./src/auth_check__shd62a83eb3c927277.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "reports__sh66562c7824ce6c1f.py",
+      "path": "./src/reports__sh66562c7824ce6c1f.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "pipeline__sh49e7a8bb2f34a123.py",
+      "path": "./src/pipeline__sh49e7a8bb2f34a123.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "seed_snapshot.json",
+      "path": "./data/processed/seed_snapshot.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "audit_log.json",
+      "path": "./data/processed/audit_log.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "collection_log.json",
+      "path": "./data/processed/collection_log.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "suggestions.json",
+      "path": "./data/processed/suggestions.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "sealed_ledger.jsonl",
+      "path": "./data/ledger/sealed_ledger.jsonl",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "WEATHER_V1__preregistered__sh8605911a3f8fd699.json",
+      "path": "./data/preregistrations/WEATHER_V1__preregistered__sh8605911a3f8fd699.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "FULLGAME_V1__preregistered__sh26cf085fa203eed6.json",
+      "path": "./data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "PROPS_9OF10_V1__preregistered__shec67f669ac904602.json",
+      "path": "./data/preregistrations/PROPS_9OF10_V1__preregistered__shec67f669ac904602.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "official_finals_feed.csv",
+      "path": "./data/finals/official_finals_feed.csv",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "price_time_snapshots.jsonl",
+      "path": "./data/prices/price_time_snapshots.jsonl",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "test_system__sh3452af72c7c8dd7b.py",
+      "path": "./tests/test_system__sh3452af72c7c8dd7b.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "assign_uids__sh5a65dbdb77cf7b23.py",
+      "path": "./tools/assign_uids__sh5a65dbdb77cf7b23.py",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "index.html",
+      "path": "./dashboard/index.html",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "dashboard_data__sha64c099c19affcc1.json",
+      "path": "./dashboard/dashboard_data__sha64c099c19affcc1.json",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "dashboard_app__sh78276240fe1ac8a1.js",
+      "path": "./dashboard/assets/dashboard_app__sh78276240fe1ac8a1.js",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "dashboard_style__sh73693c9f07d024ab.css",
+      "path": "./dashboard/assets/dashboard_style__sh73693c9f07d024ab.css",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "staking_one_unit_policy__sh12146daf07d216ab.md",
+      "path": "./docs/staking_one_unit_policy__sh12146daf07d216ab.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "validation_gates_catalogue__shf9dffcea0a89e2fe.md",
+      "path": "./docs/validation_gates_catalogue__shf9dffcea0a89e2fe.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "price_time_research__sh5f76eb379920052c.md",
+      "path": "./docs/price_time_research__sh5f76eb379920052c.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "weather_markets_protocol__sh074d7c02ac4ca233.md",
+      "path": "./docs/weather_markets_protocol__sh074d7c02ac4ca233.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "hypothesis_and_scientific_method__shcc1b6dd9bc611656.md",
+      "path": "./docs/hypothesis_and_scientific_method__shcc1b6dd9bc611656.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "limitations_and_flagged_review__sh511671696d86147b.md",
+      "path": "./docs/limitations_and_flagged_review__sh511671696d86147b.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "github_actions_secrets_setup__sh24d85e217d192b29.md",
+      "path": "./docs/github_actions_secrets_setup__sh24d85e217d192b29.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "kalshi_demo_api_runbook__sh6be64222ef1181ae.md",
+      "path": "./docs/kalshi_demo_api_runbook__sh6be64222ef1181ae.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "suggestions_and_changes_log__sh03484bef1e9db3d9.md",
+      "path": "./docs/suggestions_and_changes_log__sh03484bef1e9db3d9.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "coordination_and_project_board__sh35c2b737dbdd2b8b.md",
+      "path": "./docs/coordination_and_project_board__sh35c2b737dbdd2b8b.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "daily_operations_runbook__sh0b811b4748be0cd0.md",
+      "path": "./docs/daily_operations_runbook__sh0b811b4748be0cd0.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "DAILY_PARLAYS__sh8916e3d16ea879f4.md",
+      "path": "./reports/DAILY_PARLAYS__sh8916e3d16ea879f4.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "PRICE_JUMP_WATCHLIST__sh370a81a048e774c6.md",
+      "path": "./reports/PRICE_JUMP_WATCHLIST__sh370a81a048e774c6.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md",
+      "path": "./reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "DAILY_PROPS_AND_FULLGAME_MARKETS__sh50722629bbafe00c.md",
+      "path": "./reports/DAILY_PROPS_AND_FULLGAME_MARKETS__sh50722629bbafe00c.md",
+      "windows_safe": true
+    },
+    {
+      "conforms": true,
+      "expected_uid_name": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__backtest_synthetic__sh705a3113d9074edb.md",
+      "path": "./reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__backtest_synthetic__sh705a3113d9074edb.md",
+      "windows_safe": true
+    }
+  ],
+  "namespace": "savehumanity-v1",
+  "scheme": "<slug>__sh<sha256(namespace:slug)[:16]>.<ext>"
+}
