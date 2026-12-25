@@ -1298,18 +1298,18 @@
       "unique_id": "sh-65fab790869fbb13"
     },
     {
-      "bytes": 2240,
+      "bytes": 2464,
       "logical_name": "data/sh-arena8804f45e-auth-check-log.jsonl",
       "path": "data/sh-arena8804f45e-auth-check-log.jsonl",
-      "sha256": "498dbfb87951f25b935ab6ce9dd3e77d945f6520006c6d77b2fc01ecb79db89f",
-      "unique_id": "sh-498dbfb87951f25b"
+      "sha256": "75a90ac7bf8faeed8b9b26f653931de5d6f91047a6ad260be0ffbb303e8fc595",
+      "unique_id": "sh-75a90ac7bf8faeed"
     },
     {
       "bytes": 246,
       "logical_name": "data/sh-arena8804f45e-auth-check-result.json",
       "path": "data/sh-arena8804f45e-auth-check-result.json",
-      "sha256": "abebc1f91a2f8e560a15bf90ddc2c0e174c7e1e6f2e86a2e6d59796009e1b445",
-      "unique_id": "sh-abebc1f91a2f8e56"
+      "sha256": "df89246ab5ef1807381694acf4ad6f4f58c7a0b87b512382a831806a8edb557b",
+      "unique_id": "sh-df89246ab5ef1807"
     },
     {
       "bytes": 14887,
