@@ -1,13 +1,13 @@
 {
   "session_id": "arena/b6744936-savehumanity",
   "bankroll_start": 1000.0,
-  "bankroll": 990.1,
-  "open_exposure_usd": 9.9,
-  "open_positions": 1,
+  "bankroll": 987.65,
+  "open_exposure_usd": 12.35,
+  "open_positions": 2,
   "settled_positions": 0,
   "realized_pnl_usd": 0,
   "win_rate": 0.0,
-  "updated_at": 1798234705.9385834,
+  "updated_at": 1798234906.0053275,
   "demo_only": true,
-  "order_mode": "simulated_demo"
+  "order_mode": "demo_api"
 }
