@@ -113,3 +113,22 @@ the demo system; they block *live-verified claims* until resolved.
   KXEARTHQUAKECALIFORNIA) correctly decline city mapping. ESPN finals
   persist in the results feed at verified=False; league params still
   unmeasured (0 verified finals) so no candidate can pass G3 honestly yet.
+
+## Turn-6 weather evidence machinery (2026-12-25)
+- Revision diffs are no longer counted-and-discarded: appended to
+  `data/weather/revisions.jsonl`; per-market material probability
+  revisions (|shift|>=0.08, preregistered) logged to
+  `revision_events.jsonl` with real old/new probs; lag half-reaction is
+  re-measured every run over logged events (measured=0 until stored
+  ticks span the event+6h window — event time = retrieval time, flagged).
+- Real KXHIGH subtitle formats captured live: '52° or above', '43° or
+  below', '50° to 51°'. Ticker codes do NOT equal thresholds (T51 text is
+  52°), so bounds are parsed from subtitle/rules text only; interval
+  brackets use P(lo<=obs<hi) under Normal(forecast, sd=3.5F config).
+- `model_probs.jsonl` now tracks model prob vs contemporaneous market
+  mid per market per run; `score_weather_probs` joins resolved outcomes
+  (gate G5 feeder): needs n>=20 resolved tracked markets before any
+  weather candidate can pass G5 honestly. Demo markets resolve slowly;
+  accumulation is the bottleneck, not code.
+- Still config assumptions (flagged): forecast-error sd=3.5F, revision
+  threshold 0.08, city centroids, retrieval-time event approximation.

@@ -691,7 +691,9 @@ def cmd_timeprice_report(_args) -> int:
 
 
 def cmd_weather_track(_args) -> int:
-    """Live weather tracking: NWS snapshots + revision diffs + price lags."""
+    """Live weather tracking: NWS snapshots + revision diffs + price lags.
+    Also persists revision/material-event/model-prob logs under data/weather/
+    (turn-6 evidence machinery; see engine/weather_live.track_weather)."""
     from .canonical import uid_filename
     from .collectors.kalshi_public import normalize_markets
     from .engine.weather_live import track_weather
