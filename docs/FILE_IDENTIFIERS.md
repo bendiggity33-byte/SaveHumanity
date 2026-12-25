@@ -23,6 +23,7 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `reports/BACKTEST_OOS.md` | `acaa65526f15` | `BACKTEST_OOS.acaa65526f15.md` |
 | `reports/DAILY_SLATE_2026-12-25.md` | `3206ca0f4938` | `DAILY_SLATE_2026-12-25.3206ca0f4938.md` |
 | `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` | `194dcdb34d3b` | `TRADE_ANALYSIS_STRATEGY_RESEARCH.194dcdb34d3b.md` |
+| `reports/VERIFICATION.md` | `df5249becde1` | `VERIFICATION.df5249becde1.md` |
 | `reports/WEATHER_DEEP_DIVE.md` | `17c7e3b39a3b` | `WEATHER_DEEP_DIVE.17c7e3b39a3b.md` |
 | `requirements.txt` | `4d7c51b1efe9` | `requirements.4d7c51b1efe9.txt` |
 | `scripts/auth_check.py` | `3c35d5045207` | `auth_check.3c35d5045207.py` |
@@ -31,6 +32,7 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `scripts/file_identifiers.py` | `9a4cc2583696` | `file_identifiers.9a4cc2583696.py` |
 | `scripts/run_pipeline.py` | `a9eacf96fd6d` | `run_pipeline.a9eacf96fd6d.py` |
 | `scripts/settle.py` | `8dffea27adff` | `settle.8dffea27adff.py` |
+| `scripts/verify_all.py` | `1eee5de28c17` | `verify_all.1eee5de28c17.py` |
 | `scripts/ws_track.py` | `10409d89c166` | `ws_track.10409d89c166.py` |
 | `src/savehumanity/__init__.py` | `05501b72be89` | `__init__.05501b72be89.py` |
 | `src/savehumanity/analysis.py` | `1e2b7c11187b` | `analysis.1e2b7c11187b.py` |

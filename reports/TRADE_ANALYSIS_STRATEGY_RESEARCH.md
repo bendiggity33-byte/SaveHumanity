@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — SaveHumanity
 
-Generated 2026-12-25T22:58:15.575388+00:00 UTC · Run `run-66eb11d1f8` · **DEMO/PAPER ONLY — no real-money trades are ever placed by this system.**
+Generated 2026-12-25T23:30:01.105087+00:00 UTC · Run `relink` · **DEMO/PAPER ONLY — no real-money trades are ever placed by this system.**
 
 Ledger verification: `ok=True count=4 head=1821a9f1f4d5c55f… broken=[]`
 
@@ -8,8 +8,8 @@ Ledger verification: `ok=True count=4 head=1821a9f1f4d5c55f… broken=[]`
 
 - Trades recorded: 0 (paper/demo breakdown: {}) · Settled: 0
 - Realized P&L: $0.00 on $0.00 staked · ROI 0.0% · Win rate 0.0%
-- Kalshi auth check: `{'ok': False, 'error': 'credentials not present in this environment (expected in sandbox; set GH Actions secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY)'}`
-- Backtest OOS log-loss: `{'n': 19, 'll_a': 0.566833757525116, 'll_b': 0.6307181091780905, 'll_blend': 0.5948310732486749, 'll_market': 0.5948310732486749, 'll_anchor': 0.5948310732486749, 'source': 'walkforward-prior-games-only', 't_blend_minus_a': 1.4648051312527963, 't_blend_minus_b': -1.783290405882156}` (A vs B vs blend vs market vs anchored)
+- Kalshi auth check: `{}`
+- Backtest OOS log-loss: `{}` (A vs B vs blend vs market vs anchored)
 - Walk-forward (leakage-free, prior-games-only): n=19 llA=0.5668 llB=0.6307 llBlend=0.5948 t(blend-A)=1.4648051312527963 t(blend-B)=-1.783290405882156 — full table: reports/BACKTEST_OOS.md, method: docs/SCIENTIFIC_METHOD.md
 - Pinned home win rate: 0.6
 
@@ -77,32 +77,7 @@ Sealed in hash-chain ledger **before** tip; gates evaluated after sealing with h
 
 ## Daily slate — player props (9-of-10) & parlay pricing
 
-- **Bucks Star1 (synthetic)**: cleared median line in 8/10 · mean 30.4 · MC over-prob 0.755
-- **Bucks Star2 (synthetic)**: cleared median line in 9/10 · mean 27.2 · MC over-prob 0.799
-- **Bulls Star1 (synthetic)**: cleared median line in 7/10 · mean 18.7 · MC over-prob 0.637
-- **Bulls Star2 (synthetic)**: cleared median line in 8/10 · mean 23.5 · MC over-prob 0.751
-- **Celtics Star1 (synthetic)**: cleared median line in 7/10 · mean 23.5 · MC over-prob 0.729
-- **Celtics Star2 (synthetic)**: cleared median line in 7/10 · mean 17.4 · MC over-prob 0.681
-- **Hawks Star1 (synthetic)**: cleared median line in 9/10 · mean 21.7 · MC over-prob 0.763
-- **Hawks Star2 (synthetic)**: cleared median line in 8/10 · mean 19.5 · MC over-prob 0.691
-- **Heat Star1 (synthetic)**: cleared median line in 6/10 · mean 17.6 · MC over-prob 0.644
-- **Heat Star2 (synthetic)**: cleared median line in 8/10 · mean 26.8 · MC over-prob 0.76
-- **Knicks Star1 (synthetic)**: cleared median line in 8/10 · mean 28.9 · MC over-prob 0.699
-- **Knicks Star2 (synthetic)**: cleared median line in 8/10 · mean 29.6 · MC over-prob 0.729
-- **Lakers Star1 (synthetic)**: cleared median line in 7/10 · mean 15.5 · MC over-prob 0.665
-- **Lakers Star2 (synthetic)**: cleared median line in 5/10 · mean 20.3 · MC over-prob 0.678
-- **Mavericks Star1 (synthetic)**: cleared median line in 6/10 · mean 22.1 · MC over-prob 0.669
-- **Mavericks Star2 (synthetic)**: cleared median line in 6/10 · mean 24.2 · MC over-prob 0.712
-- **Nuggets Star1 (synthetic)**: cleared median line in 8/10 · mean 20.1 · MC over-prob 0.709
-- **Nuggets Star2 (synthetic)**: cleared median line in 8/10 · mean 18.4 · MC over-prob 0.768
-- **Rockets Star1 (synthetic)**: cleared median line in 7/10 · mean 27.7 · MC over-prob 0.675
-- **Rockets Star2 (synthetic)**: cleared median line in 8/10 · mean 21.8 · MC over-prob 0.727
-
-**Daily parlay (copula-priced):** fair P=0.3987 vs naive product P=0.3958 · rho used=0.028 measured={'rho': 0.028, 'pairs': 3312}
-- Warriors Star2 (synthetic) over 27.5 (p=0.806, 10/10 last)
-- Suns Star1 (synthetic) over 24.0 (p=0.805, 9/10 last)
-- Bucks Star2 (synthetic) over 23.0 (p=0.799, 9/10 last)
-- Hawks Star1 (synthetic) over 18.5 (p=0.763, 9/10 last)
+- No ≥9-of-10 parlay legs this cycle.
 
 ## Price × time (cents→USD, epoch seconds)
 
@@ -116,7 +91,7 @@ Sealed in hash-chain ledger **before** tip; gates evaluated after sealing with h
 
 ## Weather markets — forecast vs price
 
-Latest NYC forecast record: `{'ok': False, 'city': 'New York', 'forecast_high_f': None}`. Method: NWS official forecast (api.weather.gov) stored with timestamp; revisions correlated with Kalshi bucket midnight changes in analysis.py (`bucket_probs_normal`, sd flagged). Settlement always from Kalshi's named station/rules, never from forecast.
+Latest NYC forecast record: `{}`. Method: NWS official forecast (api.weather.gov) stored with timestamp; revisions correlated with Kalshi bucket midnight changes in analysis.py (`bucket_probs_normal`, sd flagged). Settlement always from Kalshi's named station/rules, never from forecast.
 
 ## Correlations & lessons
 

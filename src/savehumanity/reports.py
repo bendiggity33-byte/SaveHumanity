@@ -128,7 +128,8 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
 <p>Portfolio: P&amp;L ${stats['pnl_dollars']:.2f} · ROI {stats['roi_pct']:.1f}% · Settled {stats['n_settled']}/{stats['n_trades']}</p>
 <table><tr><th>Ticker/Event</th><th>Mode</th><th>Size @ price</th><th>Units</th><th>Status</th></tr>{bet_rows or '<tr><td colspan=5>No gated trades placed yet</td></tr>'}</table></section>
 <section><h2>Injuries banner</h2><p>Revision/retrieval times are stored per PDF in <code>data/injury_pdfs/</code> + DB; freshness gate G07 fails closed when stale. Latest: {inj_age}.<br>Ledger settlement: {settle_stamp}.</p></section>
-<p><a href="../reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md">Full Trade Analysis &amp; Strategy Research report</a> · <a href="LIMITATIONS.md">Limitations</a></p>
+<p><a href="../reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md">Trade Analysis &amp; Strategy Research</a> · <a href="../reports/BACKTEST_OOS.md">Walk-forward backtest</a> · <a href="../reports/WEATHER_DEEP_DIVE.md">Weather deep dive</a> · <a href="LIMITATIONS.md">Limitations</a> · <a href="SUGGESTIONS.md">Suggestions</a> · <a href="../reports/VERIFICATION.md">Verification</a></p>
+<p>Daily slate files (DAILY_SLATE_YYYY-MM-DD.md) are generated in reports/ each cycle; see SUPREME MASTER RESEARCH LINKS for the full index.</p>
 </body></html>"""
     (docs_dir / "index.html").write_text(html_doc, encoding="utf-8")
     wx_path = build_weather_deep_dive(c)
