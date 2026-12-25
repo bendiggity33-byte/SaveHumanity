@@ -1,0 +1,14 @@
+{
+  "unit_dollars": 25.0,
+  "min_units": 0.25,
+  "max_units": 2.0,
+  "max_contracts_per_trade": 200,
+  "max_open_positions": 25,
+  "daily_loss_limit_dollars": 150.0,
+  "max_price_c": 95,
+  "min_price_c": 5,
+  "min_edge_c": 3.0,
+  "min_gate_pass_ratio": 0.75,
+  "max_spread_c": 7,
+  "comment": "DEMO account only. 1 unit = $25 at baseline confidence 0.60 / edge 5c; every position is 1-unit standardized value betting, scaled by confidence, edge, and per-event-type calibration."
+}

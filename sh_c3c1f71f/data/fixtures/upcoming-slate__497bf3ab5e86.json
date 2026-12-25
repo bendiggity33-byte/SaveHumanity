@@ -1,0 +1,86 @@
+{
+ "games": [
+  {
+   "away": "PHX",
+   "away_ticker": "KXDNBA-PHX-OKC-WIN",
+   "event_ticker": "KXDEVENT-NBA-OKCPHX",
+   "home": "OKC",
+   "home_ticker": "KXDNBA-OKC-PHX-WIN",
+   "league": "NBA",
+   "start_s": 1798237791
+  },
+  {
+   "away": "MIL",
+   "away_ticker": "KXDNBA-MIL-BOS-WIN",
+   "event_ticker": "KXDEVENT-NBA-BOSMIL",
+   "home": "BOS",
+   "home_ticker": "KXDNBA-BOS-MIL-WIN",
+   "league": "NBA",
+   "start_s": 1798240491
+  },
+  {
+   "away": "PHI",
+   "away_ticker": "KXDNBA-PHI-DEN-WIN",
+   "event_ticker": "KXDEVENT-NBA-DENPHI",
+   "home": "DEN",
+   "home_ticker": "KXDNBA-DEN-PHI-WIN",
+   "league": "NBA",
+   "start_s": 1798243191
+  },
+  {
+   "away": "LAL",
+   "away_ticker": "KXDNBA-LAL-NYK-WIN",
+   "event_ticker": "KXDEVENT-NBA-NYKLAL",
+   "home": "NYK",
+   "home_ticker": "KXDNBA-NYK-LAL-WIN",
+   "league": "NBA",
+   "start_s": 1798245891
+  },
+  {
+   "away": "BUF",
+   "away_ticker": "KXDNFL-BUF-KC-WIN",
+   "event_ticker": "KXDEVENT-NFL-KCBUF",
+   "home": "KC",
+   "home_ticker": "KXDNFL-KC-BUF-WIN",
+   "league": "NFL",
+   "start_s": 1798248591
+  },
+  {
+   "away": "GEO",
+   "away_ticker": "KXDNCAAF-GEO-ALA-WIN",
+   "event_ticker": "KXDEVENT-NCAAF-ALAGEO",
+   "home": "ALA",
+   "home_ticker": "KXDNCAAF-ALA-GEO-WIN",
+   "league": "NCAAF",
+   "start_s": 1798251291
+  },
+  {
+   "away": "KAN",
+   "away_ticker": "KXDNCAAM-KAN-DUKE-WIN",
+   "event_ticker": "KXDEVENT-NCAAM-DUKEKAN",
+   "home": "DUKE",
+   "home_ticker": "KXDNCAAM-DUKE-KAN-WIN",
+   "league": "NCAAM",
+   "start_s": 1798253991
+  },
+  {
+   "away": "UCON",
+   "away_ticker": "KXDNCAAM-UCON-HOU-WIN",
+   "event_ticker": "KXDEVENT-NCAAM-HOUUCON",
+   "home": "HOU",
+   "home_ticker": "KXDNCAAM-HOU-UCON-WIN",
+   "league": "NCAAM",
+   "start_s": 1798256691
+  },
+  {
+   "away": "IOWA",
+   "away_ticker": "KXDNCAAW-IOWA-SC-WIN",
+   "event_ticker": "KXDEVENT-NCAAW-SCIOWA",
+   "home": "SC",
+   "home_ticker": "KXDNCAAW-SC-IOWA-WIN",
+   "league": "NCAAW",
+   "start_s": 1798259391
+  }
+ ],
+ "now_s": 1798234191
+}
