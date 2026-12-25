@@ -1,6 +1,6 @@
 # OPEN QUESTIONS — ANSWERING THESE MOST INCREASES PERFORMANCE
 
-_Generated 2026-12-25 23:24:27Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 23:39:16Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -31,4 +31,4 @@ Each question ships with the exact test already instrumented in this codebase (n
    - How to test: Compare predicted vs realized fees on demo fills; refit fee_rate from fill data.
 
 ## Data-driven prompts from current DB
-- Signals logged: 8. Settled trades: 0. Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
+- Signals logged: 72. Settled trades: 0. Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
