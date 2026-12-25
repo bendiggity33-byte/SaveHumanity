@@ -422,6 +422,16 @@ class TestPriceSnapping(unittest.TestCase):
         self.assertEqual(body["price"], "0.5500")
 
 
+class TestOrderErrorClassification(unittest.TestCase):
+    def test_jurisdiction_block(self):
+        from savehumanity.pipeline import _classify_order_error
+        self.assertEqual(
+            _classify_order_error('HTTP 403 Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports'),
+            "JURISDICTION_BLOCKED_LOGGED")
+        self.assertEqual(_classify_order_error("invalid_price"), "INVALID_PRICE_LOGGED")
+        self.assertEqual(_classify_order_error("boom"), "FAILED_LOGGED")
+
+
 class TestUniqueNames(unittest.TestCase):
     def test_windows_safe_and_unique(self):
         n1, n2 = unique_name("reports/A B:TEST?.md"), unique_name("reports/other.md")

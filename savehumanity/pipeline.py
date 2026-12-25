@@ -147,13 +147,31 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
                 resp = client.place_order(body, dry_run=dry)
                 status = "DRY_RUN" if resp.get("dry_run") else "SENT"
             except Exception as exc:  # never retry; log and continue
-                resp, status = {"error": str(exc)}, "FAILED_LOGGED"
+                resp = {"error": str(exc)}
+                status = _classify_order_error(str(exc))
             record["order_status"] = status
             record["order_response"] = resp
             ledger.log_order_attempt({"client_order_id": coid, "ticker": ticker,
                                       "status": status, "body": body, "response": resp})
     ledger.log_evaluation(record)
     return record
+
+
+def _classify_order_error(error_text: str) -> str:
+    """Map Kalshi order errors to ledger statuses (never retried either way).
+
+    Verified live 2026-12-25: runners geolocated in Washington state get
+    HTTP 403 Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports...
+    while other runners place the same orders fine — an environmental
+    jurisdiction block, recorded distinctly from validation failures.
+    """
+    if "Trading_is_not_currently_allowed" in error_text or "Washington" in error_text:
+        return "JURISDICTION_BLOCKED_LOGGED"
+    if "invalid_price" in error_text:
+        return "INVALID_PRICE_LOGGED"
+    if "order_in_progress" in error_text or "409" in error_text:
+        return "CONFLICT_IN_PROGRESS_LOGGED"
+    return "FAILED_LOGGED"
 
 
 def _settle_record(ledger: Ledger, record: dict, outcome_yes: bool, settings: Settings) -> dict:
@@ -1293,6 +1311,7 @@ def main(argv: list[str] | None = None) -> int:
         "GitHub Projects board could not be provisioned from the build sandbox (gh build lacks `project`, token lacked secrets scope — HTTP 403 observed); GitHub Issues + docs/LIMITATIONS_AND_REVIEW_LOG.md coordination table is the fallback of record.",
         "Unique (<sha256-16>__name>) filenames apply to all content artifacts; tool-required entry-point names (index.html, workflow YAML, __init__.py) stay stable but are UID-registered in data/<uid>__FILE_REGISTRY.json.",
         "Live Estimator-B shooting splits default to a documented approximation when official splits are unavailable (flagged per-projection); football drive profile is derived from points/game.",
+        "Kalshi demo order placement is runner-jurisdiction dependent: GitHub runners geolocated in Washington receive HTTP 403 (Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports...) while other runners fill identical orders (verified live 2026-12-25: 3 SENT, then a WA-runner run fully blocked). Logged as JURISDICTION_BLOCKED_LOGGED; no retry is attempted.",
     ]
     if args.mode == "sample":
         limitations.append("Sample mode run: all statistics/market prices are SYNTHETIC fixtures; "
