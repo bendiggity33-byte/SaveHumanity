@@ -20,3 +20,10 @@ node_modules/
 # ledger and the price-time series between GitHub Actions runs (system arena/0ce80721).
 data/connector_failures.jsonl
 data/feeds/injuries/*.pdf.tmp
+# --- session arena/8b3f8f36-savehumanity (PR #60) additions ---
+kalshi-private-key*
+auth-result.json
+run-summary.json
+settle-summary.json
+track-summary.json
+ledger-verify.json
