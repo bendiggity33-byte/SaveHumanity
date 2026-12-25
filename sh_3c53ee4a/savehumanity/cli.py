@@ -718,6 +718,18 @@ def cmd_weather_track(_args) -> int:
         try:
             from .engine.weather_live import event_looks_weather
             ev_payload = client.list_events(limit=100)
+            # Category-filtered pass surfaces city-temperature series that
+            # sit beyond the first generic page.
+            try:
+                cat_payload = client.list_events(limit=100, category="Climate and Weather")
+                merged = {e.get("event_ticker"): e for e in (ev_payload.get("events", []) or [])}
+                for e in cat_payload.get("events", []) or []:
+                    merged.setdefault(e.get("event_ticker"), e)
+                ev_payload = {"events": list(merged.values())}
+                store.log_finding(now_iso(), "weather_track_category_events",
+                                  f"category_pool={len(cat_payload.get('events', []) or [])} merged={len(ev_payload['events'])}")
+            except Exception as e:
+                store.log_finding(now_iso(), "weather_track_category_failure", str(e))
             seen_t = {q.ticker for q in markets}
             ev_keys = sorted(ev_payload.get("events", [{}])[0].keys()) if ev_payload.get("events") else []
             weather_events = [ev for ev in (ev_payload.get("events", []) or []) if event_looks_weather(ev)]
