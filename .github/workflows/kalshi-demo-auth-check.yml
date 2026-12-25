@@ -35,6 +35,11 @@ jobs:
           python3 -m savehumanity.auth_check | tee auth-check.log
           code=${PIPESTATUS[0]}
           echo "auth_check exit code: $code"
+          grep "RESULT" auth-check.log | head -1 || true
+          cat auth-check.log >> "$GITHUB_STEP_SUMMARY" || true
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            echo "::error title=Kalshi demo auth check failed::$(grep RESULT auth-check.log | head -1)"
+          fi
           # exit 0 = authenticated; exit 2 = secrets absent (expected pre-setup, logged loudly)
           test "$code" -eq 0 -o "$code" -eq 2
       - name: Upload log
