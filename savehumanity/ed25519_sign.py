@@ -1,4 +1,4 @@
-# file-uid: d051cbd4e3b8a9ce (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: f2d4698b6d419b21 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Pure-Python Ed25519 (RFC 8032) signing — stdlib only, no dependencies.
 
 Implements the reference algorithm from RFC 8032 so Kalshi demo request
@@ -133,15 +133,35 @@ def verify(public_key: bytes, message: bytes, signature: bytes) -> bool:
 
 def normalize_key_text(text: str) -> str:
     """Secrets are often pasted with literal \\n escapes or surrounding quotes."""
-    t = (text or "").strip()
+    t = (text or "").strip().lstrip("\ufeff")
     if len(t) >= 2 and t[0] == t[-1] and t[0] in "\"'":
         t = t[1:-1].strip()
-    return t.replace("\\r\\n", "\n").replace("\\n", "\n")
+    return t.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\\r", "\n")
+
+
+def describe_key_shape(pem_text: str) -> dict:
+    """Safe diagnostics only: lengths, header type, framing flags. Never content."""
+    t = normalize_key_text(pem_text)
+    import re as _re
+    m = _re.search(r"-----BEGIN ([^-]+)-----", t)
+    return {
+        "length_chars": len(t),
+        "header": m.group(1).strip() if m else None,
+        "has_end_marker": "-----END " in t,
+        "line_count": t.count("\n") + 1,
+        "had_literal_escapes": "\\n" in (pem_text or ""),
+        "looks_like_uuid_key_id": bool(_re.fullmatch(r"[0-9a-fA-F-]{36}", (pem_text or "").strip())),
+    }
 
 
 def seed_from_pem(pem_text: str) -> bytes:
     """Extract the 32-byte Ed25519 seed from PKCS#8 PEM (or a raw seed file)."""
     text = normalize_key_text(pem_text)
+    if "BEGIN PUBLIC KEY" in text:
+        raise ValueError(
+            "A PUBLIC key was supplied where the PRIVATE key is required. "
+            "Kalshi shows the private key once at creation/download; re-create a "
+            "demo API key and store its private key (BEGIN PRIVATE KEY) in the secret.")
     if "BEGIN RSA" in text or "BEGIN PRIVATE KEY" in text and "RSA" in text:
         raise ValueError(
             "RSA private key detected. Kalshi Ed25519 keys are required here; "
@@ -161,6 +181,18 @@ def seed_from_pem(pem_text: str) -> bytes:
         if idx >= 0 and len(der) >= idx + 34:
             return der[idx + 2 : idx + 34]
         raise ValueError("Could not locate Ed25519 seed inside PEM/DER key")
+    compact = re.sub(r"\s+", "", text)
+    if re.fullmatch(r"[A-Za-z0-9+/=]+", compact) and len(compact) >= 60:
+        # Headerless DER (base64): scan for the PKCS#8 seed wrapper directly.
+        try:
+            der = base64.b64decode(compact)
+        except Exception:
+            der = b""
+        idx = der.rfind(b"\x04\x22\x04\x20")
+        if idx >= 0 and len(der) >= idx + 36:
+            return der[idx + 4 : idx + 36]
+        if len(der) == 32:
+            return der
     raw = base64.b64decode(text) if re.fullmatch(r"[A-Za-z0-9+/=]+", text.replace("\n", "")) else text.encode()
     if len(raw) == 32:
         return raw

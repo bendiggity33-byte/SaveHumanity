@@ -1,4 +1,4 @@
-# file-uid: d78035d6c17ddeab (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 7955eb5940bfd023 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Kalshi DEMO API client (REST + WebSocket handshake builder).
 
 Hard rules enforced here, never configurable away:
@@ -90,17 +90,34 @@ class KalshiSigner:
             seed = ed25519_sign.seed_from_pem(pem_text)
             return cls(key_id=key_id, seed=seed)
         except ValueError as ed_err:
-            # Optional RSA-PSS path via cryptography if available.
-            try:
-                from cryptography.hazmat.primitives.serialization import load_pem_private_key
+            # Optional cryptography paths: PKCS#8 PEM (RSA-PSS) or OpenSSH format.
+            last_err = None
+            for loader_name in ("load_pem_private_key", "load_ssh_private_key"):
+                try:
+                    mod = __import__("cryptography.hazmat.primitives.serialization", fromlist=[loader_name])
+                    loader = getattr(mod, loader_name)
+                    key = loader(pem_text.encode(), password=None)
+                    # OpenSSH/PEM Ed25519 via cryptography: extract raw seed so the
+                    # stdlib signer handles it (no PSS padding for Ed25519).
+                    try:
+                        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+                        from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption, PrivateFormat
 
-                key = load_pem_private_key(pem_text.encode(), password=None)
-                return cls(key_id=key_id, rsa_private_key=key)
-            except Exception as rsa_err:
-                raise KalshiError(
-                    f"Could not load Kalshi private key. Ed25519 error: {ed_err}; "
-                    f"RSA fallback unavailable/failed: {rsa_err}"
-                ) from rsa_err
+                        if isinstance(key, Ed25519PrivateKey):
+                            seed = key.private_bytes(Encoding.Raw, PrivateFormat.Raw, NoEncryption())
+                            return cls(key_id=key_id, seed=seed)
+                    except Exception:
+                        pass
+                    return cls(key_id=key_id, rsa_private_key=key)
+                except Exception as e:  # noqa: BLE001 - record and try next
+                    last_err = e
+            shape = ed25519_sign.describe_key_shape(pem_text)
+            raise KalshiError(
+                f"Could not load Kalshi private key. Ed25519 error: {ed_err}; "
+                f"cryptography fallback failed: {last_err}; key_shape={shape}. "
+                "Hint: secret must be the DEMO private key exactly as issued "
+                "(PEM 'BEGIN PRIVATE KEY'), single secret value, no surrounding quotes."
+            ) from last_err
 
     def signature(self, timestamp_ms: str, method: str, path: str) -> str:
         path_no_query = path.split("?")[0]
