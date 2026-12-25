@@ -2,9 +2,12 @@
 
 Rule (per project spec): a trade may be placed when **>=75% of applicable
 gates pass**. With 10 applicable gates that means >=8 must pass (75% of 10
-is 7.5). Two safety rules sit *above* the percentage rule and always apply:
-demo-only enforcement and duplicate-order prevention (Gate 10) — a
-percentage can never authorise a real-money order or a duplicate.
+is 7.5). For an executable decision this implementation is deliberately
+stricter: all ten gates must be evaluated, and NA is not silently removed
+from the denominator. Thus an incomplete context is NO_TRADE even if the
+remaining fraction is high. Provenance (G02) and risk/demo/duplicate controls
+(G10) are hard gates above the percentage rule; a percentage can never
+authorise a real-money order, an unverified input, or a duplicate.
 
 Every gate returns pass/fail/na with a human-readable reason. Rejections are
 logged with the full gate table: they are tomorrow's strategy research data.
@@ -15,7 +18,27 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
-from .config import RiskConfig
+
+
+@dataclass(frozen=True)
+class RiskConfig:
+    """Frozen thresholds for the standalone ten-gate context API.
+
+    The pipeline's ``Config`` remains the governing execution configuration.
+    Keeping this small value object here avoids mutable safety thresholds and
+    keeps this module independent of the pipeline configuration schema.
+    """
+
+    max_data_age_hours: float = 48.0
+    min_edge_vs_market: float = 0.03
+    min_ev_per_contract: float = 0.0
+    max_estimator_disagreement: float = 0.15
+    max_luck_z: float = 2.0
+    max_spread_dollars: float = 0.10
+    max_daily_risk_units: float = 20.0
+    gate_pass_threshold: float = 0.75
+    unit_is_bankroll_fraction: float = 0.01
+    max_units_per_event: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -62,7 +85,7 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
         gates.append(GateResult("G01", "DATA_FRESHNESS", "NA", None, f"<={risk.max_data_age_hours}h",
                                 "No retrieval timestamp supplied; freshness cannot be verified."))
     else:
-        ok = age <= risk.max_data_age_hours
+        ok = 0 <= age <= risk.max_data_age_hours
         gates.append(GateResult("G01", "DATA_FRESHNESS", "PASS" if ok else "FAIL",
                                 round(age, 2), f"<={risk.max_data_age_hours}h",
                                 f"Inputs retrieved {age:.1f}h ago (limit {risk.max_data_age_hours}h)."))
@@ -106,9 +129,9 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
                                 f"|P_A - P_B| = {ctx['estimator_disagreement']:.3f} (headline confidence)."))
 
     zc = [ctx.get(k) for k in ("luck_z_home", "luck_z_away") if ctx.get(k) is not None]
-    if not zc:
+    if len(zc) != 2:
         gates.append(GateResult("G06", "LUCK_WITHIN_NOISE_BAND", "NA", None, f"|z|<={risk.max_luck_z}",
-                                "No luck z-scores supplied."))
+                                "Both home and away luck z-scores are required; one team is insufficient."))
     else:
         worst = max(abs(z) for z in zc)
         ok = worst <= risk.max_luck_z
@@ -127,12 +150,12 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
                                 else "Material injury status unknown/unpriced — do not bet blind."))
 
     rd, td = ctx.get("rest_diff_days"), ctx.get("travel_miles_diff")
-    if rd is None and td is None:
+    if rd is None or td is None:
         gates.append(GateResult("G08", "REST_AND_TRAVEL_COMPUTED", "NA", None, "computed",
-                                "Rest/travel not computed from official schedule + arena table."))
+                                "Both rest and travel values are required from the official schedule + arena table."))
     else:
         # Fail only on extreme, documented imbalances against our side.
-        bad = (rd is not None and rd <= -2) or (td is not None and td <= -2000)
+        bad = rd <= -2 or td <= -2000
         gates.append(GateResult("G08", "REST_AND_TRAVEL_COMPUTED", "FAIL" if bad else "PASS",
                                 {"rest_diff_days": rd, "travel_miles_diff": td}, "no extreme deficit",
                                 "Rest diff / travel diff within modelled tolerance." if not bad
@@ -142,8 +165,12 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
     if spread is None and oi is None:
         gates.append(GateResult("G09", "LIQUIDITY", "NA", None, f"spread<={risk.max_spread_dollars}",
                                 "No market liquidity data supplied (offline/synthetic context)."))
+    elif spread is None or oi is None:
+        gates.append(GateResult("G09", "LIQUIDITY", "FAIL", {"spread": spread, "open_interest": oi},
+                                f"spread<={risk.max_spread_dollars} & OI>0",
+                                "Both spread and open interest are required for a liquidity pass."))
     else:
-        ok = (spread is None or spread <= risk.max_spread_dollars) and (oi is None or oi > 0)
+        ok = spread <= risk.max_spread_dollars and oi > 0
         gates.append(GateResult("G09", "LIQUIDITY", "PASS" if ok else "FAIL",
                                 {"spread": spread, "open_interest": oi},
                                 f"spread<={risk.max_spread_dollars} & OI>0",
@@ -151,8 +178,8 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
 
     demo_ok = ctx.get("demo_only_confirmed", False)
     dup = ctx.get("duplicate_client_order_id", False)
-    daily_ok = (ctx.get("daily_risk_units_after") is None
-                or ctx["daily_risk_units_after"] <= risk.max_daily_risk_units)
+    daily_ok = (ctx.get("daily_risk_units_after") is not None
+                and ctx["daily_risk_units_after"] <= risk.max_daily_risk_units)
     ok10 = bool(demo_ok) and not dup and daily_ok
     gates.append(GateResult("G10", "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES", "PASS" if ok10 else "FAIL",
                             {"demo_only": demo_ok, "duplicate": dup,
@@ -165,8 +192,15 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
     applicable = [g for g in gates if g.status != "NA"]
     passed = [g for g in applicable if g.passed]
     frac = (len(passed) / len(applicable)) if applicable else 0.0
-    threshold_ok = frac >= risk.gate_pass_threshold
+    # NA is not a pass and cannot be omitted to improve the ratio. An
+    # executable decision requires all ten gates to have been evaluated.
+    complete = len(applicable) == 10 and len(gates) == 10
+    threshold_ok = complete and frac >= risk.gate_pass_threshold
+    by_id = {g.gate_id: g for g in gates}
     hard_block = any(g.gate_id == "G10" and not g.passed for g in gates)
+    hard_block_provenance = any(g.gate_id == "G02" and not g.passed for g in gates)
+    hard_ok = (by_id.get("G02") is not None and by_id["G02"].passed
+               and by_id.get("G10") is not None and by_id["G10"].passed)
     return {
         "gates": [asdict_safe(g) for g in gates],
         "applicable_gates": len(applicable),
@@ -174,8 +208,11 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
         "pass_fraction": round(frac, 4),
         "threshold": risk.gate_pass_threshold,
         "threshold_met": threshold_ok,
+        "complete_gate_set": complete,
+        "hard_ok": hard_ok,
         "hard_block_g10": hard_block,
-        "decision": "TRADE" if (threshold_ok and not hard_block) else "NO_TRADE",
+        "hard_block_provenance": hard_block_provenance,
+        "decision": "TRADE" if (threshold_ok and hard_ok) else "NO_TRADE",
         "reasoning_summary": [
             f"{g.gate_id} {g.name}: {g.status} — {g.reasoning}" for g in gates],
     }
