@@ -35,6 +35,13 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
     L.append(f"- Realized P&L: ${stats['pnl_dollars']:.2f} on ${stats['staked_dollars']:.2f} staked · ROI {stats['roi_pct']:.1f}% · Win rate {stats['win_rate']:.1%}")
     L.append(f"- Kalshi auth check: `{summary.get('kalshi_auth_check')}`")
     L.append(f"- Backtest OOS log-loss: `{summary.get('backtest_oos')}` (A vs B vs blend vs market vs anchored)")
+    try:
+        from .analysis import walkforward_oos as _wf
+        _r = _wf(c, "NBA")
+        if _r.get("ll_blend") is not None:
+            L.append(f"- Walk-forward (leakage-free, prior-games-only): n={_r['n_scored']} llA={_r['ll_a']:.4f} llB={_r['ll_b']:.4f} llBlend={_r['ll_blend']:.4f} t(blend-A)={_r['t_blend_minus_a']} t(blend-B)={_r['t_blend_minus_b']} — full table: reports/BACKTEST_OOS.md, method: docs/SCIENTIFIC_METHOD.md")
+    except Exception as _e:
+        L.append(f"- Walk-forward unavailable: {_e}")
     L.append(f"- Pinned home win rate: {summary.get('home_win_rate_pinned')}")
     L.append("\n## Ranked tables — best-performing trades & event types\n")
     L.append("| Rank | Ticker/Event | Settled trades | P&L $|")

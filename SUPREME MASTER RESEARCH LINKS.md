@@ -19,6 +19,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 
 ## data/
 
+- [data/backtest_latest.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/data/backtest_latest.json) — file-id `565fd9fec8da`
 - [data/savehumanity.sqlite3](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/data/savehumanity.sqlite3) — file-id `3bc105076fe9`
 
 ## docs/
@@ -26,11 +27,13 @@ Demo-only Kalshi system. Never enter credentials in this document.
 - [docs/FILE_IDENTIFIERS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/docs/FILE_IDENTIFIERS.md) — file-id `4e1032137198`
 - [docs/GITHUB_PROJECT.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/docs/GITHUB_PROJECT.md) — file-id `3e4bee906ad5`
 - [docs/LIMITATIONS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/docs/LIMITATIONS.md) — file-id `4e136150c832`
+- [docs/SCIENTIFIC_METHOD.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/docs/SCIENTIFIC_METHOD.md) — file-id `4be390b38b76`
 - [docs/SUGGESTIONS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/docs/SUGGESTIONS.md) — file-id `476d92404832`
 - [docs/index.html](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/docs/index.html) — file-id `b04b38d4e36f`
 
 ## reports/
 
+- [reports/BACKTEST_OOS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/BACKTEST_OOS.md) — file-id `acaa65526f15`
 - [reports/DAILY_SLATE_2026-12-25.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/DAILY_SLATE_2026-12-25.md) — file-id `3206ca0f4938`
 - [reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — file-id `194dcdb34d3b`
 - [reports/WEATHER_DEEP_DIVE.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/WEATHER_DEEP_DIVE.md) — file-id `17c7e3b39a3b`
@@ -42,6 +45,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 ## scripts/
 
 - [scripts/auth_check.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/auth_check.py) — file-id `3c35d5045207`
+- [scripts/backtest.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/backtest.py) — file-id `9948e62036fa`
 - [scripts/collect_ticks.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/collect_ticks.py) — file-id `0db702016e89`
 - [scripts/file_identifiers.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/file_identifiers.py) — file-id `9a4cc2583696`
 - [scripts/run_pipeline.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/run_pipeline.py) — file-id `a9eacf96fd6d`

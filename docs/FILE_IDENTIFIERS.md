@@ -13,16 +13,20 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `.gitignore` | `bc37d034bad5` | `.gitignore.bc37d034bad5` |
 | `README.md` | `b33563055168` | `README.b33563055168.md` |
 | `SUPREME MASTER RESEARCH LINKS.md` | `6399ebfdb8f8` | `SUPREME MASTER RESEARCH LINKS.6399ebfdb8f8.md` |
+| `data/backtest_latest.json` | `565fd9fec8da` | `backtest_latest.565fd9fec8da.json` |
 | `data/savehumanity.sqlite3` | `3bc105076fe9` | `savehumanity.3bc105076fe9.sqlite3` |
 | `docs/GITHUB_PROJECT.md` | `3e4bee906ad5` | `GITHUB_PROJECT.3e4bee906ad5.md` |
 | `docs/LIMITATIONS.md` | `4e136150c832` | `LIMITATIONS.4e136150c832.md` |
+| `docs/SCIENTIFIC_METHOD.md` | `4be390b38b76` | `SCIENTIFIC_METHOD.4be390b38b76.md` |
 | `docs/SUGGESTIONS.md` | `476d92404832` | `SUGGESTIONS.476d92404832.md` |
 | `docs/index.html` | `b04b38d4e36f` | `index.b04b38d4e36f.html` |
+| `reports/BACKTEST_OOS.md` | `acaa65526f15` | `BACKTEST_OOS.acaa65526f15.md` |
 | `reports/DAILY_SLATE_2026-12-25.md` | `3206ca0f4938` | `DAILY_SLATE_2026-12-25.3206ca0f4938.md` |
 | `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` | `194dcdb34d3b` | `TRADE_ANALYSIS_STRATEGY_RESEARCH.194dcdb34d3b.md` |
 | `reports/WEATHER_DEEP_DIVE.md` | `17c7e3b39a3b` | `WEATHER_DEEP_DIVE.17c7e3b39a3b.md` |
 | `requirements.txt` | `4d7c51b1efe9` | `requirements.4d7c51b1efe9.txt` |
 | `scripts/auth_check.py` | `3c35d5045207` | `auth_check.3c35d5045207.py` |
+| `scripts/backtest.py` | `9948e62036fa` | `backtest.9948e62036fa.py` |
 | `scripts/collect_ticks.py` | `0db702016e89` | `collect_ticks.0db702016e89.py` |
 | `scripts/file_identifiers.py` | `9a4cc2583696` | `file_identifiers.9a4cc2583696.py` |
 | `scripts/run_pipeline.py` | `a9eacf96fd6d` | `run_pipeline.a9eacf96fd6d.py` |

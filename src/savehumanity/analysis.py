@@ -112,3 +112,73 @@ def suggest_improvements(c: sqlite3.Connection, min_settled: int = 10) -> list[d
                           (time.time(), title, rationale, "pending OOS ablation test", "proposed"))
             out.append({"gate": gid, "winner_failures": fw[gid], "loser_failures": fl[gid], "title": title})
     c.commit(); return out
+
+# ---------- Leakage-free walk-forward OOS evaluation (scientific method core) ----------
+def walkforward_oos(c: sqlite3.Connection, league: str = "NBA", min_prior_games: int = 5) -> dict:
+    """Expanding-window evaluation: for each verified final in chronological order, team inputs
+    are computed ONLY from games before it (prior PF/PA averages as off/def ratings, prior W/L,
+    prior overall home-win rate pinned). No future data touches any prediction — no leakage.
+    Estimators A/B/blend are scored with log-loss & Brier; calibration bins and a paired
+    t-statistic on per-game log-loss differences (blend vs A, blend vs B) are reported.
+    Hypothesis: simulation blend beats BOTH single estimators out-of-sample (H1);
+    H0: it does not. Promotion rule lives in docs/SCIENTIFIC_METHOD.md."""
+    from .simulation import TeamInput, estimate_matchup
+    from .config import LEAGUES
+    sd = LEAGUES[league]["margin_sd"]
+    rows = c.execute("SELECT * FROM games WHERE league=? AND verified=1 ORDER BY date, game_id", (league,)).fetchall()
+    # expanding state
+    pf: dict[str, list[float]] = {}; pa: dict[str, list[float]] = {}
+    wins: dict[str, int] = {}; losses: dict[str, int] = {}
+    home_w = home_n = 0
+    scored = []  # dicts with y, p_a, p_b, blend
+    def team(name):
+        n = len(pf.get(name, []))
+        off = sum(pf[name])/n if n else 112.0
+        dfn = sum(pa[name])/n if n else 112.0
+        return TeamInput(name, off, dfn, 100.0, wins.get(name, 0), losses.get(name, 0))
+    for r in rows:
+        h, a = r["home_team"], r["away_team"]
+        if len(pf.get(h, [])) >= min_prior_games and len(pf.get(a, [])) >= min_prior_games and home_n >= 10:
+            hwr = max(0.35, min(0.75, home_w/home_n))  # pinned from PRIOR games only
+            est = estimate_matchup(team(h), team(a), margin_sd=sd, league_home_win_rate=hwr)
+            y = 1 if r["home_score"] > r["away_score"] else 0
+            scored.append({"date": r["date"], "home": h, "away": a, "y": y,
+                           "p_a": est.p_home_a, "p_b": est.p_home_b, "blend": est.blend_p_home,
+                           "disagreement": est.disagreement})
+        # update state AFTER prediction
+        pf.setdefault(h, []).append(r["home_score"]); pa.setdefault(h, []).append(r["away_score"])
+        pf.setdefault(a, []).append(r["away_score"]); pa.setdefault(a, []).append(r["home_score"])
+        hw = r["home_score"] > r["away_score"]
+        wins[h] = wins.get(h, 0) + (1 if hw else 0); losses[h] = losses.get(h, 0) + (0 if hw else 1)
+        wins[a] = wins.get(a, 0) + (0 if hw else 1); losses[a] = losses.get(a, 0) + (1 if hw else 0)
+        home_n += 1; home_w += 1 if hw else 0
+    def ll(p, y):
+        p = min(max(p, 1e-9), 1-1e-9); return -(y*math.log(p) + (1-y)*math.log(1-p))
+    def paired_t(diffs):
+        n = len(diffs)
+        if n < 10: return None
+        m = sum(diffs)/n; var = sum((d-m)**2 for d in diffs)/(n-1)
+        return m/math.sqrt(var/n) if var > 0 else 0.0
+    out = {"league": league, "n_scored": len(scored), "n_verified_total": len(rows),
+           "source": "walkforward-prior-games-only", "source_rows_note": "games table source mix: " + ",".join(sorted({r['source'] for r in rows}))[:120] if rows else "none"}
+    if scored:
+        out["ll_a"] = sum(ll(s["p_a"], s["y"]) for s in scored)/len(scored)
+        out["ll_b"] = sum(ll(s["p_b"], s["y"]) for s in scored)/len(scored)
+        out["ll_blend"] = sum(ll(s["blend"], s["y"]) for s in scored)/len(scored)
+        out["brier_a"] = sum((s["p_a"]-s["y"])**2 for s in scored)/len(scored)
+        out["brier_b"] = sum((s["p_b"]-s["y"])**2 for s in scored)/len(scored)
+        out["brier_blend"] = sum((s["blend"]-s["y"])**2 for s in scored)/len(scored)
+        out["t_blend_minus_a"] = paired_t([ll(s["blend"], s["y"])-ll(s["p_a"], s["y"]) for s in scored])
+        out["t_blend_minus_b"] = paired_t([ll(s["blend"], s["y"])-ll(s["p_b"], s["y"]) for s in scored])
+        # calibration bins on blend
+        bins = []
+        for lo in [i/10 for i in range(10)]:
+            grp = [s for s in scored if lo <= s["blend"] < lo+0.1]
+            if grp:
+                bins.append({"bin": f"{lo:.1f}-{lo+0.1:.1f}", "n": len(grp),
+                             "mean_pred": round(sum(s["blend"] for s in grp)/len(grp), 4),
+                             "empirical_rate": round(sum(s["y"] for s in grp)/len(grp), 4)})
+        out["calibration_blend"] = bins
+        out["mean_disagreement"] = round(sum(s["disagreement"] for s in scored)/len(scored), 4)
+        out["scored"] = scored[:5]
+    return out

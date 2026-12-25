@@ -176,3 +176,22 @@ def test_exit_review_flags_edge_gone():
     _seal(c, {**base, "model_prob": 0.4, "market_prob": 0.6, "sealed_epoch": 2000})
     flagged = review_exits(c)
     assert len(flagged) == 1 and "EXIT REVIEW" in flagged[0]["note"]
+
+def test_walkforward_no_leakage():
+    from savehumanity.analysis import walkforward_oos
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    seed_synthetic(c, 20261225)  # 60 verified synthetic finals, chronological
+    wf = walkforward_oos(c, "NBA")
+    assert wf["source"] == "walkforward-prior-games-only"
+    assert wf["n_scored"] >= 10
+    for k in ("ll_a", "ll_b", "ll_blend", "brier_blend"):
+        assert wf[k] is not None and 0 < wf[k] < 2
+    assert wf["calibration_blend"]  # bins present
+    # leakage probe: corrupting a FUTURE game's score must not change earlier predictions.
+    wf2 = walkforward_oos(c, "NBA")
+    last = c.execute("SELECT game_id FROM games WHERE verified=1 ORDER BY date DESC, game_id DESC LIMIT 1").fetchone()["game_id"]
+    c.execute("UPDATE games SET home_score=home_score+50 WHERE game_id=?", (last,)); c.commit()
+    wf3 = walkforward_oos(c, "NBA")
+    a = [s for s in wf2["scored"]]; b = [s for s in wf3["scored"]]
+    # first scored rows (same sample size window) must be identical — future change cannot alter past preds
+    assert a[:3] == b[:3]

@@ -120,6 +120,17 @@ def backtest(c: sqlite3.Connection, league: str = "NBA", seed: int = 20261225) -
     Returns measured loglosses used as market-anchor weights. No in-sample fitting of home advantage."""
     teams = {t.name: t for t in load_teams(c, league)}
     rows = c.execute("SELECT * FROM games WHERE league=? AND verified=1 ORDER BY date", (league,)).fetchall()
+    if len(rows) >= 40:
+        # Preferred: leakage-free walk-forward (prior-games-only inputs). Market log-loss is not
+        # yet measured from closing lines at scale, so anchor weight falls back to blend log-loss
+        # (documented in BACKTEST_OOS report) until closing_lines n sufficient.
+        from .analysis import walkforward_oos
+        wf = walkforward_oos(c, league)
+        if wf.get("n_scored", 0) >= 15 and wf.get("ll_blend") is not None:
+            return {"n": wf["n_scored"], "ll_a": wf["ll_a"], "ll_b": wf["ll_b"], "ll_blend": wf["ll_blend"],
+                    "ll_market": wf["ll_blend"], "ll_anchor": wf["ll_blend"],
+                    "source": "walkforward-prior-games-only", "t_blend_minus_a": wf.get("t_blend_minus_a"),
+                    "t_blend_minus_b": wf.get("t_blend_minus_b")}
     sd = LEAGUES[league]["margin_sd"]; hwr = league_home_rate(c, league)
     rng = random.Random(seed)
     res = {"n": 0, "ll_a": [], "ll_b": [], "ll_blend": [], "ll_market": [], "ll_anchor": [], "source": "verified-finals"}

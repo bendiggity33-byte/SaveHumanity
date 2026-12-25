@@ -1,0 +1,30 @@
+# Walk-Forward OOS Backtest — NBA
+
+Leakage-free: every prediction uses only games before it. See docs/SCIENTIFIC_METHOD.md.
+
+- Scored games: 19 of 60 verified finals
+- Source rows: games table source mix: synthetic-seed
+
+| Estimator | Log-loss ↓ | Brier ↓ |
+|---|---|---|
+| A (efficiency) | 0.5668 | 0.1940 |
+| B (Elo/logit) | 0.6307 | 0.2213 |
+| Blend | 0.5948 | 0.2052 |
+
+- Paired t (blend−A log-loss): 1.4648051312527963 (negative ⇒ blend better; |t|≳2 suggestive)
+- Paired t (blend−B log-loss): -1.783290405882156
+- Mean estimator disagreement: 0.0843
+
+## Calibration (blend deciles)
+| Bin | n | Mean predicted | Empirical rate |
+|---|---|---|---|
+| 0.2-0.3 | 1 | 0.2946 | 1.0 |
+| 0.3-0.4 | 1 | 0.3857 | 1.0 |
+| 0.4-0.5 | 3 | 0.4468 | 0.3333 |
+| 0.5-0.6 | 5 | 0.5419 | 0.6 |
+| 0.6-0.7 | 5 | 0.6427 | 0.8 |
+| 0.7-0.8 | 3 | 0.7429 | 1.0 |
+| 0.8-0.9 | 1 | 0.8736 | 1.0 |
+
+## Verdict vs promotion rule (docs/SCIENTIFIC_METHOD.md)
+Promote only if n≥100, blend log-loss < min(A,B), and calibration bins (n≥20) within 0.08. This report states the numbers; the promotion decision is recorded via a new pre-registration version, never by editing history.
