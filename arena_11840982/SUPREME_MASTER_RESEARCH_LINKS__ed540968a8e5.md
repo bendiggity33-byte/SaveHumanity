@@ -4,6 +4,7 @@
 Session: `arena-11840982-savehumanity`
 Repository: [bendiggity33-byte/SaveHumanity](https://github.com/bendiggity33-byte/SaveHumanity)
 Coordination: [Issue #6 — this session's isolated claim](https://github.com/bendiggity33-byte/SaveHumanity/issues/6)
+Integration PR: [PR #42](https://github.com/bendiggity33-byte/SaveHumanity/pull/42)
 
 This index covers only the non-overlapping scope claimed in Issue #6. The shared root `README.md`, root `SUPREME_MASTER_RESEARCH_LINKS.md`, shared dashboard, and shared data outputs are deliberately not modified here; the integration agent should reconcile them after review (see [Issue #5](https://github.com/bendiggity33-byte/SaveHumanity/issues/5)).
 
@@ -51,4 +52,4 @@ This index covers only the non-overlapping scope claimed in Issue #6. The shared
 - Local synthetic tests and demo generation are verified; see the [change log](CHANGE_LOG__a3998442624d.md).
 - The report records **0 eligible candidates and 0 orders**. No real-money or demo trade is claimed.
 - Kalshi authentication, official sports/weather/injury data, WebSocket tracking, live settlement, and shared Pages publication remain flagged for review; see the [limitations register](RESEARCH_LIMITATIONS__40d214f7cef4.md).
-- Remote GitHub links require the branch to be published and should be rechecked by the integration agent before the root master index is updated.
+- All 17 GitHub links in this index returned HTTP 200 on 2026-12-25; the integration agent should recheck them after merging into the canonical branch.
