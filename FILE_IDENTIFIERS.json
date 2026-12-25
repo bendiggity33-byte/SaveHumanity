@@ -1,5 +1,5 @@
 {
-  "file_count": 79,
+  "file_count": 81,
   "files": {
     ".github/workflows/kalshi-demo-auth-check.yml": {
       "bytes": 3300,
@@ -26,8 +26,8 @@
       "uid": "ed65871ec0761eb8"
     },
     "SUPREME_MASTER_RESEARCH_LINKS.md": {
-      "bytes": 19112,
-      "uid": "9eecf32077d88606"
+      "bytes": 19021,
+      "uid": "6f9c35cb6062faaf"
     },
     "data/arena_coordinates.csv": {
       "bytes": 2928,
@@ -73,17 +73,25 @@
       "bytes": 98995,
       "uid": "ca4f385a52d7036a"
     },
+    "data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.meta.json": {
+      "bytes": 426,
+      "uid": "c1b6a852f3fd0e7f"
+    },
+    "data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.pdf": {
+      "bytes": 99534,
+      "uid": "4797ae78cd131751"
+    },
     "data/journal_export.jsonl": {
-      "bytes": 310333,
-      "uid": "7dbfebbac17955f8"
+      "bytes": 466765,
+      "uid": "a1642da7a3a47642"
     },
     "data/kalshi_watchlist.json": {
       "bytes": 2090,
       "uid": "0dd90894cfe0f3dc"
     },
     "data/ledger/sealed_ledger.jsonl": {
-      "bytes": 85292,
-      "uid": "fc0fb9a3a1461b10"
+      "bytes": 109303,
+      "uid": "3b501d407552e9b2"
     },
     "data/live/espn_finals.jsonl": {
       "bytes": 691,
@@ -94,8 +102,8 @@
       "uid": "e3b0c44298fc1c14"
     },
     "data/live/refresh_result.json": {
-      "bytes": 525,
-      "uid": "666ef912de26bfcc"
+      "bytes": 569,
+      "uid": "e9576d0cafd8bef5"
     },
     "data/live/scheduleLeagueV2.02b71a008b8b1363.json": {
       "bytes": 4572041,
@@ -110,12 +118,12 @@
       "uid": "7a5a9032ffd01d66"
     },
     "data/live/weather_revisions.jsonl": {
-      "bytes": 2856,
-      "uid": "02706cb4d61b4dfb"
+      "bytes": 3808,
+      "uid": "fe331e4c37967ac2"
     },
     "data/live_enrichment_result.json": {
       "bytes": 290,
-      "uid": "1cb9fe231f96218c"
+      "uid": "c72e708e4d492b9b"
     },
     "data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json": {
       "bytes": 1570,
@@ -150,16 +158,16 @@
       "uid": "412300ca6c2c6a0a"
     },
     "docs/SUGGESTIONS_AND_CHANGES.md": {
-      "bytes": 4234,
-      "uid": "f629dc712d1643b0"
+      "bytes": 4480,
+      "uid": "f1b93c0f5255ea54"
     },
     "reports/LATEST.txt": {
       "bytes": 57,
-      "uid": "639393b506a0857e"
+      "uid": "3f603220a2d4b806"
     },
-    "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.b0195d2f7aec3603.md": {
-      "bytes": 181785,
-      "uid": "b0195d2f7aec3603"
+    "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.1d5e58bad300692c.md": {
+      "bytes": 330199,
+      "uid": "1d5e58bad300692c"
     },
     "requirements.txt": {
       "bytes": 308,
@@ -259,39 +267,39 @@
     },
     "site/bet.html": {
       "bytes": 1903,
-      "uid": "f0c71e33f8aea377"
+      "uid": "270dcf9e0556e14c"
     },
     "site/index.html": {
-      "bytes": 11188,
-      "uid": "4b8ab85dd9e457e2"
+      "bytes": 62283,
+      "uid": "65317646a99c6ce5"
     },
     "site/injuries.html": {
       "bytes": 1981,
       "uid": "20bc17f4ee77db9b"
     },
     "site/ledger.html": {
-      "bytes": 10815,
-      "uid": "c505d20baa8b641e"
+      "bytes": 10832,
+      "uid": "b5fe355c3d2a4f0f"
     },
     "site/limitations.html": {
       "bytes": 2947,
-      "uid": "be2a5cd199b18155"
+      "uid": "94be1e7471dda4b3"
     },
     "site/markets.html": {
       "bytes": 1856,
-      "uid": "de7274937ddf4e58"
+      "uid": "3dfd8507bef03891"
     },
-    "site/site-state.d9013b4a9035bc22.json": {
-      "bytes": 90166,
-      "uid": "d9013b4a9035bc22"
+    "site/site-state.c6e4a99ee32d0b88.json": {
+      "bytes": 367562,
+      "uid": "c6e4a99ee32d0b88"
     },
     "site/trades.html": {
-      "bytes": 7903,
-      "uid": "269c348bc650462d"
+      "bytes": 9427,
+      "uid": "36ab19b385e24ce8"
     },
     "site/weather.html": {
-      "bytes": 6341,
-      "uid": "35cb4daa45f70318"
+      "bytes": 8047,
+      "uid": "26d7b55a72a5aa69"
     },
     "tests/test_core.py": {
       "bytes": 15390,
