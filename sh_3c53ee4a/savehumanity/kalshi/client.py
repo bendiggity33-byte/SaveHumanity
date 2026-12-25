@@ -109,6 +109,10 @@ class KalshiDemoClient:
             params["category"] = category
         return self._request("GET", "/events", auth=False, params=params)
 
+    def get_event(self, event_ticker: str) -> dict:
+        """Single event detail (includes nested markets + category/series)."""
+        return self._request("GET", f"/events/{urllib.parse.quote(event_ticker, safe='')}", auth=False)
+
     # -- authenticated reads (auth check uses ONLY these) -------------------
     def get_balance(self) -> dict:
         return self._request("GET", "/portfolio/balance", auth=True)

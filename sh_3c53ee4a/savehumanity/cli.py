@@ -712,23 +712,33 @@ def cmd_weather_track(_args) -> int:
             cursor = payload.get("cursor")
             if not cursor:
                 break
-        # Category often lives on the EVENT in current payloads (markets list
-        # category was empty x1000 in run 51860684540) — scan events too.
+        # Category/series live on EVENTS, not market list rows (verified
+        # 2026-12-25: markets category empty x1000; events carry both fields
+        # but list view does not nest markets -> fetch event details).
         try:
+            from .engine.weather_live import event_looks_weather
             ev_payload = client.list_events(limit=100)
             seen_t = {q.ticker for q in markets}
             ev_keys = sorted(ev_payload.get("events", [{}])[0].keys()) if ev_payload.get("events") else []
-            for ev in ev_payload.get("events", []) or []:
-                for m in ev.get("markets", []) or []:
-                    qs = normalize_markets({"markets": [m]})
-                    for q in qs:
+            weather_events = [ev for ev in (ev_payload.get("events", []) or []) if event_looks_weather(ev)]
+            added = 0
+            for ev in weather_events[:25]:
+                try:
+                    detail = client.get_event(ev.get("event_ticker", ""))
+                except Exception:
+                    continue
+                dev = detail.get("event", detail)
+                for m in dev.get("markets", []) or []:
+                    for q in normalize_markets({"markets": [m]}):
                         if q.ticker not in seen_t:
-                            if not q.category:
-                                q.category = str(ev.get("category", ""))
+                            q.category = str(dev.get("category", q.category))
+                            q.series_ticker = str(dev.get("series_ticker", q.series_ticker))
                             markets.append(q)
                             seen_t.add(q.ticker)
+                            added += 1
             store.log_finding(now_iso(), "weather_track_events_scan",
-                              f"event_keys={ev_keys} markets_now={len(markets)}")
+                              f"event_keys={ev_keys} weather_events={len(weather_events)} "
+                              f"added_markets={added} markets_now={len(markets)}")
         except Exception as e:
             store.log_finding(now_iso(), "weather_track_events_failure", str(e))
     except Exception as e:

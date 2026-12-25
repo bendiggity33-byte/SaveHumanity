@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "23cf0994f3254072413b094e262f3270b305837684f1a997e0b9daa631101174",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-23cf0994f3254072.json",
+      "sha256_full": "5f55b277d83e1fb277c065d01237ffc2191204ca37aa31da62228b0c910b55eb",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-5f55b277d83e1fb2.json",
       "windows_safe": true
     },
     {
@@ -51,8 +51,8 @@
     },
     {
       "path": "data/official/results_feed.json",
-      "sha256_full": "a02d322a25968b68fe5543feafd93a3ef1406dc93ce0cd91d7d516dac05edc79",
-      "uid_sibling_name": "results-feed__sh3c53ee4a-a02d322a25968b68.json",
+      "sha256_full": "9e72d9e55f595a4fe8fed717b264d612136f6cd4fdde1182d2daf2614b58f619",
+      "uid_sibling_name": "results-feed__sh3c53ee4a-9e72d9e55f595a4f.json",
       "windows_safe": true
     },
     {
@@ -81,8 +81,8 @@
     },
     {
       "path": "data/runtime/findings.json",
-      "sha256_full": "06ab4537537e7983b04815402335e6d88f2c7f72d32c9df7026ad1b33d34420b",
-      "uid_sibling_name": "findings__sh3c53ee4a-06ab4537537e7983.json",
+      "sha256_full": "8764226e4e809b245bd0919a8f8f930491264d1d18cbc58a0c64a2aed78f5699",
+      "uid_sibling_name": "findings__sh3c53ee4a-8764226e4e809b24.json",
       "windows_safe": true
     },
     {
@@ -188,6 +188,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/daily-slate__sh3c53ee4a-e86bfcd30d4512aa.md",
+      "sha256_full": "e86bfcd30d4512aa9477d45fca14b353ce6baea39a07dcdafcc35ca00a4dac8d",
+      "uid_sibling_name": "daily-slate-sh3c53ee4a-e86bfcd30d4512aa__sh3c53ee4a-e86bfcd30d4512aa.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/portfolio__sh3c53ee4a-a68a595ea5a25666.md",
       "sha256_full": "a68a595ea5a25666aec96fcfd90a8539d62f034d933ebfe50fc39677aa384188",
       "uid_sibling_name": "portfolio-sh3c53ee4a-a68a595ea5a25666__sh3c53ee4a-a68a595ea5a25666.md",
@@ -260,9 +266,21 @@
       "windows_safe": true
     },
     {
+      "path": "reports/trade-analysis-live-slate__sh3c53ee4a-edb88f6a3d00e1f6.md",
+      "sha256_full": "edb88f6a3d00e1f6b89ba1f5d1f4b9ea38de0e63dc6e841c2577859095cf20d7",
+      "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-edb88f6a3d0__sh3c53ee4a-edb88f6a3d00e1f6.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/trade-analysis-live-slate__sh3c53ee4a-f51ef282663a7a6d.md",
       "sha256_full": "f51ef282663a7a6da8c1950af1a50f8dcb8787ccc692cb135b62b98f7eae08af",
       "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-f51ef282663__sh3c53ee4a-f51ef282663a7a6d.md",
+      "windows_safe": true
+    },
+    {
+      "path": "reports/weather-track__sh3c53ee4a-2755b7d229158167.md",
+      "sha256_full": "2755b7d2291581673edaf8bf1a78c4c34dd5d1d99b4f1c4bdb5aed0ca7d499fa",
+      "uid_sibling_name": "weather-track-sh3c53ee4a-2755b7d229158167__sh3c53ee4a-2755b7d229158167.md",
       "windows_safe": true
     },
     {
@@ -315,8 +333,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "02fbc00fa30f2a23cd8c21191fd14de08daefc0c56d445719e96087ad2aabeca",
-      "uid_sibling_name": "cli__sh3c53ee4a-02fbc00fa30f2a23.py",
+      "sha256_full": "ff8ab0c909a57a1dfdb1aed5186c7a49c5cda32d3314e736a362a8ade7ddad57",
+      "uid_sibling_name": "cli__sh3c53ee4a-ff8ab0c909a57a1d.py",
       "windows_safe": true
     },
     {
@@ -351,8 +369,8 @@
     },
     {
       "path": "savehumanity/collectors/kalshi_public.py",
-      "sha256_full": "7abaf2934d9ac39ab2de54df2097737dc01c827c5ab71f3af72a802c91c6102a",
-      "uid_sibling_name": "kalshi-public__sh3c53ee4a-7abaf2934d9ac39a.py",
+      "sha256_full": "fa6ac7feb52ca87915f40c28b3bd22d46b7a7c12d33ef0ceba65ec32199c8cdf",
+      "uid_sibling_name": "kalshi-public__sh3c53ee4a-fa6ac7feb52ca879.py",
       "windows_safe": true
     },
     {
@@ -477,8 +495,8 @@
     },
     {
       "path": "savehumanity/engine/weather_live.py",
-      "sha256_full": "b925de4d158f3c86619425b9ca42a98e09b297e576582d0dbeb82b906654c6a0",
-      "uid_sibling_name": "weather-live__sh3c53ee4a-b925de4d158f3c86.py",
+      "sha256_full": "134270222554024288cdc30511a210378911733379cdd07a485c3232a15254b8",
+      "uid_sibling_name": "weather-live__sh3c53ee4a-1342702225540242.py",
       "windows_safe": true
     },
     {
@@ -507,8 +525,8 @@
     },
     {
       "path": "savehumanity/kalshi/client.py",
-      "sha256_full": "8757a5fb3faaf8c9aec92ee64b9cb7556b43ba3467afa88066bdd56ca0415b52",
-      "uid_sibling_name": "client__sh3c53ee4a-8757a5fb3faaf8c9.py",
+      "sha256_full": "b8e23e7907e874274b30119a3f8e6ccb3d1a3486026525122dc5401bc6b96778",
+      "uid_sibling_name": "client__sh3c53ee4a-b8e23e7907e87427.py",
       "windows_safe": true
     },
     {
@@ -531,8 +549,8 @@
     },
     {
       "path": "savehumanity/models.py",
-      "sha256_full": "746f7e7692675397c1e0637457b0afde694f02ae3fea8beda231190d81449a11",
-      "uid_sibling_name": "models__sh3c53ee4a-746f7e7692675397.py",
+      "sha256_full": "1e47098dfd1939f805bd2cce3381cf39795160cf3be97d06a2f3ee73f1fad37d",
+      "uid_sibling_name": "models__sh3c53ee4a-1e47098dfd1939f8.py",
       "windows_safe": true
     },
     {
@@ -591,20 +609,20 @@
     },
     {
       "path": "site/data/bets.json",
-      "sha256_full": "5d064c1810853d61ddc83d635275b294412221bef88d55431092214c7c07a462",
-      "uid_sibling_name": "bets__sh3c53ee4a-5d064c1810853d61.json",
+      "sha256_full": "51e4b256b0542d449bf67883111f40e53e7faea6675ceeff92e802224fb8eb68",
+      "uid_sibling_name": "bets__sh3c53ee4a-51e4b256b0542d44.json",
       "windows_safe": true
     },
     {
       "path": "site/data/projection.json",
-      "sha256_full": "76cb292d760bc9a6e0057a7baff1c9a0068837b3cc6d42db4e179d7ba14a45dc",
-      "uid_sibling_name": "projection__sh3c53ee4a-76cb292d760bc9a6.json",
+      "sha256_full": "5074c83dfb7d8da0c14133cc3347f46019524cc542920cbcfbcb796e94e74082",
+      "uid_sibling_name": "projection__sh3c53ee4a-5074c83dfb7d8da0.json",
       "windows_safe": true
     },
     {
       "path": "site/data/trades.json",
-      "sha256_full": "ced9e1cd6e5f6aa23c90f1b890a463f009b8490d3334591a5309bda8f2f30f39",
-      "uid_sibling_name": "trades__sh3c53ee4a-ced9e1cd6e5f6aa2.json",
+      "sha256_full": "cfd44cdc187bc3584fa083bfdd14a980e70118623fd69293a73ee05e9f55bc8b",
+      "uid_sibling_name": "trades__sh3c53ee4a-cfd44cdc187bc358.json",
       "windows_safe": true
     },
     {
@@ -692,6 +710,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T22:58:31Z",
+  "generated_at": "2026-12-25T23:00:38Z",
   "session": "arena-3c53ee4a"
 }

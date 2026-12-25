@@ -42,11 +42,17 @@ def is_weather_market(q) -> bool:
 
 
 def city_of_market(q) -> str | None:
-    title = (getattr(q, "title", "") or "").lower()
+    hay = f"{getattr(q, 'title', '')} {getattr(q, 'rules_primary', '')}".lower()
     for city in CITY_COORDS:
-        if city in title:
+        if city in hay:
             return city
     return None
+
+
+def event_looks_weather(ev: dict) -> bool:
+    text = f"{ev.get('category','')} {ev.get('series_ticker','')} {ev.get('title','')} {ev.get('sub_title','')}".upper()
+    return any(tok in text for tok in ("WEATHER", "TEMP", "RAIN", "SNOW", "HURRICANE")) \
+        or "KXHIGH" in text or "KXLOW" in text
 
 
 def parse_threshold_f(title: str) -> float | None:

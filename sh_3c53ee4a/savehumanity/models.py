@@ -87,6 +87,7 @@ class MarketQuote:
     status: str = ""                   # active/closed/settled as returned
     expires_iso: str | None = None
     retrieved_iso: str = ""
+    rules_primary: str = ""            # settlement rule text as returned (gate G10 evidence)
     provenance: dict = field(default_factory=dict)
 
     @property

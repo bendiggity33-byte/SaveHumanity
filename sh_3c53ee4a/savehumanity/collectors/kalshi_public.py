@@ -48,6 +48,7 @@ def normalize_market(m: dict, retrieved_iso: str | None = None) -> MarketQuote:
         status=str(m.get("status", "")),
         expires_iso=m.get("expiration_time") or m.get("close_time"),
         retrieved_iso=retrieved_iso or now_iso(),
+        rules_primary=str(m.get("rules_primary", "") or ""),
     )
     return q
 
