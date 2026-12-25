@@ -255,8 +255,8 @@ def execution_path_check(client, settings, live: dict, seen_ids: set[str],
     def score(m: dict) -> int:
         blob = f"{m.get('ticker','')} {m.get('title','')}".upper()
         return sum(1 for t in teams if t in blob)
-    pool.sort(key=lambda m: (-score(m),
-                             0 if "KXNBAGAME" in str(m.get("ticker")) else 1))
+    pool.sort(key=lambda m: (0 if "KXNBAGAME" in str(m.get("ticker")) else 1,
+                             -score(m)))
     m = pool[0]
     price = 10                      # deliberately cheap resting bid
 
@@ -266,6 +266,9 @@ def execution_path_check(client, settings, live: dict, seen_ids: set[str],
     except Exception:
         shard = 0
     need_cents = price + 25                      # 1 contract + buffer
+    bal_raw = client.get_balance()
+    out["balance_status"] = bal_raw.status
+    out["balance_raw"] = json.dumps(bal_raw.data)[:800]
     balances = client.shard_balances()
     out["shard"] = shard
     out["shard_balances_before"] = balances
