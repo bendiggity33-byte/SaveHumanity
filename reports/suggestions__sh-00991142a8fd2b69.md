@@ -22,6 +22,7 @@ and low performers are removed only via a NEW strategy pre-registration (never s
 | S14 | OOS log-loss by source (market/A/B/blend/anchored) inside ablation | Shows whether blending/anchoring actually beats the market line | sample n=2: B 0.488 < blend 0.526 < anchored 0.560 < market 0.644 (provisional) |
 | S15 | Time–price structure analytics + weather revision-lag backtest | Futures/forex/perps behaviour differs by structure (drift vs mean-reversion); revision trades live/die by lag | `tracker.time_price_relationship` (sample: NBA drift corr 0.92); `weather.revision_lag_backtest` (sample capture 0.32→0.24 over 0→360 min) |
 | S16 | Full-game totals evaluation (model total vs market over-price) + frozen SH-EXIT-v1 paper-exit pre-registration | Moneyline-only leaves totals signals unresearched; exits need a pre-registered rule before they can be tested honestly | totals in report §3/evals (sample LAL-BOS, NYK-MIA); SH-EXIT-v1 frozen in ledger at cycle start |
+| S17 | Spread-market evaluation + league field on trades + by-league log-loss + prop signal ranking | Completes ML/total/spread trio; per-league calibration shows where the model actually works | spread in report §3 (anchored-margin inversion); ablation by-league table (sample NBA 0.560, n=2); prop ranking §5 |
 
 ## Proposed — test first, then decide (owner: next agent session, see board)
 1. **Ablate each gate** on the rejection log once n≥100 settled: remove/keep decision per gate by Δlog-loss. (Question 2 in report §11.)
