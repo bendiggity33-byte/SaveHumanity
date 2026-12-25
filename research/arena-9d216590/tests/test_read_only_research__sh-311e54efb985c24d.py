@@ -156,6 +156,8 @@ def test_payload_sanitizer_removes_account_order_and_cursor_identifiers():
             "ticker": "KXNBAGAME-TEST",
             "status": "resting",
             "user_id": "account-identifier",
+            "subaccount_number": "subaccount-identifier",
+            "account_id": "account-id-identifier",
             "client_order_id": "client-identifier",
             "order_id": "order-identifier",
             "cursor": "pagination-token",
@@ -163,7 +165,7 @@ def test_payload_sanitizer_removes_account_order_and_cursor_identifiers():
         }
     )
     encoded = json.dumps(payload)
-    for identifier in ("account-identifier", "client-identifier", "order-identifier", "pagination-token", "key-identifier"):
+    for identifier in ("account-identifier", "subaccount-identifier", "account-id-identifier", "client-identifier", "order-identifier", "pagination-token", "key-identifier"):
         assert identifier not in encoded
     assert payload["ticker"] == "KXNBAGAME-TEST"
     assert payload["nested"]["yes_price_dollars"] == "0.5000"

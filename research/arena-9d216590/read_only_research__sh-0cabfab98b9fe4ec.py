@@ -101,7 +101,7 @@ MOCK_MARKETS = (
 
 _FORBIDDEN_PAYLOAD_KEY = re.compile(
     r"(?i)(private.?key|access.?key|signature|secret|token|password|credential|"
-    r"user.?id|client.?order.?id|order.?id|cursor|pem|(?:^|_)key(?:$|_))"
+    r"user.?id|client.?order.?id|order.?id|sub.?account|account.?id|account.?number|account.?identifier|cursor|pem|(?:^|_)key(?:$|_))"
 )
 _SAFE_PAYLOAD_KEY = re.compile(r"^[A-Za-z0-9_ .-]{1,80}$")
 
@@ -210,7 +210,7 @@ def sanitize_error(exc: BaseException | str) -> dict[str, Any]:
         flags=re.S,
     )
     text = re.sub(
-        r"(?i)(private.?key|access.?key|signature|secret|token|password|user.?id|client.?order.?id|order.?id|cursor)\s*[:=]\s*\S+",
+        r"(?i)(private.?key|access.?key|signature|secret|token|password|user.?id|client.?order.?id|order.?id|sub.?account|account.?id|account.?number|account.?identifier|cursor)\s*[:=]\s*\S+",
         "[REDACTED]",
         text,
     )
@@ -254,6 +254,7 @@ def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
         "official_sports_provenance_verified": False,
         "notes": [
             "Read-only research capture; no orders, cancellations, or portfolio writes.",
+            "Portfolio positions/orders are account state at capture time and are not attributed to this session; this capture created none.",
             "Market categories are series-prefix heuristics, not verified league classifications.",
             "One capture cannot estimate a causal time-price relationship; repeated ticks are required.",
         ],
@@ -921,6 +922,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
             ],
         )
     )
+    lines.append("_Portfolio positions/orders are pre-existing account state at capture time, not trades created by this session. `orders_placed: 0` applies only to this read-only capture._\n")
     lines.append("\n## Market coverage by category\n\n")
     by_category: dict[str, list[dict[str, Any]]] = {}
     for market in evidence.get("markets", []):
