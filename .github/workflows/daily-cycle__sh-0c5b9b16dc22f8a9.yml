@@ -12,6 +12,9 @@ permissions:
   contents: write
   pages: write
   id-token: write
+concurrency:
+  group: sh-daily-cycle
+  cancel-in-progress: false
 jobs:
   cycle:
     runs-on: ubuntu-latest
@@ -38,7 +41,8 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add state reports dashboard manifest__sh-59c41c167c0283d3.json || true
           git diff --cached --quiet || git commit -m "cycle: gated demo trading + report [skip ci]"
-          git push || echo "push skipped"
+          git pull --rebase origin main || echo "rebase skipped (diverged) — will retry next run"
+          git push || echo "push skipped (non-fast-forward) — next scheduled run retries"
       - uses: actions/upload-pages-artifact@v3
         with: { path: dashboard }
   deploy:
