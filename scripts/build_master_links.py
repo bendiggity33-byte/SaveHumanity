@@ -58,6 +58,14 @@ def main():
     ]
     for f in reg["files"]:
         p = f["path"]
+        # Registry paths may be absolute (ids.file_record stores p.as_posix());
+        # links must be repo-relative or they break outside this sandbox.
+        _pp = Path(p)
+        if _pp.is_absolute():
+            try:
+                p = _pp.relative_to(ROOT).as_posix()
+            except ValueError:
+                p = f.get("logical_name") or _pp.name
         url = f"https://github.com/{REPO}/blob/{branch}/{p}"
         lines.append(f"| [{p}](./{p}) | [open]({url}) | `{f['sha256'][:12]}` | `{f['unique_id']}` |")
     lines += [
