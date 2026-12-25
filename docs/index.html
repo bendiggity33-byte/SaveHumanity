@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaveHumanity — Research &amp; Trading System</title><style>body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1419;color:#e6edf3}
+header{background:#161b22;padding:18px 24px;border-bottom:1px solid #30363d}
+h1{margin:0;font-size:22px} h2{margin-top:28px;border-bottom:1px solid #30363d;padding-bottom:6px}
+main{max-width:1100px;margin:auto;padding:20px 24px 60px}
+table{border-collapse:collapse;width:100%;margin:12px 0} th,td{border:1px solid #30363d;padding:6px 8px;text-align:left;font-size:14px}
+th{background:#1c2330} .card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:14px 18px;margin:14px 0}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#238636;color:#fff;font-size:12px}
+.badge.paper{background:#9e6a03} .badge.fail{background:#da3633} .warn{background:#3d2e00;border:1px solid #9e6a03;border-radius:8px;padding:10px 14px}
+code{background:#1c2330;padding:1px 5px;border-radius:4px} a{color:#58a6ff}
+small{color:#8b949e}</style></head><body>
+<header><h1>SaveHumanity — Self-Improving Research &amp; Trading System</h1>
+<small>Generated 2026-12-25T21:09:30Z UTC · DEMO/PAPER ONLY · Ledger chain: <b>VERIFIED</b> (6 entries) ·
+Threshold: trades only at ≥75% gates (8/10) · Headline = estimator disagreement</small></header>
+<main>
+<div class="warn">No injury reports stored yet — run <code>cli refresh-feeds</code>. Injury revision/retrieval times will appear here.</div>
+<h2>🎯 Projection surface — safe to publish now (no bets implied)</h2>
+<div class="card"><p>Two independent estimators per game. <b>Disagreement |A−B| is the headline</b>; the blend sits underneath.
+Home advantage is pinned to the measured home-win rate. Luck z-scores guard against leaning on noise.</p>
+<table><tr><th>Date</th><th>Matchup</th><th>Side</th><th>A / B → disagree</th><th>Final prob</th><th>Price</th><th>Confidence</th><th>Gates</th></tr>
+<tr><td>2026-12-26</td><td>New York Knicks @ Boston Celtics</td><td>Boston Celtics</td><td>0.761 / 0.611 → <b>0.150</b></td><td>0.646</td><td>58¢</td><td>C (low)</td><td>10/10</td></tr><tr><td>2026-12-26</td><td>Minnesota Timberwolves @ Denver Nuggets</td><td>Denver Nuggets</td><td>0.671 / 0.599 → <b>0.072</b></td><td>0.589</td><td>57¢</td><td>C (low)</td><td>10/10</td></tr><tr><td>2026-12-26</td><td>South Carolina Women @ UConn Women</td><td>UConn Women</td><td>0.817 / 0.671 → <b>0.147</b></td><td>0.720</td><td>66¢</td><td>C (low)</td><td>10/10</td></tr></table></div>
+
+<h2>🔒 Bet surface — gated (≥75% gates passed, 1-unit confidence sizing)</h2>
+<div class="card"><p>Only candidates passing ≥8/10 gates appear here. Paper rows are simulation accounting when demo
+execution was unavailable — never relabeled as placed.</p>
+<table><tr><th>#</th><th>Ticker</th><th>Status</th><th>Price × count</th><th>Units</th><th>Outcome</th><th>Reasoning (excerpt)</th></tr>
+<tr><td>#1</td><td>KXNBAGAME-SEED001-BOS</td><td><span class="badge fail">settled</span></td><td>58¢ × 52.0</td><td>3.0u</td><td>win</td><td>Estimator A (ratings, pinned HCA 2.7pts from measured 58.5% home-win rate) = 0.761. Estimator B (Monte Carlo, 8000 sims, seed 9577222370624718356) = 0.611. HEADLINE disagreement = 0.150 (confidence tier C (low)). Blend u…</td></tr><tr><td>#2</td><td>KXNBAGAME-SEED002-DEN</td><td><span class="badge fail">settled</span></td><td>57¢ × 35.0</td><td>2.0u</td><td>lose</td><td>Estimator A (ratings, pinned HCA 2.7pts from measured 58.5% home-win rate) = 0.671. Estimator B (Monte Carlo, 8000 sims, seed 9559666205669838251) = 0.599. HEADLINE disagreement = 0.072 (confidence tier C (low)). Blend u…</td></tr><tr><td>#3</td><td>KXWBB-SEED001-UCONN</td><td><span class="badge fail">settled</span></td><td>66¢ × 45.0</td><td>3.0u</td><td>win</td><td>Estimator A (ratings, pinned HCA 4.6pts from measured 66.0% home-win rate) = 0.817. Estimator B (Monte Carlo, 8000 sims, seed 14813475611864309343) = 0.671. HEADLINE disagreement = 0.147 (confidence tier C (low)). Blend …</td></tr></table></div>
+
+<h2>🏆 Rankings by event type</h2>
+<table><tr><th>Event type</th><th>Settled n</th><th>P&amp;L</th><th>ROI</th><th>Win rate</th></tr><tr><td>sports_moneyline</td><td>3</td><td>+1719¢</td><td>+21.5%</td><td>67%</td></tr></table>
+
+<h2>📋 Governance</h2>
+<div class="card"><ul>
+<li>Strategy pre-registrations (frozen before first bet): <code>data/strategies/*_PREREGISTRATION.json</code></li>
+<li>Tamper-evident pick ledger: hashes published before tip, verified after settlement (chain status above).</li>
+<li>Full trade-by-trade reasoning: <code>reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.md</code> (unique-id filename, see master links).</li>
+<li>Limitations &amp; flagged-for-review: <code>LIMITATIONS_AND_FLAGGED_REVIEW.md</code></li>
+<li>Master index of everything: <code>SUPREME_MASTER_RESEARCH_LINKS.md</code></li>
+<li>Suggestions &amp; change log: <code>SUGGESTIONS_AND_CHANGES.md</code></li>
+</ul></div>
+<small>Projections are research estimates, not financial advice. Demo account only; no real-money orders are possible in this codebase (production hosts are hard-rejected).</small>
+</main></body></html>

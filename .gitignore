@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/connector_failures.jsonl
+data/feeds/injuries/*.pdf.tmp

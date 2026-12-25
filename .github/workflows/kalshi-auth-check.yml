@@ -1,0 +1,29 @@
+name: kalshi-auth-check (READ-ONLY)
+# First run for this repo: proves the demo credentials sign correctly.
+# GET exchange/status + portfolio/balance only. No orders are placed here.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"  # Mondays 06:17 UTC
+permissions:
+  contents: read
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Optional fast signer (pure-Python fallback works without it)
+        run: pip install cryptography || true
+      - name: Read-only authentication check against Kalshi DEMO
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ -z "$KALSHI_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "::error::KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are not set on this repo. Add an ED25519 or RSA demo key pair under Settings > Secrets > Actions."
+            exit 1
+          fi
+          python3 -m savehumanity.cli auth-check

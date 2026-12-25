@@ -1,0 +1,13 @@
+{
+  "strategy_id": "STRAT-PARLAY-RHO-001",
+  "frozen_at_ts": 1798232922.4004958,
+  "frozen_at_utc": "2026-12-25T21:08:42Z",
+  "event_type": "parlay",
+  "signal": "2-4 legs each cleared 9/10; enter only if rho-adjusted joint prob (measured correlation) implies EV >= 4\u00a2 vs the parlay price; naive product always printed alongside.",
+  "gate_threshold": 0.75,
+  "universe": "Same-game or cross-game NBA props available on Kalshi.",
+  "settlement_rule": "Each leg settles from official box scores; parlay wins iff all legs win.",
+  "sizing": "1 unit = 1% bankroll; cap 1u (variance).",
+  "hypothesis": "Measured leg correlation moves fair parlay price materially away from the naive product the market prices.",
+  "content_sha256": "85d917dccda296dc4bfbe3cc94b0bcb5d4d508cbfc5237ed6715cc02b03c75f7"
+}
