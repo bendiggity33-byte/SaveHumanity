@@ -84,4 +84,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add sh_c3c1f71f/data/generated/refreshed
           git diff --cached --quiet || git commit -m "sh_c3c1f71f: scheduled official data refresh (provenance-gated)"
-          git push
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)

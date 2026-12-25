@@ -54,7 +54,8 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: daily slate refresh (live pipeline) [skip ci]"
-            git push
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)
           fi
       - name: Upload run summary artifact
         uses: actions/upload-artifact@v4
