@@ -1,4 +1,4 @@
-# file-uid: 302d15dafb320a0f (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 80af6d175d2a14af (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Refresh Official Data, Rebuild, Settle
 on:
   workflow_dispatch:
@@ -75,6 +75,8 @@ jobs:
             echo "::warning::No Kalshi demo secrets; PAPER/projection mode only."
             python -m savehumanity.pipeline run --live
           fi
+      - name: Settle prior picks (official finals + flagged-ESPN paper-shadow evidence)
+        run: python -m savehumanity.pipeline settle-all || echo "::warning::settle-all incomplete (logged); continuing"
       - name: Verify sealed ledger
         run: python -m savehumanity.pipeline verify-ledger
       - name: Commit refreshed artifacts

@@ -1,4 +1,4 @@
-# file-uid: bb4872deebefea28 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 2a6beed4dac22200 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -199,3 +199,79 @@ def test_match_market_concatenated_ticker_and_mascot():
     m2 = live_slate.match_market("GSW", "LAL", "Golden State Warriors", "Los Angeles Lakers", markets)
     assert m2 is not None and m2["ticker"].endswith("LALGSW")
     assert live_slate.match_market("DAL", "MIA", "Dallas Mavericks", "Miami Heat", markets) is None
+
+
+def test_parse_cdn_scoreboard_finals_only():
+    payload = {"meta": {}, "scoreboard": {"gameDate": "2026-12-25", "games": [
+        {"gameId": "0022600001", "gameStatus": 3,
+         "homeTeam": {"teamId": 16106, "teamTricode": "DAL", "teamCity": "Dallas", "teamName": "Mavericks",
+                      "score": 112, "periods": [{"period": 1, "score": 30}, {"period": 2, "score": 28},
+                                                 {"period": 3, "score": 27}, {"period": 4, "score": 27}]},
+         "awayTeam": {"teamId": 16106, "teamTricode": "LAL", "teamCity": "Los Angeles", "teamName": "Lakers",
+                      "score": 108, "periods": [{"period": 1, "score": 25}, {"period": 2, "score": 29},
+                                                 {"period": 3, "score": 26}, {"period": 4, "score": 28}]}},
+        {"gameId": "0022600002", "gameStatus": 1,
+         "homeTeam": {"teamTricode": "BOS", "teamCity": "Boston", "teamName": "Celtics", "score": 0, "periods": []},
+         "awayTeam": {"teamTricode": "NYK", "teamCity": "New York", "teamName": "Knicks", "score": 0, "periods": []}},
+    ]}}
+    rows = sports_data.parse_cdn_scoreboard(payload)
+    assert len(rows) == 1  # final-only
+    r = rows[0]
+    assert r["game_id"] == "0022600001" and r["date"] == "2026-12-25"
+    assert r["home_team"] == "Dallas Mavericks" and r["away_team"] == "Los Angeles Lakers"
+    assert r["event_key"] == "NBA|2026-12-25|LAL@DAL"
+    assert sum(r["home_quarter_scores"]) == 112 and sum(r["away_quarter_scores"]) == 108
+    ok, problems = sports_data.validate_official_final(r)
+    assert ok, problems
+
+
+def test_weather_parse_strike_and_build():
+    from savehumanity import weather_live
+    assert weather_live.parse_strike("KXHIGHNY-26DEC25-T88") == (88.0, "above")
+    assert weather_live.parse_strike("KXHIGHNY-26DEC25-B88.5") is None  # brackets skipped
+    assert weather_live.parse_strike("KXHIGHNY-26DEC25-T71.5") == (71.5, "above")
+    markets = [
+        {"ticker": "KXHIGHNY-26DEC25-T88", "series_ticker": "KXHIGHNY", "yes_bid_dollars": "0.3000"},
+        {"ticker": "KXHIGHNY-26DEC25-B88.5", "series_ticker": "KXHIGHNY", "yes_bid_dollars": "0.2000"},
+        {"ticker": "KXHIGHCHI-26DEC25-T45", "series_ticker": "KXHIGHCHI", "yes_bid_dollars": "0.5000"},
+    ]
+    forecasts = {"KXHIGHNY": 90.0, "KXHIGHCHI": 44.0}
+    revisions = {"KXHIGHNY": [{"ts_epoch": 0, "forecast_high_F": 87.0}],
+                 "KXHIGHCHI": []}
+    wm = weather_live.build_weather_markets(markets, forecasts, revisions)
+    assert len(wm) == 2  # bracket excluded
+    ny = [w for w in wm if w["series"] == "KXHIGHNY"][0]
+    assert ny["strike_F"] == 88.0 and ny["forecast_high_F"] == 90.0 and ny["forecast_sd_F"] == 3.0
+    # pipeline prob: P(high > 88 | fcst 90, sd 3) ~ 0.75 (latest revision 87 is history only)
+    import math
+    p_yes = 0.5 * (1 + math.erf(((90.0 - 88.0) / 3.0) / math.sqrt(2)))
+    assert 0.70 < p_yes < 0.80
+    assert ny["forecast_revisions"] and ny["forecast_revisions"][0]["forecast_high_F"] == 87.0
+
+
+def test_shadow_eligibility_and_execution_guard():
+    from savehumanity import pipeline as pl
+    prov = {"source_class": "UNOFFICIAL_FLAGGED_ESPN"}
+    ge = {"decision_allowed": False, "gates_passed": 9, "gates_total": 10,
+          "hard_failures": ["G04 official provenance required for demo execution"]}
+    size = {"contracts": 5, "units": 1.0}
+    assert pl._shadow_eligible(ge, size, prov) is True
+    # official source class -> never shadow (falls through to normal/demo logic)
+    assert pl._shadow_eligible(ge, size, {"source_class": "OFFICIAL"}) is False
+    # other hard failures -> not shadow
+    ge2 = dict(ge, hard_failures=["G04 x", "G07 disagreement too high"])
+    assert pl._shadow_eligible(ge2, size, prov) is False
+    # too few gates
+    assert pl._shadow_eligible(dict(ge, gates_passed=7), size, prov) is False
+    # execution guard: shadow type must never trigger a real order path
+    src = open(pl.__file__, encoding="utf-8").read()
+    assert 'decision_type in ("PLACED_DEMO", "PLACED_PAPER")' in src
+    assert src.count('in ("PLACED_DEMO", "PLACED_PAPER")') == 3
+    assert src.count("# shadow never sends orders") == 3
+    lines = src.splitlines()
+    for i, ln in enumerate(lines):
+        if 'in ("PLACED_DEMO", "PLACED_PAPER")' in ln:
+            assert "_execute(" in lines[i + 1], f"guard at line {i+1} does not gate an _execute call"
+    # shadow decisions are journalled + ledger-sealed but never sent:
+    guard_lines = [ln for ln in src.splitlines() if "client_order_id" in ln or "place_order" in ln]
+    assert guard_lines  # sanity: order path exists and is gated by PLACED_DEMO checks above

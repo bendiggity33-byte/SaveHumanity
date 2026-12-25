@@ -1,4 +1,4 @@
-# file-uid: 422580282d63d085 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: a6448ef9e621cf88 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -588,6 +588,45 @@ def parse_espn_injuries(payload: dict) -> list[dict]:
                          "team": team_name, "status": status,
                          "reason": inj.get("type") or inj.get("details") or ""})
     return [r for r in rows if r["player"]]
+
+
+NBA_CDN_SCOREBOARD_URL = "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+
+
+def parse_cdn_scoreboard(payload: dict) -> list[dict]:
+    """Official CDN todaysScoreboard -> validated FINAL rows (gameStatus==3 only).
+    Format verified 2026-12-25: scoreboard.games[] with homeTeam/awayTeam
+    {teamTricode, teamCity, teamName, score, periods[{period, score}]}."""
+    games = ((payload or {}).get("scoreboard") or {}).get("games", []) or []
+    date = str(((payload or {}).get("scoreboard") or {}).get("gameDate") or "")[:10]
+    out = []
+    for g in games:
+        if int(g.get("gameStatus") or 0) != 3:
+            continue
+        home, away = g.get("homeTeam") or {}, g.get("awayTeam") or {}
+
+        def quarters(t):
+            qs = []
+            for p in sorted(t.get("periods") or [], key=lambda x: x.get("period", 0)):
+                if p.get("score") is not None:
+                    qs.append(int(p["score"]))
+            return qs
+
+        def tname(t):
+            city, name = t.get("teamCity"), t.get("teamName")
+            return f"{city} {name}".strip() if city and name else (name or t.get("teamTricode"))
+
+        hc, ac = home.get("teamTricode"), away.get("teamTricode")
+        row = {"game_id": str(g.get("gameId")), "date": date, "league": "NBA",
+               "home_team": tname(home), "away_team": tname(away),
+               "home_code": hc, "away_code": ac,
+               "home_score": home.get("score"), "away_score": away.get("score"),
+               "home_quarter_scores": quarters(home), "away_quarter_scores": quarters(away),
+               "status": "FINAL", "event_key": f"NBA|{date}|{ac}@{hc}"}
+        ok, _ = validate_official_final(row)
+        if ok:
+            out.append(row)
+    return out
 
 
 def bundled_fixture(path: str | Path) -> tuple[dict, dict]:

@@ -1,4 +1,4 @@
-# file-uid: 50843e5b59b9d35c (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: e6e602dc7dd58b8e (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -101,6 +101,7 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
     bankroll = bankroll or float(os.environ.get("DEMO_BANKROLL_USD", BANKROLL_USD))
     strat_mod.freeze_all(PREREG_DIR)
     journal = TradeJournal(DB_PATH)
+    _rehydrate_journal(journal)  # durable cross-cycle decisions (runner DB is ephemeral)
     ledger = ledger_mod.Ledger(LEDGER_PATH)
     coords = bt.load_arena_coordinates(ARENAS) if ARENAS.exists() else {}
 
@@ -225,6 +226,11 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
         if gate_eval["decision_allowed"] and contracts_allowed(size):
             decision_type = "PLACED_DEMO" if execute_demo else "PLACED_PAPER"
             units, contracts = size["units"], size["contracts"]
+        elif _shadow_eligible(gate_eval, size, provenance):
+            decision_type = "PLACED_PAPER_SHADOW"
+            units, contracts = size["units"], size["contracts"]
+            reasoning += (" PAPER-SHADOW: gates pass except G04 official-provenance "
+                          "(UNOFFICIAL_FLAGGED data); sized and journalled for evidence, NO order sent.")
         did = journal.record_decision(
             event_key=g["event_key"], strategy_id="STRAT-FULLGAME-SIM", league=league, category=g.get("category"),
             market_ticker=g.get("market_ticker"), selection=selection, model_prob=round(p_side, 4),
@@ -234,7 +240,7 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
             reasoning=reasoning, provenance=prov_row)
         dhash = journal.decision_hash(did)
         exec_info = {"mode": "NONE"}
-        if decision_type.startswith("PLACED"):
+        if decision_type in ("PLACED_DEMO", "PLACED_PAPER"):  # shadow never sends orders
             exec_info = _execute(journal, client, mode_execute=execute_demo, decision_id=did,
                                  decision_hash=dhash, ticker=g.get("market_ticker", g["event_key"]),
                                  outcome_yes=side_home, price=price_side, contracts=contracts, units=units)
@@ -296,7 +302,8 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
             ge_p = gates_mod.evaluate_gates(ctxp)
             size_p = sizing.size_bet(p_model=p_over, price_usd=mkt_p, bankroll_usd=bankroll_now,
                                      disagreement=ctxp["disagreement"], sample_size=ctxp["sample_size"])
-            ptype = "PLACED_PAPER" if (ge_p["decision_allowed"] and contracts_allowed(size_p)) else "REJECTED"
+            ptype = "PLACED_PAPER" if (ge_p["decision_allowed"] and contracts_allowed(size_p)) else (
+                "PLACED_PAPER_SHADOW" if _shadow_eligible(ge_p, size_p, provenance) else "REJECTED")
             did_p = journal.record_decision(
                 event_key=f"{g['event_key']}|{pr['player']}|{pr.get('prop')}>{pr['line']}",
                 strategy_id="STRAT-PROP-9OF10", league=league, category=g.get("category"),
@@ -312,7 +319,7 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
                            f"(hit rate {sim_p['empirical_hit_rate_last10']:.0%}); market ${mkt_p:.2f}; edge {edge_p:+.3f}. {size_p['reasoning']} "
                            f"Gates {ge_p['gates_passed']}/{ge_p['gates_total']}: {ge_p['summary']}."),
                 provenance={"provenance": provenance, "prop_sim": sim_p})
-            if ptype.startswith("PLACED"):
+            if ptype in ("PLACED_DEMO", "PLACED_PAPER"):  # shadow never sends orders
                 _execute(journal, client, mode_execute=execute_demo and bool(pr.get("market_ticker")),
                          decision_id=did_p, decision_hash=journal.decision_hash(did_p),
                          ticker=pr.get("market_ticker") or g.get("market_ticker", g["event_key"]),
@@ -359,7 +366,8 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
         ge_w = gates_mod.evaluate_gates(ctxw)
         size_w = sizing.size_bet(p_model=p_yes, price_usd=mkt, bankroll_usd=bankroll_now,
                                  disagreement=0.08, sample_size=12) if edge_w > 0 else {"units": 0, "contracts": 0, "unit_usd": 10.0, "reasoning": "no edge"}
-        wtype = "PLACED_PAPER" if (ge_w["decision_allowed"] and contracts_allowed(size_w)) else "REJECTED"
+        wtype = "PLACED_PAPER" if (ge_w["decision_allowed"] and contracts_allowed(size_w)) else (
+            "PLACED_PAPER_SHADOW" if _shadow_eligible(ge_w, size_w, provenance) else "REJECTED")
         did_w = journal.record_decision(
             event_key=w["ticker"], strategy_id="STRAT-WEATHER-REV", league=None, category="weather",
             market_ticker=w["ticker"], selection=f"YES above {w['strike_F']}F ({w['series']})",
@@ -371,7 +379,7 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
             reasoning=(f"Forecast high {fcast}F vs strike {w['strike_F']}F (sd {sd_f}F) -> P(YES)={p_yes:.3f}; market ${mkt:.2f}; edge {edge_w:+.3f}. "
                        f"Station/source must be confirmed in live market rules ({w.get('station')}). Gates {ge_w['gates_passed']}/{ge_w['gates_total']}: {ge_w['summary']}. {size_w.get('reasoning','')}" ),
             provenance={"provenance": provenance, "revisions": len(revs)})
-        if wtype.startswith("PLACED"):
+        if wtype in ("PLACED_DEMO", "PLACED_PAPER"):  # shadow never sends orders
             _execute(journal, client, mode_execute=execute_demo, decision_id=did_w,
                      decision_hash=journal.decision_hash(did_w), ticker=w["ticker"],
                      outcome_yes=True, price=mkt, contracts=size_w.get("contracts", 0), units=size_w.get("units", 0))
@@ -431,6 +439,7 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
         # suggestions log (append-only, hashed)
         _append_suggestions(decisions, settled, wf)
 
+    _export_journal(journal)
     journal.close()
     return {"decisions": len(decisions), "settled": len(settled), "backtest": wf,
             "ledger_valid": ledger_ok, "ledger_message": ledger_msg, "ledger_entries": len(ledger_entries),
@@ -440,6 +449,25 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
 
 def contracts_allowed(size: dict) -> bool:
     return bool(size.get("contracts")) and float(size.get("units") or 0) > 0
+
+
+def _shadow_eligible(gate_eval: dict, size: dict, provenance: dict) -> bool:
+    """Paper-shadow eligibility: every gate passes at >=75% EXCEPT the G04
+    official-provenance hard gate, on UNOFFICIAL_FLAGGED data. Such decisions
+    are recorded as PLACED_PAPER_SHADOW (sized, journalled, settleable from
+    flagged finals for evidence) but NO order is ever sent. This collects
+    live strategy evidence while stats.nba.com is unreachable from runners,
+    without weakening the demo-execution provenance requirement."""
+    if gate_eval.get("decision_allowed"):
+        return False
+    if gate_eval.get("gates_passed", 0) < 8:  # >=75% of 10
+        return False
+    hard = gate_eval.get("hard_failures") or []
+    if not hard or not all("G04" in h for h in hard):
+        return False
+    if not str(provenance.get("source_class", "")).startswith("UNOFFICIAL"):
+        return False
+    return contracts_allowed(size)
 
 
 def limitations(provenance: dict) -> list[tuple[str, str, str]]:
@@ -478,11 +506,102 @@ def _append_suggestions(decisions, settled, wf):
         path.write_text(existing.rstrip() + "\n" + body, encoding="utf-8")
 
 
+JOURNAL_EXPORT = DATA / "journal_export.jsonl"
+
+
+def _export_journal(journal) -> int:
+    """Append decisions/orders/outcomes not yet in the committed export file.
+    The SQLite journal is ephemeral on runners; this JSONL is the durable
+    cross-cycle record (dedup: decision_hash / client_order_id / decision_id)."""
+    keys: set[tuple[str, str]] = set()
+    if JOURNAL_EXPORT.exists():
+        for line in JOURNAL_EXPORT.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    r = json.loads(line)
+                    keys.add((r.get("kind", ""), str(r.get("key", ""))))
+                except Exception:
+                    pass
+    new_lines: list[str] = []
+
+    def add(kind, key, payload):
+        if (kind, str(key)) not in keys:
+            new_lines.append(json.dumps({"kind": kind, "key": str(key), **payload}, sort_keys=True, default=str))
+            keys.add((kind, str(key)))
+
+    for d in journal.all_decisions():
+        add("decision", d.get("decision_hash") or d["id"], d)
+    for r in journal.conn.execute("SELECT * FROM orders").fetchall():
+        rd = dict(r)
+        add("order", rd["client_order_id"], rd)
+    for r in journal.conn.execute("SELECT * FROM outcomes").fetchall():
+        rd = dict(r)
+        add("outcome", rd["decision_id"], rd)
+    for r in journal.conn.execute("SELECT * FROM settlements").fetchall():
+        rd = dict(r)
+        add("settlement", rd["event_key"], rd)
+    if new_lines:
+        JOURNAL_EXPORT.parent.mkdir(parents=True, exist_ok=True)
+        with JOURNAL_EXPORT.open("a", encoding="utf-8") as f:
+            f.write("\n".join(new_lines) + "\n")
+    return len(new_lines)
+
+
+def _rehydrate_journal(journal) -> int:
+    """Load committed journal export into a fresh SQLite DB (explicit ids preserved)."""
+    if not JOURNAL_EXPORT.exists():
+        return 0
+    n = 0
+    DEC_COLS = ["id", "created_at", "event_key", "strategy_id", "league", "category", "market_ticker",
+                "selection", "model_prob", "market_price_usd", "edge", "ev_per_contract", "gate_results_json",
+                "gate_pass_fraction", "gates_passed", "gates_total", "hard_fail", "decision", "units",
+                "contracts", "unit_usd", "reasoning", "decision_hash", "provenance_json"]
+    for line in JOURNAL_EXPORT.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        kind = r.get("kind")
+        try:
+            if kind == "decision":
+                vals = []
+                for c in DEC_COLS:
+                    v = r.get(c)
+                    if c == "gate_results_json" and isinstance(r.get("gate_results"), list):
+                        v = json.dumps(r["gate_results"])
+                    if c == "provenance_json" and isinstance(r.get("provenance"), dict):
+                        v = json.dumps(r["provenance"])
+                    vals.append(v)
+                journal.conn.execute(
+                    f"INSERT OR IGNORE INTO decisions ({','.join(DEC_COLS)}) VALUES ({','.join('?' * len(DEC_COLS))})", vals)
+                n += 1
+            elif kind == "order":
+                journal.conn.execute(
+                    "INSERT OR IGNORE INTO orders (client_order_id,decision_id,created_at,ticker,side,outcome_yes,price_usd,count,mode,exchange_order_id,status,response_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (r.get("client_order_id"), r.get("decision_id"), r.get("created_at"), r.get("ticker"),
+                     r.get("side"), r.get("outcome_yes"), r.get("price_usd"), r.get("count"), r.get("mode"),
+                     r.get("exchange_order_id"), r.get("status"), r.get("response_json")))
+                n += 1
+            elif kind == "outcome":
+                journal.record_outcome(r["decision_id"], r["outcome"], r.get("pnl_usd"), r.get("basis"))
+                n += 1
+            elif kind == "settlement":
+                journal.record_settlement(r["event_key"], r["resolution"], r.get("source_url"), {})
+                n += 1
+        except Exception:
+            continue
+    journal.conn.commit()
+    return n
+
+
 def settle_from_file(finals_path: Path, source_url: str) -> dict:
     """Settle ONLY from verified FINAL rows. Journal outcomes are insert-or-ignore."""
     data = json.loads(Path(finals_path).read_text(encoding="utf-8"))
     rows = data if isinstance(data, list) else data.get("results", [])
     journal = TradeJournal(DB_PATH)
+    _rehydrate_journal(journal)
     ledger = ledger_mod.Ledger(LEDGER_PATH)
     settled_n, refused = 0, []
     by_key = {}
@@ -520,10 +639,11 @@ def settle_from_file(finals_path: Path, source_url: str) -> dict:
         price = float(d.get("market_price_usd") or 0); cnt = float(d.get("contracts") or 0)
         pnl = cnt * (1 - price) if won else -cnt * price
         journal.record_outcome(d["id"], "WIN" if won else "LOSS", round(pnl, 4),
-                               f"official final {row['away_team']} {row['away_score']} @ {row['home_team']} {row['home_score']} ({source_url})")
+                               f"verified final {row['away_team']} {row['away_score']} @ {row['home_team']} {row['home_score']} via {source_url}")
         ph = sha256_of_pick(ledger, d)
         if ph:
             ledger.settle_pick(ph, resolution if "(YES)" in sel else ("NO" if resolution == "YES" else "YES"), source_url)
+    _export_journal(journal)
     journal.close()
     return {"verified_finals": len(by_key), "settled_events": settled_n, "refused_rows": refused}
 
@@ -591,9 +711,35 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
             markets.extend(resp.get("markets", []))
         except Exception as e:
             print(f"ESPN-fallback market list {series}: {e}", file=sys.stderr)
+    # Weather: NWS official forecasts + Kalshi weather markets. Slate provenance
+    # stays UNOFFICIAL_FLAGGED_ESPN, so weather can at most paper-shadow here.
+    weather_markets: list[dict] = []
+    try:
+        from . import weather_live
+        forecasts: dict[str, float] = {}
+        for series in weather_live.STATIONS:
+            try:
+                fh = weather_live.fetch_forecast_high(series)
+                if fh is not None:
+                    forecasts[series] = fh
+            except Exception as e:
+                print(f"NWS forecast {series}: {e}", file=sys.stderr)
+        wmarkets: list[dict] = []
+        for series in forecasts:
+            try:
+                wmarkets.extend(public_client.list_markets(
+                    series_ticker=series, status="open", limit=20).get("markets", []))
+            except Exception as e:
+                print(f"weather market list {series}: {e}", file=sys.stderr)
+        revisions = {s: weather_live.load_revisions(DATA / "live" / "weather_revisions.jsonl", s)
+                     for s in forecasts}
+        weather_markets = weather_live.build_weather_markets(wmarkets, forecasts, revisions)
+    except Exception as e:
+        print(f"weather enrichment unavailable ({e}); continuing without", file=sys.stderr)
     slate, meta = live_slate.build_live_slate(
         schedule_payload=schedule_payload, ratings=ratings, standings=standings,
         injury_rows=injury_rows, kalshi_markets=markets, historical_rows=historical)
+    slate["weather_markets"] = weather_markets
     if not slate["games"]:
         sample = [{"ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
                    "subtitle": m.get("subtitle"), "yes_sub_title": m.get("yes_sub_title")}
@@ -605,7 +751,7 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
             "retrieved_at": now_iso(), "http_status": 200,
             "sha256": _sha(json.dumps({"provs": provs, "meta": meta}, sort_keys=True, default=str)),
             "enrichment": {"mode": "espn_fallback", "teams_rated": len(ratings),
-                           "injury_rows": len(injury_rows), "historical_finals": len(historical),
+                           "injury_rows": len(injury_rows), "historical_finals": len(historical), "weather_markets": len(weather_markets),
                            "markets_seen": len(markets), "slate_meta": meta,
                            "note": "ESPN unofficial (stats.nba.com unreachable from runners). "
                                    "Demo execution stays blocked by G04; projections/paper only."}}
@@ -680,6 +826,7 @@ def main(argv=None) -> int:
     p_run.add_argument("--season", default=None, help="NBA season e.g. 2026-27 (default: from date/env)")
     p_run.add_argument("--no-rebuild", action="store_true")
     p_set = sub.add_parser("settle"); p_set.add_argument("finals"); p_set.add_argument("--source-url", default="official-finals-file")
+    sub.add_parser("settle-all")
     sub.add_parser("auth-check"); sub.add_parser("verify-ledger"); sub.add_parser("track")
     args = ap.parse_args(argv)
 
@@ -701,6 +848,33 @@ def main(argv=None) -> int:
         return 0 if ok else 2
     if args.cmd == "settle":
         print(json.dumps(settle_from_file(Path(args.finals), args.source_url), indent=2, default=str))
+        return 0
+    if args.cmd == "settle-all":
+        # Settle against accumulated official finals (settlement-grade) and
+        # ESPN-flagged finals (paper-shadow evidence only). Rehydrates the
+        # journal from the committed export, exports outcomes back.
+        out = {}
+        for label, fname, src in (
+                ("official", "official_finals.jsonl", sports_data.NBA_CDN_SCOREBOARD_URL),
+                ("espn_flagged", "espn_finals.jsonl", sports_data.ESPN_NBA_SCOREBOARD_URL)):
+            path = DATA / "live" / fname
+            if not path.exists():
+                out[label] = {"skipped": "finals file not present"}
+                continue
+            rows = []
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    try:
+                        rows.append(json.loads(line))
+                    except Exception:
+                        pass
+            tmp = DATA / "live" / f"_settle_{label}.json"
+            tmp.write_text(json.dumps({"results": rows}), encoding="utf-8")
+            try:
+                out[label] = settle_from_file(tmp, src)
+            finally:
+                tmp.unlink(missing_ok=True)
+        print(json.dumps(out, indent=2, default=str))
         return 0
     if args.cmd == "track":
         # Public market poll (no key needed); fails soft with a logged reason.

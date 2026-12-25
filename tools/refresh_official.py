@@ -1,4 +1,4 @@
-# file-uid: ff331e2077600f24 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: ac17409b9e55d3ee (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Refresh official sources (GitHub Actions): NBA schedule + injury PDFs.
 
 - Schedule: cdn.nba.com scheduleLeagueV2.json -> data/live/scheduleLeagueV2.<uid>.json
@@ -94,21 +94,82 @@ def refresh_finals() -> dict:
                 except Exception:
                     pass
     added = 0
+    # 1) Official CDN todaysScoreboard (verified format; today-only feed, so
+    #    daily accumulation builds the historical official finals file).
+    cdn_ok = False
+    try:
+        payload, _prov = sports_data.fetch_json(sports_data.NBA_CDN_SCOREBOARD_URL, "OFFICIAL", timeout=30)
+        for row in sports_data.parse_cdn_scoreboard(payload):
+            if row["game_id"] not in seen:
+                seen[row["game_id"]] = row; added += 1
+        cdn_ok = True
+    except Exception:
+        cdn_ok = False
+    # 2) stats.nba.com scoreboardV3 only when CDN failed (it blackholes runner
+    #    IPs; avoid burning 45s x2 dates when CDN already succeeded).
+    if not cdn_ok:
+        for offset in (1, 0):
+            d = datetime.now(timezone.utc) - timedelta(days=offset)
+            url = sports_data.NBA_SCOREBOARD_URL.format(mm_dd_yyyy=d.strftime("%m/%d/%Y"))
+            try:
+                payload, _prov = sports_data.fetch_json_retry(url, "OFFICIAL", timeout=45, attempts=1)
+            except Exception:
+                continue
+            for row in sports_data.parse_official_finals_scoreboard(payload):
+                row.setdefault("league", "NBA")
+                if row["game_id"] not in seen:
+                    seen[row["game_id"]] = row; added += 1
+    with path.open("w", encoding="utf-8") as f:
+        for r in sorted(seen.values(), key=lambda x: (x["date"], x["game_id"])):
+            f.write(json.dumps(r, sort_keys=True) + "\n")
+    return {"official_finals_rows": len(seen), "finals_added": added}
+
+
+def refresh_espn_finals() -> dict:
+    """Accumulate ESPN-flagged finals (yesterday+today) into
+    data/live/espn_finals.jsonl for PAPER-SHADOW settlement only — never
+    official settlement. Dedup by game_id."""
+    from datetime import datetime, timedelta, timezone
+    LIVE.mkdir(parents=True, exist_ok=True)
+    path = LIVE / "espn_finals.jsonl"
+    seen = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    r = json.loads(line); seen[r["game_id"]] = r
+                except Exception:
+                    pass
+    added = 0
     for offset in (1, 0):
         d = datetime.now(timezone.utc) - timedelta(days=offset)
-        url = sports_data.NBA_SCOREBOARD_URL.format(mm_dd_yyyy=d.strftime("%m/%d/%Y"))
+        url = f"{sports_data.ESPN_NBA_SCOREBOARD_URL}?dates={d.strftime('%Y%m%d')}"
         try:
-            payload, _prov = sports_data.fetch_json_retry(url, "OFFICIAL", timeout=45, attempts=1)
+            payload, _prov = sports_data.fetch_json(url, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
         except Exception:
             continue
-        for row in sports_data.parse_official_finals_scoreboard(payload):
-            row.setdefault("league", "NBA")
+        for row in sports_data.espn_finals_to_rows(sports_data.parse_espn_scoreboard(payload)):
             if row["game_id"] not in seen:
                 seen[row["game_id"]] = row; added += 1
     with path.open("w", encoding="utf-8") as f:
         for r in sorted(seen.values(), key=lambda x: (x["date"], x["game_id"])):
             f.write(json.dumps(r, sort_keys=True) + "\n")
-    return {"official_finals_rows": len(seen), "finals_added": added}
+    return {"espn_finals_rows": len(seen), "espn_finals_added": added}
+
+
+def refresh_weather_revisions() -> dict:
+    """Append current NWS forecast highs as revisions (revision->price study)."""
+    from savehumanity import weather_live
+    added = 0
+    for series in weather_live.STATIONS:
+        try:
+            fh = weather_live.fetch_forecast_high(series)
+        except Exception:
+            fh = None
+        if fh is not None:
+            weather_live.accumulate_revision(series, fh, LIVE / "weather_revisions.jsonl")
+            added += 1
+    return {"weather_revisions_added": added}
 
 
 def main():
@@ -125,6 +186,14 @@ def main():
         results.update(refresh_finals())
     except Exception as e:
         results["finals_error"] = str(e)
+    try:
+        results.update(refresh_espn_finals())
+    except Exception as e:
+        results["espn_finals_error"] = str(e)
+    try:
+        results.update(refresh_weather_revisions())
+    except Exception as e:
+        results["weather_error"] = str(e)
     print(json.dumps(results, indent=2, default=str))
     return 0 if "schedule_file" in results or "injuries_file" in results else 2
 
