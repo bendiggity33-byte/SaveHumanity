@@ -36,7 +36,18 @@ items are published with source links for post-hoc review.
   pack; `verify` enforces naming inside `sh_14e309be/` only (repo root is
   informational).
 
-## Verification honesty statement
+## Resolution log
+
+- 2026-12-25 (first Actions run, workflow run 51861375743 on main):
+  collector ran with full egress — 5/5 ESPN anchors fetched (all venues
+  correct), 5/5 Wikipedia cross-checks within 250 m (max 83 m),
+  5/6 registry probes responded. Two collector bugs found and fixed:
+  anchor comparison was strict-equality against ESPN fullName which
+  appends the city ("Toyota Center (Houston)") — now prefix-matched; the
+  venue-by-id probe substituted a team id into the venue URL (HTTP 404) —
+  venue templates now use venue id 1394. Re-run expected 16/16.
+- 2026-12-25: sandbox collect run recorded 16 graceful network failures
+  (nothing fabricated) — LIM-SPORTS-EGRESS.
 
 - Rows are "verified" = at least one live source fetched THIS session with
   a recorded URL + timestamp; double-sourced rows are called out in the
