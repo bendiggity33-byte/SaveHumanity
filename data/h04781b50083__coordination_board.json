@@ -1,0 +1,338 @@
+{
+  "_provenance": {
+    "note": "Central coordination board. One row per task with status, owning session ID, file scope and dependencies.",
+    "statuses": [
+      "unclaimed",
+      "in progress",
+      "done",
+      "needs review"
+    ]
+  },
+  "project": "SaveHumanity research & trading system",
+  "updated_utc": "2026-12-25T21:10:50Z",
+  "sessions": [
+    {
+      "session_id": "arena/b6744936-savehumanity",
+      "role": "integration agent (build + verify)",
+      "active": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Central config, hashed file registry, universes, gates, staking params",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h3ddd1ed648b__config.py",
+        "config/*.json"
+      ],
+      "dependencies": [],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T02",
+      "title": "Kalshi demo-only REST/WS client with Ed25519 signing + read-only auth check",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h265218fff19__kalshi_client.py",
+        "scripts/ha7435206100__auth_check.py"
+      ],
+      "dependencies": [],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T03",
+      "title": "Official data collectors with freshness/provenance gates and seed fallback",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/heb435d13f7e__data_collectors.py",
+        "scripts/h15856c230f3__refresh_official.py"
+      ],
+      "dependencies": [],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T04",
+      "title": "Dual-estimator simulator: disagreement headline, pinned home edge, luck z, props, parlays",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/hd671d2fff09__simulator.py"
+      ],
+      "dependencies": [
+        "T01"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T05",
+      "title": "Ten validation gates per event with 75% threshold and logged reasoning",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/hd95c4a3833a__validation_gates.py",
+        "config/hafa91b6a7d6__gates.json"
+      ],
+      "dependencies": [
+        "T04"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T06",
+      "title": "1-unit confidence value betting staking system",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/ha7ce56db0e4__staking.py",
+        "config/ha7ce56db0e4__staking.json"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T07",
+      "title": "Tamper-evident hash-chained ledger with pre-tip pick hashes and settlement stamps",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/hf6e67a8939c__ledger.py"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T08",
+      "title": "Injury PDF storage, revision diffs, revision/retrieval timestamps",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h6b141215cca__injury_tracker.py"
+      ],
+      "dependencies": [
+        "T03"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T09",
+      "title": "Daily parlays from 9-of-10 form players, naive vs rho-adjusted pricing",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h66a9de39622__parlay.py"
+      ],
+      "dependencies": [
+        "T04"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T10",
+      "title": "24/7 live price tracking, >= $0.10 jump detection with official news links",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h7f5d7f159df__live_tracker.py",
+        "scripts/hc2c89f791f0__live_ws_tracker.py"
+      ],
+      "dependencies": [],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T11",
+      "title": "TRADE ANALYSIS & STRATEGY RESEARCH report + weather deep dive + hypothesis test",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h2e2ba2025b4__report_gen.py",
+        "reports/h94d16caf554__trade_analysis_report.md",
+        "reports/hb349956229b__weather_deep_dive.md"
+      ],
+      "dependencies": [
+        "T05",
+        "T07"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T12",
+      "title": "Self-improvement engine: suggestions, in-sample tests, promote/prune, change log",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/hc532d5179dc__self_improve.py",
+        "reports/he1a4b08ed0a__suggestions_report.md"
+      ],
+      "dependencies": [
+        "T11"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T13",
+      "title": "End-to-end autonomous pipeline + demo order placement + duplicate prevention",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/he0fa0164e29__pipeline.py",
+        "scripts/h7d6de3ea1a5__run_pipeline.py"
+      ],
+      "dependencies": [
+        "T02",
+        "T05",
+        "T06",
+        "T07"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T14",
+      "title": "Dashboard: projection vs bet surfaces, rankings, flagged-for-review, ledger stamp",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/hd7f59291f03__dashboard_data.py",
+        "docs/index.html"
+      ],
+      "dependencies": [
+        "T11",
+        "T13"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T15",
+      "title": "Scheduled GitHub Actions: pipeline, live tracker, Pages deploy, weekly research",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        ".github/workflows/h4f5a488e23a__daily_pipeline.yml",
+        ".github/workflows/h7a644a53057__live_tracker_workflow.yml",
+        ".github/workflows/hb5bfc64944b__dashboard_deploy.yml",
+        ".github/workflows/had1d9d674f3__weekly_research.yml"
+      ],
+      "dependencies": [
+        "T13",
+        "T14"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T16",
+      "title": "Test suite for simulator, gates (incl. 8/10 boundary), ledger tamper detection, staking",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "tests/h7761a67b293__test_simulator.py",
+        "tests/h419a1ce8db1__test_gates.py",
+        "tests/h2114c15d340__test_ledger.py",
+        "tests/h6401e958518__test_staking.py"
+      ],
+      "dependencies": [],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T17",
+      "title": "SUPREME MASTER RESEARCH LINKS + link verification",
+      "status": "done",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "README.md"
+      ],
+      "dependencies": [],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": ""
+    },
+    {
+      "id": "T18",
+      "title": "Live credentials run: confirmed authenticated demo order placement with Kalshi secrets",
+      "status": "needs review",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "data/h8bfe51cf408__trade_ledger.json"
+      ],
+      "dependencies": [
+        "T02"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": "Requires KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in repository secrets. Until then orders are labelled simulated."
+    },
+    {
+      "id": "T19",
+      "title": "NCAA football / NCAA men's+women's basketball model inputs",
+      "status": "needs review",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "data/ha0b8734ddb0__team_stats_seed.json"
+      ],
+      "dependencies": [
+        "T03"
+      ],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": "Universes declared and wired; official NCAA endpoints need to be pulled live to populate real inputs."
+    },
+    {
+      "id": "T20",
+      "title": "GitHub Projects automation for the coordination board",
+      "status": "needs review",
+      "owner_session_id": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "data/h04781b50083__coordination_board.json"
+      ],
+      "dependencies": [],
+      "last_update_utc": "2026-12-25T21:10:50Z",
+      "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
+      "notes": "gh 2.23.0 in the build sandbox has no `gh project` subcommand; board is committed as JSON and mirrored in README. Migrate to Projects v2 via API when available."
+    }
+  ],
+  "handoffs": [],
+  "scope_rules": [
+    "Claim a task by writing your session ID and file scope here before starting work.",
+    "Never start a task another session has claimed and updated within the last 60 minutes.",
+    "Keep scopes non-overlapping; request changes to another session's files here instead of editing them.",
+    "Shared outputs (database, dashboard, README) are updated only by the integration agent after task completion."
+  ]
+}

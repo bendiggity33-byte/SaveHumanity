@@ -1,0 +1,67 @@
+{
+  "_provenance": {
+    "note": "Universe declaration for the research system. Sports universes feed the simulator and gates; Kalshi categories feed the live price tracker and jump detector."
+  },
+  "sports_universes": [
+    {
+      "code": "NBA",
+      "name": "NBA",
+      "season_source": "https://stats.nba.com",
+      "injuries": "https://official.nba.com/injury-report"
+    },
+    {
+      "code": "NFL",
+      "name": "NFL",
+      "season_source": "https://nflverse.nflverse.com",
+      "injuries": "https://www.nfl.com/injuries"
+    },
+    {
+      "code": "NCAA_FOOTBALL",
+      "name": "NCAA college football",
+      "season_source": "https://stats.ncaa.org",
+      "injuries": "https://stats.ncaa.org"
+    },
+    {
+      "code": "NCAA_WOMENS_BASKETBALL",
+      "name": "NCAA women's basketball",
+      "season_source": "https://stats.ncaa.org",
+      "injuries": "https://stats.ncaa.org"
+    },
+    {
+      "code": "NCAA_MENS_BASKETBALL",
+      "name": "NCAA men's basketball",
+      "season_source": "https://stats.ncaa.org",
+      "injuries": "https://stats.ncaa.org"
+    }
+  ],
+  "kalshi_categories": [
+    "weather",
+    "culture",
+    "crypto",
+    "elections",
+    "politics",
+    "tech_science",
+    "mentions",
+    "economics",
+    "commodities",
+    "finance",
+    "companies",
+    "perps",
+    "invest"
+  ],
+  "news_sources": {
+    "weather": [
+      "https://www.weather.gov",
+      "https://www.noaa.gov"
+    ],
+    "sports": [
+      "https://www.nba.com",
+      "https://www.nfl.com",
+      "https://www.espn.com"
+    ],
+    "finance": [
+      "https://www.federalreserve.gov",
+      "https://www.sec.gov"
+    ]
+  }
+}

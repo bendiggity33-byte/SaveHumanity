@@ -1,0 +1,20 @@
+{
+  "_provenance": {
+    "source": "seed",
+    "note": "Injury report index shape. Live runs store the actual NBA injury PDF bytes per revision (sha256 + bytes) and diff consecutive revisions. Player statuses below are illustrative seed rows, labelled seed_fallback, and are never marked verified.",
+    "seed_fallback": true
+  },
+  "revision_time": null,
+  "retrieval_time": null,
+  "reports": [],
+  "players": [
+    {"name": "J. Tatum", "team": "BOS", "status": "active", "minutes_share": 0.86},
+    {"name": "J. Brunson", "team": "NYK", "status": "questionable", "minutes_share": 0.84},
+    {"name": "L. Doncic", "team": "LAL", "status": "active", "minutes_share": 0.90},
+    {"name": "S. Curry", "team": "GSW", "status": "active", "minutes_share": 0.82},
+    {"name": "N. Jokic", "team": "DEN", "status": "active", "minutes_share": 0.88},
+    {"name": "D. Booker", "team": "PHX", "status": "doubtful", "minutes_share": 0.83},
+    {"name": "B. Adebayo", "team": "MIA", "status": "active", "minutes_share": 0.81},
+    {"name": "G. Antetokounmpo", "team": "MIL", "status": "active", "minutes_share": 0.87}
+  ]
+}
