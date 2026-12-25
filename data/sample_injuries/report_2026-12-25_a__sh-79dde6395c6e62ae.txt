@@ -1,0 +1,5 @@
+SAMPLE injury-report extract (synthetic stand-in for the official NBA injury PDF text layer)
+Report revision: 2026-12-25T09:00:00+00:00
+A. Reaves — Questionable (left ankle soreness)
+A. Wiggins — Out (personal reasons)
+Hawkeyes G — Doubtful (hamstring)
