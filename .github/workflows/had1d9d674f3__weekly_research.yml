@@ -81,4 +81,8 @@ jobs:
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A data reports docs
-          git diff --cached --quiet || (git commit -m "research(weekly): review $(date -u +%Y-%m-%d)" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "research(weekly): review $(date -u +%Y-%m-%d)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)
+          fi

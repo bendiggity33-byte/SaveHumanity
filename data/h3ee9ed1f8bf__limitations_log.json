@@ -5,99 +5,29 @@
       "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
       "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
       "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
-      "logged_at": 1798237818.3017433
+      "logged_at": 1798237995.1430023
+    },
+    {
+      "area": "kalshi_demo",
+      "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
+      "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
+      "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
+      "logged_at": 1798237995.1431239
     },
     {
       "area": "backtest",
       "issue": "26 historical games replayed and settled offline (labelled replay)",
       "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
       "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
-      "logged_at": 1798237826.6190484
-    },
-    {
-      "area": "market_slate",
-      "issue": "Live demo slate built: 27 priced games from Kalshi demo + ESPN",
-      "impact": "Trades are evaluated on real demo markets with real official inputs.",
-      "mitigation_or_next_step": "Series coverage is logged per league in the live slate file.",
-      "logged_at": 1798237834.5924628
+      "logged_at": 1798237996.9781883
     },
     {
       "area": "duplicate_prevention",
-      "issue": "ESPN-401873145 already traded",
+      "issue": "SEED-NFL-1001 already traded",
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.615933
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873144 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.6275988
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873142 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.6507127
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873149 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.6742623
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873150 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.6860487
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401873152 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.709176
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401915453 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.7892027
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401874423 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.8006904
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401874427 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.812111
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401874429 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.846676
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "ESPN-401923399 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798237834.8813047
+      "logged_at": 1798237997.0368783
     }
   ],
-  "updated_at": 1798237835.3886285
+  "updated_at": 1798237997.054439
 }
