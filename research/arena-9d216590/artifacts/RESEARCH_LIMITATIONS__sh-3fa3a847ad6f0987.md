@@ -1,0 +1,34 @@
+# RESEARCH LIMITATIONS & FLAGGED FOR REVIEW — arena/9d216590
+
+_Manual review is required for the items below. They do not authorize orders or suppress other research._
+
+## Connected-tool and environment limitations
+
+| Limitation | Impact | Workaround / status |
+|---|---|---|
+| Sandbox outbound allowlist | Kalshi and official sports hosts may be unreachable locally | Run the isolated Actions workflow; never claim local live verification without its result |
+| GitHub Actions secrets | Authenticated demo balance/positions may be unavailable | Secrets presence is checked without printing values; missing secrets produce a labelled mock capture |
+| WebSocket / 24/7 tracking | This pack is a finite REST capture, not a persistent stream | Persistent tracker ownership remains with Issue #83/#39; repeated REST ticks are required here |
+| Pagination and rate limits | The captured universe can be incomplete | Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing |
+| Targeted series candidates | Weather/crypto candidates may be stale or return zero rows | Candidates come from a read-only existing demo DB; verify current Kalshi series metadata before interpretation |
+| Official sports provenance | No official schedule/stats/injury verification is performed by this pack | PROVENANCE remains false for new signals; no order authorization |
+| Historical DB provenance | Seed/synthetic rows can contaminate performance interpretation | SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis |
+| Single-snapshot time-price analysis | No causal or lagged relationship can be estimated | Collect repeated timestamped ticks and news evidence before drawing conclusions |
+| Shared-output coordination | Another agent owns canonical integration and the general audit | Only branch-local files are written; handoff through Issue #86 and Issue #64/#5 |
+
+## Capture errors requiring review
+
+_No rows._
+
+## Manual review checklist
+
+- [ ] Confirm the Actions run used the intended current branch and demo secrets.
+- [ ] Confirm no POST/order/cancel request appears in the capture evidence.
+- [ ] Verify any live market ticker against Kalshi's current official series metadata.
+- [ ] Verify official sports results and provenance before any future execution.
+- [ ] Reconcile this branch-local report with the integration agent's canonical report.
+- [ ] Review synthetic/source labels before using any historical ROI.
+
+## Integration handoff
+
+Issue: https://github.com/bendiggity33-byte/SaveHumanity/issues/86. No shared data, dashboard, registry, or canonical source file was modified by this pack.
