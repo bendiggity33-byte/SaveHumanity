@@ -1,9 +1,9 @@
 {
-  "generated_at": 1798234238.093783,
+  "generated_at": 1798236075.7553864,
   "evaluations": [
     {
       "event_id": "SEED-NBA-0001",
-      "evaluated_at": 1798234238.052587,
+      "evaluated_at": 1798236075.6752865,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -14,7 +14,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0075 n=4000",
+          "evidence": "SE=0.0061 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -82,7 +82,7 @@
     },
     {
       "event_id": "SEED-NBA-0002",
-      "evaluated_at": 1798234238.0602539,
+      "evaluated_at": 1798236075.6906302,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -93,7 +93,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0079 n=4000",
+          "evidence": "SE=0.0064 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -161,7 +161,7 @@
     },
     {
       "event_id": "SEED-NBA-0003",
-      "evaluated_at": 1798234238.06792,
+      "evaluated_at": 1798236075.706092,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -172,7 +172,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0069 n=4000",
+          "evidence": "SE=0.0056 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -240,7 +240,7 @@
     },
     {
       "event_id": "SEED-NBA-0004",
-      "evaluated_at": 1798234238.0755887,
+      "evaluated_at": 1798236075.7216184,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -251,7 +251,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0078 n=4000",
+          "evidence": "SE=0.0064 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -319,7 +319,7 @@
     },
     {
       "event_id": "SEED-NFL-1001",
-      "evaluated_at": 1798234238.0835645,
+      "evaluated_at": 1798236075.7372293,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -330,7 +330,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0077 n=4000",
+          "evidence": "SE=0.0063 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -398,7 +398,7 @@
     },
     {
       "event_id": "SEED-NFL-1002",
-      "evaluated_at": 1798234238.091319,
+      "evaluated_at": 1798236075.7528577,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -409,7 +409,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0077 n=4000",
+          "evidence": "SE=0.0063 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
