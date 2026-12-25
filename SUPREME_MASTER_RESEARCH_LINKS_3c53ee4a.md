@@ -143,3 +143,12 @@ F8 24/7 WS hosting · F9 Pages publishing via integration · F10 75%-floor inter
 - Ledger hash-chain verified via CLI. Preregistrations hash-verified at load.
 - Live probes logged honestly: Kalshi/NBA/NWS unreachable from sandbox egress (verdict FAIL committed as evidence);
   auth-check exits 2 without secrets (GitHub Actions secrets are the intended path).
+
+## Turn-2 additions (2026-12-25, session continuation)
+- [Live slate builder (official data → gated candidates)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/engine/live_slate.py)
+- [Daily slate report (price USD + epoch seconds)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/engine/daily_report.py)
+- [Live-slate tests](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_live_slate.py)
+- [Daily slate report (sandbox run, honest empty-state)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-7ccc8c69577696bd.md)
+- Auth-check hardened: machine-readable result artifact + missing-secrets downgraded to warning (see workflow).
+- Collect loop now runs live-slate + daily-slate in Actions (fixture is local-only, never mixed into live data).
+- Projects GraphQL: read OK, create FORBIDDEN for sandbox token — board provisioning logged on issue #36.

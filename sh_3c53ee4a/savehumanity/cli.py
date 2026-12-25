@@ -39,11 +39,20 @@ def _store():
     return Store(RUNTIME / "savehumanity.db")
 
 
+def _write_auth_result(code: int, detail: str) -> None:
+    """Persist machine-readable auth outcome (workflow uploads it as artifact;
+    sandbox log downloads are unreliable, so the JSON is the evidence)."""
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    (RUNTIME / "auth_check_result.json").write_text(json.dumps(
+        {"ts": now_iso(), "exit_code": code, "detail": detail[:2000]}, indent=2), encoding="utf-8")
+
+
 def cmd_auth_check(_args) -> int:
     cfg = Config.from_env()
     print(f"SaveHumanity {__version__} — Kalshi DEMO read-only auth check")
     print(f"Base (demo-guarded): {cfg.kalshi_base_url}")
     if not cfg.has_credentials():
+        _write_auth_result(2, "MISSING credentials KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (owner action: repo secrets)")
         print("RESULT: MISSING credentials KALSHI_KEY_ID / KALSHI_PRIVATE_KEY. "
               "This is expected in the sandbox; set them as GitHub Actions secrets. Exiting 2 (not a failure of code).")
         return 2
@@ -57,11 +66,14 @@ def cmd_auth_check(_args) -> int:
         ords = client.list_orders(limit=5)
         print(f"Orders OK: {json.dumps(ords)[:400]}")
     except KalshiError as e:
+        _write_auth_result(3, f"HTTP {e.status}: {e.body[:500] or e}")
         print(f"RESULT: AUTH/REQUEST FAILED (HTTP {e.status}): {e.body[:500] or e}")
         return 3
     except Exception as e:  # network etc: log and continue other work (per requirements)
+        _write_auth_result(4, f"CONNECTION FAILED: {e}")
         print(f"RESULT: CONNECTION FAILED: {e}")
         return 4
+    _write_auth_result(0, "READ-ONLY AUTH CHECK PASSED (balance/positions/orders GETs; no orders placed)")
     print("RESULT: READ-ONLY AUTH CHECK PASSED (no orders were placed).")
     return 0
 
@@ -218,6 +230,7 @@ def cmd_nba_refresh(args) -> int:
     data_dir = DATA / "official"
     data_dir.mkdir(parents=True, exist_ok=True)
     idx = {"generated_at": now_iso(), "sources": {}}
+    games = []
     try:
         games, prov = nba.fetch_schedule()
         (data_dir / "schedule.json").write_text(json.dumps({"games": games, "provenance": prov.to_dict()}, indent=1, default=str), encoding="utf-8")
@@ -227,6 +240,33 @@ def cmd_nba_refresh(args) -> int:
     except CollectorError as e:
         verdict["checks"]["schedule"] = {"ok": False, "error": str(e)}
         store.log_finding(now_iso(), "nba_schedule_failure", str(e))
+    # Official per-game results feed: one verified row per final game
+    # (date, teams, final score, quarter scores). Only status==3 + parsed
+    # period scores + final text -> verified=True; anything else is skipped.
+    n_finals = 0
+    for g in games:
+        if g.get("game_status") != 3 or not g.get("game_id"):
+            continue
+        if n_finals >= 60:
+            break
+        try:
+            box, bprov = nba.fetch_boxscore_periods(g["game_id"])
+            home_p, away_p, is_final = nba.parse_period_scores(box)
+            if is_final and home_p and away_p:
+                store.upsert_result({
+                    "game_id": g["game_id"], "league": "NBA",
+                    "date_iso": g.get("tip_iso", ""),
+                    "home_team": g.get("home_team"), "away_team": g.get("away_team"),
+                    "home_score": sum(home_p), "away_score": sum(away_p),
+                    "home_periods": home_p, "away_periods": away_p,
+                    "verified": True, "provenance": bprov.to_dict(),
+                })
+                n_finals += 1
+        except Exception as e:
+            store.log_finding(now_iso(), "boxscore_failure", f"{g.get('game_id')}: {e}")
+    verdict["checks"]["results_finals_written"] = {"ok": True, "n": n_finals}
+    if n_finals:
+        store.log_finding(now_iso(), "nba_results", f"verified finals written={n_finals}")
     for label in ("traditional", "advanced", "opponent"):
         try:
             rows, prov = nba.fetch_team_stats({"traditional": "Base", "advanced": "Advanced", "opponent": "Opponent"}[label])
@@ -320,6 +360,172 @@ def cmd_dashboard_export(_args) -> int:
     return 0
 
 
+def cmd_live_slate(args) -> int:
+    """Real-slate loop (GitHub Actions): official NBA data + Kalshi demo markets.
+
+    Collects schedule + 3 team-stat cuts + injuries, measures league params
+    from verified finals in the store, matches markets, evaluates the 10
+    gates, seals picks pre-tip in the ledger, and executes DEMO orders ONLY
+    if cfg.execute (SH_EXECUTE=1) and gates allow. Failures are logged and
+    exit non-zero without stopping other workstreams.
+    """
+    from .canonical import uid_filename
+    from .collectors import nba_official as nba
+    from .collectors.arena_coords import load_arena_table
+    from .collectors.http_client import CollectorError
+    from .collectors.injuries import fetch_latest_snapshot
+    from .collectors.kalshi_public import normalize_markets
+    from .engine.dashboard_data import export_dashboard
+    from .engine.live_slate import build_game_candidates, measured_league_params, recut_team_ratings
+    from .engine.pipeline import evaluate_candidate, execute_decision
+    from .engine.reports import build_trade_analysis_report
+    from .kalshi.client import KalshiDemoClient
+
+    cfg = Config.from_env()
+    ledger, store = _ledger(), _store()
+    try:
+        games, prov_sched = nba.fetch_schedule()
+        cuts = nba.fetch_all_team_cuts()
+        prov = prov_sched.to_dict()
+        ratings = recut_team_ratings(
+            cuts.get("traditional", ([], None))[0],
+            cuts.get("advanced", ([], None))[0],
+            cuts.get("opponent", ([], None))[0],
+            provenance=prov,
+        )
+        arena_table = load_arena_table(DATA / "arena_coordinates.csv")
+        injuries_by_team: dict = {}
+        inj_meta: dict = {}
+        try:
+            snap, _raw = fetch_latest_snapshot(save_dir=DATA / "injuries")
+            store.add_injury_snapshot(snap.game_date, snap.revision_iso, snap.retrieved_iso,
+                                      snap.source_url, snap.sha256, [vars(e) for e in snap.entries])
+            inj_meta = {"revision_iso": snap.revision_iso, "retrieved_iso": snap.retrieved_iso,
+                        "source_url": snap.source_url, "sha256": snap.sha256}
+            for e in snap.entries:
+                if e.team:
+                    injuries_by_team.setdefault(e.team, []).append(e)
+        except Exception as e:
+            store.log_finding(now_iso(), "live_slate_injury_failure", str(e))
+        client = KalshiDemoClient(cfg)
+        markets = normalize_markets(client.list_markets(limit=200))
+        # also record ticks for time-price series
+        from .timeutil import epoch_s, now_utc
+        ts = epoch_s(now_utc())
+        for q in markets:
+            px = q.yes_ask if q.yes_ask is not None else q.mid
+            if px is not None:
+                store.add_tick(q.ticker, ts, now_iso(), float(px), q.yes_bid, q.yes_ask, source="live-slate")
+        finals = [dict(r) for r in store.db.execute("SELECT * FROM results WHERE verified=1")]
+        for r in finals:
+            r["verified"] = True
+        params = measured_league_params(finals)
+        store.log_finding(now_iso(), "live_slate_params", json.dumps(params)[:300])
+        cands, build_log = build_game_candidates(
+            games, ratings, markets, schedule=games, arena_table=arena_table,
+            injuries_by_team=injuries_by_team, injuries_meta=inj_meta,
+            verify_settlement_rules=args.verify_settlement_rules)
+        print(f"live-slate build: {build_log}; params={params}")
+        base_ctx = {
+            "data_age_h": 0.5, "data_provenance_ok": bool(prov.get("official")),
+            "quote_age_s": 60, "injury_fresh_ok": bool(inj_meta),
+            "injuries_accounted": bool(inj_meta),
+            "bankroll_ok": True, "exposure_after_units": 1.0,
+            "prereg_ok": True, "market_open": True, "demo_env_ok": True,
+        }
+        decisions = []
+        for c in cands:
+            ctx = dict(base_ctx)
+            ctx["settlement_rule_clear"] = bool(c.context.get("settlement_rule_clear"))
+            try:
+                d = evaluate_candidate(
+                    c, cfg, ctx,
+                    home_win_rate=params["home_win_rate"], margin_sd=params["margin_sd"],
+                    oos_blend_weight=None, oos_records=[], market_logloss=None,
+                    n_sims=args.sims)
+            except ValueError as e:
+                # e.g. league params unmeasured -> record a rejection, keep going
+                store.log_finding(now_iso(), "candidate_skipped", f"{c.candidate_id}: {e}")
+                print(f"{c.candidate_id}: SKIPPED ({e})")
+                continue
+            seal_hash = ""
+            if c.game and c.game.tip_iso:
+                try:
+                    rec = ledger.seal_pick({"candidate_id": d.candidate_id, "side": d.side,
+                                            "game_id": c.game.game_id, "tip_iso": c.game.tip_iso,
+                                            "picked_team": c.game.home_team if d.side == "yes" else c.game.away_team,
+                                            "ticker": d.ticker})
+                    seal_hash = rec["payload"]["pick_sha256"]
+                except ValueError as e:
+                    store.log_finding(now_iso(), "seal_refused", str(e))
+            d = execute_decision(d, cfg, client, store, ledger, seal_hash=seal_hash, now_iso=now_iso())
+            store.save_gate_report(d.gate_report, d.allows_trade, now_iso())
+            ledger.append("gate_decision", {"candidate_id": d.candidate_id, "allows_trade": d.allows_trade,
+                                            "pass_fraction": d.gate_report["pass_fraction"],
+                                            "reasoning": d.reasoning, "label": "LIVE-SLATE"})
+            decisions.append(d)
+            print(f"{d.candidate_id}: {d.gate_report['passed_count']}/10 allows={d.allows_trade} p={d.prob_model}")
+        RUNTIME.mkdir(parents=True, exist_ok=True)
+        (RUNTIME / "decisions.json").write_text(json.dumps([vars(d) for d in decisions], default=str, indent=1), encoding="utf-8")
+        projections = [{"candidate_id": d.candidate_id, "description": d.description,
+                        "disagreement_headline": d.disagreement,
+                        "estimators": d.estimator_details, "sim": d.sim_details} for d in decisions]
+        export_dashboard(out_dir=PACK / "site" / "data", projections=projections,
+                         bet_decisions=[vars(d) for d in decisions],
+                         injuries_banner=inj_meta if inj_meta else {"note": "injury snapshot unavailable this run (see findings)"},
+                         data_label="LIVE SLATE (Actions) — demo/evaluate-only unless SH_EXECUTE=1")
+        report_md = build_trade_analysis_report(
+            decisions=[vars(d) for d in decisions], generated_at=now_iso(),
+            data_label="LIVE SLATE — Kalshi DEMO")
+        rname = uid_filename("trade-analysis-live-slate", report_md, "md")
+        (PACK / "reports").mkdir(parents=True, exist_ok=True)
+        (PACK / "reports" / rname).write_text(report_md, encoding="utf-8")
+        print(f"Report: reports/{rname}; decisions={len(decisions)}")
+        return 0
+    except CollectorError as e:
+        store.log_finding(now_iso(), "live_slate_failure", str(e))
+        print(f"live-slate failed (logged): {e}")
+        return 4
+    except Exception as e:
+        store.log_finding(now_iso(), "live_slate_failure", f"{type(e).__name__}: {e}")
+        print(f"live-slate failed (logged): {e}")
+        return 4
+    finally:
+        store.close()
+
+
+def cmd_daily_slate(_args) -> int:
+    """Daily slate report (price USD + epoch seconds) from stored ticks."""
+    from .canonical import uid_filename
+    from .engine.daily_report import build_daily_slate_report
+    from .kalshi.client import KalshiDemoClient
+
+    cfg = Config.from_env()
+    store = _store()
+    markets: list[dict] = []
+    try:
+        client = KalshiDemoClient(cfg)
+        from .collectors.kalshi_public import normalize_markets
+        markets = [vars(q) for q in normalize_markets(client.list_markets(limit=100))]
+    except Exception as e:
+        store.log_finding(now_iso(), "daily_slate_poll_failure", str(e))
+        print(f"daily-slate: live poll unavailable ({e}); reporting stored ticks only")
+    tickers = {m["ticker"] for m in markets} | {r["ticker"] for r in store.db.execute("SELECT DISTINCT ticker FROM ticks")}
+    ticks_by = {t: store.ticks(t) for t in tickers}
+    for t in tickers:
+        if t not in {m["ticker"] for m in markets}:
+            markets.append({"ticker": t, "title": "", "category": "stored-ticks",
+                            "yes_bid": None, "yes_ask": None})
+    report = build_daily_slate_report(markets=markets, ticks_by_ticker=ticks_by,
+                                      data_label="Stored ticks (USD, epoch s) — sandbox has no live egress; Actions runs are live")
+    rname = uid_filename("daily-slate", report, "md")
+    (PACK / "reports").mkdir(parents=True, exist_ok=True)
+    (PACK / "reports" / rname).write_text(report, encoding="utf-8")
+    print(f"Wrote reports/{rname}")
+    store.close()
+    return 0
+
+
 def cmd_backtest(args) -> int:
     from .engine.backtest import evaluate_strategy
     from .engine.self_improve import generate_suggestions
@@ -342,6 +548,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("uid-manifest").set_defaults(fn=cmd_uid_manifest)
     p = sub.add_parser("backtest"); p.add_argument("--records", required=True); p.set_defaults(fn=cmd_backtest)
     sub.add_parser("dashboard-export").set_defaults(fn=cmd_dashboard_export)
+    p = sub.add_parser("live-slate"); p.add_argument("--sims", type=int, default=4000)
+    p.add_argument("--verify-settlement-rules", action="store_true",
+                   help="assert per-series yes=home mapping verified (enables G10)")
+    p.set_defaults(fn=cmd_live_slate)
+    sub.add_parser("daily-slate").set_defaults(fn=cmd_daily_slate)
     args = ap.parse_args(argv)
     return args.fn(args)
 

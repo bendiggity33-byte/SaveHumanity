@@ -38,13 +38,24 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python -m savehumanity track-once --limit 100 || echo "track-once failed; logged in store findings, continuing"
-      - name: Evaluate candidates (gated; execution only if explicitly enabled)
+      - name: Evaluate LIVE slate (official data + demo markets; execution only if explicitly enabled)
         working-directory: sh_3c53ee4a
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           SH_EXECUTE: ${{ (inputs.execute_demo_orders || vars.SH_3C53EE4A_EXECUTE == '1') && '1' || '0' }}
-        run: python -m savehumanity run-fixture --sims 2000 || echo "evaluate failed; see logs (live-slate evaluation replaces fixture in integration)"
+        # NOTE: per-series settlement mapping (flagged F5) is unverified, so
+        # G10 fails by default and live-slate stays evaluate-only until a
+        # human passes --verify-settlement-rules after checking series rules.
+        # The synthetic fixture (run-fixture) is a local test harness only and
+        # is intentionally NOT run here (never mix synthetic into live data).
+        run: python -m savehumanity live-slate --sims 4000 || echo "live-slate failed; logged in store findings"
+      - name: Daily slate report (price USD + epoch seconds)
+        working-directory: sh_3c53ee4a
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m savehumanity daily-slate || echo "daily-slate failed; logged"
       - name: Commit runtime records back (ledger + dashboard data)
         run: |
           git config user.name "savehumanity-bot (arena-3c53ee4a)"

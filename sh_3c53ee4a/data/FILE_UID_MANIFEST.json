@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "fc56e2fb3629cd16fbf4288a4e41e9c115eed135ded8d2ef47017e82ad3caa75",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-fc56e2fb3629cd16.json",
+      "sha256_full": "96ac1a20ab6aa4129a2a63d170c10c8c47bb51b5ea40dcbd8b4b3ef9312fd7f4",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-96ac1a20ab6aa412.json",
       "windows_safe": true
     },
     {
@@ -93,8 +93,8 @@
     },
     {
       "path": "docs/LIMITATIONS_AND_FLAGGED.md",
-      "sha256_full": "9a4ad258b973c8c5f5dece1ec275098b498fbf03ad0f7fb2507db8a0f1ed9abc",
-      "uid_sibling_name": "limitations-and-flagged__sh3c53ee4a-9a4ad258b973c8c5.md",
+      "sha256_full": "ccc6819a256d0a1f0b84dc06291e1321b592b4a8813e5dd91b91edbf399093c0",
+      "uid_sibling_name": "limitations-and-flagged__sh3c53ee4a-ccc6819a256d0a1f.md",
       "windows_safe": true
     },
     {
@@ -107,6 +107,12 @@
       "path": "docs/SUGGESTIONS_LOG.md",
       "sha256_full": "f90324fbcf4ba1853d2d8e5795c1cacf2377451f329e5833ce5cd27ca9922768",
       "uid_sibling_name": "suggestions-log__sh3c53ee4a-f90324fbcf4ba185.md",
+      "windows_safe": true
+    },
+    {
+      "path": "reports/daily-slate__sh3c53ee4a-7ccc8c69577696bd.md",
+      "sha256_full": "7ccc8c69577696bdf406f1080100ba555ceb35452e843ccc88566e53c01c2662",
+      "uid_sibling_name": "daily-slate-sh3c53ee4a-7ccc8c69577696bd__sh3c53ee4a-7ccc8c69577696bd.md",
       "windows_safe": true
     },
     {
@@ -159,8 +165,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "c69f7602d14699698d020243954f25750bf860fe6489b604a41cbc2d51ce3b62",
-      "uid_sibling_name": "cli__sh3c53ee4a-c69f7602d1469969.py",
+      "sha256_full": "1892cb457e9160e545c5be097b1b2d97262eb48a9b9c73141c50a8832190a41a",
+      "uid_sibling_name": "cli__sh3c53ee4a-1892cb457e9160e5.py",
       "windows_safe": true
     },
     {
@@ -236,9 +242,21 @@
       "windows_safe": true
     },
     {
+      "path": "savehumanity/engine/daily_report.py",
+      "sha256_full": "300d9f3a3070f654eef262655b2f131bc94c935c135eee9e83575173eea7bf29",
+      "uid_sibling_name": "daily-report__sh3c53ee4a-300d9f3a3070f654.py",
+      "windows_safe": true
+    },
+    {
       "path": "savehumanity/engine/dashboard_data.py",
       "sha256_full": "9b009130bacb5015a3d244fcc011aaffcef4e45f0482fca57146b9433bed81f9",
       "uid_sibling_name": "dashboard-data__sh3c53ee4a-9b009130bacb5015.py",
+      "windows_safe": true
+    },
+    {
+      "path": "savehumanity/engine/live_slate.py",
+      "sha256_full": "dce79f72a7420584d90dc0cc84946e48f32a6516212912d5d3f190994f4709ad",
+      "uid_sibling_name": "live-slate__sh3c53ee4a-dce79f72a7420584.py",
       "windows_safe": true
     },
     {
@@ -458,6 +476,12 @@
       "windows_safe": true
     },
     {
+      "path": "tests/test_live_slate.py",
+      "sha256_full": "60cb02c79b809a78a4cb6213a454b84c63f94e0bb39036989f2a70c09404e944",
+      "uid_sibling_name": "test-live-slate__sh3c53ee4a-60cb02c79b809a78.py",
+      "windows_safe": true
+    },
+    {
       "path": "tools/uid_rename.py",
       "sha256_full": "064346a85f3dc8c0c53daf3e1923cf9b3cc9e6871f102a584c22b1406a05045e",
       "uid_sibling_name": "uid-rename__sh3c53ee4a-064346a85f3dc8c0.py",
@@ -470,6 +494,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T21:13:58Z",
+  "generated_at": "2026-12-25T21:21:00Z",
   "session": "arena-3c53ee4a"
 }

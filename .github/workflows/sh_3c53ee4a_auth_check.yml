@@ -32,4 +32,19 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           # Hard demo guard: override must still contain a demo host or the client refuses.
           KALSHI_DEMO_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
-        run: python -m savehumanity auth-check
+        run: |
+          python -m savehumanity auth-check; code=$?
+          echo "--- auth_check_result.json ---"
+          cat data/runtime/auth_check_result.json 2>/dev/null || echo "(no result file)"
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::Kalshi demo secrets not provisioned (exit 2). Owner action: add KALSHI_KEY_ID / KALSHI_PRIVATE_KEY repo secrets (issues #20/#30/#37)."
+          elif [ "$code" -ne 0 ]; then
+            echo "::error::auth check failed with exit $code (see result json artifact)"
+            exit "$code"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sh-3c53ee4a-auth-result-${{ github.run_id }}
+          path: sh_3c53ee4a/data/runtime/auth_check_result.json
+          retention-days: 30

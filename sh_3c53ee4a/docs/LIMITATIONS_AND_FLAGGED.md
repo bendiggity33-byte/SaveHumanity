@@ -3,6 +3,23 @@
 Session arena-3c53ee4a · Updated 2026-12-25. Items marked FLAGGED do not block
 the demo system; they block *live-verified claims* until resolved.
 
+## Turn-2 updates (2026-12-25, later session)
+- Our auth-check workflow DID run on push (Actions run 51848884388): steps
+  checkout/setup/install all succeeded; the auth step itself failed.
+  Exact cause unconfirmable from sandbox because run-log download returns
+  EOF (`results-receiver.actions.githubusercontent.com` not egress-allowed).
+  Most likely missing-secrets (exit 2), possibly signing. Fix shipped:
+  auth-check now always writes `data/runtime/auth_check_result.json`, the
+  workflow uploads it as an artifact and downgrades exit-2 to a warning.
+- GitHub Projects: GraphQL read works (`projectsV2` list succeeds, currently
+  empty on repo), but `createProjectV2` returns FORBIDDEN
+  ("Resource not accessible by integration") — sandbox token lacks project
+  scope. Board creation remains a maintainer action (issue #36, commented).
+- Canonical `main` advanced via merge of arena/b6744936 (src/ layout);
+  this pack intentionally stays isolated and does not edit canonical paths.
+- `nba-refresh` now also writes verified per-game result rows (finals with
+  quarter scores) — required before league params can be measured live.
+
 ## Sandbox / connector limitations encountered (with evidence)
 1. **Egress allowlist** — sandbox reaches only github.com, codeload.github.com,
    api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org.
