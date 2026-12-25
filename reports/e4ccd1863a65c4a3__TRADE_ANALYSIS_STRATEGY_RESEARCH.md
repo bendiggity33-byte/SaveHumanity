@@ -1,9 +1,9 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: 2026-12-25T21:18:28.324324+00:00
+- Generated: 2026-12-25T21:19:37.237268+00:00
 - Run mode: **LIVE**  (Live demo collection. Orders only if KALSHI_DEMO_LIVE=1 with credentials.)
-- Ledger entries: 50 · tip hash `959a7cefd57bf6d4…` · chain verification: **OK**
-- Evaluations: 10 · trades (gate-passing): 9 · rejections: 1 · settled: 6
+- Ledger entries: 75 · tip hash `e62ad29f0d606029…` · chain verification: **OK**
+- Evaluations: 16 · trades (gate-passing): 11 · rejections: 5 · settled: 6
 
 > **How to read this report.** Every evaluated opportunity appears below — accepted (gates passed ≥75%) and rejected — with the full gate table as reasoning. Projections (model probabilities) and Bets (gated decisions) are reported in separate sections and are never mixed. Unrealised rows are labelled; nothing here is presented as settled unless a verified final exists.
 
@@ -11,15 +11,15 @@
 
 | Strategy | Evals | Settled | Win rate | Stake $ | PnL $ | ROI | Mean EV |
 |---|---|---|---|---|---|---|---|
-| SH-FULLGAME-FADE-BLEND-V1 | 10 | 6 | 0.83 | 74.25 | 54.94 | 0.740 | 0.1053 |
+| SH-FULLGAME-FADE-BLEND-V1 | 16 | 6 | 0.83 | 74.25 | 54.94 | 0.740 | -0.0017 |
 
 ## 2. Event-type ranking (measured performance)
 
 | Event family | Evals | Settled | Win rate | PnL $ | ROI |
 |---|---|---|---|---|---|
-| NFL_FULL_GAME | 2 | 1 | 1.00 | 15.69 | 1.588 |
+| NFL_FULL_GAME | 4 | 1 | 1.00 | 15.69 | 1.588 |
 | NCAAMB_FULL_GAME | 2 | 1 | 1.00 | 21.58 | 1.458 |
-| NBA_FULL_GAME | 6 | 4 | 0.75 | 17.67 | 0.356 |
+| NBA_FULL_GAME | 10 | 4 | 0.75 | 17.67 | 0.356 |
 
 ## 3. Best trades (settled, ranked by ROI)
 
@@ -252,6 +252,128 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `38560a31-f12b-5e24-bfe9-ee19f61c320f`)
 
+### 5.11 NBA: Miami Heat @ Boston Celtics (2026-12-25) — **NO_TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC25MIABOS-MIA`
+- Model P: 0.330 · Market P: 0.010 · Edge: 0.320 · EV/contract: $-0.6607 · Price: $0.99 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.027 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.32 | >=0.03 | Model edge +32.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | FAIL | -0.6607 | >0.0 | EV/contract $-0.6607 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0266 | <=0.15 | \|P_A - P_B\| = 0.027 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.02, 'open_interest': 37241.8} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.12 NBA: Philadelphia 76ers @ Los Angeles Lakers (2026-12-25) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: yes · Ticker: `KXNBAGAME-26DEC25PHILAL-PHI`
+- Model P: 0.627 · Market P: 0.535 · Edge: 0.092 · EV/contract: $0.0746 · Price: $0.54 · Units: 1.000 · Contracts: 18
+- Estimator disagreement (headline confidence): 0.008 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.092 | >=0.03 | Model edge +9.2% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0746 | >0.0 | EV/contract $+0.0746 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0081 | <=0.15 | \|P_A - P_B\| = 0.008 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'open_interest': 43003.69} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (7/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `b921c53d-43ea-51d0-a35f-d87fb8a1778c`)
+
+### 5.13 NBA: Oklahoma City Thunder @ Minnesota Timberwolves (2026-12-26) — **NO_TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC25OKCMIN-OKC`
+- Model P: 0.511 · Market P: 0.385 · Edge: 0.126 · EV/contract: $-0.1202 · Price: $0.61 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.034 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1264 | >=0.03 | Model edge +12.6% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | FAIL | -0.1202 | >0.0 | EV/contract $-0.1202 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0341 | <=0.15 | \|P_A - P_B\| = 0.034 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 2094.82} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.14 NBA: Denver Nuggets @ Golden State Warriors (2026-12-26) — **NO_TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC25DENGSW-GSW`
+- Model P: 0.483 · Market P: 0.375 · Edge: 0.108 · EV/contract: $-0.1587 · Price: $0.62 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.023 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1077 | >=0.03 | Model edge +10.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | FAIL | -0.1587 | >0.0 | EV/contract $-0.1587 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0227 | <=0.15 | \|P_A - P_B\| = 0.023 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 13852.88} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.15 NFL: Buffalo Bills @ Denver Broncos (2026-12-25) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NFL_FULL_GAME · Side: yes · Ticker: `KXNFLGAME-26DEC25BUFDEN-DEN`
+- Model P: 0.422 · Market P: 0.385 · Edge: 0.037 · EV/contract: $0.0209 · Price: $0.39 · Units: 0.500 · Contracts: 12
+- Estimator disagreement (headline confidence): 0.083 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0374 | >=0.03 | Model edge +3.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0209 | >0.0 | EV/contract $+0.0209 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0829 | <=0.15 | \|P_A - P_B\| = 0.083 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 61752.35} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (7/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `806711c7-4bc4-50b2-9e27-c033a81370a9`)
+
+### 5.16 NFL: Los Angeles Rams @ Seattle Seahawks (2026-12-26) — **NO_TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NFL_FULL_GAME · Side: no · Ticker: `KXNFLGAME-26DEC25LARSEA-SEA`
+- Model P: 0.425 · Market P: 0.355 · Edge: 0.070 · EV/contract: $-0.2363 · Price: $0.65 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.039 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0697 | >=0.03 | Model edge +7.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | FAIL | -0.2363 | >0.0 | EV/contract $-0.2363 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0392 | <=0.15 | \|P_A - P_B\| = 0.039 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 45437.02} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
 ## 6. Weather markets — forecast vs actual vs price (deep dive)
 
 Live weather study accumulates: NWS forecasts per issue (api.weather.gov), settlement actuals, and Kalshi demo price ticks in data/processed/.
@@ -301,10 +423,5 @@ Sample mode: no live polls executed. Live mode polls configured Kalshi demo tick
 - Unique (<sha256-16>__name>) filenames apply to all content artifacts; tool-required entry-point names (index.html, workflow YAML, __init__.py) stay stable but are UID-registered in data/<uid>__FILE_REGISTRY.json.
 - Live Estimator-B shooting splits default to a documented approximation when official splits are unavailable (flagged per-projection); football drive profile is derived from points/game.
 - NBA official injury PDF unavailable: NBA_INJURY_PDF_URL not configured; official injury PDF URL rotates daily and must be set by the refresh workflow.. Injuries surface will show the retrieval banner with this failure rather than stale/guessed statuses (gate G07 -> NA/FAIL).
-- NBA: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
-- NFL: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
-- NCAAF: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
-- NCAAMB: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
-- NCAWB: no team season lines parsed from ESPN standings (schema/fields unavailable) — projections marked unavailable, nothing fabricated. See Flagged for Review.
 
 _Full limitation detail: LIMITATIONS_AND_FLAGGED_FOR_REVIEW report + dashboard 'Limitations' surface._
