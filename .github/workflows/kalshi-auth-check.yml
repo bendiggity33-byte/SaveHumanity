@@ -1,0 +1,39 @@
+name: Kalshi Demo Auth Check (read-only)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/core_kalshi_client_sh23ae7446bbc5be1f4.py"
+      - "src/core_ed25519_sh211d6fd41e36f43f2.py"
+      - ".github/workflows/kalshi-auth-check.yml"
+permissions:
+  contents: read
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (Ed25519 RFC 8032 vectors included)
+        run: python3 -m unittest discover -s tests -v
+      - name: Read-only Kalshi DEMO authentication check (balance + positions)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set +e
+          python3 src/run_pipeline_sh2e0bb46dd28ff7bf0.py --auth-check-only | tee auth-check.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            echo "::error::Kalshi demo auth check did not pass (exit $code). See log artifact. Do NOT retry with production keys."
+            exit 1
+          fi
+      - name: Upload auth-check log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kalshi-auth-check-log
+          path: auth-check.log

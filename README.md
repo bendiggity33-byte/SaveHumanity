@@ -367,3 +367,21 @@ Verified for this pack: 19/19 unit tests (`tests/test_system__sh3452af72c7c8dd7b
 offline pipeline on verified live seed (SA 93 @ NY 91 final; Kalshi demo
 KXNBAGAME Dec-29 $0.00 listings hard-vetoed, 0 bets, reasoned rejections).
 No demo credentials existed in its sandbox, so no executed trades are claimed.
+
+## SH2 parallel implementation (arena/37e08203, merged via PR #16)
+
+An independent second implementation of the same spec lives in `src/*_sh2*.py`
+(gates, sizing, estimators, simulation, ledger, Kalshi demo client with a
+pure-Python RFC 8032-verified Ed25519 signer, tracker, weather lane, props
+parlay pricing with measured rho, report/dashboard builders), with tests in
+`tests/test_*_sh2*.py`, pre-registrations in `strategies/`, dated reports in
+`reports/trade_analysis_report_*_sh2*.md`, and workflows
+`.github/workflows/cycle.yml` / `daily-settle-and-pages.yml` /
+`kalshi-auth-check.yml`. Its dashboard builds to `docs/sh2_dashboard.html`
+(does not overwrite this integrated `docs/index.html`). Run its tests with
+`python3 -m unittest discover -s tests` (stdlib only, no network/keys).
+Design docs: `scientific_method_and_hypothesis_sh26ad35d317d9ce5e5.md`,
+`limitations_and_review_log_sh2965a22b840fcc37c.md`,
+`project_board_and_agent_coordination_sh2f1aef7046f3b9c5b.md`,
+`suggestions_and_changes_log_sh26f1100d18c2c5ee7.md`,
+`kalshi_demo_auth_runbook_sh2e5eff9aca1c23216.md`.
