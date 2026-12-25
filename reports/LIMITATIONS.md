@@ -23,3 +23,20 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - scoreboardV2 team names resolved via TEAM_ID map built from the same run's team-stats pages; if that map misses an expansion/relocated team, the game row stores the numeric ID and simulation skips it (logged), rather than guessing a name.
 - Thirty workflows accumulated from parallel sessions (many overlapping crons committing to the same branch). The canonical savehumanity cycle is .github/workflows/h<hash>__savehumanity_live_cycle.yml; owner consolidation of the rest is flagged here and in Issue #43, not performed unilaterally.
 - Strategy IDs v1 (SH-STRAT-00x without -v2) remain frozen in preregistrations/ledger as history; reports may show both v1 and v2 signals across the transition. Never edit a frozen spec in place — version the ID.
+
+## Session arena/e2f2e383 — 2026-12-25 (verification pass)
+
+Verified in this sandbox (UTC 2026-12-25):
+
+- **Test suite:** `pytest tests/` run in a venv (`pip install pytest pyyaml cryptography`). One test failed before this session: `test_file_registry_parses_is_relative_and_current` because `file_registry.json` was stale versus the tree. Fixed by regenerating with `write_registry(Path('.'))` as the test docstring prescribes. Now passing.
+- **GitHub API / `gh`:** authenticated and working. Recent Actions runs show `arena-11840982 read-only demo auth` = success.
+- **CI failure, not reproduced locally:** the Actions run named `CI — tests (no Kalshi/secrets needed)` concluded failure, and its log could not be downloaded (`gh run view --log-failed` returned an EOF error from the results receiver). Needs manual review of that run's log in the Actions UI.
+- **Kalshi demo API** (`external-api.demo.kalshi.co`, `demo-api.kalshi.co`): **unreachable from this sandbox** (TLS `SSL_ERROR_SYSCALL`). Sandbox egress is limited to github.com, api.github.com, codeload.github.com, registry.npmjs.org, pypi.org, and files.pythonhosted.org. Consequence: no live demo orders, price ticks, or auth checks can run from this session. These must run in GitHub Actions, which has the `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` secrets.
+- **NBA stats (`stats.nba.com`):** also unreachable from the sandbox. Official stats collection must run from Actions, not here.
+- **Secrets:** this session cannot read Actions secret values and does not attempt to. Secret presence is confirmed only by a successful Actions auth-check run.
+
+Open items carried forward (not resolved this session):
+
+1. No new demo trades were placed in this session. A trade requires Kalshi reachability, which this sandbox does not have.
+2. Dozens of duplicate workflow files from parallel sessions remain under `.github/workflows/`. Consolidation needs the repo owner (see the earlier entry in this file).
+3. The `CI — tests` failure above needs a log review.
