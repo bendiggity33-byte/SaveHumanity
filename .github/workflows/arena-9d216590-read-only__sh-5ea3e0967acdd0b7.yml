@@ -1,10 +1,19 @@
 name: arena 9d216590 — isolated Kalshi DEMO read-only evidence
 
-# Dispatch-only on purpose: this session must not add another shared-output
-# cron writer.  The workflow uses the current branch and commits only the
-# branch-local evidence directory.  It never runs pipeline live/trade mode.
+# No shared-output cron writer: this session uses manual dispatch plus a
+# narrowly scoped session-branch push trigger for registration.  The workflow
+# uses the current branch and commits only the branch-local evidence directory.
+# It never runs pipeline live/trade mode.
 on:
   workflow_dispatch:
+  # Session-branch push registration is required before GitHub lists a new
+  # workflow for workflow_dispatch.  Restrict it to this session and paths;
+  # artifact commits use [skip ci], so they cannot recursively trigger a run.
+  push:
+    branches: ["arena/9d216590-savehumanity"]
+    paths:
+      - ".github/workflows/arena-9d216590-read-only__sh-5ea3e0967acdd0b7.yml"
+      - "research/arena-9d216590/**"
 
 permissions:
   contents: write
