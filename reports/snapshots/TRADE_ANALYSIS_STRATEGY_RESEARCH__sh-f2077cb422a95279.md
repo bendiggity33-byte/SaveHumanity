@@ -1,10 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-<<<<<<<< HEAD:reports/snapshots/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-4f785d79b3616007.md
-_Generated 2026-12-25 22:53:48Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
-========
-_Generated 2026-12-25 22:53:24Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
->>>>>>>> origin/main:reports/snapshots/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-65d56e6b768f75d0.md
+_Generated 2026-12-25 22:56:17Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 

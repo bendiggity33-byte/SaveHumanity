@@ -1,6 +1,6 @@
 # OPEN QUESTIONS — ANSWERING THESE MOST INCREASES PERFORMANCE
 
-_Generated 2026-12-25 22:53:24Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 22:56:17Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 

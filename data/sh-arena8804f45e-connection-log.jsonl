@@ -64,3 +64,11 @@
 {"at": "2026-12-25T22:53:37.614378+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T22:53:37.877023+00:00", "event": "ok", "detail": "POST /portfolio/events/orders", "demo_only": true}
 {"at": "2026-12-25T22:53:38.117607+00:00", "event": "ok", "detail": "DELETE /portfolio/events/orders/01a2af68-e568-76fd-be95-e0b11bb6d2d4?market_ticker=KXNBAGAME-26DEC27MINGSW-GSW", "demo_only": true}
+{"at": "2026-12-25T22:56:01.833855+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:56:01.836021+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:56:01.842274+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:56:01.843267+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T22:56:18.222865+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T22:56:18.226340+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T22:56:18.232138+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T22:56:18.232779+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
