@@ -219,6 +219,13 @@ def trade_analysis_report(state: dict) -> str:
                 A(f"- *Failed gates:* {', '.join(g['failed'])}")
             A(f"- *Market conditions:* {t.get('market_conditions','n/a')}")
             A(f"- *Exit rule:* {t.get('exit_rule','hold to settlement')}")
+            det = str(t.get("execution_detail") or "")
+            if "deprecated_v1_order_endpoint" in det:
+                A("- *Note:* this attempt hit the retired legacy order endpoint "
+                  "(410). The V2 path has since been implemented and verified "
+                  "live — see §1.1 Venue & execution evidence.")
+            elif det and t.get("execution_status") in ("demo_failed", "paper_unverified"):
+                A(f"- *Execution note:* {det[:200]}")
             if t.get("result") in ("win", "loss"):
                 A(f"- *Outcome:* {t['result']} · PnL {t.get('pnl_units', 0):+.3f}u"
                   f" · settlement {t.get('settlement_stamp') or 'pending'}")

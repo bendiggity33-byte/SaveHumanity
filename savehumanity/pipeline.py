@@ -115,25 +115,6 @@ def score_slate(settings: Settings, teams: dict, games: list[Game], markets: lis
         cu = confidence_units(edge, sim.disagreement, sim.est_b_sd or 12.5)
         sim.proposed_units = cu["units"]
         pick_key = f"{m['ticker']}|{side}|{round(px*100)}|{settings.slate_date}"
-        if pick_key in seen_picks:
-            rejections.append({
-                "ticker": m["ticker"], "event_label": m["event_label"],
-                "why": "duplicate — an identical pick was already published in the "
-                       "ledger for this slate; a repeat order is blocked",
-                "concerns": "no double exposure; wait for settlement or a new slate"})
-            events.append({
-                "event_id": m["event_id"], "label": m["event_label"],
-                "ticker": m["ticker"], "category": m["league"],
-                "market_type": m["market_type"],
-                "price_cents": round(px * 100, 1),
-                "fair_home_pct": f"{sim.home_win_prob*100:.1f}%",
-                "est_a_margin": sim.est_a_margin, "est_b_margin": sim.est_b_margin,
-                "disagreement": sim.disagreement, "blend_margin": sim.blend_margin,
-                "model_prob": sim.home_win_prob, "traded": False,
-                "gates_passed": None, "gates_total": 10,
-                "decision": "DUPLICATE_BLOCKED", "result": None,
-                "price_usd": round(px, 2), "side": side})
-            continue
         mkt = {**m, "pick_key": pick_key, "side": side}
         gates = sports_event_gates(sim, mkt, provs, exposure, seen_picks, settings,
                                    prereg_ok=preregistration_ok("SIM-FULLGAME-ML"))
@@ -155,6 +136,17 @@ def score_slate(settings: Settings, teams: dict, games: list[Game], markets: lis
             "decision": ev["decision"], "result": None,
             "price_usd": round(m["home_price"], 2), "side": side,
         })
+        if pick_key in seen_picks:
+            events[-1]["traded"] = False
+            events[-1]["decision"] = "DUPLICATE_BLOCKED"
+            rejections.append({
+                "ticker": m["ticker"], "event_label": m["event_label"],
+                "why": f"duplicate — identical pick already published in the ledger "
+                       f"({ev['passed']}/{ev['total']} gates would have "
+                       f"{'allowed' if ev['decision'] == 'TRADE' else 'blocked'} it); "
+                       f"a repeat order is blocked",
+                "concerns": "no double exposure; wait for settlement or a new slate"})
+            continue
         if ev["decision"] == "TRADE":
             cand = build_candidate("SIM-FULLGAME-ML", m["ticker"], side,
                                    round(px * 100), model_side,
