@@ -25,7 +25,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
@@ -43,7 +44,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
@@ -61,7 +63,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
@@ -79,7 +82,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
@@ -97,7 +101,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
@@ -115,7 +120,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -142,7 +148,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNFLGAME-27JAN02KCLAC-KC",
@@ -160,7 +167,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNFLGAME-27JAN02WASJAC-WAS",
@@ -178,7 +186,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
@@ -196,7 +205,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNFLGAME-27JAN03DENNE-NE",
@@ -214,7 +224,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNFLGAME-27JAN03DENNE-DEN",
@@ -232,7 +243,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -259,7 +271,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
@@ -277,7 +290,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAFGAME-27JAN11SDSTMTST-SDST",
@@ -295,7 +309,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAFGAME-27JAN11SDSTMTST-MTST",
@@ -313,7 +328,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-WAKE",
@@ -331,7 +347,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-TEX",
@@ -349,7 +366,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -376,7 +394,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAMBGAME-26DEC29BRSTOHIO-BRST",
@@ -394,7 +413,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAMBGAME-26DEC29MI-DCMU-MI-D",
@@ -412,7 +432,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAMBGAME-26DEC29MI-DCMU-CMU",
@@ -430,7 +451,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAMBGAME-26DEC29AMCCHOU-HOU",
@@ -448,7 +470,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXNCAAMBGAME-26DEC29AMCCHOU-AMCC",
@@ -466,7 +489,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -503,7 +527,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHNY-26DEC26-T44",
@@ -531,7 +556,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHNY-26DEC26-B50.5",
@@ -559,7 +585,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHNY-26DEC26-B48.5",
@@ -587,7 +614,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHNY-26DEC26-B46.5",
@@ -615,7 +643,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHNY-26DEC26-B44.5",
@@ -643,7 +672,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -680,7 +710,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHCHI-26DEC26-T41",
@@ -708,7 +739,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHCHI-26DEC26-B47.5",
@@ -736,7 +768,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHCHI-26DEC26-B45.5",
@@ -764,7 +797,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHCHI-26DEC26-B43.5",
@@ -792,7 +826,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHCHI-26DEC26-B41.5",
@@ -820,7 +855,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -857,7 +893,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHLAX-26DEC26-T67",
@@ -885,7 +922,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHLAX-26DEC26-B73.5",
@@ -913,7 +951,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHLAX-26DEC26-B71.5",
@@ -941,7 +980,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHLAX-26DEC26-B69.5",
@@ -969,7 +1009,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHLAX-26DEC26-B67.5",
@@ -997,7 +1038,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -1034,7 +1076,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHDEN-26DEC26-T44",
@@ -1062,7 +1105,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHDEN-26DEC26-B50.5",
@@ -1090,7 +1134,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHDEN-26DEC26-B48.5",
@@ -1118,7 +1163,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHDEN-26DEC26-B46.5",
@@ -1146,7 +1192,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXHIGHDEN-26DEC26-B44.5",
@@ -1174,7 +1221,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -1201,7 +1249,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTC-26DEC2617-T40250",
@@ -1219,7 +1268,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTC-26DEC2617-B59625",
@@ -1237,7 +1287,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTC-26DEC2617-B59375",
@@ -1255,7 +1306,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTC-26DEC2617-B59125",
@@ -1273,7 +1325,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTC-26DEC2617-B58875",
@@ -1291,7 +1344,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         }
       ],
       "best": null
@@ -1318,7 +1372,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTCD-26DEC2617-T59499.99",
@@ -1336,7 +1391,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTCD-26DEC2617-T59249.99",
@@ -1354,7 +1410,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTCD-26DEC2617-T58999.99",
@@ -1372,7 +1429,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTCD-26DEC2617-T58749.99",
@@ -1390,7 +1448,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTCD-26DEC2617-T58499.99",
@@ -1408,7 +1467,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         }
       ],
       "best": null
@@ -1420,11 +1480,11 @@
       "n_quoted": 0,
       "sample": [
         {
-          "ticker": "KXBTC15M-26DEC251630-30",
+          "ticker": "KXBTC15M-26DEC251645-45",
           "title": "BTC price up in next 15 mins?",
-          "event_ticker": "KXBTC15M-26DEC251630",
+          "event_ticker": "KXBTC15M-26DEC251645",
           "status": "active",
-          "close_time": "2026-12-25T21:30:00Z",
+          "close_time": "2026-12-25T21:45:00Z",
           "yes_bid": null,
           "yes_ask": null,
           "last_price": null,
@@ -1445,7 +1505,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXBTC15M-26MAY050000-00",
@@ -1473,7 +1534,8 @@
               "start": "0.9000",
               "step": "0.0010"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -1500,7 +1562,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXETH-26DEC2617-T2309.99",
@@ -1518,7 +1581,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXETH-26DEC2617-B970",
@@ -1536,7 +1600,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXETH-26DEC2617-B930",
@@ -1554,7 +1619,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXETH-26DEC2617-B890",
@@ -1572,7 +1638,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         },
         {
           "ticker": "KXETH-26DEC2617-B850",
@@ -1590,7 +1657,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 2
         }
       ],
       "best": null
@@ -1625,7 +1693,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXCPI-27JAN-T0.8",
@@ -1643,7 +1712,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXCPI-27JAN-T0.7",
@@ -1661,7 +1731,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXCPI-27JAN-T0.6",
@@ -1679,7 +1750,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXCPI-27JAN-T0.5",
@@ -1697,7 +1769,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXCPI-27JAN-T-0.5",
@@ -1715,7 +1788,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -1742,7 +1816,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXINXU-26DEC28H1000-T7564.9999",
@@ -1760,7 +1835,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXINXU-26DEC28H1000-T7559.9999",
@@ -1778,7 +1854,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXINXU-26DEC28H1000-T7554.9999",
@@ -1796,7 +1873,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXINXU-26DEC28H1000-T7549.9999",
@@ -1814,7 +1892,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXINXU-26DEC28H1000-T7544.9999",
@@ -1832,7 +1911,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -1859,7 +1939,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXPAYROLLS-26DEC-T75000",
@@ -1877,7 +1958,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXPAYROLLS-26DEC-T-50000",
@@ -1895,7 +1977,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXPAYROLLS-26DEC-T50000",
@@ -1913,7 +1996,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXPAYROLLS-26DEC-T-25000",
@@ -1931,7 +2015,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXPAYROLLS-26DEC-T25000",
@@ -1949,7 +2034,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -1976,7 +2062,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXGDP-27APR29-T3.5",
@@ -1994,7 +2081,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXGDP-27APR29-T3.0",
@@ -2012,7 +2100,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXGDP-27APR29-T2.5",
@@ -2030,7 +2119,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXGDP-27APR29-T2.0",
@@ -2048,7 +2138,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXGDP-27APR29-T1.5",
@@ -2066,7 +2157,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
@@ -2093,7 +2185,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXFED-27JAN-T5.75",
@@ -2111,7 +2204,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXFED-27JAN-T5.50",
@@ -2129,7 +2223,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXFED-27JAN-T5.25",
@@ -2147,7 +2242,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXFED-27JAN-T5.00",
@@ -2165,7 +2261,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         },
         {
           "ticker": "KXFED-27JAN-T4.75",
@@ -2183,7 +2280,8 @@
               "start": "0.0000",
               "step": "0.0100"
             }
-          ]
+          ],
+          "exchange_index": 0
         }
       ],
       "best": null
