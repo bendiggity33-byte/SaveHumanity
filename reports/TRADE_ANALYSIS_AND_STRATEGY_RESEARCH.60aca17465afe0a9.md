@@ -1,8 +1,8 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: `2026-12-25T22:55:15Z`
-- Provenance: `{"enrichment": {"historical_finals": 2, "injury_rows": 113, "markets_seen": 92, "mode": "espn_fallback", "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "slate_meta": {"games_built": 10, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": [{"game": "POR@WSH", "reason": "no Kalshi demo market matched both teams"}]}, "teams_rated": 30}, "http_status": 200, "retrieved_at": "2026-12-25T22:55:15Z", "sha256": "0309817b9763498b42cd4518a1359fa21e6687c1c0c3d17042fc2789bec5b0c9", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
-- Ledger: `{"entries": 55, "message": "chain intact: 55 entries", "valid": true}`
+- Generated: `2026-12-25T23:01:12Z`
+- Provenance: `{"enrichment": {"historical_finals": 2, "injury_rows": 113, "markets_seen": 92, "mode": "espn_fallback", "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "slate_meta": {"games_built": 10, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": [{"game": "POR@WSH", "reason": "no Kalshi demo market matched both teams"}]}, "teams_rated": 30, "weather_markets": 0}, "http_status": 200, "retrieved_at": "2026-12-25T23:01:11Z", "sha256": "54dad39071ab93b711cf56feb6390da41d00e7ad694add8a5f26ade381eaa855", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
+- Ledger: `{"entries": 65, "message": "chain intact: 65 entries", "valid": true}`
 - Mode note: trades are labelled PAPER / DEMO_API / MOCK in every row. Paper fills assume the quoted price; they are not evidence of executable edge.
 
 ## 1. Executive summary
@@ -57,7 +57,7 @@ _No rows._
 | G02_AGREEMENT | PASS | 0.058992 | 0.12 | estimator disagreement 0.059 vs max 0.120 |
 | G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
 | G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
-| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 259511.67} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=259511.67 |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 260739.21} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=260739.21 |
 | G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
 | G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
 | G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
@@ -66,19 +66,19 @@ _No rows._
 
 ### Decision #3 — NBA|2026-12-26|DEN@GS [CONSIDERED_NO_TRADE]
 - Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28GSWPHX-GSW`
-- Selection: Golden State Warriors (YES) | Model prob: 0.5438 | Market price (USD): 0.43 | Edge: 0.1138 | EV/contract: 0.1138
+- Selection: Golden State Warriors (YES) | Model prob: 0.5438 | Market price (USD): 0.42 | Edge: 0.1238 | EV/contract: 0.1238
 - Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
 - Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
-- Reasoning: Estimators: A=0.531 B=0.557 disagreement=0.026 (HIGH_AGREEMENT); MonteCarlo home WP=0.561; market-anchored blended=0.544; side price $0.43; edge +0.114. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 20.0% -> half-Kelly x confidence x0.7 (HIGH) = 6.99 raw units -> capped/rounded 3.00 units = 69 contracts at $0.43 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=2). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Reasoning: Estimators: A=0.531 B=0.557 disagreement=0.026 (HIGH_AGREEMENT); MonteCarlo home WP=0.561; market-anchored blended=0.544; side price $0.42; edge +0.124. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 21.4% -> half-Kelly x confidence x0.7 (HIGH) = 7.47 raw units -> capped/rounded 3.00 units = 71 contracts at $0.42 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=2). NOT PLACED: G04_FRESHNESS/provenance not PASS
 - Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
 
 | Gate | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|
-| G01_EDGE | PASS | 0.113846 | 0.04 | edge +0.114 vs floor +0.040 |
+| G01_EDGE | PASS | 0.123846 | 0.04 | edge +0.124 vs floor +0.040 |
 | G02_AGREEMENT | PASS | 0.025696 | 0.12 | estimator disagreement 0.026 vs max 0.120 |
 | G03_SAMPLE | PASS | 28 | 15 | sample 28 vs floor 15 |
 | G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
-| G05_LIQUIDITY | FAIL | {'spread': 0.010000000000000009, 'volume': 27.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=27.0 |
+| G05_LIQUIDITY | FAIL | {'spread': 0.020000000000000018, 'volume': 27.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=27.0 |
 | G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
 | G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
 | G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
@@ -99,7 +99,7 @@ _No rows._
 | G02_AGREEMENT | PASS | 0.08215 | 0.12 | estimator disagreement 0.082 vs max 0.120 |
 | G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
 | G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
-| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 428.25} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=428.25 |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 428.25} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=428.25 |
 | G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
 | G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
 | G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
@@ -268,4 +268,4 @@ _No rows._
 14. Demo-vs-live behaviour: do Kalshi demo books have enough volume for G05 liquidity to pass honestly, or is paper trading inflating fill assumptions?
 15. No settled trades yet in this journal: which upcoming events will provide the first settlement-grade evidence, and are their pre-tip ledger hashes published?
 
-_Report content hash (sha256-16): 9d859e96f566cd7d_
+_Report content hash (sha256-16): 55ffc221468643e6_
