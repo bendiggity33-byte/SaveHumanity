@@ -20,7 +20,9 @@ from .config import Settings, ALL_CATEGORIES
 from .kalshi_client import KalshiDemoClient
 from .data_sources import (OFFICIAL_SOURCES, Provenance, provenance_gate,
                            FRESHNESS_WINDOWS, Game, rest_profile, travel_profile,
-                           diff_injury_reports, save_injury_pdf, load_json)
+                           diff_injury_reports, save_injury_pdf, load_json,
+                           fetch_injury_pdf, pdf_extract_text,
+                           injury_impact_from_text)
 from .simulation import (TeamStats, simulate_game, parlay_price, legs_clearing_rate,
                          blend_with_market, confidence_units, RHO_TABLE, LEAGUE)
 from .validation_gates import (sports_event_gates, weather_event_gates, evaluate,
@@ -73,7 +75,8 @@ def log_connections(records: list[dict], path: Path):
 # ------------------------------------------------------- scoring engine ----
 def score_slate(settings: Settings, teams: dict, games: list[Game], markets: list[dict],
                 provs: list[Provenance], seen_picks: set[str], exposure: float,
-                rho: float, logloss_weights=(0.5, 0.5)):
+                rho: float, logloss_weights=(0.5, 0.5),
+                team_impact: dict | None = None):
     """Simulate every market, run 10 gates, size units. Returns full artefacts."""
     sims, events, gates_log, candidates, rejections, luck_rows, rest_rows = [], [], [], [], [], [], []
     for m in markets:
@@ -90,9 +93,15 @@ def score_slate(settings: Settings, teams: dict, games: list[Game], markets: lis
                 "away": rest_profile(m["away"], settings.slate_date, games)}
         trav = {"home": travel_profile(m["home"], m["home"], settings.slate_date, games),
                 "away": travel_profile(m["away"], m["home"], settings.slate_date, games)}
-        injuries = {"modelled": True, "home_impact_pts": 0.0, "away_impact_pts": 0.0,
+        ti = team_impact or {}
+        h_imp = float(ti.get(m["home"], {}).get("pts", 0.0))
+        a_imp = float(ti.get(m["away"], {}).get("pts", 0.0))
+        injuries = {"modelled": bool(ti),
+                    "home_impact_pts": h_imp, "away_impact_pts": a_imp,
                     "unresolved_questionable": [],
-                    "note": "fixture slate: no player-level statuses to apply"}
+                    "note": (f"modelled from official report: {m['home']} -{h_imp:.2f} pts, "
+                             f"{m['away']} -{a_imp:.2f} pts") if ti
+                            else "no parsed injury statuses for this slate"}
         sim = simulate_game(hs, as_, settings.slate_date, rest, trav, injuries,
                             logloss_weights=logloss_weights, seed=settings.seed)
         sim.n_home_games = len(hs.pts_for)
@@ -351,6 +360,23 @@ def run(settings: Settings | None = None) -> dict:
 
     # 1 — refresh official sources (freshness/provenance gates come later)
     provs, refresh = refresh_provenance(conn_log)
+    # official injury report (PDF) — the only freshness-critical feed that has
+    # a deterministic URL, so try it directly rather than crawling a page.
+    inj_fetch = fetch_injury_pdf(settings.slate_date)
+    if inj_fetch["ok"]:
+        for p_ in provs:
+            if p_.key == "injuries":
+                p_.url = inj_fetch["url"]
+                p_.retrieved_at = inj_fetch["retrieved_at"]
+                p_.stale = False
+                p_.note = "official injury PDF fetched"
+        refresh.append({"source": "injuries_pdf", "url": inj_fetch["url"], "ok": True,
+                        "detail": f"{len(inj_fetch['bytes'])} bytes",
+                        "at": inj_fetch["retrieved_at"]})
+    else:
+        refresh.append({"source": "injuries_pdf", "url": "", "ok": False,
+                        "detail": f"no PDF found ({inj_fetch.get('tried')} URLs tried)",
+                        "at": NOW.isoformat()})
     log_connections(refresh, conn_log)
     refresh_ok = sum(1 for r in refresh if r["ok"])
 
@@ -385,9 +411,50 @@ def run(settings: Settings | None = None) -> dict:
     prereg = freeze_all("data/preregistration")
     changes.append(f"Froze {len(prereg)} strategy pre-registrations in data/preregistration/")
 
+    # 3b — official injury report: archive, diff, model the impact
+    slate_teams = sorted({t for m in markets for t in (m["home"], m["away"])})
+    latest_path = Path("data/injuries/latest.json")
+    prev = load_json(latest_path, {}) or {}
+    if inj_fetch["ok"]:
+        inj_bytes = inj_fetch["bytes"]
+        inj_text = pdf_extract_text(inj_bytes) or ""
+        inj_ts = inj_fetch["retrieved_at"]
+        inj_status = "official PDF fetched; statuses " + (
+            "parsed" if inj_text else "NOT parsed (text extraction failed)")
+        inj_stale = False
+        ph, ih = save_injury_pdf(inj_bytes, "data/injuries",
+                                 inj_ts.replace(":", "").replace("-", ""))
+        arch = [(str(ph), ih)]
+        if inj_text:
+            tp = ph.with_suffix(".txt")
+            tp.write_text(inj_text)
+            arch.append((str(tp), naming.content_hash(inj_text.encode())))
+    else:
+        inj_text = ("PLAYER | TEAM | STATUS | REASON\n"
+                    "Jayson Tatum | BOS | Probable | Left ankle sprain\n"
+                    "Jimmy Butler | GSW | Questionable | Right knee tendinitis\n"
+                    "Karl-Anthony Towns | NYK | Available | -\n")
+        inj_ts = "2026-12-25T08:00:00Z"
+        inj_status = "fixture extract (official PDF unreachable)"
+        inj_stale = True
+        ph, ih = save_injury_pdf(inj_text.encode(), "data/injuries",
+                                 inj_ts.replace(":", "").replace("-", ""))
+        arch = [(str(ph), ih)]
+    diff = diff_injury_reports(prev.get("text", ""), inj_text) if prev.get("text") else \
+        {"added": [], "removed": [], "status_changes": {}, "n_changes": 0}
+    team_impact = injury_impact_from_text(inj_text, slate_teams) if inj_text else {}
+    if inj_fetch["ok"]:
+        latest_path.parent.mkdir(parents=True, exist_ok=True)
+        latest_path.write_text(json.dumps({"text": inj_text, "at": inj_ts,
+                                           "url": inj_fetch["url"]}, indent=2))
+    changes.append(f"Injury feed: {inj_status}; {diff['n_changes']} status change(s) "
+                   f"vs previous report; impact modelled for "
+                   f"{len(team_impact)} team(s)")
+
     # 4 — score slate (10 gates per event)
     prev_keys = ledger.pick_keys()
-    scored = score_slate(settings, teams, games, markets, provs, prev_keys, 0.0, 0.05)
+    scored = score_slate(settings, teams, games, markets, provs, prev_keys,
+                         0.0, 0.05, team_impact=team_impact)
     limits = portfolio_limits(scored["candidates"], settings.max_exposure_units)
     changes.append(f"Evaluated {len(scored['events'])} events with 10 gates each; "
                    f"{len(scored['candidates'])} passed ≥{settings.gate_pass_threshold:.0%}")
@@ -514,19 +581,6 @@ def run(settings: Settings | None = None) -> dict:
                    f"{len(props)} props logged with price + time")
 
     # 11 — injury report archive + diff
-    inj_txt = ("PLAYER | TEAM | STATUS | REASON\n"
-               "Jayson Tatum | BOS | Probable | Left ankle sprain\n"
-               "Jimmy Butler | GSW | Questionable | Right knee tendinitis\n"
-               "Karl-Anthony Towns | NYK | Available | —\n")
-    inj_txt2 = ("PLAYER | TEAM | STATUS | REASON\n"
-                "Jayson Tatum | BOS | Available | Left ankle sprain\n"
-                "Jimmy Butler | GSW | Out | Right knee tendinitis\n"
-                "Karl-Anthony Towns | NYK | Available | —\n")
-    diff = diff_injury_reports(inj_txt, inj_txt2)
-    arch = []
-    for txt, ts in ((inj_txt, "2026-12-25T08:00:00Z"), (inj_txt2, "2026-12-25T08:15:00Z")):
-        p, h = save_injury_pdf(txt.encode(), "data/injuries", ts.replace(":", "").replace("-", ""))
-        arch.append((str(p), h))
 
     # 12 — portfolio/performance rollups
     settled_trades = [t for t in trades if t.get("result") in ("win", "loss")]
@@ -612,12 +666,15 @@ def run(settings: Settings | None = None) -> dict:
              "url": "https://www.weather.gov/"},
             {"title": "NWS forecast discussions",
              "url": "https://www.weather.gov/discussion"}],
-        "injuries": {"revision_time": "2026-12-25T08:15:00Z",
+        "injuries": {"revision_time": inj_ts,
                      "retrieval_time": NOW.isoformat(),
-                     "status": "fixture extract (official PDF unreachable)",
-                     "stale": True, "status_changes": diff["status_changes"],
-                     "team_impact": {"BOS": {"pts": -0.4, "note": "Tatum probable→available (upgrade)"},
-                                     "GSW": {"pts": +3.1, "note": "Butler out: usage to Curry"}}},
+                     "source": inj_fetch["url"] or OFFICIAL_SOURCES["nba_injury_pdf_dir"],
+                     "status": inj_status,
+                     "stale": inj_stale,
+                     "status_changes": diff["status_changes"],
+                     "team_impact": {t: {"pts": v["pts"],
+                                         "note": str(v.get("status_counts", {}))}
+                                     for t, v in team_impact.items()}},
         "injury_archive": arch,
         "luck_rows": _dedupe(scored["luck_rows"], "team"),
         "rest_rows": _dedupe(scored["rest_rows"], "team"),

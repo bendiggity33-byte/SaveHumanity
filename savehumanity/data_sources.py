@@ -158,3 +158,91 @@ def load_json(path: str | Path, default=None):
     p = Path(path)
     if not p.exists(): return default
     return json.loads(p.read_text())
+
+
+# ------------------------------------------------- official injury PDF feed ---
+INJURY_URL_TMPL = ("https://ak-static.cms.nba.com/referee/injury/"
+                   "Injury-Report_{date}_{hh}_{meridiem}.pdf")
+INJURY_TIMES = [(8, "00AM"), (12, "00PM"), (17, "00PM"), (20, "00PM"),
+                (23, "00PM"), (5, "00PM"), (3, "00PM")]
+
+def injury_pdf_candidates(date_iso: str) -> list[str]:
+    # official pattern: Injury-Report_2026-12-25_08_00AM.pdf
+    return [INJURY_URL_TMPL.format(date=date_iso, hh=f"{hh:02d}", meridiem=mer)
+            for hh, mer in INJURY_TIMES]
+
+def fetch_injury_pdf(date_iso: str, timeout: int = 12) -> dict:
+    """Try the official injury-report PDFs for a date; newest successful wins."""
+    import urllib.request
+    for url in injury_pdf_candidates(date_iso):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "SaveHumanity/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+            if data[:4] == b"%PDF":
+                return {"ok": True, "url": url, "bytes": data,
+                        "retrieved_at": datetime.now(timezone.utc)
+                        .replace(microsecond=0).isoformat()}
+        except Exception:
+            continue
+    return {"ok": False, "url": "", "bytes": b"", "retrieved_at": "",
+            "tried": len(INJURY_TIMES)}
+
+def pdf_extract_text(data: bytes) -> str:
+    """Minimal PDF text extraction (no dependencies).
+
+    Inflates FlateDecode streams and pulls the string operands of Tj/TJ
+    operators. Good enough for the NBA injury report, which is a simple table;
+    returns "" when nothing can be recovered (caller then reports the gap).
+    """
+    import re as _re, zlib as _zlib
+    chunks = []
+    for m in _re.finditer(rb"stream\s*(.*?)endstream", data, _re.S):
+        raw = m.group(1)
+        try:
+            txt = _zlib.decompress(raw)
+        except Exception:
+            txt = raw
+        chunks.append(txt)
+    blob = b"\n".join(chunks)
+    out = []
+    for m in _re.finditer(rb"\((?:\\.|[^\\()])*\)\s*Tj|\[(.*?)\]\s*TJ", blob, _re.S):
+        seg = m.group(0)
+        for sm in _re.finditer(rb"\((?:\\.|[^\\()])*\)", seg):
+            val = sm.group(0)[1:-1]
+            val = _re.sub(rb"\\([()\\])", rb"\1", val)
+            out.append(val.decode("latin-1", "ignore"))
+    return " ".join(out)
+
+STATUS_IMPACT_PTS = {"Out": 3.0, "Doubtful": 2.0, "Questionable": 1.0,
+                     "Probable": 0.5, "Available": 0.0}
+
+def injury_impact_from_text(text: str, teams: list[str] | None = None) -> dict:
+    """Aggregate modelled impact per team from a parsed injury report.
+
+    Documented, deliberately simple mapping (points of margin per unavailable
+    player). Per-player minutes redistribution is a listed improvement (S-05).
+    """
+    flat = " ".join(text.split())
+    teams = teams or []
+    # every team token position, so a status is only read *inside* its own row
+    hits = []
+    for team in teams:
+        for m in re.finditer(rf"\b{re.escape(team)}\b", flat):
+            hits.append((m.start(), m.end(), team))
+    hits.sort()
+    per_team: dict[str, dict] = {}
+    for i, (start, end, team) in enumerate(hits):
+        seg_end = hits[i + 1][0] if i + 1 < len(hits) else min(len(flat), end + 80)
+        seg = flat[end:seg_end].strip()
+        st = _STATUS_RE.search(seg)
+        if not st:
+            continue
+        status = st.group(1)
+        rec = per_team.setdefault(team, {"players": [], "pts": 0.0,
+                                         "status_counts": {}})
+        rec["players"].append({"context": flat[max(0, start - 40):seg_end].strip()[:110],
+                               "status": status})
+        rec["status_counts"][status] = rec["status_counts"].get(status, 0) + 1
+        rec["pts"] = round(rec["pts"] + STATUS_IMPACT_PTS.get(status, 0.0) / 3.0, 2)
+    return per_team

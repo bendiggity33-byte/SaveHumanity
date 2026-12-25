@@ -156,7 +156,10 @@ def simulate_game(home: TeamStats, away: TeamStats, date: str,
     # injury adjustment: modelled minutes/usage effect (scaled, documented)
     inj_delta = 0.0
     if injuries:
-        inj_delta = injuries.get("home_impact_pts", 0.0) - injuries.get("away_impact_pts", 0.0)
+        # impact_pts = points of margin a team LOSES to injury, so the home
+        # margin improves when the AWAY side is the weakened one.
+        inj_delta = (injuries.get("away_impact_pts", 0.0)
+                     - injuries.get("home_impact_pts", 0.0))
     blend = logloss_weights[0] * a + logloss_weights[1] * b["margin"] + rest_delta + inj_delta
     disagreement = abs(a - b["margin"])
     wp = norm_cdf(blend, 0.0, b["sd"] or cfg["sigma_margin"])
