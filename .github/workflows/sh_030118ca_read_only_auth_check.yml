@@ -1,0 +1,52 @@
+name: sh_030118ca read-only Kalshi demo auth check
+
+# Manual + branch-push read-only probe. NO order endpoints; at most 2 GETs.
+# First-run order of preference is `read-only`: the workflow NEVER issues
+# writes and exits non-zero only when a signed probe is rejected.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/030118ca-savehumanity
+
+permissions:
+  contents: read
+
+jobs:
+  read-only-auth-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install signing dependency (Ed25519)
+        run: pip install --quiet cryptography
+
+      - name: Read-only auth check (sanitized; never prints key material)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set +e
+          python3 sh_030118ca/kalshi_demo_auth_check__0c9ff996e7f42fd2.py
+          code=$?
+          if [ "$code" -eq 2 ]; then
+            echo "AUTH_FAIL: signed balance probe rejected. Do NOT proceed with any trade; re-check secrets."
+            exit 2
+          elif [ "$code" -eq 3 ]; then
+            echo "NETWORK_FAILURE: public probe failed. Sandbox/network issue; demo env unreachable."
+            exit 3
+          fi
+          # code == 0
+          if [ -z "$KALSHI_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "NOT_CONFIGURED: no complete credential pair in Actions secrets. Auth NOT PROVEN; 0 signed requests."
+          else
+            echo "PASSED: read-only signed balance probe succeeded."
+          fi
+          exit 0

@@ -92,7 +92,12 @@ source: <a href="{_esc(inj.get('source'))}">{_esc(inj.get('source'))}</a> · sta
 </body></html>"""
 
 
-def main():
+def main(out_name="sh2_dashboard.html"):
+    # Default output is docs/sh2_dashboard.html so the SH2 cycle never
+    # overwrites the integrated main dashboard at docs/index.html.
+    import sys
+    if len(sys.argv) > 1:
+        out_name = sys.argv[1]
     import core_engine_sh2869bdc8f33819f97 as ENG
     state_path = os.path.join(ENG.DATA, "latest_state_sh2state.json")
     state = {"generated_at": "", "projections": [], "trades": []}
@@ -106,9 +111,9 @@ def main():
             if rows:
                 ticks[rows[0].get("ticker", f)] = rows
     os.makedirs(ENG.DOCS, exist_ok=True)
-    with open(os.path.join(ENG.DOCS, "index.html"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(ENG.DOCS, out_name), "w", encoding="utf-8") as fh:
         fh.write(build(state, ticks))
-    print("dashboard written to docs/index.html")
+    print(f"dashboard written to docs/{out_name}")
 
 
 if __name__ == "__main__":

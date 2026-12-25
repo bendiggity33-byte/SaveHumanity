@@ -37,7 +37,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python3 src/run_pipeline_sh2e0bb46dd28ff7bf0.py $ARGS | tee cycle.log
       - name: Build dashboard (projection vs bet surfaces)
-        run: python3 src/build_dashboard_sh25a1e5437c29e97f3.py
+        run: python3 src/build_dashboard_sh25a1e5437c29e97f3.py sh2_dashboard.html
       - name: Commit cycle artifacts (ledger, ticks, reports, dashboard)
         run: |
           git config user.name "sh2-automation[bot]"

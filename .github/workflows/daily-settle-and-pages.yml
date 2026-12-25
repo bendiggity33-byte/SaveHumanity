@@ -25,7 +25,7 @@ jobs:
           KALSHI_TRADING_ENABLED: "0"   # settlement job never places trades
         run: |
           python3 src/run_pipeline_sh2e0bb46dd28ff7bf0.py --dry-run | tee daily.log
-          python3 src/build_dashboard_sh25a1e5437c29e97f3.py
+          python3 src/build_dashboard_sh25a1e5437c29e97f3.py sh2_dashboard.html
           python3 src/build_master_links_sh2e4f6035fede8a426.py
       - name: Commit daily artifacts
         run: |

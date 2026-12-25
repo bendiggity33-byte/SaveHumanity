@@ -1,0 +1,84 @@
+{
+  "_provenance": {
+    "source": "seed",
+    "note": "Offline fallback slate. Live runs replace this with official nba_stats / nflverse pulls inside GitHub Actions. Values are illustrative and labelled seed; they are never marked verified.",
+    "retrieved_at": null,
+    "seed_fallback": true
+  },
+  "league": "NBA",
+  "season": "2025-26",
+  "games": [
+    {
+      "game_id": "SEED-NBA-0001",
+      "date": "2026-12-25",
+      "tip_utc": "2026-12-25T17:00:00Z",
+      "home": "BOS",
+      "away": "NYK",
+      "venue": "TD Garden",
+      "market_ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
+      "market_yes_price": 0.62,
+      "market_liquidity_contracts": 480,
+      "status": "scheduled"
+    },
+    {
+      "game_id": "SEED-NBA-0002",
+      "date": "2026-12-25",
+      "tip_utc": "2026-12-25T19:30:00Z",
+      "home": "LAL",
+      "away": "GSW",
+      "venue": "Crypto.com Arena",
+      "market_ticker": "KXNBAGAME-26DEC25LALGSW-LAL",
+      "market_yes_price": 0.51,
+      "market_liquidity_contracts": 390,
+      "status": "scheduled"
+    },
+    {
+      "game_id": "SEED-NBA-0003",
+      "date": "2026-12-25",
+      "tip_utc": "2026-12-25T22:00:00Z",
+      "home": "DEN",
+      "away": "PHX",
+      "venue": "Ball Arena",
+      "market_ticker": "KXNBAGAME-26DEC25DENPHX-DEN",
+      "market_yes_price": 0.58,
+      "market_liquidity_contracts": 210,
+      "status": "scheduled"
+    },
+    {
+      "game_id": "SEED-NBA-0004",
+      "date": "2026-12-25",
+      "tip_utc": "2026-12-26T00:30:00Z",
+      "home": "MIA",
+      "away": "MIL",
+      "venue": "Kaseya Center",
+      "market_ticker": "KXNBAGAME-26DEC25MIAMIL-MIA",
+      "market_yes_price": 0.47,
+      "market_liquidity_contracts": 18,
+      "status": "scheduled"
+    },
+    {
+      "game_id": "SEED-NFL-1001",
+      "date": "2026-12-27",
+      "tip_utc": "2026-12-27T18:00:00Z",
+      "home": "SF",
+      "away": "SEA",
+      "venue": "Levi's Stadium",
+      "market_ticker": "KXNFLGAME-26DEC27SFSFEA-SF",
+      "market_yes_price": 0.55,
+      "market_liquidity_contracts": 260,
+      "status": "scheduled"
+    },
+    {
+      "game_id": "SEED-NFL-1002",
+      "date": "2026-12-27",
+      "tip_utc": "2026-12-27T21:25:00Z",
+      "home": "BUF",
+      "away": "KC",
+      "venue": "Highmark Stadium",
+      "market_ticker": "KXNFLGAME-26DEC27BUFKC-BUF",
+      "market_yes_price": 0.49,
+      "market_liquidity_contracts": 640,
+      "status": "scheduled"
+    }
+  ]
+}

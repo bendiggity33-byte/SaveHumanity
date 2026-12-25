@@ -1,33 +1,14 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SaveHumanity SH2 — Demo Research &amp; Trading System</title>
-<style>body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:1100px;padding:0 1rem;background:#0d1117;color:#e6edf3}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #30363d;padding:.35rem .5rem;font-size:.9rem}
-.card{border:1px solid #30363d;border-radius:8px;padding:1rem;margin:.7rem 0} .badge{background:#238636;color:#fff;border-radius:4px;padding:.1rem .4rem;font-size:.75rem}
-.muted{color:#8b949e} .bet{border-color:#8957e5} code{word-break:break-all} a{color:#58a6ff}</style></head>
-<body>
-<h1>SaveHumanity SH2 — Self-Improving Research &amp; Demo-Trading System</h1>
-<p><strong>Kalshi DEMO account only — no real-money trading.</strong> Generated 2026-12-25T21:10:31.931293+00:00 ·
-provenance: OFFLINE FIXTURE (synthetic) - live hosts unreachable from this environment · ledger verified: <strong>True</strong> (chain intact, 67 entries checked)</p>
-<div class="card"><strong>Injuries:</strong> NBA official report revision/retrieval time: — ·
-source: <a href="https://official.nba.com/nba-injury-report/">https://official.nba.com/nba-injury-report/</a> · status: &lt;urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)&gt;</div>
-
-<h2>PROJECTION surface (safe to publish now)</h2>
-<p class="muted">Headline = <strong>disagreement between the two independent estimators</strong>. The blend is printed underneath, never as a single rating.</p>
-<table><tr><th>Event</th><th>League</th><th>Est A (fundamentals)</th><th>Est B (market-anchored)</th><th>Disagreement (headline)</th><th>Blend</th><th>MC simulation</th><th>Market</th><th>Gates allowed</th></tr>
-<tr><td>NYK @ BOS</td><td>NBA</td><td>0.6234</td><td>0.6163</td><td><strong>0.0071</strong></td><td>0.6199</td><td>0.6198</td><td>$—</td><td>False (4/5)</td></tr><tr><td>GSW @ LAL</td><td>NBA</td><td>0.5669</td><td>0.5105</td><td><strong>0.0564</strong></td><td>0.5387</td><td>0.5603</td><td>$—</td><td>False (4/5)</td></tr></table>
-
-<h2>BET surface (gated — never mixed with projections)</h2>
-<div class="card bet"><p>No gated bets placed/allowed this cycle. Every consideration is in the trade-analysis report.</p></div>
-
-<h2>Trade analysis</h2>
-<p>Full report: <code>reports/trade_analysis_report_20261225_sh256cf14666b67.md</code> in the repository (rankings, every trade's reasoning, ROI, questions list).</p>
-
-<h2>Price as a function of time</h2><p class='muted'>Price-vs-time series will appear after the first tracked ticks.</p>
-
-<h2>Weather lane</h2><pre>No weather tickers with a mapped city this cycle (weather lane research-only until a weather market/ticker matches CITY_COORDS; logged, not blocking).</pre>
-<h2>Daily prop parlay (9-of-10)</h2><pre>No player game-log file this cycle (data/player_game_logs.json absent): 9-of-10 screen not run; no parlay fabricated. Collector job populates it from official logs.</pre>
-<h2>Suggestions / self-improvement</h2><ul><li>Collect more settlements (n=0&lt;20) before any promotion/retirement decision.</li></ul>
-<h2>Limitations &amp; Flagged for Review</h2><p>See LIMITATIONS_AND_REVIEW_LOG in repo root. Sandbox/CI egress, credential presence, Pages/Projects enablement and prop-log availability are re-checked every cycle and logged.</p>
-<p><a href="https://github.com/bendiggity33-byte/SaveHumanity/blob/main/SUPREME_MASTER_RESEARCH_LINKS.md">SUPREME MASTER RESEARCH LINKS</a></p>
-</body></html>
+<!doctype html><html><head><meta charset='utf-8'><title>SaveHumanity — Headline</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1419;color:#e6edf3}
+header{background:#161b22;padding:14px 20px;border-bottom:1px solid #30363d}
+nav a{color:#58a6ff;margin-right:14px;text-decoration:none}
+main{padding:20px;max-width:1100px;margin:0 auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #30363d;padding:6px 8px;font-size:13px;text-align:left}
+th{background:#161b22}
+.banner{padding:10px 14px;border-radius:6px;margin:14px 0;font-weight:600}
+.proj{background:#1c2b3a;border:1px solid #388bfd}
+.bet{background:#2a1c1c;border:1px solid #f85149}
+.warn{background:#2d2a1a;border:1px solid #d29922}
+code{background:#161b22;padding:1px 5px;border-radius:4px}
+</style></head><body><header><strong>SaveHumanity Research Dashboard</strong><div style='color:#8b949e;font-size:12px'>Kalshi DEMO research system · generated 2026-12-25 21:21:51Z UTC</div><nav><a href="index.html">Headline</a><a href="projections.html">Projections</a><a href="bets.html">Bets (gated)</a><a href="trades.html">Trade Analysis</a><a href="slate.html">Daily Slate</a><a href="injuries.html">Injuries</a><a href="weather.html">Weather</a><a href="limitations.html">Limitations</a></nav></header><main><h1>Headline confidence = estimator disagreement</h1><p>The two independent estimators (A: points/pinned-HCA, B: player-rotation) publish their <strong>disagreement</strong> as the headline. The blended probability sits underneath it. A single blended rating is never the headline.</p><table><tr><th>Game</th><th>Disagreement (HEADLINE)</th><th>Blend (underneath)</th><th>Est A</th><th>Est B</th><th>Market</th><th>Final (market-anchored)</th></tr><tr><td>SEED-NCAA-20261228-GLK-PAC</td><td>0.074</td><td>0.701</td><td>0.738</td><td>0.664</td><td>0.66</td><td>0.68</td></tr><tr><td>SEED-NBA-20261227-HAR-LAK</td><td>0.167</td><td>0.608</td><td>0.525</td><td>0.692</td><td>0.47</td><td>0.539</td></tr><tr><td>SEED-NFL-20261227-MTN-SUM</td><td>0.386</td><td>0.494</td><td>0.687</td><td>0.301</td><td>0.61</td><td>0.552</td></tr><tr><td>SEED-NBA-20261226-AUR-EMP</td><td>0.105</td><td>0.568</td><td>0.621</td><td>0.516</td><td>0.58</td><td>0.574</td></tr></table><p>Signals evaluated: 8 · gated bets: 0 · demo trades placed: 0. Real-money trading is disabled; Kalshi DEMO only.</p></main></body></html>
