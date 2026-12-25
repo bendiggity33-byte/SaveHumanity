@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 851,
+  "count": 853,
   "files": [
     {
       "bytes": 359,
@@ -1417,11 +1417,11 @@
       "unique_id": "sh-7685aacd6ddf2c9b"
     },
     {
-      "bytes": 57344,
+      "bytes": 77824,
       "logical_name": "data/savehumanity.sqlite3",
       "path": "data/savehumanity.sqlite3",
-      "sha256": "dffc29536fd7fb118ab5aeb328b6fcd719d51616d4f3e0cb24d20ff34149e852",
-      "unique_id": "sh-dffc29536fd7fb11"
+      "sha256": "23d5f1263a03bdae911ea753aa0b75c9fc305e088d3a1c8925953982b24405ea",
+      "unique_id": "sh-23d5f1263a03bdae"
     },
     {
       "bytes": 3249,
@@ -4782,6 +4782,20 @@
       "path": "sh_dcdc714b/data/track-list__70203ae5fe05.txt",
       "sha256": "f96bf77c31d857c1fd429fab7f54aacde49bd31926520a539602867978327d84",
       "unique_id": "sh-f96bf77c31d857c1"
+    },
+    {
+      "bytes": 305,
+      "logical_name": "sh_dcdc714b/data/ws-state/stats-20261225__acde945cc162.json",
+      "path": "sh_dcdc714b/data/ws-state/stats-20261225__acde945cc162.json",
+      "sha256": "e259748d29e2b11412dd557b3b338048c3312b5ce0bd3a31e6d95174cc45e885",
+      "unique_id": "sh-e259748d29e2b114"
+    },
+    {
+      "bytes": 386,
+      "logical_name": "sh_dcdc714b/data/ws-state/tracker-run-record__0dca76f68eb5.json",
+      "path": "sh_dcdc714b/data/ws-state/tracker-run-record__0dca76f68eb5.json",
+      "sha256": "f15b00d92030ca1522266b603d51a453dc329933da9f65d6253a74fe10211266",
+      "unique_id": "sh-f15b00d92030ca15"
     },
     {
       "bytes": 6340,
