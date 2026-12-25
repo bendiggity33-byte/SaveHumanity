@@ -32,10 +32,44 @@ def _load_cryptography():
     return hashes, serialization, ed25519, padding, rsa
 
 
+def normalize_pem(pem: str) -> str:
+    """Repair common secret-storage mangling of PEM text.
+
+    Secrets pasted into GitHub Actions often arrive with literal ``\\n``
+    sequences, surrounding quotes, or CRLF endings (each observed in the
+    wild; the framing error this fixes was hit in CI on 2026-12-25).
+    Key *material* is never printed — only framing is repaired.
+    """
+    text = (pem or "").strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ("'", '"'):
+        text = text[1:-1].strip()
+    text = text.replace("\\\\n", "\n")          # double-escaped first
+    while "\\n" in text:                        # literal backslash-n
+        text = text.replace("\\n", "\n")
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
+    return "\n".join(lines) + "\n"
+
+
+def pem_header(pem: str) -> str:
+    """First PEM framing line (public structural info, safe to log)."""
+    for line in normalize_pem(pem).splitlines():
+        if "BEGIN" in line:
+            return line
+    return "(no PEM BEGIN line found)"
+
+
 def load_private_key(pem: str):
     """Load an Ed25519 or RSA private key from PEM text."""
     hashes, serialization, ed25519, padding, rsa = _load_cryptography()
-    key = serialization.load_pem_private_key(pem.encode("utf-8"), password=None)
+    try:
+        key = serialization.load_pem_private_key(normalize_pem(pem).encode("utf-8"), password=None)
+    except Exception as exc:
+        raise SigningUnavailable(
+            f"Could not parse private key PEM (header: {pem_header(pem)}; "
+            f"error: {type(exc).__name__}: {exc}). Re-copy the key from Kalshi "
+            "demo API settings as a full PEM block "
+            "(-----BEGIN PRIVATE KEY----- ... -----END PRIVATE KEY-----).") from exc
     if not isinstance(key, (ed25519.Ed25519PrivateKey, rsa.RSAPrivateKey)):
         raise SigningUnavailable(
             f"Unsupported Kalshi key type: {type(key).__name__}. "

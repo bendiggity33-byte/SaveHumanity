@@ -22,6 +22,10 @@ def main() -> int:
     print(f"demo_rest_base={cfg.rest_base}")
     print(f"demo_ws_url={cfg.ws_url}")
     print(f"live_demo_orders_enabled={cfg.live_demo}")
+    if cfg.private_key_pem:
+        from .signing import pem_header
+        print(f"key_pem_header={pem_header(cfg.private_key_pem)} "
+              f"(framing only; never the key material)")
     if not cfg.has_credentials:
         print("RESULT: NO_CREDENTIALS — set KALSHI_KEY_ID and KALSHI_PRIVATE_KEY "
               "(GitHub Actions secrets). Read-only check cannot run; this is expected "
