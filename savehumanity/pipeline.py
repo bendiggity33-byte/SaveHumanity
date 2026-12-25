@@ -1,4 +1,4 @@
-# file-uid: 0d2330d0e5802bbe (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 6029fc26bf506854 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -125,6 +125,10 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
     luck = {}
     gw = [{"home": r["home_team"], "away": r["away_team"], "home_win_prob": r.get("home_win_prob_pregame", 0.5),
            "home_win": r["home_score"] > r["away_score"]} for r in hist if r.get("home_win_prob_pregame") is not None]
+    # Settled-observation evidence (live path): pregame probs stamped at settlement.
+    obs_ev = _observation_evidence(_load_observations())
+    if obs_ev["gw"]:
+        gw = obs_ev["gw"] + gw
     if gw:
         luck = bt.luck_z_scores(gw)
     # --- walk-forward backtest on history (OOS evidence for G07) ---
@@ -139,6 +143,12 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
         wf = bt.walk_forward(
             [{**r, "home_win": r["home_score"] > r["away_score"], "market_home_prob": r.get("market_home_prob")}
              for r in hist], _pred, min_train=20)
+    if obs_ev["n"] >= 25 and obs_ev["logloss_model"] is not None:
+        # G07 evidence from settled live predictions (model vs market log-loss).
+        wf = {**wf, "logloss_model": obs_ev["logloss_model"], "logloss_market": obs_ev["logloss_market"],
+              "observations_n": obs_ev["n"]}
+    elif obs_ev["n"]:
+        wf = {**wf, "observations_n": obs_ev["n"]}
 
     projections, bets, report_rows = [], [], []
     parlays_out, weather_out = [], []
@@ -507,6 +517,47 @@ def _append_suggestions(decisions, settled, wf):
 
 
 JOURNAL_EXPORT = DATA / "journal_export.jsonl"
+OBSERVATIONS_PATH = DATA / "live" / "model_observations.jsonl"
+
+
+def _load_observations() -> list[dict]:
+    """Settled pregame predictions (model + market prob) recorded at settlement.
+
+    This is the evidence base for G07 (OOS log-loss vs market) and G08 (luck z)
+    on the live path: finals rows alone carry no pregame probs, so without this
+    both gates stay UNKNOWN forever and paper-shadow evidence can never accrue."""
+    out = []
+    if OBSERVATIONS_PATH.exists():
+        for line in OBSERVATIONS_PATH.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    out.append(json.loads(line))
+                except Exception:
+                    pass
+    return out
+
+
+def _observation_evidence(obs: list[dict]) -> dict:
+    """Dedupe by event_key (earliest decision wins) -> luck-z game list + loglosses."""
+    by_key: dict[str, dict] = {}
+    for o in sorted(obs, key=lambda x: str(x.get("recorded_at", ""))):
+        ek = o.get("event_key")
+        if ek and ek not in by_key:
+            by_key[ek] = o
+    rows = list(by_key.values())
+    gw, lm, lk = [], 0.0, 0.0
+    for o in rows:
+        p = clamp(float(o.get("model_prob_home") or 0.5), 0.01, 0.99)
+        m = clamp(float(o.get("market_prob_home") or 0.5), 0.01, 0.99)
+        y = 1.0 if o.get("home_win") else 0.0
+        lm += -(y * math.log(p) + (1 - y) * math.log(1 - p))
+        lk += -(y * math.log(m) + (1 - y) * math.log(1 - m))
+        gw.append({"home": o.get("home_team"), "away": o.get("away_team"),
+                   "home_win_prob": p, "home_win": bool(o.get("home_win"))})
+    n = len(rows)
+    return {"n": n, "gw": gw,
+            "logloss_model": round(lm / n, 4) if n else None,
+            "logloss_market": round(lk / n, 4) if n else None}
 
 
 def _export_journal(journal) -> int:
@@ -604,6 +655,7 @@ def settle_from_file(finals_path: Path, source_url: str) -> dict:
     _rehydrate_journal(journal)
     ledger = ledger_mod.Ledger(LEDGER_PATH)
     settled_n, refused = 0, []
+    new_obs: list[dict] = []
     by_key = {}
     for r in rows:
         ok, problems = sports_data.validate_official_final(r)
@@ -624,18 +676,30 @@ def settle_from_file(finals_path: Path, source_url: str) -> dict:
         resolution = "YES" if row["home_score"] > row["away_score"] else "NO"  # home-YES market convention per fixture
         if journal.record_settlement(ek, resolution, source_url, {"final": row}):
             settled_n += 1
-        # outcome for placed trades on this event
-        if not str(d.get("decision", "")).startswith("PLACED"):
-            continue
         sel = str(d.get("selection") or "")
         # full-game: selection contains home name + (YES)/(NO)
         home_win = row["home_score"] > row["away_score"]
         if "(YES)" in sel:
-            won = home_win
+            won = home_win; home_side = True
         elif "(NO)" in sel:
-            won = not home_win
+            won = not home_win; home_side = False
         else:
-            continue  # props settle from box scores (separate verified feed needed)
+            continue  # props/weather settle from other verified feeds
+        # Evidence observation (G07/G08): record pregame model+market probs for
+        # EVERY full-game decision on this event, placed or not — scoring a
+        # no-trade prediction against the verified outcome is evidence, not a trade.
+        if d.get("model_prob") is not None:
+            mp = float(d["model_prob"]); mk = d.get("market_price_usd")
+            new_obs.append({
+                "decision_id": d.get("id"), "event_key": ek,
+                "home_team": row.get("home_team"), "away_team": row.get("away_team"),
+                "model_prob_home": round(mp if home_side else 1 - mp, 4),
+                "market_prob_home": round((float(mk) if home_side else 1 - float(mk)), 4) if mk is not None else None,
+                "home_win": bool(home_win), "source_url": source_url,
+                "recorded_at": now_iso(), "settlement_basis": "verified final"})
+        # outcome for placed trades on this event
+        if not str(d.get("decision", "")).startswith("PLACED"):
+            continue
         price = float(d.get("market_price_usd") or 0); cnt = float(d.get("contracts") or 0)
         pnl = cnt * (1 - price) if won else -cnt * price
         journal.record_outcome(d["id"], "WIN" if won else "LOSS", round(pnl, 4),
@@ -643,9 +707,27 @@ def settle_from_file(finals_path: Path, source_url: str) -> dict:
         ph = sha256_of_pick(ledger, d)
         if ph:
             ledger.settle_pick(ph, resolution if "(YES)" in sel else ("NO" if resolution == "YES" else "YES"), source_url)
+    obs_added = 0
+    if new_obs:
+        seen_ids = set()
+        if OBSERVATIONS_PATH.exists():
+            for line in OBSERVATIONS_PATH.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    try:
+                        seen_ids.add(json.loads(line).get("decision_id"))
+                    except Exception:
+                        pass
+        fresh = [o for o in new_obs if o.get("decision_id") not in seen_ids]
+        if fresh:
+            OBSERVATIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
+            with OBSERVATIONS_PATH.open("a", encoding="utf-8") as f:
+                for o in fresh:
+                    f.write(json.dumps(o, sort_keys=True, default=str) + "\n")
+            obs_added = len(fresh)
     _export_journal(journal)
     journal.close()
-    return {"verified_finals": len(by_key), "settled_events": settled_n, "refused_rows": refused}
+    return {"verified_finals": len(by_key), "settled_events": settled_n, "refused_rows": refused,
+            "observations_added": obs_added}
 
 
 def sha256_of_pick(ledger, decision: dict) -> str | None:

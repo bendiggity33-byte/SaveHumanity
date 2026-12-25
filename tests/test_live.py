@@ -1,4 +1,4 @@
-# file-uid: 2a6beed4dac22200 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 31ef1c620a6f05a2 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -275,3 +275,25 @@ def test_shadow_eligibility_and_execution_guard():
     # shadow decisions are journalled + ledger-sealed but never sent:
     guard_lines = [ln for ln in src.splitlines() if "client_order_id" in ln or "place_order" in ln]
     assert guard_lines  # sanity: order path exists and is gated by PLACED_DEMO checks above
+
+
+def test_observation_evidence_logloss_and_dedup():
+    from savehumanity import pipeline as pl
+    obs = []
+    for i in range(30):
+        obs.append({"decision_id": i, "event_key": f"NBA|2026-12-25|AW{i}@HM{i}",
+                    "home_team": f"Home {i}", "away_team": f"Away {i}",
+                    "model_prob_home": 0.7, "market_prob_home": 0.6,
+                    "home_win": True, "recorded_at": f"2026-12-26T00:00:{i:02d}Z"})
+    # duplicate event_key later decision must be deduped (earliest wins)
+    obs.append({"decision_id": 999, "event_key": "NBA|2026-12-25|AW0@HM0",
+                "home_team": "Home 0", "away_team": "Away 0",
+                "model_prob_home": 0.1, "market_prob_home": 0.1,
+                "home_win": False, "recorded_at": "2026-12-27T00:00:00Z"})
+    ev = pl._observation_evidence(obs)
+    assert ev["n"] == 30 and len(ev["gw"]) == 30
+    # model 0.7 beats market 0.6 on all-home-wins sample
+    assert ev["logloss_model"] < ev["logloss_market"]
+    assert ev["gw"][0]["home"] == "Home 0" and ev["gw"][0]["home_win"] is True
+    empty = pl._observation_evidence([])
+    assert empty["n"] == 0 and empty["logloss_model"] is None
