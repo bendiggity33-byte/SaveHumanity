@@ -363,6 +363,16 @@ LIVE_IN_PROGRESS_SNAPSHOTS: list[dict[str, Any]] = [
         "retrieved_utc": "2026-12-25T22:48:00Z",
         "source_url": "https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score",
     },
+    {
+        "game_id": "NBA-20261225-PHI-LAL",
+        "clock": "1Q IN_PROGRESS",
+        "away_score": 0, "home_score": 0,
+        "quarter_scores": {"Q1": "LIVE*"},
+        "live_home_win_prob": 0.62,
+        "leader_notes": "Doncic (quad) & Embiid (ankle) confirmed OUT; LeBron ACTIVE for PHI (record 21st XMAS); Quentin Grimes 14 pts early 1Q (LAL 14-20 FG = 70%).",
+        "retrieved_utc": "2026-12-25T22:55:00Z",
+        "source_url": "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights",
+    },
 ]
 
 # Verified upcoming NCAA Men's & Women's Basketball slates (Dec 27-29, 2026)

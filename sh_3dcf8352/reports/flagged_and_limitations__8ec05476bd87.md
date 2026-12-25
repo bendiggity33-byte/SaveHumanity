@@ -1,6 +1,6 @@
 # FLAGGED FOR REVIEW & CONNECTED-TOOL LIMITATIONS (sh_3dcf8352)
 
-**Updated (UTC):** `2026-12-25T22:50:00Z`
+**Updated (UTC):** `2026-12-25T23:02:00Z`
 
 ## 1. Connected-Tool & Sandbox Environment Limitations
 

@@ -45,7 +45,8 @@
 | Report & Dual-Surface Dashboard Builder | `report_and_dashboard_builder__0edd0cad6b65.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/report_and_dashboard_builder__0edd0cad6b65.py) |
 | Self-Improvement Backtest & Poisson Prop Engine | `self_improve_backtest__479e0cc946c3.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/self_improve_backtest__479e0cc946c3.py) |
 | Portfolio Tracker (V2) & In-Game Injury Flow Simulator | `portfolio_and_injury_flow__8a32299929a6.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/portfolio_and_injury_flow__8a32299929a6.py) |
-| Pytest Verification Suite (16/16 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
+| 3-Table NBA Ratings Re-Cut & Weather Regime Analyzer | `team_stats_and_weather_regime__e4298bf08890.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/team_stats_and_weather_regime__e4298bf08890.py) |
+| Pytest Verification Suite (17/17 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
 
 ---
 
@@ -61,6 +62,7 @@
 | Trade Journal (Paper Sim Audit — Zero Fake Fills) | `trade_journal_simulated__edaf5985095c.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/trade_journal_simulated__edaf5985095c.json) |
 | Self-Improvement Backtest Results (`OOS_SIM_BENCHMARK`) | `self_improve_backtest_results__81cd5204fb18.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/self_improve_backtest_results__81cd5204fb18.json) |
 | Portfolio KPIs & Injury Flow Simulation Snapshot | `portfolio_and_injury_flow_snapshot__627ea997a1ab.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/portfolio_and_injury_flow_snapshot__627ea997a1ab.json) |
+| 3-Table NBA Ratings Re-Cut & Weather Regime Snapshot | `team_stats_and_weather_regime_snapshot__c201ab51d58d.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/team_stats_and_weather_regime_snapshot__c201ab51d58d.json) |
 | Windows-Safe SHA-256 UID File Manifest | `uid_file_manifest__b90837a5da89.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/uid_file_manifest__b90837a5da89.json) |
 | Pre-Reg: NBA Sim Edge v1 | `prereg_nba_sim_edge_v1__7d5557bc0965.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nba_sim_edge_v1__7d5557bc0965.json) |
 | Pre-Reg: NFL Wind Under v1 | `prereg_nfl_wind_under_v1__258ba802d417.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nfl_wind_under_v1__258ba802d417.json) |
@@ -105,3 +107,9 @@
 - Kalshi API Environments & V2 Read/Write Host Split (Dec 2026): https://docs.kalshi.com/getting_started/api_environments
 - NBA.com Game Summary (MIA 85 @ BOS 131 Final, Dec 25, 2026): https://www.nba.com/game/mia-vs-bos-0022600011
 - FOX Sports Live Blog — BUF @ DEN (2Q 2:37, BUF 10–3): https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score
+- NBA Christmas Day Live Updates (PHI@LAL Q1, LeBron active, Doncic Out): https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights
+- Crosier (Sep 2026) — Prediction Markets Beat Weather Forecast (arXiv:2609.23969): https://arxiv.org/pdf/2609.23969
+- Kalshi Research (Aug 2026) — Hedging Climate Risk (T-24h→Close Accuracy): https://kalshi.com/research/insights/hedging-climate-risk
+- OddsReference (Apr 2026) — 804,248 Weather Trade Convergence & Fee Study: https://oddsreference.com/predictions/research/weather-price-convergence
+- kalshi-weather Regime Compression Backtest (2022–2026): https://github.com/Deivid-Negoita/kalshi-weather
+- HoopLifeNBA 2026-27 Advanced Team Stats: https://app.hooplifenba.com/nba/stats/teams?view=advanced

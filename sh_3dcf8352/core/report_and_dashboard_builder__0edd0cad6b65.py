@@ -168,6 +168,49 @@ def build_trade_analysis_md(ctx: dict[str, Any]) -> str:
         lines.append(
             f"| {fs['scenario_name']} | {fs['star_player_out']} | {fs['minutes_vacated']:.1f} | {fs['beneficiary_player']}: {fs['beneficiary_usage_shift']} | {fs['margin_shock_pts']:+.2f} pts | {fs['healthy_flow']['home_win_prob']:.3f} → {fs['injured_flow']['home_win_prob']:.3f} (`{fs['wp_delta_home']:+.3f}`) | {fs['healthy_flow']['avg_lead_changes']:.2f} → {fs['injured_flow']['avg_lead_changes']:.2f} | {fs['healthy_flow']['avg_max_wp_swing']:.3f} → {fs['injured_flow']['avg_max_wp_swing']:.3f} |"
         )
+    tws = ctx["team_weather_snapshot"]
+    lines += [
+        "",
+        "## 8E. NBA 2026-27 Three-Table Team Stats Re-Cut (Traditional + Opponent + Advanced)",
+        "",
+        "| Matchup | Away Adj NRtg | Home Adj NRtg | Exp Pace | Re-Cut Home Margin (Raw → Inj Adj) | Re-Cut Total | Market Total | Δ Total |",
+        "|---|---:|---:|---:|---|---:|---:|---:|",
+    ]
+    for rm in tws["recut_dec25_matchups"]:
+        lines.append(
+            f"| {rm['matchup']} | {rm['away_adj_nrtg']:+.2f} | {rm['home_adj_nrtg']:+.2f} | {rm['expected_pace']:.2f} | {rm['recut_home_margin_raw']:+.2f} → **{rm['recut_home_margin_inj_adj']:+.2f}** | {rm['recut_total_pts']:.1f} | {rm['market_total_pts']:.1f} | {rm['total_delta_vs_market']:+.1f} |"
+        )
+    lines += [
+        "",
+        "## 8F. Kalshi Weather Regime Benchmarks & Maker vs. Taker Fee Viability",
+        "",
+        "| Study | Sample | Key Verified Finding | Trading Implication |",
+        "|---|---|---|---|",
+    ]
+    for wb in tws["weather_regime_benchmarks"]:
+        lines.append(
+            f"| [{wb['study']}]({wb['source_url']}) | {wb['sample']} | {wb['key_finding']} | {wb['trading_implication']} |"
+        )
+    lines += [
+        "",
+        "| Horizon | NWS Rev (°F) | Exp Move ($) | Benchmark Acc | Taker Net EV ($0.032 fee) | Maker Net EV ($0.010 fee) | Recommended Mode |",
+        "|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for wh in tws["weather_horizon_sensitivity"]:
+        lines.append(
+            f"| {wh['horizon']} | {wh['nws_revision_f']:.1f}°F | ${wh['expected_price_move_usd']:.3f} | {wh['kalshi_benchmark_acc_pct']:.1f}% | ${wh['taker_net_ev_usd']:+.3f} | ${wh['maker_net_ev_usd']:+.3f} | `{wh['recommended_order_mode']}` |"
+        )
+    lines += [
+        "",
+        "## 8G. Cross-Asset Time-vs-Price Elasticity Matrix",
+        "",
+        "| Asset Class | Horizon Decay Profile | Typical Catalyst Jump ($) | Round-Trip Fee Drag | Execution Rule |",
+        "|---|---|---|---|---|",
+    ]
+    for ca in tws["cross_asset_time_price_matrix"]:
+        lines.append(
+            f"| **{ca['asset_class']}** | {ca['horizon_decay_profile']} | {ca['typical_catalyst_jump_usd']} | {ca['round_trip_fee_drag_usd']} | {ca['recommended_execution']} |"
+        )
     lines += [
         "",
         "## 9. Critical Questions to Answer to Significantly Increase Performance",
@@ -456,6 +499,27 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
         for f in ctx["injury_flow_sims"]
     )
 
+    tws = ctx["team_weather_snapshot"]
+    recut_rows = "\n".join(
+        f"<tr><td><b>{_esc(rm['matchup'])}</b></td><td>{rm['away_adj_nrtg']:+.2f}</td><td>{rm['home_adj_nrtg']:+.2f}</td>"
+        f"<td>{rm['expected_pace']:.2f}</td><td>{rm['recut_home_margin_raw']:+.2f} → <b>{rm['recut_home_margin_inj_adj']:+.2f}</b></td>"
+        f"<td>{rm['recut_total_pts']:.1f} vs {rm['market_total_pts']:.1f} ({rm['total_delta_vs_market']:+.1f})</td></tr>"
+        for rm in tws["recut_dec25_matchups"]
+    )
+    weather_bench_rows = "\n".join(
+        f"<tr><td><a href='{_esc(wb['source_url'])}' target='_blank' rel='noopener'><b>{_esc(wb['study'])}</b> ↗</a></td>"
+        f"<td>{_esc(wb['sample'])}</td><td>{_esc(wb['key_finding'])}</td><td>{_esc(wb['trading_implication'])}</td></tr>"
+        for wb in tws["weather_regime_benchmarks"]
+    )
+    weather_horizon_rows = "\n".join(
+        f"<tr><td><b>{_esc(wh['horizon'])}</b></td><td>{wh['nws_revision_f']:.1f}°F</td><td>${wh['expected_price_move_usd']:.3f}</td>"
+        f"<td>{wh['kalshi_benchmark_acc_pct']:.1f}%</td>"
+        f"<td class='{'pos' if wh['taker_net_ev_usd'] > 0 else 'neg'}'>${wh['taker_net_ev_usd']:+.3f}</td>"
+        f"<td class='{'pos' if wh['maker_net_ev_usd'] > 0 else 'neg'}'>${wh['maker_net_ev_usd']:+.3f}</td>"
+        f"<td><span class='badge badge-{'ok' if wh['maker_viable'] else 'warn'}'>{_esc(wh['recommended_order_mode'])}</span></td></tr>"
+        for wh in tws["weather_horizon_sensitivity"]
+    )
+
     gate_detail_blocks = []
     for t in ctx["trade_journal"]:
         g_trs = "".join(
@@ -552,6 +616,12 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       <div class="table-wrap"><table><thead><tr><th>City</th><th>High Series</th><th>CLI ID</th><th>Exact Station</th><th>Common Mistake Trap</th><th>Source</th></tr></thead><tbody>{weather_rows}</tbody></table></div>
     </div>
     <div class="card">
+      <h2>Kalshi Weather Regime Benchmarks (Empirical Studies, 2021–2026)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Study</th><th>Sample</th><th>Key Verified Finding</th><th>Trading Implication</th></tr></thead><tbody>{weather_bench_rows}</tbody></table></div>
+      <h3 style="margin-top:16px">NWS Revision Elasticity &amp; Maker vs. Taker Fee Break-Even (Post-Only Required)</h3>
+      <div class="table-wrap"><table><thead><tr><th>Horizon</th><th>NWS Rev</th><th>Exp Move</th><th>Kalshi Acc</th><th>Taker Net EV</th><th>Maker Net EV</th><th>Order Mode</th></tr></thead><tbody>{weather_horizon_rows}</tbody></table></div>
+    </div>
+    <div class="card">
       <h2>High-Leverage Questions &amp; Implemented Self-Improvements</h2>
       <ul>
         <li><b>Implemented (Turn 1):</b> Pinned 55.4% HCA; headline Estimator A/B disagreement; luck z-score hard refusal (<code>|z|&gt;1.96</code>); live TWC weather settlement check (<code>G10</code>); Gaussian-copula parlay pricing with measured <code>rho</code> beside naive product.</li>
@@ -568,6 +638,10 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
     <div class="card">
       <h2>NBA Dec 25, 2026 Full-Game Projections (Dual Independent Estimators)</h2>
       <div class="table-wrap"><table><thead><tr><th>Matchup</th><th>Headline Disagreement</th><th>Est A / Est B (MC 10k)</th><th>Blend Underneath</th><th>Market Line</th><th>Luck z (A/H) &amp; Travel</th><th>In-Game Swing</th></tr></thead><tbody>{proj_rows}</tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>3-Table NBA 2026-27 Team Stats Re-Cut (Traditional + Opponent + Advanced)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Matchup</th><th>Away Adj NRtg</th><th>Home Adj NRtg</th><th>Exp Pace</th><th>Re-Cut Margin (Raw → Inj)</th><th>Re-Cut Total vs Market</th></tr></thead><tbody>{recut_rows}</tbody></table></div>
     </div>
     <div class="card">
       <h2>NBA Dec 25 Player Prop Baselines (75% Season + 25% Career Prior + Poisson for AST/3PM)</h2>

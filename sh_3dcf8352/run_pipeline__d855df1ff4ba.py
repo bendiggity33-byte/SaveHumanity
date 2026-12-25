@@ -35,11 +35,12 @@ from sh_3dcf8352.core import (
     portfolio_and_injury_flow__8a32299929a6 as pif,
     report_and_dashboard_builder__0edd0cad6b65 as rdb,
     self_improve_backtest__479e0cc946c3 as sib,
+    team_stats_and_weather_regime__e4298bf08890 as tsw,
     uid_manifest__b9af20ffedaa as uid,
 )
 
 BASE = REPO_ROOT / "sh_3dcf8352"
-GENERATED_UTC = "2026-12-25T22:50:00Z"
+GENERATED_UTC = "2026-12-25T23:02:00Z"
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -443,6 +444,19 @@ def main() -> int:
         "injury_flow_simulations": injury_flow_sims,
     })
 
+    # 9. Re-cut NBA 2026-27 3-table team stats (traditional, opponent, advanced) + Kalshi Weather Regime analysis
+    recut_matchups = tsw.recut_nba_matchup_inputs(ref.NBA_DEC25_SLATE, pinned_hca_pts=1.55)
+    weather_horizon_sens = tsw.build_weather_horizon_sensitivity()
+    team_weather_snapshot = {
+        "updated_utc": GENERATED_UTC,
+        "nba_2026_27_three_table_stats": tsw.NBA_2026_27_THREE_TABLE_STATS,
+        "recut_dec25_matchups": recut_matchups,
+        "weather_regime_benchmarks": tsw.WEATHER_REGIME_BENCHMARKS,
+        "weather_horizon_sensitivity": weather_horizon_sens,
+        "cross_asset_time_price_matrix": tsw.CROSS_ASSET_TIME_PRICE_MATRIX,
+    }
+    write_json(BASE / "data" / "team_stats_and_weather_regime_snapshot__c201ab51d58d.json", team_weather_snapshot)
+
     # Persist structured JSON datasets
     write_json(BASE / "data" / "official_results_ledger__28aace6513c3.json", {
         "official_results": ref.OFFICIAL_GAME_RESULTS,
@@ -482,6 +496,7 @@ def main() -> int:
         "self_improve": self_improve_results,
         "portfolio": portfolio_metrics,
         "injury_flow_sims": injury_flow_sims,
+        "team_weather_snapshot": team_weather_snapshot,
         "player_props": player_props,
         "official_results": ref.OFFICIAL_GAME_RESULTS,
         "injury_diff": injury_diff,
@@ -524,6 +539,8 @@ def main() -> int:
         "portfolio_record": f"{portfolio_metrics['wins']}-{portfolio_metrics['losses']}",
         "portfolio_realized_pnl_u": portfolio_metrics["realized_pnl_units"],
         "portfolio_roi_pct": portfolio_metrics["realized_roi_pct"],
+        "recut_matchups": len(recut_matchups),
+        "weather_studies": len(tsw.WEATHER_REGIME_BENCHMARKS),
         "poisson_prop_wins": f"{self_improve_results['discrete_prop_poisson_vs_gaussian']['poisson_wins']}/{self_improve_results['discrete_prop_poisson_vs_gaussian']['total_tested']}",
         "manifest_total_files": manifest["total_files"],
         "all_windows_safe": manifest["all_windows_safe"],

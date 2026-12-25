@@ -41,7 +41,7 @@
 <header>
   <div>
     <h1>SaveHumanity — Autonomous Research, Simulation &amp; Kalshi Demo Audit</h1>
-    <div class="sub">Session namespace: <code>sh_3dcf8352</code> · Branch: <code>arena/3dcf8352-savehumanity</code> · Snapshot: <code>2026-12-25T22:50:00Z</code></div>
+    <div class="sub">Session namespace: <code>sh_3dcf8352</code> · Branch: <code>arena/3dcf8352-savehumanity</code> · Snapshot: <code>2026-12-25T23:02:00Z</code></div>
   </div>
   <div class="pills">
     <span class="pill pill-demo">KALSHI DEMO ONLY (Ed25519)</span>
@@ -91,6 +91,19 @@
 <tr><td><b>Los Angeles</b></td><td><code>KXHIGHLAX</code></td><td><code>CLILAX</code></td><td>KLAX (LAX Airport)</td><td class='warn-text'>Coastal marine layer vs Downtown LA</td><td><a href='https://www.turbinefi.com/blog/how-to-trade-kalshi-weather-markets-2026' target='_blank' rel='noopener'>Audit ↗</a></td></tr></tbody></table></div>
     </div>
     <div class="card">
+      <h2>Kalshi Weather Regime Benchmarks (Empirical Studies, 2021–2026)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Study</th><th>Sample</th><th>Key Verified Finding</th><th>Trading Implication</th></tr></thead><tbody><tr><td><a href='https://arxiv.org/pdf/2609.23969' target='_blank' rel='noopener'><b>Crosier (arXiv:2609.23969, Sep 2026)</b> ↗</a></td><td>7,590 city-days (7 US cities, 2021–2026)</td><td>Kalshi beats NBM by 10% RMSE at T-24h (2.4°F vs 2.7°F) &amp; 11% at target morning (1.9°F vs 2.1°F). NBM travels 4x farther toward Kalshi than Kalshi toward NBM.</td><td>Never bet raw NWS/NBM deltas against the ladder; anchor heavily to market implied mean (w_market &gt;= 0.50).</td></tr>
+<tr><td><a href='https://kalshi.com/research/insights/hedging-climate-risk' target='_blank' rel='noopener'><b>Kalshi Research — Hedging Climate Risk (Aug 2026)</b> ↗</a></td><td>69,600–73,300 resolved daily weather contracts</td><td>Favorite hit-rate rises sharply by horizon: T-24h 83.3% → T-12h 88.3% → T-4h 97.7% → T-1h 98.6% → Close 98.7%.</td><td>Maximum mispricing window is T-24h to T-6h; T-4h+ is terminal convergence with asymmetric jump risk.</td></tr>
+<tr><td><a href='https://oddsreference.com/predictions/research/weather-price-convergence' target='_blank' rel='noopener'><b>OddsReference Weather Convergence Study (Apr 2026)</b> ↗</a></td><td>804,248 hypothetical trades / 1,506 NYC high-temp events</td><td>Rank-1 bracket jumps 50¢ (T-6h) → 70¢ (T-4h). 2°F NWS revision moves price 1–2¢ at T-12h vs 4–6¢ at T-3h. Typical update moves 1–3¢ vs 3–3.5¢ round-trip taker fees.</td><td>Taker orders lose to fees on typical NWS updates; V2 post_only maker limit orders are mandatory (G09).</td></tr>
+<tr><td><a href='https://github.com/Deivid-Negoita/kalshi-weather' target='_blank' rel='noopener'><b>kalshi-weather Regime Decay Backtest (Oct 2026)</b> ↗</a></td><td>1,368 days across Regimes A (2022–25), B (2023–25), C (2023–26)</td><td>Mean bracket spread compressed 15.2¢ (2023) → 4.9¢ (2026). Standalone NWS edge decayed +2.9¢ (2023) → +1.3¢ (2025) → -1.5¢ (2026, t=-4.1).</td><td>Only trade regime-C weather when forecast disagreement spikes (&gt;2.5°F cold-front timing) AND post_only fill clears fee buffer.</td></tr></tbody></table></div>
+      <h3 style="margin-top:16px">NWS Revision Elasticity &amp; Maker vs. Taker Fee Break-Even (Post-Only Required)</h3>
+      <div class="table-wrap"><table><thead><tr><th>Horizon</th><th>NWS Rev</th><th>Exp Move</th><th>Kalshi Acc</th><th>Taker Net EV</th><th>Maker Net EV</th><th>Order Mode</th></tr></thead><tbody><tr><td><b>T-24h</b></td><td>2.0°F</td><td>$0.012</td><td>83.3%</td><td class='neg'>$-0.020</td><td class='pos'>$+0.002</td><td><span class='badge badge-warn'>SKIP_BELOW_FEE_BUFFER</span></td></tr>
+<tr><td><b>T-12h</b></td><td>2.0°F</td><td>$0.018</td><td>88.3%</td><td class='neg'>$-0.014</td><td class='pos'>$+0.008</td><td><span class='badge badge-warn'>SKIP_BELOW_FEE_BUFFER</span></td></tr>
+<tr><td><b>T-6h</b></td><td>3.0°F</td><td>$0.065</td><td>94.0%</td><td class='pos'>$+0.033</td><td class='pos'>$+0.055</td><td><span class='badge badge-ok'>POST_ONLY_MAKER</span></td></tr>
+<tr><td><b>T-4h</b></td><td>2.5°F</td><td>$0.055</td><td>97.7%</td><td class='pos'>$+0.023</td><td class='pos'>$+0.045</td><td><span class='badge badge-ok'>POST_ONLY_MAKER</span></td></tr>
+<tr><td><b>T-3h</b></td><td>2.0°F</td><td>$0.050</td><td>98.1%</td><td class='pos'>$+0.018</td><td class='pos'>$+0.040</td><td><span class='badge badge-ok'>POST_ONLY_MAKER</span></td></tr></tbody></table></div>
+    </div>
+    <div class="card">
       <h2>High-Leverage Questions &amp; Implemented Self-Improvements</h2>
       <ul>
         <li><b>Implemented (Turn 1):</b> Pinned 55.4% HCA; headline Estimator A/B disagreement; luck z-score hard refusal (<code>|z|&gt;1.96</code>); live TWC weather settlement check (<code>G10</code>); Gaussian-copula parlay pricing with measured <code>rho</code> beside naive product.</li>
@@ -114,6 +127,14 @@
 <tr><td><b>PHI @ LAL</b><br><span class='muted'>5:00 PM ET · UPCOMING</span></td><td class='highlight'><b>0.0208</b> (0.58 pts)<br><span class='badge badge-high'>HIGH</span></td><td>A: $0.503<br>B: $0.482</td><td>Blend: $0.493<br><span class='muted'>Anchored: $0.495</span></td><td>+1.5 / O/U 219.5<br><span class='muted'>No-vig H: $0.498</span></td><td>+0.72 / +1.46<br><span class='muted'>Travel: 2389.6 mi</span></td><td>ΔWP 0.30</td></tr>
 <tr><td><b>OKC @ MIN</b><br><span class='muted'>8:00 PM ET · UPCOMING</span></td><td class='highlight'><b>0.0621</b> (1.80 pts)<br><span class='badge badge-medium'>MEDIUM</span></td><td>A: $0.716<br>B: $0.654</td><td>Blend: $0.685<br><span class='muted'>Anchored: $0.653</span></td><td>-4.5 / O/U 223.5<br><span class='muted'>No-vig H: $0.623</span></td><td>-0.45 / -0.33<br><span class='muted'>Travel: 694.2 mi</span></td><td>ΔWP 0.31</td></tr>
 <tr><td><b>DEN @ GSW</b><br><span class='muted'>10:30 PM ET · UPCOMING</span></td><td class='highlight'><b>0.0481</b> (1.18 pts)<br><span class='badge badge-medium'>MEDIUM</span></td><td>A: $0.412<br>B: $0.460</td><td>Blend: $0.436<br><span class='muted'>Anchored: $0.402</span></td><td>+4.5 / O/U 236.5<br><span class='muted'>No-vig H: $0.369</span></td><td>+0.38 / +0.17<br><span class='muted'>Travel: 944.8 mi</span></td><td>ΔWP 0.32</td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>3-Table NBA 2026-27 Team Stats Re-Cut (Traditional + Opponent + Advanced)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Matchup</th><th>Away Adj NRtg</th><th>Home Adj NRtg</th><th>Exp Pace</th><th>Re-Cut Margin (Raw → Inj)</th><th>Re-Cut Total vs Market</th></tr></thead><tbody><tr><td><b>SAS @ NYK</b></td><td>+10.20</td><td>+1.12</td><td>96.50</td><td>-7.43 → <b>-6.33</b></td><td>218.7 vs 212.5 (+6.2)</td></tr>
+<tr><td><b>MIA @ BOS</b></td><td>+0.97</td><td>+8.34</td><td>98.25</td><td>+8.97 → <b>+8.97</b></td><td>224.8 vs 226.5 (-1.7)</td></tr>
+<tr><td><b>PHI @ LAL</b></td><td>-2.20</td><td>+4.02</td><td>97.30</td><td>+7.75 → <b>+3.65</b></td><td>225.1 vs 219.5 (+5.6)</td></tr>
+<tr><td><b>OKC @ MIN</b></td><td>+1.46</td><td>+6.06</td><td>97.60</td><td>+6.15 → <b>+6.95</b></td><td>222.5 vs 223.5 (-1.0)</td></tr>
+<tr><td><b>DEN @ GSW</b></td><td>+1.21</td><td>-0.50</td><td>98.05</td><td>-0.17 → <b>-2.87</b></td><td>228.2 vs 236.5 (-8.3)</td></tr></tbody></table></div>
     </div>
     <div class="card">
       <h2>NBA Dec 25 Player Prop Baselines (75% Season + 25% Career Prior + Poisson for AST/3PM)</h2>

@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT (sh_3dcf8352)
 
-**Snapshot Generated (UTC):** `2026-12-25T22:50:00Z`  
+**Snapshot Generated (UTC):** `2026-12-25T23:02:00Z`  
 **Execution Environment:** `KALSHI DEMO ONLY` (never real money; live demo order submission awaits GitHub Actions secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` — see Flagged for Review).  
 **Notice:** Trades labeled `PAPER_SIM_VERIFIED` are deterministic, hash-chained simulation/paper audit entries built from verified Dec 24–25, 2026 official schedules, ratings, injury PDFs, and market prices. **Zero live fills are fabricated.**
 
@@ -178,6 +178,42 @@ Every parlay publishes BOTH the correlated Gaussian-copula price (using measured
 |---|---|---:|---|---:|---|---|---|
 | PHI @ LAL — Luka Doncic Out (Reaves +14% usage) | Luka Doncic (LAL) | 36.5 | Austin Reaves (LAL): 21.5% -> 35.5% (+14.0 pp) | -4.10 pts | 0.644 → 0.508 (`-0.136`) | 0.59 → 0.61 | 0.574 → 0.577 |
 | OKC @ MIN — Holmgren & Edwards Both Out | Anthony Edwards (MIN) / Chet Holmgren (OKC) | 65.0 | Shai Gilgeous-Alexander (OKC): 31.0% -> 40.5% (+9.5 pp) | +0.80 pts | 0.680 → 0.708 (`+0.028`) | 0.57 → 0.56 | 0.572 → 0.570 |
+
+## 8E. NBA 2026-27 Three-Table Team Stats Re-Cut (Traditional + Opponent + Advanced)
+
+| Matchup | Away Adj NRtg | Home Adj NRtg | Exp Pace | Re-Cut Home Margin (Raw → Inj Adj) | Re-Cut Total | Market Total | Δ Total |
+|---|---:|---:|---:|---|---:|---:|---:|
+| SAS @ NYK | +10.20 | +1.12 | 96.50 | -7.43 → **-6.33** | 218.7 | 212.5 | +6.2 |
+| MIA @ BOS | +0.97 | +8.34 | 98.25 | +8.97 → **+8.97** | 224.8 | 226.5 | -1.7 |
+| PHI @ LAL | -2.20 | +4.02 | 97.30 | +7.75 → **+3.65** | 225.1 | 219.5 | +5.6 |
+| OKC @ MIN | +1.46 | +6.06 | 97.60 | +6.15 → **+6.95** | 222.5 | 223.5 | -1.0 |
+| DEN @ GSW | +1.21 | -0.50 | 98.05 | -0.17 → **-2.87** | 228.2 | 236.5 | -8.3 |
+
+## 8F. Kalshi Weather Regime Benchmarks & Maker vs. Taker Fee Viability
+
+| Study | Sample | Key Verified Finding | Trading Implication |
+|---|---|---|---|
+| [Crosier (arXiv:2609.23969, Sep 2026)](https://arxiv.org/pdf/2609.23969) | 7,590 city-days (7 US cities, 2021–2026) | Kalshi beats NBM by 10% RMSE at T-24h (2.4°F vs 2.7°F) & 11% at target morning (1.9°F vs 2.1°F). NBM travels 4x farther toward Kalshi than Kalshi toward NBM. | Never bet raw NWS/NBM deltas against the ladder; anchor heavily to market implied mean (w_market >= 0.50). |
+| [Kalshi Research — Hedging Climate Risk (Aug 2026)](https://kalshi.com/research/insights/hedging-climate-risk) | 69,600–73,300 resolved daily weather contracts | Favorite hit-rate rises sharply by horizon: T-24h 83.3% → T-12h 88.3% → T-4h 97.7% → T-1h 98.6% → Close 98.7%. | Maximum mispricing window is T-24h to T-6h; T-4h+ is terminal convergence with asymmetric jump risk. |
+| [OddsReference Weather Convergence Study (Apr 2026)](https://oddsreference.com/predictions/research/weather-price-convergence) | 804,248 hypothetical trades / 1,506 NYC high-temp events | Rank-1 bracket jumps 50¢ (T-6h) → 70¢ (T-4h). 2°F NWS revision moves price 1–2¢ at T-12h vs 4–6¢ at T-3h. Typical update moves 1–3¢ vs 3–3.5¢ round-trip taker fees. | Taker orders lose to fees on typical NWS updates; V2 post_only maker limit orders are mandatory (G09). |
+| [kalshi-weather Regime Decay Backtest (Oct 2026)](https://github.com/Deivid-Negoita/kalshi-weather) | 1,368 days across Regimes A (2022–25), B (2023–25), C (2023–26) | Mean bracket spread compressed 15.2¢ (2023) → 4.9¢ (2026). Standalone NWS edge decayed +2.9¢ (2023) → +1.3¢ (2025) → -1.5¢ (2026, t=-4.1). | Only trade regime-C weather when forecast disagreement spikes (>2.5°F cold-front timing) AND post_only fill clears fee buffer. |
+
+| Horizon | NWS Rev (°F) | Exp Move ($) | Benchmark Acc | Taker Net EV ($0.032 fee) | Maker Net EV ($0.010 fee) | Recommended Mode |
+|---|---:|---:|---:|---:|---:|---|
+| T-24h | 2.0°F | $0.012 | 83.3% | $-0.020 | $+0.002 | `SKIP_BELOW_FEE_BUFFER` |
+| T-12h | 2.0°F | $0.018 | 88.3% | $-0.014 | $+0.008 | `SKIP_BELOW_FEE_BUFFER` |
+| T-6h | 3.0°F | $0.065 | 94.0% | $+0.033 | $+0.055 | `POST_ONLY_MAKER` |
+| T-4h | 2.5°F | $0.055 | 97.7% | $+0.023 | $+0.045 | `POST_ONLY_MAKER` |
+| T-3h | 2.0°F | $0.050 | 98.1% | $+0.018 | $+0.040 | `POST_ONLY_MAKER` |
+
+## 8G. Cross-Asset Time-vs-Price Elasticity Matrix
+
+| Asset Class | Horizon Decay Profile | Typical Catalyst Jump ($) | Round-Trip Fee Drag | Execution Rule |
+|---|---|---|---|---|
+| **Kalshi Weather (High-Temp Ladder)** | Slow until T-6h (50¢), steep T-6h→T-4h (70¢), 97.7% accurate by T-4h | $0.04–$0.08 (3°F cold-front shift at T-3h to T-6h) | $0.030–$0.035 (taker) vs $0.00–$0.012 (post_only maker) | post_only maker limit only; skip tight <4¢ regimes |
+| **NBA Full-Game ML (Injury-Sensitive)** | Step-function repricing at 1:30–4:30 PM ET PDF injury revisions | $0.10–$0.22 (e.g., Luka Doncic Out, Chet/Edwards Out) | $0.014–$0.035 (quadratic p*(1-p) fee curve) | Hash-stamped pre-tip entry; monitor injury PDF diff cron |
+| **NFL Wind Totals (Outdoor Weather-Linked)** | Gradual drift T-48h→T-3h as HRRR wind gusts stabilize >15 mph | $0.06–$0.14 (sustained wind crossing 18–20 mph threshold) | $0.014–$0.035 | Pre-registered wind-under trigger (e.g., GB@CHI 20 mph → Total 40 WIN) |
+| **Crypto / Macro Binary Events (BTC, Fed, CPI)** | Continuous Brownian diffusion + discontinuous release-second cliffs | $0.12–$0.45 (FOMC surprise, CPI miss, BTC breakout) | $0.015–$0.035 | Track 24/7 WebSocket tick log; avoid market orders during spikes |
 
 ## 9. Critical Questions to Answer to Significantly Increase Performance
 

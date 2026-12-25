@@ -1,7 +1,7 @@
 # GAME-DAY FULL MARKETS & PLAYER PROPS REPORT (USD & Time-Seconds)
 
 **Date Covered:** `2026-12-25` (Christmas Day) + `2026-12-26` (CFB Bowls)  
-**Generated (UTC):** `2026-12-25T22:50:00Z` | **Injury PDF Revision:** `2026-12-25 08:00 AM ET` | **Retrieved (UTC):** `2026-12-25T21:10:00Z`
+**Generated (UTC):** `2026-12-25T23:02:00Z` | **Injury PDF Revision:** `2026-12-25 08:00 AM ET` | **Retrieved (UTC):** `2026-12-25T21:10:00Z`
 
 ## 1. NBA Full-Game Markets (Dec 25, 2026) — Price (USD), Time (s) & Dual Estimators
 
@@ -65,6 +65,7 @@
 ## 4C. Live In-Progress Snapshot & Settled NFL Weather Box Score Highlights
 
 - **`NFL-20261225-BUF-DEN` (2Q 2:37):** Away 10 – Home 3 | Live Home WP: `34.0%` | Josh Allen 8/15, 65 yds, 1 TD (5-yd TD to Dalton Kincaid); Bo Nix 11/20, 104 yds. ([live box](https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score))
+- **`NBA-20261225-PHI-LAL` (1Q IN_PROGRESS):** Away 0 – Home 0 | Live Home WP: `62.0%` | Doncic (quad) & Embiid (ankle) confirmed OUT; LeBron ACTIVE for PHI (record 21st XMAS); Quentin Grimes 14 pts early 1Q (LAL 14-20 FG = 70%). ([live box](https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights))
 - **Caleb Williams (CHI, `PASS YDS`):** 120 (17/28, 1 TD, 0 INT) — Heavily suppressed by 20 mph wind
 - **Jordan Love (GB, `PASS YDS`):** 270 (21/37, 2 TD, 2 INT) — Late garbage-time rally; 2 INTs
 - **D'Andre Swift (CHI, `RUSH`):** 19 CAR, 63 YDS, 2 TD — CHI leaned run (37 team carries, 33:42 TOP)

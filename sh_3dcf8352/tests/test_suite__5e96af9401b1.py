@@ -26,6 +26,7 @@ from sh_3dcf8352.core import (
     parlay_and_timeprice__baf632a52e79 as pt,
     portfolio_and_injury_flow__8a32299929a6 as pif,
     self_improve_backtest__479e0cc946c3 as sib,
+    team_stats_and_weather_regime__e4298bf08890 as tsw,
     uid_manifest__b9af20ffedaa as uid,
 )
 
@@ -288,5 +289,23 @@ def test_portfolio_metrics_and_injury_flow_simulator() -> None:
     )
     assert flow["margin_shock_pts"] == pytest.approx(-4.1, abs=1e-6)
     assert flow["wp_delta_home"] < 0
+
+
+def test_three_table_nba_recut_and_weather_maker_fee_math() -> None:
+    recut = tsw.recut_nba_matchup_inputs(ref.NBA_DEC25_SLATE, pinned_hca_pts=1.55)
+    assert len(recut) == len(ref.NBA_DEC25_SLATE)
+    bos_row = next(r for r in recut if r["game_id"] == "NBA-20261225-MIA-BOS")
+    assert bos_row["recut_home_margin_raw"] > 5.0
+    assert bos_row["recut_total_pts"] > 200.0
+
+    # At T-12h, typical 2°F NWS revision moves ~$0.018 -> unprofitable as taker ($0.032 fee)
+    # but positive net EV as post_only maker ($0.010 fee)
+    sens = tsw.build_weather_horizon_sensitivity()
+    t12 = next(s for s in sens if s["horizon"] == "T-12h")
+    assert t12["taker_viable"] is False
+    assert t12["maker_net_ev_usd"] > 0
+    assert len(tsw.WEATHER_REGIME_BENCHMARKS) >= 4
+    assert len(tsw.CROSS_ASSET_TIME_PRICE_MATRIX) >= 4
+
 
 
