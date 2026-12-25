@@ -12,7 +12,7 @@
   "verified": false,
   "provenance": {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
-   "retrieved_at": "2026-12-25T22:55:06Z",
+   "retrieved_at": "2026-12-25T22:56:57Z",
    "sha256": "035a5f1d1407ec6587c9bb0bdc772ab73344d14248694ead134063804bec26d4",
    "http_status": 200,
    "official": false,
@@ -32,7 +32,7 @@
   "verified": false,
   "provenance": {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
-   "retrieved_at": "2026-12-25T22:55:06Z",
+   "retrieved_at": "2026-12-25T22:56:57Z",
    "sha256": "035a5f1d1407ec6587c9bb0bdc772ab73344d14248694ead134063804bec26d4",
    "http_status": 200,
    "official": false,
