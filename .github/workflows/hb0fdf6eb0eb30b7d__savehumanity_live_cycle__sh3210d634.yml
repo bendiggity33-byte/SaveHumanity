@@ -1,0 +1,108 @@
+name: SaveHumanity canonical live cycle (savehumanity package)
+# UID: hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634
+# Session arena/3210d634-savehumanity (Issue #43). ONE canonical cycle for the
+# maintained `savehumanity/` package: read-only Kalshi DEMO auth check FIRST,
+# then */15 price-time collect, and the full model->gates->demo-trade->exit->
+# settle->report pipeline on the hour (0-minute). Scheduled workflows run
+# from the default branch only — this activates after merge to main.
+# ~30 overlapping workflows from parallel sessions exist on main; they were
+# flagged for owner consolidation (reports/LIMITATIONS.md), not deleted here.
+# Demo only: real-money hosts are hard-disabled in savehumanity/config.py.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      full_pipeline:
+        description: "Run full pipeline (--mode live) instead of collect-only"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-live-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      SH_N_SIMULATIONS: "6000"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Read-only Kalshi DEMO auth check (never trades)
+        run: |
+          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json || true
+          python - << 'PYEOF'
+          import json
+          try:
+              d = json.load(open('/tmp/auth.json'))
+              print("authenticated:", d.get("authenticated"))
+              if d.get("balance") is not None:
+                  print("balance payload keys:", list(d["balance"])[:8])
+          except Exception as e:
+              print("auth-check output unavailable:", e)
+          PYEOF
+      - name: Collect prices (every run) + full live pipeline (hourly / dispatch)
+        run: |
+          MINUTE=$(date -u +%M)
+          if [ "${{ inputs.full_pipeline }}" = "true" ] || [ "$MINUTE" = "00" ]; then
+            echo "Running FULL live pipeline (auth inside _live_ingest first)"
+            python -m savehumanity.pipeline --mode live > /tmp/run-summary.json || echo "live pipeline reported errors; limitations logged in DB"
+          else
+            echo "Running collect-only ($MINUTE past the hour)"
+            python -m savehumanity.pipeline --mode collect > /tmp/run-summary.json || echo "collect reported errors; limitations logged in DB"
+          fi
+          python - << 'PYEOF'
+          import json
+          try:
+              d = json.load(open('/tmp/run-summary.json'))
+              for k in ("mode", "signals", "bets", "rejections", "exits", "settled",
+                        "price_moves_flagged", "provenance_ok", "kalshi_markets_fetched"):
+                  if k in d:
+                      print(k, "=", d[k])
+              print("errors:", d.get("errors"))
+          except Exception as e:
+              print("run summary unavailable:", e)
+          PYEOF
+      - name: Verify tamper-evident ledger
+        run: |
+          python - << 'PYEOF'
+          from savehumanity.db import connect
+          from savehumanity.ledger import verify_chain
+          v = verify_chain(connect("data/savehumanity.db"))
+          print("ledger:", v)
+          assert v["ok"], "LEDGER CHAIN BROKEN — investigate before publishing"
+          PYEOF
+      - name: Commit regenerated research outputs [skip ci]
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add reports docs file_registry.json data/savehumanity.db data/injury_reports || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: canonical live cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            git push
+          fi
+      - name: Upload run summary
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canonical-cycle-summary
+          path: /tmp/run-summary.json

@@ -108,6 +108,10 @@ CREATE TABLE IF NOT EXISTS weather_actuals (
 CREATE TABLE IF NOT EXISTS suggestions (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, title TEXT, rationale TEXT,
   status TEXT DEFAULT 'proposed', experiment_result TEXT);
+CREATE TABLE IF NOT EXISTS player_game_stats (
+  game_id TEXT NOT NULL, player_id TEXT NOT NULL, team TEXT, points REAL,
+  source TEXT, verified INTEGER DEFAULT 0, retrieved_at REAL,
+  PRIMARY KEY (game_id, player_id));
 """
 
 

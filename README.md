@@ -9,6 +9,36 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-25 integration session (arena/3210d634, Issue #43) — v2
+
+- **Standardized 1-unit confidence staking** (`staking.confidence_tier_units`):
+  every bet is 1.0 / 0.5 / 0.25 / 0 units from estimator disagreement + EV
+  (High ≤0.03 & EV≥$0.05; Medium ≤0.08 & EV≥$0.02; Low EV>0). Never more than
+  1 unit; fractional Kelly is a logged cross-check only. Finding from the
+  first v2 seed run: high-EV props were de-staked to Low (0.25u) because the
+  ladder uses game-level disagreement — intended confidence discipline.
+- **Exit discipline** (`exits.py`): HARD_STOP (≤50% of entry), STOP_LOSS
+  (≥$0.10 adverse), THESIS_INVALIDATED (model EV<0 at current price),
+  TAKE_PROFIT (≥$0.30 gain or price ≥$0.90), evaluated every cycle with
+  reasoning; idempotent DEMO sells; final+verified positions settle instead.
+- **Parsed official NBA ingest** (`sports_data.fetch_official_nba`):
+  stats.nba.com traditional+opponent+advanced merged by TEAM_ID, per-game
+  player stats, scoreboardV2+LineScore quarters verified against finals
+  before `verified=1`. Kalshi market ingest unified for collect+live;
+  conservative both-teams title linking. Injury reports stored verbatim,
+  content-addressed by SHA-256 with retrieval timestamps.
+- **Settlement completion**: totals (push = no settle) and player props
+  (verified `player_game_stats` only) now settle; unverified data never does.
+- **Canonical workflow**: `.github/workflows/hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634.yml`
+  (auth-check first, */15 collect, hourly full pipeline). The ~30 accumulated
+  duplicate workflows from parallel sessions are flagged in
+  `reports/LIMITATIONS.md` for owner consolidation.
+- Strategy IDs versioned to `-v2` with fresh frozen pre-registrations (v1
+  specs remain in the ledger as history). Seed mode still never bets
+  (PROVENANCE hard gate). Sandbox egress to Kalshi/NBA/NWS is blocked, so
+  live behavior is verified by 142 unit tests + mock transport here and by
+  the Actions auth-check workflow with repo secrets — see Issue #37.
+
 ## Start here (new human or agent)
 1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
@@ -18,7 +48,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
 ## Quickstart (offline, no keys, no network)
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q                      # 49 tests
+python -m pytest tests/ -q                      # full suite (142 tests)
 python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
 python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
 ```
