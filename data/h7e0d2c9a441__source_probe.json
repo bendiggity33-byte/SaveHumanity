@@ -1,12 +1,12 @@
 {
-  "probed_at": 1798234547.1508887,
+  "probed_at": 1798234630.697231,
   "results": {
     "espn_nba_scoreboard": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 101843,
-      "latency_ms": 76,
+      "bytes": 102312,
+      "latency_ms": 341,
       "top_keys": [
         "day",
         "events",
@@ -21,7 +21,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 165287,
-      "latency_ms": 40,
+      "latency_ms": 132,
       "top_keys": [
         "abbreviation",
         "children",
@@ -41,7 +41,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 289860,
-      "latency_ms": 49,
+      "latency_ms": 101,
       "top_keys": [
         "events",
         "leagues",
@@ -56,7 +56,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 165474,
-      "latency_ms": 69,
+      "latency_ms": 148,
       "top_keys": [
         "abbreviation",
         "children",
@@ -77,7 +77,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 45992,
-      "latency_ms": 71,
+      "latency_ms": 102,
       "top_keys": [
         "day",
         "events",
@@ -93,7 +93,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 29588,
-      "latency_ms": 76,
+      "latency_ms": 169,
       "top_keys": [
         "day",
         "events",
@@ -108,7 +108,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 873600,
-      "latency_ms": 61,
+      "latency_ms": 131,
       "top_keys": [
         "events",
         "explainer",
@@ -134,7 +134,7 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 425,
-      "latency_ms": 127,
+      "latency_ms": 131,
       "ok": false
     },
     "nws_points": {
@@ -142,7 +142,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 3918,
-      "latency_ms": 84,
+      "latency_ms": 302,
       "top_keys": [
         "@context",
         "geometry",
@@ -157,7 +157,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 12827,
-      "latency_ms": 70,
+      "latency_ms": 238,
       "top_keys": [
         "@context",
         "geometry",
@@ -171,7 +171,7 @@
       "status": 200,
       "content_type": "text/plain; charset=utf-8",
       "bytes": 2197809,
-      "latency_ms": 244,
+      "latency_ms": 347,
       "ok": true
     },
     "ncaa_stats": {
@@ -179,8 +179,197 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 400,
-      "latency_ms": 123,
+      "latency_ms": 195,
       "ok": false
     }
+  },
+  "kalshi": {
+    "simulated": false,
+    "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "key_material": {
+      "present": true,
+      "length": 64,
+      "contains_begin": false,
+      "has_newlines": false,
+      "looks_base64": true,
+      "compact_length": 64
+    },
+    "events_ok": true,
+    "event_count": 200,
+    "series_prefixes": {
+      "KXCITYCHAMPS": 11,
+      "KXGDPYEAR": 7,
+      "KXUSCPIYEAR": 7,
+      "KXNOMGDPGROWTH": 7,
+      "KXU3EOY": 7,
+      "KXLFPRATEEOY": 7,
+      "KXFEDFUNDSYEAR": 7,
+      "KXNFLRETIRE": 7,
+      "KXMLBDEBUT": 5,
+      "KXTRADEDEFICIT": 3,
+      "KXSENATERACE": 3,
+      "KXNCAAFCOACHLEAVE": 3,
+      "KXMLBCAREERHRS": 2,
+      "KXNFLCAREERPASSYDS": 2,
+      "KXPGAFUTURE": 2,
+      "KXNEWROLEGS": 2,
+      "KXBTCD": 2,
+      "KXALSTATELEG": 2,
+      "KXMDSTATELEG": 2,
+      "KXELONMARS": 1,
+      "KXNEXTNATOSECGEN": 1,
+      "KXNEWPOPE": 1,
+      "KXWARMING": 1,
+      "KXMARSVRAIL": 1,
+      "KXERUPTSUPER": 1,
+      "KXCOLONIZEMARS": 1,
+      "KXMILLENNIUMNEXT": 1,
+      "KXMLBCAREERK": 1,
+      "KXPERSONPRESMAM": 1,
+      "KXNEXTDNCCHAIR": 1,
+      "KXPERSONPRESFUENTES": 1,
+      "KXLALEADEROUT": 1,
+      "KXG7LEADEROUT": 1,
+      "KXWCCAREERGOALS": 1,
+      "KXMLBCAREERHITS": 1,
+      "KXNFLCAREERRSHYDS": 1,
+      "KXNFLCAREERRECYDS": 1,
+      "KXNFLENDSTREAK": 1,
+      "KXMILLENNIUMALL": 1,
+      "KXRAMPBREX": 1
+    },
+    "game_event_sample": [
+      {
+        "event_ticker": "KXNCAAFCOACHLEAVE-26LRIL",
+        "title": "When will Lincoln Riley leave USC?",
+        "series_ticker": "KXNCAAFCOACHLEAVE",
+        "markets": [
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26LRIL-010127",
+            "yes_sub_title": "Before Jan 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "0.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26LRIL-020127",
+            "yes_sub_title": "Before Feb 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "0.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26LRIL-010128",
+            "yes_sub_title": "Before Jan 1, 2028",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "0.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNCAAFCOACHLEAVE-26DSWI",
+        "title": "When will Dabo Swinney leave Clemson?",
+        "series_ticker": "KXNCAAFCOACHLEAVE",
+        "markets": [
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-120126",
+            "yes_sub_title": "Before Dec 1, 2026",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "finalized"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-010127",
+            "yes_sub_title": "Before Jan 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-020127",
+            "yes_sub_title": "Before Feb 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26DSWI-010128",
+            "yes_sub_title": "Before Jan 1, 2028",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.9000",
+            "volume_fp": "0.01",
+            "open_interest_fp": "0.01",
+            "status": "active"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNCAAFCOACHLEAVE-26BBEL",
+        "title": "When will Bill Belichick leave North Carolina?",
+        "series_ticker": "KXNCAAFCOACHLEAVE",
+        "markets": [
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-120126",
+            "yes_sub_title": "Before Dec 1, 2026",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "finalized"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-010127",
+            "yes_sub_title": "Before Jan 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-020127",
+            "yes_sub_title": "Before Feb 1, 2027",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.0000",
+            "volume_fp": "0.00",
+            "open_interest_fp": "0.00",
+            "status": "active"
+          },
+          {
+            "ticker": "KXNCAAFCOACHLEAVE-26BBEL-010128",
+            "yes_sub_title": "Before Jan 1, 2028",
+            "yes_bid_dollars": "0.0000",
+            "yes_ask_dollars": "1.0000",
+            "last_price_dollars": "0.9000",
+            "volume_fp": "0.01",
+            "open_interest_fp": "0.01",
+            "status": "active"
+          }
+        ]
+      }
+    ]
   }
 }
