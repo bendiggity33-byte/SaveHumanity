@@ -18,3 +18,8 @@ pre-registration versions after out-of-sample tests.
 ## Cycle 2026-12-25T21:11:39Z
 - `SUG-2026-12-25-OOS` [MARKET_ANCHOR_WEIGHT_INCREASE_REVIEW] ALL: Walk-forward model log-loss 0.701 vs market 0.6598. Expected: Increase market-anchor weight (blend_with_market) until model beats market OOS. Test: Re-run walk-forward; ship only if blended log-loss < both components.
 - Cycle content hash (sha256-16): `aded3fcd1e48bf16`
+
+
+## Cycle 2026-12-25T21:26:23Z
+- `SUG-2026-12-25-OOS` [MARKET_ANCHOR_WEIGHT_INCREASE_REVIEW] ALL: Walk-forward model log-loss 0.701 vs market 0.6598. Expected: Increase market-anchor weight (blend_with_market) until model beats market OOS. Test: Re-run walk-forward; ship only if blended log-loss < both components.
+- Cycle content hash (sha256-16): `2097e41d8b65a714`

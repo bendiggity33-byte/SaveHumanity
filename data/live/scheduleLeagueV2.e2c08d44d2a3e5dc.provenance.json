@@ -1,0 +1,8 @@
+{
+  "bytes": 7774327,
+  "http_status": 200,
+  "retrieved_at": "2026-12-25T21:25:03Z",
+  "sha256": "9386ee8653bacfca89559d169a5345de1fcd0661973bfdd9ad9cd39d4062f1e4",
+  "source_class": "OFFICIAL",
+  "source_url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
+}
