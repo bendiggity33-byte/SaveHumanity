@@ -255,9 +255,35 @@ def execution_path_check(client, settings, live: dict, seen_ids: set[str],
     def score(m: dict) -> int:
         blob = f"{m.get('ticker','')} {m.get('title','')}".upper()
         return sum(1 for t in teams if t in blob)
-    pool.sort(key=lambda m: (-score(m), 0 if "KXNBAGAME" in str(m.get("ticker")) else 1))
+    pool.sort(key=lambda m: (-score(m),
+                             0 if "KXNBAGAME" in str(m.get("ticker")) else 1))
     m = pool[0]
     price = 10                      # deliberately cheap resting bid
+
+    # --- exchange-shard funding: API orders are not funded automatically ----
+    try:
+        shard = int(m.get("exchange_index") or 0)
+    except Exception:
+        shard = 0
+    need_cents = price + 25                      # 1 contract + buffer
+    balances = client.shard_balances()
+    out["shard"] = shard
+    out["shard_balances_before"] = balances
+    if balances and balances.get(shard, 0) >= need_cents:
+        out["funding"] = "already_funded"
+    elif balances:
+        src = max(balances, key=lambda k: balances[k])
+        if src == shard or balances.get(src, 0) < need_cents:
+            out["funding"] = f"no source shard with >= {need_cents}c (source {src})"
+        else:
+            t = client.transfer_between_shards(
+                src, shard, need_cents,
+                client_transfer_id=f"sh-{settings.slate_date}-{shard}")
+            out["funding"] = f"transfer {src}->{shard} {need_cents}c: {t.status}"
+            out["funding_detail"] = t.detail
+            out["shard_balances_after"] = client.shard_balances()
+    else:
+        out["funding"] = "balance breakdown unavailable"
     out.update({"attempted": True, "ticker": m["ticker"], "side": "yes",
                 "price_cents": price, "qty": 1,
                 "market_title": m.get("title", ""),

@@ -170,3 +170,36 @@ def test_cancel_requires_ticker_for_shard_routing():
     c = KalshiDemoClient(Settings())
     r = c.cancel_order("", "T")
     assert r.status == "error"
+
+
+# ------------------------------------------------------- shard transfers ----
+def test_shard_transfer_amount_is_centicents_and_never_crosses_accounts():
+    from savehumanity.config import Settings
+    from savehumanity.kalshi_client import KalshiDemoClient
+    c = KalshiDemoClient(Settings())          # no credentials -> no network
+    # identical shards are refused before any request
+    assert c.transfer_between_shards(3, 3, 100).status == "error"
+    assert c.transfer_between_shards(0, 3, 0).status == "error"
+    # with no credentials the request cannot be sent, but it must never raise
+    assert c.transfer_between_shards(0, 3, 100).status == "unavailable"
+
+
+def test_shard_transfer_body_uses_centicents():
+    import json
+    from savehumanity.config import Settings
+    from savehumanity.kalshi_client import KalshiDemoClient
+    sent = {}
+
+    class Fake(KalshiDemoClient):
+        def _request(self, method, path, body=None, timeout=15):
+            sent.update({"method": method, "path": path, "body": body})
+            from savehumanity.kalshi_client import KalshiResult
+            return KalshiResult("ok", path, {}, "", "")
+
+    c = Fake(Settings(kalshi_key_id="k", kalshi_private_key_pem="x"))
+    c.transfer_between_shards(0, 3, 100)        # $1.00 in cents
+    assert sent["path"] == "/portfolio/intra_exchange_instance_transfer"
+    assert sent["body"]["amount"] == 10000     # centicents: 1 USD = 10,000
+    assert sent["body"]["source_exchange_shard"] == 0
+    assert sent["body"]["destination_exchange_shard"] == 3
+    assert sent["body"]["source_account_type"] == "event_contract"

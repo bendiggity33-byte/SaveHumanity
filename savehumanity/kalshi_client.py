@@ -240,6 +240,54 @@ class KalshiDemoClient:
         return self._request("GET", f"/markets/{ticker}")
     def get_orderbook(self, ticker: str) -> KalshiResult:
         return self._request("GET", f"/markets/{ticker}/orderbook")
+    # --- balances & exchange shards ----------------------------------------
+    # Kalshi splits cash across exchange shards (exchange_index). API orders are
+    # NOT funded automatically, so a shard must hold cash before an order there.
+    def get_balance(self, exchange_index: int | None = None) -> KalshiResult:
+        path = "/portfolio/balance"
+        if exchange_index is not None:
+            path += f"?exchange_index={int(exchange_index)}"
+        return self._request("GET", path)
+
+    def shard_balances(self) -> dict[int, int]:
+        """{exchange_index: balance_cents} from balance_breakdown (best effort)."""
+        r = self.get_balance()
+        out: dict[int, int] = {}
+        if r.status != "ok":
+            return out
+        for row in (r.data.get("balance_breakdown") or []):
+            try:
+                out[int(row.get("exchange_index", 0))] = int(row.get("balance", 0))
+            except Exception:
+                continue
+        if not out and isinstance(r.data.get("balance"), int):
+            out[0] = int(r.data["balance"])
+        return out
+
+    def transfer_between_shards(self, source: int, destination: int,
+                               amount_cents: int,
+                               client_transfer_id: str | None = None) -> KalshiResult:
+        """Move cash between exchange shards of this same account.
+
+        NOTE: `amount` is in CENTICENTS (1 USD = 10,000), not cents.
+        """
+        if source == destination:
+            return KalshiResult("error", "/portfolio/intra_exchange_instance_transfer",
+                                {}, "source and destination shard are identical")
+        if amount_cents <= 0:
+            return KalshiResult("error", "/portfolio/intra_exchange_instance_transfer",
+                                {}, "amount must be positive")
+        body = {
+            "source_exchange_shard": int(source),
+            "destination_exchange_shard": int(destination),
+            "amount": int(amount_cents) * 100,          # centicents
+            "source_account_type": "event_contract",
+            "destination_account_type": "event_contract",
+        }
+        if client_transfer_id:
+            body["client_transfer_id"] = client_transfer_id
+        return self._request("POST", "/portfolio/intra_exchange_instance_transfer", body)
+
     def get_positions(self) -> KalshiResult:
         return self._request("GET", "/portfolio/positions")
     def get_orders(self) -> KalshiResult:

@@ -177,7 +177,7 @@ def discover(client, slate: list[tuple[str, str]], league: str = "NBA",
                        "sample": [{k: m.get(k) for k in
                                    ("ticker", "title", "event_ticker", "status",
                                     "close_time", "yes_bid", "yes_ask", "last_price",
-                                    "volume", "price_ranges")}
+                                    "volume", "price_ranges", "exchange_index")}
                                   for m in found[:6]],
                        "best": (max(quoted, key=lambda m: int(m.get("volume") or 0))
                                 .get("ticker") if quoted else None)})
