@@ -1,6 +1,6 @@
 # WEATHER RESEARCH — FORECASTS, REVISIONS, ACTUALS → PRICES
 
-_Generated 2026-12-25 21:49:45Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 21:53:49Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -12,8 +12,8 @@ _Generated 2026-12-25 21:49:45Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 - Correlation(Δforecast, Δprice): None
 | Revision ts | Δforecast | Δprice (15m) |
 |---|---|---|
-| 1798231785.1878293 | 2.5 | 0.0 |
-| 1798235375.1878293 | -0.7999999999999972 | 0.0 |
+| 1798232028.9106421 | 2.5 | 0.0 |
+| 1798235618.9106421 | -0.7999999999999972 | 0.0 |
 - Interpretation: beta>0 with lag vs forecast timestamps implies slow incorporation (candidate drift signal SH-STRAT-004). Actual-vs-forecast misses resolve threshold contracts non-linearly — always price P(actual>threshold) from the forecast distribution (weather.threshold_prob), never a point forecast.
 
 ## Method

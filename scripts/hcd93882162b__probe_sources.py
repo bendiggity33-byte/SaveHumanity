@@ -67,6 +67,24 @@ def _probe_kalshi() -> dict:
     if client.simulated:
         return info
 
+    # Which create-order endpoint does the demo API accept? Empty payloads only:
+    # this cannot place an order, it just surfaces the validation/404 response.
+    candidates = [
+        "/portfolio/orders",
+        "/portfolio/events/orders",
+        "/portfolio/orders/v2",
+        "/portfolio/order",
+    ]
+    info["order_endpoint_probe"] = {}
+    for path in candidates:
+        resp = client._request_safe("POST", path, {})
+        info["order_endpoint_probe"][path] = {
+            "ok": resp.get("ok"),
+            "http_status": resp.get("http_status"),
+            "error": (resp.get("error") or "")[:200],
+            "body": (resp.get("response_body") or "")[:400],
+        }
+
     ev = client._request_safe("GET", "/events?status=open&limit=200&with_nested_markets=true")
     info["events_ok"] = ev.get("ok")
     if not ev.get("ok"):

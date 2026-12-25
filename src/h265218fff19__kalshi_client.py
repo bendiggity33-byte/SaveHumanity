@@ -168,12 +168,22 @@ class KalshiDemoClient:
         if requests is None:
             raise RuntimeError("requests library required for live demo calls")
         url = self.base_url + path
-        resp = requests.request(
-            method, url, headers=self._headers(method, path),
-            json=payload, timeout=30,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        last_exc: Exception | None = None
+        for attempt in range(4):
+            resp = requests.request(
+                method, url, headers=self._headers(method, path),
+                json=payload, timeout=30,
+            )
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                # The demo key is shared with parallel sessions; back off.
+                time.sleep(1.5 * (2 ** attempt))
+                last_exc = requests.HTTPError(f"{resp.status_code} retried", response=resp)
+                continue
+            resp.raise_for_status()
+            return resp.json()
+        if last_exc:
+            raise last_exc
+        raise RuntimeError("request failed without response")
 
     def _request_safe(self, method: str, path: str, payload: Optional[dict] = None) -> dict:
         """_request that never raises; returns the error where it happened."""
