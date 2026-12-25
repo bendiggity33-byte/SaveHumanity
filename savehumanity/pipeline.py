@@ -228,12 +228,17 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     (artifact_root / "docs").mkdir(parents=True, exist_ok=True)
     summary["reports"] = generate_all_reports(conn, cfg, artifact_root / "reports")
     summary["dashboard"] = generate_dashboard(conn, cfg, artifact_root / "docs")
+    # The ledger entry mutates data/savehumanity.db, so it MUST be sealed
+    # BEFORE the registry is hashed — otherwise the committed registry is
+    # stale the instant a run finishes and the integrity test fails for every
+    # agent that regenerates artifacts (seen 2026-12-25: 724 vs 826 files).
+    append_entry(conn, "pipeline_run", {"mode": mode, "signals": summary["signals"],
+                                        "bets": summary["bets"], "settled": summary["settled"]})
+    conn.commit()
     from .ids import write_registry
     reg = write_registry(artifact_root)
     summary["file_registry_count"] = reg["count"]
     summary["file_registry_collisions"] = reg["collisions"]
-    append_entry(conn, "pipeline_run", {"mode": mode, "signals": summary["signals"],
-                                        "bets": summary["bets"], "settled": summary["settled"]})
     conn.close()
     return summary
 
