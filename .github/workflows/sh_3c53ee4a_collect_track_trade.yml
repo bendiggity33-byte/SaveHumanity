@@ -72,8 +72,12 @@ jobs:
         run: |
           git config user.name "savehumanity-bot (arena-3c53ee4a)"
           git config user.email "bot@users.noreply.github.com"
+          mkdir -p sh_3c53ee4a/data/runtime sh_3c53ee4a/data/official sh_3c53ee4a/data/weather sh_3c53ee4a/reports sh_3c53ee4a/site/data
+          { echo "head=$(git rev-parse --short HEAD)"; git status --porcelain | head -50; } > sh_3c53ee4a/data/runtime/commitback_status.txt || true
           git add sh_3c53ee4a/data/runtime sh_3c53ee4a/data/official sh_3c53ee4a/data/weather sh_3c53ee4a/reports sh_3c53ee4a/site/data || true
+          git diff --cached --stat | tail -20
           git diff --cached --quiet || git commit -m "autonomous loop: ticks/decisions $(date -u +%FT%TZ) [skip ci]"
+          git pull --rebase origin arena/3c53ee4a-savehumanity || true
           git push || echo "push skipped (nothing new or branch protection)"
       - uses: actions/upload-artifact@v4
         if: always()
