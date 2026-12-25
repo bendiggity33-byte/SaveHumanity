@@ -59,3 +59,5 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 | S8 | `.gitignore` contained unresolved merge-conflict markers. | `.gitignore` head. | FIXED in this commit. |
 | S9 | Sandbox cannot reach Kalshi or official sports hosts (TLS EOF / allowlist). Live verification happens only through GitHub Actions. | `curl` to external-api.demo.kalshi.co returned SSL EOF. | Known; by design. |
 
+
+| S10 | Merging `main` (unrelated root commit b0a1e41) brought in `tests/h5b2e8c4d071__test_live_sources.py`, whose 3 tests target a `KalshiDemoClient(force_simulated=...)` API absent on this branch. Marked xfail; owner of that test should reconcile. | pytest output after merge. | OPEN for owner review. |
