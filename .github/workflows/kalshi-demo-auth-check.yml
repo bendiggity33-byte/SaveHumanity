@@ -1,4 +1,4 @@
-# file-uid: 5ac7d569b46f09f7 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 50c629b06ac85c82 (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Kalshi Demo Auth Check (read-only)
 on:
   workflow_dispatch:

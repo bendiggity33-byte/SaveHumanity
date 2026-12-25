@@ -1,4 +1,4 @@
-# file-uid: 84ff3077968a702f (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: bb4872deebefea28 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -185,3 +185,17 @@ def test_espn_injury_rows_status_mapping():
 def test_nba_stats_headers_include_origin():
     assert sports_data._BROWSER_HEADERS["Origin"] == "https://www.nba.com"
     assert sports_data._BROWSER_HEADERS["x-nba-stats-token"] == "true"
+
+
+def test_match_market_concatenated_ticker_and_mascot():
+    markets = [
+        {"ticker": "KXNBAGAME-26DEC26BOSNYK", "event_ticker": "KXNBAGAME-26DEC26BOSNYK",
+         "subtitle": "", "yes_bid_dollars": "0.6100"},
+        {"ticker": "KXNBAGAME-26DEC26LALGSW", "subtitle": "Lakers vs Warriors",
+         "yes_bid_dollars": "0.4500"},
+    ]
+    m1 = live_slate.match_market("BOS", "NYK", "Boston Celtics", "New York Knicks", markets)
+    assert m1 is not None and m1["ticker"].endswith("BOSNYK")
+    m2 = live_slate.match_market("GSW", "LAL", "Golden State Warriors", "Los Angeles Lakers", markets)
+    assert m2 is not None and m2["ticker"].endswith("LALGSW")
+    assert live_slate.match_market("DAL", "MIA", "Dallas Mavericks", "Miami Heat", markets) is None

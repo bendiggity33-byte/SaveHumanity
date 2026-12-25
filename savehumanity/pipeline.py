@@ -1,4 +1,4 @@
-# file-uid: bca38e21c0feb1e9 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 50843e5b59b9d35c (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -595,7 +595,11 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
         schedule_payload=schedule_payload, ratings=ratings, standings=standings,
         injury_rows=injury_rows, kalshi_markets=markets, historical_rows=historical)
     if not slate["games"]:
-        raise RuntimeError(f"ESPN fallback matched no games (skipped {len(meta['skipped'])})")
+        sample = [{"ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
+                   "subtitle": m.get("subtitle"), "yes_sub_title": m.get("yes_sub_title")}
+                  for m in markets[:3]]
+        raise RuntimeError(
+            f"ESPN fallback matched no games (skipped {meta['skipped'][:3]}) markets_seen={len(markets)} sample={sample}")
     from .utils import sha256_hex as _sha
     prov = {"source_url": sports_data.ESPN_NBA_STANDINGS_URL, "source_class": "UNOFFICIAL_FLAGGED_ESPN",
             "retrieved_at": now_iso(), "http_status": 200,

@@ -1,4 +1,4 @@
-# file-uid: 8f55247311c19075 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: f594aa15bc9b36f5 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Build a pipeline-ready slate from fetched OFFICIAL inputs + Kalshi demo markets.
 
 Inputs are already-fetched payloads (schedule, ratings, standings, injury rows,
@@ -39,21 +39,30 @@ def _price_of(m: dict) -> float | None:
     return None
 
 
+def _team_matches(text: str, code: str, name: str) -> bool:
+    """A team matches market text if its tricode appears as a substring
+    (Kalshi tickers concatenate codes, e.g. ...26DEC26BOSNYK), its full name
+    appears, or its unique mascot (last word, e.g. CELTICS) appears."""
+    if code and code.upper() in text:
+        return True
+    if name and name.upper() in text:
+        return True
+    if name and " " in name.strip():
+        mascot = name.strip().split()[-1].upper()
+        if len(mascot) >= 4 and mascot in text:
+            return True
+    return False
+
+
 def match_market(home_code: str, away_code: str, home_name: str, away_name: str,
                  markets: list[dict]) -> dict | None:
-    need_codes = {home_code.upper(), away_code.upper()}
-    need_names = {home_name.upper(), away_name.upper()}
-    best = None
     for m in markets:
         text = _market_text(m)
-        if need_codes.issubset(set(re.findall(r"[A-Z]{2,4}", text))) or need_names.issubset(
-                {text} if False else {n for n in need_names if n in text}):
-            if need_names.issubset({n for n in need_names if n in text}) or need_codes.issubset(
-                    set(re.findall(r"[A-Z]{2,4}", text))):
-                if _price_of(m) is not None:
-                    best = m
-                    break
-    return best
+        if (_team_matches(text, home_code, home_name)
+                and _team_matches(text, away_code, away_name)
+                and _price_of(m) is not None):
+            return m
+    return None
 
 
 def _minutes_share(player_minutes_by_name: dict, player: str) -> float:
