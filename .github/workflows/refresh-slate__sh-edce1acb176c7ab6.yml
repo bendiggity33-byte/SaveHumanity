@@ -1,0 +1,31 @@
+# SH-UID:unique_id('.github/workflows/refresh-slate.yml')
+# Hourly: refresh official schedule/standings/team stats (traditional +
+# opponent + advanced pages re-read), injury PDFs, then rebuild ONLY
+# after freshness+provenance gates are evaluated inside the cycle.
+# Failures are logged in the report; the cycle always continues.
+name: refresh-slate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Refresh official feeds and rebuild (gated inside run-cycle)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m sh8c4f2a9e1b7d6c.cli run-cycle
+      - name: Commit refreshed state/reports/dashboard
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state reports dashboard manifest__sh-59c41c167c0283d3.json || true
+          git diff --cached --quiet || git commit -m "refresh: official slate + gated rebuild [skip ci]"
+          git push || echo "push skipped (branch protections) — artifacts in run log"
