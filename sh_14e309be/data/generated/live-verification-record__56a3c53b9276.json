@@ -1,42 +1,52 @@
 {
  "session": "arena-14e309be-savehumanity",
- "ran_at": "2026-12-25T23:01:40Z",
- "environment": "sandbox",
+ "ran_at": "2026-12-25T23:02:59Z",
+ "environment": "github-actions",
  "espn_anchors": [
   {
    "check": "espn-anchor",
    "label": "HOU",
    "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/10",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "venue_full_name": "Toyota Center (Houston)",
+   "venue_id": "1394",
+   "matches_table": false
   },
   {
    "check": "espn-anchor",
    "label": "PHX",
    "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "venue_full_name": "Mortgage Matchup Center",
+   "venue_id": "1949",
+   "matches_table": true
   },
   {
    "check": "espn-anchor",
    "label": "CIN",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/4",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "venue_full_name": "Paycor Stadium",
+   "venue_id": "3874",
+   "matches_table": true
   },
   {
    "check": "espn-anchor",
    "label": "DET",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/8",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "venue_full_name": "Ford Field",
+   "venue_id": "3727",
+   "matches_table": true
   },
   {
    "check": "espn-anchor",
    "label": "HOU-NFL",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/34",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "venue_full_name": "Reliant Stadium",
+   "venue_id": "3891",
+   "matches_table": true
   }
  ],
  "wikipedia_cross_checks": [
@@ -44,36 +54,41 @@
    "check": "wikipedia-cross",
    "venue": "Chase Center",
    "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Chase_Center",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "delta_m": 19,
+   "within_250m": true
   },
   {
    "check": "wikipedia-cross",
    "venue": "Highmark Stadium",
    "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Highmark_Stadium",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "delta_m": 83,
+   "within_250m": true
   },
   {
    "check": "wikipedia-cross",
    "venue": "Target Center",
    "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Target_Center",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "delta_m": 19,
+   "within_250m": true
   },
   {
    "check": "wikipedia-cross",
    "venue": "Toyota Center",
    "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Toyota_Center",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "delta_m": 10,
+   "within_250m": true
   },
   {
    "check": "wikipedia-cross",
    "venue": "U.S. Bank Stadium",
    "url": "https://en.wikipedia.org/api/rest_v1/page/summary/U.S._Bank_Stadium",
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "delta_m": 0,
+   "within_250m": true
   }
  ],
  "registry_probes": [
@@ -81,41 +96,41 @@
    "check": "registry-probe",
    "id": "nba-teams-list",
    "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams?limit=50",
-   "responds": false,
-   "bytes": 0,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "responds": true,
+   "bytes": 134851,
+   "error": null
   },
   {
    "check": "registry-probe",
    "id": "nba-team-by-id",
    "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/10",
-   "responds": false,
-   "bytes": 0,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "responds": true,
+   "bytes": 20766,
+   "error": null
   },
   {
    "check": "registry-probe",
    "id": "nba-team-stats-site",
    "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/10/statistics?season=2027&seasontype=2",
-   "responds": false,
-   "bytes": 0,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "responds": true,
+   "bytes": 12788,
+   "error": null
   },
   {
    "check": "registry-probe",
    "id": "nba-team-stats-core",
    "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/teams/10/statistics?lang=en",
-   "responds": false,
-   "bytes": 0,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "responds": true,
+   "bytes": 30309,
+   "error": null
   },
   {
    "check": "registry-probe",
    "id": "nba-venues-core",
    "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=50",
-   "responds": false,
-   "bytes": 0,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "responds": true,
+   "bytes": 5310,
+   "error": null
   },
   {
    "check": "registry-probe",
@@ -123,13 +138,12 @@
    "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/10",
    "responds": false,
    "bytes": 0,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "error": "HTTPError: HTTP Error 404: Not Found"
   }
  ],
  "summary": {
   "checks": 16,
-  "passed": 0,
-  "network_reachable": false
- },
- "note": "Network unreachable from this environment \u2014 failures recorded, nothing fabricated (see limitations LIM-SPORTS-EGRESS)."
+  "passed": 9,
+  "network_reachable": true
+ }
 }
