@@ -142,12 +142,22 @@ class KalshiDemoClient:
         signature = self._signer.sign(message.encode())
         return base64.b64encode(signature).decode()
 
+    def _signing_path(self, path: str) -> str:
+        """Kalshi signs the FULL request path, including the /trade-api/v2 prefix
+        and any query string. Signing the bare endpoint is the classic 401
+        INCORRECT_API_KEY_SIGNATURE cause.
+        """
+        from urllib.parse import urlsplit
+
+        parts = urlsplit(self.base_url + path)
+        return parts.path + (f"?{parts.query}" if parts.query else "")
+
     def _headers(self, method: str, path: str) -> dict:
         ts = int(time.time() * 1000)
         return {
             "KALSHI-ACCESS-KEY": self.key_id,
             "KALSHI-ACCESS-TIMESTAMP": str(ts),
-            "KALSHI-ACCESS-SIGNATURE": self._sign(ts, method, path),
+            "KALSHI-ACCESS-SIGNATURE": self._sign(ts, method, self._signing_path(path)),
             "Content-Type": "application/json",
         }
 
