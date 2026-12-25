@@ -725,10 +725,17 @@ def cmd_weather_track(_args) -> int:
             for ev in weather_events[:25]:
                 try:
                     detail = client.get_event(ev.get("event_ticker", ""))
-                except Exception:
+                except Exception as e:
+                    store.log_finding(now_iso(), "weather_track_event_detail_failure", str(e))
                     continue
                 dev = detail.get("event", detail)
-                for m in dev.get("markets", []) or []:
+                # Kalshi puts markets as a SIBLING of event in the detail payload.
+                detail_markets = detail.get("markets") or dev.get("markets") or []
+                store.log_finding(now_iso(), "weather_track_event_detail",
+                                  f"ticker={ev.get('event_ticker')} keys={sorted(detail.keys())} "
+                                  f"category={dev.get('category')} series={dev.get('series_ticker')} "
+                                  f"markets={len(detail_markets)}")
+                for m in detail_markets:
                     for q in normalize_markets({"markets": [m]}):
                         if q.ticker not in seen_t:
                             q.category = str(dev.get("category", q.category))
