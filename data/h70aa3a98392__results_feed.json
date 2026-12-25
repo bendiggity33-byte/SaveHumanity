@@ -1,0 +1,816 @@
+{
+  "_provenance": {
+    "source": "seed",
+    "note": "Per-game result feed: one row per game (date, teams, final score, quarter scores). Live runs fill this from the official league scoreboards and settle only after finals are verified. The BT-* rows are a labelled replay/backtest set with official-shape rows so the method can be tested against known finals offline; they are never presented as verified live results.",
+    "seed_fallback": true,
+    "replay_rows": true
+  },
+  "games": [
+    {
+      "game_id": "BT-NBA-1000",
+      "date": "2026-12-05",
+      "league": "NBA",
+      "home": "MIA",
+      "away": "PHX",
+      "status": "final",
+      "final": {
+        "home": 101,
+        "away": 105
+      },
+      "quarters": {
+        "home": [
+          28,
+          24,
+          25,
+          24
+        ],
+        "away": [
+          27,
+          27,
+          23,
+          28
+        ]
+      },
+      "market_yes_price": 0.37,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNBAGAME-NBA-1000-MIA",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1001",
+      "date": "2026-12-07",
+      "league": "NBA",
+      "home": "GSW",
+      "away": "DEN",
+      "status": "final",
+      "final": {
+        "home": 124,
+        "away": 111
+      },
+      "quarters": {
+        "home": [
+          32,
+          29,
+          30,
+          33
+        ],
+        "away": [
+          33,
+          28,
+          19,
+          31
+        ]
+      },
+      "market_yes_price": 0.56,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNBAGAME-NBA-1001-GSW",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1002",
+      "date": "2026-12-09",
+      "league": "NBA",
+      "home": "LAL",
+      "away": "MIA",
+      "status": "final",
+      "final": {
+        "home": 124,
+        "away": 102
+      },
+      "quarters": {
+        "home": [
+          38,
+          25,
+          39,
+          22
+        ],
+        "away": [
+          33,
+          20,
+          23,
+          26
+        ]
+      },
+      "market_yes_price": 0.47,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNBAGAME-NBA-1002-LAL",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1003",
+      "date": "2026-12-11",
+      "league": "NBA",
+      "home": "MIL",
+      "away": "BOS",
+      "status": "final",
+      "final": {
+        "home": 111,
+        "away": 133
+      },
+      "quarters": {
+        "home": [
+          27,
+          23,
+          33,
+          28
+        ],
+        "away": [
+          40,
+          39,
+          28,
+          26
+        ]
+      },
+      "market_yes_price": 0.61,
+      "market_liquidity_contracts": 310,
+      "market_ticker": "KXNBAGAME-NBA-1003-MIL",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1004",
+      "date": "2026-12-13",
+      "league": "NBA",
+      "home": "DEN",
+      "away": "MIA",
+      "status": "final",
+      "final": {
+        "home": 131,
+        "away": 101
+      },
+      "quarters": {
+        "home": [
+          29,
+          32,
+          37,
+          33
+        ],
+        "away": [
+          23,
+          24,
+          29,
+          25
+        ]
+      },
+      "market_yes_price": 0.56,
+      "market_liquidity_contracts": 420,
+      "market_ticker": "KXNBAGAME-NBA-1004-DEN",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1005",
+      "date": "2026-12-15",
+      "league": "NBA",
+      "home": "PHX",
+      "away": "NYK",
+      "status": "final",
+      "final": {
+        "home": 95,
+        "away": 107
+      },
+      "quarters": {
+        "home": [
+          26,
+          20,
+          22,
+          27
+        ],
+        "away": [
+          32,
+          23,
+          22,
+          30
+        ]
+      },
+      "market_yes_price": 0.46,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNBAGAME-NBA-1005-PHX",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1006",
+      "date": "2026-12-17",
+      "league": "NBA",
+      "home": "LAL",
+      "away": "DEN",
+      "status": "final",
+      "final": {
+        "home": 112,
+        "away": 116
+      },
+      "quarters": {
+        "home": [
+          30,
+          26,
+          27,
+          29
+        ],
+        "away": [
+          32,
+          35,
+          27,
+          22
+        ]
+      },
+      "market_yes_price": 0.55,
+      "market_liquidity_contracts": 240,
+      "market_ticker": "KXNBAGAME-NBA-1006-LAL",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1007",
+      "date": "2026-12-19",
+      "league": "NBA",
+      "home": "NYK",
+      "away": "DEN",
+      "status": "final",
+      "final": {
+        "home": 103,
+        "away": 112
+      },
+      "quarters": {
+        "home": [
+          28,
+          26,
+          23,
+          26
+        ],
+        "away": [
+          25,
+          35,
+          29,
+          23
+        ]
+      },
+      "market_yes_price": 0.41,
+      "market_liquidity_contracts": 420,
+      "market_ticker": "KXNBAGAME-NBA-1007-NYK",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1008",
+      "date": "2026-12-20",
+      "league": "NBA",
+      "home": "BOS",
+      "away": "NYK",
+      "status": "final",
+      "final": {
+        "home": 122,
+        "away": 114
+      },
+      "quarters": {
+        "home": [
+          33,
+          29,
+          27,
+          33
+        ],
+        "away": [
+          29,
+          34,
+          28,
+          23
+        ]
+      },
+      "market_yes_price": 0.52,
+      "market_liquidity_contracts": 420,
+      "market_ticker": "KXNBAGAME-NBA-1008-BOS",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1009",
+      "date": "2026-12-21",
+      "league": "NBA",
+      "home": "MIL",
+      "away": "MIA",
+      "status": "final",
+      "final": {
+        "home": 114,
+        "away": 101
+      },
+      "quarters": {
+        "home": [
+          27,
+          26,
+          30,
+          31
+        ],
+        "away": [
+          27,
+          28,
+          26,
+          20
+        ]
+      },
+      "market_yes_price": 0.49,
+      "market_liquidity_contracts": 310,
+      "market_ticker": "KXNBAGAME-NBA-1009-MIL",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1010",
+      "date": "2026-12-22",
+      "league": "NBA",
+      "home": "PHX",
+      "away": "MIA",
+      "status": "final",
+      "final": {
+        "home": 108,
+        "away": 102
+      },
+      "quarters": {
+        "home": [
+          23,
+          29,
+          28,
+          28
+        ],
+        "away": [
+          27,
+          31,
+          24,
+          20
+        ]
+      },
+      "market_yes_price": 0.53,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNBAGAME-NBA-1010-PHX",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1011",
+      "date": "2026-12-23",
+      "league": "NBA",
+      "home": "MIL",
+      "away": "MIA",
+      "status": "final",
+      "final": {
+        "home": 116,
+        "away": 102
+      },
+      "quarters": {
+        "home": [
+          18,
+          32,
+          29,
+          37
+        ],
+        "away": [
+          23,
+          24,
+          24,
+          31
+        ]
+      },
+      "market_yes_price": 0.56,
+      "market_liquidity_contracts": 560,
+      "market_ticker": "KXNBAGAME-NBA-1011-MIL",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1012",
+      "date": "2026-11-28",
+      "league": "NBA",
+      "home": "NYK",
+      "away": "BOS",
+      "status": "final",
+      "final": {
+        "home": 99,
+        "away": 117
+      },
+      "quarters": {
+        "home": [
+          24,
+          24,
+          21,
+          30
+        ],
+        "away": [
+          28,
+          25,
+          30,
+          34
+        ]
+      },
+      "market_yes_price": 0.35,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNBAGAME-NBA-1012-NYK",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1013",
+      "date": "2026-11-28",
+      "league": "NBA",
+      "home": "BOS",
+      "away": "MIA",
+      "status": "final",
+      "final": {
+        "home": 108,
+        "away": 117
+      },
+      "quarters": {
+        "home": [
+          32,
+          26,
+          28,
+          22
+        ],
+        "away": [
+          28,
+          28,
+          31,
+          30
+        ]
+      },
+      "market_yes_price": 0.48,
+      "market_liquidity_contracts": 560,
+      "market_ticker": "KXNBAGAME-NBA-1013-BOS",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1014",
+      "date": "2026-11-30",
+      "league": "NBA",
+      "home": "MIA",
+      "away": "PHX",
+      "status": "final",
+      "final": {
+        "home": 98,
+        "away": 92
+      },
+      "quarters": {
+        "home": [
+          27,
+          23,
+          30,
+          18
+        ],
+        "away": [
+          22,
+          18,
+          26,
+          26
+        ]
+      },
+      "market_yes_price": 0.61,
+      "market_liquidity_contracts": 560,
+      "market_ticker": "KXNBAGAME-NBA-1014-MIA",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1015",
+      "date": "2026-11-30",
+      "league": "NBA",
+      "home": "GSW",
+      "away": "MIL",
+      "status": "final",
+      "final": {
+        "home": 117,
+        "away": 104
+      },
+      "quarters": {
+        "home": [
+          26,
+          25,
+          32,
+          34
+        ],
+        "away": [
+          21,
+          23,
+          30,
+          30
+        ]
+      },
+      "market_yes_price": 0.39,
+      "market_liquidity_contracts": 310,
+      "market_ticker": "KXNBAGAME-NBA-1015-GSW",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1016",
+      "date": "2026-12-02",
+      "league": "NBA",
+      "home": "MIL",
+      "away": "BOS",
+      "status": "final",
+      "final": {
+        "home": 93,
+        "away": 102
+      },
+      "quarters": {
+        "home": [
+          18,
+          25,
+          25,
+          25
+        ],
+        "away": [
+          27,
+          26,
+          21,
+          28
+        ]
+      },
+      "market_yes_price": 0.71,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNBAGAME-NBA-1016-MIL",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1017",
+      "date": "2026-12-02",
+      "league": "NBA",
+      "home": "GSW",
+      "away": "LAL",
+      "status": "final",
+      "final": {
+        "home": 114,
+        "away": 89
+      },
+      "quarters": {
+        "home": [
+          26,
+          26,
+          38,
+          24
+        ],
+        "away": [
+          18,
+          28,
+          25,
+          18
+        ]
+      },
+      "market_yes_price": 0.7,
+      "market_liquidity_contracts": 560,
+      "market_ticker": "KXNBAGAME-NBA-1017-GSW",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1018",
+      "date": "2026-12-04",
+      "league": "NBA",
+      "home": "DEN",
+      "away": "LAL",
+      "status": "final",
+      "final": {
+        "home": 108,
+        "away": 104
+      },
+      "quarters": {
+        "home": [
+          26,
+          28,
+          25,
+          29
+        ],
+        "away": [
+          27,
+          24,
+          24,
+          29
+        ]
+      },
+      "market_yes_price": 0.46,
+      "market_liquidity_contracts": 420,
+      "market_ticker": "KXNBAGAME-NBA-1018-DEN",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NBA-1019",
+      "date": "2026-12-04",
+      "league": "NBA",
+      "home": "NYK",
+      "away": "PHX",
+      "status": "final",
+      "final": {
+        "home": 113,
+        "away": 117
+      },
+      "quarters": {
+        "home": [
+          31,
+          25,
+          29,
+          28
+        ],
+        "away": [
+          27,
+          31,
+          36,
+          23
+        ]
+      },
+      "market_yes_price": 0.42,
+      "market_liquidity_contracts": 560,
+      "market_ticker": "KXNBAGAME-NBA-1019-NYK",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NFL-2000",
+      "date": "2026-11-16",
+      "league": "NFL",
+      "home": "SF",
+      "away": "BUF",
+      "status": "final",
+      "final": {
+        "home": 32,
+        "away": 22
+      },
+      "quarters": {
+        "home": [
+          7,
+          8,
+          7,
+          10
+        ],
+        "away": [
+          5,
+          5,
+          4,
+          8
+        ]
+      },
+      "market_yes_price": 0.51,
+      "market_liquidity_contracts": 560,
+      "market_ticker": "KXNFLGAME-NFL-2000-SF",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NFL-2001",
+      "date": "2026-11-23",
+      "league": "NFL",
+      "home": "SF",
+      "away": "KC",
+      "status": "final",
+      "final": {
+        "home": 33,
+        "away": 34
+      },
+      "quarters": {
+        "home": [
+          7,
+          8,
+          7,
+          11
+        ],
+        "away": [
+          8,
+          9,
+          7,
+          10
+        ]
+      },
+      "market_yes_price": 0.54,
+      "market_liquidity_contracts": 310,
+      "market_ticker": "KXNFLGAME-NFL-2001-SF",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NFL-2002",
+      "date": "2026-11-30",
+      "league": "NFL",
+      "home": "KC",
+      "away": "SEA",
+      "status": "final",
+      "final": {
+        "home": 27,
+        "away": 14
+      },
+      "quarters": {
+        "home": [
+          6,
+          7,
+          5,
+          9
+        ],
+        "away": [
+          3,
+          3,
+          3,
+          5
+        ]
+      },
+      "market_yes_price": 0.45,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNFLGAME-NFL-2002-KC",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NFL-2003",
+      "date": "2026-12-07",
+      "league": "NFL",
+      "home": "SEA",
+      "away": "BUF",
+      "status": "final",
+      "final": {
+        "home": 21,
+        "away": 25
+      },
+      "quarters": {
+        "home": [
+          5,
+          5,
+          4,
+          7
+        ],
+        "away": [
+          6,
+          6,
+          5,
+          8
+        ]
+      },
+      "market_yes_price": 0.51,
+      "market_liquidity_contracts": 180,
+      "market_ticker": "KXNFLGAME-NFL-2003-SEA",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NFL-2004",
+      "date": "2026-12-14",
+      "league": "NFL",
+      "home": "BUF",
+      "away": "KC",
+      "status": "final",
+      "final": {
+        "home": 38,
+        "away": 20
+      },
+      "quarters": {
+        "home": [
+          9,
+          10,
+          8,
+          11
+        ],
+        "away": [
+          4,
+          5,
+          4,
+          7
+        ]
+      },
+      "market_yes_price": 0.53,
+      "market_liquidity_contracts": 560,
+      "market_ticker": "KXNFLGAME-NFL-2004-BUF",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    },
+    {
+      "game_id": "BT-NFL-2005",
+      "date": "2026-12-21",
+      "league": "NFL",
+      "home": "SEA",
+      "away": "KC",
+      "status": "final",
+      "final": {
+        "home": 31,
+        "away": 19
+      },
+      "quarters": {
+        "home": [
+          7,
+          8,
+          6,
+          10
+        ],
+        "away": [
+          4,
+          5,
+          4,
+          6
+        ]
+      },
+      "market_yes_price": 0.48,
+      "market_liquidity_contracts": 120,
+      "market_ticker": "KXNFLGAME-NFL-2005-SEA",
+      "verified_source": "seed_result_feed",
+      "provenance": "replay of seeded official-shape result feed (not a live pull)"
+    }
+  ]
+}

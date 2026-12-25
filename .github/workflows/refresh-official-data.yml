@@ -14,8 +14,8 @@ jobs:
         run: |
           PYTHONPATH=src python - <<'PY'
           import json, os
-          from savehumanity.official_data import fetch_nba_team_stats, fetch_nba_schedule, fetch_nba_injury_pdfs
-          from savehumanity.provenance import freshness_gate
+          from savehumanity_ea3c7a92.official_data import fetch_nba_team_stats, fetch_nba_schedule, fetch_nba_injury_pdfs
+          from savehumanity_ea3c7a92.provenance import freshness_gate
           results = {}
           for name, fn in [("schedule", fetch_nba_schedule), ("team_stats", fetch_nba_team_stats)]:
               try: results[name] = fn()
@@ -34,7 +34,7 @@ jobs:
         run: |
           if python3 -c "import json,sys; sys.exit(0 if json.load(open('out/official_refresh.json'))['freshness_gate_pass'] else 1)"; then
             echo "Gate passed — running files-mode pipeline"
-            PYTHONPATH=src python -m savehumanity.pipeline --mode files --out-dir out || true
+            PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode files --out-dir out || true
           else
             echo "::warning::Freshness/provenance gate FAILED — rebuild blocked (by design). Sample dashboard remains last-good."
           fi

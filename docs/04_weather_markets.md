@@ -3,7 +3,7 @@
 **Question:** how do forecasts, forecast *revisions*, actuals and surprises
 move Kalshi weather contract prices (e.g. KXHIGHNY daily-high bands)?
 
-**Data model** (`src/savehumanity/weather.py`): forecast snapshots
+**Data model** (`src/savehumanity_ea3c7a92/weather.py`): forecast snapshots
 `{event_ticker, issued_at_utc, forecast_high_f, market_price_usd}` + actuals
 `{event_ticker: actual_high_f}`.
 

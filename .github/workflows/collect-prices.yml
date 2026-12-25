@@ -20,8 +20,8 @@ jobs:
           PYTHONPATH=src python - <<'PY'
           import csv, os, json
           from datetime import datetime, timezone
-          from savehumanity.kalshi_client import KalshiDemoClient
-          from savehumanity.config import SERIES_BY_CATEGORY
+          from savehumanity_ea3c7a92.kalshi_client import KalshiDemoClient
+          from savehumanity_ea3c7a92.config import SERIES_BY_CATEGORY
           c = KalshiDemoClient(); os.makedirs("data/official/price_ticks", exist_ok=True)
           now = datetime.now(timezone.utc); stamp = now.strftime("%Y%m%dT%H%M%SZ")
           path = f"data/official/price_ticks/ticks__{stamp}.csv"; rows=[]; errors=[]

@@ -1,6 +1,6 @@
 # 03 — Trade analysis & strategy development loop
 
-**The living report is `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`**
+**The ea3c7a92 tree's living report is `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md`** (suffixed since the PR#13 integration merge so it never overwrites main's canonical `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`)
 (generated every pipeline run; also rendered on the dashboard Bet surface).
 It contains, per run: ranking tables (trades + event types, ROI/Brier),
 *every* opportunity with per-gate reasoning (accepted and rejected), entry/exit

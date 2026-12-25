@@ -17,17 +17,17 @@ import argparse, csv, json, os, sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
-from savehumanity.simulation import (estimate_game, luck_zscore, market_anchored_prior,
+from savehumanity_ea3c7a92.simulation import (estimate_game, luck_zscore, market_anchored_prior,
     prop_probability, measured_correlation, parlay_price, log_loss, TeamSeason, injury_adjusted_expected_scores)
-from savehumanity.gates import evaluate_gates, decide
-from savehumanity.sizing import size_trade
-from savehumanity.ledger import Ledger
-from savehumanity.price_time import analyze_ticks
-from savehumanity.weather import analyze_weather
-from savehumanity.reports import markdown_report, rank_event_types, performance_questions
-from savehumanity.self_improve import evaluate as self_evaluate
-from savehumanity.sample_data import sample_teams, sample_games, sample_player_props, sample_price_ticks, sample_weather, sample_injury_scenario
-from savehumanity.config import GATE_PASS_FRACTION
+from savehumanity_ea3c7a92.gates import evaluate_gates, decide
+from savehumanity_ea3c7a92.sizing import size_trade
+from savehumanity_ea3c7a92.ledger import Ledger
+from savehumanity_ea3c7a92.price_time import analyze_ticks
+from savehumanity_ea3c7a92.weather import analyze_weather
+from savehumanity_ea3c7a92.reports import markdown_report, rank_event_types, performance_questions
+from savehumanity_ea3c7a92.self_improve import evaluate as self_evaluate
+from savehumanity_ea3c7a92.sample_data import sample_teams, sample_games, sample_player_props, sample_price_ticks, sample_weather, sample_injury_scenario
+from savehumanity_ea3c7a92.config import GATE_PASS_FRACTION
 
 def _now(): return datetime.now(timezone.utc).isoformat()
 
@@ -36,7 +36,7 @@ def run(mode="sample", out_dir="out", execute_demo=False) -> dict:
     live_markets = []
     if mode == "live":
         try:
-            from savehumanity.kalshi_client import KalshiDemoClient
+            from savehumanity_ea3c7a92.kalshi_client import KalshiDemoClient
             c = KalshiDemoClient()
             st = c.exchange_status(); limitations.append(f"Kalshi demo exchange_status OK: {st}")
             for s in ["KXNBAGAME","KXHIGHNY","KXBTCD"]:
@@ -184,7 +184,7 @@ def run(mode="sample", out_dir="out", execute_demo=False) -> dict:
     exec_results = []
     if execute_demo:
         try:
-            from savehumanity.kalshi_client import KalshiDemoClient
+            from savehumanity_ea3c7a92.kalshi_client import KalshiDemoClient
             c = KalshiDemoClient()
             for t in trades:
                 if t["gate_decision"]["allowed"] and t.get("contracts"):
@@ -207,7 +207,8 @@ def run(mode="sample", out_dir="out", execute_demo=False) -> dict:
     with open(os.path.join(out_dir, "dashboard_data.json"), "w") as f: json.dump(dashboard, f, indent=2, default=str)
     with open("dashboard/dashboard_data.json", "w") as f: json.dump(dashboard, f, indent=2, default=str)
     with open(os.path.join(out_dir, "TRADE_ANALYSIS_STRATEGY_RESEARCH.md"), "w") as f: f.write(report_md)
-    with open(os.path.join("reports", "TRADE_ANALYSIS_STRATEGY_RESEARCH.md"), "w") as f: f.write(report_md)
+    # PR#13 integration: suffixed name so this tree never overwrites main's canonical report
+    with open(os.path.join("reports", "TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md"), "w") as f: f.write(report_md)
     # CSVs for audit
     with open(os.path.join(out_dir, "trades_ledger.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["trade_id","pick_id","event_type","home","away","status","settlement","won","entry_price","model_p","disagreement","stake_usd","contracts","published_hash","settlement_stamp_utc","settlement_source"])
@@ -228,7 +229,7 @@ def main():
     ap.add_argument("--auth-check", action="store_true", help="Read-only GET /portfolio/balance with configured demo secrets (CI).")
     a = ap.parse_args()
     if a.auth_check:
-        from savehumanity.kalshi_client import KalshiDemoClient
+        from savehumanity_ea3c7a92.kalshi_client import KalshiDemoClient
         try:
             print(json.dumps(KalshiDemoClient().auth_check(), indent=2, default=str))
         except Exception as e:

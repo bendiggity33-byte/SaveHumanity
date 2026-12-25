@@ -1,15 +1,15 @@
 import os, sys, unittest, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from savehumanity.simulation import (norm_cdf, norm_ppf, estimate_game, TeamSeason, InjuryImpact,
+from savehumanity_ea3c7a92.simulation import (norm_cdf, norm_ppf, estimate_game, TeamSeason, InjuryImpact,
     luck_zscore, market_anchored_prior, prop_probability, parlay_price, measured_correlation, rest_profile, haversine_km)
-from savehumanity.gates import evaluate_gates, decide
-from savehumanity.sizing import size_trade, contracts_for_unit
-from savehumanity.ledger import Ledger
-from savehumanity.hashname import hashed_name, is_windows_safe, export_hashed
-from savehumanity.price_time import analyze_ticks
-from savehumanity.weather import analyze_weather
-from savehumanity.kalshi_client import KalshiDemoClient, KalshiError, sign_request
-from savehumanity.kalshi_ws import parse_ws_message
+from savehumanity_ea3c7a92.gates import evaluate_gates, decide
+from savehumanity_ea3c7a92.sizing import size_trade, contracts_for_unit
+from savehumanity_ea3c7a92.ledger import Ledger
+from savehumanity_ea3c7a92.hashname import hashed_name, is_windows_safe, export_hashed
+from savehumanity_ea3c7a92.price_time import analyze_ticks
+from savehumanity_ea3c7a92.weather import analyze_weather
+from savehumanity_ea3c7a92.kalshi_client import KalshiDemoClient, KalshiError, sign_request
+from savehumanity_ea3c7a92.kalshi_ws import parse_ws_message
 
 class TestSim(unittest.TestCase):
     def test_ppf_cdf_inverse(self):
@@ -111,7 +111,7 @@ if __name__=="__main__":
 
 class TestReportRanking(unittest.TestCase):
     def test_rejected_counterfactual_excluded_from_roi_ranking(self):
-        from savehumanity.reports import rank_event_types, rank_trades
+        from savehumanity_ea3c7a92.reports import rank_event_types, rank_trades
         trades=[
             {"trade_id":"A","event_type":"NBA_full_game","settlement":"SETTLED","stake_usd":10,"entry_price":0.5,"contracts":20,"won":True,"model_p":0.6},
             {"trade_id":"B","event_type":"NBA_full_game","settlement":"SETTLED","stake_usd":0,"entry_price":0.5,"contracts":0,"won":False,"model_p":0.6},

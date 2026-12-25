@@ -10,7 +10,7 @@ Headers `KALSHI-ACCESS-KEY`, `KALSHI-ACCESS-TIMESTAMP` (ms), `KALSHI-ACCESS-SIGN
 Signed string = `timestamp + METHOD + path` where path includes `/trade-api/v2`
 and **excludes the query string**. Ed25519 signs the string directly; RSA uses
 PSS/SHA-256/MGF1-SHA256/salt=32. Timestamp must be within ±30s of Kalshi's clock.
-Implemented in `src/savehumanity/kalshi_client.py:sign_request` — cryptography
+Implemented in `src/savehumanity_ea3c7a92/kalshi_client.py:sign_request` — cryptography
 preferred, openssl CLI fallback (Ed25519 fallback unit-tested with a throwaway key).
 Key type is detected from the parsed key, never from the PEM header.
 
