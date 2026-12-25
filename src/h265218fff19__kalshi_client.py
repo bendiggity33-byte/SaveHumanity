@@ -245,62 +245,83 @@ class KalshiDemoClient:
         ticker: str,
         side: str,
         count: int,
-        yes_price_cents: int,
+        price_dollars: float,
         order_fingerprint: str,
         existing_fingerprints: set[str],
+        *,
+        time_in_force: str = "good_till_canceled",
+        self_trade_prevention: str = "taker_at_cross",
     ) -> dict:
-        """Place a demo order unless its fingerprint already exists.
+        """Place a DEMO order on the v2 create-order endpoint.
 
+        Schema (discovered from the live demo API validation responses, see
+        data/h7e0d2c9a441__source_probe.json):
+            POST /portfolio/events/orders
+            {ticker, side: "bid"|"ask", count: "<decimal string>",
+             price: "<dollars string>", self_trade_prevention_type,
+             time_in_force}
+
+        `side` here is expressed the way a trader thinks about it
+        ("yes"/"no"); "yes" maps to a bid for YES and "no" to an ask.
         Duplicate prevention: the fingerprint (market+side+price+size+
         strategy+date) is checked against the ledger before submission.
         """
         if order_fingerprint in existing_fingerprints:
-            return {"status": "rejected_duplicate", "fingerprint": order_fingerprint}
+            return {"status": "rejected_duplicate", "fingerprint": order_fingerprint, "ok": False}
+
+        api_side = {"yes": "bid", "no": "ask", "bid": "bid", "ask": "ask"}.get(str(side).lower())
+        if api_side is None:
+            return {"status": "rejected_invalid_side", "side": side, "ok": False}
+        if not 0.01 <= price_dollars <= 0.99:
+            return {"status": "rejected_invalid_price", "price": price_dollars, "ok": False}
+
         payload = {
             "ticker": ticker,
-            "action": "buy",
-            "side": side,
-            "count": count,
-            "yes_price": yes_price_cents,
-            "type": "limit",
-            "post_only": True,
+            "side": api_side,
+            "count": f"{int(count)}",
+            "price": f"{price_dollars:.2f}",
+            "time_in_force": time_in_force,
+            "self_trade_prevention_type": self_trade_prevention,
+            "client_order_id": order_fingerprint,
         }
-        response = self._request_safe("POST", "/portfolio/orders", payload) if False else None
-        try:
-            result = self._request("POST", "/portfolio/orders", payload)
-            result = {"ok": True, "data": result}
-        except Exception as exc:
-            status = getattr(getattr(exc, "response", None), "status_code", None)
-            body = None
-            try:
-                body = exc.response.text[:2000]  # type: ignore[union-attr]
-            except Exception:
-                body = None
-            result = {
+        response = self._request_safe("POST", "/portfolio/events/orders", payload)
+        if not response.get("ok"):
+            return {
+                "status": "rejected_api",
                 "ok": False,
-                "error": f"{type(exc).__name__}: {exc}",
-                "http_status": status,
-                "response_body": body,
-                "demo_simulated": self.simulated,
+                "error": response.get("error"),
+                "http_status": response.get("http_status"),
+                "response_body": response.get("response_body"),
                 "fingerprint": order_fingerprint,
+                "ticker": ticker,
+                "side": api_side,
+                "count": int(count),
+                "price_dollars": price_dollars,
+                "demo_simulated": self.simulated,
                 "submitted_at": time.time(),
             }
-            return result
-        result = result["data"]
-        result.update({
+        data = response.get("data") or {}
+        data.update({
             "status": "submitted",
+            "ok": True,
             "fingerprint": order_fingerprint,
             "ticker": ticker,
-            "side": side,
-            "count": count,
-            "yes_price_cents": yes_price_cents,
-            "submitted_at": time.time(),
+            "side": api_side,
+            "count": int(count),
+            "price_dollars": price_dollars,
             "demo_simulated": self.simulated,
+            "submitted_at": time.time(),
+            "endpoint": "/portfolio/events/orders",
         })
-        return result
+        return data
 
     def cancel_order(self, order_id: str) -> dict:
-        return self._request("DELETE", f"/portfolio/orders/{order_id}")
+        """Cancel via the v2 events/orders path, falling back to the v1 path."""
+        for path in (f"/portfolio/events/orders/{order_id}", f"/portfolio/orders/{order_id}"):
+            resp = self._request_safe("DELETE", path)
+            if resp.get("ok"):
+                return {"ok": True, "order_id": order_id, "path": path, "data": resp.get("data")}
+        return {"ok": False, "order_id": order_id, "error": "cancel failed on v1 and v2 paths"}
 
     # -- WebSocket ---------------------------------------------------------
     def ws_subscribe(self, tickers: list[str]) -> dict:

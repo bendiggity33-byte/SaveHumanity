@@ -577,7 +577,7 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             ticker=game.get("market_ticker", gid),
             side="yes",
             count=sizing["contracts"],
-            yes_price_cents=int(round(market_price * 100)),
+            price_dollars=round(market_price, 2),
             order_fingerprint=fp,
             existing_fingerprints=known_fps,
         )
@@ -605,7 +605,12 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
                 "order_http_status": order.get("http_status"),
                 "order_error": order.get("error"),
                 "order_response_body": order.get("response_body"),
-                "order_id": (order.get("order") or {}).get("order_id") if isinstance(order.get("order"), dict) else order.get("order_id"),
+                "order_id": (
+                    (order.get("order") or {}).get("order_id")
+                    if isinstance(order.get("order"), dict)
+                    else (order.get("order_id") or order.get("id"))
+                ),
+                "order_endpoint": order.get("endpoint"),
                 "demo_simulated": order.get("demo_simulated", True),
                 "gates_passed": gate_record["passed_count"],
                 "decision": gate_record["decision"],
