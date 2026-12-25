@@ -1,0 +1,45 @@
+name: sh-14e309be arena + endpoint re-verification
+# Weekly: re-verifies the arena/stadium coordinate table (ESPN anchors,
+# Wikipedia REST cross-checks, OSM objects via registry probes) from a
+# runner with full egress, and re-probes the ESPN endpoint registry.
+# Failures are recorded, never fabricated; renames surface as
+# matches_table=false for review.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1"   # Mondays 07:23 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  reverify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_14e309be/requirements__1494879ba730.txt
+      - name: Run live re-verification collector
+        run: |
+          python -m sh_14e309be collect | tee reverify.json
+          summary=$(python -c "import json;print(json.load(open('reverify.json'))['summary']['passed'])")
+          total=$(python -c "import json;print(json.load(open('reverify.json'))['summary']['checks'])")
+          echo "checks_passed=$summary/$total" >> "$GITHUB_STEP_SUMMARY"
+          cat reverify.json >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Regenerate report with fresh data
+        run: python -m sh_14e309be report
+      - name: Verify naming tree + run tests
+        run: |
+          python -m sh_14e309be verify
+          python -m pytest sh_14e309be/tests -q
+      - name: Commit verification record
+        run: |
+          git config user.name "sh-14e309be-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add sh_14e309be/data/generated sh_14e309be/reports
+          git diff --cached --quiet || git commit -m "sh-14e309be: weekly arena/endpoint re-verification record"
+          git push
