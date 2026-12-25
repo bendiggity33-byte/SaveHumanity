@@ -76,30 +76,30 @@
   "live_in_progress": [
     {
       "game_id": "NFL-20261225-BUF-DEN",
-      "clock": "2Q 2:37",
+      "clock": "2Q 1:17",
       "away_score": 10,
       "home_score": 3,
       "quarter_scores": {
         "Q1": "3-3",
         "Q2": "7-0*"
       },
-      "live_home_win_prob": 0.34,
-      "leader_notes": "Josh Allen 8/15, 65 yds, 1 TD (5-yd TD to Dalton Kincaid); Bo Nix 11/20, 104 yds.",
-      "retrieved_utc": "2026-12-25T22:48:00Z",
-      "source_url": "https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score"
+      "live_home_win_prob": 0.28,
+      "leader_notes": "Josh Allen 8/15, 65 yds, 1 TD (5-yd TD to Dalton Kincaid); Bo Nix 27-yd strike to Troy Franklin to BUF 36 (121 pass yds).",
+      "retrieved_utc": "2026-12-25T23:05:00Z",
+      "source_url": "https://www.vavel.com/en-us/nfl/2026/12/25/1285118-bills-vs-broncos-live-nfl-score-updates-and-touchdowns.html"
     },
     {
       "game_id": "NBA-20261225-PHI-LAL",
-      "clock": "1Q IN_PROGRESS",
-      "away_score": 0,
-      "home_score": 0,
+      "clock": "END Q1",
+      "away_score": 26,
+      "home_score": 39,
       "quarter_scores": {
-        "Q1": "LIVE*"
+        "Q1": "26-39"
       },
-      "live_home_win_prob": 0.62,
-      "leader_notes": "Doncic (quad) & Embiid (ankle) confirmed OUT; LeBron ACTIVE for PHI (record 21st XMAS); Quentin Grimes 14 pts early 1Q (LAL 14-20 FG = 70%).",
-      "retrieved_utc": "2026-12-25T22:55:00Z",
-      "source_url": "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights"
+      "live_home_win_prob": 0.76,
+      "leader_notes": "Doncic OUT (quad + contagious flu, per JJ Redick/The Athletic); Embiid OUT; LeBron ACTIVE for PHI (2 FT). Reaves blitzed (1-3 FG, 2 TOV); Grimes 14 pts (4-4 FG), rest of LAL 8-9 FG.",
+      "retrieved_utc": "2026-12-25T23:05:00Z",
+      "source_url": "https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html"
     }
   ],
   "nfl_dec25_settled_stats": [

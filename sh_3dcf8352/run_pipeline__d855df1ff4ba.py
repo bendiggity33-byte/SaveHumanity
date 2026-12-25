@@ -30,6 +30,7 @@ from sh_3dcf8352.core import (
     injury_pdf_differ__f0afea98083d as ir,
     kalshi_demo_client__9e0bd02262b2 as kdc,
     ledger_and_prereg__28ee404558f2 as lp,
+    live_tracker_and_improvement_log__afea5cc117c5 as lti,
     nba_reference_data__7ddece07ea63 as ref,
     parlay_and_timeprice__baf632a52e79 as pt,
     portfolio_and_injury_flow__8a32299929a6 as pif,
@@ -40,7 +41,7 @@ from sh_3dcf8352.core import (
 )
 
 BASE = REPO_ROOT / "sh_3dcf8352"
-GENERATED_UTC = "2026-12-25T23:02:00Z"
+GENERATED_UTC = "2026-12-25T23:08:00Z"
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -457,6 +458,11 @@ def main() -> int:
     }
     write_json(BASE / "data" / "team_stats_and_weather_regime_snapshot__c201ab51d58d.json", team_weather_snapshot)
 
+    # 10. 24/7 Event Resolution Tracker (YES/NO) & Self-Improvement / Pruned-Ideas Ledger
+    live_tracker_snapshot = lti.compute_tracker_metrics()
+    live_tracker_snapshot["updated_utc"] = GENERATED_UTC
+    write_json(BASE / "data" / "live_tracker_and_improvement_snapshot__069a724b3f80.json", live_tracker_snapshot)
+
     # Persist structured JSON datasets
     write_json(BASE / "data" / "official_results_ledger__28aace6513c3.json", {
         "official_results": ref.OFFICIAL_GAME_RESULTS,
@@ -497,6 +503,7 @@ def main() -> int:
         "portfolio": portfolio_metrics,
         "injury_flow_sims": injury_flow_sims,
         "team_weather_snapshot": team_weather_snapshot,
+        "live_tracker_snapshot": live_tracker_snapshot,
         "player_props": player_props,
         "official_results": ref.OFFICIAL_GAME_RESULTS,
         "injury_diff": injury_diff,
@@ -541,6 +548,9 @@ def main() -> int:
         "portfolio_roi_pct": portfolio_metrics["realized_roi_pct"],
         "recut_matchups": len(recut_matchups),
         "weather_studies": len(tsw.WEATHER_REGIME_BENCHMARKS),
+        "tracked_events": live_tracker_snapshot["total_events_tracked"],
+        "resolved_events_brier": live_tracker_snapshot["mean_brier_resolved"],
+        "sharp_jumps_10c_plus": live_tracker_snapshot["sharp_jump_count"],
         "poisson_prop_wins": f"{self_improve_results['discrete_prop_poisson_vs_gaussian']['poisson_wins']}/{self_improve_results['discrete_prop_poisson_vs_gaussian']['total_tested']}",
         "manifest_total_files": manifest["total_files"],
         "all_windows_safe": manifest["all_windows_safe"],

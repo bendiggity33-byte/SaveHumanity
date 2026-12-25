@@ -211,6 +211,47 @@ def build_trade_analysis_md(ctx: dict[str, Any]) -> str:
         lines.append(
             f"| **{ca['asset_class']}** | {ca['horizon_decay_profile']} | {ca['typical_catalyst_jump_usd']} | {ca['round_trip_fee_drag_usd']} | {ca['recommended_execution']} |"
         )
+    lts = ctx["live_tracker_snapshot"]
+    reg = lts["improvement_registry"]
+    lines += [
+        "",
+        "## 8H. 24/7 Live Event Resolution Lifecycle & Realized Brier Score",
+        "",
+        f"- **Tracked Events:** `{lts['total_events_tracked']}` (`{lts['resolved_count']}` resolved YES/NO, `{lts['open_count']}` OPEN) · **Realized Brier Score (Resolved):** `{lts['mean_brier_resolved']}` · **Sharp Jumps (`≥ $0.10`):** `{lts['sharp_jump_count']}`",
+        "",
+        "| Event ID | Category | Contract | Status | Pre-Event ($) | Latest ($) | Jumps ≥$0.10 | Avg Vol/√min | Catalyst |",
+        "|---|---|---|---|---:|---:|---:|---:|---|",
+    ]
+    for es in lts["event_summaries"]:
+        lines.append(
+            f"| `{es['event_id']}` | {es['category']} | {es['contract']} | `{es['status']}` | ${es['pre_event_p_usd']:.3f} | ${es['latest_p_usd']:.3f} | {es['sharp_jumps_10c_plus']} | {es['avg_realized_vol_per_sqrt_min']:.4f} | [Link]({es['catalyst_url']}) |"
+        )
+    lines += [
+        "",
+        "## 8I. Self-Improvement Registry — Kept vs. Pruned vs. Proposed Experiments",
+        "",
+        "### Kept / Implemented High-Performing Changes",
+        "| ID | Change | Measured Impact | Status |",
+        "|---|---|---|---|",
+    ]
+    for k in reg["kept_implemented"]:
+        lines.append(f"| `{k['id']}` | {k['change']} | {k['measured_impact']} | `{k['status']}` |")
+    lines += [
+        "",
+        "### Pruned / Removed Low-Performing Ideas",
+        "| ID | Removed Idea | Why Pruned |",
+        "|---|---|---|",
+    ]
+    for pr in reg["pruned_removed"]:
+        lines.append(f"| `{pr['id']}` | {pr['idea']} | {pr['why_removed']} |")
+    lines += [
+        "",
+        "### Proposed Next Experiments (For Manual Review)",
+        "| ID | Proposal | Priority |",
+        "|---|---|---|",
+    ]
+    for ex in reg["proposed_next_experiments"]:
+        lines.append(f"| `{ex['id']}` | {ex['proposal']} | `{ex['priority']}` |")
     lines += [
         "",
         "## 9. Critical Questions to Answer to Significantly Increase Performance",
@@ -520,6 +561,23 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
         for wh in tws["weather_horizon_sensitivity"]
     )
 
+    lts = ctx["live_tracker_snapshot"]
+    tracker_rows = "\n".join(
+        f"<tr><td><code>{_esc(es['event_id'])}</code></td><td>{_esc(es['category'])}</td><td><b>{_esc(es['contract'])}</b></td>"
+        f"<td><span class='badge badge-{'ok' if 'RESOLVED_YES' in es['status'] else 'warn'}'>{_esc(es['status'])}</span></td>"
+        f"<td>${es['pre_event_p_usd']:.3f} → ${es['latest_p_usd']:.3f}</td><td>{es['sharp_jumps_10c_plus']}</td>"
+        f"<td>{es['avg_realized_vol_per_sqrt_min']:.4f}</td><td><a href='{_esc(es['catalyst_url'])}' target='_blank' rel='noopener'>Link ↗</a></td></tr>"
+        for es in lts["event_summaries"]
+    )
+    kept_rows = "\n".join(
+        f"<tr><td><code>{_esc(k['id'])}</code></td><td><b>{_esc(k['change'])}</b></td><td>{_esc(k['measured_impact'])}</td><td><span class='badge badge-ok'>{_esc(k['status'])}</span></td></tr>"
+        for k in lts["improvement_registry"]["kept_implemented"]
+    )
+    pruned_rows = "\n".join(
+        f"<tr><td><code>{_esc(pr['id'])}</code></td><td><b>{_esc(pr['idea'])}</b></td><td>{_esc(pr['why_removed'])}</td></tr>"
+        for pr in lts["improvement_registry"]["pruned_removed"]
+    )
+
     gate_detail_blocks = []
     for t in ctx["trade_journal"]:
         g_trs = "".join(
@@ -602,7 +660,7 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       <div class="card"><div class="muted">Standardized Sizing Cap</div><div class="kpi">1.00 Unit</div><div class="muted">Quarter-Kelly × disagreement × gate ratio</div></div>
       <div class="card"><div class="muted">Paper Portfolio Record</div><div class="kpi pos">{ctx['portfolio']['wins']}-{ctx['portfolio']['losses']} ({ctx['portfolio']['realized_roi_pct']:+.1f}%)</div><div class="muted">{ctx['portfolio']['realized_pnl_units']:+.3f} u realized · {ctx['portfolio']['open_exposure_units']:.3f} u open (n={ctx['portfolio']['settled_count']} small sample)</div></div>
     </div>
-    <div class="surface-banner banner-proj">LIVE &amp; SETTLED UPDATE — <b>GB@CHI Under 48.0 (10/10)</b>: WIN (+0.329 u, Final 21–19, Total 40) · <b>MIA@BOS BOS ML (8/10=80%)</b>: WIN (+0.080 u, Final 131–85) · <b>BUF@DEN</b> live 2Q 2:37: BUF 10–3 · <b>Kalshi V2</b> read-host split + <code>/portfolio/events/orders</code> implemented!</div>
+    <div class="surface-banner banner-proj">LIVE &amp; SETTLED UPDATE — <b>GB@CHI Under 48.0 (10/10)</b>: WIN (+0.329 u, Final 21–19, Total 40) · <b>MIA@BOS BOS ML (8/10=80%)</b>: WIN (+0.080 u, Final 131–85) · <b>PHI@LAL End Q1</b>: LAL 39–26 PHI (Doncic Out+Flu; Grimes 14 pts) · <b>BUF@DEN</b> 2Q 1:17: BUF 10–3 · <b>Resolved Brier:</b> {lts['mean_brier_resolved']}</div>
     <div class="card">
       <h2>Ranked Trades — Paper Simulation &amp; Top Pending Signals</h2>
       <div class="table-wrap"><table><thead><tr><th>Trade ID</th><th>Event Type</th><th>Selection</th><th>Decision</th><th>Gates</th><th>Price</th><th>Units</th><th>PnL / ROI</th><th>Reasoning</th></tr></thead><tbody>{bet_rows}</tbody></table></div>
@@ -630,6 +688,17 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       </ul>
       <h3>Quantitative Gate-Threshold Sweep (<code>OOS_SIM_BENCHMARK</code>, n=1,000 events)</h3>
       <div class="table-wrap"><table><thead><tr><th>Cutoff</th><th>Min Gates</th><th>Trades</th><th>Win Rate</th><th>Total PnL</th><th>Avg ROI</th><th>Sharpe Proxy</th></tr></thead><tbody>{sweep_rows}</tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Self-Improvement Registry — Kept vs. Pruned Ideas</h2>
+      <h3>Kept / Implemented High-Performing Changes</h3>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Change</th><th>Measured Impact</th><th>Status</th></tr></thead><tbody>{kept_rows}</tbody></table></div>
+      <h3 style="margin-top:14px">Pruned / Removed Low-Performing Ideas</h3>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Removed Idea</th><th>Why Pruned</th></tr></thead><tbody>{pruned_rows}</tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>24/7 Event Resolution Lifecycle Tracker (YES / NO / OPEN · Realized Brier: {lts['mean_brier_resolved']})</h2>
+      <div class="table-wrap"><table><thead><tr><th>Event ID</th><th>Category</th><th>Contract</th><th>Status</th><th>Price Move</th><th>Jumps ≥$0.10</th><th>Vol/√min</th><th>Source</th></tr></thead><tbody>{tracker_rows}</tbody></table></div>
     </div>
   </section>
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "namespace": "savehumanity-3dcf8352",
-  "total_files": 31,
+  "total_files": 33,
   "all_windows_safe": true,
   "all_uid_tagged": true,
   "issues": {},
@@ -47,10 +47,18 @@
       "windows_safe": true
     },
     {
+      "relative_path": "sh_3dcf8352/core/live_tracker_and_improvement_log__afea5cc117c5.py",
+      "filename": "live_tracker_and_improvement_log__afea5cc117c5.py",
+      "bytes": 11032,
+      "content_sha256": "c9dc3fb8a6cf65d89054f4e007cec79822e4a8cf2adbc9bc39dfdde00bbea8e4",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
       "relative_path": "sh_3dcf8352/core/nba_reference_data__7ddece07ea63.py",
       "filename": "nba_reference_data__7ddece07ea63.py",
-      "bytes": 37620,
-      "content_sha256": "24dcfe6bed4f6b733116a47b500d050307ae4645d25c887e11537578e1ef85d3",
+      "bytes": 37763,
+      "content_sha256": "2c3ff054fef36dcf5d395ca1831d89acc2667f2f4091cd7df834aea97ba18ee7",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -73,8 +81,8 @@
     {
       "relative_path": "sh_3dcf8352/core/report_and_dashboard_builder__0edd0cad6b65.py",
       "filename": "report_and_dashboard_builder__0edd0cad6b65.py",
-      "bytes": 58627,
-      "content_sha256": "f56ec2879069c10b266bff102c19029d89aeccacfd6c25e9b0d3e8c92d87f0c7",
+      "bytes": 62755,
+      "content_sha256": "51eb7894e33e0cf2e1589cb5f379658cc1e41228ea7172a9f54d54f59f97d9ac",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -105,8 +113,8 @@
     {
       "relative_path": "sh_3dcf8352/dashboard/dashboard_index__6dbb781b99a6.html",
       "filename": "dashboard_index__6dbb781b99a6.html",
-      "bytes": 60380,
-      "content_sha256": "6d079eff9373ec5b919fb52481255bfd236ca0027cf8b510202b128d167665bd",
+      "bytes": 66054,
+      "content_sha256": "3508fdb381558058e481ac536ed3384711d21dd1340721effa528d4ede65b5c7",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -130,7 +138,15 @@
       "relative_path": "sh_3dcf8352/data/kalshi_weather_research__eec3c37cea6f.json",
       "filename": "kalshi_weather_research__eec3c37cea6f.json",
       "bytes": 4502,
-      "content_sha256": "fe998600b8748fa0fa5fe152900130350af0f4f41494d2c5afdece880706de05",
+      "content_sha256": "caedd6f120f43063a73f7f0e2e0874cd9ec023609ba3084552b33c23561c672c",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/live_tracker_and_improvement_snapshot__069a724b3f80.json",
+      "filename": "live_tracker_and_improvement_snapshot__069a724b3f80.json",
+      "bytes": 9273,
+      "content_sha256": "655fac2bc8e07ae79a2278a7ff92101b7e337a1debf21ff414a4f5842a45d20a",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -145,8 +161,8 @@
     {
       "relative_path": "sh_3dcf8352/data/official_results_ledger__28aace6513c3.json",
       "filename": "official_results_ledger__28aace6513c3.json",
-      "bytes": 7656,
-      "content_sha256": "a76a9e49515905741df92f7f737aaf335c4cf3e0a42fa8d23b7ec76c1a420f81",
+      "bytes": 7799,
+      "content_sha256": "e2d793626fef9b5e13df05ceed93f5b56bc954f2e9ea48c542c1e155785a41e3",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -154,7 +170,7 @@
       "relative_path": "sh_3dcf8352/data/portfolio_and_injury_flow_snapshot__627ea997a1ab.json",
       "filename": "portfolio_and_injury_flow_snapshot__627ea997a1ab.json",
       "bytes": 3254,
-      "content_sha256": "765593d474ae561ab2057af9f8cf524cb604ba0eceaf4c2d2b5382ecf127a0d2",
+      "content_sha256": "b77c95c179ea80d61d785375cbdcfb2209d1fca4716a77e543b9a8082fc38b2e",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -170,7 +186,7 @@
       "relative_path": "sh_3dcf8352/data/team_stats_and_weather_regime_snapshot__c201ab51d58d.json",
       "filename": "team_stats_and_weather_regime_snapshot__c201ab51d58d.json",
       "bytes": 11946,
-      "content_sha256": "2b4dfe75840ddb56e6e9d34dc2279eb86825af4686d21bafce539b40a22fab7b",
+      "content_sha256": "9e59b7318ffb8e456aaf835590576b9d0d468ec90fed31f27474de1b339e0abd",
       "uid_tagged": true,
       "windows_safe": true
     },
@@ -218,39 +234,39 @@
       "relative_path": "sh_3dcf8352/reports/flagged_and_limitations__8ec05476bd87.md",
       "filename": "flagged_and_limitations__8ec05476bd87.md",
       "bytes": 4716,
-      "content_sha256": "3b188766f671d65391247ddc055f83a77799969fa827a4848f010bdc0e27c60a",
+      "content_sha256": "0455417595d9b5a9e96239251dbf034b02e7465bec8920e868ad9e7ba8891f24",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/reports/gameday_props_price_time_report__5fa19e160402.md",
       "filename": "gameday_props_price_time_report__5fa19e160402.md",
-      "bytes": 9093,
-      "content_sha256": "5c11b0b11091e1d1fd68fd03440832063eacf4c6bd8cd2bccfbf5c2f36bc79c7",
+      "bytes": 9236,
+      "content_sha256": "9c39097593e8c33d160a8376ef10ca529d2b0ba97f31a6905ff059acf1ba9ba3",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/reports/trade_analysis_strategy_report__3482325fb70a.md",
       "filename": "trade_analysis_strategy_report__3482325fb70a.md",
-      "bytes": 28004,
-      "content_sha256": "5cbc4c2ab4e5419dfa39c4ae85830827aced63718afaf4299971ca1ae35708fc",
+      "bytes": 32230,
+      "content_sha256": "3551a44ac61392d070182348939c4c9579305081b3dfdd8f0ed8366e66218b79",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/run_pipeline__d855df1ff4ba.py",
       "filename": "run_pipeline__d855df1ff4ba.py",
-      "bytes": 28665,
-      "content_sha256": "94879eac041db18db2aa07ec6473dcbb663b023cc232605d6c5042b18554b17a",
+      "bytes": 29327,
+      "content_sha256": "4ee15960bdc20689ce685c62a1e90e6154cff5133d6d38af05011d64584e54b3",
       "uid_tagged": true,
       "windows_safe": true
     },
     {
       "relative_path": "sh_3dcf8352/tests/test_suite__5e96af9401b1.py",
       "filename": "test_suite__5e96af9401b1.py",
-      "bytes": 13146,
-      "content_sha256": "09c3b277cace2eb37fc48f328e71778e4fb61d54862376af0c335a29f03a0b10",
+      "bytes": 13718,
+      "content_sha256": "105548ce9384d775b0251f1cfab35409ed61100e926e4bc6060c109cd93c3db9",
       "uid_tagged": true,
       "windows_safe": true
     }

@@ -46,7 +46,8 @@
 | Self-Improvement Backtest & Poisson Prop Engine | `self_improve_backtest__479e0cc946c3.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/self_improve_backtest__479e0cc946c3.py) |
 | Portfolio Tracker (V2) & In-Game Injury Flow Simulator | `portfolio_and_injury_flow__8a32299929a6.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/portfolio_and_injury_flow__8a32299929a6.py) |
 | 3-Table NBA Ratings Re-Cut & Weather Regime Analyzer | `team_stats_and_weather_regime__e4298bf08890.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/team_stats_and_weather_regime__e4298bf08890.py) |
-| Pytest Verification Suite (17/17 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
+| 24/7 Event Resolution Tracker & Improvement Registry | `live_tracker_and_improvement_log__afea5cc117c5.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/live_tracker_and_improvement_log__afea5cc117c5.py) |
+| Pytest Verification Suite (18/18 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
 
 ---
 
@@ -63,6 +64,7 @@
 | Self-Improvement Backtest Results (`OOS_SIM_BENCHMARK`) | `self_improve_backtest_results__81cd5204fb18.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/self_improve_backtest_results__81cd5204fb18.json) |
 | Portfolio KPIs & Injury Flow Simulation Snapshot | `portfolio_and_injury_flow_snapshot__627ea997a1ab.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/portfolio_and_injury_flow_snapshot__627ea997a1ab.json) |
 | 3-Table NBA Ratings Re-Cut & Weather Regime Snapshot | `team_stats_and_weather_regime_snapshot__c201ab51d58d.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/team_stats_and_weather_regime_snapshot__c201ab51d58d.json) |
+| 24/7 Event Resolution Tracker & Improvement Snapshot | `live_tracker_and_improvement_snapshot__069a724b3f80.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/live_tracker_and_improvement_snapshot__069a724b3f80.json) |
 | Windows-Safe SHA-256 UID File Manifest | `uid_file_manifest__b90837a5da89.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/uid_file_manifest__b90837a5da89.json) |
 | Pre-Reg: NBA Sim Edge v1 | `prereg_nba_sim_edge_v1__7d5557bc0965.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nba_sim_edge_v1__7d5557bc0965.json) |
 | Pre-Reg: NFL Wind Under v1 | `prereg_nfl_wind_under_v1__258ba802d417.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nfl_wind_under_v1__258ba802d417.json) |
@@ -113,3 +115,4 @@
 - OddsReference (Apr 2026) — 804,248 Weather Trade Convergence & Fee Study: https://oddsreference.com/predictions/research/weather-price-convergence
 - kalshi-weather Regime Compression Backtest (2022–2026): https://github.com/Deivid-Negoita/kalshi-weather
 - HoopLifeNBA 2026-27 Advanced Team Stats: https://app.hooplifenba.com/nba/stats/teams?view=advanced
+- Yahoo Sports Live — PHI @ LAL End Q1 (LAL 39–26, Doncic Out + Flu): https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html

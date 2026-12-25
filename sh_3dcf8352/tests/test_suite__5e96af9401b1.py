@@ -22,6 +22,7 @@ from sh_3dcf8352.core import (
     injury_pdf_differ__f0afea98083d as ir,
     kalshi_demo_client__9e0bd02262b2 as kdc,
     ledger_and_prereg__28ee404558f2 as lp,
+    live_tracker_and_improvement_log__afea5cc117c5 as lti,
     nba_reference_data__7ddece07ea63 as ref,
     parlay_and_timeprice__baf632a52e79 as pt,
     portfolio_and_injury_flow__8a32299929a6 as pif,
@@ -306,6 +307,20 @@ def test_three_table_nba_recut_and_weather_maker_fee_math() -> None:
     assert t12["maker_net_ev_usd"] > 0
     assert len(tsw.WEATHER_REGIME_BENCHMARKS) >= 4
     assert len(tsw.CROSS_ASSET_TIME_PRICE_MATRIX) >= 4
+
+
+def test_live_tracker_brier_sharp_jumps_and_improvement_registry() -> None:
+    snap = lti.compute_tracker_metrics()
+    assert snap["total_events_tracked"] >= 7
+    assert snap["resolved_count"] >= 4
+    assert snap["open_count"] >= 3
+    assert 0.0 < snap["mean_brier_resolved"] < 0.30
+    assert snap["sharp_jump_count"] >= 5
+    reg = snap["improvement_registry"]
+    assert len(reg["kept_implemented"]) >= 5
+    assert len(reg["pruned_removed"]) >= 5
+    assert len(reg["proposed_next_experiments"]) >= 4
+
 
 
 

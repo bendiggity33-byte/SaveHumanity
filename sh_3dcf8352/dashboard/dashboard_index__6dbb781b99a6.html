@@ -41,7 +41,7 @@
 <header>
   <div>
     <h1>SaveHumanity — Autonomous Research, Simulation &amp; Kalshi Demo Audit</h1>
-    <div class="sub">Session namespace: <code>sh_3dcf8352</code> · Branch: <code>arena/3dcf8352-savehumanity</code> · Snapshot: <code>2026-12-25T23:02:00Z</code></div>
+    <div class="sub">Session namespace: <code>sh_3dcf8352</code> · Branch: <code>arena/3dcf8352-savehumanity</code> · Snapshot: <code>2026-12-25T23:08:00Z</code></div>
   </div>
   <div class="pills">
     <span class="pill pill-demo">KALSHI DEMO ONLY (Ed25519)</span>
@@ -66,7 +66,7 @@
       <div class="card"><div class="muted">Standardized Sizing Cap</div><div class="kpi">1.00 Unit</div><div class="muted">Quarter-Kelly × disagreement × gate ratio</div></div>
       <div class="card"><div class="muted">Paper Portfolio Record</div><div class="kpi pos">2-0 (+78.2%)</div><div class="muted">+0.409 u realized · 0.442 u open (n=2 small sample)</div></div>
     </div>
-    <div class="surface-banner banner-proj">LIVE &amp; SETTLED UPDATE — <b>GB@CHI Under 48.0 (10/10)</b>: WIN (+0.329 u, Final 21–19, Total 40) · <b>MIA@BOS BOS ML (8/10=80%)</b>: WIN (+0.080 u, Final 131–85) · <b>BUF@DEN</b> live 2Q 2:37: BUF 10–3 · <b>Kalshi V2</b> read-host split + <code>/portfolio/events/orders</code> implemented!</div>
+    <div class="surface-banner banner-proj">LIVE &amp; SETTLED UPDATE — <b>GB@CHI Under 48.0 (10/10)</b>: WIN (+0.329 u, Final 21–19, Total 40) · <b>MIA@BOS BOS ML (8/10=80%)</b>: WIN (+0.080 u, Final 131–85) · <b>PHI@LAL End Q1</b>: LAL 39–26 PHI (Doncic Out+Flu; Grimes 14 pts) · <b>BUF@DEN</b> 2Q 1:17: BUF 10–3 · <b>Resolved Brier:</b> 0.2099</div>
     <div class="card">
       <h2>Ranked Trades — Paper Simulation &amp; Top Pending Signals</h2>
       <div class="table-wrap"><table><thead><tr><th>Trade ID</th><th>Event Type</th><th>Selection</th><th>Decision</th><th>Gates</th><th>Price</th><th>Units</th><th>PnL / ROI</th><th>Reasoning</th></tr></thead><tbody><tr><td><code>TRD-NFL-20261225-GB-CHI-U48</code></td><td>NFL Weather Total</td><td><b>GB@CHI Under 48.0 (20 mph wind)</b></td><td><span class='badge badge-ok'>ACCEPTED_PAPER_DEMO</span></td><td>10/10 (100%)</td><td>$0.523</td><td>0.361 u</td><td class='pos'>+0.329 u (+91.1%)</td><td>20 mph wind -&gt; Total 40 vs 48.0 WIN</td></tr>
@@ -115,6 +115,31 @@
 <tr><td><b>75%</b></td><td>8/10</td><td>420</td><td>52.86%</td><td class='pos'>+18.55 u</td><td>+4.42%</td><td>+0.87</td></tr>
 <tr><td><b>80%</b></td><td>8/10</td><td>420</td><td>52.86%</td><td class='pos'>+18.55 u</td><td>+4.42%</td><td>+0.87</td></tr>
 <tr><td><b>90%</b></td><td>9/10</td><td>223</td><td>52.47%</td><td class='pos'>+11.45 u</td><td>+5.14%</td><td>+0.73</td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Self-Improvement Registry — Kept vs. Pruned Ideas</h2>
+      <h3>Kept / Implemented High-Performing Changes</h3>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Change</th><th>Measured Impact</th><th>Status</th></tr></thead><tbody><tr><td><code>IMP-001</code></td><td><b>Exact Poisson CDF for low-mean discrete player props (AST, 3PM)</b></td><td>Won 3/4 OOS count-prop benchmarks; eliminated impossible negative tails</td><td><span class='badge badge-ok'>ACTIVE</span></td></tr>
+<tr><td><code>IMP-002</code></td><td><b>Pinned NBA HCA to measured 55.4% home-win rate (679/1,225)</b></td><td>Log-loss improved 0.62759 -&gt; 0.62425 (+0.00335); Brier improved 0.21929 -&gt; 0.21787</td><td><span class='badge badge-ok'>ACTIVE</span></td></tr>
+<tr><td><code>IMP-003</code></td><td><b>Market-anchored prior (blend weighted by measured OOS log-loss)</b></td><td>Log-loss improved 0.61900 -&gt; 0.60345 (+0.01554); w_model=0.486 / w_market=0.514</td><td><span class='badge badge-ok'>ACTIVE</span></td></tr>
+<tr><td><code>IMP-004</code></td><td><b>Kalshi Dec 2026 V2 host split (GET -&gt; external-api-read) + post_only limit-order builder</b></td><td>Eliminates deprecated /portfolio/orders 404s &amp; saves ~$0.022/contract vs taker fees</td><td><span class='badge badge-ok'>ACTIVE</span></td></tr>
+<tr><td><code>IMP-005</code></td><td><b>Hard luck z-score guard (|z| &lt;= 1.96) + tamper-evident SHA-256 pre-tip ledger</b></td><td>Prevents chasing lucky teams &amp; guarantees zero post-hoc pick editing</td><td><span class='badge badge-ok'>ACTIVE</span></td></tr></tbody></table></div>
+      <h3 style="margin-top:14px">Pruned / Removed Low-Performing Ideas</h3>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Removed Idea</th><th>Why Pruned</th></tr></thead><tbody><tr><td><code>PRN-001</code></td><td><b>Gaussian continuous CDF on low-mean AST / 3PM count props</b></td><td>Assigns probability mass to negative outcomes and misprices tail lines vs Poisson</td></tr>
+<tr><td><code>PRN-002</code></td><td><b>Unconstrained free-fitted +3.2 pt home-court advantage</b></td><td>Overstates modern NBA home edge vs 55.4% measured rate; hurt OOS log-loss by -0.00335</td></tr>
+<tr><td><code>PRN-003</code></td><td><b>Standalone NWS delta betting on Regime-C weather ladders using taker orders</b></td><td>2026 spreads fell to 4.9c; standalone NWS edge decayed to -1.5c (t=-4.1) &amp; taker fees exceed move</td></tr>
+<tr><td><code>PRN-004</code></td><td><b>Legacy POST /portfolio/orders &amp; market orders</b></td><td>Market orders removed Feb 2026; legacy orders endpoint sunset June 2026</td></tr>
+<tr><td><code>PRN-005</code></td><td><b>Publishing a single blended rating as the headline signal</b></td><td>Hides estimator disagreement and masks model fragility during injury shocks</td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>24/7 Event Resolution Lifecycle Tracker (YES / NO / OPEN · Realized Brier: 0.2099)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Event ID</th><th>Category</th><th>Contract</th><th>Status</th><th>Price Move</th><th>Jumps ≥$0.10</th><th>Vol/√min</th><th>Source</th></tr></thead><tbody><tr><td><code>NFL-20261224-HOU-PHI</code></td><td>NFL</td><td><b>HOU @ PHI — HOU Win</b></td><td><span class='badge badge-ok'>RESOLVED_YES</span></td><td>$0.460 → $1.000</td><td>2</td><td>0.0273</td><td><a href='https://www.espn.com/nfl/game/_/gameId/401873141/texans-eagles' target='_blank' rel='noopener'>Link ↗</a></td></tr>
+<tr><td><code>NBA-20261225-SAS-NYK</code></td><td>NBA</td><td><b>SAS @ NYK — SAS Win</b></td><td><span class='badge badge-ok'>RESOLVED_YES</span></td><td>$0.540 → $1.000</td><td>2</td><td>0.0270</td><td><a href='https://www.nba.com/game/sas-vs-nyk-0022600010' target='_blank' rel='noopener'>Link ↗</a></td></tr>
+<tr><td><code>NFL-20261225-GB-CHI-U48</code></td><td>NFL_WEATHER</td><td><b>GB @ CHI — Under 48.0 (20 mph wind)</b></td><td><span class='badge badge-ok'>RESOLVED_YES</span></td><td>$0.523 → $1.000</td><td>2</td><td>0.0245</td><td><a href='https://www.acmepackingcompany.com/' target='_blank' rel='noopener'>Link ↗</a></td></tr>
+<tr><td><code>NBA-20261225-MIA-BOS</code></td><td>NBA</td><td><b>MIA @ BOS — BOS Win (8/10 gates)</b></td><td><span class='badge badge-ok'>RESOLVED_YES</span></td><td>$0.670 → $1.000</td><td>1</td><td>0.0143</td><td><a href='https://www.nba.com/game/mia-vs-bos-0022600011' target='_blank' rel='noopener'>Link ↗</a></td></tr>
+<tr><td><code>NFL-20261225-BUF-DEN</code></td><td>NFL</td><td><b>BUF @ DEN — BUF Win</b></td><td><span class='badge badge-warn'>OPEN</span></td><td>$0.630 → $0.720</td><td>1</td><td>0.0181</td><td><a href='https://www.vavel.com/en-us/nfl/2026/12/25/1285118-bills-vs-broncos-live-nfl-score-updates-and-touchdowns.html' target='_blank' rel='noopener'>Link ↗</a></td></tr>
+<tr><td><code>NBA-20261225-PHI-LAL</code></td><td>NBA</td><td><b>PHI @ LAL — LAL Win (Doncic Out + Flu)</b></td><td><span class='badge badge-warn'>OPEN</span></td><td>$0.720 → $0.760</td><td>2</td><td>0.0228</td><td><a href='https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html' target='_blank' rel='noopener'>Link ↗</a></td></tr>
+<tr><td><code>CRYPTO-20261225-BTC-100K</code></td><td>CRYPTO</td><td><b>BTC Year-End Range Watch ($100k threshold)</b></td><td><span class='badge badge-warn'>OPEN</span></td><td>$0.410 → $0.440</td><td>0</td><td>0.0016</td><td><a href='https://kalshi.com/markets' target='_blank' rel='noopener'>Link ↗</a></td></tr></tbody></table></div>
     </div>
   </section>
 

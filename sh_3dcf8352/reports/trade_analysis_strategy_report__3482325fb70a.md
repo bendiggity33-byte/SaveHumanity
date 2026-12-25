@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT (sh_3dcf8352)
 
-**Snapshot Generated (UTC):** `2026-12-25T23:02:00Z`  
+**Snapshot Generated (UTC):** `2026-12-25T23:08:00Z`  
 **Execution Environment:** `KALSHI DEMO ONLY` (never real money; live demo order submission awaits GitHub Actions secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` — see Flagged for Review).  
 **Notice:** Trades labeled `PAPER_SIM_VERIFIED` are deterministic, hash-chained simulation/paper audit entries built from verified Dec 24–25, 2026 official schedules, ratings, injury PDFs, and market prices. **Zero live fills are fabricated.**
 
@@ -214,6 +214,48 @@ Every parlay publishes BOTH the correlated Gaussian-copula price (using measured
 | **NBA Full-Game ML (Injury-Sensitive)** | Step-function repricing at 1:30–4:30 PM ET PDF injury revisions | $0.10–$0.22 (e.g., Luka Doncic Out, Chet/Edwards Out) | $0.014–$0.035 (quadratic p*(1-p) fee curve) | Hash-stamped pre-tip entry; monitor injury PDF diff cron |
 | **NFL Wind Totals (Outdoor Weather-Linked)** | Gradual drift T-48h→T-3h as HRRR wind gusts stabilize >15 mph | $0.06–$0.14 (sustained wind crossing 18–20 mph threshold) | $0.014–$0.035 | Pre-registered wind-under trigger (e.g., GB@CHI 20 mph → Total 40 WIN) |
 | **Crypto / Macro Binary Events (BTC, Fed, CPI)** | Continuous Brownian diffusion + discontinuous release-second cliffs | $0.12–$0.45 (FOMC surprise, CPI miss, BTC breakout) | $0.015–$0.035 | Track 24/7 WebSocket tick log; avoid market orders during spikes |
+
+## 8H. 24/7 Live Event Resolution Lifecycle & Realized Brier Score
+
+- **Tracked Events:** `7` (`4` resolved YES/NO, `3` OPEN) · **Realized Brier Score (Resolved):** `0.2099` · **Sharp Jumps (`≥ $0.10`):** `10`
+
+| Event ID | Category | Contract | Status | Pre-Event ($) | Latest ($) | Jumps ≥$0.10 | Avg Vol/√min | Catalyst |
+|---|---|---|---|---:|---:|---:|---:|---|
+| `NFL-20261224-HOU-PHI` | NFL | HOU @ PHI — HOU Win | `RESOLVED_YES` | $0.460 | $1.000 | 2 | 0.0273 | [Link](https://www.espn.com/nfl/game/_/gameId/401873141/texans-eagles) |
+| `NBA-20261225-SAS-NYK` | NBA | SAS @ NYK — SAS Win | `RESOLVED_YES` | $0.540 | $1.000 | 2 | 0.0270 | [Link](https://www.nba.com/game/sas-vs-nyk-0022600010) |
+| `NFL-20261225-GB-CHI-U48` | NFL_WEATHER | GB @ CHI — Under 48.0 (20 mph wind) | `RESOLVED_YES` | $0.523 | $1.000 | 2 | 0.0245 | [Link](https://www.acmepackingcompany.com/) |
+| `NBA-20261225-MIA-BOS` | NBA | MIA @ BOS — BOS Win (8/10 gates) | `RESOLVED_YES` | $0.670 | $1.000 | 1 | 0.0143 | [Link](https://www.nba.com/game/mia-vs-bos-0022600011) |
+| `NFL-20261225-BUF-DEN` | NFL | BUF @ DEN — BUF Win | `OPEN` | $0.630 | $0.720 | 1 | 0.0181 | [Link](https://www.vavel.com/en-us/nfl/2026/12/25/1285118-bills-vs-broncos-live-nfl-score-updates-and-touchdowns.html) |
+| `NBA-20261225-PHI-LAL` | NBA | PHI @ LAL — LAL Win (Doncic Out + Flu) | `OPEN` | $0.720 | $0.760 | 2 | 0.0228 | [Link](https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html) |
+| `CRYPTO-20261225-BTC-100K` | CRYPTO | BTC Year-End Range Watch ($100k threshold) | `OPEN` | $0.410 | $0.440 | 0 | 0.0016 | [Link](https://kalshi.com/markets) |
+
+## 8I. Self-Improvement Registry — Kept vs. Pruned vs. Proposed Experiments
+
+### Kept / Implemented High-Performing Changes
+| ID | Change | Measured Impact | Status |
+|---|---|---|---|
+| `IMP-001` | Exact Poisson CDF for low-mean discrete player props (AST, 3PM) | Won 3/4 OOS count-prop benchmarks; eliminated impossible negative tails | `ACTIVE` |
+| `IMP-002` | Pinned NBA HCA to measured 55.4% home-win rate (679/1,225) | Log-loss improved 0.62759 -> 0.62425 (+0.00335); Brier improved 0.21929 -> 0.21787 | `ACTIVE` |
+| `IMP-003` | Market-anchored prior (blend weighted by measured OOS log-loss) | Log-loss improved 0.61900 -> 0.60345 (+0.01554); w_model=0.486 / w_market=0.514 | `ACTIVE` |
+| `IMP-004` | Kalshi Dec 2026 V2 host split (GET -> external-api-read) + post_only limit-order builder | Eliminates deprecated /portfolio/orders 404s & saves ~$0.022/contract vs taker fees | `ACTIVE` |
+| `IMP-005` | Hard luck z-score guard (|z| <= 1.96) + tamper-evident SHA-256 pre-tip ledger | Prevents chasing lucky teams & guarantees zero post-hoc pick editing | `ACTIVE` |
+
+### Pruned / Removed Low-Performing Ideas
+| ID | Removed Idea | Why Pruned |
+|---|---|---|
+| `PRN-001` | Gaussian continuous CDF on low-mean AST / 3PM count props | Assigns probability mass to negative outcomes and misprices tail lines vs Poisson |
+| `PRN-002` | Unconstrained free-fitted +3.2 pt home-court advantage | Overstates modern NBA home edge vs 55.4% measured rate; hurt OOS log-loss by -0.00335 |
+| `PRN-003` | Standalone NWS delta betting on Regime-C weather ladders using taker orders | 2026 spreads fell to 4.9c; standalone NWS edge decayed to -1.5c (t=-4.1) & taker fees exceed move |
+| `PRN-004` | Legacy POST /portfolio/orders & market orders | Market orders removed Feb 2026; legacy orders endpoint sunset June 2026 |
+| `PRN-005` | Publishing a single blended rating as the headline signal | Hides estimator disagreement and masks model fragility during injury shocks |
+
+### Proposed Next Experiments (For Manual Review)
+| ID | Proposal | Priority |
+|---|---|---|
+| `EXP-001` | Negative Binomial overdispersion fit on player AST/3PM once n>=500 box scores collected | `HIGH` |
+| `EXP-002` | Measure exact PDF injury drop -> Kalshi repricing latency in seconds via persistent WS host | `HIGH` |
+| `EXP-003` | Gate threshold ablation (70% vs 75% vs 80%) under NEW pre-registration once n>=100 settled demo fills | `MEDIUM` |
+| `EXP-004` | TWC vs METAR vs NWS CLI daily rounding basis-risk tracker for KXHIGHCHI / KXHIGHNY / KXHIGHMIA | `MEDIUM` |
 
 ## 9. Critical Questions to Answer to Significantly Increase Performance
 
