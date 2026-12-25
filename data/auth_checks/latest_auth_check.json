@@ -1,0 +1,8 @@
+{
+  "ts_utc": "2026-12-25T21:30:27Z",
+  "secrets_present": "true",
+  "authenticated": null,
+  "error": "no auth output: JSONDecodeError",
+  "exchange_status_ok": false,
+  "commit_ref": "9da669a7e5ac3b399b9b3bf4d5f192a853e383dd"
+}
