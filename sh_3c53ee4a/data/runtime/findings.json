@@ -1,31 +1,37 @@
 [
  {
   "id": 1,
-  "ts_iso": "2026-12-25T21:28:23Z",
+  "ts_iso": "2026-12-25T21:29:28Z",
   "kind": "poll",
   "detail": "quotes=100 ticks_added=100 resolved=0"
  },
  {
   "id": 2,
-  "ts_iso": "2026-12-25T21:28:24Z",
+  "ts_iso": "2026-12-25T21:29:28Z",
   "kind": "live_slate_nba_failure",
   "detail": "CollectorError: HTTP 403 fetching https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
  },
  {
   "id": 3,
-  "ts_iso": "2026-12-25T21:28:24Z",
+  "ts_iso": "2026-12-25T21:29:28Z",
+  "kind": "live_slate_espn_fallback",
+  "detail": "games=5 finals=1 (verified=False, projections only)"
+ },
+ {
+  "id": 4,
+  "ts_iso": "2026-12-25T21:29:28Z",
   "kind": "live_slate_injury_failure",
   "detail": "HTTP 403 fetching https://official.nba.com/nba-injury-report-2026-27-season/"
  },
  {
-  "id": 4,
-  "ts_iso": "2026-12-25T21:28:27Z",
+  "id": 5,
+  "ts_iso": "2026-12-25T21:29:31Z",
   "kind": "live_slate_markets",
-  "detail": "fetched=1000 usable_priced=23"
+  "detail": "fetched=1000 usable_priced=21"
  },
  {
-  "id": 5,
-  "ts_iso": "2026-12-25T21:28:28Z",
+  "id": 6,
+  "ts_iso": "2026-12-25T21:29:32Z",
   "kind": "live_slate_params",
   "detail": "{\"home_win_rate\": null, \"margin_sd\": null, \"n\": 0, \"note\": \"only 0 verified finals (<20); parameters unmeasured\"}"
  }
