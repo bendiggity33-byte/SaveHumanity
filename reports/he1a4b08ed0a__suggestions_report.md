@@ -5,8 +5,8 @@ Out-of-sample confirmation runs in the scheduled workflow before a change is pro
 
 | Suggestion | Status | Rationale | Test verdict |
 |------------|--------|-----------|--------------|
-| Tighten or re-threshold gate 'data_freshness_provenance' (fails most often: 32x) | implemented-candidate | Most-failed gate is the binding constraint on trade flow. | keep |
+| Tighten or re-threshold gate 'market_liquidity' (fails most often: 27x) | implemented-candidate | Most-failed gate is the binding constraint on trade flow. | keep |
 
 ## Implemented changes
 
-- Tighten or re-threshold gate 'data_freshness_provenance' (fails most often: 32x) — promoted for out-of-sample validation.
+- Tighten or re-threshold gate 'market_liquidity' (fails most often: 27x) — promoted for out-of-sample validation.
