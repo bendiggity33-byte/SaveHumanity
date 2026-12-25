@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "f3cbddce7b5063b9cdac57343d2e24524b5d856941e2cdac38bc89cc903a13a8",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-f3cbddce7b5063b9.json",
+      "sha256_full": "632fc300ebc7176cb0271d3f7c781436c8b1cdb1b20c6c2271e480a16da085a0",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-632fc300ebc7176c.json",
       "windows_safe": true
     },
     {
@@ -116,6 +116,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/daily-slate__sh3c53ee4a-375f054631dc4d55.md",
+      "sha256_full": "375f054631dc4d55de89815175afb921b2d0bf76b068ebcd49f3ad548e885aa5",
+      "uid_sibling_name": "daily-slate-sh3c53ee4a-375f054631dc4d55__sh3c53ee4a-375f054631dc4d55.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/daily-slate__sh3c53ee4a-7ccc8c69577696bd.md",
       "sha256_full": "7ccc8c69577696bdf406f1080100ba555ceb35452e843ccc88566e53c01c2662",
       "uid_sibling_name": "daily-slate-sh3c53ee4a-7ccc8c69577696bd__sh3c53ee4a-7ccc8c69577696bd.md",
@@ -183,8 +189,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "d10a592fd3ec6e163c6b02e8d520db8c5ad283e970385275a7c15751eb249928",
-      "uid_sibling_name": "cli__sh3c53ee4a-d10a592fd3ec6e16.py",
+      "sha256_full": "c3429889f2625b48ae0fe77e52484d469275f0ed0321c51d880911fa1a36805d",
+      "uid_sibling_name": "cli__sh3c53ee4a-c3429889f2625b48.py",
       "windows_safe": true
     },
     {
@@ -536,6 +542,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T21:23:06Z",
+  "generated_at": "2026-12-25T21:25:19Z",
   "session": "arena-3c53ee4a"
 }

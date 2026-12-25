@@ -363,11 +363,11 @@ def cmd_dashboard_export(_args) -> int:
 def cmd_live_slate(args) -> int:
     """Real-slate loop (GitHub Actions): official NBA data + Kalshi demo markets.
 
-    Collects schedule + 3 team-stat cuts + injuries, measures league params
-    from verified finals in the store, matches markets, evaluates the 10
-    gates, seals picks pre-tip in the ledger, and executes DEMO orders ONLY
-    if cfg.execute (SH_EXECUTE=1) and gates allow. Failures are logged and
-    exit non-zero without stopping other workstreams.
+    Fault-isolated per source (learned from Actions run 51850049231 where
+    the NBA CDN step appears to have aborted the run before markets/ticks):
+    each collector failure is logged to store findings and the slate still
+    evaluates whatever it could collect — candidates then fail gates
+    honestly (G1) instead of the whole run dying.
     """
     from .canonical import uid_filename
     from .collectors import nba_official as nba
@@ -383,115 +383,132 @@ def cmd_live_slate(args) -> int:
 
     cfg = Config.from_env()
     ledger, store = _ledger(), _store()
+    games, ratings, prov = [], {}, {}
     try:
         games, prov_sched = nba.fetch_schedule()
-        cuts = nba.fetch_all_team_cuts()
         prov = prov_sched.to_dict()
+        cuts = nba.fetch_all_team_cuts()
         ratings = recut_team_ratings(
             cuts.get("traditional", ([], None))[0],
             cuts.get("advanced", ([], None))[0],
             cuts.get("opponent", ([], None))[0],
             provenance=prov,
         )
-        arena_table = load_arena_table(DATA / "arena_coordinates.csv")
-        injuries_by_team: dict = {}
-        inj_meta: dict = {}
-        try:
-            snap, _raw = fetch_latest_snapshot(save_dir=DATA / "injuries")
-            store.add_injury_snapshot(snap.game_date, snap.revision_iso, snap.retrieved_iso,
-                                      snap.source_url, snap.sha256, [vars(e) for e in snap.entries])
-            inj_meta = {"revision_iso": snap.revision_iso, "retrieved_iso": snap.retrieved_iso,
-                        "source_url": snap.source_url, "sha256": snap.sha256}
-            for e in snap.entries:
-                if e.team:
-                    injuries_by_team.setdefault(e.team, []).append(e)
-        except Exception as e:
-            store.log_finding(now_iso(), "live_slate_injury_failure", str(e))
-        client = KalshiDemoClient(cfg)
-        markets = normalize_markets(client.list_markets(limit=200))
-        # also record ticks for time-price series
+        store.log_finding(now_iso(), "live_slate_nba_ok",
+                          f"games={len(games)} ratings={len(ratings)}")
+    except Exception as e:
+        store.log_finding(now_iso(), "live_slate_nba_failure", f"{type(e).__name__}: {e}")
+        print(f"live-slate: NBA sources unavailable ({e}); continuing with markets only")
+    arena_table = load_arena_table(DATA / "arena_coordinates.csv")
+    injuries_by_team: dict = {}
+    inj_meta: dict = {}
+    try:
+        snap, _raw = fetch_latest_snapshot(save_dir=DATA / "injuries")
+        store.add_injury_snapshot(snap.game_date, snap.revision_iso, snap.retrieved_iso,
+                                  snap.source_url, snap.sha256, [vars(e) for e in snap.entries])
+        inj_meta = {"revision_iso": snap.revision_iso, "retrieved_iso": snap.retrieved_iso,
+                    "source_url": snap.source_url, "sha256": snap.sha256}
+        for e in snap.entries:
+            if e.team:
+                injuries_by_team.setdefault(e.team, []).append(e)
+    except Exception as e:
+        store.log_finding(now_iso(), "live_slate_injury_failure", str(e))
+    client = KalshiDemoClient(cfg)
+    markets = []
+    try:
+        # paginate a few pages: first page of demo defaults to illiquid
+        # cross-category parlays (bid 0.00 / ask 1.00 observed 2026-12-25)
+        cursor = None
+        for _page in range(5):
+            payload = client.list_markets(limit=200, cursor=cursor)
+            markets.extend(normalize_markets(payload))
+            cursor = payload.get("cursor")
+            if not cursor:
+                break
+        usable = [q for q in markets if q.yes_bid is not None and q.yes_ask is not None
+                  and 0.0 < q.yes_bid < q.yes_ask < 1.0]
+        store.log_finding(now_iso(), "live_slate_markets",
+                          f"fetched={len(markets)} usable_priced={len(usable)}")
         from .timeutil import epoch_s, now_utc
         ts = epoch_s(now_utc())
         for q in markets:
             px = q.yes_ask if q.yes_ask is not None else q.mid
             if px is not None:
                 store.add_tick(q.ticker, ts, now_iso(), float(px), q.yes_bid, q.yes_ask, source="live-slate")
-        finals = [dict(r) for r in store.db.execute("SELECT * FROM results WHERE verified=1")]
-        for r in finals:
-            r["verified"] = True
-        params = measured_league_params(finals)
-        store.log_finding(now_iso(), "live_slate_params", json.dumps(params)[:300])
+    except Exception as e:
+        store.log_finding(now_iso(), "live_slate_kalshi_failure", f"{type(e).__name__}: {e}")
+        print(f"live-slate: Kalshi markets unavailable ({e})")
+        usable = markets
+    finals = [dict(r) for r in store.db.execute("SELECT * FROM results WHERE verified=1")]
+    for r in finals:
+        r["verified"] = True
+    params = measured_league_params(finals)
+    store.log_finding(now_iso(), "live_slate_params", json.dumps(params)[:300])
+    if games and ratings:
         cands, build_log = build_game_candidates(
-            games, ratings, markets, schedule=games, arena_table=arena_table,
+            games, ratings, usable, schedule=games, arena_table=arena_table,
             injuries_by_team=injuries_by_team, injuries_meta=inj_meta,
             verify_settlement_rules=args.verify_settlement_rules)
-        print(f"live-slate build: {build_log}; params={params}")
-        base_ctx = {
-            "data_age_h": 0.5, "data_provenance_ok": bool(prov.get("official")),
-            "quote_age_s": 60, "injury_fresh_ok": bool(inj_meta),
-            "injuries_accounted": bool(inj_meta),
-            "bankroll_ok": True, "exposure_after_units": 1.0,
-            "prereg_ok": True, "market_open": True, "demo_env_ok": True,
-        }
-        decisions = []
-        for c in cands:
-            ctx = dict(base_ctx)
-            ctx["settlement_rule_clear"] = bool(c.context.get("settlement_rule_clear"))
+    else:
+        cands, build_log = [], {"games": len(games), "ratings": len(ratings),
+                                "note": "no candidates: NBA inputs unavailable this run (see findings)"}
+    print(f"live-slate build: {build_log}; params={params}")
+    base_ctx = {
+        "data_age_h": 0.5, "data_provenance_ok": bool(prov.get("official")),
+        "quote_age_s": 60, "injury_fresh_ok": bool(inj_meta),
+        "injuries_accounted": bool(inj_meta),
+        "bankroll_ok": True, "exposure_after_units": 1.0,
+        "prereg_ok": True, "market_open": True, "demo_env_ok": True,
+    }
+    decisions = []
+    for c in cands:
+        ctx = dict(base_ctx)
+        ctx["settlement_rule_clear"] = bool(c.context.get("settlement_rule_clear"))
+        try:
+            d = evaluate_candidate(
+                c, cfg, ctx,
+                home_win_rate=params["home_win_rate"], margin_sd=params["margin_sd"],
+                oos_blend_weight=None, oos_records=[], market_logloss=None,
+                n_sims=args.sims)
+        except ValueError as e:
+            store.log_finding(now_iso(), "candidate_skipped", f"{c.candidate_id}: {e}")
+            print(f"{c.candidate_id}: SKIPPED ({e})")
+            continue
+        seal_hash = ""
+        if c.game and c.game.tip_iso:
             try:
-                d = evaluate_candidate(
-                    c, cfg, ctx,
-                    home_win_rate=params["home_win_rate"], margin_sd=params["margin_sd"],
-                    oos_blend_weight=None, oos_records=[], market_logloss=None,
-                    n_sims=args.sims)
+                rec = ledger.seal_pick({"candidate_id": d.candidate_id, "side": d.side,
+                                        "game_id": c.game.game_id, "tip_iso": c.game.tip_iso,
+                                        "picked_team": c.game.home_team if d.side == "yes" else c.game.away_team,
+                                        "ticker": d.ticker})
+                seal_hash = rec["payload"]["pick_sha256"]
             except ValueError as e:
-                # e.g. league params unmeasured -> record a rejection, keep going
-                store.log_finding(now_iso(), "candidate_skipped", f"{c.candidate_id}: {e}")
-                print(f"{c.candidate_id}: SKIPPED ({e})")
-                continue
-            seal_hash = ""
-            if c.game and c.game.tip_iso:
-                try:
-                    rec = ledger.seal_pick({"candidate_id": d.candidate_id, "side": d.side,
-                                            "game_id": c.game.game_id, "tip_iso": c.game.tip_iso,
-                                            "picked_team": c.game.home_team if d.side == "yes" else c.game.away_team,
-                                            "ticker": d.ticker})
-                    seal_hash = rec["payload"]["pick_sha256"]
-                except ValueError as e:
-                    store.log_finding(now_iso(), "seal_refused", str(e))
-            d = execute_decision(d, cfg, client, store, ledger, seal_hash=seal_hash, now_iso=now_iso())
-            store.save_gate_report(d.gate_report, d.allows_trade, now_iso())
-            ledger.append("gate_decision", {"candidate_id": d.candidate_id, "allows_trade": d.allows_trade,
-                                            "pass_fraction": d.gate_report["pass_fraction"],
-                                            "reasoning": d.reasoning, "label": "LIVE-SLATE"})
-            decisions.append(d)
-            print(f"{d.candidate_id}: {d.gate_report['passed_count']}/10 allows={d.allows_trade} p={d.prob_model}")
-        RUNTIME.mkdir(parents=True, exist_ok=True)
-        (RUNTIME / "decisions.json").write_text(json.dumps([vars(d) for d in decisions], default=str, indent=1), encoding="utf-8")
-        projections = [{"candidate_id": d.candidate_id, "description": d.description,
-                        "disagreement_headline": d.disagreement,
-                        "estimators": d.estimator_details, "sim": d.sim_details} for d in decisions]
-        export_dashboard(out_dir=PACK / "site" / "data", projections=projections,
-                         bet_decisions=[vars(d) for d in decisions],
-                         injuries_banner=inj_meta if inj_meta else {"note": "injury snapshot unavailable this run (see findings)"},
-                         data_label="LIVE SLATE (Actions) — demo/evaluate-only unless SH_EXECUTE=1")
-        report_md = build_trade_analysis_report(
-            decisions=[vars(d) for d in decisions], generated_at=now_iso(),
-            data_label="LIVE SLATE — Kalshi DEMO")
-        rname = uid_filename("trade-analysis-live-slate", report_md, "md")
-        (PACK / "reports").mkdir(parents=True, exist_ok=True)
-        (PACK / "reports" / rname).write_text(report_md, encoding="utf-8")
-        print(f"Report: reports/{rname}; decisions={len(decisions)}")
-        return 0
-    except CollectorError as e:
-        store.log_finding(now_iso(), "live_slate_failure", str(e))
-        print(f"live-slate failed (logged): {e}")
-        return 4
-    except Exception as e:
-        store.log_finding(now_iso(), "live_slate_failure", f"{type(e).__name__}: {e}")
-        print(f"live-slate failed (logged): {e}")
-        return 4
-    finally:
-        store.close()
+                store.log_finding(now_iso(), "seal_refused", str(e))
+        d = execute_decision(d, cfg, client, store, ledger, seal_hash=seal_hash, now_iso=now_iso())
+        store.save_gate_report(d.gate_report, d.allows_trade, now_iso())
+        ledger.append("gate_decision", {"candidate_id": d.candidate_id, "allows_trade": d.allows_trade,
+                                        "pass_fraction": d.gate_report["pass_fraction"],
+                                        "reasoning": d.reasoning, "label": "LIVE-SLATE"})
+        decisions.append(d)
+        print(f"{d.candidate_id}: {d.gate_report['passed_count']}/10 allows={d.allows_trade} p={d.prob_model}")
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    (RUNTIME / "decisions.json").write_text(json.dumps([vars(d) for d in decisions], default=str, indent=1), encoding="utf-8")
+    projections = [{"candidate_id": d.candidate_id, "description": d.description,
+                    "disagreement_headline": d.disagreement,
+                    "estimators": d.estimator_details, "sim": d.sim_details} for d in decisions]
+    export_dashboard(out_dir=PACK / "site" / "data", projections=projections,
+                     bet_decisions=[vars(d) for d in decisions],
+                     injuries_banner=inj_meta if inj_meta else {"note": "injury snapshot unavailable this run (see findings)"},
+                     data_label="LIVE SLATE (Actions) — demo/evaluate-only unless SH_EXECUTE=1")
+    report_md = build_trade_analysis_report(
+        decisions=[vars(d) for d in decisions], generated_at=now_iso(),
+        data_label="LIVE SLATE — Kalshi DEMO")
+    rname = uid_filename("trade-analysis-live-slate", report_md, "md")
+    (PACK / "reports").mkdir(parents=True, exist_ok=True)
+    (PACK / "reports" / rname).write_text(report_md, encoding="utf-8")
+    print(f"Report: reports/{rname}; decisions={len(decisions)} markets={len(markets)}")
+    store.close()
+    return 0
 
 
 def cmd_daily_slate(_args) -> int:
@@ -503,10 +520,12 @@ def cmd_daily_slate(_args) -> int:
     cfg = Config.from_env()
     store = _store()
     markets: list[dict] = []
+    poll_ok = False
     try:
         client = KalshiDemoClient(cfg)
         from .collectors.kalshi_public import normalize_markets
         markets = [vars(q) for q in normalize_markets(client.list_markets(limit=100))]
+        poll_ok = True
     except Exception as e:
         store.log_finding(now_iso(), "daily_slate_poll_failure", str(e))
         print(f"daily-slate: live poll unavailable ({e}); reporting stored ticks only")
@@ -516,8 +535,9 @@ def cmd_daily_slate(_args) -> int:
         if t not in {m["ticker"] for m in markets}:
             markets.append({"ticker": t, "title": "", "category": "stored-ticks",
                             "yes_bid": None, "yes_ask": None})
-    report = build_daily_slate_report(markets=markets, ticks_by_ticker=ticks_by,
-                                      data_label="Stored ticks (USD, epoch s) — sandbox has no live egress; Actions runs are live")
+    label = ("LIVE Kalshi demo poll + stored ticks (USD, epoch s)" if poll_ok
+             else "Stored ticks only — live poll unavailable this run (see findings)")
+    report = build_daily_slate_report(markets=markets, ticks_by_ticker=ticks_by, data_label=label)
     rname = uid_filename("daily-slate", report, "md")
     (PACK / "reports").mkdir(parents=True, exist_ok=True)
     (PACK / "reports" / rname).write_text(report, encoding="utf-8")
