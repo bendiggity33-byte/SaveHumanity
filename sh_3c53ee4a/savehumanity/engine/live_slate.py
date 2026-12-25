@@ -94,6 +94,43 @@ def measured_league_params(finals: list[dict], *, min_games: int = 20) -> dict:
             "note": "measured from verified official finals"}
 
 
+def collect_nba_finals(games: list[dict], feed_rows: list[dict], *, limit: int = 60) -> tuple[list[dict], int]:
+    """Fetch verified finals for status==3 games into the results feed.
+
+    Returns (updated_feed_rows, newly_written_count). Per-game failures are
+    skipped (caller logs); only parsed period scores + final text verify.
+    """
+    from ..collectors import nba_official as nba
+    from ..collectors.http_client import CollectorError
+    from .results_feed import upsert
+
+    rows = list(feed_rows)
+    written = 0
+    for g in games:
+        if written >= limit:
+            break
+        if g.get("game_status") != 3 or not g.get("game_id"):
+            continue
+        if any(r.get("game_id") == g["game_id"] and r.get("verified") for r in rows):
+            continue
+        try:
+            box, bprov = nba.fetch_boxscore_periods(g["game_id"])
+            home_p, away_p, is_final = nba.parse_period_scores(box)
+        except CollectorError:
+            continue
+        if is_final and home_p and away_p:
+            rows = upsert(rows, {
+                "game_id": g["game_id"], "league": g.get("league", "NBA"),
+                "date_iso": g.get("tip_iso", ""),
+                "home_team": g.get("home_team"), "away_team": g.get("away_team"),
+                "home_score": sum(home_p), "away_score": sum(away_p),
+                "home_periods": home_p, "away_periods": away_p,
+                "verified": True, "provenance": bprov.to_dict(),
+            })
+            written += 1
+    return rows, written
+
+
 def _tokens(*values: str) -> set[str]:
     toks = set()
     for v in values:

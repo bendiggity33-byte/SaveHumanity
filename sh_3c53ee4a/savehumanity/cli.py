@@ -398,7 +398,35 @@ def cmd_live_slate(args) -> int:
                           f"games={len(games)} ratings={len(ratings)}")
     except Exception as e:
         store.log_finding(now_iso(), "live_slate_nba_failure", f"{type(e).__name__}: {e}")
-        print(f"live-slate: NBA sources unavailable ({e}); continuing with markets only")
+        print(f"live-slate: NBA sources unavailable ({e}); trying ESPN fallback (projections only)")
+        try:
+            from .collectors.espn_fallback import fetch_espn_day
+            from .engine.results_feed import load_feed, save_feed, upsert
+            espn_games, espn_finals, _eprov = fetch_espn_day()
+            games = espn_games
+            feed_path = DATA / "official" / "results_feed.json"
+            feed = load_feed(feed_path)
+            for fr in espn_finals:
+                feed = upsert(feed, fr)
+            save_feed(feed_path, feed)
+            store.log_finding(now_iso(), "live_slate_espn_fallback",
+                              f"games={len(games)} finals={len(espn_finals)} (verified=False, projections only)")
+        except Exception as e2:
+            store.log_finding(now_iso(), "live_slate_espn_failure", f"{type(e2).__name__}: {e2}")
+            print(f"live-slate: ESPN fallback unavailable too ({e2}); continuing with markets only")
+    # Persist verified finals into the file-backed results feed (the SQLite
+    # store is ephemeral per Actions run; params/settlement need history).
+    try:
+        from .engine.live_slate import collect_nba_finals
+        from .engine.results_feed import load_feed, save_feed
+        feed_path = DATA / "official" / "results_feed.json"
+        feed_rows = load_feed(feed_path)
+        feed_rows, n_new = collect_nba_finals(games, feed_rows) if games else (feed_rows, 0)
+        if n_new:
+            save_feed(feed_path, feed_rows)
+            store.log_finding(now_iso(), "live_slate_finals", f"new verified finals={n_new} feed_total={len(feed_rows)}")
+    except Exception as e:
+        store.log_finding(now_iso(), "live_slate_finals_failure", f"{type(e).__name__}: {e}")
     arena_table = load_arena_table(DATA / "arena_coordinates.csv")
     injuries_by_team: dict = {}
     inj_meta: dict = {}
@@ -442,6 +470,15 @@ def cmd_live_slate(args) -> int:
     finals = [dict(r) for r in store.db.execute("SELECT * FROM results WHERE verified=1")]
     for r in finals:
         r["verified"] = True
+    try:
+        from .engine.results_feed import load_feed, verified_finals
+        feed_rows = load_feed(DATA / "official" / "results_feed.json")
+        by_id = {r["game_id"]: r for r in finals}
+        for fr in verified_finals(feed_rows):
+            by_id.setdefault(fr["game_id"], fr)
+        finals = list(by_id.values())
+    except Exception as e:
+        store.log_finding(now_iso(), "live_slate_feed_load_failure", str(e))
     params = measured_league_params(finals)
     store.log_finding(now_iso(), "live_slate_params", json.dumps(params)[:300])
     if games and ratings:

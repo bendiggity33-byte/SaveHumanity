@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "4f860d1893707f0db5b01bd11fdcd4f3d453ebc8c65169b8398d3c34dab616f9",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-4f860d1893707f0d.json",
+      "sha256_full": "cd9b167b3f06ab6962da1bdcb755ebb9cde6182d948231642884f5d3b2193278",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-cd9b167b3f06ab69.json",
       "windows_safe": true
     },
     {
@@ -71,6 +71,12 @@
       "path": "data/runtime/decisions.json",
       "sha256_full": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "uid_sibling_name": "decisions__sh3c53ee4a-4f53cda18c2baa0c.json",
+      "windows_safe": true
+    },
+    {
+      "path": "data/runtime/findings.json",
+      "sha256_full": "e4f8f077cc4f51d4fd7aaa3a390b5998dd7c524663210178bd28350200766667",
+      "uid_sibling_name": "findings__sh3c53ee4a-e4f8f077cc4f51d4.json",
       "windows_safe": true
     },
     {
@@ -140,6 +146,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/daily-slate__sh3c53ee4a-b9ddd0279566fd4a.md",
+      "sha256_full": "b9ddd0279566fd4ae059ca44fb6cc58904d24a4ec3d83ecb7b183c46c597cede",
+      "uid_sibling_name": "daily-slate-sh3c53ee4a-b9ddd0279566fd4a__sh3c53ee4a-b9ddd0279566fd4a.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/portfolio__sh3c53ee4a-a68a595ea5a25666.md",
       "sha256_full": "a68a595ea5a25666aec96fcfd90a8539d62f034d933ebfe50fc39677aa384188",
       "uid_sibling_name": "portfolio-sh3c53ee4a-a68a595ea5a25666__sh3c53ee4a-a68a595ea5a25666.md",
@@ -176,6 +188,12 @@
       "windows_safe": true
     },
     {
+      "path": "reports/trade-analysis-live-slate__sh3c53ee4a-49beccc5ad6188a3.md",
+      "sha256_full": "49beccc5ad6188a3ea62759084b31b71eab784b528d9d505cc5505cd2c8ccac6",
+      "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-49beccc5ad6__sh3c53ee4a-49beccc5ad6188a3.md",
+      "windows_safe": true
+    },
+    {
       "path": "reports/trade-analysis-live-slate__sh3c53ee4a-d7dc7170923783e4.md",
       "sha256_full": "d7dc7170923783e4b1b6000ac4970b143a02b6c1485cdeb2e8313a8d7ca8252e",
       "uid_sibling_name": "trade-analysis-live-slate-sh3c53ee4a-d7dc7170923__sh3c53ee4a-d7dc7170923783e4.md",
@@ -207,8 +225,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "0b9e5b60644a873c75289e996ec2bc66bffcac72e8c38f2a61e909fc59e03559",
-      "uid_sibling_name": "cli__sh3c53ee4a-0b9e5b60644a873c.py",
+      "sha256_full": "e99615951815c5f91d5872e4ab84e8ae414a9739efb3ad1d19441e14896d0d7f",
+      "uid_sibling_name": "cli__sh3c53ee4a-e99615951815c5f9.py",
       "windows_safe": true
     },
     {
@@ -221,6 +239,12 @@
       "path": "savehumanity/collectors/arena_coords.py",
       "sha256_full": "f822907ee0e9b37bd3358294b6b350edf7fdd4e07264cac9ef05a48946dba1d4",
       "uid_sibling_name": "arena-coords__sh3c53ee4a-f822907ee0e9b37b.py",
+      "windows_safe": true
+    },
+    {
+      "path": "savehumanity/collectors/espn_fallback.py",
+      "sha256_full": "f86d3244c8801f73069a865dc193fe9c30320635f5317b81deacb0e3f166d303",
+      "uid_sibling_name": "espn-fallback__sh3c53ee4a-f86d3244c8801f73.py",
       "windows_safe": true
     },
     {
@@ -297,8 +321,8 @@
     },
     {
       "path": "savehumanity/engine/live_slate.py",
-      "sha256_full": "dce79f72a7420584d90dc0cc84946e48f32a6516212912d5d3f190994f4709ad",
-      "uid_sibling_name": "live-slate__sh3c53ee4a-dce79f72a7420584.py",
+      "sha256_full": "b36624be5a9eb4147d40920d9e73da3e545ef596da126a035d7852bde0daf57f",
+      "uid_sibling_name": "live-slate__sh3c53ee4a-b36624be5a9eb414.py",
       "windows_safe": true
     },
     {
@@ -323,6 +347,12 @@
       "path": "savehumanity/engine/reports.py",
       "sha256_full": "764cc2679287edfc3df3bc3745d99d1a89a8640c1db4ad81247409ee73b1879b",
       "uid_sibling_name": "reports__sh3c53ee4a-764cc2679287edfc.py",
+      "windows_safe": true
+    },
+    {
+      "path": "savehumanity/engine/results_feed.py",
+      "sha256_full": "7fe4739b0aeec13dbe9cec87f7541ce2fee66edadc1d93aa5f41cd59506def72",
+      "uid_sibling_name": "results-feed__sh3c53ee4a-7fe4739b0aeec13d.py",
       "windows_safe": true
     },
     {
@@ -465,20 +495,20 @@
     },
     {
       "path": "site/data/bets.json",
-      "sha256_full": "29fe6db9855dc88fbc12438534c218717addc1d3af24b37a3dcf31177cd417ea",
-      "uid_sibling_name": "bets__sh3c53ee4a-29fe6db9855dc88f.json",
+      "sha256_full": "bcc3231d508486e7bc6d3073f7fe37fdc17013d12177880dbaf6c2ebcb176fe9",
+      "uid_sibling_name": "bets__sh3c53ee4a-bcc3231d508486e7.json",
       "windows_safe": true
     },
     {
       "path": "site/data/projection.json",
-      "sha256_full": "5ac9f7a67b52110b11d1ffa358af711a39282b22168404b439ea46443f684195",
-      "uid_sibling_name": "projection__sh3c53ee4a-5ac9f7a67b52110b.json",
+      "sha256_full": "32dbc65fc4a9fa7f0c382052c730a9399b2c997e61a318d4ab0248b831dc942d",
+      "uid_sibling_name": "projection__sh3c53ee4a-32dbc65fc4a9fa7f.json",
       "windows_safe": true
     },
     {
       "path": "site/data/trades.json",
-      "sha256_full": "3cba0c49ac6afaea35c46ad9e0b16b4d6f4da589109118d2c692e039003c3066",
-      "uid_sibling_name": "trades__sh3c53ee4a-3cba0c49ac6afaea.json",
+      "sha256_full": "bb344fd14d0f015ec198dd5fedcd813ac861e13b668d0ccd24895e7c0f7352fe",
+      "uid_sibling_name": "trades__sh3c53ee4a-bb344fd14d0f015e.json",
       "windows_safe": true
     },
     {
@@ -537,8 +567,8 @@
     },
     {
       "path": "tests/test_live_slate.py",
-      "sha256_full": "60cb02c79b809a78a4cb6213a454b84c63f94e0bb39036989f2a70c09404e944",
-      "uid_sibling_name": "test-live-slate__sh3c53ee4a-60cb02c79b809a78.py",
+      "sha256_full": "07c9c32c84487f1397729c0583c89d6412143ca6e84ac10b4fedcb8808784aef",
+      "uid_sibling_name": "test-live-slate__sh3c53ee4a-07c9c32c84487f13.py",
       "windows_safe": true
     },
     {
@@ -560,6 +590,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T21:27:56Z",
+  "generated_at": "2026-12-25T21:29:09Z",
   "session": "arena-3c53ee4a"
 }

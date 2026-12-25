@@ -81,3 +81,16 @@ the demo system; they block *live-verified claims* until resolved.
 - No secrets in repo, logs, reports, or commit messages.
 - Synthetic fixture data is always labelled; nothing synthetic is presented
   as verified market/statistical evidence.
+
+## Turn-3 live evidence (Actions, 2026-12-25)
+- Auth-check PASSED (run 51849889455) after DER/base64 loader fix: demo secrets
+  exist and Ed25519 signing verifies read-only. No orders placed by design.
+- Collect loop runs on branch push (run 51850548723 etc.); bot commits back
+  ticks/reports/decisions. Findings (data/runtime/findings.json):
+  NBA schedule HTTP 403 + injury page HTTP 403 from GitHub-hosted runners
+  (F4 confirmed live), markets fetched=1000 usable_priced=23 (demo book is
+  mostly 0.00/1.00 placeholders), params unmeasured (0 verified finals).
+- Mitigations shipped: file-backed results feed (accumulates across runs),
+  ESPN scoreboard fallback for fixtures/finals at verified=False
+  (projections only; G1/settlement stay closed). Ratings still require the
+  official NBA feed — a self-hosted/workstation collector is the durable fix.

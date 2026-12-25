@@ -160,3 +160,6 @@ F8 24/7 WS hosting · F9 Pages publishing via integration · F10 75%-floor inter
 - [Time↔price analysis](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/engine/timeprice.py)
 - [Hardened signing (DER/base64/PEM framing)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/kalshi/signing.py)
 - Cron note: GitHub only runs scheduled workflows from the default branch — our cron loops activate once integrated/merged to main (push/dispatch triggers work on the branch now).
+- [Results feed persistence (file-backed verified finals)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/engine/results_feed.py)
+- [ESPN fallback scoreboard (projections only, verified=False)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/collectors/espn_fallback.py)
+- [Runtime findings export (bot-committed audit evidence)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/runtime/findings.json)

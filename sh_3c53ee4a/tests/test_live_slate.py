@@ -73,5 +73,35 @@ class TestLiveSlate(unittest.TestCase):
         self.assertIn("KX1", md)
 
 
+class TestResultsFeedAndEspn(unittest.TestCase):
+    def test_feed_upsert_never_downgrades_verified(self):
+        from savehumanity.engine.results_feed import upsert, verified_finals
+
+        rows = upsert([], {"game_id": "g1", "verified": True, "home_score": 110})
+        rows = upsert(rows, {"game_id": "g1", "verified": False, "home_score": 999})
+        self.assertEqual(len(verified_finals(rows)), 1)
+        self.assertEqual(rows[0]["home_score"], 110)
+
+    def test_espn_parser_marks_unverified(self):
+        from savehumanity.collectors.espn_fallback import parse_espn_scoreboard
+        from savehumanity.collectors.provenance import Provenance
+
+        payload = {"events": [{
+            "id": "123", "date": "2026-12-25T19:00:00Z",
+            "status": {"type": {"completed": True, "name": "STATUS_FINAL"}},
+            "competitions": [{"competitors": [
+                {"homeAway": "home", "team": {"abbreviation": "BOS"}, "score": "118"},
+                {"homeAway": "away", "team": {"abbreviation": "NYK"}, "score": "105"},
+            ]}],
+        }]}
+        prov = Provenance(source_url="https://site.api.espn.com/x", retrieved_at="2026-12-25T00:00:00Z",
+                          sha256="abc", http_status=200, official=True)
+        games, finals = parse_espn_scoreboard(payload, prov)
+        self.assertEqual(games[0]["home_team"], "BOS")
+        self.assertEqual(len(finals), 1)
+        self.assertFalse(finals[0]["verified"])              # never settlement-grade
+        self.assertFalse(finals[0]["provenance"]["official"])  # honestly labelled
+
+
 if __name__ == "__main__":
     unittest.main()
