@@ -33,8 +33,12 @@ CITY_COORDS = {
 
 
 def is_weather_market(q) -> bool:
-    text = f"{getattr(q,'category','')} {getattr(q,'series_ticker','')} {getattr(q,'ticker','')}".upper()
-    return "WEATHER" in text or "TEMP" in text or "RAIN" in text or "SNOW" in text
+    series = (getattr(q, "series_ticker", "") or "").upper()
+    text = f"{getattr(q,'category','')} {series} {getattr(q,'ticker','')}".upper()
+    if any(tok in text for tok in ("WEATHER", "TEMP", "RAIN", "SNOW", "HURRICANE")):
+        return True
+    # Kalshi temperature series pattern: KXHIGH<city> / KXLOW<city> etc.
+    return series.startswith(("KXHIGH", "KXLOW")) or "KXHIGH" in text or "KXLOW" in text
 
 
 def city_of_market(q) -> str | None:

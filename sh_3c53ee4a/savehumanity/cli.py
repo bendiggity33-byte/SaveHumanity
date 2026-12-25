@@ -738,6 +738,11 @@ def cmd_weather_track(_args) -> int:
     (PACK / "reports" / rname).write_text(md, encoding="utf-8")
     print(md)
     print(f"Wrote reports/{rname}")
+    try:
+        (RUNTIME / "findings.json").write_text(
+            json.dumps(store.findings(), indent=1, default=str)[:200000], encoding="utf-8")
+    except Exception as e:
+        print(f"findings export failed: {e}")
     store.close()
     return 0
 
