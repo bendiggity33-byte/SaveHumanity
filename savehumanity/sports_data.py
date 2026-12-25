@@ -1,4 +1,4 @@
-# file-uid: 0727510810318197 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 422580282d63d085 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -54,6 +54,7 @@ _BROWSER_HEADERS = {
     "Referer": "https://www.nba.com/",
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "en-US,en;q=0.9",
+    "Origin": "https://www.nba.com",
     "x-nba-stats-origin": "stats",
     "x-nba-stats-token": "true",
 }
@@ -296,7 +297,7 @@ def fetch_team_stats_all(season: str, code_map_path: str | Path,
                          fetcher=None) -> tuple[dict, dict]:
     """Fetch ALL THREE official cuts. completeness requires all 3 fetched."""
     if fetcher is None:
-        fetcher = lambda url, sc="OFFICIAL", **kw: fetch_json_retry(url, sc, timeout=75, attempts=2)  # noqa: E731
+        fetcher = lambda url, sc="OFFICIAL", **kw: fetch_json_retry(url, sc, timeout=45, attempts=1)  # noqa: E731
     cuts, provs = {}, {}
     for name, template in NBA_TEAM_STATS.items():
         url = template.format(season=season)
@@ -314,7 +315,7 @@ def fetch_team_stats_all(season: str, code_map_path: str | Path,
 
 def fetch_standings(season: str, code_map_path: str | Path, fetcher=None) -> tuple[dict, dict]:
     if fetcher is None:
-        fetcher = lambda url, sc="OFFICIAL", **kw: fetch_json_retry(url, sc, timeout=75, attempts=2)  # noqa: E731
+        fetcher = lambda url, sc="OFFICIAL", **kw: fetch_json_retry(url, sc, timeout=45, attempts=1)  # noqa: E731
     payload, prov = fetcher(NBA_STANDINGS_URL.format(season=season), "OFFICIAL")
     code_map = team_code_map(code_map_path)
     out = {}
@@ -409,6 +410,184 @@ def parse_official_finals_scoreboard(payload: dict) -> list[dict]:
         if ok:
             out.append(row)
     return out
+
+
+# --- ESPN UNOFFICIAL_FLAGGED fallback (works from cloud runners; never settlement truth) ---
+ESPN_NBA_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
+ESPN_NBA_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+ESPN_NBA_INJURIES_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+
+
+def _espn_stat_value(entry: dict, *names: str):
+    for stat in entry.get("stats", []) or []:
+        if stat.get("name") in names:
+            try:
+                return float(stat.get("value"))
+            except (TypeError, ValueError, KeyError):
+                continue
+    return None
+
+
+def parse_espn_standings(payload: dict) -> dict:
+    """ESPN standings (entries nested directly or under standings/groups) ->
+    {abbr: {name, wins, losses, games_played, ppg, opp_ppg}}.
+    pointsFor/pointsAgainst are season totals when large (>200), else per-game."""
+    teams: dict[str, dict] = {}
+
+    def walk(node):
+        if not isinstance(node, dict):
+            return
+        entries = list(node.get("entries", []) or [])
+        st = node.get("standings") or {}
+        if isinstance(st, dict):
+            entries += list(st.get("entries", []) or [])
+        for grp in node.get("groups", []) or []:
+            if isinstance(grp, dict):
+                entries += list(grp.get("entries", []) or [])
+                entries += list((grp.get("standings") or {}).get("entries", []) or [])
+        for entry in entries:
+            team = entry.get("team", {}) or {}
+            abbr = team.get("abbreviation") or team.get("shortDisplayName")
+            if not abbr:
+                continue
+            wins = _espn_stat_value(entry, "wins", "winsOverall") or 0.0
+            losses = _espn_stat_value(entry, "losses", "lossesOverall") or 0.0
+            games = int(wins + losses)
+            pf = _espn_stat_value(entry, "pointsFor", "avgPointsFor")
+            pa = _espn_stat_value(entry, "pointsAgainst", "avgPointsAgainst")
+
+            def per_game(v):
+                if v is None or games == 0:
+                    return None
+                return round(v / games, 2) if v > 200 else round(v, 2)
+
+            teams[abbr.upper()] = {"name": team.get("displayName"), "wins": int(wins),
+                                   "losses": int(losses), "games_played": games,
+                                   "ppg": per_game(pf), "opp_ppg": per_game(pa)}
+        for child in node.get("children", []) or []:
+            walk(child)
+
+    walk(payload or {})
+    return teams
+
+
+def espn_ratings_from_standings(teams: dict) -> dict:
+    """Approximate per-100 ratings from ESPN ppg/opp_ppg at pace=100.
+    APPROXIMATION, flagged: ESPN does not publish possessions in standings."""
+    out = {}
+    for abbr, t in teams.items():
+        if t.get("ppg") is None or t.get("opp_ppg") is None:
+            continue
+        out[abbr] = {"off_rating": float(t["ppg"]), "def_rating": float(t["opp_ppg"]),
+                     "pace": 100.0, "games_played": int(t.get("games_played") or 0)}
+    return out
+
+
+def parse_espn_scoreboard(payload: dict) -> list[dict]:
+    """ESPN scoreboard events -> normalized games (scheduled/final, quarters)."""
+    games = []
+    for event in (payload or {}).get("events", []) or []:
+        comp = (event.get("competitions") or [{}])[0] if event.get("competitions") else {}
+        competitors = comp.get("competitors") or []
+        if len(competitors) < 2:
+            continue
+        home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
+        away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
+
+        def abbr(c):
+            return ((c.get("team") or {}).get("abbreviation") or "").upper()
+
+        def score(c):
+            try:
+                return int(float(c.get("score")))
+            except (TypeError, ValueError):
+                return None
+
+        def quarters(c):
+            qs = []
+            for ln in c.get("linescores") or []:
+                try:
+                    qs.append(int(float(ln.get("displayValue") or ln.get("value") or 0)))
+                except (TypeError, ValueError):
+                    pass
+            return qs
+
+        def completed():
+            st = (comp.get("status") or event.get("status") or {}).get("type") or {}
+            return bool(st.get("completed"))
+
+        games.append({
+            "game_id": f"ESPN-{event.get('id')}", "date": str(event.get("date") or "")[:10],
+            "tip_utc": event.get("date"), "final": completed(),
+            "home_code": abbr(home), "away_code": abbr(away),
+            "home_name": (home.get("team") or {}).get("displayName"),
+            "away_name": (away.get("team") or {}).get("displayName"),
+            "home_score": score(home), "away_score": score(away),
+            "home_quarter_scores": quarters(home), "away_quarter_scores": quarters(away),
+        })
+    return games
+
+
+def espn_games_to_schedule_payload(games: list[dict]) -> dict:
+    """Transform ESPN games into the scheduleLeagueV2 shape build_live_slate consumes.
+    Scheduled (non-final) games only; gameStatus=1."""
+    by_date: dict[str, list[dict]] = {}
+    for g in games:
+        if g.get("final"):
+            continue
+        by_date.setdefault(g["date"], []).append({
+            "gameId": g["game_id"], "gameStatus": 1, "gameDateTimeUTC": g.get("tip_utc"),
+            "homeTeam": {"teamTricode": g["home_code"], "teamName": g["home_name"]},
+            "awayTeam": {"teamTricode": g["away_code"], "teamName": g["away_name"]},
+        })
+    return {"leagueSchedule": {"gameDates": [
+        {"gameDate": d, "games": gs} for d, gs in sorted(by_date.items())]}}
+
+
+def espn_finals_to_rows(games: list[dict]) -> list[dict]:
+    """Final ESPN games -> historical-result rows (pinning/luck only; NOT settlement)."""
+    out = []
+    for g in games:
+        if not g.get("final") or g.get("home_score") is None or g.get("away_score") is None:
+            continue
+        row = {"game_id": g["game_id"], "date": g["date"], "league": "NBA",
+               "home_team": g["home_name"] or g["home_code"], "away_team": g["away_name"] or g["away_code"],
+               "home_code": g["home_code"], "away_code": g["away_code"],
+               "home_score": g["home_score"], "away_score": g["away_score"],
+               "home_quarter_scores": g["home_quarter_scores"], "away_quarter_scores": g["away_quarter_scores"],
+               "status": "FINAL",
+               "event_key": f"NBA|{g['date']}|{g['away_code']}@{g['home_code']}"}
+        ok, _ = validate_official_final(row)
+        if ok:
+            out.append(row)
+    return out
+
+
+def parse_espn_injuries(payload: dict) -> list[dict]:
+    """ESPN injuries payload -> rows {player, team, status, reason}.
+    Status vocabulary mapped conservatively to the system's statuses."""
+    rows = []
+    for team_block in (payload or {}).get("injuries", []) or []:
+        team = team_block.get("team") or {}
+        team_name = team.get("displayName") or team.get("abbreviation")
+        for inj in team_block.get("injuries", []) or []:
+            athlete = inj.get("athlete") or {}
+            raw = str(inj.get("status") or "").strip()
+            low = raw.lower()
+            if "out" in low:
+                status = "Out"
+            elif "probable" in low:
+                status = "Probable"
+            elif "questionable" in low or "day-to-day" in low or "day to day" in low:
+                status = "Questionable"
+            elif "doubtful" in low:
+                status = "Doubtful"
+            else:
+                status = raw or "Questionable"
+            rows.append({"player": athlete.get("displayName") or athlete.get("shortName"),
+                         "team": team_name, "status": status,
+                         "reason": inj.get("type") or inj.get("details") or ""})
+    return [r for r in rows if r["player"]]
 
 
 def bundled_fixture(path: str | Path) -> tuple[dict, dict]:

@@ -1,4 +1,4 @@
-# file-uid: f9386865686b0d68 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 84ff3077968a702f (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -127,3 +127,61 @@ def test_parse_injury_rows_team_context():
     assert len(rows) == 2
     assert rows[0]["team"] == "Boston Celtics" and rows[0]["status"] == "Questionable"
     assert rows[1]["team"] == "New York Knicks"
+
+
+def test_espn_standings_and_ratings():
+    payload = {"children": [{"standings": {"entries": [
+        {"team": {"abbreviation": "BOS", "displayName": "Boston Celtics"},
+         "stats": [{"name": "wins", "value": 30}, {"name": "losses", "value": 10},
+                   {"name": "pointsFor", "value": 4840}, {"name": "pointsAgainst", "value": 4360}]},
+        {"team": {"abbreviation": "NYK", "displayName": "New York Knicks"},
+         "stats": [{"name": "wins", "value": 28}, {"name": "losses", "value": 12},
+                   {"name": "pointsFor", "value": 4720}, {"name": "pointsAgainst", "value": 4480}]},
+    ]}}]}
+    teams = sports_data.parse_espn_standings(payload)
+    assert teams["BOS"]["games_played"] == 40 and teams["BOS"]["ppg"] == 121.0
+    ratings = sports_data.espn_ratings_from_standings(teams)
+    assert ratings["BOS"]["off_rating"] == 121.0 and ratings["BOS"]["pace"] == 100.0
+
+
+def _espn_event(eid, date, home, away, hs, as_, final=False):
+    def comp(code, name, ha, score, qs):
+        return {"homeAway": ha, "team": {"abbreviation": code, "displayName": name},
+                "score": str(score), "linescores": [{"displayValue": str(q)} for q in qs]}
+    return {"id": eid, "date": date, "name": f"{away} at {home}",
+            "status": {"type": {"completed": final}},
+            "competitions": [{"status": {"type": {"completed": final}},
+                              "competitors": [comp(home[0], home[1], "home", hs, [30, 28, 27, 27] if final else []),
+                                              comp(away[0], away[1], "away", as_, [26, 27, 28, 27] if final else [])]}]}
+
+
+def test_espn_scoreboard_transform_and_finals():
+    payload = {"events": [
+        _espn_event("1", "2026-12-26T00:00Z", ("BOS", "Boston Celtics"), ("NYK", "New York Knicks"), 0, 0),
+        _espn_event("2", "2026-12-25T00:00Z", ("DAL", "Dallas Mavericks"), ("LAL", "Los Angeles Lakers"), 112, 108, final=True)]}
+    games = sports_data.parse_espn_scoreboard(payload)
+    assert len(games) == 2
+    sched = sports_data.espn_games_to_schedule_payload(games)
+    assert sched["leagueSchedule"]["gameDates"][0]["games"][0]["homeTeam"]["teamTricode"] == "BOS"
+    rows = sports_data.espn_finals_to_rows(games)
+    assert len(rows) == 1 and rows[0]["event_key"] == "NBA|2026-12-25|LAL@DAL"
+    assert sum(rows[0]["home_quarter_scores"]) == 112 and rows[0]["home_score"] == 112
+
+
+def test_espn_injury_rows_status_mapping():
+    payload = {"injuries": [
+        {"team": {"abbreviation": "BOS", "displayName": "Boston Celtics"},
+         "injuries": [{"athlete": {"displayName": "Jayson Tatum"}, "status": "Day-To-Day", "type": "Ankle"},
+                      {"athlete": {"displayName": "Kristaps Porzingis"}, "status": "Out", "type": "Calf"}]},
+        {"team": {"abbreviation": "NYK", "displayName": "New York Knicks"},
+         "injuries": [{"athlete": {"displayName": "Jalen Brunson"}, "status": "Probable", "type": "Knee"}]}]}
+    rows = sports_data.parse_espn_injuries(payload)
+    by_name = {r["player"]: r for r in rows}
+    assert by_name["Jayson Tatum"]["status"] == "Questionable"
+    assert by_name["Kristaps Porzingis"]["status"] == "Out"
+    assert by_name["Jalen Brunson"]["team"] == "New York Knicks"
+
+
+def test_nba_stats_headers_include_origin():
+    assert sports_data._BROWSER_HEADERS["Origin"] == "https://www.nba.com"
+    assert sports_data._BROWSER_HEADERS["x-nba-stats-token"] == "true"

@@ -14,8 +14,8 @@
       "uid": "8a37a36e5ef1125f"
     },
     ".github/workflows/refresh-rebuild.yml": {
-      "bytes": 5246,
-      "uid": "0e4aca14810816b1"
+      "bytes": 4540,
+      "uid": "4f407203cb490213"
     },
     ".gitignore": {
       "bytes": 147,
@@ -110,8 +110,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 6190,
-      "uid": "c478d7ab39e089a2"
+      "bytes": 6453,
+      "uid": "187c9a1d26b7ce06"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -178,8 +178,8 @@
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 45005,
-      "uid": "cf4ee3ac44abd54e"
+      "bytes": 49766,
+      "uid": "bca38e21c0feb1e9"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
@@ -202,8 +202,8 @@
       "uid": "6b13d3672141922d"
     },
     "savehumanity/sports_data.py": {
-      "bytes": 19425,
-      "uid": "0727510810318197"
+      "bytes": 27415,
+      "uid": "422580282d63d085"
     },
     "savehumanity/strategies.py": {
       "bytes": 6114,
@@ -262,8 +262,8 @@
       "uid": "645f4009c5abaf0d"
     },
     "tests/test_live.py": {
-      "bytes": 6811,
-      "uid": "f9386865686b0d68"
+      "bytes": 10234,
+      "uid": "84ff3077968a702f"
     },
     "tools/build_master_links.py": {
       "bytes": 5265,
@@ -279,7 +279,7 @@
     },
     "tools/refresh_official.py": {
       "bytes": 5711,
-      "uid": "2e3338b47e910257"
+      "uid": "ff331e2077600f24"
     }
   },
   "scheme": "sha256-first-16-hex-of-content-excluding-file-uid-line"

@@ -1,4 +1,4 @@
-# file-uid: cf4ee3ac44abd54e (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: bca38e21c0feb1e9 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -543,6 +543,73 @@ def _default_season() -> str:
     return f"{today.year - 1}-{str(today.year)[2:]}"
 
 
+def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> dict:
+    """UNOFFICIAL_FLAGGED ESPN fallback enrichment (stats.nba.com blackholes
+    datacenter IPs — verified on GH runners 2026-12-25). Projections are LIVE
+    but provenance is not OFFICIAL, so run_pipeline's G04 hard-fails demo
+    execution: no orders are placed on ESPN-flagged data. Raises on failure."""
+    import datetime as _dt
+
+    from . import live_slate
+    standings_payload, st_prov = sports_data.fetch_json(
+        sports_data.ESPN_NBA_STANDINGS_URL, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+    teams = sports_data.parse_espn_standings(standings_payload)
+    ratings = sports_data.espn_ratings_from_standings(teams)
+    if len(ratings) < 20:
+        raise RuntimeError(f"ESPN standings yielded only {len(ratings)} rated teams")
+    standings = {a: {"games_played": t["games_played"]} for a, t in teams.items()}
+    games_all, provs = [], [st_prov]
+    today = _dt.date.today()
+    for offset in (0, 1):
+        d = today + _dt.timedelta(days=offset)
+        url = f"{sports_data.ESPN_NBA_SCOREBOARD_URL}?dates={d.strftime('%Y%m%d')}"
+        payload, prov = sports_data.fetch_json(url, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+        provs.append(prov)
+        games_all.extend(sports_data.parse_espn_scoreboard(payload))
+    schedule_payload = sports_data.espn_games_to_schedule_payload(games_all)
+    historical = sports_data.espn_finals_to_rows(games_all)
+    finals_path = DATA / "live" / "official_finals.jsonl"
+    if finals_path.exists():
+        for line in finals_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    historical.append(json.loads(line))
+                except Exception:
+                    pass
+    injury_rows: list[dict] = []
+    try:
+        inj_payload, _ = sports_data.fetch_json(
+            sports_data.ESPN_NBA_INJURIES_URL, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+        injury_rows = sports_data.parse_espn_injuries(inj_payload)
+    except Exception as e:
+        print(f"ESPN injuries unavailable ({e}); continuing without", file=sys.stderr)
+    markets: list[dict] = []
+    public_client = client or KalshiDemoClient(signer=None)
+    for series in ("KXNBAGAME", "KXNBA"):
+        try:
+            resp = public_client.list_markets(series_ticker=series, status="open", limit=100)
+            markets.extend(resp.get("markets", []))
+        except Exception as e:
+            print(f"ESPN-fallback market list {series}: {e}", file=sys.stderr)
+    slate, meta = live_slate.build_live_slate(
+        schedule_payload=schedule_payload, ratings=ratings, standings=standings,
+        injury_rows=injury_rows, kalshi_markets=markets, historical_rows=historical)
+    if not slate["games"]:
+        raise RuntimeError(f"ESPN fallback matched no games (skipped {len(meta['skipped'])})")
+    from .utils import sha256_hex as _sha
+    prov = {"source_url": sports_data.ESPN_NBA_STANDINGS_URL, "source_class": "UNOFFICIAL_FLAGGED_ESPN",
+            "retrieved_at": now_iso(), "http_status": 200,
+            "sha256": _sha(json.dumps({"provs": provs, "meta": meta}, sort_keys=True, default=str)),
+            "enrichment": {"mode": "espn_fallback", "teams_rated": len(ratings),
+                           "injury_rows": len(injury_rows), "historical_finals": len(historical),
+                           "markets_seen": len(markets), "slate_meta": meta,
+                           "note": "ESPN unofficial (stats.nba.com unreachable from runners). "
+                                   "Demo execution stays blocked by G04; projections/paper only."}}
+    # execute_demo is forced off inside run_pipeline for non-OFFICIAL provenance.
+    return run_pipeline(slate=slate, provenance=prov, execute_demo=execute_demo, client=client,
+                        rebuild=rebuild, bankroll=bankroll)
+
+
 def run_live(*, execute_demo: bool, client, rebuild: bool, bankroll, season: str | None = None) -> dict:
     """Official enrichment path. Raises on any incompleteness — caller falls
     back to labelled sample mode. Nothing is labelled OFFICIAL unless all
@@ -681,14 +748,29 @@ def main(argv=None) -> int:
         # Live: full official enrichment (schedule + team stats x3 + standings +
         # injuries + Kalshi market matching). Any incompleteness falls back to
         # the labelled bundled sample — never upgraded by assertion.
+        errors: dict[str, str] = {}
         try:
             result = run_live(execute_demo=execute, client=client, rebuild=not args.no_rebuild,
                               bankroll=args.bankroll, season=args.season)
         except Exception as e:
-            print(f"Live enrichment unavailable ({e}); falling back to labelled bundled sample.", file=sys.stderr)
-            slate, prov = sports_data.bundled_fixture(FIXTURE)
-            result = run_pipeline(slate=slate, provenance=prov, execute_demo=False, client=None,
-                                  rebuild=not args.no_rebuild, bankroll=args.bankroll)
+            errors["official"] = str(e)[:400]
+            print(f"Official enrichment unavailable ({e}); trying ESPN-flagged fallback.", file=sys.stderr)
+            try:
+                result = _run_live_espn(execute_demo=execute, client=client,
+                                        rebuild=not args.no_rebuild, bankroll=args.bankroll)
+            except Exception as e2:
+                errors["espn_fallback"] = str(e2)[:400]
+                print(f"ESPN fallback unavailable ({e2}); falling back to labelled bundled sample.", file=sys.stderr)
+                try:
+                    DATA.mkdir(parents=True, exist_ok=True)
+                    (DATA / "live_enrichment_result.json").write_text(json.dumps(
+                        {"recorded_at_utc": now_iso(), "errors": errors,
+                         "fallback": "BUNDLED_SAMPLE_NOT_OFFICIAL"}, indent=2) + "\n", encoding="utf-8")
+                except Exception:
+                    pass
+                slate, prov = sports_data.bundled_fixture(FIXTURE)
+                result = run_pipeline(slate=slate, provenance=prov, execute_demo=False, client=None,
+                                      rebuild=not args.no_rebuild, bankroll=args.bankroll)
     print(json.dumps({k: result.get(k) for k in ("decisions", "settled", "ledger_valid", "ledger_message", "ledger_entries", "report", "live_official", "bets_surface_live")}, indent=2, default=str))
     print(json.dumps({"backtest": result.get("backtest"), "summary": result.get("summary")}, indent=2, default=str))
     return 0

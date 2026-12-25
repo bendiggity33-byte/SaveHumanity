@@ -1,4 +1,4 @@
-# file-uid: 9d1a7ad3b7270736 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 85d1e7fcf8229641 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """File UID manifest/stamper. See docs/FILE_IDENTIFIERS.md.
 
 Usage:
