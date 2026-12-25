@@ -103,7 +103,7 @@ def remote_head() -> list[str]:
     import urllib.request
     bad = []
     text = LINKS.read_text()
-    urls = sorted(set(re.findall(r"https://github\.com/[^\s\)]+", text)))[:40]
+    urls = sorted(set(re.findall(r"https://github\.com/[^\s\)\]\[]+", text)))[:60]
     for u in urls:
         try:
             req = urllib.request.Request(u, method="HEAD")
