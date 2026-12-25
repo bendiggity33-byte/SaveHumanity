@@ -39,14 +39,17 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 
 DEMO_REST_PRIMARY = "https://external-api.demo.kalshi.co/trade-api/v2"
+DEMO_REST_READ_PRIMARY = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 DEMO_REST_LEGACY = "https://demo-api.kalshi.co/trade-api/v2"
 DEMO_WS_PRIMARY = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
+DEMO_WS_USER_LOW_LATENCY = "wss://user-ws.demo.kalshi.co/trade-api/ws/v2"
 DEMO_WS_LEGACY = "wss://demo-api.kalshi.co/trade-api/ws/v2"
 
 ALLOWED_DEMO_HOSTS = {
     "external-api.demo.kalshi.co",
     "external-api-read.demo.kalshi.co",
     "external-api-ws.demo.kalshi.co",
+    "user-ws.demo.kalshi.co",
     "demo-api.kalshi.co",
 }
 
@@ -240,19 +243,59 @@ class KalshiDemoClient:
         key_id: str | None = None,
         private_key_pem: str | bytes | None = None,
         rest_base_url: str = DEMO_REST_PRIMARY,
+        rest_read_base_url: str = DEMO_REST_READ_PRIMARY,
         ws_url: str = DEMO_WS_PRIMARY,
         timeout: int = 15,
     ) -> None:
         self.rest_base_url = assert_demo_url(rest_base_url).rstrip("/")
+        self.rest_read_base_url = assert_demo_url(rest_read_base_url).rstrip("/")
         self.ws_url = assert_demo_url(ws_url)
         self.timeout = timeout
         self.key_id = key_id
         self.private_key = load_private_key(private_key_pem) if private_key_pem else None
 
-    def _full_path(self, endpoint: str) -> str:
-        base_path = urllib.parse.urlparse(self.rest_base_url).path.rstrip("/")
+    def _base_for_method(self, method: str) -> str:
+        # Per Kalshi Dec 2026 API environments spec: route GET reads to dedicated read host
+        return self.rest_read_base_url if method.upper() == "GET" else self.rest_base_url
+
+    def _full_path(self, endpoint: str, method: str = "GET") -> str:
+        base_path = urllib.parse.urlparse(self._base_for_method(method)).path.rstrip("/")
         ep = endpoint if endpoint.startswith("/") else f"/{endpoint}"
         return f"{base_path}{ep}"
+
+    @staticmethod
+    def build_v2_limit_order_payload(
+        *,
+        ticker: str,
+        side: str,
+        price_dollars: Decimal | str,
+        count: int,
+        client_order_id: str,
+        time_in_force: str = "good_till_canceled",
+        post_only: bool = True,
+    ) -> dict[str, Any]:
+        """Build a Kalshi V2 limit order payload for POST /portfolio/events/orders.
+
+        Legacy POST /portfolio/orders was sunset in June 2026 and market orders were
+        removed in Feb 2026. Prices are YES-side dollar strings; side is 'bid' or 'ask'.
+        """
+        s = side.lower()
+        if s not in ("bid", "ask"):
+            raise ValueError(f"Kalshi V2 side must be 'bid' or 'ask', got {side!r}")
+        p = Decimal(str(price_dollars))
+        if not (Decimal("0.01") <= p <= Decimal("0.99")):
+            raise ValueError(f"Limit price must be in [$0.01, $0.99], got {p}")
+        if count <= 0:
+            raise ValueError(f"count must be positive integer, got {count}")
+        return {
+            "ticker": ticker.upper(),
+            "side": s,
+            "count": str(count),
+            "price": f"{p:.2f}",
+            "time_in_force": time_in_force,
+            "post_only": post_only,
+            "client_order_id": client_order_id,
+        }
 
     def ws_handshake_headers(self, timestamp_ms: str | None = None) -> dict[str, str]:
         if not self.key_id or not self.private_key:
@@ -266,8 +309,9 @@ class KalshiDemoClient:
         body: dict[str, Any] | None = None,
         auth: bool = True,
     ) -> tuple[int, dict[str, Any]]:
-        full_path = self._full_path(endpoint)
-        parsed = urllib.parse.urlparse(self.rest_base_url)
+        base = self._base_for_method(method)
+        full_path = self._full_path(endpoint, method=method)
+        parsed = urllib.parse.urlparse(base)
         url = assert_demo_url(f"{parsed.scheme}://{parsed.netloc}{full_path}")
         headers = {"Accept": "application/json", "Content-Type": "application/json"}
         if auth:

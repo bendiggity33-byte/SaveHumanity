@@ -152,10 +152,23 @@ def build_trade_analysis_md(ctx: dict[str, Any]) -> str:
         )
     lines += [
         "",
-        "## 8C. Live Tracking & Verified Settled Wind Case Study (`NFL-20261225-GB-CHI`)",
+        "## 8C. Live Tracking, Portfolio Summary & Verified Settled Case Studies",
         "",
-        "- **Settled Paper Win:** `TRD-NFL-20261225-GB-CHI-U48` (10/10 gates, `PREREG-NFL-WIND-UNDER-V1`) entered pre-game at `$0.523` (`0.361 u`) and settled **WIN** at official final **CHI 21 – GB 19 (Total = `40`, `8.0` pts UNDER `48.0`)** → **`+0.329 u` (`+91.1%` ROI)**. Caleb Williams held to `120` passing yds in 20 mph Soldier Field wind; Chicago ran 37 times (`33:42` TOP).",
-        "- **Live In-Progress Snapshot (`NBA-20261225-MIA-BOS`):** `3Q 9:03` — **BOS 66, MIA 41** (BOS 99.5% live WP; `8/10 = 80% >= 75%` gated paper pick `BOS ML` tracking strongly in profit).",
+        f"- **Paper Portfolio KPIs (`{ctx['portfolio']['mode']}`):** Record **`{ctx['portfolio']['wins']}-{ctx['portfolio']['losses']}`** (`{ctx['portfolio']['win_rate_pct']:.1f}%`), Risked Settled: `{ctx['portfolio']['risked_settled_units']:.3f} u`, Realized PnL: **`{ctx['portfolio']['realized_pnl_units']:+.3f} u`** (**`{ctx['portfolio']['realized_roi_pct']:+.2f}%`** ROI), Open Exposure: `{ctx['portfolio']['open_exposure_units']:.3f} u`, Max Drawdown: `{ctx['portfolio']['max_drawdown_units']:.3f} u`. *{ctx['portfolio']['sample_size_warning']}*",
+        "- **Settled Paper Win #1 (`NFL-20261225-GB-CHI`):** `GB@CHI Under 48.0` (10/10 gates, `PREREG-NFL-WIND-UNDER-V1`) settled **WIN** — final **CHI 21 – GB 19** (Total `40`, `8.0` pts UNDER `48.0`) → **`+0.329 u` (`+91.1%` ROI)**. Caleb Williams held to `120` pass yds in 20 mph Soldier Field wind.",
+        "- **Settled Paper Win #2 (`NBA-20261225-MIA-BOS`):** `BOS ML` (`8/10 = 80% >= 75%` gates, `PREREG-NBA-SIM-EDGE-V1`) settled **WIN** — final **BOS 131 – MIA 85** (`Q1 33-24, Q2 27-17, Q3 33-18, Q4 38-26`). All tracked Tatum props (`PTS 30 > 26.5`, `AST 9 > 5.5`, `3PM 5 > 3.5`) & Giannis `PRA_UNDER 44.5` (`29`) cashed `YES`!",
+        "- **Live In-Progress (`NFL-20261225-BUF-DEN`):** `2Q 2:37` — **BUF 10, DEN 3** (Allen 5-yd TD pass to Kincaid).",
+        "",
+        "## 8D. In-Game Injury Flow & Minutes Reallocation Simulations",
+        "",
+        "| Scenario | Player(s) Out | Min Vacated | Beneficiary Usage Shift | Margin Shock | Healthy WP → Injured WP | Avg Lead Changes (H→I) | Avg Max WP Swing (H→I) |",
+        "|---|---|---:|---|---:|---|---|---|",
+    ]
+    for fs in ctx["injury_flow_sims"]:
+        lines.append(
+            f"| {fs['scenario_name']} | {fs['star_player_out']} | {fs['minutes_vacated']:.1f} | {fs['beneficiary_player']}: {fs['beneficiary_usage_shift']} | {fs['margin_shock_pts']:+.2f} pts | {fs['healthy_flow']['home_win_prob']:.3f} → {fs['injured_flow']['home_win_prob']:.3f} (`{fs['wp_delta_home']:+.3f}`) | {fs['healthy_flow']['avg_lead_changes']:.2f} → {fs['injured_flow']['avg_lead_changes']:.2f} | {fs['healthy_flow']['avg_max_wp_swing']:.3f} → {fs['injured_flow']['avg_max_wp_swing']:.3f} |"
+        )
+    lines += [
         "",
         "## 9. Critical Questions to Answer to Significantly Increase Performance",
         "",
@@ -434,6 +447,29 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
         for m in ctx["ncaa_mbb_wbb_slate"]
     )
 
+    flow_rows = "\n".join(
+        f"<tr><td><b>{_esc(f['scenario_name'])}</b></td><td>{_esc(f['star_player_out'])} ({f['minutes_vacated']:.1f}m)</td>"
+        f"<td>{_esc(f['beneficiary_player'])}: {_esc(f['beneficiary_usage_shift'])}</td>"
+        f"<td class='neg'>{f['margin_shock_pts']:+.2f} pts</td>"
+        f"<td>{f['healthy_flow']['home_win_prob']:.3f} → {f['injured_flow']['home_win_prob']:.3f} ({f['wp_delta_home']:+.3f})</td>"
+        f"<td>{f['healthy_flow']['avg_max_wp_swing']:.3f} → {f['injured_flow']['avg_max_wp_swing']:.3f}</td></tr>"
+        for f in ctx["injury_flow_sims"]
+    )
+
+    gate_detail_blocks = []
+    for t in ctx["trade_journal"]:
+        g_trs = "".join(
+            f"<tr><td><code>{_esc(g['gate_id'])}</code></td><td><span class='badge badge-{('ok' if g['passed'] else 'bad')}'>{'PASS' if g['passed'] else 'FAIL'}</span></td>"
+            f"<td>{_esc(g['metric'])}</td><td>{_esc(g['threshold'])}</td><td>{_esc(g['reason'])}</td></tr>"
+            for g in t.get("gate_details", [])
+        )
+        gate_detail_blocks.append(
+            f"<details style='margin:8px 0;padding:8px 10px;background:#0f172a;border:1px solid #1e293b;border-radius:8px'>"
+            f"<summary style='cursor:pointer;font-weight:600'>{_esc(t['trade_id'])} — {_esc(t['selection'])} ({t['gates_passed']}/10 · {_esc(t['decision'])})</summary>"
+            f"<div class='table-wrap' style='margin-top:8px'><table><thead><tr><th>Gate</th><th>Status</th><th>Metric</th><th>Threshold</th><th>Reasoning</th></tr></thead><tbody>{g_trs}</tbody></table></div></details>"
+        )
+    gate_matrix_html = "\n".join(gate_detail_blocks)
+
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -500,9 +536,9 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       <div class="card"><div class="muted">Pinned NBA Home-Court Rate</div><div class="kpi">55.4%</div><div class="muted">2025-26 BBRef (679/1,225) · +1.8 pt modern</div></div>
       <div class="card"><div class="muted">Validation Gate Policy</div><div class="kpi">≥ 75%</div><div class="muted">10 gates/event · Hard luck-band block |z|&gt;1.96</div></div>
       <div class="card"><div class="muted">Standardized Sizing Cap</div><div class="kpi">1.00 Unit</div><div class="muted">Quarter-Kelly × disagreement × gate ratio</div></div>
-      <div class="card"><div class="muted">Verified Settled Results</div><div class="kpi">{len(ctx['official_results'])} Games</div><div class="muted">HOU 17–13 PHI · SAS 93–91 NYK · CHI 21–19 GB</div></div>
+      <div class="card"><div class="muted">Paper Portfolio Record</div><div class="kpi pos">{ctx['portfolio']['wins']}-{ctx['portfolio']['losses']} ({ctx['portfolio']['realized_roi_pct']:+.1f}%)</div><div class="muted">{ctx['portfolio']['realized_pnl_units']:+.3f} u realized · {ctx['portfolio']['open_exposure_units']:.3f} u open (n={ctx['portfolio']['settled_count']} small sample)</div></div>
     </div>
-    <div class="surface-banner banner-proj">LIVE &amp; SETTLED UPDATE — <b>GB@CHI Under 48.0 (10/10 gates) SETTLED WIN</b>: Final <b>CHI 21 – GB 19</b> (Total 40, +0.329 u, +91.1% ROI) · <b>MIA@BOS (8/10 = 80%)</b> live 3Q 9:03: <b>BOS 66–41</b> (99.5% WP) · <b>Poisson Discrete Prop Upgrade</b> adopted for AST/3PM!</div>
+    <div class="surface-banner banner-proj">LIVE &amp; SETTLED UPDATE — <b>GB@CHI Under 48.0 (10/10)</b>: WIN (+0.329 u, Final 21–19, Total 40) · <b>MIA@BOS BOS ML (8/10=80%)</b>: WIN (+0.080 u, Final 131–85) · <b>BUF@DEN</b> live 2Q 2:37: BUF 10–3 · <b>Kalshi V2</b> read-host split + <code>/portfolio/events/orders</code> implemented!</div>
     <div class="card">
       <h2>Ranked Trades — Paper Simulation &amp; Top Pending Signals</h2>
       <div class="table-wrap"><table><thead><tr><th>Trade ID</th><th>Event Type</th><th>Selection</th><th>Decision</th><th>Gates</th><th>Price</th><th>Units</th><th>PnL / ROI</th><th>Reasoning</th></tr></thead><tbody>{bet_rows}</tbody></table></div>
@@ -553,6 +589,10 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       <h2>Full Gated Decision Log (Accepted / Considered / Rejected)</h2>
       <div class="table-wrap"><table><thead><tr><th>Trade ID</th><th>Event Type</th><th>Selection</th><th>Decision</th><th>Gates</th><th>Price</th><th>Units</th><th>PnL / ROI</th><th>Reasoning</th></tr></thead><tbody>{bet_rows}</tbody></table></div>
     </div>
+    <div class="card">
+      <h2>Expandable 10-Gate Audit Matrix (Click Any Event)</h2>
+      {gate_matrix_html}
+    </div>
   </section>
 
   <section id="tab-injuries" class="tab">
@@ -561,6 +601,10 @@ def build_dashboard_html(ctx: dict[str, Any]) -> str:
       <h2>Consecutive Official NBA Injury PDF Diff ({ir['change_count']} transitions detected)</h2>
       <p class="sub">Previous PDF: <a href="{_esc(ir['previous_pdf_url'])}" target="_blank" rel="noopener">{_esc(ir['previous_pdf_url'])}</a><br>Current PDF: <a href="{_esc(ir['current_pdf_url'])}" target="_blank" rel="noopener">{_esc(ir['current_pdf_url'])}</a></p>
       <div class="table-wrap"><table><thead><tr><th>Team</th><th>Player</th><th>Game</th><th>Status Transition</th><th>Reason</th><th>Est. WP Swing</th></tr></thead><tbody>{ir_rows}</tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>In-Game Injury Flow &amp; Minutes Reallocation Simulator (8,000 Sims/Scenario)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Out (Min Vacated)</th><th>Usage Redistribution</th><th>Margin Shock</th><th>Win Prob Shift</th><th>Avg Max WP Swing</th></tr></thead><tbody>{flow_rows}</tbody></table></div>
     </div>
   </section>
 

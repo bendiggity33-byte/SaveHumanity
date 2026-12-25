@@ -1,14 +1,14 @@
 # GAME-DAY FULL MARKETS & PLAYER PROPS REPORT (USD & Time-Seconds)
 
 **Date Covered:** `2026-12-25` (Christmas Day) + `2026-12-26` (CFB Bowls)  
-**Generated (UTC):** `2026-12-25T21:21:00Z` | **Injury PDF Revision:** `2026-12-25 08:00 AM ET` | **Retrieved (UTC):** `2026-12-25T21:10:00Z`
+**Generated (UTC):** `2026-12-25T22:50:00Z` | **Injury PDF Revision:** `2026-12-25 08:00 AM ET` | **Retrieved (UTC):** `2026-12-25T21:10:00Z`
 
 ## 1. NBA Full-Game Markets (Dec 25, 2026) — Price (USD), Time (s) & Dual Estimators
 
 | Game | Tip (ET) | Tip Unix (s) | Market Spread | Mkt No-Vig Home $ | Est A Home $ | Est B MC $ | Headline Disagreement | Blend Underneath | Anchored $ | Luck Away / Home (z) | Status |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | **SAS @ NYK** | 12:00 PM ET | `1798218000` | +4.5 | $0.377 | $0.362 | $0.480 | **0.1184 (LOW)** | $0.421 | $0.398 | `+0.49` / `-0.67` | FINAL |
-| **MIA @ BOS** | 2:30 PM ET | `1798227000` | -6.5 | $0.670 | $0.788 | $0.676 | **0.1116 (LOW)** | $0.732 | $0.700 | `+1.28` / `-0.42` | IN_PROGRESS |
+| **MIA @ BOS** | 2:30 PM ET | `1798227000` | -6.5 | $0.670 | $0.788 | $0.676 | **0.1116 (LOW)** | $0.732 | $0.700 | `+1.28` / `-0.42` | FINAL |
 | **PHI @ LAL** | 5:00 PM ET | `1798236000` | +1.5 | $0.498 | $0.503 | $0.482 | **0.0208 (HIGH)** | $0.493 | $0.495 | `+0.72` / `+1.46` | UPCOMING |
 | **OKC @ MIN** | 8:00 PM ET | `1798246800` | -4.5 | $0.623 | $0.716 | $0.654 | **0.0621 (MEDIUM)** | $0.685 | $0.653 | `-0.45` / `-0.33` | UPCOMING |
 | **DEN @ GSW** | 10:30 PM ET | `1798255800` | +4.5 | $0.369 | $0.412 | $0.460 | **0.0481 (MEDIUM)** | $0.436 | $0.402 | `+0.38` / `+0.17` | UPCOMING |
@@ -29,10 +29,10 @@
 | Victor Wembanyama | SAS | `REB` | 12.5 | 12.7 | 10.8 | 12.22 | 3.6 | 6/10 | $0.490 | 0.0000 | 0.470 | $-0.0204 | -0.076 | YES (13) |
 | Karl-Anthony Towns | NYK | `REB` | 12.5 | 13.5 | 10.9 | 12.85 | 3.3 | 7/10 | $0.550 | 0.0010 | 0.543 | $-0.0073 | +0.106 | NO (11) |
 | Stephon Castle | SAS | `AST` | 7.5 | 6.9 | 4.8 | 6.38 | 2.7 | 6/10 | $0.495 | 0.0366 | 0.327 | $-0.1676 | -0.417 | NO (7) |
-| Jayson Tatum | BOS | `AST` | 5.5 | 6.8 | 4.2 | 6.15 | 2.2 | 9/10 | $0.580 | 0.0306 | 0.593 | $+0.0134 | +0.295 | PENDING |
-| Jayson Tatum | BOS | `3PM` | 3.5 | 3.1 | 2.6 | 2.98 | 1.6 | 6/10 | $0.433 | 0.0267 | 0.360 | $-0.0725 | -0.328 | PENDING |
-| Jayson Tatum | BOS | `PTS` | 26.5 | 27.7 | 23.6 | 26.67 | 6.9 | 7/10 | $0.500 | 0.0029 | 0.512 | $+0.0116 | +0.025 | PENDING |
-| Giannis Antetokounmpo | MIA | `PRA_UNDER` | 44.5 | 45.3 | 43.2 | 44.77 | 8.8 | 6/10 | $0.543 | 0.0006 | 0.488 | $-0.0552 | -0.031 | PENDING |
+| Jayson Tatum | BOS | `AST` | 5.5 | 6.8 | 4.2 | 6.15 | 2.2 | 9/10 | $0.580 | 0.0306 | 0.593 | $+0.0134 | +0.295 | YES (9) |
+| Jayson Tatum | BOS | `3PM` | 3.5 | 3.1 | 2.6 | 2.98 | 1.6 | 6/10 | $0.433 | 0.0267 | 0.360 | $-0.0725 | -0.328 | YES (5) |
+| Jayson Tatum | BOS | `PTS` | 26.5 | 27.7 | 23.6 | 26.67 | 6.9 | 7/10 | $0.500 | 0.0029 | 0.512 | $+0.0116 | +0.025 | YES (30) |
+| Giannis Antetokounmpo | MIA | `PRA_UNDER` | 44.5 | 45.3 | 43.2 | 44.77 | 8.8 | 6/10 | $0.543 | 0.0006 | 0.488 | $-0.0552 | -0.031 | YES (29) |
 | LeBron James | PHI | `PTS` | 18.5 | 17.8 | 26.8 | 20.05 | 5.9 | 5/10 | $0.510 | 0.0077 | 0.608 | $+0.0975 | +0.263 | PENDING |
 | Austin Reaves | LAL | `PA` | 28.5 | 30.3 | 18.9 | 29.56 | 6.4 | 9/10 | $0.520 | 0.0010 | 0.567 | $+0.0465 | +0.166 | PENDING |
 | Shai Gilgeous-Alexander | OKC | `PTS` | 30.5 | 31.1 | 24.7 | 31.04 | 6.8 | 9/10 | $0.500 | 0.0029 | 0.530 | $+0.0303 | +0.080 | PENDING |
@@ -64,7 +64,7 @@
 
 ## 4C. Live In-Progress Snapshot & Settled NFL Weather Box Score Highlights
 
-- **`NBA-20261225-MIA-BOS` (3Q 9:03):** Away 41 – Home 66 | Live Home WP: `99.5%` | Jayson Tatum 20 PTS, 4 REB, 5 AST (21 MIN); Giannis 10 PTS, 5 REB (20 MIN). ([live box](https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_MIA@BOS/))
+- **`NFL-20261225-BUF-DEN` (2Q 2:37):** Away 10 – Home 3 | Live Home WP: `34.0%` | Josh Allen 8/15, 65 yds, 1 TD (5-yd TD to Dalton Kincaid); Bo Nix 11/20, 104 yds. ([live box](https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score))
 - **Caleb Williams (CHI, `PASS YDS`):** 120 (17/28, 1 TD, 0 INT) — Heavily suppressed by 20 mph wind
 - **Jordan Love (GB, `PASS YDS`):** 270 (21/37, 2 TD, 2 INT) — Late garbage-time rally; 2 INTs
 - **D'Andre Swift (CHI, `RUSH`):** 19 CAR, 63 YDS, 2 TD — CHI leaned run (37 team carries, 33:42 TOP)
@@ -77,3 +77,4 @@
 | 2026-12-24 | NFL | HOU | PHI | **17–13** | 7-0 | 3-7 | 0-3 | 7-3 | `2026-12-25T05:00:00Z` | [official](https://www.philadelphiaeagles.com/news/game-recap-texans-vs-eagles-nfl-week-16-2026-thursday-night-football-christmas-eve) |
 | 2026-12-25 | NBA | SAS | NYK | **93–91** | 21-18 | 33-24 | 14-19 | 25-30 | `2026-12-25T20:25:00Z` | [official](https://www.nba.com/game/sas-vs-nyk-0022600010) |
 | 2026-12-25 | NFL | GB | CHI | **19–21** | 0-7 | 10-0 | 0-7 | 9-7 | `2026-12-25T21:17:00Z` | [official](https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams) |
+| 2026-12-25 | NBA | MIA | BOS | **85–131** | 24-33 | 17-27 | 18-33 | 26-38 | `2026-12-25T22:22:00Z` | [official](https://www.nba.com/game/mia-vs-bos-0022600011) |

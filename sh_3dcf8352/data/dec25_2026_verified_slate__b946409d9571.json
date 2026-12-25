@@ -108,7 +108,7 @@
       "home": "BOS",
       "tip_et": "2:30 PM ET",
       "tip_unix_s": 1798227000,
-      "status": "IN_PROGRESS",
+      "status": "FINAL",
       "pinned_hca_pts": 1.548,
       "pinned_hca_home_win_rate": 0.554,
       "schedule_away": {
@@ -199,7 +199,7 @@
         "outside_noise_band": false,
         "flag": "WITHIN_NOISE_BAND"
       },
-      "source_url": "https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+      "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
     },
     {
       "game_id": "NBA-20261225-PHI-LAL",
@@ -730,10 +730,10 @@
       "p_blend": 0.5934,
       "ev_per_contract_usd": 0.0134,
       "z_edge": 0.295,
-      "settled": false,
-      "actual": null,
-      "outcome": null,
-      "source_url": "https://www.actionnetwork.com/news/best-nba-player-props-today-nba-christmas-day-player-props-nba-christmas-day-prop-bets-nba-player-prop-picks-today-nba-player-prop-predictions-december-25"
+      "settled": true,
+      "actual": 9,
+      "outcome": "YES",
+      "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
     },
     {
       "player": "Jayson Tatum",
@@ -755,10 +755,10 @@
       "p_blend": 0.3605,
       "ev_per_contract_usd": -0.0725,
       "z_edge": -0.328,
-      "settled": false,
-      "actual": null,
-      "outcome": null,
-      "source_url": "https://www.predictem.com/nba/nba-christmas-day-player-props-best-bets-for-dec-25-2026/"
+      "settled": true,
+      "actual": 5,
+      "outcome": "YES",
+      "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
     },
     {
       "player": "Jayson Tatum",
@@ -780,10 +780,10 @@
       "p_blend": 0.5116,
       "ev_per_contract_usd": 0.0116,
       "z_edge": 0.025,
-      "settled": false,
-      "actual": null,
-      "outcome": null,
-      "source_url": "https://www.actionnetwork.com/news/best-nba-player-props-today-nba-christmas-day-player-props-nba-christmas-day-prop-bets-nba-player-prop-picks-today-nba-player-prop-predictions-december-25"
+      "settled": true,
+      "actual": 30,
+      "outcome": "YES",
+      "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
     },
     {
       "player": "Giannis Antetokounmpo",
@@ -805,10 +805,10 @@
       "p_blend": 0.4878,
       "ev_per_contract_usd": -0.0552,
       "z_edge": -0.031,
-      "settled": false,
-      "actual": null,
-      "outcome": null,
-      "source_url": "https://www.predictem.com/nba/nba-christmas-day-player-props-best-bets-for-dec-25-2026/"
+      "settled": true,
+      "actual": 29,
+      "outcome": "YES",
+      "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
     },
     {
       "player": "LeBron James",

@@ -44,7 +44,8 @@
 | 9-of-10 Parlay `rho` Pricer & Time-Price Jumps | `parlay_and_timeprice__baf632a52e79.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/parlay_and_timeprice__baf632a52e79.py) |
 | Report & Dual-Surface Dashboard Builder | `report_and_dashboard_builder__0edd0cad6b65.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/report_and_dashboard_builder__0edd0cad6b65.py) |
 | Self-Improvement Backtest & Poisson Prop Engine | `self_improve_backtest__479e0cc946c3.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/self_improve_backtest__479e0cc946c3.py) |
-| Pytest Verification Suite (14/14 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
+| Portfolio Tracker (V2) & In-Game Injury Flow Simulator | `portfolio_and_injury_flow__8a32299929a6.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/core/portfolio_and_injury_flow__8a32299929a6.py) |
+| Pytest Verification Suite (16/16 passing) | `test_suite__5e96af9401b1.py` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/tests/test_suite__5e96af9401b1.py) |
 
 ---
 
@@ -59,6 +60,7 @@
 | Category Universe & Sharp Jumps (≥ $0.10) | `market_categories_and_jumps__55d013b776aa.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/market_categories_and_jumps__55d013b776aa.json) |
 | Trade Journal (Paper Sim Audit — Zero Fake Fills) | `trade_journal_simulated__edaf5985095c.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/trade_journal_simulated__edaf5985095c.json) |
 | Self-Improvement Backtest Results (`OOS_SIM_BENCHMARK`) | `self_improve_backtest_results__81cd5204fb18.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/self_improve_backtest_results__81cd5204fb18.json) |
+| Portfolio KPIs & Injury Flow Simulation Snapshot | `portfolio_and_injury_flow_snapshot__627ea997a1ab.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/portfolio_and_injury_flow_snapshot__627ea997a1ab.json) |
 | Windows-Safe SHA-256 UID File Manifest | `uid_file_manifest__b90837a5da89.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/data/uid_file_manifest__b90837a5da89.json) |
 | Pre-Reg: NBA Sim Edge v1 | `prereg_nba_sim_edge_v1__7d5557bc0965.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nba_sim_edge_v1__7d5557bc0965.json) |
 | Pre-Reg: NFL Wind Under v1 | `prereg_nfl_wind_under_v1__258ba802d417.json` | [Open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3dcf8352-savehumanity/sh_3dcf8352/prereg/prereg_nfl_wind_under_v1__258ba802d417.json) |
@@ -100,3 +102,6 @@
 - CBS Sports — MIA @ BOS Live Box Score (3Q 9:03, BOS 66–41): https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_MIA@BOS/
 - FOX Sports — NCAA Men's Basketball Schedule (Dec 28–29, 2026): https://www.foxsports.com/college-basketball/schedule
 - NCAA Women's Basketball Schedule (Dec 27–28, 2026): https://www.ncaawomensbasketball.com/
+- Kalshi API Environments & V2 Read/Write Host Split (Dec 2026): https://docs.kalshi.com/getting_started/api_environments
+- NBA.com Game Summary (MIA 85 @ BOS 131 Final, Dec 25, 2026): https://www.nba.com/game/mia-vs-bos-0022600011
+- FOX Sports Live Blog — BUF @ DEN (2Q 2:37, BUF 10–3): https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score

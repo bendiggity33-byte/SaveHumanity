@@ -195,8 +195,8 @@ NBA_DEC25_SLATE: list[dict[str, Any]] = [
         "market_away_ml": 191, "market_home_ml": -230,
         "away_injury_pts_adj": 0.0,   # Wiggins Available
         "home_injury_pts_adj": 0.0,   # Amari Williams only
-        "status": "IN_PROGRESS",
-        "source_url": "https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games",
+        "status": "FINAL",
+        "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011",
     },
     {
         "game_id": "NBA-20261225-PHI-LAL",
@@ -338,20 +338,31 @@ OFFICIAL_GAME_RESULTS: list[dict[str, Any]] = [
         "settlement_stamp_utc": "2026-12-25T21:17:00Z",
         "source_url": "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams",
     },
-]
-
-# Live in-progress game snapshot retrieved 2026-12-25 ~21:17 UTC
-LIVE_IN_PROGRESS_SNAPSHOTS: list[dict[str, Any]] = [
     {
         "game_id": "NBA-20261225-MIA-BOS",
-        "clock": "3Q 9:03",
-        "away_score": 41, "home_score": 66,
-        "quarter_scores": {"Q1": "24-33", "Q2": "17-27", "Q3": "0-6*"},
-        "live_home_win_prob": 0.995,
-        "leader_notes": "Jayson Tatum 20 PTS, 4 REB, 5 AST (21 MIN); Giannis 10 PTS, 5 REB (20 MIN).",
-        "retrieved_utc": "2026-12-25T21:18:00Z",
-        "source_url": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_MIA@BOS/",
-    }
+        "league": "NBA",
+        "date": "2026-12-25",
+        "away_team": "MIA", "home_team": "BOS",
+        "away_final": 85, "home_final": 131,
+        "quarter_scores": {"Q1": "24-33", "Q2": "17-27", "Q3": "18-33", "Q4": "26-38"},
+        "verified": True,
+        "settlement_stamp_utc": "2026-12-25T22:22:00Z",
+        "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011",
+    },
+]
+
+# Live in-progress game snapshot retrieved 2026-12-25 ~22:47 UTC
+LIVE_IN_PROGRESS_SNAPSHOTS: list[dict[str, Any]] = [
+    {
+        "game_id": "NFL-20261225-BUF-DEN",
+        "clock": "2Q 2:37",
+        "away_score": 10, "home_score": 3,
+        "quarter_scores": {"Q1": "3-3", "Q2": "7-0*"},
+        "live_home_win_prob": 0.34,
+        "leader_notes": "Josh Allen 8/15, 65 yds, 1 TD (5-yd TD to Dalton Kincaid); Bo Nix 11/20, 104 yds.",
+        "retrieved_utc": "2026-12-25T22:48:00Z",
+        "source_url": "https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score",
+    },
 ]
 
 # Verified upcoming NCAA Men's & Women's Basketball slates (Dec 27-29, 2026)
@@ -403,26 +414,26 @@ NBA_DEC25_PLAYER_PROPS: list[dict[str, Any]] = [
     {
         "player": "Jayson Tatum", "team": "BOS", "game_id": "NBA-20261225-MIA-BOS",
         "market": "AST", "line": 5.5, "season_avg": 6.8, "career_prior": 4.2, "std_dev": 2.2,
-        "price_yes_usd": 0.58, "last10_hits": 9, "actual": None, "settled": False, "outcome": None,
-        "source_url": "https://www.actionnetwork.com/news/best-nba-player-props-today-nba-christmas-day-player-props-nba-christmas-day-prop-bets-nba-player-prop-picks-today-nba-player-prop-predictions-december-25",
+        "price_yes_usd": 0.58, "last10_hits": 9, "actual": 9, "settled": True, "outcome": "YES",
+        "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011",
     },
     {
         "player": "Jayson Tatum", "team": "BOS", "game_id": "NBA-20261225-MIA-BOS",
         "market": "3PM", "line": 3.5, "season_avg": 3.1, "career_prior": 2.6, "std_dev": 1.6,
-        "price_yes_usd": 0.433, "last10_hits": 6, "actual": None, "settled": False, "outcome": None,
-        "source_url": "https://www.predictem.com/nba/nba-christmas-day-player-props-best-bets-for-dec-25-2026/",
+        "price_yes_usd": 0.433, "last10_hits": 6, "actual": 5, "settled": True, "outcome": "YES",
+        "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011",
     },
     {
         "player": "Jayson Tatum", "team": "BOS", "game_id": "NBA-20261225-MIA-BOS",
         "market": "PTS", "line": 26.5, "season_avg": 27.7, "career_prior": 23.6, "std_dev": 6.9,
-        "price_yes_usd": 0.50, "last10_hits": 7, "actual": None, "settled": False, "outcome": None,
-        "source_url": "https://www.actionnetwork.com/news/best-nba-player-props-today-nba-christmas-day-player-props-nba-christmas-day-prop-bets-nba-player-prop-picks-today-nba-player-prop-predictions-december-25",
+        "price_yes_usd": 0.50, "last10_hits": 7, "actual": 30, "settled": True, "outcome": "YES",
+        "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011",
     },
     {
         "player": "Giannis Antetokounmpo", "team": "MIA", "game_id": "NBA-20261225-MIA-BOS",
         "market": "PRA_UNDER", "line": 44.5, "season_avg": 45.3, "career_prior": 43.2, "std_dev": 8.8,
-        "price_yes_usd": 0.543, "last10_hits": 6, "actual": None, "settled": False, "outcome": None,
-        "source_url": "https://www.predictem.com/nba/nba-christmas-day-player-props-best-bets-for-dec-25-2026/",
+        "price_yes_usd": 0.543, "last10_hits": 6, "actual": 29, "settled": True, "outcome": "YES",
+        "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011",
     },
     {
         "player": "LeBron James", "team": "PHI", "game_id": "NBA-20261225-PHI-LAL",

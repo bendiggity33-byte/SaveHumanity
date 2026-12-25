@@ -32,13 +32,14 @@ from sh_3dcf8352.core import (
     ledger_and_prereg__28ee404558f2 as lp,
     nba_reference_data__7ddece07ea63 as ref,
     parlay_and_timeprice__baf632a52e79 as pt,
+    portfolio_and_injury_flow__8a32299929a6 as pif,
     report_and_dashboard_builder__0edd0cad6b65 as rdb,
     self_improve_backtest__479e0cc946c3 as sib,
     uid_manifest__b9af20ffedaa as uid,
 )
 
 BASE = REPO_ROOT / "sh_3dcf8352"
-GENERATED_UTC = "2026-12-25T21:21:00Z"
+GENERATED_UTC = "2026-12-25T22:50:00Z"
 
 
 def write_json(path: Path, data: Any) -> None:
@@ -159,8 +160,10 @@ def main() -> int:
             estimator_disagreement_p=g["headline_disagreement"]["prob_gap"],
             pass_ratio=eval_res["pass_ratio"],
         )
-        # Paper simulation status for settled SAS@NYK vs pending upcoming games
-        is_settled_game = g["game_id"] == "NBA-20261225-SAS-NYK"
+        # Paper simulation status for settled games (SAS@NYK, MIA@BOS) vs upcoming games
+        is_settled_sas = g["game_id"] == "NBA-20261225-SAS-NYK"
+        is_settled_bos = g["game_id"] == "NBA-20261225-MIA-BOS"
+        is_settled_game = is_settled_sas or is_settled_bos
         decision = "ACCEPTED_PAPER_DEMO" if (eval_res["eligible_for_demo_trade"] and sizing["recommended_units"] >= 0.10) else (
             "REJECTED_LUCK_GUARD" if eval_res["hard_luck_block"] else "CONSIDERED_BELOW_EDGE"
         )
@@ -170,7 +173,7 @@ def main() -> int:
         roi_p = 0.0
         status = "PAPER_PENDING"
         if is_settled_game:
-            won = (g["edge"]["lean_side"] == "SAS")
+            won = (g["edge"]["lean_side"] == "SAS") if is_settled_sas else (g["edge"]["lean_side"] == "BOS")
             if decision == "ACCEPTED_PAPER_DEMO":
                 pnl_u = round(units * ((1.0 - mkt_p) / mkt_p) if won else -units, 3)
                 roi_p = round((pnl_u / units) * 100.0, 1) if units else 0.0
@@ -223,13 +226,22 @@ def main() -> int:
                 published_at_utc="2026-12-25T16:30:00Z",
             )
             if is_settled_game:
-                ledger.settle_pick(
-                    entry["entry_hash"],
-                    outcome="WIN" if g["edge"]["lean_side"] == "SAS" else "LOSS",
-                    final_score="SAS 93 - NYK 91",
-                    source_url="https://www.nba.com/game/sas-vs-nyk-0022600010",
-                    settled_at_utc="2026-12-25T20:25:00Z",
-                )
+                if is_settled_sas:
+                    ledger.settle_pick(
+                        entry["entry_hash"],
+                        outcome="WIN" if g["edge"]["lean_side"] == "SAS" else "LOSS",
+                        final_score="SAS 93 - NYK 91",
+                        source_url="https://www.nba.com/game/sas-vs-nyk-0022600010",
+                        settled_at_utc="2026-12-25T20:25:00Z",
+                    )
+                else:
+                    ledger.settle_pick(
+                        entry["entry_hash"],
+                        outcome="WIN" if g["edge"]["lean_side"] == "BOS" else "LOSS",
+                        final_score="MIA 85 - BOS 131",
+                        source_url="https://www.nba.com/game/mia-vs-bos-0022600011",
+                        settled_at_utc="2026-12-25T22:22:00Z",
+                    )
 
     # Add NFL Soldier Field 20mph Wind Under paper trade
     wind_eval = gs.evaluate_ten_gates(
@@ -390,6 +402,47 @@ def main() -> int:
     self_improve_results = sib.run_all_self_improvement_tests()
     write_json(BASE / "data" / "self_improve_backtest_results__81cd5204fb18.json", self_improve_results)
 
+    # 8. Portfolio tracker & in-game injury minutes/usage flow simulations
+    portfolio_metrics = pif.compute_portfolio_metrics(trade_journal, starting_bankroll_units=25.0)
+    injury_flow_sims = [
+        pif.simulate_injury_game_flow(
+            scenario_name="PHI @ LAL — Luka Doncic Out (Reaves +14% usage)",
+            game_id="NBA-20261225-PHI-LAL",
+            baseline_home_margin=4.2,
+            home_injury_pts_delta=-7.2,
+            away_injury_pts_delta=-3.1,
+            star_player_out="Luka Doncic (LAL)",
+            minutes_vacated=36.5,
+            beneficiary_player="Austin Reaves (LAL)",
+            beneficiary_base_usage_pct=21.5,
+            usage_boost_pct=14.0,
+        ),
+        pif.simulate_injury_game_flow(
+            scenario_name="OKC @ MIN — Holmgren & Edwards Both Out",
+            game_id="NBA-20261225-OKC-MIN",
+            baseline_home_margin=5.6,
+            home_injury_pts_delta=-4.8,
+            away_injury_pts_delta=-5.6,
+            star_player_out="Anthony Edwards (MIN) / Chet Holmgren (OKC)",
+            minutes_vacated=65.0,
+            beneficiary_player="Shai Gilgeous-Alexander (OKC)",
+            beneficiary_base_usage_pct=31.0,
+            usage_boost_pct=9.5,
+        ),
+    ]
+    write_json(BASE / "data" / "portfolio_and_injury_flow_snapshot__627ea997a1ab.json", {
+        "updated_utc": GENERATED_UTC,
+        "kalshi_api_v2_spec_notes": {
+            "read_host": kdc.DEMO_REST_READ_PRIMARY,
+            "write_host": kdc.DEMO_REST_PRIMARY,
+            "user_ws_host": kdc.DEMO_WS_USER_LOW_LATENCY,
+            "order_endpoint": "POST /portfolio/events/orders (legacy /portfolio/orders sunset June 2026; limit orders only)",
+            "source_url": "https://docs.kalshi.com/getting_started/api_environments",
+        },
+        "portfolio": portfolio_metrics,
+        "injury_flow_simulations": injury_flow_sims,
+    })
+
     # Persist structured JSON datasets
     write_json(BASE / "data" / "official_results_ledger__28aace6513c3.json", {
         "official_results": ref.OFFICIAL_GAME_RESULTS,
@@ -427,6 +480,8 @@ def main() -> int:
         "live_snapshots": ref.LIVE_IN_PROGRESS_SNAPSHOTS,
         "nfl_settled_stats": ref.NFL_DEC25_SETTLED_STATS,
         "self_improve": self_improve_results,
+        "portfolio": portfolio_metrics,
+        "injury_flow_sims": injury_flow_sims,
         "player_props": player_props,
         "official_results": ref.OFFICIAL_GAME_RESULTS,
         "injury_diff": injury_diff,
@@ -466,6 +521,9 @@ def main() -> int:
         "parlays_priced": len(parlays),
         "injury_changes": injury_diff["change_count"],
         "official_results_settled": len(ref.OFFICIAL_GAME_RESULTS),
+        "portfolio_record": f"{portfolio_metrics['wins']}-{portfolio_metrics['losses']}",
+        "portfolio_realized_pnl_u": portfolio_metrics["realized_pnl_units"],
+        "portfolio_roi_pct": portfolio_metrics["realized_roi_pct"],
         "poisson_prop_wins": f"{self_improve_results['discrete_prop_poisson_vs_gaussian']['poisson_wins']}/{self_improve_results['discrete_prop_poisson_vs_gaussian']['total_tested']}",
         "manifest_total_files": manifest["total_files"],
         "all_windows_safe": manifest["all_windows_safe"],

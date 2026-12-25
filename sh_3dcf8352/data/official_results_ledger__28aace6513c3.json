@@ -53,23 +53,40 @@
       "verified": true,
       "settlement_stamp_utc": "2026-12-25T21:17:00Z",
       "source_url": "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams"
+    },
+    {
+      "game_id": "NBA-20261225-MIA-BOS",
+      "league": "NBA",
+      "date": "2026-12-25",
+      "away_team": "MIA",
+      "home_team": "BOS",
+      "away_final": 85,
+      "home_final": 131,
+      "quarter_scores": {
+        "Q1": "24-33",
+        "Q2": "17-27",
+        "Q3": "18-33",
+        "Q4": "26-38"
+      },
+      "verified": true,
+      "settlement_stamp_utc": "2026-12-25T22:22:00Z",
+      "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
     }
   ],
   "live_in_progress": [
     {
-      "game_id": "NBA-20261225-MIA-BOS",
-      "clock": "3Q 9:03",
-      "away_score": 41,
-      "home_score": 66,
+      "game_id": "NFL-20261225-BUF-DEN",
+      "clock": "2Q 2:37",
+      "away_score": 10,
+      "home_score": 3,
       "quarter_scores": {
-        "Q1": "24-33",
-        "Q2": "17-27",
-        "Q3": "0-6*"
+        "Q1": "3-3",
+        "Q2": "7-0*"
       },
-      "live_home_win_prob": 0.995,
-      "leader_notes": "Jayson Tatum 20 PTS, 4 REB, 5 AST (21 MIN); Giannis 10 PTS, 5 REB (20 MIN).",
-      "retrieved_utc": "2026-12-25T21:18:00Z",
-      "source_url": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_MIA@BOS/"
+      "live_home_win_prob": 0.34,
+      "leader_notes": "Josh Allen 8/15, 65 yds, 1 TD (5-yd TD to Dalton Kincaid); Bo Nix 11/20, 104 yds.",
+      "retrieved_utc": "2026-12-25T22:48:00Z",
+      "source_url": "https://www.foxsports.com/live-blog/nfl/bills-vs-broncos-live-updates-score"
     }
   ],
   "nfl_dec25_settled_stats": [
@@ -112,7 +129,7 @@
     "verification": {
       "valid": true,
       "entry_count": 4,
-      "settled_count": 1,
+      "settled_count": 2,
       "head_hash": "ce6ea17da77a792e768fc0b87f0590b6889a406305d9b17c4c2fc7da7200199e"
     },
     "entries": [
@@ -129,7 +146,14 @@
           "gate_digest": "7fbd3be46ff2"
         },
         "entry_hash": "acb5ef116daa7c9ae2c5f767ffe98fca07ee91b4f9b5e4fd3b8cad4bc811a205",
-        "settlement": null
+        "settlement": {
+          "entry_hash": "acb5ef116daa7c9ae2c5f767ffe98fca07ee91b4f9b5e4fd3b8cad4bc811a205",
+          "outcome": "WIN",
+          "final_score": "MIA 85 - BOS 131",
+          "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011",
+          "settled_at_utc": "2026-12-25T22:22:00Z",
+          "settlement_sha256": "c33c1485987ad4e6676b6091e9df4ad4746a5cb650025b1094485701af54370f"
+        }
       },
       {
         "seq": 2,

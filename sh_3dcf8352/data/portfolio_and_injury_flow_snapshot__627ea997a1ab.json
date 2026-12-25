@@ -1,0 +1,101 @@
+{
+  "updated_utc": "2026-12-25T22:50:00Z",
+  "kalshi_api_v2_spec_notes": {
+    "read_host": "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    "write_host": "https://external-api.demo.kalshi.co/trade-api/v2",
+    "user_ws_host": "wss://user-ws.demo.kalshi.co/trade-api/ws/v2",
+    "order_endpoint": "POST /portfolio/events/orders (legacy /portfolio/orders sunset June 2026; limit orders only)",
+    "source_url": "https://docs.kalshi.com/getting_started/api_environments"
+  },
+  "portfolio": {
+    "mode": "PAPER_SIM_VERIFIED_AWAITING_LIVE_DEMO_SECRETS",
+    "starting_bankroll_units": 25.0,
+    "current_equity_units": 25.409,
+    "total_trades_evaluated": 7,
+    "accepted_count": 4,
+    "settled_count": 2,
+    "pending_count": 2,
+    "skipped_or_rejected_count": 3,
+    "wins": 2,
+    "losses": 0,
+    "win_rate_pct": 100.0,
+    "risked_settled_units": 0.523,
+    "realized_pnl_units": 0.409,
+    "realized_roi_pct": 78.2,
+    "open_exposure_units": 0.442,
+    "max_drawdown_units": 0.0,
+    "sample_size_warning": "Small settled sample (n < 30); treat ROI as early directional audit only.",
+    "exposure_by_event_type": {
+      "NBA Full Game": 0.442
+    },
+    "equity_curve": [
+      {
+        "step": 0,
+        "trade_id": "START",
+        "equity_units": 25.0
+      },
+      {
+        "step": 1,
+        "trade_id": "TRD-NBA-20261225-MIA-BOS",
+        "equity_units": 25.08
+      },
+      {
+        "step": 2,
+        "trade_id": "TRD-NFL-20261225-GB-CHI-U48",
+        "equity_units": 25.409
+      }
+    ]
+  },
+  "injury_flow_simulations": [
+    {
+      "scenario_name": "PHI @ LAL \u2014 Luka Doncic Out (Reaves +14% usage)",
+      "game_id": "NBA-20261225-PHI-LAL",
+      "star_player_out": "Luka Doncic (LAL)",
+      "minutes_vacated": 36.5,
+      "beneficiary_player": "Austin Reaves (LAL)",
+      "beneficiary_usage_shift": "21.5% -> 35.5% (+14.0 pp)",
+      "baseline_home_margin_pts": 4.2,
+      "injured_home_margin_pts": 0.1,
+      "margin_shock_pts": -4.1,
+      "wp_delta_home": -0.1358,
+      "healthy_flow": {
+        "home_win_prob": 0.6442,
+        "avg_lead_changes": 0.59,
+        "avg_max_wp_swing": 0.574,
+        "blowout_15plus_rate": 0.2225
+      },
+      "injured_flow": {
+        "home_win_prob": 0.5084,
+        "avg_lead_changes": 0.61,
+        "avg_max_wp_swing": 0.577,
+        "blowout_15plus_rate": 0.2066
+      },
+      "n_sims": 8000
+    },
+    {
+      "scenario_name": "OKC @ MIN \u2014 Holmgren & Edwards Both Out",
+      "game_id": "NBA-20261225-OKC-MIN",
+      "star_player_out": "Anthony Edwards (MIN) / Chet Holmgren (OKC)",
+      "minutes_vacated": 65.0,
+      "beneficiary_player": "Shai Gilgeous-Alexander (OKC)",
+      "beneficiary_usage_shift": "31.0% -> 40.5% (+9.5 pp)",
+      "baseline_home_margin_pts": 5.6,
+      "injured_home_margin_pts": 6.4,
+      "margin_shock_pts": 0.8,
+      "wp_delta_home": 0.0279,
+      "healthy_flow": {
+        "home_win_prob": 0.6805,
+        "avg_lead_changes": 0.57,
+        "avg_max_wp_swing": 0.572,
+        "blowout_15plus_rate": 0.2303
+      },
+      "injured_flow": {
+        "home_win_prob": 0.7084,
+        "avg_lead_changes": 0.56,
+        "avg_max_wp_swing": 0.57,
+        "blowout_15plus_rate": 0.2712
+      },
+      "n_sims": 8000
+    }
+  ]
+}

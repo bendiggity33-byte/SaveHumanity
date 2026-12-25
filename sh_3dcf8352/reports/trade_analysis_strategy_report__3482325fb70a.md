@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT (sh_3dcf8352)
 
-**Snapshot Generated (UTC):** `2026-12-25T21:21:00Z`  
+**Snapshot Generated (UTC):** `2026-12-25T22:50:00Z`  
 **Execution Environment:** `KALSHI DEMO ONLY` (never real money; live demo order submission awaits GitHub Actions secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` — see Flagged for Review).  
 **Notice:** Trades labeled `PAPER_SIM_VERIFIED` are deterministic, hash-chained simulation/paper audit entries built from verified Dec 24–25, 2026 official schedules, ratings, injury PDFs, and market prices. **Zero live fills are fabricated.**
 
@@ -11,15 +11,15 @@
 - **Null Hypothesis ($H_0$):** Risk-adjusted ROI <= 0% (net of conservative 1.5c/contract fee + slippage hurdle) and Brier/log-loss >= market no-vig baseline.
 - **Primary Headline Signal:** Independent estimator **disagreement** (`|p_A - p_B|` and `|spread_A - spread_B|`) — NOT a single blended rating. Blend is reported strictly underneath.
 - **Standardized Sizing:** 1-unit confidence-level value system (`0.00–1.00 units`, quarter-Kelly damped by estimator disagreement and gate pass ratio).
-- **Tamper-Evident Ledger Verification:** `valid=True` | Entries: `4` | Settled: `1` | Head hash: `ce6ea17da77a792e...`
+- **Tamper-Evident Ledger Verification:** `valid=True` | Entries: `4` | Settled: `2` | Head hash: `ce6ea17da77a792e...`
 
 ## 2. Ranked Table — Best Performing Trades (Paper/Settled + Top Pending Signals)
 
 | Rank | Trade ID | Event Type | Selection | Price (USD) | Units | Gates | Status | PnL (Units) | ROI (%) | Primary Reasoning |
 |---:|---|---|---|---:|---:|---:|---|---:|---:|---|
 | 1 | `TRD-NFL-20261225-GB-CHI-U48` | NFL Weather Total | GB@CHI Under 48.0 (20 mph wind) | $0.523 | 0.361 | 10/10 (100%) | SETTLED_PAPER_WIN | +0.329 | +91.1% | 20 mph wind -> Total 40 vs 48.0 WIN |
-| 2 | `TRD-NBA-20261225-DEN-GSW` | NBA Full Game | GSW ML (DEN@GSW) | $0.369 | 0.194 | 10/10 (100%) | PAPER_PENDING | +0.000 | +0.0% | EV $+0.032, disag 0.048, 10/10 gates |
-| 3 | `TRD-NBA-20261225-MIA-BOS` | NBA Full Game | BOS ML (MIA@BOS) | $0.670 | 0.162 | 8/10 (80%) | PAPER_PENDING | +0.000 | +0.0% | EV $+0.030, disag 0.112, 8/10 gates |
+| 2 | `TRD-NBA-20261225-MIA-BOS` | NBA Full Game | BOS ML (MIA@BOS) | $0.670 | 0.162 | 8/10 (80%) | SETTLED_PAPER_WIN | +0.080 | +49.4% | EV $+0.030, disag 0.112, 8/10 gates |
+| 3 | `TRD-NBA-20261225-DEN-GSW` | NBA Full Game | GSW ML (DEN@GSW) | $0.369 | 0.194 | 10/10 (100%) | PAPER_PENDING | +0.000 | +0.0% | EV $+0.032, disag 0.048, 10/10 gates |
 | 4 | `TRD-NBA-20261225-OKC-MIN` | NBA Full Game | MIN ML (OKC@MIN) | $0.623 | 0.248 | 9/10 (90%) | PAPER_PENDING | +0.000 | +0.0% | EV $+0.030, disag 0.062, 9/10 gates |
 | 5 | `TRD-KXHIGHCHI-20261225` | Kalshi Weather | Chicago High (CLIMDW) bracket | $0.420 | 0.000 | 9/10 (90%) | SKIPPED_LOGGED | +0.000 | +0.0% | 9/10 gates, spread 7c > 6c cap |
 | 6 | `TRD-NBA-20261225-SAS-NYK` | NBA Full Game | NYK ML (SAS@NYK) | $0.377 | 0.000 | 9/10 (90%) | SETTLED_SKIPPED | +0.000 | +0.0% | EV $+0.022, disag 0.118, 9/10 gates |
@@ -30,7 +30,7 @@
 | Rank | Event Type | Evaluated | Eligible (>=75%) | Avg Disagreement | Avg EV ($/contract) | Settled Win% | Realized ROI | Notes |
 |---:|---|---:|---:|---:|---:|---:|---:|---|
 | 1 | NFL Weather Total | 1 | 1 | 0.0320 | $+0.0410 | 1/1 (100%) | +91.1% | Paper sim audit only — awaiting live Kalshi demo secrets |
-| 2 | NBA Full Game | 5 | 3 | 0.0722 | $+0.0233 | Pending | Pending | Paper sim audit only — awaiting live Kalshi demo secrets |
+| 2 | NBA Full Game | 5 | 3 | 0.0722 | $+0.0233 | 1/1 (100%) | +49.4% | Paper sim audit only — awaiting live Kalshi demo secrets |
 | 3 | Kalshi Weather | 1 | 0 | 0.0550 | $+0.0220 | Pending | Pending | Paper sim audit only — awaiting live Kalshi demo secrets |
 
 ## 4. Detailed Trade Reasoning Log (Accepted, Considered & Rejected)
@@ -51,7 +51,7 @@
 - **Validation Gates:** `8/10 (80%)` | Failed: `G04_estimator_agreement, G07_std_dev_z_edge` | Gate Digest: `7fbd3be46ff2`
 - **Entry Reasoning:** Dual-estimator anchored edge $+0.0302/ct, z=+0.068, disagreement=0.1116 (LOW), pinned HCA=55.4%.
 - **Concerns / Exit / Rejection Reasoning:** Passed 8/10 gates (>=75%). Exit at official final or hold to resolution.
-- **Status / Outcome:** `PAPER_PENDING` | **PnL:** `+0.000` units (`+0.0%` ROI) | **Source:** [FOX Sports Dec 25 Odds](https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games)
+- **Status / Outcome:** `SETTLED_PAPER_WIN` | **PnL:** `+0.080` units (`+49.4%` ROI) | **Source:** [FOX Sports Dec 25 Odds](https://www.nba.com/game/mia-vs-bos-0022600011)
 
 ### `TRD-NBA-20261225-PHI-LAL` — PHI ML (PHI@LAL) (CONSIDERED_BELOW_EDGE)
 - **Event / Type:** `NBA-20261225-PHI-LAL` (NBA Full Game) | **Pre-Reg:** `PREREG-NBA-SIM-EDGE-V1`
@@ -165,10 +165,19 @@ Every parlay publishes BOTH the correlated Gaussian-copula price (using measured
 | 80% | 8/10 | 420 | 52.86% | +18.55 | +4.42% | +0.87 |
 | 90% | 9/10 | 223 | 52.47% | +11.45 | +5.14% | +0.73 |
 
-## 8C. Live Tracking & Verified Settled Wind Case Study (`NFL-20261225-GB-CHI`)
+## 8C. Live Tracking, Portfolio Summary & Verified Settled Case Studies
 
-- **Settled Paper Win:** `TRD-NFL-20261225-GB-CHI-U48` (10/10 gates, `PREREG-NFL-WIND-UNDER-V1`) entered pre-game at `$0.523` (`0.361 u`) and settled **WIN** at official final **CHI 21 – GB 19 (Total = `40`, `8.0` pts UNDER `48.0`)** → **`+0.329 u` (`+91.1%` ROI)**. Caleb Williams held to `120` passing yds in 20 mph Soldier Field wind; Chicago ran 37 times (`33:42` TOP).
-- **Live In-Progress Snapshot (`NBA-20261225-MIA-BOS`):** `3Q 9:03` — **BOS 66, MIA 41** (BOS 99.5% live WP; `8/10 = 80% >= 75%` gated paper pick `BOS ML` tracking strongly in profit).
+- **Paper Portfolio KPIs (`PAPER_SIM_VERIFIED_AWAITING_LIVE_DEMO_SECRETS`):** Record **`2-0`** (`100.0%`), Risked Settled: `0.523 u`, Realized PnL: **`+0.409 u`** (**`+78.20%`** ROI), Open Exposure: `0.442 u`, Max Drawdown: `0.000 u`. *Small settled sample (n < 30); treat ROI as early directional audit only.*
+- **Settled Paper Win #1 (`NFL-20261225-GB-CHI`):** `GB@CHI Under 48.0` (10/10 gates, `PREREG-NFL-WIND-UNDER-V1`) settled **WIN** — final **CHI 21 – GB 19** (Total `40`, `8.0` pts UNDER `48.0`) → **`+0.329 u` (`+91.1%` ROI)**. Caleb Williams held to `120` pass yds in 20 mph Soldier Field wind.
+- **Settled Paper Win #2 (`NBA-20261225-MIA-BOS`):** `BOS ML` (`8/10 = 80% >= 75%` gates, `PREREG-NBA-SIM-EDGE-V1`) settled **WIN** — final **BOS 131 – MIA 85** (`Q1 33-24, Q2 27-17, Q3 33-18, Q4 38-26`). All tracked Tatum props (`PTS 30 > 26.5`, `AST 9 > 5.5`, `3PM 5 > 3.5`) & Giannis `PRA_UNDER 44.5` (`29`) cashed `YES`!
+- **Live In-Progress (`NFL-20261225-BUF-DEN`):** `2Q 2:37` — **BUF 10, DEN 3** (Allen 5-yd TD pass to Kincaid).
+
+## 8D. In-Game Injury Flow & Minutes Reallocation Simulations
+
+| Scenario | Player(s) Out | Min Vacated | Beneficiary Usage Shift | Margin Shock | Healthy WP → Injured WP | Avg Lead Changes (H→I) | Avg Max WP Swing (H→I) |
+|---|---|---:|---|---:|---|---|---|
+| PHI @ LAL — Luka Doncic Out (Reaves +14% usage) | Luka Doncic (LAL) | 36.5 | Austin Reaves (LAL): 21.5% -> 35.5% (+14.0 pp) | -4.10 pts | 0.644 → 0.508 (`-0.136`) | 0.59 → 0.61 | 0.574 → 0.577 |
+| OKC @ MIN — Holmgren & Edwards Both Out | Anthony Edwards (MIN) / Chet Holmgren (OKC) | 65.0 | Shai Gilgeous-Alexander (OKC): 31.0% -> 40.5% (+9.5 pp) | +0.80 pts | 0.680 → 0.708 (`+0.028`) | 0.57 → 0.56 | 0.572 → 0.570 |
 
 ## 9. Critical Questions to Answer to Significantly Increase Performance
 

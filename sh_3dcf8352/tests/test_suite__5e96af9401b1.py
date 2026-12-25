@@ -24,6 +24,7 @@ from sh_3dcf8352.core import (
     ledger_and_prereg__28ee404558f2 as lp,
     nba_reference_data__7ddece07ea63 as ref,
     parlay_and_timeprice__baf632a52e79 as pt,
+    portfolio_and_injury_flow__8a32299929a6 as pif,
     self_improve_backtest__479e0cc946c3 as sib,
     uid_manifest__b9af20ffedaa as uid,
 )
@@ -237,4 +238,55 @@ def test_gb_chi_settled_result_verified() -> None:
     assert len(gb) == 1
     assert gb[0]["away_final"] + gb[0]["home_final"] == 40
     assert gb[0]["verified"] is True
+
+
+def test_kalshi_v2_read_host_split_and_limit_order_builder() -> None:
+    client = kdc.KalshiDemoClient()
+    assert "external-api-read.demo.kalshi.co" in client._base_for_method("GET")
+    assert "external-api.demo.kalshi.co" in client._base_for_method("POST")
+    payload = kdc.KalshiDemoClient.build_v2_limit_order_payload(
+        ticker="kxnbagame-26dec25-den-gsw",
+        side="bid",
+        price_dollars="0.37",
+        count=2,
+        client_order_id="sh-test-001",
+    )
+    assert payload["ticker"] == "KXNBAGAME-26DEC25-DEN-GSW"
+    assert payload["side"] == "bid"
+    assert payload["price"] == "0.37"
+    assert payload["post_only"] is True
+    with pytest.raises(ValueError):
+        kdc.KalshiDemoClient.build_v2_limit_order_payload(
+            ticker="X", side="yes", price_dollars="0.50", count=1, client_order_id="bad"
+        )
+
+
+def test_portfolio_metrics_and_injury_flow_simulator() -> None:
+    journal = [
+        {"trade_id": "T1", "event_type": "NFL", "decision": "ACCEPTED_PAPER_DEMO", "status": "SETTLED_PAPER_WIN", "units": 0.361, "pnl_units": 0.329},
+        {"trade_id": "T2", "event_type": "NBA", "decision": "ACCEPTED_PAPER_DEMO", "status": "SETTLED_PAPER_WIN", "units": 0.162, "pnl_units": 0.080},
+        {"trade_id": "T3", "event_type": "NBA", "decision": "ACCEPTED_PAPER_DEMO", "status": "PAPER_PENDING", "units": 0.200, "pnl_units": 0.0},
+    ]
+    pm = pif.compute_portfolio_metrics(journal, starting_bankroll_units=25.0)
+    assert pm["wins"] == 2 and pm["losses"] == 0
+    assert pm["win_rate_pct"] == 100.0
+    assert pm["open_exposure_units"] == pytest.approx(0.200, abs=1e-6)
+    assert pm["max_drawdown_units"] == 0.0
+
+    flow = pif.simulate_injury_game_flow(
+        scenario_name="Luka Out",
+        game_id="NBA-20261225-PHI-LAL",
+        baseline_home_margin=4.2,
+        home_injury_pts_delta=-7.2,
+        away_injury_pts_delta=-3.1,
+        star_player_out="Luka Doncic",
+        minutes_vacated=36.5,
+        beneficiary_player="Austin Reaves",
+        beneficiary_base_usage_pct=21.5,
+        usage_boost_pct=14.0,
+        n_sims=4000,
+    )
+    assert flow["margin_shock_pts"] == pytest.approx(-4.1, abs=1e-6)
+    assert flow["wp_delta_home"] < 0
+
 
