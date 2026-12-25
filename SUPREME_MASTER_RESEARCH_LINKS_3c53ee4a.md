@@ -152,3 +152,11 @@ F8 24/7 WS hosting · F9 Pages publishing via integration · F10 75%-floor inter
 - Auth-check hardened: machine-readable result artifact + missing-secrets downgraded to warning (see workflow).
 - Collect loop now runs live-slate + daily-slate in Actions (fixture is local-only, never mixed into live data).
 - Projects GraphQL: read OK, create FORBIDDEN for sandbox token — board provisioning logged on issue #36.
+
+## Turn-3 additions (2026-12-25)
+- AUTH CHECK PASSED in Actions (run 51849889455) after DER/base64 signing fix — demo secrets exist, read-only auth verified.
+- [Weather strategy + revision-lag measurement (IMP-03)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/engine/weather_strategy.py)
+- [Portfolio tracker (read-only)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/engine/portfolio.py)
+- [Time↔price analysis](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/engine/timeprice.py)
+- [Hardened signing (DER/base64/PEM framing)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/savehumanity/kalshi/signing.py)
+- Cron note: GitHub only runs scheduled workflows from the default branch — our cron loops activate once integrated/merged to main (push/dispatch triggers work on the branch now).

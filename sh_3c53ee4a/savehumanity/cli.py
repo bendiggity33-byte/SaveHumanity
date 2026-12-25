@@ -526,6 +526,69 @@ def cmd_daily_slate(_args) -> int:
     return 0
 
 
+def cmd_portfolio(_args) -> int:
+    """READ-ONLY portfolio snapshot: demo balance/positions (if creds work)
+    merged with store-derived exposure. Never places orders."""
+    from .canonical import uid_filename
+    from .engine.portfolio import fetch_demo_portfolio, summarize_store
+    from .kalshi.client import KalshiDemoClient, KalshiError
+
+    cfg = Config.from_env()
+    store = _store()
+    doc = {"store_summary": summarize_store(store, unit_usd=cfg.unit_usd), "demo_account": None}
+    if cfg.has_credentials():
+        try:
+            doc["demo_account"] = fetch_demo_portfolio(KalshiDemoClient(cfg))
+        except Exception as e:
+            doc["demo_account_error"] = f"{type(e).__name__}: {e}"
+            store.log_finding(now_iso(), "portfolio_fetch_failure", str(e))
+    else:
+        doc["demo_account_error"] = "no credentials in env (sandbox); store summary only"
+    lines = ["# PORTFOLIO (demo, read-only)", "",
+             f"_Generated {doc['store_summary']['generated_at']} UTC · 1 unit = ${cfg.unit_usd:,.2f}_", "",
+             f"- Recorded demo orders in store: {doc['store_summary']['recorded_orders']}",
+             f"- Total notional: ${doc['store_summary']['total_notional_usd']:,.2f} "
+             f"({doc['store_summary']['total_units_exposure']} units)",
+             f"- Gate reports stored: {doc['store_summary']['gate_reports_stored']} "
+             f"(passed: {doc['store_summary']['gate_passed']})", ""]
+    if doc["store_summary"]["exposure_by_ticker"]:
+        lines += ["| Ticker | Orders | Contracts | Notional $ |", "|---|---:|---:|---:|"]
+        for t in doc["store_summary"]["exposure_by_ticker"]:
+            lines.append(f"| `{t['ticker']}` | {t['orders']} | {t['contracts']} | {t['notional_usd']:.2f} |")
+        lines.append("")
+    if doc.get("demo_account"):
+        lines.append("Demo account snapshot fetched read-only (see JSON artifact in runtime).")
+    else:
+        lines.append(f"Demo account: unavailable — {doc.get('demo_account_error')} (logged).")
+    md = "\n".join(lines)
+    (PACK / "reports").mkdir(parents=True, exist_ok=True)
+    rname = uid_filename("portfolio", md, "md")
+    (PACK / "reports" / rname).write_text(md, encoding="utf-8")
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    (RUNTIME / "portfolio_snapshot.json").write_text(json.dumps(doc, default=str, indent=1)[:200000], encoding="utf-8")
+    print(md)
+    print(f"Wrote reports/{rname}")
+    store.close()
+    return 0
+
+
+def cmd_timeprice_report(_args) -> int:
+    from .canonical import uid_filename
+    from .engine.timeprice import build_timeprice_report
+
+    store = _store()
+    tickers = [r["ticker"] for r in store.db.execute("SELECT DISTINCT ticker FROM ticks ORDER BY ticker")]
+    by = {t: store.ticks(t) for t in tickers}
+    md = build_timeprice_report(by, generated_at=now_iso(),
+                                data_label=f"stored ticks across {len(tickers)} tickers (USD, epoch s)")
+    rname = uid_filename("time-price-analysis", md, "md")
+    (PACK / "reports").mkdir(parents=True, exist_ok=True)
+    (PACK / "reports" / rname).write_text(md, encoding="utf-8")
+    print(f"Wrote reports/{rname} ({len(tickers)} tickers)")
+    store.close()
+    return 0
+
+
 def cmd_backtest(args) -> int:
     from .engine.backtest import evaluate_strategy
     from .engine.self_improve import generate_suggestions
@@ -553,6 +616,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="assert per-series yes=home mapping verified (enables G10)")
     p.set_defaults(fn=cmd_live_slate)
     sub.add_parser("daily-slate").set_defaults(fn=cmd_daily_slate)
+    sub.add_parser("portfolio").set_defaults(fn=cmd_portfolio)
+    sub.add_parser("timeprice-report").set_defaults(fn=cmd_timeprice_report)
     args = ap.parse_args(argv)
     return args.fn(args)
 

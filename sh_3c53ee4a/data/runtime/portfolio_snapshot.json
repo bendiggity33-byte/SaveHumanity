@@ -1,0 +1,13 @@
+{
+ "store_summary": {
+  "generated_at": "2026-12-25T21:23:01Z",
+  "recorded_orders": 0,
+  "exposure_by_ticker": [],
+  "total_notional_usd": 0,
+  "total_units_exposure": 0.0,
+  "gate_reports_stored": 3,
+  "gate_passed": 2
+ },
+ "demo_account": null,
+ "demo_account_error": "no credentials in env (sandbox); store summary only"
+}

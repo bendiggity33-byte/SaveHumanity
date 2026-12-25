@@ -15,8 +15,8 @@
     },
     {
       "path": "data/FILE_UID_MANIFEST.json",
-      "sha256_full": "96ac1a20ab6aa4129a2a63d170c10c8c47bb51b5ea40dcbd8b4b3ef9312fd7f4",
-      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-96ac1a20ab6aa412.json",
+      "sha256_full": "f3cbddce7b5063b9cdac57343d2e24524b5d856941e2cdac38bc89cc903a13a8",
+      "uid_sibling_name": "file-uid-manifest__sh3c53ee4a-f3cbddce7b5063b9.json",
       "windows_safe": true
     },
     {
@@ -86,6 +86,12 @@
       "windows_safe": true
     },
     {
+      "path": "data/runtime/portfolio_snapshot.json",
+      "sha256_full": "4738c033b9cf967769131c7a652b934cd78bc64de7a1264a1ec392328ac4166c",
+      "uid_sibling_name": "portfolio-snapshot__sh3c53ee4a-4738c033b9cf9677.json",
+      "windows_safe": true
+    },
+    {
       "path": "docs/GITHUB_RESEARCH_LOG.md",
       "sha256_full": "3ae50c9a01eeba8d1e4ca29fb175dbdceeafd0333699061adf4d4a036a2249b5",
       "uid_sibling_name": "github-research-log__sh3c53ee4a-3ae50c9a01eeba8d.md",
@@ -113,6 +119,18 @@
       "path": "reports/daily-slate__sh3c53ee4a-7ccc8c69577696bd.md",
       "sha256_full": "7ccc8c69577696bdf406f1080100ba555ceb35452e843ccc88566e53c01c2662",
       "uid_sibling_name": "daily-slate-sh3c53ee4a-7ccc8c69577696bd__sh3c53ee4a-7ccc8c69577696bd.md",
+      "windows_safe": true
+    },
+    {
+      "path": "reports/portfolio__sh3c53ee4a-a68a595ea5a25666.md",
+      "sha256_full": "a68a595ea5a25666aec96fcfd90a8539d62f034d933ebfe50fc39677aa384188",
+      "uid_sibling_name": "portfolio-sh3c53ee4a-a68a595ea5a25666__sh3c53ee4a-a68a595ea5a25666.md",
+      "windows_safe": true
+    },
+    {
+      "path": "reports/time-price-analysis__sh3c53ee4a-ca266f1a32940025.md",
+      "sha256_full": "ca266f1a329400250b9cee5662891d984a3816349795f9fda3736de9e5c16fd3",
+      "uid_sibling_name": "time-price-analysis-sh3c53ee4a-ca266f1a32940025__sh3c53ee4a-ca266f1a32940025.md",
       "windows_safe": true
     },
     {
@@ -165,8 +183,8 @@
     },
     {
       "path": "savehumanity/cli.py",
-      "sha256_full": "1892cb457e9160e545c5be097b1b2d97262eb48a9b9c73141c50a8832190a41a",
-      "uid_sibling_name": "cli__sh3c53ee4a-1892cb457e9160e5.py",
+      "sha256_full": "d10a592fd3ec6e163c6b02e8d520db8c5ad283e970385275a7c15751eb249928",
+      "uid_sibling_name": "cli__sh3c53ee4a-d10a592fd3ec6e16.py",
       "windows_safe": true
     },
     {
@@ -272,6 +290,12 @@
       "windows_safe": true
     },
     {
+      "path": "savehumanity/engine/portfolio.py",
+      "sha256_full": "81bd27135429654d2d5883b136f050437f1670e024ddaf98680af227a464d755",
+      "uid_sibling_name": "portfolio__sh3c53ee4a-81bd27135429654d.py",
+      "windows_safe": true
+    },
+    {
       "path": "savehumanity/engine/reports.py",
       "sha256_full": "764cc2679287edfc3df3bc3745d99d1a89a8640c1db4ad81247409ee73b1879b",
       "uid_sibling_name": "reports__sh3c53ee4a-764cc2679287edfc.py",
@@ -296,9 +320,21 @@
       "windows_safe": true
     },
     {
+      "path": "savehumanity/engine/timeprice.py",
+      "sha256_full": "094bd52deb42b7b833e488470c4466f3d240af7306f3b819cd9750d1c2088bd6",
+      "uid_sibling_name": "timeprice__sh3c53ee4a-094bd52deb42b7b8.py",
+      "windows_safe": true
+    },
+    {
       "path": "savehumanity/engine/track.py",
       "sha256_full": "b4184a8449161093ea32401bb1230143d1d79f0681616df5503c1e2665d4d89d",
       "uid_sibling_name": "track__sh3c53ee4a-b4184a8449161093.py",
+      "windows_safe": true
+    },
+    {
+      "path": "savehumanity/engine/weather_strategy.py",
+      "sha256_full": "ce51938c5d3a8aa047ca6e4592dce3b3300c2b22635d60e739c3f6e7885e4cad",
+      "uid_sibling_name": "weather-strategy__sh3c53ee4a-ce51938c5d3a8aa0.py",
       "windows_safe": true
     },
     {
@@ -327,8 +363,8 @@
     },
     {
       "path": "savehumanity/kalshi/signing.py",
-      "sha256_full": "ac8ab992b3eba0b2e2826866f2afed624bd977eeb35abc060865cf9959d17e40",
-      "uid_sibling_name": "signing__sh3c53ee4a-ac8ab992b3eba0b2.py",
+      "sha256_full": "f0b4462f169e38419be2be9bec2d3a96489bc10453b6f10e44d048e0b79a0bdb",
+      "uid_sibling_name": "signing__sh3c53ee4a-f0b4462f169e3841.py",
       "windows_safe": true
     },
     {
@@ -471,14 +507,20 @@
     },
     {
       "path": "tests/test_kalshi_and_ledger.py",
-      "sha256_full": "8c525566427f7a48a9aa6e07b330751564167ea31ea4cc537606bf052df0dd58",
-      "uid_sibling_name": "test-kalshi-and-ledger__sh3c53ee4a-8c525566427f7a48.py",
+      "sha256_full": "c731bf8adbe25416d853d1fdd09e86891086e5994540c821ada858b1b9ffc8dd",
+      "uid_sibling_name": "test-kalshi-and-ledger__sh3c53ee4a-c731bf8adbe25416.py",
       "windows_safe": true
     },
     {
       "path": "tests/test_live_slate.py",
       "sha256_full": "60cb02c79b809a78a4cb6213a454b84c63f94e0bb39036989f2a70c09404e944",
       "uid_sibling_name": "test-live-slate__sh3c53ee4a-60cb02c79b809a78.py",
+      "windows_safe": true
+    },
+    {
+      "path": "tests/test_weather_portfolio_timeprice.py",
+      "sha256_full": "b24b742d5e890aa3df6c973a87269fc3440fa14928c4b92239a35cd9d4eb51d2",
+      "uid_sibling_name": "test-weather-portfolio-timeprice__sh3c53ee4a-b24b742d5e890aa3.py",
       "windows_safe": true
     },
     {
@@ -494,6 +536,6 @@
       "windows_safe": true
     }
   ],
-  "generated_at": "2026-12-25T21:21:00Z",
+  "generated_at": "2026-12-25T21:23:06Z",
   "session": "arena-3c53ee4a"
 }
