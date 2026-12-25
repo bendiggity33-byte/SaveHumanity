@@ -1,6 +1,6 @@
 # LIMITATIONS & CONNECTED-TOOL REVIEW LOG
 
-_Generated 2026-12-25 21:34:40Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 21:38:28Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -11,6 +11,8 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 | 2 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
 | 3 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
 | 4 | sports_data | official NBA stats fetch failed: The read operation timed out | provenance gate will fail; projections only | retry from Actions; check stats.nba.com blocking/headers | open |
+| 5 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 6 | sports_data | official NBA stats fetch failed: The read operation timed out | provenance gate will fail; projections only | retry from Actions; check stats.nba.com blocking/headers | open |
 
 ## Standing known limits (documented at build time)
 - Sandbox egress allowlist blocks kalshi.com + official sports hosts (TLS reset observed 2026-12-25): live calls run in GitHub Actions; pipeline degrades gracefully offline.

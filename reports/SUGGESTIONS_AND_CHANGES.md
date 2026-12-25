@@ -1,6 +1,6 @@
 # SUGGESTIONS & CHANGE LOG
 
-_Generated 2026-12-25 21:34:40Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 21:38:28Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -11,6 +11,7 @@ Implemented improvements are pre-registered per strategy; rejected ideas stay he
 | 2 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
 | 3 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
 | 4 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
+| 5 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
 
 ## Implemented in v1
 - 10 validation gates/signal, >=75% + hard-gate rule, every rejection logged with failing gates.
