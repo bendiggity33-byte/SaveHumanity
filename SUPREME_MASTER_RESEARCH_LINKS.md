@@ -546,6 +546,13 @@ Canonical consolidation on branch `arena/98297a21-savehumanity` (claim: [#68](ht
 - Fixed: `savehumanity/__main__.py` entrypoint, CreateOrder-V2 client (`savehumanity/kalshi_client.py`), NO-side exit pricing (`savehumanity/exits.py`), live-ingest continuation + linkage-preserving upsert (`savehumanity/pipeline.py`, `savehumanity/kalshi_markets.py`)
 - Dashboard (projection/bet split): https://bendiggity33-byte.github.io/SaveHumanity/ · Trade analysis: [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](./reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · Rankings: [`reports/RANKINGS.md`](./reports/RANKINGS.md)
 
+## Session arena/0672a977 addition (2026-12-25)
+Official-ingest robustness (claim: [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80)):
+- Session log: [`SESSION_LOG__sh0672a977.md`](./SESSION_LOG__sh0672a977.md)
+- Fixes in `savehumanity/sports_data.py` (headers/retries/per-endpoint isolation/ESPN Tier-B fallback) + `savehumanity/pipeline.py` (seed no longer shadows real rows)
+- Tests: [`tests/test_official_ingest__sh0672a977.py`](./tests/test_official_ingest__sh0672a977.py)
+- Dashboard: https://bendiggity33-byte.github.io/SaveHumanity/
+
 ## Session arena/8b3f8f36-savehumanity — PR #60
 
 Stdlib-only parallel system (hashed filenames; blob links on branch
