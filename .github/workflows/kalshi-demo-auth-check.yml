@@ -36,6 +36,7 @@ jobs:
           code=${PIPESTATUS[0]}
           echo "auth_check exit code: $code"
           grep "RESULT" auth-check.log | head -1 || true
+          echo "::notice title=Kalshi demo auth check result::$(grep RESULT auth-check.log | head -1)"
           cat auth-check.log >> "$GITHUB_STEP_SUMMARY" || true
           if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
             echo "::error title=Kalshi demo auth check failed::$(grep RESULT auth-check.log | head -1)"
