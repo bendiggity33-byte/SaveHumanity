@@ -1,0 +1,15 @@
+{
+  "prereg_id": "PREREG-NFL-WIND-UNDER-V1",
+  "created_utc": "2026-12-25T15:00:00Z",
+  "universe": "NFL 2026 outdoor games with NWS sustained wind >= 15 mph",
+  "signal": "Market total lagging empirical wind-drag scoring penalty when wind >= 15 mph",
+  "thresholds": {
+    "min_wind_mph": 15.0,
+    "min_gate_ratio": 0.75,
+    "min_ev_usd": 0.015
+  },
+  "sizing_rule": "Max 0.75 units (weather forecast revision reserve)",
+  "settlement_rule": "Official NFL.com final combined score (OT included)",
+  "freeze_sha256": "20820c38ece65b8818874983f7690d00532b7294f859e1a6e341e17bac3799ae",
+  "frozen": true
+}
