@@ -1,40 +1,40 @@
 {
-  "generated_at": "2026-12-25T21:20:46.450043+00:00",
+  "generated_at": "2026-12-25T21:21:30.934638+00:00",
   "mode": "LIVE",
   "mode_note": "Live demo collection. Orders only if KALSHI_DEMO_LIVE=1 with credentials.",
   "overview": {
-    "evaluations": 22,
-    "trades_placed_gated": 17,
+    "evaluations": 27,
+    "trades_placed_gated": 22,
     "rejections": 5,
     "settled": 6,
     "ledger_ok": true,
-    "ledger_tip": "b38acb42c7e9c33d792534f89ee49aca9e978b8b427af82fac35bf83bd0f6fed"
+    "ledger_tip": "f7a20a9cb2973e09f2d75c03cd7a21bb5ddc53db34a4b634cc55cf8b64011f3b"
   },
   "trade_analysis": {
     "strategy_ranking": [
       {
         "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
-        "n": 22,
+        "n": 27,
         "settled": 6,
         "wins": 5,
         "pnl": 54.9397,
         "stake": 74.25,
         "roi": 0.7399,
         "win_rate": 0.8333,
-        "mean_ev": 0.0294
+        "mean_ev": 0.037
       }
     ],
     "event_type_ranking": [
       {
         "event_family": "NFL_FULL_GAME",
-        "n": 6,
+        "n": 8,
         "settled": 1,
         "wins": 1,
         "pnl": 15.6912,
         "stake": 9.88,
         "roi": 1.5882,
         "win_rate": 1.0,
-        "mean_ev": -0.003
+        "mean_ev": 0.0071
       },
       {
         "event_family": "NCAAMB_FULL_GAME",
@@ -49,14 +49,14 @@
       },
       {
         "event_family": "NBA_FULL_GAME",
-        "n": 14,
+        "n": 17,
         "settled": 4,
         "wins": 3,
         "pnl": 17.6701,
         "stake": 49.57,
         "roi": 0.3565,
         "win_rate": 0.75,
-        "mean_ev": 0.0183
+        "mean_ev": 0.0313
       }
     ],
     "best_trades": [
@@ -2791,123 +2791,19 @@
         "units": 0.0
       },
       {
-        "ts": "2026-12-25T21:20:42+00:00",
-        "ts_s": 1798233642,
-        "event_label": "NBA: Miami Heat @ Boston Celtics (2026-12-25)",
-        "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
-        "event_family": "NBA_FULL_GAME",
-        "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
-        "decision": "TRADE",
-        "side": "no",
-        "model_prob": 0.33,
-        "market_prob": 0.005,
-        "edge": 0.325,
-        "ev_per_contract": 0.3247,
-        "units": 1.5,
-        "contracts": 3000,
-        "price_dollars": 0.005,
-        "gate_pass_fraction": 1.0,
-        "passed_gates": 7,
         "applicable_gates": 7,
-        "gates": [
-          {
-            "gate_id": "G01",
-            "name": "DATA_FRESHNESS",
-            "status": "PASS",
-            "passed": true,
-            "value": 0.0,
-            "threshold": "<=48.0h",
-            "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h)."
-          },
-          {
-            "gate_id": "G02",
-            "name": "PROVENANCE_VERIFIED",
-            "status": "PASS",
-            "passed": true,
-            "value": true,
-            "threshold": true,
-            "reasoning": "Source URL, content hash and retrieval time recorded."
-          },
-          {
-            "gate_id": "G03",
-            "name": "EDGE_VS_MARKET",
-            "status": "PASS",
-            "passed": true,
-            "value": 0.325,
-            "threshold": ">=0.03",
-            "reasoning": "Model edge +32.5% vs market (min 3%)."
-          },
-          {
-            "gate_id": "G04",
-            "name": "EXPECTED_VALUE_AFTER_FEES",
-            "status": "PASS",
-            "passed": true,
-            "value": 0.3247,
-            "threshold": ">0.0",
-            "reasoning": "EV/contract $+0.3247 after estimated fees."
-          },
-          {
-            "gate_id": "G05",
-            "name": "ESTIMATOR_AGREEMENT",
-            "status": "PASS",
-            "passed": true,
-            "value": 0.0266,
-            "threshold": "<=0.15",
-            "reasoning": "|P_A - P_B| = 0.027 (headline confidence)."
-          },
-          {
-            "gate_id": "G06",
-            "name": "LUCK_WITHIN_NOISE_BAND",
-            "status": "NA",
-            "passed": false,
-            "value": null,
-            "threshold": "|z|<=2.0",
-            "reasoning": "No luck z-scores supplied."
-          },
-          {
-            "gate_id": "G07",
-            "name": "INJURY_STATUS_KNOWN",
-            "status": "NA",
-            "passed": false,
-            "value": null,
-            "threshold": true,
-            "reasoning": "No injury-report status supplied for relevant players."
-          },
-          {
-            "gate_id": "G08",
-            "name": "REST_AND_TRAVEL_COMPUTED",
-            "status": "NA",
-            "passed": false,
-            "value": null,
-            "threshold": "computed",
-            "reasoning": "Rest/travel not computed from official schedule + arena table."
-          },
-          {
-            "gate_id": "G09",
-            "name": "LIQUIDITY",
-            "status": "PASS",
-            "passed": true,
-            "value": {
-              "spread": 0.01,
-              "open_interest": 37104.64
-            },
-            "threshold": "spread<=0.1 & OI>0",
-            "reasoning": "Spread/OI acceptable for exit."
-          },
-          {
-            "gate_id": "G10",
-            "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
-            "status": "PASS",
-            "passed": true,
-            "value": {
-              "demo_only": true,
-              "duplicate": false,
-              "daily_risk_units_after": null
-            },
-            "threshold": "demo_only & !duplicate & daily<=10.0u",
-            "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
-          }
-        ],
+        "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
+        "confidence_tier": "HIGH_AGREEMENT",
+        "contracts": 3000,
+        "decision": "TRADE",
+        "edge": 0.325,
+        "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +32.5% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.3247 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.027 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+        "estimator_disagreement": 0.0266,
+        "ev_per_contract": 0.3247,
+        "event_family": "NBA_FULL_GAME",
+        "event_label": "NBA: Miami Heat @ Boston Celtics (2026-12-25)",
+        "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+        "gate_pass_fraction": 1.0,
         "gate_summary": [
           "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
           "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
@@ -2920,45 +2816,949 @@
           "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
           "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
         ],
-        "estimator_disagreement": 0.0266,
-        "confidence_tier": "HIGH_AGREEMENT",
-        "sizing": {
-          "units": 1.5,
-          "tier_before_kelly_cap": 1.5,
-          "full_kelly_bankroll_fraction": 0.3267,
-          "quarter_kelly_units_equivalent": 8.166,
-          "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
-          "unit_dollars": 10.0,
-          "risk_dollars": 15.0,
-          "contracts": 3000,
-          "price_dollars": 0.005,
-          "actual_risk_dollars": 15.0
-        },
+        "gates": [
+          {
+            "gate_id": "G01",
+            "name": "DATA_FRESHNESS",
+            "passed": true,
+            "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+            "status": "PASS",
+            "threshold": "<=48.0h",
+            "value": 0.0
+          },
+          {
+            "gate_id": "G02",
+            "name": "PROVENANCE_VERIFIED",
+            "passed": true,
+            "reasoning": "Source URL, content hash and retrieval time recorded.",
+            "status": "PASS",
+            "threshold": true,
+            "value": true
+          },
+          {
+            "gate_id": "G03",
+            "name": "EDGE_VS_MARKET",
+            "passed": true,
+            "reasoning": "Model edge +32.5% vs market (min 3%).",
+            "status": "PASS",
+            "threshold": ">=0.03",
+            "value": 0.325
+          },
+          {
+            "gate_id": "G04",
+            "name": "EXPECTED_VALUE_AFTER_FEES",
+            "passed": true,
+            "reasoning": "EV/contract $+0.3247 after estimated fees.",
+            "status": "PASS",
+            "threshold": ">0.0",
+            "value": 0.3247
+          },
+          {
+            "gate_id": "G05",
+            "name": "ESTIMATOR_AGREEMENT",
+            "passed": true,
+            "reasoning": "|P_A - P_B| = 0.027 (headline confidence).",
+            "status": "PASS",
+            "threshold": "<=0.15",
+            "value": 0.0266
+          },
+          {
+            "gate_id": "G06",
+            "name": "LUCK_WITHIN_NOISE_BAND",
+            "passed": false,
+            "reasoning": "No luck z-scores supplied.",
+            "status": "NA",
+            "threshold": "|z|<=2.0",
+            "value": null
+          },
+          {
+            "gate_id": "G07",
+            "name": "INJURY_STATUS_KNOWN",
+            "passed": false,
+            "reasoning": "No injury-report status supplied for relevant players.",
+            "status": "NA",
+            "threshold": true,
+            "value": null
+          },
+          {
+            "gate_id": "G08",
+            "name": "REST_AND_TRAVEL_COMPUTED",
+            "passed": false,
+            "reasoning": "Rest/travel not computed from official schedule + arena table.",
+            "status": "NA",
+            "threshold": "computed",
+            "value": null
+          },
+          {
+            "gate_id": "G09",
+            "name": "LIQUIDITY",
+            "passed": true,
+            "reasoning": "Spread/OI acceptable for exit.",
+            "status": "PASS",
+            "threshold": "spread<=0.1 & OI>0",
+            "value": {
+              "open_interest": 37104.64,
+              "spread": 0.01
+            }
+          },
+          {
+            "gate_id": "G10",
+            "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+            "passed": true,
+            "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+            "status": "PASS",
+            "threshold": "demo_only & !duplicate & daily<=10.0u",
+            "value": {
+              "daily_risk_units_after": null,
+              "demo_only": true,
+              "duplicate": false
+            }
+          }
+        ],
+        "market_prob": 0.005,
         "mode": "live",
-        "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +32.5% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.3247 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.027 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
-        "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-        "pick_id": "97abc402d258cd79c3c0a06f",
-        "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
-        "order_status": "DRY_RUN",
+        "model_prob": 0.33,
         "order_response": {
           "dry_run": true,
-          "would_send": {
-            "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
-            "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
-            "side": "ask",
-            "count": "3000",
-            "price": "0.9950",
-            "time_in_force": "good_till_canceled",
-            "self_trade_prevention_type": "taker_at_cross"
-          },
           "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
           "ts": "2026-12-25T21:20:43.452390+00:00",
-          "ts_s": 1798233643
-        }
-      },
-      {
+          "ts_s": 1798233643,
+          "would_send": {
+            "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
+            "count": "3000",
+            "price": "0.9950",
+            "self_trade_prevention_type": "taker_at_cross",
+            "side": "ask",
+            "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
+            "time_in_force": "good_till_canceled"
+          }
+        },
+        "order_status": "DRY_RUN",
+        "passed_gates": 7,
+        "pick_id": "97abc402d258cd79c3c0a06f",
+        "price_dollars": 0.005,
+        "side": "no",
+        "sizing": {
+          "actual_risk_dollars": 15.0,
+          "contracts": 3000,
+          "full_kelly_bankroll_fraction": 0.3267,
+          "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+          "price_dollars": 0.005,
+          "quarter_kelly_units_equivalent": 8.166,
+          "risk_dollars": 15.0,
+          "tier_before_kelly_cap": 1.5,
+          "unit_dollars": 10.0,
+          "units": 1.5
+        },
+        "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+        "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
         "ts": "2026-12-25T21:20:42+00:00",
         "ts_s": 1798233642,
+        "units": 1.5
+      },
+      {
+        "applicable_gates": 7,
+        "client_order_id": "b921c53d-43ea-51d0-a35f-d87fb8a1778c",
+        "confidence_tier": "HIGH_AGREEMENT",
+        "contracts": 18,
+        "decision": "TRADE",
+        "edge": 0.092,
+        "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +9.2% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0746 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.008 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+        "estimator_disagreement": 0.0081,
+        "ev_per_contract": 0.0746,
+        "event_family": "NBA_FULL_GAME",
+        "event_label": "NBA: Philadelphia 76ers @ Los Angeles Lakers (2026-12-25)",
+        "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+        "gate_pass_fraction": 1.0,
+        "gate_summary": [
+          "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+          "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+          "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +9.2% vs market (min 3%).",
+          "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0746 after estimated fees.",
+          "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.008 (headline confidence).",
+          "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+          "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+          "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+          "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+          "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+        ],
+        "gates": [
+          {
+            "gate_id": "G01",
+            "name": "DATA_FRESHNESS",
+            "passed": true,
+            "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+            "status": "PASS",
+            "threshold": "<=48.0h",
+            "value": 0.0
+          },
+          {
+            "gate_id": "G02",
+            "name": "PROVENANCE_VERIFIED",
+            "passed": true,
+            "reasoning": "Source URL, content hash and retrieval time recorded.",
+            "status": "PASS",
+            "threshold": true,
+            "value": true
+          },
+          {
+            "gate_id": "G03",
+            "name": "EDGE_VS_MARKET",
+            "passed": true,
+            "reasoning": "Model edge +9.2% vs market (min 3%).",
+            "status": "PASS",
+            "threshold": ">=0.03",
+            "value": 0.092
+          },
+          {
+            "gate_id": "G04",
+            "name": "EXPECTED_VALUE_AFTER_FEES",
+            "passed": true,
+            "reasoning": "EV/contract $+0.0746 after estimated fees.",
+            "status": "PASS",
+            "threshold": ">0.0",
+            "value": 0.0746
+          },
+          {
+            "gate_id": "G05",
+            "name": "ESTIMATOR_AGREEMENT",
+            "passed": true,
+            "reasoning": "|P_A - P_B| = 0.008 (headline confidence).",
+            "status": "PASS",
+            "threshold": "<=0.15",
+            "value": 0.0081
+          },
+          {
+            "gate_id": "G06",
+            "name": "LUCK_WITHIN_NOISE_BAND",
+            "passed": false,
+            "reasoning": "No luck z-scores supplied.",
+            "status": "NA",
+            "threshold": "|z|<=2.0",
+            "value": null
+          },
+          {
+            "gate_id": "G07",
+            "name": "INJURY_STATUS_KNOWN",
+            "passed": false,
+            "reasoning": "No injury-report status supplied for relevant players.",
+            "status": "NA",
+            "threshold": true,
+            "value": null
+          },
+          {
+            "gate_id": "G08",
+            "name": "REST_AND_TRAVEL_COMPUTED",
+            "passed": false,
+            "reasoning": "Rest/travel not computed from official schedule + arena table.",
+            "status": "NA",
+            "threshold": "computed",
+            "value": null
+          },
+          {
+            "gate_id": "G09",
+            "name": "LIQUIDITY",
+            "passed": true,
+            "reasoning": "Spread/OI acceptable for exit.",
+            "status": "PASS",
+            "threshold": "spread<=0.1 & OI>0",
+            "value": {
+              "open_interest": 43221.14,
+              "spread": 0.009999999999999953
+            }
+          },
+          {
+            "gate_id": "G10",
+            "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+            "passed": true,
+            "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+            "status": "PASS",
+            "threshold": "demo_only & !duplicate & daily<=10.0u",
+            "value": {
+              "daily_risk_units_after": null,
+              "demo_only": true,
+              "duplicate": false
+            }
+          }
+        ],
+        "market_prob": 0.535,
+        "mode": "live",
+        "model_prob": 0.627,
+        "order_status": "DUPLICATE_PREVENTED",
+        "passed_gates": 7,
+        "pick_id": "d6d13a094bb7a9fcc5e3846a",
+        "price_dollars": 0.535,
+        "side": "yes",
+        "sizing": {
+          "actual_risk_dollars": 9.63,
+          "contracts": 18,
+          "full_kelly_bankroll_fraction": 0.1979,
+          "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+          "price_dollars": 0.535,
+          "quarter_kelly_units_equivalent": 4.948,
+          "risk_dollars": 10.0,
+          "tier_before_kelly_cap": 1.0,
+          "unit_dollars": 10.0,
+          "units": 1.0
+        },
+        "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+        "ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
+        "ts": "2026-12-25T21:20:42+00:00",
+        "ts_s": 1798233642,
+        "units": 1.0
+      },
+      {
+        "applicable_gates": 7,
+        "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
+        "confidence_tier": "HIGH_AGREEMENT",
+        "contracts": 38,
+        "decision": "TRADE",
+        "edge": 0.1264,
+        "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +12.6% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.1098 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.034 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+        "estimator_disagreement": 0.0341,
+        "ev_per_contract": 0.1098,
+        "event_family": "NBA_FULL_GAME",
+        "event_label": "NBA: Oklahoma City Thunder @ Minnesota Timberwolves (2026-12-26)",
+        "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+        "gate_pass_fraction": 1.0,
+        "gate_summary": [
+          "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+          "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+          "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +12.6% vs market (min 3%).",
+          "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.1098 after estimated fees.",
+          "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.034 (headline confidence).",
+          "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+          "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+          "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+          "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+          "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+        ],
+        "gates": [
+          {
+            "gate_id": "G01",
+            "name": "DATA_FRESHNESS",
+            "passed": true,
+            "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+            "status": "PASS",
+            "threshold": "<=48.0h",
+            "value": 0.0
+          },
+          {
+            "gate_id": "G02",
+            "name": "PROVENANCE_VERIFIED",
+            "passed": true,
+            "reasoning": "Source URL, content hash and retrieval time recorded.",
+            "status": "PASS",
+            "threshold": true,
+            "value": true
+          },
+          {
+            "gate_id": "G03",
+            "name": "EDGE_VS_MARKET",
+            "passed": true,
+            "reasoning": "Model edge +12.6% vs market (min 3%).",
+            "status": "PASS",
+            "threshold": ">=0.03",
+            "value": 0.1264
+          },
+          {
+            "gate_id": "G04",
+            "name": "EXPECTED_VALUE_AFTER_FEES",
+            "passed": true,
+            "reasoning": "EV/contract $+0.1098 after estimated fees.",
+            "status": "PASS",
+            "threshold": ">0.0",
+            "value": 0.1098
+          },
+          {
+            "gate_id": "G05",
+            "name": "ESTIMATOR_AGREEMENT",
+            "passed": true,
+            "reasoning": "|P_A - P_B| = 0.034 (headline confidence).",
+            "status": "PASS",
+            "threshold": "<=0.15",
+            "value": 0.0341
+          },
+          {
+            "gate_id": "G06",
+            "name": "LUCK_WITHIN_NOISE_BAND",
+            "passed": false,
+            "reasoning": "No luck z-scores supplied.",
+            "status": "NA",
+            "threshold": "|z|<=2.0",
+            "value": null
+          },
+          {
+            "gate_id": "G07",
+            "name": "INJURY_STATUS_KNOWN",
+            "passed": false,
+            "reasoning": "No injury-report status supplied for relevant players.",
+            "status": "NA",
+            "threshold": true,
+            "value": null
+          },
+          {
+            "gate_id": "G08",
+            "name": "REST_AND_TRAVEL_COMPUTED",
+            "passed": false,
+            "reasoning": "Rest/travel not computed from official schedule + arena table.",
+            "status": "NA",
+            "threshold": "computed",
+            "value": null
+          },
+          {
+            "gate_id": "G09",
+            "name": "LIQUIDITY",
+            "passed": true,
+            "reasoning": "Spread/OI acceptable for exit.",
+            "status": "PASS",
+            "threshold": "spread<=0.1 & OI>0",
+            "value": {
+              "open_interest": 2002.56,
+              "spread": 0.010000000000000009
+            }
+          },
+          {
+            "gate_id": "G10",
+            "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+            "passed": true,
+            "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+            "status": "PASS",
+            "threshold": "demo_only & !duplicate & daily<=10.0u",
+            "value": {
+              "daily_risk_units_after": null,
+              "demo_only": true,
+              "duplicate": false
+            }
+          }
+        ],
+        "market_prob": 0.385,
+        "mode": "live",
+        "model_prob": 0.5114,
+        "order_response": {
+          "dry_run": true,
+          "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
+          "ts": "2026-12-25T21:20:44.125685+00:00",
+          "ts_s": 1798233644,
+          "would_send": {
+            "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
+            "count": "38",
+            "price": "0.6150",
+            "self_trade_prevention_type": "taker_at_cross",
+            "side": "ask",
+            "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+            "time_in_force": "good_till_canceled"
+          }
+        },
+        "order_status": "DRY_RUN",
+        "passed_gates": 7,
+        "pick_id": "50752527faae816000068602",
+        "price_dollars": 0.385,
+        "side": "no",
+        "sizing": {
+          "actual_risk_dollars": 14.63,
+          "contracts": 38,
+          "full_kelly_bankroll_fraction": 0.2055,
+          "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+          "price_dollars": 0.385,
+          "quarter_kelly_units_equivalent": 5.138,
+          "risk_dollars": 15.0,
+          "tier_before_kelly_cap": 1.5,
+          "unit_dollars": 10.0,
+          "units": 1.5
+        },
+        "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "ts": "2026-12-25T21:20:42+00:00",
+        "ts_s": 1798233642,
+        "units": 1.5
+      },
+      {
+        "applicable_gates": 7,
+        "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
+        "confidence_tier": "HIGH_AGREEMENT",
+        "contracts": 40,
+        "decision": "TRADE",
+        "edge": 0.1077,
+        "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +10.8% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0913 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.023 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+        "estimator_disagreement": 0.0227,
+        "ev_per_contract": 0.0913,
+        "event_family": "NBA_FULL_GAME",
+        "event_label": "NBA: Denver Nuggets @ Golden State Warriors (2026-12-26)",
+        "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+        "gate_pass_fraction": 1.0,
+        "gate_summary": [
+          "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+          "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+          "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +10.8% vs market (min 3%).",
+          "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0913 after estimated fees.",
+          "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.023 (headline confidence).",
+          "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+          "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+          "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+          "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+          "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+        ],
+        "gates": [
+          {
+            "gate_id": "G01",
+            "name": "DATA_FRESHNESS",
+            "passed": true,
+            "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+            "status": "PASS",
+            "threshold": "<=48.0h",
+            "value": 0.0
+          },
+          {
+            "gate_id": "G02",
+            "name": "PROVENANCE_VERIFIED",
+            "passed": true,
+            "reasoning": "Source URL, content hash and retrieval time recorded.",
+            "status": "PASS",
+            "threshold": true,
+            "value": true
+          },
+          {
+            "gate_id": "G03",
+            "name": "EDGE_VS_MARKET",
+            "passed": true,
+            "reasoning": "Model edge +10.8% vs market (min 3%).",
+            "status": "PASS",
+            "threshold": ">=0.03",
+            "value": 0.1077
+          },
+          {
+            "gate_id": "G04",
+            "name": "EXPECTED_VALUE_AFTER_FEES",
+            "passed": true,
+            "reasoning": "EV/contract $+0.0913 after estimated fees.",
+            "status": "PASS",
+            "threshold": ">0.0",
+            "value": 0.0913
+          },
+          {
+            "gate_id": "G05",
+            "name": "ESTIMATOR_AGREEMENT",
+            "passed": true,
+            "reasoning": "|P_A - P_B| = 0.023 (headline confidence).",
+            "status": "PASS",
+            "threshold": "<=0.15",
+            "value": 0.0227
+          },
+          {
+            "gate_id": "G06",
+            "name": "LUCK_WITHIN_NOISE_BAND",
+            "passed": false,
+            "reasoning": "No luck z-scores supplied.",
+            "status": "NA",
+            "threshold": "|z|<=2.0",
+            "value": null
+          },
+          {
+            "gate_id": "G07",
+            "name": "INJURY_STATUS_KNOWN",
+            "passed": false,
+            "reasoning": "No injury-report status supplied for relevant players.",
+            "status": "NA",
+            "threshold": true,
+            "value": null
+          },
+          {
+            "gate_id": "G08",
+            "name": "REST_AND_TRAVEL_COMPUTED",
+            "passed": false,
+            "reasoning": "Rest/travel not computed from official schedule + arena table.",
+            "status": "NA",
+            "threshold": "computed",
+            "value": null
+          },
+          {
+            "gate_id": "G09",
+            "name": "LIQUIDITY",
+            "passed": true,
+            "reasoning": "Spread/OI acceptable for exit.",
+            "status": "PASS",
+            "threshold": "spread<=0.1 & OI>0",
+            "value": {
+              "open_interest": 13939.01,
+              "spread": 0.010000000000000009
+            }
+          },
+          {
+            "gate_id": "G10",
+            "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+            "passed": true,
+            "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+            "status": "PASS",
+            "threshold": "demo_only & !duplicate & daily<=10.0u",
+            "value": {
+              "daily_risk_units_after": null,
+              "demo_only": true,
+              "duplicate": false
+            }
+          }
+        ],
+        "market_prob": 0.375,
+        "mode": "live",
+        "model_prob": 0.4827,
+        "order_response": {
+          "dry_run": true,
+          "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
+          "ts": "2026-12-25T21:20:44.460484+00:00",
+          "ts_s": 1798233644,
+          "would_send": {
+            "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
+            "count": "40",
+            "price": "0.6250",
+            "self_trade_prevention_type": "taker_at_cross",
+            "side": "ask",
+            "ticker": "KXNBAGAME-26DEC25DENGSW-GSW",
+            "time_in_force": "good_till_canceled"
+          }
+        },
+        "order_status": "DRY_RUN",
+        "passed_gates": 7,
+        "pick_id": "ab7550f6255d4220284bc4e2",
+        "price_dollars": 0.375,
+        "side": "no",
+        "sizing": {
+          "actual_risk_dollars": 15.0,
+          "contracts": 40,
+          "full_kelly_bankroll_fraction": 0.1723,
+          "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+          "price_dollars": 0.375,
+          "quarter_kelly_units_equivalent": 4.307,
+          "risk_dollars": 15.0,
+          "tier_before_kelly_cap": 1.5,
+          "unit_dollars": 10.0,
+          "units": 1.5
+        },
+        "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+        "ticker": "KXNBAGAME-26DEC25DENGSW-GSW",
+        "ts": "2026-12-25T21:20:42+00:00",
+        "ts_s": 1798233642,
+        "units": 1.5
+      },
+      {
+        "applicable_gates": 7,
+        "client_order_id": "806711c7-4bc4-50b2-9e27-c033a81370a9",
+        "confidence_tier": "MODERATE_AGREEMENT",
+        "contracts": 12,
+        "decision": "TRADE",
+        "edge": 0.0374,
+        "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +3.7% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0209 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.083 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+        "estimator_disagreement": 0.0829,
+        "ev_per_contract": 0.0209,
+        "event_family": "NFL_FULL_GAME",
+        "event_label": "NFL: Buffalo Bills @ Denver Broncos (2026-12-25)",
+        "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+        "gate_pass_fraction": 1.0,
+        "gate_summary": [
+          "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+          "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+          "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +3.7% vs market (min 3%).",
+          "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0209 after estimated fees.",
+          "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.083 (headline confidence).",
+          "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+          "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+          "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+          "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+          "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+        ],
+        "gates": [
+          {
+            "gate_id": "G01",
+            "name": "DATA_FRESHNESS",
+            "passed": true,
+            "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+            "status": "PASS",
+            "threshold": "<=48.0h",
+            "value": 0.0
+          },
+          {
+            "gate_id": "G02",
+            "name": "PROVENANCE_VERIFIED",
+            "passed": true,
+            "reasoning": "Source URL, content hash and retrieval time recorded.",
+            "status": "PASS",
+            "threshold": true,
+            "value": true
+          },
+          {
+            "gate_id": "G03",
+            "name": "EDGE_VS_MARKET",
+            "passed": true,
+            "reasoning": "Model edge +3.7% vs market (min 3%).",
+            "status": "PASS",
+            "threshold": ">=0.03",
+            "value": 0.0374
+          },
+          {
+            "gate_id": "G04",
+            "name": "EXPECTED_VALUE_AFTER_FEES",
+            "passed": true,
+            "reasoning": "EV/contract $+0.0209 after estimated fees.",
+            "status": "PASS",
+            "threshold": ">0.0",
+            "value": 0.0209
+          },
+          {
+            "gate_id": "G05",
+            "name": "ESTIMATOR_AGREEMENT",
+            "passed": true,
+            "reasoning": "|P_A - P_B| = 0.083 (headline confidence).",
+            "status": "PASS",
+            "threshold": "<=0.15",
+            "value": 0.0829
+          },
+          {
+            "gate_id": "G06",
+            "name": "LUCK_WITHIN_NOISE_BAND",
+            "passed": false,
+            "reasoning": "No luck z-scores supplied.",
+            "status": "NA",
+            "threshold": "|z|<=2.0",
+            "value": null
+          },
+          {
+            "gate_id": "G07",
+            "name": "INJURY_STATUS_KNOWN",
+            "passed": false,
+            "reasoning": "No injury-report status supplied for relevant players.",
+            "status": "NA",
+            "threshold": true,
+            "value": null
+          },
+          {
+            "gate_id": "G08",
+            "name": "REST_AND_TRAVEL_COMPUTED",
+            "passed": false,
+            "reasoning": "Rest/travel not computed from official schedule + arena table.",
+            "status": "NA",
+            "threshold": "computed",
+            "value": null
+          },
+          {
+            "gate_id": "G09",
+            "name": "LIQUIDITY",
+            "passed": true,
+            "reasoning": "Spread/OI acceptable for exit.",
+            "status": "PASS",
+            "threshold": "spread<=0.1 & OI>0",
+            "value": {
+              "open_interest": 61627.79,
+              "spread": 0.010000000000000009
+            }
+          },
+          {
+            "gate_id": "G10",
+            "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+            "passed": true,
+            "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+            "status": "PASS",
+            "threshold": "demo_only & !duplicate & daily<=10.0u",
+            "value": {
+              "daily_risk_units_after": null,
+              "demo_only": true,
+              "duplicate": false
+            }
+          }
+        ],
+        "market_prob": 0.385,
+        "mode": "live",
+        "model_prob": 0.4224,
+        "order_status": "DUPLICATE_PREVENTED",
+        "passed_gates": 7,
+        "pick_id": "5e992be2952bd5c9b54413a9",
+        "price_dollars": 0.385,
+        "side": "yes",
+        "sizing": {
+          "actual_risk_dollars": 4.62,
+          "contracts": 12,
+          "full_kelly_bankroll_fraction": 0.0609,
+          "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+          "price_dollars": 0.385,
+          "quarter_kelly_units_equivalent": 1.522,
+          "risk_dollars": 5.0,
+          "tier_before_kelly_cap": 0.5,
+          "unit_dollars": 10.0,
+          "units": 0.5
+        },
+        "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+        "ticker": "KXNFLGAME-26DEC25BUFDEN-DEN",
+        "ts": "2026-12-25T21:20:42+00:00",
+        "ts_s": 1798233642,
+        "units": 0.5
+      },
+      {
+        "applicable_gates": 7,
+        "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
+        "confidence_tier": "HIGH_AGREEMENT",
+        "contracts": 28,
+        "decision": "TRADE",
+        "edge": 0.0697,
+        "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +7.0% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0537 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.039 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+        "estimator_disagreement": 0.0392,
+        "ev_per_contract": 0.0537,
+        "event_family": "NFL_FULL_GAME",
+        "event_label": "NFL: Los Angeles Rams @ Seattle Seahawks (2026-12-26)",
+        "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+        "gate_pass_fraction": 1.0,
+        "gate_summary": [
+          "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+          "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+          "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +7.0% vs market (min 3%).",
+          "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0537 after estimated fees.",
+          "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.039 (headline confidence).",
+          "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+          "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+          "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+          "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+          "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+        ],
+        "gates": [
+          {
+            "gate_id": "G01",
+            "name": "DATA_FRESHNESS",
+            "passed": true,
+            "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+            "status": "PASS",
+            "threshold": "<=48.0h",
+            "value": 0.0
+          },
+          {
+            "gate_id": "G02",
+            "name": "PROVENANCE_VERIFIED",
+            "passed": true,
+            "reasoning": "Source URL, content hash and retrieval time recorded.",
+            "status": "PASS",
+            "threshold": true,
+            "value": true
+          },
+          {
+            "gate_id": "G03",
+            "name": "EDGE_VS_MARKET",
+            "passed": true,
+            "reasoning": "Model edge +7.0% vs market (min 3%).",
+            "status": "PASS",
+            "threshold": ">=0.03",
+            "value": 0.0697
+          },
+          {
+            "gate_id": "G04",
+            "name": "EXPECTED_VALUE_AFTER_FEES",
+            "passed": true,
+            "reasoning": "EV/contract $+0.0537 after estimated fees.",
+            "status": "PASS",
+            "threshold": ">0.0",
+            "value": 0.0537
+          },
+          {
+            "gate_id": "G05",
+            "name": "ESTIMATOR_AGREEMENT",
+            "passed": true,
+            "reasoning": "|P_A - P_B| = 0.039 (headline confidence).",
+            "status": "PASS",
+            "threshold": "<=0.15",
+            "value": 0.0392
+          },
+          {
+            "gate_id": "G06",
+            "name": "LUCK_WITHIN_NOISE_BAND",
+            "passed": false,
+            "reasoning": "No luck z-scores supplied.",
+            "status": "NA",
+            "threshold": "|z|<=2.0",
+            "value": null
+          },
+          {
+            "gate_id": "G07",
+            "name": "INJURY_STATUS_KNOWN",
+            "passed": false,
+            "reasoning": "No injury-report status supplied for relevant players.",
+            "status": "NA",
+            "threshold": true,
+            "value": null
+          },
+          {
+            "gate_id": "G08",
+            "name": "REST_AND_TRAVEL_COMPUTED",
+            "passed": false,
+            "reasoning": "Rest/travel not computed from official schedule + arena table.",
+            "status": "NA",
+            "threshold": "computed",
+            "value": null
+          },
+          {
+            "gate_id": "G09",
+            "name": "LIQUIDITY",
+            "passed": true,
+            "reasoning": "Spread/OI acceptable for exit.",
+            "status": "PASS",
+            "threshold": "spread<=0.1 & OI>0",
+            "value": {
+              "open_interest": 45571.86,
+              "spread": 0.010000000000000009
+            }
+          },
+          {
+            "gate_id": "G10",
+            "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+            "passed": true,
+            "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+            "status": "PASS",
+            "threshold": "demo_only & !duplicate & daily<=10.0u",
+            "value": {
+              "daily_risk_units_after": null,
+              "demo_only": true,
+              "duplicate": false
+            }
+          }
+        ],
+        "market_prob": 0.355,
+        "mode": "live",
+        "model_prob": 0.4247,
+        "order_response": {
+          "dry_run": true,
+          "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
+          "ts": "2026-12-25T21:20:44.967646+00:00",
+          "ts_s": 1798233644,
+          "would_send": {
+            "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
+            "count": "28",
+            "price": "0.6450",
+            "self_trade_prevention_type": "taker_at_cross",
+            "side": "ask",
+            "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+            "time_in_force": "good_till_canceled"
+          }
+        },
+        "order_status": "DRY_RUN",
+        "passed_gates": 7,
+        "pick_id": "ebee9a8311d772d784e5e231",
+        "price_dollars": 0.355,
+        "side": "no",
+        "sizing": {
+          "actual_risk_dollars": 9.94,
+          "contracts": 28,
+          "full_kelly_bankroll_fraction": 0.1081,
+          "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+          "price_dollars": 0.355,
+          "quarter_kelly_units_equivalent": 2.703,
+          "risk_dollars": 10.0,
+          "tier_before_kelly_cap": 1.0,
+          "unit_dollars": 10.0,
+          "units": 1.0
+        },
+        "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+        "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+        "ts": "2026-12-25T21:20:42+00:00",
+        "ts_s": 1798233642,
+        "units": 1.0
+      },
+      {
+        "ts": "2026-12-25T21:21:27+00:00",
+        "ts_s": 1798233687,
         "event_label": "NBA: Philadelphia 76ers @ Los Angeles Lakers (2026-12-25)",
         "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
         "event_family": "NBA_FULL_GAME",
@@ -3055,7 +3855,7 @@
             "passed": true,
             "value": {
               "spread": 0.009999999999999953,
-              "open_interest": 43221.14
+              "open_interest": 43189.57
             },
             "threshold": "spread<=0.1 & OI>0",
             "reasoning": "Spread/OI acceptable for exit."
@@ -3103,13 +3903,13 @@
         "mode": "live",
         "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +9.2% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0746 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.008 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
         "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-        "pick_id": "d6d13a094bb7a9fcc5e3846a",
+        "pick_id": "9c95db1bd28576662ee66756",
         "client_order_id": "b921c53d-43ea-51d0-a35f-d87fb8a1778c",
         "order_status": "DUPLICATE_PREVENTED"
       },
       {
-        "ts": "2026-12-25T21:20:42+00:00",
-        "ts_s": 1798233642,
+        "ts": "2026-12-25T21:21:27+00:00",
+        "ts_s": 1798233687,
         "event_label": "NBA: Oklahoma City Thunder @ Minnesota Timberwolves (2026-12-26)",
         "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
         "event_family": "NBA_FULL_GAME",
@@ -3254,28 +4054,13 @@
         "mode": "live",
         "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +12.6% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.1098 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.034 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
         "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-        "pick_id": "50752527faae816000068602",
+        "pick_id": "b20cf508ac93b36f67f11e6c",
         "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
-        "order_status": "DRY_RUN",
-        "order_response": {
-          "dry_run": true,
-          "would_send": {
-            "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
-            "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
-            "side": "ask",
-            "count": "38",
-            "price": "0.6150",
-            "time_in_force": "good_till_canceled",
-            "self_trade_prevention_type": "taker_at_cross"
-          },
-          "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
-          "ts": "2026-12-25T21:20:44.125685+00:00",
-          "ts_s": 1798233644
-        }
+        "order_status": "DUPLICATE_PREVENTED"
       },
       {
-        "ts": "2026-12-25T21:20:42+00:00",
-        "ts_s": 1798233642,
+        "ts": "2026-12-25T21:21:27+00:00",
+        "ts_s": 1798233687,
         "event_label": "NBA: Denver Nuggets @ Golden State Warriors (2026-12-26)",
         "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
         "event_family": "NBA_FULL_GAME",
@@ -3372,7 +4157,7 @@
             "passed": true,
             "value": {
               "spread": 0.010000000000000009,
-              "open_interest": 13939.01
+              "open_interest": 14003.24
             },
             "threshold": "spread<=0.1 & OI>0",
             "reasoning": "Spread/OI acceptable for exit."
@@ -3420,28 +4205,13 @@
         "mode": "live",
         "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +10.8% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0913 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.023 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
         "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-        "pick_id": "ab7550f6255d4220284bc4e2",
+        "pick_id": "ab6f8fb71ad36ff3e07f0f7c",
         "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
-        "order_status": "DRY_RUN",
-        "order_response": {
-          "dry_run": true,
-          "would_send": {
-            "ticker": "KXNBAGAME-26DEC25DENGSW-GSW",
-            "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
-            "side": "ask",
-            "count": "40",
-            "price": "0.6250",
-            "time_in_force": "good_till_canceled",
-            "self_trade_prevention_type": "taker_at_cross"
-          },
-          "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
-          "ts": "2026-12-25T21:20:44.460484+00:00",
-          "ts_s": 1798233644
-        }
+        "order_status": "DUPLICATE_PREVENTED"
       },
       {
-        "ts": "2026-12-25T21:20:42+00:00",
-        "ts_s": 1798233642,
+        "ts": "2026-12-25T21:21:27+00:00",
+        "ts_s": 1798233687,
         "event_label": "NFL: Buffalo Bills @ Denver Broncos (2026-12-25)",
         "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
         "event_family": "NFL_FULL_GAME",
@@ -3538,7 +4308,7 @@
             "passed": true,
             "value": {
               "spread": 0.010000000000000009,
-              "open_interest": 61627.79
+              "open_interest": 61575.03
             },
             "threshold": "spread<=0.1 & OI>0",
             "reasoning": "Spread/OI acceptable for exit."
@@ -3586,13 +4356,13 @@
         "mode": "live",
         "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +3.7% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0209 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.083 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
         "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-        "pick_id": "5e992be2952bd5c9b54413a9",
+        "pick_id": "3b52e81a87553e55963dd311",
         "client_order_id": "806711c7-4bc4-50b2-9e27-c033a81370a9",
         "order_status": "DUPLICATE_PREVENTED"
       },
       {
-        "ts": "2026-12-25T21:20:42+00:00",
-        "ts_s": 1798233642,
+        "ts": "2026-12-25T21:21:27+00:00",
+        "ts_s": 1798233687,
         "event_label": "NFL: Los Angeles Rams @ Seattle Seahawks (2026-12-26)",
         "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
         "event_family": "NFL_FULL_GAME",
@@ -3689,7 +4459,7 @@
             "passed": true,
             "value": {
               "spread": 0.010000000000000009,
-              "open_interest": 45571.86
+              "open_interest": 45520.21
             },
             "threshold": "spread<=0.1 & OI>0",
             "reasoning": "Spread/OI acceptable for exit."
@@ -3737,77 +4507,13 @@
         "mode": "live",
         "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +7.0% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0537 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.039 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
         "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-        "pick_id": "ebee9a8311d772d784e5e231",
+        "pick_id": "d131f02fd7bf778daa8557a2",
         "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
-        "order_status": "DRY_RUN",
-        "order_response": {
-          "dry_run": true,
-          "would_send": {
-            "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
-            "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
-            "side": "ask",
-            "count": "28",
-            "price": "0.6450",
-            "time_in_force": "good_till_canceled",
-            "self_trade_prevention_type": "taker_at_cross"
-          },
-          "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
-          "ts": "2026-12-25T21:20:44.967646+00:00",
-          "ts_s": 1798233644
-        }
+        "order_status": "DUPLICATE_PREVENTED"
       }
     ]
   },
   "projection_surface": [
-    {
-      "event_label": "NBA: Miami Heat @ Boston Celtics (2026-12-25)",
-      "sport": "NBA",
-      "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
-      "p_home_a": 0.6833,
-      "p_home_b": 0.6567,
-      "disagreement": 0.0266,
-      "confidence_tier": "HIGH_AGREEMENT",
-      "p_home_blend_underneath": 0.67,
-      "home_court_points_pinned": 3.04,
-      "luck_z_home": null,
-      "luck_z_away": null,
-      "market": {
-        "p_home": 0.995,
-        "price_dollars": 0.995,
-        "ts_s": 1798233643,
-        "ts": "2026-12-25T21:20:43.451990+00:00",
-        "source": "Kalshi demo public market quote"
-      },
-      "estimator_a": {
-        "estimator": "A_margin_closed_form",
-        "expected_home_score": 118.215,
-        "expected_away_score": 112.492,
-        "expected_margin_home": 5.723,
-        "home_court_points_pinned": 3.04,
-        "p_home": 0.6832919457959904,
-        "inputs": {
-          "home": "Boston Celtics",
-          "away": "Miami Heat",
-          "league_mean": 112.0,
-          "margin_sd": 12.0,
-          "measured_home_win_rate": 0.6
-        }
-      },
-      "estimator_b": {
-        "estimator": "B_possession_monte_carlo",
-        "p_home": 0.6566666666666666,
-        "n_sims": 3000,
-        "seed": 20261225,
-        "mean_home_score": 111.314,
-        "mean_away_score": 105.443,
-        "tie_rate": 0.0
-      },
-      "league_context": {
-        "method": "DEFAULT prior (measured feed n=5 <20; pin updates as feed grows)",
-        "measured_home_win_rate": 0.6,
-        "feed_games": 5
-      }
-    },
     {
       "event_label": "NBA: Philadelphia 76ers @ Los Angeles Lakers (2026-12-25)",
       "sport": "NBA",
@@ -3823,8 +4529,8 @@
       "market": {
         "p_home": 0.535,
         "price_dollars": 0.535,
-        "ts_s": 1798233643,
-        "ts": "2026-12-25T21:20:43.787951+00:00",
+        "ts_s": 1798233688,
+        "ts": "2026-12-25T21:21:28.215879+00:00",
         "source": "Kalshi demo public market quote"
       },
       "estimator_a": {
@@ -3872,8 +4578,8 @@
       "market": {
         "p_home": 0.615,
         "price_dollars": 0.615,
-        "ts_s": 1798233644,
-        "ts": "2026-12-25T21:20:44.125292+00:00",
+        "ts_s": 1798233688,
+        "ts": "2026-12-25T21:21:28.625439+00:00",
         "source": "Kalshi demo public market quote"
       },
       "estimator_a": {
@@ -3921,8 +4627,8 @@
       "market": {
         "p_home": 0.625,
         "price_dollars": 0.625,
-        "ts_s": 1798233644,
-        "ts": "2026-12-25T21:20:44.460100+00:00",
+        "ts_s": 1798233689,
+        "ts": "2026-12-25T21:21:29.030024+00:00",
         "source": "Kalshi demo public market quote"
       },
       "estimator_a": {
@@ -3970,8 +4676,8 @@
       "market": {
         "p_home": 0.385,
         "price_dollars": 0.385,
-        "ts_s": 1798233644,
-        "ts": "2026-12-25T21:20:44.952951+00:00",
+        "ts_s": 1798233689,
+        "ts": "2026-12-25T21:21:29.597009+00:00",
         "source": "Kalshi demo public market quote"
       },
       "estimator_a": {
@@ -4019,8 +4725,8 @@
       "market": {
         "p_home": 0.645,
         "price_dollars": 0.645,
-        "ts_s": 1798233644,
-        "ts": "2026-12-25T21:20:44.967421+00:00",
+        "ts_s": 1798233689,
+        "ts": "2026-12-25T21:21:29.613362+00:00",
         "source": "Kalshi demo public market quote"
       },
       "estimator_a": {
@@ -5951,123 +6657,19 @@
       "units": 0.5
     },
     {
-      "ts": "2026-12-25T21:20:42+00:00",
-      "ts_s": 1798233642,
-      "event_label": "NBA: Miami Heat @ Boston Celtics (2026-12-25)",
-      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
-      "event_family": "NBA_FULL_GAME",
-      "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
-      "decision": "TRADE",
-      "side": "no",
-      "model_prob": 0.33,
-      "market_prob": 0.005,
-      "edge": 0.325,
-      "ev_per_contract": 0.3247,
-      "units": 1.5,
-      "contracts": 3000,
-      "price_dollars": 0.005,
-      "gate_pass_fraction": 1.0,
-      "passed_gates": 7,
       "applicable_gates": 7,
-      "gates": [
-        {
-          "gate_id": "G01",
-          "name": "DATA_FRESHNESS",
-          "status": "PASS",
-          "passed": true,
-          "value": 0.0,
-          "threshold": "<=48.0h",
-          "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h)."
-        },
-        {
-          "gate_id": "G02",
-          "name": "PROVENANCE_VERIFIED",
-          "status": "PASS",
-          "passed": true,
-          "value": true,
-          "threshold": true,
-          "reasoning": "Source URL, content hash and retrieval time recorded."
-        },
-        {
-          "gate_id": "G03",
-          "name": "EDGE_VS_MARKET",
-          "status": "PASS",
-          "passed": true,
-          "value": 0.325,
-          "threshold": ">=0.03",
-          "reasoning": "Model edge +32.5% vs market (min 3%)."
-        },
-        {
-          "gate_id": "G04",
-          "name": "EXPECTED_VALUE_AFTER_FEES",
-          "status": "PASS",
-          "passed": true,
-          "value": 0.3247,
-          "threshold": ">0.0",
-          "reasoning": "EV/contract $+0.3247 after estimated fees."
-        },
-        {
-          "gate_id": "G05",
-          "name": "ESTIMATOR_AGREEMENT",
-          "status": "PASS",
-          "passed": true,
-          "value": 0.0266,
-          "threshold": "<=0.15",
-          "reasoning": "|P_A - P_B| = 0.027 (headline confidence)."
-        },
-        {
-          "gate_id": "G06",
-          "name": "LUCK_WITHIN_NOISE_BAND",
-          "status": "NA",
-          "passed": false,
-          "value": null,
-          "threshold": "|z|<=2.0",
-          "reasoning": "No luck z-scores supplied."
-        },
-        {
-          "gate_id": "G07",
-          "name": "INJURY_STATUS_KNOWN",
-          "status": "NA",
-          "passed": false,
-          "value": null,
-          "threshold": true,
-          "reasoning": "No injury-report status supplied for relevant players."
-        },
-        {
-          "gate_id": "G08",
-          "name": "REST_AND_TRAVEL_COMPUTED",
-          "status": "NA",
-          "passed": false,
-          "value": null,
-          "threshold": "computed",
-          "reasoning": "Rest/travel not computed from official schedule + arena table."
-        },
-        {
-          "gate_id": "G09",
-          "name": "LIQUIDITY",
-          "status": "PASS",
-          "passed": true,
-          "value": {
-            "spread": 0.01,
-            "open_interest": 37104.64
-          },
-          "threshold": "spread<=0.1 & OI>0",
-          "reasoning": "Spread/OI acceptable for exit."
-        },
-        {
-          "gate_id": "G10",
-          "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
-          "status": "PASS",
-          "passed": true,
-          "value": {
-            "demo_only": true,
-            "duplicate": false,
-            "daily_risk_units_after": null
-          },
-          "threshold": "demo_only & !duplicate & daily<=10.0u",
-          "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
-        }
-      ],
+      "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
+      "confidence_tier": "HIGH_AGREEMENT",
+      "contracts": 3000,
+      "decision": "TRADE",
+      "edge": 0.325,
+      "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +32.5% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.3247 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.027 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+      "estimator_disagreement": 0.0266,
+      "ev_per_contract": 0.3247,
+      "event_family": "NBA_FULL_GAME",
+      "event_label": "NBA: Miami Heat @ Boston Celtics (2026-12-25)",
+      "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+      "gate_pass_fraction": 1.0,
       "gate_summary": [
         "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
         "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
@@ -6080,45 +6682,949 @@
         "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
         "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
       ],
-      "estimator_disagreement": 0.0266,
-      "confidence_tier": "HIGH_AGREEMENT",
-      "sizing": {
-        "units": 1.5,
-        "tier_before_kelly_cap": 1.5,
-        "full_kelly_bankroll_fraction": 0.3267,
-        "quarter_kelly_units_equivalent": 8.166,
-        "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
-        "unit_dollars": 10.0,
-        "risk_dollars": 15.0,
-        "contracts": 3000,
-        "price_dollars": 0.005,
-        "actual_risk_dollars": 15.0
-      },
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "DATA_FRESHNESS",
+          "passed": true,
+          "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+          "status": "PASS",
+          "threshold": "<=48.0h",
+          "value": 0.0
+        },
+        {
+          "gate_id": "G02",
+          "name": "PROVENANCE_VERIFIED",
+          "passed": true,
+          "reasoning": "Source URL, content hash and retrieval time recorded.",
+          "status": "PASS",
+          "threshold": true,
+          "value": true
+        },
+        {
+          "gate_id": "G03",
+          "name": "EDGE_VS_MARKET",
+          "passed": true,
+          "reasoning": "Model edge +32.5% vs market (min 3%).",
+          "status": "PASS",
+          "threshold": ">=0.03",
+          "value": 0.325
+        },
+        {
+          "gate_id": "G04",
+          "name": "EXPECTED_VALUE_AFTER_FEES",
+          "passed": true,
+          "reasoning": "EV/contract $+0.3247 after estimated fees.",
+          "status": "PASS",
+          "threshold": ">0.0",
+          "value": 0.3247
+        },
+        {
+          "gate_id": "G05",
+          "name": "ESTIMATOR_AGREEMENT",
+          "passed": true,
+          "reasoning": "|P_A - P_B| = 0.027 (headline confidence).",
+          "status": "PASS",
+          "threshold": "<=0.15",
+          "value": 0.0266
+        },
+        {
+          "gate_id": "G06",
+          "name": "LUCK_WITHIN_NOISE_BAND",
+          "passed": false,
+          "reasoning": "No luck z-scores supplied.",
+          "status": "NA",
+          "threshold": "|z|<=2.0",
+          "value": null
+        },
+        {
+          "gate_id": "G07",
+          "name": "INJURY_STATUS_KNOWN",
+          "passed": false,
+          "reasoning": "No injury-report status supplied for relevant players.",
+          "status": "NA",
+          "threshold": true,
+          "value": null
+        },
+        {
+          "gate_id": "G08",
+          "name": "REST_AND_TRAVEL_COMPUTED",
+          "passed": false,
+          "reasoning": "Rest/travel not computed from official schedule + arena table.",
+          "status": "NA",
+          "threshold": "computed",
+          "value": null
+        },
+        {
+          "gate_id": "G09",
+          "name": "LIQUIDITY",
+          "passed": true,
+          "reasoning": "Spread/OI acceptable for exit.",
+          "status": "PASS",
+          "threshold": "spread<=0.1 & OI>0",
+          "value": {
+            "open_interest": 37104.64,
+            "spread": 0.01
+          }
+        },
+        {
+          "gate_id": "G10",
+          "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+          "passed": true,
+          "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+          "status": "PASS",
+          "threshold": "demo_only & !duplicate & daily<=10.0u",
+          "value": {
+            "daily_risk_units_after": null,
+            "demo_only": true,
+            "duplicate": false
+          }
+        }
+      ],
+      "market_prob": 0.005,
       "mode": "live",
-      "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +32.5% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.3247 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.027 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
-      "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-      "pick_id": "97abc402d258cd79c3c0a06f",
-      "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
-      "order_status": "DRY_RUN",
+      "model_prob": 0.33,
       "order_response": {
         "dry_run": true,
-        "would_send": {
-          "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
-          "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
-          "side": "ask",
-          "count": "3000",
-          "price": "0.9950",
-          "time_in_force": "good_till_canceled",
-          "self_trade_prevention_type": "taker_at_cross"
-        },
         "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
         "ts": "2026-12-25T21:20:43.452390+00:00",
-        "ts_s": 1798233643
-      }
-    },
-    {
+        "ts_s": 1798233643,
+        "would_send": {
+          "client_order_id": "bdf76b98-a437-5e2a-b4f8-74c7f5446d96",
+          "count": "3000",
+          "price": "0.9950",
+          "self_trade_prevention_type": "taker_at_cross",
+          "side": "ask",
+          "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
+          "time_in_force": "good_till_canceled"
+        }
+      },
+      "order_status": "DRY_RUN",
+      "passed_gates": 7,
+      "pick_id": "97abc402d258cd79c3c0a06f",
+      "price_dollars": 0.005,
+      "side": "no",
+      "sizing": {
+        "actual_risk_dollars": 15.0,
+        "contracts": 3000,
+        "full_kelly_bankroll_fraction": 0.3267,
+        "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+        "price_dollars": 0.005,
+        "quarter_kelly_units_equivalent": 8.166,
+        "risk_dollars": 15.0,
+        "tier_before_kelly_cap": 1.5,
+        "unit_dollars": 10.0,
+        "units": 1.5
+      },
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "ticker": "KXNBAGAME-26DEC25MIABOS-MIA",
       "ts": "2026-12-25T21:20:42+00:00",
       "ts_s": 1798233642,
+      "units": 1.5
+    },
+    {
+      "applicable_gates": 7,
+      "client_order_id": "b921c53d-43ea-51d0-a35f-d87fb8a1778c",
+      "confidence_tier": "HIGH_AGREEMENT",
+      "contracts": 18,
+      "decision": "TRADE",
+      "edge": 0.092,
+      "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +9.2% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0746 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.008 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+      "estimator_disagreement": 0.0081,
+      "ev_per_contract": 0.0746,
+      "event_family": "NBA_FULL_GAME",
+      "event_label": "NBA: Philadelphia 76ers @ Los Angeles Lakers (2026-12-25)",
+      "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+      "gate_pass_fraction": 1.0,
+      "gate_summary": [
+        "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+        "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+        "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +9.2% vs market (min 3%).",
+        "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0746 after estimated fees.",
+        "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.008 (headline confidence).",
+        "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+        "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+        "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+        "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+        "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+      ],
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "DATA_FRESHNESS",
+          "passed": true,
+          "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+          "status": "PASS",
+          "threshold": "<=48.0h",
+          "value": 0.0
+        },
+        {
+          "gate_id": "G02",
+          "name": "PROVENANCE_VERIFIED",
+          "passed": true,
+          "reasoning": "Source URL, content hash and retrieval time recorded.",
+          "status": "PASS",
+          "threshold": true,
+          "value": true
+        },
+        {
+          "gate_id": "G03",
+          "name": "EDGE_VS_MARKET",
+          "passed": true,
+          "reasoning": "Model edge +9.2% vs market (min 3%).",
+          "status": "PASS",
+          "threshold": ">=0.03",
+          "value": 0.092
+        },
+        {
+          "gate_id": "G04",
+          "name": "EXPECTED_VALUE_AFTER_FEES",
+          "passed": true,
+          "reasoning": "EV/contract $+0.0746 after estimated fees.",
+          "status": "PASS",
+          "threshold": ">0.0",
+          "value": 0.0746
+        },
+        {
+          "gate_id": "G05",
+          "name": "ESTIMATOR_AGREEMENT",
+          "passed": true,
+          "reasoning": "|P_A - P_B| = 0.008 (headline confidence).",
+          "status": "PASS",
+          "threshold": "<=0.15",
+          "value": 0.0081
+        },
+        {
+          "gate_id": "G06",
+          "name": "LUCK_WITHIN_NOISE_BAND",
+          "passed": false,
+          "reasoning": "No luck z-scores supplied.",
+          "status": "NA",
+          "threshold": "|z|<=2.0",
+          "value": null
+        },
+        {
+          "gate_id": "G07",
+          "name": "INJURY_STATUS_KNOWN",
+          "passed": false,
+          "reasoning": "No injury-report status supplied for relevant players.",
+          "status": "NA",
+          "threshold": true,
+          "value": null
+        },
+        {
+          "gate_id": "G08",
+          "name": "REST_AND_TRAVEL_COMPUTED",
+          "passed": false,
+          "reasoning": "Rest/travel not computed from official schedule + arena table.",
+          "status": "NA",
+          "threshold": "computed",
+          "value": null
+        },
+        {
+          "gate_id": "G09",
+          "name": "LIQUIDITY",
+          "passed": true,
+          "reasoning": "Spread/OI acceptable for exit.",
+          "status": "PASS",
+          "threshold": "spread<=0.1 & OI>0",
+          "value": {
+            "open_interest": 43221.14,
+            "spread": 0.009999999999999953
+          }
+        },
+        {
+          "gate_id": "G10",
+          "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+          "passed": true,
+          "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+          "status": "PASS",
+          "threshold": "demo_only & !duplicate & daily<=10.0u",
+          "value": {
+            "daily_risk_units_after": null,
+            "demo_only": true,
+            "duplicate": false
+          }
+        }
+      ],
+      "market_prob": 0.535,
+      "mode": "live",
+      "model_prob": 0.627,
+      "order_status": "DUPLICATE_PREVENTED",
+      "passed_gates": 7,
+      "pick_id": "d6d13a094bb7a9fcc5e3846a",
+      "price_dollars": 0.535,
+      "side": "yes",
+      "sizing": {
+        "actual_risk_dollars": 9.63,
+        "contracts": 18,
+        "full_kelly_bankroll_fraction": 0.1979,
+        "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+        "price_dollars": 0.535,
+        "quarter_kelly_units_equivalent": 4.948,
+        "risk_dollars": 10.0,
+        "tier_before_kelly_cap": 1.0,
+        "unit_dollars": 10.0,
+        "units": 1.0
+      },
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
+      "ts": "2026-12-25T21:20:42+00:00",
+      "ts_s": 1798233642,
+      "units": 1.0
+    },
+    {
+      "applicable_gates": 7,
+      "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
+      "confidence_tier": "HIGH_AGREEMENT",
+      "contracts": 38,
+      "decision": "TRADE",
+      "edge": 0.1264,
+      "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +12.6% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.1098 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.034 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+      "estimator_disagreement": 0.0341,
+      "ev_per_contract": 0.1098,
+      "event_family": "NBA_FULL_GAME",
+      "event_label": "NBA: Oklahoma City Thunder @ Minnesota Timberwolves (2026-12-26)",
+      "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+      "gate_pass_fraction": 1.0,
+      "gate_summary": [
+        "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+        "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+        "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +12.6% vs market (min 3%).",
+        "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.1098 after estimated fees.",
+        "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.034 (headline confidence).",
+        "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+        "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+        "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+        "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+        "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+      ],
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "DATA_FRESHNESS",
+          "passed": true,
+          "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+          "status": "PASS",
+          "threshold": "<=48.0h",
+          "value": 0.0
+        },
+        {
+          "gate_id": "G02",
+          "name": "PROVENANCE_VERIFIED",
+          "passed": true,
+          "reasoning": "Source URL, content hash and retrieval time recorded.",
+          "status": "PASS",
+          "threshold": true,
+          "value": true
+        },
+        {
+          "gate_id": "G03",
+          "name": "EDGE_VS_MARKET",
+          "passed": true,
+          "reasoning": "Model edge +12.6% vs market (min 3%).",
+          "status": "PASS",
+          "threshold": ">=0.03",
+          "value": 0.1264
+        },
+        {
+          "gate_id": "G04",
+          "name": "EXPECTED_VALUE_AFTER_FEES",
+          "passed": true,
+          "reasoning": "EV/contract $+0.1098 after estimated fees.",
+          "status": "PASS",
+          "threshold": ">0.0",
+          "value": 0.1098
+        },
+        {
+          "gate_id": "G05",
+          "name": "ESTIMATOR_AGREEMENT",
+          "passed": true,
+          "reasoning": "|P_A - P_B| = 0.034 (headline confidence).",
+          "status": "PASS",
+          "threshold": "<=0.15",
+          "value": 0.0341
+        },
+        {
+          "gate_id": "G06",
+          "name": "LUCK_WITHIN_NOISE_BAND",
+          "passed": false,
+          "reasoning": "No luck z-scores supplied.",
+          "status": "NA",
+          "threshold": "|z|<=2.0",
+          "value": null
+        },
+        {
+          "gate_id": "G07",
+          "name": "INJURY_STATUS_KNOWN",
+          "passed": false,
+          "reasoning": "No injury-report status supplied for relevant players.",
+          "status": "NA",
+          "threshold": true,
+          "value": null
+        },
+        {
+          "gate_id": "G08",
+          "name": "REST_AND_TRAVEL_COMPUTED",
+          "passed": false,
+          "reasoning": "Rest/travel not computed from official schedule + arena table.",
+          "status": "NA",
+          "threshold": "computed",
+          "value": null
+        },
+        {
+          "gate_id": "G09",
+          "name": "LIQUIDITY",
+          "passed": true,
+          "reasoning": "Spread/OI acceptable for exit.",
+          "status": "PASS",
+          "threshold": "spread<=0.1 & OI>0",
+          "value": {
+            "open_interest": 2002.56,
+            "spread": 0.010000000000000009
+          }
+        },
+        {
+          "gate_id": "G10",
+          "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+          "passed": true,
+          "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+          "status": "PASS",
+          "threshold": "demo_only & !duplicate & daily<=10.0u",
+          "value": {
+            "daily_risk_units_after": null,
+            "demo_only": true,
+            "duplicate": false
+          }
+        }
+      ],
+      "market_prob": 0.385,
+      "mode": "live",
+      "model_prob": 0.5114,
+      "order_response": {
+        "dry_run": true,
+        "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
+        "ts": "2026-12-25T21:20:44.125685+00:00",
+        "ts_s": 1798233644,
+        "would_send": {
+          "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
+          "count": "38",
+          "price": "0.6150",
+          "self_trade_prevention_type": "taker_at_cross",
+          "side": "ask",
+          "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+          "time_in_force": "good_till_canceled"
+        }
+      },
+      "order_status": "DRY_RUN",
+      "passed_gates": 7,
+      "pick_id": "50752527faae816000068602",
+      "price_dollars": 0.385,
+      "side": "no",
+      "sizing": {
+        "actual_risk_dollars": 14.63,
+        "contracts": 38,
+        "full_kelly_bankroll_fraction": 0.2055,
+        "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+        "price_dollars": 0.385,
+        "quarter_kelly_units_equivalent": 5.138,
+        "risk_dollars": 15.0,
+        "tier_before_kelly_cap": 1.5,
+        "unit_dollars": 10.0,
+        "units": 1.5
+      },
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "ts": "2026-12-25T21:20:42+00:00",
+      "ts_s": 1798233642,
+      "units": 1.5
+    },
+    {
+      "applicable_gates": 7,
+      "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
+      "confidence_tier": "HIGH_AGREEMENT",
+      "contracts": 40,
+      "decision": "TRADE",
+      "edge": 0.1077,
+      "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +10.8% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0913 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.023 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+      "estimator_disagreement": 0.0227,
+      "ev_per_contract": 0.0913,
+      "event_family": "NBA_FULL_GAME",
+      "event_label": "NBA: Denver Nuggets @ Golden State Warriors (2026-12-26)",
+      "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+      "gate_pass_fraction": 1.0,
+      "gate_summary": [
+        "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+        "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+        "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +10.8% vs market (min 3%).",
+        "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0913 after estimated fees.",
+        "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.023 (headline confidence).",
+        "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+        "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+        "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+        "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+        "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+      ],
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "DATA_FRESHNESS",
+          "passed": true,
+          "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+          "status": "PASS",
+          "threshold": "<=48.0h",
+          "value": 0.0
+        },
+        {
+          "gate_id": "G02",
+          "name": "PROVENANCE_VERIFIED",
+          "passed": true,
+          "reasoning": "Source URL, content hash and retrieval time recorded.",
+          "status": "PASS",
+          "threshold": true,
+          "value": true
+        },
+        {
+          "gate_id": "G03",
+          "name": "EDGE_VS_MARKET",
+          "passed": true,
+          "reasoning": "Model edge +10.8% vs market (min 3%).",
+          "status": "PASS",
+          "threshold": ">=0.03",
+          "value": 0.1077
+        },
+        {
+          "gate_id": "G04",
+          "name": "EXPECTED_VALUE_AFTER_FEES",
+          "passed": true,
+          "reasoning": "EV/contract $+0.0913 after estimated fees.",
+          "status": "PASS",
+          "threshold": ">0.0",
+          "value": 0.0913
+        },
+        {
+          "gate_id": "G05",
+          "name": "ESTIMATOR_AGREEMENT",
+          "passed": true,
+          "reasoning": "|P_A - P_B| = 0.023 (headline confidence).",
+          "status": "PASS",
+          "threshold": "<=0.15",
+          "value": 0.0227
+        },
+        {
+          "gate_id": "G06",
+          "name": "LUCK_WITHIN_NOISE_BAND",
+          "passed": false,
+          "reasoning": "No luck z-scores supplied.",
+          "status": "NA",
+          "threshold": "|z|<=2.0",
+          "value": null
+        },
+        {
+          "gate_id": "G07",
+          "name": "INJURY_STATUS_KNOWN",
+          "passed": false,
+          "reasoning": "No injury-report status supplied for relevant players.",
+          "status": "NA",
+          "threshold": true,
+          "value": null
+        },
+        {
+          "gate_id": "G08",
+          "name": "REST_AND_TRAVEL_COMPUTED",
+          "passed": false,
+          "reasoning": "Rest/travel not computed from official schedule + arena table.",
+          "status": "NA",
+          "threshold": "computed",
+          "value": null
+        },
+        {
+          "gate_id": "G09",
+          "name": "LIQUIDITY",
+          "passed": true,
+          "reasoning": "Spread/OI acceptable for exit.",
+          "status": "PASS",
+          "threshold": "spread<=0.1 & OI>0",
+          "value": {
+            "open_interest": 13939.01,
+            "spread": 0.010000000000000009
+          }
+        },
+        {
+          "gate_id": "G10",
+          "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+          "passed": true,
+          "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+          "status": "PASS",
+          "threshold": "demo_only & !duplicate & daily<=10.0u",
+          "value": {
+            "daily_risk_units_after": null,
+            "demo_only": true,
+            "duplicate": false
+          }
+        }
+      ],
+      "market_prob": 0.375,
+      "mode": "live",
+      "model_prob": 0.4827,
+      "order_response": {
+        "dry_run": true,
+        "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
+        "ts": "2026-12-25T21:20:44.460484+00:00",
+        "ts_s": 1798233644,
+        "would_send": {
+          "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
+          "count": "40",
+          "price": "0.6250",
+          "self_trade_prevention_type": "taker_at_cross",
+          "side": "ask",
+          "ticker": "KXNBAGAME-26DEC25DENGSW-GSW",
+          "time_in_force": "good_till_canceled"
+        }
+      },
+      "order_status": "DRY_RUN",
+      "passed_gates": 7,
+      "pick_id": "ab7550f6255d4220284bc4e2",
+      "price_dollars": 0.375,
+      "side": "no",
+      "sizing": {
+        "actual_risk_dollars": 15.0,
+        "contracts": 40,
+        "full_kelly_bankroll_fraction": 0.1723,
+        "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+        "price_dollars": 0.375,
+        "quarter_kelly_units_equivalent": 4.307,
+        "risk_dollars": 15.0,
+        "tier_before_kelly_cap": 1.5,
+        "unit_dollars": 10.0,
+        "units": 1.5
+      },
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "ticker": "KXNBAGAME-26DEC25DENGSW-GSW",
+      "ts": "2026-12-25T21:20:42+00:00",
+      "ts_s": 1798233642,
+      "units": 1.5
+    },
+    {
+      "applicable_gates": 7,
+      "client_order_id": "806711c7-4bc4-50b2-9e27-c033a81370a9",
+      "confidence_tier": "MODERATE_AGREEMENT",
+      "contracts": 12,
+      "decision": "TRADE",
+      "edge": 0.0374,
+      "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +3.7% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0209 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.083 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+      "estimator_disagreement": 0.0829,
+      "ev_per_contract": 0.0209,
+      "event_family": "NFL_FULL_GAME",
+      "event_label": "NFL: Buffalo Bills @ Denver Broncos (2026-12-25)",
+      "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+      "gate_pass_fraction": 1.0,
+      "gate_summary": [
+        "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+        "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+        "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +3.7% vs market (min 3%).",
+        "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0209 after estimated fees.",
+        "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.083 (headline confidence).",
+        "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+        "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+        "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+        "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+        "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+      ],
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "DATA_FRESHNESS",
+          "passed": true,
+          "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+          "status": "PASS",
+          "threshold": "<=48.0h",
+          "value": 0.0
+        },
+        {
+          "gate_id": "G02",
+          "name": "PROVENANCE_VERIFIED",
+          "passed": true,
+          "reasoning": "Source URL, content hash and retrieval time recorded.",
+          "status": "PASS",
+          "threshold": true,
+          "value": true
+        },
+        {
+          "gate_id": "G03",
+          "name": "EDGE_VS_MARKET",
+          "passed": true,
+          "reasoning": "Model edge +3.7% vs market (min 3%).",
+          "status": "PASS",
+          "threshold": ">=0.03",
+          "value": 0.0374
+        },
+        {
+          "gate_id": "G04",
+          "name": "EXPECTED_VALUE_AFTER_FEES",
+          "passed": true,
+          "reasoning": "EV/contract $+0.0209 after estimated fees.",
+          "status": "PASS",
+          "threshold": ">0.0",
+          "value": 0.0209
+        },
+        {
+          "gate_id": "G05",
+          "name": "ESTIMATOR_AGREEMENT",
+          "passed": true,
+          "reasoning": "|P_A - P_B| = 0.083 (headline confidence).",
+          "status": "PASS",
+          "threshold": "<=0.15",
+          "value": 0.0829
+        },
+        {
+          "gate_id": "G06",
+          "name": "LUCK_WITHIN_NOISE_BAND",
+          "passed": false,
+          "reasoning": "No luck z-scores supplied.",
+          "status": "NA",
+          "threshold": "|z|<=2.0",
+          "value": null
+        },
+        {
+          "gate_id": "G07",
+          "name": "INJURY_STATUS_KNOWN",
+          "passed": false,
+          "reasoning": "No injury-report status supplied for relevant players.",
+          "status": "NA",
+          "threshold": true,
+          "value": null
+        },
+        {
+          "gate_id": "G08",
+          "name": "REST_AND_TRAVEL_COMPUTED",
+          "passed": false,
+          "reasoning": "Rest/travel not computed from official schedule + arena table.",
+          "status": "NA",
+          "threshold": "computed",
+          "value": null
+        },
+        {
+          "gate_id": "G09",
+          "name": "LIQUIDITY",
+          "passed": true,
+          "reasoning": "Spread/OI acceptable for exit.",
+          "status": "PASS",
+          "threshold": "spread<=0.1 & OI>0",
+          "value": {
+            "open_interest": 61627.79,
+            "spread": 0.010000000000000009
+          }
+        },
+        {
+          "gate_id": "G10",
+          "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+          "passed": true,
+          "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+          "status": "PASS",
+          "threshold": "demo_only & !duplicate & daily<=10.0u",
+          "value": {
+            "daily_risk_units_after": null,
+            "demo_only": true,
+            "duplicate": false
+          }
+        }
+      ],
+      "market_prob": 0.385,
+      "mode": "live",
+      "model_prob": 0.4224,
+      "order_status": "DUPLICATE_PREVENTED",
+      "passed_gates": 7,
+      "pick_id": "5e992be2952bd5c9b54413a9",
+      "price_dollars": 0.385,
+      "side": "yes",
+      "sizing": {
+        "actual_risk_dollars": 4.62,
+        "contracts": 12,
+        "full_kelly_bankroll_fraction": 0.0609,
+        "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+        "price_dollars": 0.385,
+        "quarter_kelly_units_equivalent": 1.522,
+        "risk_dollars": 5.0,
+        "tier_before_kelly_cap": 0.5,
+        "unit_dollars": 10.0,
+        "units": 0.5
+      },
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "ticker": "KXNFLGAME-26DEC25BUFDEN-DEN",
+      "ts": "2026-12-25T21:20:42+00:00",
+      "ts_s": 1798233642,
+      "units": 0.5
+    },
+    {
+      "applicable_gates": 7,
+      "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
+      "confidence_tier": "HIGH_AGREEMENT",
+      "contracts": 28,
+      "decision": "TRADE",
+      "edge": 0.0697,
+      "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +7.0% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0537 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.039 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+      "estimator_disagreement": 0.0392,
+      "ev_per_contract": 0.0537,
+      "event_family": "NFL_FULL_GAME",
+      "event_label": "NFL: Los Angeles Rams @ Seattle Seahawks (2026-12-26)",
+      "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
+      "gate_pass_fraction": 1.0,
+      "gate_summary": [
+        "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).",
+        "G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.",
+        "G03 EDGE_VS_MARKET: PASS \u2014 Model edge +7.0% vs market (min 3%).",
+        "G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0537 after estimated fees.",
+        "G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.039 (headline confidence).",
+        "G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.",
+        "G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.",
+        "G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.",
+        "G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.",
+        "G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap."
+      ],
+      "gates": [
+        {
+          "gate_id": "G01",
+          "name": "DATA_FRESHNESS",
+          "passed": true,
+          "reasoning": "Inputs retrieved 0.0h ago (limit 48.0h).",
+          "status": "PASS",
+          "threshold": "<=48.0h",
+          "value": 0.0
+        },
+        {
+          "gate_id": "G02",
+          "name": "PROVENANCE_VERIFIED",
+          "passed": true,
+          "reasoning": "Source URL, content hash and retrieval time recorded.",
+          "status": "PASS",
+          "threshold": true,
+          "value": true
+        },
+        {
+          "gate_id": "G03",
+          "name": "EDGE_VS_MARKET",
+          "passed": true,
+          "reasoning": "Model edge +7.0% vs market (min 3%).",
+          "status": "PASS",
+          "threshold": ">=0.03",
+          "value": 0.0697
+        },
+        {
+          "gate_id": "G04",
+          "name": "EXPECTED_VALUE_AFTER_FEES",
+          "passed": true,
+          "reasoning": "EV/contract $+0.0537 after estimated fees.",
+          "status": "PASS",
+          "threshold": ">0.0",
+          "value": 0.0537
+        },
+        {
+          "gate_id": "G05",
+          "name": "ESTIMATOR_AGREEMENT",
+          "passed": true,
+          "reasoning": "|P_A - P_B| = 0.039 (headline confidence).",
+          "status": "PASS",
+          "threshold": "<=0.15",
+          "value": 0.0392
+        },
+        {
+          "gate_id": "G06",
+          "name": "LUCK_WITHIN_NOISE_BAND",
+          "passed": false,
+          "reasoning": "No luck z-scores supplied.",
+          "status": "NA",
+          "threshold": "|z|<=2.0",
+          "value": null
+        },
+        {
+          "gate_id": "G07",
+          "name": "INJURY_STATUS_KNOWN",
+          "passed": false,
+          "reasoning": "No injury-report status supplied for relevant players.",
+          "status": "NA",
+          "threshold": true,
+          "value": null
+        },
+        {
+          "gate_id": "G08",
+          "name": "REST_AND_TRAVEL_COMPUTED",
+          "passed": false,
+          "reasoning": "Rest/travel not computed from official schedule + arena table.",
+          "status": "NA",
+          "threshold": "computed",
+          "value": null
+        },
+        {
+          "gate_id": "G09",
+          "name": "LIQUIDITY",
+          "passed": true,
+          "reasoning": "Spread/OI acceptable for exit.",
+          "status": "PASS",
+          "threshold": "spread<=0.1 & OI>0",
+          "value": {
+            "open_interest": 45571.86,
+            "spread": 0.010000000000000009
+          }
+        },
+        {
+          "gate_id": "G10",
+          "name": "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES",
+          "passed": true,
+          "reasoning": "Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
+          "status": "PASS",
+          "threshold": "demo_only & !duplicate & daily<=10.0u",
+          "value": {
+            "daily_risk_units_after": null,
+            "demo_only": true,
+            "duplicate": false
+          }
+        }
+      ],
+      "market_prob": 0.355,
+      "mode": "live",
+      "model_prob": 0.4247,
+      "order_response": {
+        "dry_run": true,
+        "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
+        "ts": "2026-12-25T21:20:44.967646+00:00",
+        "ts_s": 1798233644,
+        "would_send": {
+          "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
+          "count": "28",
+          "price": "0.6450",
+          "self_trade_prevention_type": "taker_at_cross",
+          "side": "ask",
+          "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+          "time_in_force": "good_till_canceled"
+        }
+      },
+      "order_status": "DRY_RUN",
+      "passed_gates": 7,
+      "pick_id": "ebee9a8311d772d784e5e231",
+      "price_dollars": 0.355,
+      "side": "no",
+      "sizing": {
+        "actual_risk_dollars": 9.94,
+        "contracts": 28,
+        "full_kelly_bankroll_fraction": 0.1081,
+        "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap",
+        "price_dollars": 0.355,
+        "quarter_kelly_units_equivalent": 2.703,
+        "risk_dollars": 10.0,
+        "tier_before_kelly_cap": 1.0,
+        "unit_dollars": 10.0,
+        "units": 1.0
+      },
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+      "ts": "2026-12-25T21:20:42+00:00",
+      "ts_s": 1798233642,
+      "units": 1.0
+    },
+    {
+      "ts": "2026-12-25T21:21:27+00:00",
+      "ts_s": 1798233687,
       "event_label": "NBA: Philadelphia 76ers @ Los Angeles Lakers (2026-12-25)",
       "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
       "event_family": "NBA_FULL_GAME",
@@ -6215,7 +7721,7 @@
           "passed": true,
           "value": {
             "spread": 0.009999999999999953,
-            "open_interest": 43221.14
+            "open_interest": 43189.57
           },
           "threshold": "spread<=0.1 & OI>0",
           "reasoning": "Spread/OI acceptable for exit."
@@ -6263,13 +7769,13 @@
       "mode": "live",
       "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +9.2% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0746 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.008 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
       "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-      "pick_id": "d6d13a094bb7a9fcc5e3846a",
+      "pick_id": "9c95db1bd28576662ee66756",
       "client_order_id": "b921c53d-43ea-51d0-a35f-d87fb8a1778c",
       "order_status": "DUPLICATE_PREVENTED"
     },
     {
-      "ts": "2026-12-25T21:20:42+00:00",
-      "ts_s": 1798233642,
+      "ts": "2026-12-25T21:21:27+00:00",
+      "ts_s": 1798233687,
       "event_label": "NBA: Oklahoma City Thunder @ Minnesota Timberwolves (2026-12-26)",
       "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
       "event_family": "NBA_FULL_GAME",
@@ -6414,28 +7920,13 @@
       "mode": "live",
       "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +12.6% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.1098 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.034 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
       "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-      "pick_id": "50752527faae816000068602",
+      "pick_id": "b20cf508ac93b36f67f11e6c",
       "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
-      "order_status": "DRY_RUN",
-      "order_response": {
-        "dry_run": true,
-        "would_send": {
-          "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
-          "client_order_id": "b67d6355-5c64-583b-ab01-c14db5532f30",
-          "side": "ask",
-          "count": "38",
-          "price": "0.6150",
-          "time_in_force": "good_till_canceled",
-          "self_trade_prevention_type": "taker_at_cross"
-        },
-        "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
-        "ts": "2026-12-25T21:20:44.125685+00:00",
-        "ts_s": 1798233644
-      }
+      "order_status": "DUPLICATE_PREVENTED"
     },
     {
-      "ts": "2026-12-25T21:20:42+00:00",
-      "ts_s": 1798233642,
+      "ts": "2026-12-25T21:21:27+00:00",
+      "ts_s": 1798233687,
       "event_label": "NBA: Denver Nuggets @ Golden State Warriors (2026-12-26)",
       "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
       "event_family": "NBA_FULL_GAME",
@@ -6532,7 +8023,7 @@
           "passed": true,
           "value": {
             "spread": 0.010000000000000009,
-            "open_interest": 13939.01
+            "open_interest": 14003.24
           },
           "threshold": "spread<=0.1 & OI>0",
           "reasoning": "Spread/OI acceptable for exit."
@@ -6580,28 +8071,13 @@
       "mode": "live",
       "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +10.8% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0913 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.023 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
       "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-      "pick_id": "ab7550f6255d4220284bc4e2",
+      "pick_id": "ab6f8fb71ad36ff3e07f0f7c",
       "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
-      "order_status": "DRY_RUN",
-      "order_response": {
-        "dry_run": true,
-        "would_send": {
-          "ticker": "KXNBAGAME-26DEC25DENGSW-GSW",
-          "client_order_id": "86d3f719-a87c-5f33-81a0-53a99d609b9b",
-          "side": "ask",
-          "count": "40",
-          "price": "0.6250",
-          "time_in_force": "good_till_canceled",
-          "self_trade_prevention_type": "taker_at_cross"
-        },
-        "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
-        "ts": "2026-12-25T21:20:44.460484+00:00",
-        "ts_s": 1798233644
-      }
+      "order_status": "DUPLICATE_PREVENTED"
     },
     {
-      "ts": "2026-12-25T21:20:42+00:00",
-      "ts_s": 1798233642,
+      "ts": "2026-12-25T21:21:27+00:00",
+      "ts_s": 1798233687,
       "event_label": "NFL: Buffalo Bills @ Denver Broncos (2026-12-25)",
       "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
       "event_family": "NFL_FULL_GAME",
@@ -6698,7 +8174,7 @@
           "passed": true,
           "value": {
             "spread": 0.010000000000000009,
-            "open_interest": 61627.79
+            "open_interest": 61575.03
           },
           "threshold": "spread<=0.1 & OI>0",
           "reasoning": "Spread/OI acceptable for exit."
@@ -6746,13 +8222,13 @@
       "mode": "live",
       "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +3.7% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0209 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.083 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
       "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-      "pick_id": "5e992be2952bd5c9b54413a9",
+      "pick_id": "3b52e81a87553e55963dd311",
       "client_order_id": "806711c7-4bc4-50b2-9e27-c033a81370a9",
       "order_status": "DUPLICATE_PREVENTED"
     },
     {
-      "ts": "2026-12-25T21:20:42+00:00",
-      "ts_s": 1798233642,
+      "ts": "2026-12-25T21:21:27+00:00",
+      "ts_s": 1798233687,
       "event_label": "NFL: Los Angeles Rams @ Seattle Seahawks (2026-12-26)",
       "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
       "event_family": "NFL_FULL_GAME",
@@ -6849,7 +8325,7 @@
           "passed": true,
           "value": {
             "spread": 0.010000000000000009,
-            "open_interest": 45571.86
+            "open_interest": 45520.21
           },
           "threshold": "spread<=0.1 & OI>0",
           "reasoning": "Spread/OI acceptable for exit."
@@ -6897,31 +8373,16 @@
       "mode": "live",
       "entry_reasoning": "G01 DATA_FRESHNESS: PASS \u2014 Inputs retrieved 0.0h ago (limit 48.0h).; G02 PROVENANCE_VERIFIED: PASS \u2014 Source URL, content hash and retrieval time recorded.; G03 EDGE_VS_MARKET: PASS \u2014 Model edge +7.0% vs market (min 3%).; G04 EXPECTED_VALUE_AFTER_FEES: PASS \u2014 EV/contract $+0.0537 after estimated fees.; G05 ESTIMATOR_AGREEMENT: PASS \u2014 |P_A - P_B| = 0.039 (headline confidence).; G06 LUCK_WITHIN_NOISE_BAND: NA \u2014 No luck z-scores supplied.; G07 INJURY_STATUS_KNOWN: NA \u2014 No injury-report status supplied for relevant players.; G08 REST_AND_TRAVEL_COMPUTED: NA \u2014 Rest/travel not computed from official schedule + arena table.; G09 LIQUIDITY: PASS \u2014 Spread/OI acceptable for exit.; G10 RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES: PASS \u2014 Demo-only confirmed; no duplicate client_order_id; daily risk within cap.",
       "exit_reasoning": "Hold to settlement (binary). Early exit only on logged counter-signal: estimator flip or injury news invalidating the pre-registered signal.",
-      "pick_id": "ebee9a8311d772d784e5e231",
+      "pick_id": "d131f02fd7bf778daa8557a2",
       "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
-      "order_status": "DRY_RUN",
-      "order_response": {
-        "dry_run": true,
-        "would_send": {
-          "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
-          "client_order_id": "b1189b13-3049-5d9c-9999-ef63ca87ea2a",
-          "side": "ask",
-          "count": "28",
-          "price": "0.6450",
-          "time_in_force": "good_till_canceled",
-          "self_trade_prevention_type": "taker_at_cross"
-        },
-        "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
-        "ts": "2026-12-25T21:20:44.967646+00:00",
-        "ts_s": 1798233644
-      }
+      "order_status": "DUPLICATE_PREVENTED"
     }
   ],
   "injuries": {
     "status": "unavailable",
     "banner": "Official injury report could not be retrieved.",
     "revision_time": null,
-    "retrieved_at": "2026-12-25T21:20:42.561554+00:00",
+    "retrieved_at": "2026-12-25T21:21:27.232346+00:00",
     "source_url": "(not configured)",
     "error": "NBA_INJURY_PDF_URL not configured; official injury PDF URL rotates daily and must be set by the refresh workflow.",
     "status_changes": []
@@ -6935,27 +8396,61 @@
   },
   "tracking": {},
   "portfolio": {
-    "status": "auth_failed",
-    "error": "Kalshi API HTTP 429 for https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
+    "status": "authenticated_read_only",
+    "checked_at": "2026-12-25T21:21:25.929903+00:00",
+    "balance": {
+      "balance": 21277,
+      "balance_breakdown": [
+        {
+          "balance": "88.7747",
+          "exchange_index": 0
+        },
+        {
+          "balance": "0.0000",
+          "exchange_index": 1
+        },
+        {
+          "balance": "73.9982",
+          "exchange_index": 2
+        },
+        {
+          "balance": "50.0000",
+          "exchange_index": 3
+        },
+        {
+          "balance": "0.0000",
+          "exchange_index": 4
+        }
+      ],
+      "balance_dollars": "212.7729",
+      "portfolio_value": 438442,
+      "portfolio_value_dollars": "4384.4293",
+      "updated_ts": 1798233686
+    }
   },
   "ledger": {
     "ok": true,
-    "entries": 104,
-    "tip_hash": "b38acb42c7e9c33d792534f89ee49aca9e978b8b427af82fac35bf83bd0f6fed",
+    "entries": 130,
+    "tip_hash": "f7a20a9cb2973e09f2d75c03cd7a21bb5ddc53db34a4b634cc55cf8b64011f3b",
     "problems": [],
-    "picks_published": 22,
+    "picks_published": 27,
     "picks_settled": 6,
     "unsettled_picks": [
       "05c063fbc46e4bd02700c2ac",
       "2062bff5bc3e606b1c03ccf4",
+      "3b52e81a87553e55963dd311",
       "50752527faae816000068602",
       "5700e709a09511b381b0d3c9",
       "5e992be2952bd5c9b54413a9",
       "9596df256f5f765245d58252",
       "97abc402d258cd79c3c0a06f",
+      "9c95db1bd28576662ee66756",
       "a0c158889cdac8e7c64e4f0d",
+      "ab6f8fb71ad36ff3e07f0f7c",
       "ab7550f6255d4220284bc4e2",
+      "b20cf508ac93b36f67f11e6c",
       "ba371ef47c797d2d34aa3860",
+      "d131f02fd7bf778daa8557a2",
       "d6d13a094bb7a9fcc5e3846a",
       "e17280d0932a6c3cfd20865f",
       "e9e49c831b75dccc09073861",
@@ -7009,7 +8504,6 @@
     "GitHub Projects board could not be provisioned from the build sandbox (gh build lacks `project`, token lacked secrets scope \u2014 HTTP 403 observed); GitHub Issues + docs/LIMITATIONS_AND_REVIEW_LOG.md coordination table is the fallback of record.",
     "Unique (<sha256-16>__name>) filenames apply to all content artifacts; tool-required entry-point names (index.html, workflow YAML, __init__.py) stay stable but are UID-registered in data/<uid>__FILE_REGISTRY.json.",
     "Live Estimator-B shooting splits default to a documented approximation when official splits are unavailable (flagged per-projection); football drive profile is derived from points/game.",
-    "Kalshi demo auth check failed (KalshiApiError): Kalshi API HTTP 429 for https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}. Continuing with public-data work only; no orders will be sent.",
     "NBA official injury PDF unavailable: NBA_INJURY_PDF_URL not configured; official injury PDF URL rotates daily and must be set by the refresh workflow.. Injuries surface will show the retrieval banner with this failure rather than stale/guessed statuses (gate G07 -> NA/FAIL)."
   ],
   "flagged": [
@@ -7033,7 +8527,7 @@
       "settlement_rule": "Kalshi official market result (yes/no). Internal PnL uses verified final score feed.",
       "sport_or_family": "FULL_GAME",
       "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
-      "frozen_at": "2026-12-25T21:20:46.451789+00:00",
+      "frozen_at": "2026-12-25T21:21:30.937170+00:00",
       "preregistration_sha256": "d9e08a036a4b4a5e80de3b87a117d64b4a787b2f7e735601267bfe2416ba5868"
     },
     {
@@ -7049,7 +8543,7 @@
       "settlement_rule": "Official box score stat strictly greater than the Kalshi line.",
       "sport_or_family": "PLAYER_PROP",
       "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
-      "frozen_at": "2026-12-25T21:20:46.451807+00:00",
+      "frozen_at": "2026-12-25T21:21:30.937192+00:00",
       "preregistration_sha256": "749a19a56439d1a511f5789867df39431864336f38ab18c23936358ae3a0d7cc"
     },
     {
@@ -7065,7 +8559,7 @@
       "settlement_rule": "Kalshi official settlement (station observation per contract rules).",
       "sport_or_family": "WEATHER",
       "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
-      "frozen_at": "2026-12-25T21:20:46.451818+00:00",
+      "frozen_at": "2026-12-25T21:21:30.937207+00:00",
       "preregistration_sha256": "6e90e2d172d4a94c833bef167caa269c8470cda4955b74b903221a5bfcb3316b"
     },
     {
@@ -7081,7 +8575,7 @@
       "settlement_rule": "Kalshi official result; internal study outcome = price 2h after jump.",
       "sport_or_family": "PRICE_TIME",
       "gate_policy": ">=75% of applicable validation gates must pass; G10 hard-blocks regardless",
-      "frozen_at": "2026-12-25T21:20:46.451828+00:00",
+      "frozen_at": "2026-12-25T21:21:30.937220+00:00",
       "preregistration_sha256": "e260a6886ae7bf3b6fdb8f1a7b648a12748dc06f479a72c45f55500fd2bbc2e7"
     }
   ]

@@ -1,6 +1,6 @@
 # WEATHER MARKET STUDY — FORECASTS, ACTUALS & CONTRACT PRICES
 
-- Generated: 2026-12-25T21:20:46.450043+00:00 · Mode: **LIVE**
+- Generated: 2026-12-25T21:21:30.934638+00:00 · Mode: **LIVE**
 
 Live weather study accumulates: NWS forecasts per issue (api.weather.gov), settlement actuals, and Kalshi demo price ticks in data/processed/.
 Tracked tickers this run: (none configured).
