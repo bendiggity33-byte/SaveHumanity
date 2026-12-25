@@ -8,6 +8,116 @@
       "status": "ok",
       "n": 64,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+          "title": "Oklahoma City wins",
+          "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+          "status": "active",
+          "close_time": "2027-01-01T01:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+          "title": "Milwaukee wins",
+          "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+          "status": "active",
+          "close_time": "2027-01-01T01:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+          "title": "Los Angeles L wins",
+          "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+          "status": "active",
+          "close_time": "2027-01-01T03:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+          "title": "Houston wins",
+          "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+          "status": "active",
+          "close_time": "2027-01-01T03:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+          "title": "Minnesota wins",
+          "event_ticker": "KXNBAGAME-26DEC28MINDEN",
+          "status": "active",
+          "close_time": "2026-12-31T03:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+          "title": "Denver wins",
+          "event_ticker": "KXNBAGAME-26DEC28MINDEN",
+          "status": "active",
+          "close_time": "2026-12-31T03:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -15,6 +125,116 @@
       "status": "ok",
       "n": 68,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXNFLGAME-27JAN02KCLAC-LAC",
+          "title": "Los Angeles C wins",
+          "event_ticker": "KXNFLGAME-27JAN02KCLAC",
+          "status": "active",
+          "close_time": "2027-01-05T01:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNFLGAME-27JAN02KCLAC-KC",
+          "title": "Kansas City wins",
+          "event_ticker": "KXNFLGAME-27JAN02KCLAC",
+          "status": "active",
+          "close_time": "2027-01-05T01:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNFLGAME-27JAN02WASJAC-WAS",
+          "title": "Washington wins",
+          "event_ticker": "KXNFLGAME-27JAN02WASJAC",
+          "status": "active",
+          "close_time": "2027-01-04T21:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
+          "title": "Jacksonville wins",
+          "event_ticker": "KXNFLGAME-27JAN02WASJAC",
+          "status": "active",
+          "close_time": "2027-01-04T21:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNFLGAME-27JAN03DENNE-NE",
+          "title": "New England wins",
+          "event_ticker": "KXNFLGAME-27JAN03DENNE",
+          "status": "active",
+          "close_time": "2027-01-06T01:20:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNFLGAME-27JAN03DENNE-DEN",
+          "title": "Denver wins",
+          "event_ticker": "KXNFLGAME-27JAN03DENNE",
+          "status": "active",
+          "close_time": "2027-01-06T01:20:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -22,6 +242,116 @@
       "status": "ok",
       "n": 50,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
+          "title": "Utah wins",
+          "event_ticker": "KXNCAAFGAME-26DEC30MIAUTAH",
+          "status": "active",
+          "close_time": "2027-01-02T00:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
+          "title": "Miami (FL) wins",
+          "event_ticker": "KXNCAAFGAME-26DEC30MIAUTAH",
+          "status": "active",
+          "close_time": "2027-01-02T00:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAFGAME-27JAN11SDSTMTST-SDST",
+          "title": "South Dakota St. wins",
+          "event_ticker": "KXNCAAFGAME-27JAN11SDSTMTST",
+          "status": "active",
+          "close_time": "2027-01-14T00:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAFGAME-27JAN11SDSTMTST-MTST",
+          "title": "Montana St. wins",
+          "event_ticker": "KXNCAAFGAME-27JAN11SDSTMTST",
+          "status": "active",
+          "close_time": "2027-01-14T00:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-WAKE",
+          "title": "Wake Forest wins",
+          "event_ticker": "KXNCAAFGAME-27JAN01TEXWAKE",
+          "status": "active",
+          "close_time": "2027-01-04T01:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-TEX",
+          "title": "Texas wins",
+          "event_ticker": "KXNCAAFGAME-27JAN01TEXWAKE",
+          "status": "active",
+          "close_time": "2027-01-04T01:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -29,6 +359,116 @@
       "status": "ok",
       "n": 74,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXNCAAMBGAME-26DEC29BRSTOHIO-OHIO",
+          "title": "Ohio wins",
+          "event_ticker": "KXNCAAMBGAME-26DEC29BRSTOHIO",
+          "status": "active",
+          "close_time": "2026-12-31T20:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAMBGAME-26DEC29BRSTOHIO-BRST",
+          "title": "Bryant & Stratton (OH) wins",
+          "event_ticker": "KXNCAAMBGAME-26DEC29BRSTOHIO",
+          "status": "active",
+          "close_time": "2026-12-31T20:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAMBGAME-26DEC29MI-DCMU-MI-D",
+          "title": "Michigan-Dearborn wins",
+          "event_ticker": "KXNCAAMBGAME-26DEC29MI-DCMU",
+          "status": "active",
+          "close_time": "2026-12-31T20:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAMBGAME-26DEC29MI-DCMU-CMU",
+          "title": "Central Michigan wins",
+          "event_ticker": "KXNCAAMBGAME-26DEC29MI-DCMU",
+          "status": "active",
+          "close_time": "2026-12-31T20:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAMBGAME-26DEC29AMCCHOU-HOU",
+          "title": "Houston wins",
+          "event_ticker": "KXNCAAMBGAME-26DEC29AMCCHOU",
+          "status": "active",
+          "close_time": "2026-12-31T19:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXNCAAMBGAME-26DEC29AMCCHOU-AMCC",
+          "title": "Texas A&M-Corpus Christi wins",
+          "event_ticker": "KXNCAAMBGAME-26DEC29AMCCHOU",
+          "status": "active",
+          "close_time": "2026-12-31T19:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -36,6 +476,176 @@
       "status": "ok",
       "n": 12,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXHIGHNY-26DEC26-T51",
+          "title": "Will the maximum temperature be >51\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHNY-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T04:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHNY-26DEC26-T44",
+          "title": "Will the maximum temperature be <44\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHNY-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T04:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHNY-26DEC26-B50.5",
+          "title": "Will the maximum temperature be 50-51\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHNY-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T04:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHNY-26DEC26-B48.5",
+          "title": "Will the maximum temperature be 48-49\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHNY-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T04:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHNY-26DEC26-B46.5",
+          "title": "Will the maximum temperature be 46-47\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHNY-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T04:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHNY-26DEC26-B44.5",
+          "title": "Will the maximum temperature be 44-45\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHNY-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T04:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -43,6 +653,176 @@
       "status": "ok",
       "n": 12,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXHIGHCHI-26DEC26-T48",
+          "title": "Will the maximum temperature be >48\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHCHI-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T05:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHCHI-26DEC26-T41",
+          "title": "Will the maximum temperature be <41\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHCHI-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T05:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHCHI-26DEC26-B47.5",
+          "title": "Will the maximum temperature be 47-48\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHCHI-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T05:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHCHI-26DEC26-B45.5",
+          "title": "Will the maximum temperature be 45-46\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHCHI-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T05:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHCHI-26DEC26-B43.5",
+          "title": "Will the maximum temperature be 43-44\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHCHI-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T05:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHCHI-26DEC26-B41.5",
+          "title": "Will the maximum temperature be 41-42\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHCHI-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T05:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -50,6 +830,176 @@
       "status": "ok",
       "n": 12,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXHIGHLAX-26DEC26-T74",
+          "title": "Will the maximum temperature be >74\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHLAX-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T07:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHLAX-26DEC26-T67",
+          "title": "Will the maximum temperature be <67\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHLAX-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T07:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHLAX-26DEC26-B73.5",
+          "title": "Will the maximum temperature be 73-74\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHLAX-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T07:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHLAX-26DEC26-B71.5",
+          "title": "Will the maximum temperature be 71-72\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHLAX-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T07:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHLAX-26DEC26-B69.5",
+          "title": "Will the maximum temperature be 69-70\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHLAX-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T07:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHLAX-26DEC26-B67.5",
+          "title": "Will the maximum temperature be 67-68\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHLAX-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T07:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -57,6 +1007,176 @@
       "status": "ok",
       "n": 12,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXHIGHDEN-26DEC26-T51",
+          "title": "Will the maximum temperature be >51\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHDEN-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T06:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHDEN-26DEC26-T44",
+          "title": "Will the maximum temperature be <44\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHDEN-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T06:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHDEN-26DEC26-B50.5",
+          "title": "Will the maximum temperature be 50-51\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHDEN-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T06:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHDEN-26DEC26-B48.5",
+          "title": "Will the maximum temperature be 48-49\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHDEN-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T06:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHDEN-26DEC26-B46.5",
+          "title": "Will the maximum temperature be 46-47\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHDEN-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T06:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXHIGHDEN-26DEC26-B44.5",
+          "title": "Will the maximum temperature be 44-45\u00b0 on Dec 26, 2026?",
+          "event_ticker": "KXHIGHDEN-26DEC26",
+          "status": "active",
+          "close_time": "2026-12-27T06:59:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -64,6 +1184,116 @@
       "status": "ok",
       "n": 200,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXBTC-26DEC2617-T59749.99",
+          "title": "Bitcoin price range on Dec 26, 2026?",
+          "event_ticker": "KXBTC-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTC-26DEC2617-T40250",
+          "title": "Bitcoin price range on Dec 26, 2026?",
+          "event_ticker": "KXBTC-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTC-26DEC2617-B59625",
+          "title": "Bitcoin price range on Dec 26, 2026?",
+          "event_ticker": "KXBTC-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTC-26DEC2617-B59375",
+          "title": "Bitcoin price range on Dec 26, 2026?",
+          "event_ticker": "KXBTC-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTC-26DEC2617-B59125",
+          "title": "Bitcoin price range on Dec 26, 2026?",
+          "event_ticker": "KXBTC-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTC-26DEC2617-B58875",
+          "title": "Bitcoin price range on Dec 26, 2026?",
+          "event_ticker": "KXBTC-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -71,6 +1301,116 @@
       "status": "ok",
       "n": 200,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXBTCD-26DEC2617-T59749.99",
+          "title": "Bitcoin price on Dec 26, 2026?",
+          "event_ticker": "KXBTCD-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTCD-26DEC2617-T59499.99",
+          "title": "Bitcoin price on Dec 26, 2026?",
+          "event_ticker": "KXBTCD-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTCD-26DEC2617-T59249.99",
+          "title": "Bitcoin price on Dec 26, 2026?",
+          "event_ticker": "KXBTCD-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTCD-26DEC2617-T58999.99",
+          "title": "Bitcoin price on Dec 26, 2026?",
+          "event_ticker": "KXBTCD-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTCD-26DEC2617-T58749.99",
+          "title": "Bitcoin price on Dec 26, 2026?",
+          "event_ticker": "KXBTCD-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTCD-26DEC2617-T58499.99",
+          "title": "Bitcoin price on Dec 26, 2026?",
+          "event_ticker": "KXBTCD-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -78,6 +1418,64 @@
       "status": "ok",
       "n": 2,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXBTC15M-26DEC251630-30",
+          "title": "BTC price up in next 15 mins?",
+          "event_ticker": "KXBTC15M-26DEC251630",
+          "status": "active",
+          "close_time": "2026-12-25T21:30:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        },
+        {
+          "ticker": "KXBTC15M-26MAY050000-00",
+          "title": "BTC price up in next 15 mins?",
+          "event_ticker": "KXBTC15M-26MAY050000",
+          "status": "closed",
+          "close_time": "2026-05-05T04:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "0.1000",
+              "start": "0.0000",
+              "step": "0.0010"
+            },
+            {
+              "end": "0.9000",
+              "start": "0.1000",
+              "step": "0.0100"
+            },
+            {
+              "end": "1.0000",
+              "start": "0.9000",
+              "step": "0.0010"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -85,6 +1483,116 @@
       "status": "ok",
       "n": 140,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXETH-26DEC2617-T790",
+          "title": "Ethereum price at Dec 26, 2026 at 5pm EST?",
+          "event_ticker": "KXETH-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXETH-26DEC2617-T2309.99",
+          "title": "Ethereum price at Dec 26, 2026 at 5pm EST?",
+          "event_ticker": "KXETH-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXETH-26DEC2617-B970",
+          "title": "Ethereum price at Dec 26, 2026 at 5pm EST?",
+          "event_ticker": "KXETH-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXETH-26DEC2617-B930",
+          "title": "Ethereum price at Dec 26, 2026 at 5pm EST?",
+          "event_ticker": "KXETH-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXETH-26DEC2617-B890",
+          "title": "Ethereum price at Dec 26, 2026 at 5pm EST?",
+          "event_ticker": "KXETH-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXETH-26DEC2617-B850",
+          "title": "Ethereum price at Dec 26, 2026 at 5pm EST?",
+          "event_ticker": "KXETH-26DEC2617",
+          "status": "active",
+          "close_time": "2026-12-26T22:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -92,6 +1600,7 @@
       "status": "ok",
       "n": 0,
       "n_quoted": 0,
+      "sample": [],
       "best": null
     },
     {
@@ -99,6 +1608,116 @@
       "status": "ok",
       "n": 176,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXCPI-27JAN-T0.9",
+          "title": "Will CPI rise more than 0.9% in January 2027?",
+          "event_ticker": "KXCPI-27JAN",
+          "status": "active",
+          "close_time": "2027-02-11T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXCPI-27JAN-T0.8",
+          "title": "Will CPI rise more than 0.8% in January 2027?",
+          "event_ticker": "KXCPI-27JAN",
+          "status": "active",
+          "close_time": "2027-02-11T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXCPI-27JAN-T0.7",
+          "title": "Will CPI rise more than 0.7% in January 2027?",
+          "event_ticker": "KXCPI-27JAN",
+          "status": "active",
+          "close_time": "2027-02-11T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXCPI-27JAN-T0.6",
+          "title": "Will CPI rise more than 0.6% in January 2027?",
+          "event_ticker": "KXCPI-27JAN",
+          "status": "active",
+          "close_time": "2027-02-11T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXCPI-27JAN-T0.5",
+          "title": "Will CPI rise more than 0.5% in January 2027?",
+          "event_ticker": "KXCPI-27JAN",
+          "status": "active",
+          "close_time": "2027-02-11T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXCPI-27JAN-T-0.5",
+          "title": "Will CPI rise more than -0.5% in January 2027?",
+          "event_ticker": "KXCPI-27JAN",
+          "status": "active",
+          "close_time": "2027-02-11T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -106,6 +1725,116 @@
       "status": "ok",
       "n": 200,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXINXU-26DEC28H1000-T7569.9999",
+          "title": "Will the S&P 500 be above 7569.9999 on Dec 28, 2026 at 10am EST?",
+          "event_ticker": "KXINXU-26DEC28H1000",
+          "status": "active",
+          "close_time": "2026-12-28T15:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXINXU-26DEC28H1000-T7564.9999",
+          "title": "Will the S&P 500 be above 7564.9999 on Dec 28, 2026 at 10am EST?",
+          "event_ticker": "KXINXU-26DEC28H1000",
+          "status": "active",
+          "close_time": "2026-12-28T15:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXINXU-26DEC28H1000-T7559.9999",
+          "title": "Will the S&P 500 be above 7559.9999 on Dec 28, 2026 at 10am EST?",
+          "event_ticker": "KXINXU-26DEC28H1000",
+          "status": "active",
+          "close_time": "2026-12-28T15:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXINXU-26DEC28H1000-T7554.9999",
+          "title": "Will the S&P 500 be above 7554.9999 on Dec 28, 2026 at 10am EST?",
+          "event_ticker": "KXINXU-26DEC28H1000",
+          "status": "active",
+          "close_time": "2026-12-28T15:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXINXU-26DEC28H1000-T7549.9999",
+          "title": "Will the S&P 500 be above 7549.9999 on Dec 28, 2026 at 10am EST?",
+          "event_ticker": "KXINXU-26DEC28H1000",
+          "status": "active",
+          "close_time": "2026-12-28T15:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXINXU-26DEC28H1000-T7544.9999",
+          "title": "Will the S&P 500 be above 7544.9999 on Dec 28, 2026 at 10am EST?",
+          "event_ticker": "KXINXU-26DEC28H1000",
+          "status": "active",
+          "close_time": "2026-12-28T15:00:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -113,6 +1842,116 @@
       "status": "ok",
       "n": 13,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXPAYROLLS-26DEC-T-75000",
+          "title": "Will above -75,000 jobs be added in December 2026?",
+          "event_ticker": "KXPAYROLLS-26DEC",
+          "status": "active",
+          "close_time": "2027-01-08T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXPAYROLLS-26DEC-T75000",
+          "title": "Will above 75,000 jobs be added in December 2026?",
+          "event_ticker": "KXPAYROLLS-26DEC",
+          "status": "active",
+          "close_time": "2027-01-08T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXPAYROLLS-26DEC-T-50000",
+          "title": "Will above -50,000 jobs be added in December 2026?",
+          "event_ticker": "KXPAYROLLS-26DEC",
+          "status": "active",
+          "close_time": "2027-01-08T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXPAYROLLS-26DEC-T50000",
+          "title": "Will above 50,000 jobs be added in December 2026?",
+          "event_ticker": "KXPAYROLLS-26DEC",
+          "status": "active",
+          "close_time": "2027-01-08T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXPAYROLLS-26DEC-T-25000",
+          "title": "Will above -25,000 jobs be added in December 2026?",
+          "event_ticker": "KXPAYROLLS-26DEC",
+          "status": "active",
+          "close_time": "2027-01-08T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXPAYROLLS-26DEC-T25000",
+          "title": "Will above 25,000 jobs be added in December 2026?",
+          "event_ticker": "KXPAYROLLS-26DEC",
+          "status": "active",
+          "close_time": "2027-01-08T13:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -120,6 +1959,116 @@
       "status": "ok",
       "n": 31,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXGDP-27APR29-T4.0",
+          "title": "Will **real GDP** increase by more than 4.0% in Q1 2027?",
+          "event_ticker": "KXGDP-27APR29",
+          "status": "active",
+          "close_time": "2027-04-29T12:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXGDP-27APR29-T3.5",
+          "title": "Will **real GDP** increase by more than 3.5% in Q1 2027?",
+          "event_ticker": "KXGDP-27APR29",
+          "status": "active",
+          "close_time": "2027-04-29T12:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXGDP-27APR29-T3.0",
+          "title": "Will **real GDP** increase by more than 3.0% in Q1 2027?",
+          "event_ticker": "KXGDP-27APR29",
+          "status": "active",
+          "close_time": "2027-04-29T12:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXGDP-27APR29-T2.5",
+          "title": "Will **real GDP** increase by more than 2.5% in Q1 2027?",
+          "event_ticker": "KXGDP-27APR29",
+          "status": "active",
+          "close_time": "2027-04-29T12:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXGDP-27APR29-T2.0",
+          "title": "Will **real GDP** increase by more than 2.0% in Q1 2027?",
+          "event_ticker": "KXGDP-27APR29",
+          "status": "active",
+          "close_time": "2027-04-29T12:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXGDP-27APR29-T1.5",
+          "title": "Will **real GDP** increase by more than 1.5% in Q1 2027?",
+          "event_ticker": "KXGDP-27APR29",
+          "status": "active",
+          "close_time": "2027-04-29T12:29:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     },
     {
@@ -127,6 +2076,116 @@
       "status": "ok",
       "n": 200,
       "n_quoted": 0,
+      "sample": [
+        {
+          "ticker": "KXFED-27JAN-T6.00",
+          "title": "Will the upper bound of the federal funds rate be above 6.00% following the Fed's Jan 27, 2027 meeting?",
+          "event_ticker": "KXFED-27JAN",
+          "status": "active",
+          "close_time": "2027-01-27T18:55:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXFED-27JAN-T5.75",
+          "title": "Will the upper bound of the federal funds rate be above 5.75% following the Fed's Jan 27, 2027 meeting?",
+          "event_ticker": "KXFED-27JAN",
+          "status": "active",
+          "close_time": "2027-01-27T18:55:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXFED-27JAN-T5.50",
+          "title": "Will the upper bound of the federal funds rate be above 5.50% following the Fed's Jan 27, 2027 meeting?",
+          "event_ticker": "KXFED-27JAN",
+          "status": "active",
+          "close_time": "2027-01-27T18:55:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXFED-27JAN-T5.25",
+          "title": "Will the upper bound of the federal funds rate be above 5.25% following the Fed's Jan 27, 2027 meeting?",
+          "event_ticker": "KXFED-27JAN",
+          "status": "active",
+          "close_time": "2027-01-27T18:55:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXFED-27JAN-T5.00",
+          "title": "Will the upper bound of the federal funds rate be above 5.00% following the Fed's Jan 27, 2027 meeting?",
+          "event_ticker": "KXFED-27JAN",
+          "status": "active",
+          "close_time": "2027-01-27T18:55:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        },
+        {
+          "ticker": "KXFED-27JAN-T4.75",
+          "title": "Will the upper bound of the federal funds rate be above 4.75% following the Fed's Jan 27, 2027 meeting?",
+          "event_ticker": "KXFED-27JAN",
+          "status": "active",
+          "close_time": "2027-01-27T18:55:00Z",
+          "yes_bid": null,
+          "yes_ask": null,
+          "last_price": null,
+          "volume": null,
+          "price_ranges": [
+            {
+              "end": "1.0000",
+              "start": "0.0000",
+              "step": "0.0100"
+            }
+          ]
+        }
+      ],
       "best": null
     }
   ],
