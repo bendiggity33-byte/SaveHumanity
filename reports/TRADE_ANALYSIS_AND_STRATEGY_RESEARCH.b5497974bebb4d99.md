@@ -1,8 +1,8 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: `2026-12-25T21:46:36Z`
-- Provenance: `{"bytes": 44100, "http_status": 200, "retrieved_at": "2026-12-25T21:46:36Z", "sha256": "9d4c82a00a8cdbf7de1ecaa7151483654fdbb038c0203ed6f9f3b460fa6c1459", "source_class": "BUNDLED_SAMPLE_NOT_OFFICIAL", "source_url": "repository:/home/runner/work/SaveHumanity/SaveHumanity/data/fixtures/sample_slate.json", "warning": "Bundled sample for offline code-path verification only. Values are illustrative, NOT official statistics. Live runs in GitHub Actions replace this with fetched official data."}`
-- Ledger: `{"entries": 36, "message": "chain intact: 36 entries", "valid": true}`
+- Generated: `2026-12-25T22:53:01Z`
+- Provenance: `{"bytes": 44100, "http_status": 200, "retrieved_at": "2026-12-25T22:53:01Z", "sha256": "9d4c82a00a8cdbf7de1ecaa7151483654fdbb038c0203ed6f9f3b460fa6c1459", "source_class": "BUNDLED_SAMPLE_NOT_OFFICIAL", "source_url": "repository:/home/runner/work/SaveHumanity/SaveHumanity/data/fixtures/sample_slate.json", "warning": "Bundled sample for offline code-path verification only. Values are illustrative, NOT official statistics. Live runs in GitHub Actions replace this with fetched official data."}`
+- Ledger: `{"entries": 45, "message": "chain intact: 45 entries", "valid": true}`
 - Mode note: trades are labelled PAPER / DEMO_API / MOCK in every row. Paper fills assume the quoted price; they are not evidence of executable edge.
 
 ## 1. Executive summary
@@ -252,4 +252,4 @@ _No rows._
 15. Demo-vs-live behaviour: do Kalshi demo books have enough volume for G05 liquidity to pass honestly, or is paper trading inflating fill assumptions?
 16. No settled trades yet in this journal: which upcoming events will provide the first settlement-grade evidence, and are their pre-tip ledger hashes published?
 
-_Report content hash (sha256-16): 4ea3cbe6238e2db2_
+_Report content hash (sha256-16): ee7460af00d31987_

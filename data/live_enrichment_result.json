@@ -1,31 +1,8 @@
 {
-  "recorded_at_utc": "2026-12-25T21:36:32.702079+00:00",
-  "stages": {
-    "schedule": {
-      "ok": false,
-      "error": "HTTP Error 403: Forbidden"
-    },
-    "stats_traditional": {
-      "ok": false,
-      "error": "The read operation timed out"
-    },
-    "stats_opponent": {
-      "ok": false,
-      "error": "The read operation timed out"
-    },
-    "stats_advanced": {
-      "ok": false,
-      "error": "The read operation timed out"
-    },
-    "standings": {
-      "ok": false,
-      "error": "The read operation timed out"
-    },
-    "kalshi_markets": {
-      "KXNBAGAME": 64,
-      "KXN_MESSAGESAMPLE": 0,
-      "KXNBA": 30,
-      "KXNFLGAME": 68
-    }
-  }
+  "recorded_at_utc": "2026-12-25T22:53:01Z",
+  "errors": {
+    "official": "HTTP Error 403: Forbidden",
+    "espn_fallback": "ESPN fallback matched no games (skipped 11)"
+  },
+  "fallback": "BUNDLED_SAMPLE_NOT_OFFICIAL"
 }
