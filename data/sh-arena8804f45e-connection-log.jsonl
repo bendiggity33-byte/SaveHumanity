@@ -88,3 +88,7 @@
 {"at": "2026-12-25T23:11:13.679549+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
 {"at": "2026-12-25T23:11:13.682553+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
 {"at": "2026-12-25T23:11:13.682907+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
+{"at": "2026-12-25T23:24:28.317800+00:00", "event": "refused_duplicate", "detail": "c79d0cd8-3612-2f07-b38d-63107fcd7573", "demo_only": true}
+{"at": "2026-12-25T23:24:28.319490+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T23:24:28.323380+00:00", "event": "unavailable", "detail": "POST /portfolio/intra_exchange_instance_transfer: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T23:24:28.323834+00:00", "event": "key_loaded", "detail": "type=unknown", "demo_only": true}
