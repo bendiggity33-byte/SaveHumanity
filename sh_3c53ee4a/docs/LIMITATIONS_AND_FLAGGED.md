@@ -1,0 +1,66 @@
+# Limitations, tool constraints & flagged-for-review (manual review welcome)
+
+Session arena-3c53ee4a · Updated 2026-12-25. Items marked FLAGGED do not block
+the demo system; they block *live-verified claims* until resolved.
+
+## Sandbox / connector limitations encountered (with evidence)
+1. **Egress allowlist** — sandbox reaches only github.com, codeload.github.com,
+   api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org.
+   Direct probes 2026-12-25: `external-api.demo.kalshi.co`, `stats.nba.com`,
+   `api.weather.gov`, `www.nba.com`, `docs.kalshi.com` all unreachable via curl.
+   Consequence: live collection/trading runs in GitHub Actions; sandbox runs
+   are labelled fixture/evaluate-only. Work continued locally (code, tests,
+   fixture pipeline) — no step stopped the project.
+2. **`gh project` unavailable** — installed gh 2.23 has no `project` subcommand
+   (`gh project list` → "unknown command"); `gh issue view` default output also
+   errors on deprecated Projects-classic GraphQL fields. Workaround used by all
+   sessions: GitHub Issues as the coordination board (#1–#9). A Projects-v2
+   board could not be verified from sandbox — FLAGGED for owner review.
+3. **`gh secret list` → HTTP 403** ("Resource not accessible by integration"):
+   whether `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` exist as repo secrets cannot be
+   confirmed from sandbox. The auth-check workflow verifies them in CI and is
+   the first run to enable. Secrets are never printed by our code.
+4. **`fetch_page` on en.wikipedia.org → HTTP 500** (twice): arena coordinates
+   could not be sourced in-sandbox. Design response: travel features require a
+   provenance-carrying coordinate CSV; missing = visibly missing (gate-visible).
+5. **No `cryptography` in base image** — installed into a local venv for tests;
+   CI installs from requirements.txt. Core logic is stdlib-only regardless.
+
+## FLAGGED — verify before any live-verified claim
+- **F1 Kalshi V2 orders**: `/portfolio/events/orders` shape verified against
+  official docs + Nov-2026 V2 notes (side bid/ask on YES leg, dollar-string
+  price 4dp, count string, required time_in_force/self_trade_prevention_type,
+  client_order_id idempotency). Legacy `/portfolio/orders` POST reportedly 410.
+  Still requires one successful demo auth-check + first demo fill to confirm.
+- **F2 Fee model**: `fee = 0.07·C·p·(1−p)` is a documented assumption, not yet
+  calibrated against realised demo fills (IMP-01).
+- **F3 NBA opponent-stats MeasureType**: `Opponent` follows the known stats-API
+  convention; if the endpoint rejects it, collector logs failure and the
+  opponent cut stays missing (by design). FLAGGED unverified-live.
+- **F4 NBA CDN 403s**: cdn.nba.com bot management frequently 403s data-center
+  IPs (publicly documented). Collectors fail closed with provenance of the
+  failure; GitHub-hosted runners may hit the same wall — owner may need a
+  long-running self-hosted/workstation collector later.
+- **F5 Market→fixture mapping**: "yes = home team wins" is a mapping
+  assumption that must be verified per Kalshi series (series rules text)
+  before demo orders reference generated tickers. G10 requires explicit
+  settlement-rule clarity per candidate.
+- **F6 NFL/NCAA feeds**: official machine-readable feeds not yet parsed
+  reliably; those leagues stay projection-only (G1 fails closed).
+- **F7 Negative-ρ parlay copula**: equicorrelated Gaussian copula is floored
+  at independence for ρ<0 (conservative direction documented in code).
+- **F8 24/7 WebSocket**: GitHub-hosted runners cannot hold a persistent
+  socket; scheduled 15-min polling is the deployed tracker, WS tracker code
+  ships for long-running hosts (documented deployment option).
+- **F9 GitHub Pages**: branch folders other than `/` or `/docs` cannot be
+  Pages sources; this session ships a staging artifact for the integration
+  agent (#5) to publish canonically. FLAGGED as integration task.
+- **F10 Threshold reading**: "allow up to 75% gates passed" is implemented as
+  *floor* 75% (≥8/10 with mandatory gates). If the owner meant a cap or a
+  different floor, it's one config value + new preregistration version.
+
+## Permanent guardrails (by design, not limitations)
+- DEMO hosts only — client construction refuses non-demo hosts.
+- No secrets in repo, logs, reports, or commit messages.
+- Synthetic fixture data is always labelled; nothing synthetic is presented
+  as verified market/statistical evidence.

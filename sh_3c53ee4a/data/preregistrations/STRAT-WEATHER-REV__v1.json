@@ -1,0 +1,27 @@
+{
+  "entry_thresholds": {
+    "gate_pass_threshold": 0.75,
+    "mandatory_gates": [
+      "G1",
+      "G7",
+      "G9",
+      "G10"
+    ],
+    "mandatory_note": "G7 mandatory: current official injury report loaded AND material absences (incl. an Out bet player) accounted; cannot be outvoted.",
+    "min_implied_shift": 0.08,
+    "staking": "1 unit standardised"
+  },
+  "exit_rule": "Hold to settlement in v1; lag-exit variants require separate preregistration after IMP-03 measurement.",
+  "frozen_at": "2026-12-25T21:40:00Z",
+  "hypothesis": "Kalshi weather contracts underreact to NOAA/NWS forecast revisions: after a material revision (temperature >=3F or PoP >=20pts for the settled hourpoint), the contract price needs >30 minutes to reach its new level, leaving a tradeable lag.",
+  "leagues_or_categories": [
+    "Kalshi Weather (demo)",
+    "NWS api.weather.gov"
+  ],
+  "prereg_sha256": "b575e7f27b74f577430172ef3eeddcd5dc286875340dc0351d184c4505f5914e",
+  "settlement_rule": "Exactly as written in the market's Kalshi rules (station, rounding, observation window). If the rule text cannot be parsed unambiguously, gate G10 fails and no trade is placed.",
+  "signal_definition": "Kalshi weather market on a US city/hourpoint covered by api.weather.gov. Signal fires when the latest NWS revision vs the revision embedded in price at first observation implies >=0.08 probability shift, gated by the standard 10 gates.",
+  "strategy_id": "STRAT-WEATHER-REV",
+  "universe": "Kalshi demo weather series only; cities with NWS gridpoints; excludes markets whose settlement source is not the named weather station/Daily Weather Summary as written in market rules.",
+  "version": 1
+}

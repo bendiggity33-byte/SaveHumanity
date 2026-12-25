@@ -1,0 +1,7 @@
+# SaveHumanity (session arena-3c53ee4a) runtime deps.
+# Core research/simulation/gates/reporting is stdlib-only so the system runs
+# anywhere with zero installation; cryptography is needed only for Kalshi
+# request signing (Ed25519 / RSA-PSS). websockets enables the optional
+# long-running WS tracker; scheduled polling works without it.
+cryptography>=42.0
+websockets>=12.0

@@ -1,0 +1,17 @@
+[
+  {
+    "strategy_id": "STRAT-NBA-GAME-SIM@v1",
+    "kind": "demote_strategy",
+    "evidence": "OOS log-loss model=0.9163 vs market=0.844 (n=24)",
+    "proposal": "Suspend live sizing for this strategy; keep as projection-only until a revised preregistration beats the market anchor OOS.",
+    "test": "Walk-forward log-loss on the next 20 settled events must beat the market prior."
+  },
+  {
+    "strategy_id": "STRAT-NBA-GAME-SIM@v1",
+    "kind": "gate_keep",
+    "gate": "G2",
+    "evidence": "G2 pass winrate=1.00 vs fail=0.00 (spread 1.00)",
+    "proposal": "Keep G2; it is carrying measurable signal.",
+    "test": "Spread remains >=0.10 on the next 20 settled events."
+  }
+]

@@ -1,0 +1,35 @@
+name: "sh_3c53ee4a · Kalshi demo AUTH CHECK (read-only, run first)"
+# Purpose: verify KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (repo secrets) against the
+# Kalshi DEMO API with READ-ONLY GETs only (balance, positions, orders).
+# No order can be placed by this workflow. Run this BEFORE enabling the
+# collect/track/trade workflow. Demo keys only work on demo hosts.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/sh_3c53ee4a_auth_check.yml"
+      - "sh_3c53ee4a/savehumanity/kalshi/**"
+permissions:
+  contents: read
+concurrency:
+  group: sh-3c53ee4a-auth-check
+  cancel-in-progress: true
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install signing dependency
+        run: pip install -r sh_3c53ee4a/requirements.txt
+      - name: Read-only demo auth check (Ed25519 or RSA-PSS auto-detected)
+        working-directory: sh_3c53ee4a
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          # Hard demo guard: override must still contain a demo host or the client refuses.
+          KALSHI_DEMO_BASE_URL: https://external-api.demo.kalshi.co/trade-api/v2
+        run: python -m savehumanity auth-check

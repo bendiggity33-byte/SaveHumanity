@@ -1,0 +1,30 @@
+{
+  "STRAT-NBA-GAME-SIM@v1": {
+    "n": 24,
+    "oos_slice_n": 12,
+    "oos_log_loss_model": 0.9163,
+    "oos_log_loss_market": 0.844,
+    "oos_brier": 0.36,
+    "roi_all": 0.02,
+    "prob_outcome_correlation": 1.0,
+    "gate_ablation": {
+      "G2": {
+        "pass_n": 12,
+        "pass_winrate": 1.0,
+        "pass_roi": 0.62,
+        "fail_n": 12,
+        "fail_winrate": 0.0,
+        "fail_roi": -0.58
+      },
+      "G3": {
+        "pass_n": 24,
+        "pass_winrate": 0.5,
+        "pass_roi": 0.02,
+        "fail_n": 0,
+        "fail_winrate": null,
+        "fail_roi": 0.0
+      }
+    },
+    "beats_market_oos": false
+  }
+}

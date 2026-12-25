@@ -1,0 +1,45 @@
+name: "sh_3c53ee4a · Weekly backtest & self-improvement"
+# Walk-forward OOS evaluation per strategy + gate ablation -> evidence-backed
+# suggestions appended to docs/SUGGESTIONS_LOG.md. Nothing auto-applies:
+# threshold changes require a new preregistration version (hash-frozen).
+on:
+  schedule:
+    - cron: "30 10 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sh-3c53ee4a-backtest
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/3c53ee4a-savehumanity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r sh_3c53ee4a/requirements.txt
+      - name: Run tests (regression guard before trusting any metric)
+        working-directory: sh_3c53ee4a
+        run: python -m unittest discover -s tests
+      - name: Backtest settled records if present
+        working-directory: sh_3c53ee4a
+        run: |
+          if [ -f data/runtime/settled_records.json ]; then
+            python -m savehumanity backtest --records data/runtime/settled_records.json >> backtest_latest.txt || true
+          else
+            echo "no settled_records.json yet - backtest pending first settlements" >> backtest_latest.txt
+          fi
+          cat backtest_latest.txt
+      - name: Commit backtest evidence
+        run: |
+          git config user.name "savehumanity-bot (arena-3c53ee4a)"
+          git config user.email "bot@users.noreply.github.com"
+          git add sh_3c53ee4a/backtest_latest.txt sh_3c53ee4a/data/runtime || true
+          git diff --cached --quiet || git commit -m "weekly backtest $(date -u +%FT%TZ) [skip ci]"
+          git push || echo "push skipped"

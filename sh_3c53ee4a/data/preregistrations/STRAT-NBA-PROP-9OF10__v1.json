@@ -1,0 +1,28 @@
+{
+  "entry_thresholds": {
+    "gate_pass_threshold": 0.75,
+    "mandatory_gates": [
+      "G1",
+      "G7",
+      "G9",
+      "G10"
+    ],
+    "mandatory_note": "G7 mandatory: current official injury report loaded AND material absences (incl. an Out bet player) accounted; cannot be outvoted.",
+    "min_edge_after_costs_per_dollar": 0.03,
+    "min_hits_last10": 9,
+    "staking": "1 unit standardised, confidence ladder by gates/disagreement/edge"
+  },
+  "exit_rule": "Settles at official final player line; no manual exits in v1.",
+  "frozen_at": "2026-12-25T21:40:00Z",
+  "hypothesis": "Players who cleared their current line in >=9 of their last 10 official games have simulated over-probabilities that the market underprices because prop prices anchor to season means rather than recent form + opponent pace environment.",
+  "leagues_or_categories": [
+    "NBA props",
+    "Kalshi Sports (demo)"
+  ],
+  "prereg_sha256": "c25d805c14c8d6c768c073c0818c46a103c4edd044690f5daeef818deeb45259",
+  "settlement_rule": "Over wins iff official final player points > line (strictly). Push/overtime per Kalshi market rules as written on the specific market; ambiguous rules fail gate G10.",
+  "signal_definition": "Player points prop; leg qualifies iff hits_in_last_10(over line) >= 9 from the official game log. Single-prop entries by the same 10-gate rule; parlays price legs jointly with measured rho and print the naive product beside it.",
+  "strategy_id": "STRAT-NBA-PROP-9OF10",
+  "universe": "NBA player points props with >=10 official games logged this season; player must not be Out (Questionable enters sims at reduced minutes).",
+  "version": 1
+}

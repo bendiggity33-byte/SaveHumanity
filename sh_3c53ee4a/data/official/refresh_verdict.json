@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-25T21:13:16Z",
+  "checks": {
+    "schedule": {
+      "ok": false,
+      "error": "Network failure fetching https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    "team_stats_traditional": {
+      "ok": false,
+      "error": "Network failure fetching https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular%20Season&MeasureType=Base&PerMode=Per100Possessions&PlusMinus=N&DateFrom=&DateTo=&GameSegment=&LastNGames=0&Month=0&OpponentTeamID=0&VsConference=&VsDivision=&Conference=&Division=&GameScope=: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    "team_stats_advanced": {
+      "ok": false,
+      "error": "Network failure fetching https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular%20Season&MeasureType=Advanced&PerMode=Per100Possessions&PlusMinus=N&DateFrom=&DateTo=&GameSegment=&LastNGames=0&Month=0&OpponentTeamID=0&VsConference=&VsDivision=&Conference=&Division=&GameScope=: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    "team_stats_opponent": {
+      "ok": false,
+      "error": "Network failure fetching https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular%20Season&MeasureType=Opponent&PerMode=Per100Possessions&PlusMinus=N&DateFrom=&DateTo=&GameSegment=&LastNGames=0&Month=0&OpponentTeamID=0&VsConference=&VsDivision=&Conference=&Division=&GameScope=: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    },
+    "injuries": {
+      "ok": false,
+      "error": "Network failure fetching https://official.nba.com/nba-injury-report-2026-27-season/: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    }
+  },
+  "verdict": "FAIL"
+}

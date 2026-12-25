@@ -1,0 +1,8 @@
+{
+  "note": "CONFIG ASSUMPTIONS (not measured values). home_win_rate and margin_sd must be MEASURED from the official schedule/results feed before live use; Estimator A refuses unmeasured home-court inputs. Values below are placeholders for fixture runs only.",
+  "NBA": {"margin_sd_placeholder": 12.0, "home_win_rate_placeholder": 0.60},
+  "NFL": {"margin_sd_placeholder": 13.5, "home_win_rate_placeholder": 0.55},
+  "NCAA_MBB": {"margin_sd_placeholder": 11.0, "home_win_rate_placeholder": 0.62},
+  "NCAA_WBB": {"margin_sd_placeholder": 11.0, "home_win_rate_placeholder": 0.62},
+  "NCAA_FB": {"margin_sd_placeholder": 14.0, "home_win_rate_placeholder": 0.58}
+}

@@ -1,0 +1,34 @@
+name: "sh_3c53ee4a · Dashboard staging artifact (integration publishes)"
+# GitHub Pages can only serve / or /docs from a branch, so this session
+# ships the dashboard as a staging artifact. The integration agent (#5)
+# copies sh_3c53ee4a/site into the canonical Pages tree after verification.
+on:
+  push:
+    branches: [arena/3c53ee4a-savehumanity]
+    paths:
+      - "sh_3c53ee4a/site/**"
+      - ".github/workflows/sh_3c53ee4a_pages_staging.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke-check dashboard data files exist and parse
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for n in ("projection", "bets", "trades"):
+              p = pathlib.Path(f"sh_3c53ee4a/site/data/{n}.json")
+              d = json.loads(p.read_text())
+              assert d.get("surface") or n == "trades", n
+              print(n, "OK", d.get("generated_at"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sh-3c53ee4a-dashboard-staging
+          path: sh_3c53ee4a/site
+          retention-days: 30

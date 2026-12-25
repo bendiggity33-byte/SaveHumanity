@@ -1,0 +1,217 @@
+{
+  "label": "SYNTHETIC TEST FIXTURE - invented teams/players/numbers for software testing only. NOT official data, NOT a prediction.",
+  "measured": {
+    "home_win_rate": 0.6,
+    "margin_sd": 12.0,
+    "oos_blend_weight": 0.5,
+    "player_values": {
+      "Synthetic Player One": 4.0,
+      "Synthetic Player Three": 2.0
+    }
+  },
+  "game": {
+    "game_id": "SYN-GAME-001",
+    "league": "NBA",
+    "tip_iso": "2026-12-26T00:30:00Z"
+  },
+  "home": {
+    "team": "Synthetic Alpha",
+    "league": "NBA",
+    "games_played": 30,
+    "pace": 100.0,
+    "off_rating": 118.0,
+    "def_rating": 108.0,
+    "net_rating": 10.0,
+    "opp_fg_pct": 0.46,
+    "win_pct": 0.8,
+    "point_diff_per_game": 6.0,
+    "rest_days": 2,
+    "back_to_back": false,
+    "games_last_4_days": 2,
+    "travel_km_last_7d": 0.0,
+    "provenance": {
+      "source_url": "SYNTHETIC-FIXTURE",
+      "note": "invented for tests"
+    }
+  },
+  "away": {
+    "team": "Synthetic Beta",
+    "league": "NBA",
+    "games_played": 30,
+    "pace": 98.0,
+    "off_rating": 110.0,
+    "def_rating": 114.0,
+    "net_rating": -4.0,
+    "opp_fg_pct": 0.49,
+    "win_pct": 0.37,
+    "point_diff_per_game": -2.5,
+    "rest_days": 1,
+    "back_to_back": true,
+    "games_last_4_days": 3,
+    "travel_km_last_7d": 1200.0,
+    "provenance": {
+      "source_url": "SYNTHETIC-FIXTURE",
+      "note": "invented for tests"
+    }
+  },
+  "players": [
+    {
+      "player": "Synthetic Player One",
+      "team": "Synthetic Alpha",
+      "league": "NBA",
+      "points": [
+        24,
+        26,
+        23,
+        27,
+        25,
+        24,
+        26,
+        22,
+        25,
+        24,
+        31,
+        27,
+        29,
+        22,
+        30,
+        28,
+        26,
+        33,
+        25,
+        29
+      ],
+      "minutes": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        34,
+        33,
+        35,
+        31,
+        34,
+        33,
+        32,
+        35,
+        30,
+        34
+      ]
+    },
+    {
+      "player": "Synthetic Player Two",
+      "team": "Synthetic Beta",
+      "league": "NBA",
+      "points": [
+        12,
+        18,
+        9,
+        21,
+        14,
+        11,
+        17,
+        8,
+        19,
+        13
+      ],
+      "minutes": [
+        20,
+        24,
+        18,
+        26,
+        22,
+        19,
+        23,
+        16,
+        24,
+        21
+      ]
+    },
+    {
+      "player": "Synthetic Player Three",
+      "team": "Synthetic Alpha",
+      "league": "NBA",
+      "points": [
+        15,
+        17,
+        16,
+        18,
+        15,
+        17,
+        16,
+        18,
+        15,
+        17,
+        20,
+        21,
+        19,
+        22,
+        19,
+        20,
+        23,
+        16,
+        20,
+        19
+      ],
+      "minutes": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        28,
+        30,
+        29,
+        31,
+        27,
+        29,
+        30,
+        26,
+        29,
+        29
+      ]
+    }
+  ],
+  "injuries": {
+    "home": [],
+    "away": [
+      {
+        "player": "Synthetic Player Two",
+        "team": "Synthetic Beta",
+        "status": "Out",
+        "reason": "SYNTHETIC fixture injury"
+      }
+    ]
+  },
+  "injuries_banner": {
+    "source": "SYNTHETIC FIXTURE banner (official page shows revision + retrieval times live)",
+    "revision_iso": "2026-12-25T11:45:00Z",
+    "retrieved_iso": "2026-12-25T12:00:00Z"
+  },
+  "market": {
+    "game_yes_ask": 0.58,
+    "game_no_ask": 0.45,
+    "prop_line": 24.5,
+    "prop_yes_ask": 0.55,
+    "prop_no_ask": 0.47,
+    "prop2_line": 20.5,
+    "prop2_yes_ask": 0.52,
+    "prop2_no_ask": 0.5,
+    "player_lines": {
+      "Synthetic Player One": 24.5,
+      "Synthetic Player Three": 18.5,
+      "Synthetic Player Two": 20.5
+    }
+  }
+}

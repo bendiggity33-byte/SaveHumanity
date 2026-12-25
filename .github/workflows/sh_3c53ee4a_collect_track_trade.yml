@@ -1,0 +1,62 @@
+name: "sh_3c53ee4a · Collect prices(t) + evaluate gated demo trades"
+# Scheduled autonomous loop (cron 15m; GitHub minimum granularity).
+# Safety: SH_EXECUTE stays 0 unless a human flips the repo variable after the
+# auth-check workflow is green. Even then: demo host guard in code, 10-gate
+# rule (>=75% + mandatory), deterministic client_order_id idempotency, and a
+# hash-chained ledger record for every decision. Commits data back ONLY on
+# this session branch path (sh_3c53ee4a/data/runtime) to avoid collisions.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      execute_demo_orders:
+        description: "Place demo orders when gates pass (demo only!)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: sh-3c53ee4a-collect-track-trade
+  cancel-in-progress: false
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/3c53ee4a-savehumanity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r sh_3c53ee4a/requirements.txt
+      - name: Poll demo markets -> price(t) ticks (USD + epoch seconds)
+        working-directory: sh_3c53ee4a
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m savehumanity track-once --limit 100 || echo "track-once failed; logged in store findings, continuing"
+      - name: Evaluate candidates (gated; execution only if explicitly enabled)
+        working-directory: sh_3c53ee4a
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          SH_EXECUTE: ${{ (inputs.execute_demo_orders || vars.SH_3C53EE4A_EXECUTE == '1') && '1' || '0' }}
+        run: python -m savehumanity run-fixture --sims 2000 || echo "evaluate failed; see logs (live-slate evaluation replaces fixture in integration)"
+      - name: Commit runtime records back (ledger + dashboard data)
+        run: |
+          git config user.name "savehumanity-bot (arena-3c53ee4a)"
+          git config user.email "bot@users.noreply.github.com"
+          git add sh_3c53ee4a/data/runtime sh_3c53ee4a/reports sh_3c53ee4a/site/data || true
+          git diff --cached --quiet || git commit -m "autonomous loop: ticks/decisions $(date -u +%FT%TZ) [skip ci]"
+          git push || echo "push skipped (nothing new or branch protection)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sh-3c53ee4a-loop-${{ github.run_id }}
+          path: |
+            sh_3c53ee4a/site
+            sh_3c53ee4a/reports
+          retention-days: 14

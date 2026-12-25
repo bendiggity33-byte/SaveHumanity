@@ -1,0 +1,29 @@
+{
+  "entry_thresholds": {
+    "gate_pass_threshold": 0.75,
+    "mandatory_gates": [
+      "G1",
+      "G7",
+      "G9",
+      "G10"
+    ],
+    "mandatory_note": "G7 mandatory: current official injury report loaded AND material absences (incl. an Out bet player) accounted; cannot be outvoted.",
+    "max_disagreement": 0.12,
+    "min_edge_after_costs_per_dollar": 0.03,
+    "min_sims": 2000,
+    "staking": "1 unit = 1% bankroll, confidence multiplier 0.5-2.0, Kelly-capped"
+  },
+  "exit_rule": "No discretionary in-game exits in v1: positions settle at the official final. (Early-exit rules require their own preregistration.)",
+  "frozen_at": "2026-12-25T21:40:00Z",
+  "hypothesis": "Full-game Monte Carlo simulation from official team ratings (traditional/opponent/advanced recut + schedule rest/travel + injury minutes) produces win probabilities whose disagreement with the market-anchored estimator is small enough, often enough, that >=75% gate-passing candidates have positive OOS log-loss vs the market prior.",
+  "leagues_or_categories": [
+    "NBA",
+    "Kalshi Sports (demo)"
+  ],
+  "prereg_sha256": "62ae1cbc6ff7a3158cb432dbf6cc1ab29b6bb26f82d4a5f7661eddd810a4c8e8",
+  "settlement_rule": "Win/lose from the VERIFIED official final (official results feed row, verified=true): picked side won iff its final score exceeds the opponent's. Kalshi's own result field alone never settles a sports pick in this system.",
+  "signal_definition": "Candidate = upcoming NBA game with downloadable Kalshi game market. Signal fires when simulated prob edge (net of modelled fees+half-spread) >= 0.03/$1 AND estimator disagreement <= 0.12.",
+  "strategy_id": "STRAT-NBA-GAME-SIM",
+  "universe": "NBA regular-season games on the official schedule with a mapped open Kalshi demo market; no playoffs until separately preregistered.",
+  "version": 1
+}

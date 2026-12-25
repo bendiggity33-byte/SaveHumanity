@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveHumanity · Methods &amp; limitations</title><link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="methods">
+<header><h1>SaveHumanity — methods &amp; limitations</h1>
+<nav><a href="index.html">Projection</a><a href="bets.html">Bets (gated)</a><a href="trades.html">Trade analysis</a><a href="injuries.html">Injuries</a><a href="weather.html">Weather &amp; sharp moves</a><a href="methods.html" class="active">Methods &amp; limitations</a></nav></header>
+<main>
+<div class="card"><h3>Hypothesis &amp; scientific method</h3>
+<p>Full-game simulation from official ratings, schedule context and injury adjustments yields win/prop probabilities that survive 10 validation gates (≥75% pass + mandatory G1/G7/G9/G10) with positive out-of-sample log-loss vs the de-vigged market. Falsified if settled OOS log-loss stays worse than market after n≥100.</p>
+<h3>Ten gates</h3><p class="small">G1 provenance/freshness ★ · G2 estimator disagreement · G3 edge after costs · G4 simulation stability · G5 OOS track record · G6 liquidity/quote sanity · G7 injuries current &amp; accounted ★ · G8 luck-noise band · G9 risk limits ★ · G10 preregistration + settlement clarity + demo-only ★ (★ mandatory).</p>
+<h3>Staking</h3><p class="small">1 unit = 1% of demo bankroll. Confidence multiplier 0.5×–2.0× from gate pass fraction, estimator disagreement and EV, capped by 25% of full Kelly. Contracts = floor(stake/price). Fees modelled until calibrated on demo fills.</p>
+<h3>Known limitations (manual review)</h3>
+<ul class="small">
+<li>Sandbox egress is GitHub/npm/PyPI-only: live Kalshi/NBA/NWS collection runs in GitHub Actions; sandbox snapshots are labelled.</li>
+<li>Kalshi fee model is a documented assumption pending calibration against realised demo fills.</li>
+<li>Game "yes = home team wins" ticker mapping must be verified per series before live mapping use.</li>
+<li>NFL/NCAA official feeds are projection-only until parsers pass provenance gates.</li>
+<li>Arena travel features require sourced coordinates with provenance; absent coords stay visibly missing.</li>
+<li>GitHub-hosted runners cannot hold a 24/7 WebSocket; price(t) tracking runs on scheduled polling + optional long-runner WS.</li>
+</ul></div>
+</main><script src="assets/app.js"></script></body></html>

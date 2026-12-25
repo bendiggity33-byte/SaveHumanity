@@ -1,0 +1,52 @@
+name: "sh_3c53ee4a · Refresh official sports data (freshness+provenance gated rebuild)"
+# Daily: official NBA schedule, standings, team stats (traditional +
+# opponent + advanced), injury PDFs (stored w/ revision timestamp), then
+# settlement from verified finals. The dashboard data rebuild runs ONLY
+# when refresh_verdict.json == PASS (core sources retrieved from official
+# domains in this run); otherwise last-good data stays published and the
+# failure is committed as evidence for manual review.
+on:
+  schedule:
+    - cron: "15 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sh-3c53ee4a-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/3c53ee4a-savehumanity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r sh_3c53ee4a/requirements.txt
+      - name: Refresh official NBA sources
+        working-directory: sh_3c53ee4a
+        run: python -m savehumanity nba-refresh || echo "refresh verdict FAIL (see data/official/refresh_verdict.json)"
+      - name: Settle sealed picks from VERIFIED official finals
+        working-directory: sh_3c53ee4a
+        run: python -m savehumanity settle
+      - name: Rebuild dashboard data ONLY if freshness+provenance gates pass
+        working-directory: sh_3c53ee4a
+        run: |
+          V=$(python -c "import json;print(json.load(open('data/official/refresh_verdict.json'))['verdict'])" 2>/dev/null || echo FAIL)
+          if [ "$V" = "PASS" ]; then
+            echo "verdict PASS -> rebuilding"
+            python -m savehumanity dashboard-export || true
+          else
+            echo "verdict $V -> keeping last-good dashboard data (no rebuild)"
+          fi
+      - name: Commit refreshed official data + verdict
+        run: |
+          git config user.name "savehumanity-bot (arena-3c53ee4a)"
+          git config user.email "bot@users.noreply.github.com"
+          git add sh_3c53ee4a/data/official sh_3c53ee4a/data/injuries sh_3c53ee4a/data/runtime sh_3c53ee4a/site/data || true
+          git diff --cached --quiet || git commit -m "official refresh $(date -u +%FT%TZ) [skip ci]"
+          git push || echo "push skipped"
