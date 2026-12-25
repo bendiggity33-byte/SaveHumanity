@@ -18,6 +18,11 @@ import json
 import sys
 from pathlib import Path
 
+# Running as `python scripts/...` puts scripts/ on sys.path, not the repo root.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 
 def main() -> int:
     from savehumanity import db as dbmod

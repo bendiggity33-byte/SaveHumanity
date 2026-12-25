@@ -43,7 +43,7 @@ jobs:
       - name: Price-integrity stats (live book vs dead book, move scan)
         run: |
           set -euo pipefail
-          python scripts/h385f96db__price_integrity_probe.py /tmp/probe.db /tmp/probe_out
+          PYTHONPATH="$PWD" python scripts/h385f96db__price_integrity_probe.py /tmp/probe.db /tmp/probe_out
 
       - name: Upload probe artifact
         if: always()
