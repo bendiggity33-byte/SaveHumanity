@@ -44,6 +44,11 @@ def _slow_iter(items, delay=1.1):
         time.sleep(delay)
 
 
+def venue_matches(full_name: str, expected: str) -> bool:
+    """ESPN venue fullName often appends the city ('X (Houston)')."""
+    return (full_name or "").split(" (")[0].strip() == expected
+
+
 def check_anchors(online_needed: int = 5) -> list[dict]:
     """Re-verify ESPN team->venue anchors (site API)."""
     from . import arena_table  # noqa: PLC0415 — local import keeps pkg import IO-free
@@ -66,7 +71,10 @@ def check_anchors(online_needed: int = 5) -> list[dict]:
                 venue = json.loads(body)["team"]["franchise"]["venue"]
                 rec["venue_full_name"] = venue.get("fullName")
                 rec["venue_id"] = venue.get("id")
-                rec["matches_table"] = venue.get("fullName") == expected
+                # ESPN fullName often appends the city, e.g.
+                # 'Toyota Center (Houston)' — prefix match, not equality.
+                full = (venue.get("fullName") or "")
+                rec["matches_table"] = venue_matches(full, expected)
             except (ValueError, KeyError) as exc:
                 rec["ok"] = False
                 rec["error"] = f"parse: {exc}"
@@ -113,6 +121,9 @@ def check_registry(limit: int = 6) -> list[dict]:
         url = (e["url"].replace("{id}", "10").replace("{year}", "2027")
                .replace("{title}", "Toyota_Center")
                .replace("{venue+city}", "Toyota+Center+Houston"))
+        if "venues/{id}" in e["url"]:
+            # Venue ids differ from team ids (Toyota Center = 1394).
+            url = e["url"].replace("{id}", "1394")
         ok, body = _get(url, timeout=20)
         results.append({"check": "registry-probe", "id": e["id"], "url": url,
                         "responds": ok,
