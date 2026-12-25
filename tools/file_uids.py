@@ -57,6 +57,8 @@ def stamp(root: Path) -> int:
     for p in iter_files(root):
         if p.suffix not in STAMPABLE:
             continue
+        if p.relative_to(root).parts[0] in ("site", "reports"):
+            continue  # runner-regenerated artifacts; manifest still tracks them
         try:
             text = p.read_text(encoding="utf-8")
         except (UnicodeDecodeError, ValueError):
