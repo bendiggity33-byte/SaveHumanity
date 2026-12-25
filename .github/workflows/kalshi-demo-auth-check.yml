@@ -34,7 +34,7 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
-          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json
+          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json 2> /tmp/auth.err || echo "pipeline exited non-zero" >> /tmp/auth.err
           python - << 'PYEOF'
           import json, os
           d = json.load(open('/tmp/auth.json'))
@@ -65,6 +65,16 @@ jobs:
               d = json.load(open('/tmp/auth.json'))
           except Exception as e:
               d = {'authenticated': None, 'error': f'no auth output: {type(e).__name__}'}
+          # Last stderr line only (exception type + message), PEM content redacted.
+          try:
+              lines = [l for l in open('/tmp/auth.err').read().splitlines() if l.strip()]
+              last = lines[-1] if lines else ''
+              if '-----BEGIN' in last or 'PRIVATE' in last.upper():
+                  last = '[redacted]'
+              if last:
+                  d['error'] = ((d.get('error') or '') + ' | stderr: ' + last[:300]).strip(' |')
+          except Exception:
+              pass
           out = {
               'ts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
               'secrets_present': os.environ.get('SECRETS_PRESENT', ''),

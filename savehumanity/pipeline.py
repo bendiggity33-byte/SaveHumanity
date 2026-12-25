@@ -484,6 +484,7 @@ def _oos_evaluation(conn, cfg):
 def _client_from_env(summary, conn):
     import os
     from .kalshi_client import KalshiClient, KalshiError
+    summary.setdefault("errors", [])  # auth-check summary had no 'errors' key -> KeyError crash
     key_id, pem = os.environ.get("KALSHI_KEY_ID"), os.environ.get("KALSHI_PRIVATE_KEY")
     if not key_id or not pem:
         msg = "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set (expected as GitHub Actions secrets); live trading skipped"
@@ -502,7 +503,7 @@ def _client_from_env(summary, conn):
 
 def _auth_check(conn, cfg, kalshi_client=None) -> dict:
     """READ-ONLY authentication check. Never places orders."""
-    summary = {"mode": "auth-check", "ts": time.time()}
+    summary = {"mode": "auth-check", "ts": time.time(), "errors": []}
     client = kalshi_client or _client_from_env(summary, conn)
     if client is None:
         summary["authenticated"] = False

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -29,11 +30,29 @@ class KalshiError(Exception):
         self.payload = payload
 
 
+def normalize_pem(raw: str) -> str:
+    """Repair the usual damage from pasting a PEM into a GitHub secret:
+    literal ``\\n`` sequences, CRLF, wrapping quotes, the whole key on one line,
+    or bare base64 DER without armor. Never logs the key material."""
+    s = (raw or "").strip().strip('"').strip("'").strip()
+    s = s.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r\n", "\n").replace("\r", "\n")
+    m = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", s, re.S)
+    if m:
+        label, body = m.group(1), re.sub(r"[^A-Za-z0-9+/=]", "", m.group(2))
+        lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+        return f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n"
+    body = re.sub(r"[^A-Za-z0-9+/=]", "", s)
+    if not body:
+        raise KalshiError("private key secret is empty after normalization")
+    lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+    return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n"
+
+
 def load_signer(private_key_pem: str):
     """Return sign(message_bytes)->base64str for Ed25519/RSA/ECDSA PEMs."""
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import ed25519, padding, ec, rsa
-    key = serialization.load_pem_private_key(private_key_pem.encode(), password=None)
+    key = serialization.load_pem_private_key(normalize_pem(private_key_pem).encode(), password=None)
     if isinstance(key, ed25519.Ed25519PrivateKey):
         return lambda msg: base64.b64encode(key.sign(msg)).decode()
     if isinstance(key, rsa.RSAPrivateKey):
