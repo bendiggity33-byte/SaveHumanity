@@ -1,3 +1,6 @@
+# SUPERSEDED (schedule removed) by 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# (Issue #71 consolidation, session arena/76c8e7e5). Kept for manual workflow_dispatch
+# only; do not re-add a schedule — the consolidated canonical workflow owns the cron.
 name: Canonical cycle (sh98297a21) — auth, collect, gated demo trading
 
 # CANONICAL end-to-end cycle for the flagship `savehumanity` package
@@ -20,9 +23,6 @@ name: Canonical cycle (sh98297a21) — auth, collect, gated demo trading
 # NOTE: scheduled workflows run from the DEFAULT branch (main) only —
 # this activates after the session branch merges.
 on:
-  schedule:
-    - cron: "*/15 * * * *"        # 24/7 price-time collection (collect mode)
-    - cron: "15 7 * * *"          # daily full live cycle after official refresh window
   workflow_dispatch:
     inputs:
       mode:

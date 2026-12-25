@@ -17,6 +17,7 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Issue | Session | Scope | Status |
 |---|---|---|---|
 | [#1](https://github.com/bendiggity33-byte/SaveHumanity/issues/1) | arena-d6aa0ec7-savehumanity | Full initial build (empty repo) | in progress → needs-review on push |
+| [#88](https://github.com/bendiggity33-byte/SaveHumanity/issues/88) | arena/76c8e7e5-savehumanity | Canonical workflow consolidation (Issue #71) + canonical gap fixes: OOS circularity, priced 9-of-10 parlays, yes/no resolution sweep, injury game-flow, settlement stamps, slate unlinked markets | in progress → needs-review on PR |
 
 ## Task list (mirror to Issues as they are claimed)
 - [x] Kalshi demo client (REST+WS, Ed25519/RSA-PSS, idempotent orders)
@@ -45,3 +46,20 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Issue | Session | Scope | Status |
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
+
+
+## Session arena/76c8e7e5-savehumanity (2026-12-25, claims #88 + #71)
+- Scope: canonical `savehumanity/` only. Consolidated 6 canonical-package scheduled workflows into
+  `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml`
+  (auth-check first → */15 collect → hourly live refresh → gated demo orders → verified-finals
+  settlement → reports/dashboard); superseded files are dispatch-only.
+- Code fixes: OOS market-anchor weights now trained on pre-market `simulations.blended_home_win`
+  (was circular on already-blended signal prob); 9-of-10 parlay legs priced in-simulation
+  (measured joint vs naive product printed in PARLAYS.md); Kalshi `status=settled` resolution
+  sweep into new `market_resolutions` table (yes/no tracked to resolution); injury game-flow
+  (minutes/production redistribution + win-prob trajectory) in simulation notes + trade report;
+  settlement stamps in trade report/dashboard; daily slate lists unlinked sports markets
+  (price USD · seconds-to-close); API category preferred, token-based category heuristics.
+- Verification: 7 new tests `tests/test_canonical_gaps__sh76c8e7e5.py`; full suite green;
+  seed pipeline: 8 signals, 0 bets (PROVENANCE hard gate, by design), 3 parlays priced, ledger ok.
+- Live dispatch from branch + limitations: see SESSION_LOG__sh76c8e7e5.md.

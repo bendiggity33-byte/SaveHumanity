@@ -290,6 +290,33 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
             prop_lines.append({"player_id": pid, "line": pm["line"], "side": "over"})
             player_name_by_id[pid] = pmap[pid]["name"]
 
+    # 9-of-10 parlay legs (players clearing their line in >=9 of last 10).
+    # Computed BEFORE simulation so the legs are priced in the same run:
+    # simulate_game prices the subset jointly (shared pace factor = the
+    # measured rho) and we print the naive independence product beside it
+    # — a parlay is never left unpriced. One line per player in the sim
+    # (line_map limitation): a market prop line already present wins.
+    nine_legs = []
+    for p in home_players + away_players:
+        try:
+            counts = json.loads(p.get("last10_over_counts") or "{}")
+        except Exception:
+            counts = {}
+        for line_key, hits in counts.items():
+            try:
+                hits_n = int(hits)
+            except (TypeError, ValueError):
+                continue
+            if hits_n >= 9:
+                nine_legs.append({"player_id": p["player_id"], "line": _num(line_key),
+                                  "side": "over", "player": p["name"], "hits_last10": hits_n})
+    _line_pids = {l["player_id"] for l in prop_lines}
+    for leg in nine_legs:
+        if leg["player_id"] not in _line_pids:
+            prop_lines.append({"player_id": leg["player_id"], "line": leg["line"], "side": "over"})
+            _line_pids.add(leg["player_id"])
+    parlay_leg_ids = [l["player_id"] for l in nine_legs] or None
+
     sim = simulate_game(
         league=league, home_players=home_players, away_players=away_players,
         home_base_ppg=(home_stats["points_for"] / home_stats["games_played"]),
@@ -298,7 +325,7 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         home_rest=home_rest, away_rest=away_rest,
         home_travel_miles=home_travel, away_travel_miles=away_travel,
         n_sims=cfg.n_simulations, seed=cfg.rng_seed, pace_sd=cfg.pace_sd,
-        prop_lines=prop_lines)
+        prop_lines=prop_lines, parlay_leg_ids=parlay_leg_ids)
 
     # Moneyline market semantics: the signal below prices P(home wins) on a
     # YES-side market, so the chosen market MUST be a home-YES market.
@@ -326,7 +353,9 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
                  "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                  (game["game_id"], time.time(), sim["estimator_a_home_win"], sim["estimator_b_home_win"],
                   sim["disagreement"], blended_model, market_p, blend["final_prob"], sim["n_sims"],
-                  sim["injury_swing_home_win"], json.dumps({"weights": blend["weights"], "hca_pinned": est_a["hca_points_pinned"]})))
+                  sim["injury_swing_home_win"], json.dumps({"weights": blend["weights"], "hca_pinned": est_a["hca_points_pinned"],
+                                                      "injury_flow": sim.get("injury_flow"),
+                                                      "parlay_subset": sim.get("parlay_subset")})))
     conn.commit()
 
     z_home = abs(luck_zscore(home_stats, league))
@@ -363,23 +392,24 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
                      open_interest=pm["open_interest"], freshness=freshness,
                      provenance_ok=provenance_ok, kalshi_client=kalshi_client, summary=summary, mode=mode,
                      sim=sim, extra_reason=f"prop {player_name_by_id.get(pid,pid)} edge_z={pinfo['edge_z']:.2f} sim_mean={pinfo['sim_mean']:.1f} line={pinfo['line']}")
-    # daily parlay candidate (9-of-10 legs) — priced, logged as projection unless gated market exists
-    legs = []
-    for p in home_players + away_players:
-        try:
-            counts = json.loads(p.get("last10_over_counts") or "{}")
-        except Exception:
-            counts = {}
-        for line_key, hits in counts.items():
-            if hits >= 9:
-                legs.append({"player_id": p["player_id"], "line": _num(line_key), "side": "over",
-                             "player": p["name"], "hits_last10": hits})
-    if len(sim.get("props") or {}) >= 0 and legs:
+    # daily parlay candidate (9-of-10 legs) — PRICED at the joint simulated
+    # probability (shared pace factor = measured rho) with the naive
+    # independence product printed beside it; never withheld. Bet only via
+    # a gated Kalshi parlay market when one exists and passes the gates.
+    legs = nine_legs
+    subset = sim.get("parlay_subset") or {}
+    if legs:
         append_entry(conn, "parlay_candidate",
                      {"game_id": game["game_id"], "legs": legs,
-                      "note": "9-of-10 hit-rate legs; bet only via gated Kalshi parlay market when available"})
+                      "measured_prob": subset.get("measured_prob"),
+                      "naive_prob": subset.get("naive_prob"),
+                      "rho_note": subset.get("rho_note", "measured from shared pace-factor simulation"),
+                      "note": "9-of-10 hit-rate legs; joint (measured-rho) price vs naive product; bet only via gated Kalshi parlay market when available"})
     summary.setdefault("parlay_candidates", 0)
     summary["parlay_candidates"] += 1 if legs else 0
+    if legs and subset.get("measured_prob") is not None:
+        summary.setdefault("parlays_priced", 0)
+        summary["parlays_priced"] += 1
 
 
 def _num(s):
@@ -504,13 +534,17 @@ def _record_price_ticks(conn, kalshi_client, summary):
 def _oos_evaluation(conn, cfg):
     """Build OOS predictions from settled/simulated-vs-final history."""
     preds = []
-    for s in rows(conn, """SELECT s.model_prob, s.market_prob, g.home_score, g.away_score
-                            FROM signals s JOIN games g ON g.game_id=s.game_id
-                            WHERE g.status='final' AND g.verified=1 AND s.model_prob IS NOT NULL"""):
-        if s["market_prob"] is None:
-            continue
+    # p_model = simulations.blended_home_win (pre-market blend of estimators
+    # A+B). Using signals.model_prob here would be circular: it is already
+    # the market-anchored final prob, so "model vs market" log-loss would
+    # partly compare the market to itself (fixed session sh76c8e7e5).
+    for s in rows(conn, """SELECT sim.blended_home_win AS p_model, sim.market_home_win AS p_market,
+                                  g.home_score, g.away_score
+                            FROM simulations sim JOIN games g ON g.game_id=sim.game_id
+                            WHERE g.status='final' AND g.verified=1
+                              AND sim.blended_home_win IS NOT NULL AND sim.market_home_win IS NOT NULL"""):
         y = 1 if s["home_score"] > s["away_score"] else 0
-        preds.append({"p_model": s["model_prob"], "p_market": s["market_prob"], "y": y})
+        preds.append({"p_model": s["p_model"], "p_market": s["p_market"], "y": y})
     return evaluate_predictions(preds)
 
 
@@ -592,8 +626,12 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
             # so a Kalshi auth failure also destroyed provenance for that cycle.
             # Same fix landed independently in sh98297a21 and sh3b07645c.)
     if client is not None:  # real DEMO markets + prices (public endpoint, paged)
-        from .kalshi_markets import ingest_kalshi_markets
+        from .kalshi_markets import ingest_kalshi_markets, ingest_resolutions
         ingest_kalshi_markets(conn, client, cfg, summary)
+        try:
+            ingest_resolutions(conn, client, cfg, summary)
+        except Exception as e:
+            summary["errors"].append(f"resolution sweep: {e}")
     official_ok = False
     try:
         from .sports_data import fetch_official_nba, link_markets_to_games
