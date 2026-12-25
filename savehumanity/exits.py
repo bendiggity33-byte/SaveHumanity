@@ -111,10 +111,15 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
     kalshi_oid = None
     if mode == "live" and client is not None:
         try:
+            # Kalshi quotes price in YES terms: a NO position held at $h has
+            # yes_price = 1 - h. (Passing the held price for a NO side was a
+            # bug: it would sell at the complement price.)
+            held_side = (fresh["side"] or "yes").lower()
+            yes_price = current_held_price if held_side == "yes" else 1.0 - current_held_price
             resp = client.place_order(
-                ticker=fresh["ticker"], action="sell", side=(fresh["side"] or "yes").lower(),
+                ticker=fresh["ticker"], action="sell", side=held_side,
                 count=contracts,
-                yes_price_cents=max(1, min(99, round(current_held_price * 100))),
+                yes_price_cents=max(1, min(99, round(yes_price * 100))),
                 client_order_id=exit_coid)
             kalshi_oid = (resp.get("order") or {}).get("order_id")
         except Exception as e:

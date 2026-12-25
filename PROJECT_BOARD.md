@@ -30,3 +30,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [ ] Owner: confirm gate-threshold semantics + bankroll unit (LIMITATIONS D3)
 - [ ] First live slate in Actions → replace seed-fixture baselines with real demo trades
 - [ ] Verify arena coordinates table (LIMITATIONS flagged #1)
+
+## Session arena/98297a21 (2026-12-25)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#68](https://github.com/bendiggity33-byte/SaveHumanity/issues/68) | arena/98297a21-savehumanity | Canonical consolidation: CreateOrder-V2 client, live-ingest continuation, linkage-preserving market upsert, `__main__` repair, clean regenerated snapshots, canonical Actions workflow | in progress → needs-review on PR |

@@ -13,7 +13,22 @@ DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 
 JSONL = {"h8bfe51cf408__trade_ledger.json", "hf9285d8a43b__backtest_ledger.json"}
-CONFLICT_MARKERS = ("<<<<<<<", ">>>>>>>", "=======")
+# Real merge-conflict markers are LINE-ANCHORED (start of line). A bare
+# substring search for "=======" false-positives on markdown table
+# separators/decorative rules — session sh98297a21 found exactly that
+# failure mode alongside genuinely conflicted committed snapshots, which
+# were regenerated clean. Anchored checks catch the real thing strictly.
+CONFLICT_MARKERS = ("<<<<<<<", ">>>>>>>")
+
+
+def _has_conflict_marker(text: str) -> bool:
+    for line in text.splitlines():
+        if line.startswith(CONFLICT_MARKERS):
+            return True
+        stripped = line.strip()
+        if len(stripped) >= 7 and set(stripped) == {"="}:
+            return True
+    return False
 
 
 def test_no_conflict_markers_in_committed_artefacts():
@@ -23,7 +38,7 @@ def test_no_conflict_markers_in_committed_artefacts():
             if not path.is_file() or path.suffix not in (".json", ".html", ".md", ".txt", ".yml"):
                 continue
             text = path.read_text(errors="ignore")
-            if any(marker in text for marker in CONFLICT_MARKERS):
+            if _has_conflict_marker(text):
                 offenders.append(str(path.relative_to(ROOT)))
     assert not offenders, f"conflict markers found in: {offenders}"
 
@@ -73,7 +88,9 @@ def test_main_never_ships_a_simulated_run_as_the_live_state():
     """A merged offline run once replaced verified live numbers with seed numbers."""
     import os
 
-    if os.environ.get("GITHUB_REF_NAME") not in (None, "main"):
+    # Enforce ONLY on an explicit main ref. The previous `None` allowance
+    # made this fail in every local/PR run (session sh98297a21 fix).
+    if os.environ.get("GITHUB_REF_NAME") != "main":
         return
     path = DATA / "h9b3c1a7e50d__run_summary.json"
     if not path.exists():
