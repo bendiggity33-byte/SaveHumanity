@@ -111,9 +111,23 @@ def fetch_series_markets(client: Any, series: str, limit: int = 200) -> dict:
 
 
 def _match_yes_team(market: dict, codes: list[str], espn_game: dict) -> Optional[str]:
-    """Which side of the ESPN game is this market's YES? Reads the title."""
-    text = " ".join(str(market.get(k) or "") for k in ("yes_sub_title", "title")).upper()
+    """Which side of the ESPN game is this market's YES?
+
+    The market ticker suffix is authoritative (`...-SF` => YES on SF), then the
+    yes_sub_title / title text, then the club-code order in the event ticker.
+    """
     home, away = espn_game["home"].upper(), espn_game["away"].upper()
+    ticker = str(market.get("ticker") or "")
+    suffix = ticker.rsplit("-", 1)[-1].upper() if "-" in ticker else ""
+    if suffix:
+        if suffix == home:
+            return espn_game["home"]
+        if suffix == away:
+            return espn_game["away"]
+        for team in (espn_game["home"], espn_game["away"]):
+            if suffix and (suffix in team.upper() or (len(suffix) >= 2 and team.upper().startswith(suffix[:2]) and suffix[:3] == team.upper()[:3])):
+                return team
+    text = " ".join(str(market.get(k) or "") for k in ("yes_sub_title", "title")).upper()
     # Explicit code hit first (most reliable).
     if home in text and away not in text:
         return espn_game["home"]

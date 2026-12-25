@@ -150,7 +150,17 @@ def parse_standings(payload: dict, league: str) -> list[dict]:
     teams: dict[str, dict] = {}
 
     def walk(node: dict) -> None:
-        for entry in node.get("entries", []) or []:
+        # ESPN nests entries two ways: directly on the node, or under
+        # node["standings"]["entries"]. Both are handled.
+        entries = list(node.get("entries", []) or [])
+        standings = node.get("standings") or {}
+        if isinstance(standings, dict):
+            entries += list(standings.get("entries", []) or [])
+        for group in node.get("groups", []) or []:
+            if isinstance(group, dict):
+                entries += list(group.get("entries", []) or [])
+                entries += list((group.get("standings") or {}).get("entries", []) or [])
+        for entry in entries:
             team = entry.get("team", {}) or {}
             abbr = team.get("abbreviation") or team.get("shortDisplayName")
             if not abbr:
@@ -243,13 +253,21 @@ def collect_schedule_window(league: str, days: int = 8, end_date: str | None = N
     end = date.fromisoformat(end_date) if end_date else date.today()
     start = end - timedelta(days=days)
     spec = LEAGUES[league]
-    url = (
-        f"https://site.api.espn.com/apis/site/v2/sports/{spec['sport']}/{spec['league']}/scoreboard"
-        f"?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=500"
-    )
-    payload = _get_json(url)
+    attempts = [
+        (f"https://site.api.espn.com/apis/site/v2/sports/{spec['sport']}/{spec['league']}/scoreboard"
+         f"?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=500"),
+        (f"https://site.api.espn.com/apis/site/v2/sports/{spec['sport']}/{spec['league']}/scoreboard"
+         f"?dates={start:%Y%m%d}-{end:%Y%m%d}"),
+    ]
+    payload = None
+    url = attempts[0]
+    for candidate in attempts:
+        payload = _get_json(candidate, timeout=35)
+        if payload is not None:
+            url = candidate
+            break
     if payload is None:
-        return {"games": [], "league": league}, _prov("espn", url, "schedule") | {"reachable": False}
+        return {"games": [], "league": league}, _prov("espn", attempts[0], "schedule") | {"reachable": False}
     return (
         {"league": league, "games": parse_scoreboard(payload, league)},
         _prov("espn", url, "schedule") | {"reachable": True, "window_days": days},

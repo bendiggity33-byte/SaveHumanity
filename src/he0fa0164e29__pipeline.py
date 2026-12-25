@@ -182,8 +182,9 @@ def _prepare_live_events(live: dict, injuries: dict, arenas: dict, home_edge: fl
         rest_a = rest_features(windows.get(league, []), game["away"], game.get("date") or "")
         travel_km = travel_distance_km(game["away"], game["home"], arenas)
         travel_sourced = game["away"] in arenas and game["home"] in arenas
-        rest_ok = not (rest_h["back_to_back"] and rest_a["back_to_back"]) and travel_km < 8000
-        rest_note = (
+        window_sourced = bool(windows.get(league))
+        rest_ok = window_sourced and not (rest_h["back_to_back"] and rest_a["back_to_back"]) and travel_km < 8000
+        rest_note = ("window_not_sourced; " if not window_sourced else "") + (
             f"{game['home']} rest={rest_h['rest_days']}d b2b={rest_h['back_to_back']} 3in4={rest_h['three_in_four']}; "
             f"{game['away']} rest={rest_a['rest_days']}d b2b={rest_a['back_to_back']} 3in4={rest_a['three_in_four']}; "
             f"travel={travel_km:.0f}km" + ("" if travel_sourced else " (travel not sourced: no coordinates)")
@@ -599,6 +600,11 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
                 "confidence": sizing["confidence"],
                 "fingerprint": fp,
                 "order_status": order.get("status"),
+                "order_ok": order.get("ok", True),
+                "order_http_status": order.get("http_status"),
+                "order_error": order.get("error"),
+                "order_response_body": order.get("response_body"),
+                "order_id": (order.get("order") or {}).get("order_id") if isinstance(order.get("order"), dict) else order.get("order_id"),
                 "demo_simulated": order.get("demo_simulated", True),
                 "gates_passed": gate_record["passed_count"],
                 "decision": gate_record["decision"],
@@ -619,6 +625,13 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             },
         )
         trade["pick_hash"] = pick["hash"]
+        if order.get("ok") is False:
+            log.add(
+                "order_execution",
+                f"{gid} order rejected: {order.get('http_status')} {str(order.get('response_body'))[:300]}",
+                "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+                "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+            )
         trades.append(trade)
         bankroll -= sizing["stake_usd"]
 

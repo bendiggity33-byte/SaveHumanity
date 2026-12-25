@@ -7,7 +7,7 @@
   "settled_positions": 0,
   "realized_pnl_usd": 0,
   "win_rate": 0.0,
-  "updated_at": 1798234906.0053275,
+  "updated_at": 1798234970.1241853,
   "demo_only": true,
-  "order_mode": "demo_api"
+  "order_mode": "simulated_demo"
 }

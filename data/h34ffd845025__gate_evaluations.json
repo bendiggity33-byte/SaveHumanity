@@ -1,20 +1,20 @@
 {
-  "generated_at": 1798234906.0078137,
+  "generated_at": 1798234970.1290257,
   "evaluations": [
     {
       "event_id": "SEED-NBA-0001",
-      "evaluated_at": 1798234905.7276413,
+      "evaluated_at": 1798234970.0791142,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": true,
-          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "passed": false,
+          "evidence": "fresh=True provenance=False source=seed",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0087 n=3000",
+          "evidence": "SE=0.0076 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -66,18 +66,18 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.023, EV=+0.037, luck_z=+4.40",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.023, EV=+0.037, luck_z=+4.40",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
       "yes_team": "BOS",
-      "live_source": "kalshi_demo+espn",
+      "live_source": "seed",
       "model_prob": 0.6666,
       "model_prob_home": 0.6666,
       "market_price": 0.62,
@@ -85,18 +85,18 @@
     },
     {
       "event_id": "SEED-NBA-0002",
-      "evaluated_at": 1798234905.733516,
+      "evaluated_at": 1798234970.0880692,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": true,
-          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "passed": false,
+          "evidence": "fresh=True provenance=False source=seed",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0091 n=3000",
+          "evidence": "SE=0.0079 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -148,18 +148,18 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.094, EV=-0.019, luck_z=+1.61",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.019, luck_z=+1.61",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25LALGSW-LAL",
       "yes_team": "LAL",
-      "live_source": "kalshi_demo+espn",
+      "live_source": "seed",
       "model_prob": 0.5012,
       "model_prob_home": 0.5012,
       "market_price": 0.51,
@@ -167,18 +167,18 @@
     },
     {
       "event_id": "SEED-NBA-0003",
-      "evaluated_at": 1798234905.7393048,
+      "evaluated_at": 1798234970.0969133,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": true,
-          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "passed": false,
+          "evidence": "fresh=True provenance=False source=seed",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0078 n=3000",
+          "evidence": "SE=0.0069 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -230,18 +230,18 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.037, EV=+0.156, luck_z=+2.60",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.037, EV=+0.156, luck_z=+2.60",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25DENPHX-DEN",
       "yes_team": "DEN",
-      "live_source": "kalshi_demo+espn",
+      "live_source": "seed",
       "model_prob": 0.7462,
       "model_prob_home": 0.7462,
       "market_price": 0.58,
@@ -249,18 +249,18 @@
     },
     {
       "event_id": "SEED-NBA-0004",
-      "evaluated_at": 1798234905.7451577,
+      "evaluated_at": 1798234970.10578,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": true,
-          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "passed": false,
+          "evidence": "fresh=True provenance=False source=seed",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0090 n=3000",
+          "evidence": "SE=0.0078 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -312,18 +312,18 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 6,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.6,
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.210, EV=+0.010, luck_z=+1.09",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.210, EV=+0.010, luck_z=+1.09",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25MIAMIL-MIA",
       "yes_team": "MIA",
-      "live_source": "kalshi_demo+espn",
+      "live_source": "seed",
       "model_prob": 0.49,
       "model_prob_home": 0.49,
       "market_price": 0.47,
@@ -331,18 +331,18 @@
     },
     {
       "event_id": "SEED-NFL-1001",
-      "evaluated_at": 1798234905.751114,
+      "evaluated_at": 1798234970.1149538,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": true,
-          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "passed": false,
+          "evidence": "fresh=True provenance=False source=seed",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0089 n=3000",
+          "evidence": "SE=0.0077 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -394,18 +394,18 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 9,
+      "passed_count": 8,
       "total_gates": 10,
-      "pass_fraction": 0.9,
+      "pass_fraction": 0.8,
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.007, EV=+0.089, luck_z=+1.76",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.007, EV=+0.089, luck_z=+1.76",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27SFSFEA-SF",
       "yes_team": "SF",
-      "live_source": "kalshi_demo+espn",
+      "live_source": "seed",
       "model_prob": 0.6492,
       "model_prob_home": 0.6492,
       "market_price": 0.55,
@@ -413,18 +413,18 @@
     },
     {
       "event_id": "SEED-NFL-1002",
-      "evaluated_at": 1798234905.757063,
+      "evaluated_at": 1798234970.1240683,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": true,
-          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "passed": false,
+          "evidence": "fresh=True provenance=False source=seed",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0089 n=3000",
+          "evidence": "SE=0.0077 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -476,18 +476,18 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 8,
+      "passed_count": 7,
       "total_gates": 10,
-      "pass_fraction": 0.8,
+      "pass_fraction": 0.7,
       "threshold": 0.75,
-      "trade_allowed": true,
-      "decision": "TRADE",
-      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.105, EV=+0.092, luck_z=+3.55",
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.105, EV=+0.092, luck_z=+3.55",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27BUFKC-BUF",
       "yes_team": "BUF",
-      "live_source": "kalshi_demo+espn",
+      "live_source": "seed",
       "model_prob": 0.5918,
       "model_prob_home": 0.5918,
       "market_price": 0.49,
