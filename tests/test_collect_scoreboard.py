@@ -15,7 +15,8 @@ def test_collect_mode_records_ticks_no_orders(tmp_path):
     }
     client = KalshiClient(transport=MockKalshiTransport(markets=markets))
     dbp = tmp_path / "c.db"
-    out = run_pipeline(mode="collect", db_path=dbp, cfg=Config(), kalshi_client=client)
+    out = run_pipeline(mode="collect", db_path=dbp, cfg=Config(), kalshi_client=client,
+                       artifact_root=tmp_path / "artifacts")
     assert out["kalshi_markets_fetched"] == 1
     assert out["price_ticks_recorded"] == 1
     conn = connect(dbp)

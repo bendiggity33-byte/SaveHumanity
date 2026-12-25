@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "discrete_prop_poisson_vs_gaussian": {
+    "benchmark_label": "OOS_SIM_BENCHMARK",
+    "n_trials_per_prop": 2000,
+    "poisson_wins": 3,
+    "total_tested": 4,
+    "adopted_change": "IMPLEMENTED: Use Poisson CDF for discrete count props (3PM, AST) instead of Gaussian.",
+    "details": [
+      {
+        "prop_type": "3PM_line_3.5",
+        "lambda": 3.1,
+        "line": 3.5,
+        "p_over_poisson": 0.3752,
+        "p_over_gaussian": 0.4101,
+        "gaussian_impossible_neg_tail": 0.03915,
+        "log_loss_poisson": 0.65595,
+        "log_loss_gaussian": 0.66014,
+        "brier_poisson": 0.23163,
+        "brier_gaussian": 0.23363,
+        "winner": "POISSON"
+      },
+      {
+        "prop_type": "AST_line_5.5",
+        "lambda": 6.4,
+        "line": 5.5,
+        "p_over_poisson": 0.6163,
+        "p_over_gaussian": 0.639,
+        "gaussian_impossible_neg_tail": 0.00571,
+        "log_loss_poisson": 0.67783,
+        "log_loss_gaussian": 0.6814,
+        "brier_poisson": 0.24236,
+        "brier_gaussian": 0.24402,
+        "winner": "POISSON"
+      },
+      {
+        "prop_type": "AST_line_7.5",
+        "lambda": 6.9,
+        "line": 7.5,
+        "p_over_poisson": 0.3864,
+        "p_over_gaussian": 0.4097,
+        "gaussian_impossible_neg_tail": 0.00431,
+        "log_loss_poisson": 0.66669,
+        "log_loss_gaussian": 0.66791,
+        "brier_poisson": 0.23689,
+        "brier_gaussian": 0.23747,
+        "winner": "POISSON"
+      },
+      {
+        "prop_type": "AST_line_8.5",
+        "lambda": 8.9,
+        "line": 8.5,
+        "p_over_poisson": 0.5311,
+        "p_over_gaussian": 0.5533,
+        "gaussian_impossible_neg_tail": 0.00143,
+        "log_loss_poisson": 0.68911,
+        "log_loss_gaussian": 0.68859,
+        "brier_poisson": 0.24798,
+        "brier_gaussian": 0.24772,
+        "winner": "GAUSSIAN"
+      }
+    ]
+  },
+  "hca_pinned_vs_legacy": {
+    "benchmark_label": "OOS_SIM_BENCHMARK",
+    "n_games": 1225,
+    "measured_home_win_rate_sim": 0.5673,
+    "pinned_hca_log_loss": 0.62425,
+    "legacy_hca_log_loss": 0.62759,
+    "log_loss_improvement": 0.00335,
+    "pinned_hca_brier": 0.21787,
+    "legacy_hca_brier": 0.21929,
+    "winner": "PINNED_55.4_HCA"
+  },
+  "market_anchor_vs_raw": {
+    "benchmark_label": "OOS_SIM_BENCHMARK",
+    "n_games": 2000,
+    "weights": {
+      "w_model": 0.4864,
+      "w_market": 0.5136
+    },
+    "log_loss_raw_model": 0.619,
+    "log_loss_market_only": 0.59954,
+    "log_loss_anchored": 0.60345,
+    "gain_vs_raw_model": 0.01554,
+    "winner": "MARKET_ANCHORED"
+  },
+  "gate_threshold_sweep": [
+    {
+      "threshold_pct": 70,
+      "min_gates_of_10": 7,
+      "trades_taken": 587,
+      "win_rate_pct": 54.0,
+      "total_units_pnl": 33.69,
+      "avg_roi_pct": 5.74,
+      "sharpe_proxy": 1.36
+    },
+    {
+      "threshold_pct": 75,
+      "min_gates_of_10": 8,
+      "trades_taken": 420,
+      "win_rate_pct": 52.86,
+      "total_units_pnl": 18.55,
+      "avg_roi_pct": 4.42,
+      "sharpe_proxy": 0.87
+    },
+    {
+      "threshold_pct": 80,
+      "min_gates_of_10": 8,
+      "trades_taken": 420,
+      "win_rate_pct": 52.86,
+      "total_units_pnl": 18.55,
+      "avg_roi_pct": 4.42,
+      "sharpe_proxy": 0.87
+    },
+    {
+      "threshold_pct": 90,
+      "min_gates_of_10": 9,
+      "trades_taken": 223,
+      "win_rate_pct": 52.47,
+      "total_units_pnl": 11.45,
+      "avg_roi_pct": 5.14,
+      "sharpe_proxy": 0.73
+    }
+  ]
+}

@@ -111,8 +111,17 @@ def _units_used_today(conn):
 
 
 def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
-                 cfg: Config | None = None, kalshi_client=None) -> dict:
+                 cfg: Config | None = None, kalshi_client=None,
+                 artifact_root: str | Path | None = None) -> dict:
+    """artifact_root: where reports/, docs/ and file_registry.json are
+    written (default: repo ROOT, the live/Actions behavior). Tests MUST pass
+    a tmp dir here: previously a seed run against a tmp DB still rewrote the
+    tracked reports/docs/registry in-tree, dirtying `git status` after every
+    pytest run and manufacturing merge conflicts between parallel agents
+    (limitation S7, 2026-12-25). Input fixtures (seed slate, arena coords)
+    are always read from the repo ROOT regardless."""
     cfg = cfg or Config.from_env()
+    artifact_root = Path(artifact_root) if artifact_root else ROOT
     db_path = db_path or (ROOT / "data" / "savehumanity.db")
     conn = connect(db_path)
     summary = {"mode": mode, "ts": time.time(), "signals": 0, "bets": 0,
@@ -145,7 +154,7 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     elif mode == "auth-check":
         return _auth_check(conn, cfg, kalshi_client)
     elif mode == "collect":
-        return _collect(conn, cfg, kalshi_client, summary)
+        return _collect(conn, cfg, kalshi_client, summary, artifact_root=artifact_root)
     elif mode == "live":
         ok = _live_ingest(conn, cfg, kalshi_client, summary)
         summary["provenance_ok"] = ok
@@ -226,12 +235,12 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     # 7) reports + dashboard (integration step)
     from .reports import generate_all_reports
     from .dashboard import generate_dashboard
-    (ROOT / "reports").mkdir(exist_ok=True)
-    (ROOT / "docs").mkdir(exist_ok=True)
-    summary["reports"] = generate_all_reports(conn, cfg, ROOT / "reports")
-    summary["dashboard"] = generate_dashboard(conn, cfg, ROOT / "docs")
+    (artifact_root / "reports").mkdir(parents=True, exist_ok=True)
+    (artifact_root / "docs").mkdir(parents=True, exist_ok=True)
+    summary["reports"] = generate_all_reports(conn, cfg, artifact_root / "reports")
+    summary["dashboard"] = generate_dashboard(conn, cfg, artifact_root / "docs")
     from .ids import write_registry
-    reg = write_registry(ROOT)
+    reg = write_registry(artifact_root)
     summary["file_registry_count"] = reg["count"]
     summary["file_registry_collisions"] = reg["collisions"]
     append_entry(conn, "pipeline_run", {"mode": mode, "signals": summary["signals"],
@@ -240,7 +249,7 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     return summary
 
 
-def _collect(conn, cfg, kalshi_client, summary) -> dict:
+def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
     """Lightweight poller: Kalshi DEMO markets -> price_ticks -> >=$0.10
     move detection with news links. No simulations, no orders. Designed for
     the */15 GitHub Actions schedule; the daily refresh does full modeling.
@@ -261,7 +270,7 @@ def _collect(conn, cfg, kalshi_client, summary) -> dict:
         summary["errors"].append(f"move detection: {e}")
     append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"]})
     from .ids import write_registry
-    write_registry(ROOT)
+    write_registry(Path(artifact_root) if artifact_root else ROOT)
     conn.close()
     return summary
 
@@ -331,18 +340,59 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         n_sims=cfg.n_simulations, seed=cfg.rng_seed, pace_sd=cfg.pace_sd,
         prop_lines=prop_lines)
 
-    moneyline = conn.execute("SELECT * FROM markets WHERE game_id=? AND market_kind='moneyline' ORDER BY ticker LIMIT 1",
-                             (game["game_id"],)).fetchone()
-    moneyline = dict(moneyline) if moneyline else None
-    moneyline_team = align_moneyline(game, moneyline) if moneyline else None
-    moneyline_market_ok, moneyline_reasons = (
-        market_provenance(conn, moneyline) if moneyline else (False, ["moneyline market is missing"]))
-    if moneyline and moneyline["game_id"] != game["game_id"]:
+    # Select a moneyline without ever treating an away-YES price as P(home).
+    # Prefer an explicitly identified home-YES row.  For an away-YES row, use
+    # the branch's 1-p conversion only when its demo batch is verified or its
+    # title explicitly names the away team.  A bare, unverified away side is
+    # skipped rather than guessed; this retains both sides' safety intent.
+    _ml_candidates = []
+    for row in conn.execute(
+            "SELECT * FROM markets WHERE game_id=? AND market_kind='moneyline' ORDER BY ticker",
+            (game["game_id"],)).fetchall():
+        row = dict(row)
+        side = align_moneyline(game, row)
+        market_ok, reasons = market_provenance(conn, row)
+        if row.get("game_id") != game["game_id"]:
+            market_ok = False
+            reasons.append("moneyline is linked to a different game")
+        if side is None:
+            market_ok = False
+            reasons.append("YES side is ambiguous; refusing to guess home/away semantics")
+        title = (row.get("title") or "").lower()
+        _ml_candidates.append({
+            "row": row, "side": side, "ok": market_ok, "reasons": reasons,
+            "explicit_away_title": game["away_team"].lower() in title,
+        })
+
+    home_candidate = next((c for c in _ml_candidates
+                           if c["side"] == game["home_team"]), None)
+    away_candidate = next((c for c in _ml_candidates
+                           if c["side"] == game["away_team"]
+                           and (c["ok"] or c["explicit_away_title"])), None)
+    if home_candidate is not None:
+        selected = home_candidate
+    elif away_candidate is not None:
+        selected = away_candidate
+    elif _ml_candidates and all(c["side"] == game["away_team"] for c in _ml_candidates):
+        selected = None
+        summary["moneyline_away_only_skipped"] = summary.get("moneyline_away_only_skipped", 0) + 1
+    elif _ml_candidates:
+        # Keep an ambiguous/legacy row visible as a rejection, but never use
+        # it to invent a YES side or authorize execution.
+        selected = _ml_candidates[0]
+    else:
+        selected = None
+
+    if selected is None:
+        moneyline = None
+        moneyline_team = None
         moneyline_market_ok = False
-        moneyline_reasons.append("moneyline is linked to a different game")
-    if moneyline and moneyline_team is None:
-        moneyline_market_ok = False
-        moneyline_reasons.append("YES side is ambiguous; refusing to guess home/away semantics")
+        moneyline_reasons = ["moneyline market is missing or skipped"]
+    else:
+        moneyline = selected["row"]
+        moneyline_team = selected["side"]
+        moneyline_market_ok = selected["ok"]
+        moneyline_reasons = selected["reasons"]
     market_p = None
     price = None
     if moneyline and moneyline_team:
@@ -692,6 +742,7 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
             # Do NOT return: official-data research continues after auth
             # failure.  Disable this client for market ingest and keep the
             # false authentication flag so the execution gate stays closed.
+            # The previous early return also aborted official ingest.
             client = None
             summary["_live_client"] = None
     if client is not None:  # real DEMO markets + prices (public endpoint, paged)
@@ -724,7 +775,13 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
         log_limitation(conn, "injuries", f"official injury report fetch failed: {e}",
                        "injury freshness relies on last stored report",
                        "retry next cycle from Actions egress", status="open")
-    if not official_ok:
+    # Seed fallback ONLY when no real team rows exist at all. Previously any
+    # official failure seeded fictional rows that shadowed real fallback rows
+    # (session sh0672a977): ESPN Tier-B rows are real measurements and must
+    # take precedence over seed fiction for projections (provenance still
+    # fails -> no bets, which is correct).
+    have_rows = conn.execute("SELECT 1 FROM team_stats LIMIT 1").fetchone() is not None
+    if not official_ok and not have_rows:
         # fall back to seed for computation continuity, clearly non-provenance
         seed = load_seed_slate(ROOT / "data" / "seed_slate.json")
         seed_into_db(conn, seed)
@@ -734,9 +791,11 @@ def main():
     ap = argparse.ArgumentParser(description="SaveHumanity pipeline (Kalshi DEMO only)")
     ap.add_argument("--mode", choices=["seed", "mock", "live", "auth-check", "collect"], default="seed")
     ap.add_argument("--db", default=None)
+    ap.add_argument("--artifact-root", default=None,
+                    help="reports/docs/registry output root (default: repo root; tests use tmp)")
     args = ap.parse_args()
     cfg = Config.from_env()
-    result = run_pipeline(mode=args.mode, db_path=args.db, cfg=cfg)
+    result = run_pipeline(mode=args.mode, db_path=args.db, cfg=cfg, artifact_root=args.artifact_root)
     print(json.dumps(result, indent=2, default=str))
 
 

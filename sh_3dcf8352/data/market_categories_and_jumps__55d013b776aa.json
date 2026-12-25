@@ -1,0 +1,202 @@
+{
+  "categories": [
+    {
+      "category": "Weather",
+      "ticker_examples": "KXHIGHNY, KXHIGHCHI, KXHIGHDEN, KXHIGHLAX",
+      "status": "ACTIVE_RESEARCH",
+      "cadence": "24/7 hourly METAR + NWS CLI",
+      "notes": "Switched settlement to TWC weather.com/kalshi Aug 2026"
+    },
+    {
+      "category": "Sports (NBA/NFL/CFB/MBB/WBB)",
+      "ticker_examples": "KXNBAGAME, KXNFLGAME, KXNCAAFB, KXNCAAMB, KXNCAAWB",
+      "status": "ACTIVE_RESEARCH",
+      "cadence": "Pre-tip + live in-game ticks",
+      "notes": "Dec 25-26 slate populated; combos = 62.6%-75% of incremental industry volume"
+    },
+    {
+      "category": "Crypto",
+      "ticker_examples": "KXBTC, KXETH",
+      "status": "TRACKING_BENCHMARK",
+      "cadence": "24/7 seconds-level",
+      "notes": "Dec 2026 OI $21.8B BTC futures vs $2.28B Kalshi OI record (Dec 18)"
+    },
+    {
+      "category": "Economics / Fed",
+      "ticker_examples": "KXFED, KXCPI, KXPAYROLLS",
+      "status": "TRACKING_BENCHMARK",
+      "cadence": "Release-driven + daily close",
+      "notes": "Fed hiked 25bps Dec 9 to 4.00-4.25%; Jan 27-28 2027 hike priced ~81.5c"
+    },
+    {
+      "category": "Elections / Politics",
+      "ticker_examples": "KXELEC, KXSENATE, KXHOUSE",
+      "status": "TRACKING_BENCHMARK",
+      "cadence": "Daily + event-driven",
+      "notes": "2026 midterms completed; political vol = 3.5% vs combos 62.6% in midterm week"
+    },
+    {
+      "category": "Tech & Science",
+      "ticker_examples": "KXAI, KXSPACE, KXQUANTUM",
+      "status": "SCHEMA_READY",
+      "cadence": "Event-driven",
+      "notes": "Quantum-encryption scare drove Dec 5-6 BTC drop below $41k"
+    },
+    {
+      "category": "Culture / Mentions",
+      "ticker_examples": "KXOSCARS, KXMENTIONS",
+      "status": "SCHEMA_READY",
+      "cadence": "Event-driven",
+      "notes": "Requires transcript provenance gate before demo execution"
+    },
+    {
+      "category": "Commodities",
+      "ticker_examples": "KXWTI, KXBRENT, KXGOLD",
+      "status": "TRACKING_BENCHMARK",
+      "cadence": "24/5 market hours",
+      "notes": "WTI $81.05 (+5.0%), Brent $88.23 (+4.1%) week ending Dec 19"
+    },
+    {
+      "category": "Finance / Companies / Invest",
+      "ticker_examples": "KXSPX, KXNDX, KXEARNINGS",
+      "status": "SCHEMA_READY",
+      "cadence": "Market hours",
+      "notes": "10Y yield 4.98% (+0.10pp); tokenized US Treasuries $15.2B (+69% YoY)"
+    },
+    {
+      "category": "Perps",
+      "ticker_examples": "BTC-PERP, ETH-PERP, EQ-PERP",
+      "status": "CROSS_VENUE_REF",
+      "cadence": "24/7 sub-minute",
+      "notes": "Tokenized equity perps ~$930B Nov 2026 vol vs ETH futures ~$870B"
+    }
+  ],
+  "sharp_jumps_ge_10c": [
+    {
+      "id": "JUMP-20261225-NBA-PHILAL",
+      "category": "Sports (NBA)",
+      "event": "PHI @ LAL Winner (Implied LAL Win Prob)",
+      "price_before_usd": 0.72,
+      "price_after_usd": 0.49,
+      "delta_usd": -0.23,
+      "time_window_s": 86400,
+      "cause": "Luka Doncic ruled Out (Right Quadriceps Contusion) flipping spread from LAL -7.5 to PHI -1.5; total dropped 226.5 -> 219.5.",
+      "news_url": "https://www.foxsports.com/stories/nfl/how-bet-todays-best-games-christmas-day-nfl-nba-dec-25"
+    },
+    {
+      "id": "JUMP-20261219-CRYPTO-ETH1600",
+      "category": "Crypto",
+      "event": "ETH touch $1,600 in December 2026",
+      "price_before_usd": 0.535,
+      "price_after_usd": 0.88,
+      "delta_usd": 0.345,
+      "time_window_s": 604800,
+      "cause": "Sharp crypto rebound following Dec 5-6 quantum-computing selloff and $632M spot ETF net inflows on Dec 7-8.",
+      "news_url": "https://reflectionsofreality.substack.com/p/polymarketkalshi-macro-weekly-2026-389"
+    },
+    {
+      "id": "JUMP-20261219-CRYPTO-BTC40K",
+      "category": "Crypto",
+      "event": "Kalshi BTC below $40,000 in 2026",
+      "price_before_usd": 0.315,
+      "price_after_usd": 0.215,
+      "delta_usd": -0.1,
+      "time_window_s": 604800,
+      "cause": "Tail-risk hedge unwound after BTC climbed back above $51,000 on Dec 9; realized price near $51,570.",
+      "news_url": "https://cryptonews.net/news/bitcoin/33877437/"
+    },
+    {
+      "id": "JUMP-20261110-ECON-FEDJAN",
+      "category": "Economics / Fed",
+      "event": "Kalshi Fed Jan 2027 25 bps Hike",
+      "price_before_usd": 0.2,
+      "price_after_usd": 0.5,
+      "delta_usd": 0.3,
+      "time_window_s": 43200,
+      "cause": "Fed Gov. Waller flagged larger hike consideration + Oct core CPI +0.3% (later climbed to 81.5c on Kalshi by Dec 19).",
+      "news_url": "https://lucidate.substack.com/p/kalshis-crowd-makes-a-january-fed"
+    },
+    {
+      "id": "JUMP-20261219-POLITICS-CEASEFIRE",
+      "category": "Politics / Geopolitics",
+      "event": "U.S.-Iran ceasefire through Dec 22, 2026",
+      "price_before_usd": 0.655,
+      "price_after_usd": 0.825,
+      "delta_usd": 0.17,
+      "time_window_s": 604800,
+      "cause": "Diplomatic extension headlines lowered near-term escalation odds while Strait of Hormuz weekly traffic market opened.",
+      "news_url": "https://reflectionsofreality.substack.com/p/polymarketkalshi-macro-weekly-2026-389"
+    },
+    {
+      "id": "JUMP-20261219-GEOPOL-RUSSIA",
+      "category": "Politics / Geopolitics",
+      "event": "New Russian mobilization by Dec 31, 2026",
+      "price_before_usd": 0.022,
+      "price_after_usd": 0.188,
+      "delta_usd": 0.166,
+      "time_window_s": 604800,
+      "cause": "End-of-year geopolitical tail repricing alongside WTI +5.0% to $81.05 and Brent +4.1% to $88.23.",
+      "news_url": "https://reflectionsofreality.substack.com/p/polymarketkalshi-macro-weekly-2026-389"
+    }
+  ],
+  "phi_lal_time_price_series": [
+    {
+      "time_s": 0,
+      "price_usd": 0.72,
+      "label": "Dec 24 Open (LAL -7.5)",
+      "is_jump": false
+    },
+    {
+      "time_s": 18000,
+      "price_usd": 0.7,
+      "label": "Dec 24 8PM IR (LAL Not Submitted)",
+      "is_jump": false
+    },
+    {
+      "time_s": 43200,
+      "price_usd": 0.61,
+      "label": "Pre-Report Leak/Drift",
+      "is_jump": false
+    },
+    {
+      "time_s": 61200,
+      "price_usd": 0.49,
+      "label": "Dec 25 8AM IR (Luka Out)",
+      "is_jump": true,
+      "note": "Luka Doncic ruled Out"
+    },
+    {
+      "time_s": 72000,
+      "price_usd": 0.48,
+      "label": "Dec 25 11AM DK Re-price",
+      "is_jump": false
+    },
+    {
+      "time_s": 86400,
+      "price_usd": 0.49,
+      "label": "Pre-Tip Stabilization",
+      "is_jump": false
+    }
+  ],
+  "phi_lal_time_price_summary": {
+    "points": 6,
+    "start_price_usd": 0.72,
+    "end_price_usd": 0.49,
+    "total_change_usd": -0.23,
+    "duration_seconds": 86400,
+    "vol_usd_per_sqrt_hour": 0.0255,
+    "lag1_autocorr": 0.1098,
+    "regime": "TRENDING_DRIFT",
+    "jumps_ge_10c": [
+      {
+        "from_time_s": 43200,
+        "to_time_s": 61200,
+        "dt_seconds": 18000,
+        "from_price_usd": 0.61,
+        "to_price_usd": 0.49,
+        "delta_usd": -0.12,
+        "note": "Luka Doncic ruled Out"
+      }
+    ]
+  }
+}

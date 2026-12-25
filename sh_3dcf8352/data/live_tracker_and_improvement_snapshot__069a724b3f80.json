@@ -1,0 +1,262 @@
+{
+  "total_events_tracked": 7,
+  "resolved_count": 4,
+  "open_count": 3,
+  "mean_brier_resolved": 0.2099,
+  "sharp_jump_count": 10,
+  "sharp_jumps": [
+    {
+      "event_id": "NFL-20261224-HOU-PHI",
+      "category": "NFL",
+      "delta_usd": 0.16,
+      "from_p": 0.46,
+      "to_p": 0.62,
+      "catalyst_note": "HOU 10-7 half",
+      "catalyst_url": "https://www.espn.com/nfl/game/_/gameId/401873141/texans-eagles"
+    },
+    {
+      "event_id": "NFL-20261224-HOU-PHI",
+      "category": "NFL",
+      "delta_usd": 0.38,
+      "from_p": 0.62,
+      "to_p": 1.0,
+      "catalyst_note": "FINAL HOU 17-13 PHI",
+      "catalyst_url": "https://www.espn.com/nfl/game/_/gameId/401873141/texans-eagles"
+    },
+    {
+      "event_id": "NBA-20261225-SAS-NYK",
+      "category": "NBA",
+      "delta_usd": 0.24,
+      "from_p": 0.54,
+      "to_p": 0.78,
+      "catalyst_note": "SAS +12 half",
+      "catalyst_url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
+    },
+    {
+      "event_id": "NBA-20261225-SAS-NYK",
+      "category": "NBA",
+      "delta_usd": 0.22,
+      "from_p": 0.78,
+      "to_p": 1.0,
+      "catalyst_note": "FINAL SAS 93-91 NYK",
+      "catalyst_url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
+    },
+    {
+      "event_id": "NFL-20261225-GB-CHI-U48",
+      "category": "NFL_WEATHER",
+      "delta_usd": 0.287,
+      "from_p": 0.523,
+      "to_p": 0.81,
+      "catalyst_note": "Halftime 10-7 low-scoring wind game",
+      "catalyst_url": "https://www.acmepackingcompany.com/"
+    },
+    {
+      "event_id": "NFL-20261225-GB-CHI-U48",
+      "category": "NFL_WEATHER",
+      "delta_usd": 0.19,
+      "from_p": 0.81,
+      "to_p": 1.0,
+      "catalyst_note": "FINAL CHI 21-19 GB (Total 40)",
+      "catalyst_url": "https://www.acmepackingcompany.com/"
+    },
+    {
+      "event_id": "NBA-20261225-MIA-BOS",
+      "category": "NBA",
+      "delta_usd": 0.27,
+      "from_p": 0.67,
+      "to_p": 0.94,
+      "catalyst_note": "BOS 60-41 halftime",
+      "catalyst_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
+    },
+    {
+      "event_id": "NFL-20261225-BUF-DEN",
+      "category": "NFL",
+      "delta_usd": 0.16,
+      "from_p": 0.56,
+      "to_p": 0.72,
+      "catalyst_note": "Q2 1:17 BUF 10-3 (Allen TD to Kincaid)",
+      "catalyst_url": "https://www.vavel.com/en-us/nfl/2026/12/25/1285118-bills-vs-broncos-live-nfl-score-updates-and-touchdowns.html"
+    },
+    {
+      "event_id": "NBA-20261225-PHI-LAL",
+      "category": "NBA",
+      "delta_usd": -0.23,
+      "from_p": 0.72,
+      "to_p": 0.49,
+      "catalyst_note": "Luka Doncic ruled OUT (quad + contagious flu)",
+      "catalyst_url": "https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html"
+    },
+    {
+      "event_id": "NBA-20261225-PHI-LAL",
+      "category": "NBA",
+      "delta_usd": 0.27,
+      "from_p": 0.49,
+      "to_p": 0.76,
+      "catalyst_note": "End Q1 LAL 39-26 PHI (Grimes 14 pts)",
+      "catalyst_url": "https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html"
+    }
+  ],
+  "event_summaries": [
+    {
+      "event_id": "NFL-20261224-HOU-PHI",
+      "category": "NFL",
+      "contract": "HOU @ PHI \u2014 HOU Win",
+      "status": "RESOLVED_YES",
+      "pre_event_p_usd": 0.46,
+      "latest_p_usd": 1.0,
+      "sharp_jumps_10c_plus": 2,
+      "avg_realized_vol_per_sqrt_min": 0.0273,
+      "catalyst_url": "https://www.espn.com/nfl/game/_/gameId/401873141/texans-eagles"
+    },
+    {
+      "event_id": "NBA-20261225-SAS-NYK",
+      "category": "NBA",
+      "contract": "SAS @ NYK \u2014 SAS Win",
+      "status": "RESOLVED_YES",
+      "pre_event_p_usd": 0.54,
+      "latest_p_usd": 1.0,
+      "sharp_jumps_10c_plus": 2,
+      "avg_realized_vol_per_sqrt_min": 0.027,
+      "catalyst_url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
+    },
+    {
+      "event_id": "NFL-20261225-GB-CHI-U48",
+      "category": "NFL_WEATHER",
+      "contract": "GB @ CHI \u2014 Under 48.0 (20 mph wind)",
+      "status": "RESOLVED_YES",
+      "pre_event_p_usd": 0.523,
+      "latest_p_usd": 1.0,
+      "sharp_jumps_10c_plus": 2,
+      "avg_realized_vol_per_sqrt_min": 0.0245,
+      "catalyst_url": "https://www.acmepackingcompany.com/"
+    },
+    {
+      "event_id": "NBA-20261225-MIA-BOS",
+      "category": "NBA",
+      "contract": "MIA @ BOS \u2014 BOS Win (8/10 gates)",
+      "status": "RESOLVED_YES",
+      "pre_event_p_usd": 0.67,
+      "latest_p_usd": 1.0,
+      "sharp_jumps_10c_plus": 1,
+      "avg_realized_vol_per_sqrt_min": 0.0143,
+      "catalyst_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
+    },
+    {
+      "event_id": "NFL-20261225-BUF-DEN",
+      "category": "NFL",
+      "contract": "BUF @ DEN \u2014 BUF Win",
+      "status": "OPEN",
+      "pre_event_p_usd": 0.63,
+      "latest_p_usd": 0.72,
+      "sharp_jumps_10c_plus": 1,
+      "avg_realized_vol_per_sqrt_min": 0.0181,
+      "catalyst_url": "https://www.vavel.com/en-us/nfl/2026/12/25/1285118-bills-vs-broncos-live-nfl-score-updates-and-touchdowns.html"
+    },
+    {
+      "event_id": "NBA-20261225-PHI-LAL",
+      "category": "NBA",
+      "contract": "PHI @ LAL \u2014 LAL Win (Doncic Out + Flu)",
+      "status": "OPEN",
+      "pre_event_p_usd": 0.72,
+      "latest_p_usd": 0.76,
+      "sharp_jumps_10c_plus": 2,
+      "avg_realized_vol_per_sqrt_min": 0.0228,
+      "catalyst_url": "https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html"
+    },
+    {
+      "event_id": "CRYPTO-20261225-BTC-100K",
+      "category": "CRYPTO",
+      "contract": "BTC Year-End Range Watch ($100k threshold)",
+      "status": "OPEN",
+      "pre_event_p_usd": 0.41,
+      "latest_p_usd": 0.44,
+      "sharp_jumps_10c_plus": 0,
+      "avg_realized_vol_per_sqrt_min": 0.0016,
+      "catalyst_url": "https://kalshi.com/markets"
+    }
+  ],
+  "improvement_registry": {
+    "kept_implemented": [
+      {
+        "id": "IMP-001",
+        "change": "Exact Poisson CDF for low-mean discrete player props (AST, 3PM)",
+        "measured_impact": "Won 3/4 OOS count-prop benchmarks; eliminated impossible negative tails",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "IMP-002",
+        "change": "Pinned NBA HCA to measured 55.4% home-win rate (679/1,225)",
+        "measured_impact": "Log-loss improved 0.62759 -> 0.62425 (+0.00335); Brier improved 0.21929 -> 0.21787",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "IMP-003",
+        "change": "Market-anchored prior (blend weighted by measured OOS log-loss)",
+        "measured_impact": "Log-loss improved 0.61900 -> 0.60345 (+0.01554); w_model=0.486 / w_market=0.514",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "IMP-004",
+        "change": "Kalshi Dec 2026 V2 host split (GET -> external-api-read) + post_only limit-order builder",
+        "measured_impact": "Eliminates deprecated /portfolio/orders 404s & saves ~$0.022/contract vs taker fees",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "IMP-005",
+        "change": "Hard luck z-score guard (|z| <= 1.96) + tamper-evident SHA-256 pre-tip ledger",
+        "measured_impact": "Prevents chasing lucky teams & guarantees zero post-hoc pick editing",
+        "status": "ACTIVE"
+      }
+    ],
+    "pruned_removed": [
+      {
+        "id": "PRN-001",
+        "idea": "Gaussian continuous CDF on low-mean AST / 3PM count props",
+        "why_removed": "Assigns probability mass to negative outcomes and misprices tail lines vs Poisson"
+      },
+      {
+        "id": "PRN-002",
+        "idea": "Unconstrained free-fitted +3.2 pt home-court advantage",
+        "why_removed": "Overstates modern NBA home edge vs 55.4% measured rate; hurt OOS log-loss by -0.00335"
+      },
+      {
+        "id": "PRN-003",
+        "idea": "Standalone NWS delta betting on Regime-C weather ladders using taker orders",
+        "why_removed": "2026 spreads fell to 4.9c; standalone NWS edge decayed to -1.5c (t=-4.1) & taker fees exceed move"
+      },
+      {
+        "id": "PRN-004",
+        "idea": "Legacy POST /portfolio/orders & market orders",
+        "why_removed": "Market orders removed Feb 2026; legacy orders endpoint sunset June 2026"
+      },
+      {
+        "id": "PRN-005",
+        "idea": "Publishing a single blended rating as the headline signal",
+        "why_removed": "Hides estimator disagreement and masks model fragility during injury shocks"
+      }
+    ],
+    "proposed_next_experiments": [
+      {
+        "id": "EXP-001",
+        "proposal": "Negative Binomial overdispersion fit on player AST/3PM once n>=500 box scores collected",
+        "priority": "HIGH"
+      },
+      {
+        "id": "EXP-002",
+        "proposal": "Measure exact PDF injury drop -> Kalshi repricing latency in seconds via persistent WS host",
+        "priority": "HIGH"
+      },
+      {
+        "id": "EXP-003",
+        "proposal": "Gate threshold ablation (70% vs 75% vs 80%) under NEW pre-registration once n>=100 settled demo fills",
+        "priority": "MEDIUM"
+      },
+      {
+        "id": "EXP-004",
+        "proposal": "TWC vs METAR vs NWS CLI daily rounding basis-risk tracker for KXHIGHCHI / KXHIGHNY / KXHIGHMIA",
+        "priority": "MEDIUM"
+      }
+    ]
+  },
+  "updated_utc": "2026-12-25T23:08:00Z"
+}

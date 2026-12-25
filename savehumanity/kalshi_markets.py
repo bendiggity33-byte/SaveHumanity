@@ -93,12 +93,16 @@ def _num(v):
         return None
 
 
-def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exclude_mve: bool = True):
+def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exclude_mve: bool = True,
+                       series_ticker: str | None = None):
     """Return (rows, pages_fetched, truncated). Dedupes by ticker. Demo-only client.
-    exclude_mve drops multivariate combo markets (mostly unpriced) so single-event markets are sampled."""
+    exclude_mve drops multivariate combo markets (mostly unpriced) so single-event markets are sampled.
+    series_ticker restricts the listing to one series (per-series fetch)."""
     seen, out, cursor, pages = set(), [], None, 0
     while pages < max_pages:
         kw = {"mve_filter": "exclude"} if exclude_mve else {}
+        if series_ticker:
+            kw["series_ticker"] = series_ticker
         resp = client.get_markets(status="open", limit=page_size, cursor=cursor, **kw)
         pages += 1
         for m in resp.get("markets", []) or []:
@@ -111,8 +115,27 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
     return out, pages, True  # truncated: more pages exist
 
 
-def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: int = 20) -> int:
-    """Fetch open DEMO markets and upsert them into `markets`. Returns row count."""
+# Full-game sports series fetched explicitly per-series (sh3b07645c). The
+# global newest-first listing is crowded out by high-count combo series
+# (2026-12-25 demo DB: KXMVECROSSCATEGORY 1104 + KXMVEONEMISS 836 rows vs
+# only 4 KXNBAGAME rows in the 20-page global cap). KXNBAGAME/KXNFLGAME/
+# KXNCAAMBGAME/KXNCAAWBGAME are present in the stored demo universe;
+# KXNCAAFGAME appears in stored price-series artefacts. VERIFY each against
+# the official Kalshi series list before relying on it for a new league —
+# a wrong name returns zero rows, never wrong rows.
+SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
+                          "KXNCAAMBGAME", "KXNCAAWBGAME")
+
+
+def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: int = 20,
+                          sports_series=SPORTS_FULLGAME_SERIES, series_max_pages: int = 10) -> int:
+    """Fetch open DEMO markets and upsert them into `markets`. Returns row count.
+
+    Two passes, deduped by ticker: (1) the global paged listing (price-time
+    universe across all categories), then (2) one paged fetch per sports
+    full-game series so the game universe cannot be crowded out by combo
+    series ahead of it in the global listing. Per-series failures are
+    logged and never abort the run."""
     from .db import log_limitation
     base_url = getattr(client, "base_url", None)
     if base_url is not None:
@@ -136,8 +159,30 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         log_limitation(conn, "kalshi", f"market fetch failed: {e}",
                        "no fresh Kalshi prices this run", "retry next run; check demo host", status="open")
         return 0
-    # Record the exact raw batch (not just individual prices) so downstream
-    # provenance checks can require a content hash and retrieval timestamp.
+    merged: dict[str, dict] = {m["ticker"]: m for m in raw if m.get("ticker")}
+    summary["kalshi_sports_series_fetched"] = {}
+    for series in sports_series or ():
+        try:
+            srows, spages, strunc = fetch_open_markets(
+                client, max_pages=series_max_pages, series_ticker=series)
+        except Exception as e:  # one bad series must not lose the rest
+            summary.setdefault("errors", []).append(f"Kalshi series fetch failed ({series}): {e}")
+            log_limitation(conn, "kalshi", f"series fetch failed ({series}): {e}",
+                           "that sports universe is stale this cycle",
+                           "verify series_ticker against official series list", status="open")
+            continue
+        for m in srows:
+            if m.get("ticker"):
+                merged[m["ticker"]] = m
+        summary["kalshi_sports_series_fetched"][series] = len(srows)
+        if strunc:
+            log_limitation(conn, "kalshi", f"series {series} truncated at {series_max_pages} pages",
+                           "that sports universe is incomplete this run",
+                           "raise series_max_pages or narrow by event_ticker", status="open")
+    raw = list(merged.values())
+    # Record the exact combined raw batch after global and per-series fetches.
+    # This preserves the branch's payload-hash provenance while retaining the
+    # new per-series universe recovery and per-series failure isolation.
     from .sports_data import record_ingestion
     raw_payload = json.dumps(raw, sort_keys=True, separators=(",", ":")).encode()
     ingestion = record_ingestion(
