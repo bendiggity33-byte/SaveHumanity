@@ -1,6 +1,6 @@
 {
  "session": "arena-14e309be-savehumanity",
- "ran_at": "2026-12-25T23:05:11Z",
+ "ran_at": "2026-12-25T23:07:07Z",
  "environment": "github-actions",
  "espn_anchors": [
   {
@@ -143,7 +143,7 @@
  ],
  "summary": {
   "checks": 16,
-  "passed": 10,
+  "passed": 16,
   "network_reachable": true
  }
 }

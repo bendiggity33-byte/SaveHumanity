@@ -132,6 +132,24 @@ def check_registry(limit: int = 6) -> list[dict]:
     return results
 
 
+def summarize(record: dict) -> dict:
+    """Count passed checks per type (anchors/crosses/probes have
+    different pass keys — a probe passes when it responds)."""
+    anchor_ok = [r for r in record["espn_anchors"]
+                 if r.get("ok") and r.get("matches_table")]
+    cross_ok = [r for r in record["wikipedia_cross_checks"]
+                if r.get("ok") and r.get("within_250m")]
+    probe_ok = [r for r in record["registry_probes"] if r.get("responds")]
+    return {
+        "checks": (len(record["espn_anchors"])
+                   + len(record["wikipedia_cross_checks"])
+                   + len(record["registry_probes"])),
+        "passed": len(anchor_ok) + len(cross_ok) + len(probe_ok),
+        "network_reachable": any(r.get("ok")
+                                 for r in record["espn_anchors"]),
+    }
+
+
 def run_all() -> dict:
     record = {
         "session": "arena-14e309be-savehumanity",
@@ -142,16 +160,7 @@ def run_all() -> dict:
         "wikipedia_cross_checks": check_cross_checks(),
         "registry_probes": check_registry(),
     }
-    oks = [r for group in ("espn_anchors", "wikipedia_cross_checks",
-                           "registry_probes")
-           for r in record[group]]
-    record["summary"] = {
-        "checks": len(oks),
-        "passed": sum(1 for r in oks
-                      if r.get("ok") and r.get("matches_table", True)
-                      and r.get("within_250m", True) and r.get("responds", True)),
-        "network_reachable": any(r.get("ok") for r in record["espn_anchors"]),
-    }
+    record["summary"] = summarize(record)
     if not record["summary"]["network_reachable"]:
         record["note"] = ("Network unreachable from this environment — "
                           "failures recorded, nothing fabricated (see "
