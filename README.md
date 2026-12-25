@@ -81,14 +81,23 @@ docs/             METHODOLOGY, LIMITATIONS, CHANGES
 
 ## Status (honest)
 
-Built and tested end to end **offline**. The demo exchange and official data
-endpoints are unreachable from the build sandbox, so:
+The build sandbox has no egress to the exchange, so the system was developed
+against a labelled synthetic slate. **GitHub Actions has egress and has now
+verified the real integration:**
 
-- the run is `mode: degraded`;
-- trades are `paper_unverified` (hashed, logged, no order) and flagged;
-- fixtures are `SYNTHETIC_FIXTURE` and their backtest trades are excluded from
-  any conclusion about edge;
-- GitHub Actions is the intended execution environment (secrets already
-  expected there) and runs the identical code.
+| Verified live | Result |
+|---|---|
+| Read-only demo authentication | `GET /portfolio/balance` → 200 (signed path fixed to include `/trade-api/v2`) |
+| Order placement (V2) | `POST /portfolio/events/orders` → 201 + `order_id` on a real NBA demo market |
+| Order cancellation | `DELETE /portfolio/events/orders/{id}?market_ticker=…` → ok |
+| Exchange-shard funding | transfer between shards accepted (amounts in centicents) |
+| Official injury feed | NBA injury PDF fetched, statuses parsed, archived and diffed |
 
-No claim of verified live execution is made anywhere in this repository.
+**No strategy position has been placed, and the reason is recorded, not hidden:**
+the demo venue returns **zero quoted markets** (4,795–7,615 open markets, none
+with a bid, ask or last price), so the price-based gates (edge, spread,
+liquidity) cannot pass. The system refuses to trade rather than invent a price.
+See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) §10 for the full evidence chain.
+
+Team statistics, schedule and standings inputs remain the labelled synthetic
+fixture slate; parsing the official pages is the top open proposal (S-09).

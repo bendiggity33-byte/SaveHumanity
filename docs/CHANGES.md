@@ -29,6 +29,22 @@ suggestions that are implemented get a line here.
 | C-19 | Stale reports pruned (one current artefact per report slug) | avoids contradictory duplicates | observed: `reports/` holds one of each | verified |
 | C-20 | demo-only workflow with secrets never echoed | no credential leakage | `tests/test_no_secrets.py` scans the tree | verified |
 
+## 2026-12-25 — live-demo integration (after CI egress was available)
+
+| # | Change | Why | Verification | Class |
+|---|---|---|---|---|
+| C-21 | Signed path now includes `/trade-api/v2` | every request returned 401 `INCORRECT_API_KEY_SIGNATURE` | read-only balance check → **200** in Actions | verified live |
+| C-22 | Orders moved to V2 `POST /portfolio/events/orders` | legacy write → **410 `deprecated_v1_order_endpoint`** | accepted order → 201 + `order_id` | verified live |
+| C-23 | V2 YES-scale mapping (buy YES = bid p, buy NO = ask 1−p) | V2 has one book; a wrong mapping is a money bug | unit tests pin all conversions incl. 1c/99c | verified |
+| C-24 | Exchange-shard funding before ordering | `insufficient_shard_balance` (cash split by shard) | transfer 2→0 accepted; order then placed | verified live |
+| C-25 | Balance parsing for dollar strings | `balance_breakdown` uses `"73.6864"`, not cents | unit test + live reads | verified |
+| C-26 | Per-attempt UUID `client_order_id` (+ one retry on 409) | duplicate IDs answered `409 order_already_exists` even after cancel | two consecutive runs both accepted | verified live |
+| C-27 | GET retries on 429/5xx + throttle, writes never retried | `429 too_many_requests` degraded a run | retry policy pinned by test | verified |
+| C-28 | Official NBA injury PDF ingested | freshness gate needed a real feed | PDF fetched, statuses parsed per team row, diff + archive | verified live |
+| C-29 | Discovery: pagination + `/events` + series probes | demo books are thin | 4.8k–7.6k markets enumerated; per-series quote counts recorded | verified live |
+| C-30 | CI: shared write lock + rebase-retry, auth log separated | artefact pushes silently lost to concurrent writers | artefacts now land every run | verified |
+| C-31 | Venue & execution evidence block in report + dashboard | results must be readable without logs | rendered in every report | verified |
+
 ## Open proposals (not implemented — tracked, not claimed)
 
 | ID | Proposal | Blocking reason |
@@ -39,3 +55,5 @@ suggestions that are implemented get a line here.
 | S-05 | Per-player minutes redistribution after injuries | needs player-level box scores |
 | S-06 | WebSocket ticker_v2 streaming | needs a runner with egress |
 | S-07 | Order-book depth / slippage model | needs live demo depth snapshots |
+| S-08 | Maker-at-fair-value strategy for empty books (own pre-registration) | demo venue quotes nothing; changing the price gates needs a pre-registered rule |
+| S-09 | Parse official team stats/schedule/standings into the model | pages are reachable from CI but not yet scraped; fixture slate still labelled synthetic |

@@ -78,7 +78,8 @@ def build_manifest(root: str | Path) -> str:
             "| File | sha256 | Hash-named? | Windows-safe? |",
             "|---|---|---|---|"]
     for p in sorted(root.rglob("*")):
-        if p.is_dir() or ".git" in p.parts or "__pycache__" in p.parts:
+        if p.is_dir() or ".git" in p.parts or any(
+                x in p.parts for x in ("__pycache__", ".pytest_cache", ".venv")):
             continue
         rel = str(p.relative_to(root))
         h = content_hash(p.read_bytes())

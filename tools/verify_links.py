@@ -76,7 +76,8 @@ def check_manifest() -> list[str]:
     text = mp.read_text()
     missing = []
     for p in ROOT.rglob("*"):
-        if p.is_dir() or ".git" in p.parts or "__pycache__" in p.parts:
+        if p.is_dir() or ".git" in p.parts or any(
+                x in p.parts for x in ("__pycache__", ".pytest_cache", ".venv")):
             continue
         if str(p.relative_to(ROOT)) not in text:
             missing.append(str(p.relative_to(ROOT)))

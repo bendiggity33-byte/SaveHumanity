@@ -105,3 +105,35 @@ retrieval time and a STALE marker for exactly this reason.
 | gh projects API | unavailable | this file §3 |
 | Parlay ρ measurement | placeholder | `simulation.RHO_TABLE` |
 | Per-player minutes redistribution | proposed (S-05), not implemented | suggestions panel |
+
+
+## 10. Demo venue reality (observed live, 2026-12-25)
+
+Once GitHub Actions had egress, the demo API was exercised for real. What it
+actually does — each item observed, not assumed:
+
+| Observation | Evidence | Consequence |
+|---|---|---|
+| Read-only auth **works** | `GET /portfolio/balance` → 200 after fixing the signed path to include `/trade-api/v2` | credentials + Ed25519 signing verified |
+| Legacy order endpoint is gone | `POST /portfolio/orders` → **410 `deprecated_v1_order_endpoint`** | V2 path implemented: `POST /portfolio/events/orders` |
+| Cash is split across exchange shards | `insufficient_shard_balance` on a basketball market (shard 3) with $197 on the account | shard funding added (`POST /portfolio/intra_exchange_instance_transfer`, amount in **centicents**, `source`/`destination` = `event_contract`) |
+| Shard balances are dollar strings | `balance_breakdown: [{"exchange_index":0,"balance":"73.6864"}]` | parser normalises dollars→cents |
+| Repeated IDs are refused | `409 order_already_exists` for an ID previously used and cancelled | per-attempt UUID nonce, one retry on 409 |
+| Rate limits are tight | `429 too_many_requests` on repeated reads | GETs retry 3× (1/2/4 s) behind a 200 ms throttle; writes never retry |
+| **The order books are empty** | 4,795–7,615 open markets discovered; **0** with a bid, ask or last price across every probed series (KXNBAGAME 64, KXNFLGAME 68, KXNCAAFGAME 50, KXNCAAMBGAME 74, KXHIGHNY 12, KXBTC 200, KXCPI 176 …) | no market price exists → G05 edge, G06 spread and G07 liquidity cannot pass → **no strategy trade is permitted** |
+| The write path itself works | validation order on `KXNBAGAME-26DEC27MINGSW-GSW`: accepted **201 + order_id**, then `DELETE /portfolio/events/orders/{id}?market_ticker=…` → ok | create+cancel proven end-to-end on a real NBA demo market |
+
+**What this means.** The system refuses to trade rather than invent a price — that
+is the gate design working, not a missing feature. To place a *strategy* position
+the venue must quote something; alternatives are (a) allow maker bids at our own
+fair value on an empty book (a different, explicitly-labelled strategy with its
+own pre-registration), or (b) wait for a quoted venue. Both are logged as open
+proposals (S-08) rather than silently switched on.
+
+## 11. Data still synthetic
+
+Official **injury** reports are real (PDF fetched, parsed, archived, diffed).
+Official **team statistics, schedule and standings** pages are reachable from
+Actions but are not yet parsed into the model: those inputs remain the
+`SYNTHETIC_FIXTURE` slate and every dependent number says so. Parsing them is
+the single highest-value next step (proposal S-09).
