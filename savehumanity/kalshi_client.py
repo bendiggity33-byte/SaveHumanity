@@ -19,8 +19,40 @@ import re
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 
 from .config import ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS
+
+
+def _assert_demo_base_url(base_url: str) -> str:
+    """Return a normalized URL only when it is an exact demo API base.
+
+    A substring check is not a security boundary: names such as
+    ``demo-api.kalshi.co.evil.invalid`` contain ``demo`` but are not Kalshi.
+    Compare the complete normalized URL and validate its parsed components so
+    userinfo, query strings, non-HTTPS schemes and lookalike hosts fail closed.
+    """
+    if not isinstance(base_url, str) or not base_url.strip():
+        raise KalshiError("Kalshi demo base URL is empty")
+    normalized = base_url.strip().rstrip("/")
+    try:
+        parsed = urlparse(normalized)
+        port = parsed.port
+    except (TypeError, ValueError) as exc:
+        raise KalshiError("invalid Kalshi demo base URL") from exc
+    allowed = {item.rstrip("/") for item in KALSHI_DEMO_BASE_URLS}
+    valid = (
+        normalized in allowed
+        and parsed.scheme == "https"
+        and parsed.hostname in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}
+        and parsed.path.rstrip("/") == "/trade-api/v2"
+        and not parsed.query and not parsed.fragment
+        and parsed.username is None and parsed.password is None
+        and port in (None, 443)
+    )
+    if not valid:
+        raise KalshiError("refusing non-allowlisted Kalshi URL; demo hosts only")
+    return normalized
 
 
 class KalshiError(Exception):
@@ -28,6 +60,13 @@ class KalshiError(Exception):
         super().__init__(message)
         self.status = status
         self.payload = payload
+
+
+class _NoDemoRedirect(urllib.request.HTTPRedirectHandler):
+    """Do not let a demo endpoint redirect a request to another origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise KalshiError(f"refusing Kalshi redirect to {newurl}")
 
 
 def normalize_pem(raw: str) -> str:
@@ -75,9 +114,7 @@ class KalshiClient:
     def __init__(self, *, key_id=None, private_key_pem=None, base_url=None,
                  timeout_s: float = 15.0, transport=None, allow_live_trading=False):
         self.key_id = key_id
-        self.base_url = (base_url or KALSHI_DEMO_BASE_URLS[0]).rstrip("/")
-        if "demo" not in self.base_url and allow_live_trading is not True:
-            raise KalshiError("refusing non-demo base_url: real-money hosts are disabled in this project")
+        self.base_url = _assert_demo_base_url(base_url or KALSHI_DEMO_BASE_URLS[0])
         self.timeout_s = timeout_s
         self.transport = transport  # callable(method, url, headers, body_bytes)->(status, dict)
         self._signer = load_signer(private_key_pem) if private_key_pem else None
@@ -106,6 +143,9 @@ class KalshiClient:
         return h
 
     def request(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
+        # Revalidate on every request, not only at construction/order time.
+        # This also protects read-only calls after a caller mutates base_url.
+        self.base_url = _assert_demo_base_url(self.base_url)
         url = f"{self.base_url}{path}"
         headers = self._headers(method, path) if signed else {"Accept": "application/json"}
         data = json.dumps(body).encode() if body is not None else None
@@ -116,7 +156,14 @@ class KalshiClient:
             return payload or {}
         req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            opener = urllib.request.build_opener(_NoDemoRedirect())
+            with opener.open(req, timeout=self.timeout_s) as resp:
+                # A custom transport/server must not be able to turn an allowed
+                # demo URL into a production/lookalike request through redirect.
+                final = urlparse(resp.geturl())
+                base = urlparse(self.base_url)
+                if (final.scheme, final.netloc) != (base.scheme, base.netloc):
+                    raise KalshiError("refusing non-demo response origin")
                 raw = resp.read().decode()
                 return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
@@ -168,8 +215,10 @@ class KalshiClient:
                     time_in_force: str = "good_till_cancelled") -> dict:
         if ALLOW_REAL_MONEY and not self.allow_live_trading:
             raise KalshiError("real-money trading is disabled by project policy")
-        if "demo" not in self.base_url:
-            raise KalshiError("refusing to place order on non-demo host")
+        # Revalidate at the order boundary as well as construction time. This
+        # protects callers that mutate a client or reuse it after configuration
+        # changes; no order can be sent to a lookalike or production host.
+        _assert_demo_base_url(self.base_url)
         if action not in ("buy", "sell") or side not in ("yes", "no"):
             raise KalshiError(f"invalid action/side: {action}/{side}")
         if count <= 0 or not (1 <= yes_price_cents <= 99):

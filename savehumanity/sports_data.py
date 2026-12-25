@@ -42,9 +42,11 @@ def fetch_bytes(url: str, headers=None, timeout_s=20) -> bytes:
 
 
 def record_ingestion(conn, source: str, url: str, payload: bytes, kind: str, count: int,
-                     notes: str = "") -> dict:
+                     notes: str = "", retrieved_at: float | None = None) -> dict:
     digest = hashlib.sha256(payload).hexdigest()
-    ts = time.time()
+    # Callers ingesting a batch can pin the batch timestamp so every market
+    # row can later be tied to the exact hashed payload that produced it.
+    ts = time.time() if retrieved_at is None else float(retrieved_at)
     conn.execute("INSERT INTO ingestions(source,source_url,retrieved_at,payload_sha256,kind,record_count,notes) "
                  "VALUES(?,?,?,?,?,?,?)", (source, url, ts, digest, kind, count, notes))
     conn.commit()
@@ -145,7 +147,8 @@ def seed_into_db(conn, seed: dict, retrieved_at: float | None = None) -> dict:
         json.dumps(seed, sort_keys=True).encode()).hexdigest()
     record_ingestion(conn, src, "data/seed_slate.json",
                      json.dumps(seed, sort_keys=True).encode(), "seed_slate",
-                     len(seed.get("games", [])), "SYNTHETIC seed — fictional players; NOT real stats")
+                     len(seed.get("games", [])), "SYNTHETIC seed — fictional players; NOT real stats",
+                     retrieved_at=ts)
     for g in seed.get("games", []):
         conn.execute(
             "INSERT OR REPLACE INTO games(game_id,league,date,tip_time,away_team,home_team,status,"
@@ -418,7 +421,8 @@ def store_injury_report(blob: bytes, source_url: str, conn, *, league: str = "NB
         dest.write_bytes(blob)
     ts = time.time()
     record_ingestion(conn, "official.nba.com", source_url, blob, "injury_report_pdf", 1,
-                     f"league={league} report_time={report_time} stored={dest.as_posix()}")
+                     f"league={league} report_time={report_time} stored={dest.as_posix()}",
+                     retrieved_at=ts)
     return {"sha256": digest, "path": dest.as_posix(), "retrieved_at": ts}
 
 
@@ -434,15 +438,17 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     out = {"ok": False, "team_rows": 0, "player_rows": 0, "games_stored": 0,
            "verified_finals": 0, "errors": []}
     payloads, digests = {}, {}
+    # One batch timestamp ties every stored row to the exact hashed payloads.
+    # Without this, a fresh unrelated feed can make a partial row look fresh.
+    ts = time.time()
     for key in ("nba_stats_traditional", "nba_stats_opponent", "nba_stats_advanced"):
         url = OFFICIAL_SOURCES[key]
         blob = fetch(url)
         payloads[key] = json.loads(blob.decode("utf-8", errors="replace"))
-        digests[key] = record_ingestion(conn, src, url, blob, key, 0)
+        digests[key] = record_ingestion(conn, src, url, blob, key, 0, retrieved_at=ts)
     rows, id_name = parse_team_stats_payloads(
         payloads["nba_stats_traditional"], payloads["nba_stats_opponent"],
         payloads["nba_stats_advanced"], "2026-27")
-    ts = time.time()
     out["team_rows"] = upsert_team_stats(conn, rows, src,
                                          digests["nba_stats_traditional"]["sha256"], ts)
     out["id_name_map_size"] = len(id_name)
@@ -450,7 +456,8 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     try:
         purl = OFFICIAL_SOURCES["nba_player_stats"]
         pblob = fetch(purl)
-        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0)
+        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0,
+                                retrieved_at=ts)
         prows = parse_player_stats_payload(
             json.loads(pblob.decode("utf-8", errors="replace")), id_name)
         out["player_rows"] = upsert_players(conn, prows, src, ts)
@@ -467,7 +474,8 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
         url = SCOREBOARD_URL.format(date=gd)
         try:
             blob = fetch(url)
-            record_ingestion(conn, src, url, blob, "nba_scoreboard", 0, f"GameDate={gd}")
+            record_ingestion(conn, src, url, blob, "nba_scoreboard", 0, f"GameDate={gd}",
+                             retrieved_at=ts)
             payload = json.loads(blob.decode("utf-8", errors="replace"))
             games = merge_linescore(parse_scoreboard(payload, gd), payload, id_name)
             out["games_stored"] += upsert_games(conn, games, src, ts)
