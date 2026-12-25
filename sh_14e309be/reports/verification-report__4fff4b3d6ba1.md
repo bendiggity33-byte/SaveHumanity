@@ -1,6 +1,6 @@
 # Verified Arena/Stadium Coordinates + ESPN Endpoint Registry
 
-Session: arena-14e309be-savehumanity · claim issue #58 · generated 2026-12-25T23:03:19Z
+Session: arena-14e309be-savehumanity · claim issue #58 · generated 2026-12-25T23:05:31Z
 
 Every row of the arena table below was verified against independent
 public sources on **2026-12-25, live from this session** (not from
