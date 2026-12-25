@@ -13,6 +13,7 @@ on:
       - ".github/workflows/sh_3c53ee4a_collect_track_trade.yml"
       - "sh_3c53ee4a/savehumanity/engine/live_slate.py"
       - "sh_3c53ee4a/savehumanity/engine/pipeline.py"
+      - "sh_3c53ee4a/savehumanity/cli.py"
   workflow_dispatch:
     inputs:
       execute_demo_orders:
