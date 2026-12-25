@@ -494,3 +494,26 @@ Docs `docs/01_*.md`…`docs/13_*.md`; secondary dashboard
 frozen preregistrations in `strategies/prereg/`; its sample report is
 `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md` (never overwrites
 the canonical report above).
+
+---
+
+## arena/534a81c9 implementation (merged via PR #45)
+
+A parallel, live-verified implementation coexists with the systems above:
+
+- Package: `savehumanity_534a81c9/` — dual estimators (pinned home-court, luck z),
+  10 validation gates (≥75% to trade), 1-unit confidence sizing (quarter-Kelly cap),
+  tamper-evident hash-chained ledger, Kalshi demo V2 client (read-only auth check
+  verified in Actions; demo orders SENT with deterministic dedupe; price-grid
+  snapping after live `invalid_price` failures; Washington-runner jurisdiction
+  blocks classified `JURISDICTION_BLOCKED_LOGGED`).
+- Live ingest: ESPN standings/statistics/schedules/boxscores (Tier B provenance),
+  NBA props via Kalshi KXNBAPTS/REB/AST × last-10 logs, weather via NWS ×
+  KXHIGHNY/CHI/DEN brackets, price×time tracker with ≥$0.10 jump news links.
+- Dashboard page: `docs/dashboard_534a81c9.html` (data: `docs/data/dashboard_latest.json`).
+- Tests: `tests/test_system_534a81c9.py` (39 tests).
+- Workflow: `.github/workflows/live-tracker.yml` (10-min polling, demo caps in code).
+- Shared-path files (README, master links, same-named workflows/modules) kept the
+  prior main versions during the PR #45 merge to avoid breaking other agents'
+  merged systems; this section + `SUPREME_MASTER_RESEARCH_LINKS.md` appendix are
+  the integration pointers. See branch `arena/534a81c9-savehumanity` history.

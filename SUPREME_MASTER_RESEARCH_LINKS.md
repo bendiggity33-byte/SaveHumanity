@@ -506,3 +506,23 @@ Registry: 469 files, 0 unique-id collisions, 11 identical-content duplicate pair
 - Scientific method: `reports/SCIENTIFIC_METHOD.md` · Coordination: `AGENT_COORDINATION.md`
 - Dashboard: `docs/index.html` (disagreement headline), `docs/projections.html`, `docs/bets.html`, `docs/trades.html`, `docs/injuries.html`
 - Workflows: `.github/workflows/ci.yml`, `kalshi-demo-auth-check.yml`, `daily-slate-refresh.yml`, `market-price-collector.yml`, `settle-and-report.yml`
+
+---
+
+## Appendix — arena/534a81c9 implementation (added by PR #45 merge)
+
+Verified live in GitHub Actions 2026-12-25 (Kalshi demo AUTHENTICATED; ESPN real
+slate; demo orders SENT with dedupe). Parallel package preserved during merge:
+
+- [x] [savehumanity_534a81c9/pipeline.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/pipeline.py) — end-to-end live/sample pipeline
+- [x] [savehumanity_534a81c9/models.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/models.py) — dual estimators, pinned HCA, luck z, copula parlays
+- [x] [savehumanity_534a81c9/gates.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/gates.py) — ten validation gates, ≥75% rule
+- [x] [savehumanity_534a81c9/kalshi_client.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/kalshi_client.py) — demo V2 client, price-grid snapping
+- [x] [savehumanity_534a81c9/ledger.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/ledger.py) — tamper-evident hash-chained ledger
+- [x] [savehumanity_534a81c9/collectors.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/collectors.py) — ESPN/NWS/NBA collectors + provenance
+- [x] [savehumanity_534a81c9/tracking.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/tracking.py) — price×time tracker, ≥$0.10 jumps
+- [x] [savehumanity_534a81c9/weather.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/weather.py) — forecast-vs-actual-vs-price study
+- [x] [savehumanity_534a81c9/analysis.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/savehumanity_534a81c9/analysis.py) — ROI/calibration/suggestions loop
+- [x] [docs/dashboard_534a81c9.html](https://github.com/bendigity33-byte/SaveHumanity/blob/main/docs/dashboard_534a81c9.html) — projection/bet-split dashboard page
+- [x] [tests/test_system_534a81c9.py](https://github.com/bendigity33-byte/SaveHumanity/blob/main/tests/test_system_534a81c9.py) — 39 tests for this implementation
+- [x] [.github/workflows/live-tracker.yml](https://github.com/bendigity33-byte/SaveHumanity/blob/main/.github/workflows/live-tracker.yml) — 10-minute live polling workflow
