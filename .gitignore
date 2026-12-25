@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime operational state (regenerated each run; not shared deliverables)
+data/db/ledger.jsonl
+data/db/savehumanity.db
+# pre-registration files are tracked (frozen pre-bet artifacts)
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep data/cache and data/raw (verified source snapshots) tracked.

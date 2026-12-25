@@ -1,0 +1,106 @@
+name: Research & Trading Pipeline
+
+on:
+  schedule:
+    # hourly, rolling slate refresh
+    - cron: "0 * * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+jobs:
+  auth-check:
+    name: Kalshi read-only authentication check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install cryptography requests
+      - name: Read-only Kalshi auth check
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json
+          from src.kalshi_client import KalshiClient, KalshiAPIError
+          c = KalshiClient.from_env()
+          out = {"ok": False, "errors": []}
+          try:
+              out["ping"] = c.ping()
+              out["whoami"] = c.get("/users/me")
+              out["portfolio"] = c.get("/portfolio/status", params={"currency": "USD"})
+              out["ok"] = True
+          except KalshiAPIError as e:
+              out["errors"].append(str(e))
+          print(json.dumps(out, indent=2))
+          with open("auth_check.json", "w") as f:
+              json.dump(out, f, indent=2)
+          if not out["ok"]:
+              exit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auth-check
+          path: auth_check.json
+
+  pipeline:
+    name: Collect, simulate, gate, trade & report
+    runs-on: ubuntu-latest
+    needs: auth-check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install cryptography requests
+      - name: Seed verified data cache
+        run: python tools/seed_cache.py
+      - name: Run pipeline (place demo trades)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m src.pipeline --trade
+      - name: Rename files to unique identifiers
+        run: python tools/rename_unique.py --scope savehumanity
+      - name: Build dashboard
+        run: python -m src.dashboard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            dashboard/
+            data/db/
+      - name: Deploy dashboard to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/deploy-pages@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          allow-overwrite: true
+
+  pages:
+    name: GitHub Pages site
+    runs-on: ubuntu-latest
+    needs: pipeline
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard
+      - id: deployment
+        uses: actions/deploy-pages@v4
