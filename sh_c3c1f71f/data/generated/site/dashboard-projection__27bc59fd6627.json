@@ -1,0 +1,435 @@
+{
+ "candidates": [],
+ "environment": "mock-sandbox",
+ "generated_at_s": 1798234689,
+ "headline": "estimator disagreement",
+ "parlays": {
+  "n_qualifying": 2,
+  "note": "kalshi has no combo orders: recommended parlays execute as simultaneous separate legs, each independently gated",
+  "parlays": [
+   {
+    "correlation_gain": 0.0,
+    "ev_vs_market": 0.1932,
+    "legs": [
+     {
+      "cleared": "10/10",
+      "line": 25.5,
+      "market_c": 93,
+      "model_p": 0.5,
+      "player": "A. SGA",
+      "stat": "points",
+      "team": "OKC"
+     },
+     {
+      "cleared": "9/10",
+      "line": 24.5,
+      "market_c": 76,
+      "model_p": 0.5,
+      "player": "J. Tatum",
+      "stat": "points",
+      "team": "BOS"
+     }
+    ],
+    "market_naive_product": 0.7068,
+    "naive_product": 0.9,
+    "pairwise_rhos": {
+     "A. SGA|J. Tatum": -0.132
+    },
+    "rho_adjusted": 0.9
+   }
+  ],
+  "qualifying": [
+   {
+    "cleared": 10,
+    "last_10_hit_streak": 10,
+    "league": "NBA",
+    "line": 25.5,
+    "market_price_c": 93,
+    "n_games": 10,
+    "player": "A. SGA",
+    "qualifies": true,
+    "rate": 1.0,
+    "stat": "points",
+    "team": "OKC",
+    "ticker": "KXDPROP-ASGA-POINTS"
+   },
+   {
+    "cleared": 9,
+    "last_10_hit_streak": 1,
+    "league": "NBA",
+    "line": 24.5,
+    "market_price_c": 76,
+    "n_games": 10,
+    "player": "J. Tatum",
+    "qualifies": true,
+    "rate": 0.9,
+    "stat": "points",
+    "team": "BOS",
+    "ticker": "KXDPROP-JTatum-POINTS"
+   }
+  ]
+ },
+ "surface": "projection",
+ "timeprice": {
+  "by_event_type": {
+   "crypto": {
+    "enough": true,
+    "markets": [
+     {
+      "ar1": 0.0,
+      "change_mean_c": 1.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 0.125,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 46,
+      "enough": true,
+      "max_abs_change_c": 1,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 45,
+      "ticker": "KXDBTC-261226-UP"
+     }
+    ],
+    "mean_abs_drift_c_per_h": 0.125,
+    "mean_half_life_s": null,
+    "mean_jumps": 0.0,
+    "mean_realized_vol": 0.0,
+    "n_enough": 1,
+    "n_markets": 1
+   },
+   "finance": {
+    "enough": true,
+    "markets": [
+     {
+      "ar1": 0.0,
+      "change_mean_c": -3.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": -0.375,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 48,
+      "enough": true,
+      "max_abs_change_c": 3,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 51,
+      "ticker": "KXDSPX-261226-UP"
+     }
+    ],
+    "mean_abs_drift_c_per_h": 0.375,
+    "mean_half_life_s": null,
+    "mean_jumps": 0.0,
+    "mean_realized_vol": 0.0,
+    "n_enough": 1,
+    "n_markets": 1
+   },
+   "generic": {
+    "enough": true,
+    "markets": [
+     {
+      "ar1": 0.0,
+      "change_mean_c": 0.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 0.0,
+      "duration_h": 0.0,
+      "duration_s": 1,
+      "end_price_c": 50,
+      "enough": true,
+      "max_abs_change_c": 0,
+      "mean_reversion_half_life_s": null,
+      "n": 3,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 50,
+      "ticker": "KXTEST-DUP"
+     }
+    ],
+    "mean_abs_drift_c_per_h": 0.0,
+    "mean_half_life_s": null,
+    "mean_jumps": 0.0,
+    "mean_realized_vol": 0.0,
+    "n_enough": 1,
+    "n_markets": 1
+   },
+   "player-props": {
+    "enough": false,
+    "n_markets": 6
+   },
+   "politics": {
+    "enough": true,
+    "markets": [
+     {
+      "ar1": 0.0,
+      "change_mean_c": -8.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": -1.0,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 51,
+      "enough": true,
+      "max_abs_change_c": 8,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 59,
+      "ticker": "KXDELEC-GOV-SHUTDOWN-JAN"
+     }
+    ],
+    "mean_abs_drift_c_per_h": 1.0,
+    "mean_half_life_s": null,
+    "mean_jumps": 0.0,
+    "mean_realized_vol": 0.0,
+    "n_enough": 1,
+    "n_markets": 1
+   },
+   "sports-fullgame": {
+    "enough": true,
+    "markets": [
+     {
+      "ar1": 0.0,
+      "change_mean_c": -12.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": -1.5,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 32,
+      "enough": true,
+      "max_abs_change_c": 12,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 1,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 44,
+      "ticker": "KXDNCAAM-KAN-DUKE-WIN"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": -8.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": -1.0,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 47,
+      "enough": true,
+      "max_abs_change_c": 8,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 55,
+      "ticker": "KXDNCAAM-UCON-HOU-WIN"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": -5.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": -0.625,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 50,
+      "enough": true,
+      "max_abs_change_c": 5,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 55,
+      "ticker": "KXDNCAAW-IOWA-SC-WIN"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": 4.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 0.5,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 58,
+      "enough": true,
+      "max_abs_change_c": 4,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 54,
+      "ticker": "KXDNCAAW-SC-IOWA-WIN"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": 2.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 0.25,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 63,
+      "enough": true,
+      "max_abs_change_c": 2,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 61,
+      "ticker": "KXDNCAAM-DUKE-KAN-WIN"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": -1.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": -0.125,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 46,
+      "enough": true,
+      "max_abs_change_c": 1,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 47,
+      "ticker": "KXDNCAAM-HOU-UCON-WIN"
+     }
+    ],
+    "mean_abs_drift_c_per_h": 0.667,
+    "mean_half_life_s": null,
+    "mean_jumps": 0.17,
+    "mean_realized_vol": 0.0,
+    "n_enough": 6,
+    "n_markets": 18
+   },
+   "weather": {
+    "enough": true,
+    "markets": [
+     {
+      "ar1": 0.0,
+      "change_mean_c": 21.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 2.625,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 85,
+      "enough": true,
+      "max_abs_change_c": 21,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 1,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 64,
+      "ticker": "KXDWX-MIA-HIGH"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": 18.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 2.25,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 39,
+      "enough": true,
+      "max_abs_change_c": 18,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 1,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 21,
+      "ticker": "KXDWX-HOU-HIGH"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": 16.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 2.0,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 71,
+      "enough": true,
+      "max_abs_change_c": 16,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 1,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 55,
+      "ticker": "KXDWX-LAX-HIGH"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": -16.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": -2.0,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 31,
+      "enough": true,
+      "max_abs_change_c": 16,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 1,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 47,
+      "ticker": "KXDWX-NYC-HIGH"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": 9.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 1.125,
+      "duration_h": 8.0,
+      "duration_s": 28800,
+      "end_price_c": 30,
+      "enough": true,
+      "max_abs_change_c": 9,
+      "mean_reversion_half_life_s": null,
+      "n": 2,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 21,
+      "ticker": "KXDWX-CHI-HIGH"
+     }
+    ],
+    "mean_abs_drift_c_per_h": 2.0,
+    "mean_half_life_s": null,
+    "mean_jumps": 0.8,
+    "mean_realized_vol": 0.0,
+    "n_enough": 5,
+    "n_markets": 5
+   }
+  },
+  "convergence": [
+   {
+    "bucket_h_to_settlement": "0-1h",
+    "mean_distance_from_extremes_c": 34.5,
+    "mean_price_c": 47.5,
+    "n": 2
+   },
+   {
+    "bucket_h_to_settlement": "1-3h",
+    "mean_distance_from_extremes_c": 46.25,
+    "mean_price_c": 50.2,
+    "n": 4
+   },
+   {
+    "bucket_h_to_settlement": "3-6h",
+    "mean_distance_from_extremes_c": 37.25,
+    "mean_price_c": 54.2,
+    "n": 12
+   },
+   {
+    "bucket_h_to_settlement": "6-12h",
+    "mean_distance_from_extremes_c": 43.08,
+    "mean_price_c": 51.1,
+    "n": 12
+   },
+   {
+    "bucket_h_to_settlement": ">12h",
+    "mean_distance_from_extremes_c": 39.05,
+    "mean_price_c": 48.1,
+    "n": 19
+   }
+  ]
+ },
+ "weather": []
+}

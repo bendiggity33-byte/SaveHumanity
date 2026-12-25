@@ -1,0 +1,21 @@
+{
+ "content_hash": "7fa69ff71e5a4e26911d7dcd275d21229cfeda066ffa8189f1bc2d199f31e921",
+ "definition": {
+  "entry_thresholds": {
+   "max_abs_revision_f": 6.0,
+   "min_edge_c": 5.0,
+   "min_gate_pass_ratio": 0.75
+  },
+  "event_type": "weather",
+  "exit_rules": "Hold to settlement (observed daily high verifies the contract).",
+  "id": "S3-weather-revision-value",
+  "name": "Weather forecast-revision value",
+  "settlement_rule": "Contract resolves YES iff the official observed daily high at the settlement station is >= the threshold.",
+  "signal": "Bias-corrected NWS-style forecast distribution vs stale market price on high-temperature threshold markets; revision path and underreaction metrics corroborate the edge.",
+  "sizing": "1-unit confidence value betting as S1, weather calibration slope.",
+  "status": "active",
+  "universe": "Kalshi demo weather daily-high threshold markets (NYC, CHI, MIA, LAX, HOU)."
+ },
+ "frozen_at_s": 1798234645,
+ "session": "arena-c3c1f71f-savehumanity"
+}

@@ -1,0 +1,138 @@
+{
+  "_provenance": {
+    "source": "seed",
+    "note": "Injury report index shape. Live runs store the actual NBA injury PDF bytes per revision (sha256 + bytes) and diff consecutive revisions. Player statuses below are illustrative seed rows, labelled seed_fallback, and are never marked verified.",
+    "seed_fallback": true
+  },
+  "revision_time": null,
+  "retrieval_time": 1798238628.5559013,
+  "reports": [
+    {
+      "sha256": "c28bd7cd990f3b61496cbd1ed23eda631195d4f97623ccb024e64758cb9cc528",
+      "bytes": 1047,
+      "revision_time": null,
+      "retrieval_time": 1798233548.3443437,
+      "stored_at": 1798233548.3445528
+    },
+    {
+      "sha256": "58efc1b78fdc83aa45a5141f17501e7f3f3f09a27e16fd928f27c3a80440a88e",
+      "bytes": 1248,
+      "revision_time": null,
+      "retrieval_time": 1798233945.503679,
+      "stored_at": 1798233945.503903
+    },
+    {
+      "sha256": "68c4e900dfea3f9e0479136196e731adebfd669efe34f9be26f5794d24a9dc9f",
+      "bytes": 1434,
+      "revision_time": null,
+      "retrieval_time": 1798234156.134409,
+      "stored_at": 1798234156.1346912
+    },
+    {
+      "sha256": "5aeabd9f7972115791f3d9b237b3c1d4ac4f4bbecd8782509a25a17702e7e8a5",
+      "bytes": 1622,
+      "revision_time": null,
+      "retrieval_time": 1798234820.3994808,
+      "stored_at": 1798234820.3997598
+    },
+    {
+      "sha256": "8369927150fe8d57a9692fc09245ed08ff2128373f8f274a63a848d4b5607a4a",
+      "bytes": 1812,
+      "revision_time": null,
+      "retrieval_time": 1798235071.1875832,
+      "stored_at": 1798235071.1878815
+    },
+    {
+      "sha256": "662272f30a52ab2256973efdba193ec27b5c0f0159f27934dc0faa3b04d8bc14",
+      "bytes": 2001,
+      "revision_time": null,
+      "retrieval_time": 1798235467.5953605,
+      "stored_at": 1798235467.5955982
+    },
+    {
+      "sha256": "95e33769ac2bf2e28bb257114459cab4fb430bd1b8796a57cc7da1a3b49bfb1f",
+      "bytes": 2190,
+      "revision_time": null,
+      "retrieval_time": 1798236647.8748817,
+      "stored_at": 1798236647.8751795
+    },
+    {
+      "sha256": "edef4f278ccea11cf791c11b9befcb7eda20cd2bf1b88e5bed02c762f62b1c15",
+      "bytes": 2379,
+      "revision_time": null,
+      "retrieval_time": 1798237235.4230258,
+      "stored_at": 1798237235.4233525
+    },
+    {
+      "sha256": "9b52083b6f4fa44cd95be5495d9bdd2a7a98b9938a77a39173275eb74ec85a48",
+      "bytes": 2568,
+      "revision_time": null,
+      "retrieval_time": 1798237737.2143874,
+      "stored_at": 1798237737.214672
+    },
+    {
+      "sha256": "e1f1945dc14281ffa69b627325c6c0d8140765f6fb9ed50d32e504e54575df92",
+      "bytes": 2756,
+      "revision_time": null,
+      "retrieval_time": 1798238131.6076958,
+      "stored_at": 1798238131.607993
+    },
+    {
+      "sha256": "f78b4a112f98f5f82aca4e9f29b994bc79f2c3fb9d65d721de7ff0500e051e6e",
+      "bytes": 2944,
+      "revision_time": null,
+      "retrieval_time": 1798238628.5559013,
+      "stored_at": 1798238628.5562072
+    }
+  ],
+  "players": [
+    {
+      "name": "J. Tatum",
+      "team": "BOS",
+      "status": "active",
+      "minutes_share": 0.86
+    },
+    {
+      "name": "J. Brunson",
+      "team": "NYK",
+      "status": "questionable",
+      "minutes_share": 0.84
+    },
+    {
+      "name": "L. Doncic",
+      "team": "LAL",
+      "status": "active",
+      "minutes_share": 0.9
+    },
+    {
+      "name": "S. Curry",
+      "team": "GSW",
+      "status": "active",
+      "minutes_share": 0.82
+    },
+    {
+      "name": "N. Jokic",
+      "team": "DEN",
+      "status": "active",
+      "minutes_share": 0.88
+    },
+    {
+      "name": "D. Booker",
+      "team": "PHX",
+      "status": "doubtful",
+      "minutes_share": 0.83
+    },
+    {
+      "name": "B. Adebayo",
+      "team": "MIA",
+      "status": "active",
+      "minutes_share": 0.81
+    },
+    {
+      "name": "G. Antetokounmpo",
+      "team": "MIL",
+      "status": "active",
+      "minutes_share": 0.87
+    }
+  ]
+}

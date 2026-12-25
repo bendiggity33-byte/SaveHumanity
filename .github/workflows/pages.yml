@@ -1,26 +1,16 @@
-name: Deploy dashboard to GitHub Pages
-
-# Publishes docs/ (index.html + data/dashboard_latest.json) so the
-# projection-vs-bet dashboard is shareable via a plain URL.
-# One-time: Settings -> Pages -> Source: GitHub Actions.
-
+name: pages
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - ".github/workflows/pages.yml"
-
+    branches: ["main"]
+    paths: ["docs/**", ".github/workflows/pages.yml"]
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
-  cancel-in-progress: false
-
+  cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest

@@ -1,155 +1,77 @@
-"""Tamper-evident, hash-chained ledger + trade decision log.
+"""Tamper-evident hash-chained ledger + strategy pre-registrations.
 
-Design:
-  * Append-only JSONL. Each entry embeds ``prev_hash`` and its own ``hash``
-    = sha256(prev_hash + canonical_json(entry-minus-hash)). Any edit,
-    deletion or reordering breaks verification — this is the audit trail.
-  * Picks are *published* (hash written) before tip-off/start and *settled*
-    afterwards; ``verify()`` re-checks the whole chain and pairings.
-  * Every evaluated opportunity is logged — accepted AND rejected, with the
-    full gate reasoning — because rejections are training data.
-  * Duplicate-order prevention: ``client_order_id`` is a deterministic UUIDv5
-    derived from (strategy, ticker, side, price, sizing-input-hash). Before
-    any order is sent we check the ledger; a repeat id means "already tried"
-    and the order is NOT resent.
-"""
+Every published pick is hashed and appended BEFORE tip-off (ts recorded);
+after settlement the chain is re-verified end-to-end. Any edit, deletion or
+reordering breaks the chain and ``verify_chain`` reports the first bad seq.
+Pre-registration freezes signal/thresholds/universe/settlement-rule per
+strategy before its first bet; the frozen payload hash is stored with the
+strategy so later threshold edits are detectable."""
 from __future__ import annotations
 
-import csv
 import hashlib
 import json
 import time
-import uuid
-from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
-from pathlib import Path
-from typing import Any, Iterable
-
-from .unique_names import unique_name
 
 GENESIS = "0" * 64
-LEDGER_NAME = "LEDGER.jsonl"
 
 
-def _canonical(payload: dict) -> str:
-    return json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
+def _entry_hash(prev_hash: str, ts: float, kind: str, payload: str) -> str:
+    material = f"{prev_hash}|{ts:.6f}|{kind}|{payload}".encode("utf-8")
+    return hashlib.sha256(material).hexdigest()
 
 
-def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+def append_entry(conn, kind: str, payload_obj, ts: float | None = None) -> dict:
+    ts = time.time() if ts is None else ts
+    payload = json.dumps(payload_obj, sort_keys=True, default=str)
+    last = conn.execute("SELECT entry_hash FROM ledger ORDER BY seq DESC LIMIT 1").fetchone()
+    prev = last["entry_hash"] if last else GENESIS
+    h = _entry_hash(prev, ts, kind, payload)
+    cur = conn.execute(
+        "INSERT INTO ledger(ts,kind,payload,prev_hash,entry_hash) VALUES(?,?,?,?,?)",
+        (ts, kind, payload, prev, h))
+    conn.commit()
+    return {"seq": cur.lastrowid, "ts": ts, "kind": kind, "payload": payload,
+            "prev_hash": prev, "entry_hash": h}
 
 
-class Ledger:
-    def __init__(self, directory: Path):
-        self.directory = Path(directory)
-        self.directory.mkdir(parents=True, exist_ok=True)
-        self.path = self.directory / LEDGER_NAME
-        self.tip = GENESIS
-        self.entries: list[dict] = []
-        if self.path.exists():
-            for line in self.path.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    self.entries.append(json.loads(line))
-            if self.entries:
-                self.tip = self.entries[-1]["hash"]
-
-    # -- core append -------------------------------------------------------
-    def append(self, entry_type: str, payload: dict[str, Any]) -> dict:
-        entry = {
-            "seq": len(self.entries),
-            "ts": _now_iso(),
-            "ts_s": int(time.time()),
-            "type": entry_type,
-            "payload": payload,
-            "prev_hash": self.tip,
-        }
-        entry["hash"] = hashlib.sha256(
-            (self.tip + _canonical(entry)).encode("utf-8")).hexdigest()
-        with self.path.open("a", encoding="utf-8") as fh:
-            fh.write(_canonical(entry) + "\n")
-        self.entries.append(entry)
-        self.tip = entry["hash"]
-        return entry
-
-    # -- verification ------------------------------------------------------
-    def verify(self) -> dict:
-        prev = GENESIS
-        problems: list[str] = []
-        for i, entry in enumerate(self.entries):
-            body = {k: v for k, v in entry.items() if k != "hash"}
-            expected = hashlib.sha256(
-                (prev + _canonical(body)).encode("utf-8")).hexdigest()
-            if entry.get("prev_hash") != prev:
-                problems.append(f"seq {i}: prev_hash mismatch")
-            if entry.get("hash") != expected:
-                problems.append(f"seq {i}: hash mismatch (tamper-evident check failed)")
-            prev = entry.get("hash", prev)
-        published = {e["payload"].get("pick_id") for e in self.entries if e["type"] == "PICK_PUBLISHED"}
-        settled = {e["payload"].get("pick_id") for e in self.entries if e["type"] == "PICK_SETTLED"}
-        return {
-            "ok": not problems,
-            "entries": len(self.entries),
-            "tip_hash": self.tip,
-            "problems": problems,
-            "picks_published": len(published),
-            "picks_settled": len(settled),
-            "unsettled_picks": sorted(p for p in published - settled if p),
-        }
-
-    # -- typed helpers -----------------------------------------------------
-    def publish_pick(self, pick: dict[str, Any]) -> dict:
-        """Hash-stamp a pick BEFORE the event starts (tamper-evident)."""
-        pick = dict(pick)
-        pick.setdefault("pick_id", hashlib.sha256(
-            _canonical({k: pick[k] for k in sorted(pick)}).encode()).hexdigest()[:24])
-        return self.append("PICK_PUBLISHED", pick)
-
-    def settle_pick(self, pick_id: str, outcome: dict[str, Any]) -> dict:
-        return self.append("PICK_SETTLED", {"pick_id": pick_id, **outcome})
-
-    def log_evaluation(self, decision: dict[str, Any]) -> dict:
-        return self.append("EVALUATION", decision)
-
-    def log_order_attempt(self, attempt: dict[str, Any]) -> dict:
-        return self.append("ORDER_ATTEMPT", attempt)
-
-    def log_data_fetch(self, fetch: dict[str, Any]) -> dict:
-        return self.append("DATA_FETCH", fetch)
-
-    def log_finding(self, finding: dict[str, Any]) -> dict:
-        return self.append("FINDING", finding)
-
-    def seen_client_order_ids(self) -> set[str]:
-        return {e["payload"].get("client_order_id")
-                for e in self.entries if e["type"] == "ORDER_ATTEMPT"} - {None}
-
-    def evaluations(self) -> list[dict]:
-        return [e["payload"] for e in self.entries if e["type"] == "EVALUATION"]
+def verify_chain(conn) -> dict:
+    """Recompute every hash. Returns {ok, entries, first_bad_seq, reason}."""
+    rows = conn.execute("SELECT * FROM ledger ORDER BY seq ASC").fetchall()
+    prev = GENESIS
+    for r in rows:
+        if r["prev_hash"] != prev:
+            return {"ok": False, "entries": len(rows), "first_bad_seq": r["seq"],
+                    "reason": f"prev_hash mismatch at seq {r['seq']}"}
+        expect = _entry_hash(r["prev_hash"], r["ts"], r["kind"], r["payload"])
+        if expect != r["entry_hash"]:
+            return {"ok": False, "entries": len(rows), "first_bad_seq": r["seq"],
+                    "reason": f"entry_hash mismatch at seq {r['seq']}"}
+        prev = r["entry_hash"]
+    return {"ok": True, "entries": len(rows), "first_bad_seq": None, "reason": ""}
 
 
-def deterministic_client_order_id(strategy_id: str, ticker: str, side: str,
-                                  price_dollars: str, sizing_key: str) -> str:
-    """UUIDv5 idempotency key — same intent ⇒ same id ⇒ deduped locally."""
-    ns = uuid.UUID("9f1c6d2a-53e7-4f0a-b8d3-5a6c7e8f9012")
-    return str(uuid.uuid5(ns, f"{strategy_id}|{ticker}|{side}|{price_dollars}|{sizing_key}"))
+def freeze_preregistration(conn, strategy_id: str, spec: dict) -> dict:
+    payload = json.dumps(spec, sort_keys=True, default=str)
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    existing = conn.execute(
+        "SELECT payload_sha256 FROM preregistrations WHERE strategy_id=?",
+        (strategy_id,)).fetchone()
+    if existing and existing["payload_sha256"] != digest:
+        raise ValueError(
+            f"strategy {strategy_id!r} already frozen with a different spec; "
+            "create a new strategy_id for changed thresholds (versioned strategies).")
+    ts = time.time()
+    conn.execute(
+        "INSERT OR REPLACE INTO preregistrations(strategy_id,frozen_at,payload,payload_sha256) "
+        "VALUES(?,?,?,?)", (strategy_id, ts, payload, digest))
+    conn.commit()
+    append_entry(conn, "preregistration", {"strategy_id": strategy_id, "sha256": digest}, ts=ts)
+    return {"strategy_id": strategy_id, "frozen_at": ts, "sha256": digest}
 
 
-def write_trades_csv(evaluations: Iterable[dict], directory: Path) -> Path:
-    """Flat CSV mirror of every evaluated/placed trade for spreadsheet review."""
-    directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
-    out = directory / unique_name("data/TRADE_LOG.csv")
-    rows = list(evaluations)
-    fields = ["ts", "strategy_id", "event_label", "ticker", "decision", "side",
-              "model_prob", "market_prob", "edge", "ev_per_contract",
-              "units", "contracts", "price_dollars", "gate_pass_fraction",
-              "reasoning_summary"]
-    with out.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
-        writer.writeheader()
-        for r in rows:
-            writer.writerow({
-                **r,
-                "reasoning_summary": "; ".join(r.get("gate_summary", []))[:500],
-            })
-    return out
+def publish_pick_hash(conn, pick: dict) -> dict:
+    """Hash a pick and append it to the ledger BEFORE the event starts."""
+    digest = hashlib.sha256(
+        json.dumps(pick, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+    entry = append_entry(conn, "pick", {"pick_sha256": digest, **pick})
+    return {"pick_sha256": digest, **entry}

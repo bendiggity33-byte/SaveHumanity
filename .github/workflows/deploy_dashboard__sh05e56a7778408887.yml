@@ -1,0 +1,24 @@
+name: Deploy Dashboard (GitHub Pages)
+# UID: deploy_dashboard__sh05e56a7778408887 — requires Settings > Pages > GitHub Actions (Issue #1).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["dashboard/**", "data/**", "reports/**", ".github/workflows/deploy_dashboard__sh05e56a7778408887.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+environment:
+  name: github-pages
+  url: ${{ steps.deployment.outputs.page_url }}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: "dashboard" }
+      - id: deployment
+        uses: actions/deploy-pages@v4

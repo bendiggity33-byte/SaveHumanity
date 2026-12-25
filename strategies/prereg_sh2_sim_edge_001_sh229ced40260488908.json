@@ -1,0 +1,26 @@
+{
+  "entry": "buy YES when gates pass >=75% incl. hard G10; side priced from sim prob",
+  "estimators": "A fundamentals (HA pinned to measured home-win rate) + B market-anchored OOS-weighted",
+  "exit": "hold to settlement (binary contracts); exit early only on >=$0.10 adverse jump with G2 edge gone",
+  "preregistered_at_epoch": 1798233711.8740435,
+  "preregistration_sha256": "0a63776744916b765c8b18dbdd84192cf6012c1f6df67665be9a76ae92fb1168",
+  "settlement_rule": "official final score (ESPN summary/result feed) determines YES/NO; tie/no-contest follows the Kalshi market settlement text recorded at entry",
+  "signal": "Monte-Carlo full-game win prob (Estimator A margin model) minus Kalshi yes price >= +0.04",
+  "sizing": "standardized_1unit_confidence_v1 (see core_sizing)",
+  "strategy_id": "SH2-SIM-EDGE-001",
+  "thresholds": {
+    "disagree_max": 0.12,
+    "edge_min": 0.04,
+    "gate_pass_fraction": 0.75,
+    "luck_z_max": 2.0,
+    "mc_n": 10000,
+    "mc_se_max": 0.01
+  },
+  "universe": [
+    "NBA",
+    "NFL",
+    "NCAAF",
+    "NCAAMB",
+    "NCAAWB"
+  ]
+}

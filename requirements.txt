@@ -1,4 +1,7 @@
-# SaveHumanity runtime dependencies. The core pipeline is stdlib-only except
-# Kalshi request signing (Ed25519/RSA-PSS), which needs `cryptography`.
-# GitHub Actions workflows install this file before every run.
-cryptography>=42.0
+# Runtime deps for both merged implementations (savehumanity/ and src/ trees).
+# The arena/814a7b9c pack also runs on the stdlib alone; cryptography enables
+# in-process Ed25519/RSA signing (openssl CLI fallback otherwise).
+cryptography>=42.0.0
+requests>=2.31.0
+websockets>=12.0
+pytest>=8.0.0

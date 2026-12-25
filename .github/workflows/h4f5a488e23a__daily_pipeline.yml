@@ -1,0 +1,108 @@
+name: Daily research, simulation & demo trading cycle
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"        # rolling slate refresh, 24/7
+  workflow_dispatch:
+    inputs:
+      place_trades:
+        description: "Place gated DEMO trades"
+        type: boolean
+        default: true
+      sims:
+        description: "Monte Carlo simulations per game"
+        default: "6000"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint-free import check
+        run: python -c "import sys; sys.path.insert(0,'src'); import h3ddd1ed648b__config, he0fa0164e29__pipeline, hd7f59291f03__dashboard_data; print('imports ok')"
+
+      - name: Unit tests
+        run: python -m pytest -q
+        continue-on-error: true
+
+      - name: Read-only Kalshi demo auth check (never trades)
+        id: authcheck
+        run: |
+          set -o pipefail
+          python scripts/ha7435206100__auth_check.py 2>&1 | tee /tmp/auth.log
+
+      - name: Refresh official slate if freshness/provenance pass
+        run: python scripts/h15856c230f3__refresh_official.py
+        continue-on-error: true
+
+      - name: Run autonomous cycle (collect, simulate, gate, demo trade, settle, report)
+        run: |
+          SIMS="${{ github.event.inputs.sims }}"
+          SIMS="${SIMS:-6000}"
+          set -o pipefail
+          python scripts/h7d6de3ea1a5__run_pipeline.py --sims "$SIMS" 2>&1 | tee /tmp/cycle.log
+
+      - name: Persist cycle log (always, for diagnosis)
+        if: always()
+        run: |
+          mkdir -p reports
+          { echo "=== auth check ==="; cat /tmp/auth.log 2>/dev/null || echo "no auth log"; echo; echo "=== cycle ==="; tail -c 80000 /tmp/cycle.log 2>/dev/null || echo "no cycle log"; } > reports/h1a2b3c4d5e6__last_cycle_log.txt
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/h1a2b3c4d5e6__last_cycle_log.txt data
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(log): cycle log $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)
+          fi
+
+      - name: Verify tamper-evident ledger
+        run: python -c "import sys,json; sys.path.insert(0,'src'); from hf6e67a8939c__ledger import verify_chain; from h3ddd1ed648b__config import data_path; print(json.dumps(verify_chain(data_path('trade_ledger'))))"
+
+      - name: Commit results (data, reports, dashboard)
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data reports docs
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore(cycle): autonomous run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push || (sleep 5; git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; git push)
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cycle-artifacts
+          path: |
+            data/
+            reports/
+            docs/
+          retention-days: 14

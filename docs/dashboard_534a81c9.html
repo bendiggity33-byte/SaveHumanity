@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveHumanity — Trade Analysis &amp; Strategy Research Dashboard</title>
+<style>
+  :root{--bg:#0f1419;--panel:#171e26;--ink:#e6edf3;--mut:#9fb0c3;--acc:#2f81f7;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--line:#2a3644}
+  *{box-sizing:border-box} body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:20px 28px;border-bottom:1px solid var(--line)}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:26px 0 8px} h3{font-size:15px;margin:16px 0 6px}
+  main{max-width:1180px;margin:0 auto;padding:8px 28px 60px}
+  .mut{color:var(--mut)} .small{font-size:12.5px}
+  .banner{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 14px;margin:14px 0}
+  .bet-banner{border:1px solid var(--bad);color:#ffb4ae;border-radius:8px;padding:10px 14px;margin:14px 0}
+  .proj-banner{border:1px solid var(--ok);color:#a5e8ae;border-radius:8px;padding:10px 14px;margin:14px 0}
+  table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--panel)}
+  .pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}.na{color:var(--mut)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+  nav a{color:var(--acc);margin-right:14px;text-decoration:none}
+  details{margin:8px 0} summary{cursor:pointer;color:var(--acc)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi b{font-size:20px;display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1>SaveHumanity — Trade Analysis &amp; Strategy Research</h1>
+  <div class="mut small" id="meta">Loading dashboard data…</div>
+  <nav class="small" style="margin-top:8px">
+    <a href="#trade-analysis">Trade Analysis (main)</a><a href="#projection">Projections</a>
+    <a href="#bets">Bets (gated)</a><a href="#injuries">Injuries</a><a href="#parlays">Parlays</a>
+    <a href="#weather">Weather</a><a href="#tracking">Price×Time</a><a href="#portfolio">Portfolio</a>
+    <a href="#suggestions">Suggestions</a><a href="#limitations">Limitations</a>
+  </nav>
+</header>
+<main>
+  <div id="mode-banner"></div>
+
+  <h2 id="overview">Overview</h2>
+  <div class="grid" id="overview-grid"></div>
+
+  <h2 id="trade-analysis">Trade Analysis &amp; Strategy ROI (primary surface)</h2>
+  <p class="mut small">Every evaluation — accepted and rejected — with gate reasoning. Rankings below are
+  measured from settled trades only; small samples are labelled, not hidden.</p>
+  <div id="rankings"></div>
+  <div id="records"></div>
+
+  <h2 id="projection">Projection surface — safe to publish now</h2>
+  <div class="proj-banner small">PROJECTIONS ONLY: model probabilities from two independent estimators.
+  Headline = estimator disagreement; blend shown underneath. Nothing on this surface is a bet.</div>
+  <div id="projections"></div>
+
+  <h2 id="bets">Bet surface — gated (≥75% of applicable gates)</h2>
+  <div class="bet-banner small">GATED BETS ONLY: decisions that passed the gate policy (incl. the G10
+  demo-only/no-duplicate hard block). Orders are dry-run unless the run was live-demo with credentials.
+  This surface is never merged with projections above.</div>
+  <div id="bets"></div>
+
+  <h2 id="injuries">Injuries</h2>
+  <div id="injuries"></div>
+
+  <h2 id="parlays">Daily parlay builder (9-of-10 legs)</h2>
+  <div id="parlays"></div>
+  <h3>Player props — price/time detail</h3>
+  <div id="props"></div>
+
+  <h2 id="weather">Weather markets</h2>
+  <div id="weather" class="card"></div>
+
+  <h2 id="tracking">Live tracking — price as a function of time</h2>
+  <div id="tracking"></div>
+
+  <h2 id="portfolio">Portfolio (Kalshi demo)</h2>
+  <div id="portfolio" class="card"></div>
+
+  <h2 id="ledger">Tamper-evident ledger</h2>
+  <div id="ledger" class="card"></div>
+
+  <h2 id="strategies">Strategy pre-registrations (frozen before first bet)</h2>
+  <div id="strategies"></div>
+
+  <h2 id="suggestions">Suggestions &amp; self-improvement log</h2>
+  <div id="suggestions"></div>
+
+  <h2>Open questions to answer</h2>
+  <div id="questions"></div>
+
+  <h2 id="limitations">Limitations &amp; flagged for review</h2>
+  <div id="limitations"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"n/a").replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const f=(v,n=3)=>v==null?"n/a":Number(v).toFixed(n);
+function table(headers,rows){return "<table><thead><tr>"+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+
+  rows.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</tbody></table>"}
+function gateTable(gates){if(!gates)return "";
+  return table(["Gate","Name","Status","Reasoning"],gates.map(g=>[g.gate_id,g.name,
+    g.status,g.reasoning]));}
+function recordCard(r){
+  const pnl=r.pnl&&r.pnl.settled?`Settled PnL $${f(r.pnl.pnl_dollars,2)} · ROI ${f(r.pnl.roi)}`:"Unsettled / pending verified final";
+  return `<div class="card"><b>${esc(r.event_label)}</b> — ${esc(r.decision)}<br>
+  <span class="small mut">${esc(r.strategy_id)} · ${esc(r.event_family)} · side=${esc(r.side)} ·
+  model=${f(r.model_prob)} market=${f(r.market_prob)} edge=${f(r.edge)} EV=$${f(r.ev_per_contract,4)} ·
+  price=$${f(r.price_dollars,2)} units=${f(r.units,2)} contracts=${esc(r.contracts)} ·
+  disagreement=${f(r.estimator_disagreement)} · pass ${esc(r.passed_gates)}/${esc(r.applicable_gates)} (${f(r.gate_pass_fraction,2)})<br>
+  ${esc(pnl)}${r.order_status?" · order: "+esc(r.order_status):""}</span>${gateTable(r.gates)}</div>`}
+async function load(){
+  // dashboard.json filename carries a unique prefix; discover it from the known index the pipeline writes.
+  const candidates = window.__DASHBOARD_JSON__ ? [window.__DASHBOARD_JSON__] : [];
+  let data=null, used="";
+  // The pipeline writes exactly one dashboard.json; list via fetch of manifest if present, else try directory-known names.
+  for(const u of candidates){try{const r=await fetch(u);if(r.ok){data=await r.json();used=u;break}}catch(e){}}
+  if(!data){
+    // Fallback: the static copy name (pipeline also writes dashboard_latest.json alias-free discovery below)
+    try{const r=await fetch("data/dashboard_latest.json");if(r.ok){data=await r.json();used="data/dashboard_latest.json"}}catch(e){}
+  }
+  if(!data){$("meta").textContent="Dashboard data not found yet — run: python3 -m savehumanity.pipeline --mode sample (or live).";return}
+  $("meta").textContent=`Generated ${esc(data.generated_at)} · mode ${esc(data.mode)} · source ${esc(used)}`;
+  $("mode-banner").innerHTML=`<div class="banner small"><b>${esc(data.mode)}:</b> ${esc(data.mode_note)} Demo-only system — no real-money orders are ever placed.</div>`;
+  const o=data.overview;
+  $("overview-grid").innerHTML=[["Evaluations",o.evaluations],["Gate-passing trades",o.trades_placed_gated],
+    ["Rejections logged",o.rejections],["Settled",o.settled],["Ledger OK",o.ledger_ok?"YES":"CHECK"],
+    ["Ledger tip",String(o.ledger_tip||"").slice(0,12)+"…"]]
+    .map(([k,v])=>`<div class="kpi"><span class="mut small">${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+  const ta=data.trade_analysis;
+  let html="<h3>Strategy ranking (settled ROI)</h3>";
+  html+=table(["Strategy","Evals","Settled","Win rate","PnL $","ROI"],
+    (ta.strategy_ranking||[]).map(s=>[s.strategy_id,s.n,s.settled,f(s.win_rate,2),f(s.pnl,2),f(s.roi)]));
+  html+="<h3>Event-type ranking</h3>";
+  html+=table(["Event family","Evals","Settled","Win rate","PnL $","ROI"],
+    (ta.event_type_ranking||[]).map(s=>[s.event_family,s.n,s.settled,f(s.win_rate,2),f(s.pnl,2),f(s.roi)]));
+  html+="<h3>Best settled trades</h3>";
+  html+=(ta.best_trades||[]).length?table(["Event","Strategy","Side","Price $","Contracts","PnL $","ROI"],
+    ta.best_trades.slice(0,15).map(t=>[t.event_label,t.strategy_id,t.side,f(t.price_dollars,2),t.contracts,f(t.pnl_dollars,2),f(t.roi)]))
+    :'<p class="mut">No settled trades yet.</p>';
+  html+=`<p class="small">Calibration: n=${esc((ta.calibration||{}).n)} · log-loss=${f((ta.calibration||{}).log_loss,4)} ·
+         mean error=${f((ta.calibration||{}).mean_error)} · Pearson(gate pass, win)=${f(ta.gate_win_correlation)}</p>`;
+  $("rankings").innerHTML=html;
+  $("records").innerHTML="<h3>All evaluations (accepted + rejected, full reasoning)</h3>"+(ta.records||[]).map(recordCard).join("");
+  // PROJECTION surface (separate)
+  $("projections").innerHTML=(data.projection_surface||[]).map(p=>`<div class="card">
+    <b>${esc(p.event_label)}</b><br><span class="small mut">
+    P<sub>A</sub>=${f(p.p_home_a)} · P<sub>B</sub>=${f(p.p_home_b)} ·
+    <b>disagreement=${f(p.disagreement)} (${esc(p.confidence_tier)})</b> · blend underneath=${f(p.p_home_blend_underneath)} ·
+    market=${f(p.market&&p.market.p_home)} · HCA pinned=${f(p.home_court_points_pinned,2)} pts ·
+    luck z: home ${f(p.luck_z_home,2)} / away ${f(p.luck_z_away,2)} ·
+    price $${f(p.market&&p.market.price_dollars,2)} @ ${esc(p.market&&p.market.ts_s)}s (${esc(p.market&&p.market.ts)})</span></div>`).join("")
+    ||'<p class="mut">No projections in this run.</p>';
+  // BET surface (separate, gated only)
+  $("bets").innerHTML=(data.bet_surface_gated_only||[]).map(recordCard).join("")||'<p class="mut">No gate-passing bets in this run.</p>';
+  const inj=data.injuries||{};
+  $("injuries").innerHTML=`<div class="card"><b>Banner:</b> ${esc(inj.banner)}<br>
+    <span class="small">Report revision time: <b>${esc(inj.revision_time)}</b> · Retrieved at: <b>${esc(inj.retrieved_at)}</b> ·
+    Source: ${esc(inj.source_url)}</span>
+    ${table(["Player","From","To"],(inj.status_changes||[]).map(c=>[c.player,c.from,c.to]))}</div>`;
+  $("parlays").innerHTML=(data.parlays||[]).map(p=>`<div class="card">Legs=${esc(p.n_legs)} ·
+    P(all hit, copula)=<b>${f(p.p_copula)}</b> vs naive product=${f(p.p_naive_product_all_hit)} ·
+    mean rho=${f(p.rho_mean_off_diagonal)}<br><span class="small">${esc(p.rho_assumption||p.note||"")}</span>
+    ${table(["Player","Stat","Line","Clears/10","Sim P(over)"],(p.legs||[]).map(l=>[l.player,l.stat,l.line,l.clears_last_10,f(l.sim_p_over)]))}</div>`).join("")
+    ||'<p class="mut">No parlay legs cleared the 9-of-10 bar in this run.</p>';
+  $("props").innerHTML=table(["Player","Team","Stat","Line","Clears","Sim P(over)","Market $","ts_s","Time"],
+    (data.props||[]).map(p=>[p.player,p.team,p.stat,p.line,p.clears_last_10,f(p.sim_p_over),f(p.market_price,2),p.ts_s,p.ts]));
+  $("weather").innerHTML=`<p>${esc((data.weather||{}).note||"")}</p><pre style="white-space:pre-wrap" class="small">${esc((data.weather||{}).markdown||"")}</pre>`;
+  const tr=data.tracking||{};
+  $("tracking").innerHTML=tr.mode?`<p class="mut">${esc(tr.mode)} — live tick series appear here in live mode (price USD vs epoch seconds, ≥$0.10 jumps flagged with news links).</p>`
+    :Object.entries(tr).map(([t,s])=>`<div class="card"><b>${esc(t)}</b> ticks=${esc(s.stats&&s.stats.ticks)} resolved=${esc(s.resolution||"open")}
+      <details><summary>${(s.jumps||[]).length} jumps ≥$0.10</summary>${table(["From $","To $","Δ","Window s","News"],
+      (s.jumps||[]).map(j=>[f(j.from_price,2),f(j.to_price,2),f(j.delta,2),j.window_seconds,j.news_search_url?`<a href="${esc(j.news_search_url)}" target="_blank" rel="noopener">search coverage</a>`:""]))}</details></div>`).join("");
+  $("portfolio").innerHTML=`<pre style="white-space:pre-wrap" class="small">${esc(JSON.stringify(data.portfolio||{},null,2).slice(0,2500))}</pre>`;
+  const lg=data.ledger||{};
+  $("ledger").innerHTML=`Chain verification: <b>${lg.ok?"OK":"FAILED"}</b> · entries=${esc(lg.entries)} · tip=<code>${esc(lg.tip_hash)}</code> ·
+    picks published=${esc(lg.picks_published)} settled=${esc(lg.picks_settled)} unsettled=${esc(JSON.stringify(lg.unsettled_picks||[]))}`;
+  $("strategies").innerHTML=(data.strategies||[]).map(s=>`<details><summary>${esc(s.strategy_id)} v${esc(s.version)}</summary>
+    <p class="small">Hypothesis: ${esc(s.hypothesis)}<br>Universe: ${esc(s.universe)}<br>Signal: ${esc(s.signal)}<br>
+    Settlement: ${esc(s.settlement_rule)}<br>Pre-registration SHA-256: <code>${esc(s.preregistration_sha256)}</code> (frozen ${esc(s.frozen_at)})</p></details>`).join("");
+  $("suggestions").innerHTML=(data.suggestions||[]).map(s=>`<div class="card"><b>${esc(s.id)} [${esc(s.status)}] ${esc(s.title)}</b>
+    <br><span class="small">Evidence: ${esc(s.evidence)}<br>Action: ${esc(s.proposed_action)}</span></div>`).join("");
+  $("questions").innerHTML="<ul>"+(data.questions||[]).map(q=>"<li>"+esc(q)+"</li>").join("")+"</ul>";
+  $("limitations").innerHTML="<h3>Limitations</h3><ul>"+(data.limitations||[]).map(x=>"<li>"+esc(x)+"</li>").join("")+
+    "</ul><h3>Flagged for review</h3><ul>"+(data.flagged||[]).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+}
+load().catch(e=>{$("meta").textContent="Failed to load dashboard data: "+e.message});
+</script>
+</body>
+</html>

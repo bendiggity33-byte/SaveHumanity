@@ -1,0 +1,60 @@
+{
+  "generated_at": 1798238719.1205754,
+  "provenance": {
+    "source": "simulated_seed",
+    "note": "Price-vs-time seed paths generated deterministically from the seeded market prices so the time/price analytics and jump detector have input offline. Every row is labelled simulated_seed. Live runs replace this with real Kalshi demo orderbook snapshots from the WebSocket feed.",
+    "seed_fallback": true
+  },
+  "jumps": [
+    {
+      "event_id": "KXNBAGAME-26DEC25LALGSW-LAL",
+      "from_price": 0.41,
+      "to_price": 0.51,
+      "move": 0.1,
+      "ts": 1766716800,
+      "news_links": [
+        "https://www.nba.com",
+        "https://www.nfl.com",
+        "https://www.espn.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXHIGHNY-26DEC25-T45",
+      "from_price": 0.45,
+      "to_price": 0.58,
+      "move": 0.13,
+      "ts": 1766702400,
+      "news_links": [
+        "https://www.nba.com",
+        "https://www.nfl.com",
+        "https://www.espn.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNBAGAME-26DEC25LALGSW-LAL",
+      "from_price": 0.41,
+      "to_price": 0.51,
+      "move": 0.1,
+      "ts": 1766716800,
+      "news_links": [
+        "https://www.weather.gov",
+        "https://www.noaa.gov"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXHIGHNY-26DEC25-T45",
+      "from_price": 0.45,
+      "to_price": 0.58,
+      "move": 0.13,
+      "ts": 1766702400,
+      "news_links": [
+        "https://www.weather.gov",
+        "https://www.noaa.gov"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-25-c756e1", "t_s": 1798234645}
+{"event": "prereg-frozen", "kind": "cycle", "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s1-sim-value-fullgame__e7ed85f15b24.json", "strategy": "S1-sim-value-fullgame", "t_s": 1798234645}
+{"event": "prereg-frozen", "kind": "cycle", "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s2-prop-value-9of10__9c4791ba45c7.json", "strategy": "S2-prop-value-9of10", "t_s": 1798234645}
+{"event": "prereg-frozen", "kind": "cycle", "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s3-weather-revision-value__b0b5d8879fe3.json", "strategy": "S3-weather-revision-value", "t_s": 1798234645}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 0, "n_new": 32, "t_s": 1798234645}
+{"duration_s": 0.21, "event": "done", "kind": "cycle", "rejections": 27, "report": "/home/user/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-c756e1__1df6105ea2d4.md", "run_id": "2026-12-25-c756e1", "t_s": 1798234646, "trades": 5}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-25-db8c0f", "t_s": 1798234688}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798234689}
+{"duration_s": 0.11, "event": "done", "kind": "cycle", "rejections": 1, "report": "/home/user/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-db8c0f__a7fe9fff7126.md", "run_id": "2026-12-25-db8c0f", "t_s": 1798234689, "trades": 0}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-25-2e7c24", "t_s": 1798234689}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798234689}
+{"duration_s": 0.11, "event": "done", "kind": "cycle", "rejections": 1, "report": "/home/user/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-2e7c24__a1d75dcdd1b5.md", "run_id": "2026-12-25-2e7c24", "t_s": 1798234689, "trades": 0}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-25-bdc9c6", "t_s": 1798234689}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798234689}
+{"duration_s": 0.11, "event": "done", "kind": "cycle", "rejections": 1, "report": "/home/user/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-bdc9c6__6bdc0249ffb5.md", "run_id": "2026-12-25-bdc9c6", "t_s": 1798234689, "trades": 0}

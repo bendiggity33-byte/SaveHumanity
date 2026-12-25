@@ -1,106 +1,85 @@
-"""Central configuration for SaveHumanity.
-
-Safety invariants enforced here (never overridden by strategy code):
-  * Kalshi **demo** hosts only. Production hosts are hard-rejected.
-  * Order placement is dry-run unless KALSHI_DEMO_LIVE=1 *and* keys exist.
-  * No automatic retries of order POSTs (idempotency lives in the ledger).
-"""
+"""Central configuration. All thresholds live here so gates are auditable and
+pre-registrations can pin them before the first bet."""
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from datetime import timezone
 
-# ---------------------------------------------------------------------------
-# Kalshi demo endpoints (verified against docs.kalshi.com, 2026-12-25).
-# Production hosts (api.elections.kalshi.com / external-api.kalshi.com) are
-# deliberately NOT listed anywhere in this codebase.
-# ---------------------------------------------------------------------------
-DEMO_REST_BASES = (
+# --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
+KALSHI_DEMO_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
-)
-DEMO_WS_URLS = (
+]
+KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",
-)
-_PROD_MARKERS = ("api.elections.kalshi.com", "external-api.kalshi.com")
-
-
-def assert_demo_url(url: str) -> str:
-    """Return *url* unchanged if it targets a demo host; raise otherwise."""
-    lowered = url.lower()
-    for marker in _PROD_MARKERS:
-        if marker in lowered:
-            raise ValueError(
-                f"REFUSING non-demo Kalshi host in URL: {url!r}. "
-                "This system is demo-only by design."
-            )
-    if not any(host.split("/")[2] in lowered for host in DEMO_REST_BASES + DEMO_WS_URLS):
-        # Allow bare paths ("/portfolio/balance") — they inherit the demo base.
-        if url.startswith("/"):
-            return url
-        raise ValueError(f"URL is not an allow-listed Kalshi demo host: {url!r}")
-    return url
-
-
-@dataclass(frozen=True)
-class RiskConfig:
-    """Standardised 1-unit confidence betting system (see docs)."""
-
-    bankroll_default_demo_units: float = 1000.0  # used only when unauthenticated
-    unit_is_bankroll_fraction: float = 0.01       # 1 unit risks 1% of bankroll
-    max_units_per_event: float = 2.0              # hard cap, confidence tiers below
-    kelly_fraction: float = 0.25                  # quarter-Kelly ceiling
-    max_daily_risk_units: float = 10.0
-    min_ev_per_contract: float = 0.0              # after estimated fees
-    min_edge_vs_market: float = 0.03              # 3 cents of probability edge
-    gate_pass_threshold: float = 0.75             # >=75% of applicable gates must pass
-    max_estimator_disagreement: float = 0.15
-    max_luck_z: float = 2.0
-    max_spread_dollars: float = 0.10
-    max_data_age_hours: float = 48.0
-    kalshi_fee_rate: float = 0.07                 # documented approx; verify schedule
-
-
-@dataclass(frozen=True)
-class KalshiConfig:
-    key_id: str = ""
-    private_key_pem: str = ""
-    rest_base: str = DEMO_REST_BASES[0]
-    ws_url: str = DEMO_WS_URLS[0]
-    live_demo: bool = False  # True only with KALSHI_DEMO_LIVE=1
-
-    @property
-    def has_credentials(self) -> bool:
-        return bool(self.key_id and self.private_key_pem)
-
-    @classmethod
-    def from_env(cls) -> "KalshiConfig":
-        key_id = os.environ.get("KALSHI_KEY_ID", "").strip()
-        pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
-        # GitHub Actions may pass the PEM with literal \n escapes.
-        if "\\n" in pem:
-            pem = pem.replace("\\n", "\n")
-        live = os.environ.get("KALSHI_DEMO_LIVE", "").strip() in ("1", "true", "True")
-        return cls(
-            key_id=key_id,
-            private_key_pem=pem,
-            rest_base=os.environ.get("KALSHI_DEMO_REST_BASE", DEMO_REST_BASES[0]),
-            ws_url=os.environ.get("KALSHI_DEMO_WS_URL", DEMO_WS_URLS[0]),
-            live_demo=live,
-        )
+]
+ALLOW_REAL_MONEY = False  # hard guard: never place real-money orders
 
 
 @dataclass
-class Settings:
-    risk: RiskConfig = field(default_factory=RiskConfig)
-    kalshi: KalshiConfig = field(default_factory=KalshiConfig)
-    timezone_name: str = "UTC"
+class Config:
+    # staking: 1-unit confidence ladder
+    bankroll_usd: float = 1000.0  # demo bankroll baseline; overwritten from API when live
+    unit_fraction: float = 0.01  # 1 unit = 1% of bankroll
+    max_units_per_trade: int = 5
+    max_daily_units: int = 20
+    min_ev_per_contract_usd: float = 0.03
+    fee_rate: float = 0.07  # assumption on price*(1-price); VERIFY vs current Kalshi fee schedule
+    # validation gates (a bet needs >=min_gate_fraction AND all hard gates)
+    min_gate_fraction: float = 0.75
+    hard_gates: tuple = ("PROVENANCE", "RISK_LIMITS")
+    max_estimator_disagreement: float = 0.15
+    max_luck_z: float = 2.0
+    min_simulations: int = 10_000
+    max_mc_stderr: float = 0.005
+    max_injury_swing: float = 0.10
+    max_market_spread_usd: float = 0.06
+    min_market_open_interest: int = 50
+    max_event_exposure_fraction: float = 0.20
+    # simulation
+    n_simulations: int = 20_000
+    rng_seed: int = 20261225
+    pace_sd: float = 0.05  # shared game-pace factor sd (drives prop correlation / rho)
+    # freshness SLAs (hours)
+    sla_schedule_h: float = 24.0
+    sla_injuries_h: float = 12.0
+    sla_stats_h: float = 168.0
+    sla_market_h: float = 1.0
+    # price-move alerting
+    move_alert_usd: float = 0.10
+    logloss_epsilon: float = 1e-12
+    series_categories: dict = field(default_factory=lambda: {
+        "KXNRA": "NBA", "KXNBAGAME": "NBA", "KXNBA": "NBA",
+        "KXNFL": "NFL", "KXNCAAF": "NCAA Football",
+        "KXNCAAM": "NCAA Men's Basketball", "KXNCAAWB": "NCAA Women's Basketball",
+        "KXBTC": "Crypto", "KXETH": "Crypto",
+        "KXHIGH": "Weather", "KXLOW": "Weather", "KXPRECIP": "Weather", "KXWIND": "Weather",
+        "KXMENTION": "Mentions", "KXPRES": "Elections/Politics", "KXPRIM": "Elections/Politics",
+        "KXGOLD": "Commodities", "KXOIL": "Commodities",
+        "KXFED": "Economics", "KXCPI": "Economics",
+        "KXCOMPANY": "Companies", "KXSPX": "Finance", "KXINX": "Finance",
+    })
 
     @classmethod
-    def from_env(cls) -> "Settings":
-        return cls(kalshi=KalshiConfig.from_env())
+    def from_env(cls) -> "Config":
+        c = cls()
+        env = os.environ
+        def f(name, cur):
+            return float(env[name]) if name in env else cur
+        c.bankroll_usd = f("SH_BANKROLL_USD", c.bankroll_usd)
+        c.n_simulations = int(env.get("SH_N_SIMULATIONS", c.n_simulations))
+        c.rng_seed = int(env.get("SH_RNG_SEED", c.rng_seed))
+        return c
+
+    @property
+    def unit_usd(self) -> float:
+        return round(self.bankroll_usd * self.unit_fraction, 2)
 
 
-UTC = timezone.utc
+def categorize_series(ticker_or_series: str, cfg: Config) -> str:
+    s = (ticker_or_series or "").upper()
+    for prefix, cat in sorted(cfg.series_categories.items(), key=lambda kv: -len(kv[0])):
+        if s.startswith(prefix):
+            return cat
+    return "Other"

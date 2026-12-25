@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "ran_at": 1798236977.399591,
+      "ran_at_iso": "2026-12-25T22:16:17Z",
+      "demo_only": true,
+      "market": {
+        "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+        "series": "KXNBAGAME",
+        "bid": 0.72,
+        "ask": 0.75,
+        "title": "Oklahoma City wins"
+      },
+      "contracts": 1,
+      "price_dollars": 0.72,
+      "placement": {
+        "order_id": "01a2af46-b768-7fc0-ba54-bd937434976e",
+        "status": "submitted",
+        "ok": true,
+        "fingerprint": "7f1c42b1931b5d04",
+        "endpoint": "/portfolio/events/orders"
+      },
+      "cancel": {
+        "ok": true,
+        "order_id": "01a2af46-b768-7fc0-ba54-bd937434976e",
+        "path": "/portfolio/events/orders/01a2af46-b768-7fc0-ba54-bd937434976e",
+        "data": {
+          "order_id": "01a2af46-b768-7fc0-ba54-bd937434976e",
+          "reduced_by": "1.00",
+          "ts_ms": 1798236977359
+        }
+      },
+      "ledger_untouched": true,
+      "note": "Infrastructure proof only: 1 contract, passive side, cancelled immediately. Not a strategy trade; never counted in performance."
+    }
+  ]
+}

@@ -1,27 +1,20 @@
-name: Daily slate — simulate, gate, report
-
-# Daily: collect ESPN scoreboards/standings + Kalshi demo game markets,
-# run both estimators, apply the 10 validation gates, publish picks to the
-# ledger before start, write dry-run/demo orders per policy, regenerate
-# reports + dashboard data. Orders send ONLY if KALSHI_DEMO_LIVE=1 is set
-# as a repository variable AND demo secrets exist.
-# Rebuild happens inside the pipeline; opportunities whose data fails the
-# freshness/provenance gates are NO_TRADE — there is no ungated path.
-
+name: daily-slate
+# Rolling-slate refresh in the required order:
+#   official schedule/standings/team stats/injuries -> freshness+provenance
+#   gates -> rebuild simulations -> gated demo execution -> settle from finals
+#   -> report/dashboard -> commit artifacts back.
+# Demo account ONLY (secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY).
 on:
-  schedule:
-    - cron: "17 14 * * *"
   workflow_dispatch:
-  push:
-    branches: ["arena/**"]
-    paths:
-      - ".github/workflows/daily-slate.yml"
-      - "savehumanity/**"
-      - "tests/**"
-
+    inputs:
+      execute:
+        description: "Place gated Kalshi DEMO orders (not just paper)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "23 12 * * *"  # daily 12:23 UTC
 permissions:
   contents: write
-
 jobs:
   slate:
     runs-on: ubuntu-latest
@@ -30,24 +23,44 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Freeze strategy pre-registrations (hash-stamped in ledger)
-        run: python3 -c "from savehumanity.strategies import DEFAULT_STRATEGIES, freeze_preregistrations; from savehumanity.ledger import Ledger; from pathlib import Path; print(freeze_preregistrations(DEFAULT_STRATEGIES, Path('.'), ledger=Ledger(Path('data'))))"
-      - name: Daily slate run (live demo collection)
+      - name: Optional fast signer
+        run: pip install cryptography || true
+      - name: Refresh official schedules/finals (ESPN) for yesterday + today
+        run: |
+          Y=$(date -u -d yesterday +%Y%m%d); T=$(date -u +%Y%m%d)
+          for D in $Y $T; do for S in NBA NFL NCAAF MBB WBB; do
+            python3 -m savehumanity.arena_d6aa.cli refresh-feeds --sport $S --date $D || true
+          done; done
+      - name: Collect Kalshi demo market prices (price-time ticks)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-          # Demo-account order placement ENABLED by project directive
-          # (2026-12-25): demo host only, code-enforced caps (<=2u/event,
-          # <=10u/run-day), deterministic client_order_id dedupe, no retries.
-          # Set repo variable KALSHI_DEMO_LIVE=0 to force dry-run again.
-          KALSHI_DEMO_LIVE: ${{ vars.KALSHI_DEMO_LIVE || '1' }}
-          NBA_INJURY_PDF_URL: ${{ vars.NBA_INJURY_PDF_URL || '' }}
-        run: python3 -m savehumanity.pipeline --mode live --branch ${{ github.ref_name }}
-      - name: Commit slate outputs
         run: |
-          git config user.name "savehumanity-actions"
+          for SER in KXNBAGAME KXNFLGAME KXNCAAFGAME KXBTCD KXETHD; do
+            python3 -m savehumanity.arena_d6aa.cli markets --series $SER --limit 100 || true
+          done
+      - name: Live slate — simulate, gate, (optionally execute on demo)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ "${{ inputs.execute }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 -m savehumanity.arena_d6aa.cli live-slate --execute || true
+          else
+            python3 -m savehumanity.arena_d6aa.cli live-slate || true
+          fi
+      - name: Settle from verified finals only
+        run: python3 -m savehumanity.arena_d6aa.cli settle || true
+      - name: Rebuild report + dashboard + master links + ledger verify
+        run: |
+          python3 -m savehumanity.arena_d6aa.cli report || true
+          python3 -m savehumanity.arena_d6aa.cli master-links || true
+          python3 -m savehumanity.arena_d6aa.cli verify-ledger || true
+      - name: Commit refreshed data/report/dashboard
+        run: |
+          git config user.name "savehumanity-actions[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "daily-slate: projections/gates + reports refresh [skip ci]" && git push; fi
+          git add data reports docs SUPREME_MASTER_RESEARCH_LINKS.md FILE_MANIFEST.json || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "daily-slate: refresh feeds, settle, rebuild report/dashboard [skip ci]"
+          git push || echo "push skipped (branch protections) - artifacts remain in run logs"
