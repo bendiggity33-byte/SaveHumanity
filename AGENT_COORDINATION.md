@@ -36,3 +36,8 @@ GitHub Projects (classic) is deprecated and this environment's `gh` has no
   `data/`, `reports/`, `docs/`, `.github/workflows/`, master links. Claim: issue #5.
 - Prior session arena-d6aa0ec7: claimed issue #1, no commits beyond initial;
   handed off by comment (see issue #1).
+- Parallel sessions active at integration time (2026-12-25): claims #2, #3, #4,
+  #6, #8, #9, #24, #28 and PRs #12, #13, #14, #16, #26. arena-0ce80721's build
+  is PR #29; integration owner should compare parallel implementations and merge
+  one core deliberately (see comment on central board #25). Owner setup: #20.
+  Live-verification tasks: #17, #23.
