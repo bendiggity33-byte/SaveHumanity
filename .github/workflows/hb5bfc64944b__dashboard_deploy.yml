@@ -8,6 +8,11 @@ on:
       - "src/hd7f59291f03__dashboard_data.py"
       - ".github/workflows/hb5bfc64944b__dashboard_deploy.yml"
   workflow_dispatch:
+  # Redeploy once the data-writing cycle has pushed, so Pages never serves the
+  # previous cycle's numbers because the deploy raced ahead of the data commit.
+  workflow_run:
+    workflows: ["Daily research, simulation & demo trading cycle"]
+    types: [completed]
 
 permissions:
   contents: read

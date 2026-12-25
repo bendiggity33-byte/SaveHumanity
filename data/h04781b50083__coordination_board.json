@@ -326,9 +326,86 @@
       "last_update_utc": "2026-12-25T21:10:50Z",
       "takeover_rule": "A claim older than 60 minutes with no meaningful progress may be taken over; log the handoff here first.",
       "notes": "gh 2.23.0 in the build sandbox has no `gh project` subcommand; board is committed as JSON and mirrored in README. Migrate to Projects v2 via API when available."
+    },
+    {
+      "id": "T21",
+      "title": "Live demo execution via v2 order endpoint",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h265218fff19__kalshi_client.py",
+        "src/he0fa0164e29__pipeline.py"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "POST /portfolio/events/orders with string count/price; 8 real demo order ids in the ledger."
+    },
+    {
+      "id": "T22",
+      "title": "Exchange reconciliation + execution proof on dashboard",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/hd7f59291f03__dashboard_data.py",
+        "scripts/h196ef31f000__execution_canary.py"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "Account-level figures labelled separately from the strategy ledger."
+    },
+    {
+      "id": "T23",
+      "title": "Ticker <-> ESPN join fix (split_codes, unmatched_markets)",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "src/h7ca9eb795a8__market_slate.py",
+        "tests/h5b2e8c4d071__test_live_sources.py"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "MILOKC/SFKC/NYKBOS resolve against club vocabulary; unmatched_markets counted."
+    },
+    {
+      "id": "T24",
+      "title": "Fix conflict-marker corruption in committed artefacts",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "tests/h9c4e2a7b803__test_data_integrity.py"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "Guards markers, JSON parse, ledger seals, payload keys, board shape."
+    },
+    {
+      "id": "T25",
+      "title": "Harden CI commits against concurrent pushes",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        ".github/workflows/*.yml",
+        ".gitattributes"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "pull --rebase --autostash + retry; merge=ours for generated artefacts."
+    },
+    {
+      "id": "T26",
+      "title": "Protect live artefacts from simulated local runs",
+      "status": "done",
+      "owner": "arena/b6744936-savehumanity",
+      "files_touched": [
+        "scripts/h7d6de3ea1a5__run_pipeline.py",
+        ".github/workflows/hb5bfc64944b__dashboard_deploy.yml"
+      ],
+      "updated_at": "2026-12-25T22:55:54Z",
+      "notes": "Simulated runs auto-route to a throwaway copy; Pages redeploys after every cycle."
     }
   ],
-  "handoffs": [],
+  "handoffs": [
+    {
+      "session": "arena/b6744936-savehumanity",
+      "at": "2026-12-25T22:55:54Z",
+      "note": "Live demo execution verified: 8 real demo orders with ids, 1 trade settled from official finals (realized -$2.42), 29 sealed ledger rows. If you resolve a merge with --ours on data/, you can revert verified live numbers to seed numbers: run the cycle instead of hand-resolving."
+    }
+  ],
   "scope_rules": [
     "Claim a task by writing your session ID and file scope here before starting work.",
     "Never start a task another session has claimed and updated within the last 60 minutes.",
