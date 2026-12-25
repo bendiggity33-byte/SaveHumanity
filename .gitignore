@@ -1,5 +1,14 @@
 __pycache__/
 *.pyc
+<<<<<<< HEAD
+.env
+*.pem
+*.key
+kalshi_private_key*
+auth-check.log
+cycle.log
+daily.log
+=======
 .pytest_cache/
 *.egg-info/
 .venv/
@@ -13,5 +22,11 @@ node_modules/
 .env.*
 # NOTE: data/savehumanity.db IS tracked on purpose — it carries the tamper-evident
 # ledger and the price-time series between GitHub Actions runs (system arena/0ce80721).
+>>>>>>> origin/main
+*.key
+kalshi_private_key*
+auth-check.log
+cycle.log
+daily.log
 data/connector_failures.jsonl
 data/feeds/injuries/*.pdf.tmp

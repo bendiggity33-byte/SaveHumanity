@@ -1,0 +1,20 @@
+{
+  "frozen_at": "2026-12-25T21:10:14.383109+00:00",
+  "rule": "This file must exist, unchanged, before the first bet of this strategy version.",
+  "spec": {
+    "settlement_rule": "Official player game log final value vs line (over wins if value>line). Push rules per Kalshi market rules_primary.",
+    "signal": "Player cleared line in >=9 of last 10 games; parlay priced by Gaussian copula at measured rho (naive product printed alongside)",
+    "strategy": "PROPS_9OF10_V1",
+    "thresholds": {
+      "gate_pass_rate": 0.75,
+      "max_units": 1.0,
+      "min_hits_last10": 9,
+      "unit_usd": 20.0
+    },
+    "universe": [
+      "NBA/NFL/NCAAF/NCAAM/NCAAW player props with >=10 game log"
+    ],
+    "version": 1
+  },
+  "spec_hash": "ccc296aa94fc96862b46e19fc5caee40aac11ddbc72aac7ffaa373e847772ea1"
+}

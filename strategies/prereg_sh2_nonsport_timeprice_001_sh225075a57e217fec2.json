@@ -1,0 +1,30 @@
+{
+  "entry": "gates G2/G7/G8/G10 adapted (MC = copula/bootstrap of tick history); research lane until OOS n>=20",
+  "estimators": "A tick-trend regression, B market price (disagreement = headline)",
+  "exit": "settlement or >=$0.10 jump with edge gone",
+  "preregistered_at_epoch": 1798233711.8745573,
+  "preregistration_sha256": "202fdd9f86bbca8ef0b1770fe4db34dccc9e512a736733cbe8c5ec705c93a0f5",
+  "settlement_rule": "Kalshi market resolution (result field) verified after close",
+  "signal": "non-sports Kalshi universes: price-vs-time trend + estimator disagreement vs traded price",
+  "sizing": "standardized_1unit_confidence_v1",
+  "strategy_id": "SH2-NONSPORT-TIMEPRICE-001",
+  "thresholds": {
+    "edge_min": 0.04,
+    "gate_pass_fraction": 0.75
+  },
+  "universe": [
+    "weather",
+    "culture",
+    "crypto",
+    "elections",
+    "politics",
+    "tech_science",
+    "mentions",
+    "economics",
+    "commodities",
+    "finance",
+    "companies",
+    "perps",
+    "invest"
+  ]
+}
