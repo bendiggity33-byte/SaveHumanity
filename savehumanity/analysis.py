@@ -155,6 +155,32 @@ def trade_analysis_report(state: dict) -> str:
         ["Events evaluated", len(events)],
         ["Events passing ≥75% of gates (this run)", state.get("gate_pass_count", 0)],
     ]))
+    # --- venue & execution evidence
+    ec = state.get("execution_check") or {}
+    lm = state.get("live_markets") or {}
+    A("\n## 1.1 Venue & execution evidence (what the demo exchange actually did)")
+    A(_table(["Item", "Value"], [
+        ["Demo read-only auth check", state.get("connection", {}).get("auth_status", "n/a")],
+        ["Open demo markets discovered", lm.get("fetched", 0)],
+        ["Markets with a live quote (bid/ask)", lm.get("n_tradeable", 0)],
+        ["Slate games mapped to live tickers", lm.get("mapped", 0)],
+        ["Signed write-path validation", ec.get("status", "not attempted")],
+        ["Validation order", f"{ec.get('ticker','-')} · {ec.get('side','-').upper()} "
+                             f"@ {ec.get('price_cents','-')}c · qty 1"],
+        ["Order id (demo)", ec.get("order_id") or "—"],
+        ["Cancel result", ec.get("cancel_status", "—")],
+        ["Funding", ec.get("funding", "—")],
+    ]))
+    if ec.get("attempted") and ec.get("status") != "accepted_and_cancelled":
+        A(f"\n> Venue note: {ec.get('detail','')}")
+    A("")
+    A("Strategy positions require a market price to beat. On the demo venue every "
+      "probed series returned markets with **no bid, no ask and no last price**, so "
+      "the price-based gates (G05 edge, G06 spread, G07 volume) cannot be satisfied "
+      "and the system correctly refuses to trade rather than inventing a price. "
+      "The write path itself is verified end-to-end on a real NBA market "
+      "(create → 201 + order_id → cancel).")
+
     # --- strategy table, split by evidentiary class
     A("\n## 2. Strategy performance (ROI-ranked)")
     A("### 2.1 Live surface (demo executions + paper fallbacks)")

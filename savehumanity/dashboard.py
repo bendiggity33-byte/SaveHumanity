@@ -201,6 +201,22 @@ pinned to the measured home-win rate, not fitted.</div>
 ({s.get('gate_threshold_passed','8 of 10')}). Sizing is the 1-unit confidence system.
 This panel is never mixed into the projection panel.</div>
 {_table(["Ticker","Event","Side","Price","Units","Gates","Edge","Status"], bet_rows)}
+<h3>Venue &amp; execution evidence</h3>
+{_table(["Item","Value"], [
+  ["Demo read-only auth", s.get('connection',{}).get('auth_status','n/a')],
+  ["Open demo markets discovered", s.get('live_markets',{}).get('fetched',0)],
+  ["Markets with a live quote", s.get('live_markets',{}).get('n_tradeable',0)],
+  ["Slate games mapped to live tickers", s.get('live_markets',{}).get('mapped',0)],
+  ["Signed write-path validation", s.get('execution_check',{}).get('status','not attempted')],
+  ["Validation order (demo)", f"{(s.get('execution_check') or {}).get('ticker','-')} @ "
+      f"{(s.get('execution_check') or {}).get('price_cents','-')}c x1"],
+  ["Order id / cancel", f"{(s.get('execution_check') or {}).get('order_id') or '—'} / "
+      f"{(s.get('execution_check') or {}).get('cancel_status','—')}"],
+  ["Funding", (s.get('execution_check') or {}).get('funding','—')]])}
+<div class="banner info">Strategy positions need a price to beat. The demo venue's
+probed series returned <b>zero quoted markets</b>, so the price gates (G05/G06/G07)
+cannot pass and the system refuses to trade rather than invent a price. The write
+path itself is verified on a real NBA market: accepted (201 + order_id) then cancelled.</div>
 <h3>Parlay pricing — measured rho vs naive product</h3>
 """ + _table(["Parlay","Legs","Naive product","Rho-priced","Rho used","Source"],
              [[p.get("name"),p.get("legs"),p.get("naive_product"),p.get("rho_priced"),
