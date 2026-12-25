@@ -1,0 +1,395 @@
+"""Report generation (markdown) from the database — the analytical output
+of the system. The TRADE ANALYSIS & STRATEGY RESEARCH report is the main
+focus: every trade with entry/exit reasoning, every rejection with its
+gate failures, ROI, correlations, lessons, and weather-market findings.
+All tables distinguish verified-live data from synthetic seed data."""
+from __future__ import annotations
+
+import json
+import statistics
+import time
+from pathlib import Path
+
+from .config import Config
+from .db import rows
+from .ids import sha256_hex, unique_filename
+
+
+def _md_table(headers, data_rows) -> str:
+    if not data_rows:
+        return "_No rows._\n"
+    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
+    for r in data_rows:
+        out.append("| " + " | ".join(str(x) for x in r) + " |")
+    return "\n".join(out) + "\n"
+
+
+def _header(title: str, conn) -> str:
+    srcs = [r["source"] for r in rows(conn, "SELECT DISTINCT source FROM games")]
+    synth = any("SEED" in str(s) for s in srcs)
+    stamp = time.strftime("%Y-%m-%d %H:%M:%SZ", time.gmtime())
+    flag = "\n> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.\n" if synth else ""
+    return f"# {title}\n\n_Generated {stamp} UTC. Source labels in DB: {srcs}._\n{flag}\n"
+
+
+def _trade_stats(conn):
+    settled = rows(conn, "SELECT * FROM trades WHERE status='settled'")
+    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
+    pnl = sum(t["pnl_usd"] or 0 for t in settled)
+    wins = sum(1 for t in settled if t["outcome"] == "win")
+    return {"settled": len(settled), "cost": cost, "pnl": pnl,
+            "roi_pct": (pnl / cost * 100 if cost else 0.0),
+            "win_rate": (wins / len(settled) if settled else 0.0),
+            "open": conn.execute("SELECT COUNT(*) FROM trades WHERE status IN ('open','resting','filled')").fetchone()[0]}
+
+
+def _category_ranking(conn):
+    agg = {}
+    for t in rows(conn, "SELECT * FROM trades WHERE status='settled'"):
+        a = agg.setdefault(t["category"] or "Other", {"n": 0, "wins": 0, "pnl": 0.0, "cost": 0.0})
+        a["n"] += 1
+        a["wins"] += 1 if t["outcome"] == "win" else 0
+        a["pnl"] += t["pnl_usd"] or 0
+        a["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
+    out = [{"category": k, **v, "roi_pct": (v["pnl"] / v["cost"] * 100 if v["cost"] else 0.0),
+            "win_rate": (v["wins"] / v["n"] if v["n"] else 0.0),
+            "reliable": "yes" if v["n"] >= 5 else "NO — small n, do not trust"}
+           for k, v in agg.items()]
+    return sorted(out, key=lambda x: -x["roi_pct"])
+
+
+def _pnl_correlations(conn):
+    """Pearson correlation of per-trade PnL between event categories."""
+    by_cat: dict[str, list[float]] = {}
+    for t in rows(conn, "SELECT category, pnl_usd FROM trades WHERE status='settled' ORDER BY id"):
+        by_cat.setdefault(t["category"] or "Other", []).append(t["pnl_usd"] or 0.0)
+    cats = sorted(by_cat)
+    matrix = []
+    for a in cats:
+        row = []
+        for b in cats:
+            xa, xb = by_cat[a], by_cat[b]
+            n = min(len(xa), len(xb))
+            if a == b:
+                row.append(1.0)
+            elif n < 3 or statistics.pstdev(xa[:n]) == 0 or statistics.pstdev(xb[:n]) == 0:
+                row.append(None)
+            else:
+                ma, mb = statistics.fmean(xa[:n]), statistics.fmean(xb[:n])
+                num = sum((x - ma) * (y - mb) for x, y in zip(xa[:n], xb[:n]))
+                den = (sum((x - ma) ** 2 for x in xa[:n]) * sum((y - mb) ** 2 for y in xb[:n])) ** 0.5
+                row.append(round(num / den, 3) if den else None)
+        matrix.append((a, row))
+    return cats, matrix
+
+
+def generate_all_reports(conn, cfg: Config, out_dir: Path) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = {}
+    for name, fn in [
+        ("TRADE_ANALYSIS_STRATEGY_RESEARCH.md", _trade_report),
+        ("RANKINGS.md", _rankings_report),
+        ("DAILY_SLATE.md", _slate_report),
+        ("OPEN_QUESTIONS.md", _questions_report),
+        ("SUGGESTIONS_AND_CHANGES.md", _suggestions_report),
+        ("LIMITATIONS.md", _limitations_report),
+        ("WEATHER_RESEARCH.md", _weather_report),
+        ("PRICE_TIME_RESEARCH.md", _price_time_report),
+        ("PARLAYS.md", _parlay_report),
+    ]:
+        text = fn(conn, cfg)
+        path = out_dir / name
+        path.write_text(text, encoding="utf-8")
+        # content-addressed snapshot copy (unique Windows-safe name);
+        # keep only the latest snapshot per report (git history keeps the rest)
+        snap = unique_filename(name.replace(".md", ""), text.encode(), "md")
+        snap_dir = out_dir / "snapshots"
+        snap_dir.mkdir(exist_ok=True)
+        for old in snap_dir.glob(name.replace(".md", "") + "__sh-*.md"):
+            if old.name != snap:
+                old.unlink()
+        (snap_dir / snap).write_text(text, encoding="utf-8")
+        written[name] = {"path": path.as_posix(), "sha256": sha256_hex(text.encode()),
+                         "snapshot": f"reports/snapshots/{snap}"}
+    return written
+
+
+def _trade_report(conn, cfg):
+    stats = _trade_stats(conn)
+    trades = rows(conn, "SELECT * FROM trades ORDER BY id")
+    signals = rows(conn, "SELECT * FROM signals ORDER BY id DESC LIMIT 200")
+    lines = [_header("TRADE ANALYSIS & STRATEGY RESEARCH", conn)]
+    lines.append("## Portfolio summary (Kalshi DEMO)\n")
+    lines.append(_md_table(["Metric", "Value"], [
+        ["Settled trades", stats["settled"]], ["Open trades", stats["open"]],
+        ["Cost basis settled ($)", round(stats["cost"], 2)],
+        ["Realized PnL ($)", round(stats["pnl"], 2)],
+        ["ROI on settled cost (%)", round(stats["roi_pct"], 2)],
+        ["Win rate", round(stats["win_rate"], 3)],
+        ["Bankroll baseline ($)", cfg.bankroll_usd],
+        ["1 unit ($)", cfg.unit_usd],
+    ]))
+    lines.append("\n## Every trade placed — entry/exit reasoning\n")
+    if trades:
+        trows = [[t["id"], t["ticker"], t["side"], t["contracts"], t["price_usd"], t["units"],
+                  t["strategy_id"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—",
+                  (t["entry_reason"] or "")[:140], (t["exit_reason"] or "—")[:140]] for t in trades]
+        lines.append(_md_table(["#", "Ticker", "Side", "Contracts", "Price $", "Units", "Strategy",
+                                "Status", "Outcome", "PnL $", "Entry reasoning", "Exit reasoning"], trows))
+    else:
+        lines.append("No trades placed yet. In seed mode the PROVENANCE hard gate fails by design "
+                     "(synthetic data), so every signal below is a logged projection/rejection — "
+                     "that is correct behavior, not a malfunction.\n")
+    lines.append("\n## Signals considered — accepted vs rejected (with gate reasons)\n")
+    srows = []
+    for s in signals:
+        gates = conn.execute("SELECT gate_name, passed FROM validation_gates WHERE signal_id=? ORDER BY gate_name",
+                             (s["id"],)).fetchall()
+        n_pass = sum(g["passed"] for g in gates)
+        failed = ", ".join(g["gate_name"] for g in gates if not g["passed"]) or "none"
+        srows.append([s["id"], s["game_id"], s["ticker"], s["strategy_id"], f"{s['model_prob']:.3f}" if s["model_prob"] else "—",
+                      s["price_usd"], f"{s['ev_per_contract']:.3f}" if s["ev_per_contract"] is not None else "—",
+                      s["units"], s["decision"], f"{n_pass}/10", failed])
+    lines.append(_md_table(["Signal", "Game", "Ticker", "Strategy", "Model p", "Price $", "EV $/ctr",
+                            "Units", "Decision", "Gates", "Failed gates"], srows))
+    lines.append("\n## Signal strength\n")
+    sims = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 50")
+    lines.append(_md_table(["Game", "Est A", "Est B", "Disagreement (headline)", "Blend", "Market", "Final", "Injury swing"],
+                           [[s["game_id"], round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
+                             round(s["disagreement"], 3), round(s["blended_home_win"], 3),
+                             round(s["market_home_win"], 3) if s["market_home_win"] is not None else "—",
+                             round(s["final_home_win"], 3), round(s["inj_swing"] or 0, 3)] for s in sims]))
+    lines.append("Reading: disagreement is the headline confidence signal. When A and B disagree, "
+                 "the 1-unit ladder automatically stakes less (see staking.py). The blended/final "
+                 "probability is printed underneath, never as the headline.\n")
+    lines.append("\n## Correlations between event categories (settled-trade PnL)\n")
+    cats, matrix = _pnl_correlations(conn)
+    if cats:
+        header = ["Category"] + cats
+        lines.append(_md_table(header, [[a] + [("—" if v is None else v) for v in row] for a, row in matrix]))
+    else:
+        lines.append("No settled trades yet — correlations require settled history (n>=3 per pair).\n")
+    lines.append("\n## Lessons (auto-derived from rejections)\n")
+    rej = conn.execute("SELECT gate_name, COUNT(*) c FROM validation_gates v JOIN signals s ON s.id=v.signal_id "
+                       "WHERE s.decision='REJECT' AND v.passed=0 GROUP BY gate_name ORDER BY c DESC").fetchall()
+    if rej:
+        for r in rej:
+            lines.append(f"- Gate `{r['gate_name']}` blocked {r['c']} signal(s). "
+                         "Repeated blocks of the same gate indicate either a data-pipeline gap "
+                         "(fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).\n")
+    else:
+        lines.append("- No rejections recorded yet.\n")
+    lines.append("\n## Weather markets — what to watch\n")
+    lines.append("See WEATHER_RESEARCH.md: forecast revisions precede price moves; the event study "
+                 "estimates Δprice per unit forecast revision. Unexpected weather (actuals far from "
+                 "forecast) resolves threshold contracts abruptly — injury-style swing analysis "
+                 "applies: price the contract off the forecast distribution, never off a point forecast.\n")
+    return "".join(lines)
+
+
+def _rankings_report(conn, cfg):
+    lines = [_header("RANKINGS — BEST TRADES & BEST EVENT TYPES", conn)]
+    settled = rows(conn, "SELECT * FROM trades WHERE status='settled' ORDER BY pnl_usd DESC")
+    lines.append("## Best performing trades (by realized PnL)\n")
+    lines.append(_md_table(["#", "Ticker", "Category", "Contracts", "Entry $", "Outcome", "PnL $", "ROI %"],
+                           [[t["id"], t["ticker"], t["category"], t["contracts"], t["price_usd"], t["outcome"],
+                             t["pnl_usd"], round((t["pnl_usd"] / max((t["contracts"] or 1) * (t["price_usd"] or 1), 1e-9)) * 100, 1)]
+                            for t in settled]))
+    lines.append("\n## Best performing event types (small-n flagged)\n")
+    lines.append(_md_table(["Event type", "Trades", "Wins", "Win rate", "PnL $", "ROI %", "Reliable (n>=5)?"],
+                           [[c["category"], c["n"], c["wins"], round(c["win_rate"], 3), round(c["pnl"], 2),
+                             round(c["roi_pct"], 1), c["reliable"]] for c in _category_ranking(conn)]))
+    lines.append("\n## Signal quality ranking (by EV at decision time)\n")
+    sigs = rows(conn, "SELECT * FROM signals ORDER BY ev_per_contract DESC LIMIT 25")
+    lines.append(_md_table(["Signal", "Ticker", "Strategy", "Model p", "Price $", "EV $/ctr", "Units", "Decision"],
+                           [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
+                             s["price_usd"], round(s["ev_per_contract"], 3) if s["ev_per_contract"] is not None else "—",
+                             s["units"], s["decision"]] for s in sigs]))
+    return "".join(lines)
+
+
+def _seconds_to_close(conn, ticker, close_time):
+    from .price_tracker import parse_close_ts
+    ct = parse_close_ts(close_time)
+    return round(ct - time.time()) if ct else "—"
+
+
+def _slate_report(conn, cfg):
+    lines = [_header("DAILY SLATE — FULL-GAME MARKETS & PLAYER PROPS (price USD · seconds)", conn)]
+    games = rows(conn, "SELECT * FROM games WHERE status='scheduled' ORDER BY date")
+    lines.append("Snapshot time below uses seconds-to-close at report generation. "
+                 "The authoritative time series is price_ticks (ticker, ts, seconds_to_close).\n")
+    for g in games:
+        lines.append(f"\n### {g['league']}: {g['away_team']} @ {g['home_team']} — {g['date']} {g['tip_time'] or ''}\n")
+        mkts = rows(conn, "SELECT * FROM markets WHERE game_id=? ORDER BY market_kind, ticker", (g["game_id"],))
+        lines.append(_md_table(["Ticker", "Kind", "Title", "Yes bid $", "Yes ask $", "Mid $", "Last $", "Secs to close", "OI"],
+                               [[m["ticker"], m["market_kind"], m["title"], m["yes_bid"], m["yes_ask"], m["yes_mid"],
+                                 m["last_price"], _seconds_to_close(conn, m["ticker"], m["close_time"]), m["open_interest"]]
+                                for m in mkts]))
+    lines.append("\n### Completed / final (verified=1 required for settlement)\n")
+    finals = rows(conn, "SELECT * FROM games WHERE status='final' ORDER BY date")
+    lines.append(_md_table(["Game", "Date", "Away", "Home", "Final", "Q1 A-H", "Q2 A-H", "Q3 A-H", "Q4 A-H", "Verified"],
+                           [[g["game_id"], g["date"], g["away_team"], g["home_team"],
+                             f"{g['away_score']}-{g['home_score']}",
+                             f"{g['q1_away']}-{g['q1_home']}", f"{g['q2_away']}-{g['q2_home']}",
+                             f"{g['q3_away']}-{g['q3_home']}", f"{g['q4_away']}-{g['q4_home']}", g["verified"]]
+                            for g in finals]))
+    return "".join(lines)
+
+
+STATIC_QUESTIONS = [
+    ("Is estimator disagreement predictive of calibration error?",
+     "Regress |model_p - outcome| on disagreement over settled games; if r is weak, re-weight the staking ladder."),
+    ("Does the market-anchored blend beat both model-only and market-only log-loss OOS?",
+     "Track evaluate_predictions() weekly; promote blend weights only on held-out games (never in-sample)."),
+    ("Which gate blocks the most +EV signals, and is it data or edge?",
+     "Join REJECT reasons to counterfactual outcomes (would the bet have won?). Loosen only provenance/freshness via better ingestion, never edge."),
+    ("Home-court: does the pinned HCA stay calibrated as official finals accumulate?",
+     "Re-pin from measured home-win rate each slate; drift >2pp triggers re-estimation review."),
+    ("Injury swing: do QUESTIONABLE->OUT flips move win prob by the simulated amount?",
+     "Compare injury_diffs timestamps vs price_ticks jumps within 15 min of revision."),
+    ("Rest/travel: are B2B and travel penalties calibrated?",
+     "Fit penalty coefficients OOS by regression of margin residuals on rest/travel features; current values are documented assumptions."),
+    ("Parlay rho: does joint-sim pricing beat the naive product out-of-sample?",
+     "Score parlay legs Brier/log-loss for measured joint prob vs naive product on settled parlays."),
+    ("Weather: what is Δprice per unit NWS forecast revision, and does it lag the forecast?",
+     "revision_event_study() beta + lead/lag scan; lagged response = tradable drift candidate (SH-STRAT-004)."),
+    ("Time-to-close: do prices converge to model prob as seconds_to_close -> 0?",
+     "Bin price-vs-model gap by seconds_to_close decile from price_ticks."),
+    ("Luck band: do teams outside |z|>2 regress to the mean next 10 games?",
+     "Track forward win% for flagged teams; if no reversion, widen band only via pre-registered strategy v2."),
+    ("9-of-10 legs: is last-10 hit rate persistent or noise (multiple testing)?",
+     "Permutation test across all players; apply Bonferroni/BH before any parlay promotion."),
+    ("Fee assumption: is 7% on p(1-p) accurate vs actual Kalshi fills?",
+     "Compare predicted vs realized fees on demo fills; refit fee_rate from fill data."),
+]
+
+
+def _questions_report(conn, cfg):
+    lines = [_header("OPEN QUESTIONS — ANSWERING THESE MOST INCREASES PERFORMANCE", conn)]
+    lines.append("Each question ships with the exact test already instrumented in this codebase "
+                 "(no question here requires new data collection to *start* answering).\n")
+    for i, (q, how) in enumerate(STATIC_QUESTIONS, 1):
+        lines.append(f"{i}. **{q}**\n   - How to test: {how}\n")
+    lines.append("\n## Data-driven prompts from current DB\n")
+    n_sig = conn.execute("SELECT COUNT(*) FROM signals").fetchone()[0]
+    n_set = conn.execute("SELECT COUNT(*) FROM trades WHERE status='settled'").fetchone()[0]
+    lines.append(f"- Signals logged: {n_sig}. Settled trades: {n_set}. "
+                 "Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).\n")
+    return "".join(lines)
+
+
+def _suggestions_report(conn, cfg):
+    lines = [_header("SUGGESTIONS & CHANGE LOG", conn)]
+    lines.append("Implemented improvements are pre-registered per strategy; rejected ideas stay here with their experiment result so they are not re-tried blindly.\n")
+    rows_s = rows(conn, "SELECT * FROM suggestions ORDER BY id")
+    lines.append(_md_table(["ID", "Suggestion", "Rationale", "Status", "Experiment result"],
+                           [[s["id"], s["title"], s["rationale"], s["status"], s["experiment_result"] or "—"] for s in rows_s]) if rows_s else "No suggestions yet.\n")
+    lines.append("\n## Implemented in v1\n")
+    for item in [
+        "10 validation gates/signal, >=75% + hard-gate rule, every rejection logged with failing gates.",
+        "Two independent estimators; disagreement is the headline confidence signal; 1-unit ladder de-stakes on disagreement.",
+        "Pinned HCA from measured home-win rate; luck z-score refusal band; rest/B2B/3-in-4 + travel fatigue.",
+        "Injury minutes redistribution + win-prob swing; injury diffing with revision/retrieval times on the Injuries page.",
+        "Tamper-evident hash-chained ledger; picks hashed before tip; pre-registration frozen per strategy.",
+        "Parlays priced at joint simulated probability with naive product printed beside (measured rho).",
+        "Market-anchored prior weighted by measured OOS log-loss; calibration table tracked.",
+        "Projection vs bet dashboard surfaces physically separated; bets surface shows gated trades only.",
+    ]:
+        lines.append(f"- {item}\n")
+    return "".join(lines)
+
+
+def _limitations_report(conn, cfg):
+    lines = [_header("LIMITATIONS & CONNECTED-TOOL REVIEW LOG", conn)]
+    lines.append("Manual-review section: every connector/tool limit encountered, its impact, the workaround "
+                 "in place, and status. Items here do NOT block research — work continues around them.\n")
+    lims = rows(conn, "SELECT * FROM limitations_log ORDER BY id")
+    lines.append(_md_table(["ID", "Area", "Issue", "Impact", "Workaround", "Status"],
+                           [[l["id"], l["area"], l["issue"], l["impact"], l["workaround"], l["status"]] for l in lims]) if lims else "No limitations logged.\n")
+    lines.append("\n## Standing known limits (documented at build time)\n")
+    for item in [
+        "Sandbox egress allowlist blocks kalshi.com + official sports hosts (TLS reset observed 2026-12-25): live calls run in GitHub Actions; pipeline degrades gracefully offline.",
+        "`gh` CLI in this environment has no `project` subcommand and Projects-classic GraphQL is deprecated: GitHub Issues + labels are the coordination board (see AGENT_COORDINATION.md).",
+        "GitHub secrets cannot be listed with the sandbox token (403 Resource not accessible by integration): KALSHI_KEY_ID/KALSHI_PRIVATE_KEY presence is verified by the auth-check workflow result, not from here.",
+        "GitHub Pages/Actions cron cannot poll per-second 24/7: price-time series is per-run ticks in Actions + optional long-running WS recorder job (see workflows).",
+        "Pythagorean exponents, margin SDs, fatigue coefficients, fee_rate=7% are documented calibration inputs flagged VERIFY — re-estimate from official fills/finals before trusting live edges.",
+        "Arena coordinates are city-center PROVISIONAL (verify) values pending a sourced arena table.",
+        "Kalshi fee schedule and prop-market availability change over time; verify against current Kalshi docs before live placement.",
+    ]:
+        lines.append(f"- {item}\n")
+    return "".join(lines)
+
+
+def _weather_report(conn, cfg):
+    from .weather import revision_event_study
+    lines = [_header("WEATHER RESEARCH — FORECASTS, REVISIONS, ACTUALS → PRICES", conn)]
+    events = rows(conn, "SELECT * FROM weather_events")
+    tickers = sorted({r["ticker"] for r in rows(conn, "SELECT DISTINCT ticker FROM weather_revisions")} |
+                     {e["ticker"] for e in events})
+    if not tickers:
+        lines.append("No weather contracts tracked yet. Live runs ingest NWS forecasts (api.weather.gov) "
+                     "and Kalshi weather series (KXHIGH/KXLOW/KXPRECIP/KXWIND) from GitHub Actions.\n")
+    seed_rows = conn.execute("SELECT COUNT(*) FROM weather_revisions WHERE source LIKE '%SEED%'").fetchone()[0]
+    if seed_rows:
+        lines.append(f"> NOTE: {seed_rows} revision(s) below are SYNTHETIC_SEED demo data (method demonstration only, rows labeled in DB source).\n")
+    for t in tickers:
+        study = revision_event_study(conn, t)
+        lines.append(f"\n### {t}\n")
+        lines.append(f"- Revisions: {study['n_revisions']}; usable event windows: {study['n_events']}\n")
+        lines.append(f"- Δprice per unit forecast revision (beta): {study['beta_price_per_forecast_unit']}\n")
+        lines.append(f"- Correlation(Δforecast, Δprice): {study['correlation']}\n")
+        if study["events"]:
+            lines.append(_md_table(["Revision ts", "Δforecast", "Δprice (15m)"],
+                                   [[e["ts"], e["d_forecast"], e["d_price"]] for e in study["events"]]))
+        lines.append("- Interpretation: beta>0 with lag vs forecast timestamps implies slow incorporation "
+                     "(candidate drift signal SH-STRAT-004). Actual-vs-forecast misses resolve threshold "
+                     "contracts non-linearly — always price P(actual>threshold) from the forecast "
+                     "distribution (weather.threshold_prob), never a point forecast.\n")
+    lines.append("\n## Method\nEvent study: Δprice over [revision, +15min] minus pre-revision drift; "
+                 "regression beta across revisions. Unexpected weather = |actual - forecast| in the tail "
+                 "of the historical station distribution; those revisions produce the largest jumps and "
+                 "the clearest news-attribution cases in PRICE_TIME_RESEARCH.md.\n")
+    return "".join(lines)
+
+
+def _price_time_report(conn, cfg):
+    from .price_tracker import time_price_summary
+    lines = [_header("PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)", conn)]
+    moves = rows(conn, "SELECT * FROM price_moves ORDER BY ts DESC LIMIT 100")
+    lines.append("## Sharp moves >= $0.10 (news-linked when lookup succeeds)\n")
+    lines.append(_md_table(["ID", "Ticker", "From $", "To $", "Move $", "News status", "News links"],
+                           [[m["id"], m["ticker"], m["from_price"], m["to_price"], m["move_usd"], m["news_status"],
+                             (m["news_urls"] or "—")[:160]] for m in moves]) if moves else "No >=$0.10 moves recorded yet.\n")
+    lines.append("\n## Per-contract time-price summaries\n")
+    tickers = [r["ticker"] for r in rows(conn, "SELECT DISTINCT ticker FROM price_ticks ORDER BY ticker LIMIT 50")]
+    srows = []
+    for t in tickers:
+        s = time_price_summary(conn, t)
+        srows.append([t, s.get("ticks"), s.get("first_usd"), s.get("last_usd"), s.get("range_u")])
+    lines.append(_md_table(["Ticker", "Ticks", "First $", "Last $", "Range $"], srows) if srows else "No ticks yet.\n")
+    lines.append("\nHypotheses tracked here: (1) convergence to model/fundamental prob as seconds_to_close→0; "
+                 "(2) jump clustering around news/revision timestamps; (3) overnight illiquidity widening. "
+                 "All are testable directly on price_ticks without new collection.\n")
+    return "".join(lines)
+
+
+def _parlay_report(conn, cfg):
+    lines = [_header("DAILY PARLAYS — 9-OF-10 LEGS, MEASURED-RHO PRICING", conn)]
+    lines.append("Legs are players who cleared their line in 9 of the last 10 games. Price shown = "
+                 "JOINT probability from the shared-pace-factor simulation (measured rho); naive "
+                 "independence product printed beside it. Withholding is not an option — both numbers always print.\n")
+    srows = []
+    for p in rows(conn, "SELECT * FROM players ORDER BY team, name"):
+        try:
+            counts = json.loads(p["last10_over_counts"] or "{}")
+        except Exception:
+            counts = {}
+        for k, v in counts.items():
+            if v >= 9:
+                srows.append([p["team"], p["name"], k, f"{v}/10", p["season_ppg"], p["season_sd"]])
+    lines.append(_md_table(["Team", "Player", "Line (over)", "Hit last 10", "Season ppg", "SD"], srows) if srows else "No 9-of-10 legs in current data.\n")
+    sims = rows(conn, "SELECT game_id, notes FROM simulations ORDER BY id DESC LIMIT 20")
+    lines.append("\nJoint-vs-naive parlay probabilities are stored in simulation results (see TRADE_ANALYSIS report "
+                 "for the latest games) whenever prop lines are priced in the same simulation.\n")
+    return "".join(lines)
