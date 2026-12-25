@@ -1,0 +1,153 @@
+"""Static dashboard generator (GitHub Pages, docs/).
+
+SURFACE SEPARATION IS STRUCTURAL:
+- projections.html  safe to publish now (model output, disagreement headline)
+- bets.html         gated surface ONLY (signals that passed >=75% incl. hard gates + placed demo trades)
+The two surfaces are different files, generated from disjoint queries, and
+each page carries a banner naming its surface. They are never mixed.
+"""
+from __future__ import annotations
+
+import html
+import json
+import time
+from pathlib import Path
+
+from .config import Config
+from .db import rows
+
+CSS = """
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1419;color:#e6edf3}
+header{background:#161b22;padding:14px 20px;border-bottom:1px solid #30363d}
+nav a{color:#58a6ff;margin-right:14px;text-decoration:none}
+main{padding:20px;max-width:1100px;margin:0 auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #30363d;padding:6px 8px;font-size:13px;text-align:left}
+th{background:#161b22}
+.banner{padding:10px 14px;border-radius:6px;margin:14px 0;font-weight:600}
+.proj{background:#1c2b3a;border:1px solid #388bfd}
+.bet{background:#2a1c1c;border:1px solid #f85149}
+.warn{background:#2d2a1a;border:1px solid #d29922}
+code{background:#161b22;padding:1px 5px;border-radius:4px}
+"""
+
+
+def _page(title, body, surface=None, extra_banner=""):
+    stamp = time.strftime("%Y-%m-%d %H:%M:%SZ", time.gmtime())
+    nav = "".join(f'<a href="{p}">{n}</a>' for p, n in [
+        ("index.html", "Headline"), ("projections.html", "Projections"),
+        ("bets.html", "Bets (gated)"), ("trades.html", "Trade Analysis"),
+        ("slate.html", "Daily Slate"), ("injuries.html", "Injuries"),
+        ("weather.html", "Weather"), ("limitations.html", "Limitations")])
+    banner = ""
+    if surface == "projection":
+        banner = '<div class="banner proj">PROJECTION SURFACE — safe to publish. Model output only; nothing here is a bet recommendation.</div>'
+    elif surface == "bet":
+        banner = '<div class="banner bet">BET SURFACE — gated. Only signals passing ≥75% of 10 validation gates incl. hard gates appear here.</div>'
+    return (f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title>"
+            f"<style>{CSS}</style></head><body><header><strong>SaveHumanity Research Dashboard</strong>"
+            f"<div style='color:#8b949e;font-size:12px'>Kalshi DEMO research system · generated {stamp} UTC</div>"
+            f"<nav>{nav}</nav></header><main>{banner}{extra_banner}{body}</main></body></html>")
+
+
+def _table(headers, data):
+    if not data:
+        return "<p><em>No rows.</em></p>"
+    th = "".join(f"<th>{html.escape(str(h))}</th>" for h in headers)
+    trs = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in data)
+    return f"<table><tr>{th}</tr>{trs}</table>"
+
+
+def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = {}
+    sims = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 30")
+    signals = rows(conn, "SELECT * FROM signals ORDER BY id DESC LIMIT 100")
+    bets = [s for s in signals if s["decision"] == "BET"]
+    projs = [s for s in signals if s["decision"] != "BET"]
+    trades = rows(conn, "SELECT * FROM trades ORDER BY id DESC LIMIT 100")
+
+    # index: disagreement headline FIRST, blend underneath (never the reverse)
+    body = "<h1>Headline confidence = estimator disagreement</h1>"
+    body += ("<p>The two independent estimators (A: points/pinned-HCA, B: player-rotation) publish their "
+             "<strong>disagreement</strong> as the headline. The blended probability sits underneath it. "
+             "A single blended rating is never the headline.</p>")
+    body += _table(["Game", "Disagreement (HEADLINE)", "Blend (underneath)", "Est A", "Est B", "Market", "Final (market-anchored)"],
+                   [[s["game_id"], round(s["disagreement"], 3), round(s["blended_home_win"], 3),
+                     round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
+                     round(s["market_home_win"], 3) if s["market_home_win"] is not None else "—",
+                     round(s["final_home_win"], 3)] for s in sims])
+    body += (f"<p>Signals evaluated: {len(signals)} · gated bets: {len(bets)} · demo trades placed: {len(trades)}. "
+             "Real-money trading is disabled; Kalshi DEMO only.</p>")
+    written["index.html"] = _page("SaveHumanity — Headline", body)
+    written["projections.html"] = _page("Projections", "<h1>Projections</h1>" + _table(
+        ["Signal", "Game", "Ticker", "Model p", "Price $", "Decision", "Reason"],
+        [[s["id"], s["game_id"], s["ticker"], round(s["model_prob"], 3) if s["model_prob"] else "—",
+          s["price_usd"], s["decision"], (s["decision_reason"] or "")[:120]] for s in projs]), surface="projection")
+    written["bets.html"] = _page("Bets (gated)", "<h1>Gated bets</h1>" + _table(
+        ["Signal", "Ticker", "Strategy", "Model p", "Price $", "Units", "Reason"],
+        [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
+          s["price_usd"], s["units"], (s["decision_reason"] or "")[:140]] for s in bets]) +
+        "<h2>Demo trades placed</h2>" + _table(
+        ["ID", "Ticker", "Contracts", "Price $", "Units", "Status", "Outcome", "PnL $"],
+        [[t["id"], t["ticker"], t["contracts"], t["price_usd"], t["units"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"] for t in trades]),
+        surface="bet")
+
+    # trades page = main focus: reuse report logic in miniature
+    settled = [t for t in trades if t["status"] == "settled"]
+    pnl = sum(t["pnl_usd"] or 0 for t in settled)
+    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
+    body = "<h1>Trade Analysis (main focus)</h1>"
+    body += f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · ROI {(pnl/cost*100 if cost else 0):.1f}% · Open: {len(trades)-len(settled)}</p>"
+    body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $"],
+                   [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
+                     t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"] for t in trades])
+    body += "<p>Full report: <code>reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md</code> (rankings, correlations, lessons, weather).</p>"
+    written["trades.html"] = _page("Trade Analysis", body)
+
+    # slate with price USD + seconds
+    from .reports import _seconds_to_close
+    mkts = rows(conn, "SELECT * FROM markets ORDER BY game_id, ticker")
+    body = "<h1>Daily slate — price USD & seconds to close</h1>"
+    body += _table(["Ticker", "Game", "Kind", "Mid $", "Last $", "Secs to close", "Source"],
+                   [[m["ticker"], m["game_id"], m["market_kind"], m["yes_mid"], m["last_price"],
+                     _seconds_to_close(conn, m["ticker"], m["close_time"]), m["source"]] for m in mkts])
+    written["slate.html"] = _page("Daily Slate", body, surface="projection")
+
+    # injuries with revision + retrieval banner
+    latest = conn.execute("SELECT MAX(report_time) r, MAX(retrieved_at) t FROM injuries").fetchone()
+    banner = (f'<div class="banner warn">Latest injury-report revision: <strong>{html.escape(str(latest["r"]))}</strong> · '
+              f'Retrieved: <strong>{time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(latest["t"])) if latest["t"] else "—"}</strong>'
+              f" · Every stored PDF/report carries its timestamp; consecutive reports are diffed below.</div>")
+    injs = rows(conn, "SELECT * FROM injuries ORDER BY retrieved_at DESC LIMIT 50")
+    body = "<h1>Injuries</h1>" + _table(["League", "Team", "Player", "Status", "Reason", "Report (revision) time", "Retrieved"],
+                                      [[i["league"], i["team"], i["player"], i["status"], i["reason"], i["report_time"],
+                                        time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(i["retrieved_at"])) if i["retrieved_at"] else "—"] for i in injs])
+    diffs = rows(conn, "SELECT * FROM injury_diffs ORDER BY id DESC LIMIT 30")
+    body += "<h2>Status changes (diffs)</h2>" + _table(["Player", "Team", "From", "To", "Revision time"],
+                                                      [[d["player"], d["team"], d["from_status"], d["to_status"], d["revision_time"]] for d in diffs])
+    written["injuries.html"] = _page("Injuries", body, surface="projection", extra_banner=banner)
+
+    # weather page
+    body = "<h1>Weather markets</h1>"
+    revs = rows(conn, "SELECT * FROM weather_revisions ORDER BY ts DESC LIMIT 30")
+    body += _table(["Ticker", "Forecast", "Source", "When"], [[r["ticker"], r["forecast_value"], r["source"],
+                                                              time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(r["ts"]))] for r in revs])
+    body += "<p>Event-study detail (Δprice per forecast revision): <code>reports/WEATHER_RESEARCH.md</code></p>"
+    written["weather.html"] = _page("Weather", body, surface="projection")
+
+    # limitations page mirrors report
+    lims = rows(conn, "SELECT * FROM limitations_log ORDER BY id DESC LIMIT 50")
+    body = "<h1>Limitations (manual review)</h1>" + _table(
+        ["Area", "Issue", "Impact", "Workaround", "Status"],
+        [[l["area"], l["issue"], l["impact"], l["workaround"], l["status"]] for l in lims])
+    written["limitations.html"] = _page("Limitations", body, surface="projection")
+
+    for fname, text in written.items():
+        (out_dir / fname).write_text(text, encoding="utf-8")
+    (out_dir / "dashboard_data.json").write_text(json.dumps(
+        {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+         "signals": len(signals), "bets": len(bets), "trades": len(trades),
+         "latest_sims": [{k: s[k] for k in ("game_id", "estimator_a_home_win", "estimator_b_home_win", "disagreement", "final_home_win")} for s in sims[:10]]},
+        indent=2), encoding="utf-8")
+    return {k: (out_dir / k).as_posix() for k in written}

@@ -1,0 +1,3 @@
+# Signing (Ed25519/RSA/ECDSA) for Kalshi demo auth; tests use pytest.
+cryptography>=42
+pytest>=8

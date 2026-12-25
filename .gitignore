@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+# NOTE: data/savehumanity.db IS tracked on purpose — it carries the tamper-evident
+# ledger and the price-time series between GitHub Actions runs.

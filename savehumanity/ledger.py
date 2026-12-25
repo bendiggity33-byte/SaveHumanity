@@ -1,0 +1,77 @@
+"""Tamper-evident hash-chained ledger + strategy pre-registrations.
+
+Every published pick is hashed and appended BEFORE tip-off (ts recorded);
+after settlement the chain is re-verified end-to-end. Any edit, deletion or
+reordering breaks the chain and ``verify_chain`` reports the first bad seq.
+Pre-registration freezes signal/thresholds/universe/settlement-rule per
+strategy before its first bet; the frozen payload hash is stored with the
+strategy so later threshold edits are detectable."""
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+
+GENESIS = "0" * 64
+
+
+def _entry_hash(prev_hash: str, ts: float, kind: str, payload: str) -> str:
+    material = f"{prev_hash}|{ts:.6f}|{kind}|{payload}".encode("utf-8")
+    return hashlib.sha256(material).hexdigest()
+
+
+def append_entry(conn, kind: str, payload_obj, ts: float | None = None) -> dict:
+    ts = time.time() if ts is None else ts
+    payload = json.dumps(payload_obj, sort_keys=True, default=str)
+    last = conn.execute("SELECT entry_hash FROM ledger ORDER BY seq DESC LIMIT 1").fetchone()
+    prev = last["entry_hash"] if last else GENESIS
+    h = _entry_hash(prev, ts, kind, payload)
+    cur = conn.execute(
+        "INSERT INTO ledger(ts,kind,payload,prev_hash,entry_hash) VALUES(?,?,?,?,?)",
+        (ts, kind, payload, prev, h))
+    conn.commit()
+    return {"seq": cur.lastrowid, "ts": ts, "kind": kind, "payload": payload,
+            "prev_hash": prev, "entry_hash": h}
+
+
+def verify_chain(conn) -> dict:
+    """Recompute every hash. Returns {ok, entries, first_bad_seq, reason}."""
+    rows = conn.execute("SELECT * FROM ledger ORDER BY seq ASC").fetchall()
+    prev = GENESIS
+    for r in rows:
+        if r["prev_hash"] != prev:
+            return {"ok": False, "entries": len(rows), "first_bad_seq": r["seq"],
+                    "reason": f"prev_hash mismatch at seq {r['seq']}"}
+        expect = _entry_hash(r["prev_hash"], r["ts"], r["kind"], r["payload"])
+        if expect != r["entry_hash"]:
+            return {"ok": False, "entries": len(rows), "first_bad_seq": r["seq"],
+                    "reason": f"entry_hash mismatch at seq {r['seq']}"}
+        prev = r["entry_hash"]
+    return {"ok": True, "entries": len(rows), "first_bad_seq": None, "reason": ""}
+
+
+def freeze_preregistration(conn, strategy_id: str, spec: dict) -> dict:
+    payload = json.dumps(spec, sort_keys=True, default=str)
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    existing = conn.execute(
+        "SELECT payload_sha256 FROM preregistrations WHERE strategy_id=?",
+        (strategy_id,)).fetchone()
+    if existing and existing["payload_sha256"] != digest:
+        raise ValueError(
+            f"strategy {strategy_id!r} already frozen with a different spec; "
+            "create a new strategy_id for changed thresholds (versioned strategies).")
+    ts = time.time()
+    conn.execute(
+        "INSERT OR REPLACE INTO preregistrations(strategy_id,frozen_at,payload,payload_sha256) "
+        "VALUES(?,?,?,?)", (strategy_id, ts, payload, digest))
+    conn.commit()
+    append_entry(conn, "preregistration", {"strategy_id": strategy_id, "sha256": digest}, ts=ts)
+    return {"strategy_id": strategy_id, "frozen_at": ts, "sha256": digest}
+
+
+def publish_pick_hash(conn, pick: dict) -> dict:
+    """Hash a pick and append it to the ledger BEFORE the event starts."""
+    digest = hashlib.sha256(
+        json.dumps(pick, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+    entry = append_entry(conn, "pick", {"pick_sha256": digest, **pick})
+    return {"pick_sha256": digest, **entry}
