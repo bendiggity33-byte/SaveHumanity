@@ -42,6 +42,8 @@ RESULTS_HISTORY_PATH = cfg.DATA_DIR / "sh8b3f2a9c_edecd174_results_history.jsonl
 TRACKER_STATE_PATH = cfg.DATA_DIR / "sh8b3f2a9c_96011d8c_tracker_state.json"
 RESOLUTIONS_PATH = cfg.DATA_DIR / "sh8b3f2a9c_74c494d2_resolutions.jsonl"
 PORTFOLIO_PATH = cfg.DATA_DIR / "sh8b3f2a9c_08f7e477_portfolio_snapshots.jsonl"
+WEATHER_FORECASTS_PATH = cfg.DATA_DIR / "sh8b3f2a9c_ef410d93_weather_forecasts.jsonl"
+WEATHER_OBS_PATH = cfg.DATA_DIR / "sh8b3f2a9c_510c1949_weather_observations.jsonl"
 
 def append_jsonl(path: Path, obj: dict):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -129,12 +131,26 @@ def collect_all(args) -> dict:
     w = coll.nws_forecast(41.8781, -87.6298)
     log.append({"label": "NWS forecast Chicago", "ok": bool(w.get("ok")), "retrieved_at": w.get("retrieved_at"),
                 "source_url": w.get("source_url", "https://api.weather.gov/points/41.8781,-87.6298"), "error": w.get("error", "")})
+    # Standings refresh (NBA/NFL) per rolling slate
+    standings = {}
+    for league in ("NBA", "NFL"):
+        sr = coll.fetch_standings_records(league)
+        standings[league] = sr.get("records", [])
+        log.append({"label": f"ESPN {league} standings", "ok": sr.get("ok"), "retrieved_at": sr.get("retrieved_at"),
+                    "source_url": sr.get("source_url", ""), "error": sr.get("error", "")})
+    # Weather: forecast snapshots + station observations for revision study
+    wx = coll.snapshot_weather(WEATHER_FORECASTS_PATH, WEATHER_OBS_PATH)
+    log.extend(wx["log"])
+    weather_revisions = coll.diff_forecast_revisions(coll.load_jsonl(WEATHER_FORECASTS_PATH))
+    weather_alignment = coll.align_revisions_to_prices(weather_revisions, poll["rows"])
     results = _dedupe_results(results)
     return {"results": results, "upcoming": upcoming, "players": players, "injuries": injuries,
             "fixture_only": fixture_only and args.live_only is False and not any(not u.get("fixture") for u in upcoming),
             "stats_retrieved": stats_retrieved, "collection_log": log, "snapshot": snapshot,
             "kalshi_markets": kalshi_markets, "live_games": live_games,
             "team_inputs": team_inputs, "external_diffs": external_diffs,
+            "standings": standings, "weather_revisions": weather_revisions,
+            "weather_alignment": weather_alignment, "weather_added": wx,
             "market_poll_log": poll["log"],
             "injury_fetch": inj, "weather_probe": w, "client": client}
 
@@ -227,6 +243,7 @@ def run_pipeline(args) -> dict:
         games=data.get("live_games", []) + [u for u in data["upcoming"] if u.get("fixture")],
         markets=data["kalshi_markets"], prop_rows=prop_rows,
         team_inputs=data.get("team_inputs") or [], collection_log=data["collection_log"],
+        standings=data.get("standings"),
         docs_dir=cfg.DOCS_DIR, retrieved_epoch=coll.ts_epoch())
     tp_rows = []
     if TIMESERIES_PATH.exists():
@@ -279,11 +296,25 @@ def run_pipeline(args) -> dict:
         "\n\nInterpretation guide: lag-1 autocorr of diffs near 0 = no simple serial edge in changes; "
         "negative = mean reversion at sampling frequency; realized diff-SD scales with time-to-expiry (test Q3/Q6 by bucketing entries by seconds-to-expiry).\n"
         "\n## Weather note\nSee WEATHER_MARKET_RESEARCH doc: forecast issuance/revision timestamps are aligned to candlestick ts to test revision-vs-level effects (Q6).\n", encoding="utf-8")
+    wx_lines = "\n".join(
+        f"- {a['city']} period {a['period_start']}: changes {', '.join(a['changes'])} "
+        f"(detected {a['new_retrieved_at']}); "
+        f"weather-ticker ±1h alignment: {'FLAGGED ' + str([(f['ticker'], f['range_usd']) for f in a['flagged_tickers']]) if a.get('any_flag') else 'no ≥$0.10 range'}"
+        for a in (data.get("weather_alignment") or [])) or "_No forecast revisions detected yet (needs ≥2 snapshot cycles; daily Actions snapshots accumulate)._"
     (cfg.DOCS_DIR / "sh8b3f2a9c_96f47533_WEATHER_MARKET_RESEARCH.md").write_text(
         "# WEATHER MARKET RESEARCH\n\n"
         f"- NWS probe this run: ok={data['weather_probe'].get('ok')} at {data['weather_probe'].get('retrieved_at')} ({data['weather_probe'].get('error','')})\n"
-        "- Method: for each Kalshi weather market, log (a) forecast at decision time, (b) forecast revisions with issuance ts, "
-        "(c) actual settlement-station observation, (d) candlestick price at each ts. Test: |price change| around revision ts vs around forecast-level thresholds.\n"
+        f"- Forecast snapshots added this run: {(data.get('weather_added') or {}).get('forecasts_added')} · observations added: {(data.get('weather_added') or {}).get('observations_added')} "
+        f"(files: data/sh8b3f2a9c_ef410d93_weather_forecasts.jsonl, data/sh8b3f2a9c_510c1949_weather_observations.jsonl)\n"
+        f"- Forecast revisions detected (temp ≥2F / wind ≥10mph / precip ≥20pp between consecutive snapshots): {len(data.get('weather_revisions') or [])}\n"
+        f"{wx_lines}\n"
+        "- Method: forecast snapshots are stored with retrieval timestamps; revisions are diffed by period startTime; "
+        "revision detection times are aligned to Kalshi weather-ticker price rows (±1h window, ≥$0.10 range flagged) to test "
+        "whether prices respond to REVISIONS more than to forecast LEVELS (hypothesis H1-W / question Q6). Alignment is exploratory "
+        "co-movement screening — city↔ticker mapping is manual and causation is not claimed.\n"
+        "- Actuals: station observations (temp/dewpoint/wind/METAR) stored per cycle; settlement-station actual vs forecast at decision time "
+        "is logged for every weather candidate when the strategy trades.\n"
+        "- Session-verified example (2026-12-25, fetch tool): KNYC Central Park obs 20:51Z temp 2.8C, wind 280deg/16.56kmh — endpoint + parser verified live.\n"
         "- Unexpected weather (warnings/watch issuance) flagged as regime breaks in time-price series.\n"
         "- Pre-registered strategy: weather_forecast_revision (registry/). No weather bet without G01–G10 reasoning record.\n", encoding="utf-8")
     dash_data = {"generated_at": coll.now_iso(), "mode": "paper_fixture" if data["fixture_only"] else "live_collectors",
@@ -304,7 +335,9 @@ def run_pipeline(args) -> dict:
            "sharp_moves": len(sharp_moves), "collection_ok": sum(1 for c in data["collection_log"] if c.get("ok")),
            "collection_total": len(data["collection_log"]),
            "history_results": len(data["results"]), "kalshi_markets_polled": len(data["kalshi_markets"]),
-           "team_inputs_recut": len(data.get("team_inputs") or []), "time_price_observations": len(tp_rows)}
+           "team_inputs_recut": len(data.get("team_inputs") or []), "time_price_observations": len(tp_rows),
+           "standings_teams": sum(len(v) for v in (data.get("standings") or {}).values()),
+           "weather_revisions": len(data.get("weather_revisions") or [])}
     print(json.dumps(out, indent=2)[:8000])
     return out
 

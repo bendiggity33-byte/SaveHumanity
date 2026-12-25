@@ -22,11 +22,16 @@
     {
       "game_id": "espn-401873141", "league": "NFL", "date": "2026-12-25",
       "home": "CHI", "away": "GB", "home_name": "Chicago Bears", "away_name": "Green Bay Packers",
-      "home_score": 21, "away_score": null,
-      "home_linescores": [7, 0, 7, 7], "away_linescores": null,
-      "status": "final_or_in_progress_at_fetch (GB score not in fetched chunk — do NOT invent; settlement blocked until verified)",
-      "venue": "Soldier Field, Chicago, IL",
-      "records_seen": {"CHI": "11-3 (home 6-1, road 5-2)"},
+      "home_score": 21, "away_score": 19,
+      "home_linescores": [7, 0, 7, 7], "away_linescores": [0, 10, 0, 9],
+      "status": "STATUS_FINAL (completed; verified 2026-12-25 fetch session chunks 0-2: CHI winner=true, GB score 19 seen in chunk 2, status block STATUS_FINAL)",
+      "venue": "Soldier Field, Chicago, IL (attendance 60188)",
+      "leaders_seen": [
+        {"player": "Jordan Love", "team": "GB", "passing": "21/37, 270 YDS, 2 TD, 2 INT"},
+        {"player": "D'Andre Swift", "team": "CHI", "rushing": "19 CAR, 63 YDS, 2 TD"},
+        {"player": "Savion Williams", "team": "GB", "receiving": "6 REC, 105 YDS, 1 TD"}
+      ],
+      "records_seen": {"CHI": "12-3 post-game (home 7-1, road 5-2)", "GB": "8-7 post-game (home 4-3, road 4-4)"},
       "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
     }
   ],

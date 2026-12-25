@@ -300,5 +300,70 @@ class TestCollectorsPhase2(unittest.TestCase):
             text = p.read_text()
             self.assertIn("T1", text); self.assertIn("1766700000", text); self.assertIn("diff_recut", text)
 
+class TestPhase3(unittest.TestCase):
+    def test_standings_parser_nested(self):
+        payload = {"children": [{"entries": [
+            {"team": {"abbreviation": "NY", "displayName": "New York Knicks"},
+             "stats": [{"name": "wins", "displayValue": "27"}, {"name": "losses", "displayValue": "6"},
+                       {"name": "winPercent", "displayValue": "0.818"}]},
+            {"team": {"abbreviation": "SA"}, "stats": [{"name": "wins", "value": 28}, {"name": "losses", "value": 5}]}]}]}
+        recs = coll.parse_espn_standings(payload)
+        self.assertEqual(len(recs), 2)
+        ny = [r for r in recs if r["team"] == "NY"][0]
+        self.assertEqual(ny["wins"], 27); self.assertEqual(ny["losses"], 6)
+
+    def test_weather_revision_diff_and_alignment(self):
+        snaps = [
+            {"city": "New York", "retrieved_at": "2026-12-25T12:00:00+00:00",
+             "periods": [{"startTime": "2026-12-26T12:00:00-05:00", "temperature": 40,
+                          "windSpeed": "10 mph", "probabilityOfPrecipitation": 10}]},
+            {"city": "New York", "retrieved_at": "2026-12-25T18:00:00+00:00",
+             "periods": [{"startTime": "2026-12-26T12:00:00-05:00", "temperature": 44,
+                          "windSpeed": "12 mph", "probabilityOfPrecipitation": 15}]},
+        ]
+        revs = coll.diff_forecast_revisions(snaps)
+        self.assertEqual(len(revs), 1)
+        self.assertEqual(revs[0]["temp_delta_f"], 4)
+        self.assertTrue(revs[0]["changes"])
+        base_ts = revs[0]["new_ts_epoch"]
+        rows = [{"ticker": "KXHIGHNY-26DEC26-T45", "ts": base_ts - 300, "price_usd": 0.40},
+                {"ticker": "KXHIGHNY-26DEC26-T45", "ts": base_ts + 300, "price_usd": 0.53},
+                {"ticker": "KXBTC-1", "ts": base_ts, "price_usd": 0.50}]
+        aligned = coll.align_revisions_to_prices(revs, rows)
+        self.assertTrue(aligned[0]["any_flag"])
+        self.assertEqual(aligned[0]["flagged_tickers"][0]["ticker"], "KXHIGHNY-26DEC26-T45")
+
+    def test_calibration_tables(self):
+        trades = ([{"outcome": "won", "p_model": 0.8, "disagreement_headline": 0.03}] * 4 +
+                  [{"outcome": "lost", "p_model": 0.8, "disagreement_headline": 0.03}] +
+                  [{"outcome": "lost", "p_model": 0.6, "disagreement_headline": 0.20}] * 2 +
+                  [{"outcome": "won", "p_model": 0.6, "disagreement_headline": 0.20}])
+        cal = repmod.calibration_tables(trades)
+        self.assertEqual(cal["n_settled"], 8)
+        b80 = [b for b in cal["reliability"] if b["bucket"] == "0.8-0.9"][0]
+        self.assertAlmostEqual(b80["observed_freq"], 0.8)
+        self.assertEqual(cal["disagreement_buckets"]["LOW (<0.05)"]["n"], 5)
+        self.assertEqual(cal["disagreement_buckets"]["HIGH (>0.12)"]["n"], 3)
+
+    def test_injury_scenarios_and_trade_disagreement_stored(self):
+        class FakeClient:
+            def place_order(self, ticker, side, count, price, client_order_id=None, dry_run=False):
+                return {"paper": True, "order_id": "paper-y", "client_order_id": client_order_id}
+        with tempfile.TemporaryDirectory() as d:
+            lp = Path(d) / "l.jsonl"; L = led.Ledger(lp)
+            cand = eng.evaluate_game_candidate(
+                game={"game_id": "t3", "league": "NBA", "date": "2026-12-26", "home": "NY", "away": "SA"},
+                results=RESULTS, price=0.30, ticker="TEST3",
+                stats_age_hours=1.0, stats_source="test", fixture_only=False,
+                injury_age_hours=2.0, spread=0.02, volume_24h=9999,
+                injuries=[{"team": "NY", "player": "Star Wing", "status": "Out", "impact_pts": 4.0}],
+                settled_history=[{"p_model": 0.7, "p_market": 0.5, "y_home": 1}] * 5,
+                existing_client_ids=set(), n_sims=500)
+            self.assertEqual(len(cand["injury_scenarios"]), 1)
+            self.assertLess(cand["injury_scenarios"][0]["p_home_if_starter_out"], cand["p_model_final"])
+            trade = eng.execute_candidate(cand, FakeClient(), L, dry_run=True)
+            self.assertEqual(trade["status"], "placed_demo_or_paper")
+            self.assertEqual(trade["disagreement_headline"], cand["disagreement_headline"])
+
 if __name__ == "__main__":
     unittest.main()

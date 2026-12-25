@@ -488,3 +488,202 @@ def age_hours(retrieved_iso: str | None) -> float | None:
         return (datetime.now(timezone.utc) - t).total_seconds() / 3600.0
     except Exception:
         return None
+
+# ---------------- Phase-3 additions: standings + weather ------------------
+def load_jsonl(path: Path) -> list[dict]:
+    p = Path(path)
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try: out.append(json.loads(line))
+            except Exception: pass
+    return out
+
+def append_jsonl(path: Path, obj: dict):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with Path(path).open("a", encoding="utf-8") as f:
+        f.write(json.dumps(obj, sort_keys=True) + "\n")
+
+def parse_espn_standings(payload) -> list[dict]:
+    """Tolerant walker over ESPN standings JSON: any {team:{abbreviation},
+    stats:[{name: wins/losses/...}]} node becomes a W/L record."""
+    records: dict[str, dict] = {}
+    def _i(x):
+        try: return int(float(x))
+        except Exception: return None
+    def walk(node):
+        if isinstance(node, dict):
+            team = node.get("team")
+            if isinstance(team, dict) and team.get("abbreviation") and isinstance(node.get("stats"), list):
+                sm = {}
+                for s in node["stats"]:
+                    if isinstance(s, dict) and s.get("name"):
+                        sm[str(s["name"]).lower()] = s.get("displayValue", s.get("value"))
+                if sm.get("wins") is not None or sm.get("losses") is not None:
+                    ab = team["abbreviation"]
+                    records[ab] = {"team": ab, "name": team.get("displayName") or team.get("name"),
+                                   "wins": _i(sm.get("wins")), "losses": _i(sm.get("losses")),
+                                   "win_pct": sm.get("winpercent") or sm.get("winpct")}
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(payload)
+    return [records[k] for k in sorted(records)]
+
+def fetch_standings_records(league: str) -> dict:
+    raw = espn_standings(league)
+    if not raw.get("ok"):
+        return {"ok": False, "league": league, "records": [], "error": raw.get("error", ""),
+                "source_url": raw.get("source_url", ""), "retrieved_at": raw.get("retrieved_at")}
+    records = parse_espn_standings(raw.get("data"))
+    return {"ok": bool(records), "league": league, "records": records,
+            "source_url": raw.get("source_url", ""), "retrieved_at": raw.get("retrieved_at"),
+            "error": "" if records else "standings payload parsed but no W/L entries found (shape changed?)"}
+
+# Candidate weather cities/stations. KNYC verified live 2026-12-25 (Central
+# Park ASOS via fetch tool). Others are standard METAR station IDs stated as
+# candidates — each snapshot logs ok/error per city, never assumed.
+WEATHER_STATIONS = [
+    {"city": "New York", "lat": 40.7128, "lon": -74.0060, "station": "KNYC"},
+    {"city": "Chicago", "lat": 41.8781, "lon": -87.6298, "station": "KORD"},
+    {"city": "Los Angeles", "lat": 34.0522, "lon": -118.2437, "station": "KLAX"},
+    {"city": "Denver", "lat": 39.7392, "lon": -104.9903, "station": "KDEN"},
+    {"city": "Miami", "lat": 25.7617, "lon": -80.1918, "station": "KMIA"},
+    {"city": "Dallas", "lat": 32.7767, "lon": -96.7970, "station": "KDFW"},
+    {"city": "Houston", "lat": 29.7604, "lon": -95.3698, "station": "KIAH"},
+    {"city": "San Francisco", "lat": 37.7749, "lon": -122.4194, "station": "KSFO"},
+]
+
+def nws_observation(station_id: str) -> dict:
+    url = f"https://api.weather.gov/stations/{station_id}/observations/latest"
+    rec = fetch_json(url, f"NWS observation {station_id}")
+    out = {"ok": False, "station": station_id, "source_url": url,
+           "retrieved_at": rec.get("retrieved_at"), "error": rec.get("error", "")}
+    if rec.get("ok"):
+        props = ((rec["data"] or {}).get("properties") or {})
+        def _v(k):
+            c = props.get(k) or {}
+            return c.get("value") if isinstance(c, dict) else None
+        out.update({"ok": True, "station_name": props.get("stationName"),
+                    "observed_at": props.get("timestamp"), "temp_c": _v("temperature"),
+                    "dewpoint_c": _v("dewpoint"), "wind_dir_deg": _v("windDirection"),
+                    "wind_kmh": _v("windSpeed"), "wind_gust_kmh": _v("windGust"),
+                    "humidity_pct": _v("relativeHumidity"), "pressure_pa": _v("barometricPressure"),
+                    "raw_metar": props.get("rawMessage")})
+    return out
+
+def snapshot_weather(forecast_path: Path, obs_path: Path, stations=None) -> dict:
+    """Append one forecast snapshot + latest observation per candidate city."""
+    stations = stations or WEATHER_STATIONS
+    log, fc_added, obs_added = [], 0, 0
+    for s in stations:
+        fc = nws_forecast(s["lat"], s["lon"])
+        periods = []
+        for p in fc.get("periods_seen") or []:
+            periods.append({"name": p.get("name"), "startTime": p.get("startTime"),
+                            "endTime": p.get("endTime"), "temperature": p.get("temperature"),
+                            "temperatureUnit": p.get("temperatureUnit"),
+                            "windSpeed": p.get("windSpeed"), "windDirection": p.get("windDirection"),
+                            "probabilityOfPrecipitation": ((p.get("probabilityOfPrecipitation") or {}).get("value")),
+                            "shortForecast": p.get("shortForecast")})
+        row = {"city": s["city"], "station": s["station"], "lat": s["lat"], "lon": s["lon"],
+               "retrieved_at": fc.get("retrieved_at") or now_iso(), "source_url": fc.get("source_url", ""),
+               "ok": bool(periods), "error": fc.get("error", ""), "periods": periods}
+        append_jsonl(forecast_path, row)
+        fc_added += 1
+        log.append({"label": f"NWS forecast {s['city']}", "ok": row["ok"], "retrieved_at": row["retrieved_at"],
+                    "source_url": row["source_url"], "error": row["error"]})
+        obs = nws_observation(s["station"])
+        append_jsonl(obs_path, obs)
+        obs_added += 1
+        log.append({"label": f"NWS obs {s['station']} {s['city']}", "ok": obs.get("ok"),
+                    "retrieved_at": obs.get("retrieved_at"), "source_url": obs.get("source_url", ""),
+                    "error": obs.get("error", "")})
+    return {"forecasts_added": fc_added, "observations_added": obs_added, "log": log}
+
+def _iso_epoch(s):
+    try:
+        return int(datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp())
+    except Exception:
+        return None
+
+def _leading_int(x):
+    try:
+        return int(str(x).split()[0])
+    except Exception:
+        return None
+
+REVISION_THRESHOLDS = {"temp_f": 2, "wind_mph": 10, "precip_pct": 20}
+
+def diff_forecast_revisions(snapshots: list[dict]) -> list[dict]:
+    """Detect forecast REVISIONS between consecutive snapshots per city,
+    matching periods by startTime. Thresholds documented in REVISION_THRESHOLDS."""
+    by_city: dict[str, list] = {}
+    for s in snapshots or []:
+        if s.get("city") and s.get("periods"):
+            by_city.setdefault(s["city"], []).append(s)
+    events = []
+    for city, snaps in by_city.items():
+        snaps.sort(key=lambda r: r.get("retrieved_at", ""))
+        for prev, cur in zip(snaps, snaps[1:]):
+            prev_map = {p.get("startTime"): p for p in prev.get("periods") or []}
+            new_epoch = _iso_epoch(cur.get("retrieved_at"))
+            for p in cur.get("periods") or []:
+                q = prev_map.get(p.get("startTime"))
+                if not q:
+                    continue
+                td = (p.get("temperature") - q.get("temperature")) if (p.get("temperature") is not None and q.get("temperature") is not None) else None
+                wd = None
+                pw, cw = _leading_int(q.get("windSpeed")), _leading_int(p.get("windSpeed"))
+                if pw is not None and cw is not None:
+                    wd = cw - pw
+                pp, cp = q.get("probabilityOfPrecipitation"), p.get("probabilityOfPrecipitation")
+                pd = (cp - pp) if (pp is not None and cp is not None) else None
+                changes = []
+                if td is not None and abs(td) >= REVISION_THRESHOLDS["temp_f"]: changes.append(f"temp {td:+}F")
+                if wd is not None and abs(wd) >= REVISION_THRESHOLDS["wind_mph"]: changes.append(f"wind {wd:+}mph")
+                if pd is not None and abs(pd) >= REVISION_THRESHOLDS["precip_pct"]: changes.append(f"precip {pd:+}pp")
+                if changes:
+                    events.append({"city": city, "period_start": p.get("startTime"),
+                                   "prev_retrieved_at": prev.get("retrieved_at"),
+                                   "new_retrieved_at": cur.get("retrieved_at"), "new_ts_epoch": new_epoch,
+                                   "temp_delta_f": td, "wind_delta_mph": wd, "precip_delta_pp": pd,
+                                   "changes": changes})
+    return sorted(events, key=lambda e: (e.get("new_ts_epoch") or 0))
+
+WEATHER_TICKER_PREFIXES = ("KXHIGH", "KXLOW", "KXRAIN", "KXSNOW", "KXTEMP", "KXWIND")
+
+def align_revisions_to_prices(revisions: list[dict], price_rows: list[dict],
+                              window_seconds: int = 3600, sharp_usd: float = cfg.SHARP_MOVE_USD) -> list[dict]:
+    """Exploratory alignment: for each revision, per weather-ticker price
+    range (max-min) within ±window; flagged when range >= sharp_usd.
+    City-to-ticker mapping is manual (Kalshi series names carry the city);
+    this flags co-movement windows for review, it does not prove causation."""
+    by_ticker: dict[str, list] = {}
+    for r in price_rows or []:
+        t = r.get("ticker") or ""
+        if not any(t.startswith(p) for p in WEATHER_TICKER_PREFIXES):
+            continue
+        p = r.get("price_usd") or r.get("yes_mid") or r.get("price")
+        if r.get("ts") is not None and p is not None:
+            try: by_ticker.setdefault(t, []).append((int(r["ts"]), float(p)))
+            except Exception: pass
+    out = []
+    for rev in revisions or []:
+        ts = rev.get("new_ts_epoch")
+        if ts is None:
+            continue
+        flagged = []
+        for ticker, pts in sorted(by_ticker.items()):
+            win = [p for t0, p in pts if abs(t0 - ts) <= window_seconds]
+            if len(win) >= 2:
+                rng = round(max(win) - min(win), 4)
+                if rng >= sharp_usd:
+                    flagged.append({"ticker": ticker, "range_usd": rng, "n_in_window": len(win)})
+        out.append({**rev, "window_seconds": window_seconds, "flagged_tickers": flagged,
+                    "any_flag": bool(flagged)})
+    return out

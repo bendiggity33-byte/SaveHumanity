@@ -87,9 +87,9 @@ def parlay_price(legs_p: list[float], rho: float = cfg.PARLAY_RHO_DEFAULT, n_sim
             "fair_price_correlated": round(corr, 4), "fair_price_naive": round(naive, 4),
             "note": "Correlated price is the tradable estimate; naive product shown for comparison only."}
 
-def injury_scenario_swing(base_p_home: float, starter_out_delta_pts: float, prop_mean_shift_pct: float = -0.15) -> dict:
+def injury_scenario_swing(base_p_home: float, starter_out_delta_pts: float, prop_mean_shift_pct: float = -0.15, league: str = "NBA") -> dict:
     """How a starter OUT swings win prob (margin pts) and a player's prop mean."""
-    sd = cfg.LEAGUE["NBA"]["margin_sd"]
+    sd = cfg.LEAGUE.get(league, cfg.LEAGUE["NBA"])["margin_sd"]
     p_adj = est.Phi(est.PhiInv(min(max(base_p_home,1e-6),1-1e-6)) - abs(starter_out_delta_pts)/sd)
     return {"p_home_if_starter_out": p_adj, "win_prob_swing": p_adj - base_p_home,
             "delta_pts_applied": -abs(starter_out_delta_pts),

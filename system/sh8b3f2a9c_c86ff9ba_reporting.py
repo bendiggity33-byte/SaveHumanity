@@ -95,6 +95,32 @@ def _md_table(headers, rows):
         lines.append("| " + " | ".join(str(x) for x in r) + " |")
     return "\n".join(lines)
 
+def calibration_tables(trades: list[dict]) -> dict:
+    """Reliability buckets (predicted p vs observed frequency) and
+    disagreement-bucket performance (Q1) from SETTLED trades only."""
+    settled = [t for t in (trades or []) if t.get("outcome") in ("won", "lost") and t.get("p_model") is not None]
+    def _ll(p, y):
+        p = min(max(p, 1e-9), 1 - 1e-9)
+        return -(y * math.log(p) + (1 - y) * math.log(1 - p))
+    reliability = []
+    for i in range(10):
+        lo, hi = i / 10, (i + 1) / 10
+        rows = [t for t in settled if lo <= t["p_model"] < hi or (i == 9 and t["p_model"] >= 0.9)]
+        if rows:
+            reliability.append({"bucket": f"{lo:.1f}-{hi:.1f}", "n": len(rows),
+                                "mean_p": round(sum(t["p_model"] for t in rows) / len(rows), 3),
+                                "observed_freq": round(sum(1 for t in rows if t["outcome"] == "won") / len(rows), 3)})
+    disagreement = {}
+    for label, fn in (("LOW (<0.05)", lambda d: d < 0.05),
+                      ("MEDIUM (0.05-0.12)", lambda d: 0.05 <= d <= 0.12),
+                      ("HIGH (>0.12)", lambda d: d > 0.12)):
+        rows = [t for t in settled if t.get("disagreement_headline") is not None and fn(t["disagreement_headline"])]
+        if rows:
+            disagreement[label] = {"n": len(rows),
+                                   "win_rate": round(sum(1 for t in rows if t["outcome"] == "won") / len(rows), 3),
+                                   "mean_logloss": round(sum(_ll(t["p_model"], 1 if t["outcome"] == "won" else 0) for t in rows) / len(rows), 3)}
+    return {"n_settled": len(settled), "reliability": reliability, "disagreement_buckets": disagreement}
+
 def build_reports(*, candidates, trades, summary, parlays, sharp_moves, luck_tables,
                   collection_log, ledger_status, injury_banner, settlement_stamp,
                   docs_dir: Path, generated_at=None):
@@ -123,6 +149,18 @@ def build_reports(*, candidates, trades, summary, parlays, sharp_moves, luck_tab
     L.append("\n### Performance by league / event type\n")
     L.append(_md_table(["Event type", "n", "win%", "PnL $", "ROI"],
                        [[k, v["n"], v["win_rate"], round(v["pnl"],2), v["roi"]] for k, v in summary["by_league"].items()] or [["—", "no settled trades yet", "", "", ""]]))
+    cal = calibration_tables(trades)
+    L.append("\n## Calibration & disagreement performance (settled trades only — Q1)\n")
+    if cal["n_settled"]:
+        L.append("### Reliability: predicted p vs observed frequency\n")
+        L.append(_md_table(["Bucket", "n", "Mean p", "Observed freq"],
+                           [[b["bucket"], b["n"], b["mean_p"], b["observed_freq"]] for b in cal["reliability"]]))
+        L.append("\n### Outcome by estimator-disagreement bucket (headline confidence validation)\n")
+        L.append(_md_table(["Disagreement", "n", "Win rate", "Mean log-loss"],
+                           [[k, v["n"], v["win_rate"], v["mean_logloss"]] for k, v in cal["disagreement_buckets"].items()]
+                           or [["—", "no settled trades carry disagreement yet (stored on new placements)", "", ""]]))
+    else:
+        L.append(f"_No settled trades yet (n=0) — calibration tables activate automatically as settlements accrue. Disagreement is now stored on every placed trade record for this analysis._")
     L.append("\n## Estimator disagreement = headline confidence (blend underneath)\n")
     L.append(_md_table(["Event", "Elo p(home)", "Stats p(home)", "DISAGREEMENT (headline)", "Blend p(home)", "Market $", "Confidence"],
                        [[c["event"], c.get("p_home_elo"), c.get("p_home_stats"), c.get("disagreement_headline"), c.get("p_model_final"), c.get("price"), c.get("confidence")] for c in candidates] or [["—"]*7]))
@@ -138,6 +176,10 @@ def build_reports(*, candidates, trades, summary, parlays, sharp_moves, luck_tab
         L.append(f"- Exit plan: hold to settlement per pre-registration, or exit on >=$0.10 adverse sharp move with sourced news / post-injury disagreement >0.20 (logged).")
         L.append(f"- Rest/travel home: {c.get('rest_home')} · away: {c.get('rest_away')}")
         L.append(f"- Injury adjustment: {c.get('injury_adjustment')}")
+        for sc in c.get("injury_scenarios", []) or []:
+            L.append(f"- Injury scenario ({sc.get('player')}, {sc.get('status')}, impact {sc.get('impact_pts')} pts): "
+                     f"p_home if OUT = {round(sc.get('p_home_if_starter_out') or 0, 4)} (swing {round(sc.get('win_prob_swing') or 0, 4)}); "
+                     f"teammate prop-mean multiplier {sc.get('prop_mean_multiplier_teammates')}")
     L.append("\n## Placed trades (full detail)\n")
     if trades:
         L.append(_md_table(["Time (s-precise UTC)", "Ticker", "Side", "Price $", "Contracts", "Units", "Model p", "EV $", "Outcome", "PnL $", "ROI"],
@@ -200,7 +242,7 @@ PROP_KEYWORDS = ("points", "rebounds", "assists", "passing", "rushing", "receivi
                  "yards", "touchdown", "threes", "steals", "blocks", "sacks", "receptions")
 
 def build_daily_slate_report(*, games, markets, prop_rows, team_inputs, collection_log,
-                             docs_dir: Path, retrieved_epoch=None, generated_at=None):
+                             docs_dir: Path, retrieved_epoch=None, generated_at=None, standings=None):
     """Daily slate: ESPN schedule/games + Kalshi full-game and prop-like markets
     with price USD and observation time in epoch seconds. Coverage limits are
     stated in the doc (series discovery + keyword filter), never implied complete."""
@@ -238,6 +280,13 @@ def build_daily_slate_report(*, games, markets, prop_rows, team_inputs, collecti
                        [[t.get("team"), t.get("gp"), t.get("pf_game"), t.get("pa_game"), t.get("base_diff"), t.get("pace"),
                          t.get("off_rtg"), t.get("def_rtg"), t.get("rating_diff"), t.get("diff_recut")] for t in (team_inputs or [])]
                        or [["—", "stats pages unreachable this run (403s logged below); estimator B falls back to results pf/pa", "", "", "", "", "", "", "", ""]]))
+    L.append("\n## Standings snapshot (ESPN standings adapter)\n")
+    for league, rows in (standings or {}).items():
+        L.append(f"### {league}\n" + _md_table(["Team", "W", "L", "Win%"],
+                   [[r.get("team"), r.get("wins"), r.get("losses"), r.get("win_pct")] for r in rows]
+                   or [["—", "no records parsed this run (see log)", "", ""]]))
+    if not standings:
+        L.append("_No standings collected this run (egress-bound locally; Actions refreshes per slate)._")
     L.append("\n## Collection log\n")
     for c in collection_log or []:
         L.append(f"- {c.get('label')}: ok={c.get('ok')} at {c.get('retrieved_at')} {c.get('source_url','')} {c.get('error','')}".strip())

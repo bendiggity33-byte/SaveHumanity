@@ -35,6 +35,7 @@ LOGICAL = [
     "data/trades.jsonl", "data/candidates.jsonl", "data/ledger_chain.jsonl",
     "data/time_price.jsonl", "data/results_history.jsonl", "data/tracker_state.json",
     "data/resolutions.jsonl", "data/portfolio_snapshots.jsonl",
+    "data/weather_forecasts.jsonl", "data/weather_observations.jsonl",
 ]
 
 def hashed_name(logical_path: str) -> str:

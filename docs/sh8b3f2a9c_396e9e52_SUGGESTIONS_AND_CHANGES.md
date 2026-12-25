@@ -2,9 +2,6 @@
 
 _Removal of low performers and promotion of high performers are PROPOSED here with evidence; applied only via new pre-registration versions._
 
-## SUG-disagreement: Investigate estimator disagreement drivers (rest/injury/market prior weight)
-- Evidence: mean disagreement 0.124 across candidates
-- Status: proposed
 ## SUG-collect-settlements: Collect more settled trades before tuning thresholds (avoid overfitting thin samples)
 - Evidence: settled n=0
 - Status: active

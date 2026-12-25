@@ -61,6 +61,14 @@ def evaluate_game_candidate(*, game: dict, results: list[dict], price: float, ti
     inj_adj = est.injury_adjustment(statistics_p := p_model, injuries or [], home, away,
                                     cfg.LEAGUE[league]["margin_sd"], league) if injuries else {"p_home_adjusted": p_model, "delta_pts": 0.0, "flags": []}
     p_adj = inj_adj["p_home_adjusted"]
+    # In-game flow scenarios: quantified-impact injuries -> win-prob swing if OUT
+    injury_scenarios = []
+    for inj in (injuries or []):
+        if inj.get("impact_pts") is not None and str(inj.get("status", "")).lower() in ("out", "doubtful", "questionable"):
+            swing = sim.injury_scenario_swing(p_adj, float(inj["impact_pts"]), league=league)
+            injury_scenarios.append({"player": inj.get("player"), "team": inj.get("team"),
+                                     "status": inj.get("status"), "impact_pts": inj.get("impact_pts"),
+                                     "synthetic_impact": bool(inj.get("synthetic")), **swing})
     sizing = strat.one_unit_sizing(p_adj, price, dis)
     mc = sim.simulate_game(game.get("game_id", f"{away}@{home}"), league,
                            est.PhiInv(min(max(p_adj,1e-6),1-1e-6)) * cfg.LEAGUE[league]["margin_sd"],
@@ -99,7 +107,7 @@ def evaluate_game_candidate(*, game: dict, results: list[dict], price: float, ti
         "sizing_1unit": sizing, "gates": gates, "gate_ctx": ctx,
         "luck_z": {home: luck.get(home), away: luck.get(away)},
         "rest_home": rest_home, "rest_away": rest_away,
-        "injury_adjustment": inj_adj, "client_order_id": cid,
+        "injury_adjustment": inj_adj, "injury_scenarios": injury_scenarios, "client_order_id": cid,
         "trade_allowed_by_gates": gates["trade_allowed"],
         "reasoning_entry": "",
         "reasoning_rejected": "" if gates["trade_allowed"] else
@@ -134,6 +142,7 @@ def execute_candidate(cand: dict, client, ledger, dry_run: bool = False) -> dict
              "units": cand["sizing_1unit"]["units"], "risk_usd": cand["sizing_1unit"]["risk_usd"],
              "p_model": cand["p_model_final"], "ev_per_contract": cand["ev_per_contract"],
              "gates_summary": cand["gates"]["summary"], "client_order_id": cand["client_order_id"],
+             "disagreement_headline": cand.get("disagreement_headline"), "confidence": cand.get("confidence"),
              "order_result": res, "entry_reasoning": cand["reasoning_entry"],
              "exit_reasoning_planned": "Hold to settlement (strategy exit_rule in pre-registration).",
              "event": cand["event"], "league": cand["league"], "game_id": cand.get("game_id"),
