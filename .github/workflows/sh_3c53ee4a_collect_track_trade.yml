@@ -7,7 +7,12 @@ name: "sh_3c53ee4a · Collect prices(t) + evaluate gated demo trades"
 # this session branch path (sh_3c53ee4a/data/runtime) to avoid collisions.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/15 * * * *"  # NOTE: scheduled runs execute from the default branch (main) after integration merge
+  push:
+    paths:
+      - ".github/workflows/sh_3c53ee4a_collect_track_trade.yml"
+      - "sh_3c53ee4a/savehumanity/engine/live_slate.py"
+      - "sh_3c53ee4a/savehumanity/engine/pipeline.py"
   workflow_dispatch:
     inputs:
       execute_demo_orders:
