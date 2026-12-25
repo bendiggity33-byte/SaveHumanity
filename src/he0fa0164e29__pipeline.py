@@ -675,6 +675,42 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
         "demo_only": True,
         "order_mode": "simulated_demo" if auth.get("simulated") else "demo_api",
     }
+    # Reconcile against the exchange itself (demo). This is the authoritative
+    # record of what the account actually holds, distinct from the ledger.
+    if not auth.get("simulated"):
+        bal = client._request_safe("GET", "/portfolio/balance")
+        pos = client._request_safe("GET", "/portfolio/positions")
+        exchange: dict = {"balance_ok": bal.get("ok"), "positions_ok": pos.get("ok")}
+        if bal.get("ok"):
+            data = bal.get("data") or {}
+            exchange["balance_dollars"] = data.get("balance_dollars")
+            exchange["portfolio_value_dollars"] = data.get("portfolio_value_dollars")
+        if pos.get("ok"):
+            rows = (pos.get("data") or {}).get("event_positions") or []
+            exposure = 0.0
+            realized = 0.0
+            fees = 0.0
+            for row in rows:
+                for key, bucket in (("event_exposure_dollars", "exposure"), ("realized_pnl_dollars", "realized"), ("fees_paid_dollars", "fees")):
+                    try:
+                        value = float(row.get(key) or 0)
+                    except Exception:
+                        value = 0.0
+                    if bucket == "exposure":
+                        exposure += value
+                    elif bucket == "realized":
+                        realized += value
+                    else:
+                        fees += value
+            exchange.update({
+                "open_event_positions": len(rows),
+                "open_exposure_usd": round(exposure, 2),
+                "realized_pnl_usd": round(realized, 2),
+                "fees_paid_usd": round(fees, 2),
+                "top_events": [r.get("event_ticker") for r in rows[:8]],
+            })
+        portfolio["exchange"] = exchange
+        portfolio["order_mode"] = "demo_api"
     _write_json(data_path("portfolio"), portfolio)
 
     # 5. Live tracking: price-vs-time + jumps
