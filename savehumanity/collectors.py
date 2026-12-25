@@ -330,10 +330,14 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
     instead of inventing numbers). Returns {team_display_name: {...}}.
     """
     out: dict[str, dict] = {}
-    entries = (((standings or {}).get("children") or [standings])[0]
-               .get("standings") or {}).get("entries") or []
+    # ESPN groups standings by conference under `children` — iterate ALL of
+    # them (taking only children[0] silently drops half the league).
+    entries: list[dict] = []
+    for child in (standings or {}).get("children") or []:
+        entries += ((child.get("standings") or {}).get("entries") or [])
     if not entries:  # flatter shapes
-        entries = (standings or {}).get("entries") or []
+        entries = (standings or {}).get("entries") or \
+            (((standings or {}).get("standings") or {}).get("entries") or [])
     is_football = sport.upper() in ("NFL", "NCAAF")
     for e in entries:
         team = (e.get("team") or {})
@@ -342,6 +346,11 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
             continue
         stats = e.get("stats") or []
         games = _stat_value(stats, "gamesPlayed", "games", "gp") or 0
+        if not games:
+            # ESPN standings carry wins/losses (verified live 2026-12-25),
+            # not gamesPlayed — derive the denominator from W+L(+ties).
+            games = (_stat_value(stats, "wins") or 0) + (_stat_value(stats, "losses") or 0) \
+                + (_stat_value(stats, "ties") or 0)
         pf = _stat_value(stats, "avgPointsFor", "pointsForPerGame", "avgScoreFor",
                          "pointsForAverage")
         pa = _stat_value(stats, "avgPointsAgainst", "pointsAgainstPerGame",

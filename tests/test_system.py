@@ -251,13 +251,23 @@ class TestCollectorsAndTracking(unittest.TestCase):
         self.assertTrue(r["back_to_back"])  # played 12-24 and 12-25
 
     def test_parse_espn_lines(self):
-        standings = {"children": [{"standings": {"entries": [
-            {"team": {"displayName": "Boston Celtics"},
-             "stats": [{"name": "gamesPlayed", "value": 40},
-                       {"name": "avgPointsFor", "value": 121.0},
-                       {"name": "avgPointsAgainst", "value": 109.0}]}]}}]}
+        # Mirrors the VERIFIED live ESPN schema (2026-12-25): entries under
+        # children[*].standings, avgPointsFor/Against, games = wins+losses.
+        standings = {"children": [
+            {"standings": {"entries": [
+                {"team": {"displayName": "Boston Celtics"},
+                 "stats": [{"name": "wins", "value": 30}, {"name": "losses", "value": 10},
+                           {"name": "avgPointsFor", "value": 121.0},
+                           {"name": "avgPointsAgainst", "value": 109.0}]}]}},
+            {"standings": {"entries": [
+                {"team": {"displayName": "Denver Nuggets"},
+                 "stats": [{"name": "wins", "value": 28}, {"name": "losses", "value": 12},
+                           {"name": "avgPointsFor", "value": 118.0},
+                           {"name": "avgPointsAgainst", "value": 110.0}]}]}}]}
         lines = collectors.parse_espn_team_lines(standings, "NBA")
         self.assertEqual(lines["Boston Celtics"]["pf"], 121.0)
+        self.assertEqual(lines["Boston Celtics"]["games"], 40)
+        self.assertIn("Denver Nuggets", lines)  # second conference not dropped
 
     def test_jump_detection(self):
         s = [{"ts_s": 1000, "ts": "t", "price": 0.50, "ticker": "X"},
