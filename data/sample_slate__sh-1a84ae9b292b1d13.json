@@ -169,7 +169,9 @@
         "source": "sample",
         "source_url": "KALSHI_DEMO_MARKET_SAMPLE",
         "total_line": 224.5,
-        "total_over_price": 0.52
+        "total_over_price": 0.52,
+        "spread_line": -2.5,
+        "spread_price": 0.52
       }
     },
     {
@@ -310,7 +312,9 @@
         "yes_ask": 0.48,
         "event_ticker": "KXNBGAME-26DEC25GSWDEN",
         "source": "sample",
-        "source_url": "KALSHI_DEMO_MARKET_SAMPLE"
+        "source_url": "KALSHI_DEMO_MARKET_SAMPLE",
+        "spread_line": 1.5,
+        "spread_price": 0.55
       }
     },
     {

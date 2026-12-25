@@ -111,6 +111,10 @@ def build_report(cycle, *, ledger_ok: str, weather: dict | None,
             L.append(f"- **Totals market:** line {tt['total_line']} vs model total {tt['model_total_mean']} "
                      f"-> P(over)={tt['p_over']} vs market over-price {tt['market_over_price']} (edge {tt['edge_over']:+}). "
                      f"Entry still gated by the 10-gate verdict below (totals shown for signal research).")
+        if e.get("spread"):
+            ss = e["spread"]
+            L.append(f"- **Spread market:** home line {ss['spread_line']:+} vs anchored margin {ss['anchored_margin_mean']} "
+                     f"-> P(home cover)={ss['p_home_cover']} vs market {ss['market_cover_price']} (edge {ss['edge_cover']:+}).")
         L.append(f"- Luck z-scores: home {e['luck_home_z']}, away {e['luck_away_z']} "
                  f"(gate refuses |z|>1.5). Rest home {e['rest_home']} / away {e['rest_away']}.")
         L.append(f"- Gate verdict: {e['gate_summary']} · stake {e['stake_units']} units ({e['stake_tier']}), "
@@ -149,6 +153,13 @@ def build_report(cycle, *, ledger_ok: str, weather: dict | None,
     L.append(_md_table(["player", "team", "line", "status", "adj_mean", "p_over_analytic", "p_over_MC", "cleared_last_10"],
                        [[p["player"], p["team"], p["line"], p["status"], p["adj_mean"], p["p_over_analytic"], p["p_over_mc"], p["cleared_last_10"]] for p in cycle.prop_evals]))
     L.append("")
+    ranked_props = sorted(cycle.prop_evals, key=lambda p: -(p.get("p_over_analytic") or 0))[:8]
+    if ranked_props:
+        L.append("**Prop signal ranking (model P(over), descending; sample props carry no market prices so no edge column):**")
+        L.append("")
+        L.append(_md_table(["rank", "player", "line", "status", "p_over", "cleared_last_10"],
+                           [[i + 1, p["player"], p["line"], p["status"], p["p_over_analytic"], p["cleared_last_10"]] for i, p in enumerate(ranked_props)]))
+        L.append("")
     if cycle.parlay:
         pr = cycle.parlay
         L.append(f"9-of-10 parlay candidates: {pr['candidates']}")
@@ -323,6 +334,20 @@ def gate_ablation_markdown(evals: list[dict], trades: list[dict]) -> str:
     L.append("")
     L.append(_md_table(["source", "n", "mean_log_loss (lower=better)"], ll_rows))
     L.append("")
+    # log-loss by league (latest records carry league; older = unknown)
+    from collections import defaultdict as _dd
+    by_league: dict = _dd(list)
+    for t in settled:
+        p = _home_p(t, "anchored")
+        if p is not None:
+            y = t["outcome"] if t.get("side", "yes") == "yes" else 1 - t["outcome"]
+            by_league[t.get("league") or "unknown"].append(_ll(p, y))
+    if by_league:
+        L.append("")
+        L.append("## Anchored log-loss by league (settled picks)")
+        L.append("")
+        L.append(_md_table(["league", "n", "mean_log_loss"],
+                           [[k, len(v), round(sum(v) / len(v), 4)] for k, v in sorted(by_league.items())]))
     clvs = [t["clv_cents"] for t in settled if t.get("clv_cents") is not None]
     if clvs:
         L.append("")

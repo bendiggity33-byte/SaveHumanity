@@ -42,4 +42,10 @@ Candidates persisted: 7 unique games; allowed at 75%: 6.
 | anchored | 2 | 0.56 |
 
 
+## Anchored log-loss by league (settled picks)
+
+| league | n | mean_log_loss |
+|---|---|---|
+| NBA | 2 | 0.56 |
+
 Mean closing-line value: +3.00c over 2 settled picks (positive = took a better price than the close).

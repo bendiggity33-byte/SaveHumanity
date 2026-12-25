@@ -107,3 +107,21 @@ def simulate_prop_mc(p: PlayerInput, cfg: SimConfig) -> float:
 def total_over_probability(total_mean: float, total_sd: float, line: float) -> float:
     """Analytic P(combined score > totals line) under the normal total model."""
     return 1.0 - norm_cdf((line - total_mean) / max(total_sd, 1e-9))
+
+
+def cover_probability(margin_mean: float, margin_sd: float, spread_line: float) -> float:
+    """P(home margin > spread_line) under the normal margin model."""
+    return 1.0 - norm_cdf((spread_line - margin_mean) / max(margin_sd, 1e-9))
+
+
+def margin_from_p(p: float, margin_sd: float) -> float:
+    """Invert P(home win) to an implied margin mean (anchored-prior path)."""
+    p = min(max(p, 1e-6), 1 - 1e-6)
+    lo, hi = -60.0, 60.0
+    for _ in range(70):
+        mid = (lo + hi) / 2
+        if norm_cdf(mid / margin_sd) < p:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2

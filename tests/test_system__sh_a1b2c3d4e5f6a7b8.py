@@ -350,3 +350,12 @@ class TestTotalsAndExitPrereg(unittest.TestCase):
             ok, _ = led.verify_chain()
             self.assertTrue(ok)
             self.assertIsNotNone(led.preregistration("S2"))
+
+
+class TestSpread(unittest.TestCase):
+    def test_cover_probability(self):
+        from sh8c4f2a9e1b7d6c.simulation import cover_probability, margin_from_p
+        self.assertAlmostEqual(cover_probability(0.0, 12.0, 0.0), 0.5, places=9)
+        self.assertGreater(cover_probability(6.0, 12.0, -2.5), 0.7)
+        # roundtrip: margin_from_p inverts the normal CDF at sd
+        self.assertAlmostEqual(margin_from_p(0.75, 12.0), 8.09, delta=0.05)

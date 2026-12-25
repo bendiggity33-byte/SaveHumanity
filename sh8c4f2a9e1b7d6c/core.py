@@ -72,7 +72,9 @@ class MarketQuote:
     close_time: datetime | None = None
     event_ticker: str = ""
     total_line: float | None = None        # full-game totals line (points)
-    total_over_price: float | None = None  # market price for OVER the total""
+    total_over_price: float | None = None  # market price for OVER the total
+    spread_line: float | None = None       # home margin line (neg = home favoured)
+    spread_price: float | None = None      # market price for home covering""
     # provenance
     source: str = "sample"         # official | exchange | sample
     source_url: str = ""

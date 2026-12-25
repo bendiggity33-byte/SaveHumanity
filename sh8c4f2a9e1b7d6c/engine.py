@@ -40,6 +40,8 @@ from .simulation import (
     prop_over_probability,
     simulate_game,
     simulate_prop_mc,
+    cover_probability,
+    margin_from_p,
     total_over_probability,
 )
 from .staking import expected_value_per_unit, size_bet
@@ -97,6 +99,7 @@ def load_sample_slate(path: Path) -> tuple[list[GameInput], dict]:
                 yes_bid=m.get("yes_bid"), yes_ask=m.get("yes_ask"),
                 event_ticker=m.get("event_ticker", ""), source=m.get("source", "sample"),
                 total_line=m.get("total_line"), total_over_price=m.get("total_over_price"),
+                spread_line=m.get("spread_line"), spread_price=m.get("spread_price"),
                 source_url=m.get("source_url", ""), retrieved_at=retrieved,
             ),
         ))
@@ -208,6 +211,12 @@ def run_cycle(games: list[GameInput], arenas: dict, ledger: Ledger,
                         "market_over_price": game.market.total_over_price,
                         "edge_over": round(total_over_probability(sim.total_mean, cfg.sim.total_sd, game.market.total_line) - game.market.total_over_price, 4)}
                        if (game.market and game.market.total_line is not None and game.market.total_over_price is not None) else None),
+            "spread": ({"spread_line": game.market.spread_line,
+                        "anchored_margin_mean": round(margin_from_p(anchored, cfg.sim.margin_sd), 2),
+                        "p_home_cover": round(cover_probability(margin_from_p(anchored, cfg.sim.margin_sd), cfg.sim.margin_sd, game.market.spread_line), 4),
+                        "market_cover_price": game.market.spread_price,
+                        "edge_cover": round(cover_probability(margin_from_p(anchored, cfg.sim.margin_sd), cfg.sim.margin_sd, game.market.spread_line) - game.market.spread_price, 4)}
+                       if (game.market and game.market.spread_line is not None and game.market.spread_price is not None) else None),
         }
         res.game_evals.append(decision)
 
@@ -232,7 +241,7 @@ def run_cycle(games: list[GameInput], arenas: dict, ledger: Ledger,
                 "ticker": game.market.ticker, "side": side, "price": round(price_side, 4),
                 "est_a_p_home": round(est_a.p_home_win, 4), "est_b_p_home": round(est_b.p_home_win, 4),
                 "anchored_p": round(p_side, 4), "units": stake.units,
-                "game_id": game.game_id, "tip_time": game.tip_time.isoformat(),
+                "game_id": game.game_id, "league": game.league, "tip_time": game.tip_time.isoformat(),
                 "client_order_id": coid,
             }
             entry = ledger.publish_pick(STRATEGY_ID, pick)  # hash published pre-tip
@@ -251,7 +260,7 @@ def run_cycle(games: list[GameInput], arenas: dict, ledger: Ledger,
                     order_result = {"error": f"{type(exc).__name__}: {exc}",
                                     "note": "logged; cycle continues with other work"}
             trade = {
-                "ts": now.isoformat(), "ticker": game.market.ticker, "game_id": game.game_id,
+                "ts": now.isoformat(), "ticker": game.market.ticker, "game_id": game.game_id, "league": game.league,
                 "matchup": f"{game.away.name} @ {game.home.name}",
                 "strategy": STRATEGY_ID, "pick_hash": entry["hash"],
                 "published_at": entry["ts"], "side": side,
