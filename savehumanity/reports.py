@@ -152,6 +152,26 @@ def _trade_report(conn, cfg):
                       s["units"], s["decision"], f"{n_pass}/10", failed])
     lines.append(_md_table(["Signal", "Game", "Ticker", "Strategy", "Model p", "Price $", "EV $/ctr",
                             "Units", "Decision", "Gates", "Failed gates"], srows))
+    lines.append("\n## Standardized 1-unit staking (v2 tiers)\n")
+    lines.append("Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll; "
+                 "never more than 1 unit): High 1.0u when estimator disagreement <= 0.03 and EV >= $0.05/contract; "
+                 "Medium 0.5u when disagreement <= 0.08 and EV >= $0.02; Low 0.25u when EV > 0; "
+                 "0 when EV <= 0. Fractional Kelly is logged in each signal's reason as a cross-check only.\n")
+    tier_rows = conn.execute(
+        "SELECT COALESCE(units,0) u, COUNT(*) c FROM signals GROUP BY COALESCE(units,0) ORDER BY u DESC").fetchall()
+    lines.append(_md_table(["Units staked", "Signals"],
+                           [[r["u"], r["c"]] for r in tier_rows]) if tier_rows else "No signals yet.\n")
+    lines.append("\n## Exit discipline\n")
+    lines.append("Pre-registered exit rules are evaluated for every open position every cycle "
+                 "(HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current "
+                 "price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries "
+                 "reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by "
+                 "settlement at expiry value, never by the exiter.\n")
+    closed = rows(conn, "SELECT * FROM trades WHERE status='closed' ORDER BY id DESC LIMIT 100")
+    lines.append(_md_table(["Trade", "Ticker", "Side", "Contracts", "Entry $", "Units", "Realized PnL $", "Exit reasoning"],
+                           [[t["id"], t["ticker"], t["side"], t["contracts"], t["price_usd"], t["units"],
+                             t["pnl_usd"], (t["exit_reason"] or "")[:160]] for t in closed])
+                 if closed else "No positions have exited early yet (open positions show HOLD reasoning in the ledger `exit_evaluation` entries).\n")
     lines.append("\n## Signal strength\n")
     sims = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 50")
     lines.append(_md_table(["Game", "Est A", "Est B", "Disagreement (headline)", "Blend", "Market", "Final", "Injury swing"],
@@ -297,6 +317,17 @@ def _suggestions_report(conn, cfg):
         "Projection vs bet dashboard surfaces physically separated; bets surface shows gated trades only.",
     ]:
         lines.append(f"- {item}\n")
+    lines.append("\n## Implemented in v2 (session arena/3210d634, 2026-12-25)\n")
+    for item in [
+        "Standardized 1-unit confidence tiers (1.0/0.5/0.25 units; disagreement+EV driven; Kelly cross-check only) replacing the v1 integer ladder for new signals; strategy IDs versioned to -v2 with fresh frozen pre-registrations (v1 specs retained as audit history).",
+        "Pre-registered exit discipline (exits.py): HARD_STOP / STOP_LOSS $0.10 / THESIS_INVALIDATED EV<0 / TAKE_PROFIT rules evaluated every cycle with logged reasoning, idempotent demo SELLs, realized preliminary-PnL accounting distinct from settlement-to-expiry.",
+        "Parsed official NBA ingest: stats.nba.com traditional+opponent+advanced team pages merged by TEAM_ID, per-game player stats, scoreboardV2+LineScore quarter-consistency verification (verified=1 only when quarters sum to finals).",
+        "Kalshi DEMO market ingest factored into one path used by both collect and live modes (linkage preserved across refreshes); conservative title-based market->game linking (both team names required).",
+        "Totals settlement (over/under vs line, push = no settle) and player-prop settlement from verified player_game_stats rows only; final quarter-consistency verifier shared by ingest and settlement.",
+        "Injury-report payloads stored verbatim content-addressed (SHA-256 filename) with retrieval timestamps in ingestions; diff_injuries() compares consecutive stored reports.",
+        "Canonical savehumanity live-cycle workflow (auth-check first, */15 collect, hourly full live pipeline on the 0-minute); 30 accumulated duplicate workflows from parallel sessions flagged for owner consolidation, not deleted unilaterally.",
+    ]:
+        lines.append(f"- {item}\n")
     return "".join(lines)
 
 
@@ -316,6 +347,12 @@ def _limitations_report(conn, cfg):
         "Pythagorean exponents, margin SDs, fatigue coefficients, fee_rate=7% are documented calibration inputs flagged VERIFY — re-estimate from official fills/finals before trusting live edges.",
         "Arena coordinates are city-center PROVISIONAL (verify) values pending a sourced arena table.",
         "Kalshi fee schedule and prop-market availability change over time; verify against current Kalshi docs before live placement.",
+        "v2 exit thresholds ($0.10 stop, $0.30 take-profit, 50% hard stop) are pre-registered assumptions, not yet calibrated on live closes (zero live closes to date): calibrate from exit_evaluation ledger history before treating them as fitted.",
+        "Official NBA parsers are unit-tested on faithful resultSets fixtures; the first live Actions payload may expose header drift (stats.nba.com changes shapes without notice) — parser failures degrade to seed-provenance=False, never to silent wrong data.",
+        "Player season_sd and last-10 prop hit counts are unavailable from season aggregates: simulator falls back to sqrt(mean) SD and the 9-of-10 parlay builder needs a game-log feed that does not exist yet.",
+        "scoreboardV2 team names resolved via TEAM_ID map built from the same run's team-stats pages; if that map misses an expansion/relocated team, the game row stores the numeric ID and simulation skips it (logged), rather than guessing a name.",
+        "Thirty workflows accumulated from parallel sessions (many overlapping crons committing to the same branch). The canonical savehumanity cycle is .github/workflows/h<hash>__savehumanity_live_cycle.yml; owner consolidation of the rest is flagged here and in Issue #43, not performed unilaterally.",
+        "Strategy IDs v1 (SH-STRAT-00x without -v2) remain frozen in preregistrations/ledger as history; reports may show both v1 and v2 signals across the transition. Never edit a frozen spec in place — version the ID.",
     ]:
         lines.append(f"- {item}\n")
     return "".join(lines)

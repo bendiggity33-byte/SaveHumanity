@@ -29,8 +29,8 @@ from .estimators import (adjusted_player_minutes, estimator_a, luck_zscore,
                           rest_profile)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .simulation import blend_with_market, simulate_game
-from .staking import (client_order_id, contracts_for_units, ev_per_contract,
-                      kelly_fraction, units_for_trade)
+from .staking import (client_order_id, confidence_tier_units,
+                      contracts_for_units, ev_per_contract, kelly_fraction)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
 from .validation import decision_from_gates, evaluate_gates
@@ -72,9 +72,21 @@ def _schedule_dates(conn, league, team):
 
 
 def _freshness_hours(conn):
+    """Per-kind ingestion ages (hours). Live kinds are distinct
+    (nba_scoreboard / nba_stats_* / injury_report_pdf); the synthetic seed
+    records a single seed_slate kind and maps to schedule+stats+injuries as
+    before (provenance still fails there by design)."""
     out = {}
-    for kind, key in (("seed_slate", "schedule"), ("seed_slate", "stats"), ("seed_slate", "injuries")):
-        r = conn.execute("SELECT MAX(retrieved_at) m FROM ingestions").fetchone()
+    kind_groups = {
+        "schedule": ("nba_scoreboard", "seed_slate"),
+        "stats": ("nba_stats_traditional", "nba_stats_opponent",
+                  "nba_stats_advanced", "nba_player_stats", "seed_slate"),
+        "injuries": ("injury_report_pdf", "seed_slate"),
+    }
+    for key, kinds in kind_groups.items():
+        ph = ",".join("?" * len(kinds))
+        r = conn.execute(f"SELECT MAX(retrieved_at) m FROM ingestions WHERE kind IN ({ph})",
+                         kinds).fetchone()
         if r and r["m"]:
             out[key] = (time.time() - r["m"]) / 3600.0
     r = conn.execute("SELECT MAX(retrieved_at) m FROM markets").fetchone()
@@ -91,7 +103,7 @@ def _open_exposure(conn, cfg: Config) -> float:
 
 def _units_used_today(conn):
     r = conn.execute("SELECT COALESCE(SUM(units),0) u FROM trades WHERE date(placed_at,'unixepoch')=date('now')").fetchone()
-    return int(r["u"] or 0)
+    return float(r["u"] or 0)  # standardized tiers stake fractional units
 
 
 def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
@@ -171,6 +183,21 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
 
+    # 4b) exit discipline: evaluate pre-registered exit rules for every open
+    # position (demo SELL in live mode; logged locally otherwise). Runs
+    # BEFORE settlement; positions on final+verified games are skipped by
+    # the exiter and resolved by settlement at expiry value instead.
+    try:
+        from .exits import evaluate_open_exits
+        exited = evaluate_open_exits(conn, cfg, client=kalshi_client, mode=mode)
+        summary["exits"] = len(exited)
+        summary["exit_detail"] = exited
+    except Exception as e:
+        summary["errors"].append(f"exit evaluation: {e}")
+        log_limitation(conn, "exits", f"exit evaluation failed: {e}",
+                       "open positions held unevaluated this cycle",
+                       "see traceback in run summary; exits retry next cycle", status="open")
+
     # 5) settle ONLY verified finals
     from .settlement import settle_ready_trades
     settled = settle_ready_trades(conn) if chain["ok"] else []
@@ -205,29 +232,22 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
 def _collect(conn, cfg, kalshi_client, summary) -> dict:
     """Lightweight poller: Kalshi DEMO markets -> price_ticks -> >=$0.10
     move detection with news links. No simulations, no orders. Designed for
-    the */15 GitHub Actions schedule; the daily refresh does full modeling."""
+    the */15 GitHub Actions schedule; the daily refresh does full modeling.
+    Auth is read-only first (balance); failures are logged and ticking
+    continues from last-known markets."""
     client = kalshi_client or _client_from_env(summary, conn)
     fetched = 0
     if client is not None:
         try:
-            resp = client.get_markets(status="open", limit=100)
-            for m in resp.get("markets", []):
-                ticker = m.get("ticker")
-                if not ticker:
-                    continue
-                to_c = lambda v: (v / 100.0) if isinstance(v, (int, float)) and v > 1 else v
-                conn.execute(
-                    "INSERT OR REPLACE INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
-                    "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,source,retrieved_at) "
-                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (ticker, m.get("event_ticker"), m.get("series_ticker"), m.get("title"),
-                     categorize_series(m.get("series_ticker") or ticker, cfg), None,
-                     to_c(m.get("yes_bid")), to_c(m.get("yes_ask")), to_c(m.get("yes_mid")),
-                     to_c(m.get("last_price")), m.get("open_interest"), m.get("volume"),
-                     m.get("close_time"), "kalshi_demo", time.time()))
-                fetched += 1
-            conn.commit()
-            summary["kalshi_markets_fetched"] = fetched
+            try:
+                client.get_balance()
+                summary["kalshi_authenticated"] = True
+            except Exception as ae:
+                summary["errors"].append(f"Kalshi auth failed: {ae}")
+                log_limitation(conn, "kalshi", f"collect auth failed: {ae}",
+                               "market fetch still attempted unsigned where possible; ticks may be stale",
+                               "verify secrets in Actions", status="open")
+            fetched = _ingest_kalshi_markets(conn, cfg, client, summary)
         except Exception as e:
             summary["errors"].append(f"Kalshi market fetch failed: {e}")
             log_limitation(conn, "kalshi", f"collect-mode market fetch failed: {e}",
@@ -309,7 +329,7 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
                      for p in home_players + away_players)
 
     if moneyline and price:
-        _emit_signal(conn, cfg, game=game, ticker=moneyline["ticker"], strategy_id="SH-STRAT-001-fullgame-dual-estimator",
+        _emit_signal(conn, cfg, game=game, ticker=moneyline["ticker"], strategy_id="SH-STRAT-001-fullgame-dual-estimator-v2",
                      side="yes", p_final=blend["final_prob"], market_p=market_p, price=float(price),
                      disagreement=sim["disagreement"], luck_z=relied_z, n_sims=sim["n_sims"],
                      mc_stderr=sim["mc_stderr"], injury_swing=sim["injury_swing_home_win"],
@@ -326,7 +346,7 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         p_price = pm["yes_mid"] if pm["yes_mid"] is not None else pm["last_price"]
         if not p_price:
             continue
-        _emit_signal(conn, cfg, game=game, ticker=pm["ticker"], strategy_id="SH-STRAT-002-player-prop-edge-z",
+        _emit_signal(conn, cfg, game=game, ticker=pm["ticker"], strategy_id="SH-STRAT-002-player-prop-edge-z-v2",
                      side="yes", p_final=pinfo["prob"], market_p=float(p_price), price=float(p_price),
                      disagreement=sim["disagreement"], luck_z=relied_z, n_sims=sim["n_sims"],
                      mc_stderr=sim["mc_stderr"], injury_swing=sim["injury_swing_home_win"],
@@ -366,9 +386,12 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                  spread, open_interest, freshness, provenance_ok, kalshi_client,
                  summary, mode, sim, extra_reason=""):
     ev = ev_per_contract(p_final, price, cfg.fee_rate)
-    stake = units_for_trade(p_final=p_final, price_usd=price, disagreement=disagreement,
-                            max_units=cfg.max_units_per_trade)
-    units = stake["units"] if ev >= cfg.min_ev_per_contract_usd else 0
+    # STANDARDIZED 1-unit confidence tiers (v2 governing rule). Units are
+    # fractional (1.0/0.5/0.25/0); below the EDGE_EV gate minimum the stake
+    # is forced to 0 so RISK_LIMITS sees an honest zero.
+    stake = confidence_tier_units(p_final=p_final, price_usd=price,
+                                  disagreement=disagreement, ev_usd=ev, cfg=cfg)
+    units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
     dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
@@ -380,7 +403,9 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         exposure_after_fraction=exposure_after, units_planned=units,
         units_used_today=_units_used_today(conn), duplicate_open_order=dup)
     dec = decision_from_gates(gates, cfg)
-    reason = dec["reason"] + f"; EV=${ev:.3f}/contract; {stake['reason']}; kelly={kelly_fraction(p_final, price):.3f}. " + extra_reason
+    reason = (dec["reason"] + f"; EV=${ev:.3f}/contract; tier={stake['tier']} {stake['reason']}; "
+              f"kelly={kelly_fraction(p_final, price):.3f}. " + extra_reason +
+              (f" {stake['kelly_flag']}." if stake.get("kelly_flag") else ""))
     cur = conn.execute("INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
                        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (time.time(), game["game_id"], ticker, strategy_id, side, p_final, market_p,
@@ -484,6 +509,7 @@ def _oos_evaluation(conn, cfg):
 def _client_from_env(summary, conn):
     import os
     from .kalshi_client import KalshiClient, KalshiError
+    summary.setdefault("errors", [])
     key_id, pem = os.environ.get("KALSHI_KEY_ID"), os.environ.get("KALSHI_PRIVATE_KEY")
     if not key_id or not pem:
         msg = "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set (expected as GitHub Actions secrets); live trading skipped"
@@ -502,7 +528,7 @@ def _client_from_env(summary, conn):
 
 def _auth_check(conn, cfg, kalshi_client=None) -> dict:
     """READ-ONLY authentication check. Never places orders."""
-    summary = {"mode": "auth-check", "ts": time.time()}
+    summary = {"mode": "auth-check", "ts": time.time(), "errors": []}
     client = kalshi_client or _client_from_env(summary, conn)
     if client is None:
         summary["authenticated"] = False
@@ -523,39 +549,100 @@ def _auth_check(conn, cfg, kalshi_client=None) -> dict:
     return summary
 
 
+def _ingest_kalshi_markets(conn, cfg, client, summary) -> int:
+    """Fetch open Kalshi DEMO markets (all categories) into markets table.
+    Cents->dollars normalization mirrors _collect. Existing game linkage
+    (game_id/league/kind/line) is preserved across refreshes."""
+    fetched = 0
+    resp = client.get_markets(status="open", limit=100)
+    def to_usd(v):
+        return (v / 100.0) if isinstance(v, (int, float)) and v > 1 else v
+    for m in resp.get("markets", []):
+        ticker = m.get("ticker")
+        if not ticker:
+            continue
+        existing = conn.execute(
+            "SELECT game_id, league, market_kind, side_team, line FROM markets WHERE ticker=?",
+            (ticker,)).fetchone()
+        conn.execute(
+            "INSERT OR REPLACE INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
+            "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,side_team,line,source,retrieved_at) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (ticker, m.get("event_ticker"), m.get("series_ticker"), m.get("title"),
+             categorize_series(m.get("series_ticker") or ticker, cfg),
+             existing["league"] if existing else None,
+             to_usd(m.get("yes_bid")), to_usd(m.get("yes_ask")), to_usd(m.get("yes_mid")),
+             to_usd(m.get("last_price")), m.get("open_interest"), m.get("volume"),
+             m.get("close_time"),
+             existing["game_id"] if existing else None,
+             existing["market_kind"] if existing else None,
+             existing["side_team"] if existing else None,
+             existing["line"] if existing else None,
+             "kalshi_demo", time.time()))
+        fetched += 1
+    conn.commit()
+    summary["kalshi_markets_fetched"] = fetched
+    return fetched
+
+
 def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
-    """Best-effort live ingest: Kalshi markets + official NBA stats.
-    Returns True only if sports inputs came from official sources."""
+    """Best-effort live ingest: Kalshi DEMO markets + PARSED official NBA
+    stats (three team pages + players + scoreboard). Returns True only if
+    official team rows were parsed and stored this run (provenance). A
+    Kalshi auth failure no longer aborts sports ingest — research continues
+    and the failure is logged (per project spec)."""
     client = kalshi_client or _client_from_env(summary, conn)
     summary["_live_client"] = client
+    kalshi_ok = False
     if client is not None:
         try:
             client.get_balance()  # auth first, read-only
             summary["kalshi_authenticated"] = True
+            kalshi_ok = True
         except Exception as e:
             summary["errors"].append(f"Kalshi auth failed: {e}")
-            log_limitation(conn, "kalshi", f"live auth failed: {e}", "market ingest skipped",
+            log_limitation(conn, "kalshi", f"live auth failed: {e}", "market ingest skipped; sports ingest continues",
                            "verify secrets; demo hosts reachable only from Actions egress", status="open")
-            return False
+    if kalshi_ok:
+        try:
+            _ingest_kalshi_markets(conn, cfg, client, summary)
+        except Exception as e:
+            summary["errors"].append(f"Kalshi market ingest failed: {e}")
+            log_limitation(conn, "kalshi", f"market ingest failed: {e}",
+                           "ticks from last known markets only (stale)",
+                           "retry next cycle; check demo host reachability", status="open")
     official_ok = False
-    # Official NBA traditional/opponent/advanced re-cut (three pages per spec)
     try:
-        from .sports_data import OFFICIAL_SOURCES, fetch_bytes, record_ingestion
-        for key in ("nba_stats_traditional", "nba_stats_opponent", "nba_stats_advanced"):
-            url = OFFICIAL_SOURCES[key]
-            payload = fetch_bytes(url)
-            record_ingestion(conn, "stats.nba.com", url, payload, key, 0)
-        official_ok = True
+        from .sports_data import fetch_official_nba, link_markets_to_games
+        res = fetch_official_nba(conn)
+        summary["official_nba"] = res
+        official_ok = bool(res.get("ok"))
+        if res.get("errors"):
+            log_limitation(conn, "sports_data", f"partial official ingest errors: {res['errors']}",
+                           "affected feeds stale this cycle; parsed rows still provenance-valid",
+                           "check stats.nba.com endpoint responses in Actions logs", status="open")
+        summary["markets_linked_to_games"] = link_markets_to_games(conn)
     except Exception as e:
-        log_limitation(conn, "sports_data", f"official NBA stats fetch failed: {e}",
+        log_limitation(conn, "sports_data", f"official NBA ingest failed: {e}",
                        "provenance gate will fail; projections only",
                        "retry from Actions; check stats.nba.com blocking/headers", status="open")
+        summary["errors"].append(f"official NBA ingest: {e}")
+    # Injury report blob (best-effort): store the official page/PDF payload
+    # verbatim with timestamp; parsed row diffs use diff_injuries().
+    try:
+        from .sports_data import OFFICIAL_SOURCES, fetch_bytes, store_injury_report
+        blob = fetch_bytes(OFFICIAL_SOURCES["nba_injuries_pdf"])
+        stored = store_injury_report(blob, OFFICIAL_SOURCES["nba_injuries_pdf"], conn, league="NBA")
+        summary["injury_report_stored"] = stored["path"]
+    except Exception as e:
+        log_limitation(conn, "injuries", f"official injury report fetch failed: {e}",
+                       "injury freshness relies on last stored report",
+                       "retry next cycle from Actions egress", status="open")
     if not official_ok:
         # fall back to seed for computation continuity, clearly non-provenance
         seed = load_seed_slate(ROOT / "data" / "seed_slate.json")
         seed_into_db(conn, seed)
     return official_ok
-
 
 def main():
     ap = argparse.ArgumentParser(description="SaveHumanity pipeline (Kalshi DEMO only)")

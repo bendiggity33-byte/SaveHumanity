@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-25 22:42:25Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 22:49:04Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -22,14 +22,25 @@ No trades placed yet. In seed mode the PROVENANCE hard gate fails by design (syn
 ## Signals considered — accepted vs rejected (with gate reasons)
 | Signal | Game | Ticker | Strategy | Model p | Price $ | EV $/ctr | Units | Decision | Gates | Failed gates |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 8 | SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator | 0.680 | 0.66 | 0.005 | 0 | REJECT | 6/10 | EDGE_EV, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
-| 7 | SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.539 | 0.47 | 0.052 | 2 | REJECT | 7/10 | AGREEMENT, PROVENANCE, SAMPLE_MC |
-| 6 | SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator | 0.552 | 0.61 | -0.075 | 0 | REJECT | 5/10 | AGREEMENT, EDGE_EV, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
-| 5 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.779 | 0.51 | 0.251 | 5 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, SAMPLE_MC |
-| 4 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z | 0.001 | 0.51 | -0.526 | 0 | REJECT | 5/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
-| 3 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.645 | 0.51 | 0.118 | 5 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, SAMPLE_MC |
-| 2 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z | 0.204 | 0.51 | -0.323 | 0 | REJECT | 5/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
-| 1 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator | 0.574 | 0.58 | -0.023 | 0 | REJECT | 6/10 | EDGE_EV, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
+| 8 | SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.680 | 0.66 | 0.005 | 0 | REJECT | 6/10 | EDGE_EV, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
+| 7 | SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.539 | 0.47 | 0.052 | 0.25 | REJECT | 7/10 | AGREEMENT, PROVENANCE, SAMPLE_MC |
+| 6 | SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.552 | 0.61 | -0.075 | 0 | REJECT | 5/10 | AGREEMENT, EDGE_EV, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
+| 5 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.779 | 0.51 | 0.251 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, SAMPLE_MC |
+| 4 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.001 | 0.51 | -0.526 | 0 | REJECT | 5/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
+| 3 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.645 | 0.51 | 0.118 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, SAMPLE_MC |
+| 2 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.204 | 0.51 | -0.323 | 0 | REJECT | 5/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
+| 1 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.574 | 0.58 | -0.023 | 0 | REJECT | 6/10 | EDGE_EV, PROVENANCE, RISK_LIMITS, SAMPLE_MC |
+
+## Standardized 1-unit staking (v2 tiers)
+Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll; never more than 1 unit): High 1.0u when estimator disagreement <= 0.03 and EV >= $0.05/contract; Medium 0.5u when disagreement <= 0.08 and EV >= $0.02; Low 0.25u when EV > 0; 0 when EV <= 0. Fractional Kelly is logged in each signal's reason as a cross-check only.
+| Units staked | Signals |
+|---|---|
+| 0.25 | 3 |
+| 0 | 5 |
+
+## Exit discipline
+Pre-registered exit rules are evaluated for every open position every cycle (HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by settlement at expiry value, never by the exiter.
+No positions have exited early yet (open positions show HOLD reasoning in the ledger `exit_evaluation` entries).
 
 ## Signal strength
 | Game | Est A | Est B | Disagreement (headline) | Blend | Market | Final | Injury swing |
