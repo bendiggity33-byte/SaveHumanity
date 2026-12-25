@@ -319,82 +319,83 @@
   "blended_priors": [
     {
       "basis": "exp(-log-loss) weights from out-of-sample evaluation",
-      "blended_prob": 0.6652,
+      "blended_prob": 0.668,
       "label": "MIA @ BOS",
       "market_prob": 0.59,
-      "model_prob": 0.7435,
+      "model_prob": 0.7491,
       "weight_market": 0.51,
       "weight_model": 0.49
     },
     {
       "basis": "exp(-log-loss) weights from out-of-sample evaluation",
-      "blended_prob": 0.4711,
+      "blended_prob": 0.4687,
       "label": "PHI @ LAL",
       "market_prob": 0.31,
-      "model_prob": 0.6387,
+      "model_prob": 0.6339,
       "weight_market": 0.51,
       "weight_model": 0.49
     },
     {
       "basis": "exp(-log-loss) weights from out-of-sample evaluation",
-      "blended_prob": 0.6367,
+      "blended_prob": 0.6526,
       "label": "MIN @ OKC",
       "market_prob": 0.53,
-      "model_prob": 0.7477,
+      "model_prob": 0.7802,
       "weight_market": 0.51,
       "weight_model": 0.49
     },
     {
       "basis": "exp(-log-loss) weights from out-of-sample evaluation",
-      "blended_prob": 0.4885,
+      "blended_prob": 0.4793,
       "label": "DEN @ GSW",
       "market_prob": 0.61,
-      "model_prob": 0.3621,
+      "model_prob": 0.3433,
       "weight_market": 0.51,
       "weight_model": 0.49
     },
     {
       "basis": "exp(-log-loss) weights from out-of-sample evaluation",
-      "blended_prob": 0.4925,
+      "blended_prob": 0.4786,
       "label": "SAS @ NYK",
       "market_prob": 0.43,
-      "model_prob": 0.5576,
+      "model_prob": 0.5291,
       "weight_market": 0.51,
       "weight_model": 0.49
     }
   ],
   "change_log": [
-    "Demo market discovery: unavailable \u00b7 0 open markets \u00b7 0 game(s) mapped to live demo tickers",
+    "Demo market discovery: ok \u00b7 4795 open markets \u00b7 0 game(s) mapped to live demo tickers",
     "Froze 7 strategy pre-registrations in data/preregistration/",
-    "Injury feed: fixture extract (official PDF unreachable); 3 status change(s) vs previous report; impact modelled for 3 team(s)",
+    "Injury feed: official PDF fetched; statuses parsed; 0 status change(s) vs previous report; impact modelled for 5 team(s)",
     "Evaluated 5 events with 10 gates each; 0 passed \u226575%",
-    "Demo API unavailable (no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY); trades recorded as paper_unverified and flagged",
+    "Demo auth check passed; orders attempted on demo exchange",
+    "Execution-path validation: error (KXMVEONEMISS-S2026AMMB2BIZRA2EQGEB-ZPCILIDGK @ 10c, qty 1, cancel=n/a)",
     "Walk-forward backtest produced 12 synthetic trades (mechanism test only)",
     "Priced 3-leg parlay with measured rho 0.11 (naive 0.700819 vs rho 0.726413)",
     "Tracked 5 events hourly; 1 jumps \u2265 $0.10 flagged with news search links; 5 full-game markets and 20 props logged with price + time"
   ],
   "connection": {
-    "auth_detail": "no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY",
-    "auth_ok": false,
-    "auth_status": "unavailable",
+    "auth_detail": "",
+    "auth_ok": true,
+    "auth_status": "ok",
     "base": "https://external-api.demo.kalshi.co/trade-api/v2",
-    "credentials_present": false
+    "credentials_present": true
   },
   "events": [
     {
-      "blend_margin": 6.37,
+      "blend_margin": 6.54,
       "category": "NBA",
       "decision": "DUPLICATE_BLOCKED",
       "disagreement": 3.257,
       "est_a_margin": 8.169,
       "est_b_margin": 4.912,
       "event_id": "MIA@BOS",
-      "fair_home_pct": "74.4%",
+      "fair_home_pct": "74.9%",
       "gates_passed": null,
       "gates_total": 10,
       "label": "MIA @ BOS",
       "market_type": "moneyline",
-      "model_prob": 0.7435,
+      "model_prob": 0.7491,
       "price_cents": 59.0,
       "price_usd": 0.59,
       "result": null,
@@ -403,19 +404,19 @@
       "traded": false
     },
     {
-      "blend_margin": 4.753,
+      "blend_margin": 4.583,
       "category": "NBA",
       "decision": "DUPLICATE_BLOCKED",
       "disagreement": 0.491,
       "est_a_margin": 4.999,
       "est_b_margin": 4.508,
       "event_id": "PHI@LAL",
-      "fair_home_pct": "63.9%",
+      "fair_home_pct": "63.4%",
       "gates_passed": null,
       "gates_total": 10,
       "label": "PHI @ LAL",
       "market_type": "moneyline",
-      "model_prob": 0.6387,
+      "model_prob": 0.6339,
       "price_cents": 31.0,
       "price_usd": 0.31,
       "result": null,
@@ -424,19 +425,19 @@
       "traded": false
     },
     {
-      "blend_margin": 6.308,
+      "blend_margin": 7.308,
       "category": "NBA",
       "decision": "DUPLICATE_BLOCKED",
       "disagreement": 3.279,
       "est_a_margin": 4.668,
       "est_b_margin": 7.947,
       "event_id": "MIN@OKC",
-      "fair_home_pct": "74.8%",
+      "fair_home_pct": "78.0%",
       "gates_passed": null,
       "gates_total": 10,
       "label": "MIN @ OKC",
       "market_type": "moneyline",
-      "model_prob": 0.7477,
+      "model_prob": 0.7802,
       "price_cents": 53.0,
       "price_usd": 0.53,
       "result": null,
@@ -445,19 +446,19 @@
       "traded": false
     },
     {
-      "blend_margin": -4.665,
+      "blend_margin": -5.335,
       "category": "NBA",
       "decision": "DUPLICATE_BLOCKED",
       "disagreement": 7.121,
       "est_a_margin": -0.774,
       "est_b_margin": -7.895,
       "event_id": "DEN@GSW",
-      "fair_home_pct": "36.2%",
+      "fair_home_pct": "34.3%",
       "gates_passed": null,
       "gates_total": 10,
       "label": "DEN @ GSW",
       "market_type": "moneyline",
-      "model_prob": 0.3621,
+      "model_prob": 0.3433,
       "price_cents": 61.0,
       "price_usd": 0.61,
       "result": null,
@@ -466,19 +467,19 @@
       "traded": false
     },
     {
-      "blend_margin": 2.016,
+      "blend_margin": 1.016,
       "category": "NBA",
       "decision": "DUPLICATE_BLOCKED",
       "disagreement": 2.01,
       "est_a_margin": 1.011,
       "est_b_margin": 3.021,
       "event_id": "SAS@NYK",
-      "fair_home_pct": "55.8%",
+      "fair_home_pct": "52.9%",
       "gates_passed": null,
       "gates_total": 10,
       "label": "SAS @ NYK",
       "market_type": "moneyline",
-      "model_prob": 0.5576,
+      "model_prob": 0.5291,
       "price_cents": 43.0,
       "price_usd": 0.43,
       "result": null,
@@ -488,26 +489,49 @@
     }
   ],
   "execution_check": {
-    "attempted": false,
-    "detail": "demo unreachable",
-    "status": "skipped"
+    "attempted": true,
+    "balance_raw": "{\"balance\": 19768, \"balance_breakdown\": [{\"balance\": \"73.6864\", \"exchange_index\": 0}, {\"balance\": \"0.0000\", \"exchange_index\": 1}, {\"balance\": \"73.9982\", \"exchange_index\": 2}, {\"balance\": \"50.0000\", \"exchange_index\": 3}, {\"balance\": \"0.0000\", \"exchange_index\": 4}], \"balance_dollars\": \"197.6846\", \"portfolio_value\": 440133, \"portfolio_value_dollars\": \"4401.3328\", \"updated_ts\": 1798234881}",
+    "balance_status": "ok",
+    "detail": "HTTP 404: {\"error\":{\"code\":\"insufficient_shard_balance\",\"message\":\"insufficient shard balance\",\"details\":\"This account has no balance on the exchange index (shard) this market trades on. API orders are not funded automatically: transfer funds to that exchange index with POST /portfolio/intra_exchange_instance",
+    "funding": "transfer 0->1 35c: error",
+    "funding_detail": "HTTP 400: {\"code\":\"bad_request\",\"message\":\"bad request\",\"details\":\"invalid UUID length: 15\"}",
+    "http_body": "{}",
+    "market_quote": {
+      "volume": null,
+      "yes_ask": null,
+      "yes_bid": null
+    },
+    "market_title": "yes Miami,yes Minnesota,yes Brisbane Bullets,yes UNC Wilmington",
+    "order_id": null,
+    "price_cents": 10,
+    "qty": 1,
+    "shard": 1,
+    "shard_balances_after": {
+      "0": 19768
+    },
+    "shard_balances_before": {
+      "0": 19768
+    },
+    "side": "yes",
+    "status": "error",
+    "ticker": "KXMVEONEMISS-S2026AMMB2BIZRA2EQGEB-ZPCILIDGK"
   },
   "flagged": [
     {
       "file": "data/sample/",
       "item": "Official-source refresh (schedule/stats/standings/injuries)",
       "source": "data/connection-log.jsonl",
-      "why": "6/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC"
-    },
-    {
-      "item": "Kalshi demo authentication",
-      "source": "https://docs.kalshi.com/getting_started/demo_env",
-      "why": "read-only auth check returned 'unavailable': no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY"
+      "why": "1/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC"
     },
     {
       "item": "Fixture finals are not verified official scores",
       "source": "https://official.nba.com/nba-injury-report-2025-26-season/",
       "why": "settlement stamps on backtest trades are FIXTURE-* and must not be read as verified settlements"
+    },
+    {
+      "item": "Execution-path validation order (not a strategy trade)",
+      "source": "data/connection-log.jsonl",
+      "why": "demo write-path check on KXMVEONEMISS-S2026AMMB2BIZRA2EQGEB-ZPCILIDGK at 10c x1 -> error, cancel=n/a. Deliberately priced 5c below the bid so it rests unfilled; excluded from every P&L figure."
     },
     {
       "item": "Parlay rho values are placeholder",
@@ -572,44 +596,43 @@
   "gate_threshold_passed": "8 of 10",
   "gates_log": [],
   "injuries": {
-    "retrieval_time": "2026-12-25T21:40:28+00:00",
-    "revision_time": "2026-12-25T08:00:00Z",
-    "source": "https://ak-static.cms.nba.com/referee/injury/",
-    "stale": true,
-    "status": "fixture extract (official PDF unreachable)",
-    "status_changes": {
-      "Jayson Tatum": [
-        null,
-        "Probable"
-      ],
-      "Jimmy Butler": [
-        null,
-        "Questionable"
-      ],
-      "Karl-Anthony Towns": [
-        null,
-        "Available"
-      ]
-    },
+    "retrieval_time": "2026-12-25T21:41:15+00:00",
+    "revision_time": "2026-12-25T21:41:18+00:00",
+    "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf",
+    "stale": false,
+    "status": "official PDF fetched; statuses parsed",
+    "status_changes": {},
     "team_impact": {
       "BOS": {
+        "note": "{'Available': 1}",
+        "pts": 0.0
+      },
+      "GSW": {
+        "note": "{'Out': 1}",
+        "pts": 1.0
+      },
+      "LAL": {
         "note": "{'Probable': 1}",
         "pts": 0.17
       },
-      "GSW": {
-        "note": "{'Questionable': 1}",
-        "pts": 0.33
+      "MIN": {
+        "note": "{'Out': 1}",
+        "pts": 1.0
       },
       "NYK": {
-        "note": "{'Available': 1}",
-        "pts": 0.0
+        "note": "{'Out': 1}",
+        "pts": 1.0
       }
     }
   },
   "injury_archive": [
     [
-      "data/injuries/ha430278d9b0a3691__injury-report-20261225t080000z.pdf",
-      "a430278d9b0a3691ea89907a2ced035e7629f6214469e114e5a1e8d8aea90d27"
+      "data/injuries/h9c39773c33328dad__injury-report-20261225t214118-0000.pdf",
+      "9c39773c33328dadaac6a44f1d0791d56daea4c75e30e935517f319c5a39717b"
+    ],
+    [
+      "data/injuries/h9c39773c33328dad__injury-report-20261225t214118-0000.txt",
+      "12636f4254dd5a065fda8ab44e7f6183fc1d34b159f5b496cd68dd34f31e79a9"
     ]
   ],
   "jumps": [
@@ -639,15 +662,21 @@
     "gh project CLI unavailable (gh 2.23.0) \u2014 issue-based claims are the fallback."
   ],
   "live_markets": {
-    "fetched": 0,
+    "fetched": 4795,
     "mapped": 0,
     "n_tradeable": 0,
-    "snapshot": "",
-    "status": "unavailable",
-    "unmapped": []
+    "snapshot": "data/markets-live.json",
+    "status": "ok",
+    "unmapped": [
+      "MIA@BOS",
+      "PHI@LAL",
+      "MIN@OKC",
+      "DEN@GSW",
+      "SAS@NYK"
+    ]
   },
   "luck_rows": [],
-  "mode": "degraded",
+  "mode": "live",
   "parlays": [
     {
       "family": "points_same_team",
@@ -1020,7 +1049,7 @@
       "league": "NBA",
       "market": "MIA @ BOS",
       "price_usd": 0.59,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "full_game_moneyline",
       "volume": 0
     },
@@ -1030,7 +1059,7 @@
       "league": "NBA",
       "market": "PHI @ LAL",
       "price_usd": 0.69,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "full_game_moneyline",
       "volume": 0
     },
@@ -1040,7 +1069,7 @@
       "league": "NBA",
       "market": "MIN @ OKC",
       "price_usd": 0.53,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "full_game_moneyline",
       "volume": 0
     },
@@ -1050,7 +1079,7 @@
       "league": "NBA",
       "market": "DEN @ GSW",
       "price_usd": 0.39,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "full_game_moneyline",
       "volume": 120
     },
@@ -1060,7 +1089,7 @@
       "league": "NBA",
       "market": "SAS @ NYK",
       "price_usd": 0.57,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "full_game_moneyline",
       "volume": 0
     },
@@ -1071,7 +1100,7 @@
       "market": "Jayson Tatum over 25.9 pts",
       "note": "cleared 7/10 last games",
       "price_usd": 0.64,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1082,7 +1111,7 @@
       "market": "Jaylen Brown over 21.6 pts",
       "note": "cleared 5/10 last games",
       "price_usd": 0.46,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1093,7 +1122,7 @@
       "market": "Jalen Brunson over 24.7 pts",
       "note": "cleared 6/10 last games",
       "price_usd": 0.55,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1104,7 +1133,7 @@
       "market": "Karl-Anthony Towns over 20.2 pts",
       "note": "cleared 7/10 last games",
       "price_usd": 0.64,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1115,7 +1144,7 @@
       "market": "Luka Doncic over 27.6 pts",
       "note": "cleared 10/10 last games",
       "price_usd": 0.92,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1126,7 +1155,7 @@
       "market": "LeBron James over 23.1 pts",
       "note": "cleared 6/10 last games",
       "price_usd": 0.55,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1137,7 +1166,7 @@
       "market": "Stephen Curry over 26.3 pts",
       "note": "cleared 7/10 last games",
       "price_usd": 0.64,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1148,7 +1177,7 @@
       "market": "Jimmy Butler over 18.9 pts",
       "note": "cleared 8/10 last games",
       "price_usd": 0.74,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1159,7 +1188,7 @@
       "market": "Shai Gilgeous-Alexander over 29.7 pts",
       "note": "cleared 9/10 last games",
       "price_usd": 0.83,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1170,7 +1199,7 @@
       "market": "Jalen Williams over 20.4 pts",
       "note": "cleared 6/10 last games",
       "price_usd": 0.55,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1181,7 +1210,7 @@
       "market": "Anthony Edwards over 25.3 pts",
       "note": "cleared 6/10 last games",
       "price_usd": 0.55,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1192,7 +1221,7 @@
       "market": "Julius Randle over 18.6 pts",
       "note": "cleared 5/10 last games",
       "price_usd": 0.46,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1203,7 +1232,7 @@
       "market": "Nikola Jokic over 27.4 pts",
       "note": "cleared 10/10 last games",
       "price_usd": 0.92,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1214,7 +1243,7 @@
       "market": "Jamal Murray over 19.8 pts",
       "note": "cleared 8/10 last games",
       "price_usd": 0.74,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1225,7 +1254,7 @@
       "market": "Victor Wembanyama over 23.2 pts",
       "note": "cleared 3/10 last games",
       "price_usd": 0.28,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1236,7 +1265,7 @@
       "market": "De'Aaron Fox over 20.9 pts",
       "note": "cleared 6/10 last games",
       "price_usd": 0.55,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1247,7 +1276,7 @@
       "market": "Tyrese Maxey over 24.8 pts",
       "note": "cleared 7/10 last games",
       "price_usd": 0.64,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1258,7 +1287,7 @@
       "market": "Paul George over 18.3 pts",
       "note": "cleared 4/10 last games",
       "price_usd": 0.37,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1269,7 +1298,7 @@
       "market": "Tyler Herro over 21.4 pts",
       "note": "cleared 6/10 last games",
       "price_usd": 0.55,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     },
@@ -1280,7 +1309,7 @@
       "market": "Bam Adebayo over 17.1 pts",
       "note": "cleared 6/10 last games",
       "price_usd": 0.55,
-      "ts": 1798234828,
+      "ts": 1798234875,
       "type": "player_prop",
       "volume": 0
     }
@@ -1288,47 +1317,47 @@
   "provenance": [
     {
       "key": "schedule",
-      "note": "FETCH FAILED \u2014 fixture in use",
-      "retrieved_at": "2026-12-25T21:40:28+00:00",
+      "note": "fetched",
+      "retrieved_at": "2026-12-25T21:41:15+00:00",
       "sha256": "",
-      "stale": true,
+      "stale": false,
       "url": "https://official.nba.com/nba-injury-report-2025-26-season/"
     },
     {
       "key": "team_stats",
-      "note": "FETCH FAILED \u2014 fixture in use",
-      "retrieved_at": "2026-12-25T21:40:28+00:00",
+      "note": "fetched",
+      "retrieved_at": "2026-12-25T21:41:15+00:00",
       "sha256": "",
-      "stale": true,
+      "stale": false,
       "url": "https://www.nba.com/stats/teams/boxscores-traditional"
     },
     {
       "key": "standings",
-      "note": "FETCH FAILED \u2014 fixture in use",
-      "retrieved_at": "2026-12-25T21:40:28+00:00",
+      "note": "fetched",
+      "retrieved_at": "2026-12-25T21:41:15+00:00",
       "sha256": "",
-      "stale": true,
+      "stale": false,
       "url": "https://www.nba.com/standings"
     },
     {
       "key": "injuries",
-      "note": "FETCH FAILED \u2014 fixture in use",
-      "retrieved_at": "2026-12-25T21:40:28+00:00",
+      "note": "official injury PDF fetched",
+      "retrieved_at": "2026-12-25T21:41:18+00:00",
       "sha256": "",
-      "stale": true,
-      "url": "https://ak-static.cms.nba.com/referee/injury/"
+      "stale": false,
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf"
     },
     {
       "key": "markets",
-      "note": "FETCH FAILED \u2014 fixture in use",
-      "retrieved_at": "2026-12-25T21:40:28+00:00",
+      "note": "fetched",
+      "retrieved_at": "2026-12-25T21:41:15+00:00",
       "sha256": "",
-      "stale": true,
+      "stale": false,
       "url": "https://docs.kalshi.com/api-reference/market/get-markets"
     }
   ],
   "questions": [
-    "7 connection failures this run \u2014 should we add a retry/backoff or an alternate demo host?",
+    "1 connection failures this run \u2014 should we add a retry/backoff or an alternate demo host?",
     "2 trades are paper-unverified \u2014 what exchange-side evidence (fills endpoint) is needed to confirm them?",
     "Does estimator disagreement predict realised error? Fit error ~ disagreement and report R\u00b2 on out-of-sample slates.",
     "Is the 4-cent edge threshold optimal, or does ROI peak at 6\u20138c with fewer trades? Sweep and report the curve.",
@@ -1410,7 +1439,7 @@
     {
       "event": "SAS @ NYK",
       "resolution": "NO",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-052c2516efb2",
       "ticker": "BT-2026-12-11-SASNYK",
@@ -1419,7 +1448,7 @@
     {
       "event": "SAS @ NYK",
       "resolution": "NO",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-64e53f3fcdad",
       "ticker": "BT-2026-12-13-SASNYK",
@@ -1428,7 +1457,7 @@
     {
       "event": "PHI @ LAL",
       "resolution": "NO",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-0366122f5961",
       "ticker": "BT-2026-12-14-PHILAL",
@@ -1437,7 +1466,7 @@
     {
       "event": "MIA @ BOS",
       "resolution": "YES",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-5f34fc7f7ad2",
       "ticker": "BT-2026-12-15-MIABOS",
@@ -1446,7 +1475,7 @@
     {
       "event": "DEN @ GSW",
       "resolution": "YES",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-c307dfb27819",
       "ticker": "BT-2026-12-17-DENGSW",
@@ -1455,7 +1484,7 @@
     {
       "event": "MIN @ OKC",
       "resolution": "YES",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-d012c9a41177",
       "ticker": "BT-2026-12-18-MINOKC",
@@ -1464,7 +1493,7 @@
     {
       "event": "MIN @ OKC",
       "resolution": "YES",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-1b0089505ae9",
       "ticker": "BT-2026-12-19-MINOKC",
@@ -1473,7 +1502,7 @@
     {
       "event": "MIA @ BOS",
       "resolution": "NO",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-1e80b66d0f88",
       "ticker": "BT-2026-12-20-MIABOS",
@@ -1482,7 +1511,7 @@
     {
       "event": "SAS @ NYK",
       "resolution": "YES",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-adf9f11d3ced",
       "ticker": "BT-2026-12-21-SASNYK",
@@ -1491,7 +1520,7 @@
     {
       "event": "PHI @ LAL",
       "resolution": "NO",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-6f3314e9bd9f",
       "ticker": "BT-2026-12-22-PHILAL",
@@ -1500,7 +1529,7 @@
     {
       "event": "MIN @ OKC",
       "resolution": "YES",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-dcfca01cc39a",
       "ticker": "BT-2026-12-23-MINOKC",
@@ -1509,7 +1538,7 @@
     {
       "event": "PHI @ LAL",
       "resolution": "NO",
-      "settled_at": "2026-12-25T21:40:28+00:00",
+      "settled_at": "2026-12-25T21:41:15+00:00",
       "source": "synthetic fixture",
       "stamp": "FIXTURE-d4f7635d1f54",
       "ticker": "BT-2026-12-24-PHILAL",
@@ -2298,7 +2327,7 @@
       "edge": 0.06000000000000005,
       "ensemble_spread": 2.1,
       "forecast": "41F",
-      "gates_passed": 9,
+      "gates_passed": 10,
       "gates_total": 10,
       "market": "KXHIGHNY-26DEC25-T40",
       "price": 58,
@@ -2306,11 +2335,11 @@
       "revision_delta": 2.5
     },
     {
-      "decision": "NO_TRADE",
+      "decision": "TRADE",
       "edge": 0.07,
       "ensemble_spread": 3.6,
       "forecast": "30F",
-      "gates_passed": 7,
+      "gates_passed": 8,
       "gates_total": 10,
       "market": "KXHIGHCHI-26DEC25-T32",
       "price": 44,
@@ -2329,7 +2358,7 @@
     }
   ],
   "ws": {
-    "detail": "SSLZeroReturnError: TLS/SSL connection has been closed (EOF) (_ssl.c:992)",
-    "status": "unavailable"
+    "detail": "TLS reachable",
+    "status": "ok"
   }
 }

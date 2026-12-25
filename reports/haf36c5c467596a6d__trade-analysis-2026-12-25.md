@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-25T21:40:28+00:00 · slate 2026-12-25 · mode: **degraded** · demo account only_
+_Generated 2026-12-25T21:41:24+00:00 · slate 2026-12-25 · mode: **live** · demo account only_
 
 > **Scope.** This is the primary dashboard surface. It documents every trade (placed or paper), the reasoning for entry and exit, why opportunities were rejected, market conditions, P&L, ROI, correlations, and lessons learned.
 
@@ -25,8 +25,8 @@ _Generated 2026-12-25T21:40:28+00:00 · slate 2026-12-25 · mode: **degraded** �
 | Staked (units) | 11.27 |
 | ROI (all, incl. synthetic) | 12.6% |
 | Executions verified on demo exchange | 0 |
-| Execution-path validation (write path, no position) | skipped |
-| Demo markets discovered / tradeable / mapped | 0 / 0 / 0 |
+| Execution-path validation (write path, no position) | error |
+| Demo markets discovered / tradeable / mapped | 4795 / 0 / 0 |
 | Paper-unverified trades (flagged) | 5 |
 | 1 unit = | $100.00 |
 | Events evaluated | 5 |
@@ -271,13 +271,13 @@ Calibration: mean model probability 45.6% vs realised hit rate 50.0% (gap 4.4%).
 _How forecasts, actual conditions, forecast revisions, and unexpected events move contract prices._
 | Market | Forecast | Revision (F) | Ensemble spread | Price | Model | Edge | Gates | Decision |
 |---|---|---|---|---|---|---|---|---|
-| KXHIGHNY-26DEC25-T40 | 41F | 2.5 | 2.1 | 58c | 64.0% | 6.0% | 9/10 | TRADE |
-| KXHIGHCHI-26DEC25-T32 | 30F | -1.5 | 3.6 | 44c | 51.0% | 7.0% | 7/10 | NO_TRADE |
+| KXHIGHNY-26DEC25-T40 | 41F | 2.5 | 2.1 | 58c | 64.0% | 6.0% | 10/10 | TRADE |
+| KXHIGHCHI-26DEC25-T32 | 30F | -1.5 | 3.6 | 44c | 51.0% | 7.0% | 8/10 | TRADE |
 
 Observed mechanics to test next: (a) revisions within 3h of issuance move prices before the ensemble updates; (b) unexpected warnings (wind, storm) produce the largest jumps; (c) settlement-station mismatch is the dominant tail risk.
 
 ## 8. Questions to answer to significantly increase performance
-1. 7 connection failures this run — should we add a retry/backoff or an alternate demo host?
+1. 1 connection failures this run — should we add a retry/backoff or an alternate demo host?
 2. 2 trades are paper-unverified — what exchange-side evidence (fills endpoint) is needed to confirm them?
 3. Does estimator disagreement predict realised error? Fit error ~ disagreement and report R² on out-of-sample slates.
 4. Is the 4-cent edge threshold optimal, or does ROI peak at 6–8c with fewer trades? Sweep and report the curve.
@@ -307,9 +307,9 @@ Observed mechanics to test next: (a) revisions within 3h of issuance move prices
 - gh project CLI unavailable (gh 2.23.0) — issue-based claims are the fallback.
 
 ## 11. Flagged for Review
-- **Official-source refresh (schedule/stats/standings/injuries)** — 6/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC · [source](data/connection-log.jsonl) · `data/sample/`
-- **Kalshi demo authentication** — read-only auth check returned 'unavailable': no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY · [source](https://docs.kalshi.com/getting_started/demo_env)
+- **Official-source refresh (schedule/stats/standings/injuries)** — 1/6 official endpoints unreachable from this runner; synthetic fixtures used and every dependent number is labelled SYNTHETIC · [source](data/connection-log.jsonl) · `data/sample/`
 - **Fixture finals are not verified official scores** — settlement stamps on backtest trades are FIXTURE-* and must not be read as verified settlements · [source](https://official.nba.com/nba-injury-report-2025-26-season/)
+- **Execution-path validation order (not a strategy trade)** — demo write-path check on KXMVEONEMISS-S2026AMMB2BIZRA2EQGEB-ZPCILIDGK at 10c x1 -> error, cancel=n/a. Deliberately priced 5c below the bid so it rests unfilled; excluded from every P&L figure. · [source](data/connection-log.jsonl)
 - **Parlay rho values are placeholder** — RHO_TABLE entries are documented defaults, not yet measured on out-of-sample legs; both naive and rho prices are printed · [source](savehumanity/simulation.py#RHO_TABLE)
 
 ---
