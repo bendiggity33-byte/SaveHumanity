@@ -84,7 +84,7 @@ def file_record(path: Path, logical_name: str | None = None) -> dict:
     }
 
 
-def build_registry(root: Path, skip_dirs: frozenset[str] = frozenset({".git", "__pycache__"})) -> dict:
+def build_registry(root: Path, skip_dirs: frozenset[str] = frozenset({".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".tox", ".venv"})) -> dict:
     """Walk the repo and register every file. Detects unique-id collisions."""
     entries: list[dict] = []
     seen: dict[str, tuple[str, str]] = {}  # unique_id -> (path, full sha256)
@@ -99,6 +99,12 @@ def build_registry(root: Path, skip_dirs: frozenset[str] = frozenset({".git", "_
         if p.name == "file_registry.json":
             continue
         rec = file_record(p, logical_name=p.relative_to(root).as_posix())
+        # Repo-relative path ONLY. Absolute paths (/home/user/... in a dev
+        # sandbox vs /home/runner/work/... in Actions) made every regeneration
+        # conflict with every other agent's regeneration — the committed
+        # registry once carried 281 unresolved conflict hunks. Relative paths
+        # make regeneration deterministic across machines.
+        rec["path"] = p.relative_to(root).as_posix()
         if rec["unique_id"] in seen and seen[rec["unique_id"]][0] != rec["path"]:
             prev_path, prev_sha = seen[rec["unique_id"]]
             if prev_sha == rec["sha256"]:
@@ -115,6 +121,7 @@ def build_registry(root: Path, skip_dirs: frozenset[str] = frozenset({".git", "_
 
 
 def write_registry(root: Path) -> dict:
+    root.mkdir(parents=True, exist_ok=True)
     reg = build_registry(root)
     (root / "file_registry.json").write_text(
         json.dumps(reg, indent=2, sort_keys=True) + "\n", encoding="utf-8"

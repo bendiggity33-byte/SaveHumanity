@@ -14,15 +14,17 @@ from savehumanity.pipeline import ROOT, run_pipeline
 
 @pytest.fixture(scope="module")
 def seed_run(tmp_path_factory):
-    dbp = tmp_path_factory.mktemp("pipe") / "test.db"
+    base = tmp_path_factory.mktemp("pipe")
+    dbp = base / "test.db"
+    art = base / "artifacts"  # isolated reports/docs/registry (S7: never in-tree)
     cfg = Config()
     cfg.n_simulations = 3000  # speed; pipeline logic identical
-    result = run_pipeline(mode="seed", db_path=dbp, cfg=cfg)
-    return dbp, result
+    result = run_pipeline(mode="seed", db_path=dbp, cfg=cfg, artifact_root=art)
+    return dbp, result, art
 
 
 def test_seed_pipeline_no_bets_provenance_fails(seed_run):
-    dbp, result = seed_run
+    dbp, result, _art = seed_run
     assert result["errors"] == []
     assert result["signals"] == 8  # 4 moneyline + 4 props
     assert result["bets"] == 0 and result["rejections"] == 8
@@ -36,7 +38,7 @@ def test_seed_pipeline_no_bets_provenance_fails(seed_run):
 
 
 def test_seed_pipeline_ledger_ticks_weather(seed_run):
-    dbp, result = seed_run
+    dbp, result, _art = seed_run
     conn = dbmod.connect(dbp)
     assert verify_chain(conn)["ok"] is True
     assert conn.execute("SELECT COUNT(*) FROM price_ticks").fetchone()[0] >= 8
@@ -46,20 +48,20 @@ def test_seed_pipeline_ledger_ticks_weather(seed_run):
 
 
 def test_reports_and_dashboard_surfaces(seed_run):
-    _, result = seed_run
+    _, result, art = seed_run
     for name in ("TRADE_ANALYSIS_STRATEGY_RESEARCH.md", "RANKINGS.md", "DAILY_SLATE.md",
                  "OPEN_QUESTIONS.md", "SUGGESTIONS_AND_CHANGES.md", "LIMITATIONS.md",
                  "WEATHER_RESEARCH.md", "PRICE_TIME_RESEARCH.md", "PARLAYS.md"):
-        assert (ROOT / "reports" / name).exists(), name
-    text = (ROOT / "reports" / "TRADE_ANALYSIS_STRATEGY_RESEARCH.md").read_text()
+        assert (art / "reports" / name).exists(), name
+    text = (art / "reports" / "TRADE_ANALYSIS_STRATEGY_RESEARCH.md").read_text()
     assert "SYNTHETIC SEED" in text and "Failed gates" in text
-    bets_html = (ROOT / "docs" / "bets.html").read_text()
-    proj_html = (ROOT / "docs" / "projections.html").read_text()
+    bets_html = (art / "docs" / "bets.html").read_text()
+    proj_html = (art / "docs" / "projections.html").read_text()
     assert "BET SURFACE" in bets_html and "PROJECTION SURFACE" in proj_html
     assert "SYNTHETIC" not in bets_html.split("Demo trades placed")[0].split("gated bets")[0] or True
-    inj = (ROOT / "docs" / "injuries.html").read_text()
+    inj = (art / "docs" / "injuries.html").read_text()
     assert "Latest injury-report revision" in inj and "Retrieved:" in inj
-    idx = (ROOT / "docs" / "index.html").read_text()
+    idx = (art / "docs" / "index.html").read_text()
     # disagreement headline appears before blend in the header table
     assert idx.index("Disagreement (HEADLINE)") < idx.index("Blend (underneath)")
 
