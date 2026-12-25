@@ -143,11 +143,11 @@ def build_daily_slate(c: sqlite3.Connection, summary: dict) -> Path:
     for league in ("NBA","NFL","NCAAF","NCAA_WBB","NCAA_MBB"):
         games = c.execute("SELECT * FROM games WHERE league=? AND (date>=? OR verified=1) ORDER BY date DESC LIMIT 25", (league, today)).fetchall()
         L.append(f"## {league} ({len(games)} games)")
-        L.append("| Date | Away @ Home | Score (if final) | Status | Verified | Secs since fetch |")
-        L.append("|---|---|---|---|---|---|")
+        L.append("| Date | Away @ Home | Score (if final) | Status | Verified | Source | Secs since fetch |")
+        L.append("|---|---|---|---|---|---|---|")
         for g in games:
             score = f"{g['away_score']}@{g['home_score']}" if g["verified"] else "—"
-            L.append(f"| {g['date']} | {g['away_team']} @ {g['home_team']} | {score} | {g['status']} | {g['verified']} | {int(time.time()-(g['fetched_epoch'] or time.time()))}s |")
+            L.append(f"| {g['date']} | {g['away_team']} @ {g['home_team']} | {score} | {g['status']} | {g['verified']} | {g['source']} | {int(time.time()-(g['fetched_epoch'] or time.time()))}s |")
         if not games: L.append("| — | No games stored (feed unreachable/logged) | | | | |")
         L.append("")
     L.append("## Latest Kalshi prices (USD, epoch seconds)")

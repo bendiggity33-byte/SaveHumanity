@@ -1,56 +1,56 @@
 # Daily Slate — 2026-12-25 (price USD · time epoch seconds)
 
-Generated 2026-12-25T21:22:42.628633+00:00 UTC · Demo/paper only.
+Generated 2026-12-25T21:23:29.120742+00:00 UTC · Demo/paper only.
 
 Injury report: rows=0, newest retrieval none stored (revision time = PDF fetched_epoch stored per row; see DB).
 
 ## NBA (25 games)
-| Date | Away @ Home | Score (if final) | Status | Verified | Secs since fetch |
-|---|---|---|---|---|---|
-| 2026-12-25 | Boston Celtics @ Milwaukee Bucks | — | STATUS_SCHEDULED | 0 | 6s |
-| 2026-12-25 | New York Knicks @ Atlanta Hawks | — | STATUS_SCHEDULED | 0 | 6s |
-| 2026-12-25 | Los Angeles Lakers @ Golden State Warriors | — | STATUS_SCHEDULED | 0 | 6s |
-| 2026-12-25 | Boston Celtics @ Dallas Mavericks | — | STATUS_SCHEDULED | 0 | 6s |
-| 2026-11-24 | Dallas Mavericks @ Milwaukee Bucks | 99@138 | STATUS_FINAL | 1 | 6s |
-| 2026-11-23 | Golden State Warriors @ New York Knicks | 100@120 | STATUS_FINAL | 1 | 6s |
-| 2026-11-22 | New York Knicks @ Phoenix Suns | 112@114 | STATUS_FINAL | 1 | 6s |
-| 2026-11-21 | Houston Rockets @ Los Angeles Lakers | 105@126 | STATUS_FINAL | 1 | 6s |
-| 2026-11-20 | Houston Rockets @ Atlanta Hawks | 128@109 | STATUS_FINAL | 1 | 6s |
-| 2026-11-19 | Los Angeles Lakers @ Chicago Bulls | 124@125 | STATUS_FINAL | 1 | 6s |
-| 2026-11-18 | Boston Celtics @ Atlanta Hawks | 105@96 | STATUS_FINAL | 1 | 6s |
-| 2026-11-17 | Houston Rockets @ Denver Nuggets | 125@91 | STATUS_FINAL | 1 | 6s |
-| 2026-11-16 | Houston Rockets @ Los Angeles Lakers | 109@124 | STATUS_FINAL | 1 | 6s |
-| 2026-11-15 | New York Knicks @ Boston Celtics | 133@125 | STATUS_FINAL | 1 | 6s |
-| 2026-11-14 | Phoenix Suns @ Los Angeles Lakers | 112@131 | STATUS_FINAL | 1 | 6s |
-| 2026-11-13 | Los Angeles Lakers @ Miami Heat | 126@124 | STATUS_FINAL | 1 | 6s |
-| 2026-11-12 | Phoenix Suns @ Denver Nuggets | 113@98 | STATUS_FINAL | 1 | 6s |
-| 2026-11-11 | Houston Rockets @ Boston Celtics | 99@103 | STATUS_FINAL | 1 | 6s |
-| 2026-11-10 | Miami Heat @ Boston Celtics | 117@101 | STATUS_FINAL | 1 | 6s |
-| 2026-11-09 | Houston Rockets @ Golden State Warriors | 102@104 | STATUS_FINAL | 1 | 6s |
-| 2026-11-08 | Houston Rockets @ Miami Heat | 109@118 | STATUS_FINAL | 1 | 6s |
-| 2026-11-07 | Houston Rockets @ New York Knicks | 120@111 | STATUS_FINAL | 1 | 6s |
-| 2026-11-06 | Miami Heat @ New York Knicks | 110@98 | STATUS_FINAL | 1 | 6s |
-| 2026-11-05 | Milwaukee Bucks @ Los Angeles Lakers | 107@121 | STATUS_FINAL | 1 | 6s |
-| 2026-11-04 | Chicago Bulls @ Houston Rockets | 109@120 | STATUS_FINAL | 1 | 6s |
+| Date | Away @ Home | Score (if final) | Status | Verified | Source | Secs since fetch |
+|---|---|---|---|---|---|---|
+| 2026-12-25 | Boston Celtics @ Milwaukee Bucks | — | STATUS_SCHEDULED | 0 | synthetic-slate | 6s |
+| 2026-12-25 | New York Knicks @ Atlanta Hawks | — | STATUS_SCHEDULED | 0 | synthetic-slate | 6s |
+| 2026-12-25 | Los Angeles Lakers @ Golden State Warriors | — | STATUS_SCHEDULED | 0 | synthetic-slate | 6s |
+| 2026-12-25 | Boston Celtics @ Dallas Mavericks | — | STATUS_SCHEDULED | 0 | synthetic-slate | 6s |
+| 2026-11-24 | Dallas Mavericks @ Milwaukee Bucks | 99@138 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-23 | Golden State Warriors @ New York Knicks | 100@120 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-22 | New York Knicks @ Phoenix Suns | 112@114 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-21 | Houston Rockets @ Los Angeles Lakers | 105@126 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-20 | Houston Rockets @ Atlanta Hawks | 128@109 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-19 | Los Angeles Lakers @ Chicago Bulls | 124@125 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-18 | Boston Celtics @ Atlanta Hawks | 105@96 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-17 | Houston Rockets @ Denver Nuggets | 125@91 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-16 | Houston Rockets @ Los Angeles Lakers | 109@124 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-15 | New York Knicks @ Boston Celtics | 133@125 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-14 | Phoenix Suns @ Los Angeles Lakers | 112@131 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-13 | Los Angeles Lakers @ Miami Heat | 126@124 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-12 | Phoenix Suns @ Denver Nuggets | 113@98 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-11 | Houston Rockets @ Boston Celtics | 99@103 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-10 | Miami Heat @ Boston Celtics | 117@101 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-09 | Houston Rockets @ Golden State Warriors | 102@104 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-08 | Houston Rockets @ Miami Heat | 109@118 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-07 | Houston Rockets @ New York Knicks | 120@111 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-06 | Miami Heat @ New York Knicks | 110@98 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-05 | Milwaukee Bucks @ Los Angeles Lakers | 107@121 | STATUS_FINAL | 1 | synthetic-seed | 6s |
+| 2026-11-04 | Chicago Bulls @ Houston Rockets | 109@120 | STATUS_FINAL | 1 | synthetic-seed | 6s |
 
 ## NFL (0 games)
-| Date | Away @ Home | Score (if final) | Status | Verified | Secs since fetch |
-|---|---|---|---|---|---|
+| Date | Away @ Home | Score (if final) | Status | Verified | Source | Secs since fetch |
+|---|---|---|---|---|---|---|
 | — | No games stored (feed unreachable/logged) | | | | |
 
 ## NCAAF (0 games)
-| Date | Away @ Home | Score (if final) | Status | Verified | Secs since fetch |
-|---|---|---|---|---|---|
+| Date | Away @ Home | Score (if final) | Status | Verified | Source | Secs since fetch |
+|---|---|---|---|---|---|---|
 | — | No games stored (feed unreachable/logged) | | | | |
 
 ## NCAA_WBB (0 games)
-| Date | Away @ Home | Score (if final) | Status | Verified | Secs since fetch |
-|---|---|---|---|---|---|
+| Date | Away @ Home | Score (if final) | Status | Verified | Source | Secs since fetch |
+|---|---|---|---|---|---|---|
 | — | No games stored (feed unreachable/logged) | | | | |
 
 ## NCAA_MBB (0 games)
-| Date | Away @ Home | Score (if final) | Status | Verified | Secs since fetch |
-|---|---|---|---|---|---|
+| Date | Away @ Home | Score (if final) | Status | Verified | Source | Secs since fetch |
+|---|---|---|---|---|---|---|
 | — | No games stored (feed unreachable/logged) | | | | |
 
 ## Latest Kalshi prices (USD, epoch seconds)
@@ -59,25 +59,25 @@ Injury report: rows=0, newest retrieval none stored (revision time = PDF fetched
 | — | No ticks ingested yet (Kalshi reads run in GitHub Actions; see limitations) | | | | | | |
 
 ## Player props — 9-of-10 candidates (latest cycle)
-- Bucks Star1 (synthetic): cleared 8/10 · line(proxy/live) 26.0 · MC over p=0.764
-- Bucks Star2 (synthetic): cleared 9/10 · line(proxy/live) 23.0 · MC over p=0.787
-- Bulls Star1 (synthetic): cleared 7/10 · line(proxy/live) 16.0 · MC over p=0.635
-- Bulls Star2 (synthetic): cleared 8/10 · line(proxy/live) 20.0 · MC over p=0.759
-- Celtics Star1 (synthetic): cleared 7/10 · line(proxy/live) 20.0 · MC over p=0.707
-- Celtics Star2 (synthetic): cleared 7/10 · line(proxy/live) 15.0 · MC over p=0.665
-- Hawks Star1 (synthetic): cleared 9/10 · line(proxy/live) 18.5 · MC over p=0.766
-- Hawks Star2 (synthetic): cleared 8/10 · line(proxy/live) 16.5 · MC over p=0.696
-- Heat Star1 (synthetic): cleared 6/10 · line(proxy/live) 15.0 · MC over p=0.628
-- Heat Star2 (synthetic): cleared 8/10 · line(proxy/live) 23.0 · MC over p=0.778
-- Knicks Star1 (synthetic): cleared 8/10 · line(proxy/live) 24.5 · MC over p=0.723
-- Knicks Star2 (synthetic): cleared 8/10 · line(proxy/live) 25.0 · MC over p=0.737
-- Lakers Star1 (synthetic): cleared 7/10 · line(proxy/live) 13.0 · MC over p=0.644
-- Lakers Star2 (synthetic): cleared 5/10 · line(proxy/live) 17.5 · MC over p=0.665
-- Mavericks Star1 (synthetic): cleared 6/10 · line(proxy/live) 19.0 · MC over p=0.693
-- Mavericks Star2 (synthetic): cleared 6/10 · line(proxy/live) 20.5 · MC over p=0.714
-- Nuggets Star1 (synthetic): cleared 8/10 · line(proxy/live) 17.0 · MC over p=0.699
-- Nuggets Star2 (synthetic): cleared 8/10 · line(proxy/live) 15.5 · MC over p=0.772
-- Rockets Star1 (synthetic): cleared 7/10 · line(proxy/live) 23.5 · MC over p=0.679
-- Rockets Star2 (synthetic): cleared 8/10 · line(proxy/live) 18.5 · MC over p=0.721
+- Bucks Star1 (synthetic): cleared 8/10 · line(proxy/live) 26.0 · MC over p=0.749
+- Bucks Star2 (synthetic): cleared 9/10 · line(proxy/live) 23.0 · MC over p=0.79
+- Bulls Star1 (synthetic): cleared 7/10 · line(proxy/live) 16.0 · MC over p=0.643
+- Bulls Star2 (synthetic): cleared 8/10 · line(proxy/live) 20.0 · MC over p=0.74
+- Celtics Star1 (synthetic): cleared 7/10 · line(proxy/live) 20.0 · MC over p=0.729
+- Celtics Star2 (synthetic): cleared 7/10 · line(proxy/live) 15.0 · MC over p=0.682
+- Hawks Star1 (synthetic): cleared 9/10 · line(proxy/live) 18.5 · MC over p=0.765
+- Hawks Star2 (synthetic): cleared 8/10 · line(proxy/live) 16.5 · MC over p=0.701
+- Heat Star1 (synthetic): cleared 6/10 · line(proxy/live) 15.0 · MC over p=0.647
+- Heat Star2 (synthetic): cleared 8/10 · line(proxy/live) 23.0 · MC over p=0.752
+- Knicks Star1 (synthetic): cleared 8/10 · line(proxy/live) 24.5 · MC over p=0.728
+- Knicks Star2 (synthetic): cleared 8/10 · line(proxy/live) 25.0 · MC over p=0.723
+- Lakers Star1 (synthetic): cleared 7/10 · line(proxy/live) 13.0 · MC over p=0.662
+- Lakers Star2 (synthetic): cleared 5/10 · line(proxy/live) 17.5 · MC over p=0.649
+- Mavericks Star1 (synthetic): cleared 6/10 · line(proxy/live) 19.0 · MC over p=0.692
+- Mavericks Star2 (synthetic): cleared 6/10 · line(proxy/live) 20.5 · MC over p=0.715
+- Nuggets Star1 (synthetic): cleared 8/10 · line(proxy/live) 17.0 · MC over p=0.693
+- Nuggets Star2 (synthetic): cleared 8/10 · line(proxy/live) 15.5 · MC over p=0.782
+- Rockets Star1 (synthetic): cleared 7/10 · line(proxy/live) 23.5 · MC over p=0.662
+- Rockets Star2 (synthetic): cleared 8/10 · line(proxy/live) 18.5 · MC over p=0.7
 
-Daily parlay: copula fair P=0.3827 vs naive 0.3781 (rho=0.028)
+Daily parlay: copula fair P=0.3919 vs naive 0.3882 (rho=0.028)
