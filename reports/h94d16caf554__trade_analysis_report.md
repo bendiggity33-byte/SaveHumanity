@@ -6,10 +6,10 @@ Demo account only. No real-money trades.
 ## Summary
 
 - Trades recorded: 26 (live demo: 14, replay: 12)
-- Settled trades: 12
-- Total PnL (demo): $38.25
-- ROI (demo): 37.15%
-- Gate evaluations logged: 54
+- Settled trades: 13
+- Total PnL (demo): $35.83
+- ROI (demo): 34.80%
+- Gate evaluations logged: 53
 - Sharp jumps (>= $0.10) detected: 4
 
 ## Best performing trades (ranked)
@@ -32,7 +32,7 @@ Demo account only. No real-money trades.
 | Event type | Trades | PnL | ROI |
 |------------|--------|-----|-----|
 | sports_full_game_backtest | 12 | $38.25 | 67.4% |
-| sports_full_game | 14 | $0.00 | 0.0% |
+| sports_full_game | 14 | $-2.42 | -5.2% |
 
 ## Every trade: reasoning
 
@@ -97,7 +97,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.115, EV=+0.147, luck_z=+1.55
 - **Price / time:** $0.02 at 2026-12-25T22:22:07Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.42 | final 131-85
 
 ### ESPN-401873145 — TRADE [LIVE DEMO]
 
@@ -272,48 +272,26 @@ Demo account only. No real-money trades.
 
 ## Rejected opportunities (why we did not trade)
 
-<<<<<<< HEAD
-- SEED-NBA-0001: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.023, EV=+0.030, luck_z=+4.40
-- SEED-NBA-0002: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.026, luck_z=+1.61
-- SEED-NBA-0003: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.037, EV=+0.149, luck_z=+2.60
-- SEED-NBA-0004: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 6/10 gates passed (60% vs required 75%); disagreement=0.210, EV=+0.003, luck_z=+1.09
-- SEED-NFL-1002: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band'] — 7/10 gates passed (70% vs required 75%); disagreement=0.105, EV=+0.084, luck_z=+3.55
-=======
-- ESPN-401909099: failed gates ['expected_value_edge', 'luck_band', 'rest_travel_sanity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.042, EV=-0.067, luck_z=+2.24
-- ESPN-401873146: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.173, EV=-0.048, luck_z=-0.96
-- ESPN-401873148: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.068, luck_z=+0.85
-- ESPN-401873151: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.242, EV=-0.118, luck_z=-0.65
-- ESPN-401873153: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.335, EV=-0.010, luck_z=+1.32
-- ESPN-401874320: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.202, EV=-0.034, luck_z=+23.22
-- ESPN-401874342: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.530, luck_z=+24.25
-- ESPN-401874418: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.188, EV=-0.099, luck_z=+1.61
-- ESPN-401874419: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.159, EV=+0.017, luck_z=+2.24
-- ESPN-401874420: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.278, EV=-0.202, luck_z=+4.90
-- ESPN-401874425: failed gates ['estimator_agreement', 'luck_band', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.100, EV=+0.030, luck_z=+2.51
-- ESPN-401874428: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.141, EV=-0.109, luck_z=+2.49
-- ESPN-401874430: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.181, EV=-0.100, luck_z=+1.55
-- ESPN-401874396: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.122, EV=-0.012, luck_z=+1.63
-- ESPN-401874433: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.206, EV=-0.214, luck_z=+1.32
-- ESPN-401912976: failed gates ['estimator_agreement', 'luck_band', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.239, EV=+0.330, luck_z=+5.14
->>>>>>> origin/main
+- ESPN-401909099: failed gates ['expected_value_edge', 'luck_band', 'rest_travel_sanity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.073, EV=-0.026, luck_z=+2.24
+- ESPN-401873146: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.173, EV=-0.055, luck_z=-0.96
+- ESPN-401873148: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.072, luck_z=+0.85
+- ESPN-401873151: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.240, EV=-0.129, luck_z=-0.65
+- ESPN-401873153: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.335, EV=-0.016, luck_z=+1.32
+- ESPN-401874320: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.202, EV=-0.036, luck_z=+23.22
+- ESPN-401874342: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.528, luck_z=+24.25
+- ESPN-401874418: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.188, EV=-0.107, luck_z=+1.61
+- ESPN-401874419: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.159, EV=+0.010, luck_z=+2.24
+- ESPN-401874420: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.278, EV=-0.208, luck_z=+4.90
+- ESPN-401874425: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.100, EV=+0.023, luck_z=+2.51
+- ESPN-401874428: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.141, EV=-0.116, luck_z=+2.49
+- ESPN-401874430: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.181, EV=-0.108, luck_z=+1.55
+- ESPN-401874396: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.122, EV=-0.018, luck_z=+1.63
+- ESPN-401874433: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.206, EV=-0.218, luck_z=+1.32
+- ESPN-401912976: failed gates ['estimator_agreement', 'luck_band', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.239, EV=+0.323, luck_z=+5.14
 - BT-NBA-1000: failed gates ['data_freshness_provenance', 'estimator_agreement', 'injury_certainty', 'market_liquidity'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1001: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1002: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'market_liquidity'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1003: failed gates ['data_freshness_provenance', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
-<<<<<<< HEAD
-- BT-NBA-1004: failed gates ['data_freshness_provenance', 'luck_band', 'market_liquidity', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1005: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1006: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1007: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1008: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1010: failed gates ['data_freshness_provenance', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1011: failed gates ['data_freshness_provenance', 'luck_band', 'market_liquidity', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1012: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'injury_certainty', 'market_liquidity'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1014: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1015: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'market_liquidity'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
-- BT-NBA-1016: failed gates ['data_freshness_provenance', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
-=======
->>>>>>> origin/main
 
 ## Daily parlay — players clearing the line in 9 of their last 10
 
