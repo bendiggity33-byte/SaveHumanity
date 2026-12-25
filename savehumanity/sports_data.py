@@ -19,8 +19,22 @@ import time
 import urllib.request
 from pathlib import Path
 
-NBA_STATS_HEADERS = {"User-Agent": "Mozilla/5.0 SaveHumanityResearch/1.0",
-                     "Referer": "https://www.nba.com/stats/"}
+# stats.nba.com rejects/throttles thin clients: public NBA collectors
+# consistently require browser-grade headers incl. `x-nba-stats-token`.
+# Live evidence (2026-12-25, Actions): with the previous 2-header set every
+# fetch timed out ("The read operation timed out") -> provenance false ->
+# zero bets despite 9,981 Kalshi markets ingested. Session sh0672a977.
+NBA_STATS_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                   "AppleWebKit/537.36 (KHTML, like Gecko) "
+                   "Chrome/124.0.0.0 Safari/537.36"),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Origin": "https://www.nba.com",
+    "Referer": "https://www.nba.com/stats/",
+    "x-nba-stats-token": "true",
+    "Connection": "keep-alive",
+}
 
 # Official endpoints (documented; fetched in Actions live mode).
 OFFICIAL_SOURCES = {
@@ -36,10 +50,30 @@ OFFICIAL_SOURCES = {
 }
 
 
-def fetch_bytes(url: str, headers=None, timeout_s=20) -> bytes:
-    req = urllib.request.Request(url, headers=headers or NBA_STATS_HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout_s) as r:
-        return r.read()
+def fetch_bytes(url: str, headers=None, timeout_s=30, retries: int = 3,
+                backoff_s: float = 1.0) -> bytes:
+    """Fetch bytes with retries on timeout/network/429/5xx.
+
+    stats.nba.com intermittently times out from datacenter egress; a single
+    attempt (previous behavior) made provenance a coin flip. Retries are
+    GET-only by construction (this helper is only used for reads)."""
+    import urllib.error as _ue
+    last_exc: Exception | None = None
+    for attempt in range(max(1, retries)):
+        req = urllib.request.Request(url, headers=headers or NBA_STATS_HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as r:
+                return r.read()
+        except _ue.HTTPError as e:
+            last_exc = e
+            if e.code not in (429, 500, 502, 503, 504) or attempt + 1 >= retries:
+                raise
+        except Exception as e:  # timeout, URLError, TLS reset, ...
+            last_exc = e
+            if attempt + 1 >= retries:
+                raise
+        time.sleep(backoff_s * (2 ** attempt))
+    raise last_exc  # unreachable
 
 
 def record_ingestion(conn, source: str, url: str, payload: bytes, kind: str, count: int,
@@ -586,6 +620,59 @@ def store_injury_report(blob: bytes, source_url: str, conn, *, league: str = "NB
     return {"sha256": digest, "path": dest.as_posix(), "retrieved_at": ts}
 
 
+def _espn_fallback_team_rows(conn, season: str, ts: float, out: dict) -> int:
+    """Tier-B ESPN standings fallback when stats.nba.com is unreachable.
+
+    Stores REAL measured per-game points for/against (never invented
+    numbers) with source labeled ESPN + payload hash recorded. Returns the
+    number of team rows stored. `out['ok']` is deliberately NOT set: the
+    PROVENANCE hard gate requires the official league source, so fallback
+    rows feed projections only. Import is local (collectors has no
+    sports_data dependency today; keep it that way)."""
+    try:
+        from .collectors import espn_standings, parse_espn_team_lines, _stat_value
+        year = int(str(season)[:4])  # "2026-27" -> ESPN season 2026
+        data, prov = espn_standings("NBA", year)
+        if not data:
+            out["errors"].append(f"espn fallback: {prov.get('error') or 'no payload'}")
+            return 0
+        lines = parse_espn_team_lines(data, "NBA")
+        if not lines:
+            out["errors"].append("espn fallback: no team lines parsed (pf/pa missing)")
+            return 0
+        wins_by_name = {}
+        for child in (data or {}).get("children") or []:
+            for e in ((child.get("standings") or {}).get("entries") or []):
+                nm = ((e.get("team") or {}).get("displayName")
+                      or (e.get("team") or {}).get("shortDisplayName"))
+                if nm:
+                    st = e.get("stats") or []
+                    wins_by_name[nm] = (_stat_value(st, "wins"), _stat_value(st, "losses"))
+        digest = hashlib.sha256(
+            json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
+        record_ingestion(conn, "site.api.espn.com",
+                         prov.get("source_url", ""), json.dumps(data, default=str).encode(),
+                         "espn_standings_fallback", len(lines),
+                         "Tier-B fallback: provenance gate remains official-only (projections only)")
+        rows = []
+        for name, ln in lines.items():
+            w, l = wins_by_name.get(name, (None, None))
+            rows.append({
+                "league": "NBA", "team": name, "season": season,
+                "games_played": ln["games"], "wins": w, "losses": l,
+                "team_id": ln.get("team_id") or name,
+                "points_for": ln["pf"] * ln["games"],
+                "points_against": ln["pa"] * ln["games"],
+                "opp_points_for": None, "opp_points_against": None,
+                "pace": None, "off_rating": None, "def_rating": None, "net_rating": None,
+            })
+        src = "site.api.espn.com (Tier B fallback)"
+        return upsert_team_stats(conn, rows, src, digest, ts)
+    except Exception as e:  # noqa: BLE001 - fallback must never crash the cycle
+        out["errors"].append(f"espn fallback failed: {e}")
+        return 0
+
+
 def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
                        game_dates: list[str] | None = None) -> dict:
     """Live official NBA ingest: three team-stat pages + player stats +
@@ -595,20 +682,37 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     `fetcher(url)->bytes` is injectable for offline tests."""
     fetch = fetcher or fetch_bytes
     src = "stats.nba.com"
-    out = {"ok": False, "team_rows": 0, "player_rows": 0, "games_stored": 0,
-           "verified_finals": 0, "errors": []}
+    out = {"ok": False, "team_rows": 0, "fallback_team_rows": 0, "player_rows": 0,
+           "games_stored": 0, "verified_finals": 0, "errors": []}
     payloads, digests = {}, {}
+    # Per-endpoint isolation (session sh0672a977): previously the FIRST
+    # timeout aborted the whole ingest. Traditional is required for rows;
+    # opponent/advanced enrich per-team fields and the parser tolerates
+    # their absence ({} -> None fields), so their failures are logged and
+    # ingest continues with what succeeded.
     for key in ("nba_stats_traditional", "nba_stats_opponent", "nba_stats_advanced"):
         url = OFFICIAL_SOURCES[key]
-        blob = fetch(url)
-        payloads[key] = json.loads(blob.decode("utf-8", errors="replace"))
-        digests[key] = record_ingestion(conn, src, url, blob, key, 0)
-    rows, id_name = parse_team_stats_payloads(
-        payloads["nba_stats_traditional"], payloads["nba_stats_opponent"],
-        payloads["nba_stats_advanced"], "2026-27")
+        try:
+            blob = fetch(url)
+            payloads[key] = json.loads(blob.decode("utf-8", errors="replace"))
+            digests[key] = record_ingestion(conn, src, url, blob, key, 0)
+        except Exception as e:  # noqa: BLE001 - logged; partial ingest continues
+            out["errors"].append(f"{key}: {e}")
+            payloads[key] = {}
     ts = time.time()
-    out["team_rows"] = upsert_team_stats(conn, rows, src,
-                                         digests["nba_stats_traditional"]["sha256"], ts)
+    rows, id_name = parse_team_stats_payloads(
+        payloads.get("nba_stats_traditional") or {},
+        payloads.get("nba_stats_opponent") or {},
+        payloads.get("nba_stats_advanced") or {}, season)
+    if rows:
+        out["team_rows"] = upsert_team_stats(conn, rows, src,
+                                             digests["nba_stats_traditional"]["sha256"], ts)
+    else:
+        # Tier-B fallback (ESPN standings): real measured pf/pa, honest
+        # source label, provenance gate STAYS official-only (ok=False) so
+        # fallback rows can drive projections but never bets.
+        fb = _espn_fallback_team_rows(conn, season, ts, out)
+        out["fallback_team_rows"] = fb
     out["id_name_map_size"] = len(id_name)
     # Sourced abbrev->team map for the Kalshi ticker linker (sh3b07645c):
     # built ONLY from official TEAM_ABBREVIATION fields, never guessed.

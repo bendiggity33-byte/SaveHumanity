@@ -621,7 +621,13 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
         log_limitation(conn, "injuries", f"official injury report fetch failed: {e}",
                        "injury freshness relies on last stored report",
                        "retry next cycle from Actions egress", status="open")
-    if not official_ok:
+    # Seed fallback ONLY when no real team rows exist at all. Previously any
+    # official failure seeded fictional rows that shadowed real fallback rows
+    # (session sh0672a977): ESPN Tier-B rows are real measurements and must
+    # take precedence over seed fiction for projections (provenance still
+    # fails -> no bets, which is correct).
+    have_rows = conn.execute("SELECT 1 FROM team_stats LIMIT 1").fetchone() is not None
+    if not official_ok and not have_rows:
         # fall back to seed for computation continuity, clearly non-provenance
         seed = load_seed_slate(ROOT / "data" / "seed_slate.json")
         seed_into_db(conn, seed)
