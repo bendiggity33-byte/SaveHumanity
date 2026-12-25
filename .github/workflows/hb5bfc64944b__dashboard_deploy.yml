@@ -38,9 +38,13 @@ jobs:
 
       - name: Verify the dashboard file exists and is non-trivial
         run: |
-          test -s docs/index.html
-          wc -c docs/index.html
-          grep -q "Flagged for Review" docs/index.html
+          # index.html is another session's hub page; verify this builder's own page.
+          PAGE="docs/h4f2c1d8b601__trade_analysis_dashboard.html"
+          test -s "$PAGE"
+          wc -c "$PAGE"
+          grep -q "Flagged for Review" "$PAGE"
+          grep -q "BET surface" "$PAGE"
+          test -s docs/h4c1f9d2a7e6__dashboard_data.json
 
       - uses: actions/configure-pages@v5
 
