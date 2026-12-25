@@ -105,7 +105,29 @@ class KalshiClient:
             h["KALSHI-ACCESS-SIGNATURE"] = self._signer(msg)
         return h
 
+    # Retry policy (session sh98297a21, after a live HTTP 429 on
+    # GET /portfolio/balance in the canonical Actions cycle 2026-12-25):
+    # idempotent GETs retry on 429/5xx with exponential backoff; POSTs are
+    # NEVER retried automatically (duplicate-order risk) — callers retry
+    # with the same deterministic client_order_id instead.
+    _RETRY_STATUSES = (429, 500, 502, 503, 504)
+    _MAX_GET_ATTEMPTS = 4
+    _BACKOFF_BASE_S = 1.0
+
     def request(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
+        attempts = self._MAX_GET_ATTEMPTS if method.upper() == "GET" else 1
+        last_exc: Exception | None = None
+        for attempt in range(attempts):
+            try:
+                return self._request_once(method, path, body, signed)
+            except KalshiError as e:
+                last_exc = e
+                if attempt + 1 >= attempts or e.status not in self._RETRY_STATUSES:
+                    raise
+                time.sleep(self._BACKOFF_BASE_S * (2 ** attempt))
+        raise last_exc  # unreachable; keeps type-checkers happy
+
+    def _request_once(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
         url = f"{self.base_url}{path}"
         headers = self._headers(method, path) if signed else {"Accept": "application/json"}
         data = json.dumps(body).encode() if body is not None else None

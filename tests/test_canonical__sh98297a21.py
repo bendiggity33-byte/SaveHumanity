@@ -108,6 +108,39 @@ def test_live_ingest_continues_after_kalshi_auth_failure(tmp_path, monkeypatch):
     assert any("auth failed" in e for e in summary["errors"])
 
 
+def test_get_retries_on_429_but_post_never_retries(monkeypatch):
+    """Live evidence 2026-12-25: GET /portfolio/balance returned HTTP 429.
+
+    GETs (idempotent) back off and retry; POSTs must never auto-retry
+    (duplicate-order risk) — the caller retries with the same
+    deterministic client_order_id instead."""
+    import savehumanity.kalshi_client as kc
+    monkeypatch.setattr(kc.time, "sleep", lambda _s: None)
+    calls = {"n": 0}
+
+    def flaky(method, url, headers, body):
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            return 429, {"error": {"code": "too_many_requests"}}
+        return 200, {"balance": 123}
+
+    c = KalshiClient(transport=flaky)
+    assert c.get_balance() == {"balance": 123}
+    assert calls["n"] == 3
+
+    posts = {"n": 0}
+
+    def always429(method, url, headers, body):
+        posts["n"] += 1
+        return 429, {"error": {"code": "too_many_requests"}}
+
+    c2 = KalshiClient(transport=always429)
+    with pytest.raises(kc.KalshiError):
+        c2.place_order(ticker="T1", action="buy", side="yes", count=1,
+                       yes_price_cents=50, client_order_id="no-retry-1")
+    assert posts["n"] == 1  # exactly one attempt: no auto-retry on orders
+
+
 def test_market_upsert_preserves_game_linkage(tmp_path):
     conn = connect(tmp_path / "t.db")
     conn.execute("INSERT INTO markets(ticker,game_id,market_kind,side_team,line,league) "
