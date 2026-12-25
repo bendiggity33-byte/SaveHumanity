@@ -89,13 +89,22 @@ jobs:
           if git diff --cached --quiet; then echo "no artifact changes"; exit 0; fi
           git commit -m "canonical cycle $(date -u +%FT%TZ): artifacts [demo-only, sh98297a21] [skip ci]"
           BR="${GITHUB_REF_NAME}"
-          for attempt in 1 2 3 4; do
+          # Session sh0672a977: a live run's artifacts were silently lost when
+          # 4 push attempts all lost the race against concurrent bot commits
+          # on main. Retry longer AND fail loudly if the push never lands.
+          pushed=0
+          for attempt in 1 2 3 4 5 6 7 8; do
             if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then
+              pushed=1
               break
             fi
             git rebase --abort || true
-            sleep $((attempt * 4))
+            sleep $((attempt * 8))
           done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::artifact push failed after 8 attempts — cycle artifacts LOST (see logs)"
+            exit 1
+          fi
 
       - name: Upload logs
         if: always()
