@@ -12,6 +12,9 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,9 +22,36 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: python scripts/hcd93882162b__probe_sources.py
+      - name: Sample Kalshi demo market shapes (keys only, no secrets)
+        run: |
+          python - <<'PY2'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, "src")
+          from h265218fff19__kalshi_client import KalshiDemoClient, describe_key_material
+          from h3ddd1ed648b__config import data_path
+          c = KalshiDemoClient()
+          out = {"simulated": c.simulated, "key_material": describe_key_material(c.private_key_pem)}
+          if not c.simulated:
+              m = c._request_safe("GET", "/markets?limit=200&status=open")
+              out["markets_ok"] = m.get("ok")
+              if m.get("ok"):
+                  markets = m["data"].get("markets", [])
+                  out["market_count"] = len(m["data"].get("markets", []))
+                  out["market_keys"] = sorted(markets[0].keys()) if markets else []
+                  out["sample_markets"] = [
+                      {k: mk.get(k) for k in ("ticker","event_ticker","title","yes_bid","yes_ask","last_price","volume","open_interest","close_time","status","market_type","yes_sub_title","no_sub_title","floor_strike","cap_strike")}
+                      for mk in markets[:12]
+                  ]
+                  out["series_seen"] = sorted({mk.get("event_ticker","").split("-")[0] for mk in markets})[:40]
+              else:
+                  out["markets_error"] = m.get("error")
+          Path("data/h1c0ffee1234__market_sample.json").write_text(json.dumps(out, indent=2))
+          print(json.dumps({k: v for k, v in out.items() if k != "sample_markets"}, indent=2)[:3000])
+          PY2
       - name: Commit probe results
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "data(probe): source reachability $(date -u +%Y-%m-%dT%H:%M:%SZ)" && git push)
+          git diff --cached --quiet || (git commit -m "data(probe): source reachability + market shapes $(date -u +%Y-%m-%dT%H:%M:%SZ)" && git push)

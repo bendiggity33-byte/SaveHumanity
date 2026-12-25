@@ -1,9 +1,9 @@
 {
-  "generated_at": 1798236075.7553864,
+  "generated_at": 1798236900.895558,
   "evaluations": [
     {
       "event_id": "SEED-NBA-0001",
-      "evaluated_at": 1798236075.6752865,
+      "evaluated_at": 1798236900.8423812,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -14,7 +14,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0061 n=6000",
+          "evidence": "SE=0.0075 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -76,13 +76,16 @@
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
+      "yes_team": "BOS",
+      "live_source": "seed",
       "model_prob": 0.6666,
+      "model_prob_home": 0.6666,
       "market_price": 0.62,
       "expected_value": 0.0366
     },
     {
       "event_id": "SEED-NBA-0002",
-      "evaluated_at": 1798236075.6906302,
+      "evaluated_at": 1798236900.8520324,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -93,7 +96,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0064 n=6000",
+          "evidence": "SE=0.0079 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -155,13 +158,16 @@
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25LALGSW-LAL",
+      "yes_team": "LAL",
+      "live_source": "seed",
       "model_prob": 0.5012,
+      "model_prob_home": 0.5012,
       "market_price": 0.51,
       "expected_value": -0.0188
     },
     {
       "event_id": "SEED-NBA-0003",
-      "evaluated_at": 1798236075.706092,
+      "evaluated_at": 1798236900.8613253,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -172,7 +178,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0056 n=6000",
+          "evidence": "SE=0.0070 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -234,13 +240,16 @@
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25DENPHX-DEN",
+      "yes_team": "DEN",
+      "live_source": "seed",
       "model_prob": 0.7462,
+      "model_prob_home": 0.7462,
       "market_price": 0.58,
       "expected_value": 0.1562
     },
     {
       "event_id": "SEED-NBA-0004",
-      "evaluated_at": 1798236075.7216184,
+      "evaluated_at": 1798236900.8713942,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -251,7 +260,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0064 n=6000",
+          "evidence": "SE=0.0078 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -313,13 +322,16 @@
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC25MIAMIL-MIA",
+      "yes_team": "MIA",
+      "live_source": "seed",
       "model_prob": 0.49,
+      "model_prob_home": 0.49,
       "market_price": 0.47,
       "expected_value": 0.01
     },
     {
       "event_id": "SEED-NFL-1001",
-      "evaluated_at": 1798236075.7372293,
+      "evaluated_at": 1798236900.8809352,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -330,7 +342,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0063 n=6000",
+          "evidence": "SE=0.0077 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -392,13 +404,16 @@
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27SFSFEA-SF",
+      "yes_team": "SF",
+      "live_source": "seed",
       "model_prob": 0.6492,
+      "model_prob_home": 0.6492,
       "market_price": 0.55,
       "expected_value": 0.0892
     },
     {
       "event_id": "SEED-NFL-1002",
-      "evaluated_at": 1798236075.7528577,
+      "evaluated_at": 1798236900.890702,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -409,7 +424,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0063 n=6000",
+          "evidence": "SE=0.0077 n=4000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -471,7 +486,10 @@
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27BUFKC-BUF",
+      "yes_team": "BUF",
+      "live_source": "seed",
       "model_prob": 0.5918,
+      "model_prob_home": 0.5918,
       "market_price": 0.49,
       "expected_value": 0.0918
     }

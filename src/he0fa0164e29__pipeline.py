@@ -17,6 +17,7 @@ from typing import Any
 
 from h3ddd1ed648b__config import (
     DATA_DIR,
+    SPORTS_UNIVERSES,
     DOCS_DIR,
     FEES_PER_CONTRACT,
     MEASURED_HOME_WIN_RATE,
@@ -31,7 +32,14 @@ from h3ddd1ed648b__config import (
 from h265218fff19__kalshi_client import KalshiDemoClient, order_fingerprint
 from h2e2ba2025b4__report_gen import build_trade_report, hypothesis_report, time_price_analysis
 from h66a9de39622__parlay import build_daily_parlays
+from h7ca9eb795a8__market_slate import build_live_slate
 from h6b141215cca__injury_tracker import injury_adjustment
+from h8f181e3cf0f__espn_collectors import (
+    LEAGUES as ESPN_LEAGUES,
+    collect_injuries,
+    collect_schedule_window,
+    pythagorean_luck,
+)
 from h7f5d7f159df__live_tracker import detect_jumps
 from ha7ce56db0e4__staking import size_position
 from hc532d5179dc__self_improve import suggest_improvements, test_suggestion
@@ -134,6 +142,141 @@ def expected_home_win_prob(home: dict, away: dict, edge_pts: float, league_sd: f
     return 0.5 * (1.0 + math.erf((margin / league_sd) / math.sqrt(2.0)))
 
 
+
+
+# ---------------------------------------------------------------------------
+# Event preparation: live slate (Kalshi demo + ESPN) and seed slate
+# ---------------------------------------------------------------------------
+def _prepare_live_events(live: dict, injuries: dict, arenas: dict, home_edge: float, log: RunLog) -> list[dict]:
+    """Turn joined market rows into gate-ready events with sourced context."""
+    events: list[dict] = []
+    windows: dict[str, list[dict]] = {}
+    injury_cache: dict[str, tuple[list[dict], dict]] = {}
+
+    for league in {g["league"] for g in live.get("games", [])}:
+        window, wprov = collect_schedule_window(league, days=8)
+        windows[league] = window.get("games", [])
+        if not wprov.get("reachable"):
+            log.add("rest_travel", f"{league} schedule window unreachable", "Rest/B2B/3-in-4 not extrapolated.", "Retry next run.")
+
+    for game in live.get("games", []):
+        league = game["league"]
+        inputs = live["model_inputs"].get(league, {})
+        home_in, away_in = inputs.get(game["home"]), inputs.get(game["away"])
+        if not home_in or not away_in:
+            log.add("simulation", f"{game['game_id']}: ESPN standings missing {game['home']}/{game['away']}",
+                    "Game skipped; no invented inputs.", "ESPN standings refresh.")
+            continue
+
+        # Luck: Pythagorean expectation from points for/against (no home split needed).
+        sigma = ESPN_LEAGUES.get(league, {}).get("sigma", 12.0)
+        luck_h = pythagorean_luck(home_in.get("ppg"), home_in.get("opp_ppg"),
+                                  home_in.get("season_wins", 0), home_in.get("season_games", 0), sigma)
+        luck_a = pythagorean_luck(away_in.get("ppg"), away_in.get("opp_ppg"),
+                                  away_in.get("season_wins", 0), away_in.get("season_games", 0), sigma)
+        luck_z = max((luck_h["z"], luck_a["z"]), key=abs)
+        luck_note = f"{home_in['team']} z={luck_h['z']:+.2f} ({luck_h['note']}); {away_in['team']} z={luck_a['z']:+.2f} ({luck_a['note']})"
+
+        # Rest / B2B / 3-in-4 from the last 8 days of the official schedule.
+        rest_h = rest_features(windows.get(league, []), game["home"], game.get("date") or "")
+        rest_a = rest_features(windows.get(league, []), game["away"], game.get("date") or "")
+        travel_km = travel_distance_km(game["away"], game["home"], arenas)
+        travel_sourced = game["away"] in arenas and game["home"] in arenas
+        window_sourced = bool(windows.get(league))
+        rest_ok = window_sourced and not (rest_h["back_to_back"] and rest_a["back_to_back"]) and travel_km < 8000
+        rest_note = ("window_not_sourced; " if not window_sourced else "") + (
+            f"{game['home']} rest={rest_h['rest_days']}d b2b={rest_h['back_to_back']} 3in4={rest_h['three_in_four']}; "
+            f"{game['away']} rest={rest_a['rest_days']}d b2b={rest_a['back_to_back']} 3in4={rest_a['three_in_four']}; "
+            f"travel={travel_km:.0f}km" + ("" if travel_sourced else " (travel not sourced: no coordinates)")
+        )
+
+        # Injuries from the official feed; unknown statuses fail the gate.
+        if league not in injury_cache:
+            injury_cache[league] = collect_injuries(league)
+        inj_payload, inj_prov = injury_cache[league]
+        inj_rows = inj_payload.get("players", []) if isinstance(inj_payload, dict) else []
+        relevant = [p for p in inj_rows if p.get("team") in (game["home"], game["away"])]
+        injury_certainty = bool(inj_prov.get("reachable")) and all(
+            p["status"] in ("out", "active") for p in relevant
+        )
+        if inj_prov.get("reachable") and not relevant:
+            injury_certainty = True  # nothing reported for either side
+        injury_note = (
+            f"ESPN injuries reachable={inj_prov.get('reachable')}; "
+            + ("; ".join(f"{p['name']}({p['team']}):{p['status']}" for p in relevant[:8]) or "no listed players for these teams")
+        )
+        adjustments = [injury_adjustment(p, p["team"]) for p in relevant if p["status"] in ("out", "doubtful", "questionable")]
+
+        events.append({
+            "game_id": game["game_id"],
+            "league": league,
+            "date": game.get("date"),
+            "home_in": home_in,
+            "away_in": away_in,
+            "side": "home" if game["yes_team"] == game["home"] else "away",
+            "yes_team": game["yes_team"],
+            "market_ticker": game.get("market_ticker"),
+            "market_price": float(game["market_yes_price"]),
+            "liquidity": int(game.get("market_liquidity_contracts", 0)),
+            "luck_z": luck_z,
+            "luck_note": luck_note,
+            "rest_ok": rest_ok,
+            "rest_note": rest_note,
+            "injury_certainty": injury_certainty,
+            "injury_note": injury_note,
+            "injury_adjustments": adjustments,
+        })
+    return events
+
+
+def _prepare_seed_events(schedule: dict, team_inputs: dict, injuries: dict, arenas: dict, home_edge: float) -> list[dict]:
+    """Gate-ready events from the labelled seed slate (offline path)."""
+    injury_rows = injuries.get("players", [])
+    games = schedule.get("games", [])
+    events: list[dict] = []
+    for game in games:
+        home = team_inputs.get(game.get("home"))
+        away = team_inputs.get(game.get("away"))
+        if not home or not away:
+            continue
+        exp_home_prob = expected_home_win_prob(home, away, home_edge)
+        home_games = max(home.get("home_games") or 1, 1)
+        away_games = max((away.get("season_games") or 1) - (away.get("home_games") or 0), 1)
+        luck_home = luck_zscore(home.get("home_wins") or 0, exp_home_prob * home_games, home_games)
+        luck_away = luck_zscore(
+            (away.get("season_wins") or 0) - (away.get("home_wins") or 0),
+            (1.0 - exp_home_prob) * away_games,
+            away_games,
+        )
+        rest_h = rest_features(games, home["team"], game.get("date", ""))
+        rest_a = rest_features(games, away["team"], game.get("date", ""))
+        travel_km = travel_distance_km(away["team"], home["team"], arenas)
+        injured = [p for p in injury_rows if p["team"] in (home["team"], away["team"]) and p["status"] != "active"]
+        events.append({
+            "game_id": game.get("game_id", "unknown"),
+            "league": game.get("league", schedule.get("league")),
+            "date": game.get("date"),
+            "home_in": home,
+            "away_in": away,
+            "side": "home",
+            "yes_team": home["team"],
+            "market_ticker": game.get("market_ticker"),
+            "market_price": float(game.get("market_yes_price", 0.5)),
+            "liquidity": int(game.get("market_liquidity_contracts", 0)),
+            "luck_z": max((luck_home, luck_away), key=abs),
+            "luck_note": f"seed home/away splits; {home['team']} z={luck_home:+.2f}, {away['team']} z={luck_away:+.2f}",
+            "rest_ok": not (rest_h["back_to_back"] and rest_a["back_to_back"]) and travel_km < 8000,
+            "rest_note": (
+                f"{home['team']} rest={rest_h['rest_days']}d b2b={rest_h['back_to_back']} 3in4={rest_h['three_in_four']}; "
+                f"{away['team']} rest={rest_a['rest_days']}d b2b={rest_a['back_to_back']} 3in4={rest_a['three_in_four']}; "
+                f"travel={travel_km:.0f}km"
+            ),
+            "injury_certainty": all(p["status"] in ("out", "active") for p in injured),
+            "injury_note": "; ".join(f"{p['name']}:{p['status']}" for p in injured) or "no key-player changes",
+            "injury_adjustments": [injury_adjustment(p, p["team"]) for p in injured],
+        })
+    return events
+
 # ---------------------------------------------------------------------------
 # Settlement of previously sealed picks
 # ---------------------------------------------------------------------------
@@ -143,6 +286,15 @@ def settle_prior_picks(log: RunLog) -> list[dict]:
     chain = load_ledger(ledger_path)
     results, prov = collect_results_feed()
     finals = {g["game_id"]: g for g in results.get("games", []) if g.get("status") == "final"}
+    # Live demo trades carry ESPN game ids; resolve them from the official window.
+    try:
+        for league in SPORTS_UNIVERSES:
+            window, _ = collect_schedule_window(league, days=8)
+            for g in window.get("games", []):
+                if g.get("status") == "final" and g.get("game_id"):
+                    finals.setdefault(g["game_id"], g)
+    except Exception as exc:
+        log.add("settlement", f"Live result window failed: {exc}", "ESPN-sourced picks stay open this run.", "Retry next run.")
     already = {e.get("pick_hash") for e in chain if e.get("type") == "settlement"}
     settled: list[dict] = []
     for entry in chain:
@@ -151,9 +303,13 @@ def settle_prior_picks(log: RunLog) -> list[dict]:
         game = finals.get(entry.get("game_id"))
         if not game:
             continue
-        home_won = game["final"]["home"] > game["final"]["away"]
-        side_yes = entry.get("side") == "yes"
-        won = home_won if side_yes else not home_won
+        home_won = (game["final"]["home"] or 0) > (game["final"]["away"] or 0)
+        yes_team = entry.get("yes_team")
+        if yes_team:
+            won = home_won if yes_team == game.get("home") else (not home_won)
+        else:
+            side_yes = entry.get("side") == "yes"
+            won = home_won if side_yes else not home_won
         stake = entry.get("stake_usd", 0.0)
         price = entry.get("market_price", 0.5)
         contracts = entry.get("contracts", 0)
@@ -252,54 +408,82 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
     trades: list[dict] = []
     home_edge = home_court_point_edge(MEASURED_HOME_WIN_RATE)
 
-    for game in schedule.get("games", []):
-        gid = game.get("game_id", "unknown")
-        home, away = team_inputs.get(game.get("home")), team_inputs.get(game.get("away"))
-        if not home or not away:
-            log.add("simulation", f"Missing team stats for {gid}", "Game skipped this run.", "Team-stat refresh fills gaps.")
-            continue
+    # 2b. Live slate: real Kalshi demo markets joined to ESPN official games.
+    live = None
+    if not auth.get("simulated"):
+        try:
+            live = build_live_slate(client, SPORTS_UNIVERSES, max_games_per_league=6)
+        except Exception as exc:
+            log.add(
+                "market_slate",
+                f"Live slate build failed: {type(exc).__name__}: {exc}",
+                "Falling back to the labelled seed slate for this run.",
+                "Re-run; check Kalshi demo and ESPN reachability in the probe.",
+            )
+    slate_prov = stats_prov
+    events: list[dict] = []
+    if live and live.get("games"):
+        slate_prov = live["provenance"]
+        _write_json(DATA_DIR / "h2b8d4f6a013__live_slate.json", {
+            "generated_at": time.time(),
+            "provenance": slate_prov,
+            "games": live["games"],
+        })
+        events = _prepare_live_events(live, injuries, arenas, home_edge, log)
+        log.add(
+            "market_slate",
+            f"Live demo slate built: {len(events)} priced games from Kalshi demo + ESPN",
+            "Trades are evaluated on real demo markets with real official inputs.",
+            "Series coverage is logged per league in the live slate file.",
+        )
+    if not events:
+        events = _prepare_seed_events(schedule, team_inputs, injuries, arenas, home_edge)
+        if live and live.get("games"):
+            log.add(
+                "market_slate",
+                "Live markets matched no usable games (team stats or prices missing)",
+                "Seed slate used instead; the provenance gate will fail accordingly.",
+                "Check the join diagnostics in data/h2b8d4f6a013__live_slate.json.",
+            )
 
-        market_price = float(game.get("market_yes_price", 0.5))
-        adj = [injury_adjustment(p, p["team"]) for p in injury_rows if p["team"] in (home["team"], away["team"])]
+    for game in events:
+        gid = game["game_id"]
+        home, away = game["home_in"], game["away_in"]
+        side = game.get("side", "home")
+        yes_team = game.get("yes_team") or home["team"]
+        market_price = float(game["market_price"])
+        adj = game.get("injury_adjustments", [])
+        market_home_prob = market_price if side == "home" else 1.0 - market_price
         sim = simulate_game(
             home,
             away,
             home_edge,
-            market_price,
+            market_home_prob,
             n_sims=n_sims,
             seed=abs(hash(gid)) % 100000,
             injury_adjustments=adj,
         )
         market_prob = market_price + FEES_PER_CONTRACT
-        model_prob = sim["blend_win_prob"]
+        model_home = sim["blend_win_prob"]
+        model_prob = model_home if side == "home" else 1.0 - model_home
         ev = model_prob - market_prob
-        sim_results.append({"game_id": gid, "league": game.get("league", schedule.get("league")), **sim, "expected_value": ev})
+        sim_results.append({
+            "game_id": gid,
+            "league": game.get("league"),
+            "market_ticker": game.get("market_ticker"),
+            "yes_team": yes_team,
+            **sim,
+            "model_prob_side": model_prob,
+            "expected_value": ev,
+        })
 
-        # Luck z from each team's measured home record vs model expectation.
-        exp_home = expected_home_win_prob(home, away, home_edge) * home["home_games"]
-        luck_home = luck_zscore(home["home_wins"], exp_home, home["home_games"])
-        luck_away = luck_zscore(
-            away["season_wins"] - away["home_wins"],
-            (1.0 - expected_home_win_prob(home, away, home_edge)) * max(away["season_games"] - away["home_games"], 1),
-            max(away["season_games"] - away["home_games"], 1),
-        )
-        luck_z = max((luck_home, luck_away), key=abs)
+        luck_z = game.get("luck_z", 0.0)
+        rest_ok = game.get("rest_ok", True)
+        rest_note = game.get("rest_note", "rest not modelled")
+        injury_certainty = game.get("injury_certainty", True)
+        injury_note = game.get("injury_note", "no key-player changes")
 
-        rest_h = rest_features(schedule.get("games", []), home["team"], game.get("date", ""))
-        rest_a = rest_features(schedule.get("games", []), away["team"], game.get("date", ""))
-        travel_km = travel_distance_km(away["team"], home["team"], arenas)
-        rest_ok = not (rest_h["back_to_back"] and rest_a["back_to_back"]) and travel_km < 8000
-        rest_note = (
-            f"{home['team']} rest={rest_h['rest_days']}d b2b={rest_h['back_to_back']} 3in4={rest_h['three_in_four']}; "
-            f"{away['team']} rest={rest_a['rest_days']}d b2b={rest_a['back_to_back']} 3in4={rest_a['three_in_four']}; "
-            f"travel={travel_km:.0f}km"
-        )
-
-        injured_key = [p for p in injury_rows if p["team"] in (home["team"], away["team"]) and p["status"] != "active"]
-        injury_certainty = all(p["status"] in ("out", "active") for p in injured_key)
-        injury_note = "; ".join(f"{p['name']}:{p['status']}" for p in injured_key) or "no key-player changes"
-
-        liq = int(game.get("market_liquidity_contracts", 0))
+        liq = int(game.get("liquidity", 0))
         liquidity_ok = liq >= MIN_LIQUIDITY_CONTRACTS
 
         sizing = size_position(
@@ -317,7 +501,7 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
                 "strategy_id": strategy_id,
                 "signal": "blend of pace/possession estimator and market-anchored rating estimator",
                 "thresholds": {"gate_pass_fraction": 0.75, "min_edge": MIN_EDGE, "disagreement_max": 0.08},
-                "universe": f"{game.get('league', 'NBA')} full-game moneyline",
+                "universe": f"{game.get('league')} full-game moneyline",
                 "settlement_rule": "settled from the official per-game final score feed; yes = quoted team wins",
                 "frozen_at": time.time(),
                 "frozen_before_first_bet": True,
@@ -326,9 +510,9 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             prereg_exists = True
 
         gate_record = evaluate_gates(
-            provenance=stats_prov,
-            freshness_ok=freshness_ok(stats_prov, "team_stats"),
-            provenance_ok=provenance_ok(stats_prov),
+            provenance=slate_prov,
+            freshness_ok=freshness_ok(slate_prov, "team_stats"),
+            provenance_ok=provenance_ok(slate_prov),
             sim_result=sim,
             expected_value=ev,
             min_edge=MIN_EDGE,
@@ -345,10 +529,13 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             event_id=gid,
         )
         gate_record.update({
-            "league": game.get("league", schedule.get("league")),
+            "league": game.get("league"),
             "event_type": "sports_full_game",
             "market_ticker": game.get("market_ticker"),
+            "yes_team": yes_team,
+            "live_source": "kalshi_demo+espn" if live and live.get("games") else "seed",
             "model_prob": round(model_prob, 4),
+            "model_prob_home": round(model_home, 4),
             "market_price": market_price,
             "expected_value": round(ev, 4),
             "decision": "TRADE" if gate_record["trade_allowed"] else "NO_TRADE",
@@ -372,7 +559,7 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             price_cents=int(round(market_price * 100)),
             count=sizing["contracts"],
             strategy=strategy_id,
-            day=game.get("date", ""),
+            day=game.get("date") or "",
         )
         pick = publish_pick_hash(
             ledger_path,
@@ -383,13 +570,14 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
                 "model_prob": model_prob,
                 "market_price": market_price,
                 "gates_passed": gate_record["passed_count"],
+                "yes_team": yes_team,
             },
         )
         order = client.place_order(
             ticker=game.get("market_ticker", gid),
             side="yes",
             count=sizing["contracts"],
-            yes_price_cents=int(round(market_price * 100)),
+            price_dollars=round(market_price, 2),
             order_fingerprint=fp,
             existing_fingerprints=known_fps,
         )
@@ -400,10 +588,12 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             {
                 "type": "trade",
                 "game_id": gid,
-                "league": game.get("league", schedule.get("league")),
+                "league": game.get("league"),
                 "event_type": "sports_full_game",
                 "market_ticker": game.get("market_ticker", gid),
                 "side": "yes",
+                "yes_team": yes_team,
+                "live_source": "kalshi_demo+espn" if live and live.get("games") else "seed",
                 "market_price": market_price,
                 "contracts": sizing["contracts"],
                 "stake_usd": sizing["stake_usd"],
@@ -411,14 +601,26 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
                 "confidence": sizing["confidence"],
                 "fingerprint": fp,
                 "order_status": order.get("status"),
+                "order_ok": order.get("ok", True),
+                "order_http_status": order.get("http_status"),
+                "order_error": order.get("error"),
+                "order_response_body": order.get("response_body"),
+                "order_id": (
+                    (order.get("order") or {}).get("order_id")
+                    if isinstance(order.get("order"), dict)
+                    else (order.get("order_id") or order.get("id"))
+                ),
+                "order_endpoint": order.get("endpoint"),
                 "demo_simulated": order.get("demo_simulated", True),
                 "gates_passed": gate_record["passed_count"],
                 "decision": gate_record["decision"],
                 "decision_reasoning": gate_record["decision_reasoning"],
                 "entry_reasoning": (
-                    f"Model blend {model_prob:.3f} vs market {market_price:.2f} (EV {ev:+.3f}); "
+                    f"Buy YES on {yes_team} at ${market_price:.2f}: model {model_prob:.3f} "
+                    f"(home {model_home:.3f}) vs market {market_prob:.3f} after fees (EV {ev:+.3f}); "
                     f"estimators A={sim['estimator_a_win_prob']:.3f} B={sim['estimator_b_win_prob']:.3f}, "
-                    f"disagreement {sim['disagreement']:.3f}; {sizing['units']} unit ({sizing['confidence']} confidence); "
+                    f"disagreement {sim['disagreement']:.3f}; luck_z {luck_z:+.2f}; "
+                    f"{sizing['units']} unit ({sizing['confidence']} confidence); "
                     f"pick hash {pick['hash'][:16]} published before tip."
                 ),
                 "exit_reasoning": "Hold to resolution; settle from official final score feed.",
@@ -429,6 +631,13 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
             },
         )
         trade["pick_hash"] = pick["hash"]
+        if order.get("ok") is False:
+            log.add(
+                "order_execution",
+                f"{gid} order rejected: {order.get('http_status')} {str(order.get('response_body'))[:300]}",
+                "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+                "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+            )
         trades.append(trade)
         bankroll -= sizing["stake_usd"]
 
@@ -574,7 +783,7 @@ def run_backtest(stats: dict, results: dict, injuries: dict, n_sims: int = MONTE
             luck_away_games,
         )
         luck_z = max((luck_home, luck_away), key=abs)
-        liq = int(game.get("market_liquidity_contracts", 0))
+        liq = int(game.get("liquidity", 0))
         relevant = [p for p in injury_rows if p["team"] in (home["team"], away["team"])]
         injury_certainty = all(p["status"] in ("out", "active") for p in relevant)
         sizing = size_position(
