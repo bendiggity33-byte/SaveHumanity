@@ -1,0 +1,42 @@
+[
+ {
+  "game_id": "ESPN-401909097",
+  "league": "NBA",
+  "date_iso": "2026-12-25T17:00Z",
+  "home_team": "NY",
+  "away_team": "SA",
+  "home_score": 91,
+  "away_score": 93,
+  "home_periods": [],
+  "away_periods": [],
+  "verified": false,
+  "provenance": {
+   "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+   "retrieved_at": "2026-12-25T22:48:42Z",
+   "sha256": "4b4c89c09fbed1cf1e1f2a336adbfc4c0aca7c782dcd94d75df3aeba73f0e7bb",
+   "http_status": 200,
+   "official": false,
+   "note": "ESPN fallback (NBA official feed 403) \u2014 projections only, never settlement"
+  }
+ },
+ {
+  "game_id": "ESPN-401909098",
+  "league": "NBA",
+  "date_iso": "2026-12-25T19:30Z",
+  "home_team": "BOS",
+  "away_team": "MIA",
+  "home_score": 131,
+  "away_score": 85,
+  "home_periods": [],
+  "away_periods": [],
+  "verified": false,
+  "provenance": {
+   "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+   "retrieved_at": "2026-12-25T22:48:42Z",
+   "sha256": "4b4c89c09fbed1cf1e1f2a336adbfc4c0aca7c782dcd94d75df3aeba73f0e7bb",
+   "http_status": 200,
+   "official": false,
+   "note": "ESPN fallback (NBA official feed 403) \u2014 projections only, never settlement"
+  }
+ }
+]
