@@ -1,3 +1,5 @@
-# Signing (Ed25519/RSA/ECDSA) for Kalshi demo auth; tests use pytest.
+# Runtime deps for both merged implementations (savehumanity/ and src/ trees).
 cryptography>=42
+requests>=2.31.0
+websockets>=12.0
 pytest>=8
