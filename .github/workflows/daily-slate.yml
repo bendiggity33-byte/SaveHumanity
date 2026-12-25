@@ -12,6 +12,12 @@ on:
   schedule:
     - cron: "17 14 * * *"
   workflow_dispatch:
+  push:
+    branches: ["arena/**"]
+    paths:
+      - ".github/workflows/daily-slate.yml"
+      - "savehumanity/**"
+      - "tests/**"
 
 permissions:
   contents: write
