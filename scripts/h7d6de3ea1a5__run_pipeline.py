@@ -152,11 +152,59 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-trades", action="store_true", help="evaluate gates but place no orders")
     ap.add_argument("--sims", type=int, default=4000)
+    ap.add_argument(
+        "--no-write",
+        action="store_true",
+        help="Run against a throwaway copy of data/reports/docs so a local experiment "
+             "cannot overwrite the live artefacts produced by the scheduled workflow.",
+    )
+    ap.add_argument(
+        "--allow-simulated-write",
+        action="store_true",
+        help="DESTRUCTIVE: let an unauthenticated (simulated) run overwrite live artefacts.",
+    )
     args = ap.parse_args()
+
+    if not args.no_write and not args.allow_simulated_write:
+        import os
+
+        from h3ddd1ed648b__config import KALSHI_KEY_ID_ENV, KALSHI_PRIVATE_KEY_ENV
+
+        if not (os.environ.get(KALSHI_KEY_ID_ENV) and os.environ.get(KALSHI_PRIVATE_KEY_ENV)):
+            print(
+                "[guard] no demo credentials in the environment, so this run is simulated.\n"
+                "[guard] writing to a throwaway copy instead of the live artefacts "
+                "(pass --allow-simulated-write to override)."
+            )
+            args.no_write = True
+
+    scratch = None
+    if args.no_write:
+        import shutil
+        import tempfile
+
+        scratch = Path(tempfile.mkdtemp(prefix="sh-nw-"))
+        for name in ("data", "reports", "docs"):
+            src = ROOT / name
+            if src.exists():
+                shutil.copytree(src, scratch / name)
+        print(f"[--no-write] snapshot in {scratch}; live artefacts will be restored")
 
     summary = run(place_trades=not args.no_trades, n_sims=args.sims)
     reports = write_reports(summary)
     dash = build_dashboard()
+
+    if scratch is not None:
+        import shutil
+
+        for name in ("data", "reports", "docs"):
+            live = ROOT / name
+            saved = scratch / name
+            if saved.exists():
+                shutil.rmtree(live, ignore_errors=True)
+                shutil.copytree(saved, live)
+        shutil.rmtree(scratch, ignore_errors=True)
+        print("[--no-write] live artefacts restored")
     print(json.dumps({"summary": summary, "reports": [str(p) for p in reports], "dashboard": str(dash)}, indent=2, default=str))
     return 0
 
