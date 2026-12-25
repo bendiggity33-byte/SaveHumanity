@@ -1,0 +1,31 @@
+{
+  "frozen_at": "2026-12-25T21:10:20.035157+00:00",
+  "sha256": "854f2cefcfc092671da6cdb0895c33a16ccc6f8c6487d3bd44792076c036e46b",
+  "spec": {
+    "exit_rule": "n/a",
+    "settlement": "n/a observational",
+    "signal": "OBSERVATIONAL ONLY: track >=$0.10 price moves with timestamps + news search. No auto-bet on sharp move alone (adverse-selection risk).",
+    "thresholds": {
+      "sharp_move_usd": 0.1
+    },
+    "universe": [
+      "weather",
+      "culture",
+      "crypto",
+      "elections",
+      "politics",
+      "tech",
+      "science",
+      "mentions",
+      "economics",
+      "commodities",
+      "finance",
+      "companies",
+      "perps",
+      "invest",
+      "sports"
+    ]
+  },
+  "strategy": "time_price_sharp_move",
+  "version": "v1-2026-12-25"
+}

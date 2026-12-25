@@ -1,0 +1,35 @@
+name: "sh8b3f2a9c Daily research collect-simulate-gate-trade-report"
+# Refreshes official schedule/standings/team stats + injury PDFs, rebuilds
+# ONLY after freshness/provenance gates pass (fixture fallback is flagged,
+# never silently promoted). Commits generated data/docs back to the branch
+# (GITHUB_TOKEN pushes do not retrigger workflows).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"  # daily 12:00 UTC
+permissions:
+  contents: write
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -p "*test*.py" -v
+      - name: Run pipeline (live collectors; demo orders only if secrets set + gates pass + not fixture)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 system/sh8b3f2a9c_e08a1218_main.py run --sims 10000 | tee run-summary.json
+      - name: Commit generated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs dashboard registry || true
+          git commit -m "daily research run $(date -u +%F)" || echo "no changes"
+          git push || echo "push skipped (detached or no changes)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: daily-run-summary, path: run-summary.json }

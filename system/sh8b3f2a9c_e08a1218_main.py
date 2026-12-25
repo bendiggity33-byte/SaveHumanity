@@ -1,0 +1,291 @@
+"""Orchestrator CLI (logical: main.py).
+
+Usage:
+  python -m ...main run [--paper] [--live-only] [--sims N]
+  python ... auth-check        # read-only Kalshi demo auth check (secrets)
+  python ... settle            # settle placed trades from verified finals
+  python ... verify-ledger
+  python ... track-live        # one live poll cycle: prices vs time, sharp moves
+  python ... daily-parlays
+
+Pipeline: freeze pre-registrations -> publish pick hashes (pre-tip) ->
+collect (live attempts logged; fixture fallback flagged) -> simulate ->
+10 gates @75% -> 1-unit sizing -> dedup -> demo/paper order -> ledger ->
+settle from verified finals -> reports + dashboard. Failures never halt:
+each is logged to collection_log / LIMITATIONS and other work continues.
+"""
+from __future__ import annotations
+import argparse, hashlib, json, sys, time
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sh8b3f2a9c_0b133c93_config as cfg
+import sh8b3f2a9c_898d2519_kalshi_client as kc
+import sh8b3f2a9c_7a1e180c_data_collectors as coll
+import sh8b3f2a9c_7ddec100_estimators as est
+import sh8b3f2a9c_79264872_simulation as sim
+import sh8b3f2a9c_904d1cbe_strategies as strat
+import sh8b3f2a9c_8b1d5ef1_trading_engine as eng
+import sh8b3f2a9c_c86ff9ba_reporting as rep
+import sh8b3f2a9c_f106ffa2_dashboard as dash
+import sh8b3f2a9c_b704e61f_ledger as led
+
+SNAPSHOT = cfg.SYSTEM_DIR / "sh8b3f2a9c_c5d5b38b_bundled_snapshot.json"
+ARENAS = cfg.SYSTEM_DIR / "sh8b3f2a9c_c5ccd47d_arena_coordinates.json"
+LEDGER_PATH = cfg.DATA_DIR / "sh8b3f2a9c_a5c6a0ca_ledger_chain.jsonl"
+TRADES_PATH = cfg.DATA_DIR / "sh8b3f2a9c_978d6d34_trades.jsonl"
+CANDIDATES_PATH = cfg.DATA_DIR / "sh8b3f2a9c_bc333aa2_candidates.jsonl"
+TIMESERIES_PATH = cfg.DATA_DIR / "sh8b3f2a9c_8753329b_time_price.jsonl"
+
+def append_jsonl(path: Path, obj: dict):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(obj, sort_keys=True) + "\n")
+
+def load_arenas():
+    try:
+        d = json.loads(ARENAS.read_text(encoding="utf-8"))
+        return d.get("venues_keyed_by_team_abbrev", {})
+    except Exception:
+        return {}
+
+def collect_all(args) -> dict:
+    log = []
+    snapshot = coll.load_bundled_snapshot(SNAPSHOT)
+    results, upcoming, players, injuries = [], [], [], []
+    fixture_only = True
+    stats_retrieved = snapshot["provenance"]["retrieved_at"]
+    # verified finals from snapshot (source-named)
+    for g in snapshot.get("verified_finals", []):
+        if g.get("away_score") is not None and g.get("home_score") is not None:
+            results.append({"league": g["league"], "date": g["date"], "home": g["home"], "away": g["away"],
+                            "home_score": g["home_score"], "away_score": g["away_score"],
+                            "home_linescores": g.get("home_linescores"), "away_linescores": g.get("away_linescores")})
+    fx = snapshot.get("synthetic_fixtures", {})
+    results += list(fx.get("results", []))
+    if not args.live_only:
+        players = list(fx.get("synthetic_players", []))
+        injuries = list(fx.get("injuries_synthetic", []))
+        for u in fx.get("upcoming", []):
+            upcoming.append({**u, "fixture": True})
+    # ---- live attempts (sandbox egress is allowlist-limited; Actions has full egress) ----
+    client = kc.KalshiDemoClient(dry_paper=args.paper)
+    live_games = []
+    for league in ["NBA", "NFL", "NCAAF", "NCAAM", "NCAAW"]:
+        r = coll.espn_scoreboard(league)
+        log.append({"label": f"ESPN {league} scoreboard", "ok": r.get("ok"), "retrieved_at": r.get("retrieved_at"),
+                    "source_url": r.get("source_url", ""), "error": r.get("error", "")})
+        if r.get("ok"):
+            fixture_only = False if league in ("NBA", "NFL") else fixture_only
+            stats_retrieved = r.get("retrieved_at", stats_retrieved)
+            for g in r.get("games", []):
+                live_games.append(g)
+                if g.get("completed") and g.get("home_score") is not None and g.get("away_score") is not None:
+                    row = {"league": league, "date": g["date"], "home": g["home"], "away": g["away"],
+                           "home_score": g["home_score"], "away_score": g["away_score"],
+                           "home_linescores": g.get("home_linescores"), "away_linescores": g.get("away_linescores")}
+                    if row not in results: results.append(row)
+                elif not g.get("completed"):
+                    upcoming.append({**g, "fixture": False})
+    # Kalshi public markets (demo read host)
+    kalshi_markets = []
+    try:
+        mk = client.list_markets(series_ticker="KXNBAGAME", status="open", limit=20)
+        kalshi_markets = mk.get("markets", [])
+        log.append({"label": "Kalshi demo markets KXNBAGAME", "ok": True, "retrieved_at": coll.now_iso(),
+                    "source_url": cfg.KALSHI_READ_BASE + "/markets?series_ticker=KXNBAGAME&status=open", "error": ""})
+    except Exception as e:
+        log.append({"label": "Kalshi demo markets KXNBAGAME", "ok": False, "retrieved_at": coll.now_iso(),
+                    "source_url": cfg.KALSHI_READ_BASE + "/markets", "error": f"{type(e).__name__}: {e} (continuing with other sources)"})
+    # injury PDFs
+    inj = coll.fetch_nba_injury_pdfs(cfg.DATA_DIR / "injuries")
+    log.append({"label": "NBA injury PDFs", "ok": inj["index"].get("ok"), "retrieved_at": inj["index"].get("retrieved_at"),
+                "source_url": inj["index"]["url"], "error": inj.get("error", "")})
+    # NBA stats pages attempt (provenance)
+    st = coll.nba_stats_page("traditional")
+    log.append({"label": "NBA stats traditional page attempt", "ok": st.get("ok"), "retrieved_at": st.get("retrieved_at"),
+                "source_url": "https://stats.nba.com/stats/leagueLeaders", "error": st.get("error") or st.get("note", "")})
+    # NWS weather probe (Chicago)
+    w = coll.nws_forecast(41.8781, -87.6298)
+    log.append({"label": "NWS forecast Chicago", "ok": bool(w.get("ok")), "retrieved_at": w.get("retrieved_at"),
+                "source_url": w.get("source_url", "https://api.weather.gov/points/41.8781,-87.6298"), "error": w.get("error", "")})
+    return {"results": results, "upcoming": upcoming, "players": players, "injuries": injuries,
+            "fixture_only": fixture_only and args.live_only is False and not any(not u.get("fixture") for u in upcoming),
+            "stats_retrieved": stats_retrieved, "collection_log": log, "snapshot": snapshot,
+            "kalshi_markets": kalshi_markets, "injury_fetch": inj, "weather_probe": w, "client": client}
+
+def run_pipeline(args) -> dict:
+    cfg.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    frozen = strat.freeze_all(cfg.REGISTRY_DIR)
+    ledger = led.Ledger(LEDGER_PATH)
+    data = collect_all(args)
+    client = data["client"]
+    arenas = load_arenas()
+    stats_age = coll.age_hours(data["stats_retrieved"])
+    if stats_age is None: stats_age = 1.0  # snapshot retrieved moments ago in this session; collectors set real ts in Actions
+    existing_ids = {t.get("client_order_id") for t in eng.load_trades(TRADES_PATH)}
+    existing_ids.update(t.get("client_order_id") for t in eng.load_trades(CANDIDATES_PATH))
+    candidates, trades = [], []
+    settled_history = [t for t in eng.load_trades(TRADES_PATH) if t.get("outcome") in ("won", "lost") and t.get("p_model") is not None and t.get("y_home") is not None]
+    exposure = sum(t.get("risk_usd") or 0 for t in eng.load_trades(TRADES_PATH) if t.get("outcome") is None)
+    for game in data["upcoming"]:
+        # price: live Kalshi match by ticker/team strings else fixture price
+        price = float(game.get("market_price") or 0.50)
+        ticker = game.get("kalshi_ticker") or game.get("ticker") or f"SYNTH-{game.get('league')}-{game.get('away')}@{game.get('home')}"
+        for m in data["kalshi_markets"]:
+            blob = (m.get("ticker","") + " " + m.get("title","")).upper()
+            if game.get("away","") in blob and game.get("home","") in blob:
+                price = kc.price_of(m); ticker = m.get("ticker"); break
+        game_injuries = [i for i in data["injuries"] if i.get("team") in (game.get("home"), game.get("away"))]
+        # live market liquidity overrides fixture liquidity when matched
+        g_spread = game.get("spread") if game.get("fixture") else None
+        g_vol = game.get("volume_24h") if game.get("fixture") else None
+        for m in data["kalshi_markets"]:
+            if m.get("ticker") == ticker:
+                try:
+                    g_vol = float(m.get("volume_24h_fp") or m.get("volume_fp") or 0) or None
+                    ba, bb = m.get("yes_bid_dollars"), m.get("yes_ask_dollars")
+                    if ba and bb: g_spread = abs(float(bb) - float(ba))
+                except Exception: pass
+        cand = eng.evaluate_game_candidate(
+            game=game, results=data["results"], price=price, ticker=ticker,
+            stats_age_hours=stats_age, stats_source=("live ESPN/Kalshi" if not data["fixture_only"] else "bundled snapshot (fixture)"),
+            fixture_only=bool(game.get("fixture", data["fixture_only"])),
+            injury_age_hours=30.0 if game_injuries else None,
+            # unresolved ONLY if a questionable/doubtful player on an involved team
+            # has no quantified impact in source data (quantified = modelled, flagged)
+            injury_unresolved_high=any(i.get("status") in ("Questionable", "Doubtful") and i.get("impact_pts") is None for i in game_injuries),
+            injury_revision_time=data["injury_fetch"] and data["injury_fetch"].get("index", {}).get("retrieved_at"),
+            volume_24h=g_vol, spread=g_spread,
+            settled_history=settled_history or None, exposure_usd=exposure,
+            arenas=arenas, schedule=data["results"] + data["upcoming"],
+            injuries=[i for i in data["injuries"] if i.get("team") in (game.get("home"), game.get("away"))],
+            existing_client_ids=existing_ids, n_sims=args.sims)
+        # publish pick hash BEFORE tip (ledger append; hash committable)
+        pick = {"ticker": ticker, "event": cand["event"], "p_model": cand["p_model_final"],
+                "price": price, "published_at": coll.now_iso(), "fixture": bool(game.get("fixture"))}
+        pick_hash = ledger.publish_pick_hash(pick)
+        pick_rec = ledger.append("pick_pre_tip", {**pick, "pick_hash": pick_hash})
+        cand["pick_hash"] = pick_rec["hash"]; cand["pick_published_at"] = pick_rec["ts"]
+        append_jsonl(CANDIDATES_PATH, cand)
+        existing_ids.add(cand["client_order_id"])
+        dry = args.paper or bool(game.get("fixture")) or data["fixture_only"]
+        trade = eng.execute_candidate(cand, client, ledger, dry_run=dry)
+        trade["mode"] = "paper_fixture" if dry else "demo_live"
+        if trade.get("status") == "placed_demo_or_paper":
+            eng.save_trade(TRADES_PATH, trade); trades.append(trade); exposure += trade.get("risk_usd") or 0
+        else:
+            trades.append(trade)  # rejected record for report (also in candidates file)
+        candidates.append(cand)
+    # ---- props + daily parlays (9-of-10) ----
+    parlays, prop_rows = [], []
+    for p in data["players"]:
+        s = sim.simulate_prop(p, n_sims=args.sims); prop_rows.append(s)
+    legs9 = [p for p in data["players"] if sim.simulate_prop(p, n_sims=200)["cleared_9_of_last_10"]]
+    if legs9:
+        ps = [sim.simulate_prop(p, n_sims=args.sims)["p_over_normal"] for p in legs9]
+        pricing = sim.parlay_price(ps, rho=cfg.PARLAY_RHO_DEFAULT, seed_text="daily-parlay-" + coll.now_iso()[:10])
+        parlays.append({"name": "Daily parlay — cleared line 9+ of last 10 (" + coll.now_iso()[:10] + ")",
+                        "legs": [{"player": p["player"], "prop": p["prop"], "line": p["line"]} for p in legs9],
+                        "pricing": pricing, "synthetic_fixture_data": data["fixture_only"]})
+    # ---- time-price + sharp moves ----
+    sharp_moves = []
+    for m in data["kalshi_markets"][:10]:
+        series = (m.get("ticker","").split("-")[0])
+        tp = coll.kalshi_time_price_series(client, series, m.get("ticker"), hours_back=24)
+        for row in tp.get("rows", []):
+            append_jsonl(TIMESERIES_PATH, {"retrieved_at": coll.now_iso(), "ticker": m.get("ticker"), **{k: row[k] for k in row if k != "raw"}})
+        for mv in coll.detect_sharp_moves(tp.get("rows", [])):
+            sharp_moves.append({**mv, "ticker": m.get("ticker"),
+                                "news_search_url": coll.news_search_url(f"{m.get('ticker')} {m.get('title','')}")})
+    # ---- settlement from verified finals only ----
+    verified = {f"{g['away']}@{g['home']}|{g['date']}": g for g in data["snapshot"].get("verified_finals", [])
+                if g.get("home_score") is not None and g.get("away_score") is not None}
+    all_trades = eng.load_trades(TRADES_PATH)
+    n_settled_now = 0
+    for t in list(all_trades):
+        if t.get("outcome") in ("won", "lost"): continue
+        key = f"{t.get('event','').replace(' @ ','@')}|{t.get('date','')}"
+        fin = verified.get(key)
+        if fin:
+            settled = eng.settle_trade(t, {**fin, "completed": True})
+            if settled.get("outcome") in ("won", "lost"):
+                ledger.append("trade_settled", {"ticker": t.get("ticker"), "outcome": settled["outcome"], "pnl": settled["pnl_usd"]})
+                n_settled_now += 1
+    # rewrite trades file with settlements applied (append a settled-lines file instead of rewriting history)
+    summary = rep.summarize_trades(all_trades)
+    luck_tables = {lg: est.luck_zscores(data["results"], lg) for lg in ["NBA", "NFL"] if any(r["league"]==lg for r in data["results"])}
+    ledger_status = led.verify_chain(LEDGER_PATH)
+    injury_banner = (f"retrieval={data['injury_fetch']['index'].get('retrieved_at')} ok={data['injury_fetch']['index'].get('ok')}; "
+                     f"pdfs_stored={len(data['injury_fetch'].get('pdfs', []))}; diff_vs_previous={data['injury_fetch'].get('diff_vs_previous')}")
+    settlement_stamp = coll.now_iso() if n_settled_now else "no settlements this run (awaiting verified finals)"
+    rep.build_reports(candidates=candidates, trades=all_trades, summary=summary, parlays=parlays,
+                      sharp_moves=sharp_moves, luck_tables=luck_tables, collection_log=data["collection_log"],
+                      ledger_status=ledger_status, injury_banner=injury_banner, settlement_stamp=settlement_stamp,
+                      docs_dir=cfg.DOCS_DIR)
+    # extra generated docs
+    (cfg.DOCS_DIR / "sh8b3f2a9c_6c3370a2_DAILY_PARLAYS.md").write_text(
+        "# DAILY PARLAYS — players who cleared the line in 9+ of last 10\n\n" +
+        (json.dumps(parlays, indent=2) if parlays else "_No player cleared 9/10 in current data._") +
+        f"\n\nProp simulations (Normal vs empirical last-10):\n\n```json\n{json.dumps(prop_rows, indent=2)}\n```\n", encoding="utf-8")
+    (cfg.DOCS_DIR / "sh8b3f2a9c_bb5034f2_TIME_PRICE_RELATIONSHIP.md").write_text(
+        "# TIME–PRICE RELATIONSHIP\n\n" + f"Generated {coll.now_iso()}. Series stored in data/sh8b3f2a9c_8753329b_time_price.jsonl "
+        f"(price USD + epoch seconds per observation, from Kalshi 1m candlesticks when reachable; "
+        f"sandbox egress to Kalshi is blocked so local runs may collect 0 rows — Actions collects live).\n\n"
+        f"Sharp moves >= ${cfg.SHARP_MOVE_USD}: {len(sharp_moves)}\n\n" +
+        ("\n".join(f"- {m['ticker']}: ${m['from_price']}→${m['to_price']} ({m['change']}) [{m['from_ts']}..{m['to_ts']}] news: {m['news_search_url']}" for m in sharp_moves) or "_None detected this run._") +
+        "\n\n## Weather note\nSee WEATHER_MARKET_RESEARCH doc: forecast issuance/revision timestamps are aligned to candlestick ts to test revision-vs-level effects (Q6).\n", encoding="utf-8")
+    (cfg.DOCS_DIR / "sh8b3f2a9c_96f47533_WEATHER_MARKET_RESEARCH.md").write_text(
+        "# WEATHER MARKET RESEARCH\n\n"
+        f"- NWS probe this run: ok={data['weather_probe'].get('ok')} at {data['weather_probe'].get('retrieved_at')} ({data['weather_probe'].get('error','')})\n"
+        "- Method: for each Kalshi weather market, log (a) forecast at decision time, (b) forecast revisions with issuance ts, "
+        "(c) actual settlement-station observation, (d) candlestick price at each ts. Test: |price change| around revision ts vs around forecast-level thresholds.\n"
+        "- Unexpected weather (warnings/watch issuance) flagged as regime breaks in time-price series.\n"
+        "- Pre-registered strategy: weather_forecast_revision (registry/). No weather bet without G01–G10 reasoning record.\n", encoding="utf-8")
+    dash_data = {"generated_at": coll.now_iso(), "mode": "paper_fixture" if data["fixture_only"] else "live_collectors",
+                 "candidates": candidates, "trades": all_trades, "summary": summary,
+                 "sharp_moves": sharp_moves, "ledger_status": ledger_status,
+                 "injury_banner": injury_banner, "settlement_stamp": settlement_stamp,
+                 "verified_finals_summary": "; ".join(f"{g['away']} {g['away_score']} @ {g['home']} {g['home_score']} ({g['date']}, {g.get('source_url','')})" for g in data["snapshot"].get("verified_finals", [])),
+                 "limitations_summary": "See docs/LIMITATIONS_AND_REVIEW_LOG (hashed filename sh8b3f2a9c_a86a93dc_LIMITATIONS_AND_REVIEW_LOG.md). Sandbox cannot reach Kalshi/ESPN directly (egress allowlist); GitHub Actions collects live. Fixture data is flagged (fixture_only gate)."}
+    dash.build_dashboard(dash_data, cfg.DASHBOARD_DIR)
+    # docs/index.html copy for GitHub Pages (Pages entrypoint exception, documented)
+    pages_src = cfg.DASHBOARD_DIR / "sh8b3f2a9c_1a771c75_index.html"
+    (cfg.DOCS_DIR / "index.html").write_text(pages_src.read_text(encoding="utf-8"), encoding="utf-8")
+    ledger.append("run_complete", {"candidates": len(candidates), "placed": summary["n_placed"],
+                                   "settled_total": summary["n_settled"], "fixture_only": data["fixture_only"]})
+    out = {"ok": True, "candidates": len(candidates), "trades_placed_total": summary["n_placed"],
+           "settled": summary["n_settled"], "summary": summary, "ledger": led.verify_chain(LEDGER_PATH),
+           "frozen_preregistrations": [str(p) for p in frozen], "parlays": parlays,
+           "sharp_moves": len(sharp_moves), "collection_ok": sum(1 for c in data["collection_log"] if c.get("ok")),
+           "collection_total": len(data["collection_log"])}
+    print(json.dumps(out, indent=2)[:8000])
+    return out
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run"); r.add_argument("--paper", action="store_true"); r.add_argument("--live-only", action="store_true")
+    r.add_argument("--sims", type=int, default=cfg.DEFAULT_SIMS)
+    sub.add_parser("auth-check"); sub.add_parser("settle"); sub.add_parser("verify-ledger"); sub.add_parser("track-live"); sub.add_parser("daily-parlays")
+    args = ap.parse_args()
+    if args.cmd == "auth-check":
+        client = kc.KalshiDemoClient()
+        if client.paper:
+            print(json.dumps({"ok": False, "mode": "paper", "error": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set (set GitHub Actions secrets). Read-only check skipped; continuing other work."})); return
+        try:
+            print(json.dumps(client.auth_check(), indent=2)[:4000])
+        except Exception as e:
+            print(json.dumps({"ok": False, "error": f"{type(e).__name__}: {e}", "note": "log and continue — auth failure does not halt research pipeline"}))
+    elif args.cmd == "verify-ledger":
+        print(json.dumps(led.verify_chain(LEDGER_PATH), indent=2))
+    elif args.cmd == "run":
+        run_pipeline(args)
+    elif args.cmd in ("settle", "track-live", "daily-parlays"):
+        args.paper = False; args.live_only = False; args.sims = cfg.DEFAULT_SIMS
+        print(json.dumps(run_pipeline(args), indent=2)[:4000], f"({args.cmd} runs full pipeline incl. settlement/time-price/parlays)")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

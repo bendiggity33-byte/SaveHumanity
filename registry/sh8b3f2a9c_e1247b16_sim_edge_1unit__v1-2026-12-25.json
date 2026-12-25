@@ -1,0 +1,25 @@
+{
+  "frozen_at": "2026-12-25T21:10:20.034614+00:00",
+  "sha256": "fad89c83868b48f95bd71c4d51d9718456794c81d64be37d0a13e94414c83443",
+  "spec": {
+    "exit_rule": "Hold to settlement, OR exit early only if price < entry - 0.10 sharp adverse move with sourced news OR estimator disagreement breaches 0.20 after injury news; reason logged.",
+    "settlement": "Official final score (ESPN scoreboard / league official) determines winner; Kalshi market result is the cash settlement. One row per game: date, teams, final score, quarter scores.",
+    "signal": "Full-game Monte Carlo p (two-estimator blend, market-anchored) minus Kalshi market price >= MIN_EDGE_EV",
+    "thresholds": {
+      "gate_pass_fraction": 0.75,
+      "max_disagreement": 0.12,
+      "max_units": 3.0,
+      "min_ev_usd": 0.02,
+      "unit_usd": 1.0
+    },
+    "universe": [
+      "NBA",
+      "NFL",
+      "NCAAF",
+      "NCAAM",
+      "NCAAW"
+    ]
+  },
+  "strategy": "sim_edge_1unit",
+  "version": "v1-2026-12-25"
+}

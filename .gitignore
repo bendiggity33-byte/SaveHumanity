@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+# Kalshi private keys must NEVER be committed
+*.pem
+*.key
+kalshi-private-key*
+.env
+# local auth artifacts
+auth-result.json
+run-summary.json
+settle-summary.json
+track-summary.json
+ledger-verify.json

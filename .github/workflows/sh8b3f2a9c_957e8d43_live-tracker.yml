@@ -1,0 +1,26 @@
+name: "sh8b3f2a9c Live tracker (price as function of time, sharp moves)"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"  # every 15 min (GitHub minimum granularity)
+permissions:
+  contents: write
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Poll cycles (markets/candlesticks, >=$0.10 sharp-move flags + news search links)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 system/sh8b3f2a9c_e08a1218_main.py track-live | tee track-summary.json
+      - name: Commit time-price series
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs dashboard || true
+          git commit -m "live tracker $(date -u +%FT%TZ)" || echo "no changes"
+          git push || echo "push skipped"

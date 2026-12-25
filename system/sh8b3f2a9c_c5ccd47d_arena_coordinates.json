@@ -1,0 +1,19 @@
+{
+  "provenance": "Arena city-centre coordinates (approximate, for travel-distance estimation only). Source for manual review: venue addresses are public; lat/lon below are city-level approximations and MUST be replaced with sourced arena coordinates (e.g. OpenStreetMap venue nodes) before travel-distance is used as a bet gate. Flagged in LIMITATIONS log.",
+  "retrieved_at": "2026-12-25",
+  "note": "Used only to compute great-circle travel distance between consecutive away games. Not used for ticket/weather claims.",
+  "venues_keyed_by_team_abbrev": {
+    "NY": {"city": "New York", "lat": 40.7073, "lon": -74.0113},
+    "SA": {"city": "San Antonio", "lat": 29.4271, "lon": -98.4914},
+    "CHI": {"city": "Chicago", "lat": 41.8781, "lon": -87.6298},
+    "GB": {"city": "Green Bay", "lat": 44.5133, "lon": -88.0158},
+    "DAL": {"city": "Dallas", "lat": 32.7767, "lon": -96.7970},
+    "HOU": {"city": "Houston", "lat": 29.7604, "lon": -95.3698},
+    "LAL": {"city": "Los Angeles", "lat": 34.0522, "lon": -118.2437},
+    "GS": {"city": "San Francisco", "lat": 37.7749, "lon": -122.4194},
+    "MIA": {"city": "Miami", "lat": 25.7617, "lon": -80.1918},
+    "BOS": {"city": "Boston", "lat": 42.3601, "lon": -71.0589},
+    "DEN": {"city": "Denver", "lat": 39.7392, "lon": -104.9903},
+    "PHX": {"city": "Phoenix", "lat": 33.4484, "lon": -112.0740}
+  }
+}
