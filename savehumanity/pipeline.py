@@ -399,6 +399,350 @@ def _sample_weather_markdown(now: datetime) -> str:
 # ---------------------------------------------------------------------------
 # LIVE mode
 # ---------------------------------------------------------------------------
+def match_final_outcome(label: str, feed_rows: list[dict]) -> bool | None:
+    """YES outcome (home won) for a labelled pick matched to a verified final.
+
+    Labels are formatted ``SPORT: Away @ Home (YYYY-MM-DD)`` (live_opportunities);
+    feed rows carry ESPN display team names identically. Returns None when no
+    verified final matches — picks stay unsettled, never guessed.
+    """
+    import re as _re
+    m = _re.match(r"[^:]+: (.+) @ (.+) \((\d{4}-\d{2}-\d{2})\)", label or "")
+    if not m:
+        return None
+    away, home, date = m.group(1).strip(), m.group(2).strip(), m.group(3)
+    for r in feed_rows:
+        if (r.get("home_team") == home and r.get("away_team") == away
+                and r.get("date") == date
+                and r.get("home_score") not in (None, "") and r.get("away_score") not in (None, "")):
+            return float(r["home_score"]) > float(r["away_score"])
+    return None
+
+
+def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict]) -> int:
+    """Settle published TRADE picks from verified finals in the results feed."""
+    settled_ids = {e["payload"].get("pick_id") for e in ledger.entries
+                   if e["type"] == "PICK_SETTLED"}
+    n = 0
+    for ev in ledger.evaluations():
+        if ev.get("decision") != "TRADE" or ev.get("pick_id") in settled_ids:
+            continue
+        outcome = match_final_outcome(ev.get("event_label", ""), feed_rows)
+        if outcome is not None:
+            _settle_record(ledger, ev, outcome, settings)
+            n += 1
+    return n
+
+
+def discover_tickers(client: KalshiDemoClient, ledger: Ledger, cap: int = 12) -> list[str]:
+    """Auto-discover pollable Kalshi demo tickers when none are configured.
+
+    Queries open markets for verified series (game + NYC weather + NBA
+    points props), preferring volume, skipping near-settled quotes.
+    """
+    out: list[str] = []
+    for series in ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME", "KXNCAAMBGAME",
+                   "KXNCAAWBGAME", "KXHIGHNY", "KXNBAPTS"):
+        try:
+            resp = client.get_markets(series_ticker=series, status="open", limit=100)
+        except Exception:
+            continue
+        markets = resp.get("markets") or []
+
+        def _vol(m):
+            try:
+                return float(m.get("volume_fp") or 0)
+            except (TypeError, ValueError):
+                return 0.0
+        for m in sorted(markets, key=_vol, reverse=True)[:3]:
+            tk = m.get("ticker")
+            if not tk or tk in out:
+                continue
+            try:
+                mid = float(m.get("yes_bid_dollars") or 0)  # coarse filter only
+            except (TypeError, ValueError):
+                mid = 0.0
+            if 0.005 < mid < 0.995:
+                out.append(tk)
+        if len(out) >= cap:
+            break
+    out = out[:cap]
+    if out:
+        ledger.append("FINDING", {"auto_discovered_tickers": out,
+                                  "note": "TRACKED_TICKERS var unset; discovered from open demo markets"})
+    return out
+
+
+WEATHER_CITIES = [
+    ("New York", 40.7128, -74.0060, "KXHIGHNY"),   # series verified vs Kalshi docs
+    ("Chicago", 41.8781, -87.6298, "KXHIGHCHI"),   # candidate series; empty tolerated
+    ("Denver", 39.7392, -104.9903, "KXHIGHDEN"),   # candidate series; empty tolerated
+]
+
+
+def live_weather(client: KalshiDemoClient, ledger: Ledger,
+                 limitations: list[str]) -> tuple[dict, str]:
+    """NWS point forecasts (Tier A) vs Kalshi demo weather brackets.
+
+    Stores one revision row per city per run (forecasts accumulate, so the
+    revision-reaction study gains evidence every cycle). Bracket mids and
+    the first market's rules text are surfaced verbatim for provenance.
+    """
+    from .unique_names import unique_name as _uq
+    cities: list[dict] = []
+    lines = ["Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo "
+             "bracket prices. Settlement follows each contract's rules_primary (quoted below).",
+             ""]
+    rev_path = PROCESSED / _uq("data/processed/WEATHER_FORECASTS.jsonl")
+    for name, lat, lon, series in WEATHER_CITIES:
+        entry: dict[str, Any] = {"city": name, "series": series}
+        try:
+            data, prov = collectors.nws_forecast(lat, lon)
+            ledger.log_data_fetch(prov)
+            periods = (((data or {}).get("properties") or {}).get("periods") or [])
+            daytime = [p.get("temperature") for p in periods
+                       if isinstance(p.get("temperature"), (int, float)) and p.get("isDaytime")]
+            highs = [p.get("temperature") for p in periods
+                     if isinstance(p.get("temperature"), (int, float))]
+            entry["forecast_high_f"] = max(daytime) if daytime else (highs[0] if highs else None)
+            entry["forecast_source_url"] = prov.get("source_url")
+            entry["retrieved_at"] = prov.get("retrieved_at")
+            if entry["forecast_high_f"] is not None:
+                PROCESSED.mkdir(parents=True, exist_ok=True)
+                with rev_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({**entry}, sort_keys=True) + "\n")
+        except Exception as exc:
+            entry["forecast_error"] = str(exc)
+            limitations.append(f"Weather forecast fetch failed for {name}: {exc}. Logged; continuing.")
+        try:
+            resp = client.get_markets(series_ticker=series, status="open", limit=50)
+            mkts = resp.get("markets") or []
+            brackets = []
+            for m in mkts:
+                def _f(k):
+                    try:
+                        return float(m.get(k))
+                    except (TypeError, ValueError):
+                        return None
+                bid, ask = _f("yes_bid_dollars"), _f("yes_ask_dollars")
+                mid = ((bid + ask) / 2 if (bid is not None and ask is not None and ask > 0)
+                       else _f("last_price_dollars"))
+                brackets.append({"ticker": m.get("ticker"), "title": m.get("title"),
+                                 "mid": mid, "close_time": m.get("close_time")})
+            entry["brackets"] = brackets
+            if mkts:
+                entry["rules_primary_excerpt"] = (mkts[0].get("rules_primary") or "")[:300]
+        except Exception as exc:
+            entry["brackets_error"] = str(exc)
+        cities.append(entry)
+        lines.append(f"### {name} ({series})")
+        lines.append(f"- NWS forecast high: {entry.get('forecast_high_f')}°F "
+                     f"(retrieved {entry.get('retrieved_at')}, {entry.get('forecast_source_url')})")
+        for b in entry.get("brackets") or []:
+            lines.append(f"- `{b['ticker']}` {b['title']}: ${b['mid']}")
+        if entry.get("rules_primary_excerpt"):
+            lines.append(f"- Rules (first bracket): {entry['rules_primary_excerpt']}")
+        lines.append("")
+    return {"mode": "live", "cities": cities,
+            "forecasts_file": rev_path.name if rev_path.exists() else None}, "\n".join(lines)
+
+
+PROP_SERIES = {"KXNBAPTS": "pts", "KXNBAREB": "reb", "KXNBAAST": "ast"}
+PROP_STAT_WORDS = {"points": "pts", "rebounds": "reb", "assists": "ast"}
+
+
+def _player_last10_logs(sport: str, team_id: str, athlete_id: str, player_name: str,
+                        ledger: Ledger, summary_cache: dict, max_games: int = 10) -> list[dict]:
+    """Last-N game lines for one player via schedule + boxscore summaries (Tier B)."""
+    sched, prov = collectors.espn_team_schedule(sport, team_id)
+    ledger.log_data_fetch(prov)
+    finals = [r for r in collectors.parse_schedule(sched or {})
+              if r["status"] == "STATUS_FINAL" and r["event_id"] and r["event_id"] != "None"]
+    finals.sort(key=lambda r: r["date"], reverse=True)
+    logs = []
+    for row in finals[:max_games]:
+        eid = row["event_id"]
+        if eid not in summary_cache:
+            data, prov2 = collectors.espn_game_summary(sport, eid)
+            ledger.log_data_fetch(prov2)
+            summary_cache[eid] = collectors.parse_summary_player_lines(data or {})
+        line = summary_cache[eid].get(player_name)
+        if line:
+            logs.append(line)
+    return logs
+
+
+def live_props(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
+               scoreboards: dict, injuries: dict, limitations: list[str],
+               daily_units_start: float = 0.0, max_evals: int = 24) -> tuple[list[dict], list[dict], list[dict], float]:
+    """NBA player props: Kalshi ladder markets × ESPN last-10 logs × simulator.
+
+    For each player+stat we evaluate the ladder rung nearest the player's
+    median last-10 value (the economically relevant line), simulate P(over)
+    with the Poisson-gamma prop model, and record the empirical clear-rate
+    as the second estimator (disagreement = headline confidence). Bounded
+    per run for API/time safety; every fetch is provenance-logged.
+    """
+    from .simulator import PlayerSeasonLine, simulate_player_prop
+    from .strategies import build_daily_parlays
+    from .models import price_parlay_copula
+    from .analysis import pearson as _pearson
+    now = datetime.now(timezone.utc)
+    bankroll = settings.risk.bankroll_default_demo_units
+    records: list[dict] = []
+    props_out: list[dict] = []
+    daily_units = daily_units_start
+
+    nba = scoreboards.get("NBA") or {}
+    # team_id -> roster {name: athlete_id}; player name -> team_id
+    roster_cache: dict[str, dict] = {}
+    player_team: dict[str, str] = {}
+    team_names: dict[str, str] = {}
+    for ev in nba.get("events") or []:
+        comp = (ev.get("competitions") or [{}])[0]
+        for c in comp.get("competitors") or []:
+            t = c.get("team") or {}
+            if t.get("id") and t.get("displayName"):
+                team_names[str(t["id"])] = t["displayName"]
+    for tid in list(team_names):
+        data, prov = collectors.espn_roster("NBA", tid)
+        ledger.log_data_fetch(prov)
+        roster = collectors.parse_roster(data or {})
+        roster_cache[tid] = roster
+        for pname in roster:
+            player_team.setdefault(pname, tid)
+    if not roster_cache:
+        limitations.append("NBA props: no rosters fetched (scoreboard had no NBA teams) — prop sims skipped this run.")
+        return props_out, [], records, daily_units
+
+    # Discover ladder markets per stat series.
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for series, stat_key in PROP_SERIES.items():
+        try:
+            resp = client.get_markets(series_ticker=series, status="open", limit=200)
+        except Exception as exc:
+            limitations.append(f"Kalshi prop discovery failed for {series}: {exc}. Logged; continuing.")
+            continue
+        for m in resp.get("markets") or []:
+            title = m.get("title") or ""
+            if ": " not in title:
+                continue
+            player, rest = title.split(": ", 1)
+            word = rest.split()[-1].lower() if rest.split() else ""
+            if PROP_STAT_WORDS.get(word) != stat_key:
+                continue
+            def _f(k):
+                try:
+                    return float(m.get(k))
+                except (TypeError, ValueError):
+                    return None
+            bid, ask = _f("yes_bid_dollars"), _f("yes_ask_dollars")
+            mid = (bid + ask) / 2 if (bid is not None and ask is not None and ask > 0) else _f("last_price_dollars")
+            if mid is None or mid < 0.02 or mid > 0.98:
+                continue
+            strike = _f("floor_strike")
+            line = strike if strike is not None else None
+            if line is None:
+                continue
+            groups.setdefault((player.strip(), stat_key), []).append({
+                "ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
+                "line": line, "mid": mid,
+                "spread": (ask - bid) if (bid is not None and ask is not None) else None,
+                "open_interest": _f("open_interest_fp"), "title": title})
+
+    summary_cache: dict = {}
+    logs_by_player: dict[str, list[dict]] = {}
+    evals_done = 0
+    for (player, stat_key), rungs in sorted(groups.items()):
+        if evals_done >= max_evals:
+            break
+        tid = player_team.get(player)
+        if not tid:
+            continue  # Kalshi lists some players not on tonight's rosters; skip, don't guess team
+        if player not in logs_by_player:
+            logs_by_player[player] = _player_last10_logs(
+                "NBA", tid, roster_cache[tid].get(player, ""), player, ledger, summary_cache)
+        logs = logs_by_player[player]
+        values = [lg[stat_key.upper()] for lg in logs if lg.get(stat_key.upper()) is not None]
+        if len(values) < 5:
+            continue
+        med = sorted(values)[len(values) // 2]
+        rung = min(rungs, key=lambda r: abs(r["line"] - med))
+        avg = lambda k: (sum(lg.get(k, 0.0) for lg in logs) / len(logs)) if logs else 0.0
+        pl = PlayerSeasonLine(name=player, team=team_names.get(tid, ""), minutes_per_game=avg("MIN"),
+                              pts_per_game=avg("PTS"), reb_per_game=avg("REB"), ast_per_game=avg("AST"))
+        sim = simulate_player_prop(pl, stat_key, rung["line"], minutes=avg("MIN") or None,
+                                   n_sims=3000, seed=abs(hash((player, stat_key, rung["line"]))) % 100000)
+        sim_p = sim["p_over"]
+        clears = sum(1 for v in values if v > rung["line"])
+        clear_rate = clears / len(values)
+        props_out.append({
+            "player": player, "team": team_names.get(tid, ""), "stat": stat_key,
+            "line": rung["line"], "last_n_values": values,
+            "clears_last_10": clears, "clear_rate_last_10": clear_rate,
+            "sim_p_over": round(sim_p, 4), "market_price": round(rung["mid"], 4),
+            "ticker": rung["ticker"], "event_ticker": rung["event_ticker"],
+            "ts_s": int(now.timestamp()), "ts": now.isoformat(),
+            "logs": [{"date": lg.get("date"), "value": lg.get(stat_key.upper())} for lg in logs]})
+        # evaluate best side (over vs under, by edge)
+        mid = rung["mid"]
+        if sim_p >= mid:
+            side, p_side, mkt_side = "yes", sim_p, mid
+        else:
+            side, p_side, mkt_side = "no", 1 - sim_p, 1 - mid
+        ctx = {"retrieved_at_iso": now.isoformat(), "provenance_ok": True,
+               "edge": p_side - mkt_side,
+               "ev_per_contract": _ev_per_contract(p_side, mkt_side, 10, settings.risk.kalshi_fee_rate),
+               "estimator_disagreement": abs(sim_p - clear_rate),
+               "spread_dollars": rung.get("spread"), "open_interest": rung.get("open_interest")}
+        if injuries.get("status") == "ok":
+            ctx["injury_status_known"] = True
+        rec = _evaluate_opportunity(
+            ledger=ledger, settings=settings, client=client,
+            label=f"NBA PROP: {player} {stat_key} {rung['line']} ({rung['event_ticker']})",
+            strategy_id="SH-PROP-9OF10-V1", family="NBA_PLAYER_PROP",
+            ticker=rung["ticker"], side=side, p_model_side=p_side, market_p_side=mkt_side,
+            price=round(mkt_side, 4), disagreement=abs(sim_p - clear_rate),
+            confidence_tier=("HIGH_AGREEMENT" if abs(sim_p - clear_rate) <= 0.05 else
+                             "MODERATE_AGREEMENT" if abs(sim_p - clear_rate) <= 0.15 else "LOW_AGREEMENT"),
+            gate_ctx=ctx, as_of=now, mode="live", bankroll=bankroll, daily_units_used=daily_units)
+        daily_units += rec.get("units") or 0.0
+        records.append(rec)
+        evals_done += 1
+
+    # Daily parlays: 9-of-10 legs, copula rho measured from shared-date hit co-movement.
+    parlays = build_daily_parlays(
+        [{**p, "last_n_values": p["last_n_values"]} for p in props_out])
+    by_key = {(p["player"], p["stat"]): p for p in props_out}
+    for par in parlays:
+        legs = par["legs"]
+        probs = [(l["sim_p_over"] if l["sim_p_over"] is not None else l["hit_rate"]) for l in legs]
+        n = len(legs)
+        corr = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+        est = 0
+        for i in range(n):
+            for j in range(i + 1, n):
+                pi = by_key.get((legs[i]["player"], legs[i]["stat"]))
+                pj = by_key.get((legs[j]["player"], legs[j]["stat"]))
+                rho = 0.15  # flagged fallback
+                if pi and pj:
+                    di = {e["date"]: (1 if e["value"] > legs[i]["line"] else 0) for e in pi.get("logs", [])}
+                    dj = {e["date"]: (1 if e["value"] > legs[j]["line"] else 0) for e in pj.get("logs", [])}
+                    shared = sorted(set(di) & set(dj))
+                    if len(shared) >= 5:
+                        r = _pearson([di[d] for d in shared], [dj[d] for d in shared])
+                        if r is not None:
+                            rho = max(-0.9, min(0.9, r)); est += 1
+                corr[i][j] = corr[j][i] = rho
+        if n:
+            priced = price_parlay_copula(probs, corr, n_sims=8000, seed=77)
+            par.update(priced)
+            par["p_copula_adjacent"] = priced.get("p_copula")
+            par["rho_assumption"] = (f"measured from shared-date hit co-movement ({est} pairs)" if est
+                                     else "0.15 fallback off-diagonal (insufficient shared history)")
+    return props_out, parlays, records, daily_units
+
+
 def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
              tickers: list[str], limitations: list[str], flagged: list[str]) -> dict:
     now = datetime.now(timezone.utc)
@@ -420,6 +764,8 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                            "read-only auth check skipped; public demo markets still collected. "
                            "Set repo secrets (see README) to enable authenticated checks/orders.")
 
+    if not tickers:
+        tickers = discover_tickers(client, ledger)
     tracking_summary: dict[str, Any] = {}
     for ticker in tickers:
         try:
@@ -458,11 +804,32 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
             fetches.append({"sport": sport, "ok": False, "error": str(exc)})
 
     injuries = fetch_injuries_live(ledger, limitations)
+    # Settle sealed picks from verified finals as soon as the feed updates.
+    feed_rows_now = collectors.read_results_feed(feed_path)
+    n_settled = settle_from_feed(ledger, settings, feed_rows_now)
+    if n_settled:
+        ledger.append("FINDING", {"settled_from_verified_finals": n_settled})
     projections, new_records = live_opportunities(
         settings, ledger, client, scoreboards, injuries, limitations)
-    weather = {"mode": "live", "note": "See WEATHER_MARKET_STUDY report."}
-    return {"records_new": new_records, "projections": projections, "props": [], "parlays": [],
-            "injuries": injuries, "weather_markdown": weather_markdown_live(tracking_summary),
+    daily_so_far = sum(r.get("units") or 0.0 for r in new_records)
+    try:
+        props_out, parlays_out, prop_records, _du = live_props(
+            settings, ledger, client, scoreboards, injuries, limitations,
+            daily_units_start=daily_so_far)
+    except Exception as exc:
+        ledger.append("FINDING", {"live_props_error": str(exc)})
+        limitations.append(f"Live props module failed ({exc.__class__.__name__}: {exc}). "
+                           "Logged; full-game slate unaffected.")
+        props_out, parlays_out, prop_records = [], [], []
+    try:
+        weather, weather_md = live_weather(client, ledger, limitations)
+    except Exception as exc:
+        weather, weather_md = {"mode": "live", "error": str(exc)}, weather_markdown_live(tracking_summary)
+        limitations.append(f"Live weather module failed ({exc.__class__.__name__}: {exc}). Logged; continuing.")
+    return {"records_new": new_records + prop_records, "projections": projections,
+            "props": props_out, "parlays": parlays_out,
+            "injuries": injuries,
+            "weather_markdown": weather_md + "\n\n" + weather_markdown_live(tracking_summary),
             "weather": weather, "tracking": tracking_summary,
             "portfolio": portfolio, "espn_fetches": fetches}
 
@@ -583,6 +950,50 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
     records: list[dict] = []
     bankroll = settings.risk.bankroll_default_demo_units
     quote_cache: dict = {}
+    stats_cache: dict = {}      # team_id -> measured possession profile | None
+    schedule_cache: dict = {}   # team_id -> parsed schedule rows
+    arena_coords = collectors.load_arena_coords(DATA_DIR / "arena_coords.csv")
+    daily_units = 0.0           # running daily risk (G10/day-cap input)
+
+    def profile_for(line: dict) -> dict | None:
+        """Measured shooting profile from ESPN team statistics (Tier B)."""
+        tid = line.get("team_id") or ""
+        if not tid:
+            return None
+        if tid not in stats_cache:
+            data, prov = collectors.espn_team_statistics(line_sport, tid)
+            ledger.log_data_fetch(prov)
+            flat = collectors.parse_team_statistics(data or {})
+            stats_cache[tid] = collectors.derive_possession_profile(flat)
+        return stats_cache[tid]
+
+    def schedule_rows_for(line: dict) -> list[dict]:
+        tid = line.get("team_id") or ""
+        if not tid:
+            return []
+        if tid not in schedule_cache:
+            data, prov = collectors.espn_team_schedule(line_sport, tid)
+            ledger.log_data_fetch(prov)
+            schedule_cache[tid] = collectors.parse_schedule(data or {})
+        return schedule_cache[tid]
+
+    # Market-anchored prior weights from measured out-of-sample log-loss.
+    from .models import logloss_blend_weights as _llw
+    _merged = _merged_records(ledger, settings)
+    _mp, _kp, _oc = [], [], []
+    for _r in _merged:
+        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
+                and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
+            _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
+            _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])
+            _oc.append(1 if _r["outcome_yes"] else 0)
+    if len(_oc) >= 10:
+        anchored_weights = _llw(_mp, _kp, _oc)
+        anchored_weights["method"] = f"measured out-of-sample log-loss (n={len(_oc)} settled)"
+    else:
+        anchored_weights = {"w_model": 0.5, "w_market": 0.5,
+                            "method": f"DEFAULT 50/50 prior (only n={len(_oc)} settled; "
+                                      "replaced by measured log-loss weights at n>=10)"}
     retrieved_iso = now.isoformat()
     season = now.year if now.month >= 7 else now.year - 1
 
@@ -618,13 +1029,15 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
             al = lines.get(at.get("displayName") or "")
             if not hl or not al:
                 continue
+            line_sport = sport
             def _season(line, name):
+                prof = profile_for(line) or {}
                 return TeamSeason(name=name, games=line["games"],
                                   points_for_per_game=line["pf"], points_against_per_game=line["pa"],
-                                  p_two_pt_make=line.get("p_two_pt_make", 0.0),
-                                  p_three_pt_make=line.get("p_three_pt_make", 0.0),
-                                  p_free_throw_trip_pts=line.get("p_free_throw_trip_pts", 0.0),
-                                  possessions_per_game=line.get("possessions_per_game", 100.0),
+                                  p_two_pt_make=prof.get("p_two_pt_make", line.get("p_two_pt_make", 0.0)),
+                                  p_three_pt_make=prof.get("p_three_pt_make", line.get("p_three_pt_make", 0.0)),
+                                  p_free_throw_trip_pts=prof.get("p_free_throw_trip_pts", line.get("p_free_throw_trip_pts", 0.0)),
+                                  possessions_per_game=prof.get("possessions_per_game", line.get("possessions_per_game", 100.0)),
                                   drives_per_game=line.get("drives_per_game", 11.0),
                                   p_td_per_drive=line.get("p_td_per_drive", 0.0),
                                   p_fg_per_drive=line.get("p_fg_per_drive", 0.0))
@@ -633,6 +1046,15 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
                                 league, sport, n_sims=3000, seed=20261225)
             quote = _kalshi_game_quote(client, sport, ht.get("abbreviation") or "",
                                        at.get("abbreviation") or "", quote_cache)
+            _sched = schedule_rows_for(hl) + schedule_rows_for(al)
+            _seen = set(); _sched_rows = []
+            for _row in _sched:
+                _k = (_row["date"], _row["home_team"], _row["away_team"])
+                if _k not in _seen and _row["home_team"] and _row["away_team"]:
+                    _seen.add(_k); _sched_rows.append(
+                        {"date": _row["date"], "home_team": _row["home_team"], "away_team": _row["away_team"]})
+            rest = collectors.rest_diff(_sched_rows, arena_coords, hl["name"], al["name"],
+                                        (ev.get("date") or now.isoformat())[:10]) if _sched_rows else {}
             label = f"{sport}: {al['name']} @ {hl['name']} ({game_date})"
             projections.append({
                 "event_label": label, "sport": sport, "ticker": (quote or {}).get("ticker"),
@@ -647,6 +1069,11 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
                             "source": "Kalshi demo public market quote"} if quote else
                            {"p_home": None, "price_dollars": None, "ts_s": int(now.timestamp()),
                             "ts": now.isoformat(), "source": "no matching Kalshi demo game market found"}),
+                "anchored_p_home": (round(anchored_weights["w_model"] * sim["p_home_blend_underneath"]
+                                          + anchored_weights["w_market"] * quote["p_home"], 4)
+                                    if quote else None),
+                "anchored_weights": anchored_weights,
+                "rest_travel": rest or None,
                 "estimator_a": sim["estimator_a"], "estimator_b": sim["estimator_b"],
                 "league_context": {"method": league.home_win_rate_method,
                                    "measured_home_win_rate": league.measured_home_win_rate,
@@ -668,13 +1095,17 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
                    "open_interest": quote.get("open_interest")}
             if sport == "NBA" and injuries.get("status") == "ok":
                 ctx["injury_status_known"] = True
+            if rest and rest.get("rest_diff_days") is not None:
+                ctx["rest_diff_days"] = rest["rest_diff_days"]
+                ctx["travel_miles_diff"] = rest.get("travel_miles_diff")
             rec = _evaluate_opportunity(
                 ledger=ledger, settings=settings, client=client, label=label,
                 strategy_id="SH-FULLGAME-FADE-BLEND-V1", family=f"{sport}_FULL_GAME",
                 ticker=quote["ticker"], side=side, p_model_side=p_side,
                 market_p_side=mkt_side, price=side_price,
                 disagreement=sim["disagreement"], confidence_tier=sim["confidence_tier"],
-                gate_ctx=ctx, as_of=now, mode="live", bankroll=bankroll, daily_units_used=0.0)
+                gate_ctx=ctx, as_of=now, mode="live", bankroll=bankroll, daily_units_used=daily_units)
+            daily_units += rec.get("units") or 0.0
             records.append(rec)
     return projections, records
 

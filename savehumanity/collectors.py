@@ -362,7 +362,7 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
                 pf, pa = total_pf / games, total_pa / games
         if pf is None or pa is None or not games:
             continue
-        line = {"name": name, "games": int(games), "pf": pf, "pa": pa}
+        line = {"name": name, "games": int(games), "pf": pf, "pa": pa, "team_id": str(team.get("id", ""))}
         if is_football:
             line.update({"drives_per_game": 11.0,
                          "p_td_per_drive": max(0.02, min(0.5, pf / 11.0 / 7.0 * 0.85)),
@@ -385,6 +385,178 @@ def measured_home_win_rate(results_rows: list[dict]) -> tuple[float | None, int]
         return None, 0
     wins = sum(1 for r in decided if float(r["home_score"]) > float(r["away_score"]))
     return wins / len(decided), len(decided)
+
+
+# ---------------------------------------------------------------------------
+# ESPN team statistics / roster / schedule / game summary (Tier B)
+# Shapes verified live 2026-12-25 (teams/13/statistics, teams/13/roster,
+# scoreboard). All parsers are defensive: missing fields -> omitted keys,
+# never invented values.
+# ---------------------------------------------------------------------------
+def espn_team_statistics(sport: str, team_id: str) -> tuple[Any | None, dict]:
+    segment = SPORT_MAP.get(sport.upper())
+    if not segment or not team_id:
+        return None, {"error": "no mapping/team"}
+    url = f"{ESPN_BASE}/{segment[0]}/{segment[1]}/teams/{team_id}/statistics"
+    data, prov = fetch_json(url)
+    prov["tier"] = "B"; prov["provider"] = "ESPN team statistics (traditional categories)"
+    return data, prov
+
+
+def parse_team_statistics(payload: dict) -> dict[str, float]:
+    """Flatten results.stats.categories[].stats[] -> {name: value}."""
+    out: dict[str, float] = {}
+    try:
+        cats = payload["results"]["stats"]["categories"]
+    except Exception:
+        return out
+    for cat in cats or []:
+        for s in cat.get("stats") or []:
+            name = s.get("name")
+            try:
+                out[name] = float(s.get("value"))
+            except (TypeError, ValueError):
+                continue
+    return out
+
+
+def derive_possession_profile(flat: dict[str, float]) -> dict | None:
+    """Measured per-possession shooting profile from team averages.
+
+    possessions ≈ FGA − ORB + TOV + 0.44·FTA (standard estimate).
+    Returns {p_two_pt_make, p_three_pt_make, p_free_throw_trip_pts,
+    possessions_per_game} as *per-possession* probabilities, or None when
+    the required averages are absent.
+    """
+    def g(*names):
+        for n in names:
+            if n in flat:
+                return flat[n]
+        return None
+    fga = g("avgFieldGoalsAttempted")
+    orb = g("avgOffensiveRebounds") or 0.0
+    tov = g("avgTurnovers") or 0.0
+    fta = g("avgFreeThrowsAttempted") or 0.0
+    if not fga:
+        return None
+    poss = fga - orb + tov + 0.44 * fta
+    if poss <= 0:
+        return None
+    fgm = g("avgFieldGoalsMade") or 0.0
+    tpm = g("avgThreePointFieldGoalsMade") or 0.0
+    ftm = g("avgFreeThrowsMade") or 0.0
+    return {
+        "p_two_pt_make": max(0.0, min(0.9, (fgm - tpm) / poss)),
+        "p_three_pt_make": max(0.0, min(0.9, tpm / poss)),
+        "p_free_throw_trip_pts": max(0.0, ftm / poss),
+        "possessions_per_game": round(poss, 2),
+    }
+
+
+def espn_roster(sport: str, team_id: str) -> tuple[Any | None, dict]:
+    segment = SPORT_MAP.get(sport.upper())
+    if not segment or not team_id:
+        return None, {"error": "no mapping/team"}
+    url = f"{ESPN_BASE}/{segment[0]}/{segment[1]}/teams/{team_id}/roster"
+    data, prov = fetch_json(url)
+    prov["tier"] = "B"; prov["provider"] = "ESPN roster"
+    return data, prov
+
+
+def parse_roster(payload: dict) -> dict[str, str]:
+    """{displayName: athlete_id} from a roster payload."""
+    out = {}
+    for a in (payload or {}).get("athletes") or []:
+        name, aid = a.get("displayName"), a.get("id")
+        if name and aid:
+            out[name] = str(aid)
+    return out
+
+
+def espn_team_schedule(sport: str, team_id: str, season: int | None = None) -> tuple[Any | None, dict]:
+    segment = SPORT_MAP.get(sport.upper())
+    if not segment or not team_id:
+        return None, {"error": "no mapping/team"}
+    url = f"{ESPN_BASE}/{segment[0]}/{segment[1]}/teams/{team_id}/schedule"
+    if season:
+        url += f"?season={season}"
+    data, prov = fetch_json(url)
+    prov["tier"] = "B"; prov["provider"] = "ESPN team schedule"
+    return data, prov
+
+
+def parse_schedule(payload: dict) -> list[dict]:
+    """[{event_id, date, status, home_team, away_team}] from a schedule."""
+    out = []
+    for ev in (payload or {}).get("events") or []:
+        comp = (ev.get("competitions") or [{}])[0]
+        status = ((comp.get("status") or {}).get("type") or {}).get("name", "")
+        sides = {}
+        for c in comp.get("competitors") or []:
+            t = c.get("team") or {}
+            sides[c.get("homeAway")] = t.get("displayName")
+        out.append({"event_id": str(ev.get("id")), "date": (ev.get("date") or "")[:10],
+                    "status": status, "home_team": sides.get("home"),
+                    "away_team": sides.get("away")})
+    return out
+
+
+def espn_game_summary(sport: str, event_id: str) -> tuple[Any | None, dict]:
+    segment = SPORT_MAP.get(sport.upper())
+    if not segment or not event_id:
+        return None, {"error": "no mapping/event"}
+    url = ESPN_SUMMARY.format(sport=segment[0], league=segment[1]) + f"?event={event_id}"
+    data, prov = fetch_json(url)
+    prov["tier"] = "B"; prov["provider"] = "ESPN game summary (boxscore)"
+    return data, prov
+
+
+def _parse_minutes(v: Any) -> float:
+    s = str(v or "")
+    if ":" in s:
+        m, sec = s.split(":", 1)
+        try:
+            return float(m) + float(sec) / 60.0
+        except ValueError:
+            return 0.0
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
+
+
+def parse_summary_player_lines(payload: dict) -> dict[str, dict]:
+    """{athlete_displayName: {MIN, PTS, REB, AST, date}} from a boxscore.
+
+    ESPN summary shape: boxscore.players[].statistics[].athletes[] with
+    stats[] aligned to labels[] (e.g. ["MIN","PTS","REB","AST",...]).
+    """
+    out: dict[str, dict] = {}
+    game_date = ""
+    try:
+        game_date = (payload.get("header", {}).get("competitions", [{}])[0].get("date") or "")[:10]
+    except Exception:
+        pass
+    players = (((payload or {}).get("boxscore") or {}).get("players") or [])
+    for team_block in players:
+        for stat_block in team_block.get("statistics") or []:
+            labels = stat_block.get("labels") or []
+            for ath in stat_block.get("athletes") or []:
+                name = ((ath.get("athlete") or {}).get("displayName"))
+                if not name:
+                    continue
+                vals = dict(zip(labels, ath.get("stats") or []))
+                def num(k, default=0.0):
+                    try:
+                        return float(str(vals.get(k, "")).replace(",", ""))
+                    except ValueError:
+                        return default
+                out[name] = {
+                    "MIN": _parse_minutes(vals.get("MIN")),
+                    "PTS": num("PTS"), "REB": num("REB"), "AST": num("AST"),
+                    "athlete_id": str((ath.get("athlete") or {}).get("id", "")),
+                    "date": game_date}
+    return out
 
 
 def load_arena_coords(path: Path) -> dict[str, tuple[float, float]]:

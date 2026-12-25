@@ -38,7 +38,11 @@ jobs:
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-          KALSHI_DEMO_LIVE: ${{ vars.KALSHI_DEMO_LIVE || '0' }}
+          # Demo-account order placement ENABLED by project directive
+          # (2026-12-25): demo host only, code-enforced caps (<=2u/event,
+          # <=10u/run-day), deterministic client_order_id dedupe, no retries.
+          # Set repo variable KALSHI_DEMO_LIVE=0 to force dry-run again.
+          KALSHI_DEMO_LIVE: ${{ vars.KALSHI_DEMO_LIVE || '1' }}
           NBA_INJURY_PDF_URL: ${{ vars.NBA_INJURY_PDF_URL || '' }}
         run: python3 -m savehumanity.pipeline --mode live --branch ${{ github.ref_name }}
       - name: Commit slate outputs

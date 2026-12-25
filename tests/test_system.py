@@ -345,6 +345,62 @@ class TestLiveQuoteMatching(unittest.TestCase):
         self.assertIsNone(_kalshi_game_quote(None, "NBA", "BOS", "MIA", cache))
 
 
+class TestLiveParsers(unittest.TestCase):
+    def test_team_statistics_flatten_and_profile(self):
+        payload = {"results": {"stats": {"categories": [
+            {"name": "offensive", "stats": [
+                {"name": "avgFieldGoalsAttempted", "value": 85.0},
+                {"name": "avgFieldGoalsMade", "value": 41.0},
+                {"name": "avgThreePointFieldGoalsMade", "value": 14.0},
+                {"name": "avgFreeThrowsAttempted", "value": 28.0},
+                {"name": "avgFreeThrowsMade", "value": 22.0},
+                {"name": "avgOffensiveRebounds", "value": 12.0},
+                {"name": "avgTurnovers", "value": 15.0},
+                {"name": "avgPoints", "value": 117.0}]}]}}}
+        flat = collectors.parse_team_statistics(payload)
+        self.assertEqual(flat["avgPoints"], 117.0)
+        prof = collectors.derive_possession_profile(flat)
+        self.assertIsNotNone(prof)
+        # poss = 85-12+15+0.44*28 = 100.32
+        self.assertAlmostEqual(prof["possessions_per_game"], 100.32, places=1)
+        self.assertAlmostEqual(prof["p_three_pt_make"], 14 / 100.32, places=3)
+        self.assertIsNone(collectors.derive_possession_profile({}))
+
+    def test_summary_player_lines(self):
+        payload = {"header": {"competitions": [{"date": "2026-12-24T03:00Z"}]},
+                   "boxscore": {"players": [{"statistics": [{
+                       "labels": ["MIN", "PTS", "REB", "AST"],
+                       "athletes": [
+                           {"athlete": {"id": "9", "displayName": "Test Player"},
+                            "stats": ["34:30", "28", "7", "9"]}]}]}]}}
+        lines = collectors.parse_summary_player_lines(payload)
+        self.assertEqual(lines["Test Player"]["PTS"], 28.0)
+        self.assertAlmostEqual(lines["Test Player"]["MIN"], 34.5)
+        self.assertEqual(lines["Test Player"]["date"], "2026-12-24")
+
+    def test_roster_and_schedule_parsers(self):
+        roster = collectors.parse_roster({"athletes": [{"id": "5", "displayName": "A B"}]})
+        self.assertEqual(roster, {"A B": "5"})
+        sched = collectors.parse_schedule({"events": [
+            {"id": "111", "date": "2026-12-24T03:00Z",
+             "competitions": [{"status": {"type": {"name": "STATUS_FINAL"}},
+                               "competitors": [
+                                   {"homeAway": "home", "team": {"displayName": "Home T"}},
+                                   {"homeAway": "away", "team": {"displayName": "Away T"}}]}]}]})
+        self.assertEqual(sched[0]["event_id"], "111")
+        self.assertEqual(sched[0]["home_team"], "Home T")
+
+    def test_match_final_outcome(self):
+        from savehumanity.pipeline import match_final_outcome
+        rows = [{"home_team": "Boston Celtics", "away_team": "Miami Heat", "date": "2026-12-25",
+                 "home_score": "110", "away_score": "100"}]
+        self.assertTrue(match_final_outcome(
+            "NBA: Miami Heat @ Boston Celtics (2026-12-25)", rows))
+        self.assertIsNone(match_final_outcome(
+            "NBA: Miami Heat @ Boston Celtics (2026-12-26)", rows))
+        self.assertIsNone(match_final_outcome("garbage label", rows))
+
+
 class TestUniqueNames(unittest.TestCase):
     def test_windows_safe_and_unique(self):
         n1, n2 = unique_name("reports/A B:TEST?.md"), unique_name("reports/other.md")
