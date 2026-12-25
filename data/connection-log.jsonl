@@ -93,3 +93,25 @@
 {"at": "2026-12-25T21:24:05.085658+00:00", "event": "unavailable", "detail": "GET /markets?limit=1000&status=open: no demo credentials in env", "demo_only": true}
 {"at": "2026-12-25T21:24:05.086009+00:00", "event": "unavailable", "detail": "GET /events?limit=200&status=open&with_nested_markets=true: no demo credentials in env", "demo_only": true}
 {"at": "2026-12-25T21:24:05.167207+00:00", "event": "unavailable", "detail": "GET /portfolio/balance: no demo credentials in env", "demo_only": true}
+{"at": "2026-12-25T21:24:43.159628+00:00", "event": "refused_duplicate", "detail": "sh-5feeb50372b9f1e25ff1dccf", "demo_only": true}
+{"at": "2026-12-25T21:24:43.161061+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"source": "schedule", "url": "https://official.nba.com/nba-injury-report-2025-26-season/", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:24:43+00:00", "demo_only": true}
+{"source": "team_stats", "url": "https://www.nba.com/stats/teams/boxscores-traditional", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:24:43+00:00", "demo_only": true}
+{"source": "standings", "url": "https://www.nba.com/standings", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:24:43+00:00", "demo_only": true}
+{"source": "injuries", "url": "https://ak-static.cms.nba.com/referee/injury/", "ok": false, "detail": "HTTPError: HTTP Error 503: Service Unavailable", "at": "2026-12-25T21:24:43+00:00", "demo_only": true}
+{"source": "markets", "url": "https://docs.kalshi.com/api-reference/market/get-markets", "ok": true, "detail": "HTTP 200", "at": "2026-12-25T21:24:43+00:00", "demo_only": true}
+{"source": "injuries_pdf", "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf", "ok": true, "detail": "89825 bytes", "at": "2026-12-25T21:24:45+00:00", "demo_only": true}
+{"at": "2026-12-25T21:24:45.986847+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:24:46.071235+00:00", "event": "ws_reachable", "detail": "external-api-ws.demo.kalshi.co:443 TLS ok, cert CN verified", "demo_only": true}
+{"at": "2026-12-25T21:24:46.342259+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open", "demo_only": true}
+{"at": "2026-12-25T21:24:46.552189+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open&cursor=CgsIyoy72QYQ2NTwARIkS1hOQkFQUkEtMjZERUMyNVBISUxBTC1QSElEV0FERTQ1LTE1", "demo_only": true}
+{"at": "2026-12-25T21:24:46.765641+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open&cursor=CgsIr-u62QYQsPyLThIyS1hNVkVDUk9TU0NBVEVHT1JZLVMyMDI2R01QWU9SQzc0RUZLNjUyTy03R1hLS0lTQkY", "demo_only": true}
+{"at": "2026-12-25T21:24:46.990968+00:00", "event": "ok", "detail": "GET /markets?limit=1000&status=open&cursor=CgwIg6262QYQ0MnKygISLEtYTVZFT05FTUlTUy1TMjAyNjM3V0FLTUw3Q1dNUUZCSkMtWkg1TlJWRFRT", "demo_only": true}
+{"at": "2026-12-25T21:24:47.284451+00:00", "event": "ok", "detail": "GET /events?limit=200&status=open&with_nested_markets=true", "demo_only": true}
+{"at": "2026-12-25T21:24:47.475260+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBAGAME", "demo_only": true}
+{"at": "2026-12-25T21:24:47.560580+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBA", "demo_only": true}
+{"at": "2026-12-25T21:24:47.618387+00:00", "event": "ok", "detail": "GET /markets?limit=200&status=open&series_ticker=KXNBASERIES", "demo_only": true}
+{"at": "2026-12-25T21:24:47.945156+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:24:47.998873+00:00", "event": "http_error", "detail": "POST /portfolio/orders -> 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}", "demo_only": true}
+{"at": "2026-12-25T21:24:48.090220+00:00", "event": "http_error", "detail": "POST /portfolio/orders -> 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}", "demo_only": true}
+{"at": "2026-12-25T21:24:48.175362+00:00", "event": "http_error", "detail": "POST /portfolio/orders -> 410: {\"error\":{\"code\":\"deprecated_v1_order_endpoint\",\"message\":\"Please switch to the V2 endpoints\",\"details\":\"https://docs.kalshi.com/api-reference/orders/create-order-v2\"}}", "demo_only": true}
