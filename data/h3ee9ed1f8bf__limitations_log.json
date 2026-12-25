@@ -153,7 +153,245 @@
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
       "logged_at": 1798233108.1355855
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798239602.2482512
+    },
+    {
+      "area": "kalshi_demo",
+      "issue": "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
+      "impact": "Orders are recorded as simulated demo orders, clearly labelled; no network auth attempted.",
+      "mitigation_or_next_step": "Actions workflow injects the secrets and runs the read-only auth check first.",
+      "logged_at": 1798239602.2484088
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798239602.8314128
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "SEED-NFL-1001 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798239602.8989017
+    },
+    {
+      "area": "official_data_refresh",
+      "issue": "One or more official sources were unreachable or unverified; seed fallback used.",
+      "impact": "Freshness/provenance gate blocks dependent trades on this run.",
+      "mitigation_or_next_step": "Re-run the refresh job; check source URLs and egress.",
+      "logged_at": 1798240356.8881352
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798240437.869696
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798240447.1053438
+    },
+    {
+      "area": "market_slate",
+      "issue": "Live demo slate built: 27 priced games from Kalshi demo + ESPN",
+      "impact": "Trades are evaluated on real demo markets with real official inputs.",
+      "mitigation_or_next_step": "Series coverage is logged per league in the live slate file.",
+      "logged_at": 1798240457.1438863
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401873145 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240457.3462622
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401873144 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240457.5492039
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401873142 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240457.7779303
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401873149 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240457.9835827
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401873150 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240458.1884465
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401873152 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240458.4218934
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401915453 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240458.6913116
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401874423 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240458.890053
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401874427 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240459.0723069
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401874429 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240459.2891078
+    },
+    {
+      "area": "order_execution",
+      "issue": "ESPN-401923399 order rejected: 409 {\"error\":{\"code\":\"order_already_exists\",\"message\":\"order already exists\"}}",
+      "impact": "The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted.",
+      "mitigation_or_next_step": "Adjust order payload/price and re-run; the fingerprint prevents a duplicate.",
+      "logged_at": 1798240459.5151975
+    },
+    {
+      "area": "official_data_refresh",
+      "issue": "One or more official sources were unreachable or unverified; seed fallback used.",
+      "impact": "Freshness/provenance gate blocks dependent trades on this run.",
+      "mitigation_or_next_step": "Re-run the refresh job; check source URLs and egress.",
+      "logged_at": 1798241151.7298605
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798241232.5273128
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798241241.4299157
+    },
+    {
+      "area": "market_slate",
+      "issue": "Live demo slate built: 27 priced games from Kalshi demo + ESPN",
+      "impact": "Trades are evaluated on real demo markets with real official inputs.",
+      "mitigation_or_next_step": "Series coverage is logged per league in the live slate file.",
+      "logged_at": 1798241252.2685227
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873145 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.295222
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873144 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.3082654
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873142 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.3344831
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873149 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.361259
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873150 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.3744361
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873152 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.400498
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401915453 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.4907908
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874423 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.5036626
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874427 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.5172322
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874429 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.5559866
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401923399 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798241252.5946083
     }
   ],
-  "updated_at": 1798233108.1567175
+  "updated_at": 1798241253.172036
 }

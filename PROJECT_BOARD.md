@@ -35,3 +35,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Scope: registry/snapshot integrity, pytest isolation, Kalshi ticker linker v2 + per-series fetch, auth-failure continue, home-YES moneyline guard.
 - Files: `savehumanity/{ids,pipeline,sports_data,kalshi_markets,db}.py`, `sh_arena8804f45e/kalshi_client.py` (log-env only), `tests/{conftest,test_market_linking__sh3b07645c,test_pipeline_seed,test_collect_scoreboard,test_exits_tiers_official_ingest__sh3210d634,h9c4e2a7b803__test_data_integrity}.py`, `reports/snapshots/*` (9 deletions), `file_registry.json`, session report + logs.
 - Status: needs-review on PR. Live confirmation (linked slate counts, first gated demo trade) pending post-merge Actions run — sandbox egress blocked, secrets list 403.
+
+## Session arena/98297a21 (2026-12-25)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#68](https://github.com/bendiggity33-byte/SaveHumanity/issues/68) | arena/98297a21-savehumanity | Canonical consolidation: CreateOrder-V2 client, live-ingest continuation, linkage-preserving market upsert, `__main__` repair, clean regenerated snapshots, canonical Actions workflow | in progress → needs-review on PR |

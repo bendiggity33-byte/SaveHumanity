@@ -98,7 +98,13 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: canonical live cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
-            git push
+            if git push; then echo "pushed"; else
+              for attempt in 1 2 3 4 5; do
+                sleep 10
+                git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+                git push && break || echo "push retry $attempt failed"
+              done
+            fi
           fi
       - name: Upload run summary
         uses: actions/upload-artifact@v4

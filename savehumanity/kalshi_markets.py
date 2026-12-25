@@ -170,10 +170,21 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         r = row_from_market(m, cfg, ts)
         if r is None:
             continue
+        # NOTE: INSERT OR REPLACE would delete the row and NULL the linkage
+        # columns (game_id/market_kind/side_team/line) set by
+        # link_markets_to_games. ON CONFLICT ... DO UPDATE preserves them.
         conn.execute(
-            "INSERT OR REPLACE INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
+            "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
             "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,source,retrieved_at) "
-            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
+            "ON CONFLICT(ticker) DO UPDATE SET "
+            "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
+            "title=excluded.title, category=excluded.category, "
+            "league=COALESCE(excluded.league, markets.league), "
+            "yes_bid=excluded.yes_bid, yes_ask=excluded.yes_ask, yes_mid=excluded.yes_mid, "
+            "last_price=excluded.last_price, open_interest=excluded.open_interest, "
+            "volume=excluded.volume, close_time=excluded.close_time, "
+            "source=excluded.source, retrieved_at=excluded.retrieved_at",
             (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"], r["league"],
              r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],
              r["close_time"], r["source"], r["retrieved_at"]))

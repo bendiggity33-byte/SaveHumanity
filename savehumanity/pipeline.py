@@ -559,38 +559,13 @@ def _auth_check(conn, cfg, kalshi_client=None) -> dict:
 
 def _ingest_kalshi_markets(conn, cfg, client, summary) -> int:
     """Fetch open Kalshi DEMO markets (all categories) into markets table.
-    Cents->dollars normalization mirrors _collect. Existing game linkage
-    (game_id/league/kind/line) is preserved across refreshes."""
-    fetched = 0
-    resp = client.get_markets(status="open", limit=100)
-    def to_usd(v):
-        return (v / 100.0) if isinstance(v, (int, float)) and v > 1 else v
-    for m in resp.get("markets", []):
-        ticker = m.get("ticker")
-        if not ticker:
-            continue
-        existing = conn.execute(
-            "SELECT game_id, league, market_kind, side_team, line FROM markets WHERE ticker=?",
-            (ticker,)).fetchone()
-        conn.execute(
-            "INSERT OR REPLACE INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
-            "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,side_team,line,source,retrieved_at) "
-            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (ticker, m.get("event_ticker"), m.get("series_ticker"), m.get("title"),
-             categorize_series(m.get("series_ticker") or ticker, cfg),
-             existing["league"] if existing else None,
-             to_usd(m.get("yes_bid")), to_usd(m.get("yes_ask")), to_usd(m.get("yes_mid")),
-             to_usd(m.get("last_price")), m.get("open_interest"), m.get("volume"),
-             m.get("close_time"),
-             existing["game_id"] if existing else None,
-             existing["market_kind"] if existing else None,
-             existing["side_team"] if existing else None,
-             existing["line"] if existing else None,
-             "kalshi_demo", time.time()))
-        fetched += 1
-    conn.commit()
-    summary["kalshi_markets_fetched"] = fetched
-    return fetched
+
+    Delegates to kalshi_markets.ingest_kalshi_markets — the single canonical
+    ingest path (dollar-string fields, cursor paging, linkage-preserving
+    upsert). The previous duplicate implementation used a lossy
+    cents heuristic (``v/100 if v>1``) and is removed (session sh98297a21)."""
+    from .kalshi_markets import ingest_kalshi_markets
+    return ingest_kalshi_markets(conn, client, cfg, summary)
 
 
 def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
@@ -611,9 +586,11 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
             summary["errors"].append(f"Kalshi auth failed: {e}")
             log_limitation(conn, "kalshi", f"live auth failed: {e}", "market ingest skipped; sports ingest continues",
                            "verify secrets; demo hosts reachable only from Actions egress", status="open")
-            # Continue to sports ingest (docstring contract). The previous
-            # `return False` here aborted official ingest too, so a Kalshi
-            # auth failure also destroyed provenance for that cycle.
+            # Do NOT return: per project spec a failed connection must not stop
+            # other meaningful work — official sports ingest below still runs.
+            # (The previous `return False` here aborted official ingest too,
+            # so a Kalshi auth failure also destroyed provenance for that cycle.
+            # Same fix landed independently in sh98297a21 and sh3b07645c.)
     if client is not None:  # real DEMO markets + prices (public endpoint, paged)
         from .kalshi_markets import ingest_kalshi_markets
         ingest_kalshi_markets(conn, client, cfg, summary)

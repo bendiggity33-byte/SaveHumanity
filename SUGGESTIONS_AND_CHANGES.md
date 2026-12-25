@@ -26,3 +26,6 @@ recorded here. Nothing enters the gate policy on vibes.
   finals, analytics/report/dashboard/master-links, 5 GitHub Actions workflows.
   Verified locally: 12 unit tests pass; seed pipeline settles 3 paper trades
   (2W/1L synthetic) with ledger chain OK. No real-money path exists in code.
+| S13 | Migrate order placement to CreateOrder V2 (`/portfolio/events/orders`) | Official-docs verification 2026-12-25 + unit tests pinning bid/ask mapping, dollar-string price, idempotency | **Implemented** (canonical client/exits/mock; legacy-body assertion test updated) |
+| S14 | Live ingest must continue past Kalshi auth failure | Regression test: failing balance client still runs official sports ingest | **Implemented** (removed early return in `_live_ingest`) |
+| S15 | Market upsert must preserve game linkage | Regression test: `game_id/market_kind` survive re-ingest | **Implemented** (ON CONFLICT DO UPDATE; duplicate ingest deleted) |
