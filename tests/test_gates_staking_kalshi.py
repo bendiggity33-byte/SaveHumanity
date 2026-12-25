@@ -82,7 +82,8 @@ def test_ed25519_signing_headers():
     _, _, headers, _ = client.transport.calls[-1]
     assert headers["KALSHI-ACCESS-KEY"] == "test-key"
     sig = base64.b64decode(headers["KALSHI-ACCESS-SIGNATURE"])
-    msg = f'{headers["KALSHI-ACCESS-TIMESTAMP"]}GET/portfolio/balance'.encode()
+    # Kalshi signs the full path incl. /trade-api/v2 (docs: API Keys)
+    msg = f'{headers["KALSHI-ACCESS-TIMESTAMP"]}GET/trade-api/v2/portfolio/balance'.encode()
     pub.verify(sig, msg)  # raises if signature invalid
 
 

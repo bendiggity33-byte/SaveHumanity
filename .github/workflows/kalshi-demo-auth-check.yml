@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "0 6 * * *"  # daily 06:00 UTC; READ-ONLY (balance + exchange status only, never orders)
 permissions:
-  contents: read
+  contents: write  # only to commit the SANITIZED auth result file (no keys, no balances)
 jobs:
   auth-check:
     runs-on: ubuntu-latest
@@ -53,3 +53,33 @@ jobs:
         if: steps.secrets.outputs.present == 'true'
         run: |
           python -c "import json; d=json.load(open('/tmp/auth.json')); assert d.get('authenticated'), 'Secrets present but Kalshi demo auth failed — see log'"
+      - name: Record sanitized auth result to repo (always; readable without Actions logs)
+        if: always()
+        env:
+          SECRETS_PRESENT: ${{ steps.secrets.outputs.present }}
+        run: |
+          mkdir -p data/auth_checks
+          python3 - <<'PYEOF'
+          import json, os, time
+          try:
+              d = json.load(open('/tmp/auth.json'))
+          except Exception as e:
+              d = {'authenticated': None, 'error': f'no auth output: {type(e).__name__}'}
+          out = {
+              'ts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+              'secrets_present': os.environ.get('SECRETS_PRESENT', ''),
+              'authenticated': d.get('authenticated'),
+              # Kalshi error bodies carry no key material; key/signature are never written.
+              'error': (d.get('error') or '')[:1000],
+              'exchange_status_ok': bool(d.get('exchange_status')),
+              'commit_ref': os.environ.get('GITHUB_SHA', ''),
+          }
+          json.dump(out, open('data/auth_checks/latest_auth_check.json', 'w'), indent=2)
+          print(json.dumps(out, indent=2))
+          PYEOF
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add data/auth_checks/latest_auth_check.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "auth-check: sanitized result $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

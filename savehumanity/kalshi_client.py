@@ -65,11 +65,22 @@ class KalshiClient:
         self.allow_live_trading = allow_live_trading
 
     # -- low level -----------------------------------------------------
+    def _sign_path(self, path: str) -> str:
+        """Kalshi signs the FULL request path, including the API prefix
+        (e.g. /trade-api/v2/portfolio/balance), without the query string.
+        Signing only the endpoint-relative path yields 401 on every signed call."""
+        from urllib.parse import urlparse
+        prefix = urlparse(self.base_url).path.rstrip("/")  # "/trade-api/v2"
+        clean = path.split("?", 1)[0]
+        if prefix and not clean.startswith(prefix):
+            clean = prefix + clean
+        return clean
+
     def _headers(self, method: str, path: str) -> dict:
         h = {"Accept": "application/json", "Content-Type": "application/json"}
         if self.key_id and self._signer:
             ts = str(int(time.time() * 1000))
-            msg = f"{ts}{method.upper()}{path}".encode()
+            msg = f"{ts}{method.upper()}{self._sign_path(path)}".encode()
             h["KALSHI-ACCESS-KEY"] = self.key_id
             h["KALSHI-ACCESS-TIMESTAMP"] = ts
             h["KALSHI-ACCESS-SIGNATURE"] = self._signer(msg)
