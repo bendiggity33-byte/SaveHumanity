@@ -1,0 +1,186 @@
+{
+  "probed_at": 1798234547.1508887,
+  "results": {
+    "espn_nba_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 101843,
+      "latency_ms": 76,
+      "top_keys": [
+        "day",
+        "events",
+        "leagues",
+        "provider",
+        "season"
+      ],
+      "ok": true
+    },
+    "espn_nba_standings": {
+      "url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 165287,
+      "latency_ms": 40,
+      "top_keys": [
+        "abbreviation",
+        "children",
+        "id",
+        "isConference",
+        "links",
+        "name",
+        "season",
+        "seasons",
+        "shortName",
+        "uid"
+      ],
+      "ok": true
+    },
+    "espn_nfl_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 289860,
+      "latency_ms": 49,
+      "top_keys": [
+        "events",
+        "leagues",
+        "provider",
+        "season",
+        "week"
+      ],
+      "ok": true
+    },
+    "espn_nfl_standings": {
+      "url": "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 165474,
+      "latency_ms": 69,
+      "top_keys": [
+        "abbreviation",
+        "children",
+        "id",
+        "isConference",
+        "links",
+        "name",
+        "promoModule",
+        "season",
+        "seasons",
+        "shortName",
+        "uid"
+      ],
+      "ok": true
+    },
+    "espn_mens_cbb_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 45992,
+      "latency_ms": 71,
+      "top_keys": [
+        "day",
+        "events",
+        "eventsDate",
+        "groups",
+        "leagues",
+        "provider"
+      ],
+      "ok": true
+    },
+    "espn_womens_cbb_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 29588,
+      "latency_ms": 76,
+      "top_keys": [
+        "day",
+        "events",
+        "eventsDate",
+        "leagues",
+        "provider"
+      ],
+      "ok": true
+    },
+    "espn_cfb_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
+      "status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 873600,
+      "latency_ms": 61,
+      "top_keys": [
+        "events",
+        "explainer",
+        "leagues",
+        "provider",
+        "season",
+        "week"
+      ],
+      "ok": true
+    },
+    "nba_stats_scoreboard": {
+      "url": "https://stats.nba.com/stats/scoreboardv3?GameDate=2024-01-01&LeagueID=00",
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=25)"
+    },
+    "nba_stats_leaguedash": {
+      "url": "https://stats.nba.com/stats/leaguedashteamstats?Season=2024-25&SeasonType=Regular%20Season&PerMode=PerGame",
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=25)"
+    },
+    "nba_official_injury": {
+      "url": "https://official.nba.com/injury-report",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 425,
+      "latency_ms": 127,
+      "ok": false
+    },
+    "nws_points": {
+      "url": "https://api.weather.gov/points/39.7491,-105.0017",
+      "status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 3918,
+      "latency_ms": 84,
+      "top_keys": [
+        "@context",
+        "geometry",
+        "id",
+        "properties",
+        "type"
+      ],
+      "ok": true
+    },
+    "nws_denver_forecast": {
+      "url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
+      "status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 12827,
+      "latency_ms": 70,
+      "top_keys": [
+        "@context",
+        "geometry",
+        "properties",
+        "type"
+      ],
+      "ok": true
+    },
+    "nflverse_schedule": {
+      "url": "https://github.com/nflverse/nfldata/raw/master/data/games.csv",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 2197809,
+      "latency_ms": 244,
+      "ok": true
+    },
+    "ncaa_stats": {
+      "url": "https://stats.ncaa.org/rankings/ranking_summary",
+      "status": 403,
+      "content_type": "text/html",
+      "bytes": 400,
+      "latency_ms": 123,
+      "ok": false
+    }
+  }
+}
