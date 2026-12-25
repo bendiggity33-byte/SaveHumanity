@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: "17 */2 * * *"
   workflow_dispatch:
+  push:
+    branches: ["arena/8804f45e-savehumanity"]
+    paths: ["pipeline-trigger.txt"]        # explicit, loop-proof manual trigger
 
 permissions:
   contents: write
@@ -49,7 +52,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add reports data dashboard FILE_MANIFEST.md SUPREME_MASTER_RESEARCH_LINKS.md docs || true
           git diff --cached --quiet || git commit -m "chore(pipeline): refresh reports, ledger and dashboard [skip ci]"
-          git push || echo "::warning::push skipped (no changes or protected branch)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "::warning::push skipped (no changes or protected branch)"
 
       - name: Upload artefacts
         if: always()

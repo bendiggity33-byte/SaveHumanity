@@ -30,6 +30,7 @@ from .strategy import (Strategy, REGISTRY, by_id, freeze_all, build_candidate,
                        active)
 from .ledger import Ledger, freeze_preregistration, preregistration_ok, sha
 from .tracking import EventTrack, save_tracks
+from .markets_live import discover as discover_live_markets
 from . import analysis, dashboard, naming
 
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
@@ -326,6 +327,20 @@ def run(settings: Settings | None = None) -> dict:
     client = KalshiDemoClient(settings, conn_log)
     ws = client.ws_connect_check()
 
+    # 2b — real demo markets (when reachable) replace synthetic prices for any
+    # unambiguously mapped game; everything else stays labelled as a fixture.
+    live = discover_live_markets(client, [(m["home"], m["away"]) for m in markets])
+    live_by_game = {(r["home"], r["away"]): r for r in live.get("mapped", [])}
+    merged = []
+    for m in markets:
+        r = live_by_game.get((m["home"], m["away"]))
+        merged.append(r if r else m)
+    n_live = len(live_by_game)
+    markets = merged
+    changes.append(f"Demo market discovery: {live.get('status')} · "
+                   f"{live.get('fetched', 0)} open markets · {n_live} game(s) mapped "
+                   f"to live demo tickers")
+
     # 3 — pre-register strategies BEFORE any bet
     prereg = freeze_all("data/preregistration")
     changes.append(f"Froze {len(prereg)} strategy pre-registrations in data/preregistration/")
@@ -570,6 +585,11 @@ def run(settings: Settings | None = None) -> dict:
         ],
         "flagged": flagged, "limitations": limitations,
         "provenance": [p.__dict__ for p in provs],
+        "live_markets": {"status": live.get("status"),
+                         "fetched": live.get("fetched", 0),
+                         "mapped": n_live,
+                         "unmapped": live.get("unmapped", []),
+                         "snapshot": live.get("snapshot", "")},
         "strategies": [s.__dict__ for s in REGISTRY],
     }
 
