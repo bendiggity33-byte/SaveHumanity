@@ -5,8 +5,12 @@ name: demo-auth-check (read-only)
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ["savehumanity/kalshi_client.py", ".github/workflows/demo-auth-check.yml"]
+    branches: ["main", "arena/**"]
+    paths:
+      - "savehumanity/kalshi_client.py"
+      - "savehumanity/config.py"
+      - "tools/auth_check.py"
+      - ".github/workflows/demo-auth-check.yml"
 
 permissions:
   contents: read
@@ -24,7 +28,7 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           set -euo pipefail
-          python -m tools.auth_check
+          python -m tools.auth_check --strict
       - name: Upload connection log
         if: always()
         uses: actions/upload-artifact@v4

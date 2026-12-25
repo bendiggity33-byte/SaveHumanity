@@ -361,6 +361,19 @@ def run(settings: Settings | None = None) -> dict:
     trades = live_trades + bt
     ledger_ok = ledger.verify()
 
+    # resolution log: how each tracked pick resolved (fixture finals -> flagged)
+    resolutions = []
+    for t in [x for x in trades if x.get("result") in ("win", "loss")]:
+        resolutions.append({
+            "event": t["event_label"], "ticker": t["ticker"],
+            "resolution": t["side"].upper() if t["result"] == "win"
+            else ("NO" if t["side"] == "yes" else "YES"),
+            "settled_at": t.get("settled_at") or NOW.isoformat(),
+            "source": t.get("final", {}).get("source", "synthetic fixture"),
+            "verified": bool(t.get("final", {}).get("verified", False)),
+            "stamp": t.get("settlement_stamp", ""),
+        })
+
     # 8 — parlay builder (players 9 of last 10)
     parlays, parlay_legs = [], []
     for p in props:
@@ -397,7 +410,7 @@ def run(settings: Settings | None = None) -> dict:
                         "decision": ev["decision"]})
 
     # 10 — live tracking / price-as-function-of-time
-    tracks, price_time, tp_summary, jumps, resolutions = [], [], {}, [], []
+    tracks, price_time, tp_summary, jumps = [], [], {}, []
     for ticker, meta in series.items():
         t = EventTrack(event_id=ticker, title=meta["title"], category=meta["category"],
                        ticker=ticker)
@@ -415,8 +428,25 @@ def run(settings: Settings | None = None) -> dict:
                                "ts": ts, "hours": (ts - t0) / 3600, "volume": vol,
                                "delta_cents": None})
     save_tracks(tracks, "data/tracking/events.json")
+
+    # 10b — the day's full-game markets and player props with price + time
+    slate_ts = int(NOW.timestamp())
+    for m in markets:
+        price_time.append({"market": m["event_label"], "type": "full_game_moneyline",
+                           "league": m["league"], "price_usd": round(m["home_price"], 2),
+                           "ts": slate_ts, "hours": 0.0, "volume": m["volume"],
+                           "delta_cents": None})
+    for pr in props:
+        cl = legs_clearing_rate(pr["last10"], pr["line"])
+        implied = round(min(0.95, max(0.05, cl["clears"] / 10 * 0.92)), 2)
+        price_time.append({"market": f"{pr['player']} over {pr['line']} pts",
+                           "type": "player_prop", "league": "NBA",
+                           "price_usd": implied, "ts": slate_ts, "hours": 0.0,
+                           "volume": 0, "delta_cents": None,
+                           "note": f"cleared {cl['clears']}/{cl['n']} last games"})
     changes.append(f"Tracked {len(tracks)} events hourly; {len(jumps)} jumps ≥ $0.10 flagged "
-                   f"with news search links")
+                   f"with news search links; {len(markets)} full-game markets and "
+                   f"{len(props)} props logged with price + time")
 
     # 11 — injury report archive + diff
     inj_txt = ("PLAYER | TEAM | STATUS | REASON\n"

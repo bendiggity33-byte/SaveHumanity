@@ -10,11 +10,16 @@ def main() -> int:
     from savehumanity.config import Settings
     from savehumanity.kalshi_client import KalshiDemoClient
 
+    strict = "--strict" in sys.argv
     s = Settings.from_env()
     if not s.has_credentials:
         print(json.dumps({"status": "skipped",
                           "detail": "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not configured",
                           "demo_only": True}, indent=2))
+        if strict:
+            print("::error::demo credentials are not configured as repository secrets",
+                  file=sys.stderr)
+            return 2
         return 0
     c = KalshiDemoClient(s)
     r = c.auth_check()                      # GET /portfolio/balance only
