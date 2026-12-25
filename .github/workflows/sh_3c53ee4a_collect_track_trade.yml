@@ -62,11 +62,17 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python -m savehumanity daily-slate || echo "daily-slate failed; logged"
+      - name: Weather tracking (NWS snapshots + revision/lag evidence)
+        working-directory: sh_3c53ee4a
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m savehumanity weather-track || echo "weather-track failed; logged"
       - name: Commit runtime records back (ledger + dashboard data)
         run: |
           git config user.name "savehumanity-bot (arena-3c53ee4a)"
           git config user.email "bot@users.noreply.github.com"
-          git add sh_3c53ee4a/data/runtime sh_3c53ee4a/reports sh_3c53ee4a/site/data || true
+          git add sh_3c53ee4a/data/runtime sh_3c53ee4a/data/official sh_3c53ee4a/data/weather sh_3c53ee4a/reports sh_3c53ee4a/site/data || true
           git diff --cached --quiet || git commit -m "autonomous loop: ticks/decisions $(date -u +%FT%TZ) [skip ci]"
           git push || echo "push skipped (nothing new or branch protection)"
       - uses: actions/upload-artifact@v4

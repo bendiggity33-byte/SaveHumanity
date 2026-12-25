@@ -134,6 +134,89 @@ def parse_period_scores(boxscore: dict) -> tuple[list[int], list[int], bool]:
     return home, away, bool(final and home and away)
 
 
+# Canonical NBA franchise team IDs -> tricode (public reference mapping;
+# parser falls back to the raw id string when unknown, failing loudly
+# downstream instead of mismatching silently).
+TEAM_ID_TO_TRICODE = {
+    1610612737: "ATL", 1610612738: "BOS", 1610612739: "CLE", 1610612740: "NOP",
+    1610612741: "CHI", 1610612742: "DAL", 1610612743: "DEN", 1610612744: "GSW",
+    1610612745: "HOU", 1610612746: "LAC", 1610612747: "LAL", 1610612748: "MIA",
+    1610612749: "MIL", 1610612750: "MIN", 1610612751: "BKN", 1610612752: "NYK",
+    1610612753: "ORL", 1610612754: "IND", 1610612755: "PHI", 1610612756: "PHX",
+    1610612757: "POR", 1610612758: "SAC", 1610612759: "SAS", 1610612760: "OKC",
+    1610612761: "TOR", 1610612762: "UTA", 1610612763: "MEM", 1610612764: "WAS",
+    1610612765: "DET", 1610612766: "CHA",
+}
+
+
+def parse_scoreboard_finals(payload: dict, prov: Provenance) -> list[dict]:
+    """ScoreboardV3 payload -> verified final rows (GAME_STATUS_ID==3 only).
+
+    GameHeader + LineScore result sets joined on GAME_ID. Defensive:
+    missing sets/headers -> rows skipped, never guessed.
+    """
+    sets = {rs.get("name"): rs for rs in payload.get("resultSets", []) or []}
+    def rows_of(name: str) -> list[dict]:
+        rs = sets.get(name)
+        if not rs:
+            return []
+        headers = rs.get("headers", [])
+        return [dict(zip(headers, r)) for r in rs.get("rowSet", []) or []]
+    headers_by_game = {}
+    for g in rows_of("GameHeader"):
+        try:
+            status = int(g.get("GAME_STATUS_ID", 0))
+        except (TypeError, ValueError):
+            continue
+        if status == 3:
+            headers_by_game[str(g.get("GAME_ID"))] = g
+    lines_by_game: dict[str, dict[int, dict]] = {}
+    for ln in rows_of("LineScore"):
+        try:
+            lines_by_game.setdefault(str(ln.get("GAME_ID")), {})[int(ln.get("TEAM_ID"))] = ln
+        except (TypeError, ValueError):
+            continue
+
+    def periods(ln: dict) -> list[int]:
+        out = []
+        for q in ("PTS_QTR1", "PTS_QTR2", "PTS_QTR3", "PTS_QTR4"):
+            try:
+                out.append(int(ln.get(q, 0)))
+            except (TypeError, ValueError):
+                out.append(0)
+        return out
+
+    finals: list[dict] = []
+    for gid, g in headers_by_game.items():
+        try:
+            home_id, away_id = int(g.get("HOME_TEAM_ID")), int(g.get("VISITOR_TEAM_ID"))
+        except (TypeError, ValueError):
+            continue
+        lines = lines_by_game.get(gid, {})
+        if home_id not in lines or away_id not in lines:
+            continue
+        hp, ap = periods(lines[home_id]), periods(lines[away_id])
+        finals.append({
+            "game_id": gid, "league": "NBA",
+            "date_iso": str(g.get("GAME_DATE_EST", "")),
+            "home_team": TEAM_ID_TO_TRICODE.get(home_id, str(home_id)),
+            "away_team": TEAM_ID_TO_TRICODE.get(away_id, str(away_id)),
+            "home_score": sum(hp), "away_score": sum(ap),
+            "home_periods": hp, "away_periods": ap,
+            "verified": True, "provenance": prov.to_dict(),
+        })
+    return finals
+
+
+def fetch_scoreboard_finals(game_date_mmddyyyy: str) -> tuple[list[dict], Provenance]:
+    """Finals for one date from stats.nba.com scoreboardv3 (stats host —
+    may be reachable from Actions runners even when the CDN is 403)."""
+    url = (f"{STATS}/scoreboardv3?GameDate={game_date_mmddyyyy}&LeagueID=00"
+           f"&DayOffset=0&IsApprox=true")
+    payload, prov = fetch_json(url, headers=NBA_HEADERS)
+    return parse_scoreboard_finals(payload, prov), prov
+
+
 def fetch_player_gamelog(player_id: str | int, season: str = "2026-27") -> tuple[list[dict], Provenance]:
     url = (f"{STATS}/playergamelog?PlayerID={player_id}&Season={season}"
            f"&SeasonType=Regular%20Season&ResultType=Overall")

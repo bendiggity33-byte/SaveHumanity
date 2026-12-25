@@ -414,6 +414,43 @@ def cmd_live_slate(args) -> int:
         except Exception as e2:
             store.log_finding(now_iso(), "live_slate_espn_failure", f"{type(e2).__name__}: {e2}")
             print(f"live-slate: ESPN fallback unavailable too ({e2}); continuing with markets only")
+    # Ratings attempted independently of the CDN schedule: stats.nba.com
+    # (different host) may be reachable from runners even when cdn.nba.com
+    # 403s (findings 2026-12-25). Fail-closed per cut inside fetch_all_team_cuts.
+    if not ratings:
+        try:
+            cuts = nba.fetch_all_team_cuts()
+            ratings = recut_team_ratings(
+                cuts.get("traditional", ([], None))[0],
+                cuts.get("advanced", ([], None))[0],
+                cuts.get("opponent", ([], None))[0],
+                provenance=prov,
+            )
+            store.log_finding(now_iso(), "live_slate_ratings_retry",
+                              f"ratings={len(ratings)} via stats host")
+        except Exception as e:
+            store.log_finding(now_iso(), "live_slate_ratings_failure", f"{type(e).__name__}: {e}")
+    # Verified finals straight from the stats host scoreboard (today/yesterday).
+    try:
+        from datetime import datetime, timedelta, timezone
+        from .engine.results_feed import load_feed, save_feed, upsert
+        feed_path_sb = DATA / "official" / "results_feed.json"
+        feed_sb = load_feed(feed_path_sb)
+        added_sb = 0
+        for delta in (0, 1):
+            d = datetime.now(timezone.utc) - timedelta(days=delta)
+            sb_finals, _sbprov = nba.fetch_scoreboard_finals(d.strftime("%m/%d/%Y"))
+            for fr in sb_finals:
+                before = len([r for r in feed_sb if r.get("verified")])
+                feed_sb = upsert(feed_sb, fr)
+                after = len([r for r in feed_sb if r.get("verified")])
+                added_sb += max(0, after - before)
+        if added_sb:
+            save_feed(feed_path_sb, feed_sb)
+        store.log_finding(now_iso(), "live_slate_scoreboard_finals",
+                          f"new verified finals={added_sb} feed_total={len(feed_sb)}")
+    except Exception as e:
+        store.log_finding(now_iso(), "live_slate_scoreboard_failure", f"{type(e).__name__}: {e}")
     # Persist verified finals into the file-backed results feed (the SQLite
     # store is ephemeral per Actions run; params/settlement need history).
     try:
@@ -653,6 +690,51 @@ def cmd_timeprice_report(_args) -> int:
     return 0
 
 
+def cmd_weather_track(_args) -> int:
+    """Live weather tracking: NWS snapshots + revision diffs + price lags."""
+    from .canonical import uid_filename
+    from .collectors.kalshi_public import normalize_markets
+    from .engine.weather_live import track_weather
+    from .kalshi.client import KalshiDemoClient
+
+    cfg = Config.from_env()
+    store = _store()
+    try:
+        client = KalshiDemoClient(cfg)
+        markets = normalize_markets(client.list_markets(limit=200))
+    except Exception as e:
+        store.log_finding(now_iso(), "weather_track_poll_failure", str(e))
+        print(f"weather-track: Kalshi poll unavailable ({e}); nothing to track this run")
+        print(f"Wrote reports/{uid_filename('weather-track', 'unavailable:' + str(e), 'md')}")
+        store.close()
+        return 0
+    tickers = [q.ticker for q in markets]
+    ticks_by = {t: store.ticks(t) for t in tickers}
+    summary = track_weather(markets, ticks_by, DATA / "weather" / "snapshots")
+    store.log_finding(now_iso(), "weather_track", json.dumps(summary, default=str)[:400])
+    lines = ["# WEATHER TRACKING (NWS revisions × Kalshi demo weather markets)", "",
+             f"_Generated {now_iso()} UTC · event-time approximation flagged in lag rows_",
+             f"- Weather markets seen: {summary['weather_markets']}",
+             f"- NWS snapshots written: {summary['snapshots']}",
+             f"- Revision hourpoints (temp/PoP diffs): {summary['revision_events']}", ""]
+    if summary["lag_events"]:
+        lines += ["| Ticker | City | Revisions | Median half-reaction (min) |",
+                  "|---|---|---:|---:|"]
+        for e in summary["lag_events"]:
+            lines.append(f"| `{e['ticker']}` | {e['city']} | {e['revisions']} | {e['median_half_reaction_minutes']} |")
+        lines.append("")
+    for n in summary["notes"]:
+        lines.append(f"- Note: {n}")
+    md = "\n".join(lines) + "\n"
+    rname = uid_filename("weather-track", md, "md")
+    (PACK / "reports").mkdir(parents=True, exist_ok=True)
+    (PACK / "reports" / rname).write_text(md, encoding="utf-8")
+    print(md)
+    print(f"Wrote reports/{rname}")
+    store.close()
+    return 0
+
+
 def cmd_backtest(args) -> int:
     from .engine.backtest import evaluate_strategy
     from .engine.self_improve import generate_suggestions
@@ -682,6 +764,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("daily-slate").set_defaults(fn=cmd_daily_slate)
     sub.add_parser("portfolio").set_defaults(fn=cmd_portfolio)
     sub.add_parser("timeprice-report").set_defaults(fn=cmd_timeprice_report)
+    sub.add_parser("weather-track").set_defaults(fn=cmd_weather_track)
     args = ap.parse_args(argv)
     return args.fn(args)
 
