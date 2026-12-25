@@ -94,3 +94,22 @@ the demo system; they block *live-verified claims* until resolved.
   ESPN scoreboard fallback for fixtures/finals at verified=False
   (projections only; G1/settlement stay closed). Ratings still require the
   official NBA feed — a self-hosted/workstation collector is the durable fix.
+
+## Turn-4/5 live evidence (Actions, 2026-12-25)
+- stats.nba.com ALSO unreachable from runners (scoreboardv3 + team-stats
+  timeouts, run 51859778902: ratings=0 via stats host). F4 durable fix
+  remains a non-runner collector; ESPN path is projections-only.
+- Weather discovery SOLVED (raw-payload forensics): demo `/markets` rows
+  carry NO category/series_ticker (empty x1000); category/series live on
+  events, and the events list does not nest markets. Working joins:
+  (a) GET /events/{ticker} detail (markets = sibling of `event`), and
+  (b) direct series pulls GET /markets?series_ticker=KXHIGH* (12 markets
+  each for CHI/MIA/LAX). Result run 51862508484: weather_markets=51,
+  NWS snapshots written for new-york/chicago/miami/los-angeles with
+  provenance + sha256. Revision diffs/lag evidence accumulate from the
+  NEXT runs (first snapshots have nothing to diff against yet).
+- Remaining weather limits (honest): city resolution is title/rules text
+  heuristic; climate-novelty markets (KXWARMING, KXERUPTSUPER,
+  KXEARTHQUAKECALIFORNIA) correctly decline city mapping. ESPN finals
+  persist in the results feed at verified=False; league params still
+  unmeasured (0 verified finals) so no candidate can pass G3 honestly yet.
