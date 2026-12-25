@@ -730,6 +730,38 @@ def cmd_weather_track(_args) -> int:
                                   f"category_pool={len(cat_payload.get('events', []) or [])} merged={len(ev_payload['events'])}")
             except Exception as e:
                 store.log_finding(now_iso(), "weather_track_category_failure", str(e))
+            # Paginate the generic events list (cursor) — city-temperature
+            # events may sit beyond page 1.
+            try:
+                cursor = ev_payload.get("cursor") or ""
+                merged = {e.get("event_ticker"): e for e in (ev_payload.get("events", []) or [])}
+                for _page in range(4):
+                    if not cursor:
+                        break
+                    page_payload = client.list_events(limit=100, cursor=cursor)
+                    page_events = page_payload.get("events", []) or []
+                    for e in page_events:
+                        merged.setdefault(e.get("event_ticker"), e)
+                    cursor = page_payload.get("cursor") or ""
+                    if len(page_events) == 0:
+                        break
+                ev_payload = {"events": list(merged.values())}
+                store.log_finding(now_iso(), "weather_track_events_pagination",
+                                  f"merged_events={len(ev_payload['events'])}")
+            except Exception as e:
+                store.log_finding(now_iso(), "weather_track_pagination_failure", str(e))
+            # Direct series pulls for known city-temperature series codes.
+            for series in ("KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHLAX", "KXLOWNY"):
+                try:
+                    sp = client.list_markets(series_ticker=series, limit=20)
+                    for q in normalize_markets(sp):
+                        if q.ticker not in seen_t:
+                            markets.append(q)
+                            seen_t.add(q.ticker)
+                    store.log_finding(now_iso(), "weather_track_series_pull",
+                                      f"series={series} markets={len(sp.get('markets', []) or [])}")
+                except Exception as e:
+                    store.log_finding(now_iso(), "weather_track_series_failure", f"{series}: {e}")
             seen_t = {q.ticker for q in markets}
             ev_keys = sorted(ev_payload.get("events", [{}])[0].keys()) if ev_payload.get("events") else []
             weather_events = [ev for ev in (ev_payload.get("events", []) or []) if event_looks_weather(ev)]

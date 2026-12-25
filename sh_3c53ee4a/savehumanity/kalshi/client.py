@@ -101,12 +101,15 @@ class KalshiDemoClient:
         return self._request("GET", f"/markets/{urllib.parse.quote(ticker, safe='')}/orderbook",
                              auth=False, params={"depth": depth} if depth else None)
 
-    def list_events(self, *, status: str = "open", category: str | None = None, limit: int = 100) -> dict:
+    def list_events(self, *, status: str = "open", category: str | None = None,
+                    limit: int = 100, cursor: str | None = None) -> dict:
         params: dict = {"limit": limit}
         if status:
             params["status"] = status
         if category:
             params["category"] = category
+        if cursor:
+            params["cursor"] = cursor
         return self._request("GET", "/events", auth=False, params=params)
 
     def get_event(self, event_ticker: str) -> dict:
