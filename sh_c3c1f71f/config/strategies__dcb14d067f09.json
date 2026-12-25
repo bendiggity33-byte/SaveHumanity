@@ -1,0 +1,52 @@
+[
+  {
+    "id": "S1-sim-value-fullgame",
+    "name": "Full-game simulation value (dual-estimator blend)",
+    "event_type": "sports-fullgame",
+    "signal": "Monte Carlo full-game simulation (pace x offense/defense ratings, injuries, rest, travel, pinned HCA) + two independent estimators (A power ratings, B market-anchored); trade the side whose log-loss-weighted blend exceeds the ask by the edge threshold; disagreement |A-B| is the primary confidence signal.",
+    "entry_thresholds": {
+      "min_gate_pass_ratio": 0.75,
+      "min_edge_c": 3.0,
+      "max_disagreement": 0.08,
+      "min_sims": 2000
+    },
+    "exit_rules": "Binary markets: hold to settlement (no early exit) unless the daily loss limit or a critical risk gate is breached; exit reasoning logged at settlement.",
+    "universe": "NBA, NFL, NCAA football, NCAA men's and women's basketball full-game winner markets on the Kalshi demo exchange.",
+    "settlement_rule": "Contract resolves YES iff the named team wins the official completed game (verified final score from the official results feed; one row per game: date, teams, final score, quarter scores).",
+    "sizing": "1-unit confidence value betting: units = clamp(conf_scale * edge_scale * per-league calibration slope, 0.25, 2.0); 1 unit = $25 demo at baseline (confidence 0.60, edge 5c).",
+    "status": "active"
+  },
+  {
+    "id": "S2-prop-value-9of10",
+    "name": "Player prop value with 9-of-10 clearance filter",
+    "event_type": "player-props",
+    "signal": "Player prop simulation (60/40 season/career blend, injury minutes factor) compared to market price; parlays restricted to legs clearing the line in >= 9 of their last 10 games.",
+    "entry_thresholds": {
+      "min_gate_pass_ratio": 0.75,
+      "min_edge_c": 4.0,
+      "min_sims": 4000,
+      "min_history_games": 10
+    },
+    "exit_rules": "Hold to settlement; injured-OUT players are skipped pre-entry (minutes factor 0).",
+    "universe": "NBA/NCAA player points, rebounds, assists over/under markets on the demo exchange.",
+    "settlement_rule": "Contract resolves per the exchange's official prop settlement against league box scores.",
+    "sizing": "1-unit confidence value betting as S1, with player-props calibration slope.",
+    "status": "active"
+  },
+  {
+    "id": "S3-weather-revision-value",
+    "name": "Weather forecast-revision value",
+    "event_type": "weather",
+    "signal": "Bias-corrected NWS-style forecast distribution vs stale market price on high-temperature threshold markets; revision path and underreaction metrics corroborate the edge.",
+    "entry_thresholds": {
+      "min_gate_pass_ratio": 0.75,
+      "min_edge_c": 5.0,
+      "max_abs_revision_f": 6.0
+    },
+    "exit_rules": "Hold to settlement (observed daily high verifies the contract).",
+    "universe": "Kalshi demo weather daily-high threshold markets (NYC, CHI, MIA, LAX, HOU).",
+    "settlement_rule": "Contract resolves YES iff the official observed daily high at the settlement station is >= the threshold.",
+    "sizing": "1-unit confidence value betting as S1, weather calibration slope.",
+    "status": "active"
+  }
+]

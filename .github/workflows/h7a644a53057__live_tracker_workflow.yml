@@ -1,0 +1,52 @@
+name: 24/7 live price tracking (demo WebSocket)
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Tracking window in minutes"
+        default: "12"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Track price vs time, flag >= $0.10 jumps
+        run: |
+          MINS="${{ github.event.inputs.minutes }}"
+          MINS="${MINS:-12}"
+          python scripts/hc2c89f791f0__live_ws_tracker.py --minutes "$MINS"
+
+      - name: Append snapshot log and commit
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "data(live): price snapshots $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi

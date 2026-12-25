@@ -1,0 +1,222 @@
+"""Kalshi DEMO API client (REST). Real-money trading is hard-disabled.
+
+Auth (per Kalshi docs): sign ``timestamp_ms + METHOD + path`` with the API
+key's private key; send headers KALSHI-ACCESS-KEY, KALSHI-ACCESS-TIMESTAMP,
+KALSHI-ACCESS-SIGNATURE (base64). Supported key types auto-detected from the
+PEM: Ed25519 (as specified for this project), RSA-PSS/SHA-256, ECDSA P-256.
+Secrets come from env KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (GitHub Actions
+secrets) and are never logged.
+
+Transport is injectable so the whole order path is unit-testable offline
+with a mock; live mode degrades gracefully (structured errors, no crash)
+when the demo hosts are unreachable.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+
+from .config import ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS
+
+
+class KalshiError(Exception):
+    def __init__(self, message, status=None, payload=None):
+        super().__init__(message)
+        self.status = status
+        self.payload = payload
+
+
+def normalize_pem(raw: str) -> str:
+    """Repair the usual damage from pasting a PEM into a GitHub secret:
+    literal ``\\n`` sequences, CRLF, wrapping quotes, the whole key on one line,
+    or bare base64 DER without armor. Never logs the key material."""
+    s = (raw or "").strip().strip('"').strip("'").strip()
+    s = s.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r\n", "\n").replace("\r", "\n")
+    m = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", s, re.S)
+    if m:
+        label, body = m.group(1), re.sub(r"[^A-Za-z0-9+/=]", "", m.group(2))
+        lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+        return f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n"
+    body = re.sub(r"[^A-Za-z0-9+/=]", "", s)
+    if not body:
+        raise KalshiError("private key secret is empty after normalization")
+    lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+    return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n"
+
+
+def load_signer(private_key_pem: str):
+    """Return sign(message_bytes)->base64str for Ed25519/RSA/ECDSA PEMs."""
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ed25519, padding, ec, rsa
+    key = serialization.load_pem_private_key(normalize_pem(private_key_pem).encode(), password=None)
+    if isinstance(key, ed25519.Ed25519PrivateKey):
+        return lambda msg: base64.b64encode(key.sign(msg)).decode()
+    if isinstance(key, rsa.RSAPrivateKey):
+        return lambda msg: base64.b64encode(key.sign(
+            msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),
+                             salt_length=padding.PSS.DIGEST_LENGTH),
+            hashes.SHA256())).decode()
+    if isinstance(key, ec.EllipticCurvePrivateKey):
+        from cryptography.hazmat.primitives.asymmetric.utils import (
+            encode_dss_signature, decode_dss_signature)
+        def _sign(msg):
+            der = key.sign(msg, ec.ECDSA(hashes.SHA256()))
+            r, s = decode_dss_signature(der)
+            return base64.b64encode(r.to_bytes(32, "big") + s.to_bytes(32, "big")).decode()
+        return _sign
+    raise KalshiError(f"unsupported private key type: {type(key).__name__}")
+
+
+class KalshiClient:
+    def __init__(self, *, key_id=None, private_key_pem=None, base_url=None,
+                 timeout_s: float = 15.0, transport=None, allow_live_trading=False):
+        self.key_id = key_id
+        self.base_url = (base_url or KALSHI_DEMO_BASE_URLS[0]).rstrip("/")
+        if "demo" not in self.base_url and allow_live_trading is not True:
+            raise KalshiError("refusing non-demo base_url: real-money hosts are disabled in this project")
+        self.timeout_s = timeout_s
+        self.transport = transport  # callable(method, url, headers, body_bytes)->(status, dict)
+        self._signer = load_signer(private_key_pem) if private_key_pem else None
+        self.allow_live_trading = allow_live_trading
+
+    # -- low level -----------------------------------------------------
+    def _sign_path(self, path: str) -> str:
+        """Kalshi signs the FULL request path, including the API prefix
+        (e.g. /trade-api/v2/portfolio/balance), without the query string.
+        Signing only the endpoint-relative path yields 401 on every signed call."""
+        from urllib.parse import urlparse
+        prefix = urlparse(self.base_url).path.rstrip("/")  # "/trade-api/v2"
+        clean = path.split("?", 1)[0]
+        if prefix and not clean.startswith(prefix):
+            clean = prefix + clean
+        return clean
+
+    def _headers(self, method: str, path: str) -> dict:
+        h = {"Accept": "application/json", "Content-Type": "application/json"}
+        if self.key_id and self._signer:
+            ts = str(int(time.time() * 1000))
+            msg = f"{ts}{method.upper()}{self._sign_path(path)}".encode()
+            h["KALSHI-ACCESS-KEY"] = self.key_id
+            h["KALSHI-ACCESS-TIMESTAMP"] = ts
+            h["KALSHI-ACCESS-SIGNATURE"] = self._signer(msg)
+        return h
+
+    def request(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
+        url = f"{self.base_url}{path}"
+        headers = self._headers(method, path) if signed else {"Accept": "application/json"}
+        data = json.dumps(body).encode() if body is not None else None
+        if self.transport is not None:
+            status, payload = self.transport(method, url, headers, data)
+            if status >= 400:
+                raise KalshiError(f"HTTP {status} {method} {path}", status, payload)
+            return payload or {}
+        req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                raw = resp.read().decode()
+                return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as e:
+            body_txt = e.read().decode(errors="replace")[:500]
+            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt}", e.code) from e
+        except Exception as e:  # network/TLS/DNS — caller logs + continues
+            raise KalshiError(f"network failure {method} {path}: {e}") from e
+
+    # -- endpoints (v2) -------------------------------------------------
+    def exchange_status(self) -> dict:
+        return self.request("GET", "/exchange/status", signed=False)
+
+    def get_markets(self, *, status="open", limit=100, cursor=None, series_ticker=None,
+                    event_ticker=None, mve_filter=None) -> dict:
+        q = f"?limit={limit}&status={status}"
+        if cursor:
+            q += f"&cursor={cursor}"
+        if series_ticker:
+            q += f"&series_ticker={series_ticker}"
+        if event_ticker:
+            q += f"&event_ticker={event_ticker}"
+        if mve_filter:  # "exclude" drops multivariate (combo/parlay) markets per Kalshi docs
+            q += f"&mve_filter={mve_filter}"
+        return self.request("GET", f"/markets{q}", signed=False)
+
+    def get_market(self, ticker: str) -> dict:
+        return self.request("GET", f"/markets/{ticker}", signed=False)
+
+    def get_events(self, *, status="open", limit=100, cursor=None, series_ticker=None) -> dict:
+        q = f"?limit={limit}&status={status}"
+        if cursor:
+            q += f"&cursor={cursor}"
+        if series_ticker:
+            q += f"&series_ticker={series_ticker}"
+        return self.request("GET", f"/events{q}", signed=False)
+
+    def get_balance(self) -> dict:
+        """Read-only authentication check target."""
+        return self.request("GET", "/portfolio/balance")
+
+    def get_positions(self) -> dict:
+        return self.request("GET", "/portfolio/positions")
+
+    def get_orders(self, *, status="resting") -> dict:
+        return self.request("GET", f"/portfolio/orders?status={status}")
+
+    def place_order(self, *, ticker: str, action: str, side: str, count: int,
+                    yes_price_cents: int, client_order_id: str,
+                    time_in_force: str = "good_till_cancelled") -> dict:
+        if ALLOW_REAL_MONEY and not self.allow_live_trading:
+            raise KalshiError("real-money trading is disabled by project policy")
+        if "demo" not in self.base_url:
+            raise KalshiError("refusing to place order on non-demo host")
+        if action not in ("buy", "sell") or side not in ("yes", "no"):
+            raise KalshiError(f"invalid action/side: {action}/{side}")
+        if count <= 0 or not (1 <= yes_price_cents <= 99):
+            raise KalshiError("invalid count/price for Kalshi contracts (cents 1..99)")
+        body = {"ticker": ticker, "action": action, "side": side, "count": count,
+                "yes_price": yes_price_cents, "type": "limit",
+                "time_in_force": time_in_force, "client_order_id": client_order_id}
+        return self.request("POST", "/portfolio/orders", body=body)
+
+    def auth_check(self) -> dict:
+        """First step of every live run: prove credentials WITHOUT trading."""
+        bal = self.get_balance()
+        return {"authenticated": True, "balance": bal}
+
+
+class MockKalshiTransport:
+    """Deterministic in-memory Kalshi demo for offline tests/pipeline.
+    Enforces the same idempotency rule as the real API: a repeated
+    client_order_id returns the original order instead of duplicating."""
+
+    def __init__(self, markets=None, balance_cents=100_000):
+        self.markets = markets or {}
+        self.balance_cents = balance_cents
+        self.orders: dict[str, dict] = {}
+        self.calls: list[tuple] = []
+
+    def __call__(self, method, url, headers, body):
+        self.calls.append((method, url, headers, body))
+        path = url.split("/trade-api/v2", 1)[-1]
+        if method == "GET" and path.startswith("/markets/"):
+            t = path.split("/")[-1].split("?")[0]
+            m = self.markets.get(t)
+            return (200, {"market": m}) if m else (404, {"error": "not found"})
+        if method == "GET" and path.startswith("/markets"):
+            return 200, {"markets": list(self.markets.values()), "cursor": ""}
+        if method == "GET" and path == "/portfolio/balance":
+            return 200, {"balance": self.balance_cents, "updated_ts": int(time.time())}
+        if method == "GET" and path.startswith("/portfolio/orders"):
+            return 200, {"orders": list(self.orders.values())}
+        if method == "POST" and path == "/portfolio/orders":
+            payload = json.loads(body.decode())
+            coid = payload.get("client_order_id")
+            if coid in self.orders:
+                return 200, {"order": self.orders[coid], "duplicate_prevented": True}
+            order = {"order_id": f"mock-{len(self.orders)+1}", "status": "resting", **payload}
+            self.orders[coid] = order
+            return 201, {"order": order}
+        if method == "GET" and path == "/exchange/status":
+            return 200, {"exchange_open": True, "mock": True}
+        return 404, {"error": f"unmocked {method} {path}"}

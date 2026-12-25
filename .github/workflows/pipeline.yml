@@ -1,0 +1,84 @@
+name: pipeline (scheduled)
+
+# Full pipeline: refresh → simulate → gate → execute (DEMO) → settle → report.
+# Runs every 2 hours, on demand, or when pipeline-trigger.txt changes (a
+# loop-proof manual trigger). DEMO ONLY — never a real-money order.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["arena/8804f45e-savehumanity", "main"]
+    paths: ["pipeline-trigger.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write       # shared across workflows: one writer at a time
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir cryptography pytest pyyaml
+
+      - name: Run tests (output captured for diagnosis)
+        run: |
+          set -o pipefail
+          mkdir -p data
+          python -m pytest tests -q 2>&1 | tee data/ci-tests.txt
+
+      - name: Run pipeline (demo only)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          PIPELINE_SEED: "42"
+        run: |
+          set -o pipefail
+          python -m sh_arena8804f45e.pipeline 2>&1 | tee "$RUNNER_TEMP/pipeline.out"
+
+      - name: Verify links and manifest
+        run: python -m tools.verify_links
+
+      - name: Commit artefacts (diagnostics included)
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  "savehumanity-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A reports data dashboard FILE_MANIFEST_sh_arena8804f45e.md MASTER_LINKS_sh_arena8804f45e.md docs data/ci-tests.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "chore(pipeline): refresh reports, ledger and dashboard [skip ci]"
+          BR="${GITHUB_REF_NAME}"
+          ok=0
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin "$BR"; then
+              if git push origin "HEAD:$BR"; then ok=1; break; fi
+            else
+              git rebase --abort || true
+            fi
+            echo "::warning::push attempt $attempt failed, retrying"
+            sleep $((attempt * 5))
+          done
+          [ "$ok" = "1" ] || echo "::warning::artefacts committed locally but not pushed after 4 attempts"
+
+      - name: Upload artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-artefacts
+          path: |
+            reports/
+            dashboard/
+            data/
+            FILE_MANIFEST_sh_arena8804f45e.md
+            MASTER_LINKS_sh_arena8804f45e.md
+            ${{ runner.temp }}/pipeline.out
+          if-no-files-found: warn

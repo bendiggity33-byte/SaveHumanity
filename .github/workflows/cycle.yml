@@ -1,0 +1,54 @@
+name: SH2 24-7 Tracking & Demo Trading Cycle
+# Runs every 15 minutes around the clock (GitHub scheduled workflows run from
+# the DEFAULT branch only - merge arena branch to main to activate cron).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (never place orders)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: sh2-cycle
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+      - name: Full cycle (collect -> simulate -> gates -> demo trade -> settle -> report)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          # Demo-only live placement. Remove/override to force dry-run.
+          KALSHI_TRADING_ENABLED: "1"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          python3 src/run_pipeline_sh2e0bb46dd28ff7bf0.py $ARGS | tee cycle.log
+      - name: Build dashboard (projection vs bet surfaces)
+        run: python3 src/build_dashboard_sh25a1e5437c29e97f3.py sh2_dashboard.html
+      - name: Commit cycle artifacts (ledger, ticks, reports, dashboard)
+        run: |
+          git config user.name "sh2-automation[bot]"
+          git config user.email "sh2-automation@users.noreply.github.com"
+          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "SH2 cycle $(date -u +%FT%TZ): ledger/ticks/report/dashboard [demo-only]"
+          git push
+      - name: Upload cycle log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh2-cycle-log
+          path: cycle.log

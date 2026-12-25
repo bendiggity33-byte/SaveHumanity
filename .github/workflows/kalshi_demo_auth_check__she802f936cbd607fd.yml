@@ -1,0 +1,28 @@
+name: Kalshi Demo Auth Check (READ-ONLY)
+# UID: kalshi_demo_auth_check__she802f936cbd607fd — runs FIRST; places no orders.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: write
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - name: Read-only authentication check (GET /portfolio/balance only)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 src/auth_check__shd62a83eb3c927277.py
+      - name: Commit auth log
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/kalshi_auth_check_latest.json || true
+          git diff --cached --quiet || git commit -m "auth-check: demo read-only status [skip ci]"
+          git push || true

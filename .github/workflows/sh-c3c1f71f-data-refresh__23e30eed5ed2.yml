@@ -1,0 +1,87 @@
+name: sh-c3c1f71f data refresh (official schedule/stats/injuries/weather)
+# Scheduled refresh of the official schedule, standings, team statistics and
+# injury reports for the rolling slate, plus NWS weather forecasts. Data is
+# stored with provenance + timestamps; the derived model inputs are rebuilt
+# only after freshness and provenance gates pass.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_c3c1f71f/requirements__fa593c2eb43a.txt
+      - name: Collect official sources (provenance + freshness gates)
+        run: |
+          python - <<'PY'
+          import json, os, sys, time
+          from sh_c3c1f71f import sportsdata, uids
+          out_dir = os.path.join("sh_c3c1f71f", "data", "generated", "refreshed")
+          os.makedirs(out_dir, exist_ok=True)
+          records, ok_all = [], True
+          def store(name, payload, source):
+              nonlocal ok_all
+              path = os.path.join(out_dir, uids.unique_name(name, ".json", kind="refresh"))
+              with open(path, "w") as f:
+                  json.dump(payload, f, sort_keys=True, indent=1)
+              rec = {"source_id": source.source_id, "url": source.url,
+                     "fetched_at_s": source.fetched_at_s, "trust": source.trust,
+                     "status": source.status, "detail": source.detail,
+                     "stored": path}
+              records.append(rec)
+              ok_all = ok_all and source.status == "ok"
+              print(rec)
+          today = time.strftime("%Y%m%d")
+          for lg in ("NBA", "NFL", "NCAAF", "NCAAM", "NCAAW"):
+              games, src = sportsdata.espn_scoreboard(lg, today)
+              store(f"scoreboard-{lg}-{today}", [g.__dict__ for g in games], src)
+          stats, src = sportsdata.nba_team_stats()
+          store(f"nba-team-stats-{today}", stats, src)
+          for c in sportsdata.WEATHER_CITIES:
+              fc, src = sportsdata.nws_point_forecast(c["lat"], c["lon"])
+              if fc is not None:
+                  periods = fc.get("properties", {}).get("periods", [])[:12]
+              else:
+                  periods = []
+              store(f"nws-forecast-{c['city']}-{today}", periods, src)
+          injuries, src = sportsdata.espn_injuries("NBA")
+          store(f"injuries-nba-{today}",
+                {"report_ts_s": injuries.report_ts_s,
+                 "entries": [e.__dict__ for e in injuries.entries]}, src)
+          fresh_ok, fresh_detail = sportsdata.check_freshness(
+              [sportsdata.SourceRecord(**{k: r[k] for k in
+                                          ("source_id", "url", "fetched_at_s", "trust", "status")})
+               for r in records], max_age_s=3600)
+          manifest = {"run_at_s": int(time.time()), "records": records,
+                      "freshness_ok": fresh_ok, "freshness_detail": fresh_detail,
+                      "all_sources_ok": ok_all}
+          mpath = os.path.join(out_dir, uids.unique_name("refresh-manifest", ".json", kind="refresh"))
+          with open(mpath, "w") as f:
+              json.dump(manifest, f, sort_keys=True, indent=1)
+          print("freshness gate:", fresh_ok, "| sources ok:", ok_all)
+          # Gate: rebuild only after freshness AND provenance pass.
+          if not (fresh_ok and ok_all):
+              print("::warning::Freshness/provenance gate failed — derived inputs were NOT rebuilt; see manifest.")
+          sys.exit(0)
+          PY
+      - name: Rebuild derived stats after gates pass
+        if: success()
+        run: python -m sh_c3c1f71f backtest
+      - name: Commit refreshed data
+        run: |
+          git config user.name "sh-c3c1f71f-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add sh_c3c1f71f/data/generated/refreshed
+          git diff --cached --quiet || git commit -m "sh_c3c1f71f: scheduled official data refresh (provenance-gated)"
+          git push

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaveHumanity — Research &amp; Demo Trading Lab</title>
+<link rel="stylesheet" href="assets/dashboard_style__sh73693c9f07d024ab.css"></head>
+<body>
+<header><h1>SaveHumanity Research &amp; Trading Lab</h1>
+<p><strong>DEMO ONLY — no real-money trades.</strong> Self-improving research system: simulations → 10 validation gates (≥75% to bet) → sealed ledger → settlement from official finals.</p>
+<p id="injury-banner" class="banner">Injuries: loading revision/retrieval times…</p>
+<p id="meta" class="muted">Loading data…</p></header>
+
+<nav><button data-surface="projection" class="active">PROJECTION surface (safe to publish)</button>
+<button data-surface="bet">BET surface (gated ≥75% + no hard veto)</button>
+<button data-surface="analysis">TRADE ANALYSIS</button></nav>
+
+<main>
+<section id="surface-projection" class="surface">
+ <h2>Projections — headline confidence = estimator disagreement</h2>
+ <p class="muted">The blend is printed underneath, never as the headline. <span id="hca-note"></span></p>
+ <div id="proj-rows"></div>
+</section>
+<section id="surface-bet" class="surface hidden">
+ <h2>Bets — sealed in tamper-evident ledger before tip, settled from official finals</h2>
+ <div id="bet-rows"><p class="muted">No gate-passed bets in the current snapshot. Rejected evaluations with full reasoning are in the Trade Analysis report.</p></div>
+ <h3>Ledger verification</h3><pre id="ledger-status">—</pre>
+ <h3>Recently settled (official finals)</h3><pre id="settled-rows">—</pre>
+</section>
+<section id="surface-analysis" class="surface hidden">
+ <h2>Trade Analysis &amp; Strategy Research</h2>
+ <div id="rankings"></div>
+ <h3>Price jumps ≥ $0.10 (news-search aids — verify articles before citing)</h3><div id="jumps"></div>
+ <h3>Daily parlays (9-of-10 legs, copula-priced)</h3><pre id="parlays">—</pre>
+ <h3>Open questions</h3><ul id="questions"></ul>
+ <h3>Flagged for Review</h3>
+ <p>Limitations, unverified items and tool limits are published openly in
+ <a href="https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/limitations_and_flagged_review__sh511671696d86147b.md">docs/limitations_and_flagged_review__sh511671696d86147b.md</a>.
+ Flagged items never block publication, but they do block staking confidence.</p>
+</section>
+</main>
+<footer class="muted">Sources: ESPN league scoreboard/statistics/injuries feeds · Kalshi demo API (external-api.demo.kalshi.co) · NWS api.weather.gov. Every figure carries retrieved-at timestamps in the data file. <a href="https://github.com/bendiggity33-byte/SaveHumanity/blob/main/SUPREME_MASTER_RESEARCH_LINKS.md">Master links index</a></footer>
+<script src="assets/dashboard_app__sh78276240fe1ac8a1.js"></script>
+</body></html>

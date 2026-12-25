@@ -1,0 +1,10 @@
+[
+  {
+    "idea": "Insufficient settled trades (<30) for reliable gate retirement/promotion decisions.",
+    "evidence": {
+      "settled_n": 0
+    },
+    "action": "Continue demo data collection; treat all current gates as provisional (see Limitations).",
+    "status": "OPEN"
+  }
+]

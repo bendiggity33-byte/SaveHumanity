@@ -1,0 +1,23 @@
+{
+  "dashboard": "arena_11840982/artifacts/dashboard__e48fda3a6bfd.html",
+  "fixture_id": "SYNTHETIC-NOT-OFFICIAL-11840982",
+  "generated_at": "2026-12-25T21:18:48.475872Z",
+  "ledger": {
+    "entries": 7,
+    "errors": [],
+    "head_hash": "5510f8f1932b126d94cb4461976d6a3d0f6671cd7199fc15e088acafd62ecdb1",
+    "valid": true
+  },
+  "limitations": [
+    "Synthetic data is not official or verified.",
+    "Kalshi demo credentials and outbound Kalshi access are unavailable locally.",
+    "No order placement, live settlement, or WebSocket connection was tested."
+  ],
+  "orders_placed": 0,
+  "preregistration_verified": true,
+  "real_money_trades": 0,
+  "report": "arena_11840982/artifacts/trade_analysis__9a3704836f8a.md",
+  "session": "arena-11840982-savehumanity",
+  "source_verified": false,
+  "synthetic": true
+}

@@ -1,0 +1,482 @@
+[
+  {
+    "player": "Jayson Tatum",
+    "team": "BOS",
+    "market": "points",
+    "line": 25.9,
+    "last10": [
+      27.1,
+      26.9,
+      29.1,
+      23.7,
+      21.5,
+      17.7,
+      29.0,
+      29.2,
+      32.2,
+      31.2
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Jaylen Brown",
+    "team": "BOS",
+    "market": "points",
+    "line": 21.6,
+    "last10": [
+      22.1,
+      30.0,
+      22.4,
+      19.7,
+      20.4,
+      20.1,
+      12.1,
+      23.9,
+      24.4,
+      21.3
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Jalen Brunson",
+    "team": "NYK",
+    "market": "points",
+    "line": 24.7,
+    "last10": [
+      22.3,
+      28.2,
+      35.5,
+      26.4,
+      23.5,
+      23.0,
+      25.8,
+      19.4,
+      25.5,
+      26.5
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Karl-Anthony Towns",
+    "team": "NYK",
+    "market": "points",
+    "line": 20.2,
+    "last10": [
+      32.8,
+      27.4,
+      27.9,
+      17.4,
+      25.7,
+      14.9,
+      23.6,
+      24.2,
+      17.1,
+      33.7
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Luka Doncic",
+    "team": "LAL",
+    "market": "points",
+    "line": 27.6,
+    "last10": [
+      33.2,
+      34.4,
+      34.2,
+      28.7,
+      32.1,
+      28.4,
+      33.8,
+      31.1,
+      28.3,
+      34.6
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "LeBron James",
+    "team": "LAL",
+    "market": "points",
+    "line": 23.1,
+    "last10": [
+      28.4,
+      13.4,
+      26.3,
+      20.3,
+      25.3,
+      21.9,
+      32.7,
+      16.2,
+      26.5,
+      35.3
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Stephen Curry",
+    "team": "GSW",
+    "market": "points",
+    "line": 26.3,
+    "last10": [
+      23.1,
+      29.0,
+      29.0,
+      23.9,
+      31.5,
+      28.4,
+      22.4,
+      37.8,
+      32.3,
+      26.8
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Jimmy Butler",
+    "team": "GSW",
+    "market": "points",
+    "line": 18.9,
+    "last10": [
+      17.1,
+      16.3,
+      26.8,
+      19.6,
+      22.8,
+      19.4,
+      23.6,
+      19.8,
+      24.4,
+      19.4
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Shai Gilgeous-Alexander",
+    "team": "OKC",
+    "market": "points",
+    "line": 29.7,
+    "last10": [
+      37.3,
+      32.7,
+      29.8,
+      31.9,
+      32.5,
+      29.7,
+      32.2,
+      33.3,
+      31.8,
+      31.2
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Jalen Williams",
+    "team": "OKC",
+    "market": "points",
+    "line": 20.4,
+    "last10": [
+      18.2,
+      30.7,
+      21.1,
+      17.8,
+      20.1,
+      26.6,
+      18.5,
+      24.3,
+      25.5,
+      25.6
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Anthony Edwards",
+    "team": "MIN",
+    "market": "points",
+    "line": 25.3,
+    "last10": [
+      34.5,
+      23.8,
+      33.0,
+      22.4,
+      24.6,
+      33.4,
+      31.3,
+      26.8,
+      20.2,
+      29.9
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Julius Randle",
+    "team": "MIN",
+    "market": "points",
+    "line": 18.6,
+    "last10": [
+      16.8,
+      15.2,
+      16.7,
+      21.4,
+      8.9,
+      22.0,
+      21.0,
+      17.0,
+      25.6,
+      23.3
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Nikola Jokic",
+    "team": "DEN",
+    "market": "points",
+    "line": 27.4,
+    "last10": [
+      30.9,
+      29.8,
+      28.0,
+      31.8,
+      31.5,
+      33.3,
+      28.9,
+      30.5,
+      30.3,
+      30.2
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Jamal Murray",
+    "team": "DEN",
+    "market": "points",
+    "line": 19.8,
+    "last10": [
+      21.4,
+      11.7,
+      25.9,
+      25.0,
+      27.6,
+      33.9,
+      19.5,
+      21.1,
+      21.4,
+      32.2
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Victor Wembanyama",
+    "team": "SAS",
+    "market": "points",
+    "line": 23.2,
+    "last10": [
+      14.1,
+      27.7,
+      15.7,
+      9.0,
+      12.4,
+      16.3,
+      31.2,
+      19.4,
+      23.3,
+      17.6
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "De'Aaron Fox",
+    "team": "SAS",
+    "market": "points",
+    "line": 20.9,
+    "last10": [
+      25.6,
+      16.7,
+      29.3,
+      17.2,
+      18.4,
+      23.0,
+      22.5,
+      29.8,
+      23.0,
+      16.1
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Tyrese Maxey",
+    "team": "PHI",
+    "market": "points",
+    "line": 24.8,
+    "last10": [
+      23.5,
+      23.4,
+      29.9,
+      28.2,
+      25.7,
+      30.6,
+      23.7,
+      25.6,
+      27.2,
+      33.9
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Paul George",
+    "team": "PHI",
+    "market": "points",
+    "line": 18.3,
+    "last10": [
+      19.2,
+      17.8,
+      13.7,
+      23.8,
+      16.4,
+      21.8,
+      8.8,
+      25.9,
+      12.1,
+      15.3
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Tyler Herro",
+    "team": "MIA",
+    "market": "points",
+    "line": 21.4,
+    "last10": [
+      28.5,
+      15.8,
+      22.5,
+      23.3,
+      17.6,
+      30.0,
+      30.8,
+      12.5,
+      15.2,
+      27.2
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  },
+  {
+    "player": "Bam Adebayo",
+    "team": "MIA",
+    "market": "points",
+    "line": 17.1,
+    "last10": [
+      11.6,
+      16.5,
+      19.3,
+      22.3,
+      17.4,
+      19.1,
+      14.4,
+      25.6,
+      15.9,
+      20.4
+    ],
+    "source_url": "https://www.nba.com/stats/players/boxscores",
+    "_meta": {
+      "status": "SYNTHETIC_FIXTURE",
+      "warning": "Generated placeholder values for pipeline validation. NOT official statistics. Replace with the official feed named in source_url before drawing any conclusion.",
+      "generated_by": "tools/make_fixtures.py"
+    }
+  }
+]

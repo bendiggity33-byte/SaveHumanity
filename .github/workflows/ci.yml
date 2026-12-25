@@ -1,0 +1,28 @@
+name: CI — tests (no Kalshi/secrets needed)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Run test suite
+        run: python -m pytest tests/ -q
+      - name: Offline seed pipeline smoke run
+        run: |
+          python -m savehumanity.pipeline --mode seed > /tmp/pipeline-summary.json
+          python -c "import json; d=json.load(open('/tmp/pipeline-summary.json')); assert d['signals']>0 and d['bets']==0 and not d['errors'], d; print('seed pipeline OK:', d['signals'], 'signals, provenance correctly blocks bets')"
+      - name: Upload dashboard preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-docs
+          path: docs/

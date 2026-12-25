@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "purpose": "OFFLINE VERIFICATION FIXTURE ONLY. Synthetic/illustrative inputs so the full pipeline (simulate -> gates -> ledger -> paper trade -> settle -> report) can be tested end-to-end in sandboxes without network. Values are NOT official statistics and NOT real results. Live mode (cli run-demo --live / workflows) replaces this with ESPN/BRef/Kalshi data carrying source URLs + hashes.",
+    "source_label": "SEED_FIXTURE_SYNTHETIC"
+  },
+  "matchups": [
+    {
+      "sport": "NBA", "game_id": "seed-nba-001", "game_date": "2026-12-26",
+      "ticker": "KXNBAGAME-SEED001-BOS", "market_home_prob": 0.62, "market_price_cents": 58, "spread_cents": 2,
+      "home": {"name": "Boston Celtics", "avg_points_for": 120.4, "avg_points_against": 110.2, "games_played": 30, "wins": 22, "losses": 8, "pace_possessions": 99.5},
+      "away": {"name": "New York Knicks", "avg_points_for": 114.8, "avg_points_against": 110.9, "games_played": 30, "wins": 19, "losses": 11, "pace_possessions": 98.0},
+      "side_team": "Boston Celtics",
+      "final": {"home_score": 118, "away_score": 109, "quarters": [30, 32, 28, 28, 29, 27, 27, 26]}
+    },
+    {
+      "sport": "NBA", "game_id": "seed-nba-002", "game_date": "2026-12-26",
+      "ticker": "KXNBAGAME-SEED002-DEN", "market_home_prob": 0.55, "market_price_cents": 57, "spread_cents": 4,
+      "home": {"name": "Denver Nuggets", "avg_points_for": 118.1, "avg_points_against": 112.6, "games_played": 29, "wins": 18, "losses": 11, "pace_possessions": 99.0},
+      "away": {"name": "Minnesota Timberwolves", "avg_points_for": 111.0, "avg_points_against": 108.4, "games_played": 29, "wins": 17, "losses": 12, "pace_possessions": 97.5},
+      "side_team": "Denver Nuggets",
+      "final": {"home_score": 104, "away_score": 112, "quarters": [27, 30, 24, 23, 28, 26, 24, 28]}
+    },
+    {
+      "sport": "WBB", "game_id": "seed-wbb-001", "game_date": "2026-12-26",
+      "ticker": "KXWBB-SEED001-UCONN", "market_home_prob": 0.71, "market_price_cents": 66, "spread_cents": 3,
+      "home": {"name": "UConn Women", "avg_points_for": 82.0, "avg_points_against": 62.0, "games_played": 12, "wins": 11, "losses": 1, "pace_possessions": 72.0},
+      "away": {"name": "South Carolina Women", "avg_points_for": 78.0, "avg_points_against": 64.0, "games_played": 12, "wins": 10, "losses": 2, "pace_possessions": 70.0},
+      "side_team": "UConn Women",
+      "final": {"home_score": 76, "away_score": 71, "quarters": [20, 18, 19, 19, 18, 18, 20, 15]}
+    }
+  ],
+  "players": [
+    {"name": "Seed Guard A", "team": "Boston Celtics", "sport": "NBA", "stat": "points", "line": 24.5,
+     "season_values": [31, 27, 29, 26, 33, 25, 28, 30, 26, 29, 27, 31, 24, 28],
+     "career_values": [26, 24, 28, 25, 27, 23, 29, 26, 25, 28]},
+    {"name": "Seed Wing B", "team": "Denver Nuggets", "sport": "NBA", "stat": "points", "line": 21.5,
+     "season_values": [24, 28, 22, 26, 23, 29, 25, 22, 27, 24, 26, 23],
+     "career_values": [22, 21, 24, 23, 25, 22, 20, 24, 23, 26]},
+    {"name": "Seed Cold C", "team": "New York Knicks", "sport": "NBA", "stat": "points", "line": 27.5,
+     "season_values": [24, 31, 22, 29, 25, 33, 21, 28, 26, 30, 23, 27],
+     "career_values": [25, 26, 24, 28, 25, 27, 26, 24, 25, 26]}
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "session": "arena-cb64aa44-savehumanity",
+  "branch": "arena/cb64aa44-savehumanity",
+  "generated_at_date_utc": "2026-12-25",
+  "scope": "research-only provenance catalog; no trading or shared-output integration",
+  "verification_status_meaning": {
+    "FETCHED_OFFICIAL": "Publisher page/documentation retrieved and relevant content inspected; not independent reconciliation of every dynamic value",
+    "FETCH_FAILED": "Retrieval attempt failed; source is flagged",
+    "NOT_COLLECTED": "No dataset or connection result was collected"
+  },
+  "sources": [
+    {
+      "id": "KALSHI-ENV",
+      "url": "https://docs.kalshi.com/getting_started/api_environments",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Demo GET reads use external-api-read.demo.kalshi.co",
+        "Demo writes use external-api.demo.kalshi.co",
+        "Demo WebSocket uses external-api-ws.demo.kalshi.co",
+        "Shared demo hosts remain documented for compatibility"
+      ],
+      "connection_tested": false,
+      "content_sha256": null
+    },
+    {
+      "id": "KALSHI-AUTH",
+      "url": "https://docs.kalshi.com/getting_started/api_keys",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Ed25519 signs the pre-sign text directly",
+        "Timestamp is milliseconds",
+        "Query parameters are excluded from the signed path",
+        "Documented timestamp tolerance is 30 seconds"
+      ],
+      "connection_tested": false,
+      "content_sha256": null
+    },
+    {
+      "id": "KALSHI-AUTH-QUICKSTART",
+      "url": "https://docs.kalshi.com/getting_started/quick_start_authenticated_requests",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Authenticated headers are KALSHI-ACCESS-KEY, KALSHI-ACCESS-TIMESTAMP, and KALSHI-ACCESS-SIGNATURE"
+      ],
+      "connection_tested": false,
+      "content_sha256": null
+    },
+    {
+      "id": "KALSHI-WS",
+      "url": "https://docs.kalshi.com/getting_started/quick_start_websockets",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "WebSocket handshake signs timestamp + GET + /trade-api/ws/v2",
+        "Public market channels still require an authenticated session",
+        "Subscriptions must be restored after reconnect"
+      ],
+      "connection_tested": false,
+      "content_sha256": null
+    },
+    {
+      "id": "KALSHI-RATE",
+      "url": "https://docs.kalshi.com/getting_started/rate_limits",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Authenticated requests use token budgets",
+        "Balance has a separate endpoint bucket",
+        "429 responses require backoff"
+      ],
+      "connection_tested": false,
+      "content_sha256": null
+    },
+    {
+      "id": "KALSHI-ORDER",
+      "url": "https://docs.kalshi.com/api-reference/orders/create-order-v2",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Current event-order write path is /trade-api/v2/portfolio/events/orders",
+        "Legacy write endpoints are documented as removed",
+        "201 acceptance is not a fill; remaining_count must be checked"
+      ],
+      "connection_tested": false,
+      "order_placed": false,
+      "content_sha256": null
+    },
+    {
+      "id": "KALSHI-ORDER-QUICKSTART",
+      "url": "https://docs.kalshi.com/getting_started/quick_start_create_order",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "client_order_id is recommended for deduplication",
+        "A retry is not reliably idempotent after fill, cancellation, or expiry"
+      ],
+      "connection_tested": false,
+      "order_placed": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NBA-FAQ",
+      "url": "https://www.nba.com/stats/help/faq",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Base statistics update in real time",
+        "Advanced statistics update 10-15 minutes after a game",
+        "NBA FAQ says stats are not available for download for academic or personal use"
+      ],
+      "connection_tested": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NBA-TEAM-TRAD",
+      "url": "https://www.nba.com/stats/teams/traditional",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official traditional team table was reachable"],
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NBA-TEAM-OPP",
+      "url": "https://www.nba.com/stats/teams/opponent",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official opponent team table was reachable"],
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NBA-TEAM-ADV",
+      "url": "https://www.nba.com/stats/teams/advanced",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official advanced team table was reachable"],
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NBA-PLAYERS",
+      "url": "https://www.nba.com/stats/players/traditional",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official player traditional table was reachable"],
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NFL-STATS",
+      "url": "https://www.nfl.com/stats/",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official player statistics page was reachable"],
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NFL-SCHEDULE",
+      "url": "https://www.nfl.com/schedules/",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Official schedule page was reachable",
+        "FINAL and Live entries were both present at retrieval"
+      ],
+      "settled_games_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NFL-NGS",
+      "url": "https://operations.nfl.com/gameday/technology/nfl-next-gen-stats",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "NFL documents tracking at 10 samples per second",
+        "More than 200 derived data points per play are described"
+      ],
+      "raw_tracking_access_verified": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NFL-INJ",
+      "url": "https://www.nfl.com/injuries/",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Official injury report page displayed report dates/times and statuses"
+      ],
+      "pdf_archive_verified": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NCAA-FB",
+      "url": "https://www.ncaa.com/stats/football/fbs/current/team/24",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Category-specific official football stats page was reachable",
+        "Page displayed a last-updated label"
+      ],
+      "base_category_url_status": "FETCH_FAILED",
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NCAA-MBB",
+      "url": "https://www.ncaa.com/stats/basketball-men/d1",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official men's basketball stats page was reachable"],
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NCAA-WBB",
+      "url": "https://www.ncaa.com/stats/basketball-women/d1",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official women's basketball stats page was reachable"],
+      "normalized_dataset_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NCAA-STATS-ROOT",
+      "url": "https://stats.ncaa.org/",
+      "status": "FETCH_FAILED",
+      "error": "HTTP 500",
+      "content_sha256": null
+    },
+    {
+      "id": "NCAA-STATS-TEAM",
+      "url": "https://stats.ncaa.org/teams/588969",
+      "status": "FETCH_FAILED",
+      "error": "HTTP 500",
+      "content_sha256": null
+    },
+    {
+      "id": "NWS-API",
+      "url": "https://www.weather.gov/documentation/services-web-api",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "NWS API provides forecasts, alerts, and observations",
+        "An identifying User-Agent is required",
+        "Rate limits apply"
+      ],
+      "live_weather_snapshot_collected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "NOAA",
+      "url": "https://www.noaa.gov/",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["Official NOAA portal was reachable"],
+      "specific_historical_dataset_selected": false,
+      "content_sha256": null
+    },
+    {
+      "id": "GH-SECRETS",
+      "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["GitHub documents repository, environment, and organization secrets"],
+      "repository_secret_list_attempt": "HTTP 403",
+      "secret_values_read": false,
+      "content_sha256": null
+    },
+    {
+      "id": "GH-PROJECTS",
+      "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": ["GitHub Projects can track issues and pull requests"],
+      "graphql_projects_v2_count": 0,
+      "gh_cli_project_command_available": false,
+      "content_sha256": null
+    },
+    {
+      "id": "REPO",
+      "url": "https://github.com/bendiggity33-byte/SaveHumanity",
+      "status": "FETCHED_OFFICIAL",
+      "verified_facts": [
+        "Repository is public",
+        "Authenticated user has admin permission"
+      ],
+      "content_sha256": null
+    }
+  ],
+  "requested_kalshi_categories": {
+    "status": "NOT_COLLECTED",
+    "categories": [
+      "weather",
+      "culture",
+      "crypto",
+      "elections",
+      "politics",
+      "tech_and_science",
+      "mentions",
+      "economics",
+      "commodities",
+      "finance",
+      "companies",
+      "perps",
+      "invest"
+    ],
+    "note": "No market catalog was retrieved; category existence, prices, and opportunities are unconfirmed."
+  },
+  "execution": {
+    "environment": "none",
+    "real_money_trades": 0,
+    "demo_trades": 0,
+    "orders_placed": 0,
+    "portfolio_read": false,
+    "authentication_check": "not_attempted_no_credentials_or_verified_egress"
+  },
+  "research_results": {
+    "simulations_run": 0,
+    "validation_gates_passed": 0,
+    "verified_trades": [],
+    "roi": null,
+    "correlations": {},
+    "note": "No synthetic or invented performance results are included."
+  },
+  "limitations": [
+    "No Kalshi connection or authentication check was performed",
+    "No Actions secret values were read; metadata listing was denied",
+    "No GitHub Projects board existed at verification",
+    "NBA download terms require review",
+    "NCAA archive endpoints returned HTTP 500",
+    "No official final-result/quarter-score feed was collected",
+    "No complete injury PDF archive was verified",
+    "No arena-coordinate table or complete career game-log dataset was collected",
+    "Shared outputs remain owned by other active agent claims"
+  ]
+}

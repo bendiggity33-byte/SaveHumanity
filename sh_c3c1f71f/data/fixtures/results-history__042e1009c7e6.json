@@ -1,0 +1,5224 @@
+{
+ "games": [
+  {
+   "away": "PHI",
+   "away_score": 116,
+   "date": "2026-11-25",
+   "home": "LAL",
+   "home_score": 110,
+   "league": "NBA",
+   "market_close_c": 65,
+   "quarter_scores": [
+    [
+     27,
+     32
+    ],
+    [
+     28,
+     22
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     26,
+     31
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OKC",
+   "away_score": 121,
+   "date": "2026-11-25",
+   "home": "BOS",
+   "home_score": 115,
+   "league": "NBA",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     33,
+     33
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     28,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DAL",
+   "away_score": 37,
+   "date": "2026-11-25",
+   "home": "BUF",
+   "home_score": 14,
+   "league": "NFL",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     5,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "ALA",
+   "away_score": 41,
+   "date": "2026-11-25",
+   "home": "OSU",
+   "home_score": 32,
+   "league": "NCAAF",
+   "market_close_c": 49,
+   "quarter_scores": [
+    [
+     6,
+     11
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     11,
+     17
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 78,
+   "date": "2026-11-25",
+   "home": "UCON",
+   "home_score": 80,
+   "league": "NCAAM",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     22,
+     23
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     17,
+     15
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 63,
+   "date": "2026-11-25",
+   "home": "UCONW",
+   "home_score": 83,
+   "league": "NCAAW",
+   "market_close_c": 58,
+   "quarter_scores": [
+    [
+     19,
+     16
+    ],
+    [
+     18,
+     11
+    ],
+    [
+     18,
+     17
+    ],
+    [
+     17,
+     13
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHI",
+   "away_score": 118,
+   "date": "2026-11-26",
+   "home": "MIL",
+   "home_score": 109,
+   "league": "NBA",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     26,
+     29
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     27,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MIL",
+   "away_score": 119,
+   "date": "2026-11-26",
+   "home": "NYK",
+   "home_score": 111,
+   "league": "NBA",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     33,
+     26
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     29,
+     32
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BUF",
+   "away_score": 27,
+   "date": "2026-11-26",
+   "home": "SF",
+   "home_score": 25,
+   "league": "NFL",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     3,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 21,
+   "date": "2026-11-26",
+   "home": "GEO",
+   "home_score": 42,
+   "league": "NCAAF",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     8,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     17,
+     6
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 88,
+   "date": "2026-11-26",
+   "home": "KAN",
+   "home_score": 74,
+   "league": "NCAAM",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     19,
+     18
+    ],
+    [
+     26,
+     25
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     16,
+     26
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 74,
+   "date": "2026-11-26",
+   "home": "SC",
+   "home_score": 73,
+   "league": "NCAAW",
+   "market_close_c": 58,
+   "quarter_scores": [
+    [
+     22,
+     21
+    ],
+    [
+     15,
+     13
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     12,
+     19
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BOS",
+   "away_score": 109,
+   "date": "2026-11-27",
+   "home": "MIL",
+   "home_score": 123,
+   "league": "NBA",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     33,
+     25
+    ],
+    [
+     31,
+     23
+    ],
+    [
+     30,
+     23
+    ],
+    [
+     33,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 118,
+   "date": "2026-11-27",
+   "home": "NYK",
+   "home_score": 111,
+   "league": "NBA",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     28,
+     30
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     31,
+     31
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SF",
+   "away_score": 27,
+   "date": "2026-11-27",
+   "home": "KC",
+   "home_score": 28,
+   "league": "NFL",
+   "market_close_c": 62,
+   "quarter_scores": [
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OSU",
+   "away_score": 34,
+   "date": "2026-11-27",
+   "home": "MICH",
+   "home_score": 31,
+   "league": "NCAAF",
+   "market_close_c": 49,
+   "quarter_scores": [
+    [
+     4,
+     13
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 88,
+   "date": "2026-11-27",
+   "home": "HOU",
+   "home_score": 69,
+   "league": "NCAAM",
+   "market_close_c": 48,
+   "quarter_scores": [
+    [
+     18,
+     18
+    ],
+    [
+     15,
+     31
+    ],
+    [
+     26,
+     21
+    ],
+    [
+     14,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 62,
+   "date": "2026-11-27",
+   "home": "UCONW",
+   "home_score": 83,
+   "league": "NCAAW",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     22,
+     10
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     20,
+     14
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BOS",
+   "away_score": 111,
+   "date": "2026-11-28",
+   "home": "PHI",
+   "home_score": 119,
+   "league": "NBA",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     29,
+     24
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     30,
+     24
+    ],
+    [
+     27,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MIL",
+   "away_score": 116,
+   "date": "2026-11-28",
+   "home": "BOS",
+   "home_score": 117,
+   "league": "NBA",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     26,
+     32
+    ],
+    [
+     33,
+     29
+    ],
+    [
+     26,
+     31
+    ],
+    [
+     32,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 18,
+   "date": "2026-11-28",
+   "home": "DAL",
+   "home_score": 34,
+   "league": "NFL",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     15,
+     6
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "ALA",
+   "away_score": 36,
+   "date": "2026-11-28",
+   "home": "GEO",
+   "home_score": 35,
+   "league": "NCAAF",
+   "market_close_c": 46,
+   "quarter_scores": [
+    [
+     15,
+     9
+    ],
+    [
+     13,
+     4
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     10,
+     12
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCON",
+   "away_score": 69,
+   "date": "2026-11-28",
+   "home": "HOU",
+   "home_score": 86,
+   "league": "NCAAM",
+   "market_close_c": 51,
+   "quarter_scores": [
+    [
+     19,
+     11
+    ],
+    [
+     23,
+     15
+    ],
+    [
+     21,
+     16
+    ],
+    [
+     15,
+     12
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SC",
+   "away_score": 83,
+   "date": "2026-11-28",
+   "home": "IOWA",
+   "home_score": 65,
+   "league": "NCAAW",
+   "market_close_c": 67,
+   "quarter_scores": [
+    [
+     20,
+     24
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 127,
+   "date": "2026-11-29",
+   "home": "LAL",
+   "home_score": 100,
+   "league": "NBA",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     30,
+     35
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     23,
+     31
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BOS",
+   "away_score": 120,
+   "date": "2026-11-29",
+   "home": "OKC",
+   "home_score": 116,
+   "league": "NBA",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     31,
+     29
+    ],
+    [
+     33,
+     30
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     28,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DAL",
+   "away_score": 23,
+   "date": "2026-11-29",
+   "home": "SF",
+   "home_score": 27,
+   "league": "NFL",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     10,
+     4
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 39,
+   "date": "2026-11-29",
+   "home": "GEO",
+   "home_score": 24,
+   "league": "NCAAF",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     10,
+     9
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 81,
+   "date": "2026-11-29",
+   "home": "DUKE",
+   "home_score": 78,
+   "league": "NCAAM",
+   "market_close_c": 77,
+   "quarter_scores": [
+    [
+     22,
+     20
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     22,
+     22
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 69,
+   "date": "2026-11-29",
+   "home": "SC",
+   "home_score": 79,
+   "league": "NCAAW",
+   "market_close_c": 52,
+   "quarter_scores": [
+    [
+     20,
+     17
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     21,
+     13
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 104,
+   "date": "2026-11-30",
+   "home": "NYK",
+   "home_score": 124,
+   "league": "NBA",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     30,
+     24
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     39,
+     23
+    ],
+    [
+     30,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BOS",
+   "away_score": 112,
+   "date": "2026-11-30",
+   "home": "DEN",
+   "home_score": 123,
+   "league": "NBA",
+   "market_close_c": 67,
+   "quarter_scores": [
+    [
+     28,
+     36
+    ],
+    [
+     33,
+     27
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     28,
+     26
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 32,
+   "date": "2026-11-30",
+   "home": "SF",
+   "home_score": 22,
+   "league": "NFL",
+   "market_close_c": 47,
+   "quarter_scores": [
+    [
+     8,
+     5
+    ],
+    [
+     2,
+     11
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     5,
+     8
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 33,
+   "date": "2026-11-30",
+   "home": "MICH",
+   "home_score": 30,
+   "league": "NCAAF",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     6,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     2,
+     15
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 84,
+   "date": "2026-11-30",
+   "home": "HOU",
+   "home_score": 75,
+   "league": "NCAAM",
+   "market_close_c": 46,
+   "quarter_scores": [
+    [
+     17,
+     24
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     17,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCONW",
+   "away_score": 72,
+   "date": "2026-11-30",
+   "home": "LSU",
+   "home_score": 73,
+   "league": "NCAAW",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     25,
+     21
+    ],
+    [
+     23,
+     13
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     20,
+     19
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 109,
+   "date": "2026-12-01",
+   "home": "PHI",
+   "home_score": 117,
+   "league": "NBA",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     26,
+     28
+    ],
+    [
+     27,
+     24
+    ],
+    [
+     28,
+     21
+    ],
+    [
+     30,
+     25
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "NYK",
+   "away_score": 115,
+   "date": "2026-12-01",
+   "home": "LAL",
+   "home_score": 116,
+   "league": "NBA",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     29,
+     31
+    ],
+    [
+     27,
+     31
+    ],
+    [
+     31,
+     26
+    ],
+    [
+     28,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BUF",
+   "away_score": 23,
+   "date": "2026-12-01",
+   "home": "DAL",
+   "home_score": 28,
+   "league": "NFL",
+   "market_close_c": 48,
+   "quarter_scores": [
+    [
+     5,
+     11
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 50,
+   "date": "2026-12-01",
+   "home": "OSU",
+   "home_score": 18,
+   "league": "NCAAF",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     5,
+     12
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 76,
+   "date": "2026-12-01",
+   "home": "KAN",
+   "home_score": 81,
+   "league": "NCAAM",
+   "market_close_c": 71,
+   "quarter_scores": [
+    [
+     22,
+     17
+    ],
+    [
+     26,
+     21
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     27,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 70,
+   "date": "2026-12-01",
+   "home": "SC",
+   "home_score": 78,
+   "league": "NCAAW",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     18,
+     15
+    ],
+    [
+     27,
+     15
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     19,
+     16
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 119,
+   "date": "2026-12-02",
+   "home": "BOS",
+   "home_score": 112,
+   "league": "NBA",
+   "market_close_c": 52,
+   "quarter_scores": [
+    [
+     28,
+     26
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     30,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 118,
+   "date": "2026-12-02",
+   "home": "MIL",
+   "home_score": 111,
+   "league": "NBA",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     25,
+     24
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     30,
+     32
+    ],
+    [
+     25,
+     26
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BUF",
+   "away_score": 37,
+   "date": "2026-12-02",
+   "home": "KC",
+   "home_score": 18,
+   "league": "NFL",
+   "market_close_c": 51,
+   "quarter_scores": [
+    [
+     6,
+     9
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     4,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 37,
+   "date": "2026-12-02",
+   "home": "OSU",
+   "home_score": 31,
+   "league": "NCAAF",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     10,
+     9
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     7,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCON",
+   "away_score": 72,
+   "date": "2026-12-02",
+   "home": "DUKE",
+   "home_score": 88,
+   "league": "NCAAM",
+   "market_close_c": 62,
+   "quarter_scores": [
+    [
+     24,
+     17
+    ],
+    [
+     26,
+     19
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     21,
+     17
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SC",
+   "away_score": 80,
+   "date": "2026-12-02",
+   "home": "LSU",
+   "home_score": 67,
+   "league": "NCAAW",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     13,
+     24
+    ],
+    [
+     12,
+     23
+    ],
+    [
+     13,
+     23
+    ],
+    [
+     16,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 119,
+   "date": "2026-12-03",
+   "home": "NYK",
+   "home_score": 115,
+   "league": "NBA",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     32,
+     32
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     28,
+     31
+    ],
+    [
+     29,
+     34
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 117,
+   "date": "2026-12-03",
+   "home": "BOS",
+   "home_score": 114,
+   "league": "NBA",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     27,
+     26
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     30,
+     32
+    ],
+    [
+     24,
+     24
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 8,
+   "date": "2026-12-03",
+   "home": "SF",
+   "home_score": 46,
+   "league": "NFL",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     8,
+     0
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     13,
+     2
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OSU",
+   "away_score": 34,
+   "date": "2026-12-03",
+   "home": "MICH",
+   "home_score": 31,
+   "league": "NCAAF",
+   "market_close_c": 49,
+   "quarter_scores": [
+    [
+     9,
+     12
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 79,
+   "date": "2026-12-03",
+   "home": "DUKE",
+   "home_score": 83,
+   "league": "NCAAM",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     22,
+     15
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     24,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCONW",
+   "away_score": 70,
+   "date": "2026-12-03",
+   "home": "SC",
+   "home_score": 80,
+   "league": "NCAAW",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     27,
+     13
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     18,
+     12
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 108,
+   "date": "2026-12-04",
+   "home": "BOS",
+   "home_score": 128,
+   "league": "NBA",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     32,
+     28
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     30,
+     28
+    ],
+    [
+     33,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OKC",
+   "away_score": 111,
+   "date": "2026-12-04",
+   "home": "PHX",
+   "home_score": 121,
+   "league": "NBA",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     29,
+     30
+    ],
+    [
+     30,
+     33
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     27,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 20,
+   "date": "2026-12-04",
+   "home": "BUF",
+   "home_score": 36,
+   "league": "NFL",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     8,
+     4
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OSU",
+   "away_score": 29,
+   "date": "2026-12-04",
+   "home": "GEO",
+   "home_score": 39,
+   "league": "NCAAF",
+   "market_close_c": 49,
+   "quarter_scores": [
+    [
+     8,
+     6
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 77,
+   "date": "2026-12-04",
+   "home": "KAN",
+   "home_score": 85,
+   "league": "NCAAM",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     22,
+     18
+    ],
+    [
+     24,
+     19
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     19,
+     12
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCONW",
+   "away_score": 70,
+   "date": "2026-12-04",
+   "home": "LSU",
+   "home_score": 75,
+   "league": "NCAAW",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     22,
+     13
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     16,
+     14
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHI",
+   "away_score": 112,
+   "date": "2026-12-05",
+   "home": "NYK",
+   "home_score": 115,
+   "league": "NBA",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     27,
+     25
+    ],
+    [
+     33,
+     24
+    ],
+    [
+     33,
+     30
+    ],
+    [
+     26,
+     25
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHI",
+   "away_score": 106,
+   "date": "2026-12-05",
+   "home": "PHX",
+   "home_score": 119,
+   "league": "NBA",
+   "market_close_c": 68,
+   "quarter_scores": [
+    [
+     32,
+     32
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     32,
+     24
+    ],
+    [
+     28,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 23,
+   "date": "2026-12-05",
+   "home": "BUF",
+   "home_score": 32,
+   "league": "NFL",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 36,
+   "date": "2026-12-05",
+   "home": "MICH",
+   "home_score": 27,
+   "league": "NCAAF",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     3,
+     12
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     12
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 87,
+   "date": "2026-12-05",
+   "home": "DUKE",
+   "home_score": 75,
+   "league": "NCAAM",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     22,
+     19
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     19,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 86,
+   "date": "2026-12-05",
+   "home": "SC",
+   "home_score": 62,
+   "league": "NCAAW",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     12,
+     21
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     16,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 112,
+   "date": "2026-12-06",
+   "home": "PHI",
+   "home_score": 118,
+   "league": "NBA",
+   "market_close_c": 49,
+   "quarter_scores": [
+    [
+     35,
+     33
+    ],
+    [
+     31,
+     29
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     31,
+     23
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 118,
+   "date": "2026-12-06",
+   "home": "OKC",
+   "home_score": 119,
+   "league": "NBA",
+   "market_close_c": 48,
+   "quarter_scores": [
+    [
+     27,
+     29
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     31,
+     29
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 17,
+   "date": "2026-12-06",
+   "home": "DAL",
+   "home_score": 35,
+   "league": "NFL",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     8,
+     7
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 34,
+   "date": "2026-12-06",
+   "home": "OSU",
+   "home_score": 35,
+   "league": "NCAAF",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     10,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     12,
+     14
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 73,
+   "date": "2026-12-06",
+   "home": "HOU",
+   "home_score": 86,
+   "league": "NCAAM",
+   "market_close_c": 44,
+   "quarter_scores": [
+    [
+     19,
+     24
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     19,
+     16
+    ],
+    [
+     24,
+     21
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCONW",
+   "away_score": 70,
+   "date": "2026-12-06",
+   "home": "SC",
+   "home_score": 80,
+   "league": "NCAAW",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     24,
+     17
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 120,
+   "date": "2026-12-07",
+   "home": "PHI",
+   "home_score": 110,
+   "league": "NBA",
+   "market_close_c": 45,
+   "quarter_scores": [
+    [
+     27,
+     33
+    ],
+    [
+     29,
+     27
+    ],
+    [
+     30,
+     29
+    ],
+    [
+     23,
+     33
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MIL",
+   "away_score": 101,
+   "date": "2026-12-07",
+   "home": "PHI",
+   "home_score": 126,
+   "league": "NBA",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     26,
+     27
+    ],
+    [
+     35,
+     29
+    ],
+    [
+     33,
+     24
+    ],
+    [
+     30,
+     25
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 21,
+   "date": "2026-12-07",
+   "home": "DAL",
+   "home_score": 31,
+   "league": "NFL",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     9,
+     1
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 22,
+   "date": "2026-12-07",
+   "home": "GEO",
+   "home_score": 41,
+   "league": "NCAAF",
+   "market_close_c": 58,
+   "quarter_scores": [
+    [
+     9,
+     7
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     11,
+     5
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 67,
+   "date": "2026-12-07",
+   "home": "KAN",
+   "home_score": 90,
+   "league": "NCAAM",
+   "market_close_c": 70,
+   "quarter_scores": [
+    [
+     22,
+     18
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     23,
+     18
+    ],
+    [
+     19,
+     14
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SC",
+   "away_score": 74,
+   "date": "2026-12-07",
+   "home": "UCONW",
+   "home_score": 76,
+   "league": "NCAAW",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     19,
+     17
+    ],
+    [
+     18,
+     21
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     25,
+     15
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 108,
+   "date": "2026-12-08",
+   "home": "MIL",
+   "home_score": 121,
+   "league": "NBA",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     32,
+     26
+    ],
+    [
+     34,
+     28
+    ],
+    [
+     32,
+     30
+    ],
+    [
+     30,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MIL",
+   "away_score": 113,
+   "date": "2026-12-08",
+   "home": "PHX",
+   "home_score": 114,
+   "league": "NBA",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     30,
+     32
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     31,
+     25
+    ],
+    [
+     30,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BUF",
+   "away_score": 35,
+   "date": "2026-12-08",
+   "home": "KC",
+   "home_score": 21,
+   "league": "NFL",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     9,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     4,
+     13
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 37,
+   "date": "2026-12-08",
+   "home": "OSU",
+   "home_score": 28,
+   "league": "NCAAF",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     10,
+     4
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 78,
+   "date": "2026-12-08",
+   "home": "DUKE",
+   "home_score": 81,
+   "league": "NCAAM",
+   "market_close_c": 68,
+   "quarter_scores": [
+    [
+     21,
+     18
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     16,
+     22
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SC",
+   "away_score": 64,
+   "date": "2026-12-08",
+   "home": "LSU",
+   "home_score": 83,
+   "league": "NCAAW",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     21,
+     20
+    ],
+    [
+     23,
+     14
+    ],
+    [
+     21,
+     16
+    ],
+    [
+     22,
+     23
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 115,
+   "date": "2026-12-09",
+   "home": "MIL",
+   "home_score": 113,
+   "league": "NBA",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     24,
+     31
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     28,
+     29
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 116,
+   "date": "2026-12-09",
+   "home": "DEN",
+   "home_score": 117,
+   "league": "NBA",
+   "market_close_c": 62,
+   "quarter_scores": [
+    [
+     30,
+     34
+    ],
+    [
+     25,
+     23
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     32,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DAL",
+   "away_score": 23,
+   "date": "2026-12-09",
+   "home": "SF",
+   "home_score": 26,
+   "league": "NFL",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     9,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 24,
+   "date": "2026-12-09",
+   "home": "OSU",
+   "home_score": 44,
+   "league": "NCAAF",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     12,
+     6
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     17,
+     6
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 81,
+   "date": "2026-12-09",
+   "home": "UCON",
+   "home_score": 79,
+   "league": "NCAAM",
+   "market_close_c": 52,
+   "quarter_scores": [
+    [
+     18,
+     14
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     17,
+     23
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 77,
+   "date": "2026-12-09",
+   "home": "SC",
+   "home_score": 71,
+   "league": "NCAAW",
+   "market_close_c": 51,
+   "quarter_scores": [
+    [
+     17,
+     11
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MIL",
+   "away_score": 113,
+   "date": "2026-12-10",
+   "home": "PHX",
+   "home_score": 114,
+   "league": "NBA",
+   "market_close_c": 65,
+   "quarter_scores": [
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     28
+    ],
+    [
+     31,
+     25
+    ],
+    [
+     30,
+     31
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "NYK",
+   "away_score": 119,
+   "date": "2026-12-10",
+   "home": "LAL",
+   "home_score": 111,
+   "league": "NBA",
+   "market_close_c": 65,
+   "quarter_scores": [
+    [
+     26,
+     29
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     31,
+     32
+    ],
+    [
+     31,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BUF",
+   "away_score": 24,
+   "date": "2026-12-10",
+   "home": "DAL",
+   "home_score": 27,
+   "league": "NFL",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 32,
+   "date": "2026-12-10",
+   "home": "ALA",
+   "home_score": 36,
+   "league": "NCAAF",
+   "market_close_c": 67,
+   "quarter_scores": [
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     13,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCON",
+   "away_score": 77,
+   "date": "2026-12-10",
+   "home": "HOU",
+   "home_score": 78,
+   "league": "NCAAM",
+   "market_close_c": 47,
+   "quarter_scores": [
+    [
+     22,
+     13
+    ],
+    [
+     23,
+     20
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     17,
+     24
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SC",
+   "away_score": 66,
+   "date": "2026-12-10",
+   "home": "LSU",
+   "home_score": 81,
+   "league": "NCAAW",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     22,
+     16
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     16,
+     13
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 102,
+   "date": "2026-12-11",
+   "home": "LAL",
+   "home_score": 130,
+   "league": "NBA",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     33,
+     27
+    ],
+    [
+     39,
+     27
+    ],
+    [
+     32,
+     23
+    ],
+    [
+     36,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "NYK",
+   "away_score": 111,
+   "date": "2026-12-11",
+   "home": "DEN",
+   "home_score": 123,
+   "league": "NBA",
+   "market_close_c": 62,
+   "quarter_scores": [
+    [
+     27,
+     27
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     35,
+     26
+    ],
+    [
+     31,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SF",
+   "away_score": 20,
+   "date": "2026-12-11",
+   "home": "DAL",
+   "home_score": 29,
+   "league": "NFL",
+   "market_close_c": 64,
+   "quarter_scores": [
+    [
+     9,
+     8
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 36,
+   "date": "2026-12-11",
+   "home": "OSU",
+   "home_score": 32,
+   "league": "NCAAF",
+   "market_close_c": 64,
+   "quarter_scores": [
+    [
+     10,
+     4
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     7,
+     14
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 65,
+   "date": "2026-12-11",
+   "home": "KAN",
+   "home_score": 92,
+   "league": "NCAAM",
+   "market_close_c": 71,
+   "quarter_scores": [
+    [
+     18,
+     14
+    ],
+    [
+     29,
+     17
+    ],
+    [
+     26,
+     18
+    ],
+    [
+     24,
+     22
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCONW",
+   "away_score": 72,
+   "date": "2026-12-11",
+   "home": "SC",
+   "home_score": 78,
+   "league": "NCAAW",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     23,
+     22
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     17,
+     16
+    ],
+    [
+     20,
+     21
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BOS",
+   "away_score": 117,
+   "date": "2026-12-12",
+   "home": "MIL",
+   "home_score": 115,
+   "league": "NBA",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     31,
+     27
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     30,
+     33
+    ],
+    [
+     34,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 118,
+   "date": "2026-12-12",
+   "home": "BOS",
+   "home_score": 112,
+   "league": "NBA",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     23,
+     28
+    ],
+    [
+     30,
+     33
+    ],
+    [
+     31,
+     35
+    ],
+    [
+     25,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 34,
+   "date": "2026-12-12",
+   "home": "BUF",
+   "home_score": 21,
+   "league": "NFL",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     4,
+     11
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     2,
+     11
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 23,
+   "date": "2026-12-12",
+   "home": "GEO",
+   "home_score": 40,
+   "league": "NCAAF",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     6,
+     4
+    ],
+    [
+     14,
+     2
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 75,
+   "date": "2026-12-12",
+   "home": "KAN",
+   "home_score": 82,
+   "league": "NCAAM",
+   "market_close_c": 71,
+   "quarter_scores": [
+    [
+     18,
+     19
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     23,
+     15
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 73,
+   "date": "2026-12-12",
+   "home": "UCONW",
+   "home_score": 72,
+   "league": "NCAAW",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     17,
+     17
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     22,
+     24
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 110,
+   "date": "2026-12-13",
+   "home": "NYK",
+   "home_score": 119,
+   "league": "NBA",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     30,
+     27
+    ],
+    [
+     33,
+     27
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     25,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OKC",
+   "away_score": 112,
+   "date": "2026-12-13",
+   "home": "PHI",
+   "home_score": 119,
+   "league": "NBA",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     30,
+     27
+    ],
+    [
+     36,
+     29
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     29,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DAL",
+   "away_score": 28,
+   "date": "2026-12-13",
+   "home": "BUF",
+   "home_score": 23,
+   "league": "NFL",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     6,
+     8
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 24,
+   "date": "2026-12-13",
+   "home": "OSU",
+   "home_score": 41,
+   "league": "NCAAF",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     15,
+     9
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     14,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 84,
+   "date": "2026-12-13",
+   "home": "UCON",
+   "home_score": 76,
+   "league": "NCAAM",
+   "market_close_c": 51,
+   "quarter_scores": [
+    [
+     20,
+     25
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     15,
+     24
+    ],
+    [
+     24,
+     23
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 69,
+   "date": "2026-12-13",
+   "home": "UCONW",
+   "home_score": 77,
+   "league": "NCAAW",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     17,
+     17
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     13,
+     16
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 119,
+   "date": "2026-12-14",
+   "home": "MIL",
+   "home_score": 114,
+   "league": "NBA",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     30,
+     24
+    ],
+    [
+     28,
+     33
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     32,
+     35
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 117,
+   "date": "2026-12-14",
+   "home": "BOS",
+   "home_score": 118,
+   "league": "NBA",
+   "market_close_c": 51,
+   "quarter_scores": [
+    [
+     31,
+     28
+    ],
+    [
+     30,
+     34
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     31,
+     32
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SF",
+   "away_score": 21,
+   "date": "2026-12-14",
+   "home": "KC",
+   "home_score": 33,
+   "league": "NFL",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     10,
+     7
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 27,
+   "date": "2026-12-14",
+   "home": "OSU",
+   "home_score": 38,
+   "league": "NCAAF",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     0,
+     9
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 76,
+   "date": "2026-12-14",
+   "home": "DUKE",
+   "home_score": 86,
+   "league": "NCAAM",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     19,
+     20
+    ],
+    [
+     28,
+     18
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     19,
+     14
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCONW",
+   "away_score": 72,
+   "date": "2026-12-14",
+   "home": "LSU",
+   "home_score": 73,
+   "league": "NCAAW",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     15,
+     20
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     20,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 118,
+   "date": "2026-12-15",
+   "home": "DEN",
+   "home_score": 114,
+   "league": "NBA",
+   "market_close_c": 65,
+   "quarter_scores": [
+    [
+     26,
+     29
+    ],
+    [
+     23,
+     34
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     28,
+     32
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 128,
+   "date": "2026-12-15",
+   "home": "NYK",
+   "home_score": 105,
+   "league": "NBA",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     28,
+     36
+    ],
+    [
+     28,
+     32
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     24,
+     35
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BUF",
+   "away_score": 28,
+   "date": "2026-12-15",
+   "home": "KC",
+   "home_score": 27,
+   "league": "NFL",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 41,
+   "date": "2026-12-15",
+   "home": "OSU",
+   "home_score": 24,
+   "league": "NCAAF",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     7,
+     9
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 82,
+   "date": "2026-12-15",
+   "home": "DUKE",
+   "home_score": 80,
+   "league": "NCAAM",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     21,
+     24
+    ],
+    [
+     19,
+     16
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     25,
+     19
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 66,
+   "date": "2026-12-15",
+   "home": "UCONW",
+   "home_score": 79,
+   "league": "NCAAW",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     19,
+     17
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     20,
+     19
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 106,
+   "date": "2026-12-16",
+   "home": "OKC",
+   "home_score": 126,
+   "league": "NBA",
+   "market_close_c": 51,
+   "quarter_scores": [
+    [
+     33,
+     28
+    ],
+    [
+     34,
+     24
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     27,
+     28
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 115,
+   "date": "2026-12-16",
+   "home": "PHX",
+   "home_score": 116,
+   "league": "NBA",
+   "market_close_c": 58,
+   "quarter_scores": [
+    [
+     28,
+     30
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     25,
+     29
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DAL",
+   "away_score": 30,
+   "date": "2026-12-16",
+   "home": "SF",
+   "home_score": 19,
+   "league": "NFL",
+   "market_close_c": 50,
+   "quarter_scores": [
+    [
+     4,
+     9
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "ALA",
+   "away_score": 34,
+   "date": "2026-12-16",
+   "home": "GEO",
+   "home_score": 37,
+   "league": "NCAAF",
+   "market_close_c": 49,
+   "quarter_scores": [
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 85,
+   "date": "2026-12-16",
+   "home": "KAN",
+   "home_score": 72,
+   "league": "NCAAM",
+   "market_close_c": 70,
+   "quarter_scores": [
+    [
+     20,
+     19
+    ],
+    [
+     20,
+     16
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     22,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 56,
+   "date": "2026-12-16",
+   "home": "SC",
+   "home_score": 91,
+   "league": "NCAAW",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     24,
+     17
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     23,
+     16
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "NYK",
+   "away_score": 119,
+   "date": "2026-12-17",
+   "home": "OKC",
+   "home_score": 116,
+   "league": "NBA",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     27,
+     33
+    ],
+    [
+     30,
+     36
+    ],
+    [
+     27,
+     29
+    ],
+    [
+     29,
+     24
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 111,
+   "date": "2026-12-17",
+   "home": "BOS",
+   "home_score": 121,
+   "league": "NBA",
+   "market_close_c": 53,
+   "quarter_scores": [
+    [
+     31,
+     28
+    ],
+    [
+     32,
+     31
+    ],
+    [
+     32,
+     24
+    ],
+    [
+     26,
+     35
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BUF",
+   "away_score": 25,
+   "date": "2026-12-17",
+   "home": "DAL",
+   "home_score": 26,
+   "league": "NFL",
+   "market_close_c": 52,
+   "quarter_scores": [
+    [
+     9,
+     9
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     12,
+     6
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 26,
+   "date": "2026-12-17",
+   "home": "ALA",
+   "home_score": 45,
+   "league": "NCAAF",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     11,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 76,
+   "date": "2026-12-17",
+   "home": "UCON",
+   "home_score": 84,
+   "league": "NCAAM",
+   "market_close_c": 50,
+   "quarter_scores": [
+    [
+     25,
+     16
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     20,
+     19
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SC",
+   "away_score": 60,
+   "date": "2026-12-17",
+   "home": "LSU",
+   "home_score": 87,
+   "league": "NCAAW",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     18,
+     11
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MIL",
+   "away_score": 107,
+   "date": "2026-12-18",
+   "home": "LAL",
+   "home_score": 122,
+   "league": "NBA",
+   "market_close_c": 58,
+   "quarter_scores": [
+    [
+     30,
+     27
+    ],
+    [
+     32,
+     28
+    ],
+    [
+     27,
+     31
+    ],
+    [
+     30,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "NYK",
+   "away_score": 125,
+   "date": "2026-12-18",
+   "home": "LAL",
+   "home_score": 105,
+   "league": "NBA",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     26,
+     35
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     27,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KC",
+   "away_score": 33,
+   "date": "2026-12-18",
+   "home": "BUF",
+   "home_score": 22,
+   "league": "NFL",
+   "market_close_c": 49,
+   "quarter_scores": [
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "ALA",
+   "away_score": 46,
+   "date": "2026-12-18",
+   "home": "GEO",
+   "home_score": 25,
+   "league": "NCAAF",
+   "market_close_c": 47,
+   "quarter_scores": [
+    [
+     7,
+     12
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     9,
+     6
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 78,
+   "date": "2026-12-18",
+   "home": "HOU",
+   "home_score": 81,
+   "league": "NCAAM",
+   "market_close_c": 43,
+   "quarter_scores": [
+    [
+     24,
+     24
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     19,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 82,
+   "date": "2026-12-18",
+   "home": "SC",
+   "home_score": 65,
+   "league": "NCAAW",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     15,
+     16
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     14,
+     19
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OKC",
+   "away_score": 114,
+   "date": "2026-12-19",
+   "home": "PHI",
+   "home_score": 117,
+   "league": "NBA",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     36,
+     26
+    ],
+    [
+     32,
+     27
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     28,
+     32
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "NYK",
+   "away_score": 115,
+   "date": "2026-12-19",
+   "home": "PHI",
+   "home_score": 112,
+   "league": "NBA",
+   "market_close_c": 50,
+   "quarter_scores": [
+    [
+     25,
+     24
+    ],
+    [
+     28,
+     24
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     29,
+     29
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SF",
+   "away_score": 25,
+   "date": "2026-12-19",
+   "home": "BUF",
+   "home_score": 28,
+   "league": "NFL",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     4,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     13,
+     9
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MICH",
+   "away_score": 38,
+   "date": "2026-12-19",
+   "home": "ALA",
+   "home_score": 30,
+   "league": "NCAAF",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     12,
+     4
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     10,
+     6
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DUKE",
+   "away_score": 79,
+   "date": "2026-12-19",
+   "home": "KAN",
+   "home_score": 83,
+   "league": "NCAAM",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     22,
+     25
+    ],
+    [
+     24,
+     21
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     18,
+     13
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SC",
+   "away_score": 69,
+   "date": "2026-12-19",
+   "home": "IOWA",
+   "home_score": 79,
+   "league": "NCAAW",
+   "market_close_c": 66,
+   "quarter_scores": [
+    [
+     22,
+     20
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     18,
+     17
+    ],
+    [
+     17,
+     20
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "NYK",
+   "away_score": 122,
+   "date": "2026-12-20",
+   "home": "LAL",
+   "home_score": 107,
+   "league": "NBA",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     26,
+     29
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     21,
+     29
+    ],
+    [
+     28,
+     29
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OKC",
+   "away_score": 122,
+   "date": "2026-12-20",
+   "home": "BOS",
+   "home_score": 114,
+   "league": "NBA",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     30,
+     31
+    ],
+    [
+     23,
+     29
+    ],
+    [
+     27,
+     35
+    ],
+    [
+     28,
+     32
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DAL",
+   "away_score": 22,
+   "date": "2026-12-20",
+   "home": "BUF",
+   "home_score": 29,
+   "league": "NFL",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 44,
+   "date": "2026-12-20",
+   "home": "OSU",
+   "home_score": 24,
+   "league": "NCAAF",
+   "market_close_c": 52,
+   "quarter_scores": [
+    [
+     5,
+     9
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 75,
+   "date": "2026-12-20",
+   "home": "DUKE",
+   "home_score": 87,
+   "league": "NCAAM",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     24,
+     17
+    ],
+    [
+     23,
+     20
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     20,
+     25
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 75,
+   "date": "2026-12-20",
+   "home": "IOWA",
+   "home_score": 68,
+   "league": "NCAAW",
+   "market_close_c": 62,
+   "quarter_scores": [
+    [
+     16,
+     16
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     14,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHX",
+   "away_score": 122,
+   "date": "2026-12-21",
+   "home": "BOS",
+   "home_score": 108,
+   "league": "NBA",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     30,
+     27
+    ],
+    [
+     28,
+     32
+    ],
+    [
+     30,
+     28
+    ],
+    [
+     20,
+     30
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 117,
+   "date": "2026-12-21",
+   "home": "PHI",
+   "home_score": 109,
+   "league": "NBA",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     31,
+     30
+    ],
+    [
+     28,
+     24
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     27,
+     32
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DAL",
+   "away_score": 35,
+   "date": "2026-12-21",
+   "home": "SF",
+   "home_score": 14,
+   "league": "NFL",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     2,
+     4
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     0,
+     13
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "OSU",
+   "away_score": 27,
+   "date": "2026-12-21",
+   "home": "MICH",
+   "home_score": 38,
+   "league": "NCAAF",
+   "market_close_c": 50,
+   "quarter_scores": [
+    [
+     15,
+     13
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     10,
+     5
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCON",
+   "away_score": 67,
+   "date": "2026-12-21",
+   "home": "KAN",
+   "home_score": 91,
+   "league": "NCAAM",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     22,
+     18
+    ],
+    [
+     26,
+     13
+    ],
+    [
+     24,
+     15
+    ],
+    [
+     21,
+     16
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 82,
+   "date": "2026-12-21",
+   "home": "UCONW",
+   "home_score": 64,
+   "league": "NCAAW",
+   "market_close_c": 52,
+   "quarter_scores": [
+    [
+     19,
+     19
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     16,
+     22
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BOS",
+   "away_score": 112,
+   "date": "2026-12-22",
+   "home": "DEN",
+   "home_score": 123,
+   "league": "NBA",
+   "market_close_c": 61,
+   "quarter_scores": [
+    [
+     35,
+     29
+    ],
+    [
+     26,
+     31
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     34,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "DEN",
+   "away_score": 111,
+   "date": "2026-12-22",
+   "home": "LAL",
+   "home_score": 121,
+   "league": "NBA",
+   "market_close_c": 51,
+   "quarter_scores": [
+    [
+     29,
+     30
+    ],
+    [
+     30,
+     24
+    ],
+    [
+     28,
+     34
+    ],
+    [
+     31,
+     34
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SF",
+   "away_score": 27,
+   "date": "2026-12-22",
+   "home": "DAL",
+   "home_score": 22,
+   "league": "NFL",
+   "market_close_c": 58,
+   "quarter_scores": [
+    [
+     8,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     10,
+     2
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "ALA",
+   "away_score": 37,
+   "date": "2026-12-22",
+   "home": "MICH",
+   "home_score": 31,
+   "league": "NCAAF",
+   "market_close_c": 47,
+   "quarter_scores": [
+    [
+     9,
+     8
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     5,
+     9
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 71,
+   "date": "2026-12-22",
+   "home": "UCON",
+   "home_score": 84,
+   "league": "NCAAM",
+   "market_close_c": 70,
+   "quarter_scores": [
+    [
+     21,
+     23
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     21,
+     17
+    ],
+    [
+     21,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "UCONW",
+   "away_score": 66,
+   "date": "2026-12-22",
+   "home": "SC",
+   "home_score": 84,
+   "league": "NCAAW",
+   "market_close_c": 62,
+   "quarter_scores": [
+    [
+     22,
+     14
+    ],
+    [
+     26,
+     19
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     19,
+     17
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LAL",
+   "away_score": 117,
+   "date": "2026-12-23",
+   "home": "BOS",
+   "home_score": 114,
+   "league": "NBA",
+   "market_close_c": 59,
+   "quarter_scores": [
+    [
+     34,
+     27
+    ],
+    [
+     34,
+     26
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     30,
+     27
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "MIL",
+   "away_score": 112,
+   "date": "2026-12-23",
+   "home": "OKC",
+   "home_score": 122,
+   "league": "NBA",
+   "market_close_c": 56,
+   "quarter_scores": [
+    [
+     31,
+     30
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     26,
+     26
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SF",
+   "away_score": 25,
+   "date": "2026-12-23",
+   "home": "BUF",
+   "home_score": 28,
+   "league": "NFL",
+   "market_close_c": 57,
+   "quarter_scores": [
+    [
+     9,
+     5
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     10,
+     7
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 35,
+   "date": "2026-12-23",
+   "home": "ALA",
+   "home_score": 36,
+   "league": "NCAAF",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     11,
+     9
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "HOU",
+   "away_score": 83,
+   "date": "2026-12-23",
+   "home": "KAN",
+   "home_score": 74,
+   "league": "NCAAM",
+   "market_close_c": 76,
+   "quarter_scores": [
+    [
+     21,
+     20
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     17,
+     15
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "LSU",
+   "away_score": 72,
+   "date": "2026-12-23",
+   "home": "UCONW",
+   "home_score": 73,
+   "league": "NCAAW",
+   "market_close_c": 55,
+   "quarter_scores": [
+    [
+     23,
+     19
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     19,
+     17
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "PHI",
+   "away_score": 118,
+   "date": "2026-12-24",
+   "home": "MIL",
+   "home_score": 109,
+   "league": "NBA",
+   "market_close_c": 63,
+   "quarter_scores": [
+    [
+     24,
+     33
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     36,
+     31
+    ],
+    [
+     24,
+     31
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "BOS",
+   "away_score": 107,
+   "date": "2026-12-24",
+   "home": "PHX",
+   "home_score": 124,
+   "league": "NBA",
+   "market_close_c": 60,
+   "quarter_scores": [
+    [
+     26,
+     19
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     34,
+     35
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "SF",
+   "away_score": 22,
+   "date": "2026-12-24",
+   "home": "BUF",
+   "home_score": 30,
+   "league": "NFL",
+   "market_close_c": 64,
+   "quarter_scores": [
+    [
+     14,
+     2
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "GEO",
+   "away_score": 16,
+   "date": "2026-12-24",
+   "home": "MICH",
+   "home_score": 47,
+   "league": "NCAAF",
+   "market_close_c": 47,
+   "quarter_scores": [
+    [
+     14,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     14,
+     4
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "KAN",
+   "away_score": 82,
+   "date": "2026-12-24",
+   "home": "UCON",
+   "home_score": 76,
+   "league": "NCAAM",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     20,
+     21
+    ],
+    [
+     24,
+     17
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     16,
+     18
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  },
+  {
+   "away": "IOWA",
+   "away_score": 84,
+   "date": "2026-12-24",
+   "home": "LSU",
+   "home_score": 59,
+   "league": "NCAAW",
+   "market_close_c": 54,
+   "quarter_scores": [
+    [
+     14,
+     22
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     16,
+     25
+    ]
+   ],
+   "source": "fixture://results-history",
+   "verified": true
+  }
+ ]
+}

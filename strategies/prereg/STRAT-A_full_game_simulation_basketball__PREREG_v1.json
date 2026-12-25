@@ -1,0 +1,22 @@
+{
+  "strategy_id": "STRAT-A",
+  "version": "v1",
+  "status": "FROZEN_BEFORE_FIRST_DEMO_BET",
+  "frozen_at_utc": "2026-12-25T00:00:00Z",
+  "hypothesis": "Full-game simulation (two independent estimators) edge vs Kalshi demo market price predicts settlement better than market price alone, out-of-sample.",
+  "universe": ["NBA full-game winner/spread/total Kalshi demo series KXNBAGAME/KXNBASPREAD/KXNBATOTAL",
+               "NCAA men's basketball game markets (discover live via GET /series; tickers seeded in src/savehumanity/config.py)",
+               "NCAA women's basketball game markets (discover live via GET /series)"],
+  "signal": "blend_p (underneath) vs market_p on the predicted side; headline confidence = |pA-pB| disagreement",
+  "thresholds": {"gate_pass_fraction_min": 0.75, "hard_gates_must_pass": ["G01","G10"],
+                 "disagreement_max_gate": 0.15, "max_spread": 0.06, "min_effective_n": 30,
+                 "luck_band": "|z| < 2 for the team the strategy leans on",
+                 "ev_gate": "EV/contract > 0 after estimated taker fee (may fail and still trade if >=75% overall, per spec interpretation logged in docs/02)"},
+  "estimators": {"A": "adjusted point differential, HCA pinned to measured home-win rate",
+                 "B": "efficiency (off/def RTG, pace) + injury-adjusted Monte Carlo game flow"},
+  "sizing": {"mode": "standardized_1unit", "unit_usd_default": 10.0, "note": "exactly 1 unit per accepted trade; contracts=floor(unit/entry_price_side)"},
+  "settlement_rule_exact": "Settle ONLY when an official verified final exists (data/official/games.csv verified_final=true, one row per game with quarter scores) AND/OR Kalshi market result=yes/no after resolution. Predicted side wins iff that side's team wins the final (overtime included per league/Kalshi contract terms — read market terms before first live bet). Sample/synthetic finals NEVER settle a real/paper ROI claim; they are labelled SYNTHETIC.",
+  "primary_metrics": ["ROI per 1-unit trade", "Brier", "log-loss vs market-implied", "gate lift pass-vs-fail"],
+  "kill_criteria": "Pause if OOS log-loss worse than market prior over >=30 settled, or ROI < -20% over >=30 staked 1-unit trades; review in docs/06 before any threshold change (change = new prereg version).",
+  "first_bet_gate": "No demo bet under this strategy until this file's sha256 is published in the ledger (tools/freeze_prereg.py) and the Kalshi demo auth-check workflow is green."
+}

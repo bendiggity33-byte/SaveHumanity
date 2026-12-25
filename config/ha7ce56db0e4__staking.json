@@ -1,0 +1,31 @@
+{
+  "_provenance": {
+    "note": "1-unit confidence value betting system, standardized from simulation results per event."
+  },
+  "unit_fraction_of_bankroll": 0.01,
+  "max_units_per_event": 1.0,
+  "kelly_cap": 0.25,
+  "min_reward_risk": 1.0,
+  "confidence_tiers": [
+    {
+      "units": 1.0,
+      "label": "High",
+      "condition": "estimator disagreement <= 0.03 and EV >= 0.05"
+    },
+    {
+      "units": 0.5,
+      "label": "Medium",
+      "condition": "disagreement <= 0.08 and EV >= 0.02"
+    },
+    {
+      "units": 0.25,
+      "label": "Low",
+      "condition": "otherwise"
+    }
+  ],
+  "worked_example": {
+    "bankroll": 1000.0,
+    "unit_usd": 10.0,
+    "note": "1 unit = 1% of bankroll = $10 at a $1,000 demo bankroll."
+  }
+}

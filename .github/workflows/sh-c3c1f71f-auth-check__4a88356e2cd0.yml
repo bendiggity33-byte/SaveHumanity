@@ -1,0 +1,34 @@
+name: sh-c3c1f71f auth-check (read-only Kalshi demo)
+# READ-ONLY authentication check against the Kalshi DEMO API using repo
+# secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (Ed25519 PEM). No orders.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 12 * * *"   # daily, read-only
+
+permissions:
+  contents: read
+
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_c3c1f71f/requirements__fa593c2eb43a.txt
+      - name: Read-only authentication check (ping + balance)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set +e
+          python -m sh_c3c1f71f auth-check --backend live | tee auth-check-output.json
+          code=$?
+          if [ ! -s auth-check-output.json ] || ! grep -q '"authenticated": true' auth-check-output.json; then
+            echo "::warning::Kalshi demo auth did not succeed. If secrets are missing, add KALSHI_KEY_ID and KALSHI_PRIVATE_KEY (Ed25519 PEM) as repo secrets. Sandbox egress is blocked (see limitations), so live checks run only here."
+          fi
+          exit $code
