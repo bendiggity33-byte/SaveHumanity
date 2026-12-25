@@ -31,10 +31,19 @@ jobs:
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-        run: python3 arena_11840982/research_cli__c6d2f1480360.py auth-check
+        run: |
+          set -o pipefail
+          python3 arena_11840982/research_cli__c6d2f1480360.py auth-check | tee arena_11840982/auth_check_result__20ae77962eef.json
       - name: Explain authentication limitations without exposing credentials
         if: steps.auth_check.outcome != 'success'
-        run: echo "::warning::Kalshi demo auth did not verify. No order was attempted; see the step output and RESEARCH_LIMITATIONS document."
+        run: echo "::warning::Kalshi demo auth did not verify. No order was attempted; see the sanitized auth-status artifact and RESEARCH_LIMITATIONS document."
+      - name: Upload sanitized authentication status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-11840982-auth-status
+          path: arena_11840982/auth_check_result__20ae77962eef.json
+          if-no-files-found: warn
 
   synthetic_research_regression:
     runs-on: ubuntu-latest
