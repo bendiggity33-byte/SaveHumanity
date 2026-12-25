@@ -4,3 +4,5 @@
 {"at": "2026-12-25T21:40:42.255141+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T21:43:05.120303+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
 {"at": "2026-12-25T21:43:05.377816+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-25T21:45:56.505579+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-25T21:45:56.684854+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
