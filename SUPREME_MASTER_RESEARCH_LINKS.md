@@ -19,8 +19,8 @@ after adding resources (the integration agent does this after merges).
 - [site/trades.html](site/trades.html) — trade analysis summary
 - [site/markets.html](site/markets.html) — price-as-function-of-time + >=$0.10 jump news links
 - [site/weather.html](site/weather.html), [site/injuries.html](site/injuries.html), [site/ledger.html](site/ledger.html), [site/limitations.html](site/limitations.html)
-- Latest trade analysis report: `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.833d58f1ffe9844d.md`
-- Site-state snapshot: `site-state.dee75dad378a40b3.json`
+- Latest trade analysis report: `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.60aca17465afe0a9.md`
+- Site-state snapshot: `site-state.9db5e8c2972b4453.json`
 
 ## Documentation (docs/)
 - [docs/FILE_IDENTIFIERS.md](docs/FILE_IDENTIFIERS.md) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/docs/FILE_IDENTIFIERS.md)
@@ -71,10 +71,12 @@ after adding resources (the integration agent does this after merges).
 - [data/journal/savehumanity.sqlite3](data/journal/savehumanity.sqlite3) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/journal/savehumanity.sqlite3)
 - [data/kalshi_watchlist.json](data/kalshi_watchlist.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/kalshi_watchlist.json)
 - [data/ledger/sealed_ledger.jsonl](data/ledger/sealed_ledger.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/ledger/sealed_ledger.jsonl)
+- [data/live/espn_finals.jsonl](data/live/espn_finals.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/espn_finals.jsonl)
 - [data/live/official_finals.jsonl](data/live/official_finals.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/official_finals.jsonl)
 - [data/live/scheduleLeagueV2.02b71a008b8b1363.json](data/live/scheduleLeagueV2.02b71a008b8b1363.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/scheduleLeagueV2.02b71a008b8b1363.json)
 - [data/live/scheduleLeagueV2.02b71a008b8b1363.provenance.json](data/live/scheduleLeagueV2.02b71a008b8b1363.provenance.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/scheduleLeagueV2.02b71a008b8b1363.provenance.json)
 - [data/live/scheduleLeagueV2.e2c08d44d2a3e5dc.provenance.json](data/live/scheduleLeagueV2.e2c08d44d2a3e5dc.provenance.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/scheduleLeagueV2.e2c08d44d2a3e5dc.provenance.json)
+- [data/live/weather_revisions.jsonl](data/live/weather_revisions.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/weather_revisions.jsonl)
 - [data/live_enrichment_result.json](data/live_enrichment_result.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live_enrichment_result.json)
 - [data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json](data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json)
 - [data/preregistrations/STRAT-PRICEJUMP-NEWS.v1.776802f813feedcd.json](data/preregistrations/STRAT-PRICEJUMP-NEWS.v1.776802f813feedcd.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/preregistrations/STRAT-PRICEJUMP-NEWS.v1.776802f813feedcd.json)
@@ -83,7 +85,7 @@ after adding resources (the integration agent does this after merges).
 
 ## Reports (reports/)
 - [reports/LATEST.txt](reports/LATEST.txt) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/reports/LATEST.txt)
-- [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.833d58f1ffe9844d.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.833d58f1ffe9844d.md) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.833d58f1ffe9844d.md)
+- [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.60aca17465afe0a9.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.60aca17465afe0a9.md) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.60aca17465afe0a9.md)
 
 ## Dashboard output (site/)
 - [site/bet.html](site/bet.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/bet.html)
@@ -92,7 +94,7 @@ after adding resources (the integration agent does this after merges).
 - [site/ledger.html](site/ledger.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/ledger.html)
 - [site/limitations.html](site/limitations.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/limitations.html)
 - [site/markets.html](site/markets.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/markets.html)
-- [site/site-state.dee75dad378a40b3.json](site/site-state.dee75dad378a40b3.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/site-state.dee75dad378a40b3.json)
+- [site/site-state.9db5e8c2972b4453.json](site/site-state.9db5e8c2972b4453.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/site-state.9db5e8c2972b4453.json)
 - [site/trades.html](site/trades.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/trades.html)
 - [site/weather.html](site/weather.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/weather.html)
 

@@ -1,5 +1,5 @@
 {
-  "file_count": 76,
+  "file_count": 75,
   "files": {
     ".github/workflows/kalshi-demo-auth-check.yml": {
       "bytes": 3300,
@@ -26,8 +26,8 @@
       "uid": "ed65871ec0761eb8"
     },
     "SUPREME_MASTER_RESEARCH_LINKS.md": {
-      "bytes": 17629,
-      "uid": "dc393fb69f13267a"
+      "bytes": 17720,
+      "uid": "0c8e3f58bd16aba7"
     },
     "data/arena_coordinates.csv": {
       "bytes": 2928,
@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "d874eaee45120476"
+      "uid": "6653b8d9ea552690"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -64,10 +64,6 @@
     "data/injuries/injury-report.2026-12-25_05_45PM.0a75d4a753dca483.pdf": {
       "bytes": 99100,
       "uid": "0a75d4a753dca483"
-    },
-    "data/journal_export.jsonl": {
-      "bytes": 43913,
-      "uid": "6c9932438249cb14"
     },
     "data/kalshi_watchlist.json": {
       "bytes": 2090,
@@ -130,8 +126,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 6847,
-      "uid": "71bac6a07be942a7"
+      "bytes": 7773,
+      "uid": "563699657078225d"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -198,8 +194,8 @@
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 58719,
-      "uid": "e6e602dc7dd58b8e"
+      "bytes": 58967,
+      "uid": "0d2330d0e5802bbe"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
@@ -242,8 +238,8 @@
       "uid": "a0da346ae9f3832b"
     },
     "savehumanity/weather_live.py": {
-      "bytes": 5389,
-      "uid": "251587f6797bc568"
+      "bytes": 5407,
+      "uid": "330019273afd99fe"
     },
     "site/bet.html": {
       "bytes": 1903,
@@ -302,8 +298,8 @@
       "uid": "751c390ffce61c5b"
     },
     "tools/refresh_official.py": {
-      "bytes": 8651,
-      "uid": "ac17409b9e55d3ee"
+      "bytes": 9111,
+      "uid": "4b047b89e3cb06fa"
     }
   },
   "scheme": "sha256-first-16-hex-of-content-excluding-file-uid-line"

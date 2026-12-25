@@ -1,4 +1,4 @@
-# file-uid: ac17409b9e55d3ee (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 4b047b89e3cb06fa (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Refresh official sources (GitHub Actions): NBA schedule + injury PDFs.
 
 - Schedule: cdn.nba.com scheduleLeagueV2.json -> data/live/scheduleLeagueV2.<uid>.json
@@ -122,7 +122,7 @@ def refresh_finals() -> dict:
     with path.open("w", encoding="utf-8") as f:
         for r in sorted(seen.values(), key=lambda x: (x["date"], x["game_id"])):
             f.write(json.dumps(r, sort_keys=True) + "\n")
-    return {"official_finals_rows": len(seen), "finals_added": added}
+    return {"official_finals_rows": len(seen), "finals_added": added, "cdn_ok": cdn_ok}
 
 
 def refresh_espn_finals() -> dict:
@@ -194,6 +194,15 @@ def main():
         results.update(refresh_weather_revisions())
     except Exception as e:
         results["weather_error"] = str(e)
+    # Durable sanitized record (runner logs are not always visible; artifacts are).
+    try:
+        from datetime import datetime, timezone
+        LIVE.mkdir(parents=True, exist_ok=True)
+        (LIVE / "refresh_result.json").write_text(
+            json.dumps({"recorded_at_utc": datetime.now(timezone.utc).isoformat(), **results},
+                       indent=2, default=str) + "\n", encoding="utf-8")
+    except Exception:
+        pass
     print(json.dumps(results, indent=2, default=str))
     return 0 if "schedule_file" in results or "injuries_file" in results else 2
 

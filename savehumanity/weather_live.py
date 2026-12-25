@@ -1,4 +1,4 @@
-# file-uid: 251587f6797bc568 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 330019273afd99fe (over content excluding this line; see FILE_IDENTIFIERS.json)
 """NWS (official) forecast enrichment for Kalshi weather markets.
 
 Source: National Weather Service api.weather.gov (official U.S. government).
@@ -103,7 +103,7 @@ def build_weather_markets(markets: list[dict], forecasts: dict[str, float],
     out = []
     for m in markets:
         ticker = m.get("ticker") or ""
-        series = m.get("series_ticker") or ""
+        series = m.get("series_ticker") or ticker.split("-")[0]
         parsed = parse_strike(ticker)
         if not parsed or series not in forecasts:
             continue

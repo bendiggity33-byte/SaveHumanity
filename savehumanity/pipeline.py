@@ -1,4 +1,4 @@
-# file-uid: e6e602dc7dd58b8e (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 0d2330d0e5802bbe (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -714,6 +714,7 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
     # Weather: NWS official forecasts + Kalshi weather markets. Slate provenance
     # stays UNOFFICIAL_FLAGGED_ESPN, so weather can at most paper-shadow here.
     weather_markets: list[dict] = []
+    weather_diag: dict = {"forecasts_ok": 0, "markets_seen": 0, "built": 0}
     try:
         from . import weather_live
         forecasts: dict[str, float] = {}
@@ -734,6 +735,8 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
         revisions = {s: weather_live.load_revisions(DATA / "live" / "weather_revisions.jsonl", s)
                      for s in forecasts}
         weather_markets = weather_live.build_weather_markets(wmarkets, forecasts, revisions)
+        weather_diag = {"forecasts_ok": len(forecasts), "markets_seen": len(wmarkets),
+                        "built": len(weather_markets)}
     except Exception as e:
         print(f"weather enrichment unavailable ({e}); continuing without", file=sys.stderr)
     slate, meta = live_slate.build_live_slate(
@@ -751,7 +754,7 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
             "retrieved_at": now_iso(), "http_status": 200,
             "sha256": _sha(json.dumps({"provs": provs, "meta": meta}, sort_keys=True, default=str)),
             "enrichment": {"mode": "espn_fallback", "teams_rated": len(ratings),
-                           "injury_rows": len(injury_rows), "historical_finals": len(historical), "weather_markets": len(weather_markets),
+                           "injury_rows": len(injury_rows), "historical_finals": len(historical), "weather_markets": len(weather_markets), "weather_diag": weather_diag,
                            "markets_seen": len(markets), "slate_meta": meta,
                            "note": "ESPN unofficial (stats.nba.com unreachable from runners). "
                                    "Demo execution stays blocked by G04; projections/paper only."}}
