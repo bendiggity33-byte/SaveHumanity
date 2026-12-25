@@ -1,7 +1,135 @@
 {
   "fetched_at_detail": "",
-  "n_markets": 6239,
+  "n_markets": 7615,
   "n_tradeable": 0,
+  "series_probes": [
+    {
+      "series": "KXNBAGAME",
+      "status": "ok",
+      "n": 64,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXNFLGAME",
+      "status": "ok",
+      "n": 68,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXNCAAFGAME",
+      "status": "ok",
+      "n": 50,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXNCAAMBGAME",
+      "status": "ok",
+      "n": 74,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXHIGHNY",
+      "status": "ok",
+      "n": 12,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXHIGHCHI",
+      "status": "ok",
+      "n": 12,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXHIGHLAX",
+      "status": "ok",
+      "n": 12,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXHIGHDEN",
+      "status": "ok",
+      "n": 12,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXBTC",
+      "status": "ok",
+      "n": 200,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXBTCD",
+      "status": "ok",
+      "n": 200,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXBTC15M",
+      "status": "ok",
+      "n": 2,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXETH",
+      "status": "ok",
+      "n": 140,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXETHMAXY",
+      "status": "ok",
+      "n": 0,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXCPI",
+      "status": "ok",
+      "n": 176,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXINXU",
+      "status": "ok",
+      "n": 200,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXPAYROLLS",
+      "status": "ok",
+      "n": 13,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXGDP",
+      "status": "ok",
+      "n": 31,
+      "n_quoted": 0,
+      "best": null
+    },
+    {
+      "series": "KXFED",
+      "status": "ok",
+      "n": 200,
+      "n_quoted": 0,
+      "best": null
+    }
+  ],
   "mapped": [],
   "unmapped_games": [
     "MIA@BOS",
