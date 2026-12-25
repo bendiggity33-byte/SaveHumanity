@@ -1,0 +1,4 @@
+# Optional acceleration only — the whole system runs on the stdlib.
+# cryptography enables in-process Ed25519/RSA signing (openssl CLI fallback otherwise).
+cryptography>=42
+websockets>=12

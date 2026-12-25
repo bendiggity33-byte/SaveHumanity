@@ -1,0 +1,29 @@
+name: Collect Price-Time (24/7 tracking)
+# UID: collect_price_time__shf9888800952450f9 — snapshots USD price + seconds clocks.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - name: Collect market snapshots (sports, weather, crypto, politics, econ, finance, perps...)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 src/pipeline__sh49e7a8bb2f34a123.py --mode live --limit 20
+      - name: Commit price-time archive + reports
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/prices data/processed reports dashboard data/finals data/injuries || true
+          git diff --cached --quiet || git commit -m "collect: price-time snapshot $(date -u +%FT%TZ) [skip ci]"
+          git push || true
