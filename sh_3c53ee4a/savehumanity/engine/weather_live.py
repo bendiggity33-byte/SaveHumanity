@@ -11,11 +11,14 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 from ..collectors.weather_nws import diff_revisions, fetch_hourly_forecast
 from ..timeutil import epoch_s, now_iso, now_utc
-from .weather_strategy import measure_lags
+from .weather_strategy import (DEFAULT_REVISION_THRESHOLD, measure_lags,
+                               prob_threshold_cross, revision_events,
+                               score_weather_probs)
 
 # Approximate city centroids used ONLY to resolve an NWS gridpoint
 # (NWS rounds to its 2.5km grid; centroid precision is sufficient).
@@ -65,19 +68,78 @@ def parse_threshold_f(title: str) -> float | None:
     return float(m.group(1)) if m else None
 
 
+def _parse_iso(s: str | None) -> datetime | None:
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _forecast_at(hourly: list[dict], expires_iso: str | None):
+    """Hourpoint governing market expiry: last period starting at/before
+    expiry, else the nearest period. Returns (valid_iso, temp_f) or None."""
+    target = _parse_iso(expires_iso)
+    best = None
+    for r in hourly:
+        st = _parse_iso(r.get("start_iso"))
+        temp = r.get("temperature_f")
+        if st is None or temp is None:
+            continue
+        if target is None or st <= target:
+            if best is None or st > best[0]:
+                best = (st, r["start_iso"], float(temp))
+    if best is None:  # expiry before all periods: nearest available
+        for r in hourly:
+            st = _parse_iso(r.get("start_iso"))
+            if st is not None and r.get("temperature_f") is not None:
+                return r["start_iso"], float(r["temperature_f"])
+        return None
+    return best[1], best[2]
+
+
+def _append_jsonl(path: Path, row: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, default=str) + "\n")
+
+
+def _load_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line:
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                continue
+    return rows
+
+
 def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir: Path,
                   *, fetch_fn=fetch_hourly_forecast) -> dict:
     snapshots_dir.mkdir(parents=True, exist_ok=True)
     from collections import Counter
+    weather_dir = snapshots_dir.parent
+    revisions_path = weather_dir / "revisions.jsonl"
+    rev_events_path = weather_dir / "revision_events.jsonl"
+    probs_path = weather_dir / "model_probs.jsonl"
     cat_counts = Counter((getattr(q, "category", "") or "(empty)") for q in markets)
     series_counts = Counter((getattr(q, "series_ticker", "") or "(empty)") for q in markets)
     summary = {"weather_markets": 0, "snapshots": 0, "revision_events": 0,
-               "lag_events": [], "notes": [],
+               "revisions_logged": 0, "material_revision_events": 0,
+               "model_probs_tracked": 0, "model_probs_total": 0,
+               "probs_skipped_no_threshold": 0, "probs_skipped_no_valid": 0,
+               "lag_events": [], "oos_weather": {"n": 0, "note": "no resolved tracked markets yet"},
+               "notes": [],
                "markets_scanned": len(markets),
                "categories_seen": dict(cat_counts.most_common(15)),
                "series_seen_top": dict(series_counts.most_common(15))}
     now_s = epoch_s(now_utc())
-    seen_cities: dict[str, list] = {}
     by_city: dict[str, list] = {}
     for q in markets:
         if not is_weather_market(q):
@@ -108,20 +170,73 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
              "provenance": prov.to_dict() if hasattr(prov, "to_dict") else {},
              "hourly": hourly}, indent=1, default=str), encoding="utf-8")
         summary["snapshots"] += 1
-        seen_cities[city] = hourly
-        if prev:
-            diffs = diff_revisions(prev, hourly)
-            summary["revision_events"] += len(diffs)
-            if diffs:
-                # lag measurement per market in this city (event ≈ retrieval time)
-                for q in qs:
-                    ticks = ticks_by_ticker.get(q.ticker, [])
-                    if ticks:
-                        res = measure_lags(
-                            [{"event_epoch_s": now_s, "old_prob": 0.0,
-                              "new_prob": float(len(diffs))}], ticks)
-                        summary["lag_events"].append(
-                            {"ticker": q.ticker, "city": city, "revisions": len(diffs),
-                             "median_half_reaction_minutes": res["median_half_reaction_minutes"],
-                             "note": "event time approximated by snapshot retrieval (flagged)"})
+        diffs = diff_revisions(prev, hourly) if prev else []
+        summary["revision_events"] += len(diffs)
+        if diffs:
+            _append_jsonl(revisions_path,
+                          {"ts_iso": issued, "city": city, "diffs": diffs})
+            summary["revisions_logged"] += 1
+        source_url = getattr(prov, "source_url", "") or ""
+        for q in qs:
+            thr = parse_threshold_f(f"{getattr(q, 'title', '')} {getattr(q, 'rules_primary', '')}")
+            if thr is None:
+                summary["probs_skipped_no_threshold"] += 1
+                continue
+            # Material per-market probability revisions (preregistered
+            # threshold) become lag-harness events, persisted so later
+            # runs can measure reaction once ticks span the window.
+            if prev:
+                for rev in revision_events(prev, hourly, threshold_value=thr):
+                    if abs(rev.shift) >= DEFAULT_REVISION_THRESHOLD:
+                        _append_jsonl(rev_events_path, {
+                            "ticker": q.ticker, "city": city, "threshold_f": thr,
+                            "valid_iso": rev.valid_iso, "issued_iso": issued,
+                            "event_epoch_s": now_s, "event_time_note":
+                                "retrieval time approximates revision time (flagged)",
+                            "old_prob": round(rev.old_prob, 4),
+                            "new_prob": round(rev.new_prob, 4),
+                            "shift": round(rev.shift, 4)})
+                        summary["material_revision_events"] += 1
+            # Model-probability tracking row (feeds OOS scoring = gate G5).
+            at = _forecast_at(hourly, getattr(q, "expires_iso", None))
+            if at is None:
+                summary["probs_skipped_no_valid"] += 1
+                continue
+            valid_iso, temp_f = at
+            prob = prob_threshold_cross(temp_f, thr, above=True)
+            _append_jsonl(probs_path, {
+                "ts_iso": issued, "ticker": q.ticker, "city": city,
+                "threshold_f": thr, "valid_iso": valid_iso, "forecast_f": temp_f,
+                "prob_model": round(prob, 4), "price_mid": q.mid,
+                "prob_source_url": source_url})
+            summary["model_probs_tracked"] += 1
+    # Lag re-measurement over ALL logged material events (event time =
+    # retrieval time, flagged). Events whose 6h post window has not yet
+    # elapsed in stored ticks report measured=0 honestly.
+    events_by_ticker: dict[str, list[dict]] = {}
+    for row in _load_jsonl(rev_events_path):
+        events_by_ticker.setdefault(row.get("ticker", ""), []).append(row)
+    for ticker, rows in sorted(events_by_ticker.items()):
+        ticks = ticks_by_ticker.get(ticker, [])
+        evs = [{"event_epoch_s": r.get("event_epoch_s", 0),
+                "old_prob": r.get("old_prob", 0.0), "new_prob": r.get("new_prob", 0.0)}
+               for r in rows]
+        res = measure_lags(evs, ticks) if ticks else {"n_with_lag": 0, "median_half_reaction_minutes": None}
+        summary["lag_events"].append({
+            "ticker": ticker, "city": rows[0].get("city", ""),
+            "revisions": len(rows), "measured": res.get("n_with_lag", 0),
+            "median_half_reaction_minutes": res.get("median_half_reaction_minutes"),
+            "note": "event time approximated by snapshot retrieval (flagged)"})
+    # OOS scoring: tracked probs joined to outcomes visible in this scan.
+    prob_rows = _load_jsonl(probs_path)
+    summary["model_probs_total"] = len(prob_rows)
+    outcomes = {q.ticker: str(getattr(q, "result", "") or "").lower()
+                for q in markets if getattr(q, "result", None)}
+    pairs = []
+    for r in prob_rows:
+        out = outcomes.get(r.get("ticker", ""))
+        if out in ("yes", "no") and r.get("price_mid") is not None:
+            pairs.append((float(r["prob_model"]), float(r["price_mid"]), out == "yes"))
+    if pairs:
+        summary["oos_weather"] = score_weather_probs(pairs)
     return summary

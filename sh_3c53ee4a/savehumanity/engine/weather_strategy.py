@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ..stats_math import clamp, norm_cdf
+from ..stats_math import brier, clamp, log_loss, norm_cdf
 
 DEFAULT_FORECAST_SD_F = 3.5   # °F forecast error sd — CONFIG ASSUMPTION, refine w/ verification data
 DEFAULT_REVISION_THRESHOLD = 0.08  # probability shift (preregistered)
@@ -113,3 +113,27 @@ def measure_lags(events: list[dict], ticks: list[dict]) -> list[dict]:
     lags = sorted(o["half_reaction_minutes"] for o in out if o["half_reaction_minutes"] is not None)
     median = lags[len(lags) // 2] if lags else None
     return {"events": out, "n_with_lag": len(lags), "median_half_reaction_minutes": median}
+
+
+def score_weather_probs(pairs) -> dict:
+    """Out-of-sample scoring of tracked weather model probabilities.
+
+    pairs: iterable of (prob_model, prob_market, outcome_yes). Returns
+    mean log-loss / Brier for model vs market — the numbers gate G5
+    needs (n>=20 and model <= market) before any weather trade can be
+    justified. Unresolved or unpriced rows never enter `pairs`."""
+    rows = [(clamp(float(pm), 0.001, 0.999), clamp(float(pk), 0.001, 0.999), bool(o))
+            for pm, pk, o in pairs]
+    if not rows:
+        return {"n": 0, "model_logloss": None, "market_logloss": None,
+                "model_brier": None, "market_brier": None,
+                "note": "no resolved tracked weather markets yet"}
+    n = len(rows)
+    return {
+        "n": n,
+        "model_logloss": round(sum(log_loss(pm, o) for pm, _, o in rows) / n, 4),
+        "market_logloss": round(sum(log_loss(pk, o) for _, pk, o in rows) / n, 4),
+        "model_brier": round(sum(brier(pm, o) for pm, _, o in rows) / n, 4),
+        "market_brier": round(sum(brier(pk, o) for _, pk, o in rows) / n, 4),
+        "note": "tracked model probs vs contemporaneous market mid, resolved outcomes only",
+    }

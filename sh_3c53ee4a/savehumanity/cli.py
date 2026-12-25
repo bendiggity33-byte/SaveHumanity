@@ -809,6 +809,11 @@ def cmd_weather_track(_args) -> int:
              f"- Weather markets seen: {summary['weather_markets']}",
              f"- NWS snapshots written: {summary['snapshots']}",
              f"- Revision hourpoints (temp/PoP diffs): {summary['revision_events']}",
+             f"- Revision batches logged (revisions.jsonl): {summary.get('revisions_logged', 0)}",
+             f"- Material prob-revision events logged (|shift|>=0.08): {summary.get('material_revision_events', 0)}",
+             f"- Model probs tracked this run / total: {summary.get('model_probs_tracked', 0)} / {summary.get('model_probs_total', 0)}",
+             f"- Probs skipped (no threshold / no valid hourpoint): {summary.get('probs_skipped_no_threshold', 0)} / {summary.get('probs_skipped_no_valid', 0)}",
+             f"- OOS weather scoring (gate G5 feeder): {summary.get('oos_weather')}",
              f"- Markets scanned: {summary.get('markets_scanned', 0)}", ""]
     if summary.get("categories_seen"):
         lines.append(f"- Categories seen: {summary['categories_seen']}")
@@ -818,10 +823,10 @@ def cmd_weather_track(_args) -> int:
         lines.append(f"- Raw market payload keys: {summary['raw_market_keys']}")
     lines.append("")
     if summary["lag_events"]:
-        lines += ["| Ticker | City | Revisions | Median half-reaction (min) |",
-                  "|---|---|---:|---:|"]
+        lines += ["| Ticker | City | Material revisions | Measured (6h window elapsed) | Median half-reaction (min) |",
+                  "|---|---|---:|---:|---:|"]
         for e in summary["lag_events"]:
-            lines.append(f"| `{e['ticker']}` | {e['city']} | {e['revisions']} | {e['median_half_reaction_minutes']} |")
+            lines.append(f"| `{e['ticker']}` | {e['city']} | {e['revisions']} | {e.get('measured', 0)} | {e['median_half_reaction_minutes']} |")
         lines.append("")
     for n in summary["notes"]:
         lines.append(f"- Note: {n}")
