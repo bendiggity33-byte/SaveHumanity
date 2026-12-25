@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: savehumanity-probe-sh385f96db
@@ -55,6 +56,42 @@ jobs:
             /tmp/collect_summary.json
           retention-days: 14
           if-no-files-found: warn
+
+      # Sandbox/agent egress cannot read Actions logs or artifacts, so the probe
+      # also publishes its result as a single, self-updating Issue comment
+      # (marker-tagged: re-runs edit the same comment instead of adding noise).
+      - name: Publish result to Issue #87 (marker-tagged, self-updating)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          BODY_FILE=/tmp/probe_out/PRICE_INTEGRITY_PROBE.md
+          [ -f "$BODY_FILE" ] || echo "_probe produced no report_" > "$BODY_FILE"
+          MARKER='<!-- price-integrity-probe -->'
+          {
+            echo "$MARKER"
+            echo "**Automated price-integrity probe** · [run]($RUN_URL) · commit \`${GITHUB_SHA:0:12}\` · branch \`${GITHUB_REF_NAME}\`"
+            echo
+            cat "$BODY_FILE"
+            echo
+            echo "<details><summary>collect summary (raw)</summary>"
+            echo
+            echo '```json'
+            head -c 4000 /tmp/collect_summary.json 2>/dev/null || echo '{}'
+            echo '```'
+            echo "</details>"
+          } > /tmp/comment.md
+          EXISTING=$(gh api "repos/$REPO/issues/87/comments?per_page=100" --paginate             --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -n1)
+          if [ -n "${EXISTING:-}" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$EXISTING" -F body=@/tmp/comment.md >/dev/null
+            echo "updated comment $EXISTING"
+          else
+            gh api -X POST "repos/$REPO/issues/87/comments" -F body=@/tmp/comment.md >/dev/null
+            echo "created comment"
+          fi
 
       - name: Job summary
         if: always()
