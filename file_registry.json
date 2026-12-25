@@ -1410,11 +1410,11 @@
       "unique_id": "sh-5184f41f14e11519"
     },
     {
-      "bytes": 12607488,
+      "bytes": 11194368,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "96278b6f5de1ea04eb8e50aed8e3f0e2beeab1bdeab3f4e49a9213584e4ded75",
-      "unique_id": "sh-96278b6f5de1ea04"
+      "sha256": "3cb57653f8f3059e2a621e1d1937c332b8ddbdd518f559c1a0ccce77c44b8dce",
+      "unique_id": "sh-3cb57653f8f3059e"
     },
     {
       "bytes": 77824,
