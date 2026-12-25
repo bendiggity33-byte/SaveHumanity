@@ -1,0 +1,5 @@
+# sh_c3c1f71f scoped ignores (exact filename required by git; documented
+# exception to the hash-naming rule in research/limitations)
+__pycache__/
+*.pyc
+*.tmp

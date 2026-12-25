@@ -1,0 +1,57 @@
+name: sh-c3c1f71f research cycle (Kalshi demo, gated)
+# Full autonomous research cycle on the Kalshi DEMO account:
+# 1) read-only auth check; 2) estimators + OOS backtest; 3) candidate
+# evaluation with up to 10 validation gates (>=75% pass rule); 4) sealed
+# picks committed to the tamper-evident ledger BEFORE the market closes;
+# 5) 1-unit value-bet demo orders or logged rejections; 6) report +
+# dual-surface dashboard data; 7) self-improvement loop.
+# Falls back to offline analytics (logged) when secrets/connection fail.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 0,6,12,18 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r sh_c3c1f71f/requirements__fa593c2eb43a.txt
+      - name: Read-only auth check (secrets)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set +e
+          python -m sh_c3c1f71f auth-check --backend live | tee auth.json || true
+          if grep -q '"authenticated": true' auth.json 2>/dev/null; then
+            echo "AUTH_OK=true" >> "$GITHUB_ENV"
+          else
+            echo "AUTH_OK=false" >> "$GITHUB_ENV"
+            echo "::warning::Demo auth unavailable — cycle will run offline analytics only and log the limitation (no fabricated live data)."
+          fi
+      - name: Run research cycle (live demo when authenticated)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ "$AUTH_OK" = "true" ]; then
+            python -m sh_c3c1f71f cycle --backend live
+          else
+            python -m sh_c3c1f71f cycle --backend mock
+          fi
+      - name: Commit sealed picks, ledger, reports and dashboard data
+        run: |
+          git config user.name "sh-c3c1f71f-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add sh_c3c1f71f/data/generated sh_c3c1f71f/reports
+          git diff --cached --quiet || git commit -m "sh_c3c1f71f: research cycle artifacts (sealed picks published pre-close)"
+          git push

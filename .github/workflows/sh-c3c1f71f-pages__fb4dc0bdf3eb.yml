@@ -1,0 +1,75 @@
+name: sh-c3c1f71f dashboard (GitHub Pages)
+# Publishes the dual-surface dashboard (projection / bet) as a static site.
+# The deploy artifact materializes index.html from the hash-named sources —
+# no unhashed files are committed (naming-rule exception lives only in the
+# deploy artifact, which is never committed).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sh_c3c1f71f/site/**"
+      - "sh_c3c1f71f/data/generated/site/**"
+      - ".github/workflows/sh-c3c1f71f-pages__fb4dc0bdf3eb.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "sh-c3c1f71f-pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble deploy artifact (materialize index.html)
+        run: |
+          set -e
+          SITE="sh_c3c1f71f/site"
+          mkdir -p _site/sh_c3c1f71f/site _site/sh_c3c1f71f/data/generated/site
+          cp "$SITE"/*.html "$SITE"/*.js "$SITE"/*.css _site/sh_c3c1f71f/site/
+          if [ -d sh_c3c1f71f/data/generated/site ]; then
+            cp sh_c3c1f71f/data/generated/site/*.json _site/sh_c3c1f71f/data/generated/site/ || true
+          fi
+          PROJ=$(ls _site/sh_c3c1f71f/site | grep -E '^projection__[0-9a-f]{12}\.html$' | head -1)
+          BETS=$(ls _site/sh_c3c1f71f/site | grep -E '^bets__[0-9a-f]{12}\.html$' | head -1)
+          cat > _site/index.html <<HTML
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8">
+          <title>SaveHumanity — sh_c3c1f71f dual-surface dashboard</title>
+          <style>body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;
+          max-width:760px;margin:60px auto;padding:0 20px}a{color:#58a6ff}
+          .warn{color:#d29922}</style></head><body>
+          <h1>sh_c3c1f71f — Kalshi demo research dashboard</h1>
+          <p class="warn">DEMO account only — never real money. Two surfaces,
+          never mixed:</p>
+          <ul>
+            <li><a href="sh_c3c1f71f/site/$PROJ">Projection surface (safe to
+              publish now)</a> — estimator disagreement headline, simulations,
+              weather fair values, parlays.</li>
+            <li><a href="sh_c3c1f71f/site/$BETS">Bet surface (gated) — TRADE
+              ANALYSIS &amp; STRATEGY RESEARCH</a> — every trade with entry/exit
+              reasoning, gates, ROI rankings, ledger verification, limitations,
+              flagged items.</li>
+          </ul>
+          <p>Sources: <a
+          href="https://github.com/bendiggity33-byte/SaveHumanity/tree/main/sh_c3c1f71f">sh_c3c1f71f
+          pack on GitHub</a>.</p>
+          </body></html>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

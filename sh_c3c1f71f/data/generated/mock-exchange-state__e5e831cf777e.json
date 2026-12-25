@@ -1,0 +1,1003 @@
+{
+ "balance_c": 998505,
+ "fills": [
+  {
+   "count": 46,
+   "fill_id": "e12edb90",
+   "order_id": "8400704d",
+   "price_c": 49,
+   "side": "bid",
+   "ticker": "KXDNBA-NYK-LAL-WIN",
+   "ts_s": 1798234645,
+   "yes_price_c": 49
+  },
+  {
+   "count": 12,
+   "fill_id": "e9347b96",
+   "order_id": "dbada9d7",
+   "price_c": 49,
+   "side": "bid",
+   "ticker": "KXDNCAAM-HOU-UCON-WIN",
+   "ts_s": 1798234645,
+   "yes_price_c": 49
+  },
+  {
+   "count": 34,
+   "fill_id": "edf49848",
+   "order_id": "c5fb6589",
+   "price_c": 56,
+   "side": "bid",
+   "ticker": "KXDNCAAW-SC-IOWA-WIN",
+   "ts_s": 1798234645,
+   "yes_price_c": 56
+  },
+  {
+   "count": 16,
+   "fill_id": "6809d6a1",
+   "order_id": "5cffce99",
+   "price_c": 38,
+   "side": "bid",
+   "ticker": "KXDPROP-NJokic-REBOUNDS",
+   "ts_s": 1798234645,
+   "yes_price_c": 38
+  },
+  {
+   "count": 27,
+   "fill_id": "ccead23d",
+   "order_id": "cb92593e",
+   "price_c": 23,
+   "side": "bid",
+   "ticker": "KXDWX-HOU-HIGH",
+   "ts_s": 1798234645,
+   "yes_price_c": 23
+  },
+  {
+   "count": 10,
+   "fill_id": "2c680c9f",
+   "order_id": "183df322",
+   "price_c": 52,
+   "side": "bid",
+   "ticker": "KXTEST-DUP",
+   "ts_s": 1798371445,
+   "yes_price_c": 52
+  }
+ ],
+ "markets": {
+  "KXDBTC-261226-UP": {
+   "close_s": 1798321045,
+   "event_type": "crypto",
+   "fills_count": 0,
+   "league": "",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798321045,
+   "status": "settled",
+   "ticker": "KXDBTC-261226-UP",
+   "title": "Bitcoin up on Dec 26",
+   "true_prob": 0.5,
+   "yes_ask_c": 55,
+   "yes_bid_c": 50,
+   "yes_last_trade_price_c": 52
+  },
+  "KXDELEC-GOV-SHUTDOWN-JAN": {
+   "close_s": 1798321045,
+   "event_type": "politics",
+   "fills_count": 0,
+   "league": "",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798321045,
+   "status": "settled",
+   "ticker": "KXDELEC-GOV-SHUTDOWN-JAN",
+   "title": "Government shutdown ends in January",
+   "true_prob": 0.5,
+   "yes_ask_c": 51,
+   "yes_bid_c": 48,
+   "yes_last_trade_price_c": 49
+  },
+  "KXDNBA-BOS-MIL-WIN": {
+   "close_s": 1798251291,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798251745,
+   "status": "settled",
+   "ticker": "KXDNBA-BOS-MIL-WIN",
+   "title": "BOS beats MIL (NBA)",
+   "true_prob": 0.5690330954613458,
+   "yes_ask_c": 61,
+   "yes_bid_c": 59,
+   "yes_last_trade_price_c": 60
+  },
+  "KXDNBA-DEN-PHI-WIN": {
+   "close_s": 1798253991,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798254445,
+   "status": "settled",
+   "ticker": "KXDNBA-DEN-PHI-WIN",
+   "title": "DEN beats PHI (NBA)",
+   "true_prob": 0.6759925570548813,
+   "yes_ask_c": 69,
+   "yes_bid_c": 67,
+   "yes_last_trade_price_c": 68
+  },
+  "KXDNBA-LAL-NYK-WIN": {
+   "close_s": 1798256691,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798257145,
+   "status": "settled",
+   "ticker": "KXDNBA-LAL-NYK-WIN",
+   "title": "LAL beats NYK (NBA)",
+   "true_prob": 0.43096690453865416,
+   "yes_ask_c": 52,
+   "yes_bid_c": 49,
+   "yes_last_trade_price_c": 51
+  },
+  "KXDNBA-MIL-BOS-WIN": {
+   "close_s": 1798251291,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798251745,
+   "status": "settled",
+   "ticker": "KXDNBA-MIL-BOS-WIN",
+   "title": "MIL beats BOS (NBA)",
+   "true_prob": 0.43096690453865416,
+   "yes_ask_c": 50,
+   "yes_bid_c": 46,
+   "yes_last_trade_price_c": 49
+  },
+  "KXDNBA-NYK-LAL-WIN": {
+   "close_s": 1798256691,
+   "event_type": "sports-fullgame",
+   "fills_count": 1,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798257145,
+   "status": "settled",
+   "ticker": "KXDNBA-NYK-LAL-WIN",
+   "title": "NYK beats LAL (NBA)",
+   "true_prob": 0.5690330954613458,
+   "yes_ask_c": 52,
+   "yes_bid_c": 49,
+   "yes_last_trade_price_c": 50
+  },
+  "KXDNBA-OKC-PHX-WIN": {
+   "close_s": 1798248591,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798249045,
+   "status": "settled",
+   "ticker": "KXDNBA-OKC-PHX-WIN",
+   "title": "OKC beats PHX (NBA)",
+   "true_prob": 0.5604751309671929,
+   "yes_ask_c": 58,
+   "yes_bid_c": 56,
+   "yes_last_trade_price_c": 57
+  },
+  "KXDNBA-PHI-DEN-WIN": {
+   "close_s": 1798253991,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798254445,
+   "status": "settled",
+   "ticker": "KXDNBA-PHI-DEN-WIN",
+   "title": "PHI beats DEN (NBA)",
+   "true_prob": 0.32400744294511874,
+   "yes_ask_c": 33,
+   "yes_bid_c": 30,
+   "yes_last_trade_price_c": 32
+  },
+  "KXDNBA-PHX-OKC-WIN": {
+   "close_s": 1798248591,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798249045,
+   "status": "settled",
+   "ticker": "KXDNBA-PHX-OKC-WIN",
+   "title": "PHX beats OKC (NBA)",
+   "true_prob": 0.4395248690328071,
+   "yes_ask_c": 41,
+   "yes_bid_c": 39,
+   "yes_last_trade_price_c": 40
+  },
+  "KXDNCAAF-ALA-GEO-WIN": {
+   "close_s": 1798262091,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NCAAF",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798262545,
+   "status": "settled",
+   "ticker": "KXDNCAAF-ALA-GEO-WIN",
+   "title": "ALA beats GEO (NCAAF)",
+   "true_prob": 0.638913219663184,
+   "yes_ask_c": 66,
+   "yes_bid_c": 62,
+   "yes_last_trade_price_c": 65
+  },
+  "KXDNCAAF-GEO-ALA-WIN": {
+   "close_s": 1798262091,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NCAAF",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798262545,
+   "status": "settled",
+   "ticker": "KXDNCAAF-GEO-ALA-WIN",
+   "title": "GEO beats ALA (NCAAF)",
+   "true_prob": 0.36108678033681596,
+   "yes_ask_c": 40,
+   "yes_bid_c": 36,
+   "yes_last_trade_price_c": 38
+  },
+  "KXDNCAAM-DUKE-KAN-WIN": {
+   "close_s": 1798264791,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NCAAM",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798265245,
+   "status": "settled",
+   "ticker": "KXDNCAAM-DUKE-KAN-WIN",
+   "title": "DUKE beats KAN (NCAAM)",
+   "true_prob": 0.5860482592840619,
+   "yes_ask_c": 66,
+   "yes_bid_c": 60,
+   "yes_last_trade_price_c": 63
+  },
+  "KXDNCAAM-HOU-UCON-WIN": {
+   "close_s": 1798267491,
+   "event_type": "sports-fullgame",
+   "fills_count": 1,
+   "league": "NCAAM",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798267945,
+   "status": "settled",
+   "ticker": "KXDNCAAM-HOU-UCON-WIN",
+   "title": "HOU beats UCON (NCAAM)",
+   "true_prob": 0.4826600825704328,
+   "yes_ask_c": 54,
+   "yes_bid_c": 49,
+   "yes_last_trade_price_c": 51
+  },
+  "KXDNCAAM-KAN-DUKE-WIN": {
+   "close_s": 1798264791,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NCAAM",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798265245,
+   "status": "settled",
+   "ticker": "KXDNCAAM-KAN-DUKE-WIN",
+   "title": "KAN beats DUKE (NCAAM)",
+   "true_prob": 0.4139517407159381,
+   "yes_ask_c": 37,
+   "yes_bid_c": 33,
+   "yes_last_trade_price_c": 34
+  },
+  "KXDNCAAM-UCON-HOU-WIN": {
+   "close_s": 1798267491,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NCAAM",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798267945,
+   "status": "settled",
+   "ticker": "KXDNCAAM-UCON-HOU-WIN",
+   "title": "UCON beats HOU (NCAAM)",
+   "true_prob": 0.5173399174295672,
+   "yes_ask_c": 53,
+   "yes_bid_c": 47,
+   "yes_last_trade_price_c": 50
+  },
+  "KXDNCAAW-IOWA-SC-WIN": {
+   "close_s": 1798270191,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NCAAW",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798270645,
+   "status": "settled",
+   "ticker": "KXDNCAAW-IOWA-SC-WIN",
+   "title": "IOWA beats SC (NCAAW)",
+   "true_prob": 0.4653529717470104,
+   "yes_ask_c": 45,
+   "yes_bid_c": 43,
+   "yes_last_trade_price_c": 44
+  },
+  "KXDNCAAW-SC-IOWA-WIN": {
+   "close_s": 1798270191,
+   "event_type": "sports-fullgame",
+   "fills_count": 1,
+   "league": "NCAAW",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798270645,
+   "status": "settled",
+   "ticker": "KXDNCAAW-SC-IOWA-WIN",
+   "title": "SC beats IOWA (NCAAW)",
+   "true_prob": 0.5346470282529896,
+   "yes_ask_c": 56,
+   "yes_bid_c": 52,
+   "yes_last_trade_price_c": 53
+  },
+  "KXDNFL-BUF-KC-WIN": {
+   "close_s": 1798259391,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NFL",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798259845,
+   "status": "settled",
+   "ticker": "KXDNFL-BUF-KC-WIN",
+   "title": "BUF beats KC (NFL)",
+   "true_prob": 0.44696485156793364,
+   "yes_ask_c": 47,
+   "yes_bid_c": 43,
+   "yes_last_trade_price_c": 44
+  },
+  "KXDNFL-KC-BUF-WIN": {
+   "close_s": 1798259391,
+   "event_type": "sports-fullgame",
+   "fills_count": 0,
+   "league": "NFL",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798259845,
+   "status": "settled",
+   "ticker": "KXDNFL-KC-BUF-WIN",
+   "title": "KC beats BUF (NFL)",
+   "true_prob": 0.5530351484320664,
+   "yes_ask_c": 57,
+   "yes_bid_c": 54,
+   "yes_last_trade_price_c": 55
+  },
+  "KXDPROP-ASGA-POINTS": {
+   "close_s": 1798252645,
+   "event_type": "player-props",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798252645,
+   "status": "settled",
+   "ticker": "KXDPROP-ASGA-POINTS",
+   "title": "A. SGA points >= 25.5 (NBA)",
+   "true_prob": 0.8849302649660247,
+   "yes_ask_c": 93,
+   "yes_bid_c": 88,
+   "yes_last_trade_price_c": 90
+  },
+  "KXDPROP-DMitchell-POINTS": {
+   "close_s": 1798252645,
+   "event_type": "player-props",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798252645,
+   "status": "settled",
+   "ticker": "KXDPROP-DMitchell-POINTS",
+   "title": "D. Mitchell points >= 25.5 (NBA)",
+   "true_prob": 0.41516216383356264,
+   "yes_ask_c": 51,
+   "yes_bid_c": 46,
+   "yes_last_trade_price_c": 49
+  },
+  "KXDPROP-JBrunson-POINTS": {
+   "close_s": 1798252645,
+   "event_type": "player-props",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798252645,
+   "status": "settled",
+   "ticker": "KXDPROP-JBrunson-POINTS",
+   "title": "J. Brunson points >= 25.5 (NBA)",
+   "true_prob": 0.5306576981983349,
+   "yes_ask_c": 50,
+   "yes_bid_c": 48,
+   "yes_last_trade_price_c": 49
+  },
+  "KXDPROP-JTatum-POINTS": {
+   "close_s": 1798252645,
+   "event_type": "player-props",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798252645,
+   "status": "settled",
+   "ticker": "KXDPROP-JTatum-POINTS",
+   "title": "J. Tatum points >= 24.5 (NBA)",
+   "true_prob": 0.8203413537275472,
+   "yes_ask_c": 76,
+   "yes_bid_c": 70,
+   "yes_last_trade_price_c": 73
+  },
+  "KXDPROP-NJokic-REBOUNDS": {
+   "close_s": 1798252645,
+   "event_type": "player-props",
+   "fills_count": 1,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798252645,
+   "status": "settled",
+   "ticker": "KXDPROP-NJokic-REBOUNDS",
+   "title": "N. Jokic rebounds >= 12.5 (NBA)",
+   "true_prob": 0.48826804242494615,
+   "yes_ask_c": 52,
+   "yes_bid_c": 47,
+   "yes_last_trade_price_c": 49
+  },
+  "KXDPROP-TMaxey-ASSISTS": {
+   "close_s": 1798252645,
+   "event_type": "player-props",
+   "fills_count": 0,
+   "league": "NBA",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798252645,
+   "status": "settled",
+   "ticker": "KXDPROP-TMaxey-ASSISTS",
+   "title": "T. Maxey assists >= 6.5 (NBA)",
+   "true_prob": 0.42786271805159126,
+   "yes_ask_c": 43,
+   "yes_bid_c": 38,
+   "yes_last_trade_price_c": 41
+  },
+  "KXDSPX-261226-UP": {
+   "close_s": 1798321045,
+   "event_type": "finance",
+   "fills_count": 0,
+   "league": "",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798321045,
+   "status": "settled",
+   "ticker": "KXDSPX-261226-UP",
+   "title": "S&P 500 up on Dec 26",
+   "true_prob": 0.5,
+   "yes_ask_c": 58,
+   "yes_bid_c": 53,
+   "yes_last_trade_price_c": 55
+  },
+  "KXDWX-CHI-HIGH": {
+   "close_s": 1798342645,
+   "event_type": "weather",
+   "fills_count": 0,
+   "league": "weather",
+   "open_s": 1798234645,
+   "result": "yes",
+   "settled_at_s": 1798342645,
+   "status": "settled",
+   "ticker": "KXDWX-CHI-HIGH",
+   "title": "CHI daily high >= 40F",
+   "true_prob": 0.3085375372760062,
+   "yes_ask_c": 42,
+   "yes_bid_c": 37,
+   "yes_last_trade_price_c": 40
+  },
+  "KXDWX-HOU-HIGH": {
+   "close_s": 1798342645,
+   "event_type": "weather",
+   "fills_count": 1,
+   "league": "weather",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798342645,
+   "status": "settled",
+   "ticker": "KXDWX-HOU-HIGH",
+   "title": "HOU daily high >= 72F",
+   "true_prob": 0.37733035045927776,
+   "yes_ask_c": 43,
+   "yes_bid_c": 41,
+   "yes_last_trade_price_c": 42
+  },
+  "KXDWX-LAX-HIGH": {
+   "close_s": 1798342645,
+   "event_type": "weather",
+   "fills_count": 0,
+   "league": "weather",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798342645,
+   "status": "settled",
+   "ticker": "KXDWX-LAX-HIGH",
+   "title": "LAX daily high >= 66F",
+   "true_prob": 0.7161454536171926,
+   "yes_ask_c": 76,
+   "yes_bid_c": 73,
+   "yes_last_trade_price_c": 74
+  },
+  "KXDWX-MIA-HIGH": {
+   "close_s": 1798342645,
+   "event_type": "weather",
+   "fills_count": 0,
+   "league": "weather",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798342645,
+   "status": "settled",
+   "ticker": "KXDWX-MIA-HIGH",
+   "title": "MIA daily high >= 76F",
+   "true_prob": 0.788144661409957,
+   "yes_ask_c": 90,
+   "yes_bid_c": 88,
+   "yes_last_trade_price_c": 89
+  },
+  "KXDWX-NYC-HIGH": {
+   "close_s": 1798342645,
+   "event_type": "weather",
+   "fills_count": 0,
+   "league": "weather",
+   "open_s": 1798234645,
+   "result": "no",
+   "settled_at_s": 1798342645,
+   "status": "settled",
+   "ticker": "KXDWX-NYC-HIGH",
+   "title": "NYC daily high >= 45F",
+   "true_prob": 0.36944140802497494,
+   "yes_ask_c": 42,
+   "yes_bid_c": 38,
+   "yes_last_trade_price_c": 41
+  },
+  "KXTEST-DUP": {
+   "close_s": 1798375045,
+   "event_type": "generic",
+   "fills_count": 1,
+   "league": "",
+   "open_s": 1798371445,
+   "result": null,
+   "status": "open",
+   "ticker": "KXTEST-DUP",
+   "title": "test market",
+   "true_prob": 0.5,
+   "yes_ask_c": 52,
+   "yes_bid_c": 48,
+   "yes_last_trade_price_c": 50
+  },
+  "KXTRACK-1": {
+   "close_s": 1798378645,
+   "event_type": "generic",
+   "fills_count": 0,
+   "league": "",
+   "open_s": 1798371445,
+   "result": null,
+   "status": "open",
+   "ticker": "KXTRACK-1",
+   "title": "tracked",
+   "true_prob": 0.4,
+   "yes_ask_c": 42,
+   "yes_bid_c": 38,
+   "yes_last_trade_price_c": 40
+  }
+ },
+ "now_s": 1798371445,
+ "orders": {
+  "183df322": {
+   "client_order_id": "coid-dup-1",
+   "count": 10,
+   "created_ts_s": 1798371445,
+   "fill_price_c": 52,
+   "order_id": "183df322",
+   "price_c": 52,
+   "side": "bid",
+   "status": "FILLED",
+   "ticker": "KXTEST-DUP",
+   "time_in_force": "good_till_canceled"
+  },
+  "5cffce99": {
+   "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDPROP-NJokic-REBOUNDS",
+   "count": 16,
+   "created_ts_s": 1798234645,
+   "fill_price_c": 38,
+   "order_id": "5cffce99",
+   "price_c": 38,
+   "side": "bid",
+   "status": "FILLED",
+   "ticker": "KXDPROP-NJokic-REBOUNDS",
+   "time_in_force": "good_till_canceled"
+  },
+  "8400704d": {
+   "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNBA-NYK-LAL-WIN",
+   "count": 46,
+   "created_ts_s": 1798234645,
+   "fill_price_c": 49,
+   "order_id": "8400704d",
+   "price_c": 49,
+   "side": "bid",
+   "status": "FILLED",
+   "ticker": "KXDNBA-NYK-LAL-WIN",
+   "time_in_force": "good_till_canceled"
+  },
+  "c5fb6589": {
+   "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNCAAW-SC-IOWA-WIN",
+   "count": 34,
+   "created_ts_s": 1798234645,
+   "fill_price_c": 56,
+   "order_id": "c5fb6589",
+   "price_c": 56,
+   "side": "bid",
+   "status": "FILLED",
+   "ticker": "KXDNCAAW-SC-IOWA-WIN",
+   "time_in_force": "good_till_canceled"
+  },
+  "cb92593e": {
+   "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDWX-HOU-HIGH",
+   "count": 27,
+   "created_ts_s": 1798234645,
+   "fill_price_c": 23,
+   "order_id": "cb92593e",
+   "price_c": 23,
+   "side": "bid",
+   "status": "FILLED",
+   "ticker": "KXDWX-HOU-HIGH",
+   "time_in_force": "good_till_canceled"
+  },
+  "dbada9d7": {
+   "client_order_id": "c3c1f71f-2026-12-25-c756e1-KXDNCAAM-HOU-UCON-WIN",
+   "count": 12,
+   "created_ts_s": 1798234645,
+   "fill_price_c": 49,
+   "order_id": "dbada9d7",
+   "price_c": 49,
+   "side": "bid",
+   "status": "FILLED",
+   "ticker": "KXDNCAAM-HOU-UCON-WIN",
+   "time_in_force": "good_till_canceled"
+  }
+ },
+ "pnl": [],
+ "positions": {
+  "KXTEST-DUP": {
+   "avg_no_c": 100,
+   "avg_yes_c": 52,
+   "no": 0,
+   "yes": 10
+  }
+ },
+ "settlements": [
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798249045,
+   "ticker": "KXDNBA-OKC-PHX-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798249045,
+   "ticker": "KXDNBA-PHX-OKC-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798251745,
+   "ticker": "KXDNBA-BOS-MIL-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798251745,
+   "ticker": "KXDNBA-MIL-BOS-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798252645,
+   "ticker": "KXDPROP-ASGA-POINTS"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798252645,
+   "ticker": "KXDPROP-DMitchell-POINTS"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798252645,
+   "ticker": "KXDPROP-JBrunson-POINTS"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798252645,
+   "ticker": "KXDPROP-JTatum-POINTS"
+  },
+  {
+   "payout_c": 1600,
+   "position": {
+    "avg_no_c": 100,
+    "avg_yes_c": 38,
+    "no": 0,
+    "yes": 16
+   },
+   "realized_pnl_c": 992,
+   "result": "yes",
+   "t_s": 1798252645,
+   "ticker": "KXDPROP-NJokic-REBOUNDS"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798252645,
+   "ticker": "KXDPROP-TMaxey-ASSISTS"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798254445,
+   "ticker": "KXDNBA-DEN-PHI-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798254445,
+   "ticker": "KXDNBA-PHI-DEN-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798257145,
+   "ticker": "KXDNBA-LAL-NYK-WIN"
+  },
+  {
+   "payout_c": 0,
+   "position": {
+    "avg_no_c": 100,
+    "avg_yes_c": 49,
+    "no": 0,
+    "yes": 46
+   },
+   "realized_pnl_c": -2254,
+   "result": "no",
+   "t_s": 1798257145,
+   "ticker": "KXDNBA-NYK-LAL-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798259845,
+   "ticker": "KXDNFL-BUF-KC-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798259845,
+   "ticker": "KXDNFL-KC-BUF-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798262545,
+   "ticker": "KXDNCAAF-ALA-GEO-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798262545,
+   "ticker": "KXDNCAAF-GEO-ALA-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798265245,
+   "ticker": "KXDNCAAM-DUKE-KAN-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798265245,
+   "ticker": "KXDNCAAM-KAN-DUKE-WIN"
+  },
+  {
+   "payout_c": 0,
+   "position": {
+    "avg_no_c": 100,
+    "avg_yes_c": 49,
+    "no": 0,
+    "yes": 12
+   },
+   "realized_pnl_c": -588,
+   "result": "no",
+   "t_s": 1798267945,
+   "ticker": "KXDNCAAM-HOU-UCON-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798267945,
+   "ticker": "KXDNCAAM-UCON-HOU-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798270645,
+   "ticker": "KXDNCAAW-IOWA-SC-WIN"
+  },
+  {
+   "payout_c": 3400,
+   "position": {
+    "avg_no_c": 100,
+    "avg_yes_c": 56,
+    "no": 0,
+    "yes": 34
+   },
+   "realized_pnl_c": 1496,
+   "result": "yes",
+   "t_s": 1798270645,
+   "ticker": "KXDNCAAW-SC-IOWA-WIN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798321045,
+   "ticker": "KXDBTC-261226-UP"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798321045,
+   "ticker": "KXDELEC-GOV-SHUTDOWN-JAN"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798321045,
+   "ticker": "KXDSPX-261226-UP"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "yes",
+   "t_s": 1798342645,
+   "ticker": "KXDWX-CHI-HIGH"
+  },
+  {
+   "payout_c": 0,
+   "position": {
+    "avg_no_c": 100,
+    "avg_yes_c": 23,
+    "no": 0,
+    "yes": 27
+   },
+   "realized_pnl_c": -621,
+   "result": "no",
+   "t_s": 1798342645,
+   "ticker": "KXDWX-HOU-HIGH"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798342645,
+   "ticker": "KXDWX-LAX-HIGH"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798342645,
+   "ticker": "KXDWX-MIA-HIGH"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798342645,
+   "ticker": "KXDWX-NYC-HIGH"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "KXDBTC-261226-UP": [
+  "no"
+ ],
+ "KXDELEC-GOV-SHUTDOWN-JAN": [
+  "yes"
+ ],
+ "KXDNBA-DEN-PHI-WIN": [
+  "yes"
+ ],
+ "KXDNBA-LAL-NYK-WIN": [
+  "no"
+ ],
+ "KXDNBA-NYK-LAL-WIN": [
+  "yes"
+ ],
+ "KXDNBA-OKC-PHX-WIN": [
+  "yes"
+ ],
+ "KXDNBA-PHI-DEN-WIN": [
+  "no"
+ ],
+ "KXDNBA-PHX-OKC-WIN": [
+  "no"
+ ],
+ "KXDNCAAF-ALA-GEO-WIN": [
+  "yes"
+ ],
+ "KXDNCAAF-GEO-ALA-WIN": [
+  "no"
+ ],
+ "KXDNCAAM-DUKE-KAN-WIN": [
+  "yes"
+ ],
+ "KXDNCAAM-HOU-UCON-WIN": [
+  "yes"
+ ],
+ "KXDNCAAM-KAN-DUKE-WIN": [
+  "no"
+ ],
+ "KXDNCAAM-UCON-HOU-WIN": [
+  "yes"
+ ],
+ "KXDNCAAW-IOWA-SC-WIN": [
+  "no"
+ ],
+ "KXDNCAAW-SC-IOWA-WIN": [
+  "yes"
+ ],
+ "KXDNFL-BUF-KC-WIN": [
+  "yes"
+ ],
+ "KXDNFL-KC-BUF-WIN": [
+  "yes"
+ ],
+ "KXDPROP-ASGA-POINTS": [
+  "yes"
+ ],
+ "KXDPROP-JBrunson-POINTS": [
+  "yes"
+ ],
+ "KXDPROP-JTatum-POINTS": [
+  "yes"
+ ],
+ "KXDPROP-NJokic-REBOUNDS": [
+  "no"
+ ],
+ "KXDPROP-TMaxey-ASSISTS": [
+  "no"
+ ],
+ "KXDSPX-261226-UP": [
+  "yes"
+ ],
+ "KXDWX-CHI-HIGH": [
+  "no"
+ ],
+ "KXDWX-HOU-HIGH": [
+  "no"
+ ],
+ "KXDWX-LAX-HIGH": [
+  "yes"
+ ],
+ "KXDWX-MIA-HIGH": [
+  "yes"
+ ],
+ "KXDWX-NYC-HIGH": [
+  "no"
+ ]
+}
