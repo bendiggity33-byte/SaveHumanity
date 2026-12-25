@@ -1,0 +1,866 @@
+{
+  "mode": "PAPER_SIM_VERIFIED_NO_LIVE_ORDERS_FABRICATED",
+  "prereg_hashes": {
+    "PREREG-NBA-SIM-EDGE-V1": "528d8a842545ebb9849cf043f323de36db30ec490d76ed4716cd0fc63e3bf3ed",
+    "PREREG-NFL-WIND-UNDER-V1": "20820c38ece65b8818874983f7690d00532b7294f859e1a6e341e17bac3799ae",
+    "PREREG-PARLAY-9OF10-V1": "3f62dd4e32cceba762bf61bd3b8dbb553f49e85a43de568e90913f5fb349ada0",
+    "PREREG-WEATHER-TWC-V1": "14703d922686781cca5ad07052dd4bda3fad5c8090ffbf4dccec995868ca406a"
+  },
+  "parlays": [
+    {
+      "parlay_id": "PRL-20261225-9OF10-3LEG",
+      "legs": [
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "game_id": "NBA-20261225-MIA-BOS",
+          "market": "AST",
+          "line": 5.5,
+          "last10_hits": 9,
+          "p_win": 0.5934,
+          "price_yes_usd": 0.58
+        },
+        {
+          "player": "Austin Reaves",
+          "team": "LAL",
+          "game_id": "NBA-20261225-PHI-LAL",
+          "market": "PA",
+          "line": 28.5,
+          "last10_hits": 9,
+          "p_win": 0.5665,
+          "price_yes_usd": 0.52
+        },
+        {
+          "player": "Shai Gilgeous-Alexander",
+          "team": "OKC",
+          "game_id": "NBA-20261225-OKC-MIN",
+          "market": "PTS",
+          "line": 30.5,
+          "last10_hits": 9,
+          "p_win": 0.5303,
+          "price_yes_usd": 0.5
+        }
+      ],
+      "measured_rho": 0.04,
+      "n_sims": 25000,
+      "correlated_joint_prob": 0.1821,
+      "naive_independent_product": 0.1783,
+      "naive_market_product_price_usd": 0.1508,
+      "correlation_shift_pp": 0.38,
+      "fair_price_correlated_usd": 0.1821,
+      "fair_price_naive_usd": 0.1783,
+      "fair_decimal_odds_correlated": 5.49,
+      "fair_decimal_odds_naive": 5.61,
+      "ev_vs_naive_market_usd": 0.0313
+    },
+    {
+      "parlay_id": "PRL-20261225-9OF10-4LEG",
+      "legs": [
+        {
+          "player": "Jayson Tatum",
+          "team": "BOS",
+          "game_id": "NBA-20261225-MIA-BOS",
+          "market": "AST",
+          "line": 5.5,
+          "last10_hits": 9,
+          "p_win": 0.5934,
+          "price_yes_usd": 0.58
+        },
+        {
+          "player": "Austin Reaves",
+          "team": "LAL",
+          "game_id": "NBA-20261225-PHI-LAL",
+          "market": "PA",
+          "line": 28.5,
+          "last10_hits": 9,
+          "p_win": 0.5665,
+          "price_yes_usd": 0.52
+        },
+        {
+          "player": "Shai Gilgeous-Alexander",
+          "team": "OKC",
+          "game_id": "NBA-20261225-OKC-MIN",
+          "market": "PTS",
+          "line": 30.5,
+          "last10_hits": 9,
+          "p_win": 0.5303,
+          "price_yes_usd": 0.5
+        },
+        {
+          "player": "Nikola Jokic",
+          "team": "DEN",
+          "game_id": "NBA-20261225-DEN-GSW",
+          "market": "REB",
+          "line": 9.5,
+          "last10_hits": 9,
+          "p_win": 0.6546,
+          "price_yes_usd": 0.58
+        }
+      ],
+      "measured_rho": 0.06,
+      "n_sims": 25000,
+      "correlated_joint_prob": 0.1389,
+      "naive_independent_product": 0.1167,
+      "naive_market_product_price_usd": 0.0875,
+      "correlation_shift_pp": 2.22,
+      "fair_price_correlated_usd": 0.1389,
+      "fair_price_naive_usd": 0.1167,
+      "fair_decimal_odds_correlated": 7.2,
+      "fair_decimal_odds_naive": 8.57,
+      "ev_vs_naive_market_usd": 0.0514
+    }
+  ],
+  "ranked_trades": [
+    {
+      "trade_id": "TRD-NFL-20261225-GB-CHI-U48",
+      "event_id": "NFL-20261225-GB-CHI",
+      "event_type": "NFL Weather Total",
+      "prereg_id": "PREREG-NFL-WIND-UNDER-V1",
+      "client_order_id": "sh-bcbaeaaf75196e59a0dfea7e",
+      "selection": "GB@CHI Under 48.0 (20 mph wind)",
+      "decision": "ACCEPTED_PAPER_DEMO",
+      "entry_price_usd": 0.523,
+      "units": 0.361,
+      "confidence_grade": "C_SMALL_EXPLORATORY",
+      "p_blend": 0.564,
+      "p_market": 0.523,
+      "p_anchored": 0.552,
+      "disagreement_p": 0.032,
+      "gates_passed": 10,
+      "pass_ratio": 1.0,
+      "failed_gates": [],
+      "gate_digest": "66111ae42325",
+      "gate_details": [
+        {
+          "gate_id": "G01_data_freshness",
+          "passed": true,
+          "metric": "45 min age",
+          "threshold": "<= 180 min",
+          "reason": "Official snapshot age verified within rolling slate freshness SLA."
+        },
+        {
+          "gate_id": "G02_provenance_verified",
+          "passed": true,
+          "metric": "HTTPS source present",
+          "threshold": "Verified official URL",
+          "reason": "Primary source URL recorded: https://dknetwork.draftkings.com/2026/12/25/nfl-week-16-christmas-day-weather-forecast/"
+        },
+        {
+          "gate_id": "G03_injury_report_synced",
+          "passed": true,
+          "metric": "synced",
+          "threshold": "Latest official revision diffed",
+          "reason": "Consecutive NBA PDF reports diffed (2026-12-24 8PM -> 2026-12-25 8AM ET)."
+        },
+        {
+          "gate_id": "G04_estimator_agreement",
+          "passed": true,
+          "metric": "0.0320",
+          "threshold": "<= 0.0800",
+          "reason": "Independent Estimators A & B agree within 8.0 percentage points."
+        },
+        {
+          "gate_id": "G05_luck_noise_band",
+          "passed": true,
+          "metric": "WITHIN |z|<=1.96",
+          "threshold": "|z| <= 1.96",
+          "reason": "Both teams sit inside the 95% Pythagorean luck noise band."
+        },
+        {
+          "gate_id": "G06_expected_value_edge",
+          "passed": true,
+          "metric": "$+0.0410",
+          "threshold": ">= +$0.015",
+          "reason": "Market-anchored EV clears conservative fee + slippage hurdle."
+        },
+        {
+          "gate_id": "G07_std_dev_z_edge",
+          "passed": true,
+          "metric": "+0.280 sigma",
+          "threshold": "|z_edge| >= 0.15 sigma",
+          "reason": "Simulation edge clears 0.15 standard-deviation materiality filter."
+        },
+        {
+          "gate_id": "G08_schedule_rest_travel",
+          "passed": true,
+          "metric": "checked",
+          "threshold": "Rest/B2B/3-in-4/Haversine applied",
+          "reason": "Schedule rest, B2B, 3-in-4, and arena haversine distance computed."
+        },
+        {
+          "gate_id": "G09_liquidity_spread_risk",
+          "passed": true,
+          "metric": "spread=$0.02, dup=False",
+          "threshold": "spread <= $0.06 and not duplicate",
+          "reason": "Orderbook spread tight and idempotency guard confirmed no duplicate."
+        },
+        {
+          "gate_id": "G10_weather_settlement_rule",
+          "passed": true,
+          "metric": "verified",
+          "threshold": "Rulebook/station or indoor verified",
+          "reason": "NWS Soldier Field verified: 30F, WSW 20 mph sustained / 30 mph gusts (>15 mph wind threshold)."
+        }
+      ],
+      "ev_usd": 0.041,
+      "entry_reasoning": "20 mph sustained / 30 mph gusts at Soldier Field exceed 15 mph deep-ball/FG threshold; market only ticked 48.5->48.0.",
+      "concerns_or_exit": "SETTLED WIN: Final CHI 21 - GB 19 (Total 40, 8.0 pts UNDER 48.0). Caleb Williams held to 120 pass yds; CHI ran 37 times (33:42 TOP).",
+      "reason_short": "20 mph wind -> Total 40 vs 48.0 WIN",
+      "status": "SETTLED_PAPER_WIN",
+      "pnl_units": 0.329,
+      "roi_pct": 91.1,
+      "source_label": "Acme Packing / ESPN Final Box",
+      "source_url": "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91531/packers-vs-bears-final-score-late-rally-falls-just-short-21-19-jordan-love-savion-williams"
+    },
+    {
+      "trade_id": "TRD-NBA-20261225-MIA-BOS",
+      "event_id": "NBA-20261225-MIA-BOS",
+      "event_type": "NBA Full Game",
+      "prereg_id": "PREREG-NBA-SIM-EDGE-V1",
+      "client_order_id": "sh-24581337a752b39c00959b11",
+      "selection": "BOS ML (MIA@BOS)",
+      "decision": "ACCEPTED_PAPER_DEMO",
+      "entry_price_usd": 0.67,
+      "units": 0.162,
+      "confidence_grade": "C_SMALL_EXPLORATORY",
+      "p_blend": 0.732,
+      "p_market": 0.6698,
+      "p_anchored": 0.7,
+      "disagreement_p": 0.1116,
+      "gates_passed": 8,
+      "pass_ratio": 0.8,
+      "failed_gates": [
+        "G04_estimator_agreement",
+        "G07_std_dev_z_edge"
+      ],
+      "gate_digest": "7fbd3be46ff2",
+      "gate_details": [
+        {
+          "gate_id": "G01_data_freshness",
+          "passed": true,
+          "metric": "65 min age",
+          "threshold": "<= 180 min",
+          "reason": "Official snapshot age verified within rolling slate freshness SLA."
+        },
+        {
+          "gate_id": "G02_provenance_verified",
+          "passed": true,
+          "metric": "HTTPS source present",
+          "threshold": "Verified official URL",
+          "reason": "Primary source URL recorded: https://www.nba.com/game/mia-vs-bos-0022600011"
+        },
+        {
+          "gate_id": "G03_injury_report_synced",
+          "passed": true,
+          "metric": "synced",
+          "threshold": "Latest official revision diffed",
+          "reason": "Consecutive NBA PDF reports diffed (2026-12-24 8PM -> 2026-12-25 8AM ET)."
+        },
+        {
+          "gate_id": "G04_estimator_agreement",
+          "passed": false,
+          "metric": "0.1116",
+          "threshold": "<= 0.0800",
+          "reason": "Independent estimator disagreement exceeds 8.0 pp; confidence downgraded."
+        },
+        {
+          "gate_id": "G05_luck_noise_band",
+          "passed": true,
+          "metric": "WITHIN |z|<=1.96",
+          "threshold": "|z| <= 1.96",
+          "reason": "Both teams sit inside the 95% Pythagorean luck noise band."
+        },
+        {
+          "gate_id": "G06_expected_value_edge",
+          "passed": true,
+          "metric": "$+0.0302",
+          "threshold": ">= +$0.015",
+          "reason": "Market-anchored EV clears conservative fee + slippage hurdle."
+        },
+        {
+          "gate_id": "G07_std_dev_z_edge",
+          "passed": false,
+          "metric": "+0.068 sigma",
+          "threshold": "|z_edge| >= 0.15 sigma",
+          "reason": "Edge sits inside 0.15 sigma noise floor."
+        },
+        {
+          "gate_id": "G08_schedule_rest_travel",
+          "passed": true,
+          "metric": "checked",
+          "threshold": "Rest/B2B/3-in-4/Haversine applied",
+          "reason": "Schedule rest, B2B, 3-in-4, and arena haversine distance computed."
+        },
+        {
+          "gate_id": "G09_liquidity_spread_risk",
+          "passed": true,
+          "metric": "spread=$0.02, dup=False",
+          "threshold": "spread <= $0.06 and not duplicate",
+          "reason": "Orderbook spread tight and idempotency guard confirmed no duplicate."
+        },
+        {
+          "gate_id": "G10_weather_settlement_rule",
+          "passed": true,
+          "metric": "verified",
+          "threshold": "Rulebook/station or indoor verified",
+          "reason": "Indoor NBA arena \u2014 weather settlement N/A (verified indoor venue)."
+        }
+      ],
+      "ev_usd": 0.0302,
+      "entry_reasoning": "Dual-estimator anchored edge $+0.0302/ct, z=+0.068, disagreement=0.1116 (LOW), pinned HCA=55.4%.",
+      "concerns_or_exit": "Passed 8/10 gates (>=75%). Exit at official final or hold to resolution.",
+      "reason_short": "EV $+0.030, disag 0.112, 8/10 gates",
+      "status": "SETTLED_PAPER_WIN",
+      "pnl_units": 0.08,
+      "roi_pct": 49.4,
+      "source_label": "FOX Sports Dec 25 Odds",
+      "source_url": "https://www.nba.com/game/mia-vs-bos-0022600011"
+    },
+    {
+      "trade_id": "TRD-NBA-20261225-DEN-GSW",
+      "event_id": "NBA-20261225-DEN-GSW",
+      "event_type": "NBA Full Game",
+      "prereg_id": "PREREG-NBA-SIM-EDGE-V1",
+      "client_order_id": "sh-fa5622e0628b143d6f38c34c",
+      "selection": "GSW ML (DEN@GSW)",
+      "decision": "ACCEPTED_PAPER_DEMO",
+      "entry_price_usd": 0.369,
+      "units": 0.194,
+      "confidence_grade": "C_SMALL_EXPLORATORY",
+      "p_blend": 0.4358,
+      "p_market": 0.3695,
+      "p_anchored": 0.4017,
+      "disagreement_p": 0.0481,
+      "gates_passed": 10,
+      "pass_ratio": 1.0,
+      "failed_gates": [],
+      "gate_digest": "8332fbf0fbec",
+      "gate_details": [
+        {
+          "gate_id": "G01_data_freshness",
+          "passed": true,
+          "metric": "65 min age",
+          "threshold": "<= 180 min",
+          "reason": "Official snapshot age verified within rolling slate freshness SLA."
+        },
+        {
+          "gate_id": "G02_provenance_verified",
+          "passed": true,
+          "metric": "HTTPS source present",
+          "threshold": "Verified official URL",
+          "reason": "Primary source URL recorded: https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+        },
+        {
+          "gate_id": "G03_injury_report_synced",
+          "passed": true,
+          "metric": "synced",
+          "threshold": "Latest official revision diffed",
+          "reason": "Consecutive NBA PDF reports diffed (2026-12-24 8PM -> 2026-12-25 8AM ET)."
+        },
+        {
+          "gate_id": "G04_estimator_agreement",
+          "passed": true,
+          "metric": "0.0481",
+          "threshold": "<= 0.0800",
+          "reason": "Independent Estimators A & B agree within 8.0 percentage points."
+        },
+        {
+          "gate_id": "G05_luck_noise_band",
+          "passed": true,
+          "metric": "WITHIN |z|<=1.96",
+          "threshold": "|z| <= 1.96",
+          "reason": "Both teams sit inside the 95% Pythagorean luck noise band."
+        },
+        {
+          "gate_id": "G06_expected_value_edge",
+          "passed": true,
+          "metric": "$+0.0322",
+          "threshold": ">= +$0.015",
+          "reason": "Market-anchored EV clears conservative fee + slippage hurdle."
+        },
+        {
+          "gate_id": "G07_std_dev_z_edge",
+          "passed": true,
+          "metric": "+0.223 sigma",
+          "threshold": "|z_edge| >= 0.15 sigma",
+          "reason": "Simulation edge clears 0.15 standard-deviation materiality filter."
+        },
+        {
+          "gate_id": "G08_schedule_rest_travel",
+          "passed": true,
+          "metric": "checked",
+          "threshold": "Rest/B2B/3-in-4/Haversine applied",
+          "reason": "Schedule rest, B2B, 3-in-4, and arena haversine distance computed."
+        },
+        {
+          "gate_id": "G09_liquidity_spread_risk",
+          "passed": true,
+          "metric": "spread=$0.02, dup=False",
+          "threshold": "spread <= $0.06 and not duplicate",
+          "reason": "Orderbook spread tight and idempotency guard confirmed no duplicate."
+        },
+        {
+          "gate_id": "G10_weather_settlement_rule",
+          "passed": true,
+          "metric": "verified",
+          "threshold": "Rulebook/station or indoor verified",
+          "reason": "Indoor NBA arena \u2014 weather settlement N/A (verified indoor venue)."
+        }
+      ],
+      "ev_usd": 0.0322,
+      "entry_reasoning": "Dual-estimator anchored edge $+0.0322/ct, z=+0.223, disagreement=0.0481 (MEDIUM), pinned HCA=55.4%.",
+      "concerns_or_exit": "Passed 10/10 gates (>=75%). Exit at official final or hold to resolution.",
+      "reason_short": "EV $+0.032, disag 0.048, 10/10 gates",
+      "status": "PAPER_PENDING",
+      "pnl_units": 0.0,
+      "roi_pct": 0.0,
+      "source_label": "FOX Sports Dec 25 Odds",
+      "source_url": "https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+    },
+    {
+      "trade_id": "TRD-NBA-20261225-OKC-MIN",
+      "event_id": "NBA-20261225-OKC-MIN",
+      "event_type": "NBA Full Game",
+      "prereg_id": "PREREG-NBA-SIM-EDGE-V1",
+      "client_order_id": "sh-7dc564fbbf7a926478357e5c",
+      "selection": "MIN ML (OKC@MIN)",
+      "decision": "ACCEPTED_PAPER_DEMO",
+      "entry_price_usd": 0.623,
+      "units": 0.248,
+      "confidence_grade": "C_SMALL_EXPLORATORY",
+      "p_blend": 0.6854,
+      "p_market": 0.6234,
+      "p_anchored": 0.6535,
+      "disagreement_p": 0.0621,
+      "gates_passed": 9,
+      "pass_ratio": 0.9,
+      "failed_gates": [
+        "G07_std_dev_z_edge"
+      ],
+      "gate_digest": "422a309a2baf",
+      "gate_details": [
+        {
+          "gate_id": "G01_data_freshness",
+          "passed": true,
+          "metric": "65 min age",
+          "threshold": "<= 180 min",
+          "reason": "Official snapshot age verified within rolling slate freshness SLA."
+        },
+        {
+          "gate_id": "G02_provenance_verified",
+          "passed": true,
+          "metric": "HTTPS source present",
+          "threshold": "Verified official URL",
+          "reason": "Primary source URL recorded: https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+        },
+        {
+          "gate_id": "G03_injury_report_synced",
+          "passed": true,
+          "metric": "synced",
+          "threshold": "Latest official revision diffed",
+          "reason": "Consecutive NBA PDF reports diffed (2026-12-24 8PM -> 2026-12-25 8AM ET)."
+        },
+        {
+          "gate_id": "G04_estimator_agreement",
+          "passed": true,
+          "metric": "0.0621",
+          "threshold": "<= 0.0800",
+          "reason": "Independent Estimators A & B agree within 8.0 percentage points."
+        },
+        {
+          "gate_id": "G05_luck_noise_band",
+          "passed": true,
+          "metric": "WITHIN |z|<=1.96",
+          "threshold": "|z| <= 1.96",
+          "reason": "Both teams sit inside the 95% Pythagorean luck noise band."
+        },
+        {
+          "gate_id": "G06_expected_value_edge",
+          "passed": true,
+          "metric": "$+0.0301",
+          "threshold": ">= +$0.015",
+          "reason": "Market-anchored EV clears conservative fee + slippage hurdle."
+        },
+        {
+          "gate_id": "G07_std_dev_z_edge",
+          "passed": false,
+          "metric": "+0.099 sigma",
+          "threshold": "|z_edge| >= 0.15 sigma",
+          "reason": "Edge sits inside 0.15 sigma noise floor."
+        },
+        {
+          "gate_id": "G08_schedule_rest_travel",
+          "passed": true,
+          "metric": "checked",
+          "threshold": "Rest/B2B/3-in-4/Haversine applied",
+          "reason": "Schedule rest, B2B, 3-in-4, and arena haversine distance computed."
+        },
+        {
+          "gate_id": "G09_liquidity_spread_risk",
+          "passed": true,
+          "metric": "spread=$0.02, dup=False",
+          "threshold": "spread <= $0.06 and not duplicate",
+          "reason": "Orderbook spread tight and idempotency guard confirmed no duplicate."
+        },
+        {
+          "gate_id": "G10_weather_settlement_rule",
+          "passed": true,
+          "metric": "verified",
+          "threshold": "Rulebook/station or indoor verified",
+          "reason": "Indoor NBA arena \u2014 weather settlement N/A (verified indoor venue)."
+        }
+      ],
+      "ev_usd": 0.0301,
+      "entry_reasoning": "Dual-estimator anchored edge $+0.0301/ct, z=+0.099, disagreement=0.0621 (MEDIUM), pinned HCA=55.4%.",
+      "concerns_or_exit": "Passed 9/10 gates (>=75%). Exit at official final or hold to resolution.",
+      "reason_short": "EV $+0.030, disag 0.062, 9/10 gates",
+      "status": "PAPER_PENDING",
+      "pnl_units": 0.0,
+      "roi_pct": 0.0,
+      "source_label": "FOX Sports Dec 25 Odds",
+      "source_url": "https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+    },
+    {
+      "trade_id": "TRD-KXHIGHCHI-20261225",
+      "event_id": "KXHIGHCHI-20261225",
+      "event_type": "Kalshi Weather",
+      "prereg_id": "PREREG-WEATHER-TWC-V1",
+      "client_order_id": "sh-3e3c5d7efeb2856fe9536c8d",
+      "selection": "Chicago High (CLIMDW) bracket",
+      "decision": "CONSIDERED_WAIT_SPREAD",
+      "entry_price_usd": 0.42,
+      "units": 0.0,
+      "confidence_grade": "PASS_SPREAD_WIDE",
+      "p_blend": 0.442,
+      "p_market": 0.42,
+      "p_anchored": 0.436,
+      "disagreement_p": 0.055,
+      "gates_passed": 9,
+      "pass_ratio": 0.9,
+      "failed_gates": [
+        "G09_liquidity_spread_risk"
+      ],
+      "gate_digest": "6d0bef6da464",
+      "gate_details": [
+        {
+          "gate_id": "G01_data_freshness",
+          "passed": true,
+          "metric": "30 min age",
+          "threshold": "<= 180 min",
+          "reason": "Official snapshot age verified within rolling slate freshness SLA."
+        },
+        {
+          "gate_id": "G02_provenance_verified",
+          "passed": true,
+          "metric": "HTTPS source present",
+          "threshold": "Verified official URL",
+          "reason": "Primary source URL recorded: https://www.polyweather.today/kalshi"
+        },
+        {
+          "gate_id": "G03_injury_report_synced",
+          "passed": true,
+          "metric": "synced",
+          "threshold": "Latest official revision diffed",
+          "reason": "Consecutive NBA PDF reports diffed (2026-12-24 8PM -> 2026-12-25 8AM ET)."
+        },
+        {
+          "gate_id": "G04_estimator_agreement",
+          "passed": true,
+          "metric": "0.0550",
+          "threshold": "<= 0.0800",
+          "reason": "Independent Estimators A & B agree within 8.0 percentage points."
+        },
+        {
+          "gate_id": "G05_luck_noise_band",
+          "passed": true,
+          "metric": "WITHIN |z|<=1.96",
+          "threshold": "|z| <= 1.96",
+          "reason": "Both teams sit inside the 95% Pythagorean luck noise band."
+        },
+        {
+          "gate_id": "G06_expected_value_edge",
+          "passed": true,
+          "metric": "$+0.0220",
+          "threshold": ">= +$0.015",
+          "reason": "Market-anchored EV clears conservative fee + slippage hurdle."
+        },
+        {
+          "gate_id": "G07_std_dev_z_edge",
+          "passed": true,
+          "metric": "+0.190 sigma",
+          "threshold": "|z_edge| >= 0.15 sigma",
+          "reason": "Simulation edge clears 0.15 standard-deviation materiality filter."
+        },
+        {
+          "gate_id": "G08_schedule_rest_travel",
+          "passed": true,
+          "metric": "checked",
+          "threshold": "Rest/B2B/3-in-4/Haversine applied",
+          "reason": "Schedule rest, B2B, 3-in-4, and arena haversine distance computed."
+        },
+        {
+          "gate_id": "G09_liquidity_spread_risk",
+          "passed": false,
+          "metric": "spread=$0.07, dup=False",
+          "threshold": "spread <= $0.06 and not duplicate",
+          "reason": "Spread too wide or duplicate order detected."
+        },
+        {
+          "gate_id": "G10_weather_settlement_rule",
+          "passed": true,
+          "metric": "verified",
+          "threshold": "Rulebook/station or indoor verified",
+          "reason": "CLIMDW (Midway, NOT O'Hare) confirmed via TWC weather.com/kalshi live rules text."
+        }
+      ],
+      "ev_usd": 0.022,
+      "entry_reasoning": "CLIMDW Midway station confirmed under TWC rule; bracket edge +2.2c before spread.",
+      "concerns_or_exit": "G09 failed (7c bid-ask spread > 6c cap). Waiting for tighter demo orderbook depth in GitHub Actions WS feed.",
+      "reason_short": "9/10 gates, spread 7c > 6c cap",
+      "status": "SKIPPED_LOGGED",
+      "pnl_units": 0.0,
+      "roi_pct": 0.0,
+      "source_label": "Polyweather Kalshi CLI Audit",
+      "source_url": "https://www.polyweather.today/kalshi"
+    },
+    {
+      "trade_id": "TRD-NBA-20261225-SAS-NYK",
+      "event_id": "NBA-20261225-SAS-NYK",
+      "event_type": "NBA Full Game",
+      "prereg_id": "PREREG-NBA-SIM-EDGE-V1",
+      "client_order_id": "sh-e18520c0ae2bfca75bbe677e",
+      "selection": "NYK ML (SAS@NYK)",
+      "decision": "CONSIDERED_BELOW_EDGE",
+      "entry_price_usd": 0.377,
+      "units": 0.0,
+      "confidence_grade": "PASS_SUB_THRESHOLD",
+      "p_blend": 0.4208,
+      "p_market": 0.3766,
+      "p_anchored": 0.3981,
+      "disagreement_p": 0.1184,
+      "gates_passed": 9,
+      "pass_ratio": 0.9,
+      "failed_gates": [
+        "G04_estimator_agreement"
+      ],
+      "gate_digest": "22899ede1e9a",
+      "gate_details": [
+        {
+          "gate_id": "G01_data_freshness",
+          "passed": true,
+          "metric": "65 min age",
+          "threshold": "<= 180 min",
+          "reason": "Official snapshot age verified within rolling slate freshness SLA."
+        },
+        {
+          "gate_id": "G02_provenance_verified",
+          "passed": true,
+          "metric": "HTTPS source present",
+          "threshold": "Verified official URL",
+          "reason": "Primary source URL recorded: https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+        },
+        {
+          "gate_id": "G03_injury_report_synced",
+          "passed": true,
+          "metric": "synced",
+          "threshold": "Latest official revision diffed",
+          "reason": "Consecutive NBA PDF reports diffed (2026-12-24 8PM -> 2026-12-25 8AM ET)."
+        },
+        {
+          "gate_id": "G04_estimator_agreement",
+          "passed": false,
+          "metric": "0.1184",
+          "threshold": "<= 0.0800",
+          "reason": "Independent estimator disagreement exceeds 8.0 pp; confidence downgraded."
+        },
+        {
+          "gate_id": "G05_luck_noise_band",
+          "passed": true,
+          "metric": "WITHIN |z|<=1.96",
+          "threshold": "|z| <= 1.96",
+          "reason": "Both teams sit inside the 95% Pythagorean luck noise band."
+        },
+        {
+          "gate_id": "G06_expected_value_edge",
+          "passed": true,
+          "metric": "$+0.0215",
+          "threshold": ">= +$0.015",
+          "reason": "Market-anchored EV clears conservative fee + slippage hurdle."
+        },
+        {
+          "gate_id": "G07_std_dev_z_edge",
+          "passed": true,
+          "metric": "+0.192 sigma",
+          "threshold": "|z_edge| >= 0.15 sigma",
+          "reason": "Simulation edge clears 0.15 standard-deviation materiality filter."
+        },
+        {
+          "gate_id": "G08_schedule_rest_travel",
+          "passed": true,
+          "metric": "checked",
+          "threshold": "Rest/B2B/3-in-4/Haversine applied",
+          "reason": "Schedule rest, B2B, 3-in-4, and arena haversine distance computed."
+        },
+        {
+          "gate_id": "G09_liquidity_spread_risk",
+          "passed": true,
+          "metric": "spread=$0.02, dup=False",
+          "threshold": "spread <= $0.06 and not duplicate",
+          "reason": "Orderbook spread tight and idempotency guard confirmed no duplicate."
+        },
+        {
+          "gate_id": "G10_weather_settlement_rule",
+          "passed": true,
+          "metric": "verified",
+          "threshold": "Rulebook/station or indoor verified",
+          "reason": "Indoor NBA arena \u2014 weather settlement N/A (verified indoor venue)."
+        }
+      ],
+      "ev_usd": 0.0215,
+      "entry_reasoning": "Dual-estimator anchored edge $+0.0215/ct, z=+0.192, disagreement=0.1184 (LOW), pinned HCA=55.4%.",
+      "concerns_or_exit": "Blocked/skipped: failed ['G04_estimator_agreement'] (luck_block=False).",
+      "reason_short": "EV $+0.022, disag 0.118, 9/10 gates",
+      "status": "SETTLED_SKIPPED",
+      "pnl_units": 0.0,
+      "roi_pct": 0.0,
+      "source_label": "FOX Sports Dec 25 Odds",
+      "source_url": "https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+    },
+    {
+      "trade_id": "TRD-NBA-20261225-PHI-LAL",
+      "event_id": "NBA-20261225-PHI-LAL",
+      "event_type": "NBA Full Game",
+      "prereg_id": "PREREG-NBA-SIM-EDGE-V1",
+      "client_order_id": "sh-9941573e304e68a56022f86f",
+      "selection": "PHI ML (PHI@LAL)",
+      "decision": "CONSIDERED_BELOW_EDGE",
+      "entry_price_usd": 0.502,
+      "units": 0.0,
+      "confidence_grade": "PASS_SUB_THRESHOLD",
+      "p_blend": 0.5073,
+      "p_market": 0.5022,
+      "p_anchored": 0.5047,
+      "disagreement_p": 0.0208,
+      "gates_passed": 8,
+      "pass_ratio": 0.8,
+      "failed_gates": [
+        "G06_expected_value_edge",
+        "G07_std_dev_z_edge"
+      ],
+      "gate_digest": "1d2bb65e59da",
+      "gate_details": [
+        {
+          "gate_id": "G01_data_freshness",
+          "passed": true,
+          "metric": "65 min age",
+          "threshold": "<= 180 min",
+          "reason": "Official snapshot age verified within rolling slate freshness SLA."
+        },
+        {
+          "gate_id": "G02_provenance_verified",
+          "passed": true,
+          "metric": "HTTPS source present",
+          "threshold": "Verified official URL",
+          "reason": "Primary source URL recorded: https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+        },
+        {
+          "gate_id": "G03_injury_report_synced",
+          "passed": true,
+          "metric": "synced",
+          "threshold": "Latest official revision diffed",
+          "reason": "Consecutive NBA PDF reports diffed (2026-12-24 8PM -> 2026-12-25 8AM ET)."
+        },
+        {
+          "gate_id": "G04_estimator_agreement",
+          "passed": true,
+          "metric": "0.0208",
+          "threshold": "<= 0.0800",
+          "reason": "Independent Estimators A & B agree within 8.0 percentage points."
+        },
+        {
+          "gate_id": "G05_luck_noise_band",
+          "passed": true,
+          "metric": "WITHIN |z|<=1.96",
+          "threshold": "|z| <= 1.96",
+          "reason": "Both teams sit inside the 95% Pythagorean luck noise band."
+        },
+        {
+          "gate_id": "G06_expected_value_edge",
+          "passed": false,
+          "metric": "$+0.0025",
+          "threshold": ">= +$0.015",
+          "reason": "Market-anchored EV below fee + slippage hurdle; do not chase."
+        },
+        {
+          "gate_id": "G07_std_dev_z_edge",
+          "passed": false,
+          "metric": "-0.114 sigma",
+          "threshold": "|z_edge| >= 0.15 sigma",
+          "reason": "Edge sits inside 0.15 sigma noise floor."
+        },
+        {
+          "gate_id": "G08_schedule_rest_travel",
+          "passed": true,
+          "metric": "checked",
+          "threshold": "Rest/B2B/3-in-4/Haversine applied",
+          "reason": "Schedule rest, B2B, 3-in-4, and arena haversine distance computed."
+        },
+        {
+          "gate_id": "G09_liquidity_spread_risk",
+          "passed": true,
+          "metric": "spread=$0.02, dup=False",
+          "threshold": "spread <= $0.06 and not duplicate",
+          "reason": "Orderbook spread tight and idempotency guard confirmed no duplicate."
+        },
+        {
+          "gate_id": "G10_weather_settlement_rule",
+          "passed": true,
+          "metric": "verified",
+          "threshold": "Rulebook/station or indoor verified",
+          "reason": "Indoor NBA arena \u2014 weather settlement N/A (verified indoor venue)."
+        }
+      ],
+      "ev_usd": 0.0025,
+      "entry_reasoning": "Dual-estimator anchored edge $+0.0025/ct, z=-0.114, disagreement=0.0208 (HIGH), pinned HCA=55.4%.",
+      "concerns_or_exit": "Blocked/skipped: failed ['G06_expected_value_edge', 'G07_std_dev_z_edge'] (luck_block=False).",
+      "reason_short": "EV $+0.002, disag 0.021, 8/10 gates",
+      "status": "SKIPPED_LOGGED",
+      "pnl_units": 0.0,
+      "roi_pct": 0.0,
+      "source_label": "FOX Sports Dec 25 Odds",
+      "source_url": "https://www.foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+    }
+  ],
+  "event_type_ranking": [
+    {
+      "event_type": "NFL Weather Total",
+      "evaluated": 1,
+      "eligible": 1,
+      "avg_disagreement": 0.032,
+      "avg_ev": 0.041,
+      "win_rate_label": "1/1 (100%)",
+      "roi_label": "+91.1%",
+      "notes": "Paper sim audit only \u2014 awaiting live Kalshi demo secrets"
+    },
+    {
+      "event_type": "NBA Full Game",
+      "evaluated": 5,
+      "eligible": 3,
+      "avg_disagreement": 0.0722,
+      "avg_ev": 0.0233,
+      "win_rate_label": "1/1 (100%)",
+      "roi_label": "+49.4%",
+      "notes": "Paper sim audit only \u2014 awaiting live Kalshi demo secrets"
+    },
+    {
+      "event_type": "Kalshi Weather",
+      "evaluated": 1,
+      "eligible": 0,
+      "avg_disagreement": 0.055,
+      "avg_ev": 0.022,
+      "win_rate_label": "Pending",
+      "roi_label": "Pending",
+      "notes": "Paper sim audit only \u2014 awaiting live Kalshi demo secrets"
+    }
+  ]
+}

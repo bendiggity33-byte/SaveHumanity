@@ -14,6 +14,11 @@ from .config import Config
 from .db import rows
 from .ids import sha256_hex, unique_filename
 
+#: How many content-addressed snapshots to keep on disk per report. Older
+#: snapshots are audit evidence, so this is a generous ceiling rather than 1;
+#: git history retains everything regardless (see reports/LIMITATIONS notes).
+SNAPSHOT_RETENTION = 12
+
 
 def _md_table(headers, data_rows) -> str:
     if not data_rows:
@@ -100,15 +105,23 @@ def generate_all_reports(conn, cfg: Config, out_dir: Path) -> dict:
         text = fn(conn, cfg)
         path = out_dir / name
         path.write_text(text, encoding="utf-8")
-        # content-addressed snapshot copy (unique Windows-safe name);
-        # keep only the latest snapshot per report (git history keeps the rest)
-        snap = unique_filename(name.replace(".md", ""), text.encode(), "md")
+        # Content-addressed snapshot copy (unique Windows-safe name).
+        # Snapshots are APPEND-ONLY audit evidence: an already-published
+        # snapshot whose content matches is never rewritten, and old ones are
+        # only pruned beyond a generous retention window (git history keeps
+        # everything regardless). Rewriting/deleting published snapshots would
+        # break the tamper-evident property the ledger depends on.
+        base = name.replace(".md", "")
+        snap = unique_filename(base, text.encode(), "md")
         snap_dir = out_dir / "snapshots"
         snap_dir.mkdir(exist_ok=True)
-        for old in snap_dir.glob(name.replace(".md", "") + "__sh-*.md"):
-            if old.name != snap:
-                old.unlink()
-        (snap_dir / snap).write_text(text, encoding="utf-8")
+        snap_path = snap_dir / snap
+        if not snap_path.exists():
+            snap_path.write_text(text, encoding="utf-8")
+        existing = sorted(snap_dir.glob(base + "__sh-*.md"),
+                          key=lambda p: p.stat().st_mtime, reverse=True)
+        for stale in existing[SNAPSHOT_RETENTION:]:
+            stale.unlink()
         written[name] = {"path": path.as_posix(), "sha256": sha256_hex(text.encode()),
                          "snapshot": f"reports/snapshots/{snap}"}
     return written

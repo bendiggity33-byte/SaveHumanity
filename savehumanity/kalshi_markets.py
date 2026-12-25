@@ -11,9 +11,10 @@ Every row carries source + retrieved_at so downstream analysis can audit it.
 """
 from __future__ import annotations
 
+import json
 import time
 
-from .config import Config, categorize_series
+from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
 
 # Series-prefix -> league. Conservative: anything not listed stays None (unclassified).
 # TODO(verify): confirm each prefix against the official Kalshi series list before relying on it.
@@ -92,12 +93,16 @@ def _num(v):
         return None
 
 
-def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exclude_mve: bool = True):
+def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exclude_mve: bool = True,
+                       series_ticker: str | None = None):
     """Return (rows, pages_fetched, truncated). Dedupes by ticker. Demo-only client.
-    exclude_mve drops multivariate combo markets (mostly unpriced) so single-event markets are sampled."""
+    exclude_mve drops multivariate combo markets (mostly unpriced) so single-event markets are sampled.
+    series_ticker restricts the listing to one series (per-series fetch)."""
     seen, out, cursor, pages = set(), [], None, 0
     while pages < max_pages:
         kw = {"mve_filter": "exclude"} if exclude_mve else {}
+        if series_ticker:
+            kw["series_ticker"] = series_ticker
         resp = client.get_markets(status="open", limit=page_size, cursor=cursor, **kw)
         pages += 1
         for m in resp.get("markets", []) or []:
@@ -110,9 +115,42 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
     return out, pages, True  # truncated: more pages exist
 
 
-def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: int = 20) -> int:
-    """Fetch open DEMO markets and upsert them into `markets`. Returns row count."""
+# Full-game sports series fetched explicitly per-series (sh3b07645c). The
+# global newest-first listing is crowded out by high-count combo series
+# (2026-12-25 demo DB: KXMVECROSSCATEGORY 1104 + KXMVEONEMISS 836 rows vs
+# only 4 KXNBAGAME rows in the 20-page global cap). KXNBAGAME/KXNFLGAME/
+# KXNCAAMBGAME/KXNCAAWBGAME are present in the stored demo universe;
+# KXNCAAFGAME appears in stored price-series artefacts. VERIFY each against
+# the official Kalshi series list before relying on it for a new league —
+# a wrong name returns zero rows, never wrong rows.
+SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
+                          "KXNCAAMBGAME", "KXNCAAWBGAME")
+
+
+def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: int = 20,
+                          sports_series=SPORTS_FULLGAME_SERIES, series_max_pages: int = 10) -> int:
+    """Fetch open DEMO markets and upsert them into `markets`. Returns row count.
+
+    Two passes, deduped by ticker: (1) the global paged listing (price-time
+    universe across all categories), then (2) one paged fetch per sports
+    full-game series so the game universe cannot be crowded out by combo
+    series ahead of it in the global listing. Per-series failures are
+    logged and never abort the run."""
     from .db import log_limitation
+    base_url = getattr(client, "base_url", None)
+    if base_url is not None:
+        try:
+            from .kalshi_client import _assert_demo_base_url
+            base_url = _assert_demo_base_url(base_url)
+        except Exception as e:
+            summary.setdefault("errors", []).append(f"refused non-demo market client: {e}")
+            log_limitation(conn, "kalshi", f"non-demo market client refused: {e}",
+                           "no market fetch or ingestion performed", "use an exact Kalshi demo base URL", status="open")
+            return 0
+    else:
+        # Offline fake clients in tests do not implement a transport.  Real
+        # pipeline clients always carry an exact validated demo base URL.
+        base_url = KALSHI_DEMO_BASE_URLS[0]
     ts = time.time()
     try:
         raw, pages, truncated = fetch_open_markets(client, max_pages=max_pages)
@@ -121,18 +159,58 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         log_limitation(conn, "kalshi", f"market fetch failed: {e}",
                        "no fresh Kalshi prices this run", "retry next run; check demo host", status="open")
         return 0
+    merged: dict[str, dict] = {m["ticker"]: m for m in raw if m.get("ticker")}
+    summary["kalshi_sports_series_fetched"] = {}
+    for series in sports_series or ():
+        try:
+            srows, spages, strunc = fetch_open_markets(
+                client, max_pages=series_max_pages, series_ticker=series)
+        except Exception as e:  # one bad series must not lose the rest
+            summary.setdefault("errors", []).append(f"Kalshi series fetch failed ({series}): {e}")
+            log_limitation(conn, "kalshi", f"series fetch failed ({series}): {e}",
+                           "that sports universe is stale this cycle",
+                           "verify series_ticker against official series list", status="open")
+            continue
+        for m in srows:
+            if m.get("ticker"):
+                merged[m["ticker"]] = m
+        summary["kalshi_sports_series_fetched"][series] = len(srows)
+        if strunc:
+            log_limitation(conn, "kalshi", f"series {series} truncated at {series_max_pages} pages",
+                           "that sports universe is incomplete this run",
+                           "raise series_max_pages or narrow by event_ticker", status="open")
+    raw = list(merged.values())
+    # Record the exact combined raw batch after global and per-series fetches.
+    # This preserves the branch's payload-hash provenance while retaining the
+    # new per-series universe recovery and per-series failure isolation.
+    from .sports_data import record_ingestion
+    raw_payload = json.dumps(raw, sort_keys=True, separators=(",", ":")).encode()
+    ingestion = record_ingestion(
+        conn, "kalshi_demo", f"{base_url.rstrip('/')}/markets", raw_payload,
+        "kalshi_demo_markets", len(raw), f"pages={pages};truncated={truncated}",
+        retrieved_at=ts)
+    summary["kalshi_market_payload_sha256"] = ingestion["sha256"]
     n = 0
     for m in raw:
         r = row_from_market(m, cfg, ts)
         if r is None:
             continue
-        # NOTE: INSERT OR REPLACE would delete the row and NULL the linkage
-        # columns (game_id/market_kind/side_team/line) set by
-        # link_markets_to_games. ON CONFLICT ... DO UPDATE preserves them.
+        existing = conn.execute(
+            "SELECT m.game_id,m.market_kind,m.side_team,m.line,m.source,m.league,"
+            "g.source AS game_source FROM markets m "
+            "LEFT JOIN games g ON g.game_id=m.game_id WHERE m.ticker=?",
+            (r["ticker"],)).fetchone()
+        # Never carry synthetic or orphaned linkage into a live row. Use an
+        # UPSERT rather than INSERT OR REPLACE so verified linkage can survive
+        # a refresh without being deleted and recreated implicitly.
+        preserve = bool(existing and existing["source"] == "kalshi_demo"
+                        and existing["game_id"] is not None
+                        and existing["game_source"] not in (None, "SEED_SYNTHETIC"))
         conn.execute(
             "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
-            "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,source,retrieved_at) "
-            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
+            "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,"
+            "side_team,line,source,retrieved_at) "
+            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(ticker) DO UPDATE SET "
             "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
             "title=excluded.title, category=excluded.category, "
@@ -140,10 +218,16 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
             "yes_bid=excluded.yes_bid, yes_ask=excluded.yes_ask, yes_mid=excluded.yes_mid, "
             "last_price=excluded.last_price, open_interest=excluded.open_interest, "
             "volume=excluded.volume, close_time=excluded.close_time, "
+            "game_id=excluded.game_id, market_kind=excluded.market_kind, "
+            "side_team=excluded.side_team, line=excluded.line, "
             "source=excluded.source, retrieved_at=excluded.retrieved_at",
-            (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"], r["league"],
+            (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
+             existing["league"] if preserve and existing["league"] else r["league"],
              r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],
-             r["close_time"], r["source"], r["retrieved_at"]))
+             r["close_time"], existing["game_id"] if preserve else None,
+             existing["market_kind"] if preserve else None,
+             existing["side_team"] if preserve else None,
+             existing["line"] if preserve else None, r["source"], r["retrieved_at"]))
         n += 1
     conn.commit()
     summary["kalshi_markets_fetched"] = n

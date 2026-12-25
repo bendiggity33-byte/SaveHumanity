@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 import urllib.request
 from pathlib import Path
@@ -76,9 +77,11 @@ def fetch_bytes(url: str, headers=None, timeout_s=30, retries: int = 3,
 
 
 def record_ingestion(conn, source: str, url: str, payload: bytes, kind: str, count: int,
-                     notes: str = "") -> dict:
+                     notes: str = "", retrieved_at: float | None = None) -> dict:
     digest = hashlib.sha256(payload).hexdigest()
-    ts = time.time()
+    # Callers ingesting a batch can pin the batch timestamp so every market
+    # row can later be tied to the exact hashed payload that produced it.
+    ts = time.time() if retrieved_at is None else float(retrieved_at)
     conn.execute("INSERT INTO ingestions(source,source_url,retrieved_at,payload_sha256,kind,record_count,notes) "
                  "VALUES(?,?,?,?,?,?,?)", (source, url, ts, digest, kind, count, notes))
     conn.commit()
@@ -179,7 +182,8 @@ def seed_into_db(conn, seed: dict, retrieved_at: float | None = None) -> dict:
         json.dumps(seed, sort_keys=True).encode()).hexdigest()
     record_ingestion(conn, src, "data/seed_slate.json",
                      json.dumps(seed, sort_keys=True).encode(), "seed_slate",
-                     len(seed.get("games", [])), "SYNTHETIC seed — fictional players; NOT real stats")
+                     len(seed.get("games", [])), "SYNTHETIC seed — fictional players; NOT real stats",
+                     retrieved_at=ts)
     for g in seed.get("games", []):
         conn.execute(
             "INSERT OR REPLACE INTO games(game_id,league,date,tip_time,away_team,home_team,status,"
@@ -279,6 +283,10 @@ def parse_team_stats_payloads(trad_payload: dict, opp_payload: dict,
         a = adv.get(tid) or {}
         rows.append({
             "league": "NBA", "team": name, "season": season,
+            # TEAM_ABBREVIATION is present on some payload variants; when it
+            # is absent this stays None and the ticker linker logs that it
+            # cannot map Kalshi club codes (never guesses them).
+            "abbreviation": (str(t.get("TEAM_ABBREVIATION")).upper() or None) if t.get("TEAM_ABBREVIATION") else None,
             "games_played": t.get("GP"), "wins": t.get("W"), "losses": t.get("L"),
             "team_id": tid,
             "points_for": t.get("PTS"),
@@ -335,6 +343,10 @@ def parse_player_stats_payload(payload: dict, id_name: dict[str, str],
         minutes = r.get("MIN")
         rows.append({
             "player_id": f"NBA-{pid}", "league": "NBA", "team": team,
+            # Raw official TEAM_ABBREVIATION, kept separately so the
+            # abbrev->team map can be built from player payloads even when
+            # `team` above already resolved to the full name.
+            "abbreviation": (str(r.get("TEAM_ABBREVIATION")).upper() or None) if r.get("TEAM_ABBREVIATION") else None,
             "name": r.get("PLAYER_NAME"), "position": None,
             "season_ppg": r.get("PTS"), "season_sd": None,
             "career_ppg": None,
@@ -415,22 +427,177 @@ def upsert_games(conn, games: list[dict], source: str,
     return n
 
 
-def link_markets_to_games(conn) -> int:
-    """Best-effort linkage for live Kalshi markets: a market with no game_id
-    links to a scheduled game when BOTH team names appear in its title.
-    Conservative (both names required); unlinked markets still feed the
-    price-time tracker, they just cannot produce simulated signals."""
+_EVENT_MONTHS = {m: i + 1 for i, m in enumerate(
+    ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"])}
+_EVENT_RE = re.compile(r"^[A-Z0-9]+-(\d{2})([A-Z]{3})(\d{2})([A-Z]{4,8})$")
+
+
+def parse_event_ticker(event_ticker: str | None) -> dict | None:
+    """`KXNBAGAME-26DEC29MILOKC` -> {"date": "2026-12-29", "codes_raw": "MILOKC"}.
+
+    Kalshi event tickers encode YYMMMDD + the two club codes concatenated
+    with no separator; the market ticker appends the YES-side code
+    (`...-MILOKC-OKC`). Returns None for anything else. Pure function over
+    the real demo tickers stored in `markets` (verified 2026-12-25).
+    """
+    m = _EVENT_RE.match(event_ticker or "")
+    if not m or m.group(2) not in _EVENT_MONTHS:
+        return None
+    yy, mon, dd, codes_raw = m.groups()
+    return {"date": f"{2000 + int(yy)}-{_EVENT_MONTHS[mon]:02d}-{int(dd):02d}",
+            "codes_raw": codes_raw}
+
+
+def split_codes(codes_raw: str, known: set[str]) -> list[str] | None:
+    """Split `MILOKC`/`SFKC` into two club codes against the KNOWN sourced
+    abbreviation set. Returns the split only when exactly one split has both
+    parts known — ambiguous concatenations (e.g. LA+LAL vs LAL+A?) are
+    refused rather than guessed. Canonical-path counterpart of the
+    src/h7ca9eb795a8 heuristic, tightened to refuse ambiguity."""
+    raw = (codes_raw or "").upper()
+    known = {k.upper() for k in known if k}
+    hits = [[raw[:cut], raw[cut:]] for cut in range(2, len(raw) - 1)
+            if raw[:cut] in known and raw[cut:] in known]
+    return hits[0] if len(hits) == 1 else None
+
+
+def abbrev_map_from_rows(*row_groups) -> dict[str, str]:
+    """{ABBR: team_name} from parsed official rows carrying both fields.
+    An abbreviation mapping to two different names is dropped (ambiguous),
+    never resolved by guess. Rows whose `team` is itself just the
+    abbreviation fallback (unresolved) contribute nothing."""
+    out: dict[str, str] = {}
+    ambiguous: set[str] = set()
+    for rows in row_groups:
+        for r in rows or []:
+            abbr, name = (r.get("abbreviation") or "").upper(), r.get("team")
+            if not abbr or not name or name.upper() == abbr:
+                continue
+            if abbr in out and out[abbr] != name:
+                ambiguous.add(abbr)
+            out[abbr] = name
+    for abbr in ambiguous:
+        out.pop(abbr, None)
+    return out
+
+
+def upsert_team_abbreviations(conn, mapping: dict[str, str], league: str,
+                              source: str, retrieved_at: float) -> int:
+    """Persist a sourced abbrev->team map (from official payload fields,
+    never hand-guessed) so the ticker linker can run in later cycles."""
+    conn.execute("CREATE TABLE IF NOT EXISTS team_abbreviations (league TEXT NOT NULL, "
+                 "abbrev TEXT NOT NULL, team_name TEXT NOT NULL, source TEXT, "
+                 "retrieved_at REAL, PRIMARY KEY(league, abbrev))")
+    for abbr, name in mapping.items():
+        conn.execute("INSERT OR REPLACE INTO team_abbreviations(league,abbrev,team_name,source,retrieved_at) "
+                     "VALUES(?,?,?,?,?)", (league, abbr.upper(), name, source, retrieved_at))
+    conn.commit()
+    return len(mapping)
+
+
+def _event_segment(market_row) -> str | None:
+    """Event segment for ticker parsing: stored event_ticker if it parses,
+    else the date-bearing segment of the market ticker itself."""
+    for cand in (market_row["event_ticker"] if "event_ticker" in market_row.keys() else None,
+                 market_row["ticker"]):
+        if not cand:
+            continue
+        if parse_event_ticker(cand):
+            return cand
+        for seg in str(cand).split("-"):
+            if parse_event_ticker(f"X-{seg}"):
+                return f"X-{seg}"
+    return None
+
+
+def link_markets_to_games(conn, abbrev_map: dict[str, str] | None = None) -> int:
+    """Link live Kalshi markets to scheduled official games. Returns # linked.
+
+    Why v2 (2026-12-25, session sh3b07645c): v1 required BOTH full team names
+    in the market title, but real Kalshi titles name one side only
+    ("Oklahoma City wins", "Milwaukee wins") while the ticker/event encodes
+    BOTH clubs: KXNBAGAME-26DEC29MILOKC-OKC. Result: 0 of 5,961 live demo
+    markets linked. V2 therefore tries, in order:
+      1. Ticker path — parse date+codes from event_ticker, split codes
+         against the sourced abbrev map (official TEAM_ABBREVIATION fields,
+         persisted in team_abbreviations; or caller-supplied abbrev_map),
+         map codes to official team names, require a UNIQUE scheduled game
+         on that date with exactly that team pair. Order-insensitive.
+      2. Title fallback (v1 semantics, unchanged) — both full team names
+         appear in the title.
+    Full-game moneyline markets (series ending GAME) also get side_team set
+    from the ticker suffix code and market_kind='moneyline', so the pipeline
+    can tell a home-YES market from an away-YES market. Other series sharing
+    the event (props etc.) get game_id only; their side_team (player_id
+    convention) is never overwritten. Unlinked markets still feed the
+    price-time tracker; they just cannot produce simulated signals."""
     linked = 0
-    markets = conn.execute("SELECT ticker, title FROM markets WHERE game_id IS NULL").fetchall()
-    games = conn.execute("SELECT game_id, home_team, away_team, league FROM games WHERE status='scheduled'").fetchall()
+    markets = conn.execute("SELECT ticker, event_ticker, series_ticker, title, league "
+                           "FROM markets WHERE game_id IS NULL").fetchall()
+    games = conn.execute("SELECT game_id, date, home_team, away_team, league FROM games "
+                         "WHERE status='scheduled'").fetchall()
+    # --- sourced abbreviation maps -------------------------------------
+    by_league: dict[str, dict[str, str]] = {}
+    try:
+        for r in conn.execute("SELECT league, abbrev, team_name FROM team_abbreviations"):
+            by_league.setdefault(r["league"], {})[r["abbrev"].upper()] = r["team_name"]
+    except Exception:  # table may not exist on pre-v2 DBs; connect() creates it
+        pass
+    if abbrev_map:  # caller-supplied flat map applies to every league
+        for lg in {g["league"] for g in games}:
+            by_league.setdefault(lg, {}).update({k.upper(): v for k, v in abbrev_map.items()})
+    flat: dict[str, str] = {}
+    for mp in by_league.values():
+        for abbr, name in mp.items():
+            if abbr in flat and flat[abbr] != name:
+                flat[abbr] = None  # ambiguous across leagues: refuse flat use
+            else:
+                flat.setdefault(abbr, name)
+    flat = {k: v for k, v in flat.items() if v}
+
+    def resolve(abbr: str, league: str | None) -> str | None:
+        if league and abbr in by_league.get(league, {}):
+            return by_league[league][abbr]
+        return flat.get(abbr)
+
+    by_date_pair: dict = {}
+    for g in games:
+        by_date_pair.setdefault((g["date"], frozenset([g["home_team"], g["away_team"]])), []).append(g)
+
     for m in markets:
-        title = (m["title"] or "").lower()
-        for g in games:
-            if g["home_team"].lower() in title and g["away_team"].lower() in title:
-                conn.execute("UPDATE markets SET game_id=?, league=COALESCE(league,?) WHERE ticker=?",
-                             (g["game_id"], g["league"], m["ticker"]))
-                linked += 1
-                break
+        game, side_team = None, None
+        seg = _event_segment(m)
+        parsed = parse_event_ticker(seg) if seg else None
+        if parsed:
+            league_map = by_league.get(m["league"] or "", {})
+            known = set(league_map) | set(flat)
+            codes = split_codes(parsed["codes_raw"], known)
+            if codes:
+                names = [resolve(c, m["league"]) for c in codes]
+                if all(names):
+                    cands = by_date_pair.get((parsed["date"], frozenset(names)), [])
+                    if len(cands) == 1:
+                        game = cands[0]
+                        suffix = (m["ticker"] or "").rsplit("-", 1)[-1].upper()
+                        series = (m["series_ticker"] or "")
+                        if suffix in codes and series.upper().endswith("GAME"):
+                            side_team = resolve(suffix, m["league"])
+        if game is None:  # v1 title fallback, semantics unchanged
+            title = (m["title"] or "").lower()
+            for g in games:
+                if g["home_team"].lower() in title and g["away_team"].lower() in title:
+                    game = g
+                    break
+        if game is None:
+            continue
+        if side_team:
+            conn.execute("UPDATE markets SET game_id=?, league=COALESCE(league,?), "
+                         "side_team=?, market_kind=COALESCE(market_kind,'moneyline') WHERE ticker=?",
+                         (game["game_id"], game["league"], side_team, m["ticker"]))
+        else:
+            conn.execute("UPDATE markets SET game_id=?, league=COALESCE(league,?) WHERE ticker=?",
+                         (game["game_id"], game["league"], m["ticker"]))
+        linked += 1
     conn.commit()
     return linked
 
@@ -452,7 +619,8 @@ def store_injury_report(blob: bytes, source_url: str, conn, *, league: str = "NB
         dest.write_bytes(blob)
     ts = time.time()
     record_ingestion(conn, "official.nba.com", source_url, blob, "injury_report_pdf", 1,
-                     f"league={league} report_time={report_time} stored={dest.as_posix()}")
+                     f"league={league} report_time={report_time} stored={dest.as_posix()}",
+                     retrieved_at=ts)
     return {"sha256": digest, "path": dest.as_posix(), "retrieved_at": ts}
 
 
@@ -521,45 +689,58 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     out = {"ok": False, "team_rows": 0, "fallback_team_rows": 0, "player_rows": 0,
            "games_stored": 0, "verified_finals": 0, "errors": []}
     payloads, digests = {}, {}
-    # Per-endpoint isolation (session sh0672a977): previously the FIRST
-    # timeout aborted the whole ingest. Traditional is required for rows;
-    # opponent/advanced enrich per-team fields and the parser tolerates
-    # their absence ({} -> None fields), so their failures are logged and
-    # ingest continues with what succeeded.
+    # One batch timestamp ties every successfully recorded endpoint to the
+    # exact hashed payloads.  Per-endpoint isolation prevents one timeout from
+    # aborting the other feeds, while official rows still require the
+    # traditional payload's hash.
+    ts = time.time()
     for key in ("nba_stats_traditional", "nba_stats_opponent", "nba_stats_advanced"):
         url = OFFICIAL_SOURCES[key]
         try:
             blob = fetch(url)
             payloads[key] = json.loads(blob.decode("utf-8", errors="replace"))
-            digests[key] = record_ingestion(conn, src, url, blob, key, 0)
+            digests[key] = record_ingestion(conn, src, url, blob, key, 0, retrieved_at=ts)
         except Exception as e:  # noqa: BLE001 - logged; partial ingest continues
             out["errors"].append(f"{key}: {e}")
             payloads[key] = {}
-    ts = time.time()
     rows, id_name = parse_team_stats_payloads(
         payloads.get("nba_stats_traditional") or {},
         payloads.get("nba_stats_opponent") or {},
         payloads.get("nba_stats_advanced") or {}, season)
-    if rows:
-        out["team_rows"] = upsert_team_stats(conn, rows, src,
-                                             digests["nba_stats_traditional"]["sha256"], ts)
+    traditional_digest = digests.get("nba_stats_traditional")
+    if rows and traditional_digest:
+        out["team_rows"] = upsert_team_stats(
+            conn, rows, src, traditional_digest["sha256"], ts)
     else:
-        # Tier-B fallback (ESPN standings): real measured pf/pa, honest
-        # source label, provenance gate STAYS official-only (ok=False) so
-        # fallback rows can drive projections but never bets.
+        if rows:
+            out["errors"].append(
+                "nba_stats_traditional: official rows lack a hashed batch; not stored")
+        # Tier-B fallback (ESPN standings) can drive projections only.  It
+        # never makes the official provenance gate pass.
         fb = _espn_fallback_team_rows(conn, season, ts, out)
         out["fallback_team_rows"] = fb
     out["id_name_map_size"] = len(id_name)
+    # Sourced abbrev->team map for the Kalshi ticker linker (sh3b07645c):
+    # built ONLY from official TEAM_ABBREVIATION fields, never guessed.
+    abbrev_map = abbrev_map_from_rows(rows)
     # players (best-effort: stats feed must not lose team provenance)
+    prows = []
     try:
         purl = OFFICIAL_SOURCES["nba_player_stats"]
         pblob = fetch(purl)
-        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0)
+        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0,
+                                retrieved_at=ts)
         prows = parse_player_stats_payload(
             json.loads(pblob.decode("utf-8", errors="replace")), id_name)
         out["player_rows"] = upsert_players(conn, prows, src, ts)
+        abbrev_map = abbrev_map_from_rows(rows, prows)
     except Exception as e:  # noqa: BLE001 - logged, team ingest already ok
         out["errors"].append(f"player stats: {e}")
+    out["team_abbreviations"] = upsert_team_abbreviations(conn, abbrev_map, "NBA", src, ts)
+    if not abbrev_map:
+        out["errors"].append(
+            "team abbreviations: no TEAM_ABBREVIATION values in official payloads; "
+            "Kalshi ticker linker will fall back to title matching only")
     # scoreboards: provided dates, else today + yesterday (ISO in storage;
     # stats.nba accepts YYYY-MM-DD GameDate in current versions — if the
     # endpoint rejects it, the error surfaces in out['errors']).
@@ -571,7 +752,8 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
         url = SCOREBOARD_URL.format(date=gd)
         try:
             blob = fetch(url)
-            record_ingestion(conn, src, url, blob, "nba_scoreboard", 0, f"GameDate={gd}")
+            record_ingestion(conn, src, url, blob, "nba_scoreboard", 0, f"GameDate={gd}",
+                             retrieved_at=ts)
             payload = json.loads(blob.decode("utf-8", errors="replace"))
             games = merge_linescore(parse_scoreboard(payload, gd), payload, id_name)
             out["games_stored"] += upsert_games(conn, games, src, ts)

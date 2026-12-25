@@ -1,0 +1,65 @@
+name: sh_3dcf8352 Kalshi Demo Read-Only Auth Check (Ed25519)
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo_base_url:
+        description: "Kalshi DEMO REST base URL (production hosts are strictly rejected)"
+        required: false
+        default: "https://external-api.demo.kalshi.co/trade-api/v2"
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  kalshi-demo-readonly-check:
+    name: Read-only Ed25519 auth check (DEMO only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install cryptography
+        run: python -m pip install --upgrade pip && pip install "cryptography>=42.0.0"
+
+      - name: Run read-only Kalshi DEMO authentication check
+        id: auth_check
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_DEMO_BASE_URL: ${{ github.event.inputs.demo_base_url || 'https://external-api.demo.kalshi.co/trade-api/v2' }}
+        run: |
+          python sh_3dcf8352/core/kalshi_demo_client__9e0bd02262b2.py | tee auth_check_result.json
+          exit "${PIPESTATUS[0]}"
+
+      - name: Publish sanitized summary
+        if: always()
+        run: |
+          {
+            echo "## Kalshi DEMO Read-Only Auth Check (sh_3dcf8352)"
+            echo "- Outcome: \`${{ steps.auth_check.outcome }}\`"
+            echo "- Credentials are NEVER printed. DEMO host enforced."
+            if [ -f auth_check_result.json ]; then
+              echo '```json'
+              cat auth_check_result.json
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload sanitized auth check log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh_3dcf8352-kalshi-demo-readonly-auth
+          path: auth_check_result.json
+          if-no-files-found: ignore
+          retention-days: 14

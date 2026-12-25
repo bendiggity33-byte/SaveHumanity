@@ -143,8 +143,12 @@ def test_get_retries_on_429_but_post_never_retries(monkeypatch):
 
 def test_market_upsert_preserves_game_linkage(tmp_path):
     conn = connect(tmp_path / "t.db")
-    conn.execute("INSERT INTO markets(ticker,game_id,market_kind,side_team,line,league) "
-                 "VALUES('T1','GAME-1','moneyline','HOME',NULL,'NBA')")
+    # Preserve linkage only when it is attached to a non-synthetic official
+    # game; synthetic and orphaned links are cleared by the safety contract.
+    conn.execute("INSERT INTO games(game_id,league,date,away_team,home_team,source) "
+                 "VALUES('GAME-1','NBA','2026-12-26','Away','Home','stats.nba.com')")
+    conn.execute("INSERT INTO markets(ticker,game_id,market_kind,side_team,line,league,source) "
+                 "VALUES('T1','GAME-1','moneyline','HOME',NULL,'NBA','kalshi_demo')")
     conn.commit()
 
     class C:

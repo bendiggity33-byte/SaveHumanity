@@ -1,0 +1,6 @@
+# Markets for the sh_dcdc714b persistent WS tracker (one ticker per line).
+# Populate from the live market discovery step (integration agent #5 or
+# the demo REST /markets endpoint) — the daemon refuses to fabricate a
+# stream when this file yields no tickers and records a limitation.
+# Example format (uncomment and replace with real demo tickers):
+# KXDWX-HOU-HIGH-MAX

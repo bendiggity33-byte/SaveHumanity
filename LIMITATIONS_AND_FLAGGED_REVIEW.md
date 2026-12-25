@@ -62,6 +62,16 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 
 | S10 | Merging `main` (unrelated root commit b0a1e41) brought in `tests/h5b2e8c4d071__test_live_sources.py`, whose 3 tests target a `KalshiDemoClient(force_simulated=...)` API absent on this branch. Marked xfail; owner of that test should reconcile. | pytest output after merge. | OPEN for owner review. |
 
+## Session sh3b07645c addendum (2026-12-25)
+| # | Finding | Status |
+|---|---|---|
+| S11 | `file_registry.json` committed with 281 conflict hunks + absolute machine paths (invalid JSON). Fixed: relative paths, deterministic rebuild, integrity test compares committed vs fresh registry. | FIXED in this branch |
+| S12 | 9 snapshots under `reports/snapshots/` contained conflict markers (duplicates of clean twins). | FIXED (duplicates deleted) |
+| S13 | pytest rewrote tracked reports/docs/registry and appended to `data/sh-arena8804f45e-connection-log.jsonl` (S7 extended). Fixed via `artifact_root` + `tests/conftest.py` SH_CONNECTION_LOG redirect. | FIXED |
+| S14 | Live markets never linked (0/5,961): linker required both full team names in title; real tickers encode codes. Linker v2 + sourced abbreviation table + per-series fetch implemented; verified 42 links on a DB copy. Live confirmation pending first post-merge Actions run. | CODE FIXED, live check open |
+| S15 | `price_moves` rows landing exactly on 0.50 suggest seed/demo tick mixing in move detection. | OPEN — flagged in session report Q7 |
+| S16 | 46 workflow files accumulated from parallel sessions (duplicate crons). Consolidation issue filed by this session. | OPEN |
+
 ## Session sh98297a21 additions (2026-12-25)
 | # | Limitation / finding | Evidence | Workaround / status |
 |---|---|---|---|

@@ -449,3 +449,17 @@ PROJECTION/BET dashboard. Master index with verified links:
 (branch: arena/dc1ff319-savehumanity). Live demo execution remains
 gated on repo secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (owner
 actions #20/#33).
+
+## Session arena/8b3f8f36-savehumanity — PR #60 (stdlib-only parallel implementation)
+
+A second, dependency-free implementation lives under hashed filenames
+(`system/sh8b3f2a9c_*`, Windows-safe, collision-proof vs parallel sessions):
+two estimators with **disagreement as headline confidence**, 10 validation
+gates/event (≥75% to trade), standardized **1-unit confidence sizing**,
+Kalshi demo REST + WebSocket clients, hash-chained ledger with frozen
+pre-registrations, weather forecast-revision tracking, and projection/bet
+dashboard surfaces. Entry point:
+`python3 system/sh8b3f2a9c_e08a1218_main.py run --paper` (36 unit tests in
+`tests/sh8b3f2a9c_2b541713_test_system.py`). Full index: PR #60 and the
+"Session arena/8b3f8f36-savehumanity" section of
+`SUPREME_MASTER_RESEARCH_LINKS.md`. Coordination: Issue #25.

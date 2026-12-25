@@ -1,0 +1,17 @@
+{
+  "prereg_id": "PREREG-NBA-SIM-EDGE-V1",
+  "created_utc": "2026-12-25T15:00:00Z",
+  "universe": "NBA 2026-27 regular season full-game winner/spread (Kalshi demo KXNBAGAME)",
+  "signal": "Market-anchored dual-estimator edge (SRS + 10k MC w/ injury adjustments), pinned 55.4% HCA",
+  "thresholds": {
+    "min_gate_ratio": 0.75,
+    "min_ev_usd": 0.015,
+    "max_disagreement_p": 0.08,
+    "max_luck_abs_z": 1.96,
+    "min_z_edge": 0.15
+  },
+  "sizing_rule": "Standardized 1.00-unit capped quarter-Kelly damped by disagreement and gate ratio",
+  "settlement_rule": "Official NBA.com final score after verified end of game (OT included)",
+  "freeze_sha256": "528d8a842545ebb9849cf043f323de36db30ec490d76ed4716cd0fc63e3bf3ed",
+  "frozen": true
+}
