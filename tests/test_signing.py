@@ -72,19 +72,20 @@ def test_settings_refuses_production_host(monkeypatch):
 
 
 def test_client_order_id_deterministic_and_unique():
-    a = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
-    b = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
-    c = KalshiDemoClient.client_order_id("T", "no", 55, 1, "2026-12-25")
-    assert a == b and a != c and len(a) == 36
+    a = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25", "n1")
+    b = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25", "n1")
+    c = KalshiDemoClient.client_order_id("T", "no", 55, 1, "2026-12-25", "n1")
+    d = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25", "n2")
+    assert a == b and a != c and a != d and len(a) == 36   # nonce -> new attempt
 
 
 def test_duplicate_order_refused():
     s = Settings(kalshi_key_id="k", kalshi_private_key_pem="")
     c = KalshiDemoClient(s)
     seen = set()
-    cid = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25")
+    cid = KalshiDemoClient.client_order_id("T", "yes", 55, 1, "2026-12-25", "n1")
     seen.add(cid)
-    r = c.place_order("T", "yes", 55, 1, "2026-12-25", seen)
+    r = c.place_order("T", "yes", 55, 1, "2026-12-25", seen, nonce="n1")
     assert r.status == "refused_duplicate"
 
 

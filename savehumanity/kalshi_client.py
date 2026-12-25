@@ -343,8 +343,17 @@ class KalshiDemoClient:
     # single YES book: buy YES = bid at p, buy NO = ask at (1 - p); price and
     # count are strings; time_in_force and self_trade_prevention_type required.
     @staticmethod
-    def client_order_id(ticker: str, side: str, price_cents: int, qty: int, day: str) -> str:
-        raw = f"{ticker}|{side}|{price_cents}|{qty}|{day}".encode()
+    def client_order_id(ticker: str, side: str, price_cents: int, qty: int, day: str,
+                        nonce: str = "") -> str:
+        """UUID-shaped client order id.
+
+        A nonce makes each *attempt* unique: Kalshi keeps answering 409
+        order_already_exists for an ID it has seen, even after that order was
+        cancelled, so a deterministic-only ID blocks legitimate later orders.
+        Duplicate POSITIONS are prevented by the pick journal instead, and a
+        retry of the same attempt reuses the same nonce.
+        """
+        raw = f"{ticker}|{side}|{price_cents}|{qty}|{day}|{nonce}".encode()
         h = hashlib.sha256(raw).hexdigest()
         # uuid-shaped so the exchange accepts it; deterministic so retries are safe
         return (f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:32]}")
@@ -378,10 +387,13 @@ class KalshiDemoClient:
 
     def place_order(self, ticker: str, side: str, price_cents: int, qty: int,
                     day: str, seen_ids: set[str],
-                    tif: str = "good_till_canceled") -> KalshiResult:
+                    tif: str = "good_till_canceled",
+                    nonce: str | None = None) -> KalshiResult:
         """Place a demo order through the V2 endpoint. Returns status ok only on
         a 2xx acceptance (201)."""
-        cid = self.client_order_id(ticker, side, price_cents, qty, day)
+        import uuid
+        cid = self.client_order_id(ticker, side, price_cents, qty, day,
+                                   nonce if nonce is not None else str(uuid.uuid4()))
         if cid in seen_ids:
             self._log("refused_duplicate", cid)
             return KalshiResult("refused_duplicate", "/portfolio/events/orders",

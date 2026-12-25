@@ -291,7 +291,15 @@ def execution_path_check(client, settings, live: dict, seen_ids: set[str],
                 "market_quote": {"yes_bid": m.get("yes_bid"),
                                  "yes_ask": m.get("yes_ask"),
                                  "volume": m.get("volume")}})
-    r = client.place_order(m["ticker"], "yes", price, 1, settings.slate_date, seen_ids)
+    import uuid
+    r = client.place_order(m["ticker"], "yes", price, 1, settings.slate_date,
+                           seen_ids, nonce=str(uuid.uuid4()))
+    if r.status != "ok" and "order_already_exists" in (r.detail or ""):
+        # the exchange still remembers a previous attempt's id: retry once with
+        # a fresh nonce (a new attempt, not a resend of the old one)
+        out["retry_after_409"] = True
+        r = client.place_order(m["ticker"], "yes", price, 1, settings.slate_date,
+                               seen_ids, nonce=str(uuid.uuid4()))
     out["status"] = r.status
     out["detail"] = r.detail
     out["http_body"] = json.dumps(r.data)[:400]
