@@ -35,6 +35,21 @@ from h3ddd1ed648b__config import (
 DEMO_HOSTS = ("demo.kalshi.co", "external-api.demo.kalshi.co")
 
 
+def _normalise_pem(value: str) -> str:
+    """Make a PEM pasted into a GitHub secret usable.
+
+    Secrets frequently store the key with literal \\n escapes or without a
+    trailing newline. Both are repaired here so a correctly-provisioned
+    secret never fails just because of whitespace.
+    """
+    if not value:
+        return ""
+    text = value.strip().replace("\\n", "\n")
+    if "BEGIN" in text and not text.endswith("\n"):
+        text += "\n"
+    return text
+
+
 def _is_demo_url(url: str) -> bool:
     return any(h in url for h in DEMO_HOSTS)
 
@@ -56,7 +71,7 @@ class KalshiDemoClient:
         if not self.key_id:
             self.key_id = env(KALSHI_KEY_ID_ENV)
         if not self.private_key_pem:
-            self.private_key_pem = env(KALSHI_PRIVATE_KEY_ENV)
+            self.private_key_pem = _normalise_pem(env(KALSHI_PRIVATE_KEY_ENV))
         self.simulated = not (self.key_id and self.private_key_pem)
         if not self.simulated:
             from cryptography.hazmat.primitives import serialization

@@ -61,7 +61,18 @@ jobs:
         run: |
           SIMS="${{ github.event.inputs.sims }}"
           SIMS="${SIMS:-6000}"
-          python scripts/h7d6de3ea1a5__run_pipeline.py --sims "$SIMS"
+          set -o pipefail
+          python scripts/h7d6de3ea1a5__run_pipeline.py --sims "$SIMS" 2>&1 | tee /tmp/cycle.log
+
+      - name: Persist cycle log (always, for diagnosis)
+        if: always()
+        run: |
+          mkdir -p reports
+          tail -c 80000 /tmp/cycle.log > reports/h1a2b3c4d5e6__last_cycle_log.txt 2>/dev/null || echo "no log" > reports/h1a2b3c4d5e6__last_cycle_log.txt
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports/h1a2b3c4d5e6__last_cycle_log.txt data
+          git diff --cached --quiet || (git commit -m "chore(log): cycle log $(date -u +%Y-%m-%dT%H:%M:%SZ)" && git push)
 
       - name: Verify tamper-evident ledger
         run: python -c "import sys,json; sys.path.insert(0,'src'); from hf6e67a8939c__ledger import verify_chain; from h3ddd1ed648b__config import data_path; print(json.dumps(verify_chain(data_path('trade_ledger'))))"

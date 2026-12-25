@@ -206,8 +206,20 @@ def run(place_trades: bool = True, n_sims: int = 4000) -> dict:
     injury_rows = injuries.get("players", [])
 
     # 2. Market client (demo-only, simulated when no credentials)
-    client = KalshiDemoClient()
-    auth = client.auth_check()
+    try:
+        client = KalshiDemoClient()
+        auth = client.auth_check()
+    except Exception as exc:  # malformed secret, crypto backend issue, etc.
+        from h265218fff19__kalshi_client import KalshiDemoClient as _KDC
+
+        client = _KDC(key_id="", private_key_pem="")
+        auth = {"authenticated": False, "simulated": True, "error": f"{type(exc).__name__}: {exc}"}
+        log.add(
+            "kalshi_demo",
+            f"Kalshi demo client unavailable: {type(exc).__name__}: {exc}",
+            "Orders are recorded as simulated demo orders for this run.",
+            "Fix the KALSHI_PRIVATE_KEY secret (Ed25519 PEM, newlines preserved) and re-run the auth check.",
+        )
     if auth.get("simulated"):
         log.add(
             "kalshi_demo",

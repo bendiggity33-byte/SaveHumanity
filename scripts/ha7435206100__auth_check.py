@@ -36,6 +36,16 @@ def main() -> int:
         print(json.dumps(report, indent=2))
         return 0
 
+    if not client.simulated:
+        try:
+            from cryptography.hazmat.primitives import serialization
+
+            serialization.load_pem_private_key(client.private_key_pem.encode(), password=None)
+            report["private_key_parses"] = True
+        except Exception as exc:
+            report["private_key_parses"] = False
+            report["private_key_error"] = f"{type(exc).__name__}: {exc}"
+
     if client.simulated:
         report.update({
             "authenticated": False,
