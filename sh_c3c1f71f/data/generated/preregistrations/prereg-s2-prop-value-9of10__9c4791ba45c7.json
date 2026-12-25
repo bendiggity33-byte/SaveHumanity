@@ -1,0 +1,22 @@
+{
+ "content_hash": "757abc049b693adde1d7b541015ded3efdbad6625f60f064d53452e3bd7809b0",
+ "definition": {
+  "entry_thresholds": {
+   "min_edge_c": 4.0,
+   "min_gate_pass_ratio": 0.75,
+   "min_history_games": 10,
+   "min_sims": 4000
+  },
+  "event_type": "player-props",
+  "exit_rules": "Hold to settlement; injured-OUT players are skipped pre-entry (minutes factor 0).",
+  "id": "S2-prop-value-9of10",
+  "name": "Player prop value with 9-of-10 clearance filter",
+  "settlement_rule": "Contract resolves per the exchange's official prop settlement against league box scores.",
+  "signal": "Player prop simulation (60/40 season/career blend, injury minutes factor) compared to market price; parlays restricted to legs clearing the line in >= 9 of their last 10 games.",
+  "sizing": "1-unit confidence value betting as S1, with player-props calibration slope.",
+  "status": "active",
+  "universe": "NBA/NCAA player points, rebounds, assists over/under markets on the demo exchange."
+ },
+ "frozen_at_s": 1798234645,
+ "session": "arena-c3c1f71f-savehumanity"
+}

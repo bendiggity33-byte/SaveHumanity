@@ -1,0 +1,55 @@
+name: live-tracking
+# GitHub Actions cron cannot hold a 24/7 WebSocket. Two modes:
+#  - scheduled (every 5 min): REST poll of watchlist tickers into sqlite ticks
+#  - workflow_dispatch with ws_seconds: holds the Kalshi DEMO WebSocket for
+#    that long (ticker+trade channels) — use for event windows.
+on:
+  workflow_dispatch:
+    inputs:
+      ws_seconds:
+        description: "Hold WebSocket for N seconds (0 = REST poll only)"
+        type: number
+        default: 0
+      tickers:
+        description: "Space-separated Kalshi demo tickers for REST polling"
+        type: string
+        default: ""
+  schedule:
+    - cron: "*/5 * * * *"
+permissions:
+  contents: write
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 370
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Optional fast signer
+        run: pip install cryptography || true
+      - name: REST poll watchlist (scheduled mode)
+        if: github.event_name == 'schedule'
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          TICKERS=$(python3 -c "import json,pathlib; p=pathlib.Path('data/watchlist.json'); print(' '.join(json.loads(p.read_text()).get('tickers',[])) if p.exists() else '')")
+          if [ -n "$TICKERS" ]; then python3 -m savehumanity.arena_d6aa.cli track --seconds 180 --tickers $TICKERS || true;
+          else echo "no data/watchlist.json tickers yet - collecting broad market snapshot instead";
+               python3 -m savehumanity.arena_d6aa.cli markets --limit 100 || true; fi
+      - name: WebSocket hold (dispatch mode)
+        if: github.event_name == 'workflow_dispatch' && inputs.ws_seconds > 0
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 -m savehumanity.arena_d6aa.cli track-ws --seconds ${{ inputs.ws_seconds }} || true
+      - name: Commit ticks
+        run: |
+          git config user.name "savehumanity-actions[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data || true
+          if git diff --cached --quiet; then echo "no tick changes"; exit 0; fi
+          git commit -m "live-tracking: price-time ticks [skip ci]"
+          git push || echo "push skipped"

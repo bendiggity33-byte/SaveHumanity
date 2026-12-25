@@ -1,103 +1,466 @@
-# SaveHumanity — self-improving research & demo-trading system
+# SaveHumanity — self-improving gated research & trading system
 
-An end-to-end, autonomous research pipeline that **simulates → gates → sizes →
-executes on the Kalshi *demo* exchange → settles → analyses → improves**, and
-publishes the result as reports plus a dashboard.
+A research-first system that turns full-game Monte Carlo simulations into
+**gated, logged, demo-only** Kalshi trades — and learns from every accept
+*and* every rejection. The main output is not predictions; it is the
+**Trade Analysis & Strategy Research report** with reasoning for every
+decision, ROI by event type, correlations, lessons, and open questions.
 
-**Demo account only. No real-money order is ever placed.**
+> **Kalshi DEMO only.** Real-money trading is hard-disabled in code
+> (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
-## What it does
+## Start here (new human or agent)
+1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
+2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
+3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
+4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
 
-1. **Refresh** official schedule, standings, team stats and injuries, and record
-   provenance + freshness for each source (a failed fetch is logged, never
-   silently substituted).
-2. **Simulate** every market twice, with two independent estimators:
-   pace-and-efficiency expected margin, and a score-distribution Monte Carlo.
-   The **disagreement between them is the headline confidence signal**; the
-   blend (weighted by measured out-of-sample log-loss) sits underneath.
-   Home-court advantage is **pinned** to the measured home-win rate.
-3. **Gate** each event with up to **ten validation gates**, each carrying its
-   own reason and evidence. A trade is allowed at **≥ 75 % of gates** (8 of 10).
-4. **Size** each position with a **1-unit confidence value-betting system**
-   standardised to the simulation (a typical passing edge is exactly 1 unit;
-   1 unit = $100 of demo bankroll; capped at 3 units; book capped at 10).
-5. **Execute** on the Kalshi demo exchange (Ed25519-signed REST): a read-only
-   auth check runs first, client order IDs are deterministic (no duplicates),
-   and every pick is hashed into a tamper-evident ledger **before** the order.
-6. **Track** price as a function of time, 24/7, and flag every move ≥ $0.10 with
-   a news *search* link, not an asserted cause.
-7. **Settle** only from finals; unverified finals are stamped and flagged.
-8. **Analyse** and **publish**: Trade Analysis & Strategy Research report
-   (the primary surface), price×time report, rankings, questions to improve,
-   suggestions, limitations, and Flagged for Review.
-9. **Improve**: strategies are scored on ROI/Brier with a 95 % interval,
-   low performers are proposed for retirement, and implemented changes are
-   logged in [docs/CHANGES.md](docs/CHANGES.md).
-
-## Coverage
-
-- Sports: NBA, NFL, NCAA football, NCAA men's and women's basketball
-  (full-game markets and player props; props feed the 9-of-last-10 parlay
-  builder).
-- Kalshi categories wired into the registry: weather, culture, crypto,
-  elections, politics, tech & science, mentions, economics, commodities,
-  finance, companies, perps, invest.
-
-## Quick start
-
+## Quickstart (offline, no keys, no network)
 ```bash
-python3 -m tools.make_fixtures           # offline synthetic slate (labelled)
-python3 -m savehumanity.pipeline         # full run → reports/, dashboard/
-python3 -m pytest tests -q               # test suite
+pip install -r requirements.txt
+python -m pytest tests/ -q                      # 49 tests
+python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
+python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
+```
+Seed mode uses **fictional** players/teams and is labeled SYNTHETIC everywhere;
+its PROVENANCE gate fails by design, so it produces projections and logged
+rejections — never bets. That is the anti-hallucination guard working.
+
+## Live DEMO (GitHub Actions, secrets required)
+Set repo secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` (Ed25519 demo key;
+RSA-PSS/ECDSA PEMs also auto-detected), then:
+- **Kalshi DEMO auth check** workflow — read-only `GET /portfolio/balance` first.
+- **Daily slate refresh** (12:00 UTC) — official NBA stats (traditional/opponent/advanced),
+  Kalshi demo markets, simulations, 10-gate evaluation, gated demo orders, reports+dashboard committed back.
+- **Market price collector** (every 15 min) — price ticks (price USD × seconds-to-close),
+  flags moves ≥ $0.10 with news links.
+- **Settle and report** (13:30 UTC) — settles ONLY verified official finals; verifies sealed ledger.
+
+Local live run (needs network egress to kalshi.com):
+```bash
+python -m savehumanity.pipeline --mode auth-check   # read-only, never trades
+python -m savehumanity.pipeline --mode live         # gated demo orders only
+python -m savehumanity.pipeline --mode collect      # ticks + move alerts only
 ```
 
-With demo credentials present (`KALSHI_KEY_ID`, `KALSHI_PRIVATE_KEY` PEM) and
-egress to `external-api.demo.kalshi.co`, the same command performs the
-read-only auth check and then places gated demo orders.
+## How decisions are made
+- **Two independent estimators**: A = points-differential with home-court
+  *pinned* to the measured home-win rate; B = player-rotation Monte Carlo
+  (injuries redistribute minutes at 85% replacement efficiency; rest/B2B/
+  3-in-4 + travel fatigue). **Their disagreement is the headline confidence
+  signal**; the market-anchored blend (inverse OOS log-loss weights) prints underneath.
+- **10 validation gates per signal** (freshness, provenance, EV, agreement,
+  luck band, sample/MC error, injury risk, liquidity, concentration, risk limits).
+  Bet requires **≥75% passed incl. hard gates** (PROVENANCE + RISK_LIMITS).
+- **1-unit confidence staking**: 1 unit = 1% bankroll; units rise with edge,
+  fall with disagreement (max 5). Idempotent orders — duplicates impossible by construction.
+- **Tamper-evident ledger**: every pick hash-chained and published before tip;
+  strategies pre-registered (frozen thresholds) before their first bet.
+- **Parlays** priced at the *joint* simulated probability (shared pace factor =
+  measured rho) with the naive product printed beside it. Daily legs: players
+  clearing their line in 9 of last 10.
+- **Weather**: NWS forecast revisions → price event study (Δprice per revision unit),
+  threshold probs from the forecast distribution, actuals vs forecasts.
+
+Universes: NBA, NFL, NCAA football, NCAA M/W basketball (games + player props);
+Kalshi weather, culture, crypto, elections/politics, tech/science, mentions,
+economics, commodities, finance, companies, perps/invest via the price collector + rankings.
 
 ## Layout
+`savehumanity/` code · `tests/` · `data/` (seed slate, arena coords, pre-registrations, DB) ·
+`reports/` (generated analysis + content-addressed snapshots) · `docs/` (Pages dashboard:
+projections vs bets strictly separated) · `.github/workflows/` · `file_registry.json`
+(repo-wide SHA-256 registry; generated artifacts use Windows-safe
+`<slug>__sh-<hash>.<ext>` names — see `savehumanity/ids.py`).
 
-```
-savehumanity/     core package (client, simulation, gates, ledger, tracking,
-                  analysis, dashboard, pipeline, naming, links, config)
-tools/            fixture generator, link verifier, auth check
-tests/            unit + integration tests
-data/             fixtures (labelled), pre-registrations, ledger, logs, archives
-reports/          generated reports (hash-named, Windows-safe)
-dashboard/        static dashboard (GitHub Pages entry point)
-docs/             METHODOLOGY, LIMITATIONS, CHANGES
-.github/workflows demo auth check, scheduled pipeline, Pages deployment
-```
+## Honest limitations
+Sandbox egress here cannot reach Kalshi/official sports hosts, and repo secrets
+can't be listed with this token — live behavior is proven by mock-transport tests
+and must be confirmed by the Actions auth-check run. Calibration constants are
+flagged VERIFY in `reports/LIMITATIONS.md`. Nothing is claimed verified without a check.
 
-## Read this before trusting a number
+---
 
-- [docs/METHODOLOGY.md](docs/METHODOLOGY.md) — the pre-specified test of the
-  full-game-simulation hypothesis, gate definitions, sizing maths.
-- [docs/LIMITATIONS.md](docs/LIMITATIONS.md) — what this runner could not reach
-  (Kalshi demo, official stats, injuries, weather), and which numbers are
-  therefore synthetic.
-- [SUPREME_MASTER_RESEARCH_LINKS.md](SUPREME_MASTER_RESEARCH_LINKS.md) — every
-  resource, every link, and the coordination board for parallel agents.
+# Appendix — parallel implementation merged from PR #34 (session arena/b6744936-savehumanity)
 
-## Status (honest)
+> Merged into `main` first (commit 8d8c091), then integrated with the
+> arena/0ce80721 implementation (PR #29) via merge. Both systems coexist:
+> theirs lives in `src/h*__*.py` + `scripts/h*__*.py` with hashed filenames;
+> the arena/0ce80721 system lives in `savehumanity/*.py` with reports in
+> `reports/*.md` and dashboard in `docs/*.html`. Their original README
+> (titled SUPREME MASTER RESEARCH LINKS) is preserved verbatim below.
 
-The build sandbox has no egress to the exchange, so the system was developed
-against a labelled synthetic slate. **GitHub Actions has egress and has now
-verified the real integration:**
+# SUPREME MASTER RESEARCH LINKS
 
-| Verified live | Result |
+**SaveHumanity — autonomous GitHub research, simulation & analysis system.**
+Kalshi **DEMO ONLY**. No real-money trades are possible: the client refuses any non-demo host.
+
+| | |
 |---|---|
-| Read-only demo authentication | `GET /portfolio/balance` → 200 (signed path fixed to include `/trade-api/v2`) |
-| Order placement (V2) | `POST /portfolio/events/orders` → 201 + `order_id` on a real NBA demo market |
-| Order cancellation | `DELETE /portfolio/events/orders/{id}?market_ticker=…` → ok |
-| Exchange-shard funding | transfer between shards accepted (amounts in centicents) |
-| Official injury feed | NBA injury PDF fetched, statuses parsed, archived and diffed |
+| **Published dashboard** | https://bendiggity33-byte.github.io/SaveHumanity/ |
+| **Repository** | https://github.com/bendiggity33-byte/SaveHumanity |
+| **Runtime branch** | `arena/b6744936-savehumanity` (merged to `main`) |
+| **Coordination board** | [h04781b50083__coordination_board.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h04781b50083__coordination_board.json) |
+| **Main report** | [TRADE ANALYSIS & STRATEGY RESEARCH](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/h94d16caf554__trade_analysis_report.md) |
+| **Method (frozen)** | [ha9696865e17__methodology.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/ha9696865e17__methodology.md) |
+| **Pre-registration** | [h11229b90e2a__preregistration.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/h11229b90e2a__preregistration.md) |
+| **Limitations** | [he963a0e701c__limitations_report.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/he963a0e701c__limitations_report.md) |
 
-**No strategy position has been placed, and the reason is recorded, not hidden:**
-the demo venue returns **zero quoted markets** (4,795–7,615 open markets, none
-with a bid, ask or last price), so the price-based gates (edge, spread,
-liquidity) cannot pass. The system refuses to trade rather than invent a price.
-See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) §10 for the full evidence chain.
+### Verified live, from GitHub Actions (not claimed — checked)
 
-Team statistics, schedule and standings inputs remain the labelled synthetic
-fixture slate; parsing the official pages is the top open proposal (S-09).
+| Capability | Status | Evidence |
+|---|---|---|
+| Kalshi **demo** Ed25519 auth | ✅ authenticated (demo balance read) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h5e0c1b8a742__auth_checks.json |
+| Demo order create + cancel | ✅ order placed and cancelled (`reduced_by: 1.00`) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h3f7c1d9b248__execution_canary.json |
+| Live market slate | ✅ 12 priced games joined (NBA, NFL, NCAA football, NCAA M/W basketball) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h2b8d4f6a013__live_slate.json |
+| Gates on live markets | ✅ evaluations recorded; 4 trades cleared ≥8/10 in the last run | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h34ffd845025__gate_evaluations.json |
+| Best-price book / orderbook | ✅ `yes_bid_dollars` / `yes_ask_dollars` used for pricing | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h1c0ffee1234__market_sample.json |
+| Source reachability | ✅ ESPN + NWS + nflverse reachable; `stats.nba.com` / `stats.ncaa.org` / `official.nba.com` blocked | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h7e0d2c9a441__source_probe.json |
+| Ledger integrity | ✅ hash chain verified every run | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h8bfe51cf408__trade_ledger.json |
+
+Two things this project found the hard way, both fixed and pinned by tests:
+signing must cover the **full** request path (`/trade-api/v2/…`), and order creation
+must use the **v2** endpoint `POST /portfolio/events/orders` (v1 returns 410), where
+`side` is `bid`/`ask` and `count`/`price` are **strings**.
+
+Every file name carries an 11-hex-character identifier derived from
+`sha256("SaveHumanity:<name>")[:11]`, e.g. `h3ddd1ed648b__config.py`. All names are
+Windows-safe (ASCII letters, digits, underscores) and collision-resistant across parallel
+projects working on the same problem.
+
+---
+
+## 1. What the system actually does
+
+1. **Collect** — official schedule/standings, three team-stat pages, injury reports, per-game results, NWS forecasts; every payload carries source, URL, retrieval time and an official-allowlist flag.
+2. **Simulate** — two *independent* estimators (pace/possession, and rating + market-anchored prior). **Disagreement between them is the headline confidence signal**; the blend sits underneath. Home-court advantage is **pinned** to the measured home-win rate, never fitted. Injuries shift minutes/production before simulating.
+3. **Gate** — ten validation gates per event, **trade allowed at >= 75% (8 of 10)**. Every gate records evidence and reasoning, for accepted *and* rejected candidates.
+4. **Size** — 1-unit confidence system: 1 unit = 1% of the demo bankroll, tiers 1.0 / 0.5 / 0.25 by disagreement and EV, Kelly capped at 25% of a unit.
+5. **Pre-register & seal** — the strategy is frozen before its first bet; each pick is hashed and the hash is published **before tip**.
+6. **Trade** — demo orders only, with ledger fingerprint de-duplication so no duplicate order can be submitted.
+7. **Settle** — only from verified official finals; the settlement stamp stays visible. The ledger is re-verified on every run.
+8. **Learn** — gate-failure and negative-ROI analysis produces suggestions, tested in-sample, then promoted or pruned, with every change logged.
+9. **Publish** — the dashboard separates a **PROJECTION** surface (safe to publish now) from a **BET** surface (gated), and never mixes them.
+
+## 2. Source code
+
+| Resource | What it is |
+|----------|------------|
+| [h3ddd1ed648b__config.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h3ddd1ed648b__config.py) | Central config: demo endpoints, 5 sports universes, 13 Kalshi categories, 10 gate names, 0.75 threshold, 1-unit staking, official-source allowlist, freshness limits, hashed file registry. |
+| [h265218fff19__kalshi_client.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h265218fff19__kalshi_client.py) | Ed25519-signed Kalshi **demo-only** client; refuses any non-demo host; read-only auth check; order placement with ledger fingerprint de-duplication; WS subscribe descriptor. |
+| [heb435d13f7e__data_collectors.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/heb435d13f7e__data_collectors.py) | Official collectors: schedule/standings, three team-stat pages (traditional, opponent, advanced), injuries, per-game results, NWS weather. Freshness + provenance gates, labelled seed fallback, rest/B2B/3-in-4 and haversine travel. |
+| [hd671d2fff09__simulator.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/hd671d2fff09__simulator.py) | Two independent estimators, Monte Carlo with SE, disagreement as headline, blend underneath, home edge pinned to measured home-win rate, luck z-score, player props (season + career), parlay rho pricing, 9-of-10 form screen. |
+| [hd95c4a3833a__validation_gates.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/hd95c4a3833a__validation_gates.py) | Evaluates all 10 gates per event, requires >=75% pass, logs evidence + reasoning for accepted *and* rejected decisions. |
+| [ha7ce56db0e4__staking.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/ha7ce56db0e4__staking.py) | 1-unit confidence value betting: 1 unit = 1% bankroll, tiers by disagreement/EV, Kelly capped at 25% of a unit, reward:risk reported. |
+| [hf6e67a8939c__ledger.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/hf6e67a8939c__ledger.py) | Tamper-evident hash-chained ledger: pre-tip pick hashes, sealed settlement stamps, full-chain verification, fingerprint index for duplicate prevention. |
+| [h6b141215cca__injury_tracker.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h6b141215cca__injury_tracker.py) | Stores every injury PDF with revision + retrieval timestamps, diffs consecutive reports, converts status into simulator point adjustments. |
+| [h66a9de39622__parlay.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h66a9de39622__parlay.py) | Daily parlays from players clearing the line in 9 of their last 10 games, priced naive vs rho-adjusted. |
+| [h7f5d7f159df__live_tracker.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h7f5d7f159df__live_tracker.py) | 24/7 price-vs-time tracking, >=$0.10 jump detection, official news links attached to every jump, resolution status yes/no/open. |
+| [h2e2ba2025b4__report_gen.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h2e2ba2025b4__report_gen.py) | TRADE ANALYSIS & STRATEGY RESEARCH report, ranking tables, rejected-opportunity log, questions list, time-price analysis, Brier/calibration/ROI-band hypothesis test. |
+| [hc532d5179dc__self_improve.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/hc532d5179dc__self_improve.py) | Self-improvement engine: suggestion generation from gate failures and negative-ROI event types, in-sample testing, promote/prune. |
+| [he0fa0164e29__pipeline.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/he0fa0164e29__pipeline.py) | End-to-end autonomous cycle: collect -> simulate -> gate -> stake -> pre-register -> demo trade -> settle -> report -> dashboard -> self-improve, plus the labelled replay hypothesis harness. |
+| [h8f181e3cf0f__espn_collectors.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h8f181e3cf0f__espn_collectors.py) | Live official inputs from ESPN: scoreboards, results, standings re-cut into the simulator's points-per-100 scale, injuries, single-day schedule windows for rest/B2B/3-in-4, Pythagorean luck. |
+| [h7ca9eb795a8__market_slate.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/h7ca9eb795a8__market_slate.py) | Joins real Kalshi **demo** game markets to ESPN games (ticker-authoritative YES side) to produce priced, tradeable rows. |
+| [hd7f59291f03__dashboard_data.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/src/hd7f59291f03__dashboard_data.py) | Builds a self-contained dashboard separating PROJECTION and BET surfaces, with rankings, injuries banner, sealed-ledger status, suggestions and Flagged for Review. |
+
+## 3. Scripts & entry points
+
+| Resource | What it is |
+|----------|------------|
+| [h7d6de3ea1a5__run_pipeline.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/scripts/h7d6de3ea1a5__run_pipeline.py) | One-command cycle: pipeline + all reports + dashboard. |
+| [ha7435206100__auth_check.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/scripts/ha7435206100__auth_check.py) | READ-ONLY Kalshi demo authentication check. Runs before any trading in every workflow; exits 0 in simulated mode. |
+| [h15856c230f3__refresh_official.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/scripts/h15856c230f3__refresh_official.py) | Scheduled official refresh (schedule, standings, stats, injuries, results); stores injury PDFs with timestamps and diffs revisions; rebuild only after freshness/provenance pass. |
+| [hc2c89f791f0__live_ws_tracker.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/scripts/hc2c89f791f0__live_ws_tracker.py) | Demo WebSocket tracker: price-as-a-function-of-time snapshots + jump flags; degrades gracefully to a logged limitation. |
+| [hcd93882162b__probe_sources.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/scripts/hcd93882162b__probe_sources.py) | Probes every official endpoint and the create-order schema, recording reachability and validation responses (never places an order). |
+| [h196ef31f000__execution_canary.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/scripts/h196ef31f000__execution_canary.py) | Demo-only proof: places ONE passive contract, reads it back, cancels it, and records the evidence. Not a strategy trade. |
+| [hf35c626a302__serve_dashboard.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/scripts/hf35c626a302__serve_dashboard.py) | Local/preview server for the dashboard (binds 0.0.0.0). |
+
+Reproduce the whole cycle locally:
+
+```bash
+pip install -r requirements.txt
+python3 scripts/ha7435206100__auth_check.py          # read-only demo auth check
+python3 scripts/h7d6de3ea1a5__run_pipeline.py        # full autonomous cycle
+python3 scripts/h7d6de3ea1a5__run_pipeline.py --no-write  # experiment without touching live artefacts
+python3 -m pytest -q                                 # 23 tests
+python3 scripts/hf35c626a302__serve_dashboard.py     # local dashboard
+```
+
+## 4. Reports
+
+| Resource | What it is |
+|----------|------------|
+| [h94d16caf554__trade_analysis_report.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/h94d16caf554__trade_analysis_report.md) | **Main focus.** Every trade with entry/exit reasoning, accepted vs rejected opportunities, market conditions, ROI, rankings, questions, parlay pricing, jump log, and the hypothesis test. |
+| [hb349956229b__weather_deep_dive.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/hb349956229b__weather_deep_dive.md) | Weather markets: forecast vs actual, revisions, surprise events, price response in seconds, news attribution. |
+| [h2ac58cfe7bc__gate_report.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/h2ac58cfe7bc__gate_report.md) | All ten gates, evidence and reasoning per event, and the trade/no-trade decision. |
+| [h14fe56e62e3__simulation_report.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/h14fe56e62e3__simulation_report.md) | Estimator A vs B, disagreement, Monte Carlo SE, expected margin/total, EV. |
+| [he1a4b08ed0a__suggestions_report.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/he1a4b08ed0a__suggestions_report.md) | Self-improvement suggestions, tests, and promoted/pruned changes. |
+| [he963a0e701c__limitations_report.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/he963a0e701c__limitations_report.md) | Limitations and next steps for manual review. |
+
+## 5. Research documents
+
+| Resource | What it is |
+|----------|------------|
+| [index.html](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/index.html) | **Published dashboard** (GitHub Pages) - trade analysis first, projection vs bet surfaces separated, Flagged for Review included. |
+| [ha9696865e17__methodology.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/ha9696865e17__methodology.md) | Frozen method: hypothesis, falsification criteria, data protocol, estimators, gates, staking, ledger, live tracking. |
+| [h11229b90e2a__preregistration.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/h11229b90e2a__preregistration.md) | Pre-registration for `full-game-sim-v1`: signal, thresholds, universe, settlement rule, amendment log. |
+| [ha302004a3a6__source_verification.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/ha302004a3a6__source_verification.md) | Which sources were actually verified here vs declared vs seed, and the rule the pipeline enforces. |
+| [h4c1f9d2a7e6__dashboard_data.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/h4c1f9d2a7e6__dashboard_data.json) | Dashboard payload (machine-readable). |
+
+## 6. Databases & state
+
+| Resource | What it is |
+|----------|------------|
+| [h8bfe51cf408__trade_ledger.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h8bfe51cf408__trade_ledger.json) | Live demo trade ledger (hash-chained: pick hashes, trades, settlements). |
+| [hf9285d8a43b__backtest_ledger.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/hf9285d8a43b__backtest_ledger.json) | Replay ledger - every row tagged `replay: true`. |
+| [h34ffd845025__gate_evaluations.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h34ffd845025__gate_evaluations.json) | All 10 gate results per event for the live slate. |
+| [h6f4c94c3dc6__backtest_evals.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h6f4c94c3dc6__backtest_evals.json) | Gate results per replayed game. |
+| [h2d037dc5999__simulation_results.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h2d037dc5999__simulation_results.json) | Estimator A/B, disagreement, MC SE, expected margin/total, EV per game. |
+| [h1c335ebb9f3__portfolio.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h1c335ebb9f3__portfolio.json) | Demo portfolio: bankroll, open exposure, realized PnL, win rate, order mode. |
+| [hca571eda900__jump_events.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/hca571eda900__jump_events.json) | Detected >=$0.10 moves with official news links. |
+| [hb4cfa73aef9__parlays.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/hb4cfa73aef9__parlays.json) | Daily parlay: legs, naive product, rho-adjusted price. |
+| [hb1a5c7e0b06__suggestions_log.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/hb1a5c7e0b06__suggestions_log.json) | Self-improvement suggestions with test verdicts. |
+| [h3ee9ed1f8bf__limitations_log.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h3ee9ed1f8bf__limitations_log.json) | Limitations log for manual review. |
+| [h04781b50083__coordination_board.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h04781b50083__coordination_board.json) | Central coordination board: task, status, owning session, file scope, dependencies. |
+| [h70aa3a98392__results_feed.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h70aa3a98392__results_feed.json) | Per-game result feed (date, teams, final score, quarter scores) - one row per game. |
+| [h6d3472ed5f6__injury_reports_index.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h6d3472ed5f6__injury_reports_index.json) | Injury report index: revision + retrieval timestamps, stored report hashes, status diffs. |
+| [h476fe101c42__market_snapshots.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h476fe101c42__market_snapshots.json) | Price-vs-time series per market (seconds). |
+| [ha0b8734ddb0__team_stats_seed.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/ha0b8734ddb0__team_stats_seed.json) | Team + player model inputs (synthetic fixtures offline; live pulls replace them). |
+| [hea1409a23d8__schedule_seed.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/hea1409a23d8__schedule_seed.json) | Rolling slate (synthetic fixtures offline). |
+| [h3eb52d7d352__arena_coordinates.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h3eb52d7d352__arena_coordinates.json) | Sourced venue coordinates for travel features (flagged for re-verification). |
+| [h9375a7ef404__pre_registrations.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h9375a7ef404__pre_registrations.json) | Frozen pre-registration per strategy before its first bet. |
+| [h9b3c1a7e50d__run_summary.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h9b3c1a7e50d__run_summary.json) | Per-run summary: games, trades, gates, PnL, backtest ROI, ledger status. |
+| [h0a7c3e59b21__run_manifest.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h0a7c3e59b21__run_manifest.json) | Append-only manifest of every run for the audit trail. |
+| [h5e0c1b8a742__auth_checks.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h5e0c1b8a742__auth_checks.json) | History of read-only Kalshi demo auth checks, including HTTP status and error bodies. |
+| [h3f7c1d9b248__execution_canary.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h3f7c1d9b248__execution_canary.json) | End-to-end demo execution proof (order id, price, cancel acknowledgement). |
+| [h7e0d2c9a441__source_probe.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h7e0d2c9a441__source_probe.json) | Reachability of every official source + create-order endpoint/schema discovery. |
+| [h2b8d4f6a013__live_slate.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h2b8d4f6a013__live_slate.json) | Live joined slate: market tickers, prices, liquidity, per-series coverage, unmatched counts. |
+| [h1c0ffee1234__market_sample.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h1c0ffee1234__market_sample.json) | Raw market shapes from the demo API (field names used by the parser). |
+
+## 7. GitHub Actions workflows
+
+| Resource | What it is |
+|----------|------------|
+| [h4f5a488e23a__daily_pipeline.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/.github/workflows/h4f5a488e23a__daily_pipeline.yml) | Every 30 min: auth check (read-only) -> official refresh -> gate-aware rebuild -> autonomous cycle -> ledger verification -> commit artifacts. |
+| [h7a644a53057__live_tracker_workflow.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/.github/workflows/h7a644a53057__live_tracker_workflow.yml) | Every 15 min: demo WebSocket price-vs-time tracking and >=$0.10 jump flags. |
+| [hb5bfc64944b__dashboard_deploy.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/.github/workflows/hb5bfc64944b__dashboard_deploy.yml) | Rebuilds and publishes the dashboard to GitHub Pages. |
+| [had1d9d674f3__weekly_research.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/.github/workflows/had1d9d674f3__weekly_research.yml) | Weekly: full tests, replay the hypothesis at 12k sims, research notes, open a review issue. |
+
+Secrets used (never committed): `KALSHI_KEY_ID`, `KALSHI_PRIVATE_KEY` (Ed25519). The
+read-only authentication check runs **before** any trading step in every workflow.
+
+## 8. Configuration
+
+| Resource | What it is |
+|----------|------------|
+| [hf44041e6763__universes.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/config/hf44041e6763__universes.json) | Sports universes + Kalshi categories + news sources. |
+| [hafa91b6a7d6__gates.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/config/hafa91b6a7d6__gates.json) | The ten gates and the 0.75 threshold. |
+| [ha7ce56db0e4__staking.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/config/ha7ce56db0e4__staking.json) | 1-unit system: tiers, Kelly cap, worked example. |
+| [pytest.ini](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/pytest.ini) | Test discovery for hash-prefixed test files. |
+| [requirements.txt](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/requirements.txt) | Pinned dependencies (cryptography, requests, websockets, pytest). |
+| [.gitignore](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/.gitignore) | Keeps credentials and caches out of the repo. |
+
+## 9. Tests
+
+| Resource | What it is |
+|----------|------------|
+| [h7761a67b293__test_simulator.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/h7761a67b293__test_simulator.py) | Pinned home edge, dual estimators + disagreement identity, injury effect, luck symmetry, prop monotonicity, 9-of-10 forms, rho < naive. |
+| [h419a1ce8db1__test_gates.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/h419a1ce8db1__test_gates.py) | Exactly 10 gates, all-pass trades, **8/10 allowed**, 7/10 blocked, evidence+reasoning on every gate. |
+| [h2114c15d340__test_ledger.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/h2114c15d340__test_ledger.py) | Chain growth, tamper detection, pre-tip hash, settlement stamp, fingerprint set. |
+| [h6401e958518__test_staking.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/h6401e958518__test_staking.py) | 1% unit, confidence tiers, Kelly cap, reward:risk geometry. |
+
+## 10. Validation gates (10 per event, >= 75% required)
+
+| # | Gate | Protects against |
+|---|------|------------------|
+| 1 | `data_freshness_provenance` | stale or unofficial inputs |
+| 2 | `simulation_convergence` | Monte Carlo noise dominating the edge |
+| 3 | `estimator_agreement` | one model being confidently wrong |
+| 4 | `expected_value_edge` | paying fees with no edge |
+| 5 | `luck_band` | leaning on a team whose record is noise |
+| 6 | `injury_certainty` | trading into unresolved status |
+| 7 | `rest_travel_sanity` | ignoring fatigue and travel |
+| 8 | `market_liquidity` | being unable to exit |
+| 9 | `risk_reward` | bad payoff geometry |
+| 10 | `preregistration_ledger` | post-hoc rationalisation |
+
+## 11. Coordination board (parallel agents)
+
+Source of truth: [h04781b50083__coordination_board.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h04781b50083__coordination_board.json).
+
+| ID | Task | Status | Owner session | Files touched |
+|----|------|--------|---------------|---------------|
+| T01 | Central config, hashed file registry, universes, gates, staking params | done | arena/b6744936-savehumanity | `src/h3ddd1ed648b__config.py`, `config/*.json` |
+| T02 | Kalshi demo-only REST/WS client with Ed25519 signing + read-only auth check | done | arena/b6744936-savehumanity | `src/h265218fff19__kalshi_client.py`, `scripts/ha7435206100__auth_check.py` |
+| T03 | Official data collectors with freshness/provenance gates and seed fallback | done | arena/b6744936-savehumanity | `src/heb435d13f7e__data_collectors.py`, `scripts/h15856c230f3__refresh_official.py` |
+| T04 | Dual-estimator simulator: disagreement headline, pinned home edge, luck z, props, parlays | done | arena/b6744936-savehumanity | `src/hd671d2fff09__simulator.py` |
+| T05 | Ten validation gates per event with 75% threshold and logged reasoning | done | arena/b6744936-savehumanity | `src/hd95c4a3833a__validation_gates.py`, `config/hafa91b6a7d6__gates.json` |
+| T06 | 1-unit confidence value betting staking system | done | arena/b6744936-savehumanity | `src/ha7ce56db0e4__staking.py`, `config/ha7ce56db0e4__staking.json` |
+| T07 | Tamper-evident hash-chained ledger with pre-tip pick hashes and settlement stamps | done | arena/b6744936-savehumanity | `src/hf6e67a8939c__ledger.py` |
+| T08 | Injury PDF storage, revision diffs, revision/retrieval timestamps | done | arena/b6744936-savehumanity | `src/h6b141215cca__injury_tracker.py` |
+| T09 | Daily parlays from 9-of-10 form players, naive vs rho-adjusted pricing | done | arena/b6744936-savehumanity | `src/h66a9de39622__parlay.py` |
+| T10 | 24/7 live price tracking, >= $0.10 jump detection with official news links | done | arena/b6744936-savehumanity | `src/h7f5d7f159df__live_tracker.py`, `scripts/hc2c89f791f0__live_ws_tracker.py` |
+| T11 | TRADE ANALYSIS & STRATEGY RESEARCH report + weather deep dive + hypothesis test | done | arena/b6744936-savehumanity | `src/h2e2ba2025b4__report_gen.py`, `reports/h94d16caf554__trade_analysis_report.md`, `reports/hb349956229b__weather_deep_dive.md` |
+| T12 | Self-improvement engine: suggestions, in-sample tests, promote/prune, change log | done | arena/b6744936-savehumanity | `src/hc532d5179dc__self_improve.py`, `reports/he1a4b08ed0a__suggestions_report.md` |
+| T13 | End-to-end autonomous pipeline + demo order placement + duplicate prevention | done | arena/b6744936-savehumanity | `src/he0fa0164e29__pipeline.py`, `scripts/h7d6de3ea1a5__run_pipeline.py` |
+| T14 | Dashboard: projection vs bet surfaces, rankings, flagged-for-review, ledger stamp | done | arena/b6744936-savehumanity | `src/hd7f59291f03__dashboard_data.py`, `docs/index.html` |
+| T15 | Scheduled GitHub Actions: pipeline, live tracker, Pages deploy, weekly research | done | arena/b6744936-savehumanity | `.github/workflows/h4f5a488e23a__daily_pipeline.yml`, `.github/workflows/h7a644a53057__live_tracker_workflow.yml`, `.github/workflows/hb5bfc64944b__dashboard_deploy.yml` |
+| T16 | Test suite for simulator, gates (incl. 8/10 boundary), ledger tamper detection, staking | done | arena/b6744936-savehumanity | `tests/h7761a67b293__test_simulator.py`, `tests/h419a1ce8db1__test_gates.py`, `tests/h2114c15d340__test_ledger.py` |
+| T17 | SUPREME MASTER RESEARCH LINKS + link verification | done | arena/b6744936-savehumanity | `README.md` |
+| T18 | Live credentials run: confirmed authenticated demo order placement with Kalshi secrets | needs review | arena/b6744936-savehumanity | `data/h8bfe51cf408__trade_ledger.json` |
+| T19 | NCAA football / NCAA men's+women's basketball model inputs | needs review | arena/b6744936-savehumanity | `data/ha0b8734ddb0__team_stats_seed.json` |
+| T20 | GitHub Projects automation for the coordination board | needs review | arena/b6744936-savehumanity | `data/h04781b50083__coordination_board.json` |
+
+**Rules.** Claim a task by writing your session ID + file scope into the board before you
+start. Never start a task another session claimed within the last 60 minutes. Keep scopes
+non-overlapping; request changes to someone else's files in the board instead of editing
+them. Shared outputs (database, dashboard, this README) are updated only by the integration
+agent after tasks complete. Stale claims (>60 min, no progress) may be taken over **with the
+handoff recorded** in the `handoffs` array. Checkpoints are pushed as commits.
+
+## 12. Universes
+
+- **Sports:** NBA, NFL, NCAA football, NCAA women's basketball, NCAA men's basketball.
+- **Kalshi:** weather, culture, crypto, elections, politics, tech & science, mentions, economics, commodities, finance, companies, perps, invest.
+
+### Local runs must not overwrite live artefacts
+
+A run without credentials writes labelled simulated values into `data/`, `reports/` and
+`docs/`. Use `--no-write` for local experiments: it snapshots those directories, runs
+against the copy, then restores the live files, so the scheduled workflow stays the only
+writer of production artefacts.
+
+## 12b. Whose money is this? (read this before quoting a number)
+
+The demo account is **shared** with other sessions working on this repository, so the
+exchange-level figures (balance, open exposure, fees, realized PnL) cover positions this
+strategy did not open. The dashboard shows both, clearly separated:
+
+- **Strategy book** — derived from this session's sealed ledger: 14 trades, 13 open, 1 settled, realized −$2.42, open exposure $43.78.
+- **Account** — read back from the exchange: dashboard balance, portfolio value, 100 open event positions, realized −$7.30, fees $167.68.
+
+Any performance claim must be quoted from the ledger, not the account.
+
+## 13. Time <-> price research
+
+Every tracked market is sampled continuously (target 60 s) as `(market, timestamp, price)`.
+The dashboard and time-price table report per-market duration in seconds, start/end price,
+total move, the correlation between timestamp and price, and the largest single move. Any
+move >= **$0.10** either way is flagged with official news links for attribution.
+
+## 14. Flagged for Review
+
+Unverified items are published here rather than blocking the project. Full list with sources
+on the dashboard and in [he963a0e701c__limitations_report.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/he963a0e701c__limitations_report.md).
+
+| Item | Why it is flagged | Source |
+|------|-------------------|--------|
+| Kalshi credentials absent in the build runtime | Orders recorded as `demo_simulated: true`; live demo execution happens in Actions with secrets | [h5e0c1b8a742__auth_checks.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h5e0c1b8a742__auth_checks.json) |
+| Official sports endpoints unreachable from the build sandbox | Offline rows use labelled seed data; the provenance gate correctly fails on them | [hea1409a23d8__schedule_seed.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/hea1409a23d8__schedule_seed.json) |
+| Arena venue coordinates | Public venue coordinates, not re-verified against a league directory | [h3eb52d7d352__arena_coordinates.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h3eb52d7d352__arena_coordinates.json) |
+| GitHub Projects automation | `gh` 2.23.0 in the build sandbox has no `gh project`; the board is committed as JSON and mirrored here | [h04781b50083__coordination_board.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/h04781b50083__coordination_board.json) |
+| NCAA football / NCAA basketball live inputs | Universes are wired end-to-end but official NCAA pulls need the Actions runtime | [ha0b8734ddb0__team_stats_seed.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/ha0b8734ddb0__team_stats_seed.json) |
+| Replay hypothesis sample | 26 replayed games is below the 30-settled-trade threshold for a verdict; the report says "insufficient sample" | [TRADE ANALYSIS & STRATEGY RESEARCH](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/h94d16caf554__trade_analysis_report.md) |
+
+## 15. Limitations of the connected tools (manual review)
+
+1. **Kalshi demo API** — credentials are now proven working in Actions (auth, order, cancel). In the build sandbox there are no secrets, so local runs stay simulated and labelled.
+2. **Official league endpoints** — `stats.nba.com` and `stats.ncaa.org` are blocked from runners (timeouts / 403) and `official.nba.com` returns 403, so the live path uses **ESPN** (allowlisted) plus NWS and nflverse. The blocked collectors remain wired and record `reachable: false` instead of silently substituting data. ESPN also rejects **date-range** scoreboards (HTTP 400), so rest windows are assembled from single-day calls.
+3. **GitHub Projects v2 CLI** — unavailable in the installed `gh`; the board is committed JSON plus a mirror table here. Migration path: Projects v2 GraphQL via `GITHUB_TOKEN`.
+4. **Injury PDFs** — official reports are PDFs; offline we store a canonical JSON rendering of the parsed rows plus its hash. The live job stores the PDF bytes and diffs consecutive revisions.
+5. **WebSocket longevity** — a scheduled runner cannot hold a socket for 24 h; the tracker runs in bounded windows (12 min every 15 min) and the gap is documented rather than hidden.
+
+## 16. Security
+
+No credentials, keys or tokens appear in this repository, in any report, or in any link.
+Secrets are read only from the environment (`KALSHI_KEY_ID`, `KALSHI_PRIVATE_KEY`) and the
+client refuses anything that is not a Kalshi demo host.
+
+---
+
+*Last integration pass: every link above points at a file that exists on `main`; the
+dashboard is published to GitHub Pages by the deploy workflow; the ledger is verified on
+every run.*
+
+---
+
+## Additional pack — session `arena/814a7b9c-savehumanity` (PR #26, merged on top)
+
+A second, independently-built implementation of the same specification, kept
+additive (unique `__sh<16hex>` file names, see `FILE_MANIFEST.json`) so both
+packs coexist and can be compared/A-B tested by the integration agent:
+
+| Resource | What it is |
+|----------|------------|
+| [SUPREME_MASTER_RESEARCH_LINKS.md](SUPREME_MASTER_RESEARCH_LINKS.md) | This pack's master index (all relative links verified) |
+| [src/pipeline__sh49e7a8bb2f34a123.py](src/pipeline__sh49e7a8bb2f34a123.py) | End-to-end pipeline: collect → simulate (A/B) → 10 gates (≥75% + hard vetoes) → 1-unit staking → sealed ledger → settle → reports/dashboard |
+| [src/gates__sh95949396a3ae20e8.py](src/gates__sh95949396a3ae20e8.py) | 10 validation gates with hard-veto semantics |
+| [src/simulators__shf12fb27a7fc4b4a9.py](src/simulators__shf12fb27a7fc4b4a9.py) | Estimator A (ratings, pinned HCA) + Estimator B (player MC, injury redistribution); disagreement headline |
+| [src/staking__sh9e233c20fbcd23ae.py](src/staking__sh9e233c20fbcd23ae.py) | 1-unit confidence staking (quarter-Kelly, capped 1.00) |
+| [src/parlays__shb0ecbcb77b6be52c.py](src/parlays__shb0ecbcb77b6be52c.py) | Gaussian-copula parlay pricing at measured rho; naive product printed alongside |
+| [src/ledger__sh6f39a7d5818cde9b.py](src/ledger__sh6f39a7d5818cde9b.py) | Hash-chained publish-before-tip ledger + frozen preregistrations |
+| [src/kalshi_client__sh3540e5294dff36ee.py](src/kalshi_client__sh3540e5294dff36ee.py) | Demo-only signed REST + WS handlers, deterministic dedupe |
+| [src/auth_check__shd62a83eb3c927277.py](src/auth_check__shd62a83eb3c927277.py) | Read-only demo auth check (runs first; secrets `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`) |
+| [src/sports_data__sh16d241a67a536335.py](src/sports_data__sh16d241a67a536335.py) | Official finals feed (1 row/game), standings, 3-view stats, injury diffing |
+| [src/weather__shef4ba2d87e9dd91a.py](src/weather__shef4ba2d87e9dd91a.py) | NWS forecast revisions vs Kalshi price reaction latency |
+| [dashboard/index.html](dashboard/index.html) | Dual-surface (PROJECTION/BET) dashboard |
+| [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__shb0e521fd64552440.md) | Trade analysis report from verified 2026-12-25 seed run (G02 hard-veto demo) |
+| [docs/limitations_and_flagged_review__sh511671696d86147b.md](docs/limitations_and_flagged_review__sh511671696d86147b.md) | Limitations & flagged-for-review (Issue #20–#23 tracking) |
+
+Verified for this pack: 19/19 unit tests (`tests/test_system__sh3452af72c7c8dd7b.py`);
+offline pipeline on verified live seed (SA 93 @ NY 91 final; Kalshi demo
+KXNBAGAME Dec-29 $0.00 listings hard-vetoed, 0 bets, reasoned rejections).
+No demo credentials existed in its sandbox, so no executed trades are claimed.
+
+## SH2 parallel implementation (arena/37e08203, merged via PR #16)
+
+An independent second implementation of the same spec lives in `src/*_sh2*.py`
+(gates, sizing, estimators, simulation, ledger, Kalshi demo client with a
+pure-Python RFC 8032-verified Ed25519 signer, tracker, weather lane, props
+parlay pricing with measured rho, report/dashboard builders), with tests in
+`tests/test_*_sh2*.py`, pre-registrations in `strategies/`, dated reports in
+`reports/trade_analysis_report_*_sh2*.md`, and workflows
+`.github/workflows/cycle.yml` / `daily-settle-and-pages.yml` /
+`kalshi-auth-check.yml`. Its dashboard builds to `docs/sh2_dashboard.html`
+(does not overwrite this integrated `docs/index.html`). Run its tests with
+`python3 -m unittest discover -s tests` (stdlib only, no network/keys).
+Design docs: `scientific_method_and_hypothesis_sh26ad35d317d9ce5e5.md`,
+`limitations_and_review_log_sh2965a22b840fcc37c.md`,
+`project_board_and_agent_coordination_sh2f1aef7046f3b9c5b.md`,
+`suggestions_and_changes_log_sh26f1100d18c2c5ee7.md`,
+`kalshi_demo_auth_runbook_sh2e5eff9aca1c23216.md`.
+
+## Parallel implementation (session arena-d6aa0ec7, PR #12 merge)
+
+PR #12 (branch `arena/d6aa0ec7-savehumanity`) was built in parallel with the
+implementation above. To merge without overwriting either system, its code
+lives in **`savehumanity/arena_d6aa/`** as a self-contained subpackage (own
+dual Ed25519/RSA-PSS signer, demo REST/WS clients, gates engine, SQLite store,
+report/dashboard generators). Shared module names take main's versions.
+
+```bash
+python3 -m savehumanity.arena_d6aa.cli run-demo   # offline seed pipeline (PAPER, labeled)
+python3 -m savehumanity.arena_d6aa.cli report     # its TRADE ANALYSIS report + dashboard
+python3 tests/test_system.py                      # its 12 unit tests
+```
+Its unique-id report is `reports/SH-8ae4804618ed9070332348f0_trade-analysis-and-strategy-research.md`;
+see `LIMITATIONS_AND_FLAGGED_REVIEW.md` for its flagged items. Both
+implementations enforce demo-only hosts and ≥75% gates.
+
+## Additional implementation merged via PR #13 (session arena/ea3c7a92-savehumanity)
+
+A second implementation lives under `src/savehumanity_ea3c7a92/` (renamed to
+avoid shadowing the root `savehumanity/` package): two estimators (pinned HCA),
+10 gates, 1-unit sizing, hash-chain ledger, Kalshi demo client, official NBA
+collectors, rho-priced parlays, weather/time-price analysis.
+
+```bash
+PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode sample
+PYTHONPATH=src python -m unittest discover -s tests_ea3c7a92
+```
+
+Docs `docs/01_*.md`…`docs/13_*.md`; secondary dashboard
+`dashboard/index__ea3c7a92.html` (main dashboard/Pages live in `docs/`);
+frozen preregistrations in `strategies/prereg/`; its sample report is
+`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md` (never overwrites
+the canonical report above).

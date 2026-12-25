@@ -1,0 +1,55 @@
+name: Kalshi DEMO read-only auth check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"  # daily 06:00 UTC; READ-ONLY (balance + exchange status only, never orders)
+permissions:
+  contents: read
+jobs:
+  auth-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Check secrets presence (values never printed)
+        id: secrets
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ -z "$KALSHI_KEY_ID" ] || [ -z "$KALSHI_PRIVATE_KEY" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::KALSHI_KEY_ID / KALSHI_PRIVATE_KEY secrets are not set on this repo. Add Ed25519 demo keys under Settings > Secrets > Actions. Research continues offline; no trades will be placed."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Secrets present (values hidden)."
+          fi
+      - name: Read-only authentication check (GET /portfolio/balance)
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json
+          python - << 'PYEOF'
+          import json, os
+          d = json.load(open('/tmp/auth.json'))
+          summary = os.environ.get('GITHUB_STEP_SUMMARY', '')
+          lines = ["## Kalshi DEMO auth check (read-only)", f"- authenticated: {d.get('authenticated')}"]
+          if d.get('balance'):
+              lines.append(f"- balance payload keys: {sorted(d['balance'].keys())}")
+          if d.get('error'):
+              lines.append(f"- error: {d['error']}")
+          lines.append("- No orders were placed (read-only check).")
+          if summary:
+              open(summary, 'a').write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PYEOF
+      - name: Hard-fail only if secrets exist but auth was rejected
+        if: steps.secrets.outputs.present == 'true'
+        run: |
+          python -c "import json; d=json.load(open('/tmp/auth.json')); assert d.get('authenticated'), 'Secrets present but Kalshi demo auth failed — see log'"

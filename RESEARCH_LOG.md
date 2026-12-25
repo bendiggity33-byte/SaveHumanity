@@ -1,0 +1,50 @@
+# Research log (GitHub-first, verified via GitHub API 2026-12-25)
+
+All links below were resolved through the GitHub REST/search API during the build
+and are recorded with what was taken from each. Nothing is cited as "verified"
+unless the repo/file was actually fetched.
+
+## Kalshi API & trading systems
+- **Kalshi/kalshi-starter-code-python** — official starter (fetched `clients.py` in full).
+  Taken: demo base `https://demo-api.kalshi.co`, WS `wss://demo-api.kalshi.co/trade-api/ws/v2`;
+  auth headers `KALSHI-ACCESS-KEY/TIMESTAMP/SIGNATURE`; signed message
+  `ts_ms + METHOD + path(no query)`; **RSA-PSS/SHA-256/MGF1-SHA256/salt32**;
+  endpoints `/trade-api/v2/exchange/status`, `/portfolio/balance`, `/portfolio/positions`,
+  `/markets`, `/markets/trades`, `/portfolio/orders` (POST/DELETE);
+  WS subscribe `{cmd:"subscribe", params:{channels:["ticker"]}}`.
+  → Implemented in `kalshi_client.py`, `kalshi_ws.py`, `signing.py` (plus Ed25519 per operator brief).
+  https://github.com/Kalshi/kalshi-starter-code-python
+- **ryanfrigo/kalshi-ai-trading-bot** (690★) — API+WS clients, risk governor, guarded orders,
+  paper trading, edge measurement. Design influence: guarded execution + pre-trade risk checks
+  (mapped to our 10 gates + idempotency). https://github.com/ryanfrigo/kalshi-ai-trading-bot
+- **OctagonAI/kalshi-trading-bot-cli** — independent probability estimates, edge vs live books,
+  Kelly sizing, multi-gate risk engine. Influence: Kelly→units standardization, gate-count design.
+  https://github.com/OctagonAI/kalshi-trading-bot-cli
+- **suislanchez/polymarket-kalshi-weather-bot** (889★) — Kalshi KXHIGH weather markets with
+  31-member GFS ensemble, Kelly sizing, calibration. Influence: `STRAT-WX-KXHIGH-001` +
+  forecast-revision tracking in `weather.py`. https://github.com/suislanchez/polymarket-kalshi-weather-bot
+- **rodlaf/KalshiMarketMaker** (477★) — market-making on Kalshi; confirms order-book/WS patterns.
+  https://github.com/rodlaf/KalshiMarketMaker
+- **Jon-Becker/prediction-market-analysis** (4017★) — largest public Kalshi/Polymarket dataset;
+  reference for price-time analysis methodology. https://github.com/Jon-Becker/prediction-market-analysis
+- **pmxt-dev/pmxt** (2250★) — CCXT-style unified prediction-market API (future venue expansion path).
+  https://github.com/pmxt-dev/pmxt
+
+## Sports simulation methodology (implemented from first principles, stdlib)
+- Pythagorean expected wins (per-sport exponents: NBA 14, NFL/NCAAF 2.37, MBB/WBB 11.5) → luck z-scores.
+- Home-court pinned via `hca = margin_sd · Φ⁻¹(measured_home_win_rate)` — measured, never freely fit.
+- Monte Carlo game sims with sport profiles (mean/sd/possessions/OT), seeded by matchup hash
+  for reproducibility; player-prop distributions blend current-season (games-weighted) with career.
+- Gaussian-copula parlay pricing using measured hit-indicator correlation ρ vs naive product.
+- Market-anchored prior: inverse-out-of-sample-log-loss weighting of model vs market.
+
+## Official data sources wired (feed adapters, provenance-hashed)
+- ESPN public site API scoreboard/standings (NBA, NFL, NCAAF, MBB, WBB league paths).
+- Basketball-Reference team pages (traditional `per_game`, `opponent`, `advanced` tables re-cut).
+- NBA-style official injury-report PDFs (timestamped storage, hash, cross-report diff).
+- NWS API (`api.weather.gov`) forecasts + station observations for weather markets.
+- Arena coordinate table for travel distance (flagged approximate — see LIMITATIONS).
+
+## Known gaps (honest)
+- No paid/logged-in stats feeds are used; stats.nba.com-style endpoints that need API keys are out of scope until credentials exist.
+- Live 24/7 WS needs an always-on host; Actions provides scheduled polls + dispatch holds (L6).

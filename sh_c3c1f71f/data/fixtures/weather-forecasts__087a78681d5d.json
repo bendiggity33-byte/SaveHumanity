@@ -1,0 +1,139 @@
+{
+ "cities": [
+  {
+   "city": "NYC",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "observed_at_s": 1798234191,
+   "observed_high_f": 44.7,
+   "revisions": [
+    {
+     "forecast_high_f": 41.6,
+     "lag_h": 48,
+     "t_s": 1798061391
+    },
+    {
+     "forecast_high_f": 44.7,
+     "lag_h": 24,
+     "t_s": 1798147791
+    },
+    {
+     "forecast_high_f": 43.5,
+     "lag_h": 12,
+     "t_s": 1798190991
+    }
+   ],
+   "sd": 3.0,
+   "threshold_f": 45,
+   "true_high_f": 44
+  },
+  {
+   "city": "CHI",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "observed_at_s": 1798234191,
+   "observed_high_f": 37.3,
+   "revisions": [
+    {
+     "forecast_high_f": 34.7,
+     "lag_h": 48,
+     "t_s": 1798061391
+    },
+    {
+     "forecast_high_f": 36.5,
+     "lag_h": 24,
+     "t_s": 1798147791
+    },
+    {
+     "forecast_high_f": 38.5,
+     "lag_h": 12,
+     "t_s": 1798190991
+    }
+   ],
+   "sd": 4.0,
+   "threshold_f": 40,
+   "true_high_f": 38
+  },
+  {
+   "city": "MIA",
+   "lat": 25.7617,
+   "lon": -80.1918,
+   "observed_at_s": 1798234191,
+   "observed_high_f": 77.7,
+   "revisions": [
+    {
+     "forecast_high_f": 73.5,
+     "lag_h": 48,
+     "t_s": 1798061391
+    },
+    {
+     "forecast_high_f": 77.0,
+     "lag_h": 24,
+     "t_s": 1798147791
+    },
+    {
+     "forecast_high_f": 77.8,
+     "lag_h": 12,
+     "t_s": 1798190991
+    }
+   ],
+   "sd": 2.5,
+   "threshold_f": 76,
+   "true_high_f": 78
+  },
+  {
+   "city": "LAX",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "observed_at_s": 1798234191,
+   "observed_high_f": 68.5,
+   "revisions": [
+    {
+     "forecast_high_f": 64.7,
+     "lag_h": 48,
+     "t_s": 1798061391
+    },
+    {
+     "forecast_high_f": 66.2,
+     "lag_h": 24,
+     "t_s": 1798147791
+    },
+    {
+     "forecast_high_f": 69.0,
+     "lag_h": 12,
+     "t_s": 1798190991
+    }
+   ],
+   "sd": 3.5,
+   "threshold_f": 66,
+   "true_high_f": 68
+  },
+  {
+   "city": "HOU",
+   "lat": 29.7604,
+   "lon": -95.3698,
+   "observed_at_s": 1798234191,
+   "observed_high_f": 72.7,
+   "revisions": [
+    {
+     "forecast_high_f": 68.1,
+     "lag_h": 48,
+     "t_s": 1798061391
+    },
+    {
+     "forecast_high_f": 69.5,
+     "lag_h": 24,
+     "t_s": 1798147791
+    },
+    {
+     "forecast_high_f": 72.3,
+     "lag_h": 12,
+     "t_s": 1798190991
+    }
+   ],
+   "sd": 3.2,
+   "threshold_f": 72,
+   "true_high_f": 71
+  }
+ ]
+}
