@@ -15,6 +15,11 @@ on:
 permissions:
   contents: write
 
+# one writer at a time across workflows sharing the same group
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   auth:
     runs-on: ubuntu-latest
@@ -39,7 +44,7 @@ jobs:
           test -f data/auth-check-result.json || echo '{"status":"step_failed"}' > data/auth-check-result.json
           git config user.name  "savehumanity-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/auth-check-result.json data/connection-log.jsonl 2>/dev/null || true
+          git add data/auth-check-result.json data/auth-check-log.jsonl 2>/dev/null || true
           git diff --cached --quiet || git commit -m "ci: record sanitized demo auth result [skip ci]"
           BR="${GITHUB_REF_NAME}"
           for attempt in 1 2 3 4; do

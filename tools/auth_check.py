@@ -21,7 +21,9 @@ def main() -> int:
                   file=sys.stderr)
             return 2
         return 0
-    c = KalshiDemoClient(s)
+    # separate log file: the full pipeline owns data/connection-log.jsonl, and
+    # two writers to one append-only log caused rebase conflicts in CI.
+    c = KalshiDemoClient(s, log_path="data/auth-check-log.jsonl")
     r = c.auth_check()                      # GET /portfolio/balance only
     out = {"status": r.status, "endpoint": r.endpoint, "detail": r.detail,
            "base": s.demo_base_url, "demo_only": True,
