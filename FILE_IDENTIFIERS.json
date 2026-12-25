@@ -6,8 +6,8 @@
       "uid": "50c629b06ac85c82"
     },
     ".github/workflows/live-tracker.yml": {
-      "bytes": 1083,
-      "uid": "28978fe2deac67de"
+      "bytes": 1905,
+      "uid": "8597cdb351d5f44c"
     },
     ".github/workflows/pages.yml": {
       "bytes": 770,
@@ -26,8 +26,8 @@
       "uid": "ed65871ec0761eb8"
     },
     "SUPREME_MASTER_RESEARCH_LINKS.md": {
-      "bytes": 19021,
-      "uid": "59f8fe9af50fcc7a"
+      "bytes": 19112,
+      "uid": "9eecf32077d88606"
     },
     "data/arena_coordinates.csv": {
       "bytes": 2928,
@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "c3d0d154403b83cf"
+      "uid": "61c249de8f14bc99"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -142,8 +142,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 8156,
-      "uid": "049407a5788d8510"
+      "bytes": 9417,
+      "uid": "6446e7778eaf6615"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -174,8 +174,8 @@
       "uid": "47241631929059f5"
     },
     "savehumanity/dashboard.py": {
-      "bytes": 14652,
-      "uid": "c66c8f5141fd1ea1"
+      "bytes": 15984,
+      "uid": "4e3367336721bcbc"
     },
     "savehumanity/ed25519_sign.py": {
       "bytes": 7473,
@@ -202,24 +202,24 @@
       "uid": "0a3b57223d0a315c"
     },
     "savehumanity/live_slate.py": {
-      "bytes": 7780,
-      "uid": "f594aa15bc9b36f5"
+      "bytes": 9051,
+      "uid": "3cf30091791f690f"
     },
     "savehumanity/parlay.py": {
       "bytes": 4221,
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 63059,
-      "uid": "6029fc26bf506854"
+      "bytes": 64632,
+      "uid": "cc8029efae628f8e"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
       "uid": "251652596d346c54"
     },
     "savehumanity/reports.py": {
-      "bytes": 13212,
-      "uid": "0652d39261312c6a"
+      "bytes": 14678,
+      "uid": "1da03d8c96608e19"
     },
     "savehumanity/self_improve.py": {
       "bytes": 7319,
@@ -234,8 +234,8 @@
       "uid": "6b13d3672141922d"
     },
     "savehumanity/sports_data.py": {
-      "bytes": 29185,
-      "uid": "a6448ef9e621cf88"
+      "bytes": 32211,
+      "uid": "964554b7419c4575"
     },
     "savehumanity/strategies.py": {
       "bytes": 6114,
@@ -298,8 +298,8 @@
       "uid": "645f4009c5abaf0d"
     },
     "tests/test_live.py": {
-      "bytes": 16826,
-      "uid": "31ef1c620a6f05a2"
+      "bytes": 20393,
+      "uid": "b46de37c57f492f2"
     },
     "tools/build_master_links.py": {
       "bytes": 5265,
@@ -314,8 +314,8 @@
       "uid": "751c390ffce61c5b"
     },
     "tools/refresh_official.py": {
-      "bytes": 9111,
-      "uid": "4b047b89e3cb06fa"
+      "bytes": 10134,
+      "uid": "40fea94ba7be0856"
     }
   },
   "scheme": "sha256-first-16-hex-of-content-excluding-file-uid-line"

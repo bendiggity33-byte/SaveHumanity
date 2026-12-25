@@ -1,4 +1,4 @@
-# file-uid: 0652d39261312c6a (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 1da03d8c96608e19 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """TRADE ANALYSIS & STRATEGY RESEARCH report generator.
 
 The report is the main focus surface (per requirements): every trade with
@@ -57,6 +57,7 @@ def open_questions(ctx: dict) -> list[str]:
 def build_report(*, decisions: list[dict], settled: list[dict], backtest: dict | None = None,
                  parlays: list[dict] | None = None, jumps: list[dict] | None = None,
                  weather_analyses: list[dict] | None = None, price_time: list[dict] | None = None,
+                 prop_markets: list[dict] | None = None,
                  provenance: dict | None = None, ledger_status: dict | None = None,
                  out_dir: str | Path, generated_at: str | None = None) -> Path:
     generated_at = generated_at or now_iso()
@@ -136,14 +137,29 @@ def build_report(*, decisions: list[dict], settled: list[dict], backtest: dict |
     if not parlays:
         L.append("- _No qualifying 9-of-10 parlays this cycle._")
     L.append("")
-    L.append("## 7. Weather markets — forecasts, revisions, actuals")
+    L.append("## 7. Today's player props — every listed market (price USD + retrieval time)")
+    if prop_markets:
+        L.append(f"- {len(prop_markets)} Kalshi NBA prop listings matched to today's slate games, retrieved {generated_at}. "
+                 "UNPRICED: per-player season/career stat inputs are not yet wired into the live slate (limitation L17), so no model probability is shown — prices below are the market's own YES price at retrieval.")
+        rows = []
+        for pm in sorted(prop_markets, key=lambda x: (x.get("date", ""), x.get("away_code", ""), x.get("home_code", ""), x.get("series", ""), x.get("player_code", ""), x.get("strike") or 0)):
+            price = pm.get("yes_price_usd")
+            rows.append([f"{pm.get('away_code')}@{pm.get('home_code')} {pm.get('date')}", pm.get("ticker"),
+                         f"{pm.get('player_code')} (#{pm.get('jersey')}, {pm.get('team')})", pm.get("stat"),
+                         f"{pm.get('strike'):g}+" if isinstance(pm.get("strike"), (int, float)) else str(pm.get("strike")),
+                         f"${price:.2f}" if isinstance(price, (int, float)) else "no bid"])
+        L.append(_table(["Game", "Ticker", "Player (jersey, team)", "Stat", "Line (YES if >=)", "YES price USD"], rows))
+    else:
+        L.append("- _No Kalshi prop listings matched today's games this cycle (see prop_diag in provenance)._")
+    L.append("")
+    L.append("## 8. Weather markets — forecasts, revisions, actuals")
     for w in (weather_analyses or []):
         L.append(f"- `{w.get('ticker')}` ({w.get('series')}, {w.get('station')}): model YES prob {w.get('model_prob')}, market {w.get('market_price_usd')}, decision {w.get('decision')}. Revision analysis: {json.dumps(w.get('revision_price_analysis', {}), sort_keys=True)}")
     if not weather_analyses:
         L.append("- _No weather markets evaluated this cycle._")
     L.append("- Settlement caution: settle only from the source named in live market rules (currently The Weather Company); NWS CLI station values are cross-checks.")
     L.append("")
-    L.append("## 8. Price as a function of time — jumps >= $0.10 and news attribution")
+    L.append("## 9. Price as a function of time — jumps >= $0.10 and news attribution")
     for j in (jumps or []):
         L.append(f"- `{j['ticker']}` {j['from_ts']} -> {j['to_ts']}: ${j['from_price_usd']} -> ${j['to_price_usd']} ({j['change_usd']:+.2f} USD in {j['window_seconds']}s). News: {j['news_links']['google_news']} | GDELT: {j['news_links']['gdelt_doc_api']}")
     if not jumps:
@@ -151,16 +167,16 @@ def build_report(*, decisions: list[dict], settled: list[dict], backtest: dict |
     for pt in (price_time or []):
         L.append(f"- `{pt.get('ticker')}` ticks={pt.get('ticker_ticks')} span={pt.get('span_seconds')}s corr(price,time)={pt.get('corr_price_vs_time')} range=${pt.get('range_usd')} maxDD=${pt.get('max_drawdown_usd')} velocity median=${pt.get('velocity_usd_per_min_median')}/min p95=${pt.get('velocity_usd_per_min_p95')}/min.")
     L.append("")
-    L.append("## 9. Lessons learned")
+    L.append("## 10. Lessons learned")
     L.append("- Paper/mock fills do not validate executable liquidity (G05) or fees; promote paper-positive strategies only after demo-API fills confirm prices.")
     L.append("- Estimator disagreement predicts variance better than either estimator: contested events get minimum size or no trade.")
     L.append("- Pre-tip ledger hashes + frozen pre-registrations make post-hoc rationalisation detectable; keep both immutable.")
     L.append("")
-    L.append("## 10. Limitations (summary — full log in docs/LIMITATIONS_AND_FLAGGED_REVIEW.md)")
+    L.append("## 11. Limitations (summary — full log in docs/LIMITATIONS_AND_FLAGGED_REVIEW.md)")
     L.append("- Sandbox egress (github/pypi only) blocks live Kalshi/NBA calls locally; GitHub Actions with secrets performs live collection and the read-only auth check.")
     L.append("- Bundled sample fixtures validate code paths end-to-end but are NOT official data; the BET dashboard surface stays empty on sample data.")
     L.append("")
-    L.append("## 11. Open questions to answer next (ranked by expected performance impact)")
+    L.append("## 12. Open questions to answer next (ranked by expected performance impact)")
     for i, qtxt in enumerate(open_questions({"backtest": backtest, "settled": settled}), 1):
         L.append(f"{i}. {qtxt}")
     L.append("")

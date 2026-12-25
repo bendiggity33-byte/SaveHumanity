@@ -1,4 +1,4 @@
-# file-uid: c66c8f5141fd1ea1 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 4e3367336721bcbc (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Static dashboard generator (GitHub Pages-ready, no JS framework).
 
 SURFACE SPLIT (hard requirement — never mixed):
@@ -112,6 +112,21 @@ def build(state: dict, out_dir: str | Path) -> list[Path]:
                        f"<td>{_e(v.get('expected_wins'))}</td><td>{_e(v.get('luck_z'))}</td>"
                        f"<td class=\"{'bad' if v.get('outside_noise_band') else 'ok'}\">{_e(v.get('interpretation'))}</td></tr>" for t, v in luck.items())
         proj_body += f"<h2>Luck z-score by team (claim-vs-noise)</h2><table><tr><th>Team</th><th>Games</th><th>Actual W</th><th>Expected W</th><th>z</th><th>Band</th></tr>{rows}</table>"
+    # today's listed player props (unpriced listings; pricing inputs pending — L17)
+    prop_markets = state.get("prop_markets") or []
+    if prop_markets:
+        prows = ""
+        for pm in prop_markets[:300]:
+            price = pm.get("yes_price_usd")
+            prows += (f"<tr><td>{_e(pm.get('away_code'))}@{_e(pm.get('home_code'))} {_e(pm.get('date'))}</td>"
+                      f"<td><code>{_e(pm.get('ticker'))}</code></td>"
+                      f"<td>{_e(pm.get('player_code'))} (#{_e(pm.get('jersey'))}, {_e(pm.get('team'))})</td>"
+                      f"<td>{_e(pm.get('stat'))}</td><td>{_e(pm.get('strike'))}+</td>"
+                      f"<td>{('$%.2f' % price) if isinstance(price, (int, float)) else 'no bid'}</td></tr>")
+        proj_body += (f"<h2>Player props listed today ({len(prop_markets)} markets, retrieved {_e(gen)})</h2>"
+                      f"<p class=\"sub\">Kalshi YES prices at retrieval. Listings are not model-priced yet — per-player stat inputs are pending (L17).</p>"
+                      f"<table><tr><th>Game</th><th>Ticker</th><th>Player (jersey, team)</th><th>Stat</th><th>Line</th><th>YES price USD</th></tr>{prows}</table>"
+                      + (f"<p class=\"sub\">…and {len(prop_markets) - 300} more in the Trade Analysis report.</p>" if len(prop_markets) > 300 else ""))
 
     # ---- BET surface ----
     bets = state.get("bets", [])

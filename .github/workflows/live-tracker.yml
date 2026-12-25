@@ -1,4 +1,4 @@
-# file-uid: 28978fe2deac67de (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 8597cdb351d5f44c (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Live Price Tracker (demo public markets)
 on:
   workflow_dispatch:
@@ -16,11 +16,20 @@ jobs:
           python-version: "3.11"
       - name: Poll demo markets -> price_ticks.jsonl (price as function of time)
         run: python -m savehumanity.pipeline track
-      - name: Commit tick archive
+      - name: Refresh finals (CDN official + flagged ESPN) and weather forecast revisions
+        run: python tools/refresh_official.py --finals-only || echo "::warning::finals-only refresh incomplete (logged in refresh_result.json)"
+      - name: Settle prior picks from verified finals (official + flagged-ESPN evidence)
+        run: python -m savehumanity.pipeline settle-all || echo "::warning::settle-all incomplete; continuing"
+      - name: Commit tick archive + finals/observations
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/price_ticks.jsonl || true
-          git diff --cached --quiet && echo "no new ticks" && exit 0 || true
-          git commit -m "chore(tracker): append demo price ticks" || true
-          git push || echo "::warning::push failed (concurrent updates?)"
+          git add data/price_ticks.jsonl data/live data/journal_export.jsonl || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "chore(tracker): price ticks, finals accumulation, settlements" || true
+          for i in 1 2 3; do
+            if git push; then break; fi
+            echo "push attempt $i rejected (concurrent bot commit); rebasing"
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" || { git checkout --theirs .; git add -A; GIT_EDITOR=true git rebase --continue; }
+          done
+          git push || echo "::warning::push failed after retries"

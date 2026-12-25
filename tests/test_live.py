@@ -1,4 +1,4 @@
-# file-uid: 31ef1c620a6f05a2 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: b46de37c57f492f2 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -297,3 +297,73 @@ def test_observation_evidence_logloss_and_dedup():
     assert ev["gw"][0]["home"] == "Home 0" and ev["gw"][0]["home_win"] is True
     empty = pl._observation_evidence([])
     assert empty["n"] == 0 and empty["logloss_model"] is None
+
+
+def test_parse_prop_ticker_documented_shape():
+    # Shape verified against Kalshi public API recon (2026-11-22): SERIES-DATE+AWAYHOME-TEAM+PLAYER+JERSEY-STRIKE
+    p = sports_data.parse_prop_ticker("KXNBAPTS-26NOV22DETATL-DETDJENKINS24-20")
+    assert p is not None
+    assert p["series"] == "KXNBAPTS" and p["stat"] == "points"
+    assert p["date"] == "2026-11-22" and p["away_code"] == "DET" and p["home_code"] == "ATL"
+    assert p["team"] == "DET" and p["player_code"] == "DJENKINS" and p["jersey"] == 24
+    assert p["strike"] == 20.0 and p["floor_strike"] == 19.5
+    assert sports_data.parse_prop_ticker("KXNBAGAME-26DEC25LALBOS") is None
+    assert sports_data.parse_prop_ticker("not-a-ticker") is None
+    assert sports_data.parse_prop_ticker("") is None
+
+
+def test_parse_prop_market_uses_api_fields():
+    m = {"ticker": "KXNBAREB-26DEC25BOSNYK-BOSJTATUM0-10", "series_ticker": "KXNBAREB",
+         "floor_strike": 9.5, "strike_type": "greater", "yes_bid_dollars": "0.4200",
+         "subtitle": "Tatum 10+ rebounds?"}
+    p = sports_data.parse_prop_market(m)
+    assert p["stat"] == "rebounds" and p["floor_strike"] == 9.5 and p["strike_type"] == "greater"
+    assert p["yes_price_usd"] == 0.42 and p["away_code"] == "BOS" and p["home_code"] == "NYK"
+
+
+def test_attach_prop_markets_nba_games_only():
+    games = [
+        {"league": "NBA", "away": {"code": "DAL"}, "home": {"code": "LAL"}, "raw_prop_markets": []},
+        {"league": "NFL", "away": {"code": "DAL"}, "home": {"code": "LAL"}, "raw_prop_markets": []},
+    ]
+    markets = [
+        {"ticker": "KXNBAPTS-26DEC26DALLAL-LALLJAMES23-25", "yes_bid_dollars": "0.5100"},
+        {"ticker": "KXNBAREB-26DEC26DALLAL-DALLUKADON77-8", "yes_bid_dollars": "0.3300"},
+        {"ticker": "GARBAGE-TICKER", "yes_bid_dollars": "0.1000"},
+        {"ticker": "KXNBAPTS-26DEC26PHXDEN-DENJOKIC15-30", "yes_bid_dollars": "0.6000"},
+    ]
+    diag = live_slate.attach_prop_markets(games, markets)
+    assert diag["parsed"] == 3 and diag["attached"] == 2 and diag["unmatched"] == 1
+    assert len(games[0]["raw_prop_markets"]) == 2
+    assert games[1]["raw_prop_markets"] == []  # NFL game with same codes untouched
+
+
+def test_refresh_finals_records_cdn_error(monkeypatch, tmp_path):
+    import importlib.util
+    root = os.path.join(os.path.dirname(__file__), "..")
+    spec = importlib.util.spec_from_file_location("refresh_official", os.path.join(root, "tools/refresh_official.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.LIVE = tmp_path / "live"
+
+    def boom(*a, **k):
+        raise RuntimeError("HTTP Error 403: Forbidden")
+
+    monkeypatch.setattr(sports_data, "fetch_json", boom)
+    monkeypatch.setattr(sports_data, "fetch_json_retry", boom)
+    res = mod.refresh_finals()
+    assert res["cdn_ok"] is False and "403" in res["cdn_error"]
+    assert res["official_finals_rows"] == 0
+
+
+def test_report_props_section_lists_markets(tmp_path):
+    from savehumanity import reports
+    pm = [{"ticker": "KXNBAPTS-26DEC26DALLAL-LALLJAMES23-25", "series": "KXNBAPTS", "stat": "points",
+           "date": "2026-12-26", "away_code": "DAL", "home_code": "LAL",
+           "player_code": "LJAMES", "jersey": 23, "team": "LAL", "strike": 25.0,
+           "yes_price_usd": 0.51}]
+    path = reports.build_report(decisions=[], settled=[], prop_markets=pm, out_dir=tmp_path)
+    text = path.read_text(encoding="utf-8")
+    assert "Today's player props" in text
+    assert "KXNBAPTS-26DEC26DALLAL-LALLJAMES23-25" in text and "$0.51" in text
+    assert "UNPRICED" in text

@@ -1,4 +1,4 @@
-# file-uid: f594aa15bc9b36f5 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 3cf30091791f690f (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Build a pipeline-ready slate from fetched OFFICIAL inputs + Kalshi demo markets.
 
 Inputs are already-fetched payloads (schedule, ratings, standings, injury rows,
@@ -63,6 +63,35 @@ def match_market(home_code: str, away_code: str, home_name: str, away_name: str,
                 and _price_of(m) is not None):
             return m
     return None
+
+
+def attach_prop_markets(games: list[dict], markets: list[dict]) -> dict:
+    """Attach parsed Kalshi NBA prop listings to matching slate games (by team pair).
+
+    Listings are UNPRICED: pricing needs per-player season/career stat inputs,
+    which neither live path supplies yet (flagged limitation L17). They are
+    carried for the organized daily props report (price USD + retrieval time)."""
+    from . import sports_data
+    parsed = [p for p in (sports_data.parse_prop_market(m) for m in markets) if p]
+    diag = {"markets_seen": len(markets), "parsed": len(parsed), "attached": 0, "unmatched": 0}
+    for g in games:
+        g.setdefault("raw_prop_markets", [])
+    by_pair = {}
+    for g in games:
+        if str(g.get("league", "NBA")) != "NBA":
+            continue
+        ac, hc = (g.get("away") or {}).get("code"), (g.get("home") or {}).get("code")
+        if ac and hc:
+            by_pair[(ac.upper(), hc.upper())] = g
+            by_pair[(hc.upper(), ac.upper())] = g
+    for p in parsed:
+        g = by_pair.get((p["away_code"], p["home_code"]))
+        if g is None:
+            diag["unmatched"] += 1
+            continue
+        g["raw_prop_markets"].append(p)
+        diag["attached"] += 1
+    return diag
 
 
 def _minutes_share(player_minutes_by_name: dict, player: str) -> float:
@@ -151,6 +180,7 @@ def build_live_slate(*, schedule_payload: dict, ratings: dict, standings: dict |
                 "market": {"home_price_usd": price, "spread_usd": spread,
                            "volume": float(vol or 0), "line_move_minutes_ago": None},
                 "player_props": [],
+                "raw_prop_markets": [],
             })
             if len(games) >= max_games:
                 break

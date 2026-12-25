@@ -1,4 +1,4 @@
-# file-uid: 049407a5788d8510 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 6446e7778eaf6615 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # Limitations & Flagged for Review
 
 Everything below is a known limitation, unverified item, or irregularity.
@@ -31,6 +31,8 @@ dashboard; they block the specific claim they attach to.
 | L14 | GitHub Pages may need owner enablement | `pages.yml` deploys `site/` as an artifact; if Pages source is not set to "GitHub Actions" in repo Settings, deployment fails visibly in Actions (not silently). |
 | L15 | SQLite journal is local-only | `data/journal/*.sqlite3` is gitignored (binary, runner-ephemeral). Durable evidence: sealed ledger JSONL (committed), price ticks JSONL (committed by tracker workflow), generated reports, and site-state JSON. A shared DB (e.g. committed snapshots) is a flagged future improvement. |
 | L16 | WebSocket streaming not bundled | The client builds signed WS handshake headers + subscribe payload documentation; the 24/7 tracker polls REST on a cron. A long-lived WS consumer needs a runner/session that stays up — use a dedicated host, feed ticks into the same journal. |
+| L17 | Player-prop listings unpriced on live path | Kalshi NBA prop series (KXNBAPTS/REB/AST/3PT/PRA/STL/BLK) are fetched, ticker-parsed and reported daily with YES price + retrieval time, but no model probability is attached: pricing needs per-player season/career stat inputs (current-season + career averages, last-10 clear rates), which neither the official team-stat cuts nor the ESPN-flagged fallback currently supply. Next: wire per-player inputs (ESPN athlete season stats or official player stats) into `player_props`; until then props are evidence listings only, never gated trades. Settlement rule note (per Kalshi recon): plain prop markets settle at pre-game fair price if a player never appears — model must treat DNP as void, not loss. |
+| L18 | CDN finals capture is cadence-sensitive | Official CDN `todaysScoreboard` is today-only; finals accumulate only if a cycle runs while the game is still in today's feed. The 10-min tracker now refreshes finals + settles (since 2026-12-25), which should catch nearly all; any miss is covered for evidence by flagged-ESPN finals, but official settlement would wait for stats.nba.com scoreboardV3 (runner-unreachable, L3). `cdn_ok`/`cdn_error` recorded per cycle in `data/live/refresh_result.json`. |
 
 ## Irregularities logged during this build
 - Pre-registration files initially duplicated per run (timestamp in content). Fixed: `freeze()` is idempotent per strategy version and refuses content changes.

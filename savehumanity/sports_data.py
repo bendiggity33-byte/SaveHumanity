@@ -1,4 +1,4 @@
-# file-uid: a6448ef9e621cf88 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 964554b7419c4575 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -591,6 +591,70 @@ def parse_espn_injuries(payload: dict) -> list[dict]:
 
 
 NBA_CDN_SCOREBOARD_URL = "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
+
+# Kalshi NBA player-prop series (verified vs Kalshi public API recon 2026-11-22,
+# peetah-138/nfl-combo-planner#323, and Hit Analytics 2026-27 guide): one series
+# per stat, one event per game, one market per player per ladder strike ("X+").
+# Ticker shape: SERIES-YYMMMDD<AWAY><HOME>-<TEAM><PLAYERCODE><JERSEY>-<STRIKE>
+# (YY first: recon snapshot 2026-11-22 shows tickers like -26NOV22...)
+# e.g. KXNBAPTS-26NOV22DETATL-DETDJENKINS24-20 (20+ points; floor_strike 19.5).
+NBA_PROP_SERIES = ("KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT",
+                   "KXNBAPRA", "KXNBASTL", "KXNBABLK")
+_PROP_STAT = {"PTS": "points", "REB": "rebounds", "AST": "assists", "3PT": "threes",
+              "PRA": "points+rebounds+assists", "PR": "points+rebounds",
+              "PA": "points+assists", "RA": "rebounds+assists",
+              "STL": "steals", "BLK": "blocks"}
+_PROP_TICKER_RE = re.compile(
+    r"^(KXNBA[A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z]{3})([A-Z]{3})-([A-Z]{3})([A-Z]+?)(\d+)-(\d+(?:\.\d+)?)$")
+_MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
+           "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
+
+
+def parse_prop_ticker(ticker: str) -> dict | None:
+    """Parse a Kalshi NBA player-prop ticker into its components (None if shape differs)."""
+    if not ticker:
+        return None
+    m = _PROP_TICKER_RE.match(ticker.strip().upper())
+    if not m or m.group(3) not in _MONTHS:
+        return None
+    series, yy, mon, dd, away, home, team, player, jersey, strike = m.groups()
+    suffix = series[len("KXNBA"):]
+    return {"ticker": ticker, "series": series, "stat": _PROP_STAT.get(suffix, suffix.lower()),
+            "date": f"20{yy}-{_MONTHS[mon]:02d}-{int(dd):02d}",
+            "away_code": away, "home_code": home, "team": team,
+            "player_code": player, "jersey": int(jersey),
+            "strike": float(strike), "floor_strike": float(strike) - 0.5}
+
+
+def parse_prop_market(market: dict) -> dict | None:
+    """Kalshi prop market dict -> normalized listing entry (unpriced: no model here).
+
+    Prefers API fields (floor_strike) when present; falls back to ticker parsing."""
+    if not isinstance(market, dict):
+        return None
+    parsed = parse_prop_ticker(market.get("ticker") or "")
+    if parsed is None:
+        return None
+    out = dict(parsed)
+    for key in ("floor_strike",):
+        v = market.get(key)
+        if isinstance(v, (int, float)):
+            out[key] = float(v)
+    stype = market.get("strike_type")
+    if isinstance(stype, str) and stype:
+        out["strike_type"] = stype
+    price = None
+    for k in ("yes_bid_dollars", "last_price_dollars"):
+        if market.get(k) is not None:
+            try:
+                price = float(market[k])
+                break
+            except (TypeError, ValueError):
+                pass
+    out["yes_price_usd"] = price
+    out["subtitle"] = market.get("subtitle") or market.get("yes_sub_title") or ""
+    out["event_ticker"] = market.get("event_ticker") or ""
+    return out
 
 
 def parse_cdn_scoreboard(payload: dict) -> list[dict]:

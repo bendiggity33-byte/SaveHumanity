@@ -1,4 +1,4 @@
-# file-uid: 6029fc26bf506854 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: cc8029efae628f8e (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -424,16 +424,17 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
     ledger_entries = ledger._read()
     summary = journal.summary()
 
+    all_prop_markets = [pm for g in slate.get("games", []) for pm in g.get("raw_prop_markets", [])]
     rebuild_ok = live_official  # BET surface rebuild gate; projection always rebuilds
     report_path = None
     if rebuild:
         report_path = reports_mod.build_report(
             decisions=decisions, settled=settled, backtest=wf or None, parlays=parlays_out,
-            jumps=all_jumps, weather_analyses=weather_out, price_time=series_out,
+            jumps=all_jumps, weather_analyses=weather_out, price_time=series_out, prop_markets=all_prop_markets,
             provenance=provenance, ledger_status={"valid": ledger_ok, "message": ledger_msg, "entries": len(ledger_entries)},
             out_dir=REPORTS_DIR)
         state = {
-            "generated_at": now_iso(), "provenance": provenance, "projections": projections,
+            "generated_at": now_iso(), "provenance": provenance, "projections": projections, "prop_markets": all_prop_markets,
             "bets": bets if rebuild_ok else [], "report_rows": report_rows,
             "latest_report": report_path.name if report_path else None,
             "tracked_series": series_out, "jumps": all_jumps, "weather": weather_out,
@@ -745,6 +746,27 @@ def _default_season() -> str:
     return f"{today.year - 1}-{str(today.year)[2:]}"
 
 
+def _attach_live_props(slate: dict, client) -> dict:
+    """Fetch Kalshi NBA prop-series markets (public) and attach parsed listings
+    to slate games. Listings are reported (price + retrieval time) but NOT priced
+    until per-player stat inputs exist (limitation L17). Failures logged, never fatal."""
+    from . import live_slate
+    pub = client or KalshiDemoClient(signer=None)
+    pm: list[dict] = []
+    counts: dict = {}
+    for s in sports_data.NBA_PROP_SERIES:
+        try:
+            got = pub.list_markets(series_ticker=s, status="open", limit=500).get("markets", [])
+            counts[s] = len(got)
+            pm.extend(got)
+        except Exception as e:
+            counts[s] = f"error: {str(e)[:120]}"
+            print(f"prop series {s}: {e}", file=sys.stderr)
+    diag = live_slate.attach_prop_markets(slate.get("games", []), pm)
+    diag["series_counts"] = counts
+    return diag
+
+
 def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> dict:
     """UNOFFICIAL_FLAGGED ESPN fallback enrichment (stats.nba.com blackholes
     datacenter IPs — verified on GH runners 2026-12-25). Projections are LIVE
@@ -825,6 +847,11 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
         schedule_payload=schedule_payload, ratings=ratings, standings=standings,
         injury_rows=injury_rows, kalshi_markets=markets, historical_rows=historical)
     slate["weather_markets"] = weather_markets
+    prop_diag: dict = {}
+    try:
+        prop_diag = _attach_live_props(slate, public_client)
+    except Exception as e:
+        print(f"prop market attach unavailable ({e}); continuing without", file=sys.stderr)
     if not slate["games"]:
         sample = [{"ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
                    "subtitle": m.get("subtitle"), "yes_sub_title": m.get("yes_sub_title")}
@@ -836,7 +863,7 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
             "retrieved_at": now_iso(), "http_status": 200,
             "sha256": _sha(json.dumps({"provs": provs, "meta": meta}, sort_keys=True, default=str)),
             "enrichment": {"mode": "espn_fallback", "teams_rated": len(ratings),
-                           "injury_rows": len(injury_rows), "historical_finals": len(historical), "weather_markets": len(weather_markets), "weather_diag": weather_diag,
+                           "injury_rows": len(injury_rows), "historical_finals": len(historical), "weather_markets": len(weather_markets), "weather_diag": weather_diag, "prop_diag": prop_diag,
                            "markets_seen": len(markets), "slate_meta": meta,
                            "note": "ESPN unofficial (stats.nba.com unreachable from runners). "
                                    "Demo execution stays blocked by G04; projections/paper only."}}
@@ -888,6 +915,11 @@ def run_live(*, execute_demo: bool, client, rebuild: bool, bankroll, season: str
         injury_rows=injury_rows, kalshi_markets=markets, historical_rows=historical)
     if not slate["games"]:
         raise RuntimeError(f"no live games matched (skipped {len(meta['skipped'])}): {meta['skipped'][:3]}")
+    prop_diag_official: dict = {}
+    try:
+        prop_diag_official = _attach_live_props(slate, public_client)
+    except Exception as e:
+        print(f"prop market attach unavailable ({e}); continuing without", file=sys.stderr)
     from .utils import sha256_hex as _sha
     prov = {"source_url": sports_data.NBA_SCHEDULE_URL, "source_class": "OFFICIAL",
             "retrieved_at": now_iso(), "http_status": 200,
@@ -895,7 +927,7 @@ def run_live(*, execute_demo: bool, client, rebuild: bool, bankroll, season: str
                                       sort_keys=True, default=str)),
             "enrichment": {"season": season, "stats_meta": {k: stats_meta.get(k) for k in ("cuts_fetched", "complete", "teams_with_ratings")},
                            "standings_teams": len(standings), "injury_rows": len(injury_rows),
-                           "historical_finals": len(historical), "markets_seen": len(markets), "slate_meta": meta}}
+                           "historical_finals": len(historical), "markets_seen": len(markets), "prop_diag": prop_diag_official, "slate_meta": meta}}
     return run_pipeline(slate=slate, provenance=prov, execute_demo=execute_demo, client=client,
                         rebuild=rebuild, bankroll=bankroll)
 

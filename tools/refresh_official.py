@@ -1,4 +1,4 @@
-# file-uid: 4b047b89e3cb06fa (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 40fea94ba7be0856 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Refresh official sources (GitHub Actions): NBA schedule + injury PDFs.
 
 - Schedule: cdn.nba.com scheduleLeagueV2.json -> data/live/scheduleLeagueV2.<uid>.json
@@ -97,14 +97,16 @@ def refresh_finals() -> dict:
     # 1) Official CDN todaysScoreboard (verified format; today-only feed, so
     #    daily accumulation builds the historical official finals file).
     cdn_ok = False
+    cdn_error = None
     try:
         payload, _prov = sports_data.fetch_json(sports_data.NBA_CDN_SCOREBOARD_URL, "OFFICIAL", timeout=30)
         for row in sports_data.parse_cdn_scoreboard(payload):
             if row["game_id"] not in seen:
                 seen[row["game_id"]] = row; added += 1
         cdn_ok = True
-    except Exception:
+    except Exception as e:
         cdn_ok = False
+        cdn_error = str(e)[:200]
     # 2) stats.nba.com scoreboardV3 only when CDN failed (it blackholes runner
     #    IPs; avoid burning 45s x2 dates when CDN already succeeded).
     if not cdn_ok:
@@ -122,7 +124,7 @@ def refresh_finals() -> dict:
     with path.open("w", encoding="utf-8") as f:
         for r in sorted(seen.values(), key=lambda x: (x["date"], x["game_id"])):
             f.write(json.dumps(r, sort_keys=True) + "\n")
-    return {"official_finals_rows": len(seen), "finals_added": added, "cdn_ok": cdn_ok}
+    return {"official_finals_rows": len(seen), "finals_added": added, "cdn_ok": cdn_ok, "cdn_error": cdn_error}
 
 
 def refresh_espn_finals() -> dict:
@@ -172,7 +174,39 @@ def refresh_weather_revisions() -> dict:
     return {"weather_revisions_added": added}
 
 
+def _record(results: dict) -> None:
+    """Durable sanitized record (runner logs are not always visible; artifacts are)."""
+    try:
+        from datetime import datetime, timezone
+        LIVE.mkdir(parents=True, exist_ok=True)
+        path = LIVE / "refresh_result.json"
+        merged = {}
+        if path.exists():  # 6h full-refresh keys must survive 10-min finals-only records
+            try:
+                merged = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                merged = {}
+        merged.update(results)
+        merged["recorded_at_utc"] = datetime.now(timezone.utc).isoformat()
+        path.write_text(json.dumps(merged, indent=2, default=str) + "\n", encoding="utf-8")
+    except Exception:
+        pass
+
+
 def main():
+    if "--finals-only" in sys.argv:
+        # 10-min tracker cadence: accumulate finals + weather revisions only
+        # (full schedule/injury refresh stays on the 6h cycle).
+        results = {}
+        for fn, key in ((refresh_finals, "finals_error"), (refresh_espn_finals, "espn_finals_error"),
+                        (refresh_weather_revisions, "weather_error")):
+            try:
+                results.update(fn())
+            except Exception as e:
+                results[key] = str(e)
+        _record(results)
+        print(json.dumps(results, indent=2, default=str))
+        return 0
     results = {}
     try:
         results.update(refresh_schedule())
@@ -194,15 +228,7 @@ def main():
         results.update(refresh_weather_revisions())
     except Exception as e:
         results["weather_error"] = str(e)
-    # Durable sanitized record (runner logs are not always visible; artifacts are).
-    try:
-        from datetime import datetime, timezone
-        LIVE.mkdir(parents=True, exist_ok=True)
-        (LIVE / "refresh_result.json").write_text(
-            json.dumps({"recorded_at_utc": datetime.now(timezone.utc).isoformat(), **results},
-                       indent=2, default=str) + "\n", encoding="utf-8")
-    except Exception:
-        pass
+    _record(results)
     print(json.dumps(results, indent=2, default=str))
     return 0 if "schedule_file" in results or "injuries_file" in results else 2
 
