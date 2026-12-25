@@ -1,4 +1,4 @@
-# file-uid: f2d81a7bcf415bd0 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: ed65871ec0761eb8 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # SaveHumanity — Self-Improving Research & Demo-Trading System
 
 End-to-end autonomous research system for sports + Kalshi **demo** markets:

@@ -1,4 +1,4 @@
-# file-uid: 642d5c9ed068b0f0 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: c8acc687acae3e32 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Refresh official sources (GitHub Actions): NBA schedule + injury PDFs.
 
 - Schedule: cdn.nba.com scheduleLeagueV2.json -> data/live/scheduleLeagueV2.<uid>.json
@@ -79,6 +79,38 @@ def refresh_injuries() -> dict:
             "status_changes": changes}
 
 
+def refresh_finals() -> dict:
+    """Accumulate official finals (stats.nba.com scoreboardV3) — one validated
+    row per game into data/live/official_finals.jsonl (dedup by game_id)."""
+    from datetime import datetime, timedelta, timezone
+    LIVE.mkdir(parents=True, exist_ok=True)
+    path = LIVE / "official_finals.jsonl"
+    seen = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    r = json.loads(line); seen[r["game_id"]] = r
+                except Exception:
+                    pass
+    added = 0
+    for offset in (1, 0):
+        d = datetime.now(timezone.utc) - timedelta(days=offset)
+        url = sports_data.NBA_SCOREBOARD_URL.format(mm_dd_yyyy=d.strftime("%m/%d/%Y"))
+        try:
+            payload, _prov = sports_data.fetch_json(url, "OFFICIAL")
+        except Exception:
+            continue
+        for row in sports_data.parse_official_finals_scoreboard(payload):
+            row.setdefault("league", "NBA")
+            if row["game_id"] not in seen:
+                seen[row["game_id"]] = row; added += 1
+    with path.open("w", encoding="utf-8") as f:
+        for r in sorted(seen.values(), key=lambda x: (x["date"], x["game_id"])):
+            f.write(json.dumps(r, sort_keys=True) + "\n")
+    return {"official_finals_rows": len(seen), "finals_added": added}
+
+
 def main():
     results = {}
     try:
@@ -89,6 +121,10 @@ def main():
         results.update(refresh_injuries())
     except Exception as e:
         results["injuries_error"] = str(e)
+    try:
+        results.update(refresh_finals())
+    except Exception as e:
+        results["finals_error"] = str(e)
     print(json.dumps(results, indent=2, default=str))
     return 0 if "schedule_file" in results or "injuries_file" in results else 2
 

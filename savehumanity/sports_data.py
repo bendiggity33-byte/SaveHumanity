@@ -1,4 +1,4 @@
-# file-uid: ace2c935412f735a (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: e2a1b963fb5a92a1 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -185,6 +185,210 @@ def parse_nba_schedule(payload: dict) -> list[dict]:
     except Exception:
         pass
     return [g for g in games if g["date"] and g["home_team"]]
+
+
+NBA_STANDINGS_URL = ("https://stats.nba.com/stats/leaguestandingsv3?Season={season}"
+                     "&SeasonType=Regular%20Season&LeagueID=00")
+NBA_PLAYER_STATS_URL = ("https://stats.nba.com/stats/leaguedashplayerstats?Season={season}"
+                        "&SeasonType=Regular%20Season&MeasureType=Base&PerMode=PerGame")
+NBA_SCOREBOARD_URL = ("https://stats.nba.com/stats/scoreboardV3?GameDate={mm_dd_yyyy}"
+                      "&LeagueID=00&DayOffset=0")
+
+
+def parse_stats_result(payload: dict, result_index: int = 0) -> list[dict]:
+    """stats.nba.com payload -> list of row dicts (headers + rowSet zip). Tolerant."""
+    try:
+        rs = (payload.get("resultSets") or [None] * (result_index + 1))[result_index]
+        headers, rows = rs.get("headers", []), rs.get("rowSet", [])
+        return [dict(zip(headers, row)) for row in rows]
+    except Exception:
+        return []
+
+
+def team_code_map(csv_path: str | Path) -> dict[str, str]:
+    import csv as _csv
+    out = {}
+    try:
+        with open(csv_path, newline="", encoding="utf-8") as f:
+            for row in _csv.DictReader(f):
+                out[row["team_name"].strip().lower()] = row["team_code"]
+                out[row["team_code"].lower()] = row["team_code"]
+    except Exception:
+        pass
+    return out
+
+
+def team_code_from_name(name: str, code_map: dict[str, str]) -> str | None:
+    if not name:
+        return None
+    key = name.strip().lower()
+    if key in code_map:
+        return code_map[key]
+    # e.g. "Los Angeles Clippers" vs csv "LA Clippers": try last-word + city variants
+    for variant in (key.replace("los angeles", "la"), key.replace("la ", "los angeles ")):
+        if variant in code_map:
+            return code_map[variant]
+    return code_map.get(key.split()[-1]) if " " in key else None
+
+
+def _stats_rows(payload: dict) -> list[dict]:
+    return parse_stats_result(payload, 0)
+
+
+def ratings_from_stat_cuts(traditional: list[dict], opponent: list[dict],
+                           advanced: list[dict], code_map: dict[str, str]) -> dict:
+    """Build per-team ratings from the three cuts. Advanced OFF/DEF_RATING/PACE
+    preferred; fallbacks are traditional PTS (per-100) and opponent PTS allowed.
+    Returns {code: {off_rating, def_rating, pace, games_played?}} — only teams
+    present in at least the advanced cut OR both traditional+opponent."""
+    def by_code(rows, value_keys):
+        out = {}
+        for r in rows:
+            code = team_code_from_name(str(r.get("TEAM_NAME") or r.get("TeamName") or ""), code_map)
+            if not code:
+                # row may already carry TEAM_ABBREVIATION / TEAM_CODE-like fields
+                code = r.get("TEAM_ABBREVIATION") or r.get("TEAM_CODE")
+            if not code:
+                continue
+            vals = {}
+            for k in value_keys:
+                if r.get(k) is not None:
+                    try:
+                        vals[k] = float(r[k])
+                    except (TypeError, ValueError):
+                        pass
+            out[code] = vals
+        return out
+
+    trad = by_code(traditional, ["PTS", "GP"])
+    opp = by_code(opponent, ["PTS", "GP"])
+    adv = by_code(advanced, ["OFF_RATING", "DEF_RATING", "PACE", "GP"])
+    ratings = {}
+    for code in set(trad) | set(opp) | set(adv):
+        off = adv.get(code, {}).get("OFF_RATING") or trad.get(code, {}).get("PTS")
+        dfn = adv.get(code, {}).get("DEF_RATING") or opp.get(code, {}).get("PTS")
+        if off is None or dfn is None:
+            continue
+        gp = adv.get(code, {}).get("GP") or trad.get(code, {}).get("GP") or opp.get(code, {}).get("GP") or 0
+        ratings[code] = {"off_rating": float(off), "def_rating": float(dfn),
+                         "pace": float(adv.get(code, {}).get("PACE") or 100.0),
+                         "games_played": int(gp)}
+    return ratings
+
+
+def fetch_team_stats_all(season: str, code_map_path: str | Path,
+                         fetcher=fetch_json) -> tuple[dict, dict]:
+    """Fetch ALL THREE official cuts. completeness requires all 3 fetched."""
+    cuts, provs = {}, {}
+    for name, template in NBA_TEAM_STATS.items():
+        url = template.format(season=season)
+        payload, prov = fetcher(url, "OFFICIAL")
+        cuts[name] = _stats_rows(payload)
+        provs[name] = prov
+    code_map = team_code_map(code_map_path)
+    ratings = ratings_from_stat_cuts(cuts.get("traditional", []), cuts.get("opponent", []),
+                                     cuts.get("advanced", []), code_map)
+    meta = {"cuts_fetched": sorted(cuts.keys()),
+            "complete": set(cuts) == {"traditional", "opponent", "advanced"},
+            "teams_with_ratings": len(ratings), "provenance": provs}
+    return ratings, meta
+
+
+def fetch_standings(season: str, code_map_path: str | Path, fetcher=fetch_json) -> tuple[dict, dict]:
+    payload, prov = fetcher(NBA_STANDINGS_URL.format(season=season), "OFFICIAL")
+    code_map = team_code_map(code_map_path)
+    out = {}
+    for r in parse_stats_result(payload, 0):
+        code = team_code_from_name(str(r.get("TEAM_NAME") or r.get("TeamName") or ""), code_map) \
+            or r.get("TEAM_ABBREVIATION")
+        if not code:
+            continue
+        try:
+            w, l = int(r.get("W") or 0), int(r.get("L") or 0)
+        except (TypeError, ValueError):
+            continue
+        out[code] = {"wins": w, "losses": l, "games_played": w + l}
+    return out, prov
+
+
+def parse_injury_rows(text: str) -> list[dict]:
+    """Parse injury-report text into [{player, team, status, reason}] (tolerant).
+
+    NBA PDF text groups rows under team headings; we track the last seen full
+    team-name line as context. Falls back to team=None when unsure.
+    """
+    rows = []
+    if not text:
+        return rows
+    current_team = None
+    team_re = re.compile(r"^([A-Z][A-Za-z. ]+?(?:Hawks|Celtics|Nets|Hornets|Bulls|Cavaliers|Mavericks|Nuggets|Pistons|Warriors|Rockets|Pacers|Clippers|Lakers|Grizzlies|Heat|Bucks|Timberwolves|Pelicans|Knicks|Thunder|Magic|76ers|Suns|Trail Blazers|Kings|Spurs|Raptors|Jazz|Wizards))$")
+    for line in text.splitlines():
+        s = line.strip()
+        m = team_re.match(s)
+        if m:
+            current_team = m.group(1)
+            continue
+        for status in _STATUS_WORDS:
+            mm = re.search(r"([A-Z][A-Za-zÀ-ÿ.'-]+(?:\s|,)\s*[A-Za-zÀ-ÿ.'-]+(?:\s[A-Za-zÀ-ÿ.'-]+)?)\s*(?:\||\s)\s*(" + status + r")\b(.*)$", line)
+            if mm:
+                rows.append({"player": mm.group(1).strip().strip(","),
+                             "team": current_team, "status": mm.group(2),
+                             "reason": (mm.group(3) or "").strip(" |")})
+                break
+    return rows
+
+
+def parse_official_finals_scoreboard(payload: dict) -> list[dict]:
+    """Parse stats.nba.com scoreboardV3 (gameHeader + lineScore) into validated
+    official-final rows. Only GAME_STATUS_TEXT == 'Final' rows are emitted."""
+    headers = parse_stats_result(payload, 0)
+    try:
+        line_rs = (payload.get("resultSets") or [])[1]
+        line_headers, line_rows = line_rs.get("headers", []), line_rs.get("rowSet", [])
+        lines = [dict(zip(line_headers, r)) for r in line_rows]
+    except Exception:
+        lines = []
+    by_game: dict[str, list[dict]] = {}
+    for ln in lines:
+        by_game.setdefault(str(ln.get("GAME_ID")), []).append(ln)
+    out = []
+    for g in headers:
+        if str(g.get("GAME_STATUS_TEXT", "")).strip().lower() != "final":
+            continue
+        gid = str(g.get("GAME_ID"))
+        team_lines = by_game.get(gid, [])
+        home = next((x for x in team_lines if x.get("TEAM_CODE") == g.get("HOME_TEAM_CODE")), None)
+        away = next((x for x in team_lines if x.get("TEAM_CODE") == g.get("AWAY_TEAM_CODE")), None)
+        if not home or not away:
+            continue
+
+        def quarters(tl):
+            qs = []
+            for i in range(1, 5):
+                v = tl.get(f"PTS_QTR{i}")
+                if v is not None:
+                    qs.append(int(v))
+            ot = 1
+            while tl.get(f"PTS_OT{ot}") is not None:
+                qs.append(int(tl[f"PTS_OT{ot}"])); ot += 1
+            return qs
+
+        hq, aq = quarters(home), quarters(away)
+        hs, as_ = int(home.get("PTS") or sum(hq)), int(away.get("PTS") or sum(aq))
+        date_raw = str(g.get("GAME_DATE") or "")[:10]
+        hc, ac = g.get("HOME_TEAM_CODE"), g.get("AWAY_TEAM_CODE")
+        row = {
+            "game_id": gid, "date": date_raw, "league": "NBA",
+            "home_team": g.get("HOME_TEAM_NAME") or hc, "away_team": g.get("AWAY_TEAM_NAME") or ac,
+            "home_code": hc, "away_code": ac,
+            "home_score": hs, "away_score": as_,
+            "home_quarter_scores": hq, "away_quarter_scores": aq, "status": "FINAL",
+            "event_key": f"NBA|{date_raw}|{ac}@{hc}",
+        }
+        ok, _ = validate_official_final(row)
+        if ok:
+            out.append(row)
+    return out
 
 
 def bundled_fixture(path: str | Path) -> tuple[dict, dict]:

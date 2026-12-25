@@ -1,4 +1,4 @@
-# file-uid: fa9691595981632e (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: cf4ee3ac44abd54e (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -535,6 +535,69 @@ def sha256_of_pick(ledger, decision: dict) -> str | None:
     return None
 
 
+def _default_season() -> str:
+    import datetime as _dt
+    today = _dt.date.today()
+    if today.month >= 10:
+        return f"{today.year}-{str(today.year + 1)[2:]}"
+    return f"{today.year - 1}-{str(today.year)[2:]}"
+
+
+def run_live(*, execute_demo: bool, client, rebuild: bool, bankroll, season: str | None = None) -> dict:
+    """Official enrichment path. Raises on any incompleteness — caller falls
+    back to labelled sample mode. Nothing is labelled OFFICIAL unless all
+    three stat cuts fetched and at least one game matched a Kalshi market."""
+    from . import live_slate
+    season = season or os.environ.get("NBA_SEASON") or _default_season()
+    schedule_payload, sched_prov = sports_data.fetch_json(sports_data.NBA_SCHEDULE_URL, "OFFICIAL")
+    ratings, stats_meta = sports_data.fetch_team_stats_all(season, ARENAS)
+    if not stats_meta.get("complete"):
+        raise RuntimeError(f"team-stat cuts incomplete: {stats_meta.get('cuts_fetched')}")
+    try:
+        standings, _ = sports_data.fetch_standings(season, ARENAS)
+    except Exception:
+        standings = {}
+    injury_rows: list[dict] = []
+    inj_dir = DATA / "injuries"
+    if inj_dir.exists():
+        pdfs = sorted(inj_dir.glob("*.pdf"))
+        if pdfs:
+            injury_rows = sports_data.parse_injury_rows(
+                sports_data.extract_pdf_text(pdfs[-1].read_bytes()))
+    historical = []
+    finals_path = DATA / "live" / "official_finals.jsonl"
+    if finals_path.exists():
+        for line in finals_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    historical.append(json.loads(line))
+                except Exception:
+                    pass
+    markets: list[dict] = []
+    public_client = client or KalshiDemoClient(signer=None)
+    for series in ("KXNBAGAME", "KXN_MESSAGESAMPLE"):
+        try:
+            resp = public_client.list_markets(series_ticker=series, status="open", limit=100)
+            markets.extend(resp.get("markets", []))
+        except Exception as e:
+            print(f"live market list {series}: {e}", file=sys.stderr)
+    slate, meta = live_slate.build_live_slate(
+        schedule_payload=schedule_payload, ratings=ratings, standings=standings,
+        injury_rows=injury_rows, kalshi_markets=markets, historical_rows=historical)
+    if not slate["games"]:
+        raise RuntimeError(f"no live games matched (skipped {len(meta['skipped'])}): {meta['skipped'][:3]}")
+    from .utils import sha256_hex as _sha
+    prov = {"source_url": sports_data.NBA_SCHEDULE_URL, "source_class": "OFFICIAL",
+            "retrieved_at": now_iso(), "http_status": 200,
+            "sha256": _sha(json.dumps({"stats": stats_meta["provenance"], "meta": meta},
+                                      sort_keys=True, default=str)),
+            "enrichment": {"season": season, "stats_meta": {k: stats_meta.get(k) for k in ("cuts_fetched", "complete", "teams_with_ratings")},
+                           "standings_teams": len(standings), "injury_rows": len(injury_rows),
+                           "historical_finals": len(historical), "markets_seen": len(markets), "slate_meta": meta}}
+    return run_pipeline(slate=slate, provenance=prov, execute_demo=execute_demo, client=client,
+                        rebuild=rebuild, bankroll=bankroll)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="savehumanity.pipeline")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -543,6 +606,7 @@ def main(argv=None) -> int:
     p_run.add_argument("--live", action="store_true", help="fetch official NBA schedule/injuries (Actions)")
     p_run.add_argument("--execute-demo", action="store_true")
     p_run.add_argument("--bankroll", type=float, default=None)
+    p_run.add_argument("--season", default=None, help="NBA season e.g. 2026-27 (default: from date/env)")
     p_run.add_argument("--no-rebuild", action="store_true")
     p_set = sub.add_parser("settle"); p_set.add_argument("finals"); p_set.add_argument("--source-url", default="official-finals-file")
     sub.add_parser("auth-check"); sub.add_parser("verify-ledger"); sub.add_parser("track")
@@ -614,20 +678,14 @@ def main(argv=None) -> int:
         result = run_pipeline(slate=slate, provenance=prov, execute_demo=execute, client=client,
                               rebuild=not args.no_rebuild, bankroll=args.bankroll)
     else:
-        # Live: official schedule fetch; slate enrichment happens in Actions with fetched
-        # official team stats/injuries. Here: fetch + store provenance, then fall back to
-        # fixture slate ONLY as labelled sample (never disguised as live).
+        # Live: full official enrichment (schedule + team stats x3 + standings +
+        # injuries + Kalshi market matching). Any incompleteness falls back to
+        # the labelled bundled sample — never upgraded by assertion.
         try:
-            payload, prov = sports_data.fetch_json(sports_data.NBA_SCHEDULE_URL, "OFFICIAL")
-            slate, _ = sports_data.bundled_fixture(FIXTURE)
-            prov = {**prov, "slate_data_note": "schedule fetched live; team-stat enrichment pending in Actions job (see Limitations)"}
-            # NOT "OFFICIAL": the slate ratings are still the bundled sample, so G04 must
-            # hard-fail and nothing may be placed until official team stats/injuries are
-            # actually merged into the slate. Never upgrade provenance by assertion.
-            result = run_pipeline(slate=slate, provenance={**prov, "source_class": "OFFICIAL_SCHEDULE_ONLY"}, execute_demo=execute,
-                                  client=client, rebuild=not args.no_rebuild, bankroll=args.bankroll)
+            result = run_live(execute_demo=execute, client=client, rebuild=not args.no_rebuild,
+                              bankroll=args.bankroll, season=args.season)
         except Exception as e:
-            print(f"Live fetch failed ({e}); falling back to labelled bundled sample.", file=sys.stderr)
+            print(f"Live enrichment unavailable ({e}); falling back to labelled bundled sample.", file=sys.stderr)
             slate, prov = sports_data.bundled_fixture(FIXTURE)
             result = run_pipeline(slate=slate, provenance=prov, execute_demo=False, client=None,
                                   rebuild=not args.no_rebuild, bankroll=args.bankroll)

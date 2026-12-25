@@ -1,4 +1,4 @@
-# file-uid: 5a4014a899786ab5 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: d78035d6c17ddeab (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Kalshi DEMO API client (REST + WebSocket handshake builder).
 
 Hard rules enforced here, never configurable away:
@@ -85,6 +85,7 @@ class KalshiSigner:
 
     @classmethod
     def from_key_material(cls, key_id: str, pem_text: str) -> "KalshiSigner":
+        pem_text = ed25519_sign.normalize_key_text(pem_text)
         try:
             seed = ed25519_sign.seed_from_pem(pem_text)
             return cls(key_id=key_id, seed=seed)

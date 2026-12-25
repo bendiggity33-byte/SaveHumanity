@@ -1,4 +1,4 @@
-# file-uid: 21d063a9335ef7ae (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 0046082e0d4ef6c0 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
 - Generated: `2026-12-25T21:11:39Z`

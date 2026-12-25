@@ -1,4 +1,4 @@
-# file-uid: 653b8a9a10ec25b7 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: d051cbd4e3b8a9ce (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Pure-Python Ed25519 (RFC 8032) signing — stdlib only, no dependencies.
 
 Implements the reference algorithm from RFC 8032 so Kalshi demo request
@@ -131,9 +131,17 @@ def verify(public_key: bytes, message: bytes, signature: bytes) -> bool:
         return False
 
 
+def normalize_key_text(text: str) -> str:
+    """Secrets are often pasted with literal \\n escapes or surrounding quotes."""
+    t = (text or "").strip()
+    if len(t) >= 2 and t[0] == t[-1] and t[0] in "\"'":
+        t = t[1:-1].strip()
+    return t.replace("\\r\\n", "\n").replace("\\n", "\n")
+
+
 def seed_from_pem(pem_text: str) -> bytes:
     """Extract the 32-byte Ed25519 seed from PKCS#8 PEM (or a raw seed file)."""
-    text = pem_text.strip()
+    text = normalize_key_text(pem_text)
     if "BEGIN RSA" in text or "BEGIN PRIVATE KEY" in text and "RSA" in text:
         raise ValueError(
             "RSA private key detected. Kalshi Ed25519 keys are required here; "

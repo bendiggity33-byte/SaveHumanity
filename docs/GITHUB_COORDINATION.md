@@ -1,4 +1,4 @@
-# file-uid: 571fd4d40a6f4e69 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 4a35f21919b6ee74 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # GitHub coordination — claims, board, handoff
 
 GitHub is the central repository. Coordination uses **Issues as the board**

@@ -1,4 +1,3 @@
-# file-uid: cc9c761851887a78 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # SUPREME MASTER RESEARCH LINKS
 
 Central navigation for the SaveHumanity research & demo-trading system.
@@ -40,6 +39,7 @@ after adding resources (the integration agent does this after merges).
 - [savehumanity/journal.py](savehumanity/journal.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/savehumanity/journal.py)
 - [savehumanity/kalshi_client.py](savehumanity/kalshi_client.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/savehumanity/kalshi_client.py)
 - [savehumanity/ledger.py](savehumanity/ledger.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/savehumanity/ledger.py)
+- [savehumanity/live_slate.py](savehumanity/live_slate.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/savehumanity/live_slate.py)
 - [savehumanity/parlay.py](savehumanity/parlay.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/savehumanity/parlay.py)
 - [savehumanity/pipeline.py](savehumanity/pipeline.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/savehumanity/pipeline.py)
 - [savehumanity/preregistration.py](savehumanity/preregistration.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/savehumanity/preregistration.py)
@@ -85,6 +85,7 @@ after adding resources (the integration agent does this after merges).
 
 ## Tests (tests/)
 - [tests/test_core.py](tests/test_core.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/tests/test_core.py)
+- [tests/test_live.py](tests/test_live.py) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/tests/test_live.py)
 
 ## Workflows (.github/workflows/)
 - [.github/workflows/kalshi-demo-auth-check.yml](.github/workflows/kalshi-demo-auth-check.yml) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/.github/workflows/kalshi-demo-auth-check.yml)

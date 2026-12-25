@@ -1,4 +1,4 @@
-# file-uid: 0a9c35292fb4cf41 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: c478d7ab39e089a2 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # Limitations & Flagged for Review
 
 Everything below is a known limitation, unverified item, or irregularity.
@@ -12,7 +12,7 @@ dashboard; they block the specific claim they attach to.
 |---|------|--------|------------|
 | L1 | No Kalshi demo keys in this sandbox (`KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` are not set here) | Live demo auth-check and real demo order placement cannot run locally; verified instead by mock-transport tests (signing verified against RFC 8032 vectors + Kalshi doc rules) | Repo owner adds the two Actions secrets from a Kalshi **demo** account; `kalshi-demo-auth-check.yml` then proves auth read-only. Tracked in GitHub Issue (secrets setup). |
 | L2 | Sandbox egress restricted to github/npm/pypi | Live Kalshi, NBA CDN, stats.nba.com, NWS calls fail locally (curl = 000) | Live collection runs in GitHub Actions (`refresh-and-rebuild.yml`, `live-tracker.yml`) where egress works. Locally, bundled-sample fixtures validate code paths and are labelled `BUNDLED_SAMPLE_NOT_OFFICIAL` everywhere; the BET surface stays empty on sample data. |
-| L3 | Live slate enrichment (official team stats → ratings) not yet wired into `pipeline run --live` | `--live` fetches the official schedule (provenance `OFFICIAL_SCHEDULE_ONLY`) but ratings still come from the fixture, so G04 hard-fails and **nothing is placed** — by design | Next integration task: merge `sports_data.NBA_TEAM_STATS` (traditional + opponent + advanced, all three required) and injury-PDF diffs into the slate builder in Actions. Until then, live mode is projection-only. |
+| L3 | Live slate enrichment implemented (2026-12-25, Issue #31) but **not yet verified against the live endpoints** | `pipeline run --live` now fetches schedule + all three team-stat cuts + standings + injury rows + Kalshi market matching (`savehumanity/live_slate.py`), and upgrades provenance to OFFICIAL only when all cuts fetched and a game matched. Parsing verified by synthetic-schema unit tests (27 passing); stats.nba.com behaviour in Actions (headers/rate limits) still needs one successful Actions run. On any incompleteness it falls back to labelled sample mode | Run `refresh-rebuild` via workflow_dispatch on this branch and confirm `enrichment` provenance in the generated report; adjust parsers if the live schema differs. |
 | L4 | Parallel-agent collision: Issue #1 (`arena-d6aa0ec7`, branch `arena/d6aa0ec7-savehumanity`) already claimed "entire repo initial build"; this session is Issue #3 on branch `arena/681a0b3d-savehumanity` | Two divergent initial builds of the same spec may exist; neither is verified against the other | An integration agent must diff/reconcile the branches before either becomes canonical. See `docs/GITHUB_COORDINATION.md`. |
 
 ## REVIEW / VERIFY BEFORE OPERATIONAL USE
