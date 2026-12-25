@@ -61,3 +61,21 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 
 
 | S10 | Merging `main` (unrelated root commit b0a1e41) brought in `tests/h5b2e8c4d071__test_live_sources.py`, whose 3 tests target a `KalshiDemoClient(force_simulated=...)` API absent on this branch. Marked xfail; owner of that test should reconcile. | pytest output after merge. | OPEN for owner review. |
+
+## Session arena/4f0ec78d-savehumanity — 2026-12-25 (UTC)
+
+**Scope actually completed this session (verified):**
+- Read-only Kalshi DEMO authentication check re-run through the GitHub Actions workflow `demo-auth-check (read-only)` on this branch (run 51860985261, success). Result committed by the workflow to `data/sh-arena8804f45e-auth-check-result.json`: `status: ok`, endpoint `/portfolio/balance`, base `https://external-api.demo.kalshi.co/trade-api/v2`, `demo_only: true`, key type Ed25519. No key material is stored in the repo.
+- Local test suite (`pytest`, stdlib + cryptography/requests/websockets) passed after one fix: nine committed snapshot files in `reports/snapshots/` contained real merge-conflict blocks (`<<<<<<<` / `>>>>>>>` / `=======`) and failed `tests/h9c4e2a7b803__test_data_integrity.py::test_no_conflict_markers_in_committed_artefacts`. Those duplicate snapshots were removed; their content remains in git history at commit `0ebcd06`. No code referenced them except manifest entries.
+
+**Sandbox limitations (confirmed by direct probe, not assumed):**
+- The agent sandbox can reach only `github.com`, `api.github.com`, `pypi.org`, `registry.npmjs.org` (plus codeload/files.pythonhosted). It returned HTTP 000 (no connection) for `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `site.api.espn.com`, and `api.weather.gov`.
+- Consequence: Kalshi demo order placement, market-price pulls, and official sports/weather data pulls cannot be executed or verified from the agent sandbox. They can only run inside GitHub Actions, which holds the `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` secrets. The agent cannot read secret values (`gh secret list` returns 403 for this token).
+- `gh workflow run` only works for a workflow on a branch that exists on origin; the branch was pushed for this reason.
+- Running `pytest` regenerates and deletes tracked files under `reports/`, `docs/`, `dashboard/`, and `file_registry.json`. Run tests on a clean checkout or restore with `git checkout -- .` afterwards.
+
+**Not completed this session (honest status):**
+- Demo trade placement from this session: not performed. Placing orders needs a workflow run with the gated execution path; not run here to avoid unreviewed demo orders.
+- The repository holds several overlapping, parallel-agent implementations (`savehumanity/`, `src/`, `sh_arena8804f45e/`, `sh8c4f2a9e1b7d6c/`, `savehumanity_534a81c9/`, `sh_c3c1f71f/`, `arena_11840982/`, `sh_030118ca/`) and about 30 overlapping workflow files. Consolidating them into one pipeline is a required manual-review decision and was not attempted.
+- Unverified items remaining: the 10-gates-per-event catalogue, the 75% gate-pass threshold, 1-unit staking per event, and the "9 of 10 games" parlay rule need source-backed backtests before they are treated as validated.
+- The SUPREME master-links document, GitHub Project board, and Pages deployment were not updated in this session.
