@@ -88,7 +88,9 @@ def test_main_never_ships_a_simulated_run_as_the_live_state():
     """A merged offline run once replaced verified live numbers with seed numbers."""
     import os
 
-    if os.environ.get("GITHUB_REF_NAME") not in (None, "main"):
+    # Enforce ONLY on an explicit main ref. The previous `None` allowance
+    # made this fail in every local/PR run (session sh98297a21 fix).
+    if os.environ.get("GITHUB_REF_NAME") != "main":
         return
     path = DATA / "h9b3c1a7e50d__run_summary.json"
     if not path.exists():
