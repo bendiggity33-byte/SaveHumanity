@@ -41,6 +41,62 @@ HEADERS = {
 }
 
 
+def _probe_kalshi() -> dict:
+    """What series/events/market shapes does the demo API actually expose?
+
+    Non-sensitive: key material is described, never printed.
+    """
+    try:
+        from h265218fff19__kalshi_client import KalshiDemoClient, describe_key_material
+
+        client = KalshiDemoClient()
+    except Exception as exc:
+        return {"error": f"{type(exc).__name__}: {exc}"}
+    info: dict = {
+        "simulated": client.simulated,
+        "base_url": client.base_url,
+        "key_material": describe_key_material(client.private_key_pem),
+    }
+    if client.simulated:
+        return info
+
+    ev = client._request_safe("GET", "/events?status=open&limit=200&with_nested_markets=true")
+    info["events_ok"] = ev.get("ok")
+    if not ev.get("ok"):
+        info["events_error"] = ev.get("error")
+        return info
+    events = ev["data"].get("events", [])
+    info["event_count"] = len(events)
+    prefixes: dict[str, int] = {}
+    for e in events:
+        pre = (e.get("event_ticker") or "").split("-")[0]
+        prefixes[pre] = prefixes.get(pre, 0) + 1
+    info["series_prefixes"] = dict(sorted(prefixes.items(), key=lambda kv: -kv[1])[:40])
+    game_like = [e for e in events if any(k in (e.get("event_ticker") or "") for k in ("NBAGAME", "NFLGAME", "NCAA", "CFB"))]
+    info["game_event_sample"] = [
+        {
+            "event_ticker": e.get("event_ticker"),
+            "title": e.get("title"),
+            "series_ticker": e.get("series_ticker"),
+            "markets": [
+                {
+                    "ticker": m.get("ticker"),
+                    "yes_sub_title": m.get("yes_sub_title"),
+                    "yes_bid_dollars": m.get("yes_bid_dollars"),
+                    "yes_ask_dollars": m.get("yes_ask_dollars"),
+                    "last_price_dollars": m.get("last_price_dollars"),
+                    "volume_fp": m.get("volume_fp"),
+                    "open_interest_fp": m.get("open_interest_fp"),
+                    "status": m.get("status"),
+                }
+                for m in (e.get("markets") or [])[:4]
+            ],
+        }
+        for e in game_like[:3]
+    ]
+    return info
+
+
 def main() -> int:
     try:
         import requests
@@ -72,7 +128,7 @@ def main() -> int:
             rec.update({"ok": False, "error": f"{type(exc).__name__}: {exc}"[:300]})
         results[name] = rec
 
-    out = {"probed_at": time.time(), "results": results}
+    out = {"probed_at": time.time(), "results": results, "kalshi": _probe_kalshi()}
     (DATA_DIR / "h7e0d2c9a441__source_probe.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2)[:4000])
     return 0
