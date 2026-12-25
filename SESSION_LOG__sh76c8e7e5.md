@@ -43,7 +43,28 @@ package + its six scheduled workflows only; isolated parallel trees untouched.
   dashboard. `gh secret list` still 403 for this token (presence proven only via Actions auth step).
 
 ## Live dispatch
-<!-- filled after branch push + workflow_dispatch -->
+Done 2026-12-25 (all via workflow_dispatch on this branch — the new consolidated
+workflow file itself is not dispatchable until it exists on the default branch, a GitHub
+limitation; the superseded-but-on-main `kalshi-demo-auth-check.yml` /
+`daily-slate-refresh.yml` were dispatched against this branch's code instead):
+
+- **Read-only auth check** — run [51865303061](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/51865303061) SUCCESS.
+  Committed sanitized `data/auth_checks/latest_auth_check.json`: `secrets_present=true`,
+  `authenticated=true`, `exchange_status_ok=true`. (Secrets list API stays 403 for this token;
+  presence is proven by this run.)
+- **Full live pipeline** — run [51865360989](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/51865360989) SUCCESS (10m12s).
+  Kalshi DEMO markets ingested: 10,259 rows (8 linked to games). **New resolution sweep live-proven:
+  600 settled markets stored (217 yes / 383 no)** in `market_resolutions`. Injury PDF stored.
+  **Demo trades placed: 0** — correctly. `stats.nba.com` team-stats/scoreboard reads timed out from
+  Actions (known open issue #80 / limitation L16, owned by arena/0672a977), so provenance stayed
+  false (ESPN Tier-B fallback = projections only), only seed-fixture games were simulated, and all
+  8 signals were REJECT at the hard PROVENANCE gate. The gate doing its job is the finding; first
+  gated demo fills require the #80 ingest fix to land on main.
+- **CI on push** — run [51865283376](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/51865283376) SUCCESS
+  (full pytest + seed smoke on GitHub runners). One parallel-tree workflow
+  (sh8b3f2a9c Publish dashboard) failed with "branch not allowed to deploy to github-pages"
+  (environment protection) — expected on non-main branches, not the canonical pages.yml.
+- Bot commits on this branch: `5e9f730` (auth result), `e3372ca` (live artifacts).
 
 ## Flagged for review
 - ~50 isolated parallel-tree workflows remain (owners consolidate per-tree; #71 stays open).
