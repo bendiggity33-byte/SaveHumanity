@@ -1,9 +1,21 @@
-# file-uid: 9e1ae77233d0fc0d (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: a455d8db1d882f13 (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Refresh Official Data, Rebuild, Settle
 on:
   workflow_dispatch:
   schedule:
     - cron: "23 */6 * * *"   # every 6h: schedule/standings inputs, injury PDFs, rebuild
+  # Push trigger (arena branches): workflows dispatchable by hand only register
+  # from the default branch, so pushes touching the live path run the cycle here.
+  # Bot commits use GITHUB_TOKEN and do not re-trigger workflows (no loop).
+  push:
+    branches: ["arena/**"]
+    paths:
+      - ".github/workflows/refresh-rebuild.yml"
+      - "savehumanity/pipeline.py"
+      - "savehumanity/live_slate.py"
+      - "savehumanity/sports_data.py"
+      - "savehumanity/kalshi_client.py"
+      - "tools/refresh_official.py"
 permissions:
   contents: write
 jobs:
