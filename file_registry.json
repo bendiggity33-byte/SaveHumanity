@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1557,
+  "count": 1558,
   "files": [
     {
       "bytes": 359,
@@ -4784,6 +4784,13 @@
       "unique_id": "sh-781983d9a81fd4ef"
     },
     {
+      "bytes": 179,
+      "logical_name": "reconcile.log",
+      "path": "reconcile.log",
+      "sha256": "62ea001a1ccc48f41536acafdf8b20fcf4395584487403dd9a2e8b94d83d2984",
+      "unique_id": "sh-62ea001a1ccc48f4"
+    },
+    {
       "bytes": 760,
       "logical_name": "registry/sh8b3f2a9c_0275592c_weather_forecast_revision__v1-2026-12-25.json",
       "path": "registry/sh8b3f2a9c_0275592c_weather_forecast_revision__v1-2026-12-25.json",
@@ -7682,18 +7689,18 @@
       "unique_id": "sh-4a231fbba9d37c2d"
     },
     {
-      "bytes": 107652,
-      "logical_name": "sh_38396c98/data/reconcile/kalshi-reconcile__06a40ab76f03.json",
-      "path": "sh_38396c98/data/reconcile/kalshi-reconcile__06a40ab76f03.json",
-      "sha256": "029199b6860ad9b699044c4a9902c22d1eaf554ab9f1fb51b5fef91a6270c54e",
-      "unique_id": "sh-029199b6860ad9b6"
+      "bytes": 118499,
+      "logical_name": "sh_38396c98/data/reconcile/kalshi-reconcile__dec7be62ba27.json",
+      "path": "sh_38396c98/data/reconcile/kalshi-reconcile__dec7be62ba27.json",
+      "sha256": "45c7fc93acce4806ee46bfc42462d13bdd50e87e575b9b79d07c6b6676ac7959",
+      "unique_id": "sh-45c7fc93acce4806"
     },
     {
-      "bytes": 15479,
-      "logical_name": "sh_38396c98/report/kalshi-reconcile-report__97d4ed264523.md",
-      "path": "sh_38396c98/report/kalshi-reconcile-report__97d4ed264523.md",
-      "sha256": "97d4ed264523a8cc3ae173528f6bca5fcc04ffbdfa6d024be409cd86024ee012",
-      "unique_id": "sh-97d4ed264523a8cc"
+      "bytes": 20984,
+      "logical_name": "sh_38396c98/report/kalshi-reconcile-report__438ea60f15b2.md",
+      "path": "sh_38396c98/report/kalshi-reconcile-report__438ea60f15b2.md",
+      "sha256": "438ea60f15b28dad03954dac1efde8eb63708bc1287a7eba14b8092e67ab9d35",
+      "unique_id": "sh-438ea60f15b28dad"
     },
     {
       "bytes": 1926,
