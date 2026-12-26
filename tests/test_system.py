@@ -274,3 +274,22 @@ def test_kalshi_fee_formula():
     assert abs(ev_per_contract(0.6, 40, include_fees=True) - (0.6-0.4-fee_per_contract_usd(40))) < 1e-12
     assert abs(break_even_prob(40, fee_per_contract_usd(40)) - (0.4 + fee_per_contract_usd(40))) < 1e-12
     assert ev_per_contract(0.6, 40) == 0.6-0.4  # fee-free legacy default preserved
+
+def test_parse_market_fields_live_schema():
+    from savehumanity.pipeline import parse_market_fields
+    # shape verified from main-lineage live sample (2026-12-26): dollar strings, no mid field
+    m = {"ticker": "KXTEST", "yes_bid_dollars": "0.5400", "yes_ask_dollars": "0.5600", "last_price_dollars": "0.5500"}
+    bid, ask, mid, last = parse_market_fields(m)
+    assert bid == 0.54 and ask == 0.56 and abs(mid - 0.55) < 1e-9 and last == 0.55
+    m2 = {"ticker": "KXTEST2", "last_price_dollars": "0.4200"}
+    assert parse_market_fields(m2)[2] == 0.42
+
+def test_gate_sensitivity_monotonic():
+    from savehumanity.analysis import gate_sensitivity
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    seed_synthetic(c, 20261225)
+    gs = gate_sensitivity(c, "NBA")
+    g = gs["grid"]
+    for d in (0.08, 0.12, 0.20):
+        ns = [g[f"edge>={e},dis<={d}"]["n"] for e in (0.02, 0.03, 0.05, 0.08)]
+        assert ns == sorted(ns, reverse=True)  # tightening edge cannot add signals

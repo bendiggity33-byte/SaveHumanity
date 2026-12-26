@@ -46,3 +46,22 @@ Gates-passed signals simulated: 8
 | quarter_kelly_capped | 8 | 8.0 | -0.1557 | -1.95 | 0.5 | 3.1256 |
 
 Tier calibration (confidence tiers): {"0.25u": {"n": 1, "win_rate": 1.0}, "0.5u": {"n": 4, "win_rate": 0.5}, "1.0u": {"n": 3, "win_rate": 0.3333}}
+
+## Gate-threshold sensitivity — NBA (flat 1u, fee-net, synthetic prices)
+
+| Thresholds | n signals | P&L units | ROI % |
+|---|---|---|---|
+| edge>=0.02,dis<=0.08 | 5 | -0.8056 | -16.11 |
+| edge>=0.02,dis<=0.12 | 8 | -0.1557 | -1.95 |
+| edge>=0.02,dis<=0.2 | 8 | -0.1557 | -1.95 |
+| edge>=0.03,dis<=0.08 | 5 | -0.8056 | -16.11 |
+| edge>=0.03,dis<=0.12 | 8 | -0.1557 | -1.95 |
+| edge>=0.03,dis<=0.2 | 8 | -0.1557 | -1.95 |
+| edge>=0.05,dis<=0.08 | 4 | -1.7321 | -43.3 |
+| edge>=0.05,dis<=0.12 | 6 | -1.8064 | -30.11 |
+| edge>=0.05,dis<=0.2 | 6 | -1.8064 | -30.11 |
+| edge>=0.08,dis<=0.08 | 3 | -0.6949 | -23.16 |
+| edge>=0.08,dis<=0.12 | 4 | -1.7342 | -43.35 |
+| edge>=0.08,dis<=0.2 | 4 | -1.7342 | -43.35 |
+
+Note: sensitivity on n<100 signals is exploratory; promotion requires the OOS protocol in docs/SCIENTIFIC_METHOD.md.

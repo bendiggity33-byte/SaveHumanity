@@ -185,5 +185,71 @@
         "win_rate": 0.3333
       }
     }
+  },
+  "gate_sensitivity": {
+    "league": "NBA",
+    "market": "synthetic (see staking_study)",
+    "grid": {
+      "edge>=0.02,dis<=0.08": {
+        "n": 5,
+        "pnl_units": -0.8056,
+        "roi_pct": -16.11
+      },
+      "edge>=0.02,dis<=0.12": {
+        "n": 8,
+        "pnl_units": -0.1557,
+        "roi_pct": -1.95
+      },
+      "edge>=0.02,dis<=0.2": {
+        "n": 8,
+        "pnl_units": -0.1557,
+        "roi_pct": -1.95
+      },
+      "edge>=0.03,dis<=0.08": {
+        "n": 5,
+        "pnl_units": -0.8056,
+        "roi_pct": -16.11
+      },
+      "edge>=0.03,dis<=0.12": {
+        "n": 8,
+        "pnl_units": -0.1557,
+        "roi_pct": -1.95
+      },
+      "edge>=0.03,dis<=0.2": {
+        "n": 8,
+        "pnl_units": -0.1557,
+        "roi_pct": -1.95
+      },
+      "edge>=0.05,dis<=0.08": {
+        "n": 4,
+        "pnl_units": -1.7321,
+        "roi_pct": -43.3
+      },
+      "edge>=0.05,dis<=0.12": {
+        "n": 6,
+        "pnl_units": -1.8064,
+        "roi_pct": -30.11
+      },
+      "edge>=0.05,dis<=0.2": {
+        "n": 6,
+        "pnl_units": -1.8064,
+        "roi_pct": -30.11
+      },
+      "edge>=0.08,dis<=0.08": {
+        "n": 3,
+        "pnl_units": -0.6949,
+        "roi_pct": -23.16
+      },
+      "edge>=0.08,dis<=0.12": {
+        "n": 4,
+        "pnl_units": -1.7342,
+        "roi_pct": -43.35
+      },
+      "edge>=0.08,dis<=0.2": {
+        "n": 4,
+        "pnl_units": -1.7342,
+        "roi_pct": -43.35
+      }
+    }
   }
 }

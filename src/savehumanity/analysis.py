@@ -264,6 +264,41 @@ def time_price_study(c: sqlite3.Connection, min_ticks: int = 10) -> dict:
     out["tickers_scored"].sort(key=lambda x: -abs(x["corr_time_price"]))
     return out
 
+def _wf_signals(c: sqlite3.Connection, league: str, seed: int = 20261225) -> list[dict]:
+    """Shared signal set for staking/sensitivity studies: walk-forward scored games with
+    SYNTHETIC market prices (blend + seeded noise) and fee-net edge/EV. Deterministic."""
+    import random as _random
+    from .strategy import fee_per_contract_usd as _fee
+    wf = walkforward_oos(c, league)
+    rng = _random.Random(seed)
+    out = []
+    for s in (wf.get("scored_all") or []):
+        mkt = min(max(s["blend"] + rng.gauss(0, 0.04), 0.02), 0.98)
+        price_cents = max(1, min(99, round(mkt*100)))
+        p_side = s["blend"] if s["blend"] >= 0.5 else 1-s["blend"]
+        y_side = s["y"] if s["blend"] >= 0.5 else 1-s["y"]
+        fee = _fee(price_cents)
+        out.append({"p_side": p_side, "y_side": y_side, "price_cents": price_cents,
+                    "edge_net": p_side - price_cents/100.0 - fee, "fee": fee,
+                    "disagreement": s["disagreement"]})
+    return out
+
+def gate_sensitivity(c: sqlite3.Connection, league: str = "NBA") -> dict:
+    """How do outcomes change if G02/G03/G04 thresholds move? Flat 1-unit staking, fee-net.
+    Counts must be non-increasing as thresholds tighten (tested invariant)."""
+    sigs = _wf_signals(c, league)
+    def run(min_edge, max_dis):
+        rows = [s for s in sigs if s["edge_net"] >= min_edge and s["disagreement"] <= max_dis]
+        if not rows: return {"n": 0, "pnl_units": 0.0, "roi_pct": 0.0}
+        pnl = 0.0
+        for s in rows:
+            _c = s["price_cents"]/100.0
+            pnl += ((1-_c-s["fee"])/_c) if s["y_side"] else (-1.0 - s["fee"]/_c)
+        return {"n": len(rows), "pnl_units": round(pnl,4), "roi_pct": round(100*pnl/len(rows),2)}
+    return {"league": league, "market": "synthetic (see staking_study)",
+            "grid": {f"edge>={e},dis<={d}": run(e, d) for e in (0.02, 0.03, 0.05, 0.08) for d in (0.08, 0.12, 0.20)}}
+
+
 def staking_study(c: sqlite3.Connection, league: str = "NBA", seed: int = 20261225, bankroll_units: float = 100.0) -> dict:
     """Compare staking policies on walk-forward scored games with SYNTHETIC market prices
     (blend + seeded noise, labelled simulation — not live prices). Policies: flat 1u whenever

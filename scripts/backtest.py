@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from savehumanity.config import Settings, ROOT
 from savehumanity.db import connect
-from savehumanity.analysis import walkforward_oos, prop_walkforward, staking_study
+from savehumanity.analysis import walkforward_oos, prop_walkforward, staking_study, gate_sensitivity
 
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--league", default="NBA"); a = ap.parse_args()
@@ -53,6 +53,16 @@ def main() -> int:
         wf["staking_study"] = sk
     except Exception as e:
         L.append(f"\nStaking study unavailable: {e}")
+    try:
+        gs = gate_sensitivity(c, a.league)
+        L += ["", f"## Gate-threshold sensitivity — {a.league} (flat 1u, fee-net, synthetic prices)", "",
+              "| Thresholds | n signals | P&L units | ROI % |", "|---|---|---|---|"]
+        for k, v in gs["grid"].items():
+            L.append(f"| {k} | {v['n']} | {v['pnl_units']} | {v['roi_pct']} |")
+        L.append("\nNote: sensitivity on n<100 signals is exploratory; promotion requires the OOS protocol in docs/SCIENTIFIC_METHOD.md.")
+        wf["gate_sensitivity"] = gs
+    except Exception as e:
+        L.append(f"\nGate sensitivity unavailable: {e}")
     wf.pop("scored_all", None)  # keep JSON artefact small; staking study consumed it in-process
     out = ROOT / "reports" / "BACKTEST_OOS.md"; out.write_text("\n".join(L), encoding="utf-8")
     (ROOT / "data" / "backtest_latest.json").write_text(json.dumps(wf, indent=2), encoding="utf-8")

@@ -101,14 +101,26 @@ def ingest_kalshi_markets(c: sqlite3.Connection, client: KalshiDemoClient, limit
             mdata, mmeta = client.list_markets(series_ticker=s.get("ticker"), limit=50)
             if not mdata: continue
             for m in mdata.get("markets", []):
-                mid = m.get("yes_mid_dollars") or m.get("last_price_dollars")
-                try: mid_f = float(mid) if mid is not None else None
-                except Exception: mid_f = None
+                bid, ask, mid_f, last_f = parse_market_fields(m)
                 c.execute("INSERT INTO price_ticks(ts_epoch,ticker,series_ticker,category,yes_bid,yes_ask,yes_mid,last_price,source) VALUES(?,?,?,?,?,?,?,?,?)",
-                          (time.time(), m.get("ticker"), s.get("ticker"), cat,
-                           _f(m.get("yes_bid_dollars")), _f(m.get("yes_ask_dollars")), mid_f, _f(m.get("last_price_dollars")), "kalshi-demo"))
+                          (time.time(), m.get("ticker"), s.get("ticker"), cat, bid, ask, mid_f, last_f, "kalshi-demo"))
                 summary["ticks"] += 1
     c.commit(); return summary
+
+
+def parse_market_fields(m: dict) -> tuple[float | None, float | None, float | None, float | None]:
+    """Normalize Kalshi market fields -> (yes_bid, yes_ask, yes_mid, last) in dollars.
+    Live schema (verified on main-lineage Actions sample 2026-12-26): yes_bid_dollars,
+    yes_ask_dollars, last_price_dollars are dollar strings; no guaranteed mid field exists,
+    so mid = (bid+ask)/2 when both present, else yes_mid_dollars, else last price."""
+    bid = _f(m.get("yes_bid_dollars") if m.get("yes_bid_dollars") is not None else m.get("yes_bid"))
+    ask = _f(m.get("yes_ask_dollars") if m.get("yes_ask_dollars") is not None else m.get("yes_ask"))
+    last = _f(m.get("last_price_dollars") if m.get("last_price_dollars") is not None else m.get("last_price"))
+    mid = None
+    if bid is not None and ask is not None: mid = (bid + ask) / 2.0
+    if mid is None: mid = _f(m.get("yes_mid_dollars"))
+    if mid is None: mid = last
+    return bid, ask, mid, last
 
 def _f(x):
     try: return float(x) if x is not None else None
