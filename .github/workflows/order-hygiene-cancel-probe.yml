@@ -1,0 +1,44 @@
+name: Demo order hygiene (cancel orphaned probe orders)
+# Manual only. Lists RESTING Kalshi DEMO orders and cancels only the 1-contract,
+# 1-cent probe signature. Dry run unless execute=true. Never places orders.
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Actually cancel matching probe orders (false = dry run)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: savehumanity-live-cycle
+  cancel-in-progress: false
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: List resting demo orders; cancel probe signature if execute=true
+        run: |
+          if [ "${{ inputs.execute }}" = "true" ]; then
+            python scripts/cancel_probe_orders.py --execute
+          else
+            python scripts/cancel_probe_orders.py
+          fi
+      - name: Commit audit log
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add data/order_hygiene
+          if git diff --cached --quiet; then echo "no audit change"; else
+            git commit -m "audit(order-hygiene): $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            git push || (git pull --no-rebase --no-edit -X ours origin "$GITHUB_REF_NAME" && git push)
+          fi

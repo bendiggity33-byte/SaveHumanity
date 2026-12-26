@@ -105,14 +105,11 @@ def _probe_kalshi() -> dict:
             "count_str_price_str": {**base, "count": "1", "price": "0.01"},
             "count_str_price_cents_int": {**base, "count": "1", "price": 1},
         }
-        info["order_schema_probe"] = {}
-        for label, payload in payloads.items():
-            resp = client._request_safe("POST", "/portfolio/events/orders", payload)
-            info["order_schema_probe"][label] = {
-                "ok": resp.get("ok"),
-                "http_status": resp.get("http_status"),
-                "body": (resp.get("response_body") or "")[:3000] or (resp.get("error") or "")[:300],
-            }
+        # DISABLED 2026-12-25: this probe previously POSTed live demo orders
+        # (count_str_price_str placed a 1-contract 1-cent bid that was never
+        # recorded). Order schemas are now documented from official docs only.
+        # Read-only probes must never call POST; see scripts/cancel_probe_orders.py.
+        info["order_schema_probe"] = {"disabled": "POST probes removed; no orders placed by probe"}
 
     ev = client._request_safe("GET", "/events?status=open&limit=200&with_nested_markets=true")
     info["events_ok"] = ev.get("ok")
