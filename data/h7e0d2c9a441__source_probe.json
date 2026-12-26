@@ -1,12 +1,12 @@
 {
-  "probed_at": 1798236497.9985113,
+  "probed_at": 1798320795.6689713,
   "results": {
     "espn_nba_scoreboard": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 101685,
-      "latency_ms": 170,
+      "bytes": 158040,
+      "latency_ms": 153,
       "top_keys": [
         "day",
         "events",
@@ -20,8 +20,8 @@
       "url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 165306,
-      "latency_ms": 81,
+      "bytes": 165330,
+      "latency_ms": 79,
       "top_keys": [
         "abbreviation",
         "children",
@@ -40,8 +40,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 280131,
-      "latency_ms": 48,
+      "bytes": 288892,
+      "latency_ms": 177,
       "top_keys": [
         "events",
         "leagues",
@@ -55,8 +55,8 @@
       "url": "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 165630,
-      "latency_ms": 75,
+      "bytes": 165655,
+      "latency_ms": 37,
       "top_keys": [
         "abbreviation",
         "children",
@@ -76,8 +76,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 45992,
-      "latency_ms": 80,
+      "bytes": 45991,
+      "latency_ms": 120,
       "top_keys": [
         "day",
         "events",
@@ -92,8 +92,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 29588,
-      "latency_ms": 59,
+      "bytes": 29592,
+      "latency_ms": 48,
       "top_keys": [
         "day",
         "events",
@@ -107,8 +107,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 873600,
-      "latency_ms": 80,
+      "bytes": 856176,
+      "latency_ms": 55,
       "top_keys": [
         "events",
         "explainer",
@@ -134,15 +134,15 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 425,
-      "latency_ms": 128,
+      "latency_ms": 63,
       "ok": false
     },
     "espn_nba_injuries": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 1280108,
-      "latency_ms": 83,
+      "bytes": 1199329,
+      "latency_ms": 71,
       "top_keys": [
         "injuries",
         "season",
@@ -155,8 +155,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 8759927,
-      "latency_ms": 124,
+      "bytes": 8772766,
+      "latency_ms": 60,
       "top_keys": [
         "injuries",
         "season",
@@ -170,7 +170,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 115,
+      "latency_ms": 47,
       "top_keys": [
         "injuries",
         "season",
@@ -184,7 +184,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 101,
+      "latency_ms": 67,
       "top_keys": [
         "injuries",
         "season",
@@ -198,7 +198,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 28631,
-      "latency_ms": 146,
+      "latency_ms": 64,
       "top_keys": [
         "injuries",
         "season",
@@ -212,7 +212,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 86,
+      "latency_ms": 182,
       "top_keys": [
         "code",
         "message"
@@ -224,7 +224,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 98,
+      "latency_ms": 101,
       "top_keys": [
         "code",
         "message"
@@ -236,7 +236,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 3918,
-      "latency_ms": 114,
+      "latency_ms": 102,
       "top_keys": [
         "@context",
         "geometry",
@@ -250,8 +250,8 @@
       "url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
       "status": 200,
       "content_type": "application/geo+json",
-      "bytes": 12827,
-      "latency_ms": 93,
+      "bytes": 12853,
+      "latency_ms": 288,
       "top_keys": [
         "@context",
         "geometry",
@@ -264,8 +264,8 @@
       "url": "https://github.com/nflverse/nfldata/raw/master/data/games.csv",
       "status": 200,
       "content_type": "text/plain; charset=utf-8",
-      "bytes": 2197805,
-      "latency_ms": 351,
+      "bytes": 2197877,
+      "latency_ms": 212,
       "ok": true
     },
     "ncaa_stats": {
@@ -273,7 +273,7 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 400,
-      "latency_ms": 144,
+      "latency_ms": 121,
       "ok": false
     }
   },
@@ -356,6 +356,7 @@
       "KXPGAFUTURE": 2,
       "KXNEWROLEGS": 2,
       "KXBTCD": 2,
+      "KXGOVRACE": 2,
       "KXALSTATELEG": 2,
       "KXMDSTATELEG": 2,
       "KXELONMARS": 1,
@@ -365,7 +366,6 @@
       "KXMARSVRAIL": 1,
       "KXERUPTSUPER": 1,
       "KXCOLONIZEMARS": 1,
-      "KXMILLENNIUMNEXT": 1,
       "KXMLBCAREERK": 1,
       "KXPERSONPRESMAM": 1,
       "KXNEXTDNCCHAIR": 1,
