@@ -23,22 +23,22 @@ accepted and rejected opportunities.
 
 | Event | Passed | Fraction | Decision | Reasoning |
 |-------|--------|----------|----------|-----------|
-| ESPN-401910189 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.303, EV=+0.053, luck_z=-1.12 |
-| ESPN-401910188 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.074, EV=-0.107, luck_z=+0.32 |
-| ESPN-401873145 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.341, EV=+0.059, luck_z=-0.56 |
+| ESPN-401910189 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.313, EV=+0.068, luck_z=-1.12 |
+| ESPN-401910188 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.256, EV=-0.538, luck_z=+0.20 |
+| ESPN-401873145 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.346, EV=+0.066, luck_z=-0.56 |
 | ESPN-401873144 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.099, EV=+0.135, luck_z=+0.51 |
 | ESPN-401873146 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.176, EV=-0.058, luck_z=-0.96 |
 | ESPN-401873148 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.072, luck_z=+0.85 |
 | ESPN-401873149 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.224, EV=+0.137, luck_z=+0.73 |
 | ESPN-401873150 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.159, EV=+0.148, luck_z=-1.17 |
-| ESPN-401873151 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.242, EV=-0.125, luck_z=-0.65 |
+| ESPN-401873151 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.237, EV=-0.132, luck_z=-0.65 |
 | ESPN-401873152 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.073, EV=-0.112, luck_z=-0.63 |
 | ESPN-401873153 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.330, EV=-0.009, luck_z=+1.32 |
 | ESPN-401874320 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.202, EV=-0.036, luck_z=+23.22 |
 | ESPN-401874342 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.528, luck_z=+24.25 |
-| ESPN-401874418 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.061, EV=+0.265, luck_z=+1.61 |
-| ESPN-401874419 | 8/10 | 80% | TRADE | 8/10 gates passed (80% vs required 75%); disagreement=0.354, EV=+0.292, luck_z=+2.24 |
-| ESPN-401874420 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.322, EV=-0.269, luck_z=+4.90 |
+| ESPN-401874418 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.047, EV=+0.258, luck_z=+1.82 |
+| ESPN-401874419 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.469, EV=+0.466, luck_z=+2.24 |
+| ESPN-401874420 | 6/10 | 60% | NO_TRADE | 6/10 gates passed (60% vs required 75%); disagreement=0.254, EV=-0.176, luck_z=+4.90 |
 | ESPN-401915453 | 10/10 | 100% | TRADE | 10/10 gates passed (100% vs required 75%); disagreement=0.001, EV=+0.067, luck_z=+1.13 |
 | ESPN-401874423 | 8/10 | 80% | TRADE | 8/10 gates passed (80% vs required 75%); disagreement=0.011, EV=-0.050, luck_z=+1.67 |
 | ESPN-401874427 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.190, EV=+0.171, luck_z=+1.85 |
