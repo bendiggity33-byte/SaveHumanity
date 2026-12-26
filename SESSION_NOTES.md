@@ -2,6 +2,18 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Integration — branch `arena/38396c98-savehumanity` (2026-12-26) — PR #154 landed + registered
+
+- Task: issue [#148](https://github.com/bendiggity33-byte/SaveHumanity/issues/148) (integration handoff from session arena/a257281c, claim #125) · Claim: [#167](https://github.com/bendiggity33-byte/SaveHumanity/issues/167)
+- Merged PR [#154](https://github.com/bendiggity33-byte/SaveHumanity/pull/154) (offline deterministic research-audit pack; 18/18 focused tests re-verified pre-merge in an overlay: no secrets, no network calls, purely additive).
+- Registered pack (12 files, all in `file_registry.json`, 0 collisions):
+  - Package: [savehumanity_a257281c/](./savehumanity_a257281c/) — [evidence](./savehumanity_a257281c/evidence__sh_a257281c_e4f3a3c0bb2e52f7.py) · [report CLI](./savehumanity_a257281c/report__sh_a257281c_ce69b5d7900ff002.py) · [statistics](./savehumanity_a257281c/statistics__sh_a257281c_b475efaa8d69d0c6.py)
+  - Tests: [tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py](./tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py) (18 tests)
+  - Reports: [research/arena-a257281c/](./research/arena-a257281c/) — [README](./research/arena-a257281c/README__sh_a257281c_bbcd26eaa7bbb280.md) · [TRADE_ANALYSIS_STRATEGY_RESEARCH](./research/arena-a257281c/TRADE_ANALYSIS_STRATEGY_RESEARCH_a257281c__sh-c556cf4def290906.md) · [OFFLINE_RESEARCH_AUDIT JSON](./research/arena-a257281c/OFFLINE_RESEARCH_AUDIT_a257281c__sh-75ffe9a334681f98.json)
+- `file_registry.json` regenerated deterministically (`savehumanity.ids.write_registry`): 1,446 → 1,510 files after merging latest main (incl. the 12 a257281c files + packs merged by parallel sessions), 0 unique-id collisions; registry-freshness test green.
+- `SUPREME_MASTER_RESEARCH_LINKS.md` regenerated via `scripts/build_master_links.py` (all 1,510 tracked files incl. the new pack, GitHub links + sha256 + unique ids); the two prior tail additions (3cd693a6, 909f6a0c) — dropped from main by a later regeneration — re-appended verbatim so no session links were lost.
+- Unfiltered suite on the final merged tree: **733 passed, 3 xfailed, 4 xpassed** (was 665 passed + 1 failed on main: the registry-freshness failure #148 reported — fixed by the rebuild). Caveat: main defect [#171](https://github.com/bendiggity33-byte/SaveHumanity/issues/171) (sh_5d9766f0 build test restamps committed artifacts with wall-clock timestamps) makes the suite non-idempotent — green in a single run from a clean tree (registry test collects before the mutator), staled only by the mutator itself. a257281c focused tests 18/18.
+
 ## Current status — branch `arena/385f96db-savehumanity` (2026-12-25) — price-series integrity
 
 - Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/87
