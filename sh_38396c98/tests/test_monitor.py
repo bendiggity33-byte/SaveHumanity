@@ -14,8 +14,8 @@ import pytest
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-from monitor import (POLICY, dedupe_by_date, evaluate, hashed_name,  # noqa: E402
-                     load_history, main, render_report)
+from monitor import (HISTORY_GLOB, POLICY, dedupe_by_date, evaluate,  # noqa: E402
+                     hashed_name, load_history, main, render_report)
 
 NOW = datetime(2026, 12, 26, 23, 0, 0, tzinfo=timezone.utc)
 
@@ -220,3 +220,21 @@ def test_policy_constants_match_prereg_draft():
     assert POLICY["min_sample_games"] == 40
     assert POLICY["stats_expiry_days"] == 90
     assert POLICY["reactivation_streak_days"] == 7
+
+
+# ------------------------------------------------- determinism (defect #183)
+
+def test_outputs_are_deterministic_for_identical_evidence():
+    history = [_rec(d) for d in ["2026-12-%02d" % d for d in range(1, 6)]]
+    by_date = dedupe_by_date(history)
+    s1 = evaluate(by_date, now=NOW)
+    r1 = render_report(s1, HISTORY_GLOB)
+    s2 = evaluate(by_date, now=NOW)
+    r2 = render_report(s2, HISTORY_GLOB)
+    assert r1 == r2
+    assert s1 == s2
+    assert "generated_at" not in r1
+    assert "As of newest evidence" in r1
+    # hashed filenames derive from content: identical content -> same name
+    assert hashed_name("tier-b-rolling-monitor", "md", r1) == \
+        hashed_name("tier-b-rolling-monitor", "md", r2)

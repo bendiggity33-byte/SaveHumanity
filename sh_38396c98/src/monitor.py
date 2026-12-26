@@ -11,6 +11,11 @@ Each record: {run_id, date, espn: {...}, br: {...}, agreement: None | {...}}.
 Records with agreement=None are honest no-comparison days (a source failed);
 they are logged, never counted as agreement or disagreement.
 
+Determinism (defect #183): outputs embed NO wall-clock stamps — "as of" is
+the newest run_id present in the evidence itself. Identical evidence history
+produces byte-identical snapshots, so the workflow only commits (and
+re-registers) when the evidence actually changed.
+
 This monitor operationalizes the PRE-REGISTERED Tier-B policy DRAFT
 (sh_9ff923da/policy/tier-b-prereg-policy__*.md). It does NOT activate
 anything: the Tier-B acceptance decision belongs to the pipeline owner
@@ -178,7 +183,11 @@ def evaluate(by_date: Dict[str, Optional[Dict[str, Any]]],
         "checks": checks,
         "state": state,
         "reason": reason,
-        "generated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        # NOTE: no wall-clock stamp in outputs. `now` is used ONLY for the
+        # 90-day expiry check (an evaluation input, not output content), so
+        # identical evidence yields byte-identical snapshots (defect #183:
+        # registry tests require commits to be deterministic + registered).
+        "as_of_newest_evidence": last_success_iso,
     }
 
 
@@ -217,7 +226,9 @@ def render_report(status: Dict[str, Any], history_path: Optional[str]) -> str:
         "",
         "- **State:** `%s`" % status["state"],
         "- **Reason:** %s" % status["reason"],
-        "- **Generated (UTC):** %s" % status["generated_at_utc"],
+        "- **As of newest evidence:** %s (outputs are deterministic: no "
+        "wall-clock stamps; the workflow run log carries the wall-clock)"
+        % (status["window"]["last_successful_comparison"] or "n/a"),
         "- **History file:** %s" % (history_path or "(none found)"),
         "",
         "## Measured rolling window",
