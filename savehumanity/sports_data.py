@@ -1,4 +1,4 @@
-# file-uid: 62eab8b99bf963f3 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 45e02a1996317ef9 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -414,6 +414,11 @@ def parse_official_finals_scoreboard(payload: dict) -> list[dict]:
 
 # --- ESPN UNOFFICIAL_FLAGGED fallback (works from cloud runners; never settlement truth) ---
 ESPN_NBA_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
+# NFL flagged appendix (verified shapes: cors.dev ESPN guide 2026 — site v2
+# scoreboard football/nfl; standings under /apis/v2/). Same events/competitions
+# shape as NBA; standings stat names (pointsFor/pointsAgainst) are ESPN-common.
+ESPN_NFL_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings"
+ESPN_NFL_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 ESPN_NBA_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_NBA_INJURIES_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
 

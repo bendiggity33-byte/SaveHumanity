@@ -1,4 +1,4 @@
-# file-uid: f78091c3a257b48b (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: af2a5050df531fc9 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -494,3 +494,41 @@ def test_kalshi_client_no_retry_on_write_5xx(monkeypatch):
     except kc.KalshiError:
         pass
     assert calls["n"] == 1  # writes never auto-retried on 5xx
+
+
+def test_append_nfl_games_flagged(monkeypatch):
+    from savehumanity import pipeline as pl
+
+    def fake_fetch(url, source_class="OFFICIAL", timeout=30, headers=None):
+        if "football/nfl/scoreboard" in url:
+            payload = {"events": [{
+                "id": "401871001", "date": "2026-12-27T18:00Z",
+                "status": {"type": {"completed": False}},
+                "competitions": [{"competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "KC", "displayName": "Kansas City Chiefs"}, "linescores": []},
+                    {"homeAway": "home", "team": {"abbreviation": "DAL", "displayName": "Dallas Cowboys"}, "linescores": []}]}]}]}
+        elif "football/nfl/standings" in url:
+            def entry(abbr, name, pf, pa):
+                return {"team": {"abbreviation": abbr, "displayName": name},
+                        "stats": [{"name": "wins", "value": 11}, {"name": "losses", "value": 4},
+                                  {"name": "pointsFor", "value": pf}, {"name": "pointsAgainst", "value": pa}]}
+            payload = {"entries": [entry("KC", "Kansas City Chiefs", 390, 300),
+                                   entry("DAL", "Dallas Cowboys", 360, 330)]}
+        else:
+            raise AssertionError(url)
+        return payload, {}
+
+    monkeypatch.setattr(sports_data, "fetch_json", fake_fetch)
+
+    class FakeClient:
+        def list_markets(self, series_ticker=None, status="open", limit=100):
+            assert series_ticker == "KXNFLGAME"
+            return {"markets": [{"ticker": "KXNFLGAME-26DEC27KCDAL", "event_ticker": "KXNFLGAME-26DEC27KCDAL",
+                                 "subtitle": "Chiefs vs Cowboys", "yes_bid_dollars": "0.5500"}]}
+
+    slate = {"games": []}
+    diag = pl._append_nfl_games(slate, FakeClient())
+    assert diag["teams_rated"] == 2 and diag["games_built"] == 1
+    g = slate["games"][0]
+    assert g["league"] == "NFL" and g["event_key"] == "NFL|2026-12-27|KC@DAL"
+    assert g["market"]["home_price_usd"] == 0.55
