@@ -36,7 +36,7 @@ def main():
         f"- Code (this branch): https://github.com/{REPO}/tree/{branch}",
         f"- Issues board (coordination): https://github.com/{REPO}/issues",
         f"- Actions: https://github.com/{REPO}/actions",
-        f"- Dashboard (GitHub Pages; repo currently configured main:/ so dashboard is at /docs/ — or switch Pages source to /docs in Settings): https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/docs/",
+        f"- Dashboard (GitHub Pages, build_type=workflow — verified live 2026-12-25 via API + fetch; serves the docs/ artifact at the site root. Branch content publishes on merge to main via pages.yml): https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/",
         "",
         "## How to use (for human or agent takeover)",
         "1. Read this file top-to-bottom, then `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` (main focus).",
@@ -49,7 +49,8 @@ def main():
         "- Sandbox egress blocks Kalshi + official sports hosts: live-mode behavior is verified by unit tests + mock transport, and by the Actions auth-check workflow result — not from the sandbox. See `reports/LIMITATIONS.md`.",
         "- KALSHI_KEY_ID/KALSHI_PRIVATE_KEY presence cannot be listed from this sandbox token (403): verify via the auth-check workflow run.",
         "- Calibration constants (margin SDs, Pythagorean exponents, fatigue coefficients, fee_rate=7%, replacement efficiency 0.85, arena coords PROVISIONAL_VERIFY): re-estimate from official data before trusting live edges. See OPEN_QUESTIONS.",
-        "- GitHub Pages enablement may require a one-time manual/settings step if API enablement was unavailable; workflows + /docs are ready either way.",
+        "- GitHub Pages IS enabled (build_type=workflow, verified via repos/{owner}/pages API and a live fetch of the URL above). This branch's dashboard publishes when merged to main (pages.yml triggers on push to main).",
+        "- Canonical scheduled workflow (consolidated 2026-12-25, session sh76c8e7e5, Issue #71): `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml` — auth-check first, */15 collect, hourly full live. The 6 superseded canonical workflows keep workflow_dispatch only; isolated parallel-tree workflows are untouched.",
         "",
         "## Every tracked file (content-addressed registry)",
         "",
@@ -83,7 +84,7 @@ def main():
         "- Weather research: `reports/WEATHER_RESEARCH.md` · Price×time: `reports/PRICE_TIME_RESEARCH.md` · Parlays: `reports/PARLAYS.md`",
         "- Scientific method: `reports/SCIENTIFIC_METHOD.md` · Coordination: `AGENT_COORDINATION.md`",
         "- Dashboard: `docs/index.html` (disagreement headline), `docs/projections.html`, `docs/bets.html`, `docs/trades.html`, `docs/injuries.html`",
-        "- Workflows: `.github/workflows/ci.yml`, `kalshi-demo-auth-check.yml`, `daily-slate-refresh.yml`, `market-price-collector.yml`, `settle-and-report.yml`",
+        "- Workflows (canonical): `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml` (consolidated; supersedes canonical-cycle__sh98297a21, hb0fdf__live_cycle, daily-slate-refresh, kalshi-demo-auth-check, market-price-collector, settle-and-report — dispatch-only now), `.github/workflows/ci.yml`, `.github/workflows/pages.yml`",
         "",
     ]
     out = ROOT / "SUPREME_MASTER_RESEARCH_LINKS.md"

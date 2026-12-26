@@ -116,6 +116,11 @@ CREATE TABLE IF NOT EXISTS player_game_stats (
   game_id TEXT NOT NULL, player_id TEXT NOT NULL, team TEXT, points REAL,
   source TEXT, verified INTEGER DEFAULT 0, retrieved_at REAL,
   PRIMARY KEY (game_id, player_id));
+CREATE TABLE IF NOT EXISTS market_resolutions (
+  ticker TEXT PRIMARY KEY, series_ticker TEXT, category TEXT, title TEXT,
+  result TEXT NOT NULL, close_time TEXT, settlement_ts TEXT,
+  source TEXT DEFAULT 'kalshi_demo', retrieved_at REAL);
+CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
 """
 
 

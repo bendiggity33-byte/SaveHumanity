@@ -25,6 +25,17 @@ from h265218fff19__kalshi_client import KalshiDemoClient  # noqa: E402
 from h7f5d7f159df__live_tracker import detect_jumps  # noqa: E402
 
 
+STATUS_PATH = ROOT / "data" / "live_tracker_status.json"
+
+
+def _emit(payload: dict) -> None:
+    """Print the run outcome and persist it so it is visible in the repo
+    even when Actions run logs are unavailable (logged in reports/LIMITATIONS.md)."""
+    payload = {**payload, "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    print(json.dumps(payload, indent=2))
+    STATUS_PATH.write_text(json.dumps(payload, indent=2) + "\n")
+
+
 def _load(key: str, default):
     p = data_path(key)
     try:
@@ -48,6 +59,19 @@ def _save_snapshot(event_id: str, price: float, ts: float | None = None) -> None
     data_path("market_snapshots").write_text(json.dumps(store, indent=2))
 
 
+def ws_auth_headers(client) -> dict:
+    """WebSocket handshake headers. Kalshi signs the WS path exactly as
+    '/trade-api/ws/v2'. Going through client._headers() would prefix the
+    REST base path and sign '/trade-api/v2/trade-api/ws/v2' -> HTTP 401
+    (the cause of the 2026-12-26 scheduled-run failures)."""
+    ts = int(time.time() * 1000)
+    return {
+        "KALSHI-ACCESS-KEY": client.key_id,
+        "KALSHI-ACCESS-TIMESTAMP": str(ts),
+        "KALSHI-ACCESS-SIGNATURE": client._sign(ts, "GET", "/trade-api/ws/v2"),
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=55.0)
@@ -56,12 +80,12 @@ def main() -> int:
 
     client = KalshiDemoClient()
     if client.simulated:
-        print(json.dumps({
+        _emit({
             "status": "skipped",
             "reason": "no KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
             "ws_url": KALSHI_DEMO_WS,
             "note": "Scheduled workflow injects secrets; local runs record the limitation only.",
-        }, indent=2))
+        })
         return 0
 
     try:
@@ -69,23 +93,23 @@ def main() -> int:
 
         import websockets
     except Exception as exc:
-        print(json.dumps({"status": "skipped", "reason": f"websockets unavailable: {exc}"}, indent=2))
+        _emit({"status": "skipped", "reason": f"websockets unavailable: {exc}"})
         return 0
 
     try:
         tickers = args.tickers or [m.get("ticker") for m in client.list_markets(limit=50).get("markets", []) if m.get("ticker")]
     except Exception as exc:  # record the limitation; never fail the cycle
-        print(json.dumps({"status": "skipped", "reason": f"demo REST market list failed: {type(exc).__name__}: {exc}"[:500]}, indent=2))
+        _emit({"status": "skipped", "reason": f"demo REST market list failed: {type(exc).__name__}: {exc}"[:500]})
         return 0
     if not tickers:
-        print(json.dumps({"status": "skipped", "reason": "no markets returned by demo API"}, indent=2))
+        _emit({"status": "skipped", "reason": "no markets returned by demo API"})
         return 0
 
     deadline = time.time() + args.minutes * 60
 
     async def run() -> int:
         count = 0
-        async for ws in websockets.connect(KALSHI_DEMO_WS, additional_headers=client._headers("GET", "/trade-api/ws/v2")):
+        async for ws in websockets.connect(KALSHI_DEMO_WS, additional_headers=ws_auth_headers(client)):
             await ws.send(json.dumps({"id": 1, "cmd": "subscribe", "params": {"channels": ["ticker"], "market_tickers": tickers[:50]}}))
             while time.time() < deadline:
                 try:
@@ -103,7 +127,7 @@ def main() -> int:
     try:
         count = asyncio.run(run())
     except Exception as exc:  # e.g. HTTP 401 on WebSocket handshake; keep the cycle alive
-        print(json.dumps({"status": "skipped", "reason": f"demo WebSocket failed: {type(exc).__name__}: {exc}"[:500], "ws_url": KALSHI_DEMO_WS}, indent=2))
+        _emit({"status": "skipped", "reason": f"demo WebSocket failed: {type(exc).__name__}: {exc}"[:500], "ws_url": KALSHI_DEMO_WS})
         return 0
     series = _load("market_snapshots", {"series": {}}).get("series", {})
     jumps = detect_jumps(series)
@@ -112,7 +136,7 @@ def main() -> int:
     store["jumps"] = jumps
     store["updated_at"] = time.time()
     jump_path.write_text(json.dumps(store, indent=2))
-    print(json.dumps({"status": "ok", "snapshots": count, "markets": len(series), "jumps": len(jumps)}, indent=2))
+    _emit({"status": "ok", "snapshots": count, "markets": len(series), "jumps": len(jumps)})
     return 0
 
 
