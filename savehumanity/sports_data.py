@@ -1,4 +1,4 @@
-# file-uid: 81757724e59f96ef (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 5176474e9f944395 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -709,6 +709,7 @@ def parse_prop_market(market: dict) -> dict | None:
                 pass
     out["yes_price_usd"] = price
     out["subtitle"] = market.get("subtitle") or market.get("yes_sub_title") or ""
+    out["title"] = market.get("title") or market.get("yes_sub_title") or ""
     out["event_ticker"] = market.get("event_ticker") or ""
     return out
 
@@ -791,10 +792,12 @@ def parse_espn_roster(payload: dict) -> list[dict]:
     out = []
     _seen_ids = set()
     for a in found:
+        if isinstance(a.get("athlete"), dict):  # roster entries may wrap the athlete
+            a = {**a["athlete"], **{k: v for k, v in a.items() if k != "athlete"}}
         if str(a.get("id") or "") in _seen_ids:
             continue
         _seen_ids.add(str(a.get("id") or ""))
-        name = a.get("displayName") or a.get("fullName") or ""
+        name = a.get("displayName") or a.get("fullName") or a.get("name") or ""
         jersey = a.get("jersey")
         out.append({"id": str(a.get("id") or ""), "name": str(name),
                     "jersey": int(jersey) if str(jersey).isdigit() else None})

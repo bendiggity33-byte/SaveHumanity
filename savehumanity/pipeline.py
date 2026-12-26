@@ -1,4 +1,4 @@
-# file-uid: 575d0dd06bb978e3 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: a49feb4427a190b1 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -959,8 +959,14 @@ def _surname_key(name: str) -> str:
 
 def _subtitle_player_name(pm: dict) -> str:
     """Kalshi prop subtitle/title carries 'Player Name: 50+ stat' — name before ':'."""
-    sub = str(pm.get("subtitle") or "")
-    return sub.split(":", 1)[0].strip() if ":" in sub else ""
+    for src in (pm.get("subtitle"), pm.get("title")):
+        sub = str(src or "")
+        if ":" in sub:
+            name = sub.split(":", 1)[0].strip()
+            # titles may lead with the prop ("Baker Mayfield passing yards: ...") — keep only plain names
+            if name and len(name.split()) <= 4 and not any(ch.isdigit() for ch in name):
+                return name
+    return ""
 
 
 def _match_athlete(idx: dict, code, jersey, subtitle_name: str):
@@ -969,8 +975,14 @@ def _match_athlete(idx: dict, code, jersey, subtitle_name: str):
         for (kind, val), a in idx.items():
             if kind == "name" and val == subtitle_name.lower():
                 return a
+    if subtitle_name:
+        sk = _surname_key(subtitle_name)
+        if sk:
+            a = idx.get(("surname", sk))
+            if a:
+                return a
     if jersey is not None:
-        a = idx.get(("jersey", jersey))
+        a = idx.get(("jersey", jersey)) or idx.get(("jersey", str(jersey)))
         if a:
             return a
     if code:
@@ -1009,6 +1021,11 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
     _season_end = _now.year + 1 if _now.month >= 7 else _now.year
     prior_season_year = _season_end - 1  # ESPN gamelog ?season= semantics vary by league; fail-soft
     diag["skipped_injured"] = 0
+    per_league: dict[str, dict] = {}
+    def _pl(lg):
+        return per_league.setdefault(lg, {"teams_requested": 0, "team_ids_missing": [],
+            "rosters_fetched": 0, "roster_sizes": [], "players_matched": 0,
+            "gamelogs_fetched": 0, "props_modeled": 0})
     by_player: dict[tuple, list] = {}
     for g in slate.get("games", []):
         for pm in g.get("raw_prop_markets", []):
@@ -1028,11 +1045,16 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
             team_ids_by_league[lg] = sports_data.parse_espn_team_ids(tp)
         except Exception as e:
             diag["errors"].append(f"teams {lg}: {str(e)[:100]}")
+    _tid_alias = {"WSH": "WAS", "WAS": "WSH", "LV": "LVR", "LVR": "LV",
+                  "LAR": "LA", "LA": "LAR", "JAX": "JAC", "JAC": "JAX"}
     idx_by_league_team: dict[tuple, dict] = {}
     for lg, team in {(k[0], k[1]) for k in by_player if k[1]}:
+        _pl(lg)["teams_requested"] += 1
         urls = _LEAGUE_ESPN.get(lg)
-        tid = (team_ids_by_league.get(lg) or {}).get(str(team).upper())
+        _ids = team_ids_by_league.get(lg) or {}
+        tid = _ids.get(str(team).upper()) or _ids.get(_tid_alias.get(str(team).upper(), ""))
         if not urls or not tid:
+            _pl(lg)["team_ids_missing"].append(str(team))
             continue
         try:
             rp, _ = sports_data.fetch_json(urls[1].format(team_id=tid),
@@ -1042,6 +1064,8 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
             continue
         roster = sports_data.parse_espn_roster(rp)
         diag["rosters_fetched"] += 1
+        _pl(lg)["rosters_fetched"] += 1
+        _pl(lg)["roster_sizes"].append(len(roster))
         idx: dict = {}
         for a in roster:
             if a["jersey"] is not None:
@@ -1057,6 +1081,7 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
         athlete = _match_athlete(idx, code, jersey, sub_name)
         if athlete:
             matched.append((lg, athlete, listings))
+            _pl(lg)["players_matched"] += 1
     diag["players_matched"] = len(matched)
     matched.sort(key=lambda t: (t[0] == "NFL", -len(t[2])))  # NBA first; most-listed first under cap
     out_now = {str(inj.get("player")) for g in slate.get("games", [])
@@ -1086,6 +1111,7 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
             continue
         rows = sports_data.parse_espn_gamelog(gp)
         diag["gamelogs_fetched"] += 1
+        _pl(lg)["gamelogs_fetched"] += 1
         prior_rows: list[dict] = []
         try:  # prior-season gamelog for career shrinkage blend (fail-soft)
             pp, _ = sports_data.fetch_json(
@@ -1133,6 +1159,10 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
                 "input_games": inp["games"], "input_source": "ESPN_FLAGGED",
                 "prior_season_avg": inp.get("prior_season_avg")})
             diag["props_modeled"] += 1
+            _pl(lg)["props_modeled"] += 1
+    for _d in per_league.values():
+        _d["team_ids_missing"] = _d["team_ids_missing"][:8]
+    diag["per_league"] = per_league
     diag["errors"] = diag["errors"][:10]
     return diag
 

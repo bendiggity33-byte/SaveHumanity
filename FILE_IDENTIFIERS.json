@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "015d4a25913ff1b0"
+      "uid": "083e32836aadb937"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -266,8 +266,8 @@
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 84273,
-      "uid": "575d0dd06bb978e3"
+      "bytes": 85697,
+      "uid": "a49feb4427a190b1"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
@@ -290,8 +290,8 @@
       "uid": "6b13d3672141922d"
     },
     "savehumanity/sports_data.py": {
-      "bytes": 42907,
-      "uid": "81757724e59f96ef"
+      "bytes": 43169,
+      "uid": "5176474e9f944395"
     },
     "savehumanity/strategies.py": {
       "bytes": 6691,
