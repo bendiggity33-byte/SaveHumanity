@@ -364,6 +364,10 @@ class KalshiClient:
             if count <= 0 or snapped <= 0 or snapped >= 1:
                 raise KalshiError("invalid count/price for Kalshi contracts (dollars 0..1)")
         elif yes_price_cents is not None:
+            # Issue #111: whole cents only. A float such as 54.5 would be sent as
+            # "0.5450", which is off the grid for 1c markets (invalid_price).
+            if isinstance(yes_price_cents, bool) or not isinstance(yes_price_cents, int):
+                raise KalshiError("invalid price: yes_price_cents must be a whole-cent integer (#111)")
             if count <= 0 or not (1 <= yes_price_cents <= 99):
                 raise KalshiError("invalid count/price for Kalshi contracts (cents 1..99)")
             price_str = f"{yes_price_cents / 100.0:.4f}"

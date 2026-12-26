@@ -133,7 +133,7 @@ def test_leg_code_and_rfc3339_helpers():
     assert ms._leg_code("KXNBAGAME-26DEC25PHILAL-LAL", "KXNBAGAME-26DEC25PHILAL") == "LAL"
     assert ms._leg_code(EV, EV) is None            # bare event ticker is not a leg
     assert ms._leg_code("WEIRD", EV) is None
-    assert ms._iso_to_epoch("2026-12-27T21:30:00Z") > time.time()
+    assert ms._iso_to_epoch("2099-01-01T00:00:00Z") > time.time()  # far future: must not expire with the clock
     assert ms._iso_to_epoch(None) is None
     assert ms._iso_to_epoch("not-a-date") is None
 

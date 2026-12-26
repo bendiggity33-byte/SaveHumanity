@@ -111,6 +111,7 @@ def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
         "status,entry_reason,placed_at,source) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
         (f"coid-{ticker}", ticker, side, contracts, entry, 1.0, "SH-STRAT-001-fullgame-dual-estimator-v2",
          status, "test entry", time.time(), "kalshi_demo"))
+    conn.execute("UPDATE trades SET kalshi_order_id='KOID-FIXTURE' WHERE id=?", (cur.lastrowid,))  # sent order (#109)
     conn.commit()
     return cur.lastrowid
 
