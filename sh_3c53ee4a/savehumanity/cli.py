@@ -585,7 +585,7 @@ def cmd_live_slate(args) -> int:
     # audit-visible evidence must be a committed JSON (workflow adds runtime/).
     try:
         (RUNTIME / "findings.json").write_text(
-            json.dumps(store.findings(), indent=1, default=str)[:200000], encoding="utf-8")
+            json.dumps(store.findings()[-500:], indent=1, default=str), encoding="utf-8")
     except Exception as e:
         print(f"findings export failed: {e}")
     store.close()
@@ -762,12 +762,14 @@ def cmd_weather_track(_args) -> int:
             cursor = payload.get("cursor")
             if not cursor:
                 break
+        # Discovery stages are ISOLATED (turn-8): a 429/failure in one stage
+        # (e.g. GET /events) must not kill series pulls or settled pulls.
         # Category/series live on EVENTS, not market list rows (verified
         # 2026-12-25: markets category empty x1000; events carry both fields
         # but list view does not nest markets -> fetch event details).
+        seen_t = {q.ticker for q in markets}
         try:
             from .engine.weather_live import event_looks_weather
-            seen_t = {q.ticker for q in markets}
             ev_payload = client.list_events(limit=100)
             # Category-filtered pass surfaces city-temperature series that
             # sit beyond the first generic page.
@@ -801,29 +803,6 @@ def cmd_weather_track(_args) -> int:
                                   f"merged_events={len(ev_payload['events'])}")
             except Exception as e:
                 store.log_finding(now_iso(), "weather_track_pagination_failure", str(e))
-            # Direct series pulls for known city-temperature series codes.
-            for series in ("KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHLAX", "KXLOWNY"):
-                try:
-                    sp = client.list_markets(series_ticker=series, limit=20)
-                    for q in normalize_markets(sp):
-                        if q.ticker not in seen_t:
-                            markets.append(q)
-                            seen_t.add(q.ticker)
-                    store.log_finding(now_iso(), "weather_track_series_pull",
-                                      f"series={series} markets={len(sp.get('markets', []) or [])}")
-                except Exception as e:
-                    store.log_finding(now_iso(), "weather_track_series_failure", f"{series}: {e}")
-            # Settled pulls: outcome resolution ONLY (G5 OOS join + sealed-pick
-            # settlement). Kept OUT of the tracking scan (no lookahead rows).
-            settled_quotes = []
-            for series in ("KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHLAX", "KXLOWNY"):
-                try:
-                    sp = client.list_markets(series_ticker=series, status="settled", limit=50)
-                    settled_quotes.extend(normalize_markets(sp))
-                    store.log_finding(now_iso(), "weather_track_series_settled_pull",
-                                      f"series={series} markets={len(sp.get('markets', []) or [])}")
-                except Exception as e:
-                    store.log_finding(now_iso(), "weather_track_series_settled_failure", f"{series}: {e}")
             seen_t = {q.ticker for q in markets}
             ev_keys = sorted(ev_payload.get("events", [{}])[0].keys()) if ev_payload.get("events") else []
             weather_events = [ev for ev in (ev_payload.get("events", []) or []) if event_looks_weather(ev)]
@@ -854,6 +833,32 @@ def cmd_weather_track(_args) -> int:
                               f"added_markets={added} markets_now={len(markets)}")
         except Exception as e:
             store.log_finding(now_iso(), "weather_track_events_failure", str(e))
+        # Stage B: series discovery (isolated try) — open pulls feed tracking;
+        # settled pulls feed ONLY outcome resolution (G5 join + settlements).
+        try:
+            seen_t = {q.ticker for q in markets}
+            for series in ("KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHLAX", "KXLOWNY"):
+                try:
+                    sp = client.list_markets(series_ticker=series, limit=20)
+                    for q in normalize_markets(sp):
+                        if q.ticker not in seen_t:
+                            markets.append(q)
+                            seen_t.add(q.ticker)
+                    store.log_finding(now_iso(), "weather_track_series_pull",
+                                      f"series={series} markets={len(sp.get('markets', []) or [])}")
+                except Exception as e:
+                    store.log_finding(now_iso(), "weather_track_series_failure", f"{series}: {e}")
+            settled_quotes = []
+            for series in ("KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHLAX", "KXLOWNY"):
+                try:
+                    sp = client.list_markets(series_ticker=series, status="settled", limit=50)
+                    settled_quotes.extend(normalize_markets(sp))
+                    store.log_finding(now_iso(), "weather_track_series_settled_pull",
+                                      f"series={series} markets={len(sp.get('markets', []) or [])}")
+                except Exception as e:
+                    store.log_finding(now_iso(), "weather_track_series_settled_failure", f"{series}: {e}")
+        except Exception as e:
+            store.log_finding(now_iso(), "weather_track_series_stage_failure", str(e))
     except Exception as e:
         store.log_finding(now_iso(), "weather_track_poll_failure", str(e))
         print(f"weather-track: Kalshi poll unavailable ({e}); nothing to track this run")
@@ -881,7 +886,7 @@ def cmd_weather_track(_args) -> int:
         print(f"Wrote reports/{rname}")
         try:
             (RUNTIME / "findings.json").write_text(
-                json.dumps(store.findings(), indent=1, default=str)[:200000], encoding="utf-8")
+                json.dumps(store.findings()[-500:], indent=1, default=str), encoding="utf-8")
         except Exception as e2:
             print(f"findings export failed: {e2}")
         store.close()
@@ -1081,7 +1086,7 @@ def cmd_weather_track(_args) -> int:
     print(f"Wrote reports/{rname}")
     try:
         (RUNTIME / "findings.json").write_text(
-            json.dumps(store.findings(), indent=1, default=str)[:200000], encoding="utf-8")
+            json.dumps(store.findings()[-500:], indent=1, default=str), encoding="utf-8")
     except Exception as e:
         print(f"findings export failed: {e}")
     store.close()

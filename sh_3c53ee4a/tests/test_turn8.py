@@ -76,5 +76,56 @@ class TestPendingSettlements(unittest.TestCase):
         self.assertEqual([p["ticker"] for p in out], ["A"])
 
 
+class TestRateLimitRetry(unittest.TestCase):
+    def _client(self, responses):
+        from savehumanity.config import Config
+        from savehumanity.kalshi.client import KalshiDemoClient, KalshiError
+        calls = {"n": 0}
+        seq = list(responses)
+        def fake(method, url, headers, payload):
+            calls["n"] += 1
+            return seq.pop(0) if seq else (200, b"{}")
+        return KalshiDemoClient(Config(), transport=fake), calls, KalshiError
+
+    def test_get_429_retried_then_succeeds(self):
+        import savehumanity.kalshi.client as kc
+        orig_sleep = kc.time.sleep
+        kc.time.sleep = lambda s: None
+        try:
+            client, calls, _ = self._client([(429, b"slow down"), (429, b"slow down"), (200, b'{"markets": []}')])
+            out = client.list_markets(limit=1)
+            self.assertEqual(out, {"markets": []})
+            self.assertEqual(calls["n"], 3)
+        finally:
+            kc.time.sleep = orig_sleep
+
+    def test_post_429_never_retried(self):
+        import savehumanity.kalshi.client as kc
+        from savehumanity.config import Config
+        orig_sleep = kc.time.sleep
+        kc.time.sleep = lambda s: None
+        try:
+            client, calls, KalshiError = self._client([(429, b"slow down")])
+            with self.assertRaises(KalshiError):
+                # auth=False isolates the retry guard (signing needs a real key,
+                # covered by test_kalshi_and_ledger's order-path tests).
+                client._request("POST", "/portfolio/events/orders", auth=False, body={})
+            self.assertEqual(calls["n"], 1)
+        finally:
+            kc.time.sleep = orig_sleep
+
+    def test_get_429_exhaustion_raises(self):
+        import savehumanity.kalshi.client as kc
+        orig_sleep = kc.time.sleep
+        kc.time.sleep = lambda s: None
+        try:
+            client, calls, KalshiError = self._client([(429, b"x"), (429, b"x"), (429, b"x")])
+            with self.assertRaises(KalshiError):
+                client.list_markets(limit=1)
+            self.assertEqual(calls["n"], 3)  # 1 initial + 2 retries, then fail loud
+        finally:
+            kc.time.sleep = orig_sleep
+
+
 if __name__ == "__main__":
     unittest.main()

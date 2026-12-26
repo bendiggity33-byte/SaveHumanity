@@ -19,6 +19,7 @@ This client refuses any non-demo host at construction (config guard).
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -64,17 +65,27 @@ class KalshiDemoClient:
             headers.update(__import__("savehumanity.kalshi.signing", fromlist=["build_auth_headers"])
                            .build_auth_headers(self.cfg.key_id, self._key, method, sign_path, epoch_ms()))
         payload = json.dumps(body).encode("utf-8") if body is not None else None
-        if self._transport is not None:
-            status, raw = self._transport(method, url, headers, payload)
-        else:
+
+        def _send_once():
+            if self._transport is not None:
+                return self._transport(method, url, headers, payload)
             req = urllib.request.Request(url, data=payload, headers=headers, method=method)
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                    status, raw = resp.status, resp.read()
+                    return resp.status, resp.read()
             except urllib.error.HTTPError as e:
-                status, raw = e.code, e.read()
+                return e.code, e.read()
             except urllib.error.URLError as e:
                 raise KalshiError(f"Network failure reaching Kalshi demo API: {e}") from e
+
+        status, raw = _send_once()
+        # Rate-limit backoff for idempotent GETs only (429 observed live on
+        # GET /events, run 52013851236). POSTs are NEVER auto-retried above.
+        _attempt = 0
+        while status == 429 and method == "GET" and _attempt < 2:
+            _attempt += 1
+            time.sleep(2 * _attempt)
+            status, raw = _send_once()
         text = raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) else str(raw)
         if status >= 400:
             raise KalshiError(f"Kalshi demo API {method} {path} -> HTTP {status}", status=status, body=text)
