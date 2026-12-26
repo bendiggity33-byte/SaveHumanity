@@ -219,9 +219,12 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     _record_price_ticks(conn, kalshi_client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
+        move_diag: dict = {}
         moves = detect_moves(conn, threshold_usd=cfg.move_alert_usd,
-                             news_fetcher=(lambda t: google_news_rss(t)) if mode == "live" else None)
+                             news_fetcher=(lambda t: google_news_rss(t)) if mode == "live" else None,
+                             diag=move_diag)
         summary["price_moves_flagged"] = len(moves)
+        summary["price_move_scan"] = move_diag
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
 
@@ -290,12 +293,25 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
     _record_price_ticks(conn, client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
+        move_diag: dict = {}
         moves = detect_moves(conn, threshold_usd=cfg.move_alert_usd,
-                             news_fetcher=lambda t: google_news_rss(t))
+                             news_fetcher=lambda t: google_news_rss(t), diag=move_diag)
         summary["price_moves_flagged"] = len(moves)
+        summary["price_move_scan"] = move_diag
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
-    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"]})
+    # DB-size guard (session sh20e0bddf): duplicate-tick compaction + prune +
+    # VACUUM keeps data/savehumanity.db under GitHub's 100MiB committed-file
+    # limit (at 99.76MiB every artifact push was rejected). Self-healing here
+    # so scheduled cycles recover without operator action.
+    try:
+        from .price_tracker import maybe_compact_db
+        _db_file = conn.execute("PRAGMA database_list").fetchone()[2]
+        summary["db_compaction"] = maybe_compact_db(conn, _db_file)
+    except Exception as e:
+        summary["errors"].append(f"db compaction: {e}")
+    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"],
+                                       "db_compaction": summary.get("db_compaction")})
     from .ids import write_registry
     write_registry(Path(artifact_root) if artifact_root else ROOT)
     conn.close()
@@ -701,13 +717,28 @@ def _seed_weather_demo(conn, seed):
 
 
 def _record_price_ticks(conn, kalshi_client, summary):
-    from .price_tracker import record_tick
-    markets = rows(conn, "SELECT ticker,close_time,source,yes_bid,yes_ask,last_price FROM markets")
+    """Record one price tick per market that actually has a live quote.
+
+    Fixed 2026-12-25: this used to tick EVERY row in `markets`, including the
+    5,000+ contracts whose book is empty (bid 0 / ask 0 or bid 0 / ask 100).
+    Averaging those produced mid prices of $0.00 and $0.50 that never traded —
+    39,461 of 39,967 stored ticks were dead-book noise, which poisoned both the
+    time-price series and the >= $0.10 move feed. Dead-book contracts are now
+    counted (for a liquidity statistic) instead of written as prices.
+    """
+    from .price_tracker import is_live_book, record_tick
+    markets = rows(conn, "SELECT ticker,close_time,source,yes_bid,yes_ask,last_price,open_interest FROM markets")
+    recorded = skipped = 0
     for m in markets:
+        if not is_live_book(m["yes_bid"], m["yes_ask"]):
+            skipped += 1
+            continue
         src = "seed_synthetic" if m["source"] == "SEED_SYNTHETIC" else "kalshi_demo"
         record_tick(conn, m["ticker"], yes_bid=m["yes_bid"], yes_ask=m["yes_ask"],
                     last_price=m["last_price"], close_time=m["close_time"], source=src)
-    summary["price_ticks_recorded"] = len(markets)
+        recorded += 1
+    summary["price_ticks_recorded"] = recorded
+    summary["price_ticks_skipped_no_book"] = skipped
 
 
 def _oos_evaluation(conn, cfg):
@@ -829,13 +860,23 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
                        "provenance gate will fail; projections only",
                        "retry from Actions; check stats.nba.com blocking/headers", status="open")
         summary["errors"].append(f"official NBA ingest: {e}")
-    # Injury report blob (best-effort): store the official page/PDF payload
-    # verbatim with timestamp; parsed row diffs use diff_injuries().
+    # Injury report (best-effort): the official URL is an HTML landing page
+    # (DEFECT #134) — resolve the real ak-static PDF behind it, verify %PDF
+    # magic, then store content-addressed with revision+retrieval times.
+    # HTML landings are stored honestly as .html, never as '*.pdf'.
     try:
-        from .sports_data import OFFICIAL_SOURCES, fetch_bytes, store_injury_report
-        blob = fetch_bytes(OFFICIAL_SOURCES["nba_injuries_pdf"])
-        stored = store_injury_report(blob, OFFICIAL_SOURCES["nba_injuries_pdf"], conn, league="NBA")
+        from .sports_data import OFFICIAL_SOURCES, fetch_latest_injury_pdf, store_injury_report
+        resolved = fetch_latest_injury_pdf(OFFICIAL_SOURCES["nba_injuries_pdf"])
+        stored = store_injury_report(resolved["blob"], resolved["source_url"], conn,
+                                     league="NBA", report_time=resolved.get("revision_time"))
         summary["injury_report_stored"] = stored["path"]
+        summary["injury_content_kind"] = resolved["content_kind"]
+        summary["injury_revision_time"] = resolved.get("revision_time")
+        if resolved["content_kind"] != "pdf":
+            log_limitation(conn, "injuries",
+                           "official landing page contained no resolvable injury PDF URL; HTML landing archived as .html",
+                           "injury PDF diffing stalls until NBA page shape changes or a PDF URL resolves",
+                           "re-probe __NEXT_DATA__ shape; see scripts/probe_cdn_nba__sh3cd693a6.py pattern", status="open")
     except Exception as e:
         log_limitation(conn, "injuries", f"official injury report fetch failed: {e}",
                        "injury freshness relies on last stored report",

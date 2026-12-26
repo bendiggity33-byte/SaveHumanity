@@ -1,0 +1,32 @@
+{
+  "strategy_id": "SH-STRAT-MOMENTUM-TIGHT-SPREAD-v1-sh5d9766f0",
+  "status": "PRE_REGISTERED_FROZEN_NO_LIVE_ORDERS_YET",
+  "frozen_at_utc": "2026-12-26T21:30:00Z",
+  "session_id": "arena/5d9766f0-savehumanity",
+  "hypothesis": "After controlling for wide-spread quote-pulling (spread <= $0.05), live two-sided Kalshi mid-price moves |delta_mid| >= $0.02 exhibit short-horizon continuation/drift rather than mean reversion.",
+  "in_sample_discovery_evidence": {
+    "source": "data/savehumanity.db price_ticks (23,327 live two-sided ticks, 2026-12-25..2026-12-26)",
+    "tight_le_05_ge_02": {"n": 135, "mean_next_over_move": 0.3632, "t_stat": 2.27, "reversion_rate": 0.462},
+    "ultra_tight_le_02_ge_02": {"n": 49, "mean_next_over_move": 0.7934, "t_stat": 2.37, "reversion_rate": 0.333},
+    "control_unconditioned_ge_05": {"n": 192, "mean_next_over_move": -0.2717, "t_stat": -3.82, "reversion_rate": 0.621},
+    "caveat": "DISCOVERY ONLY — small n, overlapping windows, multiple testing; requires untouched OOS verification (>= 300 independent events) before any live demo sizing."
+  },
+  "signal": {
+    "entry_condition": "0 < yes_bid <= yes_ask < 1 AND spread <= 0.05 (at t-1 and t) AND abs(mid_t - mid_{t-1}) >= 0.02 AND abs(mid_t - mid_{t-1}) <= 0.15",
+    "direction": "follow sign(mid_t - mid_{t-1}) via passive limit order within bid/ask",
+    "exit_rule": "hold for fixed horizon (15-min poll step or 30-min) OR exit on spread widening > $0.10 OR hold to official settlement if game starts within 15 min",
+    "min_price_usd": 0.05,
+    "max_price_usd": 0.95
+  },
+  "universe": ["KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL", "KXNFLGAME", "KXNCAAFGAME", "KXDIESELD", "KXRAINSHARD2"],
+  "risk_policy": {
+    "mode": "KALSHI_DEMO_ONLY_NEVER_REAL_MONEY",
+    "max_units_per_event": 0.25,
+    "one_unit_pct_bankroll": 0.01,
+    "max_contracts_hard_cap": 100,
+    "min_validation_gate_pass_ratio": 0.75,
+    "require_hard_gates": ["PROVENANCE", "RISK_LIMITS", "TICK_VALID_PRICE", "NON_GEO_RESTRICTED"],
+    "exclude_synthetic_from_pnl": true
+  },
+  "settlement_rule": "Official Kalshi market settlement result (yes/no) or verified midpoint mark-to-market at fixed OOS horizon, net of verified taker/maker fee schedule (Issue #23)."
+}

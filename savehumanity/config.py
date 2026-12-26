@@ -42,6 +42,12 @@ class Config:
     # exit discipline (pre-registered in v2 specs; see exits.py). Evaluated
     # every cycle for every open position; first matching rule wins.
     exit_hard_stop_fraction: float = 0.50   # held-side price <= 50% of entry -> EXIT
+    # v3 amendment (session sh20e0bddf, evidence: trade 1 exited $0.02->$0.01
+    # for -$1.25 while EV_now was still +$0.250): the percentage hard stop
+    # additionally requires an absolute adverse move of at least this many
+    # dollars, so one-cent penny noise can never force an exit by itself.
+    # Applies only to sub-$0.10 entries in practice (50% of >=$0.10 is >=$0.05).
+    exit_hard_stop_min_adverse_usd: float = 0.05
     exit_stop_loss_usd: float = 0.10        # adverse move >= $0.10 (same threshold as jump alerts) -> EXIT
     exit_take_profit_usd: float = 0.30      # favorable move >= $0.30 -> EXIT (lock in; re-entry must re-pass gates)
     exit_take_profit_price: float = 0.90    # held-side price >= $0.90 -> EXIT regardless of entry
@@ -62,6 +68,30 @@ class Config:
     max_market_spread_usd: float = 0.06
     min_market_open_interest: int = 50
     max_event_exposure_fraction: float = 0.20
+    # Decided-event refusal (session 0a49a1c5, 2026-12-26). A demo event whose
+    # book already prices one club at >= this YES bid (equivalently the other
+    # club's YES ask <= 1 - this) has been decided on the exchange even when
+    # its close_time is still in the future. Live cycle 2026-12-26T00:45Z
+    # bought 125 LAL YES at $0.02 while PHI was quoted bid 0.99/ask 1.00.
+    slate_decided_price_usd: float = 0.95
+    # A demo event whose date (from the event ticker) is before today is
+    # refused: a stale slate row must never be ordered. Off only for replays.
+    slate_allow_past_event_dates: bool = False
+    # Slate-only hard gates: AGREEMENT is hard here (the live incident passed
+    # 9/10 gates with a 0.52 estimator disagreement). The global
+    # ``hard_gates`` tuple, used by the sports profile, is unchanged.
+    slate_hard_gates: tuple = ("PROVENANCE", "RISK_LIMITS", "AGREEMENT")
+    # Edge sanity (a0e84508): audit of the demo ledger found a 2-cent NBA
+    # contract entered with model 26% vs ask 2% (gap 0.24, EV 0.24/contract)
+    # that passed 9/10 gates because EDGE/EV were soft. A gap this large means
+    # the model, not the market, is wrong; sub-10-cent asks carry tick-size
+    # noise (one tick is a 50% move, which trips the 50% hard stop instantly).
+    min_entry_price_usd: float = 0.10
+    max_model_market_gap: float = 0.20
+    # Market-slate (SH-STRAT-005) path: these gates are HARD, i.e. a bet
+    # without a positive, sane, non-noise edge can never be executed even if
+    # 8 of 10 gates pass. The main pipeline keeps hard_gates unchanged.
+    market_hard_gates: tuple = ("PROVENANCE", "RISK_LIMITS", "EDGE_VS_MARKET", "EDGE_EV")
     # simulation
     n_simulations: int = 20_000
     rng_seed: int = 20261225

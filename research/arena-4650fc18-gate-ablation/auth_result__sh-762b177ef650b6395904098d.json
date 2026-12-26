@@ -1,0 +1,49 @@
+{
+  "authenticated": true,
+  "balance_payload_keys": [
+    "balance",
+    "balance_breakdown",
+    "balance_dollars",
+    "portfolio_value",
+    "portfolio_value_dollars",
+    "updated_ts"
+  ],
+  "error": "",
+  "error_type": "",
+  "exchange_status_ok": true,
+  "exchange_status_payload_keys": [
+    "exchange_active",
+    "exchange_index_statuses",
+    "intra_exchange_transfers_active",
+    "trading_active"
+  ],
+  "http_status": null,
+  "orders_placed": 0,
+  "read_only_endpoints": [
+    "GET /portfolio/balance",
+    "GET /exchange/status"
+  ],
+  "secrets_present": true,
+  "ts_utc": "2026-12-26T21:25:45.836586Z",
+  "workflow_run_id": 52010874441,
+  "workflow_run_url": "https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52010874441",
+  "workflow_head_sha": "36b30e9c110cdec1e13de44aecab32c9102946f2",
+  "artifact_id": 17936149382,
+  "coordination_comment_id": 8103646324,
+  "balance_values_included": false,
+  "credentials_included": false,
+  "failed_attempts": [
+    {
+      "workflow_run_id": 52010375433,
+      "error_type": "ModuleNotFoundError",
+      "error": "No module named 'savehumanity'",
+      "resolved_by": "standalone script repository-root import path fix"
+    },
+    {
+      "workflow_run_id": 52010530066,
+      "error_type": "validation_failed_after_probe",
+      "error": "sanitized result existed but authentication had not succeeded; artifact download also blocked by sandbox egress",
+      "resolved_by": "import fix and sanitized issue-comment logging"
+    }
+  ]
+}
