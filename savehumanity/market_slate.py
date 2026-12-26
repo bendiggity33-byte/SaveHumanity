@@ -41,6 +41,7 @@ import json
 import math
 import random
 import time
+from dataclasses import replace
 
 from .config import Config
 from .db import log_limitation, rows
@@ -272,6 +273,13 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
         if close_ts <= time.time():
             skip("event already closed")
             continue
+        if event_date_is_past(parsed["date"], cfg):
+            skip("event date already past")
+            continue
+        why = decided_reason([sides[c] for c in codes], cfg)
+        if why:
+            skip("event already decided on the book")
+            continue
 
         game_id = f"MK-{event_ticker}"
         # The market data cannot tell us which club is home, so the slate is
@@ -295,6 +303,45 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
         conn.commit()
         created += 1
     return {"created": created, "skipped": skipped, "reasons": reasons}
+
+
+def decided_reason(legs, cfg: Config) -> str | None:
+    """Why this event's quotes say it is already decided, or None.
+
+    A two-leg moneyline whose book prices one club at >= ``slate_decided_price_usd``
+    (or whose other club's ask is <= 1 - that) has been decided on the exchange,
+    whatever its ``close_time`` says. Refusing it is a precondition, not a gate
+    that can be out-voted by the other nine.
+    """
+    thr = float(cfg.slate_decided_price_usd)
+    for leg in legs:
+        bid, ask = leg.get("yes_bid"), leg.get("yes_ask")
+        if bid is not None and float(bid) >= thr:
+            return f"{leg['ticker']} yes_bid {float(bid):.2f} >= {thr:.2f} (decided on the book)"
+        if ask is not None and float(ask) <= 1.0 - thr:
+            return f"{leg['ticker']} yes_ask {float(ask):.2f} <= {1.0 - thr:.2f} (decided on the book)"
+    return None
+
+
+def event_date_is_past(iso_date: str | None, cfg: Config) -> bool:
+    """True when the event-ticker date is before today (UTC). Lexical ISO compare."""
+    if cfg.slate_allow_past_event_dates or not iso_date:
+        return False
+    return str(iso_date)[:10] < time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def _open_position_in_event(conn, event_ticker: str) -> bool:
+    """Any open trade on either leg of this event, whatever strategy id placed it.
+
+    The client_order_id dedup is keyed by strategy id, so a strategy-id change
+    would otherwise let a second order onto a market already held under the
+    previous id. Event-level, so the two legs cannot both be bought either.
+    """
+    from .db import OPEN_TRADE_STATUSES, open_status_sql
+    return conn.execute(
+        "SELECT 1 FROM trades t JOIN markets m ON m.ticker = t.ticker "
+        "WHERE m.event_ticker = ? AND " + open_status_sql(column="t.status") + " LIMIT 1",
+        (event_ticker, *OPEN_TRADE_STATUSES)).fetchone() is not None
 
 
 def _iso_to_epoch(value) -> float | None:
@@ -418,6 +465,14 @@ def evaluate_market_slate(conn, cfg: Config | None = None, *, kalshi_client=None
         if len(legs) != 2:
             summary["errors"].append(f"{game['game_id']}: slate event lost a leg")
             continue
+        # Re-check the CURRENT quotes: a game row created before a guard
+        # existed (or before the event decided) must not be ordered now.
+        live_refusal = decided_reason(legs, cfg) or (
+            "event date already past" if event_date_is_past(game["date"], cfg) else None)
+        if live_refusal:
+            live = summary["slate"].setdefault("refused_live", {})
+            live[game["game_id"]] = live_refusal
+            continue
         names = {game["away_team"], game["home_team"]}
         ratings_ok, ratings_reasons, ratings_age = _ratings_provenance(conn, sorted(names))
         for leg in legs:
@@ -475,6 +530,8 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                 ratings_reasons, ratings_age, kalshi_client, mode, summary,
                 model_ll=None, market_ll=None) -> None:
     """One market-slate signal: simulate, blend, gate, (maybe) order."""
+    # slate-only hard gates (AGREEMENT added); the sports profile is untouched
+    cfg = replace(cfg, hard_gates=tuple(cfg.slate_hard_gates))
     ask = leg.get("yes_ask")
     bid = leg.get("yes_bid")
     if ask is None or not 0.0 < float(ask) < 1.0:
@@ -518,6 +575,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     coid = client_order_id(STRATEGY_ID, f"{leg['ticker']}|{game['game_id']}|yes")
     dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
+    dup = dup or _open_position_in_event(conn, leg.get("event_ticker") or game["game_id"])
     exposure_after = _open_exposure_fraction(conn, cfg) + (
         units * cfg.unit_usd * ask / cfg.bankroll_usd if units else 0.0)
     market_ok, market_reasons = market_provenance(conn, {**leg, "source": leg.get("source") or "kalshi_demo"})

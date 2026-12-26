@@ -18,7 +18,11 @@ from .simulation import inverse_logloss_weights, log_loss
 
 # frozen in the spec below; kept as a constant so pipeline/reports reference
 # one value (session sh685652bf market-derived slate)
-STRATEGY_ID_MARKET_SLATE = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+# SH-STRAT-005 is frozen history (its 9 resting demo positions are still
+# serviced by exits/settlement). SH-STRAT-006 adds decided-market and
+# past-date refusal, event-level dedup, and AGREEMENT as a hard gate.
+STRATEGY_ID_SLATE_V1 = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+STRATEGY_ID_MARKET_SLATE = "SH-STRAT-006-market-slate-neutral-fullgame-v2"
 
 
 def default_strategies(cfg: Config) -> list[dict]:
@@ -41,7 +45,7 @@ def default_strategies(cfg: Config) -> list[dict]:
     tiers = {"tier_high": [cfg.tier_high_units, cfg.tier_high_max_disagreement, cfg.tier_high_min_ev_usd],
              "tier_medium": [cfg.tier_medium_units, cfg.tier_med_max_disagreement, cfg.tier_med_min_ev_usd],
              "tier_low": [cfg.tier_low_units]}
-    return [
+    specs = [
         {"strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
          "signal": "Estimator A (points, pinned HCA) vs B (player rotation) blend vs Kalshi moneyline price; EV>min",
          "universe": ["NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"],
@@ -79,7 +83,7 @@ def default_strategies(cfg: Config) -> list[dict]:
         # It is NOT a relaxation of the sports profile: a SEED_SYNTHETIC market
         # fails here too (no demo batch), and the sports path still refuses
         # anything that is not stats.nba.com-verified.
-        {"strategy_id": STRATEGY_ID_MARKET_SLATE,
+        {"strategy_id": STRATEGY_ID_SLATE_V1,
          "signal": ("Full-game Monte Carlo of the margin from stored team ratings (estimator A) "
                     "vs the same demo event's opposite-leg executable quote (estimator B); "
                     "disagreement published as the headline; signal priced on the ASK, never the mid"),
@@ -109,6 +113,30 @@ def default_strategies(cfg: Config) -> list[dict]:
                         "settlement is logged, never back-filled from a guessed outcome"),
          "account": "Kalshi DEMO only"},
     ]
+    # SH-STRAT-006 (session 0a49a1c5, 2026-12-26): same signal and staking as
+    # 005, stricter entry preconditions. Frozen BEFORE its first bet, under a
+    # new id, because changing a frozen spec is refused by the freeze rule.
+    slate_v1 = specs[-1]
+    specs.append({
+        **slate_v1,
+        "strategy_id": STRATEGY_ID_MARKET_SLATE,
+        "decided_market": ("refused before any signal is emitted when either leg of the event "
+                           "has yes_bid >= slate_decided_price_usd (0.95) or yes_ask <= 0.05, "
+                           "whatever close_time says; both at build time and at every cycle"),
+        "event_date": ("refused when the event-ticker date is before today (UTC) unless "
+                       "slate_allow_past_event_dates is set (it is False and not for live)"),
+        "agreement": ("AGREEMENT (|p_MC - p_market_complement| <= max_estimator_disagreement) is a "
+                      "HARD gate for this strategy: a 9/10 pass with a failed AGREEMENT is a REJECT"),
+        "dedup": ("one open position per event across all strategy ids (event-level, both legs); "
+                  "client_order_id dedup is kept as a second check"),
+        "gates": (slate_v1["gates"].replace("EDGE_EV, AGREEMENT,", "EDGE_EV, AGREEMENT*,")
+                  .replace("AND both hard gates (*) required",
+                           "AND all three hard gates (*) required: PROVENANCE, RISK_LIMITS, AGREEMENT")),
+        "thresholds": {**slate_v1["thresholds"],
+                       "slate_decided_price_usd": cfg.slate_decided_price_usd,
+                       "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates},
+    })
+    return specs
 
 
 def freeze_all(conn, cfg: Config) -> list[dict]:

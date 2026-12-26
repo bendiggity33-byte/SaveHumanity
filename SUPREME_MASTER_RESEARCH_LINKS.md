@@ -4,6 +4,18 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 
 > Naming: content artifacts carry `<sha256-16>__<name>` Windows-safe unique names; code/entry-points keep tool-required stable names (see `savehumanity/unique_names.py`). Demo-only trading: no real-money orders are ever placed by this system.
 
+## Current status — branch arena/0a49a1c5-savehumanity (session 2026-12-26)
+
+- **Repaired `main` CI.** `file_registry.json` had gone stale: live-tracking commits (`[skip ci]`) added data without re-registering it. It is now regenerated through `savehumanity.ids.write_registry` as the last write. The branch was re-based onto `origin/main` (`70d836a`). Its old base `7d2f191` was an unrelated single-commit root, and no source file was lost.
+- **Decided-event guard (SH-STRAT-006).** Refuses events whose book is already decided (a leg `yes_bid >= 0.95` or `yes_ask <= 0.05`), refuses past-dated events, and refuses a second position on an event already held under any strategy id. AGREEMENT is a hard gate for the slate only. SH-STRAT-005 stays frozen, and its 9 resting demo positions are untouched.
+- **Verified.** `python3 -m pytest -o addopts="" -q` → 533 passed, 3 xpassed, 0 failed.
+- **Not verified.** A live Kalshi order under SH-STRAT-006 (the sandbox cannot reach the demo host). GitHub Pages publishing still needs a human to allow `main` in the `github-pages` environment.
+- **Resources added this session:**
+  - [Session report — decided-event guard](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/0a49a1c5-savehumanity/reports/SESSION_2026-12-26__sh0a49a1c5__DECIDED_EVENT_GUARD.md) (includes flagged-for-review items and questions for the next session)
+  - [Decided-event tests](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/0a49a1c5-savehumanity/tests/test_slate_decided_guard__sh0a49a1c5.py)
+  - [Market-slate code](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/0a49a1c5-savehumanity/savehumanity/market_slate.py) and [strategy registry](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/0a49a1c5-savehumanity/savehumanity/strategies.py)
+  - [Research note, addendum](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/0a49a1c5-savehumanity/reports/RESEARCH_MARKET_SLATE__sh685652bf.md)
+
 ## Master documents & guides
 
 - [x] [README.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/README.md) · uid `7e688851bb4ca293` · unique name `7e688851bb4ca293__README.md`
