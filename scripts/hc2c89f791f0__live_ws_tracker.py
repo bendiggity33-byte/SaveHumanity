@@ -107,7 +107,7 @@ def main() -> int:
 
     deadline = time.time() + args.minutes * 60
 
-    stats = {"snapshots": 0, "connects": 0, "last_error": ""}
+    stats = {"snapshots": 0, "connects": 0, "last_error": "", "msg_types": {}, "server_error": "", "tickers_subscribed": len(tickers[:50])}
 
     async def run() -> int:
         """Stay subscribed until the deadline. The server may close idle or
@@ -124,6 +124,10 @@ def main() -> int:
                         except asyncio.TimeoutError:
                             continue
                         msg = json.loads(raw)
+                        mtype = str(msg.get("type"))
+                        stats["msg_types"][mtype] = stats["msg_types"].get(mtype, 0) + 1
+                        if mtype == "error" and not stats["server_error"]:
+                            stats["server_error"] = json.dumps(msg)[:300]
                         data = (msg.get("msg") or {})
                         if msg.get("type") == "ticker" and data.get("market_ticker") and data.get("price") is not None:
                             _save_snapshot(data["market_ticker"], float(data["price"]) / 100.0)
@@ -149,7 +153,7 @@ def main() -> int:
     store["jumps"] = jumps
     store["updated_at"] = time.time()
     jump_path.write_text(json.dumps(store, indent=2))
-    _emit({"status": "ok", "snapshots": count, "connects": stats["connects"], "last_error": stats["last_error"], "markets": len(series), "jumps": len(jumps)})
+    _emit({"status": "ok", "snapshots": count, "connects": stats["connects"], "last_error": stats["last_error"], "msg_types": stats["msg_types"], "server_error": stats["server_error"], "tickers_subscribed": stats["tickers_subscribed"], "markets": len(series), "jumps": len(jumps)})
     return 0
 
 
