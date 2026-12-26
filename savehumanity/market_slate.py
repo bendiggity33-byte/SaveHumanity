@@ -49,8 +49,9 @@ from .ids import sha256_hex
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
 from .simulation import blend_with_market
+from .kalshi_client import geo_blocks_category, geo_restricted_categories
 from .staking import (client_order_id, confidence_tier_units, contracts_for_units,
-                      ev_per_contract, kelly_fraction)
+                      ev_per_contract, kelly_fraction, order_plan)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
 
 # Series that represent a single game between exactly two clubs, with one
@@ -573,17 +574,30 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         summary["rejections"] += 1
         return
 
-    contracts = contracts_for_units(units, cfg.unit_usd, ask)
+    # Issues #109 / #111: same single order plan as pipeline._emit_signal.
+    plan = order_plan(units, cfg.unit_usd, ask, max_units=cfg.max_units_per_trade)
+    contracts = plan["contracts"]
     if contracts <= 0:
         summary["rejections"] += 1
         return
+    ask = plan["limit_price_usd"]  # the whole-cent price actually sent / recorded
+    # Issue #110: skip a geo-restricted category for the rest of the run (no retry storm).
+    if mode == "live":
+        from .config import categorize_series as _cat
+        _category = _cat(leg["ticker"], cfg)
+        if any(geo_blocks_category(m, _category) for m in summary.get("geo_restrictions", [])):
+            summary["rejections"] += 1
+            summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
+            append_entry(conn, "order_skipped_geo", {"ticker": leg["ticker"], "category": _category,
+                                                     "contracts": contracts, "limit_price_usd": ask})
+            return
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:
         try:
             order_resp = kalshi_client.place_order(
                 ticker=leg["ticker"], action="buy", side="yes", count=contracts,
-                yes_price_cents=max(1, min(99, round(ask * 100))), client_order_id=coid)
+                yes_price_cents=plan["limit_cents"], client_order_id=coid)
             order = (order_resp or {}).get("order") or {}
             kalshi_oid = order.get("order_id")
             if not kalshi_oid:
@@ -592,6 +606,14 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
             if status in {"rejected", "cancelled", "expired"}:
                 raise ValueError(f"demo order was not accepted: {status}")
         except Exception as exc:  # noqa: BLE001 - a failed order must never crash the cycle
+            if getattr(exc, "status", None) == 403 and geo_restricted_categories(str(exc)) is not None:
+                _restr = summary.setdefault("geo_restrictions", [])
+                if str(exc) not in _restr:
+                    _restr.append(str(exc))
+                    log_limitation(conn, "kalshi", f"geo restriction on order class: {str(exc)[:300]}",
+                                   "restricted categories skipped for the rest of this run; not retried",
+                                   "manual review: jurisdiction/region of the Actions runner (issue #110)",
+                                   status="open")
             log_limitation(conn, "kalshi", f"market-slate order failed for {leg['ticker']}: {exc}",
                            "signal logged; no position taken", "retry next cycle", status="open")
             summary["errors"].append(f"market_slate order {leg['ticker']}: {exc}")

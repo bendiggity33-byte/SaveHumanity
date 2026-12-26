@@ -31,7 +31,8 @@ from .estimators import (adjusted_player_minutes, estimator_a, luck_zscore,
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
-from .staking import (client_order_id, confidence_tier_units,
+from .kalshi_client import geo_blocks_category, geo_restricted_categories
+from .staking import (order_plan, client_order_id, confidence_tier_units,
                       contracts_for_units, ev_per_contract, kelly_fraction)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
@@ -607,20 +608,44 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         summary["rejections"] += 1
         return
     # --- gated demo order (demo hosts only; idempotent) ---
-    contracts = contracts_for_units(units, cfg.unit_usd, price)
+    # Issues #109 / #111: ONE plan fixes the whole-cent limit that is sent AND
+    # the contract count sized from it; cost can never exceed the 1-unit stake.
+    plan = order_plan(units, cfg.unit_usd, price, max_units=cfg.max_units_per_trade)
+    contracts = plan["contracts"]
     if contracts <= 0:
         summary["rejections"] += 1
+        append_entry(conn, "order_skipped", {"ticker": ticker, "signal_id": sid, "reason": plan["reason"]})
         return
+    limit_px = plan["limit_price_usd"]
+    category = categorize_series(ticker, cfg)
+    # Issue #110: a geo-restricted class (403) is not retried; the rest of the
+    # run skips that class and logs each skip for manual review.
+    if mode == "live":
+        blocked_by = [m for m in summary.get("geo_restrictions", [])
+                      if geo_blocks_category(m, category)]
+        if blocked_by:
+            summary["rejections"] += 1
+            summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
+            append_entry(conn, "order_skipped_geo", {"ticker": ticker, "signal_id": sid,
+                                                     "category": category, "contracts": contracts,
+                                                     "limit_price_usd": limit_px,
+                                                     "reason": blocked_by[0][:200]})
+            return
     coid = client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}")
     if conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone():
         return  # duplicate prevented
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:
+        # ORDER_ATTEMPT is written BEFORE the request so the audit trail shows
+        # every send, including ones that fail (issue #109 audit finding).
+        append_entry(conn, "order_attempt", {"ticker": ticker, "signal_id": sid, "side": side,
+                                             "contracts": contracts, "limit_price_usd": limit_px,
+                                             "cost_usd": plan["cost_usd"], "client_order_id": coid})
         try:
             order_resp = kalshi_client.place_order(
                 ticker=ticker, action="buy", side=side, count=contracts,
-                yes_price_cents=max(1, min(99, round(price * 100))), client_order_id=coid)
+                yes_price_cents=plan["limit_cents"], client_order_id=coid)
             order = (order_resp or {}).get("order") or {}
             kalshi_oid = order.get("order_id")
             if not kalshi_oid:
@@ -629,20 +654,33 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             if status in {"rejected", "cancelled", "expired"}:
                 raise ValueError(f"demo order was not accepted: {status}")
         except Exception as e:
+            msg = str(e)
+            if getattr(e, "status", None) == 403 and geo_restricted_categories(msg) is not None:
+                restrictions = summary.setdefault("geo_restrictions", [])
+                if msg not in restrictions:
+                    restrictions.append(msg)
+                    log_limitation(conn, "kalshi", f"geo restriction on order class: {msg[:300]}",
+                                   "restricted categories skipped for the rest of this run; not retried",
+                                   "manual review: jurisdiction/region of the Actions runner (issue #110)",
+                                   status="open")
             log_limitation(conn, "kalshi", f"order failed for {ticker}: {e}",
                            "signal logged; no position taken", "retry next run; check demo balance/limits", status="open")
             summary["errors"].append(f"order {ticker}: {e}")
+            append_entry(conn, "order_failed", {"ticker": ticker, "signal_id": sid,
+                                                "client_order_id": coid, "error": msg[:300]})
             return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
     conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
                  "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (sid, coid, ticker, side, contracts, price, units, strategy_id,
-                  mkt["category"] if mkt else categorize_series(ticker, cfg),
+                 (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
+                  mkt["category"] if mkt else category,
                   mkt["league"] if mkt else game["league"], status,
-                  f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
+                  f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
+                  f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
                   "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
     conn.commit()
-    append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": price,
+    append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
+                                      "cost_usd": plan["cost_usd"],
                                       "client_order_id": coid, "kalshi_order_id": kalshi_oid})
     summary["bets"] += 1
 

@@ -15,7 +15,12 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
     from .db import OPEN_TRADE_STATUSES, open_status_sql
     open_trades = conn.execute(
         "SELECT t.*, m.game_id AS m_game_id, m.market_kind, m.side_team, m.line AS market_line FROM trades t "
-        "JOIN markets m ON m.ticker=t.ticker WHERE " + open_status_sql("t.status"),
+        "JOIN markets m ON m.ticker=t.ticker WHERE " + open_status_sql("t.status") +
+        # Issue #109: settle ONLY positions whose order was actually sent and
+        # acknowledged by Kalshi (order id present). Local-only or unsent rows
+        # never produce realized P&L.
+        " AND t.kalshi_order_id IS NOT NULL AND t.kalshi_order_id != ''"
+        " AND t.status != 'placed_local'",
         OPEN_TRADE_STATUSES).fetchall()
     # trades without a linked market row (props) settle via signals.game_id
     settled = []

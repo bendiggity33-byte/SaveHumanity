@@ -62,6 +62,45 @@ class KalshiError(Exception):
         self.payload = payload
 
 
+# Issue #110: Kalshi answers 403 with a geo message when a jurisdiction may not
+# trade a category, e.g. "Trading is not currently allowed in Washington on
+# markets in Sports, Elections, Politics, Culture, Tech and Science, and
+# Mentions." Retrying cannot succeed, so the run must stop sending that class.
+_GEO_MARK = "not currently allowed"
+_SPORT_CATEGORIES = {"NBA", "NFL", "NCAA Football", "NCAA Men's Basketball",
+                     "NCAA Women's Basketball"}
+
+
+def geo_restricted_categories(message: str) -> list[str] | None:
+    """Parse the restricted-category list out of a geo 403 message.
+
+    Returns None when the message is not a geo restriction. Returns an
+    empty list if it is a geo restriction whose list cannot be parsed; the
+    caller must then fail closed (block every category)."""
+    msg = str(message or "")
+    if _GEO_MARK not in msg.lower() or " on markets in " not in msg.lower():
+        return None if _GEO_MARK not in msg.lower() else []
+    tail = msg.lower().split(" on markets in ", 1)[1].rstrip(" .")
+    parts = [t.strip(" .") for t in re.split(r",\s*(?:and\s+)?|\s+and\s+", tail)]
+    return [t for t in parts if t]
+
+
+def geo_blocks_category(message: str, category: str) -> bool:
+    """True if a geo-restriction message bars trading in ``category``."""
+    restricted = geo_restricted_categories(message)
+    if restricted is None:
+        return False
+    if not restricted:
+        return True  # unparseable geo restriction: fail closed
+    cat = (category or "").lower()
+    for token in restricted:
+        if token == "sports" and category in _SPORT_CATEGORIES:
+            return True
+        if token and (token in cat or (cat and cat in token)):
+            return True
+    return False
+
+
 class _NoDemoRedirect(urllib.request.HTTPRedirectHandler):
     """Do not let a demo endpoint redirect a request to another origin."""
 
@@ -177,7 +216,10 @@ class KalshiClient:
         if self.transport is not None:
             status, payload = self.transport(method, url, headers, data)
             if status >= 400:
-                raise KalshiError(f"HTTP {status} {method} {path}", status, payload)
+                # Include the (short) error body: geo-restriction (#110) and
+                # invalid_price (#111) explanations arrive there.
+                detail = f": {str(payload)[:300]}" if payload else ""
+                raise KalshiError(f"HTTP {status} {method} {path}{detail}", status, payload)
             return payload or {}
         req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
         try:
@@ -193,7 +235,7 @@ class KalshiClient:
                 return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
             body_txt = e.read().decode(errors="replace")[:500]
-            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt}", e.code) from e
+            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt[:300]}", e.code) from e
         except Exception as e:  # network/TLS/DNS — caller logs + continues
             raise KalshiError(f"network failure {method} {path}: {e}") from e
 
@@ -262,8 +304,15 @@ class KalshiClient:
         _assert_demo_base_url(self.base_url)
         if action not in ("buy", "sell") or side not in ("yes", "no"):
             raise KalshiError(f"invalid action/side: {action}/{side}")
-        if count <= 0 or not (1 <= yes_price_cents <= 99):
-            raise KalshiError("invalid count/price for Kalshi contracts (cents 1..99)")
+        # Issue #111: whole cents only. A float such as 54.5 (= $0.5450) is
+        # off the price grid for linear_cent markets and is rejected by Kalshi
+        # with invalid_price; refuse it locally before any request is sent.
+        if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+            raise KalshiError("invalid count for Kalshi contracts (positive integer)")
+        if isinstance(yes_price_cents, bool) or not isinstance(yes_price_cents, int) \
+                or not (1 <= yes_price_cents <= 99):
+            raise KalshiError("invalid price: must be whole cents 1..99 (sub-cent / "
+                              "half-cent prices are off-grid, see issue #111)")
         tif = "good_till_canceled" if time_in_force == "good_till_cancelled" else time_in_force
         body = {"ticker": ticker, "side": self._V2_SIDE[(action, side)],
                 "count": f"{int(count)}.00",
