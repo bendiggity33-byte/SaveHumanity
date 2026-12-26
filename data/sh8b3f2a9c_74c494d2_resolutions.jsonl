@@ -4,3 +4,4 @@
 {"detected_at": "2026-12-26T01:59:53.526984+00:00", "price_usd": 1.0, "resolved_yes_no": "yes", "result": "yes", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXNFLGAME-26DEC25BUFDEN-BUF", "title": "Buffalo wins"}
 {"detected_at": "2026-12-26T01:59:53.696921+00:00", "price_usd": 1.0, "resolved_yes_no": "no", "result": "no", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXNFLGAME-26DEC25BUFDEN-DEN", "title": "Denver wins"}
 {"detected_at": "2026-12-26T02:40:33.269261+00:00", "price_usd": null, "resolved_yes_no": "no", "result": "no", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXDOGE15M-26DEC252100-00", "title": "DOGE price up in next 15 mins?"}
+{"detected_at": "2026-12-26T03:21:45.500956+00:00", "price_usd": null, "resolved_yes_no": "no", "result": "no", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXDOGE15M-26DEC252145-45", "title": "DOGE price up in next 15 mins?"}
