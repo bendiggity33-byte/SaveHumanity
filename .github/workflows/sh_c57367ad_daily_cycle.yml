@@ -1,0 +1,73 @@
+name: SH c57367ad — Kalshi Demo Cycle (auth-first, gates, research)
+# Session sh_c57367ad. DEMO ONLY: every order goes to the Kalshi demo API;
+# the canonical client hard-rejects production hosts. A failed connection
+# is logged and the cycle continues (paper/research), never stops.
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours: auth check -> collect -> gates -> report
+    - cron: "47 6 * * *"     # daily: overlapped settle/report rebuild
+  workflow_dispatch:
+    inputs:
+      auth_only:
+        description: "Run read-only auth check only"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: sh-c57367ad-cycle
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -q -r requirements.txt
+      # STEP 1 (always first): READ-ONLY demo authentication check.
+      - name: Kalshi DEMO read-only auth check (secrets-gated)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 -m savehumanity.maxexec_c57367ad --auth-check | tee auth-check-c57367ad.log
+      # STEP 2: session engine — 10 gates/event (>=8/10 + hard G02/G10),
+      # 1-unit confidence sizing, preregistration + tamper-evident ledger,
+      # walk-forward replays, trade-analysis report + split dashboard.
+      # Demo orders are placed ONLY inside try_place_demo_order when signed
+      # credentials exist and gates pass; otherwise labeled PAPER.
+      - name: Run sh_c57367ad research & trading cycle
+        if: ${{ !inputs.auth_only }}
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 -m savehumanity.maxexec_c57367ad | tee cycle-c57367ad.log
+      - name: Session tests
+        if: ${{ !inputs.auth_only }}
+        run: python3 -m pytest tests/test_maxexec_c57367ad.py -q
+      - name: Commit cycle artifacts (demo-only, no secrets)
+        if: ${{ !inputs.auth_only }}
+        run: |
+          git config user.name "sh-c57367ad-automation[bot]"
+          git config user.email "sh-c57367ad-automation@users.noreply.github.com"
+          git add data/sh_c57367ad_ledger.jsonl data/sh_c57367ad_run_summary.json \
+                  reports/sh_c57367ad_*.md dashboard/sh_c57367ad_index.html \
+                  docs/sh_c57367ad_LIMITATIONS_AND_FLAGGED_REVIEW.md \
+                  strategies/prereg_sh_c57367ad_sim_edge_1unit.json || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "sh_c57367ad cycle $(date -u +%FT%TZ) [demo-only]"
+          git push || { sleep 10; git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true; git push; }
+      - name: Upload cycle logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh-c57367ad-cycle-${{ github.run_number }}
+          path: |
+            auth-check-c57367ad.log
+            cycle-c57367ad.log
+          retention-days: 30
