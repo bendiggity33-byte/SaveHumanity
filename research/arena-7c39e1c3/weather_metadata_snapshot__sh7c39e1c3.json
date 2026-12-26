@@ -1,0 +1,3347 @@
+{
+  "generated_at": "2026-12-26T21:28:56.949403Z",
+  "groups": [
+    {
+      "cities": [
+        "Brussels"
+      ],
+      "city": "Brussels",
+      "event_key": "KXHIGHCEBBR|Brussels|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Brussels on Dec 26, 2026 be between 10° and 11.9°, inclusive?",
+        "Will the maximum temperature in Brussels on Dec 26, 2026 be between 12° and 13.9°, inclusive?",
+        "Will the maximum temperature in Brussels on Dec 26, 2026 be between 14° and 15.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCEBBR",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Berlin"
+      ],
+      "city": "Berlin",
+      "event_key": "KXHIGHCEDDB|Berlin|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Berlin on Dec 26, 2026 be between 10° and 11.9°, inclusive?",
+        "Will the maximum temperature in Berlin on Dec 26, 2026 be between 12° and 13.9°, inclusive?",
+        "Will the maximum temperature in Berlin on Dec 26, 2026 be between 6° and 7.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCEDDB",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "London"
+      ],
+      "city": "London",
+      "event_key": "KXHIGHCEGLL|London|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in London on Dec 26, 2026 be between 11° and 12.9°, inclusive?",
+        "Will the maximum temperature in London on Dec 26, 2026 be between 13° and 14.9°, inclusive?",
+        "Will the maximum temperature in London on Dec 26, 2026 be between 15° and 16.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCEGLL",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Amsterdam"
+      ],
+      "city": "Amsterdam",
+      "event_key": "KXHIGHCEHAM|Amsterdam|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Amsterdam on Dec 26, 2026 be between 10° and 11.9°, inclusive?",
+        "Will the maximum temperature in Amsterdam on Dec 26, 2026 be between 12° and 13.9°, inclusive?",
+        "Will the maximum temperature in Amsterdam on Dec 26, 2026 be between 14° and 15.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCEHAM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Geneva"
+      ],
+      "city": "Geneva",
+      "event_key": "KXHIGHCLSGG|Geneva|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Geneva on Dec 26, 2026 be between 10° and 11.9°, inclusive?",
+        "Will the maximum temperature in Geneva on Dec 26, 2026 be between 4° and 5.9°, inclusive?",
+        "Will the maximum temperature in Geneva on Dec 26, 2026 be between 6° and 7.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCLSGG",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Istanbul"
+      ],
+      "city": "Istanbul",
+      "event_key": "KXHIGHCLTFM|Istanbul|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Istanbul on Dec 26, 2026 be between 10° and 11.9°, inclusive?",
+        "Will the maximum temperature in Istanbul on Dec 26, 2026 be between 4° and 5.9°, inclusive?",
+        "Will the maximum temperature in Istanbul on Dec 26, 2026 be between 6° and 7.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCLTFM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Tokyo"
+      ],
+      "city": "Tokyo",
+      "event_key": "KXHIGHCRJTT|Tokyo|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Tokyo on Dec 26, 2026 be between 10° and 11.9°, inclusive?",
+        "Will the maximum temperature in Tokyo on Dec 26, 2026 be between 4° and 5.9°, inclusive?",
+        "Will the maximum temperature in Tokyo on Dec 26, 2026 be between 6° and 7.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCRJTT",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Seoul"
+      ],
+      "city": "Seoul",
+      "event_key": "KXHIGHCRKSI|Seoul|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Seoul on Dec 26, 2026 be between -3° and -1.1°, inclusive?",
+        "Will the maximum temperature in Seoul on Dec 26, 2026 be between -5° and -3.1°, inclusive?",
+        "Will the maximum temperature in Seoul on Dec 26, 2026 be between -7° and -5.1°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCRKSI",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "São Paulo"
+      ],
+      "city": "São Paulo",
+      "event_key": "KXHIGHCSBGR|São Paulo|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in São Paulo on Dec 26, 2026 be between 32° and 33.9°, inclusive?",
+        "Will the maximum temperature in São Paulo on Dec 26, 2026 be between 34° and 35.9°, inclusive?",
+        "Will the maximum temperature in São Paulo on Dec 26, 2026 be between 36° and 37.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCSBGR",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Hong Kong"
+      ],
+      "city": "Hong Kong",
+      "event_key": "KXHIGHCVHHH|Hong Kong|maximum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "maximum_temperature",
+      "metrics": [
+        "maximum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the maximum temperature in Hong Kong on Dec 26, 2026 be between 11° and 12.9°, inclusive?",
+        "Will the maximum temperature in Hong Kong on Dec 26, 2026 be between 13° and 14.9°, inclusive?",
+        "Will the maximum temperature in Hong Kong on Dec 26, 2026 be between 15° and 16.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXHIGHCVHHH",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Brussels"
+      ],
+      "city": "Brussels",
+      "event_key": "KXLOWCEBBR|Brussels|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Brussels on Dec 26, 2026 be between 11° and 12.9°, inclusive?",
+        "Will the minimum temperature in Brussels on Dec 26, 2026 be between 5° and 6.9°, inclusive?",
+        "Will the minimum temperature in Brussels on Dec 26, 2026 be between 7° and 8.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCEBBR",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Berlin"
+      ],
+      "city": "Berlin",
+      "event_key": "KXLOWCEDDB|Berlin|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Berlin on Dec 26, 2026 be between 3° and 4.9°, inclusive?",
+        "Will the minimum temperature in Berlin on Dec 26, 2026 be between 5° and 6.9°, inclusive?",
+        "Will the minimum temperature in Berlin on Dec 26, 2026 be between 7° and 8.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCEDDB",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "London"
+      ],
+      "city": "London",
+      "event_key": "KXLOWCEGLL|London|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in London on Dec 26, 2026 be between 3° and 4.9°, inclusive?",
+        "Will the minimum temperature in London on Dec 26, 2026 be between 5° and 6.9°, inclusive?",
+        "Will the minimum temperature in London on Dec 26, 2026 be between 7° and 8.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCEGLL",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Amsterdam"
+      ],
+      "city": "Amsterdam",
+      "event_key": "KXLOWCEHAM|Amsterdam|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Amsterdam on Dec 26, 2026 be between 11° and 12.9°, inclusive?",
+        "Will the minimum temperature in Amsterdam on Dec 26, 2026 be between 5° and 6.9°, inclusive?",
+        "Will the minimum temperature in Amsterdam on Dec 26, 2026 be between 7° and 8.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCEHAM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Geneva"
+      ],
+      "city": "Geneva",
+      "event_key": "KXLOWCLSGG|Geneva|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Geneva on Dec 26, 2026 be between -1° and 0.9°, inclusive?",
+        "Will the minimum temperature in Geneva on Dec 26, 2026 be between 1° and 2.9°, inclusive?",
+        "Will the minimum temperature in Geneva on Dec 26, 2026 be between 3° and 4.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCLSGG",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Istanbul"
+      ],
+      "city": "Istanbul",
+      "event_key": "KXLOWCLTFM|Istanbul|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Istanbul on Dec 26, 2026 be between 3° and 4.9°, inclusive?",
+        "Will the minimum temperature in Istanbul on Dec 26, 2026 be between 5° and 6.9°, inclusive?",
+        "Will the minimum temperature in Istanbul on Dec 26, 2026 be between 7° and 8.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCLTFM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Tokyo"
+      ],
+      "city": "Tokyo",
+      "event_key": "KXLOWCRJTT|Tokyo|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Tokyo on Dec 26, 2026 be between 0° and 1.9°, inclusive?",
+        "Will the minimum temperature in Tokyo on Dec 26, 2026 be between 2° and 3.9°, inclusive?",
+        "Will the minimum temperature in Tokyo on Dec 26, 2026 be between 4° and 5.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCRJTT",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Seoul"
+      ],
+      "city": "Seoul",
+      "event_key": "KXLOWCRKSI|Seoul|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Seoul on Dec 26, 2026 be between -11° and -9.1°, inclusive?",
+        "Will the minimum temperature in Seoul on Dec 26, 2026 be between -13° and -11.1°, inclusive?",
+        "Will the minimum temperature in Seoul on Dec 26, 2026 be between -7° and -5.1°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCRKSI",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "São Paulo"
+      ],
+      "city": "São Paulo",
+      "event_key": "KXLOWCSBGR|São Paulo|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in São Paulo on Dec 26, 2026 be between 19° and 20.9°, inclusive?",
+        "Will the minimum temperature in São Paulo on Dec 26, 2026 be between 21° and 22.9°, inclusive?",
+        "Will the minimum temperature in São Paulo on Dec 26, 2026 be between 23° and 24.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCSBGR",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Hong Kong"
+      ],
+      "city": "Hong Kong",
+      "event_key": "KXLOWCVHHH|Hong Kong|minimum_temperature|Dec 26, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "minimum_temperature",
+      "metrics": [
+        "minimum_temperature"
+      ],
+      "period": "Dec 26, 2026",
+      "periods": [
+        "Dec 26, 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Will the minimum temperature in Hong Kong on Dec 26, 2026 be between 10° and 11.9°, inclusive?",
+        "Will the minimum temperature in Hong Kong on Dec 26, 2026 be between 12° and 13.9°, inclusive?",
+        "Will the minimum temperature in Hong Kong on Dec 26, 2026 be between 14° and 15.9°, inclusive?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXLOWCVHHH",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "Albuquerque"
+      ],
+      "city": "Albuquerque",
+      "event_key": "KXRAINABQM|Albuquerque|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Albuquerque in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINABQM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Atlanta"
+      ],
+      "city": "Atlanta",
+      "event_key": "KXRAINATLM|Atlanta|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Atlanta in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINATLM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Austin"
+      ],
+      "city": "Austin",
+      "event_key": "KXRAINAUSM|Austin|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Austin in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINAUSM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Boston"
+      ],
+      "city": "Boston",
+      "event_key": "KXRAINBOSM|Boston|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Boston in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINBOSM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Chicago"
+      ],
+      "city": "Chicago",
+      "event_key": "KXRAINCHIM|Chicago|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Chicago in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINCHIM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KORD",
+      "station_name": "Chicago, Chicago-O'Hare International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KORD",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "College Station"
+      ],
+      "city": "College Station",
+      "event_key": "KXRAINCLLM|College Station|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in College Station in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINCLLM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Charlotte"
+      ],
+      "city": "Charlotte",
+      "event_key": "KXRAINCLTM|Charlotte|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Charlotte in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINCLTM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Columbus"
+      ],
+      "city": "Columbus",
+      "event_key": "KXRAINCMHM|Columbus|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Columbus in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINCMHM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Dallas"
+      ],
+      "city": "Dallas",
+      "event_key": "KXRAINDALM|Dallas|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Dallas in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINDALM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KDFW",
+      "station_name": "Dallas/Fort Worth International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KDFW",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Washington DC"
+      ],
+      "city": "Washington DC",
+      "event_key": "KXRAINDCM|Washington DC|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Washington DC in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINDCM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Denver"
+      ],
+      "city": "Denver",
+      "event_key": "KXRAINDENM|Denver|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Denver in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINDENM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KDEN",
+      "station_name": "Denver, Denver International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KDEN",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Detroit"
+      ],
+      "city": "Detroit",
+      "event_key": "KXRAINDTWM|Detroit|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Detroit in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINDTWM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Newark"
+      ],
+      "city": "Newark",
+      "event_key": "KXRAINEWRM|Newark|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Newark in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINEWRM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Houston"
+      ],
+      "city": "Houston",
+      "event_key": "KXRAINHOUM|Houston|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Houston in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINHOUM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KIAH",
+      "station_name": "Houston Intercontinental Airport",
+      "station_source_url": "https://api.weather.gov/stations/KIAH",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Indianapolis"
+      ],
+      "city": "Indianapolis",
+      "event_key": "KXRAININDM|Indianapolis|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Indianapolis in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAININDM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Los Angeles"
+      ],
+      "city": "Los Angeles",
+      "event_key": "KXRAINLAXM|Los Angeles|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Los Angeles in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINLAXM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KLAX",
+      "station_name": "Los Angeles, Los Angeles International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KLAX",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Lexington"
+      ],
+      "city": "Lexington",
+      "event_key": "KXRAINLEXM|Lexington|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Lexington in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINLEXM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Las Vegas"
+      ],
+      "city": "Las Vegas",
+      "event_key": "KXRAINLVM|Las Vegas|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Las Vegas in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINLVM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Kansas City"
+      ],
+      "city": "Kansas City",
+      "event_key": "KXRAINMCIM|Kansas City|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Kansas City in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINMCIM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Miami"
+      ],
+      "city": "Miami",
+      "event_key": "KXRAINMIAM|Miami|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Miami in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINMIAM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KMIA",
+      "station_name": "Miami, Miami International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KMIA",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Minneapolis"
+      ],
+      "city": "Minneapolis",
+      "event_key": "KXRAINMINM|Minneapolis|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Minneapolis in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINMINM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Milwaukee"
+      ],
+      "city": "Milwaukee",
+      "event_key": "KXRAINMKEM|Milwaukee|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Milwaukee in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINMKEM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Napa"
+      ],
+      "city": "Napa",
+      "event_key": "KXRAINNAPAM|Napa|rain_amount|January 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 6,
+      "metric": "rain_amount",
+      "metrics": [
+        "rain_amount"
+      ],
+      "period": "January 2027",
+      "periods": [
+        "January 2027"
+      ],
+      "retrieved_at_max": 1798271904.3794782,
+      "retrieved_at_min": 1798271904.3794782,
+      "sample_titles": [
+        "How much will it rain in Napa in January 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINNAPAM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 6
+    },
+    {
+      "cities": [
+        "New Orleans"
+      ],
+      "city": "New Orleans",
+      "event_key": "KXRAINNOLAM|New Orleans|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in New Orleans in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINNOLAM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "NYC"
+      ],
+      "city": "NYC",
+      "event_key": "KXRAINNYCM|NYC|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798271904.3794782,
+      "retrieved_at_min": 1798271904.3794782,
+      "sample_titles": [
+        "Rain in NYC in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINNYCM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KNYC",
+      "station_name": "New York City, Central Park",
+      "station_source_url": "https://api.weather.gov/stations/KNYC",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Oklahoma City"
+      ],
+      "city": "Oklahoma City",
+      "event_key": "KXRAINOKCM|Oklahoma City|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Oklahoma City in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINOKCM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Orlando"
+      ],
+      "city": "Orlando",
+      "event_key": "KXRAINORLM|Orlando|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Orlando in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINORLM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Philadelphia"
+      ],
+      "city": "Philadelphia",
+      "event_key": "KXRAINPHILM|Philadelphia|rain|Dec 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 3,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 2026",
+      "periods": [
+        "Dec 2026"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Philadelphia in Dec 2026?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINPHILM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 3
+    },
+    {
+      "cities": [
+        "Philadelphia"
+      ],
+      "city": "Philadelphia",
+      "event_key": "KXRAINPHILM|Philadelphia|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Philadelphia in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINPHILM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Phoenix"
+      ],
+      "city": "Phoenix",
+      "event_key": "KXRAINPHXM|Phoenix|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Phoenix in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINPHXM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Pittsburgh"
+      ],
+      "city": "Pittsburgh",
+      "event_key": "KXRAINPITM|Pittsburgh|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Pittsburgh in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINPITM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Providence"
+      ],
+      "city": "Providence",
+      "event_key": "KXRAINPVDM|Providence|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Providence in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINPVDM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "San Antonio"
+      ],
+      "city": "San Antonio",
+      "event_key": "KXRAINSATXM|San Antonio|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in San Antonio in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSATXM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Seattle"
+      ],
+      "city": "Seattle",
+      "event_key": "KXRAINSEAM|Seattle|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Seattle in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSEAM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "San Francisco"
+      ],
+      "city": "San Francisco",
+      "event_key": "KXRAINSFOM|San Francisco|rain|Jan 2027",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in San Francisco in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSFOM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KSFO",
+      "station_name": "San Francisco, San Francisco International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KSFO",
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Springfield"
+      ],
+      "city": "Springfield",
+      "event_key": "KXRAINSGFM|Springfield|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Springfield in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSGFM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Albuquerque"
+      ],
+      "city": "Albuquerque",
+      "event_key": "KXRAINSHARD2|Albuquerque|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Albuquerque on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Atlanta"
+      ],
+      "city": "Atlanta",
+      "event_key": "KXRAINSHARD2|Atlanta|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Atlanta on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Austin"
+      ],
+      "city": "Austin",
+      "event_key": "KXRAINSHARD2|Austin|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Austin on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Boston"
+      ],
+      "city": "Boston",
+      "event_key": "KXRAINSHARD2|Boston|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Boston on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Chicago"
+      ],
+      "city": "Chicago",
+      "event_key": "KXRAINSHARD2|Chicago|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Chicago on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KORD",
+      "station_name": "Chicago, Chicago-O'Hare International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KORD",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "College Station"
+      ],
+      "city": "College Station",
+      "event_key": "KXRAINSHARD2|College Station|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in College Station on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Columbus"
+      ],
+      "city": "Columbus",
+      "event_key": "KXRAINSHARD2|Columbus|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Columbus on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Dallas"
+      ],
+      "city": "Dallas",
+      "event_key": "KXRAINSHARD2|Dallas|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Dallas on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KDFW",
+      "station_name": "Dallas/Fort Worth International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KDFW",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Denver"
+      ],
+      "city": "Denver",
+      "event_key": "KXRAINSHARD2|Denver|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Denver on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KDEN",
+      "station_name": "Denver, Denver International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KDEN",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Detroit"
+      ],
+      "city": "Detroit",
+      "event_key": "KXRAINSHARD2|Detroit|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Detroit on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Houston"
+      ],
+      "city": "Houston",
+      "event_key": "KXRAINSHARD2|Houston|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Houston on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KIAH",
+      "station_name": "Houston Intercontinental Airport",
+      "station_source_url": "https://api.weather.gov/stations/KIAH",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Indianapolis"
+      ],
+      "city": "Indianapolis",
+      "event_key": "KXRAINSHARD2|Indianapolis|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Indianapolis on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Las Vegas"
+      ],
+      "city": "Las Vegas",
+      "event_key": "KXRAINSHARD2|Las Vegas|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Las Vegas on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Lexington"
+      ],
+      "city": "Lexington",
+      "event_key": "KXRAINSHARD2|Lexington|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Lexington on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Los Angeles"
+      ],
+      "city": "Los Angeles",
+      "event_key": "KXRAINSHARD2|Los Angeles|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Los Angeles on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KLAX",
+      "station_name": "Los Angeles, Los Angeles International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KLAX",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Miami"
+      ],
+      "city": "Miami",
+      "event_key": "KXRAINSHARD2|Miami|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Miami on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KMIA",
+      "station_name": "Miami, Miami International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KMIA",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Milwaukee"
+      ],
+      "city": "Milwaukee",
+      "event_key": "KXRAINSHARD2|Milwaukee|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Milwaukee on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Minneapolis"
+      ],
+      "city": "Minneapolis",
+      "event_key": "KXRAINSHARD2|Minneapolis|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Minneapolis on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "New Orleans"
+      ],
+      "city": "New Orleans",
+      "event_key": "KXRAINSHARD2|New Orleans|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in New Orleans on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "New York City"
+      ],
+      "city": "New York City",
+      "event_key": "KXRAINSHARD2|New York City|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in New York City on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KNYC",
+      "station_name": "New York City, Central Park",
+      "station_source_url": "https://api.weather.gov/stations/KNYC",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Newark"
+      ],
+      "city": "Newark",
+      "event_key": "KXRAINSHARD2|Newark|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Newark on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Oklahoma City"
+      ],
+      "city": "Oklahoma City",
+      "event_key": "KXRAINSHARD2|Oklahoma City|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Oklahoma City on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Philadelphia"
+      ],
+      "city": "Philadelphia",
+      "event_key": "KXRAINSHARD2|Philadelphia|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Philadelphia on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Phoenix"
+      ],
+      "city": "Phoenix",
+      "event_key": "KXRAINSHARD2|Phoenix|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Phoenix on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Pittsburgh"
+      ],
+      "city": "Pittsburgh",
+      "event_key": "KXRAINSHARD2|Pittsburgh|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Pittsburgh on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Providence"
+      ],
+      "city": "Providence",
+      "event_key": "KXRAINSHARD2|Providence|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Providence on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "San Antonio"
+      ],
+      "city": "San Antonio",
+      "event_key": "KXRAINSHARD2|San Antonio|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in San Antonio on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "San Francisco"
+      ],
+      "city": "San Francisco",
+      "event_key": "KXRAINSHARD2|San Francisco|rain|Dec 27, 2026",
+      "mapping_reason": "explicit registry alias with official NWS station metadata",
+      "mapping_status": "VERIFIED_NWS_STATION_RESEARCH_ALIAS",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in San Francisco on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": "KSFO",
+      "station_name": "San Francisco, San Francisco International Airport",
+      "station_source_url": "https://api.weather.gov/stations/KSFO",
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Seattle"
+      ],
+      "city": "Seattle",
+      "event_key": "KXRAINSHARD2|Seattle|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Seattle on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Springfield"
+      ],
+      "city": "Springfield",
+      "event_key": "KXRAINSHARD2|Springfield|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Springfield on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "St. Louis"
+      ],
+      "city": "St. Louis",
+      "event_key": "KXRAINSHARD2|St. Louis|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in St. Louis on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Tampa"
+      ],
+      "city": "Tampa",
+      "event_key": "KXRAINSHARD2|Tampa|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Tampa on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Trenton"
+      ],
+      "city": "Trenton",
+      "event_key": "KXRAINSHARD2|Trenton|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Trenton on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Washington DC"
+      ],
+      "city": "Washington DC",
+      "event_key": "KXRAINSHARD2|Washington DC|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in Washington DC on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "West Palm Beach"
+      ],
+      "city": "West Palm Beach",
+      "event_key": "KXRAINSHARD2|West Palm Beach|rain|Dec 27, 2026",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 1,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Dec 27, 2026",
+      "periods": [
+        "Dec 27, 2026"
+      ],
+      "retrieved_at_max": 1798283021.3218741,
+      "retrieved_at_min": 1798283021.3218741,
+      "sample_titles": [
+        "Will it rain in West Palm Beach on Dec 27, 2026?"
+      ],
+      "series_spans_multiple_cities": true,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSHARD2",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 1
+    },
+    {
+      "cities": [
+        "Salt Lake City"
+      ],
+      "city": "Salt Lake City",
+      "event_key": "KXRAINSLCM|Salt Lake City|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Salt Lake City in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSLCM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "St. Louis"
+      ],
+      "city": "St. Louis",
+      "event_key": "KXRAINSTLM|St. Louis|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in St. Louis in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINSTLM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Tampa"
+      ],
+      "city": "Tampa",
+      "event_key": "KXRAINTPAM|Tampa|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Tampa in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINTPAM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "Trenton"
+      ],
+      "city": "Trenton",
+      "event_key": "KXRAINTTNM|Trenton|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in Trenton in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINTTNM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    },
+    {
+      "cities": [
+        "West Palm Beach"
+      ],
+      "city": "West Palm Beach",
+      "event_key": "KXRAINWPBM|West Palm Beach|rain|Jan 2027",
+      "mapping_reason": "no explicit verified alias in the registry; ticker suffix was not used",
+      "mapping_status": "UNMAPPED_NO_VERIFIED_STATION",
+      "market_rows": 7,
+      "metric": "rain",
+      "metrics": [
+        "rain"
+      ],
+      "period": "Jan 2027",
+      "periods": [
+        "Jan 2027"
+      ],
+      "retrieved_at_max": 1798234861.5277624,
+      "retrieved_at_min": 1798234861.5277624,
+      "sample_titles": [
+        "Rain in West Palm Beach in Jan 2027?"
+      ],
+      "series_spans_multiple_cities": false,
+      "series_spans_multiple_metrics": false,
+      "series_ticker": "KXRAINWPBM",
+      "settlement_use": "research_only_requires_kalshi_rules_confirmation",
+      "sources": [
+        "kalshi_demo"
+      ],
+      "station_id": null,
+      "station_name": null,
+      "station_source_url": null,
+      "ticker_count": 7
+    }
+  ],
+  "limitations": [
+    "Metadata only; no prices, forecasts, actual observations, trades, ROI, or settlement outcomes are analyzed here.",
+    "A verified NWS station alias is a research mapping, not confirmation of the contract's settlement station.",
+    "Unresolved cities must not be mapped from ticker suffixes or from the existence of an airport code.",
+    "Groups are split by parsed city, metric, and period so multi-city series are not collapsed into a false mapping.",
+    "The database was opened read-only; the snapshot can become stale after another writer refreshes it."
+  ],
+  "registry": {
+    "label": "weather_station_registry__sh7c39e1c3.json",
+    "nws_api_documentation": "https://www.weather.gov/documentation/services-web-api",
+    "station_count": 8
+  },
+  "schema_version": 1,
+  "session_id": "arena/7c39e1c3-savehumanity",
+  "source": {
+    "database": "data/savehumanity.db",
+    "database_sha256": "586cd7a53d8d644aa9ad6da33f5cf15dd5ac6526d27cf7c8e875821e531908f4",
+    "live_verification": "stored_snapshot_only_not_a_live_market_refresh",
+    "market_source_values": [
+      "kalshi_demo"
+    ],
+    "read_only": true,
+    "retrieved_at_max": 1798283021.3218741,
+    "retrieved_at_min": 1798234861.5277624
+  },
+  "summary": {
+    "ambiguous_groups": 0,
+    "cities": 51,
+    "metadata_groups": 96,
+    "multi_city_series": 1,
+    "unmapped_groups": 80,
+    "unparsed_market_rows": 0,
+    "unsupported_groups": 0,
+    "verified_groups": 16,
+    "weather_market_rows": 437,
+    "weather_series": 61
+  },
+  "unparsed_markets": []
+}
