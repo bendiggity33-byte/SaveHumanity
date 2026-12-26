@@ -61,9 +61,17 @@ def collect_kalshi(client) -> dict:
     """Read-only demo account state. Only GETs; POST raises in the client."""
     state = {"balance": None, "positions": [], "orders": [],
              "status_queries_ok": [], "status_queries_failed": []}
-    state["balance"] = client.get_balance()
-    pos = client.get_positions()
-    state["positions"] = pos.get("positions", []) if isinstance(pos, dict) else []
+    try:
+        state["balance"] = client.get_balance()
+    except Exception as e:
+        state["status_queries_failed"].append(
+            {"status": "balance", "error": "%s: %s" % (type(e).__name__, e)})
+    try:
+        pos = client.get_positions()
+        state["positions"] = pos.get("positions", []) if isinstance(pos, dict) else []
+    except Exception as e:
+        state["status_queries_failed"].append(
+            {"status": "positions", "error": "%s: %s" % (type(e).__name__, e)})
     for status in ORDER_STATUSES:
         try:
             resp = client.get_orders(status=status)
@@ -263,8 +271,30 @@ def render_report(recon: dict, kalshi_state: dict) -> str:
 
 # ----------------------------------------------------------------------- main
 
+def _write_snapshots(repo_root: Path, ev_json: str, report: str):
+    """Self-replacing hash-suffixed evidence snapshots (single latest copy)."""
+    (repo_root / REPORT_DIR).mkdir(parents=True, exist_ok=True)
+    (repo_root / EVIDENCE_DIR).mkdir(parents=True, exist_ok=True)
+    ev_path = repo_root / EVIDENCE_DIR / hashed_name(
+        "kalshi-reconcile", "json", ev_json)
+    rp_path = repo_root / REPORT_DIR / hashed_name(
+        "kalshi-reconcile-report", "md", report)
+    for old in (repo_root / EVIDENCE_DIR).glob("kalshi-reconcile__*.json"):
+        old.unlink()
+    for old in (repo_root / REPORT_DIR).glob("kalshi-reconcile-report__*.md"):
+        old.unlink()
+    for old in (repo_root / REPORT_DIR).glob("kalshi-reconcile-failed__*.md"):
+        old.unlink()
+    ev_path.write_text(ev_json + "\n")
+    rp_path.write_text(report)
+    return rp_path, ev_path
+
+
 def main(repo_root: Path) -> int:
-    sys.path.insert(0, str(repo_root / "sh_38396c98" / "src"))
+    # The script runs as `python3 sh_38396c98/src/reconcile_orders.py` —
+    # sys.path[0] is the script dir, so the repo root (home of the
+    # savehumanity package) must be added explicitly.
+    sys.path.insert(0, str(repo_root))
     key_id = os.environ.get("KALSHI_KEY_ID")
     pem = os.environ.get("KALSHI_PRIVATE_KEY")
     if not key_id or not pem:
@@ -272,42 +302,49 @@ def main(repo_root: Path) -> int:
               "nothing to do (offline mode)", file=sys.stderr)
         return 0
 
-    from savehumanity.kalshi_client import KalshiClient
-    client = KalshiClient(key_id=key_id, private_key_pem=pem,
-                          allow_live_trading=False)
-    kalshi_state = collect_kalshi(client)
-    recorded = load_recorded(repo_root / DB_PATH)
-    recon = reconcile(kalshi_state, recorded)
+    try:
+        from savehumanity.kalshi_client import KalshiClient
+        client = KalshiClient(key_id=key_id, private_key_pem=pem,
+                              allow_live_trading=False)
+        kalshi_state = collect_kalshi(client)
+        recorded = load_recorded(repo_root / DB_PATH)
+        recon = reconcile(kalshi_state, recorded)
 
-    evidence = {"kalshi": {
-                    "balance": kalshi_state["balance"],
-                    "positions": kalshi_state["positions"],
-                    "orders": kalshi_state["orders"]},
-                "recorded_trades": recorded,
-                "reconciliation": recon}
-    ev_json = json.dumps(evidence, indent=2, sort_keys=True, default=str)
-    report = render_report(recon, kalshi_state)
-
-    (repo_root / REPORT_DIR).mkdir(parents=True, exist_ok=True)
-    (repo_root / EVIDENCE_DIR).mkdir(parents=True, exist_ok=True)
-    ev_path = repo_root / EVIDENCE_DIR / hashed_name(
-        "kalshi-reconcile", "json", ev_json)
-    rp_path = repo_root / REPORT_DIR / hashed_name(
-        "kalshi-reconcile-report", "md", report)
-    # self-replacing snapshots (single latest copy, like the monitor pack)
-    for old in (repo_root / EVIDENCE_DIR).glob("kalshi-reconcile__*.json"):
-        old.unlink()
-    for old in (repo_root / REPORT_DIR).glob("kalshi-reconcile-report__*.md"):
-        old.unlink()
-    ev_path.write_text(ev_json + "\n")
-    rp_path.write_text(report)
-    print("reconcile: %s" % ("RECONCILED (no unrecorded orders)"
-                             if not recon["unrecorded_orders"]
-                             else "DISCREPANCY: %d unrecorded" %
-                             len(recon["unrecorded_orders"])))
-    print("report: %s" % rp_path.relative_to(repo_root))
-    print("evidence: %s" % ev_path.relative_to(repo_root))
-    return 0
+        evidence = {"kalshi": {
+                        "balance": kalshi_state["balance"],
+                        "positions": kalshi_state["positions"],
+                        "orders": kalshi_state["orders"]},
+                    "recorded_trades": recorded,
+                    "reconciliation": recon}
+        ev_json = json.dumps(evidence, indent=2, sort_keys=True, default=str)
+        report = render_report(recon, kalshi_state)
+        rp_path, ev_path = _write_snapshots(repo_root, ev_json, report)
+        print("reconcile: %s" % ("RECONCILED (no unrecorded orders)"
+                                 if not recon["unrecorded_orders"]
+                                 else "DISCREPANCY: %d unrecorded" %
+                                 len(recon["unrecorded_orders"])))
+        print("report: %s" % rp_path.relative_to(repo_root))
+        print("evidence: %s" % ev_path.relative_to(repo_root))
+        return 0
+    except Exception as e:
+        # Failure evidence in-repo: Actions log blobs are not reachable from
+        # the agent sandbox, so a failed run must still leave a readable
+        # trace in the repo (claim #189).
+        import traceback
+        err = traceback.format_exc()
+        print(err, file=sys.stderr)
+        fail_md = ("# Kalshi DEMO order reconciliation — FAILED\n\n"
+                   "Read-only audit did not complete; nothing was placed, "
+                   "cancelled, or written to canonical state.\n\n"
+                   "```\n%s\n```\n" % err[:4000])
+        try:
+            rp_path, _ = _write_snapshots(
+                repo_root, json.dumps({"failure": err[:8000]}, indent=2),
+                fail_md)
+            print("failure evidence: %s" % rp_path.relative_to(repo_root))
+        except Exception:
+            pass
+        return 1
 
 
 if __name__ == "__main__":
