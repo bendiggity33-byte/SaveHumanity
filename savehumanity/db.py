@@ -172,6 +172,36 @@ def resolved_sql(alias: str = "") -> str:
     return f"{alias + '.' if alias else ''}pnl_usd IS NOT NULL"
 
 
+#: Markers that identify synthetic/fictional data in a source label or ticker.
+#: Issue #108: fictional seed-slate picks (event_label contains "(SYN)") were
+#: counted in realized P&L / ROI / win rate. The canonical SQLite path has no
+#: synthetic trade rows today (all 10 are kalshi_demo), but a seed-mode run with
+#: a mock transport can create them, so the guard is enforced in the query layer
+#: rather than assumed.
+SYNTHETIC_MARKERS: tuple[str, ...] = ("SEED", "SYN")
+
+
+def synthetic_sql(alias: str = "") -> str:
+    """SQL predicate: row looks synthetic by source label or ticker."""
+    a = f"{alias}." if alias else ""
+    clauses = [f"UPPER(COALESCE({a}source,'')) LIKE '%{m}%'" for m in SYNTHETIC_MARKERS]
+    clauses += [f"UPPER(COALESCE({a}ticker,'')) LIKE '%-{m}-%'" for m in SYNTHETIC_MARKERS]
+    return "(" + " OR ".join(clauses) + ")"
+
+
+def real_performance_sql(alias: str = "") -> str:
+    """Resolved AND non-synthetic: the only rows allowed to feed performance."""
+    return f"{resolved_sql(alias)} AND NOT {synthetic_sql(alias)}"
+
+
+def is_synthetic_row(row) -> bool:
+    """Python twin of :func:`synthetic_sql` for row dicts."""
+    fields = " ".join(str(row.get(k) or "") for k in ("source", "ticker")).upper()
+    if any(m in fields for m in SYNTHETIC_MARKERS):
+        return True
+    return any(f"-{m}-" in fields for m in SYNTHETIC_MARKERS)
+
+
 def outcome_from_pnl(pnl) -> str | None:
     """Win/loss label implied by realized PnL. ``None`` when unresolved."""
     if pnl is None:

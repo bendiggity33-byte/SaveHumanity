@@ -1,5 +1,5 @@
 # DEEP ANALYSIS - gate ablation, rankings, calibration, time x price
-_Generated 2026-12-26T21:33:17Z UTC by session `arena/3907b619-savehumanity` (read-only over `/home/user/SaveHumanity/data/savehumanity.db`). Kalshi DEMO only; no orders placed by this analysis._
+_Generated 2026-12-26T21:35:43Z UTC by session `arena/3907b619-savehumanity` (read-only over `/home/user/SaveHumanity/data/savehumanity.db`). Kalshi DEMO only; no orders placed by this analysis._
 ## Executive summary
 - Signals evaluated: **193**; near-miss rejects (>=7/10 gates): **111**.
 - Settled trades available for ROI/calibration: **2** (calibration status: `OK`). Rankings below label small-n rows explicitly.

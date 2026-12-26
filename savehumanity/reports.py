@@ -11,14 +11,19 @@ import time
 from pathlib import Path
 
 from .config import Config
-from .db import (OPEN_TRADE_STATUSES, outcome_from_pnl, open_status_sql, resolution_kind,
-                 resolved_sql, rows)
+from .db import (OPEN_TRADE_STATUSES, outcome_from_pnl, open_status_sql, real_performance_sql,
+                 resolution_kind, resolved_sql, rows, synthetic_sql)
 from .ids import sha256_hex, unique_filename
 
 
 def resolved_predicate(alias: str = "") -> str:
     """SQL predicate for performance-resolved trades (settled OR exit-closed)."""
     return resolved_sql(alias)
+
+
+def performance_predicate(alias: str = "") -> str:
+    """Resolved AND non-synthetic: the only rows allowed to feed P&L/ROI."""
+    return real_performance_sql(alias)
 
 #: How many content-addressed snapshots to keep on disk per report. Older
 #: snapshots are audit evidence, so this is a generous ceiling rather than 1;
@@ -61,7 +66,10 @@ def _trade_stats(conn):
     PnL; only the first has an expiry payout. Counting only settlements hid
     every exited position from PnL/ROI/win-rate (see db.RESOLVED_PNL_PREDICATE).
     """
-    resolved = rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()} ORDER BY id")
+    resolved = rows(conn, f"SELECT * FROM trades WHERE {performance_predicate()} ORDER BY id")
+    synthetic_excluded = conn.execute(
+        f"SELECT COUNT(*) FROM trades WHERE {resolved_predicate()} AND {synthetic_sql()}"
+    ).fetchone()[0]
     cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in resolved)
     pnl = sum(t["pnl_usd"] or 0 for t in resolved)
     wins = sum(1 for t in resolved if t["outcome"] == "win")
@@ -82,13 +90,14 @@ def _trade_stats(conn):
             "expiry": by_kind.get("expiry (verified final)", {"n": 0, "pnl": 0.0, "cost": 0.0, "wins": 0}),
             "exit": by_kind.get("exit rule", {"n": 0, "pnl": 0.0, "cost": 0.0, "wins": 0}),
             "by_kind": by_kind,
+            "synthetic_excluded": synthetic_excluded,
             "open": conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
                                  OPEN_TRADE_STATUSES).fetchone()[0]}
 
 
 def _category_ranking(conn):
     agg = {}
-    for t in rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()}"):
+    for t in rows(conn, f"SELECT * FROM trades WHERE {performance_predicate()}"):
         a = agg.setdefault(t["category"] or "Other", {"n": 0, "wins": 0, "pnl": 0.0, "cost": 0.0})
         a["n"] += 1
         a["wins"] += 1 if t["outcome"] == "win" else 0
@@ -108,7 +117,7 @@ def _strategy_ranking(conn):
     the report says so rather than promoting it.
     """
     agg: dict[tuple, dict] = {}
-    for t in rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()}"):
+    for t in rows(conn, f"SELECT * FROM trades WHERE {performance_predicate()}"):
         key = ((t["strategy_id"] or "unknown"), (t["league"] or t["category"] or "Other"))
         a = agg.setdefault(key, {"strategy": key[0], "event_type": key[1], "n": 0,
                                  "wins": 0, "pnl": 0.0, "cost": 0.0})
@@ -142,7 +151,7 @@ def _signal_decision_ranking(conn):
 def _pnl_correlations(conn):
     """Pearson correlation of per-trade PnL between event categories."""
     by_cat: dict[str, list[float]] = {}
-    for t in rows(conn, f"SELECT category, pnl_usd FROM trades WHERE {resolved_predicate()} ORDER BY id"):
+    for t in rows(conn, f"SELECT category, pnl_usd FROM trades WHERE {performance_predicate()} ORDER BY id"):
         by_cat.setdefault(t["category"] or "Other", []).append(t["pnl_usd"] or 0.0)
     cats = sorted(by_cat)
     matrix = []
@@ -215,6 +224,7 @@ def _trade_report(conn, cfg):
         ["  · resolved by pre-registered exit rule", stats["exit"]["n"]],
         ["Open trades", stats["open"]],
         ["Wins / losses / pushes", f"{stats['wins']} / {stats['losses']} / {stats['pushes']}"],
+        ["Synthetic rows excluded from performance", stats["synthetic_excluded"]],
         ["Cost basis resolved ($)", round(stats["cost"], 2)],
         ["Realized PnL ($)", round(stats["pnl"], 2)],
         ["ROI on resolved cost (%)", round(stats["roi_pct"], 2)],
@@ -383,7 +393,7 @@ def _rankings_report(conn, cfg):
         [k, v["n"], v["wins"], round(v["pnl"], 2),
          round(v["pnl"] / v["cost"] * 100, 1) if v["cost"] else "—"]
         for k, v in sorted(stats["by_kind"].items())] or [["none", 0, 0, 0.0, "—"]]))
-    resolved = rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()} ORDER BY pnl_usd DESC")
+    resolved = rows(conn, f"SELECT * FROM trades WHERE {performance_predicate()} ORDER BY pnl_usd DESC")
     lines.append("\n## Best performing trades (by realized PnL)\n")
     lines.append(_md_table(["#", "Ticker", "Category", "Contracts", "Entry $", "Resolution", "Outcome", "PnL $", "ROI %"],
                            [[t["id"], t["ticker"], t["category"], t["contracts"], t["price_usd"],

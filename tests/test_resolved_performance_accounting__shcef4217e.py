@@ -142,3 +142,38 @@ def test_open_positions_never_leak_into_performance(tmp_path):
     assert stats["settled"] == 0 and stats["pnl"] == 0.0 and stats["open"] == 1
     assert _category_ranking(conn) == []
     assert calibration(conn)["status"] == "INSUFFICIENT_DATA"
+
+
+def test_synthetic_rows_never_feed_performance(tmp_path):
+    """Issue #108 guard: a fictional (SEED/SYN) resolved row must not appear in
+    P&L, ROI, win rate, rankings or calibration — it is counted as excluded."""
+    from savehumanity.db import is_synthetic_row, real_performance_sql, synthetic_sql
+
+    assert is_synthetic_row({"source": "SEED_SYNTHETIC", "ticker": "X"})
+    assert is_synthetic_row({"source": "kalshi_demo", "ticker": "KXNBA-SYN-1"})
+    assert not is_synthetic_row({"source": "kalshi_demo", "ticker": "KXNBA-1"})
+    assert "NOT" in real_performance_sql() and "SEED" in synthetic_sql()
+
+    conn = connect(tmp_path / "t.db")
+    # real demo trade that lost money
+    _open_trade(conn, ticker="KX-REAL", entry=0.40, contracts=5)
+    real = conn.execute("SELECT * FROM trades WHERE ticker='KX-REAL'").fetchone()
+    apply_exit(conn, real, {"action": "EXIT", "rule": "STOP_LOSS", "reason": "STOP_LOSS: t",
+                            "adverse_usd": 0.2, "gain_usd": -0.2, "ev_now": -0.1},
+               current_held_price=0.20, mode="seed")
+    # fictional seed row that "won" a lot — must be invisible to performance
+    conn.execute(
+        "INSERT INTO trades(ticker,side,contracts,price_usd,units,strategy_id,category,league,"
+        "status,outcome,pnl_usd,source,entry_reason,placed_at) VALUES('SEED-SYN-1','yes',100,0.10,"
+        "1.0,'SH-SEED','NBA','NBA','settled','win',90.0,'SEED_SYNTHETIC','seed',?)",
+        (time.time(),))
+    conn.commit()
+
+    stats = _trade_stats(conn)
+    assert stats["pnl"] == -1.0, "only the real trade's PnL counts"
+    assert stats["settled"] == 1 and stats["synthetic_excluded"] == 1
+    assert stats["wins"] == 0
+    cats = _category_ranking(conn)
+    assert sum(c["n"] for c in cats) == 1
+    assert _ranked_buckets(conn, "category")[0]["settled"] == 1
+    assert calibration(conn)["n"] == 0, "synthetic rows never enter calibration"

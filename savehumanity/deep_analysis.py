@@ -35,6 +35,7 @@ import time
 from pathlib import Path
 
 from .config import Config, categorize_series
+from .db import is_synthetic_row  # issue #108 guard: SYN/SEED never feeds P&L
 from .db import rows as _rows  # reused SQL->dict helper (read-only use)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -159,7 +160,7 @@ def gate_profile(conn) -> dict:
 def _ranked_buckets(conn, key_sql: str) -> list[dict]:
     agg: dict[str, dict] = {}
     for t in _rows(conn, f"SELECT {key_sql} AS k, status, outcome, pnl_usd, "
-                         "contracts, price_usd FROM trades"):
+                         "contracts, price_usd, source, ticker FROM trades"):
         b = agg.setdefault(t["k"] or "Other", {"key": t["k"] or "Other", "n": 0,
                                                 "settled": 0, "wins": 0, "pnl": 0.0,
                                                 "cost": 0.0})
@@ -167,7 +168,7 @@ def _ranked_buckets(conn, key_sql: str) -> list[dict]:
         # Resolved = realized PnL on the row: an expiry settlement from a
         # verified final OR a pre-registered exit rule. Filtering status
         # =='settled' alone hid every exit-closed position from rankings.
-        if t["pnl_usd"] is not None:
+        if t["pnl_usd"] is not None and not is_synthetic_row(t):
             b["settled"] += 1
             b["pnl"] += t["pnl_usd"] or 0.0
             b["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
@@ -214,7 +215,10 @@ def calibration(conn) -> dict:
     for t in _rows(conn, "SELECT s.model_prob, s.side, t.outcome, t.pnl_usd FROM trades t "
                          "JOIN signals s ON s.id = t.signal_id "
                          "WHERE t.pnl_usd IS NOT NULL AND t.pnl_usd <> 0 "
-                         "AND s.model_prob IS NOT NULL"):
+                         "AND s.model_prob IS NOT NULL "
+                         "AND NOT (UPPER(COALESCE(t.source,'')) LIKE '%SEED%' "
+                         "OR UPPER(COALESCE(t.source,'')) LIKE '%SYN%' "
+                         "OR UPPER(COALESCE(t.ticker,'')) LIKE '%-SYN-%')"):
         won = t["outcome"] == "win" if t["outcome"] else (t["pnl_usd"] or 0) > 0
         pairs.append((t["model_prob"], 1 if won else 0))
     if not pairs:

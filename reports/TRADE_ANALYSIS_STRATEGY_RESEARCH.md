@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-26 21:33:20Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:35:42Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -12,6 +12,7 @@ _Generated 2026-12-26 21:33:20Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 |   · resolved by pre-registered exit rule | 2 |
 | Open trades | 8 |
 | Wins / losses / pushes | 1 / 1 / 0 |
+| Synthetic rows excluded from performance | 0 |
 | Cost basis resolved ($) | 4.84 |
 | Realized PnL ($) | -0.59 |
 | ROI on resolved cost (%) | -12.19 |
