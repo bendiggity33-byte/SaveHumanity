@@ -61,7 +61,9 @@ def _money(value: Decimal | None) -> str | None:
 
 
 def _compact_json(value: Any) -> str:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+    # Keep Unicode as UTF-8 in issue bodies.  GitHub's comment transport can
+    # otherwise turn a JSON \uXXXX escape into an invalid backslash escape.
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), default=str, ensure_ascii=False)
 
 
 def _new_snapshot(now: datetime) -> dict[str, Any]:
@@ -407,6 +409,8 @@ def _collect_position_details(client: Any, snapshot: dict[str, Any], *, tickers:
     snapshot["markets"].update({
         "position_details": details, "position_detail_pages": pages,
         "position_details_truncated": truncated,
+        "position_detail_ticker_count": len(unique_tickers),
+        "position_detail_attempted_count": min(len(unique_tickers), max_details),
     })
 
 
@@ -446,14 +450,48 @@ def _balance_summary(raw: Any) -> dict[str, Any]:
     return result
 
 
+def _coverage(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {
+        "count": len(rows),
+        "unique_tickers": len({row.get("ticker") for row in rows if row.get("ticker")}),
+    }
+    for field in ("yes_bid_dollars", "yes_ask_dollars", "last_price_dollars", "mid_usd", "close_time"):
+        result[field + "_present"] = sum(row.get(field) is not None for row in rows)
+    valid_bid = 0
+    for row in rows:
+        value = _decimal(row.get("yes_bid_dollars"))
+        if value is not None and Decimal(0) <= value <= Decimal(1):
+            valid_bid += 1
+    result["valid_yes_bid"] = valid_bid
+    return result
+
+
 def _finalize(snapshot: dict[str, Any]) -> None:
     portfolio = snapshot["portfolio"]
     current = portfolio["current_positions"]
     traded = portfolio["traded_positions"]
     markets = snapshot["markets"]
+    details = markets["position_details"]
+    category_coverage: dict[str, dict[str, Any]] = {}
+    status_counts: dict[str, int] = {}
+    settlement_results: dict[str, int] = {}
+    for row in markets["rows"]:
+        category = row.get("category") or "Other"
+        category_coverage.setdefault(category, []).append(row)
+        status = str(row.get("status") or "unknown")
+        status_counts[status] = status_counts.get(status, 0) + 1
+    for row in portfolio["settlements"]["rows"]:
+        result = str(row.get("market_result") or "unknown")
+        settlement_results[result] = settlement_results.get(result, 0) + 1
+    current_tickers = {row.get("ticker") for row in current["market_positions"] if row.get("ticker")}
+    detail_tickers = {row.get("ticker") for row in details if row.get("ticker")}
+    close_times = sorted(row["close_time"] for row in markets["rows"] if row.get("close_time"))
     summary = {
         "market_count": markets["count"],
-        "position_detail_count": len(markets["position_details"]),
+        "position_detail_count": len(details),
+        "position_detail_ticker_count": markets.get("position_detail_ticker_count", 0),
+        "position_detail_attempted_count": markets.get("position_detail_attempted_count", 0),
+        "position_details_truncated": markets["position_details_truncated"],
         "current_event_position_count": len(current["event_positions"]),
         "current_market_position_count": len(current["market_positions"]),
         "traded_event_position_count": len(traded["event_positions"]),
@@ -465,12 +503,30 @@ def _finalize(snapshot: dict[str, Any]) -> None:
         "traded_event_realized_pnl_dollars": _money_total(traded["event_positions"], "realized_pnl_dollars"),
         "traded_market_realized_pnl_dollars": _money_total(traded["market_positions"], "realized_pnl_dollars"),
         "categories": markets["by_category"],
+        "market_quote_coverage": _coverage(markets["rows"]),
+        "category_quote_coverage": {key: _coverage(value) for key, value in category_coverage.items()},
+        "position_detail_quote_coverage": _coverage(details),
+        "current_position_detail_coverage": {
+            "current_tickers": len(current_tickers),
+            "with_details": len(current_tickers & detail_tickers),
+            "missing_details": len(current_tickers - detail_tickers),
+        },
+        "market_status_counts": status_counts,
+        "close_time_min": close_times[0] if close_times else None,
+        "close_time_max": close_times[-1] if close_times else None,
+        "settlement_result_counts": settlement_results,
+        "api_call_count": len(snapshot["api_calls"]),
+        "get_only": all(call.get("method") == "GET" for call in snapshot["api_calls"]),
+        "warnings_count": len(snapshot["warnings"]),
         "balance": _balance_summary(portfolio["balance"]),
     }
     collection_parts = [markets["truncated"], markets["position_details_truncated"],
                         current["truncated"], traded["truncated"],
                         portfolio["resting_orders"]["truncated"], portfolio["settlements"]["truncated"]]
-    summary["collection_complete"] = not any(collection_parts)
+    endpoint_errors = [warning for warning in snapshot["warnings"]
+                       if warning.get("type") in {"endpoint_error", "client_error", "invalid_response", "pagination_loop"}]
+    summary["endpoint_error_count"] = len(endpoint_errors)
+    summary["collection_complete"] = not any(collection_parts) and not endpoint_errors
     snapshot["summary"] = summary
 
 
@@ -478,7 +534,7 @@ def collect_snapshot(client: Any, *, page_size: int = 1000, max_pages: int = 20,
                      max_markets: int = 5000, portfolio_limit: int = 1000,
                      max_portfolio_pages: int = 10, max_held_details: int = 300,
                      secrets: tuple[str, ...] = (), now: datetime | None = None,
-                     request_delay_s: float = 0.05) -> dict[str, Any]:
+                     request_delay_s: float = 0.05, include_traded_details: bool = False) -> dict[str, Any]:
     """Collect independent read-only endpoints and return a JSON-safe snapshot."""
     now = now or _now()
     snapshot = _new_snapshot(now)
@@ -519,8 +575,9 @@ def collect_snapshot(client: Any, *, page_size: int = 1000, max_pages: int = 20,
     traded = snapshot["portfolio"]["traded_positions"]
     orders = snapshot["portfolio"]["resting_orders"]["rows"]
     tickers = ([row.get("ticker") for row in current["market_positions"]]
-               + [row.get("ticker") for row in orders]
-               + [row.get("ticker") for row in traded["market_positions"]])
+               + [row.get("ticker") for row in orders])
+    if include_traded_details:
+        tickers += [row.get("ticker") for row in traded["market_positions"]]
     _collect_position_details(client, snapshot, tickers=tickers, max_details=max_held_details,
                               secrets=secrets, now=now, delay_s=request_delay_s)
     _finalize(snapshot)
@@ -612,8 +669,14 @@ def _summary_body(snapshot: dict[str, Any]) -> str:
         "| Metric | Value |",
         "|---|---:|",
         f"| Balance USD (API field) | {balance.get('balance_dollars')} |",
+        f"| Balance cents -> USD | {balance.get('balance_from_cents_dollars')} |",
+        f"| Balance cents/dollars difference | {balance.get('balance_difference_dollars')} |",
         f"| Portfolio value USD (API field) | {balance.get('portfolio_value_dollars')} |",
+        f"| Portfolio cents -> USD | {balance.get('portfolio_value_from_cents_dollars')} |",
+        f"| Portfolio cents/dollars difference | {balance.get('portfolio_value_difference_dollars')} |",
         f"| Balance cents/dollars consistency | {balance.get('status')} |",
+        f"| Open-market quote coverage (bid/ask/last) | {s.get('market_quote_coverage', {}).get('yes_bid_dollars_present', 0)}/{s.get('market_quote_coverage', {}).get('yes_ask_dollars_present', 0)}/{s.get('market_quote_coverage', {}).get('last_price_dollars_present', 0)} of {s.get('market_count', 0)} |",
+        f"| Current position details missing | {s.get('current_position_detail_coverage', {}).get('missing_details', 0)} |",
         f"| Current event exposure USD | {s.get('current_event_exposure_dollars')} |",
         f"| Current market exposure USD | {s.get('current_market_exposure_dollars')} |",
         f"| Traded event realized PnL USD | {s.get('traded_event_realized_pnl_dollars')} |",
@@ -622,7 +685,13 @@ def _summary_body(snapshot: dict[str, Any]) -> str:
         "### Markets by heuristic category",
         "",
         "```json",
-        json.dumps(s.get("categories", {}), sort_keys=True),
+        json.dumps(s.get("categories", {}), sort_keys=True, ensure_ascii=False),
+        "```",
+        "",
+        "### Quote coverage by heuristic category",
+        "",
+        "```json",
+        json.dumps(s.get("category_quote_coverage", {}), sort_keys=True, ensure_ascii=False),
         "```",
         "",
         "Full raw responses are in the Actions artifact. JSONL comments contain compact normalized rows; "
@@ -633,36 +702,62 @@ def _summary_body(snapshot: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def issue_bodies(snapshot: dict[str, Any]) -> list[str]:
-    """Return self-contained, size-bounded comments with valid JSONL fences."""
+def issue_bodies(snapshot: dict[str, Any], *, mode: str = "summary", row_limit: int = 100) -> list[str]:
+    """Return self-contained, size-bounded comments with valid JSONL fences.
+
+    ``summary`` is the default for routine Actions runs: it includes aggregate
+    market coverage, all current positions/orders, and bounded detail/settlement
+    samples.  ``all`` explicitly includes every normalized row for authorized
+    deep dives; the full raw response remains in the artifact in either mode.
+    """
+    if mode not in {"summary", "all"}:
+        raise ValueError("issue mode must be summary or all")
+    row_limit = max(1, int(row_limit))
     bodies = [_summary_body(snapshot)]
     if snapshot["warnings"]:
         # Keep the accessible comment bounded; the artifact retains every warning.
-        warning_rows = snapshot["warnings"][:100]
-        bodies.append("### Collection warnings (first 100; full artifact has all)\n\n```json\n"
-                      + json.dumps(warning_rows, indent=2, default=str) + "\n```\n")
+        warning_rows = snapshot["warnings"][:50]
+        bodies.append("### Collection warnings (first 50; full artifact has all)\n\n```json\n"
+                      + json.dumps(warning_rows, separators=(",", ":"), default=str, ensure_ascii=False)
+                      + "\n```\n")
 
-    def add_rows(label: str, rows: list[dict[str, Any]], compact: Callable[[dict[str, Any]], dict[str, Any]]) -> None:
+    def add_rows(label: str, rows: list[dict[str, Any]], compact: Callable[[dict[str, Any]], dict[str, Any]],
+                 max_rows: int | None = None) -> None:
         if not rows:
             return
-        lines = [_compact_json(compact(row)) for row in rows]
+        total = len(rows)
+        selected = rows if max_rows is None else rows[:max_rows]
+        if max_rows is not None and total > max_rows:
+            label += f" (first {len(selected)} of {total})"
+        lines = [_compact_json(compact(row)) for row in selected]
         chunks = _chunks(lines)
         for index, chunk in enumerate(chunks, 1):
             bodies.append(
                 f"## `{snapshot['snapshot_id']}` — {label} JSONL part {index}/{len(chunks)}\n\n"
                 f"Snapshot: `{snapshot['snapshot_id']}`  \n"
-                f"Orders placed: **{snapshot['orders_placed']}**\n\n"
+                f"Orders placed: **{snapshot['orders_placed']}**  \n"
+                f"Rows in this dataset: **{len(selected)} of {total}**\n\n"
                 "```jsonl\n" + chunk + "\n```\n"
             )
 
-    add_rows("open markets", snapshot["markets"]["rows"], _compact_market)
-    add_rows("position market details", snapshot["markets"]["position_details"], _compact_market)
-    for label, group in (("current", "current_positions"), ("traded", "traded_positions")):
-        positions = snapshot["portfolio"][group]
-        add_rows(label + " event positions", positions["event_positions"], _compact_position)
-        add_rows(label + " market positions", positions["market_positions"], _compact_position)
-    add_rows("resting orders", snapshot["portfolio"]["resting_orders"]["rows"], _compact_order)
-    add_rows("settlements", snapshot["portfolio"]["settlements"]["rows"], _compact_settlement)
+    if mode == "all":
+        add_rows("open markets", snapshot["markets"]["rows"], _compact_market)
+        add_rows("position market details", snapshot["markets"]["position_details"], _compact_market)
+        for label, group in (("current", "current_positions"), ("traded", "traded_positions")):
+            positions = snapshot["portfolio"][group]
+            add_rows(label + " event positions", positions["event_positions"], _compact_position)
+            add_rows(label + " market positions", positions["market_positions"], _compact_position)
+        add_rows("resting orders", snapshot["portfolio"]["resting_orders"]["rows"], _compact_order)
+        add_rows("settlements", snapshot["portfolio"]["settlements"]["rows"], _compact_settlement)
+    else:
+        current_tickers = {row.get("ticker") for row in snapshot["portfolio"]["current_positions"]["market_positions"]}
+        current_details = [row for row in snapshot["markets"]["position_details"] if row.get("ticker") in current_tickers]
+        add_rows("current position market details", current_details, _compact_market, max_rows=row_limit)
+        current = snapshot["portfolio"]["current_positions"]
+        add_rows("current event positions", current["event_positions"], _compact_position)
+        add_rows("current market positions", current["market_positions"], _compact_position)
+        add_rows("resting orders", snapshot["portfolio"]["resting_orders"]["rows"], _compact_order)
+        add_rows("settlements", snapshot["portfolio"]["settlements"]["rows"], _compact_settlement, max_rows=row_limit)
     if any(len(body) > 60000 for body in bodies):
         raise ValueError("issue comment exceeds safe size")
     return bodies
@@ -673,12 +768,15 @@ def main(argv=None) -> int:
     parser.add_argument("--output", required=True)
     parser.add_argument("--issue", type=int, default=10, help="coordination issue for compact JSONL comments")
     parser.add_argument("--log-issue", action="store_true")
+    parser.add_argument("--issue-mode", choices=("summary", "all"), default="summary")
+    parser.add_argument("--issue-row-limit", type=int, default=100)
     parser.add_argument("--page-size", type=int, default=1000)
     parser.add_argument("--max-pages", type=int, default=20)
     parser.add_argument("--max-markets", type=int, default=5000)
     parser.add_argument("--portfolio-limit", type=int, default=1000)
     parser.add_argument("--max-portfolio-pages", type=int, default=10)
     parser.add_argument("--max-held-details", type=int, default=300)
+    parser.add_argument("--include-traded-details", action="store_true")
     parser.add_argument("--request-delay-s", type=float, default=0.05)
     args = parser.parse_args(argv)
     key_id = os.environ.get("KALSHI_KEY_ID")
@@ -691,6 +789,7 @@ def main(argv=None) -> int:
             client, page_size=args.page_size, max_pages=args.max_pages, max_markets=args.max_markets,
             portfolio_limit=args.portfolio_limit, max_portfolio_pages=args.max_portfolio_pages,
             max_held_details=args.max_held_details, secrets=secrets, request_delay_s=args.request_delay_s,
+            include_traded_details=args.include_traded_details,
         )
     except Exception as exc:
         snapshot = _new_snapshot(_now())
@@ -708,7 +807,7 @@ def main(argv=None) -> int:
         import subprocess
         comment_dir = path.parent / "issue_comments"
         comment_dir.mkdir(parents=True, exist_ok=True)
-        for index, body in enumerate(issue_bodies(snapshot), 1):
+        for index, body in enumerate(issue_bodies(snapshot, mode=args.issue_mode, row_limit=args.issue_row_limit), 1):
             body_path = comment_dir / f"snapshot-{index:03d}.md"
             body_path.write_text(body, encoding="utf-8")
             subprocess.run(["gh", "issue", "comment", str(args.issue), "--repo",

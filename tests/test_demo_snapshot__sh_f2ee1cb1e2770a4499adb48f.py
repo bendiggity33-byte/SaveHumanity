@@ -149,7 +149,7 @@ def test_issue_bodies_are_bounded_valid_jsonl_and_hide_account_ids():
     # Force multiple chunks to test fence closure and part labeling.
     template = result["markets"]["rows"][0]
     result["markets"]["rows"] = [dict(template, ticker=f"T{i}", title="x" * 300) for i in range(200)]
-    bodies = snap.issue_bodies(result)
+    bodies = snap.issue_bodies(result, mode="all")
     assert len(bodies) > 2
     encoded = "\n".join(bodies)
     assert "user-secret" not in encoded
@@ -163,6 +163,25 @@ def test_issue_bodies_are_bounded_valid_jsonl_and_hide_account_ids():
             for line in block.splitlines():
                 json.loads(line)
     json.dumps(result)
+
+
+def test_summary_mode_is_bounded_and_includes_reconciliation_fields():
+    result, _ = collect()
+    bodies = snap.issue_bodies(result, mode="summary", row_limit=1)
+    assert len(bodies) <= 12
+    assert not any("open markets JSONL" in body for body in bodies)
+    assert any("current market positions JSONL" in body for body in bodies)
+    assert "Balance cents -> USD" in bodies[0]
+    assert result["summary"]["market_quote_coverage"]["yes_bid_dollars_present"] == 2
+    assert result["summary"]["get_only"] is True
+    assert all(len(body) <= 60000 for body in bodies)
+
+
+def test_unicode_jsonl_round_trip_uses_utf8_not_unicode_escapes():
+    row = {"title": "Dennis Schröder: 3+ steals"}
+    line = snap._compact_json(row)
+    assert json.loads(line) == row
+    assert "\\u00f6" not in line
 
 
 def test_error_sanitization_removes_secrets_and_auth_material():
