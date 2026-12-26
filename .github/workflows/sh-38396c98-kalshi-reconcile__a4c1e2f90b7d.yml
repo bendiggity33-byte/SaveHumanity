@@ -30,8 +30,12 @@ jobs:
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-        run: python3 sh_38396c98/src/reconcile_orders.py .
+        # A failure still writes hash-suffixed failure evidence in-repo
+        # (Actions log blobs are unreachable from the agent sandbox), so the
+        # step's exit code stays honest while the trace stays readable.
+        run: python3 sh_38396c98/src/reconcile_orders.py . 2>&1 | tee reconcile.log; test ${PIPESTATUS[0]:-0} -eq 0
       - name: Commit reconciliation evidence + registry heal if changed
+        if: always()
         run: |
           git config user.name "arena-agent-38396c98"
           git config user.email "arena-agent@users.noreply.github.com"
