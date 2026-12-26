@@ -37,3 +37,45 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - scoreboardV2 team names resolved via TEAM_ID map built from the same run's team-stats pages; if that map misses an expansion/relocated team, the game row stores the numeric ID and simulation skips it (logged), rather than guessing a name.
 - Thirty workflows accumulated from parallel sessions (many overlapping crons committing to the same branch). The canonical savehumanity cycle is .github/workflows/h<hash>__savehumanity_live_cycle.yml; owner consolidation of the rest is flagged here and in Issue #43, not performed unilaterally.
 - Strategy IDs v1 (SH-STRAT-00x without -v2) remain frozen in preregistrations/ledger as history; reports may show both v1 and v2 signals across the transition. Never edit a frozen spec in place — version the ID.
+
+## Session arena/e2f2e383 — 2026-12-26 (Actions-verified run)
+
+Verified from GitHub Actions (the only place Kalshi demo and NBA endpoints are reachable):
+
+- **Kalshi demo auth: PASS.** `kalshi-auth-check.yml` (run 52010077713) exited 0. The CLI returns 0 only on `AUTH OK` with a balance payload. Ed25519 signing works with the repo secrets.
+- **Canonical live cycle: PASS** (run 52010415552). Unit tests, auth check, collect, full live pipeline, and ledger chain verification all succeeded. Output committed as `dc0c598`.
+- **Outcome: 0 bets, 64 signals, 640 gate evaluations.** Gates blocked every bet, as designed. The blocker is that official NBA stats did not load: `stats.nba.com` timed out on every attempt from Actions. The PROVENANCE hard gate therefore fails, and the run is projections-only.
+- **Source probe** (run 52011694663, `data/h7e0d2c9a441__source_probe.json`): ESPN NBA/NFL/NCAA scoreboards, standings, and injuries returned HTTP 200 with latencies under 200 ms. `stats.nba.com` scoreboard and leaguedash endpoints both hit read timeouts. `nba_official_injury` returned 403. `ncaa_stats` returned 403. The ESPN fallback is Tier-B and does not satisfy the official-only provenance gate.
+
+### Incident: unrecorded demo order placed by the source probe
+
+- The probe `scripts/hcd93882162b__probe_sources.py` used POST to test order schemas. One payload (`count_str_price_str`) returned success. That placed a real DEMO resting order (1 contract, $0.01 bid) that was never written to the trade ledger.
+- **Remediation:** POST probes removed. Probe now has no order-placing code path.
+- **Cleanup:** `scripts/cancel_probe_orders.py` ran as dry run, then with `--execute`. It cancelled exactly two orders matching the signature (price $0.01, 1 remaining contract, empty client_order_id):
+  - `01a2b445-b930-7c6e-b456-542c5c6a15d4` (KXNBAGAME-26DEC29LACIND-LAC), cancelled, `reduced_by 1.00`
+  - `01a2af3f-7020-791f-bbd6-2263b774894d` (KXNBAGAME-26DEC29MILOKC-OKC), cancelled, `reduced_by 1.00`
+  - Audit logs: `data/order_hygiene/20261226T213652Z__cancel_probe_orders.json` (dry run), and the execute log in the same directory.
+
+### Unattributed resting demo orders: NOT cancelled, needs manual review
+
+The audit log lists these resting orders. They are not in the `trades` table (0 rows), and they do not match the probe signature, so I did not cancel them:
+
+| order_id (prefix) | ticker | side/action | price | remaining | client_order_id |
+|---|---|---|---|---|---|
+| 01a2af72-a198… | KXNCAAFGAME-27JAN02OHIONDSU-OHIO | yes/buy | 0.21 | 11 | 5cb57f74b0fa7b8b |
+| 01a2af72-9db0… | KXNCAAFGAME-26DEC28ARMYVT-VT | yes/buy | 0.58 | 4 | b2d2815174271240 |
+| 01a2af72-9db0… | KXNCAAFGAME-26DEC28DUKEARIZ-DUKE | yes/buy | 0.33 | 29 | 56b4d0658e238e62 |
+| 01a2af4c-0e98… | KXNCAAFGAME-26DEC31FLANEB-NEB | yes/buy | 0.42 | 5 | 7381574b1e533cd1 |
+| 01a2af4c-0e98… | KXNCAAFGAME-26DEC30LOUAUB-LOU | yes/buy | 0.31 | 7 | 9a62876dfceb9965 |
+| 01a2ab0f-5b00… | KXNBAGAME-26DEC29MIADAL-DAL | yes/sell | 0.54 | 1 | probe-v2-no-1 |
+
+- Six orders carry bot-style `client_order_id`s, which suggests a prior live run placed them. The DB `trades` table has zero rows, so the ledger does not record them. This is a trade-recording gap or a DB that was reset between runs. Either way it must be reconciled.
+- `probe-v2-no-1` looks like a probe artifact, but no probe in this repo uses that name. Not attributed.
+- **Action for the owner:** confirm whether these are intended demo positions. If not, cancel them using the same script with an extended signature. Do not cancel without reviewing the reasoning, because they may be valid strategy trades.
+
+### Other limitations found
+
+- `savehumanity/arena_d6aa/kalshi_client.py` `cancel_order` still uses the removed v1 path `/trade-api/v2/portfolio/orders/{id}`. Not used by the live pipeline (which uses `savehumanity/kalshi_client.py`), but it is a latent bug.
+- GitHub will not dispatch a new workflow file until it is on the default branch. Workflows added on this branch can only be run by adding steps to existing workflows.
+- `gh run view --log` and artifact downloads fail with EOF from the results receiver. Run status and step conclusions are still available through the API, but log text is not.
+- Kalshi global open-market listing hits the 20-page cap every run (logged). Sports games are covered by per-series fetches (`KXNBAGAME`, `KXNFLGAME`, and others).
