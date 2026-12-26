@@ -69,14 +69,21 @@ def test_v2_disagreement_is_model_uncertainty_not_edge():
 
 
 def test_v2_preregistered_and_v1_unchanged():
+    # Merge reconciliation (sh20e0bddf × main SH-STRAT-006): STRATEGY_ID_MARKET_SLATE
+    # now names 006 (frozen-not-emitting); v1 is STRATEGY_ID_SLATE_V1.
+    from savehumanity.strategies import STRATEGY_ID_SLATE_V1
     specs = {s["strategy_id"]: s for s in default_strategies(Config())}
-    assert STRATEGY_ID_MARKET_SLATE in specs          # v1 frozen history kept
+    assert STRATEGY_ID_SLATE_V1 in specs              # v1 frozen history kept
+    assert STRATEGY_ID_MARKET_SLATE in specs          # 006 frozen-not-emitting
     assert STRATEGY_ID_MARKET_SLATE_V2 in specs
-    assert specs[STRATEGY_ID_MARKET_SLATE_V2]["supersedes"] == STRATEGY_ID_MARKET_SLATE
+    assert specs[STRATEGY_ID_MARKET_SLATE_V2]["supersedes"] == STRATEGY_ID_SLATE_V1
     btxt = specs[STRATEGY_ID_MARKET_SLATE_V2]["signal"]
     assert "win-rate logistic" in btxt and "NOT an" in btxt
     etxt = specs[STRATEGY_ID_MARKET_SLATE_V2]["exits"]
     assert "penny-noise guard" in etxt and "Resting/unfilled" in etxt
+    # 006 protections carried into the emitting 005-v2 spec at reconciliation
+    assert "decided_market" in specs[STRATEGY_ID_MARKET_SLATE_V2]
+    assert specs[STRATEGY_ID_MARKET_SLATE]["emitting"] is False
 
 
 def test_freeze_all_accepts_v2_without_touching_v1(tmp_path):

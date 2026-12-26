@@ -18,14 +18,23 @@ from .simulation import inverse_logloss_weights, log_loss
 
 # frozen in the spec below; kept as a constant so pipeline/reports reference
 # one value (session sh685652bf market-derived slate)
-STRATEGY_ID_MARKET_SLATE = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
-# v2 (session sh20e0bddf, frozen BEFORE its first bet — see spec in
-# default_strategies): v1's "estimator B" was the opposite leg's market quote,
-# so v1 disagreement measured edge-vs-market, not model uncertainty (11 of 12
-# v1 BET signals failed AGREEMENT precisely because their edge was large).
-# v2 estimator B is independent of the market (win-rate logistic). v1 remains
-# frozen as audit history; no new signal is emitted under v1.
+# SH-STRAT-005 v1 is frozen history (its resting demo positions are still
+# serviced by exits/settlement). Two independent v2 fixes were preregistered
+# in parallel sessions and reconciled at merge (2026-12-26, sh20e0bddf):
+#   * SH-STRAT-005-v2 (sh20e0bddf): estimator B independent of the market
+#     (win-rate logistic) + margin sigma fix — v1's B was the market quote,
+#     so v1 disagreement measured edge, not model uncertainty.
+#   * SH-STRAT-006 (session 0a49a1c5): decided-market/past-date refusal,
+#     event-level dedup, AGREEMENT-hard on the v1 estimator definition.
+# Reconciliation: the EMITTING strategy is SH-STRAT-005-v2 (market_slate),
+# amended before its first bet to also carry 006's decided/past-date/dedup
+# protections and AGREEMENT as a hard gate (union in
+# market_slate.slate_hard_gates). SH-STRAT-006 remains frozen-not-emitting
+# audit history. Neither v2 spec had been frozen in the canonical DB or
+# emitted a signal at merge time, so amending both texts here is pre-bet.
+STRATEGY_ID_SLATE_V1 = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
 STRATEGY_ID_MARKET_SLATE_V2 = "SH-STRAT-005-market-slate-neutral-fullgame-v2"
+STRATEGY_ID_MARKET_SLATE = "SH-STRAT-006-market-slate-neutral-fullgame-v2"
 
 
 def default_strategies(cfg: Config) -> list[dict]:
@@ -48,7 +57,7 @@ def default_strategies(cfg: Config) -> list[dict]:
     tiers = {"tier_high": [cfg.tier_high_units, cfg.tier_high_max_disagreement, cfg.tier_high_min_ev_usd],
              "tier_medium": [cfg.tier_medium_units, cfg.tier_med_max_disagreement, cfg.tier_med_min_ev_usd],
              "tier_low": [cfg.tier_low_units]}
-    return [
+    specs = [
         {"strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
          "signal": "Estimator A (points, pinned HCA) vs B (player rotation) blend vs Kalshi moneyline price; EV>min",
          "universe": ["NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"],
@@ -86,7 +95,7 @@ def default_strategies(cfg: Config) -> list[dict]:
         # It is NOT a relaxation of the sports profile: a SEED_SYNTHETIC market
         # fails here too (no demo batch), and the sports path still refuses
         # anything that is not stats.nba.com-verified.
-        {"strategy_id": STRATEGY_ID_MARKET_SLATE,
+        {"strategy_id": STRATEGY_ID_SLATE_V1,
          "signal": ("Full-game Monte Carlo of the margin from stored team ratings (estimator A) "
                     "vs the same demo event's opposite-leg executable quote (estimator B); "
                     "disagreement published as the headline; signal priced on the ASK, never the mid"),
@@ -145,12 +154,23 @@ def default_strategies(cfg: Config) -> list[dict]:
                         "sla_market_h": cfg.sla_market_h, "sla_stats_h": cfg.sla_stats_h,
                         "margin_sigma": "MARGIN_SD[league] (not sd*sqrt(2))",
                         "estimator_b": "win-rate logistic, shrinkage (wins+2)/(games+4); fat-tail margin fallback only if wins/games absent",
+                        "slate_decided_price_usd": cfg.slate_decided_price_usd,
+                        "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates,
                         **tiers},
+         "decided_market": ("refused before any signal is emitted when either leg of the event "
+                            "has yes_bid >= slate_decided_price_usd (0.95) or yes_ask <= 0.05, "
+                            "whatever close_time says; both at build time and at every cycle "
+                            "(carried in from SH-STRAT-006 at merge reconciliation)"),
+         "event_date": ("refused when the event-ticker date is before today (UTC) unless "
+                        "slate_allow_past_event_dates is set (it is False and not for live)"),
+         "dedup": ("one open position per event across all strategy ids (event-level, both legs); "
+                   "client_order_id dedup is kept as a second check"),
          "gates": ("ten market-profile gates (validation.evaluate_market_gates): FRESHNESS, PROVENANCE*, "
-                   "EDGE_VS_MARKET, EDGE_EV, AGREEMENT, SAMPLE_MC, LIQUIDITY, EVENT_INTEGRITY, "
-                   "CONCENTRATION, RISK_LIMITS*; >=75% of ten AND both hard gates (*) required. "
-                   "AGREEMENT now compares the two MODEL estimators (v1 compared model vs market, "
-                   "punishing large edges); edge-vs-market is gated separately by EDGE_VS_MARKET"),
+                   "EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT*, SAMPLE_MC, LIQUIDITY, EVENT_INTEGRITY, "
+                   "CONCENTRATION, RISK_LIMITS*; >=75% of ten AND every hard gate (*) required "
+                   "(union in market_slate.slate_hard_gates). AGREEMENT compares the two MODEL "
+                   "estimators (v1 compared model vs market, punishing large edges); "
+                   "edge-vs-market is gated separately by EDGE_VS_MARKET"),
          "staking": ("standardized 1-unit confidence tiers: High 1.0u if disagreement<=0.03 & EV>=$0.05; "
                      "Medium 0.5u if disagreement<=0.08 & EV>=$0.02; Low 0.25u if EV>0; else 0. "
                      "1 unit = 1% of bankroll; Kelly logged as cross-check, never sizes"),
@@ -165,9 +185,40 @@ def default_strategies(cfg: Config) -> list[dict]:
                         "no settle; a slate position whose event closes without a verified official "
                         "final is exited by the v3 ladder from live demo prices and the unresolved "
                         "settlement is logged, never back-filled from a guessed outcome"),
-         "supersedes": STRATEGY_ID_MARKET_SLATE,
+         "supersedes": STRATEGY_ID_SLATE_V1,
          "account": "Kalshi DEMO only"},
     ]
+    # SH-STRAT-006 (session 0a49a1c5, 2026-12-26): same signal and staking as
+    # 005, stricter entry preconditions. Frozen BEFORE its first bet, under a
+    # new id, because changing a frozen spec is refused by the freeze rule.
+    slate_v1 = next(s for s in specs if s["strategy_id"] == STRATEGY_ID_SLATE_V1)
+    specs.append({
+        **slate_v1,
+        "strategy_id": STRATEGY_ID_MARKET_SLATE,
+        "emitting": False,
+        "note": ("Frozen-not-emitting after merge reconciliation (sh20e0bddf): its protections "
+                 "(decided/past-date refusal, event dedup, AGREEMENT-hard) were carried into "
+                 "SH-STRAT-005-v2, the emitting slate strategy. Kept as audit history; "
+                 "activating it requires a new pre-registration."),
+        "decided_market": ("refused before any signal is emitted when either leg of the event "
+                           "has yes_bid >= slate_decided_price_usd (0.95) or yes_ask <= 0.05, "
+                           "whatever close_time says; both at build time and at every cycle"),
+        "event_date": ("refused when the event-ticker date is before today (UTC) unless "
+                       "slate_allow_past_event_dates is set (it is False and not for live)"),
+        "agreement": ("AGREEMENT (|p_MC - p_market_complement| <= max_estimator_disagreement) is a "
+                      "HARD gate for this strategy: a 9/10 pass with a failed AGREEMENT is a REJECT"),
+        "dedup": ("one open position per event across all strategy ids (event-level, both legs); "
+                  "client_order_id dedup is kept as a second check"),
+        "gates": (slate_v1["gates"].replace("EDGE_VS_MARKET, EDGE_EV, AGREEMENT,",
+                                            "EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT*,")
+                  .replace("AND both hard gates (*) required",
+                           "AND every hard gate (*) required: PROVENANCE, RISK_LIMITS, "
+                           "EDGE_VS_MARKET, EDGE_EV, AGREEMENT (the union in market_slate.slate_hard_gates)")),
+        "thresholds": {**slate_v1["thresholds"],
+                       "slate_decided_price_usd": cfg.slate_decided_price_usd,
+                       "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates},
+    })
+    return specs
 
 
 def freeze_all(conn, cfg: Config) -> list[dict]:

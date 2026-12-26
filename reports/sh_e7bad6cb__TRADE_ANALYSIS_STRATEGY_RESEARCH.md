@@ -1,0 +1,210 @@
+# TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
+
+Generated 2026-12-26T21:17:00.920594+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'}; ESPN = {'ok': False, 'error': 'URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'}
+
+## Coverage (honest denominators)
+| artifact | n |
+|---|---|
+| live_gate_evals | 27 |
+| sim_results | 27 |
+| backtest_evals | 26 |
+| ledger_records | 31 |
+| live_trades | 15 |
+| live_settled | 1 |
+| backtest_trades | 12 |
+| finals_rows | 34 |
+| jump_events | 4 |
+
+Ledger chain audit: {'ok': True, 'records': 31, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 886.7, 'realized_pnl_usd': -2.39, 'open_positions': 14, 'win_rate': 0.0, 'order_mode': 'demo_api'}
+
+## Best performing trades (settled, ranked)
+| rank | game | league | ticker | PnL $ | won | gates |
+|---|---|---|---|---|---|---|
+| 1 | ESPN-401873142 | NFL | KXNFLGAME-26DEC25BUFDEN-DEN | -2.39 | False | 9 |
+
+## ROI ranking by league × event type (live settled)
+| league | event_type | n | PnL $ | ROI/1u stake | maxDD $ | win% |
+|---|---|---|---|---|---|---|
+| NFL | sports_full_game | 1 | -2.39 | -0.239 | 2.39 | 0.0 |
+
+## ROI ranking by league × event type (backtest replay — labelled, not live)
+| league | event_type | n | PnL $ | ROI/1u stake | maxDD $ | win% |
+|---|---|---|---|---|---|---|
+| NBA | sports_full_game_backtest | 10 | 23.55 | 0.2355 | 4.8 | 0.7 |
+| NFL | sports_full_game_backtest | 2 | 14.7 | 0.735 | 0.0 | 1.0 |
+
+## Calibration (Brier / log-loss; lower is better)
+Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
+- model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
+- market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
+- disagreement on live slate: {'n': 27, 'mean': 0.1859, 'median': 0.1756, 'frac_over_0.10_gate': 0.7407, 'corr_disagreement_vs_abs_blend_minus_market': 0.1447}
+- estimator means: {'A': 0.587, 'B': 0.4978, 'mc_se_mean': 0.005813}
+
+## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
+| gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
+|---|---|---|---|---|---|
+| data_freshness_provenance | 53 | 0.5094 | None | None | 0 |
+| estimator_agreement | 53 | 0.283 | None | None | 0 |
+| expected_value_edge | 53 | 0.434 | None | None | 0 |
+| injury_certainty | 53 | 0.8491 | None | None | 0 |
+| luck_band | 53 | 0.4717 | None | None | 0 |
+| market_liquidity | 53 | 0.3774 | None | None | 0 |
+| preregistration_ledger | 53 | 1.0 | None | None | 0 |
+| rest_travel_sanity | 53 | 1.0 | None | None | 0 |
+| risk_reward | 53 | 0.4717 | None | None | 0 |
+| simulation_convergence | 53 | 1.0 | None | None | 0 |
+
+Live gate evaluations lack joined official outcomes for most events; win-rate columns populate only where a settlement joins. Backtest (replay) evaluations are counted in pass rates and labelled replay in the report.
+
+## 1-unit confidence staking standardization
+{
+  "n_usable": 13,
+  "unit_usd": 10.0,
+  "flat_1unit": {
+    "n": 13,
+    "pnl_usd": 52.13,
+    "max_drawdown_usd": 20.0,
+    "win_rate": 0.6923,
+    "roi_on_flat_stake": 0.401
+  },
+  "tiered_confidence": {
+    "n": 13,
+    "pnl_usd": 37.02,
+    "max_drawdown_usd": 5.0,
+    "win_rate": 0.6923,
+    "roi_on_flat_stake": 0.2848
+  },
+  "quarter_kelly_capped_1unit": {
+    "n": 13,
+    "pnl_usd": 5.24,
+    "max_drawdown_usd": 2.31,
+    "win_rate": 0.5385,
+    "roi_on_flat_stake": 0.0403
+  },
+  "best_system": "flat_1unit",
+  "recommendation": "Standardized staking: 1 unit = $10 (1% bankroll), max 1.0 unit/event. On n=13 usable settled/replay trades, 'flat_1unit' has the highest PnL ($52.13, maxDD $20.0); tiered confidence placement (PnL $37.02, maxDD $5.0) halves drawdown. Adopt: flat-to-tiered 1-unit system \u2014 1.0u only when disagreement<=0.03 & EV>=0.05, 0.5u when <=0.08 & EV>=0.02, else 0.25u; Kelly fraction capped at 1 unit. Re-rank once live settled n>=100 (replay n is small; treat as provisional)."
+}
+
+## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
+Rows scanned 240284 · tickers 4677 · mean corr(t,p) -0.1289 · mean |corr| 0.391
+| ticker | ticks | span_h | first | last | drift | corr(t,p) | stdev | jumps>=.10 |
+|---|---|---|---|---|---|---|---|---|
+| KXEPLGOAL-26DEC26TOTBOU-TOTSTONAL16-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
+| KXEPLGOAL-26DEC26EVESUN-EVETDIBLI20-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
+| KXEPLGOAL-26DEC26EVESUN-EVEKDEWSB8-3 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
+| KXEPLGOAL-26DEC26TOTBOU-TOTMFERNA18-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
+| KXEPLGOAL-26DEC26TOTBOU-TOTMVANDE37-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
+| KXNFLRECYDS-26DEC25LARSEA-SEACKUPP10-10 | 64 | 1.37 | 0.7 | 0.29000000000000004 | -0.41 | -0.9992 | 0.1519 | 2 |
+| KXNFLRECYDS-26DEC25LARSEA-SEAABARNER88-20 | 58 | 1.37 | 0.7 | 0.32 | -0.38 | -0.9984 | 0.1589 | 2 |
+| KXNBASPREAD-26DEC25OKCMIN-MIN4 | 50 | 1.37 | 0.555 | 0.07500000000000001 | -0.48 | -0.9973 | 0.1278 | 2 |
+| KXNFLRECYDS-26DEC25LARSEA-SEAABARNER88-15 | 79 | 1.37 | 0.8 | 0.45 | -0.35 | -0.9968 | 0.1515 | 2 |
+| KXT20MATCH-26DEC260700BLUSTRFORT-BLUSTR | 66 | 0.97 | 0.5549999999999999 | 0.015 | -0.54 | -0.9965 | 0.181 | 2 |
+
+Seed series (simulated_seed labelled): {'source': 'simulated_seed', 'note': 'Price-vs-time seed paths generated deterministically from the seeded market prices so the time/price analytics and jump detector have input offline. Every row is labelled simulated_seed. Live runs replace this with real Kalshi demo orderbook snapshots from the WebSocket feed.', 'seed_fallback': True}
+
+## >=$0.10 jumps — news attribution sources
+- [ESPN official scoreboard/news](https://www.espn.com/nba/)
+- [NBA official injury reports](https://official.nba.com/nba-injury-report/)
+- [Kalshi demo market page](https://demo.kalshi.co/markets)
+- [NOAA/NWS weather (events)](https://www.weather.gov/)
+Jump events on file: 4 (see data/hca571eda900__jump_events.json)
+
+## Every live trade — entry/exit reasoning (audit trail)
+
+### SEED-NFL-1001 · NBA · KXNFLGAME-26DEC27SFSFEA-SF · price $0.55 · model None · gates 8/10 · High · contracts 18 · outcome open · PnL None
+- Entry: Model blend 0.649 vs market 0.55 (EV +0.089); estimators A=0.646 B=0.652, disagreement 0.007; 1.0 unit (High confidence); pick hash 92c91004e9426ad3 published before tip.
+- Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.007, EV=+0.089, luck_z=+1.76
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=True
+
+### ESPN-401873145 · NFL · KXNFLGAME-26DEC26CININD-IND · price $0.215 · model None · gates 9/10 · Low · contracts 11 · outcome open · PnL None
+- Entry: Buy YES on IND at $0.21: model 0.293 (home 0.293) vs market 0.227 after fees (EV +0.066); estimators A=0.466 B=0.120, disagreement 0.346; luck_z -0.56; 0.25 unit (Low confidence); pick hash 5d4ca41160facc5f published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.346, EV=+0.066, luck_z=-0.56
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401873144 · NFL · KXNFLGAME-26DEC27CARPIT-PIT · price $0.405 · model None · gates 9/10 · Low · contracts 6 · outcome open · PnL None
+- Entry: Buy YES on PIT at $0.41: model 0.557 (home 0.557) vs market 0.422 after fees (EV +0.135); estimators A=0.607 B=0.508, disagreement 0.099; luck_z +0.51; 0.25 unit (Low confidence); pick hash a5d997a7d398ddda published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.099, EV=+0.135, luck_z=+0.51
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401873142 · NFL · KXNFLGAME-26DEC25BUFDEN-DEN · price $0.265 · model None · gates 9/10 · Low · contracts 9 · outcome no · PnL -2.39
+- Entry: Buy YES on DEN at $0.27: model 0.391 (home 0.391) vs market 0.279 after fees (EV +0.112); estimators A=0.529 B=0.252, disagreement 0.277; luck_z +1.56; 0.25 unit (Low confidence); pick hash bd4a3bca6578825b published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.277, EV=+0.112, luck_z=+1.56
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-26T01:49:56Z via espn · demo_simulated=False
+
+### ESPN-401873149 · NFL · KXNFLGAME-26DEC27CLEBAL-CLE · price $0.395 · model None · gates 9/10 · Low · contracts 6 · outcome open · PnL None
+- Entry: Buy YES on CLE at $0.40: model 0.549 (home 0.451) vs market 0.412 after fees (EV +0.137); estimators A=0.563 B=0.339, disagreement 0.224; luck_z +0.73; 0.25 unit (Low confidence); pick hash 1aca5dafbbe89894 published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.224, EV=+0.137, luck_z=+0.73
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401873150 · NFL · KXNFLGAME-26DEC27LACMIA-MIA · price $0.325 · model None · gates 9/10 · Low · contracts 7 · outcome open · PnL None
+- Entry: Buy YES on MIA at $0.33: model 0.489 (home 0.489) vs market 0.340 after fees (EV +0.148); estimators A=0.568 B=0.409, disagreement 0.159; luck_z -1.17; 0.25 unit (Low confidence); pick hash 50647086bcb72cc1 published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.159, EV=+0.148, luck_z=-1.17
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401873152 · NFL · KXNFLGAME-26DEC27TENLV-TEN · price $0.425 · model None · gates 9/10 · Low · contracts 5 · outcome open · PnL None
+- Entry: Buy YES on TEN at $0.42: model 0.315 (home 0.685) vs market 0.442 after fees (EV -0.127); estimators A=0.653 B=0.716, disagreement 0.063; luck_z -0.63; 0.25 unit (Low confidence); pick hash 98803e6ca423605e published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.063, EV=-0.127, luck_z=-0.63
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401915453 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC28DUKEARIZ-DUKE · price $0.33 · model None · gates 10/10 · High · contracts 29 · outcome open · PnL None
+- Entry: Buy YES on DUKE at $0.33: model 0.412 (home 0.588) vs market 0.345 after fees (EV +0.067); estimators A=0.587 B=0.588, disagreement 0.001; luck_z +1.13; 1.0 unit (High confidence); pick hash 0fcc2ce9fba500d1 published before tip.
+- Decision: 10/10 gates passed (100% vs required 75%); disagreement=0.001, EV=+0.067, luck_z=+1.13
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401874423 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC28ARMYVT-VT · price $0.58 · model None · gates 8/10 · Low · contracts 4 · outcome open · PnL None
+- Entry: Buy YES on VT at $0.58: model 0.547 (home 0.547) vs market 0.597 after fees (EV -0.050); estimators A=0.552 B=0.542, disagreement 0.011; luck_z +1.67; 0.25 unit (Low confidence); pick hash f924fa62b48375a9 published before tip.
+- Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.011, EV=-0.050, luck_z=+1.67
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401874427 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC30LOUAUB-LOU · price $0.31 · model None · gates 9/10 · Low · contracts 7 · outcome open · PnL None
+- Entry: Buy YES on LOU at $0.31: model 0.496 (home 0.504) vs market 0.325 after fees (EV +0.171); estimators A=0.409 B=0.599, disagreement 0.190; luck_z +1.85; 0.25 unit (Low confidence); pick hash 722922f3285c290b published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.190, EV=+0.171, luck_z=+1.85
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401874429 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC31FLANEB-NEB · price $0.42 · model None · gates 8/10 · Low · contracts 5 · outcome open · PnL None
+- Entry: Buy YES on NEB at $0.42: model 0.610 (home 0.610) vs market 0.437 after fees (EV +0.173); estimators A=0.761 B=0.458, disagreement 0.302; luck_z +1.72; 0.25 unit (Low confidence); pick hash e389c83b2143e6c8 published before tip.
+- Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.302, EV=+0.173, luck_z=+1.72
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401923399 · NCAA_FOOTBALL · KXNCAAFGAME-27JAN02OHIONDSU-OHIO · price $0.21 · model None · gates 8/10 · Low · contracts 11 · outcome open · PnL None
+- Entry: Buy YES on OHIO at $0.21: model 0.297 (home 0.703) vs market 0.222 after fees (EV +0.076); estimators A=0.755 B=0.651, disagreement 0.104; luck_z +1.93; 0.25 unit (Low confidence); pick hash be9ab041859a607c published before tip.
+- Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.104, EV=+0.076, luck_z=+1.93
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401874418 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC26JMUPITT-PITT · price $0.285 · model None · gates 9/10 · Low · contracts 8 · outcome open · PnL None
+- Entry: Buy YES on PITT at $0.28: model 0.347 (home 0.347) vs market 0.299 after fees (EV +0.048); estimators A=0.307 B=0.388, disagreement 0.082; luck_z +1.61; 0.25 unit (Low confidence); pick hash f6824c58ea641e6f published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.082, EV=+0.048, luck_z=+1.61
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401910189 · NBA · KXNBAGAME-26DEC26INDUTA-UTA · price $0.435 · model None · gates 8/10 · Low · contracts 5 · outcome open · PnL None
+- Entry: Buy YES on UTAH at $0.43: model 0.391 (home 0.391) vs market 0.452 after fees (EV -0.061); estimators A=0.504 B=0.279, disagreement 0.225; luck_z -1.12; 0.25 unit (Low confidence); pick hash c1c9669fe60a062e published before tip.
+- Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.225, EV=-0.061, luck_z=-1.12
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401910188 · NBA · KXNBAGAME-26DEC26CHAATL-CHA · price $0.335 · model None · gates 9/10 · Low · contracts 6 · outcome open · PnL None
+- Entry: Buy YES on CHA at $0.34: model 0.244 (home 0.756) vs market 0.351 after fees (EV -0.107); estimators A=0.719 B=0.793, disagreement 0.074; luck_z +0.32; 0.25 unit (Low confidence); pick hash 108d11f7d47fd3d0 published before tip.
+- Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.074, EV=-0.107, luck_z=+0.32
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+## Questions that would significantly increase performance
+1. Only 12 settled trades have model probabilities — how many official-finals settlements are needed before calibration (Brier/log-loss) can rank Estimator A vs B vs market? (target >=100)
+2. 10 gates have zero outcome-joined evaluations — does the settlement joiner cover every gate evaluation, or are pass/fail win rates unknowable? Which gates: data_freshness_provenance, estimator_agreement, expected_value_edge, injury_certainty, luck_band
+3. Does estimator disagreement predict realized error out-of-sample (quintile test on settled trades), or is the 0.10 agreement gate threshold miscalibrated?
+4. In the real tick stream, is corr(time, price) driven by approach-to-resolution information flow or by stale-quote artifacts? Split by hours-to-close and re-test.
+5. For >=$0.10 jumps, what fraction have an attributable sourced news event within +/-15 min vs unexplained (liquidity gap)? Link each jump to ESPN/NWS/Kalshi news before trading through it.
+6. Does the market-anchored prior (weight by OOS log-loss) beat the raw blend on settled trades once n>=100?
+7. Weather markets: do forecast revisions (NWS) lead price moves, or lag them? Measure lead-lag on KXHIGH/KXLOW tick series.
+8. Player props: do 9-of-10 hit-rate legs beat their rho-adjusted parlay price out-of-sample after fees?
+9. Staking: does tiered confidence sizing beat flat 1-unit net of fees and drawdown at equal turnover?
+10. Are backtest (replay) waivers inflating pass fractions vs live gating? Require live-equivalent gate evidence in replay before trusting ablation.
+
+## Limitations (manual review)
+- Sandbox egress to Kalshi/ESPN is blocked (probes logged in live_refresh_attempt); GitHub Actions is the canonical live collector and demo executor.
+- Live ledger trades are demo_simulated seed-universe picks (15) with 1 settlement; calibration/ROI conclusions are coverage-limited until Actions settles gated demo orders against official finals.
+- Seed price series are simulated_seed labelled; real-tick time-price results use the Actions-collected tick file.
+- Gate win-rate ablation needs joined official outcomes per evaluated event (settlement joiner is the fix; see open questions).
+
+## Suggestions tested this cycle
+- Standardize staking to 1-unit confidence tiers (see staking section; verdict computed from data).
+- Treat disagreement as headline confidence; blend underneath (already dashboard policy; ablation above tests it).
+- Join official settlements to EVERY gate evaluation before trusting gate win-rates (open question #2).
