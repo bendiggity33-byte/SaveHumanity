@@ -34,3 +34,15 @@ Promote only if n≥100, blend log-loss < min(A,B), and calibration bins (n≥20
 - Scored prop-games: 48 · log-loss 0.5888308258368425 · Brier 0.19562802596456885 · base over-rate 0.75
 - 9-of-10 flagged: {'n': 10, 'realized_over_rate': 0.7, 'mean_pred': 0.799}  vs unflagged: {'n': 38, 'realized_over_rate': 0.7632}
 Question answered by this table: does the 9-of-10 flag beat its own predicted probability out-of-sample? If realized < predicted, the flag is overfit to the proxy line.
+
+## Staking study — NBA (synthetic (blend + seeded noise sd=0.04) — simulation only, not live prices)
+
+Gates-passed signals simulated: 9
+
+| Policy | n | Units staked | P&L (units) | ROI % | Win rate | Max DD (u) |
+|---|---|---|---|---|---|---|
+| flat_1u | 9 | 9.0 | 1.195 | 13.28 | 0.5556 | 3.0 |
+| confidence_tiers | 9 | 5.87 | -0.3816 | -6.5 | 0.5556 | 2.2703 |
+| quarter_kelly_capped | 9 | 9.0 | 1.195 | 13.28 | 0.5556 | 3.0 |
+
+Tier calibration (confidence tiers): {"0.25u": {"n": 1, "win_rate": 1.0}, "0.5u": {"n": 4, "win_rate": 0.75}, "1.0u": {"n": 4, "win_rate": 0.25}}

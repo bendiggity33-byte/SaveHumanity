@@ -41,7 +41,6 @@ def main() -> int:
         wf["prop_walkforward"] = pw
     except Exception as e:
         L += ["", f"Prop walk-forward unavailable: {e}"]
-    out = ROOT / "reports" / "BACKTEST_OOS.md"; out.write_text("\n".join(L), encoding="utf-8")
     (ROOT / "data").mkdir(exist_ok=True)
     try:
         sk = staking_study(c, a.league)
@@ -55,6 +54,7 @@ def main() -> int:
     except Exception as e:
         L.append(f"\nStaking study unavailable: {e}")
     wf.pop("scored_all", None)  # keep JSON artefact small; staking study consumed it in-process
+    out = ROOT / "reports" / "BACKTEST_OOS.md"; out.write_text("\n".join(L), encoding="utf-8")
     (ROOT / "data" / "backtest_latest.json").write_text(json.dumps(wf, indent=2), encoding="utf-8")
     print(f"scored={wf.get('n_scored')} ll_blend={wf.get('ll_blend')} -> {out}")
     return 0
