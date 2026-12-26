@@ -8,7 +8,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from .config import Settings, LEAGUES, KALSHI_CATEGORIES, ROOT
 from .db import connect, jdump, log_limitation
-from .kalshi_client import KalshiDemoClient, deterministic_client_order_id
+from .kalshi_client import KalshiDemoClient, deterministic_client_order_id, build_v2_exit_body
 from .simulation import (TeamInput, estimate_matchup, market_anchor_blend, luck_zscore,
                          player_points_mc, over_prob, gaussian_copula_joint, naive_product, injury_adjustment, quarter_winprob_path)
 from .strategy import (default_strategies, evaluate_gates, gates_allow_trade, ev_per_contract,
@@ -330,7 +330,9 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
             if lg == "NBA": continue
             try:
                 rr = data_feeds.fetch_scoreboard(c, lg, utcnow())
-                summary["league_slates"][lg] = {"n_games": len(rr["games"]), "ok": rr["ok"]}
+                st = data_feeds.fetch_standings(c, lg)
+                n_stats = data_feeds.store_standings_stats(c, lg, st.get("teams", []), st.get("source_url","")) if st.get("teams") else 0
+                summary["league_slates"][lg] = {"n_games": len(rr["games"]), "ok": rr["ok"], "standings_ok": st.get("ok"), "team_stats_stored": n_stats}
             except Exception as e:
                 summary["league_slates"][lg] = {"ok": False, "error": str(e)[:200]}
     except Exception as e:
@@ -345,14 +347,16 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
     summary["stats_age_hours"] = stats_age_h
     # backtest OOS loglosses
     bt = backtest(c, "NBA", settings.seed); summary["backtest_oos"] = bt
-    teams = {t.name: t for t in load_teams(c, "NBA")}
+    teams_by_league = {lg: {x.name: x for x in load_teams(c, lg)} for lg in LEAGUES}
+    teams = teams_by_league.get("NBA", {})
     if len(teams) < 2:
         summary["errors"].append("insufficient team inputs"); return summary
-    hwr = league_home_rate(c, "NBA"); summary["home_win_rate_pinned"] = hwr
-    sd = LEAGUES["NBA"]["margin_sd"]
-    # today's/upcoming slate: verified-future synthetic games if no ESPN games today
-    slate = c.execute("SELECT * FROM games WHERE league='NBA' AND verified=0 ORDER BY date LIMIT 6").fetchall()
-    if not slate:
+    hwr_by_league = {lg: league_home_rate(c, lg) for lg in LEAGUES}
+    summary["home_win_rate_pinned"] = hwr_by_league
+    bt_by_league = {"NBA": bt}
+    # today's/upcoming slate across all covered leagues (picks only where team inputs exist)
+    slate = c.execute("SELECT * FROM games WHERE verified=0 AND league IN ('NBA','NFL','NCAAF','NCAA_WBB','NCAA_MBB') ORDER BY league, date LIMIT 24").fetchall()
+    if not any(g["league"] == "NBA" for g in slate):
         # create next synthetic slate for simulation exercise (labelled)
         rng = random.Random(settings.seed + 1)
         names = list(teams)
@@ -362,11 +366,17 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
             c.execute("INSERT OR REPLACE INTO games(game_id,league,date,home_team,away_team,home_score,away_score,q1_home,q2_home,q3_home,q4_home,q1_away,q2_away,q3_away,q4_away,status,verified,source,fetched_epoch) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       (gid, "NBA", utcnow().date().isoformat(), h, a, 0, 0, 0,0,0,0, 0,0,0,0, "STATUS_SCHEDULED", 0, "synthetic-slate", time.time()))
         c.commit()
-        slate = c.execute("SELECT * FROM games WHERE league='NBA' AND verified=0 ORDER BY date LIMIT 6").fetchall()
+        slate = c.execute("SELECT * FROM games WHERE verified=0 AND league IN ('NBA','NFL','NCAAF','NCAA_WBB','NCAA_MBB') ORDER BY league, date LIMIT 24").fetchall()
     open_units = _open_units(c)
     for g in slate:
-        if g["home_team"] not in teams or g["away_team"] not in teams: continue
-        rt = data_feeds.rest_and_travel(c, "NBA", g["date"] or utcnow().date().isoformat(), g["home_team"], g["away_team"])
+        lg = g["league"]; lteams = teams_by_league.get(lg, {})
+        if g["home_team"] not in lteams or g["away_team"] not in lteams: continue
+        teams = lteams; sd = LEAGUES[lg]["margin_sd"]; hwr = hwr_by_league[lg]
+        if lg not in bt_by_league:
+            bt_by_league[lg] = backtest(c, lg, settings.seed) if c.execute("SELECT COUNT(*) n FROM games WHERE league=? AND verified=1", (lg,)).fetchone()["n"] >= 40 else {"ll_blend": 0.69, "ll_market": 0.69, "source": "insufficient-history-fallback"}
+        bt = bt_by_league[lg]
+        strat_id = "SH-FULLGAME-EDGE" if lg == "NBA" else "SH-FULLGAME-EDGE-XLEAGUE"
+        rt = data_feeds.rest_and_travel(c, lg, g["date"] or utcnow().date().isoformat(), g["home_team"], g["away_team"])
         adj_h, out_h = _injury_adj_for_team(c, g["home_team"])
         adj_a, out_a = _injury_adj_for_team(c, g["away_team"])
         est = estimate_matchup(teams[g["home_team"]], teams[g["away_team"]], margin_sd=sd, league_home_win_rate=hwr,
@@ -385,10 +395,10 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
         ev = ev_per_contract(model_p, price_cents); edge = model_p - break_even_prob(price_cents)
         units = stake_units(est.disagreement, edge, ev, settings.max_units_per_event)
         tip_epoch = _tip_epoch(g)
-        pick = {"league":"NBA","event_key":f"NBA|{g['away_team']}@{g['home_team']}|{g['game_id']}","side":"yes",
+        pick = {"league":lg,"event_key":f"{lg}|{g['away_team']}@{g['home_team']}|{g['game_id']}","side":"yes",
                 "model_prob":model_p,"market_prob":mkt_p_side,"prob_a":est.p_home_a if side_home else 1-est.p_home_a,
                 "prob_b":est.p_home_b if side_home else 1-est.p_home_b,"disagreement":est.disagreement,"ev":ev,
-                "stake_units":units,"strategy_id":"SH-FULLGAME-EDGE","tip_epoch":tip_epoch,"surface":"bet",
+                "stake_units":units,"strategy_id":strat_id,"tip_epoch":tip_epoch,"surface":"bet",
                 "backed_team": g["home_team"] if side_home else g["away_team"],
                 "exp_home_pts":est.exp_home_pts,"exp_away_pts":est.exp_away_pts,"market_p_synthetic":synthetic_market,
                 "anchor_weight_model":w_model,"rest":rt,
@@ -402,7 +412,7 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
                "injury_fresh": injury_age_h <= settings.injury_max_age_hours, "injury_known": inj_row["m"] is not None,
                "liquidity_usable": True, "seconds_to_tip": max(0, int(tip_epoch - time.time())) if tip_epoch else 86400, "min_seconds_to_tip":300,
                "demo_only": True, "duplicate": _is_duplicate(c, sealed["pick_id"]), "open_units":open_units, "max_open_units":settings.max_open_units,
-               "sealed": True, "preregistered_ok": prereg.get("SH-FULLGAME-EDGE",{}).get("frozen", False)}
+               "sealed": True, "preregistered_ok": prereg.get(strat_id,{}).get("frozen", False)}
         # In synthetic/offline mode freshness of injuries is unknown -> G07 fails honestly (counts toward 75%).
         gates = evaluate_gates(ctx)
         for gr in gates:
@@ -546,3 +556,33 @@ def _measured_rho(c) -> dict | None:
     if len(pairs) < 50: return None
     pearson = sum((a-0.5)*(b-0.5) for a,b in pairs) / max(len(pairs)*0.25, 1e-9)  # phi approx vs .5 base
     return {"rho": round(max(-0.5, min(0.9, pearson)), 3), "pairs": len(pairs)}
+
+
+def place_gated_exit(c: sqlite3.Connection, client, trade: dict, exit_ctx: dict, settings: Settings) -> dict:
+    """Gated exit execution. Same discipline as entry: 10 gates evaluated on the EXIT thesis
+    (edge gone / model flipped), >=75% + hard gates, demo-only, deduped client_order_id.
+    Without demo credentials+allow flag (or without a real ticker) this records the gated
+    decision as a PAPER exit review and places nothing — it never invents a fill."""
+    from .strategy import evaluate_gates, gates_allow_trade
+    gates = evaluate_gates(exit_ctx)
+    allow, frac, why = gates_allow_trade(gates, settings.min_gate_pass_fraction)
+    base = {"trade_id": trade.get("trade_id"), "gates_passed": sum(g.passed for g in gates), "why": why, "allow": allow}
+    if not allow:
+        return {**base, "status": "exit-rejected-by-gates"}
+    ticker = trade.get("ticker") or ""
+    coid = deterministic_client_order_id(ticker or str(trade.get("trade_id")), "exit-" + str(trade.get("side")), trade.get("trade_id",""))
+    do_demo = getattr(client, "configured", False) and settings.allow_demo_trading and bool(ticker)
+    if not do_demo:
+        return {**base, "status": "paper-exit-approved-not-sent", "client_order_id": coid,
+                "reason": "demo credentials/allow-flag/ticker absent in this environment; gated exit recorded, nothing sent"}
+    body = build_v2_exit_body(ticker, str(trade.get("side","yes")), int(trade.get("price_cents") or 50),
+                              int(trade.get("contracts") or 0), coid)
+    data, meta = client.place_order_body(body, order_path=settings.order_path)
+    oid = None
+    if data: oid = data.get("order_id") or ((data.get("order") or {}).get("order_id") if isinstance(data.get("order"), dict) else None)
+    if oid:
+        c.execute("UPDATE trades SET status='exit-placed', exit_reason=? WHERE trade_id=?",
+                  (f"GATED EXIT placed demo order {oid}: {why}", trade.get("trade_id"))); c.commit()
+        return {**base, "status": "demo-exit-placed", "order_id": str(oid), "client_order_id": coid}
+    log_limitation(c, "kalshi-exit", f"Gated exit failed ticker={ticker}: {meta.get('error')}", "Check payload/endpoint against current OpenAPI; exit remains flagged for review.")
+    return {**base, "status": "demo-exit-failed-logged", "error": meta.get("error")}

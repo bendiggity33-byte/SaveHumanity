@@ -61,7 +61,9 @@ def fetch_standings(c: sqlite3.Connection, league: str) -> dict:
                 tm = ((e.get("team") or {}).get("displayName", "?"))
                 stats = {s.get("name"): s.get("value") for s in e.get("stats", [])}
                 w = int(stats.get("wins", 0) or 0); l = int(stats.get("losses", 0) or 0)
-                teams.append(dict(team=tm, wins=w, losses=l, home_win_rate=_home_rate(e)))
+                pf = _stat(stats, ("pointsFor","avgPointsFor","pointsfor","PPG","ppg"))
+                pa = _stat(stats, ("pointsAgainst","avgPointsAgainst","pointsagainst","oppPPG"))
+                teams.append(dict(team=tm, wins=w, losses=l, home_win_rate=_home_rate(e), points_for=pf, points_against=pa))
             for ch in node.get("children", []) if isinstance(node, dict) else []: walk(ch)
             if "entries" not in node and isinstance(node, dict) and "standings" in node: walk(node["standings"])
         walk(data)
@@ -239,5 +241,28 @@ def store_player_rows(c: sqlite3.Connection, rows: list[dict], source: str = "es
     for r in rows:
         c.execute("INSERT INTO player_game_log(league,player,team,game_date,minutes,pts,reb,ast,source,fetched_epoch) VALUES(?,?,?,?,?,?,?,?,?,?)",
                   (r["league"], r["player"], r["team"], r["game_date"], r.get("minutes"), r.get("pts"), r.get("reb"), r.get("ast"), source, time.time()))
+        n += 1
+    c.commit(); return n
+
+
+def _stat(stats: dict, names, default=None):
+    for n in names:
+        if stats.get(n) is not None:
+            try: return float(stats[n])
+            except Exception: pass
+    return default
+
+def store_standings_stats(c: sqlite3.Connection, league: str, teams: list[dict], source_url: str) -> int:
+    """Store standings-derived team_inputs: off/def ratings = points for/against per game
+    (per-game averages used as-is when the field is avg*, totals divided by games otherwise
+    is indistinguishable here — ESPN standings exposes averages for these sports; flagged in
+    LIMITATIONS). Scale-free Estimator B uses W/L only. Returns rows stored."""
+    n = 0; now = time.time()
+    for t_ in teams:
+        pf, pa = t_.get("points_for"), t_.get("points_against")
+        if pf is None or pa is None: continue
+        c.execute("INSERT OR REPLACE INTO team_stats VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                  (league, t_["team"], "current", float(pf), float(pa), 100.0, int(t_.get("wins") or 0), int(t_.get("losses") or 0),
+                   t_.get("home_win_rate"), source_url or "espn-standings", now))
         n += 1
     c.commit(); return n

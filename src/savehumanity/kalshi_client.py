@@ -115,6 +115,9 @@ class KalshiDemoClient:
         body = build_v2_order_body(ticker, side, count, limit_price_cents, client_order_id)
         return self._request("POST", order_path, "", body)
 
+    def place_order_body(self, body: dict, order_path: str = "/portfolio/events/orders"):
+        return self._request("POST", order_path, "", body)
+
     def cancel_order(self, order_id: str):
         return self._request("DELETE", f"/portfolio/events/orders/{order_id}")
 
@@ -134,4 +137,18 @@ def build_v2_order_body(ticker: str, side: str, count: int, limit_price_cents: i
     yes_cents = 100 - cents
     return {"ticker": ticker, "side": "ask", "count": f"{int(count)}.00", "price": f"{yes_cents/100:.4f}",
             "time_in_force": "good_till_canceled", "self_trade_prevention_type": "taker_at_cross",
+            "client_order_id": client_order_id}
+
+
+def build_v2_exit_body(ticker: str, position_side: str, exit_price_cents: int, count: int, client_order_id: str) -> dict:
+    """Exit a long position on the V2 single-book (YES-scale) endpoint.
+    Long YES -> sell YES = ask @ yes_exit_price.
+    Long NO (bought NO @ exit_price_cents) -> buy YES = bid @ (100 - exit_price_cents)."""
+    cents = max(1, min(99, int(exit_price_cents)))
+    if position_side.lower() == "yes":
+        side, yes_cents = "ask", cents
+    else:
+        side, yes_cents = "bid", 100 - cents
+    return {"ticker": ticker, "side": side, "count": f"{int(count)}.00", "price": f"{yes_cents/100:.4f}",
+            "time_in_force": "immediate_or_cancel", "self_trade_prevention_type": "taker_at_cross",
             "client_order_id": client_order_id}

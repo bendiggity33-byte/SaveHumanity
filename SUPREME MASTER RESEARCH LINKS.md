@@ -35,6 +35,8 @@ Demo-only Kalshi system. Never enter credentials in this document.
 
 - [reports/BACKTEST_OOS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/BACKTEST_OOS.md) — file-id `acaa65526f15`
 - [reports/DAILY_SLATE_2026-12-25.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/DAILY_SLATE_2026-12-25.md) — file-id `3206ca0f4938`
+- [reports/DAILY_SLATE_2026-12-26.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/DAILY_SLATE_2026-12-26.md) — file-id `f7807c58849b`
+- [reports/TIME_PRICE_STUDY.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/TIME_PRICE_STUDY.md) — file-id `b477295a7577`
 - [reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — file-id `194dcdb34d3b`
 - [reports/VERIFICATION.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/VERIFICATION.md) — file-id `df5249becde1`
 - [reports/WEATHER_DEEP_DIVE.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/WEATHER_DEEP_DIVE.md) — file-id `17c7e3b39a3b`
@@ -51,6 +53,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 - [scripts/file_identifiers.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/file_identifiers.py) — file-id `9a4cc2583696`
 - [scripts/run_pipeline.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/run_pipeline.py) — file-id `a9eacf96fd6d`
 - [scripts/settle.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/settle.py) — file-id `8dffea27adff`
+- [scripts/time_price_study.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/time_price_study.py) — file-id `e31d7ee8a910`
 - [scripts/verify_all.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/verify_all.py) — file-id `1eee5de28c17`
 - [scripts/ws_track.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/scripts/ws_track.py) — file-id `10409d89c166`
 
@@ -74,6 +77,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 
 ## strategies/
 
+- [strategies/SH-FULLGAME-EDGE-XLEAGUE.v1.0.0.0544ae657b24.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/strategies/SH-FULLGAME-EDGE-XLEAGUE.v1.0.0.0544ae657b24.json) — file-id `03c119e9a53b`
 - [strategies/SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/strategies/SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.json) — file-id `2cda519a2e32`
 - [strategies/SH-PARLAY-COPULA.v0.1.0.78656012f4b1.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/strategies/SH-PARLAY-COPULA.v0.1.0.78656012f4b1.json) — file-id `85e49ae55267`
 - [strategies/SH-PROP-9OF10.v1.0.0.8f9ad5f548a1.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/strategies/SH-PROP-9OF10.v1.0.0.8f9ad5f548a1.json) — file-id `3418edee7c81`

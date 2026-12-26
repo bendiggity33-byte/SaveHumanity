@@ -228,3 +228,37 @@ def prop_walkforward(c: sqlite3.Connection, league: str = "NBA", min_prior: int 
                                  "empirical": round(sum(s["y"] for s in grp)/len(grp),4)})
         out["calibration"] = bins
     return out
+
+# ---------- Time-price relationship study ----------
+def lin_slope(xs, ys) -> float:
+    n = len(xs)
+    if n < 3: return 0.0
+    mx, my = sum(xs)/n, sum(ys)/n
+    den = sum((x-mx)**2 for x in xs)
+    return sum((x-mx)*(y-my) for x, y in zip(xs, ys))/den if den else 0.0
+
+def autocorr_lag1(ys) -> float:
+    if len(ys) < 4: return 0.0
+    return pearson(ys[:-1], ys[1:])
+
+def time_price_study(c: sqlite3.Connection, min_ticks: int = 10) -> dict:
+    """Per-ticker price-as-function-of-time: OLS slope ($/hour), corr(time,price), lag-1
+    autocorrelation of mids (momentum vs mean-reversion signature), realized vol/hour.
+    Only tickers with >=min_ticks are scored; others listed as insufficient (no fake numbers)."""
+    tickers = [r["ticker"] for r in c.execute("SELECT ticker FROM price_ticks WHERE yes_mid IS NOT NULL GROUP BY ticker").fetchall()]
+    out = {"tickers_scored": [], "insufficient": []}
+    for tk in tickers:
+        rows = c.execute("SELECT ts_epoch, yes_mid FROM price_ticks WHERE ticker=? AND yes_mid IS NOT NULL ORDER BY ts_epoch", (tk,)).fetchall()
+        if len(rows) < min_ticks:
+            out["insufficient"].append({"ticker": tk, "n": len(rows)}); continue
+        xs = [r["ts_epoch"] for r in rows]; ys = [r["yes_mid"] for r in rows]
+        span_h = max((xs[-1]-xs[0])/3600.0, 1e-9)
+        diffs = [abs(b-a) for a, b in zip(ys, ys[1:])]
+        out["tickers_scored"].append({
+            "ticker": tk, "n": len(rows), "span_hours": round(span_h, 3),
+            "slope_usd_per_hour": lin_slope(xs, ys)*3600.0,
+            "corr_time_price": pearson(xs, ys), "autocorr_lag1": autocorr_lag1(ys),
+            "mean_abs_tick_move": sum(diffs)/len(diffs) if diffs else 0.0,
+            "first_mid": ys[0], "last_mid": ys[-1]})
+    out["tickers_scored"].sort(key=lambda x: -abs(x["corr_time_price"]))
+    return out

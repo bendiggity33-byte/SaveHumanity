@@ -214,3 +214,32 @@ def test_injury_adj_zero_without_data():
     c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
     adj, outs = _injury_adj_for_team(c, "Boston Celtics")
     assert adj == 0.0 and outs == []
+
+def test_time_price_and_exit_body():
+    from savehumanity.analysis import lin_slope, autocorr_lag1, time_price_study
+    xs = list(range(10)); ys = [0.5 + 0.01*i for i in xs]
+    assert abs(lin_slope(xs, ys) - 0.01) < 1e-9 and autocorr_lag1(ys) > 0.9
+    from savehumanity.kalshi_client import build_v2_exit_body
+    e1 = build_v2_exit_body("T", "yes", 60, 5, "c1")   # exit long YES @60 -> ask 0.6000
+    assert e1["side"] == "ask" and e1["price"] == "0.6000" and e1["time_in_force"] == "immediate_or_cancel"
+    e2 = build_v2_exit_body("T", "no", 40, 5, "c2")    # exit long NO @40 -> bid YES @0.6000
+    assert e2["side"] == "bid" and e2["price"] == "0.6000"
+
+def test_gated_exit_paper_path():
+    from savehumanity.pipeline import place_gated_exit
+    from savehumanity.config import Settings as _S
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    res = place_gated_exit(c, None, {"trade_id": "x1", "ticker": "TK", "side": "yes", "contracts": 3, "price_cents": 50},
+                           base_ctx(), _S(db_path=Path(tempfile.mkdtemp())/"t.sqlite3"))
+    assert res["allow"] and res["status"] == "paper-exit-approved-not-sent"
+    res2 = place_gated_exit(c, None, {"trade_id": "x1", "ticker": "TK", "side": "yes", "contracts": 3, "price_cents": 50},
+                            base_ctx(demo_only=False), _S(db_path=Path(tempfile.mkdtemp())/"t.sqlite3"))
+    assert not res2["allow"]  # hard gate blocks exits too
+
+def test_standings_store():
+    from savehumanity.data_feeds import store_standings_stats
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    n = store_standings_stats(c, "NFL", [{"team": "Kansas City Chiefs", "wins": 9, "losses": 2, "home_win_rate": 0.6, "points_for": 27.1, "points_against": 20.4}], "espn")
+    assert n == 1
+    r = c.execute("SELECT off_rtg, def_rtg FROM team_stats WHERE team='Kansas City Chiefs'").fetchone()
+    assert abs(r["off_rtg"] - 27.1) < 1e-9
