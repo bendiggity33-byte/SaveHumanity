@@ -59,6 +59,36 @@ def _save_snapshot(event_id: str, price: float, ts: float | None = None) -> None
     data_path("market_snapshots").write_text(json.dumps(store, indent=2))
 
 
+def ticker_price_dollars(data: dict):
+    """Extract a YES-side price in dollars from a ticker frame.
+
+    Current Kalshi schema (docs.kalshi.com/websockets/market-ticker): fixed-point
+    dollar strings `price_dollars` (last trade), `yes_bid_dollars`, `yes_ask_dollars`.
+    Legacy integer cents `price` is kept only as a last-resort fallback.
+    Returns None when no usable price is present.
+    """
+    from decimal import Decimal, InvalidOperation
+
+    def _d(key):
+        try:
+            return Decimal(str(data[key])) if data.get(key) not in (None, "") else None
+        except (InvalidOperation, ValueError):
+            return None
+
+    last = _d("price_dollars")
+    if last is not None and last > 0:
+        return float(last)
+    bid, ask = _d("yes_bid_dollars"), _d("yes_ask_dollars")
+    if bid is not None and ask is not None and ask > 0:
+        return float((bid + ask) / 2)
+    if data.get("price") is not None:
+        try:
+            return float(data["price"]) / 100.0
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
 def ws_auth_headers(client) -> dict:
     """WebSocket handshake headers. Kalshi signs the WS path exactly as
     '/trade-api/ws/v2'. Going through client._headers() would prefix the
@@ -126,12 +156,18 @@ def main() -> int:
                         msg = json.loads(raw)
                         mtype = str(msg.get("type"))
                         stats["msg_types"][mtype] = stats["msg_types"].get(mtype, 0) + 1
+                        if mtype == "ticker" and not stats.get("sample"):
+                            stats["sample"] = json.dumps(msg)[:400]
                         if mtype == "error" and not stats["server_error"]:
                             stats["server_error"] = json.dumps(msg)[:300]
                         data = (msg.get("msg") or {})
-                        if msg.get("type") == "ticker" and data.get("market_ticker") and data.get("price") is not None:
-                            _save_snapshot(data["market_ticker"], float(data["price"]) / 100.0)
-                            stats["snapshots"] += 1
+                        if msg.get("type") == "ticker" and data.get("market_ticker"):
+                            px = ticker_price_dollars(data)
+                            if px is None:
+                                stats["unpriced_frames"] = stats.get("unpriced_frames", 0) + 1
+                            else:
+                                _save_snapshot(data["market_ticker"], px)
+                                stats["snapshots"] += 1
             except websockets.ConnectionClosed as exc:
                 stats["last_error"] = f"ConnectionClosed: {exc}"[:300]
                 await asyncio.sleep(2.0)
@@ -153,7 +189,7 @@ def main() -> int:
     store["jumps"] = jumps
     store["updated_at"] = time.time()
     jump_path.write_text(json.dumps(store, indent=2))
-    _emit({"status": "ok", "snapshots": count, "connects": stats["connects"], "last_error": stats["last_error"], "msg_types": stats["msg_types"], "server_error": stats["server_error"], "tickers_subscribed": stats["tickers_subscribed"], "markets": len(series), "jumps": len(jumps)})
+    _emit({"status": "ok", "snapshots": count, "connects": stats["connects"], "last_error": stats["last_error"], "msg_types": stats["msg_types"], "server_error": stats["server_error"], "tickers_subscribed": stats["tickers_subscribed"], "unpriced_frames": stats.get("unpriced_frames", 0), "sample_ticker_frame": stats.get("sample", ""), "markets": len(series), "jumps": len(jumps)})
     return 0
 
 
