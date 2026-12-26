@@ -749,6 +749,7 @@ def cmd_weather_track(_args) -> int:
     cfg = Config.from_env()
     store = _store()
     raw_keys: list[str] = []
+    settled_quotes = []
     try:
         client = KalshiDemoClient(cfg)
         markets = []
@@ -812,6 +813,17 @@ def cmd_weather_track(_args) -> int:
                                       f"series={series} markets={len(sp.get('markets', []) or [])}")
                 except Exception as e:
                     store.log_finding(now_iso(), "weather_track_series_failure", f"{series}: {e}")
+            # Settled pulls: outcome resolution ONLY (G5 OOS join + sealed-pick
+            # settlement). Kept OUT of the tracking scan (no lookahead rows).
+            settled_quotes = []
+            for series in ("KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHLAX", "KXLOWNY"):
+                try:
+                    sp = client.list_markets(series_ticker=series, status="settled", limit=50)
+                    settled_quotes.extend(normalize_markets(sp))
+                    store.log_finding(now_iso(), "weather_track_series_settled_pull",
+                                      f"series={series} markets={len(sp.get('markets', []) or [])}")
+                except Exception as e:
+                    store.log_finding(now_iso(), "weather_track_series_settled_failure", f"{series}: {e}")
             seen_t = {q.ticker for q in markets}
             ev_keys = sorted(ev_payload.get("events", [{}])[0].keys()) if ev_payload.get("events") else []
             weather_events = [ev for ev in (ev_payload.get("events", []) or []) if event_looks_weather(ev)]
@@ -852,7 +864,8 @@ def cmd_weather_track(_args) -> int:
     ticks_by = {t: store.ticks(t) for t in tickers}
     try:
         from .engine.weather_live import track_weather
-        summary = track_weather(markets, ticks_by, DATA / "weather" / "snapshots")
+        summary = track_weather(markets, ticks_by, DATA / "weather" / "snapshots",
+                                outcome_markets=settled_quotes)
     except Exception as e:
         # Never die silently behind the workflow's || echo guard: persist the
         # traceback as a finding + crash report, export findings, exit 0.
@@ -995,6 +1008,35 @@ def cmd_weather_track(_args) -> int:
         store.log_finding(now_iso(), "weather_candidates_failure", str(e))
         wx_lines = ["", "## Gate evaluations this run (STRAT-WEATHER-REV v2)",
                     f"- Weather candidate evaluation FAILED (logged; tracking continues): {e}"]
+    # Settlement verification: sealed revision-signal picks whose markets have
+    # now resolved get verified against the outcome and stamped in the ledger.
+    try:
+        from .engine.weather_candidates import pending_settlements
+        outcomes_now = {q.ticker: str(getattr(q, "result", "") or "").lower()
+                        for q in list(markets) + list(settled_quotes)
+                        if getattr(q, "result", None) in ("yes", "no")}
+        if outcomes_now:
+            ledger2 = _ledger()
+            settled_keys = {(r.get("payload") or {}).get("pick_sha256")
+                            for r in ledger2.records("pick_settlement")}
+            sealed_payloads = [(r.get("payload") or {}) for r in ledger2.records("sealed_pick")]
+            pending = pending_settlements(sealed_payloads, outcomes_now, settled_keys)
+            for p in pending:
+                verdict = ledger2.verify_pick_against_settlement(
+                    p, {"outcome": outcomes_now[p["ticker"]]})
+                ledger2.append("pick_settlement", {
+                    "ticker": p.get("ticker"), "pick_sha256": p.get("pick_sha256"),
+                    "candidate_id": p.get("candidate_id"), "side": p.get("side"),
+                    "outcome": outcomes_now[p["ticker"]], "verification": verdict,
+                }, recorded_at=now_iso())
+            store.log_finding(now_iso(), "weather_pick_settlements",
+                              json.dumps({"resolved_markets": len(outcomes_now),
+                                          "verified_now": len(pending)}, default=str)[:400])
+            if pending:
+                wx_lines.append(f"- Sealed picks settlement-verified this run: {len(pending)} "
+                                f"(see ledger kind=pick_settlement).")
+    except Exception as e:
+        store.log_finding(now_iso(), "weather_pick_settlements_failure", str(e))
     store.log_finding(now_iso(), "weather_track", json.dumps(summary, default=str)[:400])
     lines = ["# WEATHER TRACKING (NWS revisions × Kalshi demo weather markets)", "",
              f"_Generated {now_iso()} UTC · event-time approximation flagged in lag rows_",

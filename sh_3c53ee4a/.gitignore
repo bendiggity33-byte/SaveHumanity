@@ -1,4 +1,10 @@
 __pycache__/
 *.pyc
-data/runtime/*.db
+# NOTE: data/runtime/savehumanity.db is TRACKED on purpose (turn-8 fix):
+# ticks/findings/gate_reports/orders must accumulate across Actions runs
+# committed back by the bot, or lag/sharp-move/time-price evidence resets
+# every run. Journal/WAL sidecars stay ignored.
+data/runtime/*.db-journal
+data/runtime/*.db-wal
+data/runtime/*.db-shm
 backtest_latest.txt

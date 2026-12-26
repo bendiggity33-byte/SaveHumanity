@@ -223,6 +223,18 @@ def build_weather_candidates(markets, forecasts: dict, cfg, *, oos: dict,
             "skipped_no_price": skipped_no_price, "skipped_no_forecast": skipped_no_forecast}
 
 
+def pending_settlements(sealed_payloads, outcomes: dict, settled_keys: set) -> list[dict]:
+    """Sealed payloads whose market has now resolved and that have not yet
+    been settlement-verified. Pure selection; caller appends via ledger."""
+    out = []
+    for p in sealed_payloads or []:
+        key = p.get("pick_sha256")
+        tk = p.get("ticker")
+        if key and tk in outcomes and key not in settled_keys:
+            out.append(p)
+    return out
+
+
 def weather_client_order_id(record: dict) -> str:
     """Deterministic idempotency key per (market, valid hour, side):
     stable across reruns so a crash+retry cannot double-fill."""

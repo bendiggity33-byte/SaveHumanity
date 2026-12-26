@@ -152,7 +152,10 @@ def _load_jsonl(path: Path) -> list[dict]:
 
 
 def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir: Path,
-                  *, fetch_fn=fetch_hourly_forecast) -> dict:
+                  *, fetch_fn=fetch_hourly_forecast, outcome_markets=None) -> dict:
+    """outcome_markets: settled quotes joined ONLY for outcome resolution
+    (OOS scoring). They never enter prob tracking (no lookahead rows for
+    already-resolved markets) and never count as seen weather markets."""
     snapshots_dir.mkdir(parents=True, exist_ok=True)
     from collections import Counter
     weather_dir = snapshots_dir.parent
@@ -281,7 +284,8 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
     prob_rows = _load_jsonl(probs_path)
     summary["model_probs_total"] = len(prob_rows)
     outcomes = {q.ticker: str(getattr(q, "result", "") or "").lower()
-                for q in markets if getattr(q, "result", None)}
+                for q in list(markets) + list(outcome_markets or [])
+                if getattr(q, "result", None)}
     pairs = []
     for r in prob_rows:
         out = outcomes.get(r.get("ticker", ""))
