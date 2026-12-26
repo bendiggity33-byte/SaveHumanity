@@ -586,8 +586,25 @@ def _suggestions_report(conn, cfg):
     lines = [_header("SUGGESTIONS & CHANGE LOG", conn)]
     lines.append("Implemented improvements are pre-registered per strategy; rejected ideas stay here with their experiment result so they are not re-tried blindly.\n")
     rows_s = rows(conn, "SELECT * FROM suggestions ORDER BY id")
-    lines.append(_md_table(["ID", "Suggestion", "Rationale", "Status", "Experiment result"],
-                           [[s["id"], s["title"], s["rationale"], s["status"], s["experiment_result"] or "—"] for s in rows_s]) if rows_s else "No suggestions yet.\n")
+    # Cycles before the dedupe fix could log the same rule-based suggestion many
+    # times. Aggregate by title here (the individual rows stay in the DB as
+    # audit history) so the reviewable list is readable.
+    agg: dict[str, dict] = {}
+    for s in rows_s:
+        a = agg.setdefault(s["title"], {"first_id": s["id"], "n": 0, "rationale": s["rationale"],
+                                        "status": s["status"], "result": None})
+        a["n"] += 1
+        a["rationale"] = s["rationale"] or a["rationale"]
+        a["status"] = s["status"] or a["status"]
+        a["result"] = s["experiment_result"] or a["result"]
+    lines.append(_md_table(["First ID", "Suggestion", "Rationale (latest measurement)", "Logged", "Status", "Experiment result"],
+                           [[a["first_id"], title, a["rationale"], f"{a['n']}x", a["status"],
+                             a["result"] or "—"] for title, a in agg.items()]) if agg
+                 else "No suggestions yet.\n")
+    lines.append("\n_Suggestions are generated from measured conditions (each rationale quotes the "
+                 "number that triggered it) and de-duplicated by title since session cef4217e. A "
+                 "suggestion is never auto-applied: changing a threshold or gate requires a NEW frozen "
+                 "strategy id._\n")
     lines.append("\n## Implemented in v1\n")
     for item in [
         "10 validation gates/signal, >=75% + hard-gate rule, every rejection logged with failing gates.",
@@ -728,6 +745,43 @@ def _price_time_report(conn, cfg):
         srows.append([t, s.get("ticks"), s.get("first_usd"), s.get("last_usd"), s.get("range_u")])
     lines.append(_md_table(["Ticker", "Ticks", "First $", "Last $", "Range $"], srows) if srows else
                  "No two-sided quotes recorded yet.\n")
+    # ------------------------------------------------------------------
+    # Time-vs-price edge studies (time_edge.py): the hypothesis under test is
+    # that the simulation supports a position, i.e. that price moves toward the
+    # model over time. Both studies are descriptive until n>=30 resolved.
+    # ------------------------------------------------------------------
+    from .time_edge import drift_after_signal, gap_by_time_bucket
+    gap = gap_by_time_bucket(conn)
+    drift = drift_after_signal(conn)
+    lines.append("\n## Does price converge to the model as the clock runs down?\n")
+    lines.append(f"Tickers with a stored signal: {gap['tickers_with_signals']} · used: "
+                 f"{gap['tickers_used']} · quoted ticks: {gap['ticks']}. Gap = |market mid − "
+                 f"model p| on the YES side, using the earliest signal per ticker as the "
+                 f"anchor.\n")
+    lines.append(_md_table(["Seconds to close", "Ticks", "Mean abs gap $", "Median abs gap $",
+                            "Max abs gap $"],
+                           [[b["bucket"], b["ticks"] or 0,
+                             "—" if b["mean_abs_gap_usd"] is None else b["mean_abs_gap_usd"],
+                             "—" if b["median_abs_gap_usd"] is None else b["median_abs_gap_usd"],
+                             "—" if b["max_abs_gap_usd"] is None else b["max_abs_gap_usd"]]
+                            for b in gap["buckets"]]))
+    lines.append(f"\nCorrelation(seconds_to_close, |gap|) = **{gap['corr_seconds_to_close_vs_gap']}** "
+                 f"(within 7 days: {gap['corr_bounded_7d']}). {gap['interpretation']}\n")
+    lines.append("\n## Does the market drift toward the model after a signal?\n")
+    lines.append(_md_table(["Metric", "Value"], [
+        ["Tickers with ≥2 quoted ticks after the signal", drift["tickers"]],
+        ["Mean move toward the model ($/contract)", drift["mean_move_toward_model_usd"]],
+        ["Share of tickers that moved toward the model", drift["share_moved_toward_model"]],
+        ["Median |move| ($/contract)", drift["median_abs_move_usd"]],
+        ["Tickers with a non-zero move", drift["nonzero_moves"]],
+    ]))
+    lines.append(f"\n{drift['interpretation']}\n")
+    if drift["detail"]:
+        lines.append(_md_table(["Ticker", "Strategy", "Model p", "First $", "Last $", "Move $",
+                                "Toward model $", "Ticks after"],
+                               [[d["ticker"], d["strategy_id"], d["model_p_yes"], d["price_first"],
+                                 d["price_last"], d["move_usd"], d["move_toward_model_usd"],
+                                 d["ticks_after_signal"]] for d in drift["detail"][:25]]))
     lines.append("\nHypotheses tracked here: (1) convergence to model/fundamental prob as seconds_to_close→0; "
                  "(2) jump clustering around news/revision timestamps; (3) overnight illiquidity widening. "
                  "All are testable directly on price_ticks without new collection.\n")

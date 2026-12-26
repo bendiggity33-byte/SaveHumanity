@@ -163,8 +163,14 @@ def calibration_table(preds: list[dict], key: str = "p_model", buckets=5) -> lis
 
 
 def suggest_strategy_changes(conn, eval_result: dict) -> list[dict]:
-    """Rule-based suggestions from measured performance (logged, reviewable).
-    Never auto-applies threshold changes — pre-registrations are frozen."""
+    """Rule-based suggestions from MEASURED performance (logged, reviewable).
+
+    Every rule below fires only on a measured condition in the database and
+    quotes the number that triggered it, so the reviewable list in
+    SUGGESTIONS_AND_CHANGES.md is evidence-backed rather than boilerplate.
+    Never auto-applies anything: pre-registrations are frozen, so a change
+    requires a new strategy id.
+    """
     sugs = []
     if eval_result.get("n", 0) >= 30 and not eval_result.get("model_beats_market_logloss", True):
         sugs.append({"title": "Model log-loss worse than market OOS — increase market-anchor weight",
@@ -174,9 +180,93 @@ def suggest_strategy_changes(conn, eval_result: dict) -> list[dict]:
         sugs.append({"title": "Collect more out-of-sample games before tuning thresholds",
                      "rationale": f"only n={eval_result.get('n',0)} OOS predictions; tuning now would overfit",
                      "status": "proposed"})
+
+    # --- measured fan-out: each block quotes its own trigger number ---------
+    from .db import real_performance_sql, resolved_sql
+    resolved = conn.execute(
+        f"SELECT COUNT(*), COALESCE(SUM(pnl_usd),0) FROM trades WHERE {real_performance_sql()}"
+    ).fetchone()
+    n_res, pnl = int(resolved[0] or 0), float(resolved[1] or 0)
+
+    cheap = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(CASE WHEN pnl_usd IS NOT NULL THEN pnl_usd ELSE 0 END),0) "
+        f"FROM trades WHERE price_usd < 0.05 AND {resolved_sql()}").fetchone()
+    if cheap[0]:
+        sugs.append({"title": "Test a minimum executable-price floor (>= $0.05) in a v3 gate profile",
+                     "rationale": (f"{cheap[0]} resolved position(s) entered below $0.05 booked "
+                                   f"${cheap[1]:+.2f}. At a 2-cent ask one cent of quote noise is a "
+                                   "50% PnL move; pre-register v3 with a price floor, replay the stored "
+                                   "signals through both profiles and compare decisions before adopting"),
+                     "status": "proposed"})
+
+    sub5 = conn.execute(
+        "SELECT COUNT(*) FROM signals WHERE price_usd < 0.05 AND decision='BET'").fetchone()[0]
+    if sub5:
+        sugs.append({"title": "Widen EDGE_VS_MARKET with a price-aware floor for sub-5c quotes",
+                     "rationale": (f"{sub5} BET signal(s) were priced below $0.05. The >=75% rule lets "
+                                    "these through when AGREEMENT fails but EDGE_EV passes; require a "
+                                    "larger model-vs-ask gap as price approaches 0 to stop stale-book edges"),
+                     "status": "proposed"})
+
+    try:
+        from .counterfactual import exit_vs_hold
+        cf = exit_vs_hold(conn, log_ledger=False)
+        meas = cf["summary"]["measured_from_verified_final"] + \
+            cf["summary"]["measured_from_exchange_resolution"]
+        if meas >= cf["summary"]["min_n_for_verdict"] and cf["summary"]["delta_total"] < 0:
+            sugs.append({"title": "Exit ladder underperforms holding to resolution - review the rules",
+                         "rationale": (f"measured on n={meas} positions: realized "
+                                       f"${cf['summary']['realized_pnl_total']:+.2f} vs hold "
+                                       f"${cf['summary']['hold_pnl_total']:+.2f} "
+                                       f"(delta ${cf['summary']['delta_total']:+.2f}); a new frozen "
+                                       "strategy id is required to change any exit threshold"),
+                         "status": "proposed"})
+    except Exception:  # noqa: BLE001 - suggestions must never break a cycle
+        pass
+
+    gate_rows = conn.execute(
+        "SELECT v.gate_name, COUNT(*) n FROM validation_gates v JOIN signals s ON s.id=v.signal_id "
+        "WHERE s.decision='REJECT' AND v.passed=0 GROUP BY v.gate_name ORDER BY n DESC").fetchall()
+    if gate_rows:
+        top = gate_rows[0]
+        sugs.append({"title": f"Fix the binding rejection gate: {top['gate_name']}",
+                     "rationale": (f"{top['n']} rejections blocked by {top['gate_name']} (the largest "
+                                    "single blocker). Decide per value-string whether it is a data-quality "
+                                    "gap (fix ingestion) or absent edge (do not loosen); see "
+                                    "deep_analysis.gate_profile attribution notes"),
+                     "status": "proposed"})
+
+    try:
+        from .time_edge import drift_after_signal
+        drift = drift_after_signal(conn, max_tickers=500)
+        if drift["tickers"] >= 20 and (drift["share_moved_toward_model"] is not None
+                                       and drift["share_moved_toward_model"] < 0.45):
+            sugs.append({"title": "Do not pre-register a post-signal drift strategy yet",
+                         "rationale": (f"only {drift['share_moved_toward_model']:.0%} of "
+                                       f"{drift['tickers']} signaled tickers moved toward the model "
+                                       f"(mean {drift['mean_move_toward_model_usd']:+.4f}/contract). "
+                                       "Price does not yet follow the model in this snapshot; revisit "
+                                       "after n>=30 resolved trades rather than fitting noise"),
+                         "status": "proposed"})
+    except Exception:  # noqa: BLE001
+        pass
+
+    if n_res < 30:
+        sugs.append({"title": "Unblock settlement coverage instead of tuning the model",
+                     "rationale": (f"only {n_res} resolved trade(s) (${pnl:+.2f}). Calibration, ROI "
+                                    "rankings and the exit counterfactual are all starved of outcomes; "
+                                    "the highest-value next step is settlement coverage (official finals "
+                                    "feed + SH-SETTLE-POLICY-002 closeout on the next Actions cycle)"),
+                     "status": "proposed"})
+
     ts = time.time()
+    inserted = []
     for s in sugs:
+        exists = conn.execute("SELECT 1 FROM suggestions WHERE title=?", (s["title"],)).fetchone()
+        if exists:
+            continue  # dedupe: the same measured suggestion is not re-logged every cycle
         conn.execute("INSERT INTO suggestions(ts,title,rationale,status) VALUES(?,?,?,?)",
                      (ts, s["title"], s["rationale"], s["status"]))
+        inserted.append(s)
     conn.commit()
-    return sugs
+    return inserted

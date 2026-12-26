@@ -154,6 +154,30 @@ with no record of what was deleted; the 15-minute collect schedule re-crosses th
 Applied to the canonical DB: **573,413 → 230,984 rows, 0 quoted ticks lost** (all 342,429
 deletions were empty-book rows), **86 MB → 41 MB**, chain verified (643 entries).
 
+## 5c. Time-vs-price edge studies (`savehumanity/time_edge.py`) — honest nulls
+
+The hypothesis under test is "the simulation supports a position", which is testable as a
+time–price relationship on data already stored:
+
+* **Gap to model by time bucket.** 55 signaled tickers, 1,648 two-sided ticks:
+  correlation(seconds_to_close, |mid − model p|) = **−0.35**, all observations inside the
+  1d–7d bucket (mean |gap| $0.095, median $0.068, max $0.509). The sign is suggestive
+  (disagreement widens closer to expiry) but the sample does not span time buckets, so it is
+  **not** evidence of a decay curve.
+* **Drift after signal.** Only **34.5%** of signaled tickers moved toward the model
+  (mean −$0.0034/contract, median |move| $0.015). In this snapshot price does not follow the
+  model after the signal — recorded as a null result and as suggestion #17 ("do not
+  pre-register a drift strategy yet").
+
+## 5d. Suggestions are now measured, not boilerplate
+
+`strategies.suggest_strategy_changes` derives each reviewable suggestion from a measured
+condition and quotes the number that triggered it — sub-5¢ realized PnL, the binding gate with
+its rejection count, the drift share, resolved-n, and the exit-counterfactual delta — and
+de-duplicates by title. Before this, the same "collect more OOS" line was logged **13 times**
+by repeated cycles, which made the user-facing suggestions list useless. The report now
+aggregates historical duplicates ("13x") rather than hiding them.
+
 ## 6. New data-driven questions added to `OPEN_QUESTIONS.md`
 
 1. Which single change moves ROI most on the next 30 resolved trades (pre-registered v2, never a
@@ -176,7 +200,9 @@ deletions were empty-book rows), **86 MB → 41 MB**, chain verified (643 entrie
 | `python -c "run_pipeline(mode='seed', tmp db, tmp artifacts)"` | 8 signals, 8 provenance rejections (by design), 3 parlay candidates priced, 0 errors, 9 reports + 8 dashboard pages |
 | `python -c "run_pipeline(mode='mock', tmp copy + fixture resolution)"` | 52 signals, 1 closeout settlement with provenance, ledger chain intact |
 | `savehumanity.ledger.verify_chain` on the canonical DB | `{'ok': True, 'entries': 640}` after freezing policy 002 |
-| `savehumanity.ids.write_registry` | 0 collisions |
+| `savehumanity.ids.write_registry` | 1,319 files, 0 collisions |
+| `time_edge.gap_by_time_bucket` / `drift_after_signal` | 55 tickers / 1,648 ticks; corr −0.35; 34.5% drift-toward-model (recorded as a null) |
+| `strategies.suggest_strategy_changes` | 5 measured suggestions, second run inserts 0 (dedupe verified) |
 | `retention.apply_retention` on the canonical DB | 573,413 → 230,984 ticks, 0 quoted lost, 86 MB → 41 MB, chain ok (643) |
 | dashboard regeneration | 8 pages; `trades.html` now carries rankings by event type / trade type, conversion by strategy and the exit counterfactual; `index.html` carries resolved PnL + verified-move counts |
 

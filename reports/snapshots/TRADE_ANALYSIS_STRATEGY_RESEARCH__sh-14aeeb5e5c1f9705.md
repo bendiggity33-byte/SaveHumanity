@@ -1,38 +1,131 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-26 00:45:30Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
+_Generated 2026-12-26 21:37:20Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
 ## Portfolio summary (Kalshi DEMO)
 | Metric | Value |
 |---|---|
-| Settled trades | 0 |
-| Open trades | 9 |
-| Cost basis settled ($) | 0 |
-| Realized PnL ($) | 0 |
-| ROI on settled cost (%) | 0.0 |
-| Win rate | 0.0 |
+| Resolved trades (expiry + exit) | 2 |
+|   · resolved at expiry (verified final) | 0 |
+|   · resolved by pre-registered exit rule | 2 |
+| Open trades | 8 |
+| Wins / losses / pushes | 1 / 1 / 0 |
+| Synthetic rows excluded from performance | 0 |
+| Cost basis resolved ($) | 4.84 |
+| Realized PnL ($) | -0.59 |
+| ROI on resolved cost (%) | -12.19 |
+| Win rate (pushes excluded) | 0.5 |
 | Bankroll baseline ($) | 1000.0 |
 | 1 unit ($) | 10.0 |
 
+_Resolved = realized PnL on the row: an expiry settlement from a VERIFIED official final, or a pre-registered exit rule that fired. Open positions have no realized PnL and are excluded from every performance number above._
+
 ## Every trade placed — entry/exit reasoning
-| # | Ticker | Side | Contracts | Price $ | Units | Strategy | Status | Outcome | PnL $ | Entry reasoning | Exit reasoning |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | — | -1.25 | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/con | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae |
-| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/con | — |
-| 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.089/contract at ask $0.36; tier=Low Low tier: disagreement=0.2308 EV=$0.0893/con | — |
-| 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.138/contract at ask $0.25; tier=Low Low tier: disagreement=0.3626 EV=$0.1382/con | — |
-| 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.057/contract at ask $0.37; tier=Low Low tier: disagreement=0.1671 EV=$0.0572/con | — |
-| 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.29; tier=Low Low tier: disagreement=0.2641 EV=$0.0776/con | — |
-| 7 | KXNBAGAME-26DEC27CHAMIA-CHA | yes | 7 | 0.35 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.063/contract at ask $0.35; tier=Low Low tier: disagreement=0.1981 EV=$0.0631/con | — |
-| 8 | KXNBAGAME-26DEC27MILORL-MIL | yes | 9 | 0.27 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.046/contract at ask $0.27; tier=Low Low tier: disagreement=0.1805 EV=$0.0465/con | — |
-| 9 | KXNBAGAME-26DEC27OKCHOU-OKC | yes | 8 | 0.29 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.120/contract at ask $0.29; tier=Low Low tier: disagreement=0.2883 EV=$0.1197/con | — |
-| 10 | KXNBAGAME-26DEC28CLEBOS-CLE | yes | 11 | 0.21 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.102/contract at ask $0.21; tier=Low Low tier: disagreement=0.2672 EV=$0.1020/con | — |
+| # | Ticker | Side | Contracts | Price $ | Units | Strategy | Status | Outcome | PnL $ | Settled (UTC stamp) | Entry reasoning | Exit reasoning |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | loss | -1.25 | 2026-12-26 00:45 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/con | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae |
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | win | 0.66 | 2026-12-26 21:18 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/con | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11  |
+| 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.089/contract at ask $0.36; tier=Low Low tier: disagreement=0.2308 EV=$0.0893/con | — |
+| 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.138/contract at ask $0.25; tier=Low Low tier: disagreement=0.3626 EV=$0.1382/con | — |
+| 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.057/contract at ask $0.37; tier=Low Low tier: disagreement=0.1671 EV=$0.0572/con | — |
+| 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.29; tier=Low Low tier: disagreement=0.2641 EV=$0.0776/con | — |
+| 7 | KXNBAGAME-26DEC27CHAMIA-CHA | yes | 7 | 0.35 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.063/contract at ask $0.35; tier=Low Low tier: disagreement=0.1981 EV=$0.0631/con | — |
+| 8 | KXNBAGAME-26DEC27MILORL-MIL | yes | 9 | 0.27 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.046/contract at ask $0.27; tier=Low Low tier: disagreement=0.1805 EV=$0.0465/con | — |
+| 9 | KXNBAGAME-26DEC27OKCHOU-OKC | yes | 8 | 0.29 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.120/contract at ask $0.29; tier=Low Low tier: disagreement=0.2883 EV=$0.1197/con | — |
+| 10 | KXNBAGAME-26DEC28CLEBOS-CLE | yes | 11 | 0.21 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.102/contract at ask $0.21; tier=Low Low tier: disagreement=0.2672 EV=$0.1020/con | — |
+
+## Exit ladder vs hold-to-expiry (counterfactual on identical positions)
+Every exit-closed position is re-priced as if it had been held to the **verified official final** using the same settlement rule as the live settler. A position without a verified final is reported as *pending*, never back-filled from a market price.
+| Metric | Value |
+|---|---|
+| Exit-closed positions | 2 |
+| Measured from verified official final | 0 |
+| Measured from exchange resolution | 0 |
+| Pending (no verified final or resolution yet) | 2 |
+| Unresolvable (no linked game) | 0 |
+| Realized PnL on those positions ($) | -0.59 |
+| Hold-to-resolution PnL ($) | 0 |
+| Delta (exit − hold) ($) | 0 |
+| Verdict threshold | n >= 10 measured |
+_No exit-closed position has a verified final yet, so the ladder is not yet scored. The harness runs every cycle and resolves automatically when the official finals feed covers each game._
+| Trade | Ticker | Status | Why |
+|---|---|---|---|
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | PENDING_VERIFIED_FINAL | game MK-KXNBAGAME-26DEC25PHILAL status=scheduled verified=0; no exchange resolution on file |
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | PENDING_VERIFIED_FINAL | game MK-KXNBAGAME-26DEC25OKCMIN status=scheduled verified=0; no exchange resolution on file |
 
 ## Signals considered — accepted vs rejected (with gate reasons)
 | Signal | Game | Ticker | Strategy | Model p | Price $ | EV $/ctr | Units | Decision | Gates | Failed gates |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 193 | SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.679 | 0.66 | 0.004 | 0 | REJECT | 6/10 | EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 192 | SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.538 | 0.47 | 0.051 | 0.25 | REJECT | 6/10 | AGREEMENT, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 191 | SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.552 | 0.61 | -0.075 | 0 | REJECT | 5/10 | AGREEMENT, EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 190 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 189 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.001 | 0.51 | -0.526 | 0 | REJECT | 6/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 188 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 187 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.197 | 0.51 | -0.331 | 0 | REJECT | 6/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 186 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.573 | 0.58 | -0.024 | 0 | REJECT | 7/10 | EDGE_EV, PROVENANCE, RISK_LIMITS |
+| 185 | SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.679 | 0.66 | 0.004 | 0 | REJECT | 6/10 | EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 184 | SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.538 | 0.47 | 0.051 | 0.25 | REJECT | 6/10 | AGREEMENT, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 183 | SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.552 | 0.61 | -0.075 | 0 | REJECT | 5/10 | AGREEMENT, EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 182 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 181 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.001 | 0.51 | -0.526 | 0 | REJECT | 6/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 180 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 179 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.197 | 0.51 | -0.331 | 0 | REJECT | 6/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 178 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.573 | 0.58 | -0.024 | 0 | REJECT | 7/10 | EDGE_EV, PROVENANCE, RISK_LIMITS |
+| 177 | MK-KXNBAGAME-26DEC29LACIND | KXNBAGAME-26DEC29LACIND-IND | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.537 | 0.71 | -0.188 | 0 | REJECT | 6/10 | AGREEMENT, EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 176 | MK-KXNBAGAME-26DEC29LACIND | KXNBAGAME-26DEC29LACIND-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.448 | 0.32 | 0.112 | 0.25 | BET | 8/10 | AGREEMENT, LIQUIDITY |
+| 175 | MK-KXNBAGAME-26DEC29PHISAC | KXNBAGAME-26DEC29PHISAC-PHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.671 | 0.76 | -0.101 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 174 | MK-KXNBAGAME-26DEC29PHISAC | KXNBAGAME-26DEC29PHISAC-SAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.313 | 0.27 | 0.029 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 173 | MK-KXNBAGAME-26DEC29BKNPOR | KXNBAGAME-26DEC29BKNPOR-BKN | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.333 | 0.34 | -0.022 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
+| 172 | MK-KXNBAGAME-26DEC29BKNPOR | KXNBAGAME-26DEC29BKNPOR-POR | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.636 | 0.72 | -0.098 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 171 | MK-KXNBAGAME-26DEC29ORLCHA | KXNBAGAME-26DEC29ORLCHA-CHA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.514 | 0.53 | -0.033 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
+| 170 | MK-KXNBAGAME-26DEC29ORLCHA | KXNBAGAME-26DEC29ORLCHA-ORL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.460 | 0.52 | -0.077 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 169 | MK-KXNBAGAME-26DEC29MIADAL | KXNBAGAME-26DEC29MIADAL-DAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.444 | 0.51 | -0.083 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 168 | MK-KXNBAGAME-26DEC29MIADAL | KXNBAGAME-26DEC29MIADAL-MIA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.540 | 0.52 | 0.003 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
+| 167 | MK-KXNBAGAME-26DEC29CHIATL | KXNBAGAME-26DEC29CHIATL-ATL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.619 | 0.69 | -0.086 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 166 | MK-KXNBAGAME-26DEC29CHIATL | KXNBAGAME-26DEC29CHIATL-CHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.361 | 0.35 | -0.005 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
+| 165 | MK-KXNBAGAME-26DEC29HOULAL | KXNBAGAME-26DEC29HOULAL-HOU | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.540 | 0.58 | -0.057 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 164 | MK-KXNBAGAME-26DEC29HOULAL | KXNBAGAME-26DEC29HOULAL-LAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.439 | 0.46 | -0.038 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
+| 163 | MK-KXNBAGAME-26DEC29MILOKC | KXNBAGAME-26DEC29MILOKC-MIL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.267 | 0.25 | 0.004 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
+| 162 | MK-KXNBAGAME-26DEC29MILOKC | KXNBAGAME-26DEC29MILOKC-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.722 | 0.77 | -0.060 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 161 | MK-KXNBAGAME-26DEC28CLEBOS | KXNBAGAME-26DEC28CLEBOS-BOS | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.646 | 0.77 | -0.137 | 0 | REJECT | 7/10 | AGREEMENT, EDGE_EV, RISK_LIMITS |
+| 160 | MK-KXNBAGAME-26DEC28CLEBOS | KXNBAGAME-26DEC28CLEBOS-CLE | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.344 | 0.25 | 0.080 | 0.25 | REJECT | 8/10 | AGREEMENT, RISK_LIMITS |
+| 159 | MK-KXNBAGAME-26DEC28MINDEN | KXNBAGAME-26DEC28MINDEN-DEN | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.540 | 0.6 | -0.077 | 0 | REJECT | 8/10 | EDGE_EV, RISK_LIMITS |
+| 158 | MK-KXNBAGAME-26DEC28MINDEN | KXNBAGAME-26DEC28MINDEN-MIN | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.439 | 0.44 | -0.018 | 0 | REJECT | 7/10 | EDGE_EV, EDGE_VS_MARKET, RISK_LIMITS |
+| 157 | MK-KXNBAGAME-26DEC27OKCHOU | KXNBAGAME-26DEC27OKCHOU-HOU | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.566 | 0.72 | -0.168 | 0 | REJECT | 6/10 | AGREEMENT, EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 156 | MK-KXNBAGAME-26DEC27OKCHOU | KXNBAGAME-26DEC27OKCHOU-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.424 | 0.3 | 0.109 | 0.25 | REJECT | 7/10 | AGREEMENT, LIQUIDITY, RISK_LIMITS |
+| 155 | MK-KXNBAGAME-26DEC27MILORL | KXNBAGAME-26DEC27MILORL-MIL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.335 | 0.27 | 0.051 | 0.25 | REJECT | 7/10 | AGREEMENT, LIQUIDITY, RISK_LIMITS |
+| 154 | MK-KXNBAGAME-26DEC27MILORL | KXNBAGAME-26DEC27MILORL-ORL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.655 | 0.75 | -0.109 | 0 | REJECT | 6/10 | AGREEMENT, EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 153 | MK-KXNBAGAME-26DEC27CHAMIA | KXNBAGAME-26DEC27CHAMIA-CHA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.409 | 0.3 | 0.094 | 0.25 | REJECT | 8/10 | AGREEMENT, RISK_LIMITS |
+| 152 | MK-KXNBAGAME-26DEC27CHAMIA | KXNBAGAME-26DEC27CHAMIA-MIA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.585 | 0.71 | -0.140 | 0 | REJECT | 7/10 | AGREEMENT, EDGE_EV, RISK_LIMITS |
+| 151 | MK-KXNBAGAME-26DEC27PHILAC | KXNBAGAME-26DEC27PHILAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.382 | 0.29 | 0.078 | 0.25 | REJECT | 8/10 | AGREEMENT, RISK_LIMITS |
+| 150 | MK-KXNBAGAME-26DEC27PHILAC | KXNBAGAME-26DEC27PHILAC-PHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.597 | 0.75 | -0.167 | 0 | REJECT | 7/10 | AGREEMENT, EDGE_EV, RISK_LIMITS |
+| 149 | MK-KXNBAGAME-26DEC27MEMLAL | KXNBAGAME-26DEC27MEMLAL-LAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.595 | 0.63 | -0.051 | 0 | REJECT | 8/10 | EDGE_EV, RISK_LIMITS |
+| 148 | MK-KXNBAGAME-26DEC27MEMLAL | KXNBAGAME-26DEC27MEMLAL-MEM | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.390 | 0.4 | -0.027 | 0 | REJECT | 7/10 | EDGE_EV, EDGE_VS_MARKET, RISK_LIMITS |
+| 147 | MK-KXNBAGAME-26DEC27PORDET | KXNBAGAME-26DEC27PORDET-DET | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.579 | 0.59 | -0.028 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
+| 146 | MK-KXNBAGAME-26DEC27PORDET | KXNBAGAME-26DEC27PORDET-POR | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.405 | 0.44 | -0.052 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 145 | MK-KXNBAGAME-26DEC27INDDEN | KXNBAGAME-26DEC27INDDEN-DEN | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.660 | 0.68 | -0.035 | 0 | REJECT | 7/10 | EDGE_EV, EDGE_VS_MARKET, RISK_LIMITS |
+| 144 | MK-KXNBAGAME-26DEC27INDDEN | KXNBAGAME-26DEC27INDDEN-IND | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.335 | 0.33 | -0.011 | 0 | REJECT | 7/10 | EDGE_EV, EDGE_VS_MARKET, RISK_LIMITS |
+| 143 | MK-KXNBAGAME-26DEC26DETCHI | KXNBAGAME-26DEC26DETCHI-CHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.373 | 0.41 | -0.053 | 0 | REJECT | 8/10 | EDGE_EV, RISK_LIMITS |
+| 142 | MK-KXNBAGAME-26DEC26DETCHI | KXNBAGAME-26DEC26DETCHI-DET | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.621 | 0.6 | 0.004 | 0 | REJECT | 7/10 | EDGE_EV, EDGE_VS_MARKET, RISK_LIMITS |
+| 141 | MK-KXNBAGAME-26DEC26TORORL | KXNBAGAME-26DEC26TORORL-ORL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.532 | 0.6 | -0.085 | 0 | REJECT | 8/10 | EDGE_EV, RISK_LIMITS |
+| 140 | MK-KXNBAGAME-26DEC26TORORL | KXNBAGAME-26DEC26TORORL-TOR | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.462 | 0.41 | 0.035 | 0.25 | BET | 10/10 | none |
+| 139 | MK-KXNBAGAME-26DEC26CHAATL | KXNBAGAME-26DEC26CHAATL-ATL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.560 | 0.66 | -0.115 | 0 | REJECT | 7/10 | AGREEMENT, EDGE_EV, RISK_LIMITS |
+| 138 | MK-KXNBAGAME-26DEC26CHAATL | KXNBAGAME-26DEC26CHAATL-CHA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.434 | 0.35 | 0.068 | 0.25 | REJECT | 8/10 | AGREEMENT, RISK_LIMITS |
+| 137 | MK-KXNBAGAME-26DEC26MEMLAC | KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.411 | 0.25 | 0.148 | 0.25 | REJECT | 8/10 | AGREEMENT, RISK_LIMITS |
+| 136 | MK-KXNBAGAME-26DEC26MEMLAC | KXNBAGAME-26DEC26MEMLAC-MEM | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.584 | 0.76 | -0.189 | 0 | REJECT | 7/10 | AGREEMENT, EDGE_EV, RISK_LIMITS |
+| 135 | MK-KXNBAGAME-26DEC26PHXDAL | KXNBAGAME-26DEC26PHXDAL-DAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.495 | 0.6 | -0.122 | 0 | REJECT | 6/10 | AGREEMENT, EDGE_EV, LIQUIDITY, RISK_LIMITS |
+| 134 | MK-KXNBAGAME-26DEC26PHXDAL | KXNBAGAME-26DEC26PHXDAL-PHX | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.490 | 0.43 | 0.043 | 0.25 | REJECT | 7/10 | AGREEMENT, LIQUIDITY, RISK_LIMITS |
+| 133 | SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.679 | 0.66 | 0.004 | 0 | REJECT | 6/10 | EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 132 | SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.538 | 0.47 | 0.051 | 0.25 | REJECT | 7/10 | AGREEMENT, FRESHNESS, PROVENANCE |
+| 131 | SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.552 | 0.61 | -0.075 | 0 | REJECT | 5/10 | AGREEMENT, EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 130 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT | 7/10 | FRESHNESS, LIQUIDITY, PROVENANCE |
+| 129 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.001 | 0.51 | -0.526 | 0 | REJECT | 5/10 | EDGE_EV, FRESHNESS, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 128 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT | 7/10 | FRESHNESS, LIQUIDITY, PROVENANCE |
+| 127 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.197 | 0.51 | -0.331 | 0 | REJECT | 5/10 | EDGE_EV, FRESHNESS, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 126 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.573 | 0.58 | -0.024 | 0 | REJECT | 6/10 | EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
 | 125 | MK-KXNBAGAME-26DEC29PHISAC | KXNBAGAME-26DEC29PHISAC-PHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.616 | 0.7 | -0.098 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
 | 124 | MK-KXNBAGAME-26DEC29PHISAC | KXNBAGAME-26DEC29PHISAC-SAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.343 | 0.38 | -0.054 | 0 | REJECT | 7/10 | EDGE_EV, LIQUIDITY, RISK_LIMITS |
 | 123 | MK-KXNBAGAME-26DEC29BKNPOR | KXNBAGAME-26DEC29BKNPOR-BKN | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.343 | 0.34 | -0.012 | 0 | REJECT | 6/10 | EDGE_EV, EDGE_VS_MARKET, LIQUIDITY, RISK_LIMITS |
@@ -166,13 +259,14 @@ Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll;
 | 5 | 6 |
 | 4 | 6 |
 | 2 | 6 |
-| 0.25 | 22 |
-| 0 | 85 |
+| 0.25 | 41 |
+| 0 | 134 |
 
 ## Exit discipline
 Pre-registered exit rules are evaluated for every open position every cycle (HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by settlement at expiry value, never by the exiter.
 | Trade | Ticker | Side | Contracts | Entry $ | Units | Realized PnL $ | Exit reasoning |
 |---|---|---|---|---|---|---|---|
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | 0.66 | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$- |
 | 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | -1.25 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |
 
 ## Signal strength
@@ -218,19 +312,96 @@ Pre-registered exit rules are evaluated for every open position every cycle (HAR
 | SEED-NBA-20261227-HAR-LAK | 0.525 | 0.688 | 0.163 | 0.606 | 0.47 | 0.538 | 0 |
 | SEED-NFL-20261227-MTN-SUM | 0.687 | 0.301 | 0.386 | 0.494 | 0.61 | 0.552 | 0 |
 | SEED-NBA-20261226-AUR-EMP | 0.621 | 0.513 | 0.108 | 0.567 | 0.58 | 0.573 | 0.081 |
+| SEED-NCAA-20261228-GLK-PAC | 0.738 | 0.66 | 0.078 | 0.699 | 0.66 | 0.679 | 0 |
+| SEED-NBA-20261227-HAR-LAK | 0.525 | 0.688 | 0.163 | 0.606 | 0.47 | 0.538 | 0 |
+| SEED-NFL-20261227-MTN-SUM | 0.687 | 0.301 | 0.386 | 0.494 | 0.61 | 0.552 | 0 |
+| SEED-NBA-20261226-AUR-EMP | 0.621 | 0.513 | 0.108 | 0.567 | 0.58 | 0.573 | 0.081 |
+| SEED-NCAA-20261228-GLK-PAC | 0.738 | 0.66 | 0.078 | 0.699 | 0.66 | 0.679 | 0 |
+| SEED-NBA-20261227-HAR-LAK | 0.525 | 0.688 | 0.163 | 0.606 | 0.47 | 0.538 | 0 |
+| SEED-NFL-20261227-MTN-SUM | 0.687 | 0.301 | 0.386 | 0.494 | 0.61 | 0.552 | 0 |
+| SEED-NBA-20261226-AUR-EMP | 0.621 | 0.513 | 0.108 | 0.567 | 0.58 | 0.573 | 0.081 |
+| SEED-NCAA-20261228-GLK-PAC | 0.738 | 0.66 | 0.078 | 0.699 | 0.66 | 0.679 | 0 |
+| SEED-NBA-20261227-HAR-LAK | 0.525 | 0.688 | 0.163 | 0.606 | 0.47 | 0.538 | 0 |
 Reading: disagreement is the headline confidence signal. When A and B disagree, the 1-unit ladder automatically stakes less (see staking.py). The blended/final probability is printed underneath, never as the headline.
 
+## Injury flow — minutes & production redistribution, win-prob swings
+From the latest simulations (`simulations.notes.injury_flow`): per-player expected-points delta after minutes redistribution (injured players produce at their status factor; healthy teammates absorb lost minutes at 85% replacement efficiency), team expected-points deltas, and the home win-probability trajectory injured-vs-healthy. Trajectory assumption: injury impact uniform across quarters (no per-quarter rotation feed exists yet).
+| Game | Player | Team | Status | Min share before | Min share after | Δ expected pts |
+|---|---|---|---|---|---|---|
+| SEED-NBA-20261226-AUR-EMP | Robin Sample 1 | Aurora Aces | QUESTIONABLE | 0.26 | 0.182 | -7.38 |
+| SEED-NBA-20261226-AUR-EMP | Casey Testman 6 | Aurora Aces | — | 0.07 | 0.0774 | 0.593 |
+| SEED-NBA-20261226-AUR-EMP | Alex Example 5 | Aurora Aces | — | 0.11 | 0.1216 | 0.932 |
+| SEED-NBA-20261226-AUR-EMP | Avery Mock 4 | Aurora Aces | — | 0.15 | 0.1658 | 1.272 |
+| SEED-NBA-20261226-AUR-EMP | Alex Armchair 3 | Aurora Aces | — | 0.19 | 0.21 | 1.611 |
+| SEED-NBA-20261226-AUR-EMP | Alex Fiction 2 | Aurora Aces | — | 0.22 | 0.2432 | 1.865 |
+| SEED-NBA-20261226-AUR-EMP | Jamie Example 25 | Empire Statesmen | OUT | 0.26 | 0.0 | -23.7 |
+| SEED-NBA-20261226-AUR-EMP | Taylor Placeholder 30 | Empire Statesmen | — | 0.07 | 0.0946 | 1.906 |
+| SEED-NBA-20261226-AUR-EMP | Alex Synthetic 29 | Empire Statesmen | — | 0.11 | 0.1486 | 2.995 |
+| SEED-NBA-20261226-AUR-EMP | Casey Armchair 28 | Empire Statesmen | — | 0.15 | 0.2027 | 4.083 |
+| SEED-NBA-20261226-AUR-EMP | Avery Synthetic 27 | Empire Statesmen | — | 0.19 | 0.2568 | 5.172 |
+| SEED-NBA-20261226-AUR-EMP | Casey Armchair 26 | Empire Statesmen | — | 0.22 | 0.2973 | 5.989 |
+| SEED-NBA-20261226-AUR-EMP | Robin Sample 1 | Aurora Aces | QUESTIONABLE | 0.26 | 0.182 | -7.38 |
+| SEED-NBA-20261226-AUR-EMP | Casey Testman 6 | Aurora Aces | — | 0.07 | 0.0774 | 0.593 |
+| SEED-NBA-20261226-AUR-EMP | Alex Example 5 | Aurora Aces | — | 0.11 | 0.1216 | 0.932 |
+| SEED-NBA-20261226-AUR-EMP | Avery Mock 4 | Aurora Aces | — | 0.15 | 0.1658 | 1.272 |
+| SEED-NBA-20261226-AUR-EMP | Alex Armchair 3 | Aurora Aces | — | 0.19 | 0.21 | 1.611 |
+| SEED-NBA-20261226-AUR-EMP | Alex Fiction 2 | Aurora Aces | — | 0.22 | 0.2432 | 1.865 |
+| SEED-NBA-20261226-AUR-EMP | Jamie Example 25 | Empire Statesmen | OUT | 0.26 | 0.0 | -23.7 |
+| SEED-NBA-20261226-AUR-EMP | Taylor Placeholder 30 | Empire Statesmen | — | 0.07 | 0.0946 | 1.906 |
+| SEED-NBA-20261226-AUR-EMP | Alex Synthetic 29 | Empire Statesmen | — | 0.11 | 0.1486 | 2.995 |
+| SEED-NBA-20261226-AUR-EMP | Casey Armchair 28 | Empire Statesmen | — | 0.15 | 0.2027 | 4.083 |
+| SEED-NBA-20261226-AUR-EMP | Avery Synthetic 27 | Empire Statesmen | — | 0.19 | 0.2568 | 5.172 |
+| SEED-NBA-20261226-AUR-EMP | Casey Armchair 26 | Empire Statesmen | — | 0.22 | 0.2973 | 5.989 |
+
+Home win-prob trajectory (healthy vs injured, uniform-across-quarters assumption):
+| Game | Point | P(home) healthy | P(home) injured | Injury swing |
+|---|---|---|---|---|
+| SEED-NCAA-20261228-GLK-PAC | Q1 | 0.5864 | 0.5864 | 0.0 |
+| SEED-NCAA-20261228-GLK-PAC | half | 0.6212 | 0.6212 | 0.0 |
+| SEED-NCAA-20261228-GLK-PAC | Q3 | 0.6472 | 0.6472 | 0.0 |
+| SEED-NCAA-20261228-GLK-PAC | final | 0.6687 | 0.6687 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | Q1 | 0.6179 | 0.6179 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | half | 0.6643 | 0.6643 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | Q3 | 0.6983 | 0.6983 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | final | 0.7257 | 0.7257 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | Q1 | 0.5516 | 0.5516 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | half | 0.5727 | 0.5727 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | Q3 | 0.5888 | 0.5888 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | final | 0.6023 | 0.6023 | 0.0 |
+| SEED-NBA-20261226-AUR-EMP | Q1 | 0.485 | 0.5257 | 0.0407 |
+| SEED-NBA-20261226-AUR-EMP | half | 0.4789 | 0.5363 | 0.0575 |
+| SEED-NBA-20261226-AUR-EMP | Q3 | 0.4741 | 0.5445 | 0.0704 |
+| SEED-NBA-20261226-AUR-EMP | final | 0.4701 | 0.5513 | 0.0812 |
+| SEED-NCAA-20261228-GLK-PAC | Q1 | 0.5864 | 0.5864 | 0.0 |
+| SEED-NCAA-20261228-GLK-PAC | half | 0.6212 | 0.6212 | 0.0 |
+| SEED-NCAA-20261228-GLK-PAC | Q3 | 0.6472 | 0.6472 | 0.0 |
+| SEED-NCAA-20261228-GLK-PAC | final | 0.6687 | 0.6687 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | Q1 | 0.6179 | 0.6179 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | half | 0.6643 | 0.6643 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | Q3 | 0.6983 | 0.6983 | 0.0 |
+| SEED-NBA-20261227-HAR-LAK | final | 0.7257 | 0.7257 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | Q1 | 0.5516 | 0.5516 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | half | 0.5727 | 0.5727 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | Q3 | 0.5888 | 0.5888 | 0.0 |
+| SEED-NFL-20261227-MTN-SUM | final | 0.6023 | 0.6023 | 0.0 |
+| SEED-NBA-20261226-AUR-EMP | Q1 | 0.485 | 0.5257 | 0.0407 |
+| SEED-NBA-20261226-AUR-EMP | half | 0.4789 | 0.5363 | 0.0575 |
+| SEED-NBA-20261226-AUR-EMP | Q3 | 0.4741 | 0.5445 | 0.0704 |
+| SEED-NBA-20261226-AUR-EMP | final | 0.4701 | 0.5513 | 0.0812 |
+
 ## Correlations between event categories (settled-trade PnL)
-No settled trades yet — correlations require settled history (n>=3 per pair).
+| Category | NBA |
+|---|---|
+| NBA | 1.0 |
 
 ## Lessons (auto-derived from rejections)
-- Gate `RISK_LIMITS` blocked 88 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `EDGE_EV` blocked 85 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `PROVENANCE` blocked 80 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `LIQUIDITY` blocked 63 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `AGREEMENT` blocked 29 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `EDGE_VS_MARKET` blocked 10 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `FRESHNESS` blocked 9 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `RISK_LIMITS` blocked 151 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `EDGE_EV` blocked 134 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `PROVENANCE` blocked 104 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `LIQUIDITY` blocked 98 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `AGREEMENT` blocked 52 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `FRESHNESS` blocked 23 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `EDGE_VS_MARKET` blocked 22 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
 
 ## Weather markets — what to watch
 See WEATHER_RESEARCH.md: forecast revisions precede price moves; the event study estimates Δprice per unit forecast revision. Unexpected weather (actuals far from forecast) resolves threshold contracts abruptly — injury-style swing analysis applies: price the contract off the forecast distribution, never off a point forecast.
