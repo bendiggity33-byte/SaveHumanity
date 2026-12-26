@@ -1,4 +1,4 @@
-# file-uid: 8ce2a3163935ae9c (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: d15b49dc7d1d5230 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -438,3 +438,10 @@ def test_parse_espn_boxscore():
     assert box["LeBron James"]["points"] == 30.0
     assert sports_data._stat_series([box["LeBron James"]], "points+rebounds") == [42.0]
     assert sports_data._stat_series([box["Austin Reaves"]], "assists") == [6.0]
+
+
+def test_parse_prop_ticker_no_jersey_variant():
+    p = sports_data.parse_prop_ticker("KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-5")
+    assert p is not None and p["jersey"] is None and p["strike"] == 5.0
+    p2 = sports_data.parse_prop_ticker("KXNBAPTS-26DEC26DALLAL-LALLJAMES23-25")
+    assert p2["jersey"] == 23 and p2["player_code"] == "LJAMES"

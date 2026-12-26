@@ -1,4 +1,4 @@
-# file-uid: add7325d8cf802be (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 62eab8b99bf963f3 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -605,7 +605,7 @@ _PROP_STAT = {"PTS": "points", "REB": "rebounds", "AST": "assists", "3PT": "thre
               "PA": "points+assists", "RA": "rebounds+assists",
               "STL": "steals", "BLK": "blocks"}
 _PROP_TICKER_RE = re.compile(
-    r"^(KXNBA[A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z]{3})([A-Z]{3})-([A-Z]{3})([A-Z]+?)(\d+)-(\d+(?:\.\d+)?)$")
+    r"^(KXNBA[A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z]{3})([A-Z]{3})-([A-Z]{3})([A-Z]+?)(\d*)-(\d+(?:\.\d+)?)$")
 _MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
            "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
 
@@ -622,7 +622,7 @@ def parse_prop_ticker(ticker: str) -> dict | None:
     return {"ticker": ticker, "series": series, "stat": _PROP_STAT.get(suffix, suffix.lower()),
             "date": f"20{yy}-{_MONTHS[mon]:02d}-{int(dd):02d}",
             "away_code": away, "home_code": home, "team": team,
-            "player_code": player, "jersey": int(jersey),
+            "player_code": player, "jersey": int(jersey) if jersey else None,
             "strike": float(strike), "floor_strike": float(strike) - 0.5}
 
 

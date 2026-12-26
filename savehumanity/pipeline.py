@@ -1,4 +1,4 @@
-# file-uid: 2dcb9f93794d5763 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: d4c127b67e171492 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -867,7 +867,11 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
     UNOFFICIAL_FLAGGED_ESPN grade, same as the rest of the fallback slate.
     Only listings with a tradeable YES price (0.02..0.98) are modeled."""
     diag: dict = {"rosters_fetched": 0, "players_matched": 0, "gamelogs_fetched": 0,
-                  "props_modeled": 0, "skipped_no_price": 0, "errors": []}
+                  "prior_season_fetched": 0, "props_modeled": 0, "skipped_no_price": 0, "errors": []}
+    from datetime import datetime, timezone
+    _now = datetime.now(timezone.utc)
+    _season_end = _now.year + 1 if _now.month >= 7 else _now.year
+    prior_season_year = _season_end - 1  # ESPN gamelog ?season= is the year the season ENDS
     by_player: dict[tuple, list] = {}
     for g in slate.get("games", []):
         for pm in g.get("raw_prop_markets", []):
@@ -909,9 +913,12 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
         athlete = idx.get(("jersey", jersey)) if jersey is not None else None
         if athlete is None and code:
             code_u = str(code).upper()
-            for (kind, val), a in idx.items():
-                if kind == "surname" and val and code_u.endswith(val):
-                    athlete = a
+            for pred in (lambda v: code_u.endswith(v), lambda v: v in code_u):
+                for (kind, val), a in idx.items():
+                    if kind == "surname" and val and pred(val):
+                        athlete = a
+                        break
+                if athlete:
                     break
         if athlete:
             matched.append((athlete, listings))
@@ -927,6 +934,16 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
             continue
         rows = sports_data.parse_espn_gamelog(gp)
         diag["gamelogs_fetched"] += 1
+        prior_rows: list[dict] = []
+        try:  # prior-season gamelog for career shrinkage blend (spec: current + career inputs)
+            pp, _ = sports_data.fetch_json(
+                sports_data.ESPN_GAMELOG_URL.format(athlete_id=athlete["id"]) + f"?season={prior_season_year}",
+                "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+            prior_rows = sports_data.parse_espn_gamelog(pp)
+            if prior_rows:
+                diag["prior_season_fetched"] += 1
+        except Exception:
+            prior_rows = []
         cache: dict[str, dict | None] = {}
         for g, pm in listings:
             price = pm.get("yes_price_usd")
@@ -935,7 +952,14 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
                 continue
             stat = pm.get("stat") or "points"
             if stat not in cache:
-                cache[stat] = sports_data.player_prop_inputs(rows, stat)
+                cur_inp = sports_data.player_prop_inputs(rows, stat)
+                if cur_inp and prior_rows:
+                    pri_inp = sports_data.player_prop_inputs(prior_rows, stat)
+                    if pri_inp:  # 70/30 current/prior shrinkage toward career level; last10 stays current-season
+                        cur_inp = {**cur_inp,
+                                   "season_avg": round(0.7 * cur_inp["season_avg"] + 0.3 * pri_inp["season_avg"], 3),
+                                   "prior_season_avg": pri_inp["season_avg"]}
+                cache[stat] = cur_inp
             inp = cache[stat]
             if not inp:
                 continue
@@ -948,7 +972,8 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
                 "minutes": inp["minutes"], "season_minutes": inp["season_minutes"],
                 "usage_bump": 0.0, "last10_values": inp["last10_values"],
                 "prop_market_price_usd": float(price), "market_ticker": pm.get("ticker"),
-                "input_games": inp["games"], "input_source": "ESPN_FLAGGED"})
+                "input_games": inp["games"], "input_source": "ESPN_FLAGGED",
+                "prior_season_avg": inp.get("prior_season_avg")})
             diag["props_modeled"] += 1
     diag["errors"] = diag["errors"][:10]
     return diag
