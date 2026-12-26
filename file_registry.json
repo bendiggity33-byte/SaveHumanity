@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1309,
+  "count": 1312,
   "files": [
     {
       "bytes": 359,
@@ -465,11 +465,11 @@
       "unique_id": "sh-35d3b128cc390a4b"
     },
     {
-      "bytes": 24837,
+      "bytes": 25872,
       "logical_name": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
       "path": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
-      "sha256": "45de967f72d6659e5800e438d2957d4416904d765fd9eb91c84f581a3c8f5e75",
-      "unique_id": "sh-45de967f72d6659e"
+      "sha256": "330544b52cc59945b7b71e0d57fd2a85356499eb89b96eb910bbbbbefb5bdab9",
+      "unique_id": "sh-330544b52cc59945"
     },
     {
       "bytes": 10128,
@@ -857,18 +857,18 @@
       "unique_id": "sh-f09992540fd697ef"
     },
     {
-      "bytes": 1191,
+      "bytes": 4200,
       "logical_name": "data/arena_coordinates.csv",
       "path": "data/arena_coordinates.csv",
-      "sha256": "95ca63664c29e8267b578fd0bfa093237bdba0fb58ac11e54bf1ba3a7fd1a36b",
-      "unique_id": "sh-95ca63664c29e826"
+      "sha256": "bff855f348e2c4a3f36a6c7e775dc48e453b0b14af3f6fcec76ac58ea1ba1752",
+      "unique_id": "sh-bff855f348e2c4a3"
     },
     {
-      "bytes": 3369,
+      "bytes": 4177,
       "logical_name": "data/arena_coordinates.json",
       "path": "data/arena_coordinates.json",
-      "sha256": "ad8ce9372a8d5f22702cfd96e216dff7680640985d22c2498e0668a83996c6a8",
-      "unique_id": "sh-ad8ce9372a8d5f22"
+      "sha256": "7c1326c23cfd9acf0e3b57c724d46db3a6c9c0093e36a5dfaa3385d08a4a4939",
+      "unique_id": "sh-7c1326c23cfd9acf"
     },
     {
       "bytes": 2432,
@@ -2866,11 +2866,11 @@
       "unique_id": "sh-e3b0c44298fc1c14"
     },
     {
-      "bytes": 287,
+      "bytes": 230,
       "logical_name": "data/live_tracker_status.json",
       "path": "data/live_tracker_status.json",
-      "sha256": "95939b1d603760c581943f336e3b7e1fd8fa14ca1d333da91f0d1dcd7d973984",
-      "unique_id": "sh-95939b1d603760c5"
+      "sha256": "d99306f47f808726556c50d56f6b09ff048428d929b49ea63fc62f21a2e15e08",
+      "unique_id": "sh-d99306f47f808726"
     },
     {
       "bytes": 137,
@@ -4551,6 +4551,13 @@
       "path": "reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md",
       "sha256": "fcb773d933165a9f7295fec0bd574f64eb31eeb7f906cef8f61cbae7bec69054",
       "unique_id": "sh-fcb773d933165a9f"
+    },
+    {
+      "bytes": 3000,
+      "logical_name": "reports/SESSION_2026-12-26__sh87ff47d5__ARENA_COORDS.md",
+      "path": "reports/SESSION_2026-12-26__sh87ff47d5__ARENA_COORDS.md",
+      "sha256": "830f80c9fe17a2122677c1e17d7c3ed114252d3a58ec625a6cfd090af997ac40",
+      "unique_id": "sh-830f80c9fe17a212"
     },
     {
       "bytes": 8755,
@@ -6294,6 +6301,13 @@
       "path": "scripts/build_master_links.py",
       "sha256": "5c0eb2d22fe18bd59664b65239dc797b4940c27193e5c7c23e7537d2f345dc8a",
       "unique_id": "sh-5c0eb2d22fe18bd5"
+    },
+    {
+      "bytes": 3194,
+      "logical_name": "scripts/build_nba_arena_coords__sh87ff47d5.py",
+      "path": "scripts/build_nba_arena_coords__sh87ff47d5.py",
+      "sha256": "0cc42ece505722e6059957ba26f5d6677915c9b414ec602cd866a5d43eca11b0",
+      "unique_id": "sh-0cc42ece505722e6"
     },
     {
       "bytes": 3373,
@@ -8828,6 +8842,13 @@
       "path": "tests/test_analysis.py",
       "sha256": "e18746b9f213840357f131d4e1bb832774a7e08cb8a9397125d62994db07dd64",
       "unique_id": "sh-e18746b9f2138403"
+    },
+    {
+      "bytes": 2046,
+      "logical_name": "tests/test_arena_coordinates_nba__sh87ff47d5.py",
+      "path": "tests/test_arena_coordinates_nba__sh87ff47d5.py",
+      "sha256": "39bc5555e503c093023abad856e9078398f5be653d416f06562a7c2823a0c41d",
+      "unique_id": "sh-39bc5555e503c093"
     },
     {
       "bytes": 4480,
