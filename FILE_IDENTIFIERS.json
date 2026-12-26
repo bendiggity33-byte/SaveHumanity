@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "40a7e2f08f3f80d4"
+      "uid": "5ea4525d56128a01"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -174,8 +174,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 9908,
-      "uid": "a629461e3ce366ed"
+      "bytes": 10348,
+      "uid": "d68eaad476b98960"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -270,8 +270,8 @@
       "uid": "62eab8b99bf963f3"
     },
     "savehumanity/strategies.py": {
-      "bytes": 6114,
-      "uid": "b557cd4d0431c81e"
+      "bytes": 6691,
+      "uid": "a21abfb13115c8ca"
     },
     "savehumanity/tracker.py": {
       "bytes": 4785,

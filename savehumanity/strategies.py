@@ -1,4 +1,4 @@
-# file-uid: b557cd4d0431c81e (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: a21abfb13115c8ca (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Strategy registry. Each strategy is frozen via preregistration.freeze()
 BEFORE its first bet; thresholds live only here + in the frozen files."""
 from __future__ import annotations
@@ -23,14 +23,14 @@ STRATEGIES = [
         "required_gate_fraction": 0.75,
     },
     {
-        "strategy_id": "STRAT-PROP-9OF10", "version": 1,
+        "strategy_id": "STRAT-PROP-9OF10", "version": 2,
         "hypothesis": "Players who cleared a prop line in >=9 of their last 10 games have a persistent edge vs the market line when the model (minutes/pace-adjusted) agrees; daily parlays across independent legs price correctly with measured rho, not the naive product.",
-        "signal": "simulate_player_prop cleared_9_of_10 flag + prob_over; parlay legs priced by parlay.price_parlay (copula rho; naive shown alongside)",
+        "signal": "simulate_player_prop cleared_9_of_10 flag + prob_over. v2 inputs (2026-12-26): per-player ESPN gamelogs (flagged grade) — season average shrunk 70/30 toward prior-season average, last-10 values from current season, minutes profile = last-5 vs season, usage bump for healthy teammates of Out players (0.5x Out minutes share, cap 0.4). Kalshi ladder tickers parsed to floor lines; only listings with tradeable YES prices are modeled.",
         "thresholds": {"min_edge_usd_prob": 0.05, "max_disagreement": 0.15, "min_sample_games": 10,
                        "max_spread_usd": 0.08, "min_volume": 20, "max_injury_uncertainty": 0.25,
                        "luck_z_max": 2.0, "max_rest_disadvantage_pts": 2.5, "max_exposure_fraction": 0.02},
         "universe": ["NBA/NFL/NCAAF/NCAAM/NCAAW player props on Kalshi demo (points/rebounds/assists/pass/rush where listed)"],
-        "settlement_rule": "Settle from OFFICIAL box scores: leg wins iff player stat > line (strictly, matches simulate_player_prop '>' convention). Parlay settles WIN only if all legs WIN.",
+        "settlement_rule": "Settle from OFFICIAL box scores: leg wins iff player stat > line (strictly; Kalshi ladder 'X+' YES = stat >= X = stat > floor X-0.5, matching the modeled line). DNP/no-stat = void (Kalshi settles at pre-game fair price), never a loss. Parlay settles WIN only if all legs WIN. v2 evidence path: flagged-ESPN summary box scores settle paper-shadow props only; demo execution still requires OFFICIAL provenance (G04) and official box scores.",
         "validation_gates": GATE_NAMES,
         "sizing_rule": "1-unit confidence system, parlay exposure cap 2% bankroll total; never size a parlay off the naive product.",
         "required_gate_fraction": 0.75,
