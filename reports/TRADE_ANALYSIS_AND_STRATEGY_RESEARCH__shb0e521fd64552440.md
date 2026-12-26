@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-Generated: 2026-12-26T15:06:22.623559+00:00  |  Trades in audit log: 0 (EXECUTED_DEMO=0, PAPER/dry-run=0)  |  Rejected/no-trade evaluations: 200
+Generated: 2026-12-26T15:46:29.510244+00:00  |  Trades in audit log: 0 (EXECUTED_DEMO=0, PAPER/dry-run=0)  |  Rejected/no-trade evaluations: 200
 
 > DEMO ONLY. Paper records are simulations, never presented as executed trades. Limitations & unverified items: docs/limitations_and_flagged_review__sh511671696d86147b.md
 
@@ -56,10 +56,10 @@ Walk-forward threshold check: `{'evaluated_on_n': 0, 'candidates': {0.6: {'n': 0
 9. **KXNBAGAME-26DEC29BKNPOR-POR** (sports_nba) price=0.72 — No team ratings yet for Brooklyn/Portland (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
-10. **KXNBAGAME-26DEC29BKNPOR-BKN** (sports_nba) price=0.32 — No team ratings yet for Brooklyn/Portland (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+10. **KXNBAGAME-26DEC29BKNPOR-BKN** (sports_nba) price=0.33 — No team ratings yet for Brooklyn/Portland (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
-11. **KXNBAGAME-26DEC30WASTOR-WAS** (sports_nba) price=0.39 — No team ratings yet for Washington/Toronto (need >=3 verified finals each); projection only. | 3/4 applicable gates passed (75.0%); threshold 75%; hard-veto failures: ['G02_PRICE_LIQUIDITY']; decision=NO_TRADE.
+11. **KXNBAGAME-26DEC30WASTOR-WAS** (sports_nba) price=0.4 — No team ratings yet for Washington/Toronto (need >=3 verified finals each); projection only. | 3/4 applicable gates passed (75.0%); threshold 75%; hard-veto failures: ['G02_PRICE_LIQUIDITY']; decision=NO_TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=FAIL; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
 12. **KXNBAGAME-26DEC30WASTOR-TOR** (sports_nba) price=0.69 — No team ratings yet for Washington/Toronto (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
@@ -74,7 +74,7 @@ Walk-forward threshold check: `{'evaluated_on_n': 0, 'candidates': {0.6: {'n': 0
 15. **KXNBAGAME-26DEC30NYKUTA-UTA** (sports_nba) price=0.35 — No team ratings yet for New York/Utah (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
-16. **KXNBAGAME-26DEC30NYKUTA-NYK** (sports_nba) price=0.69 — No team ratings yet for New York/Utah (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+16. **KXNBAGAME-26DEC30NYKUTA-NYK** (sports_nba) price=0.68 — No team ratings yet for New York/Utah (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
 17. **KXNBAGAME-26DEC29MILOKC-OKC** (sports_nba) price=0.78 — No team ratings yet for Milwaukee/Oklahoma City (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
@@ -119,7 +119,7 @@ Walk-forward threshold check: `{'evaluated_on_n': 0, 'candidates': {0.6: {'n': 0
 30. **KXNFLGAME-27JAN03DETCHI-CHI** (sports_nfl) price=0.64 — No team ratings yet for Detroit/Chicago (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
-31. **KXNFLGAME-27JAN03PHISF-SF** (sports_nfl) price=0.92 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+31. **KXNFLGAME-27JAN03PHISF-SF** (sports_nfl) price=0.91 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
 32. **KXNFLGAME-27JAN03PHISF-PHI** (sports_nfl) price=0.1 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
@@ -131,10 +131,10 @@ Walk-forward threshold check: `{'evaluated_on_n': 0, 'candidates': {0.6: {'n': 0
 34. **KXNFLGAME-27JAN04HOUGB-GB** (sports_nfl) price=0.68 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
-35. **KXNFLGAME-26DEC31BALCIN-CIN** (sports_nfl) price=0.74 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+35. **KXNFLGAME-26DEC31BALCIN-CIN** (sports_nfl) price=0.75 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
-36. **KXNFLGAME-26DEC31BALCIN-BAL** (sports_nfl) price=0.28 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
+36. **KXNFLGAME-26DEC31BALCIN-BAL** (sports_nfl) price=0.26 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
    Gates: G01_FRESHNESS_PROVENANCE=PASS; G02_PRICE_LIQUIDITY=PASS; G03_NET_EDGE_AFTER_FEES=NA; G04_ESTIMATOR_AGREEMENT=NA; G05_OOS_STRATEGY_PRECISION=NA; G06_LUCK_NOT_OUTSIDE_NOISE=NA; G07_REST_TRAVEL_INJURY=NA; G08_MARKET_PRIOR_SANITY=NA; G09_DUPLICATE_EXPOSURE_SAFETY=PASS; G10_SIMULATION_SAMPLE_CALIBRATION=PASS
 
 37. **KXNFLGAME-27JAN03BUFMIA-MIA** (sports_nfl) price=0.1 — Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.
