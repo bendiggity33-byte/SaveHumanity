@@ -16,7 +16,7 @@
       "use": "documented fill_id/order_id/count_fp response shape; not a live API test"
     }
   ],
-  "generated_at": "2026-12-26T21:31:52.220085+00:00",
+  "generated_at": "2026-12-26T21:52:27.151223+00:00",
   "github_issue": 122,
   "historical_settlement_audit": [
     {
@@ -96,6 +96,7 @@
       "original quote before rounding",
       "market price_ranges/start+step grid",
       "final YES-book price after YES/NO conversion",
+      "direct place_order final-body revalidation before transport",
       "no POST on pre-validation failure or retry"
     ],
     "partial_fills": "blocked for manual review; no full-position PnL guess",
@@ -104,11 +105,14 @@
       "non-dry-run response",
       "verified order id",
       "full fill quantity",
-      "verified final outcome",
-      "optional authenticated GET order/fills readback",
-      "conflicting duplicate SENT responses fail closed absent authenticated current readback"
+      "verified final outcome with provenance",
+      "matching stored EVALUATION and ledger-level settlement re-audit",
+      "optional authenticated GET order/fills readback persisted in ORDER_VERIFICATION",
+      "conflicting duplicate SENT responses fail closed absent authenticated current readback",
+      "realized/fixture PnL labels must be consistent"
     ],
-    "synthetic_performance": "fixture PnL retained only in audit views and excluded from realized ROI/rankings/calibration"
+    "synthetic_performance": "fixture PnL retained only in audit views and excluded from realized ROI/rankings/calibration",
+    "realized_analysis": "direct and merged settled rows require boolean final outcome plus non-synthetic verified provenance; missing proof is audit-only"
   },
   "ledger": {
     "audit_excluded_settled": 7,
@@ -158,14 +162,14 @@
   "session": "arena/e877d7ec-savehumanity",
   "tests": {
     "focused_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest tests/test_system_534a81c9.py tests/test_integrity_e877d7ec__sh-e877d7ec.py --tb=short",
-    "focused_result": "58 passed in 0.38s",
+    "focused_result": "62 passed in 0.35s",
     "full_suite_collected": 575,
-    "full_suite_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest -q tests",
+    "full_suite_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest -q tests --tb=short",
     "full_suite_failure": "tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_relative_and_current",
     "full_suite_failure_reason": "root file_registry.json does not yet include the new session test/evidence files; registry is outside issue #122 scope",
     "full_suite_result": "1 failure (pytest exit 1); all other tests passed",
     "isolated_sample_smoke": "10 new records; 0 realized settled; 6 audit-excluded fixture settlements; 0 ranked trades; ledger verify OK",
-    "stdlib_command": "python -m unittest tests.test_integrity_e877d7ec__sh-e877d7ec -v",
-    "stdlib_result": "19 passed"
+    "stdlib_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m unittest tests.test_integrity_e877d7ec__sh-e877d7ec -v",
+    "stdlib_result": "23 passed"
   }
 }

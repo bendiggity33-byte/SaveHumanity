@@ -273,16 +273,23 @@ class KalshiDemoClient:
             "self_trade_prevention_type": "taker_at_cross",
         }
 
-    def place_order(self, body: dict, dry_run: bool | None = None) -> dict:
-        """Submit a V2 order. Default: DRY RUN (builds + returns, never sends).
+    def place_order(self, body: dict, dry_run: bool | None = None,
+                    price_ranges: list[dict] | None = None) -> dict:
+        """Validate and submit a V2 order. Default: DRY RUN; nothing is sent.
 
-        Sending requires KALSHI_DEMO_LIVE=1 AND credentials; even then there
-        is exactly ONE attempt — no retries (see module docstring).
+        The final YES-book body is validated here as well as in the pipeline,
+        so a direct caller cannot bypass the market grid.  Invalid bodies raise
+        before transport and are never retried.  Sending requires
+        KALSHI_DEMO_LIVE=1 AND credentials; there is exactly ONE attempt.
         """
+        grid = self.validate_order_body(body, price_ranges)
+        if not grid.get("valid"):
+            raise ValueError("Refusing invalid order price: " + str(grid.get("reason")))
         if dry_run is None:
             dry_run = not self.config.live_demo
         if dry_run:
             return {"dry_run": True, "would_send": body,
+                    "price_grid_validation": grid,
                     "note": "KALSHI_DEMO_LIVE!=1 or dry_run requested; nothing sent.",
                     "ts": datetime.now(timezone.utc).isoformat(),
                     "ts_s": int(time.time())}

@@ -46,6 +46,7 @@ The seven historical settlements remain immutable audit evidence. Six are `(SYN)
 - Precision that the four-decimal order body would silently round is rejected before submission. Thus an off-grid `0.00504` cannot become an apparently valid `0.005` merely through rounding.
 - Snapping now rounds relative to the range start, fixing the previous zero-relative bug for asymmetric grids.
 - The final YES-book price is validated after YES/NO conversion. A NO-side order can therefore be blocked when its complementary ask/bid is off-grid even if the original NO price was valid.
+- `place_order` repeats final-body validation at the transport boundary and accepts the market ranges explicitly. A direct caller therefore cannot bypass grid checks; invalid bodies raise before any HTTP request.
 - Invalid quotes produce `INVALID_PRICE_PREVALIDATED` audit entries. `place_order` is not called and there is no retry loop. Exact repeated intents remain deduplicated by `client_order_id`.
 - A successful non-dry-run response without an order ID is logged as `SENT_UNVERIFIED_LOGGED`, not treated as verified execution.
 
@@ -57,30 +58,31 @@ Realized settlement now requires all of the following:
 2. a matching non-dry-run `SENT` `ORDER_ATTEMPT` in the immutable ledger;
 3. a verified order ID from the API response/readback;
 4. full fill quantity evidence (`fill_count`, `remaining_count`, or documented `_fp` fields/fill legs);
-5. a verified final outcome with provenance (or an explicitly resolved Kalshi demo market).
+5. a verified final outcome with provenance (or an explicitly resolved Kalshi demo market);
+6. a matching stored `EVALUATION`, with the ledger-level `settle_pick` boundary re-auditing the evidence rather than trusting a caller-supplied eligibility result.
 
-A zero-fill or resting order cannot settle. Partial fills are blocked for manual review because the existing PnL formula assumes a full position; no partial-position PnL is guessed. Conflicting duplicate `SENT` responses fail closed unless an authenticated current readback supersedes them. Optional authenticated `GET /portfolio/orders/{order_id}` and `GET /portfolio/fills` reconciliation can discover later fills, but read errors/lag leave the pick unsettled and are logged. Reconciliation never retries a POST. Stored readback evidence is accepted by merged reports only when its order ID matches a `SENT` attempt and its quantity matches the full evaluated position.
+A zero-fill or resting order cannot settle. Partial fills are blocked for manual review because the existing PnL formula assumes a full position; no partial-position PnL is guessed. Conflicting duplicate `SENT` responses fail closed unless an authenticated current readback supersedes them. Optional authenticated `GET /portfolio/orders/{order_id}` and `GET /portfolio/fills` reconciliation can discover later fills, but read errors/lag leave the pick unsettled and are logged. Reconciliation never retries a POST. The exact authenticated readback payload is persisted in `ORDER_VERIFICATION`; stored readback evidence is accepted by merged reports and the final ledger boundary only when its order ID matches a `SENT` attempt and its quantity matches the full evaluated position.
 
-The explicit sample-mode exception creates only `SYNTHETIC_FIXTURE` settlement for offline mechanism testing. It is marked `realized=false` and is excluded from realized performance.
+The explicit sample-mode exception creates only `SYNTHETIC_FIXTURE` settlement for offline mechanism testing. It requires explicit fixture provenance, is marked `realized=false`, and is excluded from realized performance. Realized settlements must have boolean outcome and consistent realized-PnL labels; missing provenance or inconsistent labels are refused.
 
 ### 4. Synthetic and invalid-history performance isolation
 
 `analyse_trades` now computes ROI, rankings, calibration, gate correlation, and EV/realised correlation from realized-eligible settlements only. Synthetic and invalid historical PnL remains available in `excluded_settlements` and report rows labelled **audit only**. Merged records are re-audited against order attempts so an old dry-run settlement cannot be recalculated into realized PnL. Audit annotations operate on copies and do not rewrite the hash chain.
 
-Reports show realized settled counts separately from audit-only exclusions and synthetic fixture counts.
+Reports show realized settled counts separately from audit-only exclusions and synthetic fixture counts. Both direct analysis and merged historical records require boolean final-outcome provenance before a settled PnL row can enter realized aggregates; a full-fill order alone is insufficient.
 
 ## Regression and smoke-test evidence
 
 Dependency provisioning was performed in `/tmp/savehumanity-e877d7ec-venv` (outside the repository) using `requirements.txt`.
 
-- Focused pytest: **58 passed in 0.38s**  
+- Focused pytest: **62 passed in 0.35s**
   `KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest tests/test_system_534a81c9.py tests/test_integrity_e877d7ec__sh-e877d7ec.py --tb=short`
-- New stdlib tests: **19 passed**  
-  `python -m unittest tests.test_integrity_e877d7ec__sh-e877d7ec -v`
+- New stdlib tests: **23 passed**
+  `KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m unittest tests.test_integrity_e877d7ec__sh-e877d7ec -v`
 - Existing stdlib module with provisioned dependencies: **39 passed**.
 - Isolated sample-mode smoke test (data redirected to a temporary directory): 10 new records, 0 realized settlements, 6 audit-excluded fixture settlements, 0 ranked trades, and a valid ledger chain.
 
-The new tests cover the hard cap at multiple boundaries, invalid-price no-POST behavior, asymmetric-grid conversion, duplicate prevention, zero/partial/full fills, later-fill `_fp` readback, read-error fail-closed behavior, verified-final provenance, synthetic exclusion, and hash-chain verification.
+The new tests cover the hard cap at multiple boundaries, direct-client final-body validation before transport, invalid-price no-POST behavior, asymmetric-grid conversion, duplicate prevention, zero/partial/full fills, later-fill `_fp` readback, read-error fail-closed behavior, stored-evaluation and verified-final provenance at the ledger boundary, synthetic exclusion, and hash-chain verification.
 
 ## Full-suite integration limitation
 

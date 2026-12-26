@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from savehumanity_534a81c9.analysis import analyse_trades, trade_pnl
 from savehumanity_534a81c9.config import KalshiConfig, RiskConfig, Settings
@@ -95,6 +95,23 @@ class IntegrityTestCase(unittest.TestCase):
         self.assertFalse(record["price_validation"]["valid"])
         self.assertEqual(calls, [])
         self.assertEqual(len(self.ledger.order_attempts()), 1)
+
+    def test_direct_order_boundary_validates_before_any_transport(self):
+        client = KalshiDemoClient(KalshiConfig(key_id="k", private_key_pem="x", live_demo=True))
+        client._request = Mock(return_value={"order_id": "order-1"})
+        body = {"ticker": "T-1", "client_order_id": "direct-1", "side": "bid",
+                "count": "10", "price": "0.5450"}
+        with self.assertRaisesRegex(ValueError, "invalid order price"):
+            client.place_order(body)
+        client._request.assert_not_called()
+
+        # The same final body is valid on a market with a 0.001 grid.  A
+        # direct caller must be able to supply those ranges without the
+        # pipeline's prevalidation, and there is still exactly one attempt.
+        response = client.place_order(body, price_ranges=RANGES)
+        self.assertEqual(response["order_id"], "order-1")
+        self.assertEqual(client._request.call_count, 1)
+        self.assertEqual(client._request.call_args.args[0], "POST")
 
     def test_order_boundary_rejects_oversized_sizer_output(self):
         calls = []
@@ -285,7 +302,10 @@ class IntegrityTestCase(unittest.TestCase):
                             mode="sample", order_status="DRY_RUN",
                             order_response={"dry_run": True})
         self.add_attempt(record, status="DRY_RUN", response=record["order_response"])
-        result = _settle_record(self.ledger, record, True, self.settings)
+        self.ledger.log_evaluation(record)
+        result = _settle_record(self.ledger, record, True, self.settings,
+                                outcome_evidence={"source": "SYNTHETIC_FIXTURE",
+                                                  "verified_final": "fixture_only"})
         self.assertTrue(result["pnl"]["settled"])
         self.assertFalse(result["pnl"]["realized"])
         analysis = analyse_trades([result])
@@ -294,7 +314,9 @@ class IntegrityTestCase(unittest.TestCase):
         self.assertEqual(analysis["ranked_trades_best_first"], [])
 
     def test_realized_analysis_excludes_invalid_and_synthetic_history(self):
-        valid = evaluation(pick_id="valid")
+        valid = evaluation(pick_id="valid", outcome_yes=True,
+                           outcome_evidence={"source": "official_results_feed",
+                                             "verified_final": True})
         valid["pnl"] = trade_pnl("TRADE", "yes", 0.50, 10, True)
         valid["settlement_eligible"] = True
         dry = evaluation(pick_id="dry", order_status="DRY_RUN")
@@ -309,6 +331,60 @@ class IntegrityTestCase(unittest.TestCase):
         self.assertEqual(analysis["settled_audit_excluded"], 2)
         self.assertEqual(len(analysis["ranked_trades_best_first"]), 1)
         self.assertEqual(analysis["ranked_trades_best_first"][0]["event_label"], valid["event_label"])
+
+    def test_verified_final_provenance_is_enforced_at_settlement_boundary(self):
+        record = evaluation()
+        self.add_attempt(record)
+        self.ledger.log_evaluation(record)
+        result = _settle_record(self.ledger, record, True, self.settings,
+                                outcome_evidence={"source": "official_results_feed",
+                                                  "verified_final": False})
+        self.assertFalse(result["settlement_eligible"])
+        self.assertIn("provenance", result["settlement_block_reason"])
+        self.assertFalse(any(e["type"] == "PICK_SETTLED" for e in self.ledger.entries))
+
+    def test_direct_ledger_settlement_requires_stored_evaluation_and_outcome_proof(self):
+        record = evaluation()
+        self.add_attempt(record)
+        # No EVALUATION is stored yet: even a complete-looking outcome cannot
+        # create a realized settlement through the low-level ledger method.
+        outcome = {
+            "outcome_yes": True, "settlement_eligible": True,
+            "settlement_class": "REALIZED",
+            "outcome_evidence": {"source": "official_results_feed", "verified_final": True},
+            "pnl": {"settled": True, "realized": True},
+        }
+        with self.assertRaisesRegex(ValueError, "stored EVALUATION"):
+            self.ledger.settle_pick(record["pick_id"], outcome, record=record)
+        self.ledger.log_evaluation(record)
+        with self.assertRaisesRegex(ValueError, "final-outcome provenance"):
+            self.ledger.settle_pick(record["pick_id"], {**outcome, "outcome_evidence": {}})
+        unfilled = evaluation(pick_id="pick-2", client_order_id="client-2")
+        self.ledger.log_evaluation(unfilled)
+        with self.assertRaisesRegex(ValueError, "order/fill"):
+            self.ledger.settle_pick(unfilled["pick_id"], outcome, record=unfilled)
+        # With the matching SENT/full-fill attempt and explicit final proof,
+        # the direct boundary accepts the same evidence the pipeline uses.
+        entry = self.ledger.settle_pick(record["pick_id"], outcome, record=record)
+        self.assertEqual(entry["type"], "PICK_SETTLED")
+        self.assertTrue(self.ledger.verify()["ok"])
+
+    def test_settled_pnl_without_final_proof_is_audit_only(self):
+        record = evaluation()
+        self.add_attempt(record)
+        self.ledger.log_evaluation(record)
+        pnl = trade_pnl("TRADE", "yes", 0.50, 10, True)
+        # Simulate an immutable historical row with order evidence but no
+        # verified-final provenance.  It must not become realized by merging.
+        self.ledger.append("PICK_SETTLED", {
+            "pick_id": record["pick_id"], "outcome_yes": True, "pnl": pnl,
+            "settlement_eligible": True, "settlement_class": "REALIZED"})
+        merged = _merged_records(self.ledger, self.settings)
+        self.assertFalse(merged[0]["settlement_eligible"])
+        self.assertEqual(analyse_trades(merged)["settled"], 0)
+        self.assertEqual(analyse_trades(merged)["settled_audit_excluded"], 1)
+        raw = dict(record, pnl=pnl, settlement_eligible=True)
+        self.assertEqual(analyse_trades([raw])["settled"], 0)
 
     def test_ledger_chain_remains_verifiable_after_blocked_settlement(self):
         record = evaluation(order_status="DRY_RUN", order_response={"dry_run": True})

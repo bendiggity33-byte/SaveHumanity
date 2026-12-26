@@ -33,7 +33,8 @@ from .config import Settings
 from .gates import evaluate_gates, fee_estimate
 from .kalshi_client import KalshiDemoClient
 from .ledger import (HARD_MAX_UNITS_PER_EVENT, Ledger, deterministic_client_order_id,
-                     is_synthetic_record, order_id_from_response, write_trades_csv)
+                     has_verified_final_outcome, is_synthetic_record, order_id_from_response,
+                     write_trades_csv)
 from .models import (luck_z_scores, phi, simulate_game)
 from .reports import write_dashboard_json, write_master_links, write_reports
 from .simulator import prop_clear_rate
@@ -214,7 +215,7 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
                 else:
                     dry = (mode != "live") or (not settings.kalshi.live_demo)
                     try:
-                        resp = client.place_order(body, dry_run=dry)
+                        resp = client.place_order(body, dry_run=dry, price_ranges=price_ranges)
                         if resp.get("dry_run"):
                             status = "DRY_RUN"
                         elif order_id_from_response(resp):
@@ -288,7 +289,10 @@ def _refresh_order_eligibility(ledger: Ledger, record: dict, settings: Settings,
                 "eligible": refreshed.get("eligible", False),
                 "fill_count": (refreshed.get("evidence") or {}).get("filled_count")
                               if isinstance(refreshed.get("evidence"), dict) else None,
-                "source": "authenticated GET order + fills"})
+                "source": "authenticated GET order + fills",
+                # Persist the exact readback payload so the ledger-level
+                # settlement boundary can independently re-audit it later.
+                "verified_order": verified})
             if refreshed.get("eligible"):
                 return refreshed
             eligibility = refreshed
@@ -314,13 +318,21 @@ def _settle_record(ledger: Ledger, record: dict, outcome_yes: bool, settings: Se
     synthetic = is_synthetic_record(record)
     allow_fixture = synthetic and record.get("mode") == "sample"
     eligibility = ledger.settlement_eligibility(record, allow_synthetic=allow_fixture)
+    evidence = dict(outcome_evidence or {})
+    outcome_candidate = dict(record, outcome_yes=outcome_yes, outcome_evidence=evidence)
+    provenance_ok = has_verified_final_outcome(outcome_candidate, fixture=synthetic)
+    if synthetic:
+        provenance_ok = provenance_ok and allow_fixture
+    if not provenance_ok:
+        eligibility = {**eligibility, "eligible": False,
+                       "reason": "verified final outcome provenance is missing or synthetic"}
     if outcome_yes is None:
         eligibility = {**eligibility, "eligible": False,
                        "reason": "no verified final outcome supplied"}
     elif not isinstance(outcome_yes, bool):
         eligibility = {**eligibility, "eligible": False,
                        "reason": "verified final outcome must be a boolean YES/NO value"}
-    else:
+    elif provenance_ok:
         eligibility = _refresh_order_eligibility(ledger, record, settings, client, eligibility)
     if not eligibility.get("eligible"):
         record["settlement_eligible"] = False
@@ -343,9 +355,6 @@ def _settle_record(ledger: Ledger, record: dict, outcome_yes: bool, settings: Se
     pnl["settled"] = True
     pnl["realized"] = not synthetic
     pnl["settlement_class"] = eligibility["settlement_class"]
-    evidence = dict(outcome_evidence or {})
-    evidence.setdefault("source", "SYNTHETIC_FIXTURE" if synthetic else "verified_final")
-    evidence["verified_final"] = True if not synthetic else "fixture_only"
     record["outcome_yes"] = outcome_yes
     record["pnl"] = pnl
     record["settlement_eligible"] = True
@@ -359,7 +368,7 @@ def _settle_record(ledger: Ledger, record: dict, outcome_yes: bool, settings: Se
         "settled_at": datetime.now(timezone.utc).isoformat(),
         "settlement_eligible": True, "settlement_class": eligibility["settlement_class"],
         "settlement_evidence": eligibility.get("evidence", {}),
-        "outcome_evidence": evidence})
+        "outcome_evidence": evidence}, record=record, allow_synthetic=allow_fixture)
     return record
 
 
@@ -431,6 +440,13 @@ def _merged_records(ledger: Ledger, settings: Settings) -> list[dict]:
         # ledger payload (and certainly cannot rewrite the hash chain).
         pnl = dict(r["pnl"]) if isinstance(r.get("pnl"), dict) else r.get("pnl")
         r["pnl"] = pnl
+        outcome_ok = has_verified_final_outcome(r, fixture=synthetic)
+        r["settlement_outcome_verified"] = outcome_ok
+        if isinstance(pnl, dict) and pnl.get("settled") and not outcome_ok:
+            eligibility = {**eligibility, "eligible": False,
+                           "reason": "verified final outcome provenance is missing or invalid"}
+            r["settlement_audit"] = eligibility
+            r["settlement_eligible"] = False
         if isinstance(pnl, dict) and pnl.get("settled"):
             if synthetic:
                 pnl["realized"] = False

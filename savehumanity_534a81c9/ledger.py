@@ -181,14 +181,34 @@ def fill_evidence(response: Any, ordered_count: Any = None) -> dict:
             "reason": reason}
 
 
+def has_verified_final_outcome(record: dict, fixture: bool = False) -> bool:
+    """Return whether a record has a boolean outcome and explicit provenance.
+
+    Realized outcomes require ``verified_final=true`` and a non-synthetic
+    source.  Offline fixtures require the distinct ``fixture_only`` marker;
+    they never qualify as realized outcomes.
+    """
+    if not isinstance(record.get("outcome_yes"), bool):
+        return False
+    evidence = record.get("outcome_evidence")
+    if not isinstance(evidence, dict):
+        return False
+    source = str(evidence.get("source") or "").strip()
+    if fixture:
+        return evidence.get("verified_final") == "fixture_only" \
+            and "SYNTHETIC" in source.upper()
+    return evidence.get("verified_final") is True and bool(source) \
+        and "SYNTHETIC" not in source.upper()
+
+
 def is_realized_settlement(record: dict) -> bool:
     """Whether a merged record may contribute to realized performance.
 
     New pipeline records carry ``settlement_eligible`` and evidence.  Raw
     rows are conservative too: dry runs, synthetic rows, and SENT rows need
     an explicit eligibility/verified annotation; a response alone is not a
-    matching ledger ORDER_ATTEMPT.  Pipeline merging always supplies an
-    explicit audit decision.
+    matching ledger ORDER_ATTEMPT.  A settled PnL field also needs a boolean
+    final outcome with provenance, not merely an order/fill annotation.
     """
     pnl = record.get("pnl")
     if not isinstance(pnl, dict) or not pnl.get("settled") or is_synthetic_record(record):
@@ -201,14 +221,14 @@ def is_realized_settlement(record: dict) -> bool:
     if status and status != "SENT":
         return False
     if record.get("settlement_eligible") is True:
-        return True
+        return has_verified_final_outcome(record)
     if status == "SENT":
         # Do not infer a matching ledger attempt from a bare response.  The
         # pipeline sets settlement_eligible only after checking ORDER_ATTEMPT.
         return False
     # A generic historical/test row with no order metadata is not made
     # realized merely by having a PnL field; callers should annotate it.
-    return bool(record.get("settlement_verified") is True)
+    return bool(record.get("settlement_verified") is True and has_verified_final_outcome(record))
 
 
 class Ledger:
@@ -276,7 +296,58 @@ class Ledger:
             _canonical({k: pick[k] for k in sorted(pick)}).encode()).hexdigest()[:24])
         return self.append("PICK_PUBLISHED", pick)
 
-    def settle_pick(self, pick_id: str, outcome: dict[str, Any]) -> dict:
+    def settle_pick(self, pick_id: str, outcome: dict[str, Any], record: dict | None = None,
+                    eligibility: dict | None = None, allow_synthetic: bool = False) -> dict:
+        """Append a settlement only after re-auditing all required evidence.
+
+        The immutable EVALUATION is authoritative; a caller-supplied record or
+        eligibility dictionary cannot manufacture a settlement.  A later
+        authenticated readback is used only when its full order/fill payload was
+        persisted in an ORDER_VERIFICATION entry.  Synthetic fixtures require
+        the explicit offline exception and can never be marked realized.
+        """
+        if not isinstance(outcome, dict):
+            raise TypeError("settlement outcome must be a mapping")
+        stored = next((e.get("payload") or {} for e in reversed(self.entries)
+                       if e.get("type") == "EVALUATION"
+                       and (e.get("payload") or {}).get("pick_id") == pick_id), None)
+        if stored is None:
+            raise ValueError("REFUSING settlement without a matching stored EVALUATION")
+        if record is not None and record.get("pick_id") != pick_id:
+            raise ValueError("REFUSING settlement with a mismatched evaluation record")
+
+        verified_order = None
+        for entry in reversed(self.entries):
+            payload = entry.get("payload") or {}
+            if (entry.get("type") == "ORDER_VERIFICATION"
+                    and payload.get("pick_id") == pick_id
+                    and payload.get("eligible") is True
+                    and str(payload.get("source", "")).startswith("authenticated GET")
+                    and isinstance(payload.get("verified_order"), dict)):
+                verified_order = payload["verified_order"]
+                break
+        audit = self.settlement_eligibility(
+            stored, verified_order=verified_order, allow_synthetic=allow_synthetic)
+        if not audit.get("eligible"):
+            raise ValueError("REFUSING settlement without verified order/fill eligibility: "
+                             + str(audit.get("reason", "unknown reason")))
+
+        fixture = audit.get("settlement_class") == "SYNTHETIC_FIXTURE"
+        if not has_verified_final_outcome(outcome, fixture=fixture):
+            if fixture:
+                raise ValueError("REFUSING fixture settlement without explicit fixture provenance")
+            raise ValueError("REFUSING realized settlement without verified final-outcome provenance")
+        if outcome.get("settlement_eligible") is not True \
+                or outcome.get("settlement_class") != audit.get("settlement_class"):
+            raise ValueError("REFUSING settlement with inconsistent eligibility labels")
+        pnl = outcome.get("pnl")
+        if not isinstance(pnl, dict) or pnl.get("settled") is not True \
+                or not isinstance(pnl.get("realized"), bool) or pnl.get("realized") is fixture:
+            raise ValueError("REFUSING settlement with invalid or inconsistent PnL classification")
+        # ``eligibility`` remains an accepted keyword for older internal
+        # callers, but is deliberately not trusted as a substitute for the
+        # ledger-backed audit above.
+        _ = eligibility
         return self.append("PICK_SETTLED", {"pick_id": pick_id, **outcome})
 
     def log_evaluation(self, decision: dict[str, Any]) -> dict:
