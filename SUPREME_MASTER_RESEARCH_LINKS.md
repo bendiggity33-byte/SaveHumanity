@@ -797,3 +797,9 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 | [data/sh_e7bad6cb__kalshi_demo_markets_snapshot.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/data/sh_e7bad6cb__kalshi_demo_markets_snapshot.json) | Verified Kalshi DEMO public markets snapshot 2026-12-26 (NBA/NFL/weather) via official demo API |
 | [.github/workflows/sh_e7bad6cb__daily_cycle.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/.github/workflows/sh_e7bad6cb__daily_cycle.yml) | Auth-first (read-only) -> refresh -> gated cycle -> deep analysis workflow |
 | [tests/sh_e7bad6cb__test_deep_analysis.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/tests/sh_e7bad6cb__test_deep_analysis.py) | Tests: pearson/Brier/log-loss, 1-unit geometry, chain breaks, settlement join, staking |
+
+## Session arena/0b44cda2 (2026-12-26) — defects #108–#111
+
+- Session report: [reports/SESSION_2026-12-26__sh0b44cda2__DEFECTS_108_111.md](reports/SESSION_2026-12-26__sh0b44cda2__DEFECTS_108_111.md) — SYN PnL exclusion (#108), 500-contract cap + settle-only-if-sent (#109), tick-grid price snapping (#111), geo-403 circuit breaker (#110).
+- Tests: [tests/test_defects_108_111__sh0b44cda2.py](tests/test_defects_108_111__sh0b44cda2.py)
+- Claim issue: #123. Defect issues: #108, #109, #110, #111.

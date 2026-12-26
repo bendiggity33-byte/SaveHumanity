@@ -97,3 +97,11 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - **Registry drift:** `file_registry.json` was regenerated (1,256 files, 0 collisions) after collectors added data files. Test `test_file_registry_parses_is_relative_and_current` passes again.
 - **Verification:** `pytest tests/` passes in a clean venv with `requirements.txt`. `unittest discover` passes with dependencies installed and fails only without them.
 - **Still open:** about 30 duplicate workflows from parallel sessions (see list above). Consolidation is pending owner review.
+
+## Session arena/0b44cda2-savehumanity (2026-12-26) — defects #108–#111
+
+- **#108 SYN in PnL — FIXED:** `reports.py`/`analysis.py` now exclude synthetic-fixture trades (`-SYN-` ticker, seed/synthetic/mock source) from every realized-PnL/ROI/ranking aggregate; they are counted separately (`synthetic_excluded`) in the portfolio summary. See `reports/SESSION_2026-12-26__sh0b44cda2__DEFECTS_108_111.md`.
+- **#109 uncapped contracts / settle-without-order — FIXED:** `contracts_for_units` hard-caps at 500 contracts/trade (`Config.max_contracts_per_trade`); settlement refuses the never-sent signature (kalshi_demo + local status + no order_id + no placed_at) and logs it once.
+- **#111 invalid_price — FIXED:** prices are Decimal dollars snapped to each market's `price_ranges` tick grid before sending (`kalshi_client.snap_to_tick`); ingest stores `price_ranges` (migration in `db._migrate`). Residual: `market_slate.py` still uses the legacy cents path (another session's scope) — flagged in the session report.
+- **#110 geo 403 — MITIGATED:** typed `GeoRestrictedError` + per-run circuit breaker in the pipeline (log once, skip remaining orders). Root limitation stands: a Washington-region runner cannot place sports demo orders at all; needs a permitted-region runner.
+- **Live verification:** sandbox egress to Kalshi is blocked and no `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` exist outside GitHub Actions secrets, so demo auth/order behaviour is verified by 12 new unit tests + seed E2E here, and must be confirmed by the read-only auth-check workflow in Actions (Issue #37).

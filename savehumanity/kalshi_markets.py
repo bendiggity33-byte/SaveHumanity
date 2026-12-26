@@ -81,6 +81,9 @@ def row_from_market(m: dict, cfg: Config, retrieved_at: float | None = None) -> 
         "volume": _num(m.get("volume_fp", m.get("volume"))),
         "close_time": m.get("close_time"),
         "status": m.get("status"),
+        # Tick grid (#111): raw price_ranges JSON so order entry can snap
+        # to the market's own bands instead of assuming 1-cent ticks.
+        "price_ranges": json.dumps(m.get("price_ranges")) if m.get("price_ranges") is not None else None,
         "source": "kalshi_demo",
         "retrieved_at": retrieved_at or time.time(),
     }
@@ -209,8 +212,8 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         conn.execute(
             "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
             "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,"
-            "side_team,line,source,retrieved_at) "
-            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "side_team,line,source,retrieved_at,price_ranges) "
+            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(ticker) DO UPDATE SET "
             "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
             "title=excluded.title, category=excluded.category, "
@@ -220,14 +223,16 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
             "volume=excluded.volume, close_time=excluded.close_time, "
             "game_id=excluded.game_id, market_kind=excluded.market_kind, "
             "side_team=excluded.side_team, line=excluded.line, "
-            "source=excluded.source, retrieved_at=excluded.retrieved_at",
+            "source=excluded.source, retrieved_at=excluded.retrieved_at, "
+            "price_ranges=COALESCE(excluded.price_ranges, markets.price_ranges)",
             (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
              existing["league"] if preserve and existing["league"] else r["league"],
              r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],
              r["close_time"], existing["game_id"] if preserve else None,
              existing["market_kind"] if preserve else None,
              existing["side_team"] if preserve else None,
-             existing["line"] if preserve else None, r["source"], r["retrieved_at"]))
+             existing["line"] if preserve else None, r["source"], r["retrieved_at"],
+             r.get("price_ranges")))
         n += 1
     conn.commit()
     summary["kalshi_markets_fetched"] = n

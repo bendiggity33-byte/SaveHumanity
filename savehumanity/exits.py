@@ -119,7 +119,7 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
             resp = client.place_order(
                 ticker=fresh["ticker"], action="sell", side=held_side,
                 count=contracts,
-                yes_price_cents=max(1, min(99, round(yes_price * 100))),
+                yes_price_dollars=yes_price,
                 client_order_id=exit_coid)
             kalshi_oid = (resp.get("order") or {}).get("order_id")
         except Exception as e:

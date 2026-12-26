@@ -31,6 +31,12 @@ class Config:
     bankroll_usd: float = 1000.0  # demo bankroll baseline; overwritten from API when live
     unit_fraction: float = 0.01  # 1 unit = 1% of bankroll
     max_units_per_trade: float = 1.0  # standardized cap: one unit maximum per event
+    # Hard contract-count cap (#109: a 3,000-contract TRADE at $0.005 was
+    # logged by a legacy branch-local system). Dollar risk per unit is
+    # already capped by floor(units*unit_usd/price), but at penny prices
+    # that formula alone yields absurd contract counts; this cap binds
+    # below ~2c at the default $10 unit and never affects normal prices.
+    max_contracts_per_trade: int = 500
     tier_high_units: float = 1.0
     tier_medium_units: float = 0.5
     tier_low_units: float = 0.25
