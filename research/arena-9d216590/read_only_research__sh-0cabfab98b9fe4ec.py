@@ -136,8 +136,18 @@ class ReadOnlyDemoClient(KalshiClient):
     The parent class remains useful for signing and response handling, but this
     subclass makes the safety property independent of caller discipline.  An
     inherited ``place_order`` call reaches ``request(POST)`` and is rejected
-    before any transport or network call can occur.
+    before any transport or network call can occur.  The low-level method and
+    supplied transport are guarded too, so a direct private-method call cannot
+    bypass the read-only boundary.
     """
+
+    @staticmethod
+    def _check_read_only(method: str, body: dict | None) -> None:
+        if str(method).upper() != "GET" or body is not None:
+            raise KalshiError(
+                f"read-only client rejected {str(method).upper()} request; "
+                "only bodyless GET requests are allowed"
+            )
 
     def __init__(self, *, base_url: str | None = None, **kwargs: Any):
         base = (base_url or KALSHI_DEMO_BASE_URLS[0]).rstrip("/")
@@ -159,7 +169,25 @@ class ReadOnlyDemoClient(KalshiClient):
             raise KalshiError("live trading is disabled in the read-only research client")
         kwargs.pop("allow_live_trading", None)
         super().__init__(base_url=base, **kwargs)
+        if self.transport is not None:
+            transport = self.transport
+
+            def read_only_transport(method, url, headers, body):
+                self._check_read_only(method, body)
+                return transport(method, url, headers, body)
+
+            self.transport = read_only_transport
         self.signing_key_type = signing_key_type(kwargs.get("private_key_pem"))
+
+    def _request_once(
+        self,
+        method: str,
+        path: str,
+        body: dict | None = None,
+        signed: bool = True,
+    ) -> dict:
+        self._check_read_only(method, body)
+        return super()._request_once(method, path, body=None, signed=signed)
 
     def request(
         self,
@@ -168,10 +196,7 @@ class ReadOnlyDemoClient(KalshiClient):
         body: dict | None = None,
         signed: bool = True,
     ) -> dict:
-        if method.upper() != "GET" or body is not None:
-            raise KalshiError(
-                f"read-only client rejected {method.upper()} {path}; only bodyless GET requests are allowed"
-            )
+        self._check_read_only(method, body)
         return super().request(method, path, body=None, signed=signed)
 
 

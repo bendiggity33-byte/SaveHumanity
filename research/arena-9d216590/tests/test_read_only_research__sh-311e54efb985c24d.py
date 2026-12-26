@@ -35,6 +35,24 @@ def test_inherited_order_method_is_rejected_before_transport():
     assert transport.calls == []
 
 
+def test_low_level_and_transport_writes_cannot_bypass_read_only_guard():
+    transport = MockKalshiTransport()
+    client = research.ReadOnlyDemoClient(transport=transport)
+    for method, body in (("POST", {"ticker": "MOCK"}), ("DELETE", None), ("GET", {"unexpected": True})):
+        with pytest.raises(KalshiError, match="read-only"):
+            client._request_once(method, "/portfolio/events/orders", body=body)
+    with pytest.raises(KalshiError, match="read-only"):
+        client.transport("POST", client.base_url + "/portfolio/events/orders", {}, b"{}")
+    assert transport.calls == []
+
+    # The same guard still permits an ordinary bodyless GET.
+    response = client._request_once("GET", "/markets", signed=False)
+    assert "markets" in response
+    assert len(transport.calls) == 1
+    assert transport.calls[0][0] == "GET"
+    assert transport.calls[0][3] is None
+
+
 def test_only_exact_https_demo_hosts_are_accepted():
     for bad in (
         "https://demo.kalshi.co.evil.example/trade-api/v2",
