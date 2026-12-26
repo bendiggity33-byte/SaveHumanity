@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798297178.8548079,
-  "finished_at": 1798297272.2068112,
+  "started_at": 1798298856.9472356,
+  "finished_at": 1798298946.753846,
   "games_evaluated": 25,
   "trades_placed_this_run": 0,
   "trades_total": 13,
@@ -43,9 +43,9 @@
           }
         ],
         "balance_dollars": "10509.5759",
-        "portfolio_value": 395117,
-        "portfolio_value_dollars": "3951.1718",
-        "updated_ts": 1798297259
+        "portfolio_value": 395288,
+        "portfolio_value_dollars": "3952.8857",
+        "updated_ts": 1798298937
       }
     },
     "positions": {
@@ -92,14 +92,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "2.240000",
             "total_cost_shares_fp": "8.00"
-          },
-          {
-            "event_exposure_dollars": "0.050000",
-            "event_ticker": "KXHIGHLAX-26DEC25",
-            "fees_paid_dollars": "0.000000",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "0.050000",
-            "total_cost_shares_fp": "1.00"
           },
           {
             "event_exposure_dollars": "26.750000",
@@ -931,17 +923,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNCAAFGAME-26DEC26JMUPITT-PITT",
             "total_traded_dollars": "2.240000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.000000",
-            "last_updated_ts": "2026-12-26T03:49:38.660631Z",
-            "market_exposure_dollars": "0.050000",
-            "netting_enabled": false,
-            "position_fp": "1.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXHIGHLAX-26DEC25-B67.5",
-            "total_traded_dollars": "0.050000"
           },
           {
             "exchange_index": 0,
@@ -2530,7 +2511,7 @@
         ]
       }
     },
-    "checked_at": 1798297259.77663
+    "checked_at": 1798298937.92782
   },
   "limitations_logged": 14,
   "time_price_events": 5,
