@@ -1,4 +1,4 @@
-# file-uid: 7955eb5940bfd023 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 46340bf3dda315da (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Kalshi DEMO API client (REST + WebSocket handshake builder).
 
 Hard rules enforced here, never configurable away:
@@ -34,6 +34,7 @@ payload path against a mock without any network.
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -192,10 +193,20 @@ class KalshiDemoClient:
                 raise KalshiError("Authenticated request attempted without a signer (no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY)")
             headers = self.signer.headers(method, "/trade-api/v2" + path)
         data = json.dumps(body).encode() if body is not None else None
-        status, payload = self.transport(method, url, headers, data)
-        if status >= 400:
-            raise KalshiError(f"Kalshi demo API {method} {path} -> HTTP {status}: {payload}")
-        return payload
+        # Bounded retry: demo API rate-limits (HTTP 429 observed on-runner under
+        # rapid cycles). GETs retry 429/5xx; writes retry ONLY 429 (a 5xx write
+        # may have been processed — idempotency key exists, but never auto-retry writes).
+        attempts = 3 if method == "GET" else 2
+        status, payload = 0, {}
+        for attempt in range(attempts):
+            status, payload = self.transport(method, url, headers, data)
+            if status < 400:
+                return payload
+            retryable = status == 429 or (method == "GET" and 500 <= status < 600)
+            if not retryable or attempt == attempts - 1:
+                break
+            time.sleep(2.0 * (attempt + 1))
+        raise KalshiError(f"Kalshi demo API {method} {path} -> HTTP {status}: {payload}")
 
     # -- read-only auth check (first run per prompt) -----------------------
     def auth_check(self) -> dict:

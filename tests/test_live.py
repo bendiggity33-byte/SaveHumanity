@@ -1,4 +1,4 @@
-# file-uid: 692b457ea73ace32 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: f78091c3a257b48b (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -460,3 +460,37 @@ def test_load_price_ticks_normalizes_archive(tmp_path, monkeypatch):
     jumps = tracker.detect_jumps(ticks)
     assert len(jumps) == 1 and jumps[0]["change_usd"] == 0.15
     assert "google" in jumps[0]["news_links"]["google_news"].lower()
+
+
+def test_kalshi_client_retries_transient_429(monkeypatch):
+    from savehumanity import kalshi_client as kc
+    monkeypatch.setattr(kc.time, "sleep", lambda _s: None)
+    calls = {"n": 0}
+
+    def flaky(method, url, headers, body):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return 429, {"error": "rate limited"}
+        return 200, {"markets": [{"ticker": "X"}]}
+
+    client = kc.KalshiDemoClient(signer=None, transport=flaky)
+    out = client.list_markets(series_ticker="KXNBAPTS")
+    assert out["markets"][0]["ticker"] == "X" and calls["n"] == 2
+
+
+def test_kalshi_client_no_retry_on_write_5xx(monkeypatch):
+    from savehumanity import kalshi_client as kc
+    monkeypatch.setattr(kc.time, "sleep", lambda _s: None)
+    calls = {"n": 0}
+
+    def boom(method, url, headers, body):
+        calls["n"] += 1
+        return 500, {"error": "server error"}
+
+    client = kc.KalshiDemoClient(signer=kc.KalshiSigner("k", bytes(range(32))), transport=boom)
+    try:
+        client._request("POST", "/portfolio/events/orders", body={"ticker": "X"})
+        raise AssertionError("expected KalshiError")
+    except kc.KalshiError:
+        pass
+    assert calls["n"] == 1  # writes never auto-retried on 5xx

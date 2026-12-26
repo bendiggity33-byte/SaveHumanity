@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "0e1dc7a7e83aa878"
+      "uid": "40a7e2f08f3f80d4"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -226,8 +226,8 @@
       "uid": "8fcb4c7cac0f57d4"
     },
     "savehumanity/kalshi_client.py": {
-      "bytes": 12701,
-      "uid": "7955eb5940bfd023"
+      "bytes": 13302,
+      "uid": "46340bf3dda315da"
     },
     "savehumanity/ledger.py": {
       "bytes": 3694,
@@ -330,8 +330,8 @@
       "uid": "645f4009c5abaf0d"
     },
     "tests/test_live.py": {
-      "bytes": 25406,
-      "uid": "692b457ea73ace32"
+      "bytes": 26626,
+      "uid": "f78091c3a257b48b"
     },
     "tools/build_master_links.py": {
       "bytes": 5265,
