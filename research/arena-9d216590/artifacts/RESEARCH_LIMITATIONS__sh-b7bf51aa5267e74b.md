@@ -8,8 +8,11 @@ _Manual review is required for the items below. They do not authorize orders or 
 |---|---|---|
 | Sandbox outbound allowlist | Kalshi and official sports hosts may be unreachable locally | Run the isolated Actions workflow; never claim local live verification without its result |
 | GitHub Actions secrets | Authenticated demo balance/positions may be unavailable | Secrets presence is checked without printing values; missing secrets produce a labelled mock capture |
+| Account-state publication | Raw demo balances, positions, and orders can expose prior account state | Public artifacts contain returned-row counts only; raw payloads are withheld and legacy raw copies are removed from the current branch |
+| Price-field coverage | A present zero quote is not a nonzero market price | Coverage separately reports nonzero-price and zero/unpriced market counts |
 | WebSocket / 24/7 tracking | This pack is a finite REST capture, not a persistent stream | Persistent tracker ownership remains with Issue #83/#39; repeated REST ticks are required here |
 | Pagination and rate limits | The captured universe can be incomplete | Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing |
+| Targeted series candidates | Weather/crypto candidates may be stale or return zero rows | Candidates come from a read-only existing demo DB; verify current Kalshi series metadata before interpretation |
 | Official sports provenance | No official schedule/stats/injury verification is performed by this pack | PROVENANCE remains false for new signals; no order authorization |
 | Historical DB provenance | Seed/synthetic rows can contaminate performance interpretation | SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis |
 | Single-snapshot time-price analysis | No causal or lagged relationship can be estimated | Collect repeated timestamped ticks and news evidence before drawing conclusions |

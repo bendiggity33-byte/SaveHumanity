@@ -14,28 +14,33 @@ This report is branch-local evidence for integration review. It does not modify 
 | Data class | SYNTHETIC_MOCK |
 | Authenticated | True |
 | Authentication attempted | True |
+| Signing key type | synthetic |
 | Unique markets | 3 |
-| Priced markets | 3 |
+| Nonzero-price markets | 3 |
+| Zero/unpriced markets | 0 |
 | Parseable close times | 3 |
 | Listings truncated | 0 |
+| Targeted series candidates | 0 |
 | Orders placed | 0 |
 | Official sports provenance verified | False |
 
-## Portfolio snapshot (demo only)
+## Portfolio read summary (demo only; raw account state withheld)
 
-| Component | Sanitized payload / count |
+| Component | Safe summary |
 |---|---|
-| Balance | {"balance": 100000, "updated_ts": 1798241772} |
-| Positions payload | not fetched |
-| Orders payload | not fetched |
+| Balance payload | received; amounts withheld |
+| Position rows returned | 0 event + 0 market rows; synthetic mock; no account state |
+| Resting order rows returned | 0 rows; synthetic mock; no account state |
+| Session attribution | 0 orders placed by this capture; prior rows are not session performance |
+_Synthetic mock only; no real account state or portfolio performance is represented._
 
 ## Market coverage by category
 
-| Category (heuristic) | Markets | Priced | Median sec to close | Min sec | Max sec |
-|---|---|---|---|---|---|
-| Crypto | 1 | 1 | 87827.2 | 87827.214 | 87827.214 |
-| NBA | 1 | 1 | 260627.2 | 260627.214 | 260627.214 |
-| Weather | 1 | 1 | 44627.2 | 44627.214 | 44627.214 |
+| Category (heuristic) | Markets | Nonzero price | Zero/unpriced | Median sec to close | Min sec | Max sec |
+|---|---|---|---|---|---|---|
+| Crypto | 1 | 1 | 0 | 87827.2 | 87827.214 | 87827.214 |
+| NBA | 1 | 1 | 0 | 260627.2 | 260627.214 | 260627.214 |
+| Weather | 1 | 1 | 0 | 44627.2 | 44627.214 | 44627.214 |
 
 ## Price USD and time in seconds — captured markets
 

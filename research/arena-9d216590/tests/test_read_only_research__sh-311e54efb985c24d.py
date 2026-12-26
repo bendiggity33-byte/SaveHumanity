@@ -256,3 +256,76 @@ def test_artifacts_are_windows_safe_and_report_has_required_sections(tmp_path):
     snapshot = json.loads(Path(paths["snapshot"]).read_text())
     assert snapshot["orders_placed"] == 0
     assert snapshot["data_class"] == "SYNTHETIC_MOCK"
+
+
+def test_zero_price_rows_are_not_counted_as_priced():
+    zero = dict(research.MOCK_MARKETS[0])
+    zero.update(
+        ticker="MOCK-ZERO-PRICE",
+        yes_bid_dollars="0.0000",
+        yes_ask_dollars="0.0000",
+        last_price_dollars="0.0000",
+    )
+    markets = {m["ticker"]: m for m in (*research.MOCK_MARKETS, zero)}
+    client = research.ReadOnlyDemoClient(
+        transport=MockKalshiTransport(markets=markets)
+    )
+    evidence = research.capture_read_only(
+        client,
+        mode="mock",
+        include_portfolio=False,
+        captured_at=1798241686.0,
+    )
+    assert evidence["coverage"]["unique_markets"] == 4
+    assert evidence["coverage"]["priced_markets"] == 3
+    assert evidence["coverage"]["unpriced_markets"] == 1
+
+
+def test_public_evidence_and_report_withhold_raw_account_state(tmp_path):
+    evidence = research.capture_read_only(
+        research._mock_client(),
+        mode="mock",
+        include_portfolio=True,
+        captured_at=1798241686.0,
+    )
+    marker = "DO-NOT-PUBLISH-ACCOUNT-STATE"
+    evidence["authentication"]["balance"] = {"balance_dollars": marker}
+    evidence["portfolio"] = {
+        "balance": {"balance_dollars": marker},
+        "positions": {
+            "event_positions": [{"event_ticker": marker, "event_exposure_dollars": "1"}],
+            "market_positions": [{"ticker": marker, "position_fp": "2"}],
+        },
+        "orders": {"orders": [{"order_id": marker, "yes_price_dollars": "0.5"}]},
+    }
+
+    public = research.public_evidence(evidence)
+    encoded = json.dumps(public)
+    assert marker not in encoded
+    assert public["portfolio"]["event_position_rows"] == 1
+    assert public["portfolio"]["market_position_rows"] == 1
+    assert public["portfolio"]["resting_order_rows"] == 1
+    assert public["portfolio"]["raw_account_state_published"] is False
+    assert public["authentication"]["balance"] == {"received": True}
+
+    report = research.render_report(evidence)
+    assert marker not in report
+    assert "raw account state withheld" in report
+    paths = research.write_artifacts(evidence, {"available": False}, tmp_path)
+    for path in paths.values():
+        assert marker not in Path(path).read_text()
+
+
+def test_ed25519_key_type_is_recorded_without_key_material():
+    pytest.importorskip("cryptography")
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+
+    key = ed25519.Ed25519PrivateKey.generate()
+    pem = key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    ).decode()
+    assert research.signing_key_type(pem) == "ed25519"
+    assert pem not in json.dumps({"key_type": research.signing_key_type(pem)})

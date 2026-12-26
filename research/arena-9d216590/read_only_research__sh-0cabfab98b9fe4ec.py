@@ -17,6 +17,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import re
 import sqlite3
@@ -39,6 +40,7 @@ from savehumanity.kalshi_client import (  # noqa: E402
     KalshiClient,
     KalshiError,
     MockKalshiTransport,
+    normalize_pem,
 )
 from savehumanity.kalshi_markets import (  # noqa: E402
     SPORTS_FULLGAME_SERIES,
@@ -106,6 +108,28 @@ _FORBIDDEN_PAYLOAD_KEY = re.compile(
 _SAFE_PAYLOAD_KEY = re.compile(r"^[A-Za-z0-9_ .-]{1,80}$")
 
 
+def signing_key_type(private_key_pem: Any) -> str | None:
+    """Return only the key algorithm label; never return key material."""
+    if not private_key_pem:
+        return None
+    try:
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import ec, ed25519, rsa
+
+        key = serialization.load_pem_private_key(
+            normalize_pem(str(private_key_pem)).encode(), password=None
+        )
+        if isinstance(key, ed25519.Ed25519PrivateKey):
+            return "ed25519"
+        if isinstance(key, rsa.RSAPrivateKey):
+            return "rsa-pss-sha256"
+        if isinstance(key, ec.EllipticCurvePrivateKey):
+            return "ecdsa-p256"
+    except Exception:
+        return "unknown"
+    return "unknown"
+
+
 class ReadOnlyDemoClient(KalshiClient):
     """Kalshi client with an exact demo-host allowlist and GET-only transport.
 
@@ -135,6 +159,7 @@ class ReadOnlyDemoClient(KalshiClient):
             raise KalshiError("live trading is disabled in the read-only research client")
         kwargs.pop("allow_live_trading", None)
         super().__init__(base_url=base, **kwargs)
+        self.signing_key_type = signing_key_type(kwargs.get("private_key_pem"))
 
     def request(
         self,
@@ -225,6 +250,76 @@ def error_record(area: str, exc: BaseException | str) -> dict[str, Any]:
     return {"area": area, **sanitize_error(exc)}
 
 
+def _returned_rows(payload: Any, key: str) -> list[Any]:
+    if not isinstance(payload, dict) or not isinstance(payload.get(key), list):
+        return []
+    return payload[key]
+
+
+def summarize_portfolio(payloads: Any) -> dict[str, Any]:
+    """Reduce account responses to counts, never publishing account state.
+
+    The input may be a raw API response (including an old evidence artifact) or
+    an already summarized dictionary.  Counts describe returned rows only;
+    they are not a complete account total or a session trade history.
+    """
+    payloads = payloads if isinstance(payloads, dict) else {}
+    positions = payloads.get("positions")
+    orders = payloads.get("orders")
+
+    def count(summary_key: str, payload: Any, row_key: str) -> int:
+        value = payloads.get(summary_key)
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            return value
+        return len(_returned_rows(payload, row_key))
+
+    scope = payloads.get("scope") or "PRE_EXISTING_DEMO_ACCOUNT_STATE_NOT_SESSION_PERFORMANCE"
+    return {
+        "scope": scope,
+        "balance_payload_received": bool(
+            payloads.get("balance_payload_received") or payloads.get("balance") is not None
+        ),
+        "positions_payload_received": bool(
+            payloads.get("positions_payload_received") or positions is not None
+        ),
+        "resting_orders_payload_received": bool(
+            payloads.get("resting_orders_payload_received") or orders is not None
+        ),
+        "event_position_rows": count("event_position_rows", positions, "event_positions"),
+        "market_position_rows": count("market_position_rows", positions, "market_positions"),
+        "resting_order_rows": count("resting_order_rows", orders, "orders"),
+        "session_orders_placed": 0,
+        "session_trade_attribution": False,
+        "raw_account_state_published": False,
+        "count_basis": "returned payload rows; not a complete account total",
+    }
+
+
+def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
+    """Return an evidence copy safe for branch-local publication.
+
+    This is deliberately applied again at artifact-write time so legacy raw
+    dictionaries cannot leak balance amounts, positions, orders, or identifiers.
+    """
+    result = dict(evidence)
+    authentication = evidence.get("authentication") or {}
+    safe_authentication: dict[str, Any] = {}
+    for key in ("attempted", "authenticated", "key_type"):
+        if key in authentication:
+            safe_authentication[key] = authentication[key]
+    if "error" in authentication:
+        safe_authentication["error"] = sanitize_payload(authentication["error"])
+    if authentication.get("balance") is not None:
+        safe_authentication["balance"] = {"received": True}
+    if evidence.get("mode") == "mock" and "key_type" not in safe_authentication:
+        safe_authentication["key_type"] = "synthetic"
+    result["authentication"] = safe_authentication
+    result["portfolio"] = summarize_portfolio(evidence.get("portfolio") or {})
+    if evidence.get("mode") == "mock":
+        result["portfolio"]["scope"] = "SYNTHETIC_MOCK_NO_ACCOUNT_STATE"
+    return result
+
+
 def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
     return {
         "schema_version": 1,
@@ -254,7 +349,8 @@ def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
         "official_sports_provenance_verified": False,
         "notes": [
             "Read-only research capture; no orders, cancellations, or portfolio writes.",
-            "Portfolio positions/orders are account state at capture time and are not attributed to this session; this capture created none.",
+            "Portfolio responses are reduced to returned-row counts; raw balances, positions, orders, tickers, prices, exposures, and PnL are withheld from public artifacts.",
+            "Portfolio rows are pre-existing account state, not session trades; this capture created none.",
             "Market categories are series-prefix heuristics, not verified league classifications.",
             "One capture cannot estimate a causal time-price relationship; repeated ticks are required.",
         ],
@@ -431,6 +527,22 @@ def collect_markets(
     return normalized, stats, duplicate_count
 
 
+PRICE_FIELDS = ("yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd")
+
+
+def _positive_number(value: Any) -> bool:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(number) and number > 0
+
+
+def has_observed_price(row: dict[str, Any]) -> bool:
+    """A zero/missing quote is not a priced market; zero is a real API value."""
+    return any(_positive_number(row.get(key)) for key in PRICE_FIELDS)
+
+
 def capture_read_only(
     client: Any,
     *,
@@ -457,6 +569,7 @@ def capture_read_only(
     ]
     errors = list(initial_errors or [])
     evidence["errors"] = errors
+    portfolio_payloads: dict[str, Any] = {}
     evidence["targeted_series_candidates"] = list(extra_series or [])
     if extra_series:
         evidence["notes"].append(
@@ -469,10 +582,15 @@ def capture_read_only(
     if can_authenticate:
         try:
             balance = client.get_balance()
+            # Keep the raw response only in memory for a count summary.  It is
+            # never copied into the public evidence dictionary.
+            portfolio_payloads["balance"] = balance
             evidence["authentication"] = {
                 "attempted": True,
                 "authenticated": True,
-                "balance": sanitize_payload(balance),
+                "key_type": getattr(client, "signing_key_type", None)
+                or ("synthetic" if mode == "mock" else "unknown"),
+                "balance": {"received": True},
             }
         except Exception as exc:
             errors.append(error_record("auth:GET:/portfolio/balance", exc))
@@ -509,10 +627,8 @@ def capture_read_only(
     evidence["market_listings"] = listings
     evidence["coverage"] = {
         "unique_markets": len(markets),
-        "priced_markets": sum(
-            any(row.get(key) is not None for key in ("yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd"))
-            for row in markets
-        ),
+        "priced_markets": sum(has_observed_price(row) for row in markets),
+        "unpriced_markets": sum(not has_observed_price(row) for row in markets),
         "with_parseable_close_time": sum(row["seconds_to_close_s"] is not None for row in markets),
         "duplicate_rows_removed": duplicates,
         "listings_truncated": sum(bool(item["truncated"]) for item in listings),
@@ -525,11 +641,14 @@ def capture_read_only(
             ("orders", client.get_orders),
         ):
             try:
-                evidence["portfolio"][label] = sanitize_payload(method())
+                # Do not retain the raw response in evidence.  In particular,
+                # old API payloads can contain account tickers and order prices.
+                portfolio_payloads[label] = method()
             except Exception as exc:
                 errors.append(error_record(f"portfolio:GET:/{label}", exc))
-    if evidence["authentication"].get("balance") is not None:
-        evidence["portfolio"]["balance"] = evidence["authentication"]["balance"]
+    evidence["portfolio"] = summarize_portfolio(portfolio_payloads)
+    if mode == "mock":
+        evidence["portfolio"]["scope"] = "SYNTHETIC_MOCK_NO_ACCOUNT_STATE"
 
     if mode != "mock":
         market_errors = [
@@ -881,6 +1000,7 @@ def _question_list(historical: dict[str, Any] | None) -> list[str]:
 
 def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = None) -> str:
     """Render the main trade-analysis and market-evidence Markdown report."""
+    evidence = public_evidence(evidence)
     historical = historical or {"available": False}
     lines = [
         "# TRADE ANALYSIS & STRATEGY RESEARCH — arena/9d216590\n\n",
@@ -900,8 +1020,10 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
                 ["Data class", evidence["data_class"]],
                 ["Authenticated", evidence["authentication"].get("authenticated")],
                 ["Authentication attempted", evidence["authentication"].get("attempted")],
+                ["Signing key type", evidence["authentication"].get("key_type", "unknown")],
                 ["Unique markets", evidence["coverage"].get("unique_markets", 0)],
-                ["Priced markets", evidence["coverage"].get("priced_markets", 0)],
+                ["Nonzero-price markets", evidence["coverage"].get("priced_markets", 0)],
+                ["Zero/unpriced markets", evidence["coverage"].get("unpriced_markets", 0)],
                 ["Parseable close times", evidence["coverage"].get("with_parseable_close_time", 0)],
                 ["Listings truncated", evidence["coverage"].get("listings_truncated", 0)],
                 ["Targeted series candidates", len(evidence.get("targeted_series_candidates", []))],
@@ -909,20 +1031,27 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
                 ["Official sports provenance verified", evidence["official_sports_provenance_verified"]],
             ],
         ),
-        "\n## Portfolio snapshot (demo only)\n\n",
+        "\n## Portfolio read summary (demo only; raw account state withheld)\n\n",
     ]
-    portfolio = evidence.get("portfolio") or {}
+    portfolio = summarize_portfolio(evidence.get("portfolio") or {})
+    account_note = "synthetic mock; no account state" if evidence["mode"] == "mock" else "pre-existing account state"
     lines.append(
         _table(
-            ["Component", "Sanitized payload / count"],
+            ["Component", "Safe summary"],
             [
-                ["Balance", json.dumps(portfolio.get("balance"), sort_keys=True) if portfolio.get("balance") is not None else "—"],
-                ["Positions payload", json.dumps(portfolio.get("positions"), sort_keys=True) if portfolio.get("positions") is not None else "not fetched"],
-                ["Orders payload", json.dumps(portfolio.get("orders"), sort_keys=True) if portfolio.get("orders") is not None else "not fetched"],
+                ["Balance payload", "received; amounts withheld" if portfolio["balance_payload_received"] else "not fetched"],
+                ["Position rows returned", f"{portfolio['event_position_rows']} event + {portfolio['market_position_rows']} market rows; {account_note}"],
+                ["Resting order rows returned", f"{portfolio['resting_order_rows']} rows; {account_note}"],
+                ["Session attribution", "0 orders placed by this capture; prior rows are not session performance"],
             ],
         )
     )
-    lines.append("_Portfolio positions/orders are pre-existing account state at capture time, not trades created by this session. `orders_placed: 0` applies only to this read-only capture._\n")
+    privacy_note = (
+        "_Synthetic mock only; no real account state or portfolio performance is represented._\n"
+        if evidence["mode"] == "mock"
+        else "_Raw balances, position/order tickers, prices, exposures, PnL, and account identifiers are deliberately withheld. Counts are returned payload rows, not complete account totals. Use the authenticated private integration view for portfolio performance._\n"
+    )
+    lines.append(privacy_note)
     lines.append("\n## Market coverage by category\n\n")
     by_category: dict[str, list[dict[str, Any]]] = {}
     for market in evidence.get("markets", []):
@@ -934,13 +1063,14 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
             [
                 category,
                 len(markets),
-                sum(m["yes_mid_usd"] is not None or m["last_price_usd"] is not None for m in markets),
+                sum(has_observed_price(m) for m in markets),
+                sum(not has_observed_price(m) for m in markets),
                 round(statistics.median(seconds), 1) if seconds else "—",
                 min(seconds) if seconds else "—",
                 max(seconds) if seconds else "—",
             ]
         )
-    lines.append(_table(["Category (heuristic)", "Markets", "Priced", "Median sec to close", "Min sec", "Max sec"], coverage_rows))
+    lines.append(_table(["Category (heuristic)", "Markets", "Nonzero price", "Zero/unpriced", "Median sec to close", "Min sec", "Max sec"], coverage_rows))
 
     lines.append("\n## Price USD and time in seconds — captured markets\n\n")
     markets = evidence.get("markets", [])
@@ -1053,6 +1183,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
 
 
 def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | None = None) -> str:
+    evidence = public_evidence(evidence)
     historical = historical or {"available": False}
     lines = [
         "# RESEARCH LIMITATIONS & FLAGGED FOR REVIEW — arena/9d216590\n\n",
@@ -1063,6 +1194,8 @@ def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | No
             [
                 ["Sandbox outbound allowlist", "Kalshi and official sports hosts may be unreachable locally", "Run the isolated Actions workflow; never claim local live verification without its result"],
                 ["GitHub Actions secrets", "Authenticated demo balance/positions may be unavailable", "Secrets presence is checked without printing values; missing secrets produce a labelled mock capture"],
+                ["Account-state publication", "Raw demo balances, positions, and orders can expose prior account state", "Public artifacts contain returned-row counts only; raw payloads are withheld and legacy raw copies are removed from the current branch"],
+                ["Price-field coverage", "A present zero quote is not a nonzero market price", "Coverage separately reports nonzero-price and zero/unpriced market counts"],
                 ["WebSocket / 24/7 tracking", "This pack is a finite REST capture, not a persistent stream", "Persistent tracker ownership remains with Issue #83/#39; repeated REST ticks are required here"],
                 ["Pagination and rate limits", "The captured universe can be incomplete", "Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing"],
                 ["Targeted series candidates", "Weather/crypto candidates may be stale or return zero rows", "Candidates come from a read-only existing demo DB; verify current Kalshi series metadata before interpretation"],
@@ -1092,7 +1225,7 @@ def write_artifacts(
     """Write content-addressed, Windows-safe JSON/Markdown/manifest artifacts."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    snapshot_evidence = dict(evidence)
+    snapshot_evidence = public_evidence(evidence)
     if historical and historical.get("available"):
         # Make the artifact self-contained while retaining the read-only label.
         snapshot_evidence["historical_view"] = historical

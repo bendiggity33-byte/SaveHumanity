@@ -1,6 +1,6 @@
 # Session log — arena/9d216590-savehumanity
 
-**Date:** 2026-12-25 UTC
+**Date:** 2026-12-25–2026-12-26 UTC
 
 **Base:** `e9af9f13c779c3109fdff1e21ebc35d42b7ab149`
 
@@ -50,3 +50,11 @@
 
 - Initial isolated read-only collector, report generator, tests, and Actions workflow.
 - Corrected sports-series reuse, series-filter forwarding, duplicate counting, mock source labels, and live degraded-state labeling before final verification.
+
+## 2026-12-26 correction and revalidation
+
+- Manual read-only Actions run `52010944415` succeeded with authenticated DEMO access, `KALSHI_DEMO_LIVE_PARTIAL`, 4,013 captured market rows, zero request errors, and zero orders/write attempts. The run URL is https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52010944415.
+- Audit correction: the earlier field-presence metric called all 4,013 rows “priced,” but only 1,748 had any nonzero price; 2,265 were zero/unpriced. Earlier “unique priced markets” counts in this log are historical labels, not the corrected coverage metric.
+- Audit correction: raw pre-existing demo balance, position, and resting-order payloads had been embedded in branch-local artifacts. Those raw copies and their superseded reports/manifests were removed from the current branch; sanitized replacements retain capture timestamps and market/historical research. Older Git/run history may still contain raw account state and must not be published or reused.
+- The collector now records only the signing algorithm label, reduces portfolio responses to returned-row counts, distinguishes mock state, and applies publication sanitization again at artifact-write time. It does not infer a legacy key type.
+- Isolated regression suite after the corrections: **13 passed**. No canonical/shared file or database was modified and no order was authorized or placed.

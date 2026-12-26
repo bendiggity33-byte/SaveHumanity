@@ -3,9 +3,9 @@
     "attempted": true,
     "authenticated": true,
     "balance": {
-      "balance": 100000,
-      "updated_ts": 1798241772
-    }
+      "received": true
+    },
+    "key_type": "synthetic"
   },
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
   "captured_at_epoch_s": 1798241772.786,
@@ -16,6 +16,7 @@
     "listings_truncated": 0,
     "priced_markets": 3,
     "unique_markets": 3,
+    "unpriced_markets": 0,
     "with_parseable_close_time": 3
   },
   "data_class": "SYNTHETIC_MOCK",
@@ -1407,15 +1408,24 @@
   "notes": [
     "Read-only research capture; no orders, cancellations, or portfolio writes.",
     "Market categories are series-prefix heuristics, not verified league classifications.",
-    "One capture cannot estimate a causal time-price relationship; repeated ticks are required."
+    "One capture cannot estimate a causal time-price relationship; repeated ticks are required.",
+    "Legacy artifact sanitized for publication: raw portfolio and authentication balance payloads were removed; original capture time and market/historical research were retained.",
+    "Legacy mock artifact labeled synthetic; no real key or account state is implied."
   ],
   "official_sports_provenance_verified": false,
   "orders_placed": 0,
   "portfolio": {
-    "balance": {
-      "balance": 100000,
-      "updated_ts": 1798241772
-    }
+    "balance_payload_received": true,
+    "count_basis": "returned payload rows; not a complete account total",
+    "event_position_rows": 0,
+    "market_position_rows": 0,
+    "positions_payload_received": false,
+    "raw_account_state_published": false,
+    "resting_order_rows": 0,
+    "resting_orders_payload_received": false,
+    "scope": "SYNTHETIC_MOCK_NO_ACCOUNT_STATE",
+    "session_orders_placed": 0,
+    "session_trade_attribution": false
   },
   "schema_version": 1,
   "session_id": "arena/9d216590-savehumanity",
