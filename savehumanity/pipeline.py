@@ -1,4 +1,4 @@
-# file-uid: 85bbc1ed99c59718 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 575d0dd06bb978e3 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -992,7 +992,7 @@ _LEAGUE_ESPN = {
 }
 
 
-def _model_attached_props(slate: dict, max_gamelogs: int = 80) -> dict:
+def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
     """Build modelable player_props entries for attached Kalshi prop listings.
 
     Player identity: subtitle display name (Kalshi prop titles carry it), then
@@ -1058,7 +1058,7 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 80) -> dict:
         if athlete:
             matched.append((lg, athlete, listings))
     diag["players_matched"] = len(matched)
-    matched.sort(key=lambda t: -len(t[2]))  # most-listed players first under the cap
+    matched.sort(key=lambda t: (t[0] == "NFL", -len(t[2])))  # NBA first; most-listed first under cap
     out_now = {str(inj.get("player")) for g in slate.get("games", [])
                for tb in (g.get("home") or {}, g.get("away") or {})
                for inj in (tb.get("injuries") or [])

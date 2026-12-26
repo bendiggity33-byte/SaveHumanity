@@ -1,4 +1,4 @@
-# file-uid: ec0b9cf4c618b005 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 81757724e59f96ef (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -832,8 +832,8 @@ _STAT_KEYS = {
     "rushing yards": ("rushingYards", "rushing yards"),
     "receiving yards": ("receivingYards", "receiving yards"),
     "receptions": ("receptions",),
-    "carries": ("carries", "rushingAttempts"),
-    "passing touchdowns": ("passingTouchdowns",),
+    "carries": ("carries", "rushingAttempts", "rushing attempts"),
+    "passing touchdowns": ("passingTouchdowns", "passing touchdowns"),
     "completions": ("completions", "passCompletions"),
 }
 

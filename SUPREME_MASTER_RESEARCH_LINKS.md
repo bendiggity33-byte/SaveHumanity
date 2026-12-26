@@ -1,3 +1,4 @@
+# file-uid: 401c5e9d24b19638 (over content excluding this line; see FILE_IDENTIFIERS.json)
 # SUPREME MASTER RESEARCH LINKS
 
 Central navigation for the SaveHumanity research & demo-trading system.
