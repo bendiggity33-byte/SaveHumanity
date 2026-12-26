@@ -1,6 +1,6 @@
 {
  "store_summary": {
-  "generated_at": "2026-12-26T21:21:16Z",
+  "generated_at": "2026-12-26T21:25:12Z",
   "recorded_orders": 0,
   "exposure_by_ticker": [],
   "total_notional_usd": 0,
@@ -34,9 +34,9 @@
     }
    ],
    "balance_dollars": "10412.1369",
-   "portfolio_value": 406419,
-   "portfolio_value_dollars": "4064.1945",
-   "updated_ts": 1798320076
+   "portfolio_value": 408481,
+   "portfolio_value_dollars": "4084.8131",
+   "updated_ts": 1798320312
   },
   "positions": {
    "cursor": "ChBLWFJBSU5ERU5NLTI2REVDIgwIhaSs2QYQ8MbsgAE",
@@ -3031,7 +3031,7 @@
     }
    ]
   },
-  "fetched_at": "2026-12-26T21:21:17Z",
+  "fetched_at": "2026-12-26T21:25:12Z",
   "note": "demo account, read-only GETs only"
  }
 }
