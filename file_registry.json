@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 887,
+  "count": 884,
   "files": [
     {
       "bytes": 359,
@@ -689,13 +689,6 @@
       "unique_id": "sh-c12a1c79e4dac5f7"
     },
     {
-      "bytes": 1830,
-      "logical_name": "auth-check.log",
-      "path": "auth-check.log",
-      "sha256": "2794339dd5a0d105381c7ba4c89501a93dbff9f2fa85fd0b4761d3cb08e9a0c8",
-      "unique_id": "sh-2794339dd5a0d105"
-    },
-    {
       "bytes": 739,
       "logical_name": "config/ha7ce56db0e4__staking.json",
       "path": "config/ha7ce56db0e4__staking.json",
@@ -715,13 +708,6 @@
       "path": "config/hf44041e6763__universes.json",
       "sha256": "92590394c01fe4f4c8d8707296fcccc85b088917b1c6d8260f23b5a335af85b9",
       "unique_id": "sh-92590394c01fe4f4"
-    },
-    {
-      "bytes": 0,
-      "logical_name": "cycle.log",
-      "path": "cycle.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "unique_id": "sh-e3b0c44298fc1c14"
     },
     {
       "bytes": 3477,
@@ -1184,13 +1170,6 @@
       "path": "data/injury_reports/663b03093d75b74afb9d9b597b5d4b42895fd931ee61b9e93ffafe6af44440bf.pdf",
       "sha256": "663b03093d75b74afb9d9b597b5d4b42895fd931ee61b9e93ffafe6af44440bf",
       "unique_id": "sh-663b03093d75b74a"
-    },
-    {
-      "bytes": 242227,
-      "logical_name": "data/injury_reports/af34b82ade056194c6002844d909d601fd23c21dfd01f1ae22f08533c21b23b9.pdf",
-      "path": "data/injury_reports/af34b82ade056194c6002844d909d601fd23c21dfd01f1ae22f08533c21b23b9.pdf",
-      "sha256": "af34b82ade056194c6002844d909d601fd23c21dfd01f1ae22f08533c21b23b9",
-      "unique_id": "sh-af34b82ade056194"
     },
     {
       "bytes": 239849,
@@ -6226,13 +6205,6 @@
         "dashboard/index__sh-d01de4e0b8d2fc81.html"
       ],
       "unique_id": "sh-0c6ad913db311a2c"
-    },
-    {
-      "paths": [
-        "cycle.log",
-        "data/ledger/sealed_ledger.jsonl"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
     },
     {
       "paths": [
