@@ -1,0 +1,107 @@
+{
+ "fetched_at": 1798290895.003797,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261226",
+ "sha256": "d1f28ab2852ec56b0edce978d30217d5d2b27d710eff1d8446124d0bcb516b9c",
+ "games": [
+  {
+   "game_id": "401874417",
+   "date": "2026-12-26",
+   "home": {
+    "team": "Northwestern Wildcats",
+    "abbrev": "NU",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "away": {
+    "team": "Virginia Cavaliers",
+    "abbrev": "UVA",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Virginia Cavaliers at Northwestern Wildcats"
+  },
+  {
+   "game_id": "401874418",
+   "date": "2026-12-26",
+   "home": {
+    "team": "Pittsburgh Panthers",
+    "abbrev": "PITT",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "away": {
+    "team": "James Madison Dukes",
+    "abbrev": "JMU",
+    "score": 0,
+    "linescores": [],
+    "record": "9-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "James Madison Dukes at Pittsburgh Panthers"
+  },
+  {
+   "game_id": "401874419",
+   "date": "2026-12-26",
+   "home": {
+    "team": "North Carolina Tar Heels",
+    "abbrev": "UNC",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "away": {
+    "team": "Illinois Fighting Illini",
+    "abbrev": "ILL",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Illinois Fighting Illini at North Carolina Tar Heels"
+  },
+  {
+   "game_id": "401874420",
+   "date": "2026-12-26",
+   "home": {
+    "team": "Central Michigan Chippewas",
+    "abbrev": "CMU",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "away": {
+    "team": "Marshall Thundering Herd",
+    "abbrev": "MRSH",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Marshall Thundering Herd at Central Michigan Chippewas"
+  },
+  {
+   "game_id": "401874422",
+   "date": "2026-12-27",
+   "home": {
+    "team": "UCF Knights",
+    "abbrev": "UCF",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "away": {
+    "team": "Minnesota Golden Gophers",
+    "abbrev": "MINN",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Minnesota Golden Gophers at UCF Knights"
+  }
+ ]
+}

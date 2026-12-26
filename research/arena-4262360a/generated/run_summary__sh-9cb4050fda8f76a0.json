@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "DAILY_SLATE": "DAILY_SLATE__sh-a69f357df4f9a7c0.md",
+    "LIMITATIONS": "LIMITATIONS__sh-bb50edc751abd3b5.md",
+    "OPEN_QUESTIONS": "OPEN_QUESTIONS__sh-e0bb3c474a2040ab.md",
+    "PRICE_TIME_RESEARCH": "PRICE_TIME_RESEARCH__sh-2444a54ac70e4eba.md",
+    "RANKINGS": "RANKINGS__sh-4113d83458aac995.md",
+    "SUGGESTIONS_AND_CHANGES": "SUGGESTIONS_AND_CHANGES__sh-db3fd004baf984be.md",
+    "TRADE_ANALYSIS_STRATEGY_RESEARCH": "TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-1c95b6fff2460a1f.md",
+    "WEATHER_RESEARCH": "WEATHER_RESEARCH__sh-8ca9a8a2c1276b2c.md",
+    "walkforward_results": "walkforward_results__sh-21f279a13761fff6.json"
+  },
+  "evaluations": 60,
+  "execution_policy": "PAPER_ONLY_NO_ORDERS",
+  "ledger_verify": {
+    "entries": 104,
+    "first_bad_seq": null,
+    "ok": true
+  },
+  "mode": "paper",
+  "orders_placed": 0,
+  "performance": {
+    "by_event_type": {
+      "full_game_moneyline": {
+        "cost_usd": 183.35664324750002,
+        "n": 44,
+        "pnl_usd": -3.3566432474999983,
+        "reliable": true,
+        "roi_pct": -1.8306635571251735,
+        "wins": 26
+      }
+    },
+    "cost_basis_usd": 183.35664324750002,
+    "eligible_not_executed": 0,
+    "evaluations": 60,
+    "evidence_note": "Paper/synthetic PnL is never included in verified-demo performance",
+    "open_paper_trades": 0,
+    "paper_pnl_usd": -3.3566432474999983,
+    "paper_roi_pct": -1.8306635571251735,
+    "paper_trades": 44,
+    "paper_win_rate": 0.5909090909090909,
+    "rejected": 16,
+    "settled_paper_trades": 44,
+    "verified_demo_trades": 0
+  },
+  "strategy_sha256": "d8a842ed69743e7617d2a93a834ab7a9b2852b4ffce0f193c2b9edbdfb06cfd8"
+}

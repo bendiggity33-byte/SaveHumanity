@@ -1,0 +1,47 @@
+{
+ "fetched_at": 1798290894.8927975,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261226",
+ "sha256": "48a7dc837c90480f94d531d9dea27c8cff8fa275d7f148c9bb76d8d39ff11331",
+ "games": [
+  {
+   "game_id": "401873145",
+   "date": "2026-12-26",
+   "home": {
+    "team": "Indianapolis Colts",
+    "abbrev": "IND",
+    "score": 0,
+    "linescores": [],
+    "record": "4-10"
+   },
+   "away": {
+    "team": "Cincinnati Bengals",
+    "abbrev": "CIN",
+    "score": 0,
+    "linescores": [],
+    "record": "9-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Cincinnati Bengals at Indianapolis Colts"
+  },
+  {
+   "game_id": "401873147",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Minnesota Vikings",
+    "abbrev": "MIN",
+    "score": 0,
+    "linescores": [],
+    "record": "10-4"
+   },
+   "away": {
+    "team": "Washington Commanders",
+    "abbrev": "WSH",
+    "score": 0,
+    "linescores": [],
+    "record": "6-7-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Washington Commanders at Minnesota Vikings"
+  }
+ ]
+}

@@ -24,3 +24,40 @@
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-8c7661", "t_s": 1798251766}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-6c2b44", "t_s": 1798254557}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-ebb2d2", "t_s": 1798257016}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-4ae352", "t_s": 1798259545}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-9645d4", "t_s": 1798262485}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-1831be", "t_s": 1798264927}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-26-a5e74b", "t_s": 1798268349}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798268349}
+{"duration_s": 0.11, "event": "done", "kind": "cycle", "rejections": 2, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-a5e74b__8b6b47445728.md", "run_id": "2026-12-26-a5e74b", "t_s": 1798268349, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-57d331", "t_s": 1798271213}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-a221d5", "t_s": 1798273820}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-38d0e9", "t_s": 1798276210}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-c88c89", "t_s": 1798278158}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-7b8c37", "t_s": 1798280115}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-f2542a", "t_s": 1798281960}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-796dbc", "t_s": 1798283916}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-86d1a0", "t_s": 1798286142}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-8ccfee", "t_s": 1798288027}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-26-e4041f", "t_s": 1798289580}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798289580}
+{"duration_s": 0.1, "event": "done", "kind": "cycle", "rejections": 2, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-e4041f__cfac01d50368.md", "run_id": "2026-12-26-e4041f", "t_s": 1798289580, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-2a659b", "t_s": 1798291040}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-c73096", "t_s": 1798293597}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-d1a9f5", "t_s": 1798295240}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-9b3a81", "t_s": 1798297096}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-f34162", "t_s": 1798298711}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-c167d2", "t_s": 1798300581}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-329e65", "t_s": 1798302231}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-fe40c0", "t_s": 1798304297}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-feb771", "t_s": 1798305844}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-1e259d", "t_s": 1798307633}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-0b77b1", "t_s": 1798309279}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-26-93f8d6", "t_s": 1798310878}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798310878}
+{"duration_s": 0.11, "event": "done", "kind": "cycle", "rejections": 2, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-93f8d6__25fd840daf57.md", "run_id": "2026-12-26-93f8d6", "t_s": 1798310878, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-c05980", "t_s": 1798312220}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-bdf757", "t_s": 1798314040}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-0f1ad6", "t_s": 1798315696}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-bb93e4", "t_s": 1798317680}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-09fe49", "t_s": 1798319517}
