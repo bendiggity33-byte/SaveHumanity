@@ -33,7 +33,12 @@ jobs:
         # A failure still writes hash-suffixed failure evidence in-repo
         # (Actions log blobs are unreachable from the agent sandbox), so the
         # step's exit code stays honest while the trace stays readable.
-        run: python3 sh_38396c98/src/reconcile_orders.py . 2>&1 | tee reconcile.log; test ${PIPESTATUS[0]:-0} -eq 0
+        # NOTE: no tee-to-file here — an untracked scratch file in the
+        # workspace would be swept into file_registry.json by the commit
+        # step's rebuild and leave a phantom entry (observed run 52020220370:
+        # reconcile.log phantom -> registry tests red on main). The Actions
+        # step log already captures all output.
+        run: python3 sh_38396c98/src/reconcile_orders.py .
       - name: Commit reconciliation evidence + registry heal if changed
         if: always()
         run: |
