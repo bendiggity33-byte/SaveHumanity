@@ -1,31 +1,31 @@
 {
-  "generated_at": 1798318908.5254676,
-  "generated_at_iso": "2026-12-26T21:01:48Z",
+  "generated_at": 1798320683.7196977,
+  "generated_at_iso": "2026-12-26T21:31:23Z",
   "summary": {
     "session_id": "arena/b6744936-savehumanity",
-    "started_at": 1798318814.422984,
-    "finished_at": 1798318908.4261525,
+    "started_at": 1798320583.545543,
+    "finished_at": 1798320683.6183398,
     "games_evaluated": 27,
-    "trades_placed_this_run": 0,
-    "trades_total": 15,
+    "trades_placed_this_run": 1,
+    "trades_total": 16,
     "trades_settled": 1,
     "realized_pnl_usd": -2.39,
-    "gates_passed_avg": 7.48,
+    "gates_passed_avg": 7.56,
     "jumps_detected": 4,
     "parlay_legs": 2,
     "suggestions": 2,
     "ledger_ok": true,
-    "ledger_records": 31,
+    "ledger_records": 33,
     "auth_check": {
       "authenticated": true,
       "simulated": false,
       "balance": {
         "ok": true,
         "data": {
-          "balance": 1035611,
+          "balance": 1041132,
           "balance_breakdown": [
             {
-              "balance": "10245.3953",
+              "balance": "10300.6037",
               "exchange_index": 0
             },
             {
@@ -45,17 +45,65 @@
               "exchange_index": 4
             }
           ],
-          "balance_dollars": "10356.1185",
-          "portfolio_value": 410847,
-          "portfolio_value_dollars": "4108.4756",
-          "updated_ts": 1798318895
+          "balance_dollars": "10411.3269",
+          "portfolio_value": 402791,
+          "portfolio_value_dollars": "4027.9142",
+          "updated_ts": 1798320664
         }
       },
       "positions": {
         "ok": true,
         "data": {
-          "cursor": "CiBLWFNXSVNTTEVBR1VFVE9UQUwtMjZERUMxOUZDQkZDWiIMCNDYndkGEOiN9fkC",
+          "cursor": "ChBLWFJBSU5ERU5NLTI2REVDIgwIhaSs2QYQ8MbsgAE",
           "event_positions": [
+            {
+              "event_exposure_dollars": "19.450000",
+              "event_ticker": "KXHIGHLAX-26DEC27",
+              "fees_paid_dollars": "0.136700",
+              "realized_pnl_dollars": "0.000000",
+              "total_cost_dollars": "19.450000",
+              "total_cost_shares_fp": "31.00"
+            },
+            {
+              "event_exposure_dollars": "9.660000",
+              "event_ticker": "KXHIGHAUS-26DEC27",
+              "fees_paid_dollars": "0.341100",
+              "realized_pnl_dollars": "0.000000",
+              "total_cost_dollars": "9.660000",
+              "total_cost_shares_fp": "23.00"
+            },
+            {
+              "event_exposure_dollars": "9.480000",
+              "event_ticker": "KXHIGHCHI-26DEC27",
+              "fees_paid_dollars": "0.139400",
+              "realized_pnl_dollars": "0.000000",
+              "total_cost_dollars": "9.480000",
+              "total_cost_shares_fp": "12.00"
+            },
+            {
+              "event_exposure_dollars": "18.590000",
+              "event_ticker": "KXHIGHTATL-26DEC27",
+              "fees_paid_dollars": "0.201700",
+              "realized_pnl_dollars": "0.000000",
+              "total_cost_dollars": "18.590000",
+              "total_cost_shares_fp": "22.00"
+            },
+            {
+              "event_exposure_dollars": "15.440000",
+              "event_ticker": "KXHIGHMIA-26DEC27",
+              "fees_paid_dollars": "0.619400",
+              "realized_pnl_dollars": "0.000000",
+              "total_cost_dollars": "15.440000",
+              "total_cost_shares_fp": "85.00"
+            },
+            {
+              "event_exposure_dollars": "9.520000",
+              "event_ticker": "KXHIGHPHIL-26DEC27",
+              "fees_paid_dollars": "0.213300",
+              "realized_pnl_dollars": "0.000000",
+              "total_cost_dollars": "9.520000",
+              "total_cost_shares_fp": "14.00"
+            },
             {
               "event_exposure_dollars": "121.935277",
               "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
@@ -271,14 +319,6 @@
               "realized_pnl_dollars": "0.000000",
               "total_cost_dollars": "54.410000",
               "total_cost_shares_fp": "165.00"
-            },
-            {
-              "event_exposure_dollars": "17.360000",
-              "event_ticker": "KXNCAAFGAME-26DEC26UVANW",
-              "fees_paid_dollars": "0.621900",
-              "realized_pnl_dollars": "0.000000",
-              "total_cost_dollars": "17.360000",
-              "total_cost_shares_fp": "37.00"
             },
             {
               "event_exposure_dollars": "249.804000",
@@ -593,14 +633,6 @@
               "total_cost_shares_fp": "102.00"
             },
             {
-              "event_exposure_dollars": "49.780000",
-              "event_ticker": "KXNBAGAME-26DEC26PORWAS",
-              "fees_paid_dollars": "0.000000",
-              "realized_pnl_dollars": "0.000000",
-              "total_cost_dollars": "49.780000",
-              "total_cost_shares_fp": "131.00"
-            },
-            {
               "event_exposure_dollars": "19.680000",
               "event_ticker": "KXNFLGAME-27JAN03NOATL",
               "fees_paid_dollars": "0.716400",
@@ -823,41 +855,119 @@
               "realized_pnl_dollars": "0.000000",
               "total_cost_dollars": "9.100000",
               "total_cost_shares_fp": "14.00"
-            },
-            {
-              "event_exposure_dollars": "1.770000",
-              "event_ticker": "KXGOLDDIRY-26DEC31H1700",
-              "fees_paid_dollars": "0.050800",
-              "realized_pnl_dollars": "0.000000",
-              "total_cost_dollars": "1.770000",
-              "total_cost_shares_fp": "3.00"
-            },
-            {
-              "event_exposure_dollars": "2.400000",
-              "event_ticker": "KXPRICEINCREASECLAUDE-26",
-              "fees_paid_dollars": "0.067200",
-              "realized_pnl_dollars": "0.000000",
-              "total_cost_dollars": "2.400000",
-              "total_cost_shares_fp": "4.00"
-            },
-            {
-              "event_exposure_dollars": "24.570000",
-              "event_ticker": "KXNFLXINCREASE-26B",
-              "fees_paid_dollars": "0.318000",
-              "realized_pnl_dollars": "0.000000",
-              "total_cost_dollars": "24.570000",
-              "total_cost_shares_fp": "34.00"
-            },
-            {
-              "event_exposure_dollars": "0.270000",
-              "event_ticker": "KXSWISSLEAGUETOTAL-26DEC19FCBFCZ",
-              "fees_paid_dollars": "0.016500",
-              "realized_pnl_dollars": "0.000000",
-              "total_cost_dollars": "0.270000",
-              "total_cost_shares_fp": "2.00"
             }
           ],
           "market_positions": [
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.118600",
+              "last_updated_ts": "2026-12-26T21:26:53.592339Z",
+              "market_exposure_dollars": "9.720000",
+              "netting_enabled": false,
+              "position_fp": "-12.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHLAX-26DEC27-T71",
+              "total_traded_dollars": "9.720000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.017400",
+              "last_updated_ts": "2026-12-26T21:18:39.75832Z",
+              "market_exposure_dollars": "9.720000",
+              "netting_enabled": false,
+              "position_fp": "-18.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHLAX-26DEC27-B71.5",
+              "total_traded_dollars": "9.720000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.000700",
+              "last_updated_ts": "2026-12-26T21:06:15.2146Z",
+              "market_exposure_dollars": "0.010000",
+              "netting_enabled": false,
+              "position_fp": "1.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHLAX-26DEC27-B77.5",
+              "total_traded_dollars": "0.010000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.341100",
+              "last_updated_ts": "2026-12-26T21:13:33.884023Z",
+              "market_exposure_dollars": "9.660000",
+              "netting_enabled": false,
+              "position_fp": "-23.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHAUS-26DEC27-B63.5",
+              "total_traded_dollars": "9.660000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.139400",
+              "last_updated_ts": "2026-12-26T21:06:15.386704Z",
+              "market_exposure_dollars": "9.480000",
+              "netting_enabled": false,
+              "position_fp": "-12.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHCHI-26DEC27-B46.5",
+              "total_traded_dollars": "9.480000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.103500",
+              "last_updated_ts": "2026-12-26T21:06:15.357967Z",
+              "market_exposure_dollars": "9.240000",
+              "netting_enabled": false,
+              "position_fp": "-11.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHTATL-26DEC27-B49.5",
+              "total_traded_dollars": "9.240000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.098200",
+              "last_updated_ts": "2026-12-26T21:06:15.185586Z",
+              "market_exposure_dollars": "9.350000",
+              "netting_enabled": false,
+              "position_fp": "-11.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHTATL-26DEC27-B51.5",
+              "total_traded_dollars": "9.350000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.355500",
+              "last_updated_ts": "2026-12-26T21:06:15.273428Z",
+              "market_exposure_dollars": "5.520000",
+              "netting_enabled": false,
+              "position_fp": "69.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHMIA-26DEC27-B76.5",
+              "total_traded_dollars": "5.520000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.263900",
+              "last_updated_ts": "2026-12-26T21:06:15.302017Z",
+              "market_exposure_dollars": "9.920000",
+              "netting_enabled": false,
+              "position_fp": "-16.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHMIA-26DEC27-B80.5",
+              "total_traded_dollars": "9.920000"
+            },
+            {
+              "exchange_index": 0,
+              "fees_paid_dollars": "0.213300",
+              "last_updated_ts": "2026-12-26T21:06:15.24432Z",
+              "market_exposure_dollars": "9.520000",
+              "netting_enabled": false,
+              "position_fp": "-14.00",
+              "realized_pnl_dollars": "0.000000",
+              "ticker": "KXHIGHPHIL-26DEC27-B46.5",
+              "total_traded_dollars": "9.520000"
+            },
             {
               "exchange_index": 0,
               "fees_paid_dollars": "3.499500",
@@ -1374,28 +1484,6 @@
               "realized_pnl_dollars": "0.000000",
               "ticker": "KXNFLGAME-26DEC27LACMIA-MIA",
               "total_traded_dollars": "54.410000"
-            },
-            {
-              "exchange_index": 0,
-              "fees_paid_dollars": "0.138000",
-              "last_updated_ts": "2026-12-24T21:54:04.873697Z",
-              "market_exposure_dollars": "4.480000",
-              "netting_enabled": false,
-              "position_fp": "8.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXNCAAFGAME-26DEC26UVANW-NW",
-              "total_traded_dollars": "4.480000"
-            },
-            {
-              "exchange_index": 0,
-              "fees_paid_dollars": "0.483900",
-              "last_updated_ts": "2026-12-25T22:14:48.43596Z",
-              "market_exposure_dollars": "12.880000",
-              "netting_enabled": false,
-              "position_fp": "29.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXNCAAFGAME-26DEC26UVANW-UVA",
-              "total_traded_dollars": "12.880000"
             },
             {
               "exchange_index": 0,
@@ -1982,17 +2070,6 @@
             },
             {
               "exchange_index": 0,
-              "fees_paid_dollars": "0.000000",
-              "last_updated_ts": "2026-12-24T22:23:50.258157Z",
-              "market_exposure_dollars": "49.780000",
-              "netting_enabled": false,
-              "position_fp": "131.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXNBAGAME-26DEC26PORWAS-WAS",
-              "total_traded_dollars": "49.780000"
-            },
-            {
-              "exchange_index": 0,
               "fees_paid_dollars": "0.716400",
               "last_updated_ts": "2026-12-24T22:18:18.772048Z",
               "market_exposure_dollars": "19.680000",
@@ -2441,66 +2518,11 @@
               "realized_pnl_dollars": "0.000000",
               "ticker": "KXRAINDENM-26DEC-1",
               "total_traded_dollars": "9.100000"
-            },
-            {
-              "exchange_index": 0,
-              "fees_paid_dollars": "0.050800",
-              "last_updated_ts": "2026-12-23T00:08:55.369515Z",
-              "market_exposure_dollars": "1.770000",
-              "netting_enabled": false,
-              "position_fp": "-3.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXGOLDDIRY-26DEC31H1700-T3800",
-              "total_traded_dollars": "1.770000"
-            },
-            {
-              "exchange_index": 0,
-              "fees_paid_dollars": "0.067200",
-              "last_updated_ts": "2026-12-23T00:08:54.993287Z",
-              "market_exposure_dollars": "2.400000",
-              "netting_enabled": false,
-              "position_fp": "-4.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXPRICEINCREASECLAUDE-26",
-              "total_traded_dollars": "2.400000"
-            },
-            {
-              "exchange_index": 0,
-              "fees_paid_dollars": "0.318000",
-              "last_updated_ts": "2026-12-23T00:08:54.64255Z",
-              "market_exposure_dollars": "24.570000",
-              "netting_enabled": false,
-              "position_fp": "-34.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXNFLXINCREASE-26B",
-              "total_traded_dollars": "24.570000"
-            },
-            {
-              "exchange_index": 0,
-              "fees_paid_dollars": "0.008000",
-              "last_updated_ts": "2026-12-20T05:49:04.792545Z",
-              "market_exposure_dollars": "0.130000",
-              "netting_enabled": false,
-              "position_fp": "1.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXSWISSLEAGUETOTAL-26DEC19FCBFCZ-8",
-              "total_traded_dollars": "0.130000"
-            },
-            {
-              "exchange_index": 0,
-              "fees_paid_dollars": "0.008500",
-              "last_updated_ts": "2026-12-20T00:25:41.041013Z",
-              "market_exposure_dollars": "0.140000",
-              "netting_enabled": false,
-              "position_fp": "1.00",
-              "realized_pnl_dollars": "0.000000",
-              "ticker": "KXSWISSLEAGUETOTAL-26DEC19FCBFCZ-9",
-              "total_traded_dollars": "0.140000"
             }
           ]
         }
       },
-      "checked_at": 1798318895.6158304
+      "checked_at": 1798320664.933197
     },
     "limitations_logged": 16,
     "time_price_events": 5,
@@ -2512,33 +2534,33 @@
   "portfolio": {
     "session_id": "arena/b6744936-savehumanity",
     "bankroll_start": 1000.0,
-    "bankroll": 886.7,
-    "open_exposure_usd": 46.38,
-    "open_positions": 14,
+    "bankroll": 882.14,
+    "open_exposure_usd": 48.55,
+    "open_positions": 15,
     "settled_positions": 1,
     "realized_pnl_usd": -2.39,
     "win_rate": 0.0,
-    "updated_at": 1798318907.7253282,
+    "updated_at": 1798320683.1495159,
     "demo_only": true,
     "order_mode": "demo_api",
     "exchange": {
       "balance_ok": true,
       "positions_ok": true,
-      "balance_dollars": "10356.1185",
-      "portfolio_value_dollars": "4117.2481",
+      "balance_dollars": "10411.3269",
+      "portfolio_value_dollars": "4028.5842",
       "open_event_positions": 100,
-      "open_exposure_usd": 4164.08,
+      "open_exposure_usd": 4150.07,
       "realized_pnl_usd": -5.07,
-      "fees_paid_usd": 150.27,
+      "fees_paid_usd": 150.85,
       "top_events": [
+        "KXHIGHLAX-26DEC27",
+        "KXHIGHAUS-26DEC27",
+        "KXHIGHCHI-26DEC27",
+        "KXHIGHTATL-26DEC27",
+        "KXHIGHMIA-26DEC27",
+        "KXHIGHPHIL-26DEC27",
         "KXNBAGAME-26DEC27CHAMIA",
-        "KXNBAGAME-26DEC26INDUTA",
-        "KXNFLGAME-27JAN03INDCLE",
-        "KXNFLSPREAD-26DEC27JACDAL",
-        "KXNFLTOTAL-26DEC27ARINO",
-        "KXNFLTOTAL-26DEC27CARPIT",
-        "KXNBAGAME-26DEC27MEMLAL",
-        "KXNCAAFGAME-26DEC26MRSHCMU"
+        "KXNBAGAME-26DEC26INDUTA"
       ]
     }
   },
@@ -2546,13 +2568,13 @@
     {
       "game_id": "ESPN-401910189",
       "estimator_a": 0.5036,
-      "estimator_b": 0.2759,
-      "disagreement": 0.2276,
-      "blend": 0.3898,
+      "estimator_b": 0.2837,
+      "disagreement": 0.2198,
+      "blend": 0.3937,
       "mc_se": 0.00645,
-      "expected_margin": -0.2,
-      "expected_total": 231.34,
-      "expected_value": -0.0574,
+      "expected_margin": -0.21,
+      "expected_total": 231.41,
+      "expected_value": -0.0686,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -2561,22 +2583,22 @@
       "estimator_b": 0.8298,
       "disagreement": 0.1109,
       "blend": 0.7744,
-      "mc_se": 0.00602,
-      "expected_margin": 7.17,
-      "expected_total": 223.33,
+      "mc_se": 0.00611,
+      "expected_margin": 6.68,
+      "expected_total": 222.95,
       "expected_value": -0.053,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
       "game_id": "ESPN-401873145",
       "estimator_a": 0.4662,
-      "estimator_b": 0.1099,
-      "disagreement": 0.3563,
-      "blend": 0.2881,
+      "estimator_b": 0.1047,
+      "disagreement": 0.3615,
+      "blend": 0.2855,
       "mc_se": 0.00645,
-      "expected_margin": -0.85,
-      "expected_total": 50.9,
-      "expected_value": 0.0821,
+      "expected_margin": -0.79,
+      "expected_total": 51.24,
+      "expected_value": 0.0899,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -2585,9 +2607,9 @@
       "estimator_b": 0.5078,
       "disagreement": 0.099,
       "blend": 0.5573,
-      "mc_se": 0.00638,
-      "expected_margin": 3.28,
-      "expected_total": 52.0,
+      "mc_se": 0.00636,
+      "expected_margin": 3.33,
+      "expected_total": 52.08,
       "expected_value": 0.1355,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2598,8 +2620,8 @@
       "disagreement": 0.1756,
       "blend": 0.4317,
       "mc_se": 0.00645,
-      "expected_margin": 0.28,
-      "expected_total": 48.67,
+      "expected_margin": 0.79,
+      "expected_total": 48.15,
       "expected_value": -0.0584,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2609,9 +2631,9 @@
       "estimator_b": 0.617,
       "disagreement": 0.1007,
       "blend": 0.6674,
-      "mc_se": 0.00604,
-      "expected_margin": 7.03,
-      "expected_total": 52.54,
+      "mc_se": 0.00607,
+      "expected_margin": 6.75,
+      "expected_total": 52.76,
       "expected_value": -0.0716,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2622,8 +2644,8 @@
       "disagreement": 0.2242,
       "blend": 0.451,
       "mc_se": 0.00642,
-      "expected_margin": 2.04,
-      "expected_total": 49.34,
+      "expected_margin": 1.98,
+      "expected_total": 49.09,
       "expected_value": 0.1372,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2633,22 +2655,22 @@
       "estimator_b": 0.409,
       "disagreement": 0.1591,
       "blend": 0.4885,
-      "mc_se": 0.00642,
-      "expected_margin": 1.89,
-      "expected_total": 46.5,
+      "mc_se": 0.00643,
+      "expected_margin": 1.8,
+      "expected_total": 46.26,
       "expected_value": 0.1482,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
       "game_id": "ESPN-401873151",
       "estimator_a": 0.5785,
-      "estimator_b": 0.3388,
-      "disagreement": 0.2397,
-      "blend": 0.4587,
-      "mc_se": 0.00642,
-      "expected_margin": 2.09,
-      "expected_total": 48.33,
-      "expected_value": -0.1285,
+      "estimator_b": 0.3414,
+      "disagreement": 0.2371,
+      "blend": 0.46,
+      "mc_se": 0.0064,
+      "expected_margin": 2.57,
+      "expected_total": 48.09,
+      "expected_value": -0.1322,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -2657,9 +2679,9 @@
       "estimator_b": 0.7268,
       "disagreement": 0.0735,
       "blend": 0.6901,
-      "mc_se": 0.00627,
-      "expected_margin": 4.63,
-      "expected_total": 54.84,
+      "mc_se": 0.00628,
+      "expected_margin": 4.8,
+      "expected_total": 54.62,
       "expected_value": -0.1119,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2669,9 +2691,9 @@
       "estimator_b": 0.2321,
       "disagreement": 0.33,
       "blend": 0.3971,
-      "mc_se": 0.00643,
-      "expected_margin": 1.99,
-      "expected_total": 49.81,
+      "mc_se": 0.00642,
+      "expected_margin": 1.95,
+      "expected_total": 49.47,
       "expected_value": -0.009,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2681,9 +2703,9 @@
       "estimator_b": 0.6352,
       "disagreement": 0.2023,
       "blend": 0.7364,
-      "mc_se": 0.00537,
-      "expected_margin": 11.91,
-      "expected_total": 203.23,
+      "mc_se": 0.00532,
+      "expected_margin": 11.98,
+      "expected_total": 203.22,
       "expected_value": -0.0364,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2693,46 +2715,46 @@
       "estimator_b": 0.6898,
       "disagreement": 0.6898,
       "blend": 0.3449,
-      "mc_se": 0.00017,
-      "expected_margin": -66.08,
-      "expected_total": 141.41,
+      "mc_se": 0.0,
+      "expected_margin": -66.07,
+      "expected_total": 141.43,
       "expected_value": -0.5283,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
       "game_id": "ESPN-401874418",
       "estimator_a": 0.3066,
-      "estimator_b": 0.2842,
-      "disagreement": 0.0224,
-      "blend": 0.2954,
-      "mc_se": 0.00615,
-      "expected_margin": -6.07,
-      "expected_total": 94.72,
-      "expected_value": 0.2049,
+      "estimator_b": 0.3362,
+      "disagreement": 0.0296,
+      "blend": 0.3214,
+      "mc_se": 0.00612,
+      "expected_margin": -6.39,
+      "expected_total": 94.59,
+      "expected_value": 0.1258,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
       "game_id": "ESPN-401874419",
       "estimator_a": 0.7166,
-      "estimator_b": 0.6196,
-      "disagreement": 0.097,
-      "blend": 0.6681,
-      "mc_se": 0.00605,
-      "expected_margin": 7.15,
-      "expected_total": 101.76,
-      "expected_value": -0.0757,
+      "estimator_b": 0.4662,
+      "disagreement": 0.2504,
+      "blend": 0.5914,
+      "mc_se": 0.00607,
+      "expected_margin": 6.78,
+      "expected_total": 101.65,
+      "expected_value": 0.1392,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
       "game_id": "ESPN-401874420",
       "estimator_a": 0.7207,
-      "estimator_b": 0.4038,
-      "disagreement": 0.3169,
-      "blend": 0.5622,
-      "mc_se": 0.00601,
-      "expected_margin": 7.18,
-      "expected_total": 91.19,
-      "expected_value": -0.2623,
+      "estimator_b": 0.3986,
+      "disagreement": 0.3221,
+      "blend": 0.5596,
+      "mc_se": 0.00607,
+      "expected_margin": 6.92,
+      "expected_total": 90.65,
+      "expected_value": -0.2695,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
     {
@@ -2741,9 +2763,9 @@
       "estimator_b": 0.5884,
       "disagreement": 0.0011,
       "blend": 0.5879,
-      "mc_se": 0.0064,
-      "expected_margin": 2.57,
-      "expected_total": 80.94,
+      "mc_se": 0.00639,
+      "expected_margin": 2.83,
+      "expected_total": 80.89,
       "expected_value": 0.0667,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2753,9 +2775,9 @@
       "estimator_b": 0.5416,
       "disagreement": 0.0105,
       "blend": 0.5469,
-      "mc_se": 0.00644,
-      "expected_margin": 1.26,
-      "expected_total": 105.91,
+      "mc_se": 0.00643,
+      "expected_margin": 1.51,
+      "expected_total": 106.26,
       "expected_value": -0.0502,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2765,9 +2787,9 @@
       "estimator_b": 0.5988,
       "disagreement": 0.1895,
       "blend": 0.504,
-      "mc_se": 0.00638,
-      "expected_margin": -2.89,
-      "expected_total": 88.95,
+      "mc_se": 0.0064,
+      "expected_margin": -2.75,
+      "expected_total": 88.54,
       "expected_value": 0.171,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2777,9 +2799,9 @@
       "estimator_b": 0.4896,
       "disagreement": 0.0999,
       "blend": 0.4396,
-      "mc_se": 0.00633,
-      "expected_margin": -3.29,
-      "expected_total": 88.58,
+      "mc_se": 0.00635,
+      "expected_margin": -3.6,
+      "expected_total": 88.28,
       "expected_value": 0.0229,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2789,9 +2811,9 @@
       "estimator_b": 0.5312,
       "disagreement": 0.1406,
       "blend": 0.4609,
-      "mc_se": 0.00638,
-      "expected_margin": -3.04,
-      "expected_total": 84.88,
+      "mc_se": 0.00634,
+      "expected_margin": -3.49,
+      "expected_total": 84.89,
       "expected_value": -0.1163,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2801,9 +2823,9 @@
       "estimator_b": 0.4584,
       "disagreement": 0.3024,
       "blend": 0.6096,
-      "mc_se": 0.00592,
-      "expected_margin": 8.33,
-      "expected_total": 84.84,
+      "mc_se": 0.00588,
+      "expected_margin": 8.44,
+      "expected_total": 85.05,
       "expected_value": 0.1726,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2813,9 +2835,9 @@
       "estimator_b": 0.5,
       "disagreement": 0.1806,
       "blend": 0.5903,
-      "mc_se": 0.00621,
-      "expected_margin": 5.53,
-      "expected_total": 84.66,
+      "mc_se": 0.00619,
+      "expected_margin": 5.6,
+      "expected_total": 85.15,
       "expected_value": -0.1078,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2825,9 +2847,9 @@
       "estimator_b": 0.5676,
       "disagreement": 0.1217,
       "blend": 0.6285,
-      "mc_se": 0.00616,
-      "expected_margin": 5.84,
-      "expected_total": 83.45,
+      "mc_se": 0.00617,
+      "expected_margin": 5.96,
+      "expected_total": 83.28,
       "expected_value": -0.0179,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2837,9 +2859,9 @@
       "estimator_b": 0.6508,
       "disagreement": 0.1038,
       "blend": 0.7027,
-      "mc_se": 0.00588,
-      "expected_margin": 8.19,
-      "expected_total": 72.0,
+      "mc_se": 0.00598,
+      "expected_margin": 7.79,
+      "expected_total": 72.15,
       "expected_value": 0.0757,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2849,9 +2871,9 @@
       "estimator_b": 0.3908,
       "disagreement": 0.2064,
       "blend": 0.494,
-      "mc_se": 0.0064,
-      "expected_margin": 2.69,
-      "expected_total": 93.35,
+      "mc_se": 0.00638,
+      "expected_margin": 2.97,
+      "expected_total": 93.67,
       "expected_value": -0.2184,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -2862,8 +2884,8 @@
       "disagreement": 0.2392,
       "blend": 0.8799,
       "mc_se": 0.00097,
-      "expected_margin": 39.84,
-      "expected_total": 139.46,
+      "expected_margin": 39.73,
+      "expected_total": 139.52,
       "expected_value": 0.3225,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     }
@@ -3107,6 +3129,22 @@
       "settlement_stamp": null,
       "entry_reasoning": "Buy YES on CHA at $0.34: model 0.244 (home 0.756) vs market 0.351 after fees (EV -0.107); estimators A=0.719 B=0.793, disagreement 0.074; luck_z +0.32; 0.25 unit (Low confidence); pick hash 108d11f7d47fd3d0 published before tip.",
       "hash": "82d5262268228429e1713cf2fadf565a93dd770ac2d102334259136f06eb9922",
+      "demo_simulated": false
+    },
+    {
+      "game_id": "ESPN-401874419",
+      "market": "KXNCAAFGAME-26DEC26ILLUNC-UNC",
+      "side": "yes",
+      "price": 0.435,
+      "stake_usd": 2.17,
+      "units": 0.25,
+      "confidence": "Low",
+      "gates_passed": 8,
+      "outcome": "open",
+      "pnl_usd": null,
+      "settlement_stamp": null,
+      "entry_reasoning": "Buy YES on UNC at $0.43: model 0.591 (home 0.591) vs market 0.452 after fees (EV +0.139); estimators A=0.717 B=0.466, disagreement 0.250; luck_z +2.24; 0.25 unit (Low confidence); pick hash 6a54e5d9ac8d22fb published before tip.",
+      "hash": "0a97c74ffcbf83f9d9c24fb6bf33630701d1ce50ff5eea7c98431db87539fb1a",
       "demo_simulated": false
     }
   ],
@@ -3851,27 +3889,27 @@
     "rho_adjusted": 0.2504432881239471,
     "rho": 0.1,
     "note": "Naive product assumes independence; rho-adjusted accounts for measured leg correlation.",
-    "generated_at": 1798318908.417392,
+    "generated_at": 1798320683.6082644,
     "projection_only": true
   },
   "exchange": {
     "balance_ok": true,
     "positions_ok": true,
-    "balance_dollars": "10356.1185",
-    "portfolio_value_dollars": "4117.2481",
+    "balance_dollars": "10411.3269",
+    "portfolio_value_dollars": "4028.5842",
     "open_event_positions": 100,
-    "open_exposure_usd": 4164.08,
+    "open_exposure_usd": 4150.07,
     "realized_pnl_usd": -5.07,
-    "fees_paid_usd": 150.27,
+    "fees_paid_usd": 150.85,
     "top_events": [
+      "KXHIGHLAX-26DEC27",
+      "KXHIGHAUS-26DEC27",
+      "KXHIGHCHI-26DEC27",
+      "KXHIGHTATL-26DEC27",
+      "KXHIGHMIA-26DEC27",
+      "KXHIGHPHIL-26DEC27",
       "KXNBAGAME-26DEC27CHAMIA",
-      "KXNBAGAME-26DEC26INDUTA",
-      "KXNFLGAME-27JAN03INDCLE",
-      "KXNFLSPREAD-26DEC27JACDAL",
-      "KXNFLTOTAL-26DEC27ARINO",
-      "KXNFLTOTAL-26DEC27CARPIT",
-      "KXNBAGAME-26DEC27MEMLAL",
-      "KXNCAAFGAME-26DEC26MRSHCMU"
+      "KXNBAGAME-26DEC26INDUTA"
     ]
   },
   "execution_proof": {
@@ -4312,15 +4350,15 @@
   "ranked_event_types": [
     {
       "event_type": "sports_full_game",
-      "trades": 15,
+      "trades": 16,
       "pnl_usd": -2.39,
-      "roi": -0.049
+      "roi": -0.0469
     }
   ],
   "gate_evaluations": [
     {
       "event_id": "ESPN-401910189",
-      "evaluated_at": 1798318907.3272386,
+      "evaluated_at": 1798320682.6205153,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4337,13 +4375,13 @@
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.2276 A=0.504 B=0.276",
+          "evidence": "disagreement=0.2198 A=0.504 B=0.284",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0574 min_edge=0.03",
+          "evidence": "EV=-0.0686 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -4367,13 +4405,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=15850 min=25; price=$0.43 floor=$0.05",
+          "evidence": "book depth=21461 min=25; price=$0.45 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=1.33 min=1.0",
+          "evidence": "reward:risk=1.25 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -4389,20 +4427,20 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.228, EV=-0.057, luck_z=-1.12",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.220, EV=-0.069, luck_z=-1.12",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC26INDUTA-UTA",
       "yes_team": "UTAH",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.3898,
-      "model_prob_home": 0.3898,
-      "market_price": 0.43,
-      "expected_value": -0.0574
+      "model_prob": 0.3937,
+      "model_prob_home": 0.3937,
+      "market_price": 0.445,
+      "expected_value": -0.0686
     },
     {
       "event_id": "ESPN-401910188",
-      "evaluated_at": 1798318907.342601,
+      "evaluated_at": 1798320682.6335711,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4413,7 +4451,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0060 n=6000",
+          "evidence": "SE=0.0061 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -4449,7 +4487,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=46859 min=25; price=$0.27 floor=$0.05",
+          "evidence": "book depth=62397 min=25; price=$0.27 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -4484,7 +4522,7 @@
     },
     {
       "event_id": "ESPN-401873145",
-      "evaluated_at": 1798318907.3580275,
+      "evaluated_at": 1798320682.6466923,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4501,13 +4539,13 @@
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.3563 A=0.466 B=0.110",
+          "evidence": "disagreement=0.3615 A=0.466 B=0.105",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0821 min_edge=0.03",
+          "evidence": "EV=0.0899 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -4531,13 +4569,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=1288586 min=25; price=$0.20 floor=$0.05",
+          "evidence": "book depth=1314384 min=25; price=$0.18 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=4.13 min=1.0",
+          "evidence": "reward:risk=4.41 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -4553,20 +4591,20 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.356, EV=+0.082, luck_z=-0.56",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.361, EV=+0.090, luck_z=-0.56",
       "league": "NFL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC26CININD-IND",
       "yes_team": "IND",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.2881,
-      "model_prob_home": 0.2881,
-      "market_price": 0.195,
-      "expected_value": 0.0821
+      "model_prob": 0.2855,
+      "model_prob_home": 0.2855,
+      "market_price": 0.185,
+      "expected_value": 0.0899
     },
     {
       "event_id": "ESPN-401873144",
-      "evaluated_at": 1798318907.3733811,
+      "evaluated_at": 1798320682.6598365,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4613,7 +4651,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=669290 min=25; price=$0.41 floor=$0.05",
+          "evidence": "book depth=673629 min=25; price=$0.41 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -4648,7 +4686,7 @@
     },
     {
       "event_id": "ESPN-401873146",
-      "evaluated_at": 1798318907.3888023,
+      "evaluated_at": 1798320682.6731198,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4659,7 +4697,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0065 n=6000",
+          "evidence": "SE=0.0064 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -4695,7 +4733,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=255263 min=25; price=$0.61 floor=$0.05",
+          "evidence": "book depth=260460 min=25; price=$0.61 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -4730,7 +4768,7 @@
     },
     {
       "event_id": "ESPN-401873148",
-      "evaluated_at": 1798318907.4041414,
+      "evaluated_at": 1798320682.6862245,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4741,7 +4779,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0060 n=6000",
+          "evidence": "SE=0.0061 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -4812,7 +4850,7 @@
     },
     {
       "event_id": "ESPN-401873149",
-      "evaluated_at": 1798318907.4194982,
+      "evaluated_at": 1798320682.7021422,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4859,7 +4897,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=499089 min=25; price=$0.40 floor=$0.05",
+          "evidence": "book depth=503898 min=25; price=$0.40 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -4894,7 +4932,7 @@
     },
     {
       "event_id": "ESPN-401873150",
-      "evaluated_at": 1798318907.434922,
+      "evaluated_at": 1798320682.7153332,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4976,7 +5014,7 @@
     },
     {
       "event_id": "ESPN-401873151",
-      "evaluated_at": 1798318907.4502516,
+      "evaluated_at": 1798320682.7283533,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -4993,13 +5031,13 @@
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.2397 A=0.579 B=0.339",
+          "evidence": "disagreement=0.2371 A=0.579 B=0.341",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.1285 min_edge=0.03",
+          "evidence": "EV=-0.1322 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -5023,13 +5061,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=1534775 min=25; price=$0.57 floor=$0.05",
+          "evidence": "book depth=1558907 min=25; price=$0.57 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": false,
-          "evidence": "reward:risk=0.75 min=1.0",
+          "evidence": "reward:risk=0.74 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -5045,20 +5083,20 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.240, EV=-0.129, luck_z=-0.65",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.237, EV=-0.132, luck_z=-0.65",
       "league": "NFL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27NENYJ-NYJ",
       "yes_team": "NYJ",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.4587,
-      "model_prob_home": 0.4587,
-      "market_price": 0.57,
-      "expected_value": -0.1285
+      "model_prob": 0.46,
+      "model_prob_home": 0.46,
+      "market_price": 0.575,
+      "expected_value": -0.1322
     },
     {
       "event_id": "ESPN-401873152",
-      "evaluated_at": 1798318907.4655924,
+      "evaluated_at": 1798320682.741333,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5140,7 +5178,7 @@
     },
     {
       "event_id": "ESPN-401873153",
-      "evaluated_at": 1798318907.481,
+      "evaluated_at": 1798320682.754381,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5187,7 +5225,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=2084144 min=25; price=$0.59 floor=$0.05",
+          "evidence": "book depth=2097091 min=25; price=$0.59 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -5222,7 +5260,7 @@
     },
     {
       "event_id": "ESPN-401874320",
-      "evaluated_at": 1798318907.4960847,
+      "evaluated_at": 1798320682.7669375,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5233,7 +5271,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0054 n=6000",
+          "evidence": "SE=0.0053 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -5304,7 +5342,7 @@
     },
     {
       "event_id": "ESPN-401874342",
-      "evaluated_at": 1798318907.5110955,
+      "evaluated_at": 1798320682.7794652,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5315,7 +5353,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0002 n=6000",
+          "evidence": "SE=0.0000 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -5351,7 +5389,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=2918942 min=25; price=$0.86 floor=$0.05",
+          "evidence": "book depth=2925983 min=25; price=$0.86 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -5386,7 +5424,7 @@
     },
     {
       "event_id": "ESPN-401874418",
-      "evaluated_at": 1798318907.5264475,
+      "evaluated_at": 1798320682.7948895,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5397,19 +5435,19 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0062 n=6000",
+          "evidence": "SE=0.0061 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
           "gate": "estimator_agreement",
           "passed": true,
-          "evidence": "disagreement=0.0224 A=0.307 B=0.284",
+          "evidence": "disagreement=0.0296 A=0.307 B=0.336",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.2049 min_edge=0.03",
+          "evidence": "EV=0.1258 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -5433,13 +5471,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=272928 min=25; price=$0.09 floor=$0.05",
+          "evidence": "book depth=294752 min=25; price=$0.18 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=10.76 min=1.0",
+          "evidence": "reward:risk=4.41 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -5455,20 +5493,20 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "10/10 gates passed (100% vs required 75%); disagreement=0.022, EV=+0.205, luck_z=+1.61",
+      "decision_reasoning": "10/10 gates passed (100% vs required 75%); disagreement=0.030, EV=+0.126, luck_z=+1.61",
       "league": "NCAA_FOOTBALL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNCAAFGAME-26DEC26JMUPITT-PITT",
       "yes_team": "PITT",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.2954,
-      "model_prob_home": 0.2954,
-      "market_price": 0.085,
-      "expected_value": 0.2049
+      "model_prob": 0.3214,
+      "model_prob_home": 0.3214,
+      "market_price": 0.185,
+      "expected_value": 0.1258
     },
     {
       "event_id": "ESPN-401874419",
-      "evaluated_at": 1798318907.54174,
+      "evaluated_at": 1798320682.8078876,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5479,19 +5517,19 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0060 n=6000",
+          "evidence": "SE=0.0061 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.0970 A=0.717 B=0.620",
+          "evidence": "disagreement=0.2504 A=0.717 B=0.466",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
-          "passed": false,
-          "evidence": "EV=-0.0757 min_edge=0.03",
+          "passed": true,
+          "evidence": "EV=0.1392 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -5515,13 +5553,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=56043 min=25; price=$0.73 floor=$0.05",
+          "evidence": "book depth=81065 min=25; price=$0.43 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
-          "passed": false,
-          "evidence": "reward:risk=0.37 min=1.0",
+          "passed": true,
+          "evidence": "reward:risk=1.30 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -5531,26 +5569,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 6,
+      "passed_count": 8,
       "total_gates": 10,
-      "pass_fraction": 0.6,
+      "pass_fraction": 0.8,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.097, EV=-0.076, luck_z=+2.24",
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.250, EV=+0.139, luck_z=+2.24",
       "league": "NCAA_FOOTBALL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNCAAFGAME-26DEC26ILLUNC-UNC",
       "yes_team": "UNC",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.6681,
-      "model_prob_home": 0.6681,
-      "market_price": 0.73,
-      "expected_value": -0.0757
+      "model_prob": 0.5914,
+      "model_prob_home": 0.5914,
+      "market_price": 0.435,
+      "expected_value": 0.1392
     },
     {
       "event_id": "ESPN-401874420",
-      "evaluated_at": 1798318907.5570076,
+      "evaluated_at": 1798320683.0058806,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5561,19 +5599,19 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0060 n=6000",
+          "evidence": "SE=0.0061 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.3169 A=0.721 B=0.404",
+          "evidence": "disagreement=0.3221 A=0.721 B=0.399",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.2623 min_edge=0.03",
+          "evidence": "EV=-0.2695 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -5597,13 +5635,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=19276 min=25; price=$0.69 floor=$0.05",
+          "evidence": "book depth=25017 min=25; price=$0.69 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": false,
-          "evidence": "reward:risk=0.46 min=1.0",
+          "evidence": "reward:risk=0.44 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -5619,20 +5657,20 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.317, EV=-0.262, luck_z=+4.90",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.322, EV=-0.269, luck_z=+4.90",
       "league": "NCAA_FOOTBALL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNCAAFGAME-26DEC26MRSHCMU-MRSH",
       "yes_team": "MRSH",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.4378,
-      "model_prob_home": 0.5622,
-      "market_price": 0.685,
-      "expected_value": -0.2623
+      "model_prob": 0.4404,
+      "model_prob_home": 0.5596,
+      "market_price": 0.695,
+      "expected_value": -0.2695
     },
     {
       "event_id": "ESPN-401915453",
-      "evaluated_at": 1798318907.572281,
+      "evaluated_at": 1798320683.0188963,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5714,7 +5752,7 @@
     },
     {
       "event_id": "ESPN-401874423",
-      "evaluated_at": 1798318907.5874093,
+      "evaluated_at": 1798320683.0317657,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5796,7 +5834,7 @@
     },
     {
       "event_id": "ESPN-401874427",
-      "evaluated_at": 1798318907.6026506,
+      "evaluated_at": 1798320683.0450578,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5878,7 +5916,7 @@
     },
     {
       "event_id": "ESPN-401874425",
-      "evaluated_at": 1798318907.6178021,
+      "evaluated_at": 1798320683.0580823,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5960,7 +5998,7 @@
     },
     {
       "event_id": "ESPN-401874428",
-      "evaluated_at": 1798318907.6330242,
+      "evaluated_at": 1798320683.071006,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -5971,7 +6009,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0064 n=6000",
+          "evidence": "SE=0.0063 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -6042,7 +6080,7 @@
     },
     {
       "event_id": "ESPN-401874429",
-      "evaluated_at": 1798318907.6489086,
+      "evaluated_at": 1798320683.0848138,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -6124,7 +6162,7 @@
     },
     {
       "event_id": "ESPN-401874430",
-      "evaluated_at": 1798318907.6640098,
+      "evaluated_at": 1798320683.0981126,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -6206,7 +6244,7 @@
     },
     {
       "event_id": "ESPN-401874396",
-      "evaluated_at": 1798318907.6793427,
+      "evaluated_at": 1798320683.1108327,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -6288,7 +6326,7 @@
     },
     {
       "event_id": "ESPN-401923399",
-      "evaluated_at": 1798318907.6946704,
+      "evaluated_at": 1798320683.1236014,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -6299,7 +6337,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0059 n=6000",
+          "evidence": "SE=0.0060 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -6370,7 +6408,7 @@
     },
     {
       "event_id": "ESPN-401874433",
-      "evaluated_at": 1798318907.7097945,
+      "evaluated_at": 1798320683.1365695,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -6452,7 +6490,7 @@
     },
     {
       "event_id": "ESPN-401912976",
-      "evaluated_at": 1798318907.7249715,
+      "evaluated_at": 1798320683.1491568,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -6587,30 +6625,30 @@
   ],
   "suggestions": [
     {
-      "id": "sug-1798318908-gate",
+      "id": "sug-1798320683-gate",
       "idea": "Tighten or re-threshold gate 'estimator_agreement' (fails most often: 38x)",
       "rationale": "Most-failed gate is the binding constraint on trade flow.",
       "status": "implemented-candidate",
-      "created_at": 1798318908.4177468,
+      "created_at": 1798320683.608732,
       "test": {
-        "suggestion_id": "sug-1798318908-gate",
-        "evidence_trades": 27,
+        "suggestion_id": "sug-1798320683-gate",
+        "evidence_trades": 28,
         "verdict": "keep",
-        "tested_at": 1798318908.4178061,
+        "tested_at": 1798320683.608797,
         "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
       }
     },
     {
-      "id": "sug-1798318908-sports_full_game",
-      "idea": "Remove or down-weight event type 'sports_full_game' (ROI -4.9%)",
+      "id": "sug-1798320683-sports_full_game",
+      "idea": "Remove or down-weight event type 'sports_full_game' (ROI -4.7%)",
       "rationale": "Negative ROI after fees over >= 3 trades.",
       "status": "implemented-candidate",
-      "created_at": 1798318908.4178033,
+      "created_at": 1798320683.608794,
       "test": {
-        "suggestion_id": "sug-1798318908-sports_full_game",
-        "evidence_trades": 27,
+        "suggestion_id": "sug-1798320683-sports_full_game",
+        "evidence_trades": 28,
         "verdict": "keep",
-        "tested_at": 1798318908.4178069,
+        "tested_at": 1798320683.6087983,
         "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
       }
     }
@@ -10101,6 +10139,125 @@
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
       "logged_at": 1798318907.694682
+    },
+    {
+      "area": "official_data_refresh",
+      "issue": "One or more official sources were unreachable or unverified; seed fallback used.",
+      "impact": "Freshness/provenance gate blocks dependent trades on this run.",
+      "mitigation_or_next_step": "Re-run the refresh job; check source URLs and egress.",
+      "logged_at": 1798320583.4035013
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798320664.2779064
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798320672.9185536
+    },
+    {
+      "area": "market_slate",
+      "issue": "Live demo slate built: 27 priced games from Kalshi demo + ESPN",
+      "impact": "Trades are evaluated on real demo markets with real official inputs.",
+      "mitigation_or_next_step": "Series coverage is logged per league in the live slate file.",
+      "logged_at": 1798320682.6071591
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401910189 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.6205306
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401910188 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.6335847
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873145 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.6467044
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873144 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.6598482
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873149 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.7021573
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873150 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.7153456
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873152 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.7413433
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874418 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320682.7949018
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401915453 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320683.0189075
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874423 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320683.0317774
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874427 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320683.0450702
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874429 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320683.084827
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401923399 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798320683.123613
     }
   ],
   "questions": [
@@ -10119,7 +10276,7 @@
   ],
   "injuries": {
     "revision_time": null,
-    "retrieval_time": 1798318814.2707517,
+    "retrieval_time": 1798320583.4006405,
     "players": [
       {
         "name": "J. Tatum",
@@ -10387,12 +10544,19 @@
         "revision_time": null,
         "retrieval_time": 1798318814.2707517,
         "stored_at": 1798318814.2712367
+      },
+      {
+        "sha256": "c10b2cfa4f57f0995afcefeeb06c60366c2b43727a07d060dcb588de134b3f40",
+        "bytes": 6905,
+        "revision_time": null,
+        "retrieval_time": 1798320583.4006405,
+        "stored_at": 1798320583.4010797
       }
     ]
   },
   "ledger": {
     "ok": true,
-    "records": 31,
+    "records": 33,
     "reason": "chain intact"
   },
   "time_price": {

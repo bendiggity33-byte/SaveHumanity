@@ -62,6 +62,17 @@ class Config:
     max_market_spread_usd: float = 0.06
     min_market_open_interest: int = 50
     max_event_exposure_fraction: float = 0.20
+    # Edge sanity (a0e84508): audit of the demo ledger found a 2-cent NBA
+    # contract entered with model 26% vs ask 2% (gap 0.24, EV 0.24/contract)
+    # that passed 9/10 gates because EDGE/EV were soft. A gap this large means
+    # the model, not the market, is wrong; sub-10-cent asks carry tick-size
+    # noise (one tick is a 50% move, which trips the 50% hard stop instantly).
+    min_entry_price_usd: float = 0.10
+    max_model_market_gap: float = 0.20
+    # Market-slate (SH-STRAT-005) path: these gates are HARD, i.e. a bet
+    # without a positive, sane, non-noise edge can never be executed even if
+    # 8 of 10 gates pass. The main pipeline keeps hard_gates unchanged.
+    market_hard_gates: tuple = ("PROVENANCE", "RISK_LIMITS", "EDGE_VS_MARKET", "EDGE_EV")
     # simulation
     n_simulations: int = 20_000
     rng_seed: int = 20261225
