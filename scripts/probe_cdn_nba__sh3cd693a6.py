@@ -99,6 +99,13 @@ def probe(url: str, timeout_s: float = 20.0, headers: dict | None = None) -> dic
 def main() -> int:
     today = _dt.date.today()
     results = [{"label": label, **probe(url)} for label, url in candidate_urls(today)]
+    # v2: header variants on the two most promising URLs (undated scoreboard
+    # + YYYY-MMDD dated) — v1 returned 403 everywhere with minimal headers.
+    by_label = {r["label"]: r for r in results}
+    for label in ("scoreboard_today_undated", "scoreboard_today_YYYY-MMDD"):
+        url = by_label[label]["url"]
+        for vname, hdrs in HEADER_VARIANTS.items():
+            results.append({"label": f"{label}__{vname}", **probe(url, headers=hdrs)})
     doc = {
         "probe": "cdn.nba.com candidate endpoints",
         "session": "arena/3cd693a6",
