@@ -1,0 +1,657 @@
+{
+  "generated_at": "2026-12-26T21:21:27.965941+00:00",
+  "session": "arena/c1e62bc3-savehumanity",
+  "auth_probe": {
+    "ran": false,
+    "reason": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not in environment (sandbox cannot list repo secrets; Actions provides them). Read-only check must run in GitHub Actions first."
+  },
+  "ablation": {
+    "n_candidates": 8,
+    "n_settled": 0,
+    "accepted": {
+      "n_settled": 0,
+      "win_rate": null,
+      "mean_pnl_per_contract": null,
+      "roi": null,
+      "se_pnl": null
+    },
+    "rejected_would_have": {
+      "n_settled": 0,
+      "win_rate": null,
+      "mean_pnl_per_contract": null,
+      "roi": null,
+      "se_pnl": null
+    },
+    "gates": [
+      {
+        "gate": "AGREEMENT",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "CONCENTRATION",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "EDGE_EV",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "FRESHNESS",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "INJURY_RISK",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "LIQUIDITY",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "LUCK_BAND",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "PROVENANCE",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "RISK_LIMITS",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      },
+      {
+        "gate": "SAMPLE_MC",
+        "pass": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "fail": {
+          "n_settled": 0,
+          "win_rate": null,
+          "mean_pnl_per_contract": null,
+          "roi": null,
+          "se_pnl": null
+        },
+        "value_per_contract": null,
+        "z": null,
+        "verdict": "INSUFFICIENT_N",
+        "rejected_candidates_blocked": 0
+      }
+    ],
+    "corr_disagreement_abs_error": null,
+    "corr_edge_outcome": null,
+    "tuning_allowed": false,
+    "tuning_note": "settled n = 0 < 30: threshold tuning PROHIBITED (overfitting guard)",
+    "flags": []
+  },
+  "injury_flows": [
+    {
+      "league": "NBA",
+      "periods": 4,
+      "sd_total": 12.0,
+      "hca_points_pinned": 2.576,
+      "expected_home_points_healthy": 99.7,
+      "expected_home_points_injured": 98.59,
+      "expected_away_points_healthy": 100.4,
+      "expected_away_points_injured": 100.4,
+      "pregame_points_cost_home": 1.107,
+      "pregame_points_cost_away": 0.0,
+      "analytic_win_prob_healthy": 0.5621,
+      "analytic_win_prob_injured": 0.5256,
+      "sim_win_prob_healthy": 0.5693,
+      "sim_win_prob_injured": 0.5312,
+      "win_prob_swing_pp_pregame": -3.8,
+      "sim_win_prob_with_ingame_exit_hazard": 0.5305,
+      "win_prob_swing_pp_with_hazard": -3.88,
+      "paired_points_cost_distribution": {
+        "p10": 1.107,
+        "p50": 1.107,
+        "p90": 1.107,
+        "mean": 1.107,
+        "sd": 0.0
+      },
+      "hazard_points_cost_distribution": {
+        "p10": 1.107,
+        "p50": 1.107,
+        "p90": 1.107,
+        "mean": 1.082,
+        "sd": 1.026
+      },
+      "trajectory_healthy_lead_prob": [
+        0.5242,
+        0.5403,
+        0.557,
+        0.5693
+      ],
+      "trajectory_injured_lead_prob": [
+        0.507,
+        0.5165,
+        0.5242,
+        0.5312
+      ],
+      "in_game_exit_prob_per_period": 0.02,
+      "n_sims": 4000,
+      "seed": 20261226,
+      "top_home_exit_risk_player": "Robin Sample 1",
+      "top_away_exit_risk_player": "Sam Placeholder 7",
+      "player_attribution": [
+        {
+          "player": "Robin Sample 1",
+          "player_id": "SEEDP001",
+          "team": "Aurora Aces",
+          "status": "QUESTIONABLE",
+          "minutes_share": 0.26,
+          "points_lost_gross": 7.38,
+          "points_lost_net": 1.107
+        }
+      ],
+      "monte_carlo_se_win_prob": 0.0079,
+      "game_id": "SEED-NBA-20261223-AUR-BAY",
+      "home_team": "Aurora Aces",
+      "away_team": "Bay City Mariners",
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "league": "NBA",
+      "periods": 4,
+      "sd_total": 12.0,
+      "hca_points_pinned": 2.576,
+      "expected_home_points_healthy": 99.4,
+      "expected_home_points_injured": 99.4,
+      "expected_away_points_healthy": 102.2,
+      "expected_away_points_injured": 102.2,
+      "pregame_points_cost_home": 0.0,
+      "pregame_points_cost_away": 0.0,
+      "analytic_win_prob_healthy": 0.4926,
+      "analytic_win_prob_injured": 0.4926,
+      "sim_win_prob_healthy": 0.495,
+      "sim_win_prob_injured": 0.495,
+      "win_prob_swing_pp_pregame": 0.0,
+      "sim_win_prob_with_ingame_exit_hazard": 0.4955,
+      "win_prob_swing_pp_with_hazard": 0.05,
+      "paired_points_cost_distribution": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "hazard_points_cost_distribution": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": -0.024,
+        "sd": 0.99
+      },
+      "trajectory_healthy_lead_prob": [
+        0.4885,
+        0.4988,
+        0.4985,
+        0.495
+      ],
+      "trajectory_injured_lead_prob": [
+        0.4885,
+        0.4988,
+        0.4985,
+        0.495
+      ],
+      "in_game_exit_prob_per_period": 0.02,
+      "n_sims": 4000,
+      "seed": 20261226,
+      "top_home_exit_risk_player": "Drew Example 13",
+      "top_away_exit_risk_player": "Jamie Synthetic 19",
+      "player_attribution": [],
+      "monte_carlo_se_win_prob": 0.0079,
+      "game_id": "SEED-NBA-20261224-CAP-DES",
+      "home_team": "Capital Comets",
+      "away_team": "Desert Vipers",
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "league": "NBA",
+      "periods": 4,
+      "sd_total": 12.0,
+      "hca_points_pinned": 2.576,
+      "expected_home_points_healthy": 99.7,
+      "expected_home_points_injured": 98.59,
+      "expected_away_points_healthy": 100.6,
+      "expected_away_points_injured": 97.04,
+      "pregame_points_cost_home": 1.107,
+      "pregame_points_cost_away": 3.555,
+      "analytic_win_prob_healthy": 0.5556,
+      "analytic_win_prob_injured": 0.6345,
+      "sim_win_prob_healthy": 0.5615,
+      "sim_win_prob_injured": 0.6458,
+      "win_prob_swing_pp_pregame": 8.43,
+      "sim_win_prob_with_ingame_exit_hazard": 0.645,
+      "win_prob_swing_pp_with_hazard": 8.35,
+      "paired_points_cost_distribution": {
+        "p10": -2.448,
+        "p50": -2.448,
+        "p90": -2.448,
+        "mean": -2.448,
+        "sd": 0.0
+      },
+      "hazard_points_cost_distribution": {
+        "p10": -2.448,
+        "p50": -2.448,
+        "p90": -2.448,
+        "mean": -2.449,
+        "sd": 0.961
+      },
+      "trajectory_healthy_lead_prob": [
+        0.5215,
+        0.5363,
+        0.5523,
+        0.5615
+      ],
+      "trajectory_injured_lead_prob": [
+        0.5635,
+        0.5915,
+        0.616,
+        0.6458
+      ],
+      "in_game_exit_prob_per_period": 0.02,
+      "n_sims": 4000,
+      "seed": 20261226,
+      "top_home_exit_risk_player": "Robin Sample 1",
+      "top_away_exit_risk_player": "Casey Armchair 26",
+      "player_attribution": [
+        {
+          "player": "Robin Sample 1",
+          "player_id": "SEEDP001",
+          "team": "Aurora Aces",
+          "status": "QUESTIONABLE",
+          "minutes_share": 0.26,
+          "points_lost_gross": 7.38,
+          "points_lost_net": 1.107
+        },
+        {
+          "player": "Jamie Example 25",
+          "player_id": "SEEDP025",
+          "team": "Empire Statesmen",
+          "status": "OUT",
+          "minutes_share": 0.26,
+          "points_lost_gross": 23.7,
+          "points_lost_net": 3.555
+        }
+      ],
+      "monte_carlo_se_win_prob": 0.0076,
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "home_team": "Aurora Aces",
+      "away_team": "Empire Statesmen",
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "league": "NBA",
+      "periods": 4,
+      "sd_total": 12.0,
+      "hca_points_pinned": 2.576,
+      "expected_home_points_healthy": 100.0,
+      "expected_home_points_injured": 100.0,
+      "expected_away_points_healthy": 92.8,
+      "expected_away_points_injured": 92.8,
+      "pregame_points_cost_home": 0.0,
+      "pregame_points_cost_away": 0.0,
+      "analytic_win_prob_healthy": 0.7924,
+      "analytic_win_prob_injured": 0.7924,
+      "sim_win_prob_healthy": 0.7945,
+      "sim_win_prob_injured": 0.7945,
+      "win_prob_swing_pp_pregame": 0.0,
+      "sim_win_prob_with_ingame_exit_hazard": 0.7937,
+      "win_prob_swing_pp_with_hazard": -0.08,
+      "paired_points_cost_distribution": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "hazard_points_cost_distribution": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.015,
+        "sd": 0.991
+      },
+      "trajectory_healthy_lead_prob": [
+        0.6478,
+        0.7115,
+        0.7515,
+        0.7945
+      ],
+      "trajectory_injured_lead_prob": [
+        0.6478,
+        0.7115,
+        0.7515,
+        0.7945
+      ],
+      "in_game_exit_prob_per_period": 0.02,
+      "n_sims": 4000,
+      "seed": 20261226,
+      "top_home_exit_risk_player": "Jordan Armchair 31",
+      "top_away_exit_risk_player": "Alex Demo 37",
+      "player_attribution": [],
+      "monte_carlo_se_win_prob": 0.0064,
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "home_team": "Harbor City Tides",
+      "away_team": "Lakeside Otters",
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "league": "NCAA Men's Basketball",
+      "periods": 2,
+      "sd_total": 11.0,
+      "hca_points_pinned": 2.362,
+      "expected_home_points_healthy": 65.6,
+      "expected_home_points_injured": 65.6,
+      "expected_away_points_healthy": 60.8,
+      "expected_away_points_injured": 60.8,
+      "pregame_points_cost_home": 0.0,
+      "pregame_points_cost_away": 0.0,
+      "analytic_win_prob_healthy": 0.7425,
+      "analytic_win_prob_injured": 0.7425,
+      "sim_win_prob_healthy": 0.735,
+      "sim_win_prob_injured": 0.735,
+      "win_prob_swing_pp_pregame": 0.0,
+      "sim_win_prob_with_ingame_exit_hazard": 0.7332,
+      "win_prob_swing_pp_with_hazard": -0.18,
+      "paired_points_cost_distribution": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "hazard_points_cost_distribution": {
+        "p10": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 0.022,
+        "sd": 0.583
+      },
+      "trajectory_healthy_lead_prob": [
+        0.6667,
+        0.735
+      ],
+      "trajectory_injured_lead_prob": [
+        0.6667,
+        0.735
+      ],
+      "in_game_exit_prob_per_period": 0.02,
+      "n_sims": 4000,
+      "seed": 20261226,
+      "top_home_exit_risk_player": "Riley Mock 49",
+      "top_away_exit_risk_player": "Morgan Synthetic 55",
+      "player_attribution": [],
+      "monte_carlo_se_win_prob": 0.007,
+      "game_id": "SEED-NCAA-20261228-GLK-PAC",
+      "home_team": "Great Lakes Whitecaps",
+      "away_team": "Pacific Current",
+      "source": "SEED_SYNTHETIC"
+    }
+  ],
+  "projection_surface": [
+    {
+      "game_id": "SEED-NBA-20261223-AUR-BAY",
+      "home_win_prob_injured": 0.5312,
+      "swing_pp": -3.8,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "game_id": "SEED-NBA-20261224-CAP-DES",
+      "home_win_prob_injured": 0.495,
+      "swing_pp": 0.0,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "home_win_prob_injured": 0.6458,
+      "swing_pp": 8.43,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "home_win_prob_injured": 0.7945,
+      "swing_pp": 0.0,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "game_id": "SEED-NCAA-20261228-GLK-PAC",
+      "home_win_prob_injured": 0.735,
+      "swing_pp": 0.0,
+      "source": "SEED_SYNTHETIC"
+    }
+  ],
+  "bet_surface": [
+    {
+      "id": 1,
+      "ticker": "KXNRA-SEED-AUREMP-AUR",
+      "decision": "REJECT",
+      "units": 0,
+      "price_usd": 0.58,
+      "gates_passed": 7,
+      "gates_total": 10
+    },
+    {
+      "id": 2,
+      "ticker": "KXNRA-SEEDP001-PROP",
+      "decision": "REJECT",
+      "units": 0,
+      "price_usd": 0.51,
+      "gates_passed": 6,
+      "gates_total": 10
+    },
+    {
+      "id": 3,
+      "ticker": "KXNRA-SEEDP002-PROP",
+      "decision": "REJECT",
+      "units": 0.25,
+      "price_usd": 0.51,
+      "gates_passed": 7,
+      "gates_total": 10
+    },
+    {
+      "id": 4,
+      "ticker": "KXNRA-SEEDP025-PROP",
+      "decision": "REJECT",
+      "units": 0,
+      "price_usd": 0.51,
+      "gates_passed": 6,
+      "gates_total": 10
+    },
+    {
+      "id": 5,
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "decision": "REJECT",
+      "units": 0.25,
+      "price_usd": 0.51,
+      "gates_passed": 7,
+      "gates_total": 10
+    },
+    {
+      "id": 6,
+      "ticker": "KXNFL-SEED-MTNSUM-MTN",
+      "decision": "REJECT",
+      "units": 0,
+      "price_usd": 0.61,
+      "gates_passed": 5,
+      "gates_total": 10
+    },
+    {
+      "id": 7,
+      "ticker": "KXNRA-SEED-HARLAK-HAR",
+      "decision": "REJECT",
+      "units": 0.25,
+      "price_usd": 0.47,
+      "gates_passed": 6,
+      "gates_total": 10
+    },
+    {
+      "id": 8,
+      "ticker": "KXNCAAM-SEED-GLKPA",
+      "decision": "REJECT",
+      "units": 0,
+      "price_usd": 0.66,
+      "gates_passed": 6,
+      "gates_total": 10
+    }
+  ],
+  "report": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh-9b66e75792f4dc62.md"
+}

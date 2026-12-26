@@ -1,0 +1,3 @@
+artifacts/*.db
+artifacts/root/
+__pycache__/
