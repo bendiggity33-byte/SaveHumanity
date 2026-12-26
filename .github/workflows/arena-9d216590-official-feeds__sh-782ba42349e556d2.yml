@@ -1,0 +1,58 @@
+name: arena 9d216590 — NFL/NCAA official-feed verification
+
+# Branch-local, GET-only public feed evidence.  This workflow has no Kalshi
+# credentials and no order, cancellation, portfolio, database, or shared-output
+# step.  The narrow push trigger also registers a newly added workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/9d216590-savehumanity"]
+    paths:
+      - ".github/workflows/arena-9d216590-official-feeds__sh-782ba42349e556d2.yml"
+      - "research/arena-9d216590_official_feeds/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arena-9d216590-official-feeds
+  cancel-in-progress: false
+
+jobs:
+  verify-feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install isolated test dependency
+        run: python3 -m pip install --disable-pip-version-check pytest
+      - name: Offline feed parser and safety tests
+        run: python3 -m pytest research/arena-9d216590_official_feeds/tests/test_official_feed_research__sh-e258b63dbc39b4dd.py -q
+      - name: Live GET-only NFL/NCAA feed evidence
+        run: |
+          python3 research/arena-9d216590_official_feeds/official_feed_research__sh-10ac657f3b790da0.py \
+            --mode live \
+            --output-dir research/arena-9d216590_official_feeds/artifacts
+      - name: Upload branch-local evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-9d216590-official-feed-evidence
+          path: research/arena-9d216590_official_feeds/artifacts
+          if-no-files-found: warn
+      - name: Commit only this session's feed evidence
+        if: always()
+        run: |
+          git config user.name "arena-9d216590-bot"
+          git config user.email "arena-9d216590-bot@users.noreply.github.com"
+          git add -- research/arena-9d216590_official_feeds/artifacts
+          if git diff --cached --quiet; then
+            echo "No branch-local feed evidence changes."
+            exit 0
+          fi
+          git commit -m "NFL NCAA feed evidence arena/9d216590 [skip ci]"
+          git pull --rebase -q origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
