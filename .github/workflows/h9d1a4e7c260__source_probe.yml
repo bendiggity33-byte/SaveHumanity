@@ -2,6 +2,11 @@ name: Probe official source reachability
 
 on:
   workflow_dispatch:
+    inputs:
+      cancel_probe_orders:
+        description: "Cancel RESTING demo orders matching the probe signature (1 contract @ 1c)"
+        type: boolean
+        default: false
   schedule:
     - cron: "0 5 * * *"
 
@@ -49,11 +54,19 @@ jobs:
           Path("data/h1c0ffee1234__market_sample.json").write_text(json.dumps(out, indent=2))
           print(json.dumps({k: v for k, v in out.items() if k != "sample_markets"}, indent=2)[:3000])
           PY2
+      - name: Demo order hygiene (dry run unless cancel_probe_orders=true; never places orders)
+        run: |
+          if [ "${{ inputs.cancel_probe_orders }}" = "true" ]; then
+            python scripts/cancel_probe_orders.py --execute
+          else
+            python scripts/cancel_probe_orders.py
+          fi
       - name: Commit probe results
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data
+          git add data/order_hygiene 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "data(probe): source reachability + market shapes $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             if git push; then echo "pushed"; else
