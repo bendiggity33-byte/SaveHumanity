@@ -300,7 +300,18 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
         summary["price_move_scan"] = move_diag
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
-    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"]})
+    # DB-size guard (session sh20e0bddf): duplicate-tick compaction + prune +
+    # VACUUM keeps data/savehumanity.db under GitHub's 100MiB committed-file
+    # limit (at 99.76MiB every artifact push was rejected). Self-healing here
+    # so scheduled cycles recover without operator action.
+    try:
+        from .price_tracker import maybe_compact_db
+        _db_file = conn.execute("PRAGMA database_list").fetchone()[2]
+        summary["db_compaction"] = maybe_compact_db(conn, _db_file)
+    except Exception as e:
+        summary["errors"].append(f"db compaction: {e}")
+    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"],
+                                       "db_compaction": summary.get("db_compaction")})
     from .ids import write_registry
     write_registry(Path(artifact_root) if artifact_root else ROOT)
     conn.close()

@@ -1,6 +1,6 @@
 # Official NBA Injury PDF Audit & Consecutive-Report Transitions (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:51:59.579431+00:00`
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:52:56.346733+00:00`
 - **Latest Official Report Revision:** **2026-12-26 04:00 PM ET** (`2026-12-26T21:00:00Z`)
 - **Retrieved At (UTC):** `2026-12-26T21:25:00Z`
 - **Official Source PDF:** [https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_00PM.pdf](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_00PM.pdf)
@@ -77,16 +77,16 @@
 
 | Matchup | Player | Transition | Kalshi Ticker | Pre Mid | Post Mid | Δmid | Coverage Note |
 |---|---|---|---|---|---|---|---|
-| DET@CHI | Essengue, Noa | Questionable→Probable | `KXNBAGAME-26DEC26DETCHI-CHI` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| DET@CHI | Williams, Patrick | Questionable→Out | `KXNBAGAME-26DEC26DETCHI-CHI` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| DET@CHI | Wilson, Caleb | Questionable→Probable | `KXNBAGAME-26DEC26DETCHI-CHI` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| NOP@BKN | Mathurin, Bennedict | Questionable→Available | `KXNBAGAME-26DEC26NOPBKN-NOP` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| NOP@BKN | Matkovic, Karlo | Questionable→Available | `KXNBAGAME-26DEC26NOPBKN-NOP` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| PHX@DAL | Biberovic, Tarik | Questionable→Probable | `KXNBAGAME-26DEC26PHXDAL-DAL` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| PHX@DAL | Lawal, Tobi | Questionable→Doubtful | `KXNBAGAME-26DEC26PHXDAL-DAL` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| PHX@DAL | Marshall, Naji | Questionable→Probable | `KXNBAGAME-26DEC26PHXDAL-DAL` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| POR@WAS | Ayton, Deandre | NOT_LISTED→Available | `KXNBAGAME-26DEC26PORWAS-WAS` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| POR@WAS | Davis, Anthony | Questionable→Out | `KXNBAGAME-26DEC26PORWAS-WAS` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| POR@WAS | George, Kyshawn | Questionable→Out | `KXNBAGAME-26DEC26PORWAS-WAS` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| TOR@ORL | Richardson, Jase | Questionable→Out | `KXNBAGAME-26DEC26TORORL-ORL` | None | None | None | ticks_exist_outside_window (1798247721..1798320082) |
-| CHA@ATL | Allen, Grayson | Questionable→Out | `KXNBAGAME-26DEC26CHAATL-CHA` | None | 0.335 | None | partial_window |
+| DET@CHI | Essengue, Noa | Questionable→Probable | `KXNBAGAME-26DEC26DETCHI-CHI` | None | None | None | ticks_exist_outside_window (1798247721..1798283044) |
+| DET@CHI | Williams, Patrick | Questionable→Out | `KXNBAGAME-26DEC26DETCHI-CHI` | None | None | None | ticks_exist_outside_window (1798247721..1798283044) |
+| DET@CHI | Wilson, Caleb | Questionable→Probable | `KXNBAGAME-26DEC26DETCHI-CHI` | None | None | None | ticks_exist_outside_window (1798247721..1798283044) |
+| NOP@BKN | Mathurin, Bennedict | Questionable→Available | `KXNBAGAME-26DEC26NOPBKN-NOP` | None | None | None | ticks_exist_outside_window (1798247721..1798270345) |
+| NOP@BKN | Matkovic, Karlo | Questionable→Available | `KXNBAGAME-26DEC26NOPBKN-NOP` | None | None | None | ticks_exist_outside_window (1798247721..1798270345) |
+| PHX@DAL | Biberovic, Tarik | Questionable→Probable | `KXNBAGAME-26DEC26PHXDAL-DAL` | None | None | None | ticks_exist_outside_window (1798247721..1798276289) |
+| PHX@DAL | Lawal, Tobi | Questionable→Doubtful | `KXNBAGAME-26DEC26PHXDAL-DAL` | None | None | None | ticks_exist_outside_window (1798247721..1798276289) |
+| PHX@DAL | Marshall, Naji | Questionable→Probable | `KXNBAGAME-26DEC26PHXDAL-DAL` | None | None | None | ticks_exist_outside_window (1798247721..1798276289) |
+| POR@WAS | Ayton, Deandre | NOT_LISTED→Available | `KXNBAGAME-26DEC26PORWAS-WAS` | None | None | None | ticks_exist_outside_window (1798247721..1798271338) |
+| POR@WAS | Davis, Anthony | Questionable→Out | `KXNBAGAME-26DEC26PORWAS-WAS` | None | None | None | ticks_exist_outside_window (1798247721..1798271338) |
+| POR@WAS | George, Kyshawn | Questionable→Out | `KXNBAGAME-26DEC26PORWAS-WAS` | None | None | None | ticks_exist_outside_window (1798247721..1798271338) |
+| TOR@ORL | Richardson, Jase | Questionable→Out | `KXNBAGAME-26DEC26TORORL-ORL` | None | None | None | ticks_exist_outside_window (1798247721..1798273621) |
+| CHA@ATL | Allen, Grayson | Questionable→Out | `KXNBAGAME-26DEC26CHAATL-CHA` | None | None | None | ticks_exist_outside_window (1798247721..1798283044) |
