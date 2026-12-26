@@ -1250,6 +1250,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injury_reports/c0f7a889599bde06ce31ef0aef5595fe5800c09f76b28676d49235b45ee5f1c2.pdf"
     },
     {
+      "path": "data/injury_reports/c1d4e5a45918f731263c90de0b561467f15e5fd56944bdde3c5c5babef1ee236.pdf",
+      "sh_uid": "ce4d48f7cb632ba8",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injury_reports/c1d4e5a45918f731263c90de0b561467f15e5fd56944bdde3c5c5babef1ee236.pdf"
+    },
+    {
       "path": "data/injury_reports/cb8e01c55d769b659d306344234f54124b3dca14915208d11b6ea300169c1b1a.pdf",
       "sh_uid": "b524a36758174828",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injury_reports/cb8e01c55d769b659d306344234f54124b3dca14915208d11b6ea300169c1b1a.pdf"
@@ -1343,6 +1348,11 @@
       "path": "data/official/price_ticks/ticks__20261226T084135Z.csv",
       "sh_uid": "2631d7f31d8a1af8",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/official/price_ticks/ticks__20261226T084135Z.csv"
+    },
+    {
+      "path": "data/official/price_ticks/ticks__20261226T091832Z.csv",
+      "sh_uid": "57c2d37269a7dfe7",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/official/price_ticks/ticks__20261226T091832Z.csv"
     },
     {
       "path": "data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json",
