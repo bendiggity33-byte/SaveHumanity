@@ -453,6 +453,13 @@ def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
     assert evidence["data_class"] == "KALSHI_DEMO_LIVE_PARTIAL"
     assert evidence["coverage"]["capture_count"] == 3
     assert evidence["coverage"]["tick_rows"] == 6
+    assert evidence["coverage"]["captures_with_rows"] == 3
+    assert evidence["coverage"]["empty_captures"] == 0
+    assert evidence["coverage"]["distinct_capture_epochs"] >= 2
+    assert len(evidence["capture_metadata"]) == 3
+    assert [tick["capture"] for tick in evidence["price_ticks"]] == [1, 1, 2, 2, 3, 3]
+    assert evidence["capture_window"]["first_captured_at_epoch_s"] == 1000.0
+    assert evidence["capture_window"]["last_captured_at_epoch_s"] == 1002.0
     assert evidence["coverage"]["unique_markets"] == 2
     assert evidence["coverage"]["complete_universe"] is False
     assert evidence["targeted_series_source"] == "explicit_cli"
@@ -470,6 +477,57 @@ def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
     assert "Repeated targeted REST tick sample" in report
     assert "not fetched; no position rows claimed" in report
     assert "not fetched; no resting-order rows claimed" in report
+
+
+def test_repeated_capture_records_empty_capture_and_public_metadata(monkeypatch):
+    times = iter((1000.0, 1001.0))
+    monkeypatch.setattr(research.time, "time", lambda: next(times))
+
+    class EmptySecondClient:
+        base_url = "https://external-api.demo.kalshi.co/trade-api/v2"
+        key_id = "offline-test-key"
+        _signer = lambda message: "offline-signature"
+        signing_key_type = "ed25519"
+
+        def __init__(self):
+            self.market_calls = 0
+
+        def get_balance(self):
+            return {"balance": 1}
+
+        def exchange_status(self):
+            return {"trading_active": True}
+
+        def get_markets(self, **kwargs):
+            self.market_calls += 1
+            if self.market_calls > 1:
+                return {"markets": []}
+            return {"markets": [{
+                "ticker": "KXNBAGAME-OFFLINE",
+                "event_ticker": "KXNBAGAME-EVENT",
+                "series_ticker": "KXNBAGAME",
+                "title": "SYNTHETIC offline tick",
+                "status": "open",
+                "yes_bid_dollars": "0.4000",
+                "yes_ask_dollars": "0.4100",
+                "last_price_dollars": "0.4050",
+                "close_time": "2026-12-27T00:00:00Z",
+            }]}
+
+    evidence = research.capture_repeated_ticks(
+        EmptySecondClient(), targeted_series=["KXNBAGAME"], captures=2, delay_s=0
+    )
+    assert evidence["coverage"]["tick_rows"] == 1
+    assert evidence["coverage"]["captures_with_rows"] == 1
+    assert evidence["coverage"]["empty_captures"] == 1
+    assert evidence["coverage"]["distinct_capture_epochs"] == 1
+    assert evidence["capture_metadata"][1]["market_rows"] == 0
+    assert evidence["price_ticks"][0]["capture"] == 1
+    assert evidence["capture_window"]["last_captured_at_epoch_s"] == 1001.0
+    public = research.public_evidence(evidence)
+    assert public["capture_metadata"] == evidence["capture_metadata"]
+    assert public["capture_window"] == evidence["capture_window"]
+    assert "Empty captures" in research.render_report(evidence)
 
 
 @pytest.mark.parametrize(

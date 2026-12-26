@@ -353,15 +353,23 @@ _PUBLIC_MARKET_FIELDS = (
     "seconds_to_close_s", "source",
 )
 _PUBLIC_TICK_FIELDS = (
-    "ticker", "category", "captured_at_epoch_s", "seconds_to_close_s",
+    "ticker", "category", "capture", "captured_at_epoch_s", "seconds_to_close_s",
     "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
     "close_time", "source",
 )
 _PUBLIC_LISTING_FIELDS = ("label", "series_ticker", "pages", "duplicates", "truncated", "capture")
+_PUBLIC_CAPTURE_METADATA_FIELDS = (
+    "capture", "captured_at_epoch_s", "captured_at_utc", "market_rows",
+    "priced_markets", "unpriced_markets", "listings_truncated", "authenticated", "error_count",
+)
+_PUBLIC_CAPTURE_WINDOW_FIELDS = (
+    "first_captured_at_epoch_s", "last_captured_at_epoch_s",
+    "first_captured_at_utc", "last_captured_at_utc",
+)
 _PUBLIC_COVERAGE_FIELDS = (
     "unique_markets", "priced_markets", "unpriced_markets", "with_parseable_close_time",
     "duplicate_rows_removed", "listings_truncated", "universe_scope", "complete_universe",
-    "capture_count", "tick_rows",
+    "capture_count", "tick_rows", "captures_with_rows", "empty_captures", "distinct_capture_epochs",
 )
 _PUBLIC_SCALAR_FIELDS = (
     "schema_version", "session_id", "issue_url", "mode", "data_class",
@@ -494,6 +502,16 @@ def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
             required=("ticker", "captured_at_epoch_s", "seconds_to_close_s"),
         )
     result["market_listings"] = _public_scalar_rows(evidence.get("market_listings"), _PUBLIC_LISTING_FIELDS)
+    if "capture_metadata" in evidence:
+        result["capture_metadata"] = _public_scalar_rows(
+            evidence.get("capture_metadata"),
+            _PUBLIC_CAPTURE_METADATA_FIELDS,
+            required=("capture", "captured_at_epoch_s"),
+        )
+    if "capture_window" in evidence:
+        result["capture_window"] = _public_scalar_mapping(
+            evidence.get("capture_window"), _PUBLIC_CAPTURE_WINDOW_FIELDS
+        )
     result["coverage"] = _public_scalar_mapping(evidence.get("coverage"), _PUBLIC_COVERAGE_FIELDS)
     result["errors"] = sanitize_payload(evidence.get("errors") or [], truncate_lists=False)
     result["notes"] = sanitize_payload(evidence.get("notes") or [], truncate_lists=False)
@@ -911,6 +929,7 @@ def capture_repeated_ticks(
     errors: list[dict[str, Any]] = list(initial_errors or [])
     duplicates = 0
     truncated = 0
+    capture_metadata: list[dict[str, Any]] = []
     tick_fields = (
         "ticker", "category", "captured_at_epoch_s", "seconds_to_close_s",
         "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
@@ -935,6 +954,17 @@ def capture_repeated_ticks(
         )
         if base is None:
             base = evidence
+        capture_metadata.append({
+            "capture": index + 1,
+            "captured_at_epoch_s": round(captured_at, 3),
+            "captured_at_utc": utc_iso(captured_at),
+            "market_rows": len(evidence["markets"]),
+            "priced_markets": evidence["coverage"].get("priced_markets", 0),
+            "unpriced_markets": evidence["coverage"].get("unpriced_markets", 0),
+            "listings_truncated": evidence["coverage"].get("listings_truncated", 0),
+            "authenticated": evidence["authentication"].get("authenticated"),
+            "error_count": len(evidence["errors"]),
+        })
         for error in evidence["errors"]:
             item = dict(error)
             item["area"] = f"capture-{index + 1}:{item.get('area', 'unknown')}"
@@ -946,10 +976,19 @@ def capture_repeated_ticks(
         duplicates += int(evidence["coverage"].get("duplicate_rows_removed", 0))
         truncated += int(evidence["coverage"].get("listings_truncated", 0))
         for row in evidence["markets"]:
-            ticks.append({key: row.get(key) for key in tick_fields})
+            tick = {key: row.get(key) for key in tick_fields}
+            tick["capture"] = index + 1
+            ticks.append(tick)
 
     if base is None:
         raise RuntimeError("no capture was created")
+    base["capture_metadata"] = capture_metadata
+    base["capture_window"] = {
+        "first_captured_at_epoch_s": capture_metadata[0]["captured_at_epoch_s"],
+        "last_captured_at_epoch_s": capture_metadata[-1]["captured_at_epoch_s"],
+        "first_captured_at_utc": capture_metadata[0]["captured_at_utc"],
+        "last_captured_at_utc": capture_metadata[-1]["captured_at_utc"],
+    }
     latest: dict[str, dict[str, Any]] = {}
     for tick in ticks:
         latest[str(tick["ticker"])] = tick
@@ -969,6 +1008,9 @@ def capture_repeated_ticks(
         "complete_universe": False,
         "capture_count": captures,
         "tick_rows": len(ticks),
+        "captures_with_rows": sum(item["market_rows"] > 0 for item in capture_metadata),
+        "empty_captures": sum(item["market_rows"] == 0 for item in capture_metadata),
+        "distinct_capture_epochs": len({tick["captured_at_epoch_s"] for tick in ticks}),
     })
     if errors:
         base["data_class"] = "KALSHI_DEMO_LIVE_DEGRADED"
@@ -978,7 +1020,8 @@ def capture_repeated_ticks(
         base["data_class"] = "KALSHI_DEMO_LIVE_PARTIAL"
     base["notes"] = list(base["notes"]) + [
         "Targeted repeated REST ticks are a small observational sample, not a persistent WebSocket tracker or a complete market universe.",
-        "Each tick retains its capture epoch and seconds-to-close; no causal time-price conclusion is implied.",
+        "Each tick retains its capture epoch, capture ID, and seconds-to-close; no causal time-price conclusion is implied.",
+        "Empty captures are counted explicitly; zero rows do not prove that a series or market is absent.",
     ]
     base["orders_placed"] = 0
     base["write_methods_attempted"] = []
@@ -1388,6 +1431,10 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
                 ["Parseable close times", evidence["coverage"].get("with_parseable_close_time", 0)],
                 ["Repeated tick rows", evidence["coverage"].get("tick_rows", 0)],
                 ["Capture count", evidence["coverage"].get("capture_count", 1)],
+                ["Captures with rows", evidence["coverage"].get("captures_with_rows", 1)],
+                ["Empty captures", evidence["coverage"].get("empty_captures", 0)],
+                ["Distinct capture epochs", evidence["coverage"].get("distinct_capture_epochs", 1)],
+                ["Capture window UTC", evidence.get("capture_window", {})],
                 ["Listings truncated", evidence["coverage"].get("listings_truncated", 0)],
                 ["Targeted series candidates", len(evidence.get("targeted_series_candidates", []))],
                 ["Orders placed", evidence["orders_placed"]],
