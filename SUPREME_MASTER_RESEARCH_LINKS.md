@@ -1494,3 +1494,6 @@ Registry: 1363 files, 0 unique-id collisions, 36 identical-content duplicate pai
 - Scientific method: `reports/SCIENTIFIC_METHOD.md` · Coordination: `AGENT_COORDINATION.md`
 - Dashboard: `docs/index.html` (disagreement headline), `docs/projections.html`, `docs/bets.html`, `docs/trades.html`, `docs/injuries.html`
 - Workflows (canonical): `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml` (consolidated; supersedes canonical-cycle__sh98297a21, hb0fdf__live_cycle, daily-slate-refresh, kalshi-demo-auth-check, market-price-collector, settle-and-report — dispatch-only now), `.github/workflows/ci.yml`, `.github/workflows/pages.yml`
+
+## Session arena/3cd693a6 addition (2026-12-26)
+CDN probe (claim: [#105](https://github.com/bendiggity33-byte/SaveHumanity/issues/105)): all cdn.nba.com candidates 403 from Actions under every header variant — conclusion in [`SESSION_LOG__sh3cd693a6.md`](./SESSION_LOG__sh3cd693a6.md), raw evidence [`data/probe_cdn_nba__sh3cd693a6.json`](./data/probe_cdn_nba__sh3cd693a6.json), probe [`scripts/probe_cdn_nba__sh3cd693a6.py`](./scripts/probe_cdn_nba__sh3cd693a6.py).
