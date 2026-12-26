@@ -23,8 +23,8 @@ Evidence for the #109 numbers: the issue audit in `arena/32ab3ab8`
 
 ## Verification performed
 
-- `pytest tests -q` on a clean venv: all tests pass, including 53 new order-safety
-  tests in `tests/test_order_safety_3615704a.py`. Includes a parametrized property
+- `pytest tests -q` on a clean venv: all tests pass, including 410 collected order-safety
+  cases (13 functions) in `tests/test_order_safety_3615704a.py`. Includes a parametrized property
   check over 396 (units, price) pairs that cost never exceeds the stake and that
   the size is computed from the sent price.
 - An end-to-end test drives the real `pipeline._emit_signal` order block with a fake
