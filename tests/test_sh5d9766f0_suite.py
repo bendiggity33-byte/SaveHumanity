@@ -224,6 +224,8 @@ def test_microstructure_and_trade_audit_real_db() -> None:
     assert au["validation_gates_total"] >= 1000
     assert au["ledger_jsonl_audit"]["settled_synthetic_count"] >= 1
     assert len(au["gate_taxonomy_variants"]) >= 2
+    assert au["forensic_findings"]["bet_underdogs_lt_50c"] == au["forensic_findings"]["bet_signals_total"]
+    assert au["forensic_findings"]["risk_limits_double_count_pct"] > 50.0
 
 
 def test_full_build_and_dashboard_separation() -> None:

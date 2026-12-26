@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:34:46.118971+00:00`
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:35:51.675244+00:00`
 - **Mode:** Kalshi DEMO exclusively — never real money. Read-only audit of canonical `data/savehumanity.db` and `data/LEDGER.jsonl`.
 
 ## 1. Real vs Resting vs Synthetic Trade Separation
@@ -53,6 +53,11 @@
 | `LUCK_BAND` | 104 | 0 | 104 | **100.0%** | [96.4–100.0%] |
 | `SAMPLE_MC` | 193 | 0 | 193 | **100.0%** | [98.0–100.0%] |
 | `EVENT_INTEGRITY` | 89 | 0 | 89 | **100.0%** | [95.9–100.0%] |
+
+### Forensic Signal-Selection & Gate Independence Findings
+
+- **Underdog Selection Bias (`SH-STRAT-005`):** **12 / 12** BET signals (100%) are underdogs priced below `$0.50` (range `$0.02`–`$0.41`, mean `$0.29`). Neutral-venue shrinkage toward 0.50 mechanically inflates apparent underdog EV.
+- **`RISK_LIMITS` Double-Counting:** **151 / 151** (`100.0%`) of `RISK_LIMITS` failures have `units=0` in their detail — meaning `RISK_LIMITS` is largely echoing upstream `EDGE_EV` rejections rather than measuring independent portfolio risk!
 
 ### Taxonomy Inconsistency Detected: **2 distinct 10-gate sets** in `validation_gates`
 

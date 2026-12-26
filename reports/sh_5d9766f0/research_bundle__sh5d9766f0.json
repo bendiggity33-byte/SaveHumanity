@@ -8,6 +8,17 @@
       "settlements",
       "weather_actuals"
     ],
+    "forensic_findings": {
+      "bet_favorites_ge_50c": 0,
+      "bet_price_max_usd": 0.41,
+      "bet_price_mean_usd": 0.2942,
+      "bet_price_min_usd": 0.02,
+      "bet_signals_total": 12,
+      "bet_underdogs_lt_50c": 12,
+      "risk_limits_double_count_pct": 100.0,
+      "risk_limits_fails_with_units_zero": 151,
+      "risk_limits_total_fails": 151
+    },
     "gate_pass_rates": [
       {
         "failed": 151,
@@ -2479,7 +2490,7 @@
   "meta": {
     "base_commit": "7dd31e59524991a3ec1b5497316fd2d98678e063",
     "branch": "arena/5d9766f0-savehumanity",
-    "generated_at_utc": "2026-12-26T21:34:46.118971+00:00",
+    "generated_at_utc": "2026-12-26T21:35:51.675244+00:00",
     "session_id": "arena/5d9766f0-savehumanity",
     "session_token": "sh5d9766f0"
   },

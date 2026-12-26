@@ -141,6 +141,14 @@ def run_trade_and_gate_audit(repo_root: Path) -> dict[str, Any]:
         )
     strategy_rankings.sort(key=lambda x: (x["bets"], x["avg_gate_pass_pct"]), reverse=True)
 
+    # 2b. Forensic audit of BET signals (underdog bias) & RISK_LIMITS double-counting
+    bet_signals = [s for s in signals if s.get("decision") == "BET"]
+    bet_prices = [float(s["price_usd"]) for s in bet_signals if s.get("price_usd") is not None]
+    bet_underdogs = sum(1 for p in bet_prices if p < 0.50)
+    bet_favorites = sum(1 for p in bet_prices if p >= 0.50)
+    risk_fail_rows = [g for g in gates if g["gate_name"] == "RISK_LIMITS" and not g["passed"]]
+    risk_fail_due_to_zero_units = sum(1 for g in risk_fail_rows if "units=0" in str(g.get("value") or ""))
+
     # 3. Simulations headline disagreement audit
     sims = [dict(r) for r in conn.execute("SELECT * FROM simulations").fetchall()]
     disags = [float(s["disagreement"]) for s in sims if s.get("disagreement") is not None]
@@ -246,6 +254,17 @@ def run_trade_and_gate_audit(repo_root: Path) -> dict[str, Any]:
         ],
         "signals_at_or_above_75pct": all_pass_75_plus_no_hard,
         "single_blocker_ablation": dict(counterfactual_remove_one.most_common(12)),
+        "forensic_findings": {
+            "bet_signals_total": len(bet_signals),
+            "bet_underdogs_lt_50c": bet_underdogs,
+            "bet_favorites_ge_50c": bet_favorites,
+            "bet_price_min_usd": round(min(bet_prices), 4) if bet_prices else None,
+            "bet_price_max_usd": round(max(bet_prices), 4) if bet_prices else None,
+            "bet_price_mean_usd": round(sum(bet_prices) / len(bet_prices), 4) if bet_prices else None,
+            "risk_limits_total_fails": len(risk_fail_rows),
+            "risk_limits_fails_with_units_zero": risk_fail_due_to_zero_units,
+            "risk_limits_double_count_pct": round(100.0 * risk_fail_due_to_zero_units / len(risk_fail_rows), 1) if risk_fail_rows else 0.0,
+        },
         "strategy_rankings": strategy_rankings,
         "simulations_audit": {
             "count": len(sims),

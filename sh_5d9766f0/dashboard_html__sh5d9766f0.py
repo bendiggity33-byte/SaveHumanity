@@ -558,7 +558,7 @@ def build_dashboard_html(bundle: dict[str, Any]) -> str:
       <section>
         <h2>Validation Gate Pass Rates (1,930 Rows)</h2>
         {gate_bar}
-        <p class="muted">Threshold: ≥75% gate pass rate + hard gates. <strong>RISK_LIMITS (21.8%)</strong> and <strong>EDGE_EV (30.6%)</strong> are the tightest bottlenecks.</p>
+        <p class="muted">Threshold: ≥75% gate pass rate + hard gates. <strong>RISK_LIMITS double-counting:</strong> {au['forensic_findings']['risk_limits_fails_with_units_zero']}/{au['forensic_findings']['risk_limits_total_fails']} ({au['forensic_findings']['risk_limits_double_count_pct']}%) of RISK_LIMITS failures occur with <code>units=0</code> (echoing upstream EDGE_EV rejections). <strong>Underdog bias:</strong> {au['forensic_findings']['bet_underdogs_lt_50c']}/{au['forensic_findings']['bet_signals_total']} BET signals are priced &lt;$0.50 (mean ${au['forensic_findings']['bet_price_mean_usd']:.2f}).</p>
       </section>
       <section>
         <h2>ORDER_ATTEMPT Execution Audit (data/LEDGER.jsonl)</h2>

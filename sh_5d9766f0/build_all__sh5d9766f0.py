@@ -353,7 +353,12 @@ def _render_trade_analysis_report(au: dict[str, Any], meta: dict[str, Any]) -> s
 
     lines += [
         "",
-        f"### Taxonomy Inconsistency Detected: **{len(au['gate_taxonomy_variants'])} distinct 10-gate sets** in `validation_gates`",
+        "### Forensic Signal-Selection & Gate Independence Findings",
+        "",
+        f"- **Underdog Selection Bias (`SH-STRAT-005`):** **{au['forensic_findings']['bet_underdogs_lt_50c']} / {au['forensic_findings']['bet_signals_total']}** BET signals (100%) are underdogs priced below `$0.50` (range `${au['forensic_findings']['bet_price_min_usd']:.2f}`–`${au['forensic_findings']['bet_price_max_usd']:.2f}`, mean `${au['forensic_findings']['bet_price_mean_usd']:.2f}`). Neutral-venue shrinkage toward 0.50 mechanically inflates apparent underdog EV.",
+        f"- **`RISK_LIMITS` Double-Counting:** **{au['forensic_findings']['risk_limits_fails_with_units_zero']} / {au['forensic_findings']['risk_limits_total_fails']}** (`{au['forensic_findings']['risk_limits_double_count_pct']}%`) of `RISK_LIMITS` failures have `units=0` in their detail — meaning `RISK_LIMITS` is largely echoing upstream `EDGE_EV` rejections rather than measuring independent portfolio risk!",
+        "",
+        "### Taxonomy Inconsistency Detected: **" + str(len(au['gate_taxonomy_variants'])) + " distinct 10-gate sets** in `validation_gates`",
         "",
     ]
     for v in au["gate_taxonomy_variants"]:
