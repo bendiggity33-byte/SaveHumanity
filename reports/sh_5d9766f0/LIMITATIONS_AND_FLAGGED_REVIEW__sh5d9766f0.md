@@ -1,12 +1,12 @@
 # Limitations, Tool Constraints & Flagged for Review (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:35:51.675244+00:00`
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:51:21.954368+00:00`
 
 ## Flagged for Manual Review
 
 | ID | Area | Severity | Evidence | Recommended Action |
 |---|---|---|---|---|
-| F1 | NBA Injury PDFs | **HIGH** | 40/40 archived `.pdf` files are Next.js HTML pages (Issue [#134](https://github.com/bendiggity33-byte/SaveHumanity/issues/134)). | Resolve `ak-static.cms.nba.com` URL from `__NEXT_DATA__` and enforce `%PDF-` magic-byte check before saving. |
+| F1 | NBA Injury PDFs | **HIGH** | 42/42 archived `.pdf` files are Next.js HTML pages (Issue [#134](https://github.com/bendiggity33-byte/SaveHumanity/issues/134)). | Resolve `ak-static.cms.nba.com` URL from `__NEXT_DATA__` and enforce `%PDF-` magic-byte check before saving. |
 | F2 | ESPN Injury JSONs | **HIGH** | 0/200 snapshots in `data/injuries/` have non-zero `rows`. | Audit ESPN injuries JSON schema mapping in collector. |
 | F3 | NWS JSON QC=Z Nulls | **MEDIUM** | `KDEN` observation returned `temperature.value=null` while raw METAR had `T00611167` (+6.1°C). | Always fall back to `weather_metar_engine.parse_metar()` RMK T-group decoder. |
 | F4 | Sandbox Outbound Egress | **INFO** | Bash egress limited to GitHub/npm/PyPI; Kalshi DEMO REST/WS unreachable directly from sandbox. | Execute live Kalshi auth/collect via GitHub Actions runner with Ed25519 secrets. |
