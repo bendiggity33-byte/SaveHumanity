@@ -4,6 +4,10 @@ name: Arena 4650fc18 read-only Kalshi DEMO auth
 # no contents:write permission and never commits or pushes repository files.
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/arena_4650fc18_read_only_auth__ad3cdac59a81a834c85e0d98.yml"
+      - "arena_4650fc18/read_only_auth__sh_c25fca2170279964a89bb9f9.py"
 
 permissions:
   contents: read
