@@ -250,6 +250,21 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     except Exception as e:  # noqa: BLE001 - retention must never break a cycle
         summary["errors"].append(f"tick retention: {e}")
 
+    # 4a-weather) actual observations for weather contracts: the "unexpected
+    # weather" leg of WEATHER_RESEARCH.md needs observed values, and until now
+    # nothing wrote them (weather_actuals was empty on every snapshot). Live only —
+    # offline runs record nothing rather than fabricating an observation.
+    summary["weather_actuals"] = 0
+    if mode in ("live", "collect"):
+        try:
+            from .weather import ingest_nws_actuals
+            stations = rows(conn, "SELECT DISTINCT ticker, station FROM weather_events "
+                                  "WHERE station IS NOT NULL AND station != ''")
+            for ev in stations:
+                ingest_nws_actuals(conn, ev["ticker"], ev["station"], summary=summary)
+        except Exception as e:  # noqa: BLE001 - weather IO never breaks a cycle
+            summary["errors"].append(f"weather actuals: {e}")
+
     # 4b) exit discipline: evaluate pre-registered exit rules for every open
     # position (demo SELL in live mode; logged locally otherwise). Runs
     # BEFORE settlement; positions on final+verified games are skipped by

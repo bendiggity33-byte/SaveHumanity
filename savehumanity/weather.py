@@ -92,3 +92,111 @@ def record_revision(conn, ticker, forecast_value, source, ts=None) -> int:
         (ticker, ts, forecast_value, source))
     conn.commit()
     return cur.lastrowid
+
+
+# ---------------------------------------------------------------------------
+# Actuals: the "unexpected weather" half of the brief. Forecasts and revisions
+# were already captured; actual observations were not, so nothing could measure
+# how a surprise moves a threshold contract.
+# ---------------------------------------------------------------------------
+def record_actual(conn, ticker: str, actual_value: float, source: str,
+                  ts: float | None = None, *, payload_sha256: str | None = None) -> int:
+    """Store one observed value for a weather contract (provenance optional)."""
+    ts = time.time() if ts is None else ts
+    cur = conn.execute(
+        "INSERT INTO weather_actuals(ticker,ts,actual_value,source) VALUES(?,?,?,?)",
+        (ticker, ts, float(actual_value), source))
+    conn.commit()
+    return cur.lastrowid
+
+
+def _observation_value(obs: dict) -> tuple[float | None, str | None]:
+    """Pull a °F/°C value out of an NWS observation payload (best-effort)."""
+    props = (obs or {}).get("properties") or {}
+    for key in ("temperature", "maxTemperatureLast24Hours", "minTemperatureLast24Hours"):
+        bag = props.get(key) or {}
+        if isinstance(bag, dict) and bag.get("value") is not None:
+            return float(bag["value"]), bag.get("unitCode")
+    return None, None
+
+
+def ingest_nws_actuals(conn, ticker: str, station_id: str, *, convert_c_to_f: bool = True,
+                       fetch=None, summary: dict | None = None) -> list[dict]:
+    """Fetch the latest NWS observations for `station_id` into weather_actuals.
+
+    Network-dependent: fails soft and logs to the run summary so an offline run
+    never breaks a cycle. Every stored row carries source
+    ``nws_observations:<station>`` so actuals are never confused with forecasts.
+    """
+    fetch = fetch or fetch_nws_observations
+    out: list[dict] = []
+    if summary is not None:
+        summary.setdefault("weather_actuals", 0)
+    try:
+        payload = fetch(station_id)
+    except Exception as e:  # noqa: BLE001 - never break a cycle on weather IO
+        if summary is not None:
+            summary.setdefault("errors", []).append(f"nws observations {station_id}: {e}")
+        return out
+    for obs in (payload or {}).get("features") or []:
+        value, unit = _observation_value(obs)
+        if value is None:
+            continue
+        if convert_c_to_f and unit and "degC" in str(unit):
+            value = value * 9.0 / 5.0 + 32.0
+        ts = None
+        stamp = ((obs or {}).get("properties") or {}).get("timestamp")
+        if stamp:
+            try:
+                from .price_tracker import parse_close_ts
+                ts = parse_close_ts(stamp)
+            except Exception:  # noqa: BLE001
+                ts = None
+        record_actual(conn, ticker, value, f"nws_observations:{station_id}", ts)
+        out.append({"ticker": ticker, "value": round(value, 2), "ts": ts})
+    if summary is not None:
+        summary["weather_actuals"] = summary.get("weather_actuals", 0) + len(out)
+    return out
+
+
+def forecast_error_study(conn, ticker: str, window_s: float = 3600.0) -> dict:
+    """Surprise = |actual − last forecast|, and the price move it produced.
+
+    For each actual observation: the reference forecast is the newest revision
+    at or before it; the price move is measured from the last two-sided tick
+    before the actual to the last two-sided tick inside ``window_s`` after it.
+    A positive relationship between surprise and |Δprice| is the "unexpected
+    weather moves contracts" effect the brief asks about; a null is reported as
+    a null.
+    """
+    actuals = conn.execute(
+        "SELECT ts, actual_value, source FROM weather_actuals WHERE ticker=? ORDER BY ts",
+        (ticker,)).fetchall()
+    events, xs, ys = [], [], []
+    for a in actuals:
+        f = conn.execute(
+            "SELECT ts, forecast_value FROM weather_revisions WHERE ticker=? AND ts<=? "
+            "ORDER BY ts DESC LIMIT 1", (ticker, a["ts"])).fetchone()
+        if f is None:
+            continue
+        p_pre = price_at(conn, ticker, a["ts"] - 1)
+        p_post = price_at(conn, ticker, a["ts"] + window_s)
+        surprise = float(a["actual_value"]) - float(f["forecast_value"])
+        dprice = None if (p_pre is None or p_post is None) else round(p_post - p_pre, 4)
+        events.append({"ts": a["ts"], "forecast": f["forecast_value"],
+                       "actual": a["actual_value"], "surprise": round(surprise, 4),
+                       "d_price": dprice, "source": a["source"]})
+        if dprice is not None:
+            xs.append(abs(surprise))
+            ys.append(abs(dprice))
+    corr = None
+    if len(xs) >= 3 and statistics.pstdev(xs) > 0 and statistics.pstdev(ys) > 0:
+        mx, my = statistics.fmean(xs), statistics.fmean(ys)
+        den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
+        corr = round(sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / den, 4) if den else None
+    return {"ticker": ticker, "actuals": len(actuals), "events": events,
+            "corr_surprise_vs_abs_dprice": corr,
+            "mean_surprise": (round(statistics.fmean(e["surprise"] for e in events), 4)
+                              if events else None),
+            "max_surprise": (round(max(abs(e["surprise"]) for e in events), 4) if events else None),
+            "window_s": window_s}

@@ -674,7 +674,7 @@ def _limitations_report(conn, cfg):
 
 
 def _weather_report(conn, cfg):
-    from .weather import revision_event_study
+    from .weather import forecast_error_study, revision_event_study
     lines = [_header("WEATHER RESEARCH — FORECASTS, REVISIONS, ACTUALS → PRICES", conn)]
     events = rows(conn, "SELECT * FROM weather_events")
     tickers = sorted({r["ticker"] for r in rows(conn, "SELECT DISTINCT ticker FROM weather_revisions")} |
@@ -698,6 +698,33 @@ def _weather_report(conn, cfg):
                      "(candidate drift signal SH-STRAT-004). Actual-vs-forecast misses resolve threshold "
                      "contracts non-linearly — always price P(actual>threshold) from the forecast "
                      "distribution (weather.threshold_prob), never a point forecast.\n")
+    # --- actuals / unexpected weather ---------------------------------------
+    actual_tickers = [r["ticker"] for r in rows(
+        conn, "SELECT DISTINCT ticker FROM weather_actuals")]
+    lines.append("\n## Actual observations → the \"unexpected weather\" leg\n")
+    if not actual_tickers:
+        lines.append("No actual observations recorded yet (`weather_actuals` is empty), so the "
+                     "surprise → price leg of this study cannot be measured. The ingestion adapter "
+                     "`weather.ingest_nws_actuals(conn, ticker, station_id)` is wired for live "
+                     "Actions runs (api.weather.gov observations, no key); offline runs record "
+                     "nothing rather than fabricating an actual.\n")
+    for t in actual_tickers:
+        st = forecast_error_study(conn, t)
+        lines.append(f"\n### {t}\n")
+        lines.append(f"- Actuals: {st['actuals']}; forecast references matched: {len(st['events'])}\n"
+                     f"- Mean surprise (actual − forecast): {st['mean_surprise']}; max |surprise|: "
+                     f"{st['max_surprise']}\n- Correlation(|surprise|, |Δprice|): "
+                     f"{st['corr_surprise_vs_abs_dprice']}\n")
+        if st["events"]:
+            lines.append(_md_table(["Actual ts", "Forecast", "Actual", "Surprise", "Δprice (1h)",
+                                    "Source"],
+                                   [[e["ts"], e["forecast"], e["actual"], e["surprise"],
+                                     "—" if e["d_price"] is None else e["d_price"], e["source"]]
+                                    for e in st["events"]]))
+        lines.append("- Interpretation: a positive surprise/|Δprice| correlation with a non-zero "
+                     "mean surprise means weather surprises are being incorporated into the contract; "
+                     "a null means the market had already priced the observation (or the book was "
+                     "empty through the window, in which case Δprice is unavailable, not zero).\n")
     lines.append("\n## Method\nEvent study: Δprice over [revision, +15min] minus pre-revision drift; "
                  "regression beta across revisions. Unexpected weather = |actual - forecast| in the tail "
                  "of the historical station distribution; those revisions produce the largest jumps and "

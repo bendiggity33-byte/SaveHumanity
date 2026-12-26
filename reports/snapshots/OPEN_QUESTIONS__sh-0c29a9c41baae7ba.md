@@ -1,6 +1,6 @@
 # OPEN QUESTIONS — ANSWERING THESE MOST INCREASES PERFORMANCE
 
-_Generated 2026-12-26 00:32:35Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:38:46Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -37,4 +37,9 @@ Each question ships with the exact test already instrumented in this codebase (n
    - How to test: Compare predicted vs realized fees on demo fills; refit fee_rate from fill data.
 
 ## Data-driven prompts from current DB
-- Signals logged: 72. Settled trades: 0. Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
+- Signals logged: 193. Resolved trades: 2 (0 expiry, 2 exit). Open positions: 8. Until resolved n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
+- Realized PnL is $-0.59 on $4.84 cost basis (ROI -12.2%, win rate 50%). **Question:** which single change (gate set, price floor, sizing tier) moves this ROI the most on the *next* 30 resolved trades? Test with a pre-registered v2 strategy id, never by editing frozen thresholds.
+- Binding constraint is gate `RISK_LIMITS` (151 rejections). **Question:** is that gate failing on *data quality* (fixable in ingestion) or on *absent edge* (not fixable by loosening)? Run deep_analysis.gate_profile(): failures that repeat with the same value string are pipeline gaps, failures spread across values are genuine edge gaps.
+- 123 signal(s) passed >=7/10 gates yet were rejected. **Question:** would relaxing ONE gate (never PROVENANCE or RISK_LIMITS) have been profitable, or did the failing gate correctly save capital? Track these near-misses to resolution before touching any threshold.
+- Exit-rule attribution so far: `THESIS_INVALIDATED` n=1 PnL $0.66; `HARD_STOP` n=1 PnL $-1.25. **Question:** does the exit ladder beat simply holding to expiry? Requires the same positions replayed to settlement on verified finals (counterfactual harness, no new data needed).
+- 1 position(s) were entered below $0.05. At those prices a 1-cent move is a >20% PnL swing and quotes are usually stale/thin. **Question:** should a minimum executable-price floor (e.g. >=$0.05) be part of the frozen RISK_LIMITS gate profile in the next pre-registration?
