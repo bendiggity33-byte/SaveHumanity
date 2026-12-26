@@ -45,3 +45,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Issue | Session | Scope | Status |
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
+
+## sh_e7bad6cb task (done, session arena/e7bad6cb-savehumanity)
+| ID | Task | Status | Owner | Files |
+|----|------|--------|-------|-------|
+| T-e7bad6cb | Deep analysis: calibration, gate ablation, ROI rankings, 1-unit staking standardization, real-tick time-price, every-trade report, dashboard, demo markets snapshot, auth-first workflow, tests, registry fix | done | arena/e7bad6cb-savehumanity | src/sh_e7bad6cb__deep_analysis.py, reports/sh_e7bad6cb__*, dashboard/sh_e7bad6cb__*, data/sh_e7bad6cb__*, tests/sh_e7bad6cb__*, .github/workflows/sh_e7bad6cb__daily_cycle.yml |
