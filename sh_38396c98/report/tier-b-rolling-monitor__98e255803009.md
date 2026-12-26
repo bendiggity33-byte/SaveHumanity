@@ -6,7 +6,7 @@
 
 - **State:** `TIER-C`
 - **Reason:** insufficient sample: 5/40 matched games (fail closed until min_sample met)
-- **Generated (UTC):** 2026-12-26T22:07:53Z
+- **Generated (UTC):** 2026-12-26T22:24:20Z
 - **History file:** sh_9ff923da/data/agreement/live-agreement__*.json
 
 ## Measured rolling window
