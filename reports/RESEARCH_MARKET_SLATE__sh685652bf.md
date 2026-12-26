@@ -138,3 +138,18 @@ batch hash was reconstructed. Live confirmation is step 1 below.
    new strategy id, never an edit to the frozen SH-STRAT-005 spec.
 4. Re-derive `fee_rate` from real demo fills before trusting slate EV (the 7%
    × p(1−p) assumption is the largest uncalibrated term in EDGE_EV).
+
+## Addendum (session sh0a49a1c5, 2026-12-26): decided events and SH-STRAT-006
+
+**What the first live run showed.** Cycle `00:45:21Z` on 2026-12-26 placed 10 demo orders under SH-STRAT-005. Trade id 1 bought 125 LAL YES at $0.02 in `KXNBAGAME-26DEC25PHILAL`. The same event's PHI leg was quoted bid 0.99 / ask 1.00, so the game was already decided on the exchange. Its `close_time` still read two days ahead. The 9/10 pass came from a failed AGREEMENT gate that was not hard. The position closed at $0.01 for −$1.25 through HARD_STOP. The loss was bounded (0.25 units) but the entry should never have been considered.
+
+**What changed.** SH-STRAT-006 adds:
+
+- refusal when either leg's `yes_bid >= 0.95` or `yes_ask <= 0.05`, at build time and on every cycle (`slate_decided_price_usd`);
+- refusal when the event date is before today UTC (`slate_allow_past_event_dates = False`);
+- AGREEMENT as a hard gate, for the slate only;
+- one open position per event across all strategy ids.
+
+SH-STRAT-005 is kept as frozen history. Its resting positions are still serviced.
+
+**Limits.** These are precondition guards, not a claim of edge. Whether the strategy has positive expected value out of sample is not shown by any result here. The decided threshold (0.95) is a judgement, not a fitted value, and it is pinned by tests. Code: `savehumanity/market_slate.py` (`decided_reason`, `event_date_is_past`, `_open_position_in_event`), `savehumanity/strategies.py` (SH-STRAT-006), `tests/test_slate_decided_guard__sh0a49a1c5.py`. Full record: `reports/SESSION_2026-12-26__sh0a49a1c5__DECIDED_EVENT_GUARD.md`.
