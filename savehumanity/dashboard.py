@@ -90,10 +90,48 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
              f"{qq.get('ok', 0)} of {sum(qq.values())} stored alerts (empty-book artifacts labelled, "
              "not deleted). Real-money trading is disabled; Kalshi DEMO only.</p>")
     written["index.html"] = _page("SaveHumanity — Headline", body)
+    # Within-game projection surface: the same lead is worth more late, and the
+    # injury's effect only applies from onset — timing is a projection, never a
+    # bet recommendation, so it lives on this page.
+    from .ingame import analyse_game
+    clock_rows, timing_rows = [], []
+    seen = set()
+    for srow in sims:
+        if srow["game_id"] in seen or len(seen) >= 5:
+            continue
+        seen.add(srow["game_id"])
+        try:
+            notes = json.loads(srow.get("notes") or "{}")
+        except Exception:
+            notes = {}
+        fl = notes.get("injury_flow") or {}
+        if not fl.get("home_expected_points_healthy"):
+            continue
+        h0, a0 = fl.get("home_expected_points_healthy"), fl.get("away_expected_points_healthy")
+        hi, ai = fl.get("home_expected_points_injured"), fl.get("away_expected_points_injured")
+        res = analyse_game(home_exp_healthy=h0, away_exp_healthy=a0,
+                           home_exp_injured=hi, away_exp_injured=ai,
+                           sd_full=float(srow.get("margin_sd") or 12.0) or 12.0, n_games=2000)
+        for pt in res["healthy_path"]:
+            clock_rows.append([srow["game_id"], pt["checkpoint"], pt["expected_margin"],
+                               pt["home_win_prob"]])
+        for sc in res["injury_timing"]["scenarios"]:
+            timing_rows.append([srow["game_id"], sc["onset"], sc["final_expected_margin"],
+                                sc["home_win_prob"]])
+    within_game = ("<h2>Within-game win probability (projection)</h2>"
+                   "<p>Normal approximation on the remaining-variance form: a lead is worth more "
+                   "the later it is held. The injury effect applies only from onset, so the same "
+                   "injury hurts less at the start of Q4 than at tip-off. Model statements on "
+                   "assumed quarter noise — not measurements, not bet recommendations.</p>")
+    within_game += _table(["Game", "Checkpoint", "Expected margin", "P(home win)"], clock_rows[:20])
+    if timing_rows:
+        within_game += "<h3>Injury timing: same injury, different onset</h3>"
+        within_game += _table(["Game", "Onset", "Final expected margin", "P(home win)"], timing_rows)
     written["projections.html"] = _page("Projections", "<h1>Projections</h1>" + _table(
         ["Signal", "Game", "Ticker", "Model p", "Price $", "Decision", "Reason"],
         [[s["id"], s["game_id"], s["ticker"], round(s["model_prob"], 3) if s["model_prob"] else "—",
-          s["price_usd"], s["decision"], (s["decision_reason"] or "")[:120]] for s in projs]), surface="projection")
+          s["price_usd"], s["decision"], (s["decision_reason"] or "")[:120]] for s in projs])
+        + within_game, surface="projection")
     written["bets.html"] = _page("Bets (gated)", "<h1>Gated bets</h1>" + _table(
         ["Signal", "Ticker", "Strategy", "Model p", "Price $", "Units", "Reason"],
         [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
