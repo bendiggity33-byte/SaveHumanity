@@ -46,6 +46,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
 
+## Session arena/20e0bddf-savehumanity (2026-12-26)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#106](https://github.com/bendiggity33-byte/SaveHumanity/issues/106) | arena/20e0bddf-savehumanity | Market-slate v2 (independent estimator B + sigma fix, preregistered), exits v3 (penny guard + unfilled deferral), report provenance/realized fixes, dashboard sparklines, collector retry, weather actuals, live Actions auth/collect verification, reports/registry/master-links regeneration | in progress → needs-review on PR |
 ## Session arena/3907b619 (2026-12-26, claim #103)
 - Scope: read-only deep analysis (gate ablation, Wilson-CI rankings, calibration, time-price), evidence-based Kalshi category-prefix extension, LIQUIDITY float-epsilon fix, registry regeneration, live read-only auth-check dispatch.
 - Files: `savehumanity/{config,validation,deep_analysis}.py`, `tests/test_deep_analysis__sh3907b619.py`, `reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md`, `data/deep_analysis__sh3907b619__payload.json`, `file_registry.json`, this board + limitations/suggestions/master-links appends.
@@ -71,3 +75,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Verification: 7 new tests `tests/test_canonical_gaps__sh76c8e7e5.py`; full suite green;
   seed pipeline: 8 signals, 0 bets (PROVENANCE hard gate, by design), 3 parlays priced, ledger ok.
 - Live dispatch from branch + limitations: see SESSION_LOG__sh76c8e7e5.md.
+
+## Session arena/909f6a0c (2026-12-26)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#165](https://github.com/bendiggity33-byte/SaveHumanity/issues/165) | arena/909f6a0c-savehumanity | DEFECT #134 canonical fix: injury PDF resolver + %PDF validation + honest HTML storage | in progress → needs-review on PR |

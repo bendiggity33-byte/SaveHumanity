@@ -67,3 +67,31 @@ Evidence for the #109 numbers: the issue audit in `arena/32ab3ab8`
   `build_type: workflow` (checked via `gh api repos/.../pages`).
 - CI on head commit `f87598f`: `tests` and `CI — tests (no Kalshi/secrets needed)` both pass.
 - Registry regenerated again after the workflow edit (`file_registry.json` hashes workflow files too).
+
+## Reconciled with main (merge, session arena/3615704a)
+
+`main` gained parallel implementations of #109 / #110 / #111 while this PR was open.
+The PR was reconciled onto them rather than duplicating them. Final ownership:
+
+| Concern | Lives in (merged) |
+|---|---|
+| Tick-grid price snapping, `yes_price_dollars` / `price_ranges` (#111) | `main`: `kalshi_client.place_order` |
+| Integer whole-cent check on the legacy `yes_price_cents` path (#111) | this PR: `kalshi_client.place_order` |
+| Geo 403 classifier `is_geo_restriction`, `GeoRestrictedError` (#110) | `main` |
+| Run-level geo circuit breaker `summary["geo_blocked"]` (#110) | `main` (pipeline) |
+| Settle-only-if-sent `was_order_sent` (#109) | `main`: `settlement.py` |
+| **Sent-price sizing `order_plan`** (whole-cent limit, cost <= 1-unit stake, sizing at the price actually sent) | this PR: `staking.py`, used by `pipeline.py` and `market_slate.py` |
+| `ORDER_ATTEMPT` ledger row before each send | this PR: `pipeline.py` |
+
+Changes from the earlier version of this PR that were dropped in the merge:
+
+- My category-level geo breaker was removed. `main`'s run-level breaker is
+  fail-closed and simpler, but it also pauses **weather** orders for the rest of the
+  run after one sports 403. Category-level refinement is a possible follow-up. It is not
+  implemented here.
+- My settlement SQL filter was removed. `main`'s `was_order_sent` rule is kept.
+- `contracts_for_units` is **legacy**: `main`'s tests pin its raw-price behavior as a
+  reproduction. The live order paths no longer call it. A test asserts this.
+
+Verification after the merge: full suite green on a clean venv (merge commit on this
+branch), including `main`'s own `test_defects_108_111` and registry tests.

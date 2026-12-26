@@ -31,9 +31,8 @@ from .estimators import (adjusted_player_minutes, estimator_a, luck_zscore,
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
-from .kalshi_client import geo_blocks_category, geo_restricted_categories
-from .staking import (order_plan, client_order_id, confidence_tier_units,
-                      contracts_for_units, ev_per_contract, kelly_fraction)
+from .staking import (client_order_id, confidence_tier_units,
+                      contracts_for_units, ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
 from .validation import (align_moneyline, current_injury_rows, decision_from_gates,
@@ -301,7 +300,18 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
         summary["price_move_scan"] = move_diag
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
-    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"]})
+    # DB-size guard (session sh20e0bddf): duplicate-tick compaction + prune +
+    # VACUUM keeps data/savehumanity.db under GitHub's 100MiB committed-file
+    # limit (at 99.76MiB every artifact push was rejected). Self-healing here
+    # so scheduled cycles recover without operator action.
+    try:
+        from .price_tracker import maybe_compact_db
+        _db_file = conn.execute("PRAGMA database_list").fetchone()[2]
+        summary["db_compaction"] = maybe_compact_db(conn, _db_file)
+    except Exception as e:
+        summary["errors"].append(f"db compaction: {e}")
+    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"],
+                                       "db_compaction": summary.get("db_compaction")})
     from .ids import write_registry
     write_registry(Path(artifact_root) if artifact_root else ROOT)
     conn.close()
@@ -643,37 +653,29 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         summary["rejections"] += 1
         return
     # --- gated demo order (demo hosts only; idempotent) ---
-    # Issues #109 / #111: ONE plan fixes the whole-cent limit that is sent AND
-    # the contract count sized from it; cost can never exceed the 1-unit stake.
-    plan = order_plan(units, cfg.unit_usd, price, max_units=cfg.max_units_per_trade)
+    # Issues #109 / #111: ONE plan sets the whole-cent limit that is SENT and the
+    # contracts sized from it, so cost <= the 1-unit stake (sizing at the raw price
+    # while sending a rounded cent price could overspend the stake).
+    plan = order_plan(units, cfg.unit_usd, price, max_units=cfg.max_units_per_trade,
+                      max_contracts=cfg.max_contracts_per_trade)
     contracts = plan["contracts"]
     if contracts <= 0:
         summary["rejections"] += 1
-        append_entry(conn, "order_skipped", {"ticker": ticker, "signal_id": sid, "reason": plan["reason"]})
         return
     limit_px = plan["limit_price_usd"]
-    category = categorize_series(ticker, cfg)
-    # Issue #110: a geo-restricted class (403) is not retried; the rest of the
-    # run skips that class and logs each skip for manual review.
-    if mode == "live":
-        blocked_by = [m for m in summary.get("geo_restrictions", [])
-                      if geo_blocks_category(m, category)]
-        if blocked_by:
-            summary["rejections"] += 1
-            summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
-            append_entry(conn, "order_skipped_geo", {"ticker": ticker, "signal_id": sid,
-                                                     "category": category, "contracts": contracts,
-                                                     "limit_price_usd": limit_px,
-                                                     "reason": blocked_by[0][:200]})
-            return
+    if summary.get("geo_blocked"):
+        # Circuit breaker (#110): an earlier order this run hit Kalshi's
+        # 403 geo-restriction. Do not attempt more orders from a blocked
+        # region; signals remain logged as projections/rejections.
+        summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
+        return
     coid = client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}")
     if conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone():
         return  # duplicate prevented
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:
-        # ORDER_ATTEMPT is written BEFORE the request so the audit trail shows
-        # every send, including ones that fail (issue #109 audit finding).
+        # ORDER_ATTEMPT is recorded BEFORE the request, so the audit trail shows every send.
         append_entry(conn, "order_attempt", {"ticker": ticker, "signal_id": sid, "side": side,
                                              "contracts": contracts, "limit_price_usd": limit_px,
                                              "cost_usd": plan["cost_usd"], "client_order_id": coid})
@@ -689,26 +691,29 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             if status in {"rejected", "cancelled", "expired"}:
                 raise ValueError(f"demo order was not accepted: {status}")
         except Exception as e:
-            msg = str(e)
-            if getattr(e, "status", None) == 403 and geo_restricted_categories(msg) is not None:
-                restrictions = summary.setdefault("geo_restrictions", [])
-                if msg not in restrictions:
-                    restrictions.append(msg)
-                    log_limitation(conn, "kalshi", f"geo restriction on order class: {msg[:300]}",
-                                   "restricted categories skipped for the rest of this run; not retried",
-                                   "manual review: jurisdiction/region of the Actions runner (issue #110)",
-                                   status="open")
+            from .kalshi_client import GeoRestrictedError
+            if isinstance(e, GeoRestrictedError) or getattr(e, "status", None) == 403:
+                # Geo circuit breaker (#110): log ONCE per run, then skip
+                # every remaining order instead of repeating doomed 403s.
+                if not summary.get("geo_blocked"):
+                    summary["geo_blocked"] = True
+                    log_limitation(conn, "kalshi",
+                                   f"Kalshi DEMO geo-restriction (403) on {ticker}: {e}",
+                                   "orders blocked from this runner region this run; signals logged as projections",
+                                   "run from a permitted region or accept no-trade for restricted categories; do not retry-loop", status="open")
+                    summary["errors"].append(f"geo-restricted (403) on {ticker}: {e}")
+                else:
+                    summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
+                return
             log_limitation(conn, "kalshi", f"order failed for {ticker}: {e}",
                            "signal logged; no position taken", "retry next run; check demo balance/limits", status="open")
             summary["errors"].append(f"order {ticker}: {e}")
-            append_entry(conn, "order_failed", {"ticker": ticker, "signal_id": sid,
-                                                "client_order_id": coid, "error": msg[:300]})
             return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
     conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
                  "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                  (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
-                  mkt["category"] if mkt else category,
+                  mkt["category"] if mkt else categorize_series(ticker, cfg),
                   mkt["league"] if mkt else game["league"], status,
                   f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
                   f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
@@ -887,13 +892,23 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
                        "provenance gate will fail; projections only",
                        "retry from Actions; check stats.nba.com blocking/headers", status="open")
         summary["errors"].append(f"official NBA ingest: {e}")
-    # Injury report blob (best-effort): store the official page/PDF payload
-    # verbatim with timestamp; parsed row diffs use diff_injuries().
+    # Injury report (best-effort): the official URL is an HTML landing page
+    # (DEFECT #134) — resolve the real ak-static PDF behind it, verify %PDF
+    # magic, then store content-addressed with revision+retrieval times.
+    # HTML landings are stored honestly as .html, never as '*.pdf'.
     try:
-        from .sports_data import OFFICIAL_SOURCES, fetch_bytes, store_injury_report
-        blob = fetch_bytes(OFFICIAL_SOURCES["nba_injuries_pdf"])
-        stored = store_injury_report(blob, OFFICIAL_SOURCES["nba_injuries_pdf"], conn, league="NBA")
+        from .sports_data import OFFICIAL_SOURCES, fetch_latest_injury_pdf, store_injury_report
+        resolved = fetch_latest_injury_pdf(OFFICIAL_SOURCES["nba_injuries_pdf"])
+        stored = store_injury_report(resolved["blob"], resolved["source_url"], conn,
+                                     league="NBA", report_time=resolved.get("revision_time"))
         summary["injury_report_stored"] = stored["path"]
+        summary["injury_content_kind"] = resolved["content_kind"]
+        summary["injury_revision_time"] = resolved.get("revision_time")
+        if resolved["content_kind"] != "pdf":
+            log_limitation(conn, "injuries",
+                           "official landing page contained no resolvable injury PDF URL; HTML landing archived as .html",
+                           "injury PDF diffing stalls until NBA page shape changes or a PDF URL resolves",
+                           "re-probe __NEXT_DATA__ shape; see scripts/probe_cdn_nba__sh3cd693a6.py pattern", status="open")
     except Exception as e:
         log_limitation(conn, "injuries", f"official injury report fetch failed: {e}",
                        "injury freshness relies on last stored report",

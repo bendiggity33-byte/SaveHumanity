@@ -62,43 +62,92 @@ class KalshiError(Exception):
         self.payload = payload
 
 
-# Issue #110: Kalshi answers 403 with a geo message when a jurisdiction may not
-# trade a category, e.g. "Trading is not currently allowed in Washington on
-# markets in Sports, Elections, Politics, Culture, Tech and Science, and
-# Mentions." Retrying cannot succeed, so the run must stop sending that class.
-_GEO_MARK = "not currently allowed"
-_SPORT_CATEGORIES = {"NBA", "NFL", "NCAA Football", "NCAA Men's Basketball",
-                     "NCAA Women's Basketball"}
+class GeoRestrictedError(KalshiError):
+    """HTTP 403 geo-restriction (e.g. demo sports markets from a Washington
+    runner, Issue #110). Callers must circuit-break: log once per run and
+    stop attempting orders instead of repeating a doomed 403 every signal."""
 
 
-def geo_restricted_categories(message: str) -> list[str] | None:
-    """Parse the restricted-category list out of a geo 403 message.
-
-    Returns None when the message is not a geo restriction. Returns an
-    empty list if it is a geo restriction whose list cannot be parsed; the
-    caller must then fail closed (block every category)."""
-    msg = str(message or "")
-    if _GEO_MARK not in msg.lower() or " on markets in " not in msg.lower():
-        return None if _GEO_MARK not in msg.lower() else []
-    tail = msg.lower().split(" on markets in ", 1)[1].rstrip(" .")
-    parts = [t.strip(" .") for t in re.split(r",\s*(?:and\s+)?|\s+and\s+", tail)]
-    return [t for t in parts if t]
+_GEO_MARKERS = ("not currently allowed", "trading is not currently allowed",
+                "washington", "geo", "restricted region", "not available in your")
 
 
-def geo_blocks_category(message: str, category: str) -> bool:
-    """True if a geo-restriction message bars trading in ``category``."""
-    restricted = geo_restricted_categories(message)
-    if restricted is None:
+def is_geo_restriction(status, payload=None, message: str = "") -> bool:
+    """True when an error is Kalshi's 403 geo/region block (#110)."""
+    if status != 403:
         return False
-    if not restricted:
-        return True  # unparseable geo restriction: fail closed
-    cat = (category or "").lower()
-    for token in restricted:
-        if token == "sports" and category in _SPORT_CATEGORIES:
-            return True
-        if token and (token in cat or (cat and cat in token)):
-            return True
-    return False
+    text = f"{message} {payload or ''}".lower()
+    return any(m in text for m in _GEO_MARKERS)
+
+
+# --- Tick-size handling (#111) -------------------------------------------
+# Kalshi markets publish `price_ranges`: bands of [start, end] each with
+# its own tick_size (tapered markets tick $0.001 below $0.10 / above $0.90
+# and $0.01 in between). Sending an off-grid limit price (e.g. 0.5450 on a
+# 1-cent market) is rejected with HTTP 400 invalid_price. We therefore
+# carry prices as Decimal dollars end-to-end and snap to the band's tick
+# BEFORE sending — never by rounding to integer cents.
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP  # noqa: E402
+
+
+def _dec(v):
+    try:
+        return Decimal(str(v))
+    except Exception:
+        return None
+
+
+def parse_price_ranges(raw) -> list[dict]:
+    """Normalize a market's raw `price_ranges` (several wire shapes seen)
+    into [{start: Decimal, end: Decimal, tick: Decimal}]. Returns [] when
+    the market carries no usable ranges (caller falls back to 1c tick)."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except Exception:
+            return []
+    if not isinstance(raw, (list, tuple)):
+        return []
+    out = []
+    for band in raw:
+        if not isinstance(band, dict):
+            continue
+        start = _dec(band.get("start", band.get("price_min", band.get("min_price"))))
+        end = _dec(band.get("end", band.get("price_max", band.get("max_price"))))
+        tick = _dec(band.get("tick_size", band.get("tick", band.get("step"))))
+        if start is None or end is None or tick is None or tick <= 0:
+            continue
+        out.append({"start": start, "end": end, "tick": tick})
+    return out
+
+
+def tick_for_price(price, price_ranges=None) -> Decimal:
+    """Tick size for `price` given normalized (or raw) `price_ranges`;
+    defaults to $0.01 when the market publishes no ranges."""
+    p = _dec(price)
+    if p is None:
+        return Decimal("0.01")
+    ranges = price_ranges if (price_ranges and isinstance(price_ranges[0], dict)
+                              and "tick" in price_ranges[0]) else parse_price_ranges(price_ranges)
+    for band in ranges:
+        if band["start"] <= p <= band["end"]:
+            return band["tick"]
+    return Decimal("0.01")
+
+
+def snap_to_tick(price, tick, mode: str = "nearest") -> Decimal:
+    """Snap a dollar price to the nearest multiple of `tick` (Decimal-exact).
+    mode: nearest (half-up) | ceil | floor. Result clamped to (0, 1)."""
+    p, t = _dec(price), _dec(tick)
+    if p is None or t is None or t <= 0:
+        raise KalshiError(f"cannot snap price {price!r} to tick {tick!r}")
+    rounding = {"nearest": ROUND_HALF_UP, "ceil": ROUND_CEILING, "floor": ROUND_FLOOR}[mode]
+    snapped = (p / t).quantize(Decimal("1"), rounding=rounding) * t
+    if snapped <= 0:
+        snapped = t
+    if snapped >= 1:
+        snapped = Decimal(1) - t
+    return snapped
 
 
 class _NoDemoRedirect(urllib.request.HTTPRedirectHandler):
@@ -216,10 +265,9 @@ class KalshiClient:
         if self.transport is not None:
             status, payload = self.transport(method, url, headers, data)
             if status >= 400:
-                # Include the (short) error body: geo-restriction (#110) and
-                # invalid_price (#111) explanations arrive there.
-                detail = f": {str(payload)[:300]}" if payload else ""
-                raise KalshiError(f"HTTP {status} {method} {path}{detail}", status, payload)
+                if is_geo_restriction(status, payload):
+                    raise GeoRestrictedError(f"HTTP {status} {method} {path} (geo-restricted)", status, payload)
+                raise KalshiError(f"HTTP {status} {method} {path}", status, payload)
             return payload or {}
         req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
         try:
@@ -235,7 +283,7 @@ class KalshiClient:
                 return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
             body_txt = e.read().decode(errors="replace")[:500]
-            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt[:300]}", e.code) from e
+            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt}", e.code) from e
         except Exception as e:  # network/TLS/DNS — caller logs + continues
             raise KalshiError(f"network failure {method} {path}: {e}") from e
 
@@ -289,13 +337,18 @@ class KalshiClient:
                 ("buy", "no"): "ask", ("sell", "yes"): "ask"}
 
     def place_order(self, *, ticker: str, action: str, side: str, count: int,
-                    yes_price_cents: int, client_order_id: str,
-                    time_in_force: str = "good_till_canceled") -> dict:
-        """Place a limit order via CreateOrder V2. ``yes_price_cents`` is the
-        YES-side price in cents (1..99) — for NO-side exposure pass
-        ``100 - held_price_cents``; callers dealing in held-side prices must
-        convert first (see exits.apply_exit). Returns a normalized envelope
-        ``{"order": {...}}`` regardless of the wire shape."""
+                    yes_price_cents: int = None, client_order_id: str = None,
+                    time_in_force: str = "good_till_canceled",
+                    yes_price_dollars=None, price_ranges=None) -> dict:
+        """Place a limit order via CreateOrder V2.
+
+        Preferred price input is ``yes_price_dollars`` (Decimal dollars,
+        YES terms): it is snapped to the market's tick grid
+        (``price_ranges`` bands; 1c default) so sub-cent tapered markets
+        work and off-grid prices like 0.5450 on a 1c market can never be
+        sent (#111). Legacy ``yes_price_cents`` (1..99) still works.
+        For NO-side exposure the caller converts to YES terms first
+        (see exits.apply_exit). Returns ``{"order": {...}}`` normalized."""
         if ALLOW_REAL_MONEY and not self.allow_live_trading:
             raise KalshiError("real-money trading is disabled by project policy")
         # Revalidate at the order boundary as well as construction time. This
@@ -304,19 +357,26 @@ class KalshiClient:
         _assert_demo_base_url(self.base_url)
         if action not in ("buy", "sell") or side not in ("yes", "no"):
             raise KalshiError(f"invalid action/side: {action}/{side}")
-        # Issue #111: whole cents only. A float such as 54.5 (= $0.5450) is
-        # off the price grid for linear_cent markets and is rejected by Kalshi
-        # with invalid_price; refuse it locally before any request is sent.
-        if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
-            raise KalshiError("invalid count for Kalshi contracts (positive integer)")
-        if isinstance(yes_price_cents, bool) or not isinstance(yes_price_cents, int) \
-                or not (1 <= yes_price_cents <= 99):
-            raise KalshiError("invalid price: must be whole cents 1..99 (sub-cent / "
-                              "half-cent prices are off-grid, see issue #111)")
+        if yes_price_dollars is not None:
+            tick = tick_for_price(yes_price_dollars, price_ranges)
+            snapped = snap_to_tick(yes_price_dollars, tick)
+            price_str = f"{snapped:.4f}"
+            if count <= 0 or snapped <= 0 or snapped >= 1:
+                raise KalshiError("invalid count/price for Kalshi contracts (dollars 0..1)")
+        elif yes_price_cents is not None:
+            # Issue #111: whole cents only. A float such as 54.5 would be sent as
+            # "0.5450", which is off the grid for 1c markets (invalid_price).
+            if isinstance(yes_price_cents, bool) or not isinstance(yes_price_cents, int):
+                raise KalshiError("invalid price: yes_price_cents must be a whole-cent integer (#111)")
+            if count <= 0 or not (1 <= yes_price_cents <= 99):
+                raise KalshiError("invalid count/price for Kalshi contracts (cents 1..99)")
+            price_str = f"{yes_price_cents / 100.0:.4f}"
+        else:
+            raise KalshiError("place_order needs yes_price_dollars (preferred) or yes_price_cents")
         tif = "good_till_canceled" if time_in_force == "good_till_cancelled" else time_in_force
         body = {"ticker": ticker, "side": self._V2_SIDE[(action, side)],
                 "count": f"{int(count)}.00",
-                "price": f"{yes_price_cents / 100.0:.4f}",
+                "price": price_str,
                 "time_in_force": tif,
                 "self_trade_prevention_type": "taker_at_cross",
                 "client_order_id": client_order_id}

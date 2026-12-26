@@ -96,6 +96,42 @@ def confidence_tier_units(*, p_final: float, price_usd: float, disagreement: flo
             "kelly": kelly, "kelly_flag": kelly_flag, "edge_pct": edge_pct, "ev_usd": ev}
 
 
+#: Default hard cap on contracts per trade (#109). At a $0.005 price the
+#: raw floor() formula bought 3,000 contracts for a nominal 1-unit stake;
+#: the dollar risk was capped but the position was not tradable/sane.
+DEFAULT_MAX_CONTRACTS_PER_TRADE = 500
+
+
+def contracts_for_units(units: float, unit_usd: float, price_usd: float,
+                        max_contracts: int | None = DEFAULT_MAX_CONTRACTS_PER_TRADE) -> int:
+    """LEGACY raw-price sizing (kept for reproduction tests only).
+
+    WARNING (issues #109 / #111): this sizes at the RAW price, but the order is
+    sent at a whole-cent limit, so cost can exceed the stake. The live order
+    paths use ``order_plan`` (sent-price sizing). Do not use this for orders.
+
+    Contracts for `units` at `price_usd`, hard-capped.
+
+    Dollar stake is floor(units * unit_usd / price) contracts (never spends
+    more than the unit budget), additionally capped at `max_contracts`
+    (default 500; the pipeline passes ``Config.max_contracts_per_trade``).
+    Pass ``max_contracts=None`` only in legacy-reproduction tests.
+    """
+    if units <= 0 or price_usd <= 0 or unit_usd <= 0:
+        return 0
+    n = int(math.floor(units * unit_usd / price_usd))
+    if max_contracts is not None:
+        n = min(n, int(max_contracts))
+    return max(0, n)
+
+
+def client_order_id(strategy_id: str, signal_key: str) -> str:
+    """Deterministic idempotency key: the same signal can never double-order."""
+    import hashlib
+    return "sh-" + hashlib.sha256(f"{strategy_id}|{signal_key}".encode()).hexdigest()[:24]
+
+
+# --- sent-price sizing plan (session arena/3615704a, issues #109 / #111) ---
 def executable_limit_cents(price_usd: float | None) -> int | None:
     """Whole-cent BUY limit actually sent to Kalshi (issue #111).
 
@@ -113,7 +149,7 @@ def executable_limit_cents(price_usd: float | None) -> int | None:
 
 
 def order_plan(units: float, unit_usd: float, price_usd: float,
-               max_units: float | None = 1.0) -> dict:
+               max_units: float | None = 1.0, max_contracts: int | None = None) -> dict:
     """Single source of truth for one order's size (issues #109 / #111).
 
     * units are clamped to ``max_units`` (standardized 1-unit cap);
@@ -136,6 +172,8 @@ def order_plan(units: float, unit_usd: float, price_usd: float,
     stake = round(capped * float(unit_usd), 6)
     limit_px = limit_cents / 100.0
     contracts = int(math.floor(stake / limit_px + 1e-9))
+    if max_contracts is not None:
+        contracts = min(contracts, int(max_contracts))  # only ever lowers the size
     cost = round(contracts * limit_px, 6)
     if cost > stake + 1e-6:  # invariant: never exceed the unit stake
         raise AssertionError(f"sizing invariant broken: cost {cost} > stake {stake}")
@@ -144,15 +182,3 @@ def order_plan(units: float, unit_usd: float, price_usd: float,
                 "reason": (f"{capped:g} unit(s) x ${unit_usd:.2f} = ${stake:.2f} cap; "
                            f"{contracts} x ${limit_px:.2f} = ${cost:.2f}")})
     return out
-
-
-def contracts_for_units(units: float, unit_usd: float, price_usd: float,
-                        max_units: float | None = None) -> int:
-    """Contracts for a stake, sized at the whole-cent limit actually sent."""
-    return order_plan(units, unit_usd, price_usd, max_units=max_units)["contracts"]
-
-
-def client_order_id(strategy_id: str, signal_key: str) -> str:
-    """Deterministic idempotency key: the same signal can never double-order."""
-    import hashlib
-    return "sh-" + hashlib.sha256(f"{strategy_id}|{signal_key}".encode()).hexdigest()[:24]

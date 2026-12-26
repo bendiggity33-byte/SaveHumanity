@@ -24,9 +24,7 @@ from savehumanity import db as dbmod
 from savehumanity import pipeline
 from savehumanity.config import Config
 from savehumanity.kalshi_client import (KalshiClient, KalshiError,
-                                        MockKalshiTransport,
-                                        geo_blocks_category,
-                                        geo_restricted_categories)
+                                        is_geo_restriction)
 from savehumanity.settlement import settle_ready_trades
 from savehumanity.staking import (contracts_for_units, executable_limit_cents,
                                   order_plan)
@@ -40,7 +38,17 @@ def test_sub_cent_price_is_untradable_not_2000_contracts():
     # Regression: 1 unit of $10 at $0.005 used to size to 2,000 contracts.
     plan = order_plan(1.0, 10.0, 0.005)
     assert plan["contracts"] == 0 and plan["limit_cents"] is None
-    assert contracts_for_units(1.0, 10.0, 0.005) == 0
+
+
+def test_live_order_paths_never_use_the_raw_price_sizer():
+    # contracts_for_units is a legacy raw-price function (kept for reproduction
+    # tests). Every live order block must size with order_plan instead.
+    import pathlib
+    root = pathlib.Path(pipeline.__file__).parent
+    for name in ("pipeline.py", "market_slate.py"):
+        src = (root / name).read_text()
+        assert "contracts_for_units(" not in src, f"{name} sizes at the raw price"
+        assert "order_plan(" in src, f"{name} must size via order_plan"
 
 
 def test_limit_price_is_floored_to_whole_cent():
@@ -81,7 +89,7 @@ def test_place_order_rejects_half_cent_prices_before_sending():
         return 201, {"order_id": "x"}
 
     c = KalshiClient(transport=transport)
-    with pytest.raises(KalshiError, match="whole cents"):
+    with pytest.raises(KalshiError, match="whole-cent"):
         c.place_order(ticker="KXNBAGAME-26DEC25PHILAL-PHI", action="buy", side="yes",
                       count=3, yes_price_cents=54.5, client_order_id="c-half")
     with pytest.raises(KalshiError):
@@ -105,27 +113,11 @@ def test_place_order_accepts_whole_cents_and_sends_four_decimals():
 
 
 # ----------------------------------------------------------------- #110 geo
-def test_geo_message_parses_and_blocks_only_the_restricted_classes():
-    assert geo_restricted_categories(GEO_MSG) == [
-        "sports", "elections", "politics", "culture", "tech", "science", "mentions"]
-    assert geo_blocks_category(GEO_MSG, "NBA")
-    assert geo_blocks_category(GEO_MSG, "NCAA Men's Basketball")
-    assert geo_blocks_category(GEO_MSG, "Elections/Politics")
-    assert geo_blocks_category(GEO_MSG, "Mentions")
-    assert not geo_blocks_category(GEO_MSG, "Weather")
-    assert not geo_blocks_category(GEO_MSG, "Crypto")
-    assert not geo_blocks_category(GEO_MSG, "Commodities")
-
-
-def test_unparseable_geo_message_fails_closed():
-    msg = "Trading is not currently allowed in Somewhere."
-    assert geo_restricted_categories(msg) == []
-    assert geo_blocks_category(msg, "Weather")  # unknown scope -> block everything
-
-
-def test_non_geo_error_is_not_classified_as_geo():
-    assert geo_restricted_categories("HTTP 400 invalid_price") is None
-    assert not geo_blocks_category("HTTP 400 invalid_price", "NBA")
+def test_geo_403_is_classified_and_other_errors_are_not():
+    assert is_geo_restriction(403, None, GEO_MSG)
+    assert is_geo_restriction(403, {"error": GEO_MSG})
+    assert not is_geo_restriction(400, None, GEO_MSG)          # only a 403 is geo
+    assert not is_geo_restriction(400, None, "invalid_price")  # #111 is not geo
 
 
 # ------------------------------------------- #109 settle only sent orders
@@ -137,30 +129,32 @@ def _final_game(conn, gid="GS"):
                  "VALUES(?,?,?,?,?,?)", (f"MK-{gid}", gid, "moneyline", "H", "kalshi_demo", 0.0))
 
 
-def _trade(conn, *, gid, status, kalshi_order_id, cid):
+def _trade(conn, *, gid, status, kalshi_order_id, placed_at, cid):
     cur = conn.execute(
         "INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,status,source,"
-        "kalshi_order_id) VALUES(?,?,?,?,?,?,?,?,?)",
-        (cid, f"MK-{gid}", "yes", 10, 0.50, 1, status, "test", kalshi_order_id))
+        "kalshi_order_id,placed_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+        (cid, f"MK-{gid}", "yes", 10, 0.50, 1, status, "kalshi_demo", kalshi_order_id, placed_at))
     conn.commit()
     return cur.lastrowid
 
 
-@pytest.mark.parametrize("status,oid", [("placed_local", None), ("filled", None),
-                                        ("placed_local", "KOID-X")])
-def test_unsent_or_local_only_position_never_settles(tmp_path, status, oid):
+def test_never_sent_live_row_does_not_settle(tmp_path):
+    # Live row, local-only status, no order id, never stamped placed_at: the
+    # pipeline cannot produce this, so it must never book P&L (#109).
     conn = dbmod.connect(tmp_path / "unsent.db")
     _final_game(conn)
-    tid = _trade(conn, gid="GS", status=status, kalshi_order_id=oid, cid=f"u-{status}-{oid}")
+    tid = _trade(conn, gid="GS", status="placed_local", kalshi_order_id=None,
+                 placed_at=None, cid="unsent-1")
     assert settle_ready_trades(conn) == []
     row = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
-    assert row["status"] == status and row["outcome"] is None and row["pnl_usd"] is None
+    assert row["status"] == "placed_local" and row["outcome"] is None and row["pnl_usd"] is None
 
 
 def test_sent_position_with_order_id_settles(tmp_path):
     conn = dbmod.connect(tmp_path / "sent.db")
     _final_game(conn)
-    tid = _trade(conn, gid="GS", status="filled", kalshi_order_id="KOID-1", cid="s-1")
+    tid = _trade(conn, gid="GS", status="filled", kalshi_order_id="KOID-1",
+                 placed_at=1.0, cid="sent-1")
     out = settle_ready_trades(conn)
     assert [s["trade_id"] for s in out] == [tid]
 
@@ -201,7 +195,9 @@ def _emit(conn, client, summary, ticker, gid):
         summary=summary, mode="live", sim={})
 
 
-def test_geo_403_is_not_retried_and_later_sports_orders_are_skipped(tmp_path, monkeypatch):
+def test_geo_403_is_not_retried_and_later_orders_are_paused_for_the_run(tmp_path, monkeypatch):
+    # Main's run-level circuit breaker (#110): after one geo 403 no further order is
+    # attempted this run, so nothing is retried against the blocked region.
     _gate_pass(monkeypatch)
     conn = dbmod.connect(tmp_path / "geo.db")
     tr = _GeoTransport()
@@ -212,18 +208,14 @@ def test_geo_403_is_not_retried_and_later_sports_orders_are_skipped(tmp_path, mo
     _emit(conn, client, summary, "KXNBAPTS-26DEC27ATLSAS-ATLJHAYES-20", "G-SPORT-2")
     _emit(conn, client, summary, "KXHIGHNY-26DEC26-B48_5", "G-WX-1")
 
-    # exactly one send for the sports class (no retry), none for the second sports
-    # signal, and the weather order still goes out
-    assert tr.posts == ["KXNBAGAME-26DEC27ATLSAS-ATL", "KXHIGHNY-26DEC26-B48_5"]
-    assert summary["bets"] == 1
-    assert summary["geo_skipped"] == 1
-    assert len(summary["geo_restrictions"]) == 1
-
+    assert tr.posts == ["KXNBAGAME-26DEC27ATLSAS-ATL"], "exactly one send; never retried"
+    assert summary["bets"] == 0
+    assert summary["geo_blocked"] is True
+    assert summary["geo_skipped"] == 2  # the second sports signal and the weather signal
     kinds = [r[0] for r in conn.execute("SELECT kind FROM ledger ORDER BY seq").fetchall()]
-    # ORDER_ATTEMPT is recorded before every send; the geo skip is recorded too
-    assert kinds.count("order_attempt") == 2          # 1 sports send (refused) + 1 weather send
-    assert kinds.count("order_failed") == 1           # the geo 403, logged once
-    assert kinds.count("order_skipped_geo") == 1      # 2nd sports signal: never sent
+    assert kinds.count("order_attempt") == 1  # the audit trail shows the one send
+    limitations = conn.execute("SELECT issue FROM limitations_log WHERE area='kalshi'").fetchall()
+    assert sum("geo-restriction" in r[0] for r in limitations) == 1  # logged once
 
 
 def test_each_order_records_limit_price_and_stake_cap(tmp_path, monkeypatch):

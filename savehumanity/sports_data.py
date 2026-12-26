@@ -602,26 +602,108 @@ def link_markets_to_games(conn, abbrev_map: dict[str, str] | None = None) -> int
     return linked
 
 
+def is_pdf_bytes(blob: bytes) -> bool:
+    """True only for real PDF payloads (%PDF- magic). DEFECT #134: the
+    official landing URL returns a Next.js HTML page, and the previous
+    code archived 40 HTML files as '*.pdf' (0/40 had %PDF magic)."""
+    return bytes(blob[:5]) == b"%PDF-"
+
+
+def extract_injury_report_urls(html: bytes) -> tuple[list[str], str | None]:
+    """Extract real injury-PDF URLs + revision time from the NBA landing
+    page's __NEXT_DATA__ JSON:
+    props.pageProps.injuryReports.{lastUpdated, reports[].url}.
+    Falls back to a regex scan for ak-static.cms.nba.com PDF URLs.
+    Returns (urls, lastUpdated_or_None). Never raises."""
+    import re as _re
+    text = html.decode("utf-8", errors="replace")
+    urls: list[str] = []
+    revision = None
+    m = _re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', text, _re.S)
+    if m:
+        try:
+            data = json.loads(m.group(1))
+            ir = (((data.get("props") or {}).get("pageProps") or {})
+                  .get("injuryReports") or {})
+            revision = ir.get("lastUpdated") or ir.get("updatedAt")
+            for rep in ir.get("reports") or []:
+                u = rep.get("url") if isinstance(rep, dict) else None
+                if u and u not in urls:
+                    urls.append(u)
+        except Exception:  # noqa: BLE001 - fall through to regex scan
+            pass
+    if not urls:
+        for u in _re.findall(r"https://ak-static\.cms\.nba\.com/[^\s\"'<>]+\.pdf", text):
+            if u not in urls:
+                urls.append(u)
+    return urls, revision
+
+
+def _injury_pdf_sort_key(url: str):
+    """Chronological key for Injury-Report_YYYY-MM-DD_HH_MM{AM,PM}.pdf."""
+    import re as _re
+    m = _re.search(r"Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2})_(\d{2})(AM|PM)", url)
+    if not m:
+        return (url,)
+    date_s, hh, mm, ap = m.groups()
+    hour = int(hh) % 12 + (12 if ap == "PM" else 0)
+    return (date_s, hour, int(mm))
+
+
+def fetch_latest_injury_pdf(landing_url: str, fetcher=None) -> dict:
+    """Resolve the REAL injury PDF behind the official landing page.
+
+    Fetches the landing URL; if it already is a PDF (magic-checked),
+    returns it directly. Otherwise extracts ak-static.cms.nba.com PDF
+    URLs from __NEXT_DATA__, picks the chronologically latest, fetches
+    it and magic-verifies. Returns {blob, source_url, revision_time,
+    content_kind ('pdf'|'html_landing'), landing_url}. Raises only on
+    transport errors or a non-PDF payload at the resolved PDF URL."""
+    fetch = fetcher or fetch_bytes
+    blob = fetch(landing_url)
+    if is_pdf_bytes(blob):
+        return {"blob": blob, "source_url": landing_url, "revision_time": None,
+                "content_kind": "pdf", "landing_url": landing_url}
+    urls, revision = extract_injury_report_urls(blob)
+    if not urls:
+        return {"blob": blob, "source_url": landing_url, "revision_time": revision,
+                "content_kind": "html_landing", "landing_url": landing_url}
+    latest = max(urls, key=_injury_pdf_sort_key)
+    pdf = fetch(latest)
+    if not is_pdf_bytes(pdf):
+        raise ValueError(f"resolved injury URL did not return %PDF bytes: {latest}")
+    return {"blob": pdf, "source_url": latest, "revision_time": revision,
+            "content_kind": "pdf", "landing_url": landing_url}
+
+
 def store_injury_report(blob: bytes, source_url: str, conn, *, league: str = "NBA",
                         report_time: str | None = None,
                         base_dir: str | Path | None = None) -> dict:
-    """Persist one injury-report payload (PDF) verbatim, content-addressed
-    by its SHA-256, with retrieval timestamp + source URL recorded in
-    ingestions. Consecutive reports are diffed by diff_injuries() rows.
-    Returns {sha256, path, retrieved_at}."""
+    """Persist one injury-report payload content-addressed by SHA-256,
+    with retrieval timestamp + source URL recorded in ingestions.
+
+    DEFECT #134 fix: only real %PDF payloads are written as '*.pdf'
+    (kind='injury_report_pdf'). HTML landing pages are stored honestly
+    as '*.html' under kind='injury_report_landing_html' — never again
+    mislabeled as PDFs. Returns {sha256, path, retrieved_at,
+    content_kind, revision_time}."""
     import hashlib as _hl
     digest = _hl.sha256(blob).hexdigest()
     root = Path(__file__).resolve().parents[1]
     dest_dir = Path(base_dir) if base_dir else (root / "data" / "injury_reports")
     dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / f"{digest}.pdf"
+    is_pdf = is_pdf_bytes(blob)
+    dest = dest_dir / f"{digest}.pdf" if is_pdf else dest_dir / f"{digest}.html"
     if not dest.exists():
         dest.write_bytes(blob)
     ts = time.time()
-    record_ingestion(conn, "official.nba.com", source_url, blob, "injury_report_pdf", 1,
+    kind = "injury_report_pdf" if is_pdf else "injury_report_landing_html"
+    record_ingestion(conn, "official.nba.com", source_url, blob, kind, 1,
                      f"league={league} report_time={report_time} stored={dest.as_posix()}",
                      retrieved_at=ts)
-    return {"sha256": digest, "path": dest.as_posix(), "retrieved_at": ts}
+    return {"sha256": digest, "path": dest.as_posix(), "retrieved_at": ts,
+            "content_kind": "pdf" if is_pdf else "html_landing",
+            "revision_time": report_time}
 
 
 def _espn_fallback_team_rows(conn, season: str, ts: float, out: dict) -> int:
