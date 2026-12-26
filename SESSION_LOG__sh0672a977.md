@@ -46,3 +46,20 @@ failure aborting the entire ingest.
   (cdn.nba.com static JSON) — not implemented this session (unverified
   here, would need live probing in Actions first).
 - Workflow consolidation (#71) untouched (non-overlapping scope).
+
+## Live verification addendum (2026-12-26 ~00:15Z)
+- Dispatch 51866606287 (live, post-merge code): artifacts landed (bot
+  commit ff5d98d). DB evidence: `espn_standings_fallback` ingestion
+  23:54:47Z, 30 ESPN Tier-B team rows stored, signals 56->64,
+  trades still 0, per-game provenance failures logged (correct).
+  => stats.nba.com still times out from Actions egress even with
+  browser headers + retries; fallback works exactly as designed.
+- Dispatch 51866797922 (this session): pipeline steps all success;
+  artifact push failed LOUDLY (new behavior) after 8 attempts raced
+  concurrent bot commits on main (00:02/00:10/00:15 commits). Fleet
+  single-writer contention is the remaining issue -> tracked by the
+  workflow-consolidation work (#71), not this scope.
+- Next step for official provenance: probe cdn.nba.com static JSON
+  from Actions (official.nba.com is reachable — injury PDF ingested;
+  only stats.nba.com host times out). Do not guess endpoints without
+  a live probe record.
