@@ -1,0 +1,39 @@
+{
+  "exit_rule": "Hold to settlement unless pre-registered exit triggers fire (see savehumanity/exits.py).",
+  "frozen_at": "2026-12-26T21:23:33Z",
+  "gate_rule": {
+    "hard_gates": [
+      "G02",
+      "G10"
+    ],
+    "min_passed_of_10": 8,
+    "note": "NA counts as not-passed; denominator is always 10.",
+    "threshold": 0.75
+  },
+  "hypothesis": "Full-game simulation results justify a position when >=75% of ten validation gates pass.",
+  "session": "sh_c57367ad",
+  "settlement_rule": "Official final score / Kalshi finalized result only; settle once, from verified finals; YES pays $1.",
+  "signal": "Estimator blend edge vs executable ask, gated by |A-B| disagreement, luck z, injuries, rest/travel, liquidity, provenance, risk.",
+  "sizing": {
+    "note": "Fractional Kelly logged as cross-check only; never sizes.",
+    "system": "standardized_1_unit_confidence",
+    "tiers": {
+      "High": 1.0,
+      "Low": 0.25,
+      "Medium": 0.5,
+      "None": 0.0
+    },
+    "unit_fraction_of_bankroll": 0.01
+  },
+  "strategy_id": "sim_edge_1unit_c57367ad",
+  "universe": [
+    "NBA",
+    "NFL",
+    "NCAA Football",
+    "NCAA Men's Basketball",
+    "NCAA Women's Basketball",
+    "Kalshi weather/culture/crypto/elections/politics/tech/science/",
+    "mentions/economics/commodities/finance/companies/perps/invest (price-time research universe)"
+  ],
+  "venue": "Kalshi DEMO only (https://external-api.demo.kalshi.co/trade-api/v2). Real money hard-disabled."
+}
