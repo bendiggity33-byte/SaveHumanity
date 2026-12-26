@@ -1,10 +1,10 @@
 # DEEP ANALYSIS - gate ablation, rankings, calibration, time x price
-_Generated 2026-12-26T21:31:46Z UTC by session `arena/3907b619-savehumanity` (read-only over `/home/user/SaveHumanity/data/savehumanity.db`). Kalshi DEMO only; no orders placed by this analysis._
+_Generated 2026-12-26T21:33:17Z UTC by session `arena/3907b619-savehumanity` (read-only over `/home/user/SaveHumanity/data/savehumanity.db`). Kalshi DEMO only; no orders placed by this analysis._
 ## Executive summary
 - Signals evaluated: **193**; near-miss rejects (>=7/10 gates): **111**.
 - Settled trades available for ROI/calibration: **2** (calibration status: `OK`). Rankings below label small-n rows explicitly.
 - Demo markets categorised 'Other': **1.15% stored** -> **1.15%** under the extended prefix mapping.
-- Price ticks analysed: **573,413** across 26,228 tickers.
+- Price ticks analysed: **230,984** across 26,228 tickers.
 - Signaled-ticker convergence: mean |mid - model| 0.075 (first tick) -> 0.0863 (last tick), n=88 tickers.
 
 ## 1. Gate ablation (every rejection has a reason - this makes them usable)

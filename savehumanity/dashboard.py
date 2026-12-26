@@ -77,8 +77,17 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
                      round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
                      round(s["market_home_win"], 3) if s["market_home_win"] is not None else "—",
                      round(s["final_home_win"], 3)] for s in sims])
-    body += (f"<p>Signals evaluated: {len(signals)} · gated bets: {len(bets)} · demo trades placed: {len(trades)}. "
-             "Real-money trading is disabled; Kalshi DEMO only.</p>")
+    resolved = [t for t in trades if t["pnl_usd"] is not None]
+    realized = sum(t["pnl_usd"] or 0 for t in resolved)
+    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in resolved)
+    qq = {r["quote_quality"] or "ok": r["n"] for r in rows(
+        conn, "SELECT COALESCE(quote_quality,'ok') quote_quality, COUNT(*) n FROM price_moves GROUP BY 1")}
+    body += (f"<p>Signals evaluated: {len(signals)} · gated bets: {len(bets)} · demo trades placed: "
+             f"{len(trades)} · resolved (expiry or exit rule): {len(resolved)} · realized PnL "
+             f"${realized:.2f} on ${cost:.2f} cost basis (ROI "
+             f"{(realized / cost * 100 if cost else 0):.1f}%). Verified ≥$0.10 price moves: "
+             f"{qq.get('ok', 0)} of {sum(qq.values())} stored alerts (empty-book artifacts labelled, "
+             "not deleted). Real-money trading is disabled; Kalshi DEMO only.</p>")
     written["index.html"] = _page("SaveHumanity — Headline", body)
     written["projections.html"] = _page("Projections", "<h1>Projections</h1>" + _table(
         ["Signal", "Game", "Ticker", "Model p", "Price $", "Decision", "Reason"],
@@ -111,7 +120,38 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $", "Settled stamp (UTC)"],
                    [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
                      t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"] for t in trades])
-    body += "<p>Full report: <code>reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md</code> (rankings, correlations, lessons, weather).</p>"
+    # Rankings by event type and by trade type (strategy x league), computed over
+    # resolved trades only, with the small-n label kept visible next to each row.
+    from .reports import _category_ranking, _signal_decision_ranking, _strategy_ranking
+    body += "<h2>Best event types (resolved only — small-n flagged)</h2>"
+    body += _table(["Event type", "Trades", "Wins", "Win rate", "PnL $", "ROI %", "Reliable (n>=5)?"],
+                   [[c["category"], c["n"], c["wins"], round(c["win_rate"], 3),
+                     round(c["pnl"], 2), round(c["roi_pct"], 1), c["reliable"]]
+                    for c in _category_ranking(conn)])
+    body += "<h2>Best trade types (strategy × league)</h2>"
+    body += _table(["Strategy", "Event type", "Trades", "Wins", "Win rate", "PnL $", "ROI %", "Reliable?"],
+                   [[s["strategy"], s["event_type"], s["n"], s["wins"], s["win_rate"],
+                     round(s["pnl"], 2), s["roi_pct"], s["reliable"]] for s in _strategy_ranking(conn)])
+    body += "<h2>Signal → bet conversion by strategy</h2>"
+    body += _table(["Strategy", "Signals", "Bets", "Bet rate", "Mean EV $/ctr", "Mean price $", "Mean units"],
+                   [[s["strategy"], s["signals"], s["bets"], s["bet_rate"], s["mean_ev"],
+                     s["mean_price"], s["mean_units"]] for s in _signal_decision_ranking(conn)])
+    # Exit ladder vs hold-to-resolution counterfactual.
+    from .counterfactual import exit_vs_hold
+    cf = exit_vs_hold(conn, log_ledger=False)
+    cs = cf["summary"]
+    body += "<h2>Exit ladder vs hold-to-resolution (counterfactual)</h2>"
+    body += (f"<p>Exit-closed positions: {cs['exit_trades']} · measured from a verified final: "
+             f"{cs['measured_from_verified_final']} · measured from an exchange resolution: "
+             f"{cs['measured_from_exchange_resolution']} · pending: {cs['pending_verified_final']} · "
+             f"unresolvable: {cs['unresolvable']}. Realized ${cs['realized_pnl_total']:.2f} vs hold "
+             f"${cs['hold_pnl_total']:.2f} (delta ${cs['delta_total']:.2f}); verdicts stay provisional "
+             f"below n={cs['min_n_for_verdict']}. Unresolved positions are never back-filled.</p>")
+    body += _table(["Exit rule", "n", "from final", "from resolution", "Realized $", "Hold $", "Delta $", "Verdict"],
+                   [[b["rule"], b["n"], b["from_verified_final"], b["from_exchange_resolution"],
+                     b["realized_pnl"], b["hold_pnl"], b["delta"], b["verdict"]]
+                    for b in cf["by_rule"].values()])
+    body += "<p>Full report: <code>reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md</code> · rankings: <code>reports/RANKINGS.md</code> · questions: <code>reports/OPEN_QUESTIONS.md</code>.</p>"
     written["trades.html"] = _page("Trade Analysis", body)
 
     # slate with price USD + seconds

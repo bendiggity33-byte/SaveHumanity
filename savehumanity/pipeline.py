@@ -236,6 +236,20 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
 
+    # 4a) bounded tick retention: keeps the newest quoted ticks (what the
+    # time-price study reads) plus a sample of empty-book ticks, and records a
+    # hash manifest of the removed slice on the ledger. Without this the DB
+    # re-crosses GitHub's 100 MB push limit (LIMITATIONS, PR #99 incident).
+    try:
+        from .retention import apply_retention
+        ret = apply_retention(conn, keep_quoted=cfg.keep_ticks_per_ticker,
+                              keep_unquoted=cfg.keep_unquoted_ticks_per_ticker)
+        summary["tick_retention"] = {"applied": ret["applied"],
+                                     "rows_after": ret.get("rows_after"),
+                                     "archive_sha256": ret.get("archive_sha256")}
+    except Exception as e:  # noqa: BLE001 - retention must never break a cycle
+        summary["errors"].append(f"tick retention: {e}")
+
     # 4b) exit discipline: evaluate pre-registered exit rules for every open
     # position (demo SELL in live mode; logged locally otherwise). Runs
     # BEFORE settlement; positions on final+verified games are skipped by

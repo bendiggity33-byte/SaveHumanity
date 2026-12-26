@@ -1775,7 +1775,7 @@
     "near_miss_count": 111,
     "total_signals": 193
   },
-  "generated_at_utc": "2026-12-26T21:31:46Z",
+  "generated_at_utc": "2026-12-26T21:33:17Z",
   "open_questions": [
     {
       "how_to_test": "Pre-register a -v3 semantics change, replay the stored signals through both semantics, and compare decision-by-decision: outcomes must be identical on BET/REJECT, only reason attribution may differ. Requires owner/agents sign-off - never edit a frozen spec in place.",
@@ -2243,8 +2243,8 @@
     },
     "quoted_ticks": 171635,
     "tickers": 26228,
-    "ticks": 573413,
-    "unquoted_pct": 70.07,
-    "unquoted_ticks": 401778
+    "ticks": 230984,
+    "unquoted_pct": 25.69,
+    "unquoted_ticks": 59349
   }
 }

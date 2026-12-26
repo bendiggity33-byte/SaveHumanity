@@ -137,6 +137,23 @@ Committed snapshot after the cut (`Other` 10,686 → **302**, i.e. 98.7% classif
 | Cricket | 36 | | Mentions | 21 |
 | Perps/Futures | 14 | | Tech/Science | 9 |
 
+## 5b. Bounded tick retention (defect 5 — the one that would break the next push)
+
+`LIMITATIONS` records that PR #99 lost a push to GitHub's 100 MB limit and pruned 80,000 rows
+with no record of what was deleted; the 15-minute collect schedule re-crosses that line.
+`savehumanity/retention.py` makes retention a designed step:
+
+* keep the newest **200 quoted** ticks per ticker (the window the time-price study actually
+  reads) plus **3 unquoted** ticks (the record "this book was empty" — the state behind
+  defect 2), delete the rest;
+* append one `tick_retention` ledger entry carrying a **SHA-256 manifest of every removed
+  `ticker|ts|mid` line** and the removed time range, so the pruned slice stays auditable even
+  though the bytes are gone;
+* dry-run by default, idempotent, and configurable (`SH_KEEP_TICKS_PER_TICKER`).
+
+Applied to the canonical DB: **573,413 → 230,984 rows, 0 quoted ticks lost** (all 342,429
+deletions were empty-book rows), **86 MB → 41 MB**, chain verified (643 entries).
+
 ## 6. New data-driven questions added to `OPEN_QUESTIONS.md`
 
 1. Which single change moves ROI most on the next 30 resolved trades (pre-registered v2, never a
@@ -160,6 +177,8 @@ Committed snapshot after the cut (`Other` 10,686 → **302**, i.e. 98.7% classif
 | `python -c "run_pipeline(mode='mock', tmp copy + fixture resolution)"` | 52 signals, 1 closeout settlement with provenance, ledger chain intact |
 | `savehumanity.ledger.verify_chain` on the canonical DB | `{'ok': True, 'entries': 640}` after freezing policy 002 |
 | `savehumanity.ids.write_registry` | 0 collisions |
+| `retention.apply_retention` on the canonical DB | 573,413 → 230,984 ticks, 0 quoted lost, 86 MB → 41 MB, chain ok (643) |
+| dashboard regeneration | 8 pages; `trades.html` now carries rankings by event type / trade type, conversion by strategy and the exit counterfactual; `index.html` carries resolved PnL + verified-move counts |
 
 Regression tests added (11 files' worth of assertions):
 
@@ -185,3 +204,18 @@ Regression tests added (11 files' worth of assertions):
   until refit on fills — unchanged by this session, still flagged.
 * `SH-STRAT-005` still prices the slate neutral-venue (HCA = 0) because market data cannot
   identify the home side; a venue-aware variant needs a new frozen strategy id.
+
+## 9. What a follow-up session should do first
+
+1. **Merge and let the canonical workflow run once** (`4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml`):
+   the first live/collect cycle that records `market_resolutions` will settle the 8 open
+   market-slate positions through policy 002 and un-block calibration, the counterfactual
+   verdict and the ROI rankings. Nothing else in this session can produce that data offline.
+2. **Check `reports/PRICE_TIME_RESEARCH.md` after that cycle**: the verified-move count should
+   *fall* relative to stored alerts (that is correct — artifacts are labelled, not deleted).
+3. **Re-run the counterfactual** (`counterfactual.exit_vs_hold`) once ≥10 positions are
+   measurable and only then consider retiring or re-tuning an exit rule (new frozen id).
+4. **Decide the price-floor question** (S30 / OPEN_QUESTIONS #5) from measured buckets, not
+   from the single $0.02 trade.
+5. **Refit the fee model** from demo fills (`evaluate_predictions` already tracks OOS
+   log-loss; the fee is still the 7% assumption).

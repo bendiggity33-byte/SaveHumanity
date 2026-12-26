@@ -73,6 +73,13 @@ class Config:
     sla_market_h: float = 1.0
     # price-move alerting
     move_alert_usd: float = 0.10
+    # tick retention (retention.py). Keeps the newest N quoted ticks plus a
+    # small sample of unquoted (empty-book) ticks per ticker, and records a
+    # hash manifest of what was removed on the ledger. Exists because the
+    # committed DB crossed GitHub's 100 MB limit once (PR #99 incident) and the
+    # 15-minute collect schedule re-crosses it without a bound.
+    keep_ticks_per_ticker: int = 200
+    keep_unquoted_ticks_per_ticker: int = 3
     logloss_epsilon: float = 1e-12
     series_categories: dict = field(default_factory=lambda: {
         "KXNRA": "NBA", "KXNBAGAME": "NBA", "KXNBA": "NBA",
@@ -162,6 +169,10 @@ class Config:
         c.bankroll_usd = f("SH_BANKROLL_USD", c.bankroll_usd)
         c.n_simulations = int(env.get("SH_N_SIMULATIONS", c.n_simulations))
         c.rng_seed = int(env.get("SH_RNG_SEED", c.rng_seed))
+        c.keep_ticks_per_ticker = int(env.get("SH_KEEP_TICKS_PER_TICKER",
+                                              c.keep_ticks_per_ticker))
+        c.keep_unquoted_ticks_per_ticker = int(env.get("SH_KEEP_UNQUOTED_TICKS_PER_TICKER",
+                                                       c.keep_unquoted_ticks_per_ticker))
         return c
 
     @property

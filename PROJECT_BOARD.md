@@ -88,3 +88,5 @@ project scope is available, coordination runs on **Issues** with these labels:
   - [ ] Owner: first live/collect Actions run after merge → confirm `market_resolutions` populate and closeout settles the 8 open market-slate positions
   - [ ] Owner: decide on a minimum executable-price floor (OPEN_QUESTIONS #5) via a NEW frozen v3 strategy id — intentionally not changed here
 - Handoff note: the closeout policy is frozen in `preregistrations` (hash verified). Any change to the policy text requires a new `SH-SETTLE-POLICY-00N` id; `ledger.freeze_preregistration` raises on an in-place edit by design.
+- [x] Bounded tick retention with hash manifest (`savehumanity/retention.py`, wired into every cycle, `SH_KEEP_TICKS_PER_TICKER`): 573,413 → 230,984 rows, 0 quoted ticks lost, DB 86 MB → 41 MB, `tick_retention` ledger entry — closes the PR #99 push-limit follow-up
+- [x] Dashboard depth: `trades.html` now shows rankings by event type and trade type (strategy × league), signal→bet conversion by strategy and the exit counterfactual table; `index.html` shows resolved PnL/ROI and verified-vs-artifact move counts
