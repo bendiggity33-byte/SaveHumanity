@@ -83,7 +83,10 @@ def evaluate_gates(*, cfg: Config, freshness_hours: dict, provenance_ok: bool,
           round(injury_swing, 4),
           f"swing<={cfg.max_injury_swing}; unpriced_OUT_relied={relied_player_out_unpriced}"),
     ]
-    liq_ok = (spread_usd is not None and spread_usd <= cfg.max_market_spread_usd
+    # Epsilon: spreads arrive as float(ask)-float(bid) over cent prices, so a
+    # true $0.06 spread computes as 0.06000000000000005 and failed this gate on
+    # a binary-rounding artifact (44 seed rows in the 2026-12-26 DB snapshot).
+    liq_ok = (spread_usd is not None and spread_usd <= cfg.max_market_spread_usd + 1e-9
               and (open_interest or 0) >= cfg.min_market_open_interest)
     gates.append(g("LIQUIDITY", liq_ok, f"spread={spread_usd} OI={open_interest}",
                    f"spread<=${cfg.max_market_spread_usd} and OI>={cfg.min_market_open_interest}"))
@@ -429,7 +432,7 @@ def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_h
           f"n={n_sims} stderr={mc_stderr:.4f}",
           f"sims >= {cfg.min_simulations} and stderr <= {cfg.max_mc_stderr}"),
         g("LIQUIDITY",
-          bool(spreads_usd) and all(s is not None and s <= cfg.max_market_spread_usd for s in spreads_usd)
+          bool(spreads_usd) and all(s is not None and s <= cfg.max_market_spread_usd + 1e-9 for s in spreads_usd)
           and bool(open_interests) and all((oi or 0) >= cfg.min_market_open_interest for oi in open_interests),
           f"spreads={spreads_usd} oi={open_interests}",
           f"every leg spread <= ${cfg.max_market_spread_usd} and OI >= {cfg.min_market_open_interest}"),

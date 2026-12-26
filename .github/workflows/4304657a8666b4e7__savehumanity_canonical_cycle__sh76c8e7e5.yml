@@ -1,0 +1,154 @@
+name: SaveHumanity canonical cycle (consolidated, auth-first)
+# UID: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5
+# Session arena/76c8e7e5-savehumanity (Issues #71 consolidation, #88 claim).
+# THE single scheduled workflow for the canonical `savehumanity/` package.
+# It supersedes (schedule removed, workflow_dispatch kept) the six previous
+# canonical-package workflows:
+#   canonical-cycle__sh98297a21.yml, hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634.yml,
+#   daily-slate-refresh.yml, kalshi-demo-auth-check.yml,
+#   market-price-collector.yml, settle-and-report.yml
+# Isolated parallel-tree workflows (src/savehumanity_ea3c7a92, sh_c3c1f71f, ...)
+# are deliberately NOT touched; they do not write canonical artifacts.
+#
+# Order every run:
+#   1. unit tests (offline)
+#   2. READ-ONLY Kalshi DEMO auth check FIRST (GET /portfolio/balance);
+#      failure is logged and the run continues with research — never aborts.
+#   3. mode run: */15 collect (price ticks + >=$0.10 move alerts + yes/no
+#      resolution sweep) and hourly full live pipeline on the :00 run
+#      (refresh official schedule/scoreboard, standings-derived team stats
+#      x3 pages, player stats, injury PDF -> simulate -> 10-gate eval ->
+#      gated DEMO orders only -> exits -> settle verified finals ->
+#      reports/dashboard rebuild; projection and bet surfaces separate).
+#   4. verify tamper-evident ledger chain, commit artifacts back.
+# DEMO ONLY: KALSHI_KEY_ID / KALSHI_PRIVATE_KEY are the demo keypair;
+# real-money hosts are hard-disabled in savehumanity/config.py.
+# Scheduled workflows run from the default branch only — this activates
+# after merge to main; workflow_dispatch works from any branch now.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pipeline mode (live = full refresh+simulate+gated demo; collect = ticks only; auth-check = read-only)"
+        type: choice
+        options: [collect, live, auth-check]
+        default: live
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+      SH_N_SIMULATIONS: "6000"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests (offline, no secrets needed)
+        run: python -m pytest tests/ -q
+      - name: Read-only Kalshi DEMO auth check FIRST (never trades; failure never aborts)
+        continue-on-error: true
+        run: |
+          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json 2>/tmp/auth.err || true
+          mkdir -p data/auth_checks
+          python3 - << 'PYEOF'
+          import json, datetime
+          rec = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                 "authenticated": None, "errors": []}
+          try:
+              d = json.load(open('/tmp/auth.json'))
+              rec["authenticated"] = bool(d.get("authenticated"))
+              rec["errors"] = d.get("errors") or []
+              # balance payload is intentionally NOT persisted (sanitized result only)
+          except Exception as e:
+              rec["errors"] = [f"auth-check output unavailable: {e}"]
+          # recover stderr tail without any secret material (pipeline never prints keys)
+          try:
+              tail = open('/tmp/auth.err').read()[-500:].strip()
+              if tail:
+                  rec["stderr_tail"] = tail
+          except Exception:
+              pass
+          json.dump(rec, open('data/auth_checks/latest_auth_check.json', 'w'), indent=2)
+          print("authenticated:", rec["authenticated"], "errors:", rec["errors"])
+          PYEOF
+      - name: Canonical cycle (collect */15; full live refresh hourly on :00 or on dispatch)
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "$(date -u +%M)" = "00" ]; then
+            MODE="live"
+          else
+            MODE="collect"
+          fi
+          echo "Running canonical pipeline mode=$MODE"
+          python -m savehumanity.pipeline --mode "$MODE" > /tmp/run-summary.json 2>/tmp/run.err || echo "pipeline reported errors; limitations logged in DB, continuing to artifact commit"
+          python3 - << 'PYEOF'
+          import json
+          try:
+              d = json.load(open('/tmp/run-summary.json'))
+              for k in ("mode", "signals", "bets", "rejections", "exits", "settled",
+                        "price_moves_flagged", "provenance_ok", "kalshi_markets_fetched",
+                        "resolutions_recorded", "parlays_priced", "official_nba"):
+                  if k in d:
+                      print(k, "=", d[k])
+              print("errors:", d.get("errors"))
+          except Exception as e:
+              print("run summary unavailable:", e)
+          PYEOF
+      - name: Verify tamper-evident ledger chain
+        run: |
+          python3 - << 'PYEOF'
+          from savehumanity.db import connect
+          from savehumanity.ledger import verify_chain
+          v = verify_chain(connect("data/savehumanity.db"))
+          print("ledger:", v)
+          assert v["ok"], "LEDGER CHAIN BROKEN — investigate before publishing"
+          PYEOF
+      - name: Commit regenerated research outputs [skip ci]
+        if: always()
+        run: |
+          git config user.name "savehumanity-canonical[bot]"
+          git config user.email "savehumanity-canonical[bot]@users.noreply.github.com"
+          git add reports docs file_registry.json data/savehumanity.db data/injury_reports data/auth_checks || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: canonical cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh76c8e7e5] [skip ci]"
+          BR="${GITHUB_REF_NAME}"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then
+              echo "pushed"; exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+          echo "::warning::artifact push failed after retries; run summary artifact retained"
+      - name: Upload run summary
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canonical-cycle-summary-sh76c8e7e5
+          path: |
+            /tmp/run-summary.json
+            /tmp/auth.json
+            data/auth_checks/latest_auth_check.json
+          if-no-files-found: ignore
