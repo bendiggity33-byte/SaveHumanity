@@ -737,8 +737,9 @@ def main(argv=None):
         exits=manage_exits(conn,client,markets,signals)
         for signal in signals:
             if signal.get("allowed") and reconciliation.get("status")=="ok": place(conn,client,signal,args.max_orders)
-    data={"mode":args.mode,"generated_at":utcnow(),"date":args.date,"auth":auth,"market_count":len(markets),"stats_teams":len(stats),"stats_provenance":prov,"feeds":feeds,"weather":weather,"players":players,"websocket":ws,"reconciliation":reconciliation,"signals":signals,"exits":exits,"ledger":chain(conn)}
-    write(args.output,data); print(json.dumps({"mode":args.mode,"markets":len(markets),"stats_teams":len(stats),"players":len(players),"signals":len(signals),"auth":auth.get("status"),"reconciliation":reconciliation.get("status"),"ledger":data["ledger"],"path":str(args.output)})); return 0
+    session_orders=sum(1 for _ in conn.execute("SELECT 1 FROM orders WHERE client_order_id LIKE 'sh2ce6636f-%'")); session_fills=sum(len(json.loads(r[0]).get("fills",[])) for r in conn.execute("SELECT payload FROM orders") if json.loads(r[0]).get("fill_verified"))
+    data={"mode":args.mode,"generated_at":utcnow(),"date":args.date,"auth":auth,"market_count":len(markets),"stats_teams":len(stats),"stats_provenance":prov,"feeds":feeds,"weather":weather,"players":players,"websocket":ws,"reconciliation":reconciliation,"signals":signals,"exits":exits,"session_orders":session_orders,"session_verified_fills":session_fills,"ledger":chain(conn)}
+    write(args.output,data); print(json.dumps({"mode":args.mode,"markets":len(markets),"stats_teams":len(stats),"players":len(players),"signals":len(signals),"auth":auth.get("status"),"reconciliation":reconciliation.get("status"),"session_orders":session_orders,"session_verified_fills":session_fills,"ledger":data["ledger"],"path":str(args.output)})); return 0
 
 
 if __name__=="__main__": raise SystemExit(main())

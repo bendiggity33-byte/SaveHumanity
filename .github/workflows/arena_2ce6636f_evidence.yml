@@ -109,5 +109,13 @@ jobs:
             python -c "import json; d=json.load(open('research/arena_2ce6636f/artifacts__sh78436f11dedde565/auth.json')); print('Auth:', d.get('status'), 'authenticated:', d.get('authenticated'))" >> "$GITHUB_STEP_SUMMARY"
           fi
           if [ -f research/arena_2ce6636f/artifacts__sh78436f11dedde565/live.json ]; then
-            python -c "import json; d=json.load(open('research/arena_2ce6636f/artifacts__sh78436f11dedde565/live.json')); print('Live auth:', d.get('auth',{}).get('status'), 'reconciliation:', d.get('reconciliation',{}).get('status'), 'signals:', len(d.get('signals',[])))" >> "$GITHUB_STEP_SUMMARY"
+            python - <<'PY'
+          import json, os
+          path='research/arena_2ce6636f/artifacts__sh78436f11dedde565/live.json'
+          d=json.load(open(path)); auth=d.get('auth',{}).get('status','unknown'); rec=d.get('reconciliation',{}).get('status','unknown')
+          message=f"Live auth={auth}; reconciliation={rec}; markets={d.get('market_count',0)}; stats_teams={d.get('stats_teams',0)}; signals={len(d.get('signals',[]))}; session_orders={d.get('session_orders',0)}; session_verified_fills={d.get('session_verified_fills',0)}"
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out: out.write(message+'\n')
+          print('::notice::'+message)
+          if not d.get('auth',{}).get('authenticated'): print('::warning::Kalshi DEMO authentication was not verified; no session order was placed by this run.')
+          PY
           fi
