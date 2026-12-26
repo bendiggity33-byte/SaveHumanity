@@ -1,4 +1,9 @@
-"""Up to ten validation gates per event — every opportunity must earn it.
+"""Legacy context adapter for the canonical gate catalogue.
+
+The execution pipeline uses ``validation.py``.  This module retains its public
+context API for compatibility, but every result now carries a stable
+``gate_key`` and an explicit ``legacy_context`` profile roster.  The canonical
+keys are shared with sports/market reports; no gate is hidden from an audit.
 
 Rule (per project spec): a trade may be placed when **>=75% of applicable
 gates pass**. With 10 applicable gates that means >=8 must pass (75% of 10
@@ -18,6 +23,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
+from .validation import (CONTEXT_PROFILE_GATES, canonical_gate_key)
 
 
 @dataclass(frozen=True)
@@ -53,6 +59,11 @@ class GateResult:
     @property
     def passed(self) -> bool:
         return self.status == "PASS"
+
+    @property
+    def gate_key(self) -> str:
+        """Stable canonical identity shared with ``validation.py`` reports."""
+        return canonical_gate_key(self.name)
 
 
 def _hours_between(then_iso: str, now: datetime) -> float | None:
@@ -193,16 +204,28 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
     passed = [g for g in applicable if g.passed]
     frac = (len(passed) / len(applicable)) if applicable else 0.0
     # NA is not a pass and cannot be omitted to improve the ratio. An
-    # executable decision requires all ten gates to have been evaluated.
-    complete = len(applicable) == 10 and len(gates) == 10
+    # executable decision requires all ten gates to have been evaluated and
+    # the exact legacy-context canonical roster (not merely ten row labels).
+    canonical_keys = [g.gate_key for g in gates]
+    canonical_profile_ok = (len(canonical_keys) == 10
+                            and len(set(canonical_keys)) == 10
+                            and set(canonical_keys) == set(CONTEXT_PROFILE_GATES))
+    complete = len(applicable) == 10 and len(gates) == 10 and canonical_profile_ok
     threshold_ok = complete and frac >= risk.gate_pass_threshold
     by_id = {g.gate_id: g for g in gates}
     hard_block = any(g.gate_id == "G10" and not g.passed for g in gates)
     hard_block_provenance = any(g.gate_id == "G02" and not g.passed for g in gates)
     hard_ok = (by_id.get("G02") is not None and by_id["G02"].passed
                and by_id.get("G10") is not None and by_id["G10"].passed)
+    serialized = [asdict_safe(g) for g in gates]
     return {
-        "gates": [asdict_safe(g) for g in gates],
+        "gates": serialized,
+        # This is the legacy context profile.  Its weighted roster is explicit
+        # so a caller never has to infer which checks affect the decision.
+        "profile": "legacy_context",
+        "weighted_gate_keys": list(CONTEXT_PROFILE_GATES),
+        "canonical_gate_keys": [g["gate_key"] for g in serialized],
+        "canonical_profile_ok": canonical_profile_ok,
         "applicable_gates": len(applicable),
         "passed_gates": len(passed),
         "pass_fraction": round(frac, 4),
@@ -219,7 +242,8 @@ def evaluate_gates(ctx: dict[str, Any], risk: RiskConfig | None = None,
 
 
 def asdict_safe(g: GateResult) -> dict:
-    return {"gate_id": g.gate_id, "name": g.name, "status": g.status,
+    return {"gate_id": g.gate_id, "name": g.name, "gate_name": g.name,
+            "gate_key": g.gate_key, "status": g.status,
             "passed": g.passed, "value": g.value, "threshold": g.threshold,
             "reasoning": g.reasoning}
 
