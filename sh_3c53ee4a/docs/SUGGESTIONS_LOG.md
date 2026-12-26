@@ -23,6 +23,26 @@ records (ablation + OOS log-loss). Latest sandbox fixture run:
 - 21:3xZ Prop disagreement redefined: gated disagreement is now between two
   independent prop estimators (last-10 form vs full-log baseline); sim-vs-market
   gap reported separately as edge info (gating on it would punish edge itself).
+- Turn-5/6 Weather discovery via event-detail join + series pulls; revision
+  diffs, material prob-revision events, and model-prob OOS tracking persisted
+  (data/weather/*.jsonl). IMP-03 evidence machinery complete; live lag
+  measurement awaits ticks spanning revision+6h windows.
+- Turn-7 (2026-12-26 runs) STRAT-WEATHER-REV v2 frozen pre-first-bet: explicit
+  gate-ctx mapping (G7=NWS feed current&accounted; G8=luck N/A) + G5 as
+  strategy-mandatory supplement (found during testing: globally G5 is NOT
+  mandatory, so an 8/10 vote could have overridden "no OOS = no trade" —
+  tightened by design, builder-enforced). Weather candidates now flow through
+  all 10 gates every run with full reasoning persisted to candidates.jsonl;
+  revision_signal candidates reaching gate-pass are sealed pre-event and the
+  idempotent demo execution path is unit-tested (FakeClient: exactly one order,
+  duplicate prevented). SH_EXECUTE remains 0: no weather order can fire until
+  G5's n>=20 resolved OOS sample exists.
+- Turn-7 Seal policy corrected after live run: standing evaluations were
+  being sealed into the ledger (they are not picks). Now only revision-signal
+  gate-passers seal, deduped by pick hash.
+- Turn-7 Workflow steps added: read-only portfolio snapshot + time-price
+  analysis; daily-slate now includes sharp-move scan (>= $0.10/1h, news-search
+  links) and a weather-candidate EV leaderboard with per-city rankings.
 
 ## Reviewer actions requested
 1. Run `sh_3c53ee4a_auth_check.yml` once; confirm demo keys/secrets exist.

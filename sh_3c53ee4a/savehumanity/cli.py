@@ -643,7 +643,30 @@ def cmd_daily_slate(_args) -> int:
     except Exception as e:
         store.log_finding(now_iso(), "sharp_moves_failure", str(e))
         sharp_section = f"\n## Sharp moves\n\n_Detection failed (logged): {e}_\n"
-    report = build_daily_slate_report(markets=markets, ticks_by_ticker=ticks_by, data_label=label) + sharp_section
+    # Weather gate-candidate leaderboard from persisted candidates.jsonl
+    # (previous weather-track runs; execution additionally needs G5 n>=20).
+    wx_section = ""
+    try:
+        cj = DATA / "weather" / "candidates.jsonl"
+        if cj.exists():
+            rows = [json.loads(x) for x in cj.read_text(encoding="utf-8").splitlines() if x.strip()]
+            if rows:
+                n_sig = sum(1 for r in rows if r.get("kind") == "revision_signal")
+                top_ev = sorted(rows, key=lambda r: -(r.get("ev_per_dollar") or -9))[:10]
+                ls = ["", "## Weather gate candidates (persisted ledger, all runs)", "",
+                      f"- Persisted candidates: {len(rows)} ({n_sig} revision signals). "
+                      f"Full gate reasoning per candidate lives in data/weather/candidates.jsonl; "
+                      f"execution requires STRAT-WEATHER-REV gates incl. G5 (n>=20 resolved OOS) — see weather-track report.", "",
+                      "| Ticker | Kind | City | Side | Model p | EV/$1 | Gates |",
+                      "|---|---|---|---|---:|---:|---:|"]
+                for r in top_ev:
+                    gr = r.get("gate_report") or {}
+                    ls.append(f"| `{r.get('ticker')}` | {r.get('kind')} | {r.get('city')} | {r.get('side')} | "
+                              f"{r.get('prob_a')} | {r.get('ev_per_dollar')} | {gr.get('passed_count')}/10 |")
+                wx_section = "\n".join(ls) + "\n"
+    except Exception as e:
+        store.log_finding(now_iso(), "wx_leaderboard_failure", str(e))
+    report = build_daily_slate_report(markets=markets, ticks_by_ticker=ticks_by, data_label=label) + sharp_section + wx_section
     rname = uid_filename("daily-slate", report, "md")
     (PACK / "reports").mkdir(parents=True, exist_ok=True)
     (PACK / "reports" / rname).write_text(report, encoding="utf-8")
@@ -951,6 +974,23 @@ def cmd_weather_track(_args) -> int:
                 wx_lines.append(f"| `{r['ticker']}` | {r['kind']} | {r['side']} | {r['prob_a']} | "
                                 f"{r['mid']:.3f} | {ev_txt} | {gr['passed_count']}/10 | "
                                 f"{','.join(gr['mandatory_failures']) or '-'} |")
+        # Rankings by city (event-type performance proxy: gate pass + EV).
+        city_rank: dict[str, dict] = {}
+        for r in built["records"]:
+            c = city_rank.setdefault(r["city"], {"n": 0, "sig": 0, "pf": 0.0, "best_ev": None})
+            c["n"] += 1
+            c["sig"] += 1 if r["kind"] == "revision_signal" else 0
+            c["pf"] += r["gate_report"]["pass_fraction"]
+            if r["ev_per_dollar"] is not None:
+                c["best_ev"] = r["ev_per_dollar"] if c["best_ev"] is None else max(c["best_ev"], r["ev_per_dollar"])
+        if city_rank:
+            wx_lines.append("")
+            wx_lines.append("Rankings by city (event type):")
+            wx_lines.append("| City | Evaluated | Revision signals | Mean gates passed | Best EV/$1 |")
+            wx_lines.append("|---|---:|---:|---:|---:|")
+            for city, c in sorted(city_rank.items(), key=lambda kv: -(kv[1]["pf"] / max(kv[1]["n"], 1))):
+                wx_lines.append(f"| {city} | {c['n']} | {c['sig']} | {c['pf'] / max(c['n'], 1):.2f} | "
+                                f"{'n/a' if c['best_ev'] is None else round(c['best_ev'], 3)} |")
     except Exception as e:
         store.log_finding(now_iso(), "weather_candidates_failure", str(e))
         wx_lines = ["", "## Gate evaluations this run (STRAT-WEATHER-REV v2)",

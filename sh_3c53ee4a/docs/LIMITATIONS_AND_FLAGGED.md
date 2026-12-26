@@ -132,3 +132,24 @@ the demo system; they block *live-verified claims* until resolved.
   accumulation is the bottleneck, not code.
 - Still config assumptions (flagged): forecast-error sd=3.5F, revision
   threshold 0.08, city centroids, retrieval-time event approximation.
+
+## Turn-7 live evidence (Actions runs 52010126560/52010147498, 2026-12-26)
+- Weather candidates evaluated live: 32/run (5 revision signals), 30 persisted
+  with full 10-gate reasoning; bankroll_ok=true and prereg_ok=true confirmed
+  in-run. allows_trade=0 — correctly blocked by the G5 strategy-mandatory
+  supplement (oos n=0). 21 candidates passed the global 75% rule on
+  standing-evaluation kind (never executable by prereg design).
+- 453 material revision events logged from the Dec25→Dec26 forecast move;
+  lag re-measurement begins once stored ticks span event+6h.
+- Run 52010126560's weather-track step produced NO output (silent death
+  behind the workflow `|| echo` guard; root cause unconfirmed — possibly
+  transient runner/network). Mitigation shipped: traceback-logging crash
+  guard around track_weather + report/finding persistence on any crash.
+  Flagged here for manual review if it recurs.
+- Seal policy bug found live: standing evaluations were sealed as picks
+  (21 seals). Fixed: only revision-signal gate-passers seal, hash-deduped.
+  Pre-fix seals remain in the ledger (tamper-evident: never rewritten);
+  they are identifiable by payload kind=standing_evaluation.
+- EV/$1 extremes at penny-priced brackets (e.g. 78.9 at ask~0.01) are
+  arithmetically correct per staking formula but not scalable — G6 mid>0.01
+  floor is the only guard; flagged for future size-aware edge capping.
