@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1267,
+  "count": 1270,
   "files": [
     {
       "bytes": 359,
@@ -689,6 +689,13 @@
       "unique_id": "sh-c12a1c79e4dac5f7"
     },
     {
+      "bytes": 1833,
+      "logical_name": "auth-check.log",
+      "path": "auth-check.log",
+      "sha256": "1ead66454af95d46db28731ad57313e6ddfa08207b4d3515e856fae65b4568a8",
+      "unique_id": "sh-1ead66454af95d46"
+    },
+    {
       "bytes": 739,
       "logical_name": "config/ha7ce56db0e4__staking.json",
       "path": "config/ha7ce56db0e4__staking.json",
@@ -708,6 +715,13 @@
       "path": "config/hf44041e6763__universes.json",
       "sha256": "92590394c01fe4f4c8d8707296fcccc85b088917b1c6d8260f23b5a335af85b9",
       "unique_id": "sh-92590394c01fe4f4"
+    },
+    {
+      "bytes": 0,
+      "logical_name": "cycle.log",
+      "path": "cycle.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unique_id": "sh-e3b0c44298fc1c14"
     },
     {
       "bytes": 3477,
@@ -2789,6 +2803,13 @@
       "unique_id": "sh-f7f7117159b0556e"
     },
     {
+      "bytes": 236916,
+      "logical_name": "data/injury_reports/fb2d57afe4af1acaa0ad0c8f1cb22ad2db988700715d0361dc1a81c43255a096.pdf",
+      "path": "data/injury_reports/fb2d57afe4af1acaa0ad0c8f1cb22ad2db988700715d0361dc1a81c43255a096.pdf",
+      "sha256": "fb2d57afe4af1acaa0ad0c8f1cb22ad2db988700715d0361dc1a81c43255a096",
+      "unique_id": "sh-fb2d57afe4af1aca"
+    },
+    {
       "bytes": 11636,
       "logical_name": "data/latest_state_sh2state.json",
       "path": "data/latest_state_sh2state.json",
@@ -3517,11 +3538,11 @@
       "unique_id": "sh-5184f41f14e11519"
     },
     {
-      "bytes": 12996608,
+      "bytes": 14819328,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "8c3439622a852244bb119e9943ace94474055440295f5058c48088715479e936",
-      "unique_id": "sh-8c3439622a852244"
+      "sha256": "6d80a02be84483aa4710262914ef4669af86036d6cae307c48789d676fffe810",
+      "unique_id": "sh-6d80a02be84483aa"
     },
     {
       "bytes": 548864,
@@ -8886,6 +8907,13 @@
         "dashboard/index__sh-d01de4e0b8d2fc81.html"
       ],
       "unique_id": "sh-a064a4d7218aa48e"
+    },
+    {
+      "paths": [
+        "cycle.log",
+        "data/ledger/sealed_ledger.jsonl"
+      ],
+      "unique_id": "sh-e3b0c44298fc1c14"
     },
     {
       "paths": [
