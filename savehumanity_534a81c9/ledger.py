@@ -164,17 +164,21 @@ def fill_evidence(response: Any, ordered_count: Any = None) -> dict:
     if remaining is None and ordered is not None:
         remaining = max(Decimal("0"), ordered - filled)
     tolerance = Decimal("0.000001")
-    full = bool(order_id and filled > 0 and filled >= 0 and remaining >= 0
+    successful_statuses = {"executed", "filled", "closed", "settled"}
+    status_ok = not order_status or order_status in successful_statuses
+    full = bool(status_ok and order_id and filled > 0 and filled >= 0 and remaining >= 0
                 and abs(filled - ordered) <= tolerance and remaining <= tolerance)
     if not order_id:
         reason = "missing verified order id"
+    elif not status_ok:
+        reason = f"order status {order_status!r} is not successful full-fill evidence"
     elif filled <= 0:
         reason = "order has zero fills"
     elif not full:
         reason = "partial fill; full-position PnL requires review"
     else:
         reason = "verified order id and full fill evidence"
-    return {"verified": bool(order_id and filled > 0), "full_fill": full,
+    return {"verified": bool(status_ok and order_id and filled > 0), "full_fill": full,
             "order_id": order_id, "filled_count": float(filled),
             "remaining_count": float(remaining) if remaining is not None else None,
             "ordered_count": float(ordered) if ordered is not None else None,

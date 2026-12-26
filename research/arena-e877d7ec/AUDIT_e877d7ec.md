@@ -61,7 +61,7 @@ Realized settlement now requires all of the following:
 5. a verified final outcome with provenance (or an explicitly resolved Kalshi demo market);
 6. a matching stored `EVALUATION`, with the ledger-level `settle_pick` boundary re-auditing the evidence rather than trusting a caller-supplied eligibility result.
 
-A zero-fill or resting order cannot settle. Partial fills are blocked for manual review because the existing PnL formula assumes a full position; no partial-position PnL is guessed. Conflicting duplicate `SENT` responses fail closed unless an authenticated current readback supersedes them. Optional authenticated `GET /portfolio/orders/{order_id}` and `GET /portfolio/fills` reconciliation can discover later fills, but read errors/lag leave the pick unsettled and are logged. Reconciliation never retries a POST. The exact authenticated readback payload is persisted in `ORDER_VERIFICATION`; stored readback evidence is accepted by merged reports and the final ledger boundary only when its order ID matches a `SENT` attempt and its quantity matches the full evaluated position.
+A zero-fill or resting order cannot settle. Explicit canceled, unknown, or other unsuccessful statuses fail closed even when quantity fields look complete. Partial fills are blocked for manual review because the existing PnL formula assumes a full position; no partial-position PnL is guessed. Conflicting duplicate `SENT` responses fail closed unless an authenticated current readback supersedes them. Optional authenticated `GET /portfolio/orders/{order_id}` and `GET /portfolio/fills` reconciliation can discover later fills, but read errors/lag leave the pick unsettled and are logged. Reconciliation never retries a POST. The exact authenticated readback payload is persisted in `ORDER_VERIFICATION`; stored readback evidence is accepted by merged reports and the final ledger boundary only when its order ID matches a `SENT` attempt and its quantity matches the full evaluated position.
 
 The explicit sample-mode exception creates only `SYNTHETIC_FIXTURE` settlement for offline mechanism testing. It requires explicit fixture provenance, is marked `realized=false`, and is excluded from realized performance. Realized settlements must have boolean outcome and consistent realized-PnL labels; missing provenance or inconsistent labels are refused.
 
@@ -75,9 +75,9 @@ Reports show realized settled counts separately from audit-only exclusions and s
 
 Dependency provisioning was performed in `/tmp/savehumanity-e877d7ec-venv` (outside the repository) using `requirements.txt`.
 
-- Focused pytest: **62 passed in 0.35s**
+- Focused pytest: **63 passed in 0.41s**
   `KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest tests/test_system_534a81c9.py tests/test_integrity_e877d7ec__sh-e877d7ec.py --tb=short`
-- New stdlib tests: **23 passed**
+- New stdlib tests: **24 passed**
   `KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m unittest tests.test_integrity_e877d7ec__sh-e877d7ec -v`
 - Existing stdlib module with provisioned dependencies: **39 passed**.
 - Isolated sample-mode smoke test (data redirected to a temporary directory): 10 new records, 0 realized settlements, 6 audit-excluded fixture settlements, 0 ranked trades, and a valid ledger chain.

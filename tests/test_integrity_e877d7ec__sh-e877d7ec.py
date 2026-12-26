@@ -194,6 +194,13 @@ class IntegrityTestCase(unittest.TestCase):
         self.assertTrue(fill_evidence({"order_id": "o", "remaining_count": "0",
                                        "status": "executed"}, 10)["full_fill"])
 
+    def test_canceled_or_unknown_status_cannot_use_complete_quantity_fields(self):
+        for status in ("canceled", "unknown", "resting"):
+            evidence = fill_evidence({"order_id": "o", "status": status,
+                                      "fill_count": "10.00", "remaining_count": "0.00"}, 10)
+            self.assertFalse(evidence["full_fill"], status)
+            self.assertIn("status", evidence["reason"])
+
     def test_zero_fill_cannot_settle_even_with_order_id(self):
         record = evaluation(order_response={"order_id": "order-1", "fill_count": "0.00",
                                             "remaining_count": "10.00"})

@@ -99,7 +99,7 @@
       "direct place_order final-body revalidation before transport",
       "no POST on pre-validation failure or retry"
     ],
-    "partial_fills": "blocked for manual review; no full-position PnL guess",
+    "partial_fills": "blocked for manual review; no full-position PnL guess; canceled/unknown/unsuccessful statuses fail closed even with complete-looking quantities",
     "settlement_evidence": [
       "matching SENT ORDER_ATTEMPT",
       "non-dry-run response",
@@ -162,7 +162,7 @@
   "session": "arena/e877d7ec-savehumanity",
   "tests": {
     "focused_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest tests/test_system_534a81c9.py tests/test_integrity_e877d7ec__sh-e877d7ec.py --tb=short",
-    "focused_result": "62 passed in 0.35s",
+    "focused_result": "63 passed in 0.41s",
     "full_suite_collected": 575,
     "full_suite_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest -q tests --tb=short",
     "full_suite_failure": "tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_relative_and_current",
@@ -170,6 +170,6 @@
     "full_suite_result": "1 failure (pytest exit 1); all other tests passed",
     "isolated_sample_smoke": "10 new records; 0 realized settled; 6 audit-excluded fixture settlements; 0 ranked trades; ledger verify OK",
     "stdlib_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m unittest tests.test_integrity_e877d7ec__sh-e877d7ec -v",
-    "stdlib_result": "23 passed"
+    "stdlib_result": "24 passed"
   }
 }
