@@ -1,0 +1,22 @@
+{
+  "kind": "live-agreement",
+  "history": [
+    {
+      "run_id": "2026-12-26T21:35:02Z",
+      "date": "2026-12-25",
+      "espn": {
+        "http_status": 200,
+        "error": null,
+        "games_final": 5
+      },
+      "br": {
+        "http_status": 200,
+        "error": null,
+        "parse_error": "ValueError: BR day page without a recognizable title date",
+        "games": 0
+      },
+      "agreement": null
+    }
+  ],
+  "last_run": "2026-12-26T21:35:02Z"
+}
