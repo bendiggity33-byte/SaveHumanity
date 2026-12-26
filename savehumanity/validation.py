@@ -372,3 +372,78 @@ def prop_side(market) -> str | None:
     if has_under == has_over:
         return None
     return "under" if has_under else "over"
+
+
+# ---------------------------------------------------------------------------
+# Market-slate gate profile (session sh685652bf, 2026-12-25)
+# ---------------------------------------------------------------------------
+# The ten gates above are built for an official-schedule game: they need
+# schedule + team stats + injury reports + a linked moneyline, and they score
+# LUCK_BAND / INJURY_RISK / SAMPLE_MC from the game simulation.  Live cycles
+# ingest thousands of *real* Kalshi DEMO markets that carry no such inputs, so
+# those signals can never be judged by the sports profile.  Rather than relax
+# the sports gates (which would silently un-hard-gate every seeded projection),
+# SH-STRAT-005 gets its own ten gates, pre-registered in
+# strategies.default_strategies, whose evidence requirements match what a
+# market-derived signal actually has: an exchange quote, a team-ratings feed,
+# a Monte Carlo of the margin, and a resolvable settlement.
+#
+# The two hard gate NAMES are deliberately identical (PROVENANCE, RISK_LIMITS)
+# so decision_from_gates / cfg.hard_gates bind here too: a BET still requires
+# exactly ten distinct gates, >= min_gate_fraction, and both hard gates.
+def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_hours: float,
+                          provenance_ok: bool, provenance_reasons: list[str] | None,
+                          edge_prob: float, ev_usd: float, disagreement: float,
+                          n_sims: int, mc_stderr: float,
+                          spreads_usd: list[float | None], open_interests: list[int | None],
+                          event_integrity: tuple[bool, str],
+                          exposure_after_fraction: float, units_planned: float,
+                          units_used_today: int, duplicate_open_order: bool,
+                          demo_only: bool = True, execution_ready: bool = True) -> list[dict]:
+    def g(name, passed, value, detail):
+        return {"gate_name": name, "passed": bool(passed), "value": str(value), "detail": detail}
+
+    fresh_problems = []
+    if market_age_hours is None or not math.isfinite(market_age_hours) or market_age_hours > cfg.sla_market_h:
+        fresh_problems.append(f"market age {market_age_hours}")
+    if ratings_age_hours is None or not math.isfinite(ratings_age_hours) or ratings_age_hours > cfg.sla_stats_h:
+        fresh_problems.append(f"ratings age {ratings_age_hours}")
+    integrity_ok, integrity_detail = event_integrity
+
+    gates = [
+        g("FRESHNESS", not fresh_problems,
+          f"market={market_age_hours:.3f}h ratings={ratings_age_hours:.3f}h"
+          if market_age_hours is not None and ratings_age_hours is not None else "missing",
+          f"quote <= {cfg.sla_market_h}h and ratings <= {cfg.sla_stats_h}h; "
+          + ("both inputs inside SLA" if not fresh_problems else "problems: " + ", ".join(fresh_problems))),
+        g("PROVENANCE", provenance_ok, provenance_ok,
+          "kalshi_demo hashed batch + non-synthetic ratings rows with source_url/sha256/retrieved_at"
+          + ("" if provenance_ok else "; refused: " + "; ".join(provenance_reasons or ["no evidence stored"]))),
+        g("EDGE_VS_MARKET", edge_prob >= cfg.min_edge_prob, round(edge_prob, 4),
+          f"|p_model - p_ask| >= {cfg.min_edge_prob} (edge must survive the quote, not the mid)"),
+        g("EDGE_EV", ev_usd >= cfg.min_ev_per_contract_usd, round(ev_usd, 4),
+          f"EV/contract must be >= ${cfg.min_ev_per_contract_usd} after fees"),
+        g("AGREEMENT", disagreement <= cfg.max_estimator_disagreement, round(disagreement, 4),
+          f"|p_MC - p_market_complement| <= {cfg.max_estimator_disagreement} (headline confidence)"),
+        g("SAMPLE_MC", n_sims >= cfg.min_simulations and mc_stderr <= cfg.max_mc_stderr,
+          f"n={n_sims} stderr={mc_stderr:.4f}",
+          f"sims >= {cfg.min_simulations} and stderr <= {cfg.max_mc_stderr}"),
+        g("LIQUIDITY",
+          bool(spreads_usd) and all(s is not None and s <= cfg.max_market_spread_usd for s in spreads_usd)
+          and bool(open_interests) and all((oi or 0) >= cfg.min_market_open_interest for oi in open_interests),
+          f"spreads={spreads_usd} oi={open_interests}",
+          f"every leg spread <= ${cfg.max_market_spread_usd} and OI >= {cfg.min_market_open_interest}"),
+        g("EVENT_INTEGRITY", integrity_ok, integrity_detail,
+          "exactly two complementary legs from one event batch, both quoted, equal future close_time"),
+        g("CONCENTRATION", exposure_after_fraction <= cfg.max_event_exposure_fraction,
+          round(exposure_after_fraction, 4),
+          f"event exposure incl. this order <= {cfg.max_event_exposure_fraction} of bankroll"),
+    ]
+    risk_ok = (demo_only and execution_ready and units_planned is not None and float(units_planned) > 0
+               and float(units_used_today) + float(units_planned) <= cfg.max_daily_units
+               and not duplicate_open_order)
+    gates.append(g("RISK_LIMITS", risk_ok,
+                   f"units={units_planned} used_today={units_used_today} dup={duplicate_open_order} "
+                   f"execution_ready={execution_ready}",
+                   "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id"))
+    return gates
