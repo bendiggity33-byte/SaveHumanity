@@ -40,13 +40,16 @@ DB_PATH = "data/savehumanity.db"
 # the demo API no longer accepts).
 ORDER_STATUSES = ("resting", "filled", "canceled")
 
-# Incident #182 run windows (dispatch time + the cycle step that followed).
-# Generous bounds: the cycle step ran for minutes after dispatch.
+# Incident #182 windows = the EXACT "Canonical cycle" step intervals from
+# the Actions jobs API (2026-12-26): only during that step can orders be
+# placed. Run 52010688607's cycle step lasted 24s; 52013461482's ran
+# 21:48:05Z->21:57:48Z (the lost order was created 21:57:46.5Z, 1.5s before
+# the step ended).
 INCIDENT_WINDOWS = (
-    {"run_id": 52010688607, "start": "2026-12-26T21:20:00Z",
-     "end": "2026-12-26T21:41:00Z"},
-    {"run_id": 52013461482, "start": "2026-12-26T21:45:00Z",
-     "end": "2026-12-26T22:06:00Z"},
+    {"run_id": 52010688607, "start": "2026-12-26T21:25:24Z",
+     "end": "2026-12-26T21:25:48Z"},
+    {"run_id": 52013461482, "start": "2026-12-26T21:48:05Z",
+     "end": "2026-12-26T21:57:48Z"},
 )
 
 
@@ -56,6 +59,14 @@ def hashed_name(prefix: str, ext: str, payload: str) -> str:
 
 
 # ------------------------------------------------------------ live collection
+
+def _get_orders_page(client, status: str, cursor=None, limit: int = 100):
+    """One signed GET page of /portfolio/orders (V2 cursor pagination)."""
+    q = "/portfolio/orders?status=%s&limit=%d" % (status, limit)
+    if cursor:
+        q += "&cursor=%s" % cursor
+    return client.request("GET", q)
+
 
 def collect_kalshi(client) -> dict:
     """Read-only demo account state. Only GETs; POST raises in the client."""
@@ -74,17 +85,27 @@ def collect_kalshi(client) -> dict:
             {"status": "positions", "error": "%s: %s" % (type(e).__name__, e)})
     for status in ORDER_STATUSES:
         try:
-            resp = client.get_orders(status=status)
+            page = _get_orders_page(client, status)
         except Exception as e:  # tolerated: unknown/renamed status
             state["status_queries_failed"].append(
                 {"status": status, "error": "%s: %s" % (type(e).__name__, e)})
             continue
         state["status_queries_ok"].append(status)
-        orders = resp.get("orders", []) if isinstance(resp, dict) else []
-        for o in orders:
-            o = dict(o)
-            o["_queried_status"] = status
-            state["orders"].append(o)
+        # cursor pagination: V2 pages the order list; stop on a falsy cursor
+        cursor = None
+        guard = 0
+        while True:
+            resp = page if guard == 0 else _get_orders_page(
+                client, status, cursor=cursor)
+            orders = resp.get("orders", []) if isinstance(resp, dict) else []
+            for o in orders:
+                o = dict(o)
+                o["_queried_status"] = status
+                state["orders"].append(o)
+            cursor = (resp or {}).get("cursor") if isinstance(resp, dict) else None
+            guard += 1
+            if not cursor or guard > 50:
+                break
     # de-duplicate by order_id across overlapping status queries
     seen = {}
     for o in state["orders"]:
@@ -117,8 +138,8 @@ def load_recorded(db_path: Path) -> list:
 def _order_ts(order: dict):
     """Creation timestamp as (epoch_seconds, iso) or (None, None) — robust
     to epoch-seconds, epoch-ms, or ISO strings in V2 responses."""
-    v = order.get("creation_time") or order.get("created_at") or \
-        order.get("creation_ts") or order.get("create_time")
+    v = order.get("created_time") or order.get("creation_time") or \
+        order.get("created_at") or order.get("create_time")
     if v is None:
         return None, None
     if isinstance(v, (int, float)):
@@ -200,9 +221,15 @@ def reconcile(kalshi_state: dict, recorded: list) -> dict:
              "client_order_id": o.get("client_order_id") or o.get("client_order"),
              "ticker": o.get("ticker") or o.get("market_ticker"),
              "side": o.get("side"), "action": o.get("action"),
-             "count": o.get("count") or o.get("original_count"),
-             "price": o.get("price") or o.get("yes_price"),
+             "outcome_side": o.get("outcome_side"),
+             "count": o.get("initial_count_fp") or o.get("count")
+                      or o.get("original_count"),
+             "remaining": o.get("remaining_count_fp"),
+             "filled": o.get("fill_count_fp"),
+             "price": o.get("yes_price_dollars") or o.get("price")
+                      or o.get("yes_price"),
              "queried_status": o.get("_queried_status"),
+             "real_status": o.get("status"),
              "created_iso": _order_ts(o)[1],
              "attributed_runs": attribute_runs(o)}
             for o in unrecorded],
@@ -235,11 +262,15 @@ def render_report(recon: dict, kalshi_state: dict) -> str:
         lines.append("")
         for u in recon["unrecorded_orders"]:
             lines.append(
-                "- order `%s` (client_order_id `%s`) %s %s x%s @ %s — "
-                "status=%s, created %s, attributed runs: %s"
+                "- order `%s` (client_order_id `%s`) %s %s %s x%s @ yes %s "
+                "(filled %s, remaining %s) — status=%s, created %s, "
+                "attributed runs: %s"
                 % (u["order_id"], u["client_order_id"], u["action"] or "?",
+                   (u.get("outcome_side") or "?") + "-side",
                    u["ticker"] or "?", u["count"] or "?", u["price"] or "?",
-                   u["queried_status"], u["created_iso"] or "?",
+                   u.get("filled") or "0", u.get("remaining") or "?",
+                   u.get("real_status") or u["queried_status"],
+                   u["created_iso"] or "?",
                    ",".join(str(r) for r in u["attributed_runs"]) or "none"))
         lines.append("")
     if recon["recorded_not_seen_on_kalshi"]:
