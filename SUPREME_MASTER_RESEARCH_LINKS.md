@@ -95,6 +95,22 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 3. Run: `pip install -r requirements.txt && python -m pytest tests/ -q && python -m savehumanity.pipeline --mode seed`.
 4. Live Kalshi DEMO (read-only first): `python -m savehumanity.pipeline --mode auth-check` with KALSHI_KEY_ID/KALSHI_PRIVATE_KEY in env (repo secrets in Actions).
 
+- Kalshi API docs: https://docs.kalshi.com · Demo REST: https://external-api.demo.kalshi.co/trade-api/v2
+- Kalshi demo WebSocket: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
+- NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
+- NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
+
+---
+
+## Added 2026-12-26 — branch `arena/a0e84508-savehumanity`
+
+| Resource | What it is |
+|----------|------------|
+| [docs/a0e84508_edge_sanity_audit.md](docs/a0e84508_edge_sanity_audit.md) | Edge-sanity audit: DB-evidenced finding, fix, historical replay, ranking tables, 10 performance questions, limitations |
+| [savehumanity/validation.py](savehumanity/validation.py) | Gates; `edge_vs_market_ok()` price floor and gap cap |
+| [savehumanity/config.py](savehumanity/config.py) | `min_entry_price_usd`, `max_model_market_gap`, `market_hard_gates` |
+| [tests/test_edge_sanity_a0e84508.py](tests/test_edge_sanity_a0e84508.py) | Regression tests for the edge-sanity rule |
+| [LIMITATIONS_AND_FLAGGED_REVIEW.md](LIMITATIONS_AND_FLAGGED_REVIEW.md) | Session a0e84508 limitations (A1–A7) |
 ## Flagged for Review (unverified / needs human eyes)
 - Sandbox egress blocks Kalshi + official sports hosts: live-mode behavior is verified by unit tests + mock transport, and by the Actions auth-check workflow result — not from the sandbox. See `reports/LIMITATIONS.md`.
 - KALSHI_KEY_ID/KALSHI_PRIVATE_KEY presence cannot be listed from this sandbox token (403): verify via the auth-check workflow run.
