@@ -1,0 +1,33 @@
+{
+  "retrieved_at_utc": "2026-12-26T21:25:00Z",
+  "source": "api.weather.gov (live fetch_page tool)",
+  "observations": [
+    {
+      "station_id": "KDEN",
+      "station_name": "Denver, Denver International Airport",
+      "timestamp": "2026-12-26T20:53:00+00:00",
+      "source_url": "https://api.weather.gov/stations/KDEN/observations/2026-12-26T20:53:00+00:00",
+      "json_temp_c": null,
+      "json_temp_qc": "Z",
+      "raw_metar": "KDEN 262053Z 30007KT 10SM FEW080 06/M17 A3028 RMK AO2 SLP250 T00611167 55006",
+      "text_description": "Mostly Clear",
+      "visibility_m": 16090
+    },
+    {
+      "station_id": "KNYC",
+      "station_name": "New York City, Central Park",
+      "timestamp": "2026-12-26T19:51:00+00:00",
+      "source_url": "https://api.weather.gov/stations/KNYC/observations/2026-12-26T19:51:00+00:00",
+      "json_temp_c": 7.8,
+      "json_temp_qc": "V",
+      "json_dewpoint_c": -8.3,
+      "json_wind_kmh": 7.56,
+      "json_pressure_pa": 102640,
+      "json_slp_pa": 102560,
+      "json_rh_pct": 30.997984194484,
+      "raw_metar": "KNYC 261951Z AUTO VRB04KT 10SM CLR 08/M08 A3031 RMK AO2 SLP256 T00781083 $",
+      "text_description": "",
+      "visibility_m": 16090
+    }
+  ]
+}

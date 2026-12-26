@@ -1,6 +1,15 @@
 {
-  "status": "skipped",
-  "reason": "demo WebSocket failed: InvalidStatus: server rejected WebSocket connection: HTTP 401",
-  "ws_url": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
-  "ts_utc": "2026-12-26T21:22:59Z"
+  "status": "ok",
+  "snapshots": 0,
+  "connects": 1,
+  "last_error": "",
+  "msg_types": {
+    "subscribed": 1,
+    "ticker": 3
+  },
+  "server_error": "",
+  "tickers_subscribed": 50,
+  "markets": 5,
+  "jumps": 2,
+  "ts_utc": "2026-12-26T21:45:25Z"
 }
