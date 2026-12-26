@@ -85,3 +85,14 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 | L17 | Canonical live dispatch 2026-12-25T23:31Z (run 51864640502, success) lost its artifact commit: 4 pull/rebase/push attempts all raced concurrent bot pushes to main, step still concluded success. Fixed in sh0672a977 follow-up: 8 attempts + loud failure. DB state must be verified by bot-commit presence, not workflow conclusion. | run steps API; main ledger seq143 = collect_run (scheduled), no pipeline_run from the dispatch | Verify after re-dispatch: bot commit + ledger pipeline_run + ingestions kinds in committed DB. |
 | L16-update | Live-verified 2026-12-26: stats.nba.com STILL times out from Actions egress with browser headers+retries (all 3 endpoints), but ESPN Tier-B fallback stored 30 real team rows (ingestion 23:54:47Z, signals 56->64, trades 0 — provenance correctly still blocks bets). official.nba.com IS reachable (injury PDF ingested). Next: probe cdn.nba.com static JSON in Actions as official mirror candidate. | main DB (bot commit ff5d98d); run 51866606287 | Open — CDN probe is the follow-up task. |
 | L17-update | Push-loud-failure verified live: dispatch 51866797922 pipeline succeeded, artifact commit step FAILED visibly after 8 raced attempts (vs silent loss before). Root cause: fleet-wide bot commits to main every few minutes from many workflows/trees with separate concurrency groups. | run 51866797922 steps; main log 00:02/00:10/00:15 bot commits | Open — needs fleet single-writer enforcement (workflow consolidation #71 scope). |
+
+## Session arena/a0e84508-savehumanity (2026-12-26) — edge-sanity audit
+| # | Finding | Evidence | Status |
+|---|---------|----------|--------|
+| A1 | BET at ask $0.02 with model 0.26 (gap 0.24) passed 9/10 gates; closed at −$1.25. | `data/savehumanity.db` signals 81 / trades 1; `docs/a0e84508_edge_sanity_audit.md` §1 | FIXED: price floor $0.10 + gap cap 0.20, EDGE_VS_MARKET and EDGE_EV hard on the market path |
+| A3 | EDGE_VS_MARKET had no upper bound or price floor; EDGE_EV was soft. | `savehumanity/validation.py`, `config.py` | FIXED (market path only; main pipeline hard_gates unchanged) |
+| A4 | 9 of 10 demo orders still `resting`; no fill/status refresh recorded, so realized P&L unknown. | `trades` status counts | OPEN: needs read-only order-status sync on demo |
+| A5 | BET signals 140 and 176 have no trade row (silent order failure or skip). | `signals` BET without `trades` row | OPEN: check Actions logs |
+| A6 | `settlements` table is empty; no ROI, Brier or calibration can be computed. | `settlements` = 0 | OPEN: blocks all performance claims |
+| A7 | Model probability sits above the ask on every historical BET (mean gap ≈ +0.11, all "yes"). | §3 of the audit doc | OPEN: calibration question Q1 |
+| S-test | pytest registry test failed when new files were added; `file_registry.json` regenerated. | `tests/h9c4e2a7b803__test_data_integrity.py` | FIXED |

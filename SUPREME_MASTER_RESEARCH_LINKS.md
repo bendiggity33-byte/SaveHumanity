@@ -785,3 +785,15 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - Kalshi demo WebSocket: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
+
+---
+
+## Added 2026-12-26 — branch `arena/a0e84508-savehumanity`
+
+| Resource | What it is |
+|----------|------------|
+| [docs/a0e84508_edge_sanity_audit.md](docs/a0e84508_edge_sanity_audit.md) | Edge-sanity audit: DB-evidenced finding, fix, historical replay, ranking tables, 10 performance questions, limitations |
+| [savehumanity/validation.py](savehumanity/validation.py) | Gates; `edge_vs_market_ok()` price floor and gap cap |
+| [savehumanity/config.py](savehumanity/config.py) | `min_entry_price_usd`, `max_model_market_gap`, `market_hard_gates` |
+| [tests/test_edge_sanity_a0e84508.py](tests/test_edge_sanity_a0e84508.py) | Regression tests for the edge-sanity rule |
+| [LIMITATIONS_AND_FLAGGED_REVIEW.md](LIMITATIONS_AND_FLAGGED_REVIEW.md) | Session a0e84508 limitations (A1–A7) |

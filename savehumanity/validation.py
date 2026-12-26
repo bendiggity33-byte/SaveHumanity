@@ -102,15 +102,16 @@ def evaluate_gates(*, cfg: Config, freshness_hours: dict, provenance_ok: bool,
     return gates
 
 
-def decision_from_gates(gates: list[dict], cfg: Config) -> dict:
+def decision_from_gates(gates: list[dict], cfg: Config, hard_gates=None) -> dict:
     by_name = {g["gate_name"]: g["passed"] for g in gates}
     n_pass = sum(1 for g in gates if g["passed"])
     frac = n_pass / len(gates) if gates else 0.0
+    hard = tuple(cfg.hard_gates if hard_gates is None else hard_gates)
     # Ten distinct gate rows are required for an executable decision. A
     # partial list must not become a high percentage merely by omitting the
     # gates that would have failed.
     complete = len(gates) == 10 and len(by_name) == 10
-    hard_ok = complete and all(by_name.get(h, False) for h in cfg.hard_gates)
+    hard_ok = complete and all(by_name.get(h, False) for h in hard)
     if complete and frac >= cfg.min_gate_fraction and hard_ok:
         return {"decision": "BET", "n_pass": n_pass, "fraction": frac, "hard_ok": hard_ok,
                 "reason": f"{n_pass}/10 gates passed ({frac:.0%}) incl. hard gates"}
@@ -391,6 +392,17 @@ def prop_side(market) -> str | None:
 # The two hard gate NAMES are deliberately identical (PROVENANCE, RISK_LIMITS)
 # so decision_from_gates / cfg.hard_gates bind here too: a BET still requires
 # exactly ten distinct gates, >= min_gate_fraction, and both hard gates.
+def edge_vs_market_ok(edge_prob: float, entry_price_usd: float | None, cfg: Config) -> bool:
+    """Edge must be real (>= min), believable (<= max gap) and not a sub-tick quote."""
+    if edge_prob is None or not math.isfinite(edge_prob):
+        return False
+    if not (cfg.min_edge_prob <= edge_prob <= cfg.max_model_market_gap):
+        return False
+    if entry_price_usd is not None and entry_price_usd < cfg.min_entry_price_usd:
+        return False
+    return True
+
+
 def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_hours: float,
                           provenance_ok: bool, provenance_reasons: list[str] | None,
                           edge_prob: float, ev_usd: float, disagreement: float,
@@ -399,7 +411,8 @@ def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_h
                           event_integrity: tuple[bool, str],
                           exposure_after_fraction: float, units_planned: float,
                           units_used_today: int, duplicate_open_order: bool,
-                          demo_only: bool = True, execution_ready: bool = True) -> list[dict]:
+                          demo_only: bool = True, execution_ready: bool = True,
+                          entry_price_usd: float | None = None) -> list[dict]:
     def g(name, passed, value, detail):
         return {"gate_name": name, "passed": bool(passed), "value": str(value), "detail": detail}
 
@@ -419,8 +432,11 @@ def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_h
         g("PROVENANCE", provenance_ok, provenance_ok,
           "kalshi_demo hashed batch + non-synthetic ratings rows with source_url/sha256/retrieved_at"
           + ("" if provenance_ok else "; refused: " + "; ".join(provenance_reasons or ["no evidence stored"]))),
-        g("EDGE_VS_MARKET", edge_prob >= cfg.min_edge_prob, round(edge_prob, 4),
-          f"|p_model - p_ask| >= {cfg.min_edge_prob} (edge must survive the quote, not the mid)"),
+        g("EDGE_VS_MARKET", edge_vs_market_ok(edge_prob, entry_price_usd, cfg), round(edge_prob, 4),
+          f"{cfg.min_edge_prob} <= |p_model - p_ask| <= {cfg.max_model_market_gap} (edge must survive "
+          f"the quote, not the mid; a larger gap is treated as model error); ask >= "
+          f"${cfg.min_entry_price_usd} (tick-size noise guard)"
+          + ("" if entry_price_usd is not None else "; ask not supplied")),
         g("EDGE_EV", ev_usd >= cfg.min_ev_per_contract_usd, round(ev_usd, 4),
           f"EV/contract must be >= ${cfg.min_ev_per_contract_usd} after fees"),
         g("AGREEMENT", disagreement <= cfg.max_estimator_disagreement, round(disagreement, 4),
