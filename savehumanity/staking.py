@@ -96,10 +96,27 @@ def confidence_tier_units(*, p_final: float, price_usd: float, disagreement: flo
             "kelly": kelly, "kelly_flag": kelly_flag, "edge_pct": edge_pct, "ev_usd": ev}
 
 
-def contracts_for_units(units: float, unit_usd: float, price_usd: float) -> int:
-    if units <= 0 or price_usd <= 0:
+#: Default hard cap on contracts per trade (#109). At a $0.005 price the
+#: raw floor() formula bought 3,000 contracts for a nominal 1-unit stake;
+#: the dollar risk was capped but the position was not tradable/sane.
+DEFAULT_MAX_CONTRACTS_PER_TRADE = 500
+
+
+def contracts_for_units(units: float, unit_usd: float, price_usd: float,
+                        max_contracts: int | None = DEFAULT_MAX_CONTRACTS_PER_TRADE) -> int:
+    """Contracts for `units` at `price_usd`, hard-capped.
+
+    Dollar stake is floor(units * unit_usd / price) contracts (never spends
+    more than the unit budget), additionally capped at `max_contracts`
+    (default 500; the pipeline passes ``Config.max_contracts_per_trade``).
+    Pass ``max_contracts=None`` only in legacy-reproduction tests.
+    """
+    if units <= 0 or price_usd <= 0 or unit_usd <= 0:
         return 0
-    return int(math.floor(units * unit_usd / price_usd))
+    n = int(math.floor(units * unit_usd / price_usd))
+    if max_contracts is not None:
+        n = min(n, int(max_contracts))
+    return max(0, n)
 
 
 def client_order_id(strategy_id: str, signal_key: str) -> str:

@@ -66,12 +66,16 @@ def row_from_market(m: dict, cfg: Config, retrieved_at: float | None = None) -> 
     yes_bid = price_usd(m, "yes_bid")
     yes_ask = price_usd(m, "yes_ask")
     yes_mid = round((yes_bid + yes_ask) / 2, 4) if yes_bid is not None and yes_ask is not None else None
+    # Official Get Markets payloads carry no `category` field (verified
+    # 2026-12-25 against docs.kalshi.com/api-reference/market/get-markets);
+    # if a future revision adds one, prefer it verbatim over our mapping.
+    api_category = m.get("category")
     return {
         "ticker": ticker,
         "event_ticker": m.get("event_ticker"),
         "series_ticker": series,
         "title": m.get("title") or m.get("subtitle") or m.get("yes_sub_title"),
-        "category": categorize_series(series or ticker, cfg),
+        "category": str(api_category) if api_category else categorize_series(series or ticker, cfg),
         "league": league_for(series, ticker),
         "yes_bid": yes_bid,
         "yes_ask": yes_ask,
@@ -81,6 +85,9 @@ def row_from_market(m: dict, cfg: Config, retrieved_at: float | None = None) -> 
         "volume": _num(m.get("volume_fp", m.get("volume"))),
         "close_time": m.get("close_time"),
         "status": m.get("status"),
+        # Tick grid (#111): raw price_ranges JSON so order entry can snap
+        # to the market's own bands instead of assuming 1-cent ticks.
+        "price_ranges": json.dumps(m.get("price_ranges")) if m.get("price_ranges") is not None else None,
         "source": "kalshi_demo",
         "retrieved_at": retrieved_at or time.time(),
     }
@@ -94,16 +101,18 @@ def _num(v):
 
 
 def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exclude_mve: bool = True,
-                       series_ticker: str | None = None):
+                       series_ticker: str | None = None, status: str = "open"):
     """Return (rows, pages_fetched, truncated). Dedupes by ticker. Demo-only client.
     exclude_mve drops multivariate combo markets (mostly unpriced) so single-event markets are sampled.
-    series_ticker restricts the listing to one series (per-series fetch)."""
+    series_ticker restricts the listing to one series (per-series fetch).
+    status is any Kalshi Get Markets status filter (open|closed|settled|...;
+    verified against the official reference 2026-12-25)."""
     seen, out, cursor, pages = set(), [], None, 0
     while pages < max_pages:
         kw = {"mve_filter": "exclude"} if exclude_mve else {}
         if series_ticker:
             kw["series_ticker"] = series_ticker
-        resp = client.get_markets(status="open", limit=page_size, cursor=cursor, **kw)
+        resp = client.get_markets(status=status, limit=page_size, cursor=cursor, **kw)
         pages += 1
         for m in resp.get("markets", []) or []:
             if m.get("ticker") and m["ticker"] not in seen:
@@ -209,8 +218,8 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         conn.execute(
             "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
             "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,"
-            "side_team,line,source,retrieved_at) "
-            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "side_team,line,source,retrieved_at,price_ranges) "
+            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(ticker) DO UPDATE SET "
             "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
             "title=excluded.title, category=excluded.category, "
@@ -220,14 +229,16 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
             "volume=excluded.volume, close_time=excluded.close_time, "
             "game_id=excluded.game_id, market_kind=excluded.market_kind, "
             "side_team=excluded.side_team, line=excluded.line, "
-            "source=excluded.source, retrieved_at=excluded.retrieved_at",
+            "source=excluded.source, retrieved_at=excluded.retrieved_at, "
+            "price_ranges=COALESCE(excluded.price_ranges, markets.price_ranges)",
             (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
              existing["league"] if preserve and existing["league"] else r["league"],
              r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],
              r["close_time"], existing["game_id"] if preserve else None,
              existing["market_kind"] if preserve else None,
              existing["side_team"] if preserve else None,
-             existing["line"] if preserve else None, r["source"], r["retrieved_at"]))
+             existing["line"] if preserve else None, r["source"], r["retrieved_at"],
+             r.get("price_ranges")))
         n += 1
     conn.commit()
     summary["kalshi_markets_fetched"] = n
@@ -235,4 +246,47 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     if truncated:
         log_limitation(conn, "kalshi", f"market listing truncated at {max_pages} pages",
                        "universe incomplete this run", "raise max_pages or filter by series", status="open")
+    return n
+
+
+def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3) -> int:
+    """Track events until resolution: sweep DEMO markets with
+    ``status=settled`` and store one row per ticker in
+    ``market_resolutions`` (result yes/no as returned by Kalshi, plus
+    settlement_ts/close_time from the same payload — all verified fields
+    in the official Get Markets schema). A later provisional->final
+    update overwrites; rows without a result are skipped, never guessed.
+    Best-effort: failures are logged and return 0. Returns rows stored."""
+    from .db import log_limitation
+    ts = time.time()
+    try:
+        raw, _pages, _trunc = fetch_open_markets(client, max_pages=max_pages, status="settled")
+    except Exception as e:
+        summary.setdefault("errors", []).append(f"Kalshi resolution sweep failed: {e}")
+        log_limitation(conn, "kalshi", f"resolution sweep failed: {e}",
+                       "event resolutions stale this run; live ticks continue",
+                       "retry next run; check demo host", status="open")
+        return 0
+    n = 0
+    for m in raw:
+        ticker = m.get("ticker")
+        result = str(m.get("result") or "").strip().lower()
+        if not ticker or result not in ("yes", "no"):
+            continue
+        r = row_from_market(m, cfg, ts)
+        conn.execute(
+            "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,"
+            "close_time,settlement_ts,source,retrieved_at) VALUES(?,?,?,?,?,?,?,?,?) "
+            "ON CONFLICT(ticker) DO UPDATE SET series_ticker=excluded.series_ticker, "
+            "category=excluded.category, title=excluded.title, result=excluded.result, "
+            "close_time=excluded.close_time, settlement_ts=excluded.settlement_ts, "
+            "source=excluded.source, retrieved_at=excluded.retrieved_at",
+            (ticker, r["series_ticker"] if r else m.get("series_ticker"),
+             r["category"] if r else "Other",
+             r["title"] if r else m.get("title"),
+             result, m.get("close_time"), m.get("settlement_ts"),
+             "kalshi_demo", ts))
+        n += 1
+    conn.commit()
+    summary["resolutions_recorded"] = n
     return n

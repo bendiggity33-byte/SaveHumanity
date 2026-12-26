@@ -116,6 +116,11 @@ CREATE TABLE IF NOT EXISTS player_game_stats (
   game_id TEXT NOT NULL, player_id TEXT NOT NULL, team TEXT, points REAL,
   source TEXT, verified INTEGER DEFAULT 0, retrieved_at REAL,
   PRIMARY KEY (game_id, player_id));
+CREATE TABLE IF NOT EXISTS market_resolutions (
+  ticker TEXT PRIMARY KEY, series_ticker TEXT, category TEXT, title TEXT,
+  result TEXT NOT NULL, close_time TEXT, settlement_ts TEXT,
+  source TEXT DEFAULT 'kalshi_demo', retrieved_at REAL);
+CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
 """
 
 
@@ -142,10 +147,18 @@ def open_status_sql(column: str = "status") -> str:
     return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
 
 
+def _migrate(conn) -> None:
+    """Idempotent column migrations for DBs created by older schemas."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(markets)")}
+    if cols and "price_ranges" not in cols:
+        conn.execute("ALTER TABLE markets ADD COLUMN price_ranges TEXT")
+
+
 def connect(db_path: str | Path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _migrate(conn)
     conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version',?)",
                  (str(SCHEMA_VERSION),))
     conn.commit()
