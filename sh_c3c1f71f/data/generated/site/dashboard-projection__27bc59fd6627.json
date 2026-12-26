@@ -1,7 +1,7 @@
 {
  "candidates": [],
  "environment": "mock-sandbox",
- "generated_at_s": 1798268349,
+ "generated_at_s": 1798289580,
  "headline": "estimator disagreement",
  "parlays": {
   "n_qualifying": 2,
@@ -142,7 +142,7 @@
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 6,
+      "n": 7,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 50,
@@ -159,7 +159,7 @@
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 3,
+      "n": 4,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 40,
@@ -442,9 +442,9 @@
    },
    {
     "bucket_h_to_settlement": ">12h",
-    "mean_distance_from_extremes_c": 40.09,
-    "mean_price_c": 47.6,
-    "n": 23
+    "mean_distance_from_extremes_c": 40.48,
+    "mean_price_c": 47.4,
+    "n": 25
    }
   ]
  },
