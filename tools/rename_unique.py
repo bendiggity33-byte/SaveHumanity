@@ -41,6 +41,9 @@ PATH_KEYED = {
     "data/raw/knyc_observations_2026-12-25.json",
     "data/raw/kalshi_kxhighny_26dec25_settled.json",
     "data/raw/nws_cli_clinyc_2026-12-25.json",
+    "data/raw/kalshi_kxhighny_26dec26_quotes.json",
+    "data/raw/nws_okx_34_45_forecast_2026-12-26.json",
+    "data/raw/knyc_observations_2026-12-26.json",
 }
 
 EXCLUDE = {

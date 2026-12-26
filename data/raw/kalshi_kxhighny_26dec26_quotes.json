@@ -1,0 +1,23 @@
+{
+  "event_ticker": "KXHIGHNY-26DEC26",
+  "series_ticker": "KXHIGHNY",
+  "status": "active (all six markets, as served)",
+  "close_time_utc": "2026-12-27T04:59:00Z",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXHIGHNY-26DEC26?with_nested_markets=true",
+  "retrieval_method": "fetch_page (Arena), chunks 0-2 of 3, Kalshi DEMO REST, unauthenticated public endpoint. Values copied from the response; prices in USD dollars.",
+  "retrieved_utc_note": "Fetched 2026-12-26 ~21:51Z on the sandbox clock (upper bound). Every market's updated_time is 2026-12-25T11:06:36Z, about 34 hours before the fetch. The quotes may be stale; the API does not say.",
+  "rules_primary_template": "If the maximum temperature recorded at New York City (CLINYC) for Dec 26, 2026, is ... according to The Weather Company, then the market resolves to Yes.",
+  "buckets": [
+    {"ticker": "KXHIGHNY-26DEC26-T44", "title": "Will the maximum temperature be <44 on Dec 26, 2026?", "strike_type": "less", "cap_strike": 44, "floor_strike": null, "yes_bid": 0.10, "yes_ask": 0.45, "no_bid": 0.55, "no_ask": 0.90, "last": 0.10, "volume_fp": 72.00, "open_interest_fp": 62.00, "updated_time": "2026-12-25T11:06:36.664253Z"},
+    {"ticker": "KXHIGHNY-26DEC26-B44.5", "title": "Will the maximum temperature be 44-45 on Dec 26, 2026?", "strike_type": "between", "cap_strike": 45, "floor_strike": 44, "yes_bid": 0.16, "yes_ask": 0.23, "no_bid": 0.77, "no_ask": 0.84, "last": 0.23, "volume_fp": 105.00, "open_interest_fp": 88.00, "updated_time": "2026-12-25T11:06:36.664253Z"},
+    {"ticker": "KXHIGHNY-26DEC26-B46.5", "title": "Will the maximum temperature be 46-47 on Dec 26, 2026?", "strike_type": "between", "cap_strike": 47, "floor_strike": 46, "yes_bid": 0.60, "yes_ask": 1.00, "no_bid": 0.00, "no_ask": 0.40, "last": 0.92, "volume_fp": 183.00, "open_interest_fp": 150.00, "updated_time": "2026-12-25T11:06:36.664253Z"},
+    {"ticker": "KXHIGHNY-26DEC26-B48.5", "title": "Will the maximum temperature be 48-49 on Dec 26, 2026?", "strike_type": "between", "cap_strike": 49, "floor_strike": 48, "yes_bid": 0.23, "yes_ask": 0.28, "no_bid": 0.72, "no_ask": 0.77, "last": 0.23, "volume_fp": 127.00, "open_interest_fp": 71.00, "updated_time": "2026-12-25T11:06:36.664253Z"},
+    {"ticker": "KXHIGHNY-26DEC26-B50.5", "title": "Will the maximum temperature be 50-51 on Dec 26, 2026?", "strike_type": "between", "cap_strike": 51, "floor_strike": 50, "yes_bid": 0.00, "yes_ask": 0.99, "no_bid": 0.01, "no_ask": 1.00, "last": 0.02, "volume_fp": 7.00, "open_interest_fp": 7.00, "updated_time": "2026-12-25T11:06:36.664253Z"},
+    {"ticker": "KXHIGHNY-26DEC26-T51", "title": "Will the maximum temperature be >51 on Dec 26, 2026?", "strike_type": "greater", "cap_strike": null, "floor_strike": 51, "yes_bid": 0.00, "yes_ask": 0.92, "no_bid": 0.08, "no_ask": 1.00, "last": 0.01, "volume_fp": 22.00, "open_interest_fp": 22.00, "updated_time": "2026-12-25T11:06:36.664253Z"}
+  ],
+  "notes": [
+    "yes_bid + no_ask = 1.00 and yes_ask + no_bid = 1.00 in every bucket: the NO side is the mirror of the YES side in this response.",
+    "B46.5 shows yes_bid 0.60 and yes_ask 1.00. A 1.00 ask is not a fill price; the book is one-sided at that level.",
+    "last is the last-trade print, not a current quote."
+  ]
+}

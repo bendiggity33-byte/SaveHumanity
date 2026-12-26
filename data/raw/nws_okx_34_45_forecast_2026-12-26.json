@@ -1,0 +1,22 @@
+{
+  "source_url": "https://api.weather.gov/gridpoints/OKX/34,45/forecast",
+  "retrieval_method": "fetch_page (Arena), chunk 0 of 2. Periods 1-12 copied from the response; period 13 was cut by the chunk boundary and is omitted.",
+  "generatedAt": "2026-12-26T21:22:17+00:00",
+  "updateTime": "2026-12-26T18:22:16+00:00",
+  "units": "us",
+  "periods": [
+    {"number": 1, "name": "This Afternoon", "startTime": "2026-12-26T16:00:00-05:00", "endTime": "2026-12-26T18:00:00-05:00", "isDaytime": true, "temperature_f": 45, "pop_pct": 1, "shortForecast": "Mostly Cloudy"},
+    {"number": 2, "name": "Tonight", "startTime": "2026-12-26T18:00:00-05:00", "endTime": "2026-12-27T06:00:00-05:00", "isDaytime": false, "temperature_f": 38, "pop_pct": 1, "shortForecast": "Partly Cloudy"},
+    {"number": 3, "name": "Sunday", "startTime": "2026-12-27T06:00:00-05:00", "endTime": "2026-12-27T18:00:00-05:00", "isDaytime": true, "temperature_f": 48, "pop_pct": 3, "shortForecast": "Mostly Cloudy"},
+    {"number": 4, "name": "Sunday Night", "startTime": "2026-12-27T18:00:00-05:00", "endTime": "2026-12-28T06:00:00-05:00", "isDaytime": false, "temperature_f": 44, "pop_pct": 95, "shortForecast": "Light Rain"},
+    {"number": 5, "name": "Monday", "startTime": "2026-12-28T06:00:00-05:00", "endTime": "2026-12-28T18:00:00-05:00", "isDaytime": true, "temperature_f": 48, "pop_pct": 99, "shortForecast": "Rain"},
+    {"number": 6, "name": "Monday Night", "startTime": "2026-12-28T18:00:00-05:00", "endTime": "2026-12-29T06:00:00-05:00", "isDaytime": false, "temperature_f": 40, "pop_pct": 94, "shortForecast": "Light Rain then Slight Chance Rain And Snow"},
+    {"number": 7, "name": "Tuesday", "startTime": "2026-12-29T06:00:00-05:00", "endTime": "2026-12-29T18:00:00-05:00", "isDaytime": true, "temperature_f": 46, "pop_pct": 23, "shortForecast": "Slight Chance Rain And Snow then Mostly Sunny"},
+    {"number": 8, "name": "Tuesday Night", "startTime": "2026-12-29T18:00:00-05:00", "endTime": "2026-12-30T06:00:00-05:00", "isDaytime": false, "temperature_f": 35, "pop_pct": 15, "shortForecast": "Mostly Cloudy then Slight Chance Rain And Snow"},
+    {"number": 9, "name": "Wednesday", "startTime": "2026-12-30T06:00:00-05:00", "endTime": "2026-12-30T18:00:00-05:00", "isDaytime": true, "temperature_f": 44, "pop_pct": 15, "shortForecast": "Slight Chance Light Snow then Mostly Sunny"},
+    {"number": 10, "name": "Wednesday Night", "startTime": "2026-12-30T18:00:00-05:00", "endTime": "2026-12-31T06:00:00-05:00", "isDaytime": false, "temperature_f": 33, "pop_pct": 0, "shortForecast": "Mostly Clear"},
+    {"number": 11, "name": "Thursday", "startTime": "2026-12-31T06:00:00-05:00", "endTime": "2026-12-31T18:00:00-05:00", "isDaytime": true, "temperature_f": 46, "pop_pct": 0, "shortForecast": "Sunny"},
+    {"number": 12, "name": "Thursday Night", "startTime": "2026-12-31T18:00:00-05:00", "endTime": "2027-01-01T06:00:00-05:00", "isDaytime": false, "temperature_f": 34, "pop_pct": 0, "shortForecast": "Partly Cloudy"}
+  ],
+  "note": "Period 1 'This Afternoon' forecasts a high of 45 F for Dec 26. The feed was generated at 21:22Z, after the 46 F observed at 19:51Z (see knyc file), so the forecast high was already below an observed reading."
+}

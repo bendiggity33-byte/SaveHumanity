@@ -1,0 +1,33 @@
+{
+  "station": "KNYC (New York City, Central Park ASOS)",
+  "source_url": "https://api.weather.gov/stations/KNYC/observations?start=2026-12-26T05:00:00Z&end=2026-12-26T23:59:00Z&limit=100",
+  "local_day": "2026-12-26 America/New_York (EST, UTC-5): 05:00Z to 05:00Z next day",
+  "retrieval_method": "fetch_page (Arena), chunks 0-4 of 5 (newest first). Temperatures copied from the temperature.value field (degC); F = C * 9/5 + 32, rounded to whole degrees. Values in the table are as served.",
+  "coverage_through_utc": "2026-12-26T20:51:00Z",
+  "not_covered": "20:51Z to 05:00Z next day (the sandbox clock was ~21:51Z at fetch). Also 09:51Z is absent from the feed; the 08:51Z and 10:51Z records bracket it.",
+  "readings_degC": [
+    {"utc": "2026-12-26T20:51:00Z", "degC": 7.8, "degF_rounded": 46},
+    {"utc": "2026-12-26T19:51:00Z", "degC": 7.8, "degF_rounded": 46},
+    {"utc": "2026-12-26T18:51:00Z", "degC": 7.2, "degF_rounded": 45},
+    {"utc": "2026-12-26T17:51:00Z", "degC": 6.7, "degF_rounded": 44},
+    {"utc": "2026-12-26T16:51:00Z", "degC": 5.6, "degF_rounded": 42},
+    {"utc": "2026-12-26T15:51:00Z", "degC": 4.4, "degF_rounded": 40},
+    {"utc": "2026-12-26T14:51:00Z", "degC": 3.3, "degF_rounded": 38},
+    {"utc": "2026-12-26T13:51:00Z", "degC": 2.2, "degF_rounded": 36},
+    {"utc": "2026-12-26T12:51:00Z", "degC": 1.1, "degF_rounded": 34},
+    {"utc": "2026-12-26T11:51:00Z", "degC": 1.1, "degF_rounded": 34},
+    {"utc": "2026-12-26T10:51:00Z", "degC": 1.1, "degF_rounded": 34},
+    {"utc": "2026-12-26T08:51:00Z", "degC": 1.1, "degF_rounded": 34},
+    {"utc": "2026-12-26T07:51:00Z", "degC": 1.7, "degF_rounded": 35},
+    {"utc": "2026-12-26T06:51:00Z", "degC": 1.7, "degF_rounded": 35},
+    {"utc": "2026-12-26T05:51:00Z", "degC": 1.7, "degF_rounded": 35}
+  ],
+  "observed_max_degC": 7.8,
+  "observed_max_degF": 46,
+  "observed_max_time_utc": ["2026-12-26T19:51:00Z", "2026-12-26T20:51:00Z"],
+  "notes": [
+    "The maximum so far is the 46 F reading at 19:51Z and 20:51Z. 7.8 C is 46.0 F, so the rounding is unambiguous for KNYC.",
+    "Kalshi settles on The Weather Company CLINYC, not on this ASOS feed. The NWS CLI (issued ~06:47Z on Dec 27) is the official NWS value and is not yet available.",
+    "This is a diagnostic input. No pre-registered strategy in this repo uses observed intraday maxima as a trading signal."
+  ]
+}

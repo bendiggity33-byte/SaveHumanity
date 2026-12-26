@@ -160,6 +160,13 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Sigma values are assumptions**: 3 °F for the forecast and 7 °F for climatology. They are not calibrated against CLINYC history.
 - **The NOAA normal (42 °F)** is a 1991–2020 mean, not a same-day forecast.
 
+**Weather, Dec 26 (KXHIGHNY-26DEC26)**
+- **The floor is 46 F.** KNYC read 7.8 C (46 F) at 19:51Z and 20:51Z. The NWS afternoon forecast was 45 F. Source: `data/raw/knyc_observations_2026-12-26.json` (from the NWS observations API). The feed has no 09:51Z reading, and nothing after 20:51Z was read.
+- **Quotes may be stale.** Every Dec 26 market shows `updated_time` 2026-12-25T11:06Z, about 35 hours before the check. The API does not say whether the book is live. Source: `data/raw/kalshi_kxhighny_26dec26_quotes.json`.
+- **Two bucket NO outcomes are logically certain given the floor, not yet tradable.** T44 (<44) and B44.5 (44–45) settle NO if the day's maximum stays at or above 46. Their NO asks were 0.90 and 0.84 in the stale snapshot. Both are REJECTED with reasons logged to `data/weather/decisions.jsonl`. Nothing was sent to Kalshi.
+- **Settlement caveat.** Kalshi settles on The Weather Company CLINYC, not the KNYC ASOS feed. The Dec 25 settlement (55 F) matched the NWS CLI, which supports the two agreeing. A 1 F difference at the floor is not excluded.
+- **Rule derived after the observations.** The floor rule was written after the Dec 26 readings were read, so it is not out-of-sample for Dec 26. It needs a pre-registration frozen before its first bet.
+
 **Timestamps and provenance (2026-12-25)**
 - **NWS retrieval time.** Earlier notes put the NWS fetch at 22:52Z. Its server `generatedAt` is 2026-12-25T23:30:41Z (saved value). A later fetch returned `generatedAt` 2026-12-26T21:22:17Z, which matches the sandbox clock. The 22:52Z note is treated as wrong; it is not checked against a second source.
 - **Kalshi self-stamp superseded.** The earlier 22:54Z self-stamp and the yes_ask 1.00 values in the Kalshi file are superseded. The current file holds live values with `retrieved_utc` 23:31:17Z, an upper bound from the clock, not a server time.
@@ -219,16 +226,22 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Raw data:** `kalshi_kxhighny_26dec25.json` and `nws_okx_34_45_forecast.json` were re-transcribed from the 2026-12-25 fetches. Their timestamps are now server-side or upper-bound, not self-set. New `knyc_observations_2026-12-25.json` (official NWS observations).
 - **Tests:** 45 passing (`python -m unittest discover -s tests`).
 
-### v5 (2026-12-26 server time)
-- **Weather settled.** Kalshi KXHIGHNY-26DEC25 is finalized: B55.5 YES, five other buckets NO. The NWS CLI (55 °F) agrees. The earlier B53.5 guess and the 54 °F "observed max" are both corrected in section 11.
-- **Code:** `src/weather.py` `settlement_check()` reads the finalized event and the CLI, checks the winning bucket matches the CLI value, and adds section "0a" to the report. Test: `tests/test_settlement.py`.
-- **Tests:** 57 passing.
-
 ### v4 (same session, later still)
 - **Kalshi auth corrected** against the documented spec: header names, query-free signed path, PEM and Ed25519/RSA key loading. The auth check and the ping now use documented endpoints. `tests/test_kalshi_auth.py` added.
 - **Gates:** the sports kit is the 10-gate set above. The `home` and `confidence` gates are not present. The weather kit is also 10 gates.
 - **Links:** `SUPREME_MASTER_RESEARCH_LINKS.md` regenerated. `tools/verify_links.py` reports 0 failures for GitHub links (66 at the time of the check, 67 after the new test file was added).
 - **Tests:** 53 passing.
+
+### v5 (2026-12-26 server time)
+- **Weather settled.** Kalshi KXHIGHNY-26DEC25 is finalized: B55.5 YES, five other buckets NO. The NWS CLI (55 °F) agrees. The earlier B53.5 guess and the 54 °F "observed max" are both corrected in section 11.
+- **Code:** `src/weather.py` `settlement_check()` reads the finalized event and the CLI, checks the winning bucket matches the CLI value, and adds section "0a" to the report. Test: `tests/test_settlement.py`.
+- **Tests:** 57 passing.
+
+### v6 (2026-12-26 server time, later)
+- **Dec 26 weather checked.** KXHIGHNY-26DEC26 is open. KNYC reached 46 F by 19:51Z, above the NWS afternoon forecast of 45 F. Because the daily maximum can only rise, the 44-45 and <44 buckets settle NO if the reading holds. The two NO candidates are logged as REJECTED: the quotes are about 35 h old, the sandbox has no authenticated executor, and no pre-registration covers the rule.
+- **Code:** `src/weather_nowcast.py` (floor logic, decision log, report) and `tests/test_weather_nowcast.py`. Decisions go to `data/weather/decisions.jsonl`, which is hash-chained.
+- **Sections added:** 14 (Limitations summary), 15 (Suggestions and open questions), 16 (Trade ranking, currently empty).
+- **Tests:** 63 passing.
 
 ## 12. How to Run
 
@@ -245,3 +258,37 @@ python tools/rename_unique.py     # rename deliverables to unique ids
 ---
 
 _Last updated: 2026-12-25 (session 80986f65). This document is kept current as new resources are added._
+
+## 14. Limitations (summary)
+
+Full list with evidence is in section 11. The main limits for review:
+- No order has been placed. The sandbox has no Kalshi secrets and no authenticated path, and the GitHub Actions workflow is not registered for this branch.
+- Quotes in the repo are snapshots, not live prices. Several are about 35 hours old.
+- The weather estimators use assumed spreads (sd 3 F and 7 F). They are not calibrated.
+- The home-advantage constants, the market-anchored prior (needs 100 settled pairs), and player props (proxy lines) are not measured.
+- The sandbox clock (2026-12-26) conflicts with the task date (2026-12-25).
+
+## 15. Suggestions and Open Questions
+
+Suggestions (none implemented unless marked):
+1. **Get authenticated demo access working** before anything else. Without it, the system can record prices but cannot test the strategy against fills. The fix is to register the workflow on `main` or use a branch that GitHub already registers, then run the read-only check.
+2. **Refresh quotes at each run and reject any quote older than the limit.** `src/weather_nowcast.py` already does this check, but the upstream snapshots must be re-fetched first.
+3. **Pre-register the floor rule before the next bet.** Write it into `data/db/` with its hash, thresholds, and settlement source, then trade only events after the freeze.
+4. **Calibrate the forecast spread** against CLINYC history before using estimator sigmas.
+5. **Add the 09:51Z-style gap check** to the observation pipeline, so missing hours are flagged rather than silently skipped.
+
+Open questions that would most improve decisions:
+- How often do quotes update intraday on the demo book, and does the one-sided book (for example, B46.5 yes_ask 1.00) ever clear at a fair price?
+- Does The Weather Company CLINYC match the KNYC ASOS daily maximum on every day, or only most days? Ten or more matched days are needed before a floor rule can rely on it.
+- For weather buckets, how much of the price move comes from a forecast revision versus an observed reading?
+- Does a 1-unit sizing rule beat a flat one over the first 30 settled weather events?
+
+## 16. Trade Ranking
+
+No orders have been placed, so there are no trades to rank.
+
+| Rank | Trade | Event type | ROI | Status |
+|---|---|---|---|---|
+| - | none | - | - | No authenticated execution path yet |
+
+Event-type ranking: none. See section 14 for why.
