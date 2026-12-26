@@ -1,4 +1,11 @@
 {
+  "auth_check": {
+    "conclusion": "success",
+    "note": "Read-only signed probe (GET exchange/status + portfolio/balance). Job-log download blocked by sandbox egress; exact balance payload unverified here; no orders placed by this session.",
+    "run_id": 52011734729,
+    "step_conclusion": "success",
+    "workflow": "kalshi-auth-check (READ-ONLY)"
+  },
   "env": {
     "platform": "linux",
     "python": "3.11.2"
@@ -68,8 +75,8 @@
       }
     ]
   },
-  "generated_at": 1798321003.3705795,
-  "generated_at_utc": "2026-12-26T21:36:43Z",
+  "generated_at": 1798321124.8625422,
+  "generated_at_utc": "2026-12-26T21:38:44Z",
   "ingestions": [
     {
       "n": 34,

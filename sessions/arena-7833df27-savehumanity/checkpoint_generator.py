@@ -121,6 +121,15 @@ def main() -> int:
         "ingestions": [dict(r) for r in ingest_rows],
         "registry_file_count": registry_count,
         "env": {"platform": sys.platform, "python": sys.version.split()[0]},
+        "auth_check": {
+            "workflow": "kalshi-auth-check (READ-ONLY)",
+            "run_id": 52011734729,
+            "conclusion": "success",
+            "step_conclusion": "success",
+            "note": ("Read-only signed probe (GET exchange/status + portfolio/balance). "
+                     "Job-log download blocked by sandbox egress; exact balance payload unverified here; "
+                     "no orders placed by this session."),
+        },
     }
 
     md = build_md(snap)

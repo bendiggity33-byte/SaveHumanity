@@ -1,6 +1,6 @@
 # Session checkpoint — arena/7833df27-savehumanity
 
-**Generated (UTC):** 2026-12-26T21:36:43Z
+**Generated (UTC):** 2026-12-26T21:38:44Z
 **Base branch:** `arena/7833df27-savehumanity` (branched from main @ 9be0c00850207f7b30ea1a4808463ef12cb3d26d)
 **Scope:** read-only session checkpoint + auth verification attempt. No shared outputs were modified or deployed.
 **Data provenance:** figures come from the committed `data/savehumanity.db` (SHA-256 `586cd7a53d8d644a…`) and `file_registry.json`. Projections/replays in this repository are **SYNTHETIC SEED** unless labelled live; only `ingestions` rows produced by the live pipeline count as live evidence.
