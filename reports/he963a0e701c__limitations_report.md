@@ -4,7 +4,6 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 
 | Area | Issue | Impact | Next step |
 |------|-------|--------|-----------|
-| market_slate | Live demo slate built: 25 priced games from Kalshi demo + ESPN | Trades are evaluated on real demo markets with real official inputs. | Series coverage is logged per league in the live slate file. |
 | duplicate_prevention | ESPN-401873145 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873144 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873149 already traded | No second order placed. | Fingerprint + game ledger check. |
@@ -24,6 +23,7 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 | duplicate_prevention | ESPN-401873149 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873150 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873152 already traded | No second order placed. | Fingerprint + game ledger check. |
+| duplicate_prevention | ESPN-401874418 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401915453 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874423 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874427 already traded | No second order placed. | Fingerprint + game ledger check. |
