@@ -1,14 +1,18 @@
 # RANKINGS — BEST TRADES & BEST EVENT TYPES
 
-_Generated 2026-12-26 08:08:32Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
+_Generated 2026-12-26 21:20:04Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
 
-> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 ## Best performing trades (by realized PnL)
-_No rows._
+| # | Ticker | Category | Contracts | Entry $ | Status | Outcome | PnL $ | ROI % |
+|---|---|---|---|---|---|---|---|---|
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | NBA | 125 | 0.02 | closed | — (exited) | -1.25 | -50.0 |
 
 ## Best performing event types (small-n flagged)
-_No rows._
+| Event type | Realized trades | Wins (settled) | Exited | Win rate (settled) | PnL $ | ROI % | Reliable (n>=5)? |
+|---|---|---|---|---|---|---|---|
+| NBA | 1 | 0 | 1 | 0.0 | -1.25 | -50.0 | NO — small n, do not trust |
 
 ## Signal quality ranking (by EV at decision time)
 | Signal | Ticker | Strategy | Model p | Price $ | EV $/ctr | Units | Decision |

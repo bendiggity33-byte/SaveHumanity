@@ -1,17 +1,20 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-26 08:08:32Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
+_Generated 2026-12-26 21:20:04Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
 
-> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 ## Portfolio summary (Kalshi DEMO)
 | Metric | Value |
 |---|---|
 | Settled trades | 0 |
+| Exited early (closed) | 1 |
 | Open trades | 9 |
 | Cost basis settled ($) | 0 |
-| Realized PnL ($) | 0 |
+| Realized PnL — settled only ($) | 0 |
+| Realized PnL — settled + exited ($) | -1.25 |
 | ROI on settled cost (%) | 0.0 |
+| ROI on realized cost (%) | -50.0 |
 | Win rate | 0.0 |
 | Bankroll baseline ($) | 1000.0 |
 | 1 unit ($) | 10.0 |
@@ -222,7 +225,7 @@ Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll;
 | 0 | 124 |
 
 ## Exit discipline
-Pre-registered exit rules are evaluated for every open position every cycle (HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by settlement at expiry value, never by the exiter.
+Pre-registered exit rules are evaluated for every open position every cycle (HARD_STOP <=50% of entry AND adverse >= $0.05 — v3 penny-noise guard, session sh20e0bddf; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries reasoning and a hash-chained ledger entry. Resting/unfilled orders are never blindly sold (exit deferred until an exchange fill is confirmed). Positions on final+verified games are resolved by settlement at expiry value, never by the exiter.
 | Trade | Ticker | Side | Contracts | Entry $ | Units | Realized PnL $ | Exit reasoning |
 |---|---|---|---|---|---|---|---|
 | 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | -1.25 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |

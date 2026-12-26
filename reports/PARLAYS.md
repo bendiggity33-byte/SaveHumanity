@@ -1,8 +1,8 @@
 # DAILY PARLAYS — 9-OF-10 LEGS, MEASURED-RHO PRICING
 
-_Generated 2026-12-26 08:08:32Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
+_Generated 2026-12-26 21:20:04Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
 
-> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 Legs are players who cleared their line in 9 of the last 10 games. Price shown = JOINT probability from the shared-pace-factor simulation (measured rho); naive independence product printed beside it. Withholding is not an option — both numbers always print.
 | Team | Player | Line (over) | Hit last 10 | Season ppg | SD |

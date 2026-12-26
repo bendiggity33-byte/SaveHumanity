@@ -1,8 +1,8 @@
 # LIMITATIONS & CONNECTED-TOOL REVIEW LOG
 
-_Generated 2026-12-26 08:08:32Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
+_Generated 2026-12-26 21:20:04Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
 
-> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 Manual-review section: every connector/tool limit encountered, its impact, the workaround in place, and status. Items here do NOT block research — work continues around them.
 | ID | Area | Issue | Impact | Workaround | Status |
@@ -71,6 +71,16 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 | 62 | kalshi | market-slate order failed for KXNBAGAME-26DEC26TORORL-TOR: HTTP 403 POST /portfolio/events/orders: {"error":{"code":"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.","message":"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions."}} | signal logged; no position taken | retry next cycle | open |
 | 63 | kalshi | market-slate order failed for KXNBAGAME-26DEC29LACIND-LAC: HTTP 403 POST /portfolio/events/orders: {"error":{"code":"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.","message":"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions."}} | signal logged; no position taken | retry next cycle | open |
 | 64 | exits | demo SELL failed for trade 2 KXNBAGAME-26DEC25OKCMIN-OKC: HTTP 403 POST /portfolio/events/orders: {"error":{"code":"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.","message":"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions."}} | position remains OPEN; exit will be retried next cycle | check demo balance/position; deterministic exit client_order_id prevents duplicates | open |
+| 65 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 66 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 67 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 68 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 69 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 70 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 71 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 72 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 73 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 74 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
 
 ## Standing known limits (documented at build time)
 - Sandbox egress allowlist blocks kalshi.com + official sports hosts (TLS reset observed 2026-12-25): live calls run in GitHub Actions; pipeline degrades gracefully offline.
