@@ -71,3 +71,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Verification: 7 new tests `tests/test_canonical_gaps__sh76c8e7e5.py`; full suite green;
   seed pipeline: 8 signals, 0 bets (PROVENANCE hard gate, by design), 3 parlays priced, ledger ok.
 - Live dispatch from branch + limitations: see SESSION_LOG__sh76c8e7e5.md.
+
+## Session arena/4590afe6 (2026-12-26, claim #136)
+- Scope: integration verification pass — full suite baseline, seed E2E, live-source probes, DB price×time slate snapshot for 2026-12-26, read-only defect reproduction for #108–#111 (owner #123), dashboard link check, registry + master-links regeneration.
+- Files: `scripts/daily_slate_snapshot__sh4590afe6.py`, `reports/{DAILY_SLATE_2026-12-26,INTEGRATION_VERIFICATION_2026-12-26}__sh4590afe6.md`, `tests/test_integration_verification__sh4590afe6.py`, `SESSION_LOG__sh4590afe6.md`, `PROJECT_BOARD.md`, regenerated `file_registry.json` + `SUPREME_MASTER_RESEARCH_LINKS.md`.
+- Status: needs-review on PR. Canonical shared code untouched.
