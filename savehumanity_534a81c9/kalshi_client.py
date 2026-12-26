@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import time
 import urllib.error
+from decimal import Decimal, InvalidOperation
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -118,6 +119,23 @@ class KalshiDemoClient:
     def get_orders(self, **params: Any) -> dict:
         return self._request("GET", "/portfolio/orders", params=params or None, auth=True)
 
+    def get_order(self, order_id: str, ticker: str | None = None) -> dict:
+        """Read one order's current state (GET only; never resubmits it).
+
+        The documented single-order endpoint takes the order ID in the path;
+        ``ticker`` remains in the signature for caller context but is not sent
+        as an undocumented query parameter.
+        """
+        return self._request("GET", f"/portfolio/orders/{urllib.parse.quote(str(order_id), safe='')}",
+                             auth=True)
+
+    def get_fills(self, order_id: str | None = None, limit: int = 100) -> dict:
+        """Read fill records for reconciliation, with no order mutation."""
+        params: dict[str, Any] = {"limit": max(1, min(int(limit), 1000))}
+        if order_id:
+            params["order_id"] = order_id
+        return self._request("GET", "/portfolio/fills", params=params, auth=True)
+
     # -- orders (V2) ---------------------------------------------------------
     @staticmethod
     def snap_price(price_dollars: float, price_ranges: list[dict] | None = None) -> float:
@@ -148,8 +166,80 @@ class KalshiDemoClient:
         if best is None:
             return round(min(max(price_dollars, 0.0001), 0.9999), 4)
         lo, hi, step = best
-        snapped = _math.floor(price_dollars / step + 0.5) * step if step > 0 else price_dollars
-        return round(min(max(snapped, lo, 0.0001), hi, 0.9999), 4)
+        # Grid offsets are relative to the range start, not zero.  Otherwise a
+        # valid price such as 0.04 on start=0.01/step=0.03 can snap to an
+        # off-grid 0.03, and the subsequent validation cannot be trusted.
+        snapped = (lo + _math.floor((price_dollars - lo) / step + 0.5) * step
+                   if step > 0 else price_dollars)
+        if snapped < lo:
+            snapped = lo
+        if snapped > hi:
+            snapped = lo + _math.floor((hi - lo) / step) * step if step > 0 else hi
+        return round(min(max(snapped, 0.0001), hi, 0.9999), 4)
+
+    @staticmethod
+    def validate_price(price_dollars: float, price_ranges: list[dict] | None = None) -> dict:
+        """Validate a price against the market's actual tradable grid.
+
+        Unlike :meth:`snap_price`, this method never changes an invalid quote
+        into a different order.  It returns ``valid=False`` with the proposed
+        snapped value only as audit information.  With no market ranges the
+        conservative default is the whole-cent grid in [0.01, 0.99].
+        """
+        try:
+            price = Decimal(str(price_dollars))
+        except (InvalidOperation, ValueError, TypeError):
+            return {"valid": False, "reason": "price is not numeric",
+                    "requested_price": str(price_dollars)}
+        if not price.is_finite() or price <= 0 or price >= 1:
+            return {"valid": False, "reason": "price must be finite and between 0 and 1",
+                    "requested_price": str(price_dollars)}
+        if price != price.quantize(Decimal("0.0001")):
+            return {"valid": False, "reason": "price has more than four decimal places; order body would round it",
+                    "requested_price": str(price_dollars)}
+        ranges = []
+        for item in price_ranges or []:
+            try:
+                lo = Decimal(str(item["start"]))
+                hi = Decimal(str(item["end"]))
+                step = Decimal(str(item["step"]))
+            except (InvalidOperation, KeyError, TypeError, ValueError):
+                continue
+            if all(v.is_finite() for v in (lo, hi, step)) and step > 0 and lo <= hi:
+                ranges.append((lo, hi, step))
+        if not ranges:
+            ranges = [(Decimal("0.01"), Decimal("0.99"), Decimal("0.01"))]
+        containing = [(lo, hi, step) for lo, hi, step in ranges if lo <= price <= hi]
+        if not containing:
+            return {"valid": False, "requested_price": float(price),
+                    "snapped_price": KalshiDemoClient.snap_price(float(price), price_ranges),
+                    "reason": "price is outside every market price range"}
+        for lo, hi, step in containing:
+            offset = (price - lo) / step
+            if abs(offset - offset.to_integral_value()) <= Decimal("0.000001"):
+                return {"valid": True, "requested_price": float(price),
+                        "grid_price": float(price), "range": {"start": str(lo), "end": str(hi),
+                                                               "step": str(step)},
+                        "reason": "price is on the market grid"}
+        return {"valid": False, "requested_price": float(price),
+                "snapped_price": KalshiDemoClient.snap_price(float(price), price_ranges),
+                "reason": "price is not an allowed increment on the market grid"}
+
+    @staticmethod
+    def validate_order_body(body: dict, price_ranges: list[dict] | None = None) -> dict:
+        """Validate the final YES-book price in an order body.
+
+        This is especially important for ``buy_no``/``sell_no``: the economic
+        NO price and the YES-book ask/bid price are complementary and can have
+        different grid requirements.
+        """
+        try:
+            raw = body.get("price")
+        except AttributeError:
+            return {"valid": False, "reason": "order body is not a mapping"}
+        result = KalshiDemoClient.validate_price(raw, price_ranges)
+        result["body_price"] = raw
+        return result
 
     @staticmethod
     def build_order_body(ticker: str, client_order_id: str, intent: str,

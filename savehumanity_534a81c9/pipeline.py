@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -31,7 +32,8 @@ from .analysis import analyse_trades, data_driven_questions, generate_suggestion
 from .config import Settings
 from .gates import evaluate_gates, fee_estimate
 from .kalshi_client import KalshiDemoClient
-from .ledger import Ledger, deterministic_client_order_id, write_trades_csv
+from .ledger import (HARD_MAX_UNITS_PER_EVENT, Ledger, deterministic_client_order_id,
+                     is_synthetic_record, order_id_from_response, write_trades_csv)
 from .models import (luck_z_scores, phi, simulate_game)
 from .reports import write_dashboard_json, write_master_links, write_reports
 from .simulator import prop_clear_rate
@@ -68,9 +70,22 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
                           extra: dict | None = None, price_ranges: list[dict] | None = None) -> dict:
     """Gate -> size -> publish pick (hash before start) -> maybe order -> log."""
     risk = settings.risk
+    raw_price = price
+    price_error = None
+    try:
+        price = float(price)
+    except (TypeError, ValueError):
+        price = 0.0
+        price_error = "price is not numeric"
+    if price_error is None and (not math.isfinite(price) or price <= 0):
+        price_error = "price must be finite and positive"
+        price = 0.0
     gate_ctx = dict(gate_ctx)
     gate_ctx.setdefault("demo_only_confirmed", True)
     res = evaluate_gates(gate_ctx, risk=risk, now=as_of)
+    if price_error:
+        res["decision"] = "NO_TRADE"
+        res["reasoning_summary"].append(f"INVALID_PRICE: {price_error}; no order will be submitted.")
     contracts = 0
     units = 0.0
     sizing = {}
@@ -91,6 +106,18 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
             res["reasoning_summary"].append(
                 "ZERO_SIZE: confidence/Kelly sizing rounds to 0 contracts at this price; "
                 "downgraded to NO_TRADE (edge too small to stake).")
+    # Enforce the policy again at the execution boundary.  This is intentionally
+    # independent of RiskConfig, which can be constructed by legacy callers.
+    if res["decision"] == "TRADE" and (
+            not math.isfinite(float(units)) or units <= 0
+            or units > HARD_MAX_UNITS_PER_EVENT + 1e-12
+            or sizing.get("within_unit_cap") is False):
+        res["decision"] = "NO_TRADE"
+        res["reasoning_summary"].append(
+            "UNIT_CAP: requested sizing is invalid or exceeds the hard 1.0-unit "
+            "per-event cap; no order will be submitted.")
+        units, contracts = 0.0, 0
+        sizing.update({"units": 0.0, "contracts": 0, "within_unit_cap": True})
     edge = p_model_side - market_p_side
     ev_pc = _ev_per_contract(p_model_side, price, max(contracts, 1), risk.kalshi_fee_rate)
     record = {
@@ -100,6 +127,8 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
         "model_prob": round(p_model_side, 4), "market_prob": round(market_p_side, 4),
         "edge": round(edge, 4), "ev_per_contract": round(ev_pc, 4),
         "units": units, "contracts": contracts, "price_dollars": round(price, 4),
+        "price_validation": {"valid": price_error is None, "reason": price_error or "numeric positive price",
+                             "requested_price": str(raw_price)},
         "gate_pass_fraction": res["pass_fraction"], "passed_gates": res["passed_gates"],
         "applicable_gates": res["applicable_gates"], "gates": res["gates"],
         "gate_summary": res["reasoning_summary"],
@@ -122,37 +151,83 @@ def _evaluate_opportunity(*, ledger: Ledger, settings: Settings, client: KalshiD
 
     if res["decision"] == "TRADE" and contracts > 0:
         intent = "buy_yes" if side == "yes" else "buy_no"
-        # Snap to the market grid BEFORE deriving the idempotency key, so a
-        # corrected-price retry is a genuinely new intent (not a duplicate),
-        # while an exact re-send is still deduped.
-        snapped_price = client.snap_price(price, price_ranges) if hasattr(client, "snap_price") \
-            else KalshiDemoClient.snap_price(price, price_ranges)
-        record["order_price_dollars_snapped"] = snapped_price
+        # Validate the original quote, not a rounded copy: rounding first
+        # could turn an off-grid 0.00504 into an apparently valid 0.005.
+        requested_price = float(price)
         sizing_key = hashlib.sha256(json.dumps(
             {"p": record["model_prob"], "u": units, "d": str(as_of.date())},
             sort_keys=True).encode()).hexdigest()[:12]
+        # The idempotency key is derived from the requested intent.  An invalid
+        # quote is logged once; a corrected quote has a different key and an
+        # exact repeat is prevented without another POST.
         coid = deterministic_client_order_id(strategy_id, ticker, intent,
-                                             f"{snapped_price:.4f}", sizing_key)
+                                             f"{requested_price:.4f}", sizing_key)
         record["client_order_id"] = coid
+        record["order_price_dollars_requested"] = requested_price
         if coid in ledger.seen_client_order_ids():
             record["order_status"] = "DUPLICATE_PREVENTED"
             ledger.log_order_attempt({"client_order_id": coid, "ticker": ticker,
                                       "status": "DUPLICATE_PREVENTED",
                                       "reasoning": "client_order_id already in ledger; not resent."})
         else:
-            body = client.build_order_body(ticker, coid, intent, snapped_price, contracts,
-                                           price_ranges=price_ranges)
-            dry = (mode != "live") or (not settings.kalshi.live_demo)
-            try:
-                resp = client.place_order(body, dry_run=dry)
-                status = "DRY_RUN" if resp.get("dry_run") else "SENT"
-            except Exception as exc:  # never retry; log and continue
-                resp = {"error": str(exc)}
-                status = _classify_order_error(str(exc))
-            record["order_status"] = status
-            record["order_response"] = resp
-            ledger.log_order_attempt({"client_order_id": coid, "ticker": ticker,
-                                      "status": status, "body": body, "response": resp})
+            validate_price = getattr(client, "validate_price", KalshiDemoClient.validate_price)
+            grid = validate_price(requested_price, price_ranges)
+            record["price_grid_validation"] = grid
+            if not grid.get("valid"):
+                record["price_validation"] = {"valid": False, "reason": grid.get("reason"),
+                                               "requested_price": str(raw_price)}
+                status = "INVALID_PRICE_PREVALIDATED"
+                resp = {"prevalidated": False, "reason": grid.get("reason", "invalid price"),
+                        "requested_price": requested_price, "price_ranges": price_ranges}
+                record["order_status"] = status
+                record["order_response"] = resp
+                # This is an audit event, not a submission: place_order is not
+                # called and there is deliberately no retry loop.
+                ledger.log_order_attempt({"client_order_id": coid, "ticker": ticker,
+                                          "status": status, "body": None,
+                                          "requested_price": requested_price,
+                                          "price_ranges": price_ranges, "response": resp})
+            else:
+                record["price_validation"] = {"valid": True, "reason": grid.get("reason"),
+                                               "requested_price": str(raw_price)}
+                snapped_price = client.snap_price(requested_price, price_ranges) \
+                    if hasattr(client, "snap_price") else KalshiDemoClient.snap_price(
+                        requested_price, price_ranges)
+                record["order_price_dollars_snapped"] = snapped_price
+                body = client.build_order_body(ticker, coid, intent, requested_price, contracts,
+                                               price_ranges=price_ranges)
+                validate_body = getattr(client, "validate_order_body",
+                                        KalshiDemoClient.validate_order_body)
+                final_grid = validate_body(body, price_ranges)
+                record["final_order_price_grid_validation"] = final_grid
+                if not final_grid.get("valid"):
+                    record["price_validation"] = {"valid": False, "reason": final_grid.get("reason"),
+                                                   "requested_price": str(raw_price)}
+                    status = "INVALID_PRICE_PREVALIDATED"
+                    resp = {"prevalidated": False, "reason": final_grid.get("reason"),
+                            "body_price": body.get("price")}
+                    record["order_status"] = status
+                    record["order_response"] = resp
+                    ledger.log_order_attempt({"client_order_id": coid, "ticker": ticker,
+                                              "status": status, "body": body,
+                                              "price_ranges": price_ranges, "response": resp})
+                else:
+                    dry = (mode != "live") or (not settings.kalshi.live_demo)
+                    try:
+                        resp = client.place_order(body, dry_run=dry)
+                        if resp.get("dry_run"):
+                            status = "DRY_RUN"
+                        elif order_id_from_response(resp):
+                            status = "SENT"
+                        else:
+                            status = "SENT_UNVERIFIED_LOGGED"
+                    except Exception as exc:  # never retry; log and continue
+                        resp = {"error": str(exc)}
+                        status = _classify_order_error(str(exc))
+                    record["order_status"] = status
+                    record["order_response"] = resp
+                    ledger.log_order_attempt({"client_order_id": coid, "ticker": ticker,
+                                              "status": status, "body": body, "response": resp})
     ledger.log_evaluation(record)
     return record
 
@@ -174,19 +249,157 @@ def _classify_order_error(error_text: str) -> str:
     return "FAILED_LOGGED"
 
 
-def _settle_record(ledger: Ledger, record: dict, outcome_yes: bool, settings: Settings) -> dict:
+def _refresh_order_eligibility(ledger: Ledger, record: dict, settings: Settings,
+                               client: KalshiDemoClient | None, eligibility: dict) -> dict:
+    """Best-effort authenticated GET reconciliation; never a POST retry."""
+    if (client is None or not settings.kalshi.has_credentials
+            or is_synthetic_record(record) or record.get("order_status") != "SENT"
+            or eligibility.get("eligible")):
+        return eligibility
+    try:
+        if float(record.get("units") or 0.0) > HARD_MAX_UNITS_PER_EVENT + 1e-12:
+            return eligibility
+    except (TypeError, ValueError):
+        return eligibility
+    attempts = [a for a in ledger.order_attempts(record.get("client_order_id"), record.get("ticker"))
+                if a.get("status") == "SENT"]
+    for attempt in attempts:
+        order_id = order_id_from_response(attempt.get("response"))
+        if not order_id:
+            continue
+        try:
+            state = client.get_order(order_id, ticker=record.get("ticker"))
+            fills = []
+            if hasattr(client, "get_fills"):
+                try:
+                    fill_response = client.get_fills(order_id)
+                    if isinstance(fill_response, dict) and isinstance(fill_response.get("fills"), list):
+                        fills = fill_response["fills"]
+                except Exception as exc:
+                    # Order-state evidence can still be sufficient; retain the
+                    # fills read failure as an audit limitation.
+                    ledger.append("ORDER_FILL_READ_ERROR", {
+                        "pick_id": record.get("pick_id"), "order_id": order_id,
+                        "error": f"{exc.__class__.__name__}: {str(exc)[:500]}"})
+            verified = {"order_id": order_id, "order": state, "fills": fills}
+            refreshed = ledger.settlement_eligibility(record, verified_order=verified)
+            ledger.append("ORDER_VERIFICATION", {
+                "pick_id": record.get("pick_id"), "order_id": order_id,
+                "eligible": refreshed.get("eligible", False),
+                "fill_count": (refreshed.get("evidence") or {}).get("filled_count")
+                              if isinstance(refreshed.get("evidence"), dict) else None,
+                "source": "authenticated GET order + fills"})
+            if refreshed.get("eligible"):
+                return refreshed
+            eligibility = refreshed
+        except Exception as exc:
+            ledger.append("ORDER_VERIFICATION_ERROR", {
+                "pick_id": record.get("pick_id"), "order_id": order_id,
+                "error": f"{exc.__class__.__name__}: {str(exc)[:500]}"})
+    return eligibility
+
+
+def _settle_record(ledger: Ledger, record: dict, outcome_yes: bool, settings: Settings,
+                   outcome_evidence: dict | None = None,
+                   client: KalshiDemoClient | None = None) -> dict:
+    """Settle only with a verified final and eligible order evidence.
+
+    The explicit sample-mode exception creates a *fixture* settlement for
+    offline mechanism tests.  It is labelled non-realized and is filtered out
+    of performance aggregates.  Live dry runs and resting/unfilled orders are
+    never settled, and partial fills are left for review rather than assigned
+    full-position PnL.
+    """
+    record = dict(record)
+    synthetic = is_synthetic_record(record)
+    allow_fixture = synthetic and record.get("mode") == "sample"
+    eligibility = ledger.settlement_eligibility(record, allow_synthetic=allow_fixture)
+    if outcome_yes is None:
+        eligibility = {**eligibility, "eligible": False,
+                       "reason": "no verified final outcome supplied"}
+    elif not isinstance(outcome_yes, bool):
+        eligibility = {**eligibility, "eligible": False,
+                       "reason": "verified final outcome must be a boolean YES/NO value"}
+    else:
+        eligibility = _refresh_order_eligibility(ledger, record, settings, client, eligibility)
+    if not eligibility.get("eligible"):
+        record["settlement_eligible"] = False
+        record["settlement_status"] = "BLOCKED"
+        record["settlement_block_reason"] = eligibility.get("reason", "settlement not eligible")
+        record["settlement_audit"] = eligibility
+        blocked = {"pick_id": record.get("pick_id"), "reason": record["settlement_block_reason"],
+                   "order_status": record.get("order_status"), "synthetic": synthetic,
+                   "client_order_id": record.get("client_order_id")}
+        # Polling the same unresolved final must not grow duplicate audit rows
+        # forever; a changed reason/evidence state is still logged anew.
+        if not any(e.get("type") == "SETTLEMENT_BLOCKED"
+                   and e.get("payload", {}).get("pick_id") == blocked["pick_id"]
+                   and e.get("payload", {}).get("reason") == blocked["reason"]
+                   for e in ledger.entries):
+            ledger.append("SETTLEMENT_BLOCKED", blocked)
+        return record
     pnl = trade_pnl(record["decision"], record["side"], record["price_dollars"],
                     record["contracts"], outcome_yes, settings.risk.kalshi_fee_rate)
-    record = dict(record)
+    pnl["settled"] = True
+    pnl["realized"] = not synthetic
+    pnl["settlement_class"] = eligibility["settlement_class"]
+    evidence = dict(outcome_evidence or {})
+    evidence.setdefault("source", "SYNTHETIC_FIXTURE" if synthetic else "verified_final")
+    evidence["verified_final"] = True if not synthetic else "fixture_only"
     record["outcome_yes"] = outcome_yes
     record["pnl"] = pnl
-    ledger.settle_pick(record["pick_id"], {"outcome_yes": outcome_yes, "pnl": pnl,
-                                           "settled_at": datetime.now(timezone.utc).isoformat()})
+    record["settlement_eligible"] = True
+    record["settlement_class"] = eligibility["settlement_class"]
+    record["settlement_evidence"] = eligibility.get("evidence", {})
+    record["outcome_evidence"] = evidence
+    record["settlement_status"] = ("SETTLED_SYNTHETIC_FIXTURE" if synthetic
+                                   else "SETTLED_VERIFIED")
+    ledger.settle_pick(record["pick_id"], {
+        "outcome_yes": outcome_yes, "pnl": pnl,
+        "settled_at": datetime.now(timezone.utc).isoformat(),
+        "settlement_eligible": True, "settlement_class": eligibility["settlement_class"],
+        "settlement_evidence": eligibility.get("evidence", {}),
+        "outcome_evidence": evidence})
     return record
 
 
+def _stored_settlement_eligibility(ledger: Ledger, record: dict,
+                                   settlement: dict | None) -> dict | None:
+    """Validate evidence persisted by a successful settlement/readback.
+
+    The original EVALUATION is immutable and may still contain the initial
+    zero-fill response.  A later authenticated readback is stored on the
+    settlement entry; accept it only when its order ID matches a SENT attempt
+    and its quantity exactly matches the evaluated full position.
+    """
+    if not settlement or not settlement.get("settlement_eligible") \
+            or settlement.get("settlement_class") == "SYNTHETIC_FIXTURE":
+        return None
+    evidence = settlement.get("settlement_evidence")
+    if not isinstance(evidence, dict) or not evidence.get("full_fill"):
+        return None
+    try:
+        contracts = float(record.get("contracts") or 0.0)
+        filled = float(evidence.get("filled_count") or 0.0)
+        remaining = float(evidence.get("remaining_count") or 0.0)
+    except (TypeError, ValueError):
+        return None
+    if contracts <= 0 or abs(filled - contracts) > 1e-6 or remaining > 1e-6:
+        return None
+    order_id = str(evidence.get("order_id") or "")
+    if not order_id:
+        return None
+    attempts = ledger.order_attempts(record.get("client_order_id"), record.get("ticker"))
+    if not any(a.get("status") == "SENT"
+               and order_id_from_response(a.get("response")) == order_id for a in attempts):
+        return None
+    return {"eligible": True, "settlement_class": "REALIZED", "order_id": order_id,
+            "filled_count": filled, "evidence": evidence, "client_order_id": record.get("client_order_id"),
+            "reason": "stored verified settlement evidence matched to SENT order"}
+
+
 def _merged_records(ledger: Ledger, settings: Settings) -> list[dict]:
-    """All evaluations ever logged, with settlements merged in (durable history)."""
+    """Merge durable history while explicitly separating realized and audit PnL."""
     evals = ledger.evaluations()
     settled_by_pick = {}
     for e in ledger.entries:
@@ -194,15 +407,43 @@ def _merged_records(ledger: Ledger, settings: Settings) -> list[dict]:
             settled_by_pick[e["payload"]["pick_id"]] = e["payload"]
     merged = []
     seen_picks = set()
-    for r in evals:
-        r = dict(r)
-        if r.get("pick_id") in settled_by_pick and r["pick_id"] not in seen_picks:
-            s = settled_by_pick[r["pick_id"]]
+    for original in evals:
+        r = dict(original)
+        s = settled_by_pick.get(r.get("pick_id"))
+        if s is not None and r["pick_id"] not in seen_picks:
             r["outcome_yes"] = s.get("outcome_yes")
-            r["pnl"] = s.get("pnl") or trade_pnl(
+            stored_pnl = s.get("pnl")
+            r["pnl"] = (dict(stored_pnl) if isinstance(stored_pnl, dict) else trade_pnl(
                 r["decision"], r["side"], r["price_dollars"], r["contracts"],
-                s.get("outcome_yes"), settings.risk.kalshi_fee_rate)
+                s.get("outcome_yes"), settings.risk.kalshi_fee_rate))
+            r["settled_at"] = s.get("settled_at")
+            r["outcome_evidence"] = s.get("outcome_evidence") or {}
+            r["settlement_class"] = s.get("settlement_class")
             seen_picks.add(r["pick_id"])
+        # Re-audit against the immutable order attempts.  In particular, an
+        # old dry-run/settled row must not become realized by recomputing PnL.
+        eligibility = (_stored_settlement_eligibility(ledger, r, s)
+                       or ledger.settlement_eligibility(r))
+        r["settlement_audit"] = eligibility
+        synthetic = is_synthetic_record(r)
+        r["settlement_eligible"] = bool(eligibility.get("eligible") and not synthetic)
+        # Work on a copy so audit annotations can never mutate an in-memory
+        # ledger payload (and certainly cannot rewrite the hash chain).
+        pnl = dict(r["pnl"]) if isinstance(r.get("pnl"), dict) else r.get("pnl")
+        r["pnl"] = pnl
+        if isinstance(pnl, dict) and pnl.get("settled"):
+            if synthetic:
+                pnl["realized"] = False
+                pnl["settlement_class"] = "SYNTHETIC_FIXTURE"
+                r["settlement_status"] = "AUDIT_ONLY_SYNTHETIC_FIXTURE"
+            elif not r["settlement_eligible"]:
+                pnl["realized"] = False
+                pnl["historical_unverified"] = True
+                r["settlement_status"] = "AUDIT_ONLY_INVALID_SETTLEMENT"
+            else:
+                pnl["realized"] = True
+                r["settlement_status"] = "SETTLED_VERIFIED"
+                r["settlement_evidence"] = eligibility.get("evidence", {})
         merged.append(r)
     return merged
 
@@ -263,15 +504,12 @@ def run_sample(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
             mode="sample", bankroll=bankroll, daily_units_used=daily_units)
         daily_units += rec.get("units") or 0.0
         if rec["decision"] == "TRADE":
-            rec = _settle_record(ledger, rec, home_won if side == "yes" else not home_won
-                                 if False else (home_won if side == "yes" else not home_won),
-                                 settings)
-            # outcome_yes is from the YES side perspective:
-            rec["outcome_yes"] = home_won
-            rec["pnl"] = trade_pnl(rec["decision"], rec["side"], rec["price_dollars"],
-                                   rec["contracts"], home_won, settings.risk.kalshi_fee_rate)
-        # settle_pick already logged outcome from YES perspective above via _settle_record
-        # (outcome_yes=home_won). Keep a single consistent record:
+            # Fixture outcomes are explicitly non-realized.  _settle_record
+            # applies the offline fixture exception and labels the PnL so it
+            # cannot leak into live ROI/rankings.
+            rec = _settle_record(ledger, rec, home_won, settings,
+                                 outcome_evidence={"source": "SYNTHETIC_FIXTURE",
+                                                   "verified_final": "fixture_only"})
         records_today.append(rec)
 
     # --- today's slate projections + gated bets ---
@@ -424,12 +662,18 @@ def _sample_weather_markdown(now: datetime) -> str:
 # ---------------------------------------------------------------------------
 # LIVE mode
 # ---------------------------------------------------------------------------
-def match_final_outcome(label: str, feed_rows: list[dict]) -> bool | None:
-    """YES outcome (home won) for a labelled pick matched to a verified final.
+def _verified_flag(value: Any) -> bool:
+    return value is True or (isinstance(value, str) and value.strip().lower() in
+                             ("true", "1", "yes", "verified"))
 
-    Labels are formatted ``SPORT: Away @ Home (YYYY-MM-DD)`` (live_opportunities);
-    feed rows carry ESPN display team names identically. Returns None when no
-    verified final matches — picks stay unsettled, never guessed.
+
+def match_final_row(label: str, feed_rows: list[dict], verified_only: bool = True) -> dict | None:
+    """Match a pick label to a final row, optionally requiring provenance.
+
+    Settlement uses ``verified_only=True``: a score alone is not enough.  The
+    row must be marked verified and have a non-synthetic source URL.  The
+    lower-level helper retains the old behavior for callers that only need
+    label matching.
     """
     import re as _re
     m = _re.match(r"[^:]+: (.+) @ (.+) \((\d{4}-\d{2}-\d{2})\)", label or "")
@@ -437,24 +681,49 @@ def match_final_outcome(label: str, feed_rows: list[dict]) -> bool | None:
         return None
     away, home, date = m.group(1).strip(), m.group(2).strip(), m.group(3)
     for r in feed_rows:
-        if (r.get("home_team") == home and r.get("away_team") == away
+        if not (r.get("home_team") == home and r.get("away_team") == away
                 and r.get("date") == date
                 and r.get("home_score") not in (None, "") and r.get("away_score") not in (None, "")):
-            return float(r["home_score"]) > float(r["away_score"])
+            continue
+        try:
+            float(r["home_score"]), float(r["away_score"])
+        except (TypeError, ValueError):
+            continue
+        if verified_only:
+            source = str(r.get("source_url") or "")
+            if not _verified_flag(r.get("verified_final")) or not source \
+                    or "SYNTHETIC" in source.upper():
+                continue
+        return r
     return None
 
 
-def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict]) -> int:
-    """Settle published TRADE picks from verified finals in the results feed."""
+def match_final_outcome(label: str, feed_rows: list[dict]) -> bool | None:
+    """Return the home/YES outcome for a label match, or None if unmatched."""
+    row = match_final_row(label, feed_rows, verified_only=False)
+    if row is None:
+        return None
+    return float(row["home_score"]) > float(row["away_score"])
+
+
+def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
+                     client: KalshiDemoClient | None = None) -> int:
+    """Settle eligible picks only from provenance-bearing verified finals."""
     settled_ids = {e["payload"].get("pick_id") for e in ledger.entries
                    if e["type"] == "PICK_SETTLED"}
     n = 0
     for ev in ledger.evaluations():
         if ev.get("decision") != "TRADE" or ev.get("pick_id") in settled_ids:
             continue
-        outcome = match_final_outcome(ev.get("event_label", ""), feed_rows)
-        if outcome is not None:
-            _settle_record(ledger, ev, outcome, settings)
+        row = match_final_row(ev.get("event_label", ""), feed_rows, verified_only=True)
+        if row is None:
+            continue
+        outcome = float(row["home_score"]) > float(row["away_score"])
+        settled = _settle_record(ledger, ev, outcome, settings, outcome_evidence={
+            "source": "official_results_feed", "source_url": row.get("source_url", ""),
+            "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
+            "verified_final": True}, client=client)
+        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
             n += 1
     return n
 
@@ -840,14 +1109,20 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
             tracking_summary[ticker] = {"stats": res["stats"], "jumps": jumps,
                                         "resolved": res["resolved"], "resolution": res["resolution"],
                                         "last_tick": res["tick"]}
-            # Settle any previously published picks on this now-resolved market.
-            if res["resolution"] in ("yes", "no"):
+            # A market result is a verified final only when the poll explicitly
+            # reports resolution.  Order/fill eligibility is still checked by
+            # _settle_record; a resolution alone cannot manufacture PnL.
+            if res.get("resolved") and res.get("resolution") in ("yes", "no"):
                 settled_ids = {e["payload"].get("pick_id") for e in ledger.entries
                                if e["type"] == "PICK_SETTLED"}
                 for ev in ledger.evaluations():
                     if (ev.get("ticker") == ticker and ev.get("decision") == "TRADE"
                             and ev.get("pick_id") not in settled_ids):
-                        _settle_record(ledger, ev, res["resolution"] == "yes", settings)
+                        _settle_record(ledger, ev, res["resolution"] == "yes", settings,
+                                       outcome_evidence={
+                                           "source": "Kalshi_demo_market_resolution",
+                                           "ticker": ticker, "resolution": res["resolution"],
+                                           "verified_final": True}, client=client)
         except Exception as exc:
             ledger.append("TRACKING_ERROR", {"ticker": ticker, "error": str(exc)})
             limitations.append(f"Live poll failed for {ticker}: {exc}. Logged; continuing.")
@@ -872,7 +1147,7 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
     injuries = fetch_injuries_live(ledger, limitations)
     # Settle sealed picks from verified finals as soon as the feed updates.
     feed_rows_now = collectors.read_results_feed(feed_path)
-    n_settled = settle_from_feed(ledger, settings, feed_rows_now)
+    n_settled = settle_from_feed(ledger, settings, feed_rows_now, client=client)
     if n_settled:
         ledger.append("FINDING", {"settled_from_verified_finals": n_settled})
     projections, new_records = live_opportunities(

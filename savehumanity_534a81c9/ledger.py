@@ -18,8 +18,10 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 import time
 import uuid
+from decimal import Decimal, InvalidOperation
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,6 +39,176 @@ def _canonical(payload: dict) -> str:
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+HARD_MAX_UNITS_PER_EVENT = 1.0
+
+
+def _decimal(value: Any) -> Decimal | None:
+    """Parse an API quantity without allowing NaN/Infinity to pass checks."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        result = Decimal(str(value))
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+    return result if result.is_finite() else None
+
+
+def is_synthetic_record(record: dict) -> bool:
+    """Return true for fixture/sample records, including legacy ``(SYN)`` labels."""
+    if record.get("synthetic") is True or record.get("is_synthetic") is True:
+        return True
+    if record.get("mode") == "sample":
+        return True
+    text = " ".join(str(record.get(k, "")) for k in
+                    ("event_label", "ticker", "strategy_id", "source", "settlement_class"))
+    upper = text.upper()
+    return "(SYN)" in upper or "SYNTHETIC" in upper or "FIXTURE" in upper
+
+
+def order_id_from_response(response: Any) -> str:
+    """Extract an order id from either V2's flat or nested order response."""
+    if not isinstance(response, dict):
+        return ""
+    containers = [response]
+    for key in ("order", "order_response", "result"):
+        if isinstance(response.get(key), dict):
+            containers.append(response[key])
+    for container in containers:
+        for key in ("order_id", "id"):
+            value = container.get(key)
+            if value is not None and str(value).strip():
+                return str(value).strip()
+    return ""
+
+
+def fill_evidence(response: Any, ordered_count: Any = None) -> dict:
+    """Extract fill evidence from an order response.
+
+    A resting order is not a fill.  ``fill_count`` is preferred; when absent,
+    a positive difference between ordered and remaining quantity is used.  A
+    list of fills is also accepted for APIs that return fill legs instead of
+    an aggregate counter.  The result is deliberately explicit about whether
+    the *whole* order filled, since the existing PnL calculation assumes a
+    full position and partial fills must go to review rather than be guessed.
+    """
+    if not isinstance(response, dict):
+        return {"verified": False, "full_fill": False, "filled_count": 0.0,
+                "order_id": "", "reason": "no order response"}
+    if response.get("dry_run") is True or response.get("error"):
+        return {"verified": False, "full_fill": False, "filled_count": 0.0,
+                "order_id": order_id_from_response(response),
+                "reason": "dry-run/error response is not fill evidence"}
+    containers = [response]
+    for key in ("order", "order_response", "result"):
+        if isinstance(response.get(key), dict):
+            containers.append(response[key])
+    if any(container.get("dry_run") is True or container.get("error") for container in containers):
+        return {"verified": False, "full_fill": False, "filled_count": 0.0,
+                "order_id": order_id_from_response(response),
+                "reason": "dry-run/error response is not fill evidence"}
+    order_id = order_id_from_response(response)
+    ordered = _decimal(ordered_count)
+    if ordered is None:
+        for container in containers:
+            ordered = _decimal(container.get("count", container.get("initial_count_fp")))
+            if ordered is not None:
+                break
+    fill_value = None
+    remaining_value = None
+    order_status = ""
+    for container in containers:
+        if fill_value is None:
+            fill_value = container.get("fill_count", container.get("fill_count_fp"))
+        if remaining_value is None:
+            remaining_value = container.get("remaining_count", container.get("remaining_count_fp"))
+        if not order_status and container.get("status"):
+            order_status = str(container["status"]).lower()
+    filled = _decimal(fill_value)
+    remaining = _decimal(remaining_value)
+    # Fill legs corroborate (and can update) a stale aggregate from the
+    # submission response.  Prefer the larger verified quantity, never infer
+    # a fill from status alone.
+    legs = []
+    for container in containers:
+        if isinstance(container.get("fills"), list):
+            legs.extend(container["fills"])
+    leg_total = Decimal("0")
+    leg_found = False
+    for leg in legs:
+        if not isinstance(leg, dict):
+            continue
+        if order_id and leg.get("order_id") is not None \
+                and str(leg["order_id"]) != order_id:
+            continue
+        quantity = _decimal(leg.get("count_fp", leg.get(
+            "count", leg.get("quantity", leg.get("fill_count")))))
+        if quantity is not None:
+            leg_total += quantity
+            leg_found = True
+    used_legs = False
+    if leg_found and (filled is None or leg_total > filled):
+        filled = leg_total
+        used_legs = True
+    if used_legs and ordered is not None:
+        remaining = max(Decimal("0"), ordered - filled)
+    can_derive_from_remaining = leg_found or order_status in ("executed", "filled", "closed", "settled")
+    if (filled is None and ordered is not None and remaining is not None
+            and can_derive_from_remaining):
+        filled = ordered - remaining
+    if filled is None:
+        filled = Decimal("0")
+    if ordered is None:
+        ordered = filled
+    if remaining is None and ordered is not None:
+        remaining = max(Decimal("0"), ordered - filled)
+    tolerance = Decimal("0.000001")
+    full = bool(order_id and filled > 0 and filled >= 0 and remaining >= 0
+                and abs(filled - ordered) <= tolerance and remaining <= tolerance)
+    if not order_id:
+        reason = "missing verified order id"
+    elif filled <= 0:
+        reason = "order has zero fills"
+    elif not full:
+        reason = "partial fill; full-position PnL requires review"
+    else:
+        reason = "verified order id and full fill evidence"
+    return {"verified": bool(order_id and filled > 0), "full_fill": full,
+            "order_id": order_id, "filled_count": float(filled),
+            "remaining_count": float(remaining) if remaining is not None else None,
+            "ordered_count": float(ordered) if ordered is not None else None,
+            "reason": reason}
+
+
+def is_realized_settlement(record: dict) -> bool:
+    """Whether a merged record may contribute to realized performance.
+
+    New pipeline records carry ``settlement_eligible`` and evidence.  Raw
+    rows are conservative too: dry runs, synthetic rows, and SENT rows need
+    an explicit eligibility/verified annotation; a response alone is not a
+    matching ledger ORDER_ATTEMPT.  Pipeline merging always supplies an
+    explicit audit decision.
+    """
+    pnl = record.get("pnl")
+    if not isinstance(pnl, dict) or not pnl.get("settled") or is_synthetic_record(record):
+        return False
+    if record.get("settlement_eligible") is False:
+        return False
+    if record.get("settlement_class") == "SYNTHETIC_FIXTURE":
+        return False
+    status = record.get("order_status")
+    if status and status != "SENT":
+        return False
+    if record.get("settlement_eligible") is True:
+        return True
+    if status == "SENT":
+        # Do not infer a matching ledger attempt from a bare response.  The
+        # pipeline sets settlement_eligible only after checking ORDER_ATTEMPT.
+        return False
+    # A generic historical/test row with no order metadata is not made
+    # realized merely by having a PnL field; callers should annotate it.
+    return bool(record.get("settlement_verified") is True)
 
 
 class Ledger:
@@ -122,6 +294,89 @@ class Ledger:
     def seen_client_order_ids(self) -> set[str]:
         return {e["payload"].get("client_order_id")
                 for e in self.entries if e["type"] == "ORDER_ATTEMPT"} - {None}
+
+    def order_attempts(self, client_order_id: str | None = None,
+                       ticker: str | None = None) -> list[dict]:
+        """Return matching immutable order-attempt payloads, oldest first."""
+        attempts = []
+        for entry in self.entries:
+            if entry.get("type") != "ORDER_ATTEMPT":
+                continue
+            payload = entry.get("payload") or {}
+            if client_order_id is not None and payload.get("client_order_id") != client_order_id:
+                continue
+            if ticker is not None and payload.get("ticker") != ticker:
+                continue
+            attempts.append(payload)
+        return attempts
+
+    def settlement_eligibility(self, record: dict, verified_order: dict | None = None,
+                               allow_synthetic: bool = False) -> dict:
+        """Audit whether *record* can be settled as a realized trade.
+
+        Realized settlement requires a matching SENT attempt, a non-empty
+        verified order id, and full fill evidence.  Partial fills are left
+        for manual review because this module's PnL formula assumes the full
+        requested position.  ``allow_synthetic`` is reserved for the explicit
+        offline fixture path; it never makes a fixture realized performance.
+        """
+        base = {"eligible": False, "settlement_class": "REALIZED",
+                "reason": "", "order_id": "", "filled_count": 0.0}
+        try:
+            units = float(record.get("units") or 0.0)
+        except (TypeError, ValueError):
+            units = float("inf")
+        if not math.isfinite(units) or units < 0 or units > HARD_MAX_UNITS_PER_EVENT + 1e-12:
+            return {**base, "reason": "event units are invalid or exceed the hard 1.0 cap"}
+        try:
+            contracts = float(record.get("contracts") or 0.0)
+        except (TypeError, ValueError):
+            contracts = 0.0
+        if record.get("decision") != "TRADE" or not math.isfinite(contracts) or contracts <= 0:
+            return {**base, "reason": "not a positive-contract TRADE evaluation"}
+        synthetic = is_synthetic_record(record)
+        if synthetic and not allow_synthetic:
+            return {**base, "settlement_class": "SYNTHETIC_FIXTURE",
+                    "reason": "synthetic/fixture records are audit-only, not realized trades"}
+        if synthetic and allow_synthetic:
+            return {**base, "eligible": True, "settlement_class": "SYNTHETIC_FIXTURE",
+                    "reason": "explicit offline fixture settlement; excluded from realized ROI",
+                    "evidence": {"source": "offline_synthetic_fixture"}}
+        status = record.get("order_status")
+        if status is not None and status != "SENT":
+            return {**base, "reason": f"order status {status!r} is not a successful non-dry-run SENT"}
+        attempts = [a for a in self.order_attempts(record.get("client_order_id"), record.get("ticker"))
+                    if a.get("status") == "SENT"]
+        if not attempts:
+            return {**base, "reason": "no matching successful SENT ORDER_ATTEMPT in ledger"}
+        attempt_evidence = [fill_evidence(a.get("response"), record.get("contracts"))
+                            for a in attempts]
+        if verified_order is not None:
+            current = fill_evidence(verified_order, record.get("contracts"))
+            # An authenticated current readback supersedes stale submission
+            # quantities.  If it explicitly identifies the order but has no
+            # full fill, do not fall back to an older conflicting response.
+            evidence = ([current] if current.get("full_fill") or current.get("order_id")
+                        or current.get("filled_count", 0) > 0
+                        else attempt_evidence + [current])
+        else:
+            evidence = attempt_evidence
+            if (len(evidence) > 1 and any(item.get("full_fill") for item in evidence)
+                    and any(not item.get("full_fill") for item in evidence)):
+                return {**base, "reason": "conflicting fill evidence across SENT attempts",
+                        "evidence": evidence}
+        full = next((item for item in evidence if item.get("full_fill")), None)
+        if full is None:
+            partial = next((item for item in evidence if item.get("filled_count", 0) > 0), None)
+            if partial is not None:
+                return {**base, "reason": partial["reason"], "order_id": partial["order_id"],
+                        "filled_count": partial["filled_count"], "evidence": partial}
+            return {**base, "reason": "no verified full-fill evidence; order id/fill count required",
+                    "evidence": evidence}
+        return {**base, "eligible": True, "order_id": full["order_id"],
+                "filled_count": full["filled_count"], "evidence": full,
+                "client_order_id": record.get("client_order_id"),
+                "reason": "matching SENT attempt + verified order id + full fill"}
 
     def evaluations(self) -> list[dict]:
         return [e["payload"] for e in self.entries if e["type"] == "EVALUATION"]
