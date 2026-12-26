@@ -30,8 +30,8 @@ def test_successful_probe_never_emits_balance_values_or_credentials(monkeypatch)
         def exchange_status(self):
             return {"exchange_open": True}
 
-    monkeypatch.setattr(auth, "KalshiClient", FakeClient)
-    result = auth.probe(key_id="key-id-that-must-not-leak", private_key_pem="pem-that-must-not-leak")
+    result = auth.probe(key_id="key-id-that-must-not-leak", private_key_pem="pem-that-must-not-leak",
+                        client_factory=FakeClient)
     assert result["authenticated"] is True
     assert result["exchange_status_ok"] is True
     assert result["orders_placed"] == 0

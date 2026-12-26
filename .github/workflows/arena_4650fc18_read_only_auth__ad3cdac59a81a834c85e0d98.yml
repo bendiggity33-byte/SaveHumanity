@@ -42,13 +42,14 @@ jobs:
           fi
       - name: Read-only DEMO authentication probe
         id: probe
+        if: always()
         continue-on-error: true
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           python arena_4650fc18/read_only_auth__sh_c25fca2170279964a89bb9f9.py \
-            --output "$RUNNER_TEMP/arena_4650fc18_auth_result.json"
+            --output "$GITHUB_WORKSPACE/arena_4650fc18_auth_result.json"
       - name: Validate sanitized result
         if: always()
         env:
@@ -57,7 +58,7 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          path = Path(os.environ['RUNNER_TEMP']) / 'arena_4650fc18_auth_result.json'
+          path = Path(os.environ['GITHUB_WORKSPACE']) / 'arena_4650fc18_auth_result.json'
           if not path.exists():
               raise SystemExit('sanitized auth result was not created')
           result = json.loads(path.read_text())
@@ -72,5 +73,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: arena-4650fc18-read-only-auth-result
-          path: ${{ runner.temp }}/arena_4650fc18_auth_result.json
+          path: ${{ github.workspace }}/arena_4650fc18_auth_result.json
           if-no-files-found: warn

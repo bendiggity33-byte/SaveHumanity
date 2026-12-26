@@ -14,8 +14,6 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from savehumanity.kalshi_client import KalshiClient
-
 
 def _redact(text: str, secrets: tuple[str, ...] = ()) -> str:
     """Remove credentials and common key/signature material from an error."""
@@ -28,7 +26,8 @@ def _redact(text: str, secrets: tuple[str, ...] = ()) -> str:
     return text[:500]
 
 
-def probe(*, key_id: str | None = None, private_key_pem: str | None = None) -> dict:
+def probe(*, key_id: str | None = None, private_key_pem: str | None = None,
+          client_factory=None) -> dict:
     secrets = (key_id or "", private_key_pem or "")
     result = {
         "ts_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -46,7 +45,12 @@ def probe(*, key_id: str | None = None, private_key_pem: str | None = None) -> d
         result["error"] = "KALSHI_KEY_ID and KALSHI_PRIVATE_KEY are not configured; no request was made"
         return result
     try:
-        client = KalshiClient(key_id=key_id, private_key_pem=private_key_pem)
+        # Import inside the guarded region so even a missing signing backend
+        # produces a sanitized result instead of preventing artifact creation.
+        if client_factory is None:
+            from savehumanity.kalshi_client import KalshiClient
+            client_factory = KalshiClient
+        client = client_factory(key_id=key_id, private_key_pem=private_key_pem)
         # Authentication is proved by the signed balance GET before any other
         # optional request.  No balance values are copied into the artifact.
         balance = client.get_balance()
@@ -73,7 +77,20 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--output", help="optional sanitized JSON output path")
     args = parser.parse_args(argv)
-    result = probe(key_id=os.environ.get("KALSHI_KEY_ID"), private_key_pem=os.environ.get("KALSHI_PRIVATE_KEY"))
+    key_id = os.environ.get("KALSHI_KEY_ID")
+    private_key_pem = os.environ.get("KALSHI_PRIVATE_KEY")
+    try:
+        result = probe(key_id=key_id, private_key_pem=private_key_pem)
+    except Exception as exc:  # last-resort artifact guarantee; never expose secrets
+        result = {
+            "ts_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "secrets_present": bool(key_id and private_key_pem),
+            "authenticated": False, "exchange_status_ok": False,
+            "balance_payload_keys": [], "error": _redact(f"{type(exc).__name__}: {exc}", (key_id or "", private_key_pem or "")),
+            "error_type": type(exc).__name__, "http_status": None,
+            "read_only_endpoints": ["GET /portfolio/balance", "GET /exchange/status"],
+            "orders_placed": 0,
+        }
     payload = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.output:
         path = Path(args.output)
