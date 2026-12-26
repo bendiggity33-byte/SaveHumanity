@@ -15,12 +15,17 @@ import reconcile_orders as R  # noqa: E402
 
 
 class FakeClient:
+    """Duck-typed stand-in: only GET /portfolio/orders is paged via
+    request(); balance/positions use the client's own methods."""
+
     def __init__(self, orders_by_status, positions=None, balance=None,
-                 fail_statuses=()):
+                 fail_statuses=(), page_size=100, pages=None):
         self._orders = orders_by_status
         self._positions = positions or []
         self._balance = balance or {"value": 1000}
         self._fail = set(fail_statuses)
+        self._page_size = page_size
+        self._pages = pages or {}
 
     def get_balance(self):
         return self._balance
@@ -28,19 +33,33 @@ class FakeClient:
     def get_positions(self):
         return {"positions": self._positions}
 
-    def get_orders(self, *, status):
+    def request(self, method, path):
+        assert method == "GET" and "/portfolio/orders" in path
+        status = path.split("status=")[1].split("&")[0]
         if status in self._fail:
             raise RuntimeError("invalid status %s" % status)
+        if status in self._pages:  # explicit multi-page script
+            cursor = None
+            if "cursor=" in path:
+                cursor = path.split("cursor=")[1]
+            pages = self._pages[status]
+            idx = 0 if cursor is None else int(cursor)
+            if idx >= len(pages):
+                return {"orders": [], "cursor": ""}
+            return {"orders": pages[idx],
+                    "cursor": str(idx + 1) if idx + 1 < len(pages) else ""}
         return {"orders": self._orders.get(status, [])}
 
 
 def _order(order_id, client_order_id=None, ticker="KXNBAGAME-X",
            creation_time=None, status_extra=None):
     o = {"order_id": order_id, "client_order_id": client_order_id,
-         "ticker": ticker, "side": "bid", "action": "buy", "count": 10,
-         "price": 0.21, "status": status_extra or "resting"}
+         "ticker": ticker, "side": "bid", "action": "buy",
+         "initial_count_fp": "10.00", "remaining_count_fp": "10.00",
+         "fill_count_fp": "0.00", "yes_price_dollars": "0.21",
+         "status": status_extra or "resting"}
     if creation_time is not None:
-        o["creation_time"] = creation_time
+        o["created_time"] = creation_time
     return o
 
 
@@ -82,6 +101,14 @@ def test_collect_tolerates_invalid_status():
     assert any(f["status"] == "canceled" for f in state["status_queries_failed"])
     assert "resting" in state["status_queries_ok"]
     assert state["orders"] == []
+
+
+def test_collect_paginates_via_cursor():
+    pages = {"filled": [[_order("p0"), _order("p1")], [_order("p2")]]}
+    c = FakeClient({}, pages=pages)
+    state = R.collect_kalshi(c)
+    ids = [o["order_id"] for o in state["orders"]]
+    assert ids == ["p0", "p1", "p2"]
 
 
 def test_reconcile_flags_unrecorded_order_and_attributes_run():
@@ -127,13 +154,19 @@ def test_reconcile_reports_recorded_not_seen_on_kalshi():
     assert len(recon["recorded_not_seen_on_kalshi"]) == 2
 
 
+def test_legacy_creation_time_field_still_parsed():
+    o = {"creation_time": "2026-12-26T21:57:46Z"}
+    assert R._order_ts(o)[1] == "2026-12-26T21:57:46Z"
+    assert 52013461482 in R.attribute_runs(o)
+
+
 def test_epoch_ms_and_iso_creation_times_both_parsed():
     import datetime as dt
     iso = _order("oA", creation_time="2026-12-26T21:25:00Z")
-    ms = _order("oB", creation_time=1798320300000)  # ms = 2026-12-26T21:25:00Z
+    ms = _order("oB", creation_time=1798320330000)  # ms = 21:25:30Z (inside run 1's 24s window)
     assert R._order_ts(iso)[1] == "2026-12-26T21:25:00Z"
     secs, iso_ms = R._order_ts(ms)
-    assert secs is not None and abs(secs - 1798320300.0) < 0.001
+    assert secs is not None and abs(secs - 1798320330.0) < 0.001
     # ms value lands in run 52010688607's window too
     assert 52010688607 in R.attribute_runs(ms)
 
@@ -144,7 +177,7 @@ def test_report_verdict_lines():
     recon = R.reconcile(state, [])
     r = R.render_report(recon, state)
     assert "RECONCILED — no unrecorded orders" in r
-    state2 = {"orders": [_order("o9", "sh-x", creation_time=1798320300)],
+    state2 = {"orders": [_order("o9", "sh-x", creation_time=1798320330)],
               "positions": [], "balance": {},
               "status_queries_ok": ["resting"], "status_queries_failed": []}
     recon2 = R.reconcile(state2, [])
