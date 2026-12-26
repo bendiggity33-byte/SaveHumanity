@@ -25,9 +25,13 @@ What this does
    the slate is priced as neutral-venue (HCA = 0) and the unverified label
    keeps them out of every sports strategy.
 3. ``evaluate_market_slate`` — Monte-Carlo the full-game margin from stored
-   team ratings (estimator A), take the same event's opposite-leg quote as an
-   independent estimator B, publish their disagreement, price the signal on
-   the executable ASK (not the mid), and run the ten market-profile gates from
+   team ratings (estimator A) and compute an independent estimator B from the
+   win/loss record (win-rate logistic; SH-STRAT-005-v2). The opposite-leg
+   quote is a market PRIOR for blending/edge only — never an estimator (v1
+   used it as estimator B, so v1 "disagreement" measured the edge itself and
+   AGREEMENT failed on 11 of 12 v1 BETs precisely because their edge was
+   large; audit 2026-12-26, session sh20e0bddf). Price the signal on the
+   executable ASK (not the mid), and run the ten market-profile gates from
    ``validation.evaluate_market_gates``. Bets require >= 75% of ten gates AND
    both hard gates, exactly as everywhere else.
 
@@ -41,6 +45,7 @@ import json
 import math
 import random
 import time
+from dataclasses import replace
 
 from .config import Config
 from .db import log_limitation, rows
@@ -63,7 +68,8 @@ GAME_SERIES_LEAGUE = {
     "KXNCAAFGAME": "NCAA Football",
 }
 SLATE_SOURCE = "kalshi_demo_event_ticker"
-from .strategies import STRATEGY_ID_MARKET_SLATE as STRATEGY_ID  # single frozen id
+from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID,
+                         STRATEGY_ID_SLATE_V1 as STRATEGY_ID_V1)  # 005-v2 emits; v1/006 frozen history
 
 
 # ---------------------------------------------------------------------------
@@ -272,6 +278,13 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
         if close_ts <= time.time():
             skip("event already closed")
             continue
+        if event_date_is_past(parsed["date"], cfg):
+            skip("event date already past")
+            continue
+        why = decided_reason([sides[c] for c in codes], cfg)
+        if why:
+            skip("event already decided on the book")
+            continue
 
         game_id = f"MK-{event_ticker}"
         # The market data cannot tell us which club is home, so the slate is
@@ -297,6 +310,53 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
     return {"created": created, "skipped": skipped, "reasons": reasons}
 
 
+def slate_hard_gates(cfg: Config) -> tuple:
+    """Every gate that is hard on the slate path: the edge-sanity hard gates
+    (``market_hard_gates``, a0e84508) UNION the SH-STRAT-006 additions
+    (``slate_hard_gates``: AGREEMENT). Union, never either alone, so neither
+    tightening is lost in a merge. Order preserved, duplicates removed."""
+    return tuple(dict.fromkeys(tuple(cfg.market_hard_gates) + tuple(cfg.slate_hard_gates)))
+
+
+def decided_reason(legs, cfg: Config) -> str | None:
+    """Why this event's quotes say it is already decided, or None.
+
+    A two-leg moneyline whose book prices one club at >= ``slate_decided_price_usd``
+    (or whose other club's ask is <= 1 - that) has been decided on the exchange,
+    whatever its ``close_time`` says. Refusing it is a precondition, not a gate
+    that can be out-voted by the other nine.
+    """
+    thr = float(cfg.slate_decided_price_usd)
+    for leg in legs:
+        bid, ask = leg.get("yes_bid"), leg.get("yes_ask")
+        if bid is not None and float(bid) >= thr:
+            return f"{leg['ticker']} yes_bid {float(bid):.2f} >= {thr:.2f} (decided on the book)"
+        if ask is not None and float(ask) <= 1.0 - thr:
+            return f"{leg['ticker']} yes_ask {float(ask):.2f} <= {1.0 - thr:.2f} (decided on the book)"
+    return None
+
+
+def event_date_is_past(iso_date: str | None, cfg: Config) -> bool:
+    """True when the event-ticker date is before today (UTC). Lexical ISO compare."""
+    if cfg.slate_allow_past_event_dates or not iso_date:
+        return False
+    return str(iso_date)[:10] < time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def _open_position_in_event(conn, event_ticker: str) -> bool:
+    """Any open trade on either leg of this event, whatever strategy id placed it.
+
+    The client_order_id dedup is keyed by strategy id, so a strategy-id change
+    would otherwise let a second order onto a market already held under the
+    previous id. Event-level, so the two legs cannot both be bought either.
+    """
+    from .db import OPEN_TRADE_STATUSES, open_status_sql
+    return conn.execute(
+        "SELECT 1 FROM trades t JOIN markets m ON m.ticker = t.ticker "
+        "WHERE m.event_ticker = ? AND " + open_status_sql(column="t.status") + " LIMIT 1",
+        (event_ticker, *OPEN_TRADE_STATUSES)).fetchone() is not None
+
+
 def _iso_to_epoch(value) -> float | None:
     if value is None:
         return None
@@ -318,9 +378,12 @@ def simulate_margin_mc(home_ratings: dict, away_ratings: dict, league: str,
 
     Margin ~ Normal(expected_margin, MARGIN_SD[league]); the win probability is
     the share of sims above zero, so the gate sees a real sampled count and a
-    real standard error instead of a closed-form assertion. No free HCA fit:
-    ``hca_points`` defaults to 0 (neutral venue) and callers must pass a
-    *measured* rate when a schedule proves the venue.
+    real standard error instead of a closed-form assertion. MARGIN_SD is
+    already the standard deviation OF THE MARGIN (estimators.estimator_a and
+    simulation.simulate_game both divide by it directly); v1 multiplied it by
+    sqrt(2) here only, squashing slate probabilities toward 0.5 — fixed in v2.
+    No free HCA fit: ``hca_points`` defaults to 0 (neutral venue) and callers
+    must pass a *measured* rate when a schedule proves the venue.
     """
     def per_game(t, k):
         gp = t.get("games_played") or 0
@@ -331,7 +394,7 @@ def simulate_margin_mc(home_ratings: dict, away_ratings: dict, league: str,
     exp_margin = (home_net - away_net) / 2.0 + hca_points
     sd = MARGIN_SD.get(league, 12.0)
     rng = random.Random(seed)
-    mu = sd * math.sqrt(2.0)  # two independent team margins add variances
+    mu = sd  # margin s.d. directly (see docstring; v1's sd*sqrt(2) was inconsistent)
     wins = 0
     sq = 0.0
     for _ in range(n_sims):
@@ -344,6 +407,36 @@ def simulate_margin_mc(home_ratings: dict, away_ratings: dict, league: str,
     return {"expected_home_margin": round(exp_margin, 4), "sd": sd, "sigma_margin": round(mu, 4),
             "p_home_model": p, "p_home_closed_form": norm_cdf(exp_margin / mu),
             "n_sims": n_sims, "mc_stderr": stderr, "hca_points_used": hca_points}
+
+
+def estimator_b_winpct(team_ratings: dict, opp_ratings: dict, exp_margin: float,
+                       league: str) -> dict:
+    """Estimator B (SH-STRAT-005-v2): win/loss-record logistic, market-free.
+
+    Uses WINS/GAMES — a different input than estimator A's point differential —
+    shrunk toward 0.500 with a 2-2 prior ((wins+2)/(games+4)), then
+    pB = 0.5 + 0.5*(wp_team - wp_opp), clipped to [0.01, 0.99]. When either
+    club lacks a usable record, falls back to a fat-tail margin form
+    Phi(margin / (1.25*sd)) (different tail assumption from A's Normal MC)
+    and says so in ``method`` — the fallback is labelled, never silent.
+    Audit evidence (2026-12-26): on the 10 traded matchups |pA_new - pB| was
+    0.004–0.052, a sane confidence spread, vs v1's 0.167–0.52.
+    """
+    def wp(t):
+        gp = t.get("games_played") or 0
+        w = t.get("wins")
+        if not gp or w is None:
+            return None
+        return (float(w) + 2.0) / (float(gp) + 4.0)
+
+    wt, wo = wp(team_ratings or {}), wp(opp_ratings or {})
+    if wt is not None and wo is not None:
+        p = min(0.99, max(0.01, 0.5 + 0.5 * (wt - wo)))
+        return {"p_team": p, "method": "winpct_logistic_shrunk", "wp_team": round(wt, 4),
+                "wp_opp": round(wo, 4)}
+    sd = MARGIN_SD.get(league, 12.0)
+    p = min(0.99, max(0.01, norm_cdf(exp_margin / (1.25 * sd))))
+    return {"p_team": p, "method": "fat_tail_margin_fallback", "wp_team": wt, "wp_opp": wo}
 
 
 def _ratings_provenance(conn, names: list[str]) -> tuple[bool, list[str], float | None]:
@@ -418,6 +511,14 @@ def evaluate_market_slate(conn, cfg: Config | None = None, *, kalshi_client=None
         if len(legs) != 2:
             summary["errors"].append(f"{game['game_id']}: slate event lost a leg")
             continue
+        # Re-check the CURRENT quotes: a game row created before a guard
+        # existed (or before the event decided) must not be ordered now.
+        live_refusal = decided_reason(legs, cfg) or (
+            "event date already past" if event_date_is_past(game["date"], cfg) else None)
+        if live_refusal:
+            live = summary["slate"].setdefault("refused_live", {})
+            live[game["game_id"]] = live_refusal
+            continue
         names = {game["away_team"], game["home_team"]}
         ratings_ok, ratings_reasons, ratings_age = _ratings_provenance(conn, sorted(names))
         for leg in legs:
@@ -475,6 +576,8 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                 ratings_reasons, ratings_age, kalshi_client, mode, summary,
                 model_ll=None, market_ll=None) -> None:
     """One market-slate signal: simulate, blend, gate, (maybe) order."""
+    # slate-only hard gates (AGREEMENT added); the sports profile is untouched
+    cfg = replace(cfg, hard_gates=slate_hard_gates(cfg))
     ask = leg.get("yes_ask")
     bid = leg.get("yes_bid")
     if ask is None or not 0.0 < float(ask) < 1.0:
@@ -493,14 +596,20 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
 
     sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
                              n_sims=cfg.n_simulations, seed=cfg.rng_seed)
-    p_model = sim["p_home_model"]  # P(team wins): team is the "home" slot here
+    p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
+    # Estimator B (v2): win/loss record only — independent of the market AND
+    # of estimator A's point-differential input. Headline disagreement is
+    # |pA - pB| (model-form uncertainty). The opposite-leg quote below is
+    # demoted to what it is: the market prior for blending and the reference
+    # for EDGE_VS_MARKET. (v1 used that quote AS estimator B, so v1
+    # disagreement == edge magnitude and AGREEMENT failed on 11/12 BETs.)
+    est_b = estimator_b_winpct(home_ratings, away_ratings,
+                               sim["expected_home_margin"], game["league"])
+    p_b = float(est_b["p_team"])
+    p_model = 0.5 * (p_a + p_b)
     other_ask = other.get("yes_ask")
-    # Estimator B: the opposite leg's executable quote, converted to this
-    # side. Independent of the model (exchange-derived) but NOT independent of
-    # the market prior by construction — that is exactly why the headline is
-    # the disagreement rather than the blend.
     p_market_opp = (1.0 - float(other_ask)) if other_ask is not None else None
-    disagreement = abs(p_model - p_market_opp) if p_market_opp is not None else 1.0
+    disagreement = abs(p_a - p_b)
     # blend_with_market needs finite log-loss weights. When the cycle has no
     # out-of-sample evaluation yet (first run, or a slate with no history),
     # fall back to equal weights rather than skipping the blend silently.
@@ -518,6 +627,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     coid = client_order_id(STRATEGY_ID, f"{leg['ticker']}|{game['game_id']}|yes")
     dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
+    dup = dup or _open_position_in_event(conn, leg.get("event_ticker") or game["game_id"])
     exposure_after = _open_exposure_fraction(conn, cfg) + (
         units * cfg.unit_usd * ask / cfg.bankroll_usd if units else 0.0)
     market_ok, market_reasons = market_provenance(conn, {**leg, "source": leg.get("source") or "kalshi_demo"})
@@ -540,17 +650,19 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         cfg=cfg, market_age_hours=market_age,
         ratings_age_hours=(ratings_age if ratings_age is not None else float("inf")),
         provenance_ok=provenance_ok, provenance_reasons=provenance_reasons,
-        edge_prob=abs(p_final - ask), ev_usd=ev, disagreement=disagreement,
+        edge_prob=abs(p_final - ask), entry_price_usd=ask, ev_usd=ev, disagreement=disagreement,
         n_sims=sim["n_sims"], mc_stderr=sim["mc_stderr"],
         spreads_usd=[spread, _spread_of(other)],
         open_interests=[leg.get("open_interest"), other.get("open_interest")],
         event_integrity=integrity, exposure_after_fraction=exposure_after,
         units_planned=units, units_used_today=_units_used_today(conn),
         duplicate_open_order=dup, execution_ready=execution_ready)
-    dec = decision_from_gates(gates, cfg)
+    dec = decision_from_gates(gates, cfg, hard_gates=cfg.hard_gates)
     reason = (dec["reason"] + f"; EV=${ev:.3f}/contract at ask ${ask:.2f}; tier={stake['tier']} "
               f"{stake['reason']}; kelly={kelly_fraction(p_final, ask):.3f}; MC n={sim['n_sims']} "
-              f"stderr={sim['mc_stderr']:.4f}; neutral-venue slate (HCA=0); "
+              f"stderr={sim['mc_stderr']:.4f}; estA={p_a:.3f} estB={p_b:.3f} ({est_b['method']}) "
+              f"disagreement={disagreement:.3f} edge_vs_mkt={(p_final - ask) if p_market_opp is not None else float('nan'):+.3f}; "
+              f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
     cur = conn.execute(
@@ -568,7 +680,10 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     publish_pick_hash(conn, {"signal_id": sid, "ticker": leg["ticker"], "game_id": game["game_id"],
                              "strategy_id": STRATEGY_ID, "side": "yes", "price_usd": ask,
                              "model_prob": round(p_final, 4), "decision": dec["decision"],
-                             "gates_passed": dec["n_pass"]})
+                             "gates_passed": dec["n_pass"],
+                             "estimator_a": round(p_a, 4), "estimator_b": round(p_b, 4),
+                             "estimator_b_method": est_b["method"],
+                             "disagreement": round(disagreement, 4)})
     if dec["decision"] != "BET":
         summary["rejections"] += 1
         return

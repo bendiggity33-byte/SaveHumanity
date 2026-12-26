@@ -18,7 +18,23 @@ from .simulation import inverse_logloss_weights, log_loss
 
 # frozen in the spec below; kept as a constant so pipeline/reports reference
 # one value (session sh685652bf market-derived slate)
-STRATEGY_ID_MARKET_SLATE = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+# SH-STRAT-005 v1 is frozen history (its resting demo positions are still
+# serviced by exits/settlement). Two independent v2 fixes were preregistered
+# in parallel sessions and reconciled at merge (2026-12-26, sh20e0bddf):
+#   * SH-STRAT-005-v2 (sh20e0bddf): estimator B independent of the market
+#     (win-rate logistic) + margin sigma fix — v1's B was the market quote,
+#     so v1 disagreement measured edge, not model uncertainty.
+#   * SH-STRAT-006 (session 0a49a1c5): decided-market/past-date refusal,
+#     event-level dedup, AGREEMENT-hard on the v1 estimator definition.
+# Reconciliation: the EMITTING strategy is SH-STRAT-005-v2 (market_slate),
+# amended before its first bet to also carry 006's decided/past-date/dedup
+# protections and AGREEMENT as a hard gate (union in
+# market_slate.slate_hard_gates). SH-STRAT-006 remains frozen-not-emitting
+# audit history. Neither v2 spec had been frozen in the canonical DB or
+# emitted a signal at merge time, so amending both texts here is pre-bet.
+STRATEGY_ID_SLATE_V1 = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+STRATEGY_ID_MARKET_SLATE_V2 = "SH-STRAT-005-market-slate-neutral-fullgame-v2"
+STRATEGY_ID_MARKET_SLATE = "SH-STRAT-006-market-slate-neutral-fullgame-v2"
 
 
 def default_strategies(cfg: Config) -> list[dict]:
@@ -41,7 +57,7 @@ def default_strategies(cfg: Config) -> list[dict]:
     tiers = {"tier_high": [cfg.tier_high_units, cfg.tier_high_max_disagreement, cfg.tier_high_min_ev_usd],
              "tier_medium": [cfg.tier_medium_units, cfg.tier_med_max_disagreement, cfg.tier_med_min_ev_usd],
              "tier_low": [cfg.tier_low_units]}
-    return [
+    specs = [
         {"strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
          "signal": "Estimator A (points, pinned HCA) vs B (player rotation) blend vs Kalshi moneyline price; EV>min",
          "universe": ["NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"],
@@ -79,7 +95,7 @@ def default_strategies(cfg: Config) -> list[dict]:
         # It is NOT a relaxation of the sports profile: a SEED_SYNTHETIC market
         # fails here too (no demo batch), and the sports path still refuses
         # anything that is not stats.nba.com-verified.
-        {"strategy_id": STRATEGY_ID_MARKET_SLATE,
+        {"strategy_id": STRATEGY_ID_SLATE_V1,
          "signal": ("Full-game Monte Carlo of the margin from stored team ratings (estimator A) "
                     "vs the same demo event's opposite-leg executable quote (estimator B); "
                     "disagreement published as the headline; signal priced on the ASK, never the mid"),
@@ -108,7 +124,101 @@ def default_strategies(cfg: Config) -> list[dict]:
                         "(TAKE_PROFIT at price >= $0.90 / HARD_STOP at <= 50% of entry) and the unresolved "
                         "settlement is logged, never back-filled from a guessed outcome"),
          "account": "Kalshi DEMO only"},
+        # SH-STRAT-005 v2 (session sh20e0bddf): same universe/provenance/venue
+        # as v1; the changes are (1) estimator B independent of the market,
+        # (2) margin sigma = MARGIN_SD (v1 used sd*sqrt(2), inconsistent with
+        # estimators.py/simulation.py), (3) exits v3 (penny guard + unfilled
+        # deferral). Frozen before the first v2 signal is emitted.
+        {"strategy_id": STRATEGY_ID_MARKET_SLATE_V2,
+         "signal": ("Estimator A: Normal-margin Monte Carlo, exp_margin from stored team ratings, "
+                    "sigma = MARGIN_SD[league] (margin s.d.). Estimator B (independent of the market): "
+                    "win-rate logistic pB = 0.5 + 0.5*(wp_home - wp_away) with wins shrunk "
+                    "(wins+2)/(games+4). Headline confidence = |pA - pB|. Model prob = mean(pA, pB), "
+                    "then market-anchored blend with the opposite-leg quote (a prior, NOT an "
+                    "estimator); signal priced on the executable ASK"),
+         "universe": ["NBA", "NFL", "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football"],
+         "market_kinds": ["moneyline_market_slate"],
+         "provenance": ("market row must match a hashed kalshi_demo ingestion batch AND both clubs must "
+                        "have non-synthetic team_stats rows carrying payload_sha256 + retrieved_at with a "
+                        "matching ingestion batch; club codes come from the sourced payload, never a "
+                        "hand-written map; games.source='kalshi_demo_event_ticker' is neutral-venue"),
+         "venue": ("home side is NOT derivable from market data, so HCA is pinned to 0 points "
+                   "(cfg-pinned measured HCA is not applied); a venue-aware variant requires a new, "
+                   "separately frozen strategy id once an official schedule feed is verified"),
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd,
+                        "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "max_market_spread_usd": cfg.max_market_spread_usd,
+                        "min_market_open_interest": cfg.min_market_open_interest,
+                        "max_event_exposure_fraction": cfg.max_event_exposure_fraction,
+                        "sla_market_h": cfg.sla_market_h, "sla_stats_h": cfg.sla_stats_h,
+                        "margin_sigma": "MARGIN_SD[league] (not sd*sqrt(2))",
+                        "estimator_b": "win-rate logistic, shrinkage (wins+2)/(games+4); fat-tail margin fallback only if wins/games absent",
+                        "slate_decided_price_usd": cfg.slate_decided_price_usd,
+                        "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates,
+                        **tiers},
+         "decided_market": ("refused before any signal is emitted when either leg of the event "
+                            "has yes_bid >= slate_decided_price_usd (0.95) or yes_ask <= 0.05, "
+                            "whatever close_time says; both at build time and at every cycle "
+                            "(carried in from SH-STRAT-006 at merge reconciliation)"),
+         "event_date": ("refused when the event-ticker date is before today (UTC) unless "
+                        "slate_allow_past_event_dates is set (it is False and not for live)"),
+         "dedup": ("one open position per event across all strategy ids (event-level, both legs); "
+                   "client_order_id dedup is kept as a second check"),
+         "gates": ("ten market-profile gates (validation.evaluate_market_gates): FRESHNESS, PROVENANCE*, "
+                   "EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT*, SAMPLE_MC, LIQUIDITY, EVENT_INTEGRITY, "
+                   "CONCENTRATION, RISK_LIMITS*; >=75% of ten AND every hard gate (*) required "
+                   "(union in market_slate.slate_hard_gates). AGREEMENT compares the two MODEL "
+                   "estimators (v1 compared model vs market, punishing large edges); "
+                   "edge-vs-market is gated separately by EDGE_VS_MARKET"),
+         "staking": ("standardized 1-unit confidence tiers: High 1.0u if disagreement<=0.03 & EV>=$0.05; "
+                     "Medium 0.5u if disagreement<=0.08 & EV>=$0.02; Low 0.25u if EV>0; else 0. "
+                     "1 unit = 1% of bankroll; Kelly logged as cross-check, never sizes"),
+         "exits": ("pre-registered exit rules v3 (exits.py), evaluated every cycle: HARD_STOP held-side "
+                   "price <=50% of entry AND adverse move >=$0.05 (penny-noise guard: a 1-cent adverse "
+                   "move on a $0.02 contract must not force exit); STOP_LOSS adverse >=$0.10; "
+                   "THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT favorable >=$0.30 or "
+                   "held-side >=$0.90. Resting/unfilled orders are never blindly sold: the exit is "
+                   "deferred until an exchange fill is confirmed. First match wins; every decision "
+                   "logged with reasoning; re-entry must re-pass all gates"),
+         "settlement": ("verified official final only (games.verified=1, status=final); totals push = "
+                        "no settle; a slate position whose event closes without a verified official "
+                        "final is exited by the v3 ladder from live demo prices and the unresolved "
+                        "settlement is logged, never back-filled from a guessed outcome"),
+         "supersedes": STRATEGY_ID_SLATE_V1,
+         "account": "Kalshi DEMO only"},
     ]
+    # SH-STRAT-006 (session 0a49a1c5, 2026-12-26): same signal and staking as
+    # 005, stricter entry preconditions. Frozen BEFORE its first bet, under a
+    # new id, because changing a frozen spec is refused by the freeze rule.
+    slate_v1 = next(s for s in specs if s["strategy_id"] == STRATEGY_ID_SLATE_V1)
+    specs.append({
+        **slate_v1,
+        "strategy_id": STRATEGY_ID_MARKET_SLATE,
+        "emitting": False,
+        "note": ("Frozen-not-emitting after merge reconciliation (sh20e0bddf): its protections "
+                 "(decided/past-date refusal, event dedup, AGREEMENT-hard) were carried into "
+                 "SH-STRAT-005-v2, the emitting slate strategy. Kept as audit history; "
+                 "activating it requires a new pre-registration."),
+        "decided_market": ("refused before any signal is emitted when either leg of the event "
+                           "has yes_bid >= slate_decided_price_usd (0.95) or yes_ask <= 0.05, "
+                           "whatever close_time says; both at build time and at every cycle"),
+        "event_date": ("refused when the event-ticker date is before today (UTC) unless "
+                       "slate_allow_past_event_dates is set (it is False and not for live)"),
+        "agreement": ("AGREEMENT (|p_MC - p_market_complement| <= max_estimator_disagreement) is a "
+                      "HARD gate for this strategy: a 9/10 pass with a failed AGREEMENT is a REJECT"),
+        "dedup": ("one open position per event across all strategy ids (event-level, both legs); "
+                  "client_order_id dedup is kept as a second check"),
+        "gates": (slate_v1["gates"].replace("EDGE_VS_MARKET, EDGE_EV, AGREEMENT,",
+                                            "EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT*,")
+                  .replace("AND both hard gates (*) required",
+                           "AND every hard gate (*) required: PROVENANCE, RISK_LIMITS, "
+                           "EDGE_VS_MARKET, EDGE_EV, AGREEMENT (the union in market_slate.slate_hard_gates)")),
+        "thresholds": {**slate_v1["thresholds"],
+                       "slate_decided_price_usd": cfg.slate_decided_price_usd,
+                       "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates},
+    })
+    return specs
 
 
 def freeze_all(conn, cfg: Config) -> list[dict]:

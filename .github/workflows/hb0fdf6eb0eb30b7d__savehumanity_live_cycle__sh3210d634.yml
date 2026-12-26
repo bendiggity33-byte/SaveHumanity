@@ -1,3 +1,6 @@
+# SUPERSEDED (schedule removed) by 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# (Issue #71 consolidation, session arena/76c8e7e5). Kept for manual workflow_dispatch
+# only; do not re-add a schedule — the consolidated canonical workflow owns the cron.
 name: SaveHumanity canonical live cycle (savehumanity package)
 # UID: hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634
 # Session arena/3210d634-savehumanity (Issue #43). ONE canonical cycle for the
@@ -9,8 +12,6 @@ name: SaveHumanity canonical live cycle (savehumanity package)
 # flagged for owner consolidation (reports/LIMITATIONS.md), not deleted here.
 # Demo only: real-money hosts are hard-disabled in savehumanity/config.py.
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       full_pipeline:
