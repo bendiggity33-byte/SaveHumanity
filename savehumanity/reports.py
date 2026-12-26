@@ -386,6 +386,70 @@ def _trade_report(conn, cfg):
         lines.append("\nHome win-prob trajectory (healthy vs injured, uniform-across-quarters assumption):\n")
         lines.append(_md_table(["Game", "Point", "P(home) healthy", "P(home) injured", "Injury swing"], traj_rows))
 
+    # --- within-game dynamics + injury TIMING (ingame.py) ------------------
+    # The trajectory above assumes the injury impact is uniform across quarters,
+    # which hides the real question: the same injury is worth less if it happens
+    # late. This section prices that, plus how often a halftime lead survives.
+    from .ingame import analyse_game
+    timing_rows, flow_path_rows, comeback_rows = [], [], []
+    seen_games, uninjured_skipped = set(), 0
+    for srow in sims:
+        if srow["game_id"] in seen_games:
+            continue            # the 50 latest sims repeat games; keep the newest only
+        seen_games.add(srow["game_id"])
+        if len(seen_games) > 10:
+            break
+        try:
+            notes = json.loads(srow.get("notes") or "{}")
+        except Exception:
+            notes = {}
+        fl = notes.get("injury_flow") or {}
+        if not fl:
+            continue
+        h0 = fl.get("home_expected_points_healthy")
+        a0 = fl.get("away_expected_points_healthy")
+        hi = fl.get("home_expected_points_injured")
+        ai = fl.get("away_expected_points_injured")
+        if h0 is None or a0 is None:
+            continue
+        if abs(float(hi or 0) - float(h0 or 0)) < 0.05 and abs(float(ai or 0) - float(a0 or 0)) < 0.05:
+            uninjured_skipped += 1   # no injury in the report -> timing question is moot
+            continue
+        sd = float(srow.get("margin_sd") or 12.0) or 12.0
+        res = analyse_game(home_exp_healthy=h0, away_exp_healthy=a0,
+                           home_exp_injured=hi, away_exp_injured=ai, sd_full=sd,
+                           n_games=2000)
+        for sc in res["injury_timing"]["scenarios"]:
+            timing_rows.append([srow["game_id"], sc["onset"], sc["final_expected_margin"],
+                                sc["home_win_prob"]])
+        for pt in res["healthy_path"]:
+            flow_path_rows.append([srow["game_id"], pt["checkpoint"], pt["expected_margin"],
+                                   pt["home_win_prob"]])
+        cb = res["comeback_risk"]
+        comeback_rows.append([srow["game_id"], cb["halftime_lead_lost_share"],
+                              cb["mean_abs_half_to_final_swing"],
+                              cb["max_abs_half_to_final_swing"]])
+    if timing_rows:
+        lines.append("\n### Injury timing: the same injury, three onset times\n")
+        lines.append("The injury's expected-points effect applies only from onset onward, so an "
+                     "injury at the half removes just the post-half part of the swing. Spread "
+                     "across onsets is the dimension the uniform-trajectory assumption hides.\n")
+        lines.append(_md_table(["Game", "Onset", "Final expected margin", "P(home win)"], timing_rows))
+        lines.append("\n### Win probability along the clock (healthy expectation)\n")
+        lines.append(_md_table(["Game", "Checkpoint", "Expected margin", "P(home win)"],
+                               flow_path_rows[:25]))
+        lines.append("\n### Game-flow risk (seeded Monte Carlo, model statement)\n")
+        lines.append(_md_table(["Game", "Share of halftime leads lost", "Mean |half→final| swing",
+                                "Max |half→final| swing"], comeback_rows))
+        if not timing_rows:
+            lines.append("\nNo latest simulation carries an injury that changes expected points "
+                         f"({uninjured_skipped} game(s) had an empty or non-binding injury report), "
+                         "so the timing question has nothing to price this cycle.\n")
+        lines.append("\nReading: the same lead is worth much more late than early, and roughly a "
+                     "quarter of simulated halftime leads are lost — which is exactly why a live "
+                     "exit rule has to clear that hurdle before it is credited with skill. These "
+                     "are model outputs on assumed quarter noise, not measurements.\n")
+
     lines.append("\n## Correlations between event categories (settled-trade PnL)\n")
     cats, matrix = _pnl_correlations(conn)
     if cats:

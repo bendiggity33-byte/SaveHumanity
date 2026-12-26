@@ -1,6 +1,6 @@
 # PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)
 
-_Generated 2026-12-26 21:30:10Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:49:27Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -171,5 +171,56 @@ _Headline: **434 verified ≥$0.10 moves** of 4231 stored alerts (3797 were quot
 | KXAFCCLSCORE-26DEC27ALNWAS-ALN1WAS1 | 30 | 0.5 | 0.5 | 0.0 |
 | KXAFCCLSCORE-26DEC27ALNWAS-ALN1WAS2 | 30 | 0.5 | 0.5 | 0.0 |
 | KXAFCCLSCORE-26DEC27ALNWAS-ALN1WAS3 | 30 | 0.5 | 0.5 | 0.0 |
+
+## Does price converge to the model as the clock runs down?
+Tickers with a stored signal: 55 · used: 55 · quoted ticks: 1648. Gap = |market mid − model p| on the YES side, using the earliest signal per ticker as the anchor.
+| Seconds to close | Ticks | Mean abs gap $ | Median abs gap $ | Max abs gap $ |
+|---|---|---|---|---|
+| <1h | 0 | — | — | — |
+| 1h-6h | 0 | — | — | — |
+| 6h-24h | 0 | — | — | — |
+| 1d-7d | 1648 | 0.0954 | 0.0682 | 0.5088 |
+| >7d | 0 | — | — | — |
+| unknown | 0 | — | — | — |
+
+Correlation(seconds_to_close, |gap|) = **-0.3496** (within 7 days: -0.3496). negative corr -> the model/market gap widens as expiry approaches (model edge growing late, worth a drift strategy); positive corr -> the market converges to the model (information absorbed, late entries worthless); None/≈0 -> no usable time-price relationship in this snapshot. Needs n>=30 resolved trades before any strategy is pre-registered on it.
+
+## Does the market drift toward the model after a signal?
+| Metric | Value |
+|---|---|
+| Tickers with ≥2 quoted ticks after the signal | 55 |
+| Mean move toward the model ($/contract) | -0.0034 |
+| Share of tickers that moved toward the model | 0.3455 |
+| Median |move| ($/contract) | 0.015 |
+| Tickers with a non-zero move | 42 |
+
+share_moved_toward_model > 0.5 with a positive mean move means the signal carries price information (the market drifts toward the model after the signal); ≈0.5 is a coin flip, i.e. no edge in price space. Demo prices on thin books move for reasons unrelated to information, so treat this as descriptive until n>=30 resolved.
+| Ticker | Strategy | Model p | First $ | Last $ | Move $ | Toward model $ | Ticks after |
+|---|---|---|---|---|---|---|---|
+| KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator | 0.5735 | 0.58 | 0.58 | 0.0 | -0.0 | 30 |
+| KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z | 0.1968 | 0.51 | 0.51 | 0.0 | -0.0 | 30 |
+| KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.51 | 0.0 | 0.0 | 30 |
+| KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z | 0.0012 | 0.51 | 0.51 | 0.0 | -0.0 | 30 |
+| KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.7748 | 0.51 | 0.51 | 0.0 | 0.0 | 30 |
+| KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator | 0.552 | 0.61 | 0.61 | 0.0 | -0.0 | 30 |
+| KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.5382 | 0.47 | 0.47 | 0.0 | 0.0 | 30 |
+| KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator | 0.6794 | 0.66 | 0.66 | 0.0 | 0.0 | 30 |
+| KXNBAGAME-26DEC25PHILAL-LAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.2607 | 0.5 | 0.5 | 0.0 | -0.0 | 30 |
+| KXNBAGAME-26DEC25OKCMIN-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.485 | 0.385 | 0.5 | 0.115 | 0.115 | 30 |
+| KXNBAGAME-26DEC25OKCMIN-MIN | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.5094 | 0.62 | 0.995 | 0.375 | -0.375 | 30 |
+| KXNBAGAME-26DEC26PHXDAL-PHX | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.4654 | 0.375 | 0.42 | 0.045 | 0.045 | 30 |
+| KXNBAGAME-26DEC26PHXDAL-DAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.5296 | 0.625 | 0.58 | -0.045 | 0.045 | 30 |
+| KXNBAGAME-26DEC26MEMLAC-MEM | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.5835 | 0.785 | 0.755 | -0.03 | 0.03 | 30 |
+| KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.4013 | 0.225 | 0.235 | 0.01 | 0.01 | 30 |
+| KXNBAGAME-26DEC26CHAATL-CHA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.4435 | 0.35 | 0.335 | -0.015 | -0.015 | 30 |
+| KXNBAGAME-26DEC26CHAATL-ATL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.5503 | 0.65 | 0.665 | 0.015 | -0.015 | 30 |
+| KXNBAGAME-26DEC26TORORL-TOR | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.4672 | 0.415 | 0.395 | -0.02 | -0.02 | 30 |
+| KXNBAGAME-26DEC26TORORL-ORL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.5218 | 0.595 | 0.605 | 0.01 | -0.01 | 30 |
+| KXNBAGAME-26DEC26DETCHI-DET | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.6059 | 0.61 | 0.59 | -0.02 | 0.02 | 30 |
+| KXNBAGAME-26DEC26DETCHI-CHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.3835 | 0.395 | 0.42 | 0.025 | -0.025 | 30 |
+| KXNBAGAME-26DEC27INDDEN-IND | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.3449 | 0.345 | 0.305 | -0.04 | 0.04 | 30 |
+| KXNBAGAME-26DEC27INDDEN-DEN | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.6401 | 0.65 | 0.685 | 0.035 | -0.035 | 30 |
+| KXNBAGAME-26DEC27PORDET-POR | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.4102 | 0.43 | 0.43 | 0.0 | -0.0 | 30 |
+| KXNBAGAME-26DEC27PORDET-DET | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.5789 | 0.57 | 0.58 | 0.01 | 0.01 | 30 |
 
 Hypotheses tracked here: (1) convergence to model/fundamental prob as seconds_to_close→0; (2) jump clustering around news/revision timestamps; (3) overnight illiquidity widening. All are testable directly on price_ticks without new collection.

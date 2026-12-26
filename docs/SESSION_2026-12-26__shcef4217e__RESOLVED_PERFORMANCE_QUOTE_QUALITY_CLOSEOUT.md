@@ -257,3 +257,18 @@ Regression tests added (11 files' worth of assertions):
    from the single $0.02 trade.
 5. **Refit the fee model** from demo fills (`evaluate_predictions` already tracks OOS
    log-loss; the fee is still the 7% assumption).
+
+## 5f. Within-game dynamics and injury timing (`savehumanity/ingame.py`)
+
+`simulation.simulate_game` already redistributed minutes and expected points, but its trajectory
+spread the injury impact uniformly across quarters, so the timing question was unanswerable. Now:
+
+* **Onset scenarios.** The injury's expected-points effect applies only from onset, so the same
+  injury is worth less the later it happens. On the seeded AUR–EMP game:
+  P(home) = 0.5513 (tip-off) → 0.5108 (halftime) → 0.4904 (start of Q4), spread 0.061.
+* **Clock path.** "Up 6 with a quarter left" is worth far less than "up 6 with a quarter played";
+  the final row is the pre-game probability (at the whistle there is no residual uncertainty).
+* **Game-flow risk.** Seeded Monte Carlo reports the share of halftime leads that are lost and the
+  mean |half→final| swing — the hurdle a live exit rule has to beat before it earns credit.
+* Every number is labelled a model statement on assumed quarter noise, not a measurement. Replacing
+  that noise with real per-quarter rotation/possession data is the open item (LIMITATIONS S39).

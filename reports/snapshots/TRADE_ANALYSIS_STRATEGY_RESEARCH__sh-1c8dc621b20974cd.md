@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-26 21:30:09Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:49:27Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -12,6 +12,7 @@ _Generated 2026-12-26 21:30:09Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 |   · resolved by pre-registered exit rule | 2 |
 | Open trades | 8 |
 | Wins / losses / pushes | 1 / 1 / 0 |
+| Synthetic rows excluded from performance | 0 |
 | Cost basis resolved ($) | 4.84 |
 | Realized PnL ($) | -0.59 |
 | ROI on resolved cost (%) | -12.19 |
@@ -24,8 +25,8 @@ _Resolved = realized PnL on the row: an expiry settlement from a VERIFIED offici
 ## Every trade placed — entry/exit reasoning
 | # | Ticker | Side | Contracts | Price $ | Units | Strategy | Status | Outcome | PnL $ | Settled (UTC stamp) | Entry reasoning | Exit reasoning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | loss | -1.25 | 2026-12-26 00:45 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/con | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae |
-| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | win | 0.66 | 2026-12-26 21:18 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/con | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11  |
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | loss | -1.25 | 2026-12-26 00:45 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/con | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 move=-$0.01 adverse EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | win | 0.66 | 2026-12-26 21:18 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/con | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 move=+$0.11 fav |
 | 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.089/contract at ask $0.36; tier=Low Low tier: disagreement=0.2308 EV=$0.0893/con | — |
 | 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.138/contract at ask $0.25; tier=Low Low tier: disagreement=0.3626 EV=$0.1382/con | — |
 | 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.057/contract at ask $0.37; tier=Low Low tier: disagreement=0.1671 EV=$0.0572/con | — |
@@ -45,8 +46,8 @@ Every exit-closed position is re-priced as if it had been held to the **verified
 | Pending (no verified final or resolution yet) | 2 |
 | Unresolvable (no linked game) | 0 |
 | Realized PnL on those positions ($) | -0.59 |
-| Hold-to-resolution PnL ($) | 0 |
-| Delta (exit − hold) ($) | 0 |
+| Hold-to-resolution PnL ($) | not measurable yet (0 measured; the hold side is unmeasured, not $0.00) |
+| Delta (exit − hold) ($) | — |
 | Verdict threshold | n >= 10 measured |
 _No exit-closed position has a verified final yet, so the ladder is not yet scored. The harness runs every cycle and resolves automatically when the official finals feed covers each game._
 | Trade | Ticker | Status | Why |
@@ -265,8 +266,8 @@ Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll;
 Pre-registered exit rules are evaluated for every open position every cycle (HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by settlement at expiry value, never by the exiter.
 | Trade | Ticker | Side | Contracts | Entry $ | Units | Realized PnL $ | Exit reasoning |
 |---|---|---|---|---|---|---|---|
-| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | 0.66 | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$- |
-| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | -1.25 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | 0.66 | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 move=+$0.11 favourable EV_now=$-0.0 |
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | -1.25 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 move=-$0.01 adverse EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |
 
 ## Signal strength
 | Game | Est A | Est B | Disagreement (headline) | Blend | Market | Final | Injury swing |
@@ -387,6 +388,78 @@ Home win-prob trajectory (healthy vs injured, uniform-across-quarters assumption
 | SEED-NBA-20261226-AUR-EMP | half | 0.4789 | 0.5363 | 0.0575 |
 | SEED-NBA-20261226-AUR-EMP | Q3 | 0.4741 | 0.5445 | 0.0704 |
 | SEED-NBA-20261226-AUR-EMP | final | 0.4701 | 0.5513 | 0.0812 |
+
+### Injury timing: the same injury, three onset times
+The injury's expected-points effect applies only from onset onward, so an injury at the half removes just the post-half part of the swing. Spread across onsets is the dimension the uniform-trajectory assumption hides.
+| Game | Onset | Final expected margin | P(home win) |
+|---|---|---|---|
+| SEED-NCAA-20261228-GLK-PAC | tip-off | 4.8 | 0.6554 |
+| SEED-NCAA-20261228-GLK-PAC | halftime | 4.8 | 0.6554 |
+| SEED-NCAA-20261228-GLK-PAC | start of Q4 | 4.8 | 0.6554 |
+| SEED-NBA-20261227-HAR-LAK | tip-off | 7.2 | 0.7257 |
+| SEED-NBA-20261227-HAR-LAK | halftime | 7.2 | 0.7257 |
+| SEED-NBA-20261227-HAR-LAK | start of Q4 | 7.2 | 0.7257 |
+| SEED-NFL-20261227-MTN-SUM | tip-off | 3.5 | 0.6147 |
+| SEED-NFL-20261227-MTN-SUM | halftime | 3.5 | 0.6147 |
+| SEED-NFL-20261227-MTN-SUM | start of Q4 | 3.5 | 0.6147 |
+| SEED-NBA-20261226-AUR-EMP | tip-off | 1.55 | 0.5513 |
+| SEED-NBA-20261226-AUR-EMP | halftime | 0.32 | 0.5108 |
+| SEED-NBA-20261226-AUR-EMP | start of Q4 | -0.29 | 0.4904 |
+| SEED-NCAA-20261228-GLK-PAC | tip-off | 4.8 | 0.6554 |
+| SEED-NCAA-20261228-GLK-PAC | halftime | 4.8 | 0.6554 |
+| SEED-NCAA-20261228-GLK-PAC | start of Q4 | 4.8 | 0.6554 |
+| SEED-NBA-20261227-HAR-LAK | tip-off | 7.2 | 0.7257 |
+| SEED-NBA-20261227-HAR-LAK | halftime | 7.2 | 0.7257 |
+| SEED-NBA-20261227-HAR-LAK | start of Q4 | 7.2 | 0.7257 |
+| SEED-NFL-20261227-MTN-SUM | tip-off | 3.5 | 0.6147 |
+| SEED-NFL-20261227-MTN-SUM | halftime | 3.5 | 0.6147 |
+| SEED-NFL-20261227-MTN-SUM | start of Q4 | 3.5 | 0.6147 |
+| SEED-NBA-20261226-AUR-EMP | tip-off | 1.55 | 0.5513 |
+| SEED-NBA-20261226-AUR-EMP | halftime | 0.32 | 0.5108 |
+| SEED-NBA-20261226-AUR-EMP | start of Q4 | -0.29 | 0.4904 |
+
+### Win probability along the clock (healthy expectation)
+| Game | Checkpoint | Expected margin | P(home win) |
+|---|---|---|---|
+| SEED-NCAA-20261228-GLK-PAC | tip | 0.0 | 0.5 |
+| SEED-NCAA-20261228-GLK-PAC | Q1 end | 1.2 | 0.546 |
+| SEED-NCAA-20261228-GLK-PAC | half | 2.4 | 0.6114 |
+| SEED-NCAA-20261228-GLK-PAC | Q3 end | 3.6 | 0.7257 |
+| SEED-NCAA-20261228-GLK-PAC | final (pre-game prob) | 4.8 | 0.6554 |
+| SEED-NBA-20261227-HAR-LAK | tip | 0.0 | 0.5 |
+| SEED-NBA-20261227-HAR-LAK | Q1 end | 1.8 | 0.5688 |
+| SEED-NBA-20261227-HAR-LAK | half | 3.6 | 0.6643 |
+| SEED-NBA-20261227-HAR-LAK | Q3 end | 5.4 | 0.8159 |
+| SEED-NBA-20261227-HAR-LAK | final (pre-game prob) | 7.2 | 0.7257 |
+| SEED-NFL-20261227-MTN-SUM | tip | 0.0 | 0.5 |
+| SEED-NFL-20261227-MTN-SUM | Q1 end | 0.88 | 0.5336 |
+| SEED-NFL-20261227-MTN-SUM | half | 1.75 | 0.5817 |
+| SEED-NFL-20261227-MTN-SUM | Q3 end | 2.62 | 0.6691 |
+| SEED-NFL-20261227-MTN-SUM | final (pre-game prob) | 3.5 | 0.6147 |
+| SEED-NBA-20261226-AUR-EMP | tip | -0.0 | 0.5 |
+| SEED-NBA-20261226-AUR-EMP | Q1 end | -0.22 | 0.4914 |
+| SEED-NBA-20261226-AUR-EMP | half | -0.45 | 0.4789 |
+| SEED-NBA-20261226-AUR-EMP | Q3 end | -0.67 | 0.4552 |
+| SEED-NBA-20261226-AUR-EMP | final (pre-game prob) | -0.9 | 0.4701 |
+| SEED-NCAA-20261228-GLK-PAC | tip | 0.0 | 0.5 |
+| SEED-NCAA-20261228-GLK-PAC | Q1 end | 1.2 | 0.546 |
+| SEED-NCAA-20261228-GLK-PAC | half | 2.4 | 0.6114 |
+| SEED-NCAA-20261228-GLK-PAC | Q3 end | 3.6 | 0.7257 |
+| SEED-NCAA-20261228-GLK-PAC | final (pre-game prob) | 4.8 | 0.6554 |
+
+### Game-flow risk (seeded Monte Carlo, model statement)
+| Game | Share of halftime leads lost | Mean |half→final| swing | Max |half→final| swing |
+|---|---|---|---|
+| SEED-NCAA-20261228-GLK-PAC | 0.233 | 6.88 | 35.32 |
+| SEED-NBA-20261227-HAR-LAK | 0.2225 | 7.19 | 34.12 |
+| SEED-NFL-20261227-MTN-SUM | 0.2425 | 6.77 | 35.97 |
+| SEED-NBA-20261226-AUR-EMP | 0.251 | 6.66 | 38.17 |
+| SEED-NCAA-20261228-GLK-PAC | 0.233 | 6.88 | 35.32 |
+| SEED-NBA-20261227-HAR-LAK | 0.2225 | 7.19 | 34.12 |
+| SEED-NFL-20261227-MTN-SUM | 0.2425 | 6.77 | 35.97 |
+| SEED-NBA-20261226-AUR-EMP | 0.251 | 6.66 | 38.17 |
+
+Reading: the same lead is worth much more late than early, and roughly a quarter of simulated halftime leads are lost — which is exactly why a live exit rule has to clear that hurdle before it is credited with skill. These are model outputs on assumed quarter noise, not measurements.
 
 ## Correlations between event categories (settled-trade PnL)
 | Category | NBA |

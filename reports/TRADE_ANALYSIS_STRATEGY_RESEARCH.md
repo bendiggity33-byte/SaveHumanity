@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-26 21:46:31Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:49:30Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -388,6 +388,30 @@ Home win-prob trajectory (healthy vs injured, uniform-across-quarters assumption
 | SEED-NBA-20261226-AUR-EMP | half | 0.4789 | 0.5363 | 0.0575 |
 | SEED-NBA-20261226-AUR-EMP | Q3 | 0.4741 | 0.5445 | 0.0704 |
 | SEED-NBA-20261226-AUR-EMP | final | 0.4701 | 0.5513 | 0.0812 |
+
+### Injury timing: the same injury, three onset times
+The injury's expected-points effect applies only from onset onward, so an injury at the half removes just the post-half part of the swing. Spread across onsets is the dimension the uniform-trajectory assumption hides.
+| Game | Onset | Final expected margin | P(home win) |
+|---|---|---|---|
+| SEED-NBA-20261226-AUR-EMP | tip-off | 1.55 | 0.5513 |
+| SEED-NBA-20261226-AUR-EMP | halftime | 0.32 | 0.5108 |
+| SEED-NBA-20261226-AUR-EMP | start of Q4 | -0.29 | 0.4904 |
+
+### Win probability along the clock (healthy expectation)
+| Game | Checkpoint | Expected margin | P(home win) |
+|---|---|---|---|
+| SEED-NBA-20261226-AUR-EMP | tip | -0.0 | 0.5 |
+| SEED-NBA-20261226-AUR-EMP | Q1 end | -0.22 | 0.4914 |
+| SEED-NBA-20261226-AUR-EMP | half | -0.45 | 0.4789 |
+| SEED-NBA-20261226-AUR-EMP | Q3 end | -0.67 | 0.4552 |
+| SEED-NBA-20261226-AUR-EMP | final (pre-game prob) | -0.9 | 0.4701 |
+
+### Game-flow risk (seeded Monte Carlo, model statement)
+| Game | Share of halftime leads lost | Mean |half→final| swing | Max |half→final| swing |
+|---|---|---|---|
+| SEED-NBA-20261226-AUR-EMP | 0.251 | 6.66 | 38.17 |
+
+Reading: the same lead is worth much more late than early, and roughly a quarter of simulated halftime leads are lost — which is exactly why a live exit rule has to clear that hurdle before it is credited with skill. These are model outputs on assumed quarter noise, not measurements.
 
 ## Correlations between event categories (settled-trade PnL)
 | Category | NBA |
