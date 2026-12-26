@@ -1568,7 +1568,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
     lines.append(_table(["Strategy", "Rows", "Realized", "Win rate", "PnL $", "ROI", "Reliable"], [[r["strategy_id"], r["n"], r["realized"], _pct(r["win_rate"]), round(r["pnl_usd"], 4), _pct(r["roi"]), r["reliable"]] for r in historical.get("strategy_ranking", [])]))
 
     lines.append("\n## Validation-gate record and 1-unit confidence staking\n\n")
-    lines.append("The canonical policy is ten gates per signal, at least 75% passed, with PROVENANCE and RISK_LIMITS hard gates. This read-only pack does not create a new signal or relax any gate. Historical gate rows are rendered below for review; they are not re-evaluated or promoted. Historical rows may include frozen v1 strategy IDs and unit ladders; those values are audit history, not authorization for a new trade.\n\n")
+    lines.append("The existing implementation describes ten gates per signal, at least 75% passed (>=75%, normally 8/10), with PROVENANCE and RISK_LIMITS hard gates. **Flagged semantics:** the standing request wording is 'up to 75%', which differs from that existing >=75% behavior. This read-only pack preserves the implementation and does not create a new signal, relax a gate, or resolve the policy discrepancy; the integration/safety owners must decide it. Historical gate rows are rendered below for review; they are not re-evaluated or promoted. Historical rows may include frozen v1 strategy IDs and unit ladders; those values are audit history, not authorization for a new trade.\n\n")
     signal_rows = [
         [s["id"], s["ticker"], s["strategy_id"], s["decision"], f"{s['passed_gates']}/{s['gate_count']}", ", ".join(s["failed_gates"]) or "none", s["decision_reason"]]
         for s in historical.get("signals", [])[:100]
@@ -1629,12 +1629,13 @@ def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | No
                 ["GitHub Actions secrets", "Authenticated demo balance/positions may be unavailable", "Secrets presence is checked without printing values; missing secrets produce a labelled mock capture"],
                 ["Account-state publication", "Raw demo balances, positions, and orders can expose prior account state", "Public artifacts contain returned-row counts only; raw payloads are withheld and legacy raw copies are removed from the current branch"],
                 ["Price-field coverage", "A present zero quote is not a nonzero market price", "Coverage separately reports nonzero-price and zero/unpriced market counts"],
-                ["WebSocket / 24/7 tracking", "This pack is a finite REST capture, not a persistent stream", "Persistent tracker ownership remains with Issue #83/#39; repeated REST ticks are required here"],
+                ["Gate threshold semantics", "Request wording 'up to 75%' differs from the existing >=75% (8/10) implementation", "Preserved and flagged for integration/safety review; no gate policy was changed by this pack"],
+                ["WebSocket / 24/7 tracking", "This pack is a finite REST capture, not a persistent stream", "Persistent tracker ownership remains with Issue #83/#39; the finite repeated REST sample is observational only"],
                 ["Pagination and rate limits", "The captured universe can be incomplete", "Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing"],
                 ["Targeted series provenance", "Weather/crypto candidates may be stale or return zero rows", "The snapshot records read-only DB discovery versus explicit CLI input; verify current Kalshi series metadata before interpretation"],
                 ["Official sports provenance", "No official schedule/stats/injury verification is performed by this pack", "PROVENANCE remains false for new signals; no order authorization"],
                 ["Historical DB provenance", "Seed/synthetic rows can contaminate performance interpretation", "SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis"],
-                ["Single-snapshot time-price analysis", "No causal or lagged relationship can be estimated", "Collect repeated timestamped ticks and news evidence before drawing conclusions"],
+                ["Short-sample time-price analysis", "A few REST captures cannot establish a reliable causal or lagged relationship", "Retain capture metadata and collect a longer timestamped series plus news evidence before drawing conclusions"],
                 ["Shared-output coordination", "Another agent owns canonical integration and the general audit", "Only branch-local files are written; handoff through Issue #86 and Issue #64/#5"],
             ],
         ),

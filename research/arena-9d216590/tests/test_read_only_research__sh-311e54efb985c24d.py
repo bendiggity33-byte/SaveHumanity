@@ -290,6 +290,10 @@ def test_artifacts_are_windows_safe_and_report_has_required_sections(tmp_path):
         "Flagged for Review",
     ):
         assert section in report
+    assert "Flagged semantics" in report
+    assert "up to 75%" in report
+    assert ">=75%" in report
+    assert "Gate threshold semantics" in Path(paths["limitations"]).read_text()
     snapshot = json.loads(Path(paths["snapshot"]).read_text())
     assert snapshot["orders_placed"] == 0
     assert snapshot["data_class"] == "SYNTHETIC_MOCK"
