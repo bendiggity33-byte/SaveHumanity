@@ -1,4 +1,4 @@
-# file-uid: d73f9ec28bda3a49 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 85bbc1ed99c59718 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -934,7 +934,7 @@ def _attach_live_props(slate: dict, client) -> dict:
     counts: dict = {}
     for s in sports_data.NBA_PROP_SERIES + sports_data.NFL_PROP_SERIES:
         try:
-            got = pub.list_markets(series_ticker=s, status="open", limit=500).get("markets", [])
+            got = pub.list_markets(series_ticker=s, status="open", limit=1000).get("markets", [])
             counts[s] = len(got)
             pm.extend(got)
         except Exception as e:
@@ -1257,17 +1257,17 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
         schedule_payload=schedule_payload, ratings=ratings, standings=standings,
         injury_rows=injury_rows, kalshi_markets=markets, historical_rows=historical)
     slate["weather_markets"] = weather_markets
-    prop_diag: dict = {}
-    try:
-        prop_diag = _attach_live_props(slate, public_client)
-    except Exception as e:
-        print(f"prop market attach unavailable ({e}); continuing without", file=sys.stderr)
     nfl_diag: dict = {}
     try:
         nfl_diag = _append_nfl_games(slate, public_client)
     except Exception as e:
         nfl_diag = {"error": str(e)[:200]}
         print(f"NFL flagged appendix unavailable ({e}); continuing NBA-only", file=sys.stderr)
+    prop_diag: dict = {}
+    try:
+        prop_diag = _attach_live_props(slate, public_client)
+    except Exception as e:
+        print(f"prop market attach unavailable ({e}); continuing without", file=sys.stderr)
     if not slate["games"]:
         sample = [{"ticker": m.get("ticker"), "event_ticker": m.get("event_ticker"),
                    "subtitle": m.get("subtitle"), "yes_sub_title": m.get("yes_sub_title")}
