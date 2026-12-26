@@ -1,15 +1,16 @@
-"""Kalshi demo REST + WebSocket client with Ed25519 request signing.
+"""Kalshi demo REST client with request signing (Ed25519 or RSA-PSS).
 
 Base URLs (demo environment only - never real money):
     REST:  https://external-api.demo.kalshi.co/trade-api/v2
     WS:    wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 
-The signing scheme follows Kalshi's API documentation:
-    * private key is an Ed25519 key, base64 (raw 32-byte seed / DER PKCS8)
-    * each request carries: KALSHI-ACCESS-KEY, KALSHI-SIGNATURE, KALSHI-TIMESTAMP
-    * signature = base64( ed25519_sign(
-            timestamp + method + request_path_with_query, private_key ) )
-    * RFC-3449 nonce header (KALSHI-NONCE) is accepted when supplied
+Signing follows Kalshi's API-key documentation (docs.kalshi.com/getting_started/api_keys):
+    * headers: KALSHI-ACCESS-KEY, KALSHI-ACCESS-SIGNATURE, KALSHI-ACCESS-TIMESTAMP (ms)
+    * pre-sign text = timestamp_ms + METHOD + path, path WITHOUT the query string
+    * Ed25519 keys sign the text directly; RSA keys use RSA-PSS with SHA-256
+      (MGF1-SHA256, salt length = digest length)
+    * the private key is a PEM block (PKCS#8 for Ed25519, PKCS#1 or PKCS#8 for RSA).
+      The key may be passed as PEM text, or as base64 of the PEM text / DER.
 """
 
 from __future__ import annotations
@@ -33,50 +34,53 @@ DEFAULT_WS_URL = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 
 
 # --------------------------------------------------------------------------
-# Ed25519 key handling
+# Key handling and signing
 # --------------------------------------------------------------------------
-def _load_ed25519_key(private_key_b64: str):
-    """Return a cryptography Ed25519 private key from a base64 payload.
+def load_private_key(payload: str):
+    """Return an Ed25519 or RSA private key from the secret payload.
 
-    Accepts raw 32-byte seeds and PKCS8 DER blobs, both base64 encoded, which is
-    what the Kalshi dashboard hands out.
+    Accepts: PEM text (literal or with escaped ``\\n`` newlines), base64 of PEM text,
+    base64 of PKCS#8/PKCS#1 DER, or a base64 raw 32-byte Ed25519 seed.
     """
     from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
-        Ed25519PrivateKey,
-    )
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-    raw = base64.b64decode(private_key_b64)
-    # PKCS8 DER
-    if raw[:4] == b"0\x82" or raw[0] == 0x30:
-        key = serialization.load_pem_private_key(
-            _der_to_pem(raw), password=None
-        )
-        if not isinstance(key, Ed25519PrivateKey):
-            raise ValueError("Kalshi private key must be Ed25519")
-        return key
+    text = (payload or "").strip()
+    if not text:
+        raise ValueError("empty private key payload")
+    if "-----BEGIN" in text:
+        pem = text.replace("\\n", "\n").encode("utf-8")
+        return serialization.load_pem_private_key(pem, password=None)
+    raw = base64.b64decode(text)
+    if raw.lstrip().startswith(b"-----BEGIN"):
+        return serialization.load_pem_private_key(raw, password=None)
     if len(raw) == 32:
         return Ed25519PrivateKey.from_private_bytes(raw)
-    raise ValueError(
-        f"Unrecognized Ed25519 key payload ({len(raw)} bytes); expected a raw "
-        "32-byte seed or a base64 PKCS8 DER key."
-    )
+    try:
+        return serialization.load_der_private_key(raw, password=None)
+    except ValueError as exc:
+        raise ValueError(
+            f"Unrecognized private key payload ({len(raw)} bytes): expected PEM, "
+            "base64 PEM, base64 DER, or a 32-byte Ed25519 seed"
+        ) from exc
 
 
-def _der_to_pem(der: bytes) -> bytes:
-    return b"-----BEGIN PRIVATE KEY-----\n" + _chunk(der) + b"-----END PRIVATE KEY-----\n"
+def sign_request(method: str, path_no_query: str, timestamp_ms: str, key) -> str:
+    """base64 signature over ``timestamp_ms + METHOD + path`` (path without query)."""
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-
-def _chunk(blob: bytes, size: int = 64) -> bytes:
-    return b"".join(
-        blob[i : i + size] + b"\n" for i in range(0, len(blob), size)
-    )
-
-
-def sign_request(method: str, path_with_query: str, timestamp: str, key) -> str:
-    """base64 Ed25519 signature over ``timestamp + method + path_with_query``."""
-    message = f"{timestamp}{method}{path_with_query}".encode("utf-8")
-    return base64.b64encode(key.sign(message)).decode("utf-8")
+    message = f"{timestamp_ms}{method.upper()}{path_no_query}".encode("utf-8")
+    if isinstance(key, Ed25519PrivateKey):
+        signature = key.sign(message)
+    else:
+        signature = key.sign(
+            message,
+            padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.DIGEST_LENGTH),
+            hashes.SHA256(),
+        )
+    return base64.b64encode(signature).decode("utf-8")
 
 
 # --------------------------------------------------------------------------
@@ -123,7 +127,7 @@ class KalshiClient:
     def _key(self):
         if not self.private_key_b64:
             return None
-        return _load_ed25519_key(self.private_key_b64)
+        return load_private_key(self.private_key_b64)
 
     # -- core request -----------------------------------------------------
     def request(
@@ -149,19 +153,16 @@ class KalshiClient:
             payload = json.dumps(body).encode("utf-8")
             headers["Content-Type"] = "application/json"
 
-        # signature covers only the path *with* query string, per Kalshi spec
-        signed_path = urllib.parse.urlsplit(url).path
-        if urllib.parse.urlsplit(url).query:
-            signed_path += "?" + urllib.parse.urlsplit(url).query
+        # Kalshi signs the path WITHOUT the query string (docs: API keys, "Using a API Key")
+        parts = urllib.parse.urlsplit(url)
+        signed_path = parts.path
 
         key = self._key()
         if key is not None:
-            ts = str(int(time.time() + self.time_offset))
+            ts = str(int((time.time() + self.time_offset) * 1000))
             headers["KALSHI-ACCESS-KEY"] = self.key_id
-            headers["KALSHI-SIGNATURE"] = sign_request(
-                method, signed_path, ts, key
-            )
-            headers["KALSHI-TIMESTAMP"] = ts
+            headers["KALSHI-ACCESS-SIGNATURE"] = sign_request(method, signed_path, ts, key)
+            headers["KALSHI-ACCESS-TIMESTAMP"] = ts
 
         t0 = time.perf_counter()
         req = urllib.request.Request(
@@ -198,23 +199,17 @@ class KalshiClient:
 
     # -- read-only endpoints ----------------------------------------------
     def ping(self) -> dict:
-        """Unauthenticated liveness probe against the demo API root."""
-        return self.get("/")
+        """Unauthenticated exchange status probe (GET /exchange/status, documented)."""
+        return self.get("/exchange/status")
 
     def auth_check(self) -> dict:
-        """Read-only authentication check: whoami + demo balance snapshot."""
+        """Read-only authenticated check: GET /portfolio/balance (documented read endpoint)."""
         out: dict[str, Any] = {"ok": False, "errors": []}
         try:
-            who = self.get("/users/me")
-            out["whoami"] = who
+            out["balance"] = self.get("/portfolio/balance")
             out["ok"] = True
         except KalshiAPIError as exc:
-            out["errors"].append(f"users/me: {exc}")
-        try:
-            bal = self.get("/portfolio/status", params={"currency": "USD"})
-            out["portfolio"] = bal
-        except KalshiAPIError as exc:
-            out["errors"].append(f"portfolio/status: {exc}")
+            out["errors"].append(f"portfolio/balance: {exc}")
         return out
 
     # -- market data -------------------------------------------------------

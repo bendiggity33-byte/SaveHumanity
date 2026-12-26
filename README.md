@@ -160,10 +160,30 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Sigma values are assumptions**: 3 °F for the forecast and 7 °F for climatology. They are not calibrated against CLINYC history.
 - **The NOAA normal (42 °F)** is a 1991–2020 mean, not a same-day forecast.
 
+**Timestamps and provenance (2026-12-25)**
+- **NWS retrieval time conflicts.** An earlier note put the NWS fetch at 22:52Z. The server's own `generatedAt` is 2026-12-25T23:30:41Z, and that is the value kept. The 22:52Z note is treated as wrong, but it has not been checked against a second source.
+- **Kalshi self-stamp superseded.** The earlier 22:54Z self-stamp and the yes_ask 1.00 values in the Kalshi file are superseded. The current file holds live values with `retrieved_utc` 23:31:17Z, an upper bound from the clock, not a server time.
+- **NOAA 22:58Z stamp is unflagged.** The NOAA normals stamp was written by hand and has not been verified against the source document's own date.
+- **Dec 25 NWS stub is unverified.** The "Christmas Day" period (17:00–18:00 local, 41 °F) is kept under `expired_periods_NOT_IN_CURRENT_FEED`. Its startTime is not confirmed, and the endTimes of periods 1–13 were assigned by hand.
+- **Official NWS CLI for Dec 25 is unread.** The settlement source is The Weather Company CLINYC, not the NWS feed. Nothing above is a settlement value.
+- **Sandbox clock conflicts with the task date.** At the v4 build the sandbox clock read 2026-12-26T21:20Z. The task date is 2026-12-25, and the last recorded clock reading was 23:31Z on the 25th. Artifacts built in this turn (the link file, reports) carry the sandbox clock. If the clock is right, the KXHIGHNY-26DEC25 market closed at 04:59Z on the 26th, and the weather snapshots are stale. The Dec 25 settlement (official CLI) is still unread.
+- **KNYC observations: gap unread.** Chunks 0–9 were read (05:11Z–22:51Z). The 22:51Z–05:00Z stretch was not read.
+
+**Kalshi auth (v4)**
+- **Signing was corrected to the documented spec (docs.kalshi.com, API keys).** Headers are `KALSHI-ACCESS-KEY`, `KALSHI-ACCESS-SIGNATURE`, `KALSHI-ACCESS-TIMESTAMP`. The signed text is the timestamp in ms plus the method plus the path with no query string. The key loader accepts PEM, base64 PEM, base64 DER, or a raw 32-byte Ed25519 seed. Before this fix, every signed call would have returned 401.
+- **Verified offline only.** `tests/test_kalshi_auth.py` signs real requests and verifies them with the matching public key. No authenticated call to the demo API has succeeded from this sandbox, because egress to Kalshi is blocked. The unauthenticated `GET /exchange/status` reports `trading_active: true` on the demo host.
+- **Order path is unverified.** The create-order docs page did not load, so `POST /portfolio/orders` has not been checked against the official spec.
+- **Auth check** now calls `GET /portfolio/balance` (documented). The earlier `/users/me` and `/portfolio/status` calls have been removed.
+
 **Sports and general**
 - **No live Kalshi order has been placed from the sandbox.** Sandbox egress to Kalshi is blocked (TLS EOF) and the demo key secrets cannot be read (`gh secret list` returns 403). Orders can only come from the GitHub Actions workflow (`.github/workflows/research-pipeline.yml`) with `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`.
 - **Workflow path was wrong until this session.** The workflow lived at `workflows/`, which GitHub does not run. It now lives at `.github/workflows/`. Nothing in the workflow had run before the move.
 - **Home-advantage constants are not measured.** The NBA 0.60 and other values in `src/estimators.py` and `src/strategy.py` are placeholders, not pinned to measured home-win rates.
+- **Home gate dropped from the kit (scope decision, not reviewed).** The brief asks for measured home-court advantage. v3 removed the `home` gate from the sports kit, because the input is a placeholder. The brief is therefore only partly met until home advantage is measured and the gate is restored.
+- **Real-market prior still uses the market mid as a placeholder.** `src/pipeline.py` logs these markets as rejections with edge 0, so nothing is traded off the market's own price. The independent, market-anchored prior is not built. `rho` is 0 for real-market parlay pricing, so the measured-rho parlay requirement is also unmet.
+- **Full KXHIGHNY bucket list not enumerated.** Only T51, B51.5 and B53.5 have been read. The buckets above 53–54 °F are not in the file.
+- **Kansas and NBA per-game coverage is partial.** Only the top 20 rows of each per-game table were read. Other rows are a limitation, not a claim.
+- **Coordination board CLAIM on #25 is unverified.** The CLAIM and STATUS comments were posted, but the readback returned nothing, so the post may not have landed.
 - **Market-anchored prior is inert.** `src/prior.py` fits the closing-line blend weight by out-of-sample log-loss, but there are 0 settled out-of-sample pairs (minimum 100). Real Kalshi sports markets therefore have no measured blend weight and no independent estimator, so they are logged as rejections.
 - **Simulated fixtures are paper only.** The NBA "pairings" are not scheduled games and have no Kalshi market.
 - **Player props use a proxy line** (points − 1.5), because no book line or per-game log feed is connected. Parlay prices are not market prices.
@@ -198,6 +218,12 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Master links:** `SUPREME_MASTER_RESEARCH_LINKS.md`, generated by `tools/build_master_links.py`. `tools/verify_links.py` checks the GitHub links.
 - **Raw data:** `kalshi_kxhighny_26dec25.json` and `nws_okx_34_45_forecast.json` were re-transcribed from the 2026-12-25 fetches. Their timestamps are now server-side or upper-bound, not self-set. New `knyc_observations_2026-12-25.json` (official NWS observations).
 - **Tests:** 45 passing (`python -m unittest discover -s tests`).
+
+### v4 (same session, later still)
+- **Kalshi auth corrected** against the documented spec: header names, query-free signed path, PEM and Ed25519/RSA key loading. The auth check and the ping now use documented endpoints. `tests/test_kalshi_auth.py` added.
+- **Gates:** the sports kit is the 10-gate set above. The `home` and `confidence` gates are not present. The weather kit is also 10 gates.
+- **Links:** `SUPREME_MASTER_RESEARCH_LINKS.md` regenerated. `tools/verify_links.py` reports 0 failures for GitHub links (66 at the time of the check, 67 after the new test file was added).
+- **Tests:** 53 passing.
 
 ## 12. How to Run
 

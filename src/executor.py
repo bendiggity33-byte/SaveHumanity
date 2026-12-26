@@ -188,7 +188,7 @@ class TradeExecutor:
     def portfolio_snapshot(self) -> dict:
         try:
             return {
-                "portfolio": self.client.get("/portfolio/status", params={"currency": "USD"}),
+                "portfolio": self.client.get("/portfolio/balance"),
                 "positions": self.client.positions(),
             }
         except KalshiAPIError as exc:

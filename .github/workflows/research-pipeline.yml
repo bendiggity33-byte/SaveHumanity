@@ -32,9 +32,8 @@ jobs:
           c = KalshiClient.from_env()
           out = {"ok": False, "errors": []}
           try:
-              out["ping"] = c.ping()
-              out["whoami"] = c.get("/users/me")
-              out["portfolio"] = c.get("/portfolio/status", params={"currency": "USD"})
+              out["exchange_status"] = c.ping()
+              out["balance"] = c.get("/portfolio/balance")
               out["ok"] = True
           except KalshiAPIError as e:
               out["errors"].append(str(e))
