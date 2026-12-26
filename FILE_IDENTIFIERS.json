@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "5ea4525d56128a01"
+      "uid": "92ad5c7eb08051e6"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -178,8 +178,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 10348,
-      "uid": "d68eaad476b98960"
+      "bytes": 10444,
+      "uid": "2aeef83ae6b1c49d"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -210,8 +210,8 @@
       "uid": "47241631929059f5"
     },
     "savehumanity/dashboard.py": {
-      "bytes": 15984,
-      "uid": "4e3367336721bcbc"
+      "bytes": 16673,
+      "uid": "2ff8de10b4dac7a7"
     },
     "savehumanity/ed25519_sign.py": {
       "bytes": 7473,
@@ -238,24 +238,24 @@
       "uid": "0a3b57223d0a315c"
     },
     "savehumanity/live_slate.py": {
-      "bytes": 9220,
-      "uid": "02b16bccaa6a4dc5"
+      "bytes": 9281,
+      "uid": "96b079c02691df89"
     },
     "savehumanity/parlay.py": {
       "bytes": 4221,
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 79970,
-      "uid": "c31ad55e889dc99a"
+      "bytes": 84255,
+      "uid": "d73f9ec28bda3a49"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
       "uid": "251652596d346c54"
     },
     "savehumanity/reports.py": {
-      "bytes": 15003,
-      "uid": "95685c82042f8f1c"
+      "bytes": 16352,
+      "uid": "d41d2626966100d7"
     },
     "savehumanity/self_improve.py": {
       "bytes": 7319,
@@ -270,8 +270,8 @@
       "uid": "6b13d3672141922d"
     },
     "savehumanity/sports_data.py": {
-      "bytes": 39779,
-      "uid": "45e02a1996317ef9"
+      "bytes": 41111,
+      "uid": "7b99a7c679d720d1"
     },
     "savehumanity/strategies.py": {
       "bytes": 6691,
@@ -334,8 +334,8 @@
       "uid": "645f4009c5abaf0d"
     },
     "tests/test_live.py": {
-      "bytes": 28641,
-      "uid": "af2a5050df531fc9"
+      "bytes": 31830,
+      "uid": "f6a9ac2a74c5109b"
     },
     "tools/build_master_links.py": {
       "bytes": 5265,

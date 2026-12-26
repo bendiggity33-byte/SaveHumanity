@@ -1,4 +1,4 @@
-# file-uid: 4e3367336721bcbc (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 2ff8de10b4dac7a7 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Static dashboard generator (GitHub Pages-ready, no JS framework).
 
 SURFACE SPLIT (hard requirement — never mixed):
@@ -102,7 +102,15 @@ def build(state: dict, out_dir: str | Path) -> list[Path]:
             f'Home edge pinned: {_e(ev.get("home_edge_points"))} pts (measured {_e(ev.get("home_win_rate"))})</div>'
             f'<div class="sub">Luck z: home {_e((ev.get("luck") or {}).get("home"))} · away {_e((ev.get("luck") or {}).get("away"))} '
             f'(refuse to lean on |z|>2) · Rest/travel: {_e(json.dumps(ev.get("rest_travel") or {}))}</div></div>')
-    proj_body = (f"<h1>Projection surface — publishable now</h1><p class=\"sub\">Generated {_e(gen)}. "
+    _summ = state.get("summary") or {}
+    _dbt = _summ.get("decisions_by_type") or {}
+    _focus = ('<div class="card"><div class="headline">Main focus: '
+              '<a href="trades.html">Trade Analysis &amp; Strategy Research</a></div>'
+              f'<div class="sub">Decisions by type (all cycles, durable journal): {_e(json.dumps(_dbt))} · '
+              f'Outcomes: {_e(json.dumps(_summ.get("outcomes") or {}))} · '
+              f'Price ticks archived: {_e(_summ.get("price_ticks"))} across {_e(_summ.get("tickers_tracked"))} tickers. '
+              'Every considered/accepted/rejected opportunity carries full gate reasoning in the generated report.</div></div>')
+    proj_body = (f"<h1>Projection surface — publishable now</h1>{_focus}<p class=\"sub\">Generated {_e(gen)}. "
                  "Headline = disagreement between two independent estimators. Blend is secondary, underneath. "
                  "No betting controls exist on this page.</p>" + banner + "".join(cards or ["<p>No projections.</p>"]))
     # luck snapshots

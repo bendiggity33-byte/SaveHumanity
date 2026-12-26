@@ -1,4 +1,4 @@
-# file-uid: 45e02a1996317ef9 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 7b99a7c679d720d1 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -418,6 +418,9 @@ ESPN_NBA_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/basketball/nb
 # scoreboard football/nfl; standings under /apis/v2/). Same events/competitions
 # shape as NBA; standings stat names (pointsFor/pointsAgainst) are ESPN-common.
 ESPN_NFL_STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings"
+ESPN_NFL_TEAMS_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams"
+ESPN_NFL_ROSTER_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/roster"
+ESPN_NFL_GAMELOG_URL = "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}/gamelog"
 ESPN_NFL_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 ESPN_NBA_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_NBA_INJURIES_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
@@ -608,9 +611,15 @@ NBA_PROP_SERIES = ("KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT",
 _PROP_STAT = {"PTS": "points", "REB": "rebounds", "AST": "assists", "3PT": "threes",
               "PRA": "points+rebounds+assists", "PR": "points+rebounds",
               "PA": "points+assists", "RA": "rebounds+assists",
-              "STL": "steals", "BLK": "blocks"}
+              "STL": "steals", "BLK": "blocks",
+              "PASSYDS": "passing yards", "RSHYDS": "rushing yards", "RECYDS": "receiving yards",
+              "REC": "receptions", "RSHATT": "carries", "PASSTDS": "passing touchdowns",
+              "PASSCOMP": "completions"}
+# Kalshi NFL prop series (verified vs public recon/scanners, Nov 2026)
+NFL_PROP_SERIES = ("KXNFLPASSYDS", "KXNFLRSHYDS", "KXNFLRECYDS", "KXNFLREC",
+                   "KXNFLRSHATT", "KXNFLPASSTDS", "KXNFLPASSCOMP")
 _PROP_TICKER_RE = re.compile(
-    r"^(KXNBA[A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z]{3})([A-Z]{3})-([A-Z]{3})([A-Z]+?)(\d*)-(\d+(?:\.\d+)?)$")
+    r"^(KXN(BA|FL)[A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z]{3})([A-Z]{3})-([A-Z]{3})([A-Z]+?)(\d*)-(\d+(?:\.\d+)?)$")
 _MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
            "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
 
@@ -620,11 +629,15 @@ def parse_prop_ticker(ticker: str) -> dict | None:
     if not ticker:
         return None
     m = _PROP_TICKER_RE.match(ticker.strip().upper())
-    if not m or m.group(3) not in _MONTHS:
+    if not m or m.group(4) not in _MONTHS:
         return None
-    series, yy, mon, dd, away, home, team, player, jersey, strike = m.groups()
-    suffix = series[len("KXNBA"):]
-    return {"ticker": ticker, "series": series, "stat": _PROP_STAT.get(suffix, suffix.lower()),
+    series, league_code, yy, mon, dd, away, home, team, player, jersey, strike = m.groups()
+    suffix = series[len("KXN" + league_code):]
+    protected = suffix.endswith("PROT")
+    if protected:
+        suffix = suffix[:-len("PROT")]
+    return {"ticker": ticker, "series": series, "league": "NBA" if league_code == "BA" else "NFL",
+            "protected": protected, "stat": _PROP_STAT.get(suffix, suffix.lower()),
             "date": f"20{yy}-{_MONTHS[mon]:02d}-{int(dd):02d}",
             "away_code": away, "home_code": home, "team": team,
             "player_code": player, "jersey": int(jersey) if jersey else None,
@@ -774,6 +787,13 @@ _STAT_KEYS = {
     "steals": ("steals", "STL"),
     "blocks": ("blocks", "BLK"),
     "minutes": ("minutes", "MIN"),
+    "passing yards": ("passingYards", "passing yards"),
+    "rushing yards": ("rushingYards", "rushing yards"),
+    "receiving yards": ("receivingYards", "receiving yards"),
+    "receptions": ("receptions",),
+    "carries": ("carries", "rushingAttempts"),
+    "passing touchdowns": ("passingTouchdowns",),
+    "completions": ("completions", "passCompletions"),
 }
 
 

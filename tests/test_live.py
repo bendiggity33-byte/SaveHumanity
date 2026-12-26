@@ -1,4 +1,4 @@
-# file-uid: af2a5050df531fc9 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: f6a9ac2a74c5109b (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -532,3 +532,60 @@ def test_append_nfl_games_flagged(monkeypatch):
     g = slate["games"][0]
     assert g["league"] == "NFL" and g["event_key"] == "NFL|2026-12-27|KC@DAL"
     assert g["market"]["home_price_usd"] == 0.55
+
+
+def test_record_weather_outcomes_dedup(tmp_path, monkeypatch):
+    from savehumanity import pipeline as pl
+    monkeypatch.setattr(pl, "DATA", tmp_path)
+
+    class FakeJournal:
+        def all_decisions(self):
+            return [{"category": "weather", "market_ticker": "KXHIGHNY-26DEC25-T88",
+                     "model_prob": 0.3, "market_price_usd": 0.4, "decision": "REJECTED"},
+                    {"category": "sports", "market_ticker": "X", "model_prob": 0.5}]
+
+    class FakeClient:
+        def get_market(self, ticker):
+            return {"market": {"ticker": ticker, "result": "yes", "status": "settled"}}
+
+    out = pl._record_weather_outcomes(FakeJournal(), FakeClient())
+    assert len(out) == 1 and out[0]["result"] == "yes" and out[0]["strike_F"] == 88.0
+    out2 = pl._record_weather_outcomes(FakeJournal(), FakeClient())
+    assert len(out2) == 1  # deduped by ticker
+    assert (tmp_path / "live" / "weather_outcomes.jsonl").exists()
+
+
+def test_parse_nfl_prop_ticker_and_protected():
+    p = sports_data.parse_prop_ticker("KXNFLRECYDS-26NOV22JACNYG-JACPWASHINGTON11-50")
+    assert p["league"] == "NFL" and p["stat"] == "receiving yards" and p["protected"] is False
+    assert p["away_code"] == "JAC" and p["home_code"] == "NYG" and p["date"] == "2026-11-22"
+    prot = sports_data.parse_prop_ticker("KXNFLRSHYDSPROT-26NOV22JACNYG-JACPWASHINGTON11-50")
+    assert prot["protected"] is True and prot["stat"] == "rushing yards"
+    rec = sports_data.parse_prop_ticker("KXNFLREC-26OCT25MIANYJ-MIATYREEK10-5")
+    assert rec["stat"] == "receptions" and rec["series"] == "KXNFLREC"  # REC != RECYDS prefix trap
+
+
+def test_nfl_gamelog_stat_keys():
+    rows = [{"receivingYards": 80, "receptions": 6, "minutes": None},
+            {"receivingYards": 45, "receptions": 4},
+            {"receivingYards": 102, "receptions": 9},
+            {"receivingYards": 67, "receptions": 5}]
+    inp = sports_data.player_prop_inputs(rows, "receiving yards")
+    assert inp["season_avg"] == 73.5 and inp["last10_values"][0] == 80.0
+    assert inp["season_minutes"] == 30.0  # no minutes column -> safe default factor 1.0
+
+
+def test_attach_nfl_prop_and_subtitle_match():
+    games = [{"league": "NFL", "away": {"code": "JAC"}, "home": {"code": "NYG"}, "raw_prop_markets": []},
+             {"league": "NBA", "away": {"code": "JAC"}, "home": {"code": "NYG"}, "raw_prop_markets": []}]
+    markets = [{"ticker": "KXNFLRECYDS-26NOV22JACNYG-JACPWASHINGTON11-50",
+                "series_ticker": "KXNFLRECYDS", "yes_bid_dollars": "0.4800",
+                "subtitle": "Parker Washington: 50+ receiving yards"}]
+    diag = live_slate.attach_prop_markets(games, markets)
+    assert diag["attached"] == 1 and len(games[0]["raw_prop_markets"]) == 1 and not games[1]["raw_prop_markets"]
+    from savehumanity import pipeline as pl
+    idx = {("name", "parker washington"): {"id": "1", "name": "Parker Washington", "jersey": 11},
+           ("jersey", 11): {"id": "1", "name": "Parker Washington", "jersey": 11}}
+    a = pl._match_athlete(idx, "PWASHINGTON", 11, "Parker Washington")
+    assert a["name"] == "Parker Washington"
+    assert pl._subtitle_player_name(markets[0]) == "Parker Washington"

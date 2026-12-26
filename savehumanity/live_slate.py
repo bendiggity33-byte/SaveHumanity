@@ -1,4 +1,4 @@
-# file-uid: 02b16bccaa6a4dc5 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 96b079c02691df89 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Build a pipeline-ready slate from fetched OFFICIAL inputs + Kalshi demo markets.
 
 Inputs are already-fetched payloads (schedule, ratings, standings, injury rows,
@@ -80,14 +80,15 @@ def attach_prop_markets(games: list[dict], markets: list[dict]) -> dict:
         g.setdefault("raw_prop_markets", [])
     by_pair = {}
     for g in games:
-        if str(g.get("league", "NBA")) != "NBA":
+        lg = str(g.get("league", "NBA"))
+        if lg not in ("NBA", "NFL"):
             continue
         ac, hc = (g.get("away") or {}).get("code"), (g.get("home") or {}).get("code")
         if ac and hc:
-            by_pair[(ac.upper(), hc.upper())] = g
-            by_pair[(hc.upper(), ac.upper())] = g
+            by_pair[(lg, ac.upper(), hc.upper())] = g
+            by_pair[(lg, hc.upper(), ac.upper())] = g
     for p in parsed:
-        g = by_pair.get((p["away_code"], p["home_code"]))
+        g = by_pair.get((p.get("league", "NBA"), p["away_code"], p["home_code"]))
         if g is None:
             diag["unmatched"] += 1
             continue

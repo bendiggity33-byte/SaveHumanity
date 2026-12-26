@@ -1,4 +1,4 @@
-# file-uid: 95685c82042f8f1c (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: d41d2626966100d7 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """TRADE ANALYSIS & STRATEGY RESEARCH report generator.
 
 The report is the main focus surface (per requirements): every trade with
@@ -57,7 +57,7 @@ def open_questions(ctx: dict) -> list[str]:
 def build_report(*, decisions: list[dict], settled: list[dict], backtest: dict | None = None,
                  parlays: list[dict] | None = None, jumps: list[dict] | None = None,
                  weather_analyses: list[dict] | None = None, price_time: list[dict] | None = None,
-                 prop_markets: list[dict] | None = None,
+                 prop_markets: list[dict] | None = None, weather_outcomes: list[dict] | None = None,
                  provenance: dict | None = None, ledger_status: dict | None = None,
                  out_dir: str | Path, generated_at: str | None = None) -> Path:
     generated_at = generated_at or now_iso()
@@ -162,6 +162,23 @@ def build_report(*, decisions: list[dict], settled: list[dict], backtest: dict |
     if not weather_analyses:
         L.append("- _No weather markets evaluated this cycle._")
     L.append("- Settlement caution: settle only from the source named in live market rules (currently The Weather Company); NWS CLI station values are cross-checks.")
+    if weather_outcomes:
+        import math as _math
+        def _ll(key_p, key_y):
+            vals = []
+            for o in weather_outcomes:
+                p = o.get(key_p); y = o.get(key_y)
+                if isinstance(p, (int, float)) and y in ("yes", "no"):
+                    pp = min(0.99, max(0.01, float(p)))
+                    vals.append(-_math.log(pp) if y == "yes" else -_math.log(1 - pp))
+            return round(sum(vals) / len(vals), 4) if vals else None
+        L.append(f"- Settled weather outcomes recorded: {len(weather_outcomes)} (model log-loss {_ll('model_prob', 'result')} vs market log-loss {_ll('market_price_usd', 'result')}; public Kalshi results).")
+        surprising = [o for o in weather_outcomes if isinstance(o.get("model_prob"), (int, float))
+                      and ((o["result"] == "yes" and o["model_prob"] < 0.2) or (o["result"] == "no" and o["model_prob"] > 0.8))]
+        for o in surprising[:10]:
+            L.append(f"  - SURPRISE `{o.get('ticker')}` settled {str(o.get('result')).upper()} vs model prob {o.get('model_prob')} (market ${o.get('market_price_usd')}) — forecast bust or price miss to investigate.")
+    else:
+        L.append("- _No settled weather outcomes recorded yet (polls public results for past evaluated tickers each cycle)._")
     L.append("")
     L.append("## 9. Price as a function of time — jumps >= $0.10 and news attribution")
     for j in (jumps or []):

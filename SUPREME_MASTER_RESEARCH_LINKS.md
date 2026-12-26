@@ -1,4 +1,3 @@
-# file-uid: 2e28a839a8dbe06b (over content excluding this line; see FILE_IDENTIFIERS.json)
 # SUPREME MASTER RESEARCH LINKS
 
 Central navigation for the SaveHumanity research & demo-trading system.
@@ -20,8 +19,8 @@ after adding resources (the integration agent does this after merges).
 - [site/trades.html](site/trades.html) — trade analysis summary
 - [site/markets.html](site/markets.html) — price-as-function-of-time + >=$0.10 jump news links
 - [site/weather.html](site/weather.html), [site/injuries.html](site/injuries.html), [site/ledger.html](site/ledger.html), [site/limitations.html](site/limitations.html)
-- Latest trade analysis report: `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.1d5e58bad300692c.md`
-- Site-state snapshot: `site-state.c6e4a99ee32d0b88.json`
+- Latest trade analysis report: `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.82ca93381a877043.md`
+- Site-state snapshot: `site-state.6d9c7fa20fa7fbf1.json`
 
 ## Documentation (docs/)
 - [docs/FILE_IDENTIFIERS.md](docs/FILE_IDENTIFIERS.md) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/docs/FILE_IDENTIFIERS.md)
@@ -73,11 +72,16 @@ after adding resources (the integration agent does this after merges).
 - [data/injuries/injury-report.2026-12-25_06_00PM.ca4f385a52d7036a.pdf](data/injuries/injury-report.2026-12-25_06_00PM.ca4f385a52d7036a.pdf) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/injuries/injury-report.2026-12-25_06_00PM.ca4f385a52d7036a.pdf)
 - [data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.meta.json](data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.meta.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.meta.json)
 - [data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.pdf](data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.pdf) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/injuries/injury-report.2026-12-25_06_30PM.4797ae78cd131751.pdf)
+- [data/injuries/injury-report.2026-12-26_04_15PM.6f10ccc35c4ef5dd.meta.json](data/injuries/injury-report.2026-12-26_04_15PM.6f10ccc35c4ef5dd.meta.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/injuries/injury-report.2026-12-26_04_15PM.6f10ccc35c4ef5dd.meta.json)
+- [data/injuries/injury-report.2026-12-26_04_15PM.6f10ccc35c4ef5dd.pdf](data/injuries/injury-report.2026-12-26_04_15PM.6f10ccc35c4ef5dd.pdf) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/injuries/injury-report.2026-12-26_04_15PM.6f10ccc35c4ef5dd.pdf)
+- [data/injuries/injury-report.2026-12-26_04_30PM.071d629a6dfd4ce5.meta.json](data/injuries/injury-report.2026-12-26_04_30PM.071d629a6dfd4ce5.meta.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/injuries/injury-report.2026-12-26_04_30PM.071d629a6dfd4ce5.meta.json)
+- [data/injuries/injury-report.2026-12-26_04_30PM.071d629a6dfd4ce5.pdf](data/injuries/injury-report.2026-12-26_04_30PM.071d629a6dfd4ce5.pdf) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/injuries/injury-report.2026-12-26_04_30PM.071d629a6dfd4ce5.pdf)
 - [data/journal/savehumanity.sqlite3](data/journal/savehumanity.sqlite3) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/journal/savehumanity.sqlite3)
 - [data/journal_export.jsonl](data/journal_export.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/journal_export.jsonl)
 - [data/kalshi_watchlist.json](data/kalshi_watchlist.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/kalshi_watchlist.json)
 - [data/ledger/sealed_ledger.jsonl](data/ledger/sealed_ledger.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/ledger/sealed_ledger.jsonl)
 - [data/live/espn_finals.jsonl](data/live/espn_finals.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/espn_finals.jsonl)
+- [data/live/model_observations.jsonl](data/live/model_observations.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/model_observations.jsonl)
 - [data/live/official_finals.jsonl](data/live/official_finals.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/official_finals.jsonl)
 - [data/live/refresh_result.json](data/live/refresh_result.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/refresh_result.json)
 - [data/live/scheduleLeagueV2.02b71a008b8b1363.json](data/live/scheduleLeagueV2.02b71a008b8b1363.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/live/scheduleLeagueV2.02b71a008b8b1363.json)
@@ -88,11 +92,13 @@ after adding resources (the integration agent does this after merges).
 - [data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json](data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json)
 - [data/preregistrations/STRAT-PRICEJUMP-NEWS.v1.776802f813feedcd.json](data/preregistrations/STRAT-PRICEJUMP-NEWS.v1.776802f813feedcd.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/preregistrations/STRAT-PRICEJUMP-NEWS.v1.776802f813feedcd.json)
 - [data/preregistrations/STRAT-PROP-9OF10.v1.b4e50f962e1b7922.json](data/preregistrations/STRAT-PROP-9OF10.v1.b4e50f962e1b7922.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/preregistrations/STRAT-PROP-9OF10.v1.b4e50f962e1b7922.json)
+- [data/preregistrations/STRAT-PROP-9OF10.v2.bc3d1106bda31de5.json](data/preregistrations/STRAT-PROP-9OF10.v2.bc3d1106bda31de5.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/preregistrations/STRAT-PROP-9OF10.v2.bc3d1106bda31de5.json)
 - [data/preregistrations/STRAT-WEATHER-REV.v1.078c1e81e9e2f2e2.json](data/preregistrations/STRAT-WEATHER-REV.v1.078c1e81e9e2f2e2.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/preregistrations/STRAT-WEATHER-REV.v1.078c1e81e9e2f2e2.json)
+- [data/price_ticks.jsonl](data/price_ticks.jsonl) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/data/price_ticks.jsonl)
 
 ## Reports (reports/)
 - [reports/LATEST.txt](reports/LATEST.txt) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/reports/LATEST.txt)
-- [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.1d5e58bad300692c.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.1d5e58bad300692c.md) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.1d5e58bad300692c.md)
+- [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.82ca93381a877043.md](reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.82ca93381a877043.md) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.82ca93381a877043.md)
 
 ## Dashboard output (site/)
 - [site/bet.html](site/bet.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/bet.html)
@@ -101,7 +107,7 @@ after adding resources (the integration agent does this after merges).
 - [site/ledger.html](site/ledger.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/ledger.html)
 - [site/limitations.html](site/limitations.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/limitations.html)
 - [site/markets.html](site/markets.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/markets.html)
-- [site/site-state.c6e4a99ee32d0b88.json](site/site-state.c6e4a99ee32d0b88.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/site-state.c6e4a99ee32d0b88.json)
+- [site/site-state.6d9c7fa20fa7fbf1.json](site/site-state.6d9c7fa20fa7fbf1.json) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/site-state.6d9c7fa20fa7fbf1.json)
 - [site/trades.html](site/trades.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/trades.html)
 - [site/weather.html](site/weather.html) — [GitHub](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/681a0b3d-savehumanity/site/weather.html)
 

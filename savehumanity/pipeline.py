@@ -1,4 +1,4 @@
-# file-uid: c31ad55e889dc99a (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: d73f9ec28bda3a49 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -354,6 +354,11 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
             parlays_out.append({"event_key": g["event_key"], **parl})
 
     durable_ticks = _load_price_ticks()
+    weather_outcomes: list[dict] = []
+    try:
+        weather_outcomes = _record_weather_outcomes(journal, client)
+    except Exception as e:
+        print(f"weather outcome recording unavailable ({e}); continuing", file=sys.stderr)
     # ---- weather ----
     for w in slate.get("weather_markets", []):
         revs = sorted(w.get("forecast_revisions", []), key=lambda r: r["ts_epoch"])
@@ -442,12 +447,12 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
     if rebuild:
         report_path = reports_mod.build_report(
             decisions=decisions, settled=settled, backtest=wf or None, parlays=parlays_out,
-            jumps=all_jumps, weather_analyses=weather_out, price_time=series_out, prop_markets=all_prop_markets,
+            jumps=all_jumps, weather_analyses=weather_out, price_time=series_out, prop_markets=all_prop_markets, weather_outcomes=weather_outcomes,
             provenance=provenance, ledger_status={"valid": ledger_ok, "message": ledger_msg, "entries": len(ledger_entries)},
             out_dir=REPORTS_DIR)
         state = {
             "generated_at": now_iso(), "provenance": provenance, "projections": projections, "prop_markets": all_prop_markets,
-            "bets": bets if rebuild_ok else [], "report_rows": report_rows,
+            "bets": bets if rebuild_ok else [], "report_rows": report_rows, "weather_outcomes": weather_outcomes,
             "latest_report": report_path.name if report_path else None,
             "tracked_series": series_out, "jumps": all_jumps, "weather": weather_out,
             "luck": luck, "ledger": {"valid": ledger_ok, "message": ledger_msg, "entries": len(ledger_entries), "entries_list": ledger_entries[-5:]},
@@ -689,6 +694,59 @@ def _rehydrate_journal(journal) -> int:
     return n
 
 
+def _record_weather_outcomes(journal, client, max_fetch: int = 40) -> list[dict]:
+    """Record settled outcomes for previously evaluated weather markets.
+
+    Polls the public Kalshi market result for tickers from past weather
+    decisions (deduped via data/live/weather_outcomes.jsonl). This powers the
+    forecast-vs-actual study: model prob vs market price vs realized outcome,
+    flagging surprising settlements (large forecast busts / price misses).
+    Public read only; failures skip silently (recorded by absence, next cycle retries)."""
+    from . import weather_live
+    pub = client or KalshiDemoClient(signer=None)
+    path = DATA / "live" / "weather_outcomes.jsonl"
+    existing: list[dict] = []
+    seen: set[str] = set()
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    r = json.loads(line)
+                    existing.append(r)
+                    seen.add(str(r.get("ticker")))
+                except Exception:
+                    pass
+    candidates: dict[str, dict] = {}
+    for d in journal.all_decisions():
+        if d.get("category") != "weather":
+            continue
+        tk = d.get("market_ticker") or d.get("event_key")
+        if tk and tk not in seen and tk not in candidates:
+            candidates[str(tk)] = d
+    new: list[dict] = []
+    for tk, d in list(candidates.items())[:max_fetch]:
+        try:
+            resp = pub.get_market(tk)
+        except Exception:
+            continue
+        m = (resp or {}).get("market") or resp or {}
+        result = str(m.get("result") or "").lower()
+        if result not in ("yes", "no"):
+            continue
+        parsed = weather_live.parse_strike(tk)
+        new.append({"ticker": tk, "series": tk.split("-")[0],
+                    "strike_F": parsed[0] if parsed else None, "result": result,
+                    "model_prob": d.get("model_prob"), "market_price_usd": d.get("market_price_usd"),
+                    "decision": d.get("decision"), "recorded_at": now_iso(),
+                    "source": "kalshi-demo-public-market-result"})
+    if new:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as f:
+            for r in new:
+                f.write(json.dumps(r, sort_keys=True, default=str) + "\n")
+    return existing + new
+
+
 def _settle_props_espn() -> dict:
     """Settle PLACED player-prop decisions from ESPN-flagged box scores.
 
@@ -874,7 +932,7 @@ def _attach_live_props(slate: dict, client) -> dict:
     pub = client or KalshiDemoClient(signer=None)
     pm: list[dict] = []
     counts: dict = {}
-    for s in sports_data.NBA_PROP_SERIES:
+    for s in sports_data.NBA_PROP_SERIES + sports_data.NFL_PROP_SERIES:
         try:
             got = pub.list_markets(series_ticker=s, status="open", limit=500).get("markets", [])
             counts[s] = len(got)
@@ -899,45 +957,88 @@ def _surname_key(name: str) -> str:
     return "".join(ch for ch in parts[-1].upper() if ch.isalpha())
 
 
-def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
+def _subtitle_player_name(pm: dict) -> str:
+    """Kalshi prop subtitle/title carries 'Player Name: 50+ stat' — name before ':'."""
+    sub = str(pm.get("subtitle") or "")
+    return sub.split(":", 1)[0].strip() if ":" in sub else ""
+
+
+def _match_athlete(idx: dict, code, jersey, subtitle_name: str):
+    """Match a roster athlete by subtitle name, then jersey, then surname in CODE."""
+    if subtitle_name:
+        for (kind, val), a in idx.items():
+            if kind == "name" and val == subtitle_name.lower():
+                return a
+    if jersey is not None:
+        a = idx.get(("jersey", jersey))
+        if a:
+            return a
+    if code:
+        code_u = str(code).upper()
+        for pred in (lambda v: code_u.endswith(v), lambda v: v in code_u):
+            for (kind, val), a in idx.items():
+                if kind == "surname" and val and pred(val):
+                    return a
+    return None
+
+
+_LEAGUE_ESPN = {
+    "NBA": ("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams",
+            "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/roster",
+            "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{athlete_id}/gamelog"),
+    "NFL": ("https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams",
+            "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/roster",
+            "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}/gamelog"),
+}
+
+
+def _model_attached_props(slate: dict, max_gamelogs: int = 80) -> dict:
     """Build modelable player_props entries for attached Kalshi prop listings.
 
-    Player identity: ticker segment TEAM+CODE+JERSEY matched to ESPN rosters by
-    (team, jersey) primarily, surname containment in CODE as fallback. Inputs per
-    player from ESPN gamelog (season avg, last-10 values, minutes profile) —
-    UNOFFICIAL_FLAGGED_ESPN grade, same as the rest of the fallback slate.
-    Only listings with a tradeable YES price (0.02..0.98) are modeled."""
+    Player identity: subtitle display name (Kalshi prop titles carry it), then
+    ticker TEAM+CODE+JERSEY matched to ESPN rosters by jersey, surname fallback.
+    Inputs per player from ESPN gamelogs (season avg, last-10, minutes profile;
+    prior-season shrinkage blend) — UNOFFICIAL_FLAGGED_ESPN grade. Only listings
+    with a tradeable YES price (0.02..0.98) and non-protected series are modeled.
+    Covers NBA and NFL slates (league-aware URLs/stat keys)."""
     diag: dict = {"rosters_fetched": 0, "players_matched": 0, "gamelogs_fetched": 0,
-                  "prior_season_fetched": 0, "props_modeled": 0, "skipped_no_price": 0, "errors": []}
+                  "prior_season_fetched": 0, "props_modeled": 0, "skipped_no_price": 0,
+                  "skipped_protected": 0, "errors": []}
     from datetime import datetime, timezone
     _now = datetime.now(timezone.utc)
     _season_end = _now.year + 1 if _now.month >= 7 else _now.year
-    prior_season_year = _season_end - 1  # ESPN gamelog ?season= is the year the season ENDS
+    prior_season_year = _season_end - 1  # ESPN gamelog ?season= semantics vary by league; fail-soft
     diag["skipped_injured"] = 0
     by_player: dict[tuple, list] = {}
     for g in slate.get("games", []):
         for pm in g.get("raw_prop_markets", []):
-            key = (pm.get("team"), pm.get("player_code"), pm.get("jersey"))
+            key = (pm.get("league", "NBA"), pm.get("team"), pm.get("player_code"),
+                   pm.get("jersey"), _subtitle_player_name(pm))
             by_player.setdefault(key, []).append((g, pm))
     if not by_player:
         return diag
-    try:
-        teams_payload, _ = sports_data.fetch_json(sports_data.ESPN_TEAMS_URL,
-                                                  "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
-    except Exception as e:
-        diag["errors"].append(f"teams: {str(e)[:120]}")
-        return diag
-    team_ids = sports_data.parse_espn_team_ids(teams_payload)
-    idx_by_team: dict[str, dict] = {}
-    for team in {k[0] for k in by_player if k[0]}:
-        tid = team_ids.get(str(team).upper())
-        if not tid:
+    # team-id maps per league (one call each)
+    team_ids_by_league: dict[str, dict] = {}
+    for lg in {k[0] for k in by_player}:
+        urls = _LEAGUE_ESPN.get(lg)
+        if not urls:
             continue
         try:
-            rp, _ = sports_data.fetch_json(sports_data.ESPN_ROSTER_URL.format(team_id=tid),
+            tp, _ = sports_data.fetch_json(urls[0], "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+            team_ids_by_league[lg] = sports_data.parse_espn_team_ids(tp)
+        except Exception as e:
+            diag["errors"].append(f"teams {lg}: {str(e)[:100]}")
+    idx_by_league_team: dict[tuple, dict] = {}
+    for lg, team in {(k[0], k[1]) for k in by_player if k[1]}:
+        urls = _LEAGUE_ESPN.get(lg)
+        tid = (team_ids_by_league.get(lg) or {}).get(str(team).upper())
+        if not urls or not tid:
+            continue
+        try:
+            rp, _ = sports_data.fetch_json(urls[1].format(team_id=tid),
                                            "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
         except Exception as e:
-            diag["errors"].append(f"roster {team}: {str(e)[:120]}")
+            diag["errors"].append(f"roster {lg} {team}: {str(e)[:100]}")
             continue
         roster = sports_data.parse_espn_roster(rp)
         diag["rosters_fetched"] += 1
@@ -945,59 +1046,50 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
         for a in roster:
             if a["jersey"] is not None:
                 idx[("jersey", a["jersey"])] = a
+            idx[("name", a["name"].lower())] = a
             sk = _surname_key(a["name"])
             if sk:
                 idx[("surname", sk)] = a
-        idx_by_team[str(team).upper()] = idx
+        idx_by_league_team[(lg, str(team).upper())] = idx
     matched = []
-    for (team, code, jersey), listings in by_player.items():
-        idx = idx_by_team.get(str(team or "").upper()) or {}
-        athlete = idx.get(("jersey", jersey)) if jersey is not None else None
-        if athlete is None and code:
-            code_u = str(code).upper()
-            for pred in (lambda v: code_u.endswith(v), lambda v: v in code_u):
-                for (kind, val), a in idx.items():
-                    if kind == "surname" and val and pred(val):
-                        athlete = a
-                        break
-                if athlete:
-                    break
+    for (lg, team, code, jersey, sub_name), listings in by_player.items():
+        idx = idx_by_league_team.get((lg, str(team or "").upper())) or {}
+        athlete = _match_athlete(idx, code, jersey, sub_name)
         if athlete:
-            matched.append((athlete, listings))
+            matched.append((lg, athlete, listings))
     diag["players_matched"] = len(matched)
-    matched.sort(key=lambda t: -len(t[1]))  # most-listed players first under the cap
+    matched.sort(key=lambda t: -len(t[2]))  # most-listed players first under the cap
     out_now = {str(inj.get("player")) for g in slate.get("games", [])
                for tb in (g.get("home") or {}, g.get("away") or {})
                for inj in (tb.get("injuries") or [])
                if str(inj.get("status", "")).lower().startswith("out")}
-    # minutes redistribution: healthy teammates of Out players absorb usage.
-    # bump capped at 0.4 of team minutes share; sim applies x(1+0.55*bump) to mean.
     bump_by_team: dict[str, float] = {}
     for g in slate.get("games", []):
         for tb in (g.get("home") or {}, g.get("away") or {}):
-            code = str(tb.get("code") or "")
+            code_t = str(tb.get("code") or "")
             share = sum(float(inj.get("minutes_share") or 0.0) for inj in (tb.get("injuries") or [])
                         if str(inj.get("status", "")).lower().startswith("out"))
             if share:
-                bump_by_team[code] = max(bump_by_team.get(code, 0.0), min(0.4, 0.5 * share))
+                bump_by_team[code_t] = max(bump_by_team.get(code_t, 0.0), min(0.4, 0.5 * share))
     diag["usage_bumped"] = 0
-    for athlete, listings in matched[:max_gamelogs]:
+    for lg, athlete, listings in matched[:max_gamelogs]:
         if athlete["name"] in out_now:
             diag["skipped_injured"] += len(listings)
             continue
+        gamelog_url = _LEAGUE_ESPN[lg][2]
         try:
             gp, _ = sports_data.fetch_json(
-                sports_data.ESPN_GAMELOG_URL.format(athlete_id=athlete["id"]),
+                gamelog_url.format(athlete_id=athlete["id"]),
                 "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
         except Exception as e:
-            diag["errors"].append(f"gamelog {athlete['name']}: {str(e)[:120]}")
+            diag["errors"].append(f"gamelog {athlete['name']}: {str(e)[:100]}")
             continue
         rows = sports_data.parse_espn_gamelog(gp)
         diag["gamelogs_fetched"] += 1
         prior_rows: list[dict] = []
-        try:  # prior-season gamelog for career shrinkage blend (spec: current + career inputs)
+        try:  # prior-season gamelog for career shrinkage blend (fail-soft)
             pp, _ = sports_data.fetch_json(
-                sports_data.ESPN_GAMELOG_URL.format(athlete_id=athlete["id"]) + f"?season={prior_season_year}",
+                gamelog_url.format(athlete_id=athlete["id"]) + f"?season={prior_season_year}",
                 "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
             prior_rows = sports_data.parse_espn_gamelog(pp)
             if prior_rows:
@@ -1006,6 +1098,9 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
             prior_rows = []
         cache: dict[str, dict | None] = {}
         for g, pm in listings:
+            if pm.get("protected"):
+                diag["skipped_protected"] += 1
+                continue
             price = pm.get("yes_price_usd")
             if price is None or price <= 0.02 or price >= 0.98:
                 diag["skipped_no_price"] += 1
@@ -1015,7 +1110,7 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
                 cur_inp = sports_data.player_prop_inputs(rows, stat)
                 if cur_inp and prior_rows:
                     pri_inp = sports_data.player_prop_inputs(prior_rows, stat)
-                    if pri_inp:  # 70/30 current/prior shrinkage toward career level; last10 stays current-season
+                    if pri_inp:  # 70/30 current/prior shrinkage; last10 stays current-season
                         cur_inp = {**cur_inp,
                                    "season_avg": round(0.7 * cur_inp["season_avg"] + 0.3 * pri_inp["season_avg"], 3),
                                    "prior_season_avg": pri_inp["season_avg"]}
