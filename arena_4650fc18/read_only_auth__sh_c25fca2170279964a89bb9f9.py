@@ -13,6 +13,13 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
+
+# Direct execution sets sys.path[0] to this file's directory.  Add the
+# repository root as well so the canonical demo client can be imported from
+# both local scripts and GitHub Actions checkouts.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def _redact(text: str, secrets: tuple[str, ...] = ()) -> str:
