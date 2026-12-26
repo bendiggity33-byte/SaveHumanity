@@ -46,6 +46,10 @@ class Config:
     exit_take_profit_usd: float = 0.30      # favorable move >= $0.30 -> EXIT (lock in; re-entry must re-pass gates)
     exit_take_profit_price: float = 0.90    # held-side price >= $0.90 -> EXIT regardless of entry
     min_ev_per_contract_usd: float = 0.03
+    # SH-STRAT-005 (market-derived slate): the model must disagree with the
+    # executable ASK by at least this probability before a signal is
+    # considered, so a 1-cent quote noise cannot be read as an edge.
+    min_edge_prob: float = 0.03
     fee_rate: float = 0.07  # assumption on price*(1-price); VERIFY vs current Kalshi fee schedule
     # validation gates (a bet needs >=min_gate_fraction AND all hard gates)
     min_gate_fraction: float = 0.75
@@ -80,6 +84,73 @@ class Config:
         "KXGOLD": "Commodities", "KXOIL": "Commodities",
         "KXFED": "Economics", "KXCPI": "Economics",
         "KXCOMPANY": "Companies", "KXSPX": "Finance", "KXINX": "Finance",
+        # --- Evidence-based extension (session arena/3907b619, 2026-12-26) ---
+        # Every prefix below was verified against titles of rows already in
+        # data/savehumanity.db (kalshi_demo ingest). Before this change 10,686
+        # of 26,219 demo markets (41%, 358 series prefixes) fell into "Other";
+        # see reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md for the
+        # per-prefix evidence table. categorize_series matches longest prefix
+        # first, and market upserts refresh `category` on re-ingest, so stored
+        # rows self-heal on the next live cycle with no DB rewrite here.
+        # Crypto beyond BTC/ETH (titles: "Ripple price...", "SOL price...",
+        # "BNB price...", "Dogecoin price...", "Shiba Inu price range..."):
+        "KXXRP": "Crypto", "KXSOL": "Crypto", "KXBNB": "Crypto",
+        "KXHYPE": "Crypto", "KXDOGE": "Crypto", "KXSHIBA": "Crypto",
+        "KXCRYPTOLEAD15M": "Crypto",
+        # Perps/futures-style: "Demo BTC at or above ... USD" hourly contracts.
+        "KXDEMOFUT": "Perps/Futures",
+        # Politics (titles: presidential actions / executive orders / approval):
+        "KXTRUMPACT": "Politics", "KXTRUMPNOMNUM": "Politics",
+        "KXEOWEEK": "Politics", "KXAPRPOTUS": "Politics",
+        # Weather beyond the temperature series ("Will it rain in ...",
+        # ERCOT grid peak load - weather-driven demand; VERIFY grouping):
+        "KXRAIN": "Weather", "KXTXERCOT": "Weather",
+        # Commodities/energy ("WTI crude oil settlement...", "Diesel Price...",
+        # "average gas prices..."):
+        "KXWTIW": "Commodities", "KXDIESEL": "Commodities", "KXAAAGAS": "Commodities",
+        # Economics/activity ("TSA passenger screenings...", "...transit calls
+        # through the Strait of Hormuz / Panama Canal / Suez Canal..."):
+        "KXTSAD": "Economics", "KXHORMUZ": "Economics",
+        "KXBABELMANDEB": "Economics", "KXPANAMA": "Economics", "KXSUEZ": "Economics",
+        # Culture ("Will Justin Bieber have above 24.5M daily views..."):
+        "KXYTVIEWS": "Culture",
+        # Multivariate combos (kept distinct so reports can exclude them;
+        # ingest normally filters them via mve_filter=exclude):
+        "KXMVE": "Multivariate (MVE)",
+        # Other tracked sports leagues present in the demo ingest:
+        "KXNHL": "NHL",
+        "KXEPL": "Soccer", "KXENGNL": "Soccer", "KXEFL": "Soccer",
+        "KXBELGIANPL": "Soccer", "KXTHAIL1": "Soccer", "KXIDNSL": "Soccer",
+        "KXSCOCHAMP": "Soccer", "KXSCOTTISHPREM": "Soccer",
+        "KXBUNDESLIGA": "Soccer", "KXLIGAMX": "Soccer",
+        "KXLIGAPORTUGAL": "Soccer", "KXBOTOLA": "Soccer",
+        "KXALEAGUEW": "Soccer", "KXAFCCL": "Soccer",
+        "KXESOCCERGAME": "Esports", "KXEFOOTBALLGAME": "Esports",
+        "KXEBASKETBALLGAME": "Esports", "KXDOTA2": "Esports", "KXCS2": "Esports",
+        "KXJBLEAGUE": "Intl Basketball", "KXBSL": "Intl Basketball",
+        "KXCBA": "Intl Basketball", "KXBBL": "Intl Basketball",
+        "KXKBL": "Intl Basketball", "KXNBL": "Intl Basketball",
+        "KXVTB": "Intl Basketball", "KXLKL": "Intl Basketball",
+        "KXABA": "Intl Basketball", "KXISL": "Intl Basketball",
+        "KXLNBELITE": "Intl Basketball", "KXEUROCUP": "Intl Basketball",
+        "KXNBBGAME": "Intl Basketball",
+        "KXITF": "Tennis", "KXT20MATCH": "Cricket", "KXODIMATCH": "Cricket",
+        "KXLMP": "Baseball", "KXKHL": "Intl Hockey", "KXLIGMAG": "Intl Hockey",
+        # Second wave (same session, same title-evidence standard):
+        "KXUAEPL": "Soccer", "KXISRPL": "Soccer", "KXSAUDIPL": "Soccer",
+        "KXLALIGA": "Soccer", "KXSERIEA": "Soccer", "KXSERIEB": "Soccer",
+        "KXALEAGUE": "Soccer", "KXARGLNB": "Soccer",
+        "KXEUROLEAGUE": "Intl Basketball", "KXPLK": "Intl Basketball",
+        "KXBNBL": "Intl Basketball", "KXLBPRC": "Intl Basketball",
+        "KXSHL": "Intl Hockey", "KXAHL": "Intl Hockey", "KXELH": "Intl Hockey",
+        "KXWT20": "Cricket", "KXLIDOM": "Baseball",
+        "KXGOODHOPE": "Economics", "KXTAIWANSTRAIT": "Economics",
+        "KXBOSPORUS": "Economics", "KXMALACCA": "Economics",
+        "KXTRUMPAPPROVE": "Politics", "KXVHAPRPOTUS": "Politics",
+        "KXACTBLUE": "Politics",
+        "KXTRUTHSOCIAL": "Mentions", "KXTRUMPPHOTO": "Mentions",
+        # Tech/Science ("Open-weight share of token volume above ..."):
+        "KXOPENSOURCESHARE": "Tech/Science",
     })
 
     @classmethod

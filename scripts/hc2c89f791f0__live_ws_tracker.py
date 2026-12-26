@@ -25,6 +25,17 @@ from h265218fff19__kalshi_client import KalshiDemoClient  # noqa: E402
 from h7f5d7f159df__live_tracker import detect_jumps  # noqa: E402
 
 
+STATUS_PATH = ROOT / "data" / "live_tracker_status.json"
+
+
+def _emit(payload: dict) -> None:
+    """Print the run outcome and persist it so it is visible in the repo
+    even when Actions run logs are unavailable (logged in reports/LIMITATIONS.md)."""
+    payload = {**payload, "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    print(json.dumps(payload, indent=2))
+    STATUS_PATH.write_text(json.dumps(payload, indent=2) + "\n")
+
+
 def _load(key: str, default):
     p = data_path(key)
     try:
@@ -56,12 +67,12 @@ def main() -> int:
 
     client = KalshiDemoClient()
     if client.simulated:
-        print(json.dumps({
+        _emit({
             "status": "skipped",
             "reason": "no KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
             "ws_url": KALSHI_DEMO_WS,
             "note": "Scheduled workflow injects secrets; local runs record the limitation only.",
-        }, indent=2))
+        })
         return 0
 
     try:
@@ -69,12 +80,16 @@ def main() -> int:
 
         import websockets
     except Exception as exc:
-        print(json.dumps({"status": "skipped", "reason": f"websockets unavailable: {exc}"}, indent=2))
+        _emit({"status": "skipped", "reason": f"websockets unavailable: {exc}"})
         return 0
 
-    tickers = args.tickers or [m.get("ticker") for m in client.list_markets(limit=50).get("markets", []) if m.get("ticker")]
+    try:
+        tickers = args.tickers or [m.get("ticker") for m in client.list_markets(limit=50).get("markets", []) if m.get("ticker")]
+    except Exception as exc:  # record the limitation; never fail the cycle
+        _emit({"status": "skipped", "reason": f"demo REST market list failed: {type(exc).__name__}: {exc}"[:500]})
+        return 0
     if not tickers:
-        print(json.dumps({"status": "skipped", "reason": "no markets returned by demo API"}, indent=2))
+        _emit({"status": "skipped", "reason": "no markets returned by demo API"})
         return 0
 
     deadline = time.time() + args.minutes * 60
@@ -96,7 +111,11 @@ def main() -> int:
             break
         return count
 
-    count = asyncio.run(run())
+    try:
+        count = asyncio.run(run())
+    except Exception as exc:  # e.g. HTTP 401 on WebSocket handshake; keep the cycle alive
+        _emit({"status": "skipped", "reason": f"demo WebSocket failed: {type(exc).__name__}: {exc}"[:500], "ws_url": KALSHI_DEMO_WS})
+        return 0
     series = _load("market_snapshots", {"series": {}}).get("series", {})
     jumps = detect_jumps(series)
     jump_path = data_path("jump_events")
@@ -104,7 +123,7 @@ def main() -> int:
     store["jumps"] = jumps
     store["updated_at"] = time.time()
     jump_path.write_text(json.dumps(store, indent=2))
-    print(json.dumps({"status": "ok", "snapshots": count, "markets": len(series), "jumps": len(jumps)}, indent=2))
+    _emit({"status": "ok", "snapshots": count, "markets": len(series), "jumps": len(jumps)})
     return 0
 
 
