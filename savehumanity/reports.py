@@ -62,20 +62,56 @@ def _header(title: str, conn) -> str:
     return f"# {title}\n\n_Generated {stamp} UTC. Source labels in DB: {srcs}._\n{flag}\n"
 
 
+def is_synthetic_trade(t) -> bool:
+    """True for fictional-fixture trades that must NEVER enter realized
+    performance (#108): seed tickers/labels, synthetic sources, or the
+    offline mock transport. Detection is deliberately broad — when in
+    doubt, exclude from PnL and count separately."""
+    ticker = str(t.get("ticker") or "")
+    source = str(t.get("source") or "").lower()
+    label = str(t.get("event_label") or "")
+    if "-SYN-" in ticker.upper() or "(SYN" in ticker.upper() or "(SYN" in label.upper():
+        return True
+    if "seed" in source or "synthetic" in source or "mock" in source:
+        return True
+    return False
+
+
+def _real_settled_trades(conn):
+    """Settled trades excluding synthetic fixtures (#108)."""
+    return [t for t in rows(conn, "SELECT * FROM trades WHERE status='settled'")
+            if not is_synthetic_trade(t)]
+
+
+def _real_realized_trades(conn):
+    """Realized trades (settled at expiry OR closed by exit, pnl known)
+    excluding synthetic fixtures (#108 + session sh20e0bddf semantics)."""
+    return [t for t in rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed') AND pnl_usd IS NOT NULL")
+            if not is_synthetic_trade(t)]
+
+
+def _synthetic_settled_summary(conn):
+    syn = [t for t in rows(conn, "SELECT * FROM trades WHERE status='settled'")
+           if is_synthetic_trade(t)]
+    return {"n": len(syn), "pnl": round(sum(t["pnl_usd"] or 0 for t in syn), 2)}
+
+
 def _trade_stats(conn):
-    settled = rows(conn, "SELECT * FROM trades WHERE status='settled'")
+    settled = _real_settled_trades(conn)
     cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
     pnl = sum(t["pnl_usd"] or 0 for t in settled)
     wins = sum(1 for t in settled if t["outcome"] == "win")
     stats = {"settled": len(settled), "cost": cost, "pnl": pnl,
              "roi_pct": (pnl / cost * 100 if cost else 0.0),
              "win_rate": (wins / len(settled) if settled else 0.0),
+             "synthetic_excluded": _synthetic_settled_summary(conn),
              "open": conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
                                   OPEN_TRADE_STATUSES).fetchone()[0]}
     # Realized = settled + closed-by-exit (fix, session sh20e0bddf): an exited
     # trade's PnL is realized cash, but the old summary counted settled only,
     # so the first demo exit (-$1.25) vanished from every headline number.
-    realized = rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed') AND pnl_usd IS NOT NULL")
+    # Synthetic fixtures excluded from realized too (#108, sh0b44cda2).
+    realized = _real_realized_trades(conn)
     r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
     r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
     stats.update({
@@ -91,7 +127,9 @@ def _category_ranking(conn):
     # Realized trades only (settled at expiry OR closed by a pre-registered
     # exit) — both are realized cash; exited trades keep outcome=None and are
     # counted in n/exited, never as wins (fix, session sh20e0bddf).
-    for t in rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed')"):
+    # Synthetic fixtures excluded (#108, sh0b44cda2).
+    for t in [r for r in rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed')")
+              if not is_synthetic_trade(r)]:
         a = agg.setdefault(t["category"] or "Other",
                            {"n": 0, "wins": 0, "exited": 0, "pnl": 0.0, "cost": 0.0})
         a["n"] += 1
@@ -110,7 +148,8 @@ def _category_ranking(conn):
 def _pnl_correlations(conn):
     """Pearson correlation of per-trade PnL between event categories."""
     by_cat: dict[str, list[float]] = {}
-    for t in rows(conn, "SELECT category, pnl_usd FROM trades WHERE status='settled' ORDER BY id"):
+    for t in [r for r in rows(conn, "SELECT * FROM trades WHERE status='settled' ORDER BY id")
+              if not is_synthetic_trade(r)]:  # synthetic fixtures excluded (#108)
         by_cat.setdefault(t["category"] or "Other", []).append(t["pnl_usd"] or 0.0)
     cats = sorted(by_cat)
     matrix = []
@@ -188,6 +227,8 @@ def _trade_report(conn, cfg):
         ["Win rate", round(stats["win_rate"], 3)],
         ["Bankroll baseline ($)", cfg.bankroll_usd],
         ["1 unit ($)", cfg.unit_usd],
+        ["Synthetic settled EXCLUDED from PnL (#108)", stats["synthetic_excluded"]["n"]],
+        ["Synthetic excluded PnL $ (paper fixture only)", stats["synthetic_excluded"]["pnl"]],
     ]))
     lines.append("\n## Every trade placed — entry/exit reasoning\n")
     if trades:
@@ -306,9 +347,14 @@ def _trade_report(conn, cfg):
 
 def _rankings_report(conn, cfg):
     lines = [_header("RANKINGS — BEST TRADES & BEST EVENT TYPES", conn)]
-    # Realized ranking: settled + exited (both are realized cash). Status is
-    # printed so an exit can never masquerade as a settlement win/loss.
-    settled = rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed') ORDER BY pnl_usd DESC")
+    syn = _synthetic_settled_summary(conn)
+    if syn["n"]:
+        lines.append(f"> **{syn['n']} synthetic settled trade(s) excluded from all rankings/PnL below (#108)** "
+                     f"(fixture PnL ${syn['pnl']:.2f} shown only for audit; never performance).\n")
+    # Realized ranking: settled + exited (both are realized cash), synthetic
+    # fixtures excluded (#108). Status is printed so an exit can never
+    # masquerade as a settlement win/loss.
+    settled = sorted(_real_realized_trades(conn), key=lambda t: -(t["pnl_usd"] or 0))
     lines.append("## Best performing trades (by realized PnL)\n")
     lines.append(_md_table(["#", "Ticker", "Category", "Contracts", "Entry $", "Status", "Outcome", "PnL $", "ROI %"],
                            [[t["id"], t["ticker"], t["category"], t["contracts"], t["price_usd"], t["status"],

@@ -140,6 +140,14 @@ Pruned ticks remain recoverable from prior DB blobs in git history. **Follow-up 
 maintainers:** the scheduled collect/live bot commits will re-cross 100MB within days at current
 tick rates — add tick rotation (e.g. keep last N ticks in the committed DB, archive full series
 to releases/LFS) before the next crossing, or main pushes will start failing the same way.
+
+## Session arena/87ff47d5-savehumanity (2026-12-26) — arena coordinates (issue #19)
+| ID | Finding | Source / evidence | Status |
+|---|---|---|---|
+| C1 | `data/arena_coordinates.csv` (read by the pipeline) held non-NBA placeholder teams; NBA travel miles were always 0.0. | `savehumanity/pipeline.py:176`, CSV content, schedule team names | FIXED — CSV regenerated from the NBA table with ESPN names (`scripts/build_nba_arena_coords__sh87ff47d5.py`). |
+| C2 | LA Clippers pin was ~1.3 km off the Intuit Dome Wikipedia coordinate. | https://en.wikipedia.org/wiki/Intuit_Dome (33.9451N 118.3431W) | FIXED. |
+| C3 | 22 of 30 NBA arena coordinates still unverified against a source this session (several Wikipedia fetches returned HTTP 500). | `reports/SESSION_2026-12-26__sh87ff47d5__ARENA_COORDS.md` | OPEN — flagged; status column `UNVERIFIED_...`. Issue #19 stays open. |
+| C4 | Arena names may be stale (Cleveland "Rocket Arena", Phoenix "Mortgage Matchup Center"). | Not confirmed against team pages. | FLAGGED FOR REVIEW. |
 | L18 | cdn.nba.com probe (sh3cd693a6, claim #105): every candidate (scoreboard x4 date formats, standings, leagueLeaders, teams) returns HTTP 403 from GitHub Actions egress under minimal, stats-style, and full-browser header sets (runs 52011075031 + 52012287505, data/probe_cdn_nba__sh3cd693a6.json). Combined with stats.nba.com timeouts, NO official NBA HTTP stats host is reachable from Actions; official.nba.com (injury PDF) is the exception. Tier-A from Actions HTTP is not achievable today — Tier-B demo policy (#97) is the operating path; a Tier-A route needs non-datacenter egress (cf. #39 always-on host). | probe JSON on main; SESSION_LOG__sh3cd693a6.md | Closed for CDN-from-Actions; reopen only with a different egress. |
 
 ## Merge reconciliation sh20e0bddf × main (2026-12-26)

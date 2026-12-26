@@ -1,6 +1,6 @@
 # Official NBA Injury PDF Audit & Consecutive-Report Transitions (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:51:21.954368+00:00`
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:52:56.346733+00:00`
 - **Latest Official Report Revision:** **2026-12-26 04:00 PM ET** (`2026-12-26T21:00:00Z`)
 - **Retrieved At (UTC):** `2026-12-26T21:25:00Z`
 - **Official Source PDF:** [https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_00PM.pdf](https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-26_04_00PM.pdf)
