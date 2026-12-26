@@ -415,3 +415,32 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - Kalshi demo WebSocket: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
+
+## Session `sh685652bf` — market-derived slate SH-STRAT-005 (2026-12-26, PR #94 merged, PR #100)
+
+Links resolve on `main` (repo default branch): https://github.com/bendiggity33-byte/SaveHumanity
+
+- **Research note (read this first):** [reports/RESEARCH_MARKET_SLATE__sh685652bf.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/RESEARCH_MARKET_SLATE__sh685652bf.md)
+- Module: [savehumanity/market_slate.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/market_slate.py) · gates: [savehumanity/validation.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/validation.py) `evaluate_market_gates` · strategy spec: [savehumanity/strategies.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/strategies.py) `SH-STRAT-005-market-slate-neutral-fullgame-v1`
+- Tests: [tests/test_market_slate_signals__sh685652bf.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/test_market_slate_signals__sh685652bf.py) (14) · [tests/test_open_position_statuses__sh685652bf.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/test_open_position_statuses__sh685652bf.py) (17) · [tests/test_artifact_integrity_ordering__sh685652bf.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/test_artifact_integrity_ordering__sh685652bf.py) (4)
+- Earlier in this session (already merged in PR #94): [reports/SESSION_2026-12-25__sh685652bf__INTEGRITY_ORDERING.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/SESSION_2026-12-25__sh685652bf__INTEGRITY_ORDERING.md) — registry hashed **after** the ledger seal; report snapshots append-only (`SNAPSHOT_RETENTION = 12`).
+
+### Why the slate exists (measured)
+
+The live cycle stores **10,259 real `kalshi_demo` markets** (2 hashed batches) and **60,370 real price ticks** — e.g. `KXNFLGAME-26DEC25BUFDEN-BUF`, bid 0.76 / ask 0.78, **OI 64,501** — yet `trades` stayed 0, because signals were generated only by walking `games`, and `games` only ever received `SEED_SYNTHETIC` rows. The collector and the executor were disconnected.
+
+Slate design: real demo game events → `games` rows (`source='kalshi_demo_event_ticker'`, `verified=0`); club codes from a **sourced, hashed** map (ambiguous or missing codes are refused, never guessed); **HCA pinned to 0** because a game ticker does not identify the venue; estimator A = full-game margin Monte Carlo, estimator B = the opposite leg's executable quote; **priced on the ask** (a buy fills at the ask); ten market-profile gates with the same decision rule (≥75% of exactly ten **and** both hard gates). The sports profile is untouched and slate games are filtered out of the sports loop.
+
+### Two real bugs found and fixed
+
+1. `sports_data._espn_fallback_team_rows` stamped rows with `sha256(json.dumps(data, sort_keys=True))` but recorded the batch as `sha256(json.dumps(data))` at `time.time()` instead of the batch `ts` ⇒ **no hash-based provenance check could ever pass on real ESPN rows** (measured PROVENANCE 0/48 and FRESHNESS 0/48 before, 50/50 after).
+2. `exits.apply_exit`, `exits.evaluate_open_exits`, `settlement.settle_ready_trades`, `pipeline._open_exposure` and `reports._trade_stats` enumerated only `('open','resting','filled')`, so an order Kalshi answered `accepted` (or `pending`/`matched`/`executed`) was **never exited, never settled, and excluded from the exposure the risk gates use**. Now `db.OPEN_TRADE_STATUSES` / `open_status_sql()`.
+
+### Flagged for review — what is NOT yet verified
+
+- **No order has been placed through SH-STRAT-005 against Kalshi yet.** The replay used a copy of the Actions-ingested DB with a **fixture** club-code map and a **fake client**: 30 events → 50 signals → **7 gated BETs (8–9/10) at 0.25 units** (EDGE_EV 7/50, LIQUIDITY 14/50, AGREEMENT 36/50, EDGE_VS_MARKET 38/50, all others 50/50). Live confirmation requires an Actions run (the Arena sandbox has TLS EOF to every Kalshi demo host): look for a `club_codes` ingestion, `summary.slate.created > 0`, and a `trades.source='kalshi_demo'` row with a real `kalshi_order_id`.
+- Slate ratings come from the Tier-B ESPN fallback, whose standings payload reported `games_played=82` for a December slate (a season-schedule denominator, not games completed) ⇒ slate EV should be read as an upper bound until re-ingested.
+- `fee_rate = 7% × p(1−p)` is still an assumption; it is the largest uncalibrated term inside EDGE_EV.
+- 55 real events are currently refused for want of a club-code map (NFL/NCAA), 1 for an ambiguous code split, 4 for unparseable event tickers.
+
+Verified this session: `python3 -m pytest` → **499 passed, 3 xpassed**; seed mode still places **0 bets / 0 trades** (hard `PROVENANCE` on synthetic data, by design); registry **915 files / 0 collisions**; ledger chain verify ok. **Kalshi DEMO only** — `KalshiClient` refuses non-demo hosts in code.
