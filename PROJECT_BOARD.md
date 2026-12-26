@@ -71,3 +71,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Verification: 7 new tests `tests/test_canonical_gaps__sh76c8e7e5.py`; full suite green;
   seed pipeline: 8 signals, 0 bets (PROVENANCE hard gate, by design), 3 parlays priced, ledger ok.
 - Live dispatch from branch + limitations: see SESSION_LOG__sh76c8e7e5.md.
+
+## Session arena/909f6a0c (2026-12-26)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#165](https://github.com/bendiggity33-byte/SaveHumanity/issues/165) | arena/909f6a0c-savehumanity | DEFECT #134 canonical fix: injury PDF resolver + %PDF validation + honest HTML storage | in progress → needs-review on PR |
