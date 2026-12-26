@@ -1,18 +1,18 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798263107.5477338,
-  "finished_at": 1798263199.634048,
+  "started_at": 1798265500.8099098,
+  "finished_at": 1798265596.6654446,
   "games_evaluated": 25,
-  "trades_placed_this_run": 0,
-  "trades_total": 12,
+  "trades_placed_this_run": 1,
+  "trades_total": 13,
   "trades_settled": 1,
   "realized_pnl_usd": -2.39,
-  "gates_passed_avg": 7.24,
+  "gates_passed_avg": 7.32,
   "jumps_detected": 4,
   "parlay_legs": 2,
   "suggestions": 2,
   "ledger_ok": true,
-  "ledger_records": 25,
+  "ledger_records": 27,
   "auth_check": {
     "authenticated": true,
     "simulated": false,
@@ -43,9 +43,9 @@
           }
         ],
         "balance_dollars": "10361.2285",
-        "portfolio_value": 401540,
-        "portfolio_value_dollars": "4015.4075",
-        "updated_ts": 1798263188
+        "portfolio_value": 406160,
+        "portfolio_value_dollars": "4061.6081",
+        "updated_ts": 1798265581
       }
     },
     "positions": {
@@ -2563,7 +2563,7 @@
         ]
       }
     },
-    "checked_at": 1798263188.8927517
+    "checked_at": 1798265582.0478635
   },
   "limitations_logged": 13,
   "time_price_events": 5,
