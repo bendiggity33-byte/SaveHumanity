@@ -219,9 +219,12 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     _record_price_ticks(conn, kalshi_client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
+        move_diag: dict = {}
         moves = detect_moves(conn, threshold_usd=cfg.move_alert_usd,
-                             news_fetcher=(lambda t: google_news_rss(t)) if mode == "live" else None)
+                             news_fetcher=(lambda t: google_news_rss(t)) if mode == "live" else None,
+                             diag=move_diag)
         summary["price_moves_flagged"] = len(moves)
+        summary["price_move_scan"] = move_diag
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
 
@@ -290,9 +293,11 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
     _record_price_ticks(conn, client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
+        move_diag: dict = {}
         moves = detect_moves(conn, threshold_usd=cfg.move_alert_usd,
-                             news_fetcher=lambda t: google_news_rss(t))
+                             news_fetcher=lambda t: google_news_rss(t), diag=move_diag)
         summary["price_moves_flagged"] = len(moves)
+        summary["price_move_scan"] = move_diag
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
     append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"]})
@@ -671,13 +676,28 @@ def _seed_weather_demo(conn, seed):
 
 
 def _record_price_ticks(conn, kalshi_client, summary):
-    from .price_tracker import record_tick
-    markets = rows(conn, "SELECT ticker,close_time,source,yes_bid,yes_ask,last_price FROM markets")
+    """Record one price tick per market that actually has a live quote.
+
+    Fixed 2026-12-25: this used to tick EVERY row in `markets`, including the
+    5,000+ contracts whose book is empty (bid 0 / ask 0 or bid 0 / ask 100).
+    Averaging those produced mid prices of $0.00 and $0.50 that never traded —
+    39,461 of 39,967 stored ticks were dead-book noise, which poisoned both the
+    time-price series and the >= $0.10 move feed. Dead-book contracts are now
+    counted (for a liquidity statistic) instead of written as prices.
+    """
+    from .price_tracker import is_live_book, record_tick
+    markets = rows(conn, "SELECT ticker,close_time,source,yes_bid,yes_ask,last_price,open_interest FROM markets")
+    recorded = skipped = 0
     for m in markets:
+        if not is_live_book(m["yes_bid"], m["yes_ask"]):
+            skipped += 1
+            continue
         src = "seed_synthetic" if m["source"] == "SEED_SYNTHETIC" else "kalshi_demo"
         record_tick(conn, m["ticker"], yes_bid=m["yes_bid"], yes_ask=m["yes_ask"],
                     last_price=m["last_price"], close_time=m["close_time"], source=src)
-    summary["price_ticks_recorded"] = len(markets)
+        recorded += 1
+    summary["price_ticks_recorded"] = recorded
+    summary["price_ticks_skipped_no_book"] = skipped
 
 
 def _oos_evaluation(conn, cfg):

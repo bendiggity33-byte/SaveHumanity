@@ -447,3 +447,97 @@ def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_h
                    f"execution_ready={execution_ready}",
                    "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id"))
     return gates
+
+
+def gate_counterfactual(conn, cfg: Config) -> dict:
+    """Which gate is the binding constraint, and what would repairing it buy?
+
+    For every logged signal we replay its stored gate outcomes and ask: "if
+    exactly this gate had passed (everything else unchanged), would the signal
+    have cleared >=75% AND every hard gate?" This separates a data-pipeline gap
+    (repairable by ingestion) from a genuinely thin edge, which must never be
+    repaired by loosening a gate.
+
+    Completeness mirrors decision_from_gates: exactly 10 distinct gates must be
+    on file for a BET to be possible at all, so a partial gate list can never be
+    "repaired" into a trade.
+
+    Returns {"histogram": {n_pass: count}, "n_signals": int,
+             "repairs": [{gate, unlockable, note}], "combos": [...],
+             "already_bet": int, "incomplete_signals": int}
+    """
+    from collections import Counter
+
+    signals = conn.execute("SELECT id, decision FROM signals ORDER BY id").fetchall()
+    per_signal = []
+    for s in signals:
+        gates = {r["gate_name"]: bool(r["passed"]) for r in conn.execute(
+            "SELECT gate_name, passed FROM validation_gates WHERE signal_id=?", (s["id"],))}
+        per_signal.append((s["id"], s["decision"], gates))
+    names = sorted({n for _, _, g in per_signal for n in g})
+    hist = Counter(sum(1 for v in g.values() if v) for _, _, g in per_signal)
+    incomplete = sum(1 for _, _, g in per_signal if len(g) != 10)
+
+    def clears(gates: dict) -> bool:
+        if len(gates) != 10:
+            return False
+        frac = sum(1 for v in gates.values() if v) / 10.0
+        return frac >= cfg.min_gate_fraction and all(gates.get(h, False) for h in cfg.hard_gates)
+
+    # Hard gates are NOT repair candidates. Listing "loosening RISK_LIMITS would
+    # unlock 56 signals" is an invitation to disable the exact safety control the
+    # gate exists for, so hard gates are reported separately as *blocks*, never
+    # as repairs (PROVENANCE is excluded too: repairing it is an ingestion fix,
+    # which the two-gate scenarios below model explicitly).
+    hard_failures: dict = {h: 0 for h in cfg.hard_gates}
+    for _sid, _decision, gates in per_signal:
+        for h in hard_failures:
+            if h in gates and not gates[h]:
+                hard_failures[h] += 1
+
+    repairs = []
+    for name in names:
+        if name in cfg.hard_gates:
+            continue
+        unlockable = 0
+        for _sid, decision, gates in per_signal:
+            if decision == "BET" or name not in gates or gates[name]:
+                continue
+            patched = dict(gates)
+            patched[name] = True
+            if clears(patched):
+                unlockable += 1
+        repairs.append({"gate": name, "unlockable": unlockable,
+                        "note": ("data-pipeline repair (ingestion), never a threshold change"
+                                 if name in ("PROVENANCE", "FRESHNESS", "LIQUIDITY", "EVENT_INTEGRITY")
+                                 else "edge/geometry condition — do not loosen; improve the model")})
+    for r in repairs:
+        r["share_of_signals"] = (round(r["unlockable"] / len(per_signal), 3) if per_signal else 0.0)
+
+    # Two-gate repairs: patch PROVENANCE (the only hard gate a data-pipeline fix
+    # can legitimately repair) plus one other gate. Other hard gates are never
+    # patched — forcing a safety gate is exactly the failure it exists to prevent.
+    combos = []
+    prov = "PROVENANCE" if "PROVENANCE" in names else None
+    if prov:
+        for name in names:
+            if name in cfg.hard_gates:
+                continue
+            unlockable = 0
+            for _sid, decision, gates in per_signal:
+                if decision == "BET":
+                    continue
+                patched = dict(gates)
+                patched[prov] = True
+                patched[name] = True
+                if clears(patched):
+                    unlockable += 1
+            combos.append({"repair": f"{prov} + {name}", "unlockable": unlockable})
+
+    return {"n_signals": len(per_signal), "histogram": dict(sorted(hist.items())),
+            "repairs": sorted(repairs, key=lambda r: -r["unlockable"]),
+            "combos": sorted(combos, key=lambda c: -c["unlockable"]),
+            "already_bet": sum(1 for _, d, _g in per_signal if d == "BET"),
+            "incomplete_signals": incomplete,
+            "hard_gate_failures": hard_failures,
+            "gate_names": names, "hard_gates": list(cfg.hard_gates)}

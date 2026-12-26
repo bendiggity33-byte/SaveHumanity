@@ -1,0 +1,101 @@
+name: price-integrity-probe (read-only)
+
+# Verifies the 2026-12-25 dead-book fix on LIVE Kalshi DEMO data.
+# Read-only: contents: read, no orders, nothing committed. Uses its own
+# concurrency group so it never contends for the savehumanity-write lock that
+# the trading workflows share.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/385f96db-savehumanity"]
+    paths:
+      - "savehumanity/price_tracker.py"
+      - "scripts/h385f96db__price_integrity_probe.py"
+      - ".github/workflows/price-integrity-probe__sh385f96db.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: savehumanity-probe-sh385f96db
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install deps
+        run: pip install --no-cache-dir -r requirements.txt cryptography
+
+      - name: Collect one cycle into a throwaway DB (no commits)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python -m savehumanity.pipeline --mode collect --db /tmp/probe.db \
+            --artifact-root /tmp/probe_artifacts | tee /tmp/collect_summary.json
+
+      - name: Price-integrity stats (live book vs dead book, move scan)
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$PWD" python scripts/h385f96db__price_integrity_probe.py /tmp/probe.db /tmp/probe_out
+
+      - name: Upload probe artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-integrity-probe-sh385f96db
+          path: |
+            /tmp/probe_out/
+            /tmp/collect_summary.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      # Sandbox/agent egress cannot read Actions logs or artifacts, so the probe
+      # also publishes its result as a single, self-updating Issue comment
+      # (marker-tagged: re-runs edit the same comment instead of adding noise).
+      - name: Publish result to Issue #87 (marker-tagged, self-updating)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          BODY_FILE=/tmp/probe_out/PRICE_INTEGRITY_PROBE.md
+          [ -f "$BODY_FILE" ] || echo "_probe produced no report_" > "$BODY_FILE"
+          MARKER='<!-- price-integrity-probe -->'
+          {
+            echo "$MARKER"
+            echo "**Automated price-integrity probe** · [run]($RUN_URL) · commit \`${GITHUB_SHA:0:12}\` · branch \`${GITHUB_REF_NAME}\`"
+            echo
+            cat "$BODY_FILE"
+            echo
+            echo "<details><summary>collect summary (raw)</summary>"
+            echo
+            echo '```json'
+            head -c 4000 /tmp/collect_summary.json 2>/dev/null || echo '{}'
+            echo '```'
+            echo "</details>"
+          } > /tmp/comment.md
+          EXISTING=$(gh api "repos/$REPO/issues/87/comments?per_page=100" --paginate             --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -n1)
+          if [ -n "${EXISTING:-}" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$EXISTING" -F body=@/tmp/comment.md >/dev/null
+            echo "updated comment $EXISTING"
+          else
+            gh api -X POST "repos/$REPO/issues/87/comments" -F body=@/tmp/comment.md >/dev/null
+            echo "created comment"
+          fi
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f /tmp/probe_out/PRICE_INTEGRITY_PROBE.md ]; then
+            cat /tmp/probe_out/PRICE_INTEGRITY_PROBE.md >> "$GITHUB_STEP_SUMMARY"
+          fi

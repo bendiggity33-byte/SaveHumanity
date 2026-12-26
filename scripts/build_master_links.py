@@ -38,6 +38,12 @@ def main():
         f"- Actions: https://github.com/{REPO}/actions",
         f"- Dashboard (GitHub Pages; repo currently configured main:/ so dashboard is at /docs/ — or switch Pages source to /docs in Settings): https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/docs/",
         "",
+    ]
+    notes = ROOT / "SESSION_NOTES.md"
+    if notes.exists():
+        lines += [notes.read_text(encoding="utf-8").rstrip(), ""]
+    lines += [
+        "",
         "## How to use (for human or agent takeover)",
         "1. Read this file top-to-bottom, then `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` (main focus).",
         "2. Check open claims on the Issues board before touching files (`AGENT_COORDINATION.md`).",
@@ -89,6 +95,16 @@ def main():
     out = ROOT / "SUPREME_MASTER_RESEARCH_LINKS.md"
     out.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {out} ({reg['count']} files, branch {branch})")
+
+    # This file is itself tracked, so writing it invalidates file_registry.json.
+    # Rebuild the registry last so the committed registry is a fresh build of the
+    # current tree (test_file_registry_parses_is_relative_and_current). The hashes
+    # printed above for the two generated meta-files therefore lag by one pass —
+    # inherent to a self-referential document, and harmless for link resolution.
+    sys.path.insert(0, str(ROOT))
+    from savehumanity.ids import write_registry
+    fresh = write_registry(ROOT)
+    print(f"registry refreshed: {fresh['count']} files, {len(fresh['collisions'])} collisions")
 
 
 if __name__ == "__main__":

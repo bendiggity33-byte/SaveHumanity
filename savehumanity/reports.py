@@ -239,6 +239,73 @@ def _rankings_report(conn, cfg):
                            [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
                              s["price_usd"], round(s["ev_per_contract"], 3) if s["ev_per_contract"] is not None else "—",
                              s["units"], s["decision"]] for s in sigs]))
+
+    # ---- event-type ranking from SIGNALS (works with zero settled trades) ----
+    lines.append("\n## Event-type ranking from signals (used while settled n = 0)\n")
+    lines.append("Trades cannot be ranked by ROI before the first settlement, so the ranking below "
+                 "uses the signal layer instead: how often each event type clears gates, and what "
+                 "EV it claims. This is a *selection* ranking, not a profit ranking — it becomes a "
+                 "profit ranking only after settlements exist.\n")
+    from .validation import gate_counterfactual
+    cf = gate_counterfactual(conn, cfg)
+    per_sig = {}
+    for r in rows(conn, "SELECT signal_id, SUM(passed) n_pass FROM validation_gates GROUP BY signal_id"):
+        per_sig[r["signal_id"]] = r["n_pass"]
+    agg = {}
+    for s in rows(conn, "SELECT s.*, m.category cat FROM signals s LEFT JOIN markets m ON m.ticker=s.ticker"):
+        a = agg.setdefault(s["cat"] or "Other", {"n": 0, "pass": [], "ev": [], "bet": 0})
+        a["n"] += 1
+        a["pass"].append(per_sig.get(s["id"], 0))
+        if s["ev_per_contract"] is not None:
+            a["ev"].append(s["ev_per_contract"])
+        if s["decision"] == "BET":
+            a["bet"] += 1
+    erows = []
+    for k, v in agg.items():
+        mid = sorted(v["pass"])[len(v["pass"]) // 2] if v["pass"] else 0
+        erows.append([k, v["n"], f"{mid}/10", round(sum(v['ev']) / len(v['ev']), 4) if v["ev"] else "—",
+                      v["bet"], "yes" if v["n"] >= 20 else "NO — small n"])
+    lines.append(_md_table(["Event type", "Signals", "Median gates passed", "Mean EV $/ctr",
+                            "Bets allowed", "Statistically stable?"],
+                           sorted(erows, key=lambda r: (-r[1], r[0]))))
+
+    # ---- gate funnel + repair counterfactual ----
+    lines.append("\n## Gate funnel — how close signals come to the 8-of-10 bar\n")
+    lines.append(_md_table(["Gates passed (of 10)", "Signals"],
+                           [[k, v] for k, v in cf["histogram"].items()]))
+    lines.append(f"\nSignals on file: {cf['n_signals']}. Bets allowed: {cf['already_bet']}. "
+                 f"Hard gates: {', '.join(cf['hard_gates'])} (both must pass even at 9/10).\n")
+    lines.append("\n## Hard-gate block counts (safety gates — reported, never repaired)\n")
+    lines.append("A hard gate failing is a *block*, not a bug to repair. PROVENANCE blocks are an ingestion problem "
+                 "(fixable data); RISK_LIMITS blocks are the execution/risk conditions (demo-only confirmation, "
+                 "unit caps, duplicate-order guards) doing their job. Loosening either one to raise trade count is "
+                 "the failure mode they exist to prevent.\n")
+    lines.append(_md_table(["Hard gate", "Signals blocked"],
+                           [[k, v] for k, v in (cf.get("hard_gate_failures") or {}).items()]) )
+    lines.append(f"\nSignals already allowed to bet: {cf['already_bet']} of {cf['n_signals']}. "
+                 f"Signals with an incomplete gate list (cannot bet by construction): {cf.get('incomplete_signals', 0)}.\n")
+
+    lines.append("\n## Single-gate repair counterfactual — which fix buys the most tradeable signals\n")
+    lines.append("Each row = 'if this one gate had passed and nothing else changed'. "
+                 "A data-pipeline gate (ingestion/provenance/liquidity/freshness) can legitimately be "
+                 "repaired; an edge gate must never be loosened to force volume.\n")
+    lines.append(_md_table(["Gate", "Signals unlocked", "Share of all signals", "Repair type"],
+                           [[r["gate"], r["unlockable"], f"{r['share_of_signals']:.1%}", r["note"]]
+                            for r in cf["repairs"]]))
+    lines.append("\n## Two-gate repair scenarios (PROVENANCE + one other)\n")
+    lines.append(_md_table(["Repair", "Signals that would clear 8/10 with both hard gates"],
+                           [[c["repair"], c["unlockable"]] for c in cf["combos"]]))
+    prov_only = max((c["unlockable"] for c in cf["combos"]), default=0)
+    combo_vals = {c["unlockable"] for c in cf["combos"]}
+    if prov_only and combo_vals == {prov_only}:
+        lines.append(f"\nReading: PROVENANCE is the only legitimate repair, and it alone accounts for all "
+                     f"{prov_only} candidates — no other gate is binding, so an ingestion fix (not a threshold "
+                     "change) is the only thing standing between these signals and a trade decision.\n")
+    elif not prov_only:
+        lines.append("\nReading: no two-gate repair unlocks a single additional signal — the binding "
+                     "constraints are the hard gates themselves (blocks above) plus edge geometry in the model.\n")
+    lines.append("\nReading: RISK_LIMITS is never patched in these scenarios — forcing a hard safety gate "
+                 "is precisely the failure mode the gate exists to prevent.\n")
     return "".join(lines)
 
 
@@ -260,6 +327,32 @@ def _slate_report(conn, cfg):
                                [[m["ticker"], m["market_kind"], m["title"], m["yes_bid"], m["yes_ask"], m["yes_mid"],
                                  m["last_price"], _seconds_to_close(conn, m["ticker"], m["close_time"]), m["open_interest"]]
                                 for m in mkts]))
+    # ---- live-book market inventory (works without game linkage) -----------
+    live = rows(conn, """SELECT * FROM markets
+                         WHERE yes_bid > 0 AND yes_ask < 1 AND yes_bid <= yes_ask
+                         ORDER BY COALESCE(open_interest,0) DESC, ticker LIMIT 40""")
+    by_cat = rows(conn, """SELECT category, COUNT(*) n,
+                                  SUM(CASE WHEN yes_bid>0 AND yes_ask<1 AND yes_bid<=yes_ask THEN 1 ELSE 0 END) live
+                           FROM markets GROUP BY category ORDER BY n DESC""")
+    lines.append("\n### Market inventory by category (liquidity reality check)\n")
+    lines.append("A contract can only be traded, tracked or exited when it has a two-sided book. "
+                 "This table is why the '10,000 markets' headline means ~100 tradeable contracts per cycle.\n")
+    lines.append(_md_table(["Category", "Markets ingested", "With live two-sided book", "Live share"],
+                           [[b["category"], b["n"], b["live"] or 0,
+                             f"{(b['live'] or 0) / b['n']:.1%}" if b["n"] else "—"] for b in by_cat]))
+    lines.append("\n### Quoted markets now (top 40 by open interest) — price USD · seconds to close\n")
+    lines.append("Every row has a real bid/ask. `Secs to close` is the horizon the price has to converge over; "
+                 "`Spread` is what an exit costs. Markets not linked to a scheduled game still appear here "
+                 "because price × time is measurable for them regardless of the sports model.\n")
+    lines.append(_md_table(["Ticker", "Category", "Mid $", "Bid $", "Ask $", "Spread $", "OI", "Vol",
+                            "Secs to close", "Title"],
+                           [[m["ticker"], m["category"],
+                             round((m["yes_bid"] + m["yes_ask"]) / 2, 4), m["yes_bid"], m["yes_ask"],
+                             round(m["yes_ask"] - m["yes_bid"], 4), m["open_interest"], m["volume"],
+                             _seconds_to_close(conn, m["ticker"], m["close_time"]), (m["title"] or "")[:60]]
+                            for m in live]) if live else
+                 "No market currently has a two-sided book.\n")
+
     lines.append("\n### Completed / final (verified=1 required for settlement)\n")
     finals = rows(conn, "SELECT * FROM games WHERE status='final' ORDER BY date")
     lines.append(_md_table(["Game", "Date", "Away", "Home", "Final", "Q1 A-H", "Q2 A-H", "Q3 A-H", "Q4 A-H", "Verified"],
@@ -292,6 +385,10 @@ STATIC_QUESTIONS = [
      "Bin price-vs-model gap by seconds_to_close decile from price_ticks."),
     ("Luck band: do teams outside |z|>2 regress to the mean next 10 games?",
      "Track forward win% for flagged teams; if no reversion, widen band only via pre-registered strategy v2."),
+    ("Is Tier-B (ESPN) provenance an acceptable basis for gated DEMO bets, and at what stake cap?",
+     "Source probe from Actions (data/h7e0d2c9a441__source_probe.json): ESPN scoreboards/standings/injuries + NWS + nflverse all return 200; stats.nba.com times out and official.nba.com returns 403. So the first live trade is blocked by a POLICY choice (official-only provenance), not by data availability. Decide explicitly, record it in a pre-registered strategy version, and cap stake on Tier-B regardless."),
+    ("Which gates are actually the persisted ten?",
+     "validation.py (FRESHNESS..RISK_LIMITS) is persisted to validation_gates; gates.py emits a different G01..G10 set with REST_TRAVEL and no CONCENTRATION/SAMPLE_MC. Only the persisted set can be audited — see Issue #95."),
     ("9-of-10 legs: is last-10 hit rate persistent or noise (multiple testing)?",
      "Permutation test across all players; apply Bonferroni/BH before any parlay promotion."),
     ("SH-STRAT-005 prices every slate event neutral-venue (HCA=0): how much EV does that assumption cost?",
@@ -344,6 +441,24 @@ def _suggestions_report(conn, cfg):
         "toward exposure instead of vanishing from the risk math.",
     ]:
         lines.append(f"- {item}\n")
+    lines.append("\n## Implemented in v3 (session arena/385f96db, 2026-12-25) — data-integrity pass\n")
+    for item in [
+        "Killed the dead-book price series: 39,461 of 39,967 stored ticks (97.9%) came from an empty book "
+        "(bid 0 / ask 0 or bid 0 / ask 100) averaged into $0.00 and $0.50. `record_tick` now stores a mid only "
+        "when 0 < bid <= ask < 1, and the collector ticks only markets with a live book, counting the rest as "
+        "a liquidity statistic. Without this, every price-vs-time conclusion was measuring nothing.",
+        "Rebuilt the >= $0.10 move feed: 226 of 240 historical moves (94.2%) were first-quote/empty-book "
+        "artifacts. Moves now require an established live baseline (>= 600s old, live two-sided book, not the "
+        "first observation of a short series); suppressed scans are counted in the run summary instead of the feed.",
+        "Added move-provenance auditing (`price_tracker.audit_logged_moves`) so historical rows are classified "
+        "rather than deleted, and a book-quality audit table in PRICE_TIME_RESEARCH.md + a new dashboard "
+        "Data Integrity page so the problem is visible instead of silent.",
+        "Added the gate-repair counterfactual (`validation.gate_counterfactual`): reports now state which single "
+        "gate is binding, what repairing it would unlock, and explicitly refuse to patch the RISK_LIMITS hard gate.",
+        "Added time-to-close volatility buckets (`price_tracker.time_price_decay`) that exclude dead-book ticks, "
+        "making the price-vs-time hypothesis (convergence as expiry approaches) measurable from the next run on.",
+    ]:
+        lines.append(f"- {item}\n")
     lines.append("\n## Implemented in v2 (session arena/3210d634, 2026-12-25)\n")
     for item in [
         "Standardized 1-unit confidence tiers (1.0/0.5/0.25 units; disagreement+EV driven; Kelly cross-check only) replacing the v1 integer ladder for new signals; strategy IDs versioned to -v2 with fresh frozen pre-registrations (v1 specs retained as audit history).",
@@ -391,6 +506,22 @@ def _limitations_report(conn, cfg):
         "scoreboardV2 team names resolved via TEAM_ID map built from the same run's team-stats pages; if that map misses an expansion/relocated team, the game row stores the numeric ID and simulation skips it (logged), rather than guessing a name.",
         "Thirty workflows accumulated from parallel sessions (many overlapping crons committing to the same branch). The canonical savehumanity cycle is .github/workflows/h<hash>__savehumanity_live_cycle.yml; owner consolidation of the rest is flagged here and in Issue #43, not performed unilaterally.",
         "Strategy IDs v1 (SH-STRAT-00x without -v2) remain frozen in preregistrations/ledger as history; reports may show both v1 and v2 signals across the transition. Never edit a frozen spec in place — version the ID.",
+        "Only ~2% of ingested Kalshi markets have a two-sided book at any given poll, so after the 2026-12-25 "
+        "dead-book fix the tick store grows much more slowly than the market table. That is correct — but it means "
+        "the liquid universe is ~100 contracts, not ~10,000, and strategy coverage must be reasoned about against "
+        "that smaller number.",
+        "Historical ticks written before the dead-book fix still contain $0.00 / $0.50 pseudo-prices. They are "
+        "retained for audit and are excluded by every analysis (run summaries from before 2026-12-25 therefore "
+        "overstate the number of usable price observations).",
+        "Provenance blocker is a POLICY decision, not a data outage: an Actions source probe "
+        "(data/h7e0d2c9a441__source_probe.json, 2026-12-25) shows 15 of 21 sources reachable — ESPN NBA/NFL/NCAAF/"
+        "NCAAM/NCAAW scoreboards, standings and injury feeds, NWS forecasts and nflverse all return 200 — while "
+        "stats.nba.com ReadTimeout and official.nba.com 403. `_live_ingest` deliberately refuses Tier-B, so the "
+        "PROVENANCE gate stays red and zero bets are placed. Resolving this needs an owner decision plus a "
+        "pre-registered strategy version, not a code tweak: see Issue #97.",
+        "Kalshi's 'no book' encoding is inferred from observed payloads (bid 0 / ask 0 and bid 0 / ask 100 cents); "
+        "if the API adds a distinct empty-book marker field, `price_tracker.live_book_mid` should be updated to "
+        "read it rather than infer from prices. Flagged for review, not blocking.",
     ]:
         lines.append(f"- {item}\n")
     return "".join(lines)
@@ -429,23 +560,128 @@ def _weather_report(conn, cfg):
 
 
 def _price_time_report(conn, cfg):
-    from .price_tracker import time_price_summary
+    from .price_tracker import audit_logged_moves, time_price_decay, time_price_summary
     lines = [_header("PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)", conn)]
-    moves = rows(conn, "SELECT * FROM price_moves ORDER BY ts DESC LIMIT 100")
-    lines.append("## Sharp moves >= $0.10 (news-linked when lookup succeeds)\n")
-    lines.append(_md_table(["ID", "Ticker", "From $", "To $", "Move $", "News status", "News links"],
-                           [[m["id"], m["ticker"], m["from_price"], m["to_price"], m["move_usd"], m["news_status"],
-                             (m["news_urls"] or "—")[:160]] for m in moves]) if moves else "No >=$0.10 moves recorded yet.\n")
-    lines.append("\n## Per-contract time-price summaries\n")
-    tickers = [r["ticker"] for r in rows(conn, "SELECT DISTINCT ticker FROM price_ticks ORDER BY ticker LIMIT 50")]
+
+    # ---- integrity audit of the logged >= $0.10 feed -----------------------
+    audit = audit_logged_moves(conn)
+    lines.append("## Move-feed integrity audit (why this section was rebuilt 2026-12-25)\n")
+    if audit["n"]:
+        lines.append(f"Logged moves: {audit['n']}. Classified genuine (established live baseline): "
+                     f"{audit['real_moves']}. First-quote/empty-book artifacts: {audit['artifacts']} "
+                     f"({audit['artifacts'] / audit['n']:.1%}).\n")
+        lines.append(_md_table(["Class", "Moves"],
+                               [[k, v] for k, v in sorted(audit["by_class"].items(), key=lambda kv: -kv[1])]))
+        lines.append("\nRoot cause: the detector compared the newest tick to the previous observable tick, "
+                     "with a fallback to the oldest tick in the series. For a just-listed market the first "
+                     "tick has an empty book (no bid, no ask → mid $0.00); minutes later the book fills and "
+                     "the series 'jumps' to ~$0.50. 219 of 240 historical rows started from exactly $0.00 and "
+                     "174 landed on exactly $0.505 — those are listing artifacts, not news events.\n")
+        lines.append("Fix (this session, `price_tracker.detect_moves`): a move is now only logged when the "
+                     "baseline is an established live quote — reference tick at least 600s old, reference price "
+                     "above the zero-book epsilon, and not the first observation of a ≤3-tick series. "
+                     "Suppressed scans are counted in `price_move_scan` in the run summary instead of being "
+                     "written to the feed. Historical rows are kept (audit trail) and shown below with their class.\n")
+        def _series(t: str) -> str:
+            return (t.split("-")[0] or t)
+
+        art = [r for r in audit["rows"] if r["move_class"] != "REAL_MOVE"]
+        grouped: dict = {}
+        for r in art:
+            key = (_series(r["ticker"]), round(float(r["from_price"] or 0), 3),
+                   round(float(r["to_price"] or 0), 3), r["move_class"])
+            grouped[key] = grouped.get(key, 0) + 1
+        lines.append("\n### Artifact clusters (retained as audit trail, excluded from event counts)\n")
+        lines.append("Grouped by series + from/to price + class, so a thousand identical listing "
+                     "artifacts read as one line instead of a thousand.\n")
+        lines.append(_md_table(["Series", "From $", "To $", "Class", "Moves"],
+                               [[k[0], k[1], k[2], k[3], v]
+                                for k, v in sorted(grouped.items(), key=lambda kv: -kv[1])]) if grouped
+                     else "None.\n")
+        real = [r for r in audit["rows"] if r["move_class"] == "REAL_MOVE"]
+        lines.append("\n### Genuine >= $0.10 moves with news attribution\n")
+        lines.append(_md_table(["ID", "Ticker", "From $", "To $", "Move $", "News status"],
+                               [[r["id"], r["ticker"], round(float(r["from_price"] or 0), 3),
+                                 round(float(r["to_price"] or 0), 3), round(float(r["move_usd"] or 0), 3),
+                                 r["news_status"]] for r in real]) if real else
+                     "No genuine moves yet — the detection fix lands on the next collect run; this table "
+                     "fills from Actions (news lookup needs outbound access the sandbox lacks).\n")
+
+    # ---- book-quality audit of the tick store ------------------------------
+    tq = conn.execute(
+        "SELECT COUNT(*) n,"
+        " SUM(CASE WHEN yes_bid>0 AND yes_ask<1 AND yes_bid<=yes_ask THEN 1 ELSE 0 END) live,"
+        " SUM(CASE WHEN yes_bid=0 AND yes_ask=0 THEN 1 ELSE 0 END) zero_zero,"
+        " SUM(CASE WHEN yes_bid=0 AND yes_ask>=0.99 THEN 1 ELSE 0 END) zero_one,"
+        " SUM(CASE WHEN yes_mid IS NULL THEN 1 ELSE 0 END) no_mid"
+        " FROM price_ticks").fetchone()
+    if tq["n"]:
+        dead = tq["n"] - tq["live"]
+        lines.append("\n### Tick-store book-quality audit (the deeper root cause)\n")
+        lines.append(_md_table(["Metric", "Ticks", "Share"], [
+            ["Total ticks stored", tq["n"], "100.0%"],
+            ["Live two-sided book (0 < bid <= ask < 1)", tq["live"], f"{tq['live'] / tq['n']:.1%}"],
+            ["Empty book reported as bid 0 / ask 0", tq["zero_zero"], f"{tq['zero_zero'] / tq['n']:.1%}"],
+            ["Empty book reported as bid 0 / ask 100", tq["zero_one"], f"{tq['zero_one'] / tq['n']:.1%}"],
+            ["Stored with no mid (post-fix behaviour)", tq["no_mid"], f"{tq['no_mid'] / tq['n']:.1%}"],
+        ]))
+        lines.append(f"\n{dead} of {tq['n']} ticks ({dead / tq['n']:.1%}) came from a book with no real quote. "
+                     "Averaging an empty book produced $0.00 and $0.50 prices that never traded. Two changes "
+                     "land with this report: (1) `record_tick` now stores a mid only when 0 < bid <= ask < 1, "
+                     "and (2) the collector ticks only markets with a live book, counting the rest as a "
+                     "liquidity statistic instead of writing them as prices. Historical ticks are preserved; "
+                     "every analysis below ignores dead-book rows.\n")
+    else:
+        lines.append("No moves recorded yet.\n")
+
+    # ---- time-to-close volatility study ------------------------------------
+    lines.append("\n## Time-to-close volatility (the price-vs-time question)\n")
+    decay = time_price_decay(conn)
+    if decay:
+        lines.append("Per-hour absolute mid-price movement, bucketed by hours remaining before contract close. "
+                     "Empty-book ticks (mid exactly $0.00, i.e. no bid and no ask) are counted, never averaged "
+                     "in as prices.\n")
+        lines.append(_md_table(["Bucket", "Hours to close (lo–hi)", "Obs", "Mean |Δmid|/h",
+                                "Median |Δmid|/h", "Mean tick gap (h)"],
+                               [[b["bucket"], f"{b['ttc_lo_h']}–{b['ttc_hi_h']}", b["n_obs"],
+                                 b["mean_abs_move_per_h"], b["median_abs_move_per_h"], b["mean_tick_gap_h"]]
+                                for b in decay]))
+        lines.append(f"\nTicks examined: {decay[0]['ticks_examined']}; of those with a zero-empty book: "
+                     f"{decay[0]['empty_book_ticks']}. A monotone rise in |Δmid|/h as hours-to-close fall "
+                     "supports the convergence hypothesis; flat or falling volatility near expiry supports the "
+                     "opposite (prices already resolved, or illiquid noise). One collect sample is not enough to "
+                     "conclude — the table is regenerated every run so the slope becomes testable.\n")
+    else:
+        lines.append("Not enough multi-tick series yet (need >= 3 ticks per contract).\n")
+
+    lines.append("\n## Per-contract time-price summaries (sample)\n")
+    tickers = [r["ticker"] for r in rows(conn, "SELECT DISTINCT ticker FROM price_ticks ORDER BY ticker LIMIT 40")]
     srows = []
     for t in tickers:
         s = time_price_summary(conn, t)
         srows.append([t, s.get("ticks"), s.get("first_usd"), s.get("last_usd"), s.get("range_u")])
     lines.append(_md_table(["Ticker", "Ticks", "First $", "Last $", "Range $"], srows) if srows else "No ticks yet.\n")
-    lines.append("\nHypotheses tracked here: (1) convergence to model/fundamental prob as seconds_to_close→0; "
-                 "(2) jump clustering around news/revision timestamps; (3) overnight illiquidity widening. "
-                 "All are testable directly on price_ticks without new collection.\n")
+
+    lines.append("\n## Hypotheses under test (with the exact statistic used)\n")
+    lines.append(_md_table(["#", "Hypothesis", "Statistic", "Current status"], [
+        [1, "Price converges to fundamental probability as seconds_to_close → 0",
+         "Bucketed |Δmid|/h by hours-to-close (table above); plus price-vs-model gap by decile",
+         "Instrumented; needs multi-tick live series"],
+        [2, "Sharp moves cluster around scheduled news/revisions",
+         "Share of genuine moves within ±15 min of a forecast/injury revision timestamp",
+         "Blocked on genuine moves (feed was artifact-dominated until this fix)"],
+        [3, "Overnight and weekend hours are illiquid and drift",
+         "Mean |Δmid|/h grouped by UTC hour of the baseline tick",
+         "Not yet computed — needs >= 24h of ticks"],
+        [4, "Longshot contracts (< 0.10) are systematically overpriced",
+         "Calibration: realized resolution rate vs entry price bucket, per category",
+         "Needs settlements (n = 0 today)"],
+        [5, "Favourite-longshot bias is stronger on same-day markets than long-dated futures",
+         "Same as (4), split by hours-to-close at entry",
+         "Needs settlements"],
+    ]))
+    lines.append("\nEvery row above is computable from tables already in the DB — no new collection "
+                 "pipeline is required to start answering them.\n")
     return "".join(lines)
 
 
