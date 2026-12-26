@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798295063.6120822,
-  "finished_at": 1798295156.7652004,
+  "started_at": 1798297178.8548079,
+  "finished_at": 1798297272.2068112,
   "games_evaluated": 25,
   "trades_placed_this_run": 0,
   "trades_total": 13,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 1047257,
+        "balance": 1050957,
         "balance_breakdown": [
           {
-            "balance": "10379.8527",
+            "balance": "10410.8527",
             "exchange_index": 0
           },
           {
@@ -30,7 +30,7 @@
             "exchange_index": 1
           },
           {
-            "balance": "54.1251",
+            "balance": "60.1251",
             "exchange_index": 2
           },
           {
@@ -42,16 +42,16 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "10472.5759",
-        "portfolio_value": 396490,
-        "portfolio_value_dollars": "3964.9076",
-        "updated_ts": 1798295144
+        "balance_dollars": "10509.5759",
+        "portfolio_value": 395117,
+        "portfolio_value_dollars": "3951.1718",
+        "updated_ts": 1798297259
       }
     },
     "positions": {
       "ok": true,
       "data": {
-        "cursor": "ChhLWE5GTFRPVEFMLTI2REVDMjZXQVNNSU4iDAis0p3ZBhCguNXKAg",
+        "cursor": "",
         "event_positions": [
           {
             "event_exposure_dollars": "2.400000",
@@ -286,12 +286,12 @@
             "total_cost_shares_fp": "654.00"
           },
           {
-            "event_exposure_dollars": "9.360000",
+            "event_exposure_dollars": "6.240000",
             "event_ticker": "KXRAINSHARD2-26DEC25",
-            "fees_paid_dollars": "0.314700",
+            "fees_paid_dollars": "0.209800",
             "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "9.360000",
-            "total_cost_shares_fp": "18.00"
+            "total_cost_dollars": "6.240000",
+            "total_cost_shares_fp": "12.00"
           },
           {
             "event_exposure_dollars": "10.220000",
@@ -654,14 +654,6 @@
             "total_cost_shares_fp": "100.00"
           },
           {
-            "event_exposure_dollars": "24.490000",
-            "event_ticker": "KXHIGHDEN-26DEC25",
-            "fees_paid_dollars": "0.360100",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "24.490000",
-            "total_cost_shares_fp": "31.00"
-          },
-          {
             "event_exposure_dollars": "0.910000",
             "event_ticker": "KXRAINHOUM-26DEC",
             "fees_paid_dollars": "0.005800",
@@ -852,6 +844,14 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "0.810000",
             "total_cost_shares_fp": "1.00"
+          },
+          {
+            "event_exposure_dollars": "2.600000",
+            "event_ticker": "KXBTCY-27JAN0100",
+            "fees_paid_dollars": "0.067400",
+            "realized_pnl_dollars": "0.000000",
+            "total_cost_dollars": "2.600000",
+            "total_cost_shares_fp": "15.00"
           }
         ],
         "market_positions": [
@@ -1469,17 +1469,6 @@
             "position_fp": "6.00",
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXRAINSHARD2-26DEC25-SEA",
-            "total_traded_dollars": "3.120000"
-          },
-          {
-            "exchange_index": 2,
-            "fees_paid_dollars": "0.104900",
-            "last_updated_ts": "2026-12-25T22:00:27.768895Z",
-            "market_exposure_dollars": "3.120000",
-            "netting_enabled": false,
-            "position_fp": "-6.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXRAINSHARD2-26DEC25-PHX",
             "total_traded_dollars": "3.120000"
           },
           {
@@ -2111,17 +2100,6 @@
           },
           {
             "exchange_index": 0,
-            "fees_paid_dollars": "0.360100",
-            "last_updated_ts": "2026-12-24T21:37:16.282807Z",
-            "market_exposure_dollars": "24.490000",
-            "netting_enabled": false,
-            "position_fp": "-31.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXHIGHDEN-26DEC25-B52.5",
-            "total_traded_dollars": "24.490000"
-          },
-          {
-            "exchange_index": 0,
             "fees_paid_dollars": "0.005800",
             "last_updated_ts": "2026-12-24T13:37:46.844174Z",
             "market_exposure_dollars": "0.910000",
@@ -2515,11 +2493,44 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNFLTOTAL-26DEC26WASMIN-35",
             "total_traded_dollars": "0.810000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.000000",
+            "last_updated_ts": "2026-12-15T07:16:24.732279Z",
+            "market_exposure_dollars": "0.500000",
+            "netting_enabled": false,
+            "position_fp": "5.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXBTCY-27JAN0100-B32500",
+            "total_traded_dollars": "0.500000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.000000",
+            "last_updated_ts": "2026-12-15T07:16:53.486321Z",
+            "market_exposure_dollars": "0.800000",
+            "netting_enabled": false,
+            "position_fp": "5.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXBTCY-27JAN0100-B37500",
+            "total_traded_dollars": "0.800000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.067400",
+            "last_updated_ts": "2026-12-14T23:38:33.482531Z",
+            "market_exposure_dollars": "1.300000",
+            "netting_enabled": false,
+            "position_fp": "5.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXBTCY-27JAN0100-B42500",
+            "total_traded_dollars": "1.300000"
           }
         ]
       }
     },
-    "checked_at": 1798295144.499994
+    "checked_at": 1798297259.77663
   },
   "limitations_logged": 14,
   "time_price_events": 5,
