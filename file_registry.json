@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1309,
+  "count": 1310,
   "files": [
     {
       "bytes": 359,
@@ -2869,8 +2869,8 @@
       "bytes": 287,
       "logical_name": "data/live_tracker_status.json",
       "path": "data/live_tracker_status.json",
-      "sha256": "95939b1d603760c581943f336e3b7e1fd8fa14ca1d333da91f0d1dcd7d973984",
-      "unique_id": "sh-95939b1d603760c5"
+      "sha256": "e378aa18acbc3ebb0646247d6d799526242f5d523c9fd57ba12aa8300b361abc",
+      "unique_id": "sh-e378aa18acbc3ebb"
     },
     {
       "bytes": 137,
@@ -6324,11 +6324,11 @@
       "unique_id": "sh-1b7abf7432b809ac"
     },
     {
-      "bytes": 5078,
+      "bytes": 5596,
       "logical_name": "scripts/hc2c89f791f0__live_ws_tracker.py",
       "path": "scripts/hc2c89f791f0__live_ws_tracker.py",
-      "sha256": "c286bba6c9cb3797796580210333a33312824d02e4f041d5f20200bb6414618e",
-      "unique_id": "sh-c286bba6c9cb3797"
+      "sha256": "3dd02629c416c6948ba0d068a56143ef342ab7ffd65e618e4a6560dd1efd9dca",
+      "unique_id": "sh-3dd02629c416c694"
     },
     {
       "bytes": 8673,
@@ -9108,6 +9108,13 @@
       "path": "tests/test_tracking.py",
       "sha256": "2828ad58a7b03b4207fa5d041bce62a71f026f1dd217bdc3cbf62d468762caec",
       "unique_id": "sh-2828ad58a7b03b42"
+    },
+    {
+      "bytes": 1177,
+      "logical_name": "tests/test_ws_auth_signing__sh33305c27.py",
+      "path": "tests/test_ws_auth_signing__sh33305c27.py",
+      "sha256": "4d2c6d0e061894850ec363ae3847e5a03bc3d5e423a7d2a572f5fe61d9d2a980",
+      "unique_id": "sh-4d2c6d0e06189485"
     },
     {
       "bytes": 7835,
