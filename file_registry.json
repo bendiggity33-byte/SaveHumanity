@@ -10139,11 +10139,11 @@
       "unique_id": "sh-768eb5b9aa8133bd"
     },
     {
-      "bytes": 10178,
+      "bytes": 11521,
       "logical_name": "tests/test_sh5d9766f0_suite.py",
       "path": "tests/test_sh5d9766f0_suite.py",
-      "sha256": "00acd4c3ce3c599b34bccc5a8e2493fba573ace2727a5f1441aa91fbf281cb23",
-      "unique_id": "sh-00acd4c3ce3c599b"
+      "sha256": "9b3d09e283002dcc037bd1e4823e265f38488ea17ebf01c9136316be67d84a45",
+      "unique_id": "sh-9b3d09e283002dcc"
     },
     {
       "bytes": 2792,
