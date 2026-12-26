@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1505,
+  "count": 1510,
   "files": [
     {
       "bytes": 359,
@@ -549,11 +549,11 @@
       "unique_id": "sh-9902085b4025db28"
     },
     {
-      "bytes": 8245,
+      "bytes": 8961,
       "logical_name": "PROJECT_BOARD.md",
       "path": "PROJECT_BOARD.md",
-      "sha256": "7fd8ac1daee7dced3243ed94572461a32129db5f564a87b50c052b67a2c9375d",
-      "unique_id": "sh-7fd8ac1daee7dced"
+      "sha256": "40bf3ce5abd12aec9ef7e3c095483fefac8aa8b05ed4f854bc17e64306286404",
+      "unique_id": "sh-40bf3ce5abd12aec"
     },
     {
       "bytes": 42877,
@@ -626,6 +626,13 @@
       "unique_id": "sh-c06d346bfe0ab644"
     },
     {
+      "bytes": 2633,
+      "logical_name": "SESSION_LOG__sh4590afe6.md",
+      "path": "SESSION_LOG__sh4590afe6.md",
+      "sha256": "0256326acb3b0dc5eacfb7e30f15b527454b38ca117fc5c7e252ca2b8c6fa503",
+      "unique_id": "sh-0256326acb3b0dc5"
+    },
+    {
       "bytes": 5916,
       "logical_name": "SESSION_LOG__sh76c8e7e5.md",
       "path": "SESSION_LOG__sh76c8e7e5.md",
@@ -682,11 +689,11 @@
       "unique_id": "sh-a4d9036c7cb16cd8"
     },
     {
-      "bytes": 423696,
+      "bytes": 456742,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "caf67ddc569487eea78636f483e63b8cec32cd37aa5e0431f9c02127a1fc2603",
-      "unique_id": "sh-caf67ddc569487ee"
+      "sha256": "7374a66333feea8007b76a1666b10bec5937b4bc114331a9c0d070bb0d144b1c",
+      "unique_id": "sh-7374a66333feea80"
     },
     {
       "bytes": 9107,
@@ -4714,6 +4721,20 @@
       "unique_id": "sh-34d88827d03db847"
     },
     {
+      "bytes": 12255,
+      "logical_name": "reports/DAILY_SLATE_2026-12-26__sh4590afe6.md",
+      "path": "reports/DAILY_SLATE_2026-12-26__sh4590afe6.md",
+      "sha256": "2b66d285ad5b68e80bc7cf60f474b4bb2a5d30275e5c05fd47d9b5c1000db4e9",
+      "unique_id": "sh-2b66d285ad5b68e8"
+    },
+    {
+      "bytes": 8601,
+      "logical_name": "reports/INTEGRATION_VERIFICATION_2026-12-26__sh4590afe6.md",
+      "path": "reports/INTEGRATION_VERIFICATION_2026-12-26__sh4590afe6.md",
+      "sha256": "f41916fdcb1c28b148b6152fe77df08688796c688479e9e5fde5b5950b2c76fe",
+      "unique_id": "sh-f41916fdcb1c28b1"
+    },
+    {
       "bytes": 17254,
       "logical_name": "reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md",
       "path": "reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md",
@@ -6910,6 +6931,13 @@
       "path": "scripts/build_nba_arena_coords__sh87ff47d5.py",
       "sha256": "0cc42ece505722e6059957ba26f5d6677915c9b414ec602cd866a5d43eca11b0",
       "unique_id": "sh-0cc42ece505722e6"
+    },
+    {
+      "bytes": 7793,
+      "logical_name": "scripts/daily_slate_snapshot__sh4590afe6.py",
+      "path": "scripts/daily_slate_snapshot__sh4590afe6.py",
+      "sha256": "a5455cc4d83d19753372bdec934b88b5516d8591204ba4e9a8ddc29485b6d107",
+      "unique_id": "sh-a5455cc4d83d1975"
     },
     {
       "bytes": 3373,
@@ -10228,6 +10256,13 @@
       "path": "tests/test_injury_pdf__sh909f6a0c.py",
       "sha256": "59ba0c611ac7155f9d5f5957a0329fa4e763f1d304195c1416537d234434e993",
       "unique_id": "sh-59ba0c611ac7155f"
+    },
+    {
+      "bytes": 5198,
+      "logical_name": "tests/test_integration_verification__sh4590afe6.py",
+      "path": "tests/test_integration_verification__sh4590afe6.py",
+      "sha256": "a10c1da882f6ae56ad88a6a08c8486613f9d7141130b8bcb664174db6773b07a",
+      "unique_id": "sh-a10c1da882f6ae56"
     },
     {
       "bytes": 3901,
