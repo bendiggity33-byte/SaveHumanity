@@ -3,7 +3,7 @@
     "observations_n": 3
   },
   "bets": [],
-  "generated_at": "2026-12-26T21:31:01Z",
+  "generated_at": "2026-12-26T21:34:16Z",
   "injuries_banner": {
     "changes": [],
     "retrieved_at": null,
@@ -11,18 +11,40 @@
     "stored_pdfs": 0
   },
   "jumps": [],
-  "latest_report": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.43f003025af8447f.md",
+  "latest_report": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.855d6d9793d217a3.md",
   "ledger": {
-    "entries": 685,
+    "entries": 840,
     "entries_list": [
       {
-        "hash": "cc1461bd8578398b94dd3e27bb890da3d9a7f4deca816680b9f5742639c2f588",
+        "hash": "431b009ac93b7ad194c6fd5acbc1b290f00dd0dd8b4f3d4f3103471ad30b8c36",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "5c6e10035c51f8f19f3b75f3506df87a69199352d891453b3a78c00713e88fb3",
-            "decision_id": 581,
+            "decision_hash": "6ede66fd1c4f955b6dd97bfac0ddda5600d7fc9155d86ab3cfd3623a4a9a5b69",
+            "decision_id": 736,
+            "event_key": "NBA|2026-12-26|NO@BKN",
+            "model_prob": 0.5348,
+            "price_usd": 0.45,
+            "selection": "Brooklyn Nets (YES)",
+            "strategy_id": "STRAT-FULLGAME-SIM",
+            "units": 0
+          },
+          "pick_hash": "e83659259560575d16ccfd9eacf3ea0e4952d36f82025ad33bdd568e9c58d17f",
+          "tip_iso": "2026-12-26T23:00Z"
+        },
+        "prev_hash": "b2865f856fbffe2df34a8dd206b6e8c694ddd819044fde2150e3b07c3a2f83df",
+        "seq": 790,
+        "ts": "2026-12-26T21:34:16Z"
+      },
+      {
+        "hash": "9f2d9f4cc005a9d0c39b1701f68ac1cbc687f5f7db39122142959e0013322d69",
+        "kind": "PICK_PUBLISHED",
+        "payload": {
+          "pick": {
+            "contracts": 0,
+            "decision_hash": "374e4666b04046e3d003ad73880bc54ccca42b3d33a5decf8afc9ffcf82506a0",
+            "decision_id": 737,
             "event_key": "NBA|2026-12-27|TOR@ORL",
             "model_prob": 0.5203,
             "price_usd": 0.65,
@@ -30,21 +52,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "ea5d06341699fe9b2d409aeb1a057c8dc5ce233e4583cfa80691cf20a1a7b882",
+          "pick_hash": "495aa32010a21e4583b73ae49707647244111dfe8da4d7123bd8a08f2c724969",
           "tip_iso": "2026-12-27T00:00Z"
         },
-        "prev_hash": "aa8b301d27294637af7fe5285bb3a620f239415917a759f35df3284d9411dd7b",
-        "seq": 635,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "431b009ac93b7ad194c6fd5acbc1b290f00dd0dd8b4f3d4f3103471ad30b8c36",
+        "seq": 791,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "401729009db0e8e4eaddd92ca7ecbe7d3358cf9fc775504c50666bc3724fe32d",
+        "hash": "48986f582ee301d14494c1789f9de249014bb98e5dbe34cf36acfd874d82af3d",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "4345fe545630f0707c0d6b057d7117826546bb6de8f8bd395c3c4386d574a284",
-            "decision_id": 582,
+            "decision_hash": "4cbdb95ea2ee8f623fae4f3958062d691060bab3c48f6914353a0ad270fabdb3",
+            "decision_id": 738,
             "event_key": "NBA|2026-12-27|TOR@ORL",
             "model_prob": 0.3858,
             "price_usd": 0.6,
@@ -52,21 +74,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "6e9f216fa3e3a18e5ee61d46587c5857fbcbee0b13f76a9fc062003d56b070be",
+          "pick_hash": "b268bcbd7fa497acb30de1aa52a8f79f7d326f526fa6d50f60fe4d5a4b6f2182",
           "tip_iso": "2026-12-27T00:00Z"
         },
-        "prev_hash": "cc1461bd8578398b94dd3e27bb890da3d9a7f4deca816680b9f5742639c2f588",
-        "seq": 636,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "9f2d9f4cc005a9d0c39b1701f68ac1cbc687f5f7db39122142959e0013322d69",
+        "seq": 792,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "a8c64a2526d1812cbfe9cf4e427daa2330349267a8ef8d7c87919e11d99f1686",
+        "hash": "4e9a9c1c238d20488d6eb893f960186f4f95b11d36b910fd25e98ff7b16a981c",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "e96ce9c57f36e8e593a5110a904fc771e7c497322721caffddffa5ec4d252596",
-            "decision_id": 583,
+            "decision_hash": "f8c1a1fc4c7ffb302df1dcab5d924395a9f8ea7ade0e851f688a2d5889cdce96",
+            "decision_id": 739,
             "event_key": "NBA|2026-12-27|DET@CHI",
             "model_prob": 0.5329,
             "price_usd": 0.61,
@@ -74,21 +96,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "2ad4747518756b706a08afd0033c15a28d69e25d979a273bfe96c677d6d8fbe4",
+          "pick_hash": "a69b8f5d6d98b270d340ed49c66d93d8986a173a29ef2afd902252db0fa64f8a",
           "tip_iso": "2026-12-27T01:00Z"
         },
-        "prev_hash": "401729009db0e8e4eaddd92ca7ecbe7d3358cf9fc775504c50666bc3724fe32d",
-        "seq": 637,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "48986f582ee301d14494c1789f9de249014bb98e5dbe34cf36acfd874d82af3d",
+        "seq": 793,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "6ccc570652c86c0d43270ed6c340ab1010e37210a7c02c30d06393bab38e90d9",
+        "hash": "098db1350296e5abe2cccc8a1362c330baacc955d735a331183ca3a66e6c985f",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "22255ff61ba3cc306e1f2458654f52bbafe72e080c1169bb757ec2b7379268fc",
-            "decision_id": 584,
+            "decision_hash": "a1d68c8cce4ea01b171328f75ee3615cee4296d9bc0b1d87f71e5e09b977c9dd",
+            "decision_id": 740,
             "event_key": "NBA|2026-12-27|DET@CHI",
             "model_prob": 0.5658,
             "price_usd": 0.07,
@@ -96,21 +118,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "54b2fb2c216f7d380ea6c45b60c71bdd0830f0107a05f5f8849c02a4ae9881f6",
+          "pick_hash": "f9cede33df92577b810b5ec2e296520370c878d7b1c096ed2dbcb0b5ef168972",
           "tip_iso": "2026-12-27T01:00Z"
         },
-        "prev_hash": "a8c64a2526d1812cbfe9cf4e427daa2330349267a8ef8d7c87919e11d99f1686",
-        "seq": 638,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "4e9a9c1c238d20488d6eb893f960186f4f95b11d36b910fd25e98ff7b16a981c",
+        "seq": 794,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "d9c090c2d35b62ba1cf4908c3112334f60623299bccbd0b848ca62a1701e48fd",
+        "hash": "0cb193162e4201fd3ba84eab5ffd312b2169761d97c8a664bab3ebbd807d4192",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "aa734f07f469697131bc1472aa483b518d97a6323df3228b042e915c742591f1",
-            "decision_id": 585,
+            "decision_hash": "2f8f1aef69f2a98aef3a3ea52cca4f53c8c14b1f53b55de583d808854c1c4d2e",
+            "decision_id": 741,
             "event_key": "NBA|2026-12-27|DET@CHI",
             "model_prob": 0.4582,
             "price_usd": 0.59,
@@ -118,21 +140,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "1735871f42e0ec2ec059da815f09c630f63af4c032947314613e8d7f8b7d7828",
+          "pick_hash": "270867ba850fc5001f44b827ba85e62152a66bddc8cbd2bee70413c298e6a0fa",
           "tip_iso": "2026-12-27T01:00Z"
         },
-        "prev_hash": "6ccc570652c86c0d43270ed6c340ab1010e37210a7c02c30d06393bab38e90d9",
-        "seq": 639,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "098db1350296e5abe2cccc8a1362c330baacc955d735a331183ca3a66e6c985f",
+        "seq": 795,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "ea9795056270f330d5086eae2363b409fcc9c2e3fa4fb8a6f48e49f9fd2e8e79",
+        "hash": "50dda2bedb0d2d3530291bc2ed0be7e392cc27a602b3a22c74071b1ff37ce309",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "11ac714c88480d3831118bb4bc9c9361a870bee971cfbf7088c5259d1e2952db",
-            "decision_id": 586,
+            "decision_hash": "b8686eb369254c96e6e04a3dcd9c34a274e22db12366037e0967e27b408eb302",
+            "decision_id": 742,
             "event_key": "NBA|2026-12-27|PHX@DAL",
             "model_prob": 0.5517,
             "price_usd": 0.44,
@@ -140,43 +162,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "bbe5a6a630906d6ef9f0045fd31f95188e9aa24cd91752786c9ca76836ce0e51",
+          "pick_hash": "7dd6d473abad5f7d6c30845f1968f6d2835d68eb5ba07e4d4026973f9703f8d4",
           "tip_iso": "2026-12-27T01:00Z"
         },
-        "prev_hash": "d9c090c2d35b62ba1cf4908c3112334f60623299bccbd0b848ca62a1701e48fd",
-        "seq": 640,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "0cb193162e4201fd3ba84eab5ffd312b2169761d97c8a664bab3ebbd807d4192",
+        "seq": 796,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "f4a38440ed690ee97a03c19fe783a9b3fa4473803a74351c6eb47ef97babca02",
+        "hash": "69ca72c3d109bd12e483226f856cad5d7d5271d653b08d8ec1ae9af8f1024a09",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "70003c06b1dec3d2f757ce38b9cae032b68f3d17961ca7b37f8b479093646790",
-            "decision_id": 587,
-            "event_key": "NBA|2026-12-27|PHX@DAL",
-            "model_prob": 0.3529,
-            "price_usd": 0.45,
-            "selection": "Dejounte Murray OVER 14.5 points",
-            "strategy_id": "STRAT-PROP-9OF10",
-            "units": 0
-          },
-          "pick_hash": "9226c73c50812b7384a6493870750f6015f6c1c9340c5cbb63a7d0740084e441",
-          "tip_iso": "2026-12-27T01:00Z"
-        },
-        "prev_hash": "ea9795056270f330d5086eae2363b409fcc9c2e3fa4fb8a6f48e49f9fd2e8e79",
-        "seq": 641,
-        "ts": "2026-12-26T21:31:01Z"
-      },
-      {
-        "hash": "3c9cac1b55437b5e98e9507e28576d4c8abfa1d496b3d628cd51e357a14aaf00",
-        "kind": "PICK_PUBLISHED",
-        "payload": {
-          "pick": {
-            "contracts": 0,
-            "decision_hash": "e8a2882ac648e576f492ba8e560dd3a019c181e6afa8c80c15b49cbf37484a43",
-            "decision_id": 588,
+            "decision_hash": "cd3ad67bd958938dc7a50048d4879335e8f666abc2a8b0351f024f1851f7108e",
+            "decision_id": 743,
             "event_key": "NBA|2026-12-27|PHX@DAL",
             "model_prob": 0.2632,
             "price_usd": 0.19,
@@ -184,21 +184,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "f4cd8e89550eda52c5270952e923a6d9675d3ef2de9ee1d300bb68573670df30",
+          "pick_hash": "a9ef850dd3c4afbc77119733e143d2823691bd5c4a57c1cd8ccc0ba4dfd37dbd",
           "tip_iso": "2026-12-27T01:00Z"
         },
-        "prev_hash": "f4a38440ed690ee97a03c19fe783a9b3fa4473803a74351c6eb47ef97babca02",
-        "seq": 642,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "50dda2bedb0d2d3530291bc2ed0be7e392cc27a602b3a22c74071b1ff37ce309",
+        "seq": 797,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "817d6d75318d014ddb03cb804b0b2d839e34c3860f24c3db230f62cdbaf03e6f",
+        "hash": "c6727eef73964878bb03e4b3c30ac71d06fb4910ba53caf176f4cc298942204e",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "e8cf389bb2c2a0af795e992f3ef91892d29c0f76974d89ca64e8695d2c295307",
-            "decision_id": 589,
+            "decision_hash": "6ca61b1754b0d494c0aa2aa67b9b526e2d30cdbd59cd23fd117a5502e4a3692b",
+            "decision_id": 744,
             "event_key": "NBA|2026-12-27|PHX@DAL",
             "model_prob": 0.3899,
             "price_usd": 0.42,
@@ -206,21 +206,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "524a795d6c756dbd81a2b4652d4c99ae38ef864286d62d1a9c6362305329bf7f",
+          "pick_hash": "fa7f17fa3092af770d62d859f8e936abf5c09ca3232a8d52f391bac3403a4b74",
           "tip_iso": "2026-12-27T01:00Z"
         },
-        "prev_hash": "3c9cac1b55437b5e98e9507e28576d4c8abfa1d496b3d628cd51e357a14aaf00",
-        "seq": 643,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "69ca72c3d109bd12e483226f856cad5d7d5271d653b08d8ec1ae9af8f1024a09",
+        "seq": 798,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "390cc8bef1434fbf706c8424ab57072466220081927c339954d2040160b8c68e",
+        "hash": "85669d5aec12f06b7efa5eed62d2e4728de6c85fe5f54f7bfb1c22c8748ab10a",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "8c02964a9ed892a760775af543557587d515a36310ba4ae2832d195ef8e8a7ec",
-            "decision_id": 590,
+            "decision_hash": "d9dbf13ec1b4ef9df187b20d3695c188a90dc44f8418ae8b2711dc73e8a169f6",
+            "decision_id": 745,
             "event_key": "NBA|2026-12-27|PHX@DAL",
             "model_prob": 0.6832,
             "price_usd": 0.62,
@@ -228,21 +228,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "a905a65b0392bdd2b857bf65ed1ddfca50dd3c81b68426314d3a23b7e890ee6b",
+          "pick_hash": "606caaee158f779499dcf04fa265755fdc556e46ccbfc3f971f4c095d260ce76",
           "tip_iso": "2026-12-27T01:00Z"
         },
-        "prev_hash": "817d6d75318d014ddb03cb804b0b2d839e34c3860f24c3db230f62cdbaf03e6f",
-        "seq": 644,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "c6727eef73964878bb03e4b3c30ac71d06fb4910ba53caf176f4cc298942204e",
+        "seq": 799,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "2ea3e14899c5f22f1f2a5834ed3e12c9385e0313d2ee970d2e3c0925beba17d0",
+        "hash": "658c7472401a8d6fb8267171f241753d379014096ef56480a8326ca506e7d597",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "3fe139101573d52580b5f12c0def689bdc2152dcbc16cbb88e9e373340d64ff8",
-            "decision_id": 591,
+            "decision_hash": "8966b537e78861fe71645132eea0f14ff5c612af4f5b63a5c133d9e72c117071",
+            "decision_id": 746,
             "event_key": "NBA|2026-12-27|MEM@LAC",
             "model_prob": 0.5307,
             "price_usd": 0.76,
@@ -250,21 +250,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "c6af4753c63543bf5f25b6078b32d95ca6f1733e08958b83d4bb0cfeeda5d0dc",
+          "pick_hash": "fcb73dcb51d4901146370ded2e1365d5964be3e5879d3f3f2e00f08b5ba2afc5",
           "tip_iso": "2026-12-27T03:30Z"
         },
-        "prev_hash": "390cc8bef1434fbf706c8424ab57072466220081927c339954d2040160b8c68e",
-        "seq": 645,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "85669d5aec12f06b7efa5eed62d2e4728de6c85fe5f54f7bfb1c22c8748ab10a",
+        "seq": 800,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "0b37a887c7f698d2536ede402039422616cf040c6858a6366d4bcce82d8d52ec",
+        "hash": "d78382124ccf4e6dc9fa2ce6ebc061b5047f98a60cf00af0a814ef94fc79fa2b",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "ee1e6b8d501b7184e7dc2b9f9b512da6d65be26749bf6193bc715c1252a36cb0",
-            "decision_id": 592,
+            "decision_hash": "6a2cc9897ed52a1e35c7d0a78fef68ac091282dbb49e767d74e0faa243412861",
+            "decision_id": 747,
             "event_key": "NBA|2026-12-27|MEM@LAC",
             "model_prob": 0.462,
             "price_usd": 0.06,
@@ -272,21 +272,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "d448e4deff89c2f910773ed4495d040252b5cf350cd61c57b66c011f7d25acde",
+          "pick_hash": "d46936acb4822732e797418c26b073a6b88959855fbdb26b36d9008e2fe63276",
           "tip_iso": "2026-12-27T03:30Z"
         },
-        "prev_hash": "2ea3e14899c5f22f1f2a5834ed3e12c9385e0313d2ee970d2e3c0925beba17d0",
-        "seq": 646,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "658c7472401a8d6fb8267171f241753d379014096ef56480a8326ca506e7d597",
+        "seq": 801,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "0778a9840a7f76d41c1ddfe24258a1fd5d172e2a4ddda4cd7d912d49a2505c86",
+        "hash": "fcd00e250fde5347feebdc8fa142c2fb0a8dfdf3c3da88f5e74ae548355358fd",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "80acca53c1f2da3131fd6260e30053702b2d23b17d3ab2e3a33a832112233193",
-            "decision_id": 593,
+            "decision_hash": "2b3eed0c68ecaa156c2d750e4e993029ad7f4577210ebc830ad43ead4059b575",
+            "decision_id": 748,
             "event_key": "NBA|2026-12-27|MEM@LAC",
             "model_prob": 0.5556,
             "price_usd": 0.05,
@@ -294,21 +294,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "8f53ebaece136442c21eeb4d9b04d279dbc24e9feb46cdbab18834e9882d055c",
+          "pick_hash": "fa28d8bc19bb8f0b6384059661f0dfba9145658878250bd59aeaccf871e16c82",
           "tip_iso": "2026-12-27T03:30Z"
         },
-        "prev_hash": "0b37a887c7f698d2536ede402039422616cf040c6858a6366d4bcce82d8d52ec",
-        "seq": 647,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "d78382124ccf4e6dc9fa2ce6ebc061b5047f98a60cf00af0a814ef94fc79fa2b",
+        "seq": 802,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "67f1bd0164bc87b666b20e85f26d4187efa8c80856cce9ce2d225268717be238",
+        "hash": "ea0db7b89834297aaf70c9674e92f3016a0ee49e47d376545d2bbe45fc750cce",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "6a9d8cecd209427342dddb0aa5d7d0641cd89dc54b3962780e327dfdae98da09",
-            "decision_id": 594,
+            "decision_hash": "a5db6d8ee095fd0e5d197806e08195725ca40bd49470040810c5a9157c2559eb",
+            "decision_id": 749,
             "event_key": "NBA|2026-12-27|MEM@LAC",
             "model_prob": 0.3975,
             "price_usd": 0.43,
@@ -316,21 +316,21 @@
             "strategy_id": "STRAT-PROP-9OF10",
             "units": 0
           },
-          "pick_hash": "0c1b45153eb84fd337c9cdea57d519b0aa0862c06b305ad6ddc1c50c73b23dd3",
+          "pick_hash": "a608ba407da7e35fca818a120a4693851ecf2cf6d5faa6ed961163e4841c0e3e",
           "tip_iso": "2026-12-27T03:30Z"
         },
-        "prev_hash": "0778a9840a7f76d41c1ddfe24258a1fd5d172e2a4ddda4cd7d912d49a2505c86",
-        "seq": 648,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "fcd00e250fde5347feebdc8fa142c2fb0a8dfdf3c3da88f5e74ae548355358fd",
+        "seq": 803,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "d6e16d8900c1d68a0d208c37a437f450b28fc3c71431e5357ea2adb5b933eda2",
+        "hash": "7233b2790cc14b5302efb869f4990b8d6c70e610aeb1bd689ac957d13907bc2e",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "623a518514012b1859716b541c267e028b5f57d2c95cdc50a79391bb19b6daa9",
-            "decision_id": 595,
+            "decision_hash": "2a8a1fb377b6234b14c0838d8f1a83912158f28fa7785cb7cf3132c4642e6962",
+            "decision_id": 750,
             "event_key": "NBA|2026-12-27|OKC@HOU",
             "model_prob": 0.5065,
             "price_usd": 0.72,
@@ -338,43 +338,43 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "0592026b30ff8e2d5dec7d55631e5ffabea860198dd532b14519d8c8d03fb5eb",
+          "pick_hash": "f4572f01d1adebd3f3ab93866b4d9526098278fd3852f2a6220cd5f3732c4768",
           "tip_iso": "2026-12-27T20:30Z"
         },
-        "prev_hash": "67f1bd0164bc87b666b20e85f26d4187efa8c80856cce9ce2d225268717be238",
-        "seq": 649,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "ea0db7b89834297aaf70c9674e92f3016a0ee49e47d376545d2bbe45fc750cce",
+        "seq": 804,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "5e7330ad2782b5b30184f82c439607129ec3d3b2f6cc403656e595b4f9c47672",
+        "hash": "92d6bbda86bc5d9867cca771323e7c63703e3d896436f8a3c98b9cec02ea2c9b",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "a7bd5bc83cf26e925eb6080ef719fe159c2a52a1a85aa4695866ee8b4f0f6479",
-            "decision_id": 596,
+            "decision_hash": "16c2478659f3b334523e87d936e241bf8db07a20e32ea81f4c6b14d1b13b56d0",
+            "decision_id": 751,
             "event_key": "NBA|2026-12-27|CHA@MIA",
-            "model_prob": 0.7323,
-            "price_usd": 0.77,
+            "model_prob": 0.7221,
+            "price_usd": 0.75,
             "selection": "Miami Heat (YES)",
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "fe94318668d02aa95caeb2d507c0c22f50e8def06c2b266d077fdb278e73110b",
+          "pick_hash": "8b987ff910469da037ca05b2d621f4a9743db5ae5e4277ce684a86e4570f432f",
           "tip_iso": "2026-12-27T23:00Z"
         },
-        "prev_hash": "d6e16d8900c1d68a0d208c37a437f450b28fc3c71431e5357ea2adb5b933eda2",
-        "seq": 650,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "7233b2790cc14b5302efb869f4990b8d6c70e610aeb1bd689ac957d13907bc2e",
+        "seq": 805,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "c76b7dcd9070c811f3f7c3ac8799682197087162150f1559fdaba7ff04c04844",
+        "hash": "a9acd70d662e2533d4d48283984cdeef7d7bddb679c01e29c1dd20aa6bd52fdb",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "7dec0d2b51c8733ccac76861322607db8195222d904b3f323c079445b5308e08",
-            "decision_id": 597,
+            "decision_hash": "ef73eae84a10850a906e10a690e8fcff90ff4dc6964f5bc0283d649ab1337db5",
+            "decision_id": 752,
             "event_key": "NBA|2026-12-27|BKN@NY",
             "model_prob": 0.7354,
             "price_usd": 0.74,
@@ -382,21 +382,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "c9899a9c088d8cf42788ab354fbcee94be64c5d7f1938d516a578893c508ad26",
+          "pick_hash": "9f181933f922cef0dea3461790bacffc06298651d9e240ced6cbc04128c574fd",
           "tip_iso": "2026-12-27T23:00Z"
         },
-        "prev_hash": "5e7330ad2782b5b30184f82c439607129ec3d3b2f6cc403656e595b4f9c47672",
-        "seq": 651,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "92d6bbda86bc5d9867cca771323e7c63703e3d896436f8a3c98b9cec02ea2c9b",
+        "seq": 806,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "0a6306127c95d93cd1f74d4df47cd4aff695debf6e4be2574a3dd3f360d6b4b9",
+        "hash": "648b4852ee771971da67bc841c424a455c59a83a7a6a36734fcbd0d0530c6c63",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "701745f3f94244777b581c67e88cc107e15158111b2e82629e664709534df879",
-            "decision_id": 598,
+            "decision_hash": "9b0c56defddccefba751fc374220e028e66c35d6b136c6552bc942fdb4eded7b",
+            "decision_id": 753,
             "event_key": "NBA|2026-12-27|MIL@ORL",
             "model_prob": 0.7651,
             "price_usd": 0.74,
@@ -404,21 +404,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "138b9c9b9c6d1c76833352b2645f88c335c9ba49446adc3ff4eb7f99ed0b2a5f",
+          "pick_hash": "233ce79f2da52e6607d1b707b5d154ecea3fe6f45342ce6d3b03b0e05adb1652",
           "tip_iso": "2026-12-27T23:00Z"
         },
-        "prev_hash": "c76b7dcd9070c811f3f7c3ac8799682197087162150f1559fdaba7ff04c04844",
-        "seq": 652,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "a9acd70d662e2533d4d48283984cdeef7d7bddb679c01e29c1dd20aa6bd52fdb",
+        "seq": 807,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "69f66053464c44e348e1beb5914982ff273a475fb0d529436e76bf351bc75286",
+        "hash": "23250bac7a50c72c61da0d8084b940e9b332fb811ead0aa18a0b37b41d0214fa",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "297dbc27f540ffae340dd00c652d27da559a7f017cbbf9cbaab59cb9fb467a64",
-            "decision_id": 599,
+            "decision_hash": "c1496a13b2846392d753d7d844c2370daeb5a7a495eb3148f92fbbde9b3c1085",
+            "decision_id": 754,
             "event_key": "NBA|2026-12-27|UTAH@SAC",
             "model_prob": 0.5198,
             "price_usd": 0.56,
@@ -426,21 +426,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "6f6b6e8829a2096068d1975585b869b385e5442288bc01e1d99da42094b1907e",
+          "pick_hash": "8d54ae0e0c4c2c532cdf03930a94c1fda6a01d15df4568302d6fced496a5fd78",
           "tip_iso": "2026-12-27T23:00Z"
         },
-        "prev_hash": "0a6306127c95d93cd1f74d4df47cd4aff695debf6e4be2574a3dd3f360d6b4b9",
-        "seq": 653,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "648b4852ee771971da67bc841c424a455c59a83a7a6a36734fcbd0d0530c6c63",
+        "seq": 808,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "51c38483ebff9ae70c73078828c7e0d1e92464c25bfa2b32a052465622964837",
+        "hash": "2b646910c4d9e466a49b29189b398205d1cdbef79fe78346febdec3d16127c9f",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "f09d4e88f43fe969a779cf3eeb9916f53f733ffb4880a40c5edc714c360482bf",
-            "decision_id": 600,
+            "decision_hash": "2ec811b345a7b374638f9ee5c384b19036814e381b7316b2eccb5fab872adfe8",
+            "decision_id": 755,
             "event_key": "NBA|2026-12-28|POR@DET",
             "model_prob": 0.5076,
             "price_usd": 0.59,
@@ -448,21 +448,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "0a437d7ee2547916f48c3d234935ddef26265bf1b50b3e9ab40569e23f569ca2",
+          "pick_hash": "9056410c569dd07eeac1aa72419c35cdbf099329ea76601261c49e656db9d93a",
           "tip_iso": "2026-12-28T00:00Z"
         },
-        "prev_hash": "69f66053464c44e348e1beb5914982ff273a475fb0d529436e76bf351bc75286",
-        "seq": 654,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "23250bac7a50c72c61da0d8084b940e9b332fb811ead0aa18a0b37b41d0214fa",
+        "seq": 809,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "36e11281651e845249a96bddbde78dea3d18e1525315d8afa94fec2b06f2b2c5",
+        "hash": "8f9957912c0d15f3c57f12f6e0b80341cd08bcd09753c16f01275bc73386478c",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "d11223f6b6ab59e58763309619af6085801b6c973916696d03fc130e948ed300",
-            "decision_id": 601,
+            "decision_hash": "5d5575a7b8752caf5aecefe5f15ad51386a1c1d50af1b697002cfbfa010ab190",
+            "decision_id": 756,
             "event_key": "NBA|2026-12-28|ATL@SA",
             "model_prob": 0.7562,
             "price_usd": 0.79,
@@ -470,21 +470,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "2af37f2a1059773827e8371b06c59db88f0eebd919b2288387593d0b21b9b4e0",
+          "pick_hash": "153b1ba883b53f6820dedc841929a0479bbd5adbd4eb46fad8ca73688af9a92e",
           "tip_iso": "2026-12-28T00:00Z"
         },
-        "prev_hash": "51c38483ebff9ae70c73078828c7e0d1e92464c25bfa2b32a052465622964837",
-        "seq": 655,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "2b646910c4d9e466a49b29189b398205d1cdbef79fe78346febdec3d16127c9f",
+        "seq": 810,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "508e74a716b81e6d467b9ee696cdd97ed345139187b9f38c892bbad9374cab9e",
+        "hash": "1fcaebcc06f1b072db7c5fd4003d2963f23e11c1659ad9004032bb11fe308df0",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "3510c29bbf130fe154647f7c91b4ebbb5698e75eb850dc2074f13b96c8f82417",
-            "decision_id": 602,
+            "decision_hash": "e60154b9c6835e4517d99ca31eca709fb50226c481fc1c157fbbbeb948ed6290",
+            "decision_id": 757,
             "event_key": "NBA|2026-12-28|IND@DEN",
             "model_prob": 0.5056,
             "price_usd": 0.6,
@@ -492,21 +492,21 @@
             "strategy_id": "STRAT-FULLGAME-SIM",
             "units": 0
           },
-          "pick_hash": "9fc8347c1a3e1a2dd89a593d5c6c2baeec1c3bae8ecea4cd2bfd7167716c7f4f",
+          "pick_hash": "ab5d598061b3e05676f39b49ba9bfe0785e1f7584aa0b942d242843116de4177",
           "tip_iso": "2026-12-28T01:00Z"
         },
-        "prev_hash": "36e11281651e845249a96bddbde78dea3d18e1525315d8afa94fec2b06f2b2c5",
-        "seq": 656,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "8f9957912c0d15f3c57f12f6e0b80341cd08bcd09753c16f01275bc73386478c",
+        "seq": 811,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "f0ae3e93150762e27f5e13cd6d4c4b7c606ec6be615cf962c8a717266bfec922",
+        "hash": "546bf2709eb9324d7d967206c8d8adaa30bbcf51d6277809a1eb3e420e5aa9b9",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "b2a3c58b45d80b08e2578da2bdab5f4d91fdbad67b03034169727e50ae9eabf1",
-            "decision_id": 603,
+            "decision_hash": "715ab7f4bac52baeccd63c39947c3aabf5a3a423386d3409bb3c1747b34e0811",
+            "decision_id": 758,
             "event_key": "KXHIGHNY-26DEC27-T53",
             "model_prob": 0.0478,
             "price_usd": 0.0,
@@ -514,21 +514,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "1cd8a712f2f4ff98d55f1fbd8a28bcec9d28223fd15c66ea2948ee40a89b1b41",
+          "pick_hash": "426e372cbf3a8228d2e2c7b5c44632147487ba1a7894f53cc5f1cc840ba05f6a",
           "tip_iso": ""
         },
-        "prev_hash": "508e74a716b81e6d467b9ee696cdd97ed345139187b9f38c892bbad9374cab9e",
-        "seq": 657,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "1fcaebcc06f1b072db7c5fd4003d2963f23e11c1659ad9004032bb11fe308df0",
+        "seq": 812,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "4addd758b3be7eab868d52bb8544d9a201f79efd53d23a9446e85b25356d0690",
+        "hash": "bff2ed82c2d45782c4e9be7cad0631daa93d716e5fd2ba7ab159f727375efc85",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "55a7c582a0d989815739e818e2c9162ce1afb021e23b447b21b89de5cf4111f7",
-            "decision_id": 604,
+            "decision_hash": "73fc727ede3b19d6252e8df26897ea57692ed584d6e1229e579d384ca68d0fc3",
+            "decision_id": 759,
             "event_key": "KXHIGHNY-26DEC27-T46",
             "model_prob": 0.7475,
             "price_usd": 0.16,
@@ -536,21 +536,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "2b93245e643a42615e91917c2e8177d71136cee2fc0a1a4d54b426f527f2b363",
+          "pick_hash": "a054e4626505ac5ac27448efbbd97cff99c86702927099db31dd4f16024c12f4",
           "tip_iso": ""
         },
-        "prev_hash": "f0ae3e93150762e27f5e13cd6d4c4b7c606ec6be615cf962c8a717266bfec922",
-        "seq": 658,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "546bf2709eb9324d7d967206c8d8adaa30bbcf51d6277809a1eb3e420e5aa9b9",
+        "seq": 813,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "c66e5e52b9abf8ca8ed1da2a525dcb72fc5ed2df6f9e5191476b8886b2a75222",
+        "hash": "5376cf23accbf32a79044983a5c109d586c91e9243b1ddc9d427bbe8d30b783c",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "d4ea46bf70428a834838987a47b67804a5a777b0643e02c79f21a2a827eda06a",
-            "decision_id": 605,
+            "decision_hash": "340686a7987ff0ce5dfc64b9e386ee175bd69193be6ea0a42e872042a69863e8",
+            "decision_id": 760,
             "event_key": "KXHIGHNY-26DEC26-T51",
             "model_prob": 0.1587,
             "price_usd": 0.0,
@@ -558,21 +558,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "1f62b191126cb5da7659578ab6d043d5f49b5346614530959c4a7b2fe5aa812d",
+          "pick_hash": "c5d55fb90f1e971511b6afd098520e95d56021dca66d7b26edf1805e9b2a816e",
           "tip_iso": ""
         },
-        "prev_hash": "4addd758b3be7eab868d52bb8544d9a201f79efd53d23a9446e85b25356d0690",
-        "seq": 659,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "bff2ed82c2d45782c4e9be7cad0631daa93d716e5fd2ba7ab159f727375efc85",
+        "seq": 814,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "85d98f65bb3d314e71e775e2f98a2ceae70d39f151fef6347c6f5cf4b28ad860",
+        "hash": "edc8d8c8fea8772704e2fd0d84e07567f384aaf7d6129eef271a3ae684744546",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "3e4b115af11094e5a6770358e770581bd4f49c11c6ed44777ee80c934cdbebd4",
-            "decision_id": 606,
+            "decision_hash": "a6b6c2476699de996163f80a1acad9ff7f16668717d0eddc057b6501a09d17a0",
+            "decision_id": 761,
             "event_key": "KXHIGHNY-26DEC26-T44",
             "model_prob": 0.9088,
             "price_usd": 0.1,
@@ -580,21 +580,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "0a58af829307c934a7c3586aaebd810305abf5ecd73fe1bfd85cb78f25e0554f",
+          "pick_hash": "d3bc27d8f0d40b17b10c1aeee1b29336184ab854faefcf1d6b2af24e9c909736",
           "tip_iso": ""
         },
-        "prev_hash": "c66e5e52b9abf8ca8ed1da2a525dcb72fc5ed2df6f9e5191476b8886b2a75222",
-        "seq": 660,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "5376cf23accbf32a79044983a5c109d586c91e9243b1ddc9d427bbe8d30b783c",
+        "seq": 815,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "3028afc8969d1597eebb1056512a5a8a495baab03b7d9adfb95f47d91780e272",
+        "hash": "8cb660c3eb0a23d14cc50970a5f2d5ee85b3e3ee4d4ac3db16b43cc24238dc37",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "b6c295de0958854d19923e76c17cd49e0a606110eac735258614fb94eda5e3c1",
-            "decision_id": 607,
+            "decision_hash": "dc619d181e9657a98b6fe705402bd3b15aa55007056ce46904cb0274db68c434",
+            "decision_id": 762,
             "event_key": "KXHIGHCHI-26DEC27-T49",
             "model_prob": 0.0478,
             "price_usd": 0.0,
@@ -602,21 +602,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "62ea173903696618f5600566e896239452c767bd0cf571873c0b7ca0398d2f40",
+          "pick_hash": "093767e4239084d5f0b39f58e4bba631ea328f771c4a702997c2c5e80d2e7aa4",
           "tip_iso": ""
         },
-        "prev_hash": "85d98f65bb3d314e71e775e2f98a2ceae70d39f151fef6347c6f5cf4b28ad860",
-        "seq": 661,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "edc8d8c8fea8772704e2fd0d84e07567f384aaf7d6129eef271a3ae684744546",
+        "seq": 816,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "f3f98734dde829bc3faeffc265c93d9c1da4409ad75f08f103c3c7be89ce5a06",
+        "hash": "b867b0a7c7045112f724a29392ef9fdfe4f9acd82bef4a2ff5126787be358293",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "4811efdc3f1034e63179c0a0caa611f7b2036060d44ca191514702f18072753c",
-            "decision_id": 608,
+            "decision_hash": "3815665b6c99945fb48c104776905b49050c421c57ca6d23f477b4dd5a958418",
+            "decision_id": 763,
             "event_key": "KXHIGHCHI-26DEC27-T42",
             "model_prob": 0.7475,
             "price_usd": 0.02,
@@ -624,21 +624,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "55ebe20618689160fbda34fae88ae3cb992df04dc3f2db92064c4cb6a7fd4044",
+          "pick_hash": "7a7e4cef97abe081edc8fadf187397cb664fc2806edae9eccb8014838f0ecc4d",
           "tip_iso": ""
         },
-        "prev_hash": "3028afc8969d1597eebb1056512a5a8a495baab03b7d9adfb95f47d91780e272",
-        "seq": 662,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "8cb660c3eb0a23d14cc50970a5f2d5ee85b3e3ee4d4ac3db16b43cc24238dc37",
+        "seq": 817,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "ea3f37fb1172e7f44bb9b41b97d8a1fb5175e150d72bbefa5fe49ae552c4ab55",
+        "hash": "05d95158b63da43860088f7cdbe3360a8f93fa43c61d23ab85c1ea146b5d74ae",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "979940a74a0207823dad060d00205a5a6d6207847029cce8b83cf62247488e31",
-            "decision_id": 609,
+            "decision_hash": "e4aac58af1b2227a19ec8fcd89d199cca82a9bc577368e833672767cb27c9332",
+            "decision_id": 764,
             "event_key": "KXHIGHCHI-26DEC26-T48",
             "model_prob": 0.0912,
             "price_usd": 0.0,
@@ -646,21 +646,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "05c0ab61287045a0128cc96f02e27e3a2de2b3896515149dc5769c06d3376881",
+          "pick_hash": "ef8c36b6471a8373a39ec1e030fc93037aeafe502973303571dd7ae30456d87c",
           "tip_iso": ""
         },
-        "prev_hash": "f3f98734dde829bc3faeffc265c93d9c1da4409ad75f08f103c3c7be89ce5a06",
-        "seq": 663,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "b867b0a7c7045112f724a29392ef9fdfe4f9acd82bef4a2ff5126787be358293",
+        "seq": 818,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "5275af69a7925d61106f53abc33e4550653fa12a89d01a9c18419024a64f477a",
+        "hash": "8bcc1670223ba4acaf4e1c9371b324a6bef55d091a523b19587f54ef37ff0515",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "fb13f8fc22e14d419df40eb86f2ee5faa73e917ae3fc90e9edc424f1a9a9c84d",
-            "decision_id": 610,
+            "decision_hash": "e0688f56e66d80194052d15bb493db3d33f380bcc60b992daed16fd9d92669f8",
+            "decision_id": 765,
             "event_key": "KXHIGHCHI-26DEC26-T41",
             "model_prob": 0.8413,
             "price_usd": 0.0,
@@ -668,21 +668,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "763b122c5516cf7edc9a3f09f51813d5093f255e58514b7c0a4782b481265940",
+          "pick_hash": "9d8567cb720ce332c552508944edee64cda39046be4f9bdea1fe5358208b23ef",
           "tip_iso": ""
         },
-        "prev_hash": "ea3f37fb1172e7f44bb9b41b97d8a1fb5175e150d72bbefa5fe49ae552c4ab55",
-        "seq": 664,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "05d95158b63da43860088f7cdbe3360a8f93fa43c61d23ab85c1ea146b5d74ae",
+        "seq": 819,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "ceabae342f33f01b440519865d0becdfa171941fdfc8df4ef2c9f1f517a4ab27",
+        "hash": "042316e0127b82860c85f7c8c4672f2d652a225696c0c9833003c54ca4104c48",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "bd5dd5654bf259b1e7d09fc0e8b27ea7cc270fc2d6bdd3c1a2b8491fd4ff2cff",
-            "decision_id": 611,
+            "decision_hash": "85a7e7a3a486592087a142e072a5e0a65803ec48ae7edb5a33ffa27e1718849f",
+            "decision_id": 766,
             "event_key": "KXHIGHLAX-26DEC27-T78",
             "model_prob": 0.0478,
             "price_usd": 0.0,
@@ -690,21 +690,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "1b1b57c0b6dbfb3d40eddd68669a18ac64d8e60603f26a29df05609cf678e2a8",
+          "pick_hash": "c801002daf1f5b08c1c26687d2423f9897527943f9c193e5d59676f1d51d42df",
           "tip_iso": ""
         },
-        "prev_hash": "5275af69a7925d61106f53abc33e4550653fa12a89d01a9c18419024a64f477a",
-        "seq": 665,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "8bcc1670223ba4acaf4e1c9371b324a6bef55d091a523b19587f54ef37ff0515",
+        "seq": 820,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "bd750fae78bab24e22d15cf25429d04d9a6ae6269078d2fc315c4ace0d8e28a4",
+        "hash": "941f9e82dfe6481f510098ea433f1c467c9e81ba9e7a9b3469893d9c1e6965ec",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "157fdf096c257186f4413b78750b89637c268ca416ce061650debb3027162f3e",
-            "decision_id": 612,
+            "decision_hash": "fea7a7f7a55c90912274a6e70fc43e55d0f4f5f36fa6aabad10bb9d4a5b9ea97",
+            "decision_id": 767,
             "event_key": "KXHIGHLAX-26DEC27-T71",
             "model_prob": 0.7475,
             "price_usd": 0.07,
@@ -712,21 +712,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "91a2375644484e00cd646f66f441a8c2732844dcdc9b754023c58ed778015715",
+          "pick_hash": "01d7539547354cedce3276ba5ae8b7e298bd6c07e71aa56c03b8286b29568f41",
           "tip_iso": ""
         },
-        "prev_hash": "ceabae342f33f01b440519865d0becdfa171941fdfc8df4ef2c9f1f517a4ab27",
-        "seq": 666,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "042316e0127b82860c85f7c8c4672f2d652a225696c0c9833003c54ca4104c48",
+        "seq": 821,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "fe97aebe7d45528644dcd2606b81c4f338453bb77e8baf86bfc711f9e56052e6",
+        "hash": "dc8199cd47d03b07f923d1c6eb686cabf96f3973c6cd5af6b60f35cc46ec8c7d",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "6f03b65d01e51bfd04e4142e903a871a0304961297739a2c9ea18a7656109445",
-            "decision_id": 613,
+            "decision_hash": "45fefa94ff03534cc0f7aeda0bdafd6812efc83c22e3d8647c2e327e83932722",
+            "decision_id": 768,
             "event_key": "KXHIGHLAX-26DEC26-T74",
             "model_prob": 0.3694,
             "price_usd": 0.0,
@@ -734,21 +734,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "f27f8b645e0ad360745a2f3bacb4382f00cc52d5e50cc4516b4cab7e6a1b42dc",
+          "pick_hash": "4bf6efe0ad8358181b17605c1a4d15353304247a85768b0231f1573e29cd35a5",
           "tip_iso": ""
         },
-        "prev_hash": "bd750fae78bab24e22d15cf25429d04d9a6ae6269078d2fc315c4ace0d8e28a4",
-        "seq": 667,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "941f9e82dfe6481f510098ea433f1c467c9e81ba9e7a9b3469893d9c1e6965ec",
+        "seq": 822,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "220d88a270a3365ae87c242484bf4a990bb4f2c1d247df0e364d3c18fb81676d",
+        "hash": "b5caa2dd35da515ff1590dbd8956ca9f3cb29d6c5e91e83d63e1baa2c3641f70",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "0209f0db0871cd6addd2a413c6389627b5e4d7fe7cfb704f3e8e7251cb0ae26e",
-            "decision_id": 614,
+            "decision_hash": "19850712a5599f0fca58d176edc28daf3a230fc4c49192626f96e8d40c9eb878",
+            "decision_id": 769,
             "event_key": "KXHIGHLAX-26DEC26-T67",
             "model_prob": 0.9772,
             "price_usd": 0.15,
@@ -756,21 +756,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "4b514936c9ba064025fcfcbd2d90921bc03cae12c699ee8e4211fd5dc7f1f169",
+          "pick_hash": "2047c76e3d420ff5ef121c69d91ed26dc3511e1e65cbd104b4527753b5cb3721",
           "tip_iso": ""
         },
-        "prev_hash": "fe97aebe7d45528644dcd2606b81c4f338453bb77e8baf86bfc711f9e56052e6",
-        "seq": 668,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "dc8199cd47d03b07f923d1c6eb686cabf96f3973c6cd5af6b60f35cc46ec8c7d",
+        "seq": 823,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "f6b2bdf79ff8e43ebc72aaed855bd4d055793b0c99da3ff6d5a560951736b934",
+        "hash": "0e402ee525506c03d4d9d499ebfc34ebeadf15c7ae1d5e0f8e7e1723f1dcd586",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "e4209d9b374c3af7ae143c800d21e72815d79a4ad5194e4b0f3174192fd1f33f",
-            "decision_id": 615,
+            "decision_hash": "5f4af02839c0ef5255ab14940282673f0605deda734ba1248777b47b0715deff",
+            "decision_id": 770,
             "event_key": "KXHIGHAUS-26DEC27-T68",
             "model_prob": 0.9522,
             "price_usd": 0.0,
@@ -778,21 +778,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "0967785a722a3d2ce22a7e0e0ac06abd4f699705bad7dff1c65a0a03e0dc526d",
+          "pick_hash": "16ba1a30a9d61acede07c2b1418fa00ac48916724e5b201e5642517a50da8ea1",
           "tip_iso": ""
         },
-        "prev_hash": "220d88a270a3365ae87c242484bf4a990bb4f2c1d247df0e364d3c18fb81676d",
-        "seq": 669,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "b5caa2dd35da515ff1590dbd8956ca9f3cb29d6c5e91e83d63e1baa2c3641f70",
+        "seq": 824,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "7ecd2724413254accedbfcd68a29feb29bd6713a52917482cba885437d6d65b3",
+        "hash": "98ca176ba0d2e3894b645f34fee0220462125001ea80a5c4a82d4f6c57a86126",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "9e102fa0d5e8fa04ea6ec8e59c5fe45a4a6636b2945cc025362b428189337cc0",
-            "decision_id": 616,
+            "decision_hash": "a16d9b6d0fef5a701ac65e6ab495021f02f5939aabb3b025b79efad467da14e6",
+            "decision_id": 771,
             "event_key": "KXHIGHAUS-26DEC27-T61",
             "model_prob": 1.0,
             "price_usd": 0.0,
@@ -800,21 +800,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "ee75c6b61d487e4b4a4ea35e5ce020de7ec1f2a4267055b5b6a96e1ed066255b",
+          "pick_hash": "1e95c47da981e347389b531d2bf2a34712de5ecdc431250923fcd8236ff99b9d",
           "tip_iso": ""
         },
-        "prev_hash": "f6b2bdf79ff8e43ebc72aaed855bd4d055793b0c99da3ff6d5a560951736b934",
-        "seq": 670,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "0e402ee525506c03d4d9d499ebfc34ebeadf15c7ae1d5e0f8e7e1723f1dcd586",
+        "seq": 825,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "f727a70a3d20e7fafec1d78b223c4e514605508df52857641b031b565e079d0b",
+        "hash": "f44fe51b9191eb2689db331a64a6e4ed99c4a914ac64972c6ed96d8c0341997d",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "954f36def0fecf101d52a378fd4eccab7ab20669d523e5f3f3922f95eaa7224e",
-            "decision_id": 617,
+            "decision_hash": "be24189fbb80176f4478c288d7d91b619349344609502710848b32af537bf8b5",
+            "decision_id": 772,
             "event_key": "KXHIGHAUS-26DEC26-T78",
             "model_prob": 0.0478,
             "price_usd": 0.0,
@@ -822,21 +822,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "c5ff389798a501ab3c611ffaed84d7188c18c6eb8514c2fb138471ca95627f0f",
+          "pick_hash": "b0de5ed098a734e11e52c6df49b66a108499c6919fc842b5c5893f9891b9fc2e",
           "tip_iso": ""
         },
-        "prev_hash": "7ecd2724413254accedbfcd68a29feb29bd6713a52917482cba885437d6d65b3",
-        "seq": 671,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "98ca176ba0d2e3894b645f34fee0220462125001ea80a5c4a82d4f6c57a86126",
+        "seq": 826,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "9efc7408ebee393b884a2f0c783b61ffc10684a5bc4e804a7e37552701a9be54",
+        "hash": "c71ffff70600b3d1f8448ad7050a8815a6c56a3f9e2405ca00d63f2a8fbe6788",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "8d8a885bb656832781c66a1d13b9138d4844c75835f74f6ef262d0557a6a621c",
-            "decision_id": 618,
+            "decision_hash": "55751d2f2957f9285f3ea3415f28bcbd7f0534d898f1b8ea2cab1046470d44bc",
+            "decision_id": 773,
             "event_key": "KXHIGHAUS-26DEC26-T71",
             "model_prob": 0.7475,
             "price_usd": 0.19,
@@ -844,21 +844,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "c5537a66dc5f390e2272013f2d67995db6ba51e51f57449625da2c71e9951997",
+          "pick_hash": "f06fca6034a5257600686c736aeee8fd36ad8bb67c4750a3cf0e2a035f27cd04",
           "tip_iso": ""
         },
-        "prev_hash": "f727a70a3d20e7fafec1d78b223c4e514605508df52857641b031b565e079d0b",
-        "seq": 672,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "f44fe51b9191eb2689db331a64a6e4ed99c4a914ac64972c6ed96d8c0341997d",
+        "seq": 827,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "d81681e450af907e7fa6ef0a669dda0b8970a086be646710c31f82699f335899",
+        "hash": "87bde99e59eae2c90e695a20cf2a444b26bdc944fa5ec29c8ec03d65b35e4e78",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "69236b6162eaeda104ceaca670ab89e2bb55fbd7da5c0621e06cce3f33176c24",
-            "decision_id": 619,
+            "decision_hash": "ebacf64cedf0fe96157b8b9cc5c0af9ccf4685499cf41ebce5b46b11efe49b3c",
+            "decision_id": 774,
             "event_key": "KXHIGHDEN-26DEC27-T54",
             "model_prob": 0.1587,
             "price_usd": 0.11,
@@ -866,21 +866,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "bf84f42c80c82a70fafaa49e870c47a99758f5636d356e6de963680c301c4e1d",
+          "pick_hash": "7a156cd18314430dc463ccc4a1267ce520cba83d49e4b743617903901334e041",
           "tip_iso": ""
         },
-        "prev_hash": "9efc7408ebee393b884a2f0c783b61ffc10684a5bc4e804a7e37552701a9be54",
-        "seq": 673,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "c71ffff70600b3d1f8448ad7050a8815a6c56a3f9e2405ca00d63f2a8fbe6788",
+        "seq": 828,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "d69465db9150a0f8a7a6af5a58b19799b1e5e0bf678c6d9f4f1299e0e71a5912",
+        "hash": "f6da1bb82fdd608a17b6bf03f63c4eaa09e135765ab45e01be31277abf2315d2",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "14d6e32ee38404874acfa15ac32f07153c940426f5ccd66ba6e6ec98195e1a32",
-            "decision_id": 620,
+            "decision_hash": "a133aa0a3394316af059d17236e718c787a32256bd75c25993521411e2d63ea2",
+            "decision_id": 775,
             "event_key": "KXHIGHDEN-26DEC27-T47",
             "model_prob": 0.9088,
             "price_usd": 0.0,
@@ -888,21 +888,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "cd481a16cee995accdaa967464571295429d40c4d4a3915a41a57a39e27ddad5",
+          "pick_hash": "a2fa09b1da63de61a34d0b4c0674c74a9fc607f3283b6325d3d27db6d21260bd",
           "tip_iso": ""
         },
-        "prev_hash": "d81681e450af907e7fa6ef0a669dda0b8970a086be646710c31f82699f335899",
-        "seq": 674,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "87bde99e59eae2c90e695a20cf2a444b26bdc944fa5ec29c8ec03d65b35e4e78",
+        "seq": 829,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "f9a18ad8eee37dbce6f65853b370201487b249c1dc54b8a60422dfc4f36043eb",
+        "hash": "164606c1cb48cccf8786419de605cc8d185f7ecc791322c7c53348cbac9e30cc",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "4fc7fd3313ce30cc68843f771475677d2268eea65622038a0ebd84805ed74aef",
-            "decision_id": 621,
+            "decision_hash": "b40a30d1448c5ba1434697b1ffb3c071fcab53f6b43c952aa8bc02ca39e26c3d",
+            "decision_id": 776,
             "event_key": "KXHIGHDEN-26DEC26-T51",
             "model_prob": 0.5,
             "price_usd": 0.0,
@@ -910,21 +910,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "43ac96fc458db27a02128274a8faaf1da96c2cff63c123b100125d32f184ab36",
+          "pick_hash": "6992798ca988f990e09443293004d19deb4d70ef10925efca1c65a1504516bde",
           "tip_iso": ""
         },
-        "prev_hash": "d69465db9150a0f8a7a6af5a58b19799b1e5e0bf678c6d9f4f1299e0e71a5912",
-        "seq": 675,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "f6da1bb82fdd608a17b6bf03f63c4eaa09e135765ab45e01be31277abf2315d2",
+        "seq": 830,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "e7e19e6e40456350406d445909fe6a2d91b2eedca62e67df052c8b1e0a03d638",
+        "hash": "0514c084afc71ebc96b080444a2bd822e1dca28ded85e5de5006868cc84630a1",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "0d6242c54a814856a10a87875d4fceaa87540a14428e147baf4c29451266c2ec",
-            "decision_id": 622,
+            "decision_hash": "ba4442f8e4693286e1932fb6a1f67a6ed9c2687eee9a7af6d2463400ebd1b052",
+            "decision_id": 777,
             "event_key": "KXHIGHDEN-26DEC26-T44",
             "model_prob": 0.9902,
             "price_usd": 0.0,
@@ -932,21 +932,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "bcbe1969af50752dbbea2dca629d3f01eb7a9d412b9f6c5aba31efb0445585f8",
+          "pick_hash": "e483a02decd2705409336f568589a6c7e38ec677fd163ec36f61e81d1fbc4791",
           "tip_iso": ""
         },
-        "prev_hash": "f9a18ad8eee37dbce6f65853b370201487b249c1dc54b8a60422dfc4f36043eb",
-        "seq": 676,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "164606c1cb48cccf8786419de605cc8d185f7ecc791322c7c53348cbac9e30cc",
+        "seq": 831,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "964d39c4f31eb3a3c8ee4c1bf7471a386b772feaa3fe9f06b56f26c52fb0a5ba",
+        "hash": "e6c6c4a8da9ac7df54214fa9fa375b422cd6eb05cf441d01026afb7fc325d571",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "040c5203dbcda62fc325f77ab95494407f5b6d38188cf8b9f0dfde89b9857784",
-            "decision_id": 623,
+            "decision_hash": "d3f8667753b9f85a5e24018fff0f98690cb5b73ffe33bc2c0536fa0ee6d2e983",
+            "decision_id": 778,
             "event_key": "KXHIGHPHIL-26DEC27-T53",
             "model_prob": 0.0912,
             "price_usd": 0.0,
@@ -954,21 +954,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "fdd61a3d4c2b3435acba8ef47c05481f6bd93218e22599909d93d8793d206e1b",
+          "pick_hash": "21f60b79c1e51a652a61096c7b7888e325591a359706a742037f827d67ab2950",
           "tip_iso": ""
         },
-        "prev_hash": "e7e19e6e40456350406d445909fe6a2d91b2eedca62e67df052c8b1e0a03d638",
-        "seq": 677,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "0514c084afc71ebc96b080444a2bd822e1dca28ded85e5de5006868cc84630a1",
+        "seq": 832,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "e6cdbe9db30f57ff1008109b3feb94d054b157c7bf6e720a8659ecfcbd7d07b2",
+        "hash": "3ade07baa4c9562930b510618a3ce47153def47aab84368be468a6a321459ff6",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "61db58fb8533f9537fcd638519feb17553766ba2164ed63b8bcc43269f0f62a6",
-            "decision_id": 624,
+            "decision_hash": "5a9bf52a5780dc3a13d4e094fb1c996be75c9cbe4ac21698109aa01e91923057",
+            "decision_id": 779,
             "event_key": "KXHIGHPHIL-26DEC27-T46",
             "model_prob": 0.8413,
             "price_usd": 0.06,
@@ -976,21 +976,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "c87454ac5237ef086c77ab160fc45d5ea01b742bd9e22e60f3224e27a0a4f6e7",
+          "pick_hash": "8fdbd6d3fffdd181876c55f9a3e60e936fcedd1953120cee59be5bfecca5174e",
           "tip_iso": ""
         },
-        "prev_hash": "964d39c4f31eb3a3c8ee4c1bf7471a386b772feaa3fe9f06b56f26c52fb0a5ba",
-        "seq": 678,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "e6c6c4a8da9ac7df54214fa9fa375b422cd6eb05cf441d01026afb7fc325d571",
+        "seq": 833,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "99e59b8db2994cf770b2fbbcf089aac149e2aeed0a2204d96712fd141e4ce548",
+        "hash": "440181252998cf7e7d30e2f101589fe9acbb2863ad23a0569660f5ab8c298058",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "4e231c21f34c406fc011356ceb381145eaaa52f7f608c2d73725badf4427c48e",
-            "decision_id": 625,
+            "decision_hash": "3ce551a0ba8da89cb4524ea0869deff0f679a83fd6756a26e77e6e49a5861a9f",
+            "decision_id": 780,
             "event_key": "KXHIGHPHIL-26DEC26-T51",
             "model_prob": 0.2525,
             "price_usd": 0.01,
@@ -998,21 +998,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "437e65b1e9901f4fcccba05c7e59bd7606bd5d07168aadf1bf56bfe8e8b30f1f",
+          "pick_hash": "8214448e7d1dbcceadc2982585d4c54ff128090e4b67485d1af2c3d1a580cad4",
           "tip_iso": ""
         },
-        "prev_hash": "e6cdbe9db30f57ff1008109b3feb94d054b157c7bf6e720a8659ecfcbd7d07b2",
-        "seq": 679,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "3ade07baa4c9562930b510618a3ce47153def47aab84368be468a6a321459ff6",
+        "seq": 834,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "f0415b64cc8bd4ebee224fe927cb52caf06fe8b6762fdcb8e1cab182308375ac",
+        "hash": "19cfa654aec32e72936e1f57e5db4ccf5bccd1db0aebfede6aaedc724c343f99",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "66a04c93b8a83440b4016228d205a56bcea5d6be36c74cffc8625d45d9e8e0a6",
-            "decision_id": 626,
+            "decision_hash": "5a124c3d6fe7508175b27666009df105888220b0b5e904d8f6acd34ec7aac6dc",
+            "decision_id": 781,
             "event_key": "KXHIGHPHIL-26DEC26-T44",
             "model_prob": 0.9522,
             "price_usd": 0.0,
@@ -1020,21 +1020,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "5fbe1802902f5d370b9050b0df876106fc262e75ed3e30b3e34f0b445f572dfa",
+          "pick_hash": "0bc525caa25f9ff94c42255f5e59754f55a7c581b4196d584031bd88c2d7a0db",
           "tip_iso": ""
         },
-        "prev_hash": "99e59b8db2994cf770b2fbbcf089aac149e2aeed0a2204d96712fd141e4ce548",
-        "seq": 680,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "440181252998cf7e7d30e2f101589fe9acbb2863ad23a0569660f5ab8c298058",
+        "seq": 835,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "0cd396f844c6ce4403f48bb59da495c7c9ab3729829243ae02853f66d231b96b",
+        "hash": "919f6069e9ae806011a785bc50a9da95b355f8c19359a448498abc18783781f1",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "ff7d31350ef6fa66205399565a1259ee5fcb3ebb37df697936146575c519ccf1",
-            "decision_id": 627,
+            "decision_hash": "56b49e0ceed0aadb23a36b3119ca27bbd7f910c94ff05bf00f7a2965fc6e62f8",
+            "decision_id": 782,
             "event_key": "KXHIGHMIA-26DEC27-T83",
             "model_prob": 0.0912,
             "price_usd": 0.0,
@@ -1042,21 +1042,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "6961e035202cd8ec86c4673a822622ca41e7dee06a72cc9e6e62f0853588d8ac",
+          "pick_hash": "f54bda59343e3f80b7f4a55d411b470f5325d5fcf35f92a7ee0e71fbdc5f6c47",
           "tip_iso": ""
         },
-        "prev_hash": "f0415b64cc8bd4ebee224fe927cb52caf06fe8b6762fdcb8e1cab182308375ac",
-        "seq": 681,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "19cfa654aec32e72936e1f57e5db4ccf5bccd1db0aebfede6aaedc724c343f99",
+        "seq": 836,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "179e2489c6033a99e6d60d789882df149eeb6ebfaf83b2995f088796e0982045",
+        "hash": "d6baa3ef0adcc020c563ed7a7687430278b110ad8f71718bdb44ec69f1e105ef",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "dd26ff9beafea2c063d4747892335ae1488dd000096ed817e712eb5d2fdba68a",
-            "decision_id": 628,
+            "decision_hash": "15a9e58ab8f88a5f87cc742f4c5a43361d37c4d004a8317cfbfae23c31ee68cb",
+            "decision_id": 783,
             "event_key": "KXHIGHMIA-26DEC27-T76",
             "model_prob": 0.8413,
             "price_usd": 0.0,
@@ -1064,21 +1064,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "c4ba0a5d1b61efae5701f8e0d8b4e07066122455d4eaf2009ad715d3b9a28e40",
+          "pick_hash": "8fc67109772de26236ccc1c8dd5897961fdd668f211d8d8b5eebf3e970034e80",
           "tip_iso": ""
         },
-        "prev_hash": "0cd396f844c6ce4403f48bb59da495c7c9ab3729829243ae02853f66d231b96b",
-        "seq": 682,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "919f6069e9ae806011a785bc50a9da95b355f8c19359a448498abc18783781f1",
+        "seq": 837,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "98f338fcd7becb9a19ecddad58997793fe24b9fb38467a43b3d9b350ba220c2e",
+        "hash": "e4be3e11636ee236e0db792cb173abeb589f20b4c03eca4fe0ee1b59f8180d12",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "9eb47e2e5a260cf2d6c71dba390eb0ee041827f1eb09a0c3bd44f9a6d2bf00b2",
-            "decision_id": 629,
+            "decision_hash": "17385dd222a097784b865bfa5e43ecd66e8702dd45af7364c6650163b5e2569c",
+            "decision_id": 784,
             "event_key": "KXHIGHMIA-26DEC26-T80",
             "model_prob": 0.3694,
             "price_usd": 0.0,
@@ -1086,21 +1086,21 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "f2b03e0dff5221b876608fbfccc26de09eaaa6d4e351a40253052ffd486cd6ea",
+          "pick_hash": "db88fe15268ab9010b5383c35319c6c6c0657cbaef7c8bb245116fd14437f15b",
           "tip_iso": ""
         },
-        "prev_hash": "179e2489c6033a99e6d60d789882df149eeb6ebfaf83b2995f088796e0982045",
-        "seq": 683,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "d6baa3ef0adcc020c563ed7a7687430278b110ad8f71718bdb44ec69f1e105ef",
+        "seq": 838,
+        "ts": "2026-12-26T21:34:16Z"
       },
       {
-        "hash": "184516cd4c04569a5e1d887419488eacc7880b9cd608cb1a50a0d5fae9890101",
+        "hash": "9ab229bb29a7f40bbfabbd51b7a9b6abb7f505b5f586f370f9f07c8c3dfd45c9",
         "kind": "PICK_PUBLISHED",
         "payload": {
           "pick": {
             "contracts": 0,
-            "decision_hash": "0299df7012bc0720a3ddef4e6cec567a8eae53c770de6f0aded9907ee1cbbb0c",
-            "decision_id": 630,
+            "decision_hash": "4c186c6d8582161dcf34bd231b57b4f9df8a72f4694d63f0f6d8d9f05fdcfd0f",
+            "decision_id": 785,
             "event_key": "KXHIGHMIA-26DEC26-T73",
             "model_prob": 0.9772,
             "price_usd": 0.0,
@@ -1108,15 +1108,15 @@
             "strategy_id": "STRAT-WEATHER-REV",
             "units": 0
           },
-          "pick_hash": "e3380f3f181c2943c64f20b20053a476e0c049c4d1b8c4a167a101b25afc8c8c",
+          "pick_hash": "3a72592477b200073feb2a2ba0dd0ce37778231d81e1bbd58f8f6ec450290e3d",
           "tip_iso": ""
         },
-        "prev_hash": "98f338fcd7becb9a19ecddad58997793fe24b9fb38467a43b3d9b350ba220c2e",
-        "seq": 684,
-        "ts": "2026-12-26T21:31:01Z"
+        "prev_hash": "e4be3e11636ee236e0db792cb173abeb589f20b4c03eca4fe0ee1b59f8180d12",
+        "seq": 839,
+        "ts": "2026-12-26T21:34:16Z"
       }
     ],
-    "message": "chain intact: 685 entries",
+    "message": "chain intact: 840 entries",
     "valid": true
   },
   "limitations": [
@@ -1229,7 +1229,7 @@
         "estimator_B_margin": 6.167753014784751,
         "headline_disagreement": 0.08214961773108731,
         "market_anchor": {
-          "blended_prob": 0.5241413632750846,
+          "blended_prob": 0.4831964828733214,
           "logloss_market": 0.62,
           "logloss_model": 0.65,
           "weight_on_market": 0.5118110050220394,
@@ -1243,13 +1243,13 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "885d92792a9b831bbbd62a28f0c88139bafbe20205b2d666ca9c5ea724c6cb04",
+      "ledger_pick_hash": "28bbee492eff38d99e6d85e171ad4b7dbb90c3a9bb01048fb761db5f6eaab553",
       "luck": {
         "away": null,
         "home": null
       },
-      "market_home_price": 0.34,
-      "model_prob_home": 0.5241,
+      "market_home_price": 0.26,
+      "model_prob_home": 0.4832,
       "resolution": null,
       "rest_travel": {
         "away": {
@@ -1326,7 +1326,7 @@
       "event_key": "NBA|2026-12-26|IND@UTAH",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "4f817a65a85b4c6aa6c225e4ed7200bccb472ecf962cfa955691265a9bbedbf0",
+      "ledger_pick_hash": "65e31e3ddf0ea8890fc0866008c54d7c950e585fd8aa323dc6f401bbd5f0c1a4",
       "luck": {
         "away": null,
         "home": null
@@ -1409,7 +1409,7 @@
       "event_key": "NBA|2026-12-26|NO@BKN",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "dbc8ed9fa6d6e326c65c38b4de9be5697c6f23c28cf1e6538a84893c7ef91a3b",
+      "ledger_pick_hash": "e83659259560575d16ccfd9eacf3ea0e4952d36f82025ad33bdd568e9c58d17f",
       "luck": {
         "away": null,
         "home": null
@@ -1492,7 +1492,7 @@
       "event_key": "NBA|2026-12-27|TOR@ORL",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "ea5d06341699fe9b2d409aeb1a057c8dc5ce233e4583cfa80691cf20a1a7b882",
+      "ledger_pick_hash": "495aa32010a21e4583b73ae49707647244111dfe8da4d7123bd8a08f2c724969",
       "luck": {
         "away": null,
         "home": null
@@ -1575,7 +1575,7 @@
       "event_key": "NBA|2026-12-27|DET@CHI",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "2ad4747518756b706a08afd0033c15a28d69e25d979a273bfe96c677d6d8fbe4",
+      "ledger_pick_hash": "a69b8f5d6d98b270d340ed49c66d93d8986a173a29ef2afd902252db0fa64f8a",
       "luck": {
         "away": null,
         "home": null
@@ -1658,7 +1658,7 @@
       "event_key": "NBA|2026-12-27|PHX@DAL",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "bbe5a6a630906d6ef9f0045fd31f95188e9aa24cd91752786c9ca76836ce0e51",
+      "ledger_pick_hash": "7dd6d473abad5f7d6c30845f1968f6d2835d68eb5ba07e4d4026973f9703f8d4",
       "luck": {
         "away": null,
         "home": null
@@ -1741,7 +1741,7 @@
       "event_key": "NBA|2026-12-27|MEM@LAC",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "c6af4753c63543bf5f25b6078b32d95ca6f1733e08958b83d4bb0cfeeda5d0dc",
+      "ledger_pick_hash": "fcb73dcb51d4901146370ded2e1365d5964be3e5879d3f3f2e00f08b5ba2afc5",
       "luck": {
         "away": null,
         "home": null
@@ -1824,7 +1824,7 @@
       "event_key": "NBA|2026-12-27|OKC@HOU",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "0592026b30ff8e2d5dec7d55631e5ffabea860198dd532b14519d8c8d03fb5eb",
+      "ledger_pick_hash": "f4572f01d1adebd3f3ab93866b4d9526098278fd3852f2a6220cd5f3732c4768",
       "luck": {
         "away": 1.462,
         "home": null
@@ -1893,7 +1893,7 @@
         "estimator_B_margin": 6.73894408990266,
         "headline_disagreement": 0.0031511982398193528,
         "market_anchor": {
-          "blended_prob": 0.7322872416073058,
+          "blended_prob": 0.722051021506865,
           "logloss_market": 0.62,
           "logloss_model": 0.65,
           "weight_on_market": 0.5118110050220394,
@@ -1907,13 +1907,13 @@
       "event_key": "NBA|2026-12-27|CHA@MIA",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "fe94318668d02aa95caeb2d507c0c22f50e8def06c2b266d077fdb278e73110b",
+      "ledger_pick_hash": "8b987ff910469da037ca05b2d621f4a9743db5ae5e4277ce684a86e4570f432f",
       "luck": {
         "away": null,
         "home": null
       },
-      "market_home_price": 0.77,
-      "model_prob_home": 0.7323,
+      "market_home_price": 0.75,
+      "model_prob_home": 0.7221,
       "resolution": null,
       "rest_travel": {
         "away": {
@@ -1990,7 +1990,7 @@
       "event_key": "NBA|2026-12-27|BKN@NY",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "c9899a9c088d8cf42788ab354fbcee94be64c5d7f1938d516a578893c508ad26",
+      "ledger_pick_hash": "9f181933f922cef0dea3461790bacffc06298651d9e240ced6cbc04128c574fd",
       "luck": {
         "away": null,
         "home": null
@@ -2073,7 +2073,7 @@
       "event_key": "NBA|2026-12-27|MIL@ORL",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "138b9c9b9c6d1c76833352b2645f88c335c9ba49446adc3ff4eb7f99ed0b2a5f",
+      "ledger_pick_hash": "233ce79f2da52e6607d1b707b5d154ecea3fe6f45342ce6d3b03b0e05adb1652",
       "luck": {
         "away": null,
         "home": null
@@ -2156,7 +2156,7 @@
       "event_key": "NBA|2026-12-27|UTAH@SAC",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "6f6b6e8829a2096068d1975585b869b385e5442288bc01e1d99da42094b1907e",
+      "ledger_pick_hash": "8d54ae0e0c4c2c532cdf03930a94c1fda6a01d15df4568302d6fced496a5fd78",
       "luck": {
         "away": null,
         "home": null
@@ -2239,7 +2239,7 @@
       "event_key": "NBA|2026-12-28|POR@DET",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "0a437d7ee2547916f48c3d234935ddef26265bf1b50b3e9ab40569e23f569ca2",
+      "ledger_pick_hash": "9056410c569dd07eeac1aa72419c35cdbf099329ea76601261c49e656db9d93a",
       "luck": {
         "away": null,
         "home": null
@@ -2322,7 +2322,7 @@
       "event_key": "NBA|2026-12-28|ATL@SA",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "2af37f2a1059773827e8371b06c59db88f0eebd919b2288387593d0b21b9b4e0",
+      "ledger_pick_hash": "153b1ba883b53f6820dedc841929a0479bbd5adbd4eb46fad8ca73688af9a92e",
       "luck": {
         "away": null,
         "home": null
@@ -2405,7 +2405,7 @@
       "event_key": "NBA|2026-12-28|IND@DEN",
       "home_edge_points": 2.8,
       "home_win_rate": 1.0,
-      "ledger_pick_hash": "9fc8347c1a3e1a2dd89a593d5c6c2baeec1c3bae8ecea4cd2bfd7167716c7f4f",
+      "ledger_pick_hash": "ab5d598061b3e05676f39b49ba9bfe0785e1f7584aa0b942d242843116de4177",
       "luck": {
         "away": null,
         "home": 1.092
@@ -2629,7 +2629,7 @@
       "subtitle": "Ryan Kalkbrenner: 5+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-5",
-      "yes_price_usd": 0.12
+      "yes_price_usd": 0.33
     },
     {
       "away_code": "CHA",
@@ -2663,7 +2663,7 @@
       "subtitle": "Ryan Kalkbrenner: 10+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-10",
-      "yes_price_usd": 0.02
+      "yes_price_usd": 0.05
     },
     {
       "away_code": "CHA",
@@ -2680,7 +2680,7 @@
       "subtitle": "Naz Reid: 25+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-25",
-      "yes_price_usd": 0.3
+      "yes_price_usd": 0.27
     },
     {
       "away_code": "CHA",
@@ -2697,7 +2697,7 @@
       "subtitle": "Naz Reid: 20+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-20",
-      "yes_price_usd": 0.66
+      "yes_price_usd": 0.65
     },
     {
       "away_code": "CHA",
@@ -2714,7 +2714,7 @@
       "subtitle": "Naz Reid: 15+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHANREID0-15",
-      "yes_price_usd": 0.89
+      "yes_price_usd": 0.92
     },
     {
       "away_code": "CHA",
@@ -2748,7 +2748,7 @@
       "subtitle": "Dennis Schr\u00f6der: 20+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-20",
-      "yes_price_usd": 0.53
+      "yes_price_usd": 0.52
     },
     {
       "away_code": "CHA",
@@ -2799,7 +2799,7 @@
       "subtitle": "Brandon Miller: 30+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHABMILLER24-30",
-      "yes_price_usd": 0.21
+      "yes_price_usd": 0.18
     },
     {
       "away_code": "CHA",
@@ -2816,7 +2816,7 @@
       "subtitle": "Brandon Miller: 25+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHABMILLER24-25",
-      "yes_price_usd": 0.48
+      "yes_price_usd": 0.47
     },
     {
       "away_code": "CHA",
@@ -2833,7 +2833,7 @@
       "subtitle": "Brandon Miller: 20+",
       "team": "CHA",
       "ticker": "KXNBAPTS-26DEC26CHAATL-CHABMILLER24-20",
-      "yes_price_usd": 0.78
+      "yes_price_usd": 0.77
     },
     {
       "away_code": "CHA",
@@ -2867,7 +2867,7 @@
       "subtitle": "Onyeka Okongwu: 25+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-25",
-      "yes_price_usd": 0.09
+      "yes_price_usd": 0.25
     },
     {
       "away_code": "CHA",
@@ -2884,7 +2884,7 @@
       "subtitle": "Onyeka Okongwu: 20+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-20",
-      "yes_price_usd": 0.4
+      "yes_price_usd": 0.65
     },
     {
       "away_code": "CHA",
@@ -2901,7 +2901,7 @@
       "subtitle": "Onyeka Okongwu: 15+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-15",
-      "yes_price_usd": 0.88
+      "yes_price_usd": 0.95
     },
     {
       "away_code": "CHA",
@@ -2918,7 +2918,7 @@
       "subtitle": "Onyeka Okongwu: 10+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-10",
-      "yes_price_usd": 0.99
+      "yes_price_usd": 0.0
     },
     {
       "away_code": "CHA",
@@ -2935,7 +2935,7 @@
       "subtitle": "Nickeil Alexander-Walker: 30+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-30",
-      "yes_price_usd": 0.09
+      "yes_price_usd": 0.07
     },
     {
       "away_code": "CHA",
@@ -2952,7 +2952,7 @@
       "subtitle": "Nickeil Alexander-Walker: 25+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-25",
-      "yes_price_usd": 0.27
+      "yes_price_usd": 0.23
     },
     {
       "away_code": "CHA",
@@ -2969,7 +2969,7 @@
       "subtitle": "Nickeil Alexander-Walker: 20+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-20",
-      "yes_price_usd": 0.6
+      "yes_price_usd": 0.53
     },
     {
       "away_code": "CHA",
@@ -2986,7 +2986,7 @@
       "subtitle": "Nickeil Alexander-Walker: 15+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-15",
-      "yes_price_usd": 0.89
+      "yes_price_usd": 0.86
     },
     {
       "away_code": "CHA",
@@ -3003,7 +3003,7 @@
       "subtitle": "Luguentz Dort: 20+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLLDORT0-20",
-      "yes_price_usd": 0.3
+      "yes_price_usd": 0.26
     },
     {
       "away_code": "CHA",
@@ -3020,7 +3020,7 @@
       "subtitle": "Luguentz Dort: 15+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLLDORT0-15",
-      "yes_price_usd": 0.74
+      "yes_price_usd": 0.72
     },
     {
       "away_code": "CHA",
@@ -3071,7 +3071,7 @@
       "subtitle": "Kingston Flemings: 15+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-15",
-      "yes_price_usd": 0.44
+      "yes_price_usd": 0.42
     },
     {
       "away_code": "CHA",
@@ -3105,7 +3105,7 @@
       "subtitle": "Dyson Daniels: 20+",
       "team": "ATL",
       "ticker": "KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-20",
-      "yes_price_usd": 0.57
+      "yes_price_usd": 0.55
     },
     {
       "away_code": "CHA",
@@ -3411,7 +3411,7 @@
       "subtitle": "Naz Reid: 4+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHANREID0-4",
-      "yes_price_usd": 0.97
+      "yes_price_usd": 0.98
     },
     {
       "away_code": "CHA",
@@ -3445,7 +3445,7 @@
       "subtitle": "Ryan Kalkbrenner: 6+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-6",
-      "yes_price_usd": 0.45
+      "yes_price_usd": 0.43
     },
     {
       "away_code": "CHA",
@@ -3513,7 +3513,7 @@
       "subtitle": "Naz Reid: 8+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHANREID0-8",
-      "yes_price_usd": 0.52
+      "yes_price_usd": 0.61
     },
     {
       "away_code": "CHA",
@@ -3530,7 +3530,7 @@
       "subtitle": "Naz Reid: 6+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHANREID0-6",
-      "yes_price_usd": 0.8
+      "yes_price_usd": 0.88
     },
     {
       "away_code": "CHA",
@@ -3547,7 +3547,7 @@
       "subtitle": "Naz Reid: 14+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHANREID0-14",
-      "yes_price_usd": 0.01
+      "yes_price_usd": 0.02
     },
     {
       "away_code": "CHA",
@@ -3564,7 +3564,7 @@
       "subtitle": "Naz Reid: 12+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHANREID0-12",
-      "yes_price_usd": 0.04
+      "yes_price_usd": 0.09
     },
     {
       "away_code": "CHA",
@@ -3581,7 +3581,7 @@
       "subtitle": "Naz Reid: 10+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHANREID0-10",
-      "yes_price_usd": 0.19
+      "yes_price_usd": 0.27
     },
     {
       "away_code": "CHA",
@@ -3649,7 +3649,7 @@
       "subtitle": "Dennis Schr\u00f6der: 2+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-2",
-      "yes_price_usd": 0.78
+      "yes_price_usd": 0.77
     },
     {
       "away_code": "CHA",
@@ -3666,7 +3666,7 @@
       "subtitle": "Brandon Miller: 8+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHABMILLER24-8",
-      "yes_price_usd": 0.06
+      "yes_price_usd": 0.05
     },
     {
       "away_code": "CHA",
@@ -3683,7 +3683,7 @@
       "subtitle": "Brandon Miller: 6+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHABMILLER24-6",
-      "yes_price_usd": 0.16
+      "yes_price_usd": 0.24
     },
     {
       "away_code": "CHA",
@@ -3700,7 +3700,7 @@
       "subtitle": "Brandon Miller: 4+",
       "team": "CHA",
       "ticker": "KXNBAREB-26DEC26CHAATL-CHABMILLER24-4",
-      "yes_price_usd": 0.71
+      "yes_price_usd": 0.65
     },
     {
       "away_code": "CHA",
@@ -3734,7 +3734,7 @@
       "subtitle": "Onyeka Okongwu: 8+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-8",
-      "yes_price_usd": 0.53
+      "yes_price_usd": 0.48
     },
     {
       "away_code": "CHA",
@@ -3751,7 +3751,7 @@
       "subtitle": "Onyeka Okongwu: 6+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-6",
-      "yes_price_usd": 0.87
+      "yes_price_usd": 0.84
     },
     {
       "away_code": "CHA",
@@ -3802,7 +3802,7 @@
       "subtitle": "Onyeka Okongwu: 10+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-10",
-      "yes_price_usd": 0.16
+      "yes_price_usd": 0.2
     },
     {
       "away_code": "CHA",
@@ -3819,7 +3819,7 @@
       "subtitle": "Nickeil Alexander-Walker: 8+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-8",
-      "yes_price_usd": 0.03
+      "yes_price_usd": 0.02
     },
     {
       "away_code": "CHA",
@@ -3836,7 +3836,7 @@
       "subtitle": "Nickeil Alexander-Walker: 6+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-6",
-      "yes_price_usd": 0.01
+      "yes_price_usd": 0.1
     },
     {
       "away_code": "CHA",
@@ -3853,7 +3853,7 @@
       "subtitle": "Nickeil Alexander-Walker: 4+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-4",
-      "yes_price_usd": 0.54
+      "yes_price_usd": 0.47
     },
     {
       "away_code": "CHA",
@@ -3904,7 +3904,7 @@
       "subtitle": "Luguentz Dort: 6+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLLDORT0-6",
-      "yes_price_usd": 0.07
+      "yes_price_usd": 0.06
     },
     {
       "away_code": "CHA",
@@ -3921,7 +3921,7 @@
       "subtitle": "Luguentz Dort: 4+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLLDORT0-4",
-      "yes_price_usd": 0.36
+      "yes_price_usd": 0.32
     },
     {
       "away_code": "CHA",
@@ -3938,7 +3938,7 @@
       "subtitle": "Luguentz Dort: 2+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLLDORT0-2",
-      "yes_price_usd": 0.84
+      "yes_price_usd": 0.82
     },
     {
       "away_code": "CHA",
@@ -3989,7 +3989,7 @@
       "subtitle": "Kingston Flemings: 4+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-4",
-      "yes_price_usd": 0.1
+      "yes_price_usd": 0.11
     },
     {
       "away_code": "CHA",
@@ -4006,7 +4006,7 @@
       "subtitle": "Kingston Flemings: 2+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-2",
-      "yes_price_usd": 0.55
+      "yes_price_usd": 0.53
     },
     {
       "away_code": "CHA",
@@ -4074,7 +4074,7 @@
       "subtitle": "Dyson Daniels: 12+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-12",
-      "yes_price_usd": 0.63
+      "yes_price_usd": 0.65
     },
     {
       "away_code": "CHA",
@@ -4142,7 +4142,7 @@
       "subtitle": "Corey Kispert: 4+",
       "team": "ATL",
       "ticker": "KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-4",
-      "yes_price_usd": 0.19
+      "yes_price_usd": 0.2
     },
     {
       "away_code": "CHA",
@@ -4261,7 +4261,7 @@
       "subtitle": "Ryan Kalkbrenner: 6+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-6",
-      "yes_price_usd": 0.03
+      "yes_price_usd": 0.04
     },
     {
       "away_code": "CHA",
@@ -4278,7 +4278,7 @@
       "subtitle": "Ryan Kalkbrenner: 4+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-4",
-      "yes_price_usd": 0.25
+      "yes_price_usd": 0.23
     },
     {
       "away_code": "CHA",
@@ -4295,7 +4295,7 @@
       "subtitle": "Ryan Kalkbrenner: 2+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-2",
-      "yes_price_usd": 0.96
+      "yes_price_usd": 0.99
     },
     {
       "away_code": "CHA",
@@ -4312,7 +4312,7 @@
       "subtitle": "Naz Reid: 6+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHANREID0-6",
-      "yes_price_usd": 0.18
+      "yes_price_usd": 0.17
     },
     {
       "away_code": "CHA",
@@ -4329,7 +4329,7 @@
       "subtitle": "Naz Reid: 4+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHANREID0-4",
-      "yes_price_usd": 0.78
+      "yes_price_usd": 0.77
     },
     {
       "away_code": "CHA",
@@ -4363,7 +4363,7 @@
       "subtitle": "Dennis Schr\u00f6der: 8+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-8",
-      "yes_price_usd": 0.06
+      "yes_price_usd": 0.05
     },
     {
       "away_code": "CHA",
@@ -4380,7 +4380,7 @@
       "subtitle": "Dennis Schr\u00f6der: 6+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-6",
-      "yes_price_usd": 0.24
+      "yes_price_usd": 0.23
     },
     {
       "away_code": "CHA",
@@ -4397,7 +4397,7 @@
       "subtitle": "Dennis Schr\u00f6der: 4+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-4",
-      "yes_price_usd": 0.67
+      "yes_price_usd": 0.65
     },
     {
       "away_code": "CHA",
@@ -4431,7 +4431,7 @@
       "subtitle": "Brandon Miller: 8+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHABMILLER24-8",
-      "yes_price_usd": 0.04
+      "yes_price_usd": 0.05
     },
     {
       "away_code": "CHA",
@@ -4465,7 +4465,7 @@
       "subtitle": "Brandon Miller: 4+",
       "team": "CHA",
       "ticker": "KXNBAAST-26DEC26CHAATL-CHABMILLER24-4",
-      "yes_price_usd": 0.85
+      "yes_price_usd": 0.84
     },
     {
       "away_code": "CHA",
@@ -4516,7 +4516,7 @@
       "subtitle": "Onyeka Okongwu: 4+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-4",
-      "yes_price_usd": 0.15
+      "yes_price_usd": 0.14
     },
     {
       "away_code": "CHA",
@@ -4533,7 +4533,7 @@
       "subtitle": "Onyeka Okongwu: 2+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-2",
-      "yes_price_usd": 0.77
+      "yes_price_usd": 0.76
     },
     {
       "away_code": "CHA",
@@ -4550,7 +4550,7 @@
       "subtitle": "Nickeil Alexander-Walker: 6+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-6",
-      "yes_price_usd": 0.19
+      "yes_price_usd": 0.17
     },
     {
       "away_code": "CHA",
@@ -4567,7 +4567,7 @@
       "subtitle": "Nickeil Alexander-Walker: 4+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-4",
-      "yes_price_usd": 0.76
+      "yes_price_usd": 0.75
     },
     {
       "away_code": "CHA",
@@ -4618,7 +4618,7 @@
       "subtitle": "Luguentz Dort: 4+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLLDORT0-4",
-      "yes_price_usd": 0.02
+      "yes_price_usd": 0.01
     },
     {
       "away_code": "CHA",
@@ -4635,7 +4635,7 @@
       "subtitle": "Luguentz Dort: 2+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLLDORT0-2",
-      "yes_price_usd": 0.2
+      "yes_price_usd": 0.19
     },
     {
       "away_code": "CHA",
@@ -4652,7 +4652,7 @@
       "subtitle": "Kingston Flemings: 8+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-8",
-      "yes_price_usd": 0.9
+      "yes_price_usd": 0.95
     },
     {
       "away_code": "CHA",
@@ -4703,7 +4703,7 @@
       "subtitle": "Kingston Flemings: 10+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-10",
-      "yes_price_usd": 0.56
+      "yes_price_usd": 0.67
     },
     {
       "away_code": "CHA",
@@ -4720,7 +4720,7 @@
       "subtitle": "Dyson Daniels: 8+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-8",
-      "yes_price_usd": 0.42
+      "yes_price_usd": 0.38
     },
     {
       "away_code": "CHA",
@@ -4737,7 +4737,7 @@
       "subtitle": "Dyson Daniels: 6+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-6",
-      "yes_price_usd": 0.81
+      "yes_price_usd": 0.79
     },
     {
       "away_code": "CHA",
@@ -4771,7 +4771,7 @@
       "subtitle": "Dyson Daniels: 10+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-10",
-      "yes_price_usd": 0.15
+      "yes_price_usd": 0.13
     },
     {
       "away_code": "CHA",
@@ -4805,7 +4805,7 @@
       "subtitle": "Corey Kispert: 4+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-4",
-      "yes_price_usd": 0.01
+      "yes_price_usd": 0.04
     },
     {
       "away_code": "CHA",
@@ -4822,7 +4822,7 @@
       "subtitle": "Corey Kispert: 2+",
       "team": "ATL",
       "ticker": "KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-2",
-      "yes_price_usd": 0.4
+      "yes_price_usd": 0.54
     },
     {
       "away_code": "CHA",
@@ -5145,7 +5145,7 @@
       "subtitle": "Brandon Miller: 6+",
       "team": "CHA",
       "ticker": "KXNBA3PT-26DEC26CHAATL-CHABMILLER24-6",
-      "yes_price_usd": 0.03
+      "yes_price_usd": 0.02
     },
     {
       "away_code": "CHA",
@@ -5162,7 +5162,7 @@
       "subtitle": "Naz Reid: 5+",
       "team": "CHA",
       "ticker": "KXNBA3PT-26DEC26CHAATL-CHANREID0-5",
-      "yes_price_usd": 0.15
+      "yes_price_usd": 0.13
     },
     {
       "away_code": "CHA",
@@ -5179,7 +5179,7 @@
       "subtitle": "Naz Reid: 4+",
       "team": "CHA",
       "ticker": "KXNBA3PT-26DEC26CHAATL-CHANREID0-4",
-      "yes_price_usd": 0.35
+      "yes_price_usd": 0.33
     },
     {
       "away_code": "CHA",
@@ -5196,7 +5196,7 @@
       "subtitle": "Naz Reid: 3+",
       "team": "CHA",
       "ticker": "KXNBA3PT-26DEC26CHAATL-CHANREID0-3",
-      "yes_price_usd": 0.67
+      "yes_price_usd": 0.65
     },
     {
       "away_code": "CHA",
@@ -5366,7 +5366,7 @@
       "subtitle": "Brandon Miller: 3+",
       "team": "CHA",
       "ticker": "KXNBA3PT-26DEC26CHAATL-CHABMILLER24-3",
-      "yes_price_usd": 0.46
+      "yes_price_usd": 0.44
     },
     {
       "away_code": "CHA",
@@ -5383,7 +5383,7 @@
       "subtitle": "Brandon Miller: 2+",
       "team": "CHA",
       "ticker": "KXNBA3PT-26DEC26CHAATL-CHABMILLER24-2",
-      "yes_price_usd": 0.78
+      "yes_price_usd": 0.77
     },
     {
       "away_code": "CHA",
@@ -5417,7 +5417,7 @@
       "subtitle": "Onyeka Okongwu: 5+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-5",
-      "yes_price_usd": 0.1
+      "yes_price_usd": 0.11
     },
     {
       "away_code": "CHA",
@@ -5434,7 +5434,7 @@
       "subtitle": "Onyeka Okongwu: 4+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-4",
-      "yes_price_usd": 0.11
+      "yes_price_usd": 0.3
     },
     {
       "away_code": "CHA",
@@ -5451,7 +5451,7 @@
       "subtitle": "Onyeka Okongwu: 3+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-3",
-      "yes_price_usd": 0.3
+      "yes_price_usd": 0.63
     },
     {
       "away_code": "CHA",
@@ -5468,7 +5468,7 @@
       "subtitle": "Onyeka Okongwu: 2+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-2",
-      "yes_price_usd": 0.67
+      "yes_price_usd": 0.99
     },
     {
       "away_code": "CHA",
@@ -5502,7 +5502,7 @@
       "subtitle": "Nickeil Alexander-Walker: 6+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-6",
-      "yes_price_usd": 0.03
+      "yes_price_usd": 0.02
     },
     {
       "away_code": "CHA",
@@ -5519,7 +5519,7 @@
       "subtitle": "Nickeil Alexander-Walker: 5+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-5",
-      "yes_price_usd": 0.08
+      "yes_price_usd": 0.07
     },
     {
       "away_code": "CHA",
@@ -5536,7 +5536,7 @@
       "subtitle": "Nickeil Alexander-Walker: 4+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-4",
-      "yes_price_usd": 0.22
+      "yes_price_usd": 0.21
     },
     {
       "away_code": "CHA",
@@ -5553,7 +5553,7 @@
       "subtitle": "Nickeil Alexander-Walker: 3+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-3",
-      "yes_price_usd": 0.46
+      "yes_price_usd": 0.43
     },
     {
       "away_code": "CHA",
@@ -5570,7 +5570,7 @@
       "subtitle": "Nickeil Alexander-Walker: 2+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-2",
-      "yes_price_usd": 0.72
+      "yes_price_usd": 0.73
     },
     {
       "away_code": "CHA",
@@ -5604,7 +5604,7 @@
       "subtitle": "Luguentz Dort: 4+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLLDORT0-4",
-      "yes_price_usd": 0.28
+      "yes_price_usd": 0.27
     },
     {
       "away_code": "CHA",
@@ -5621,7 +5621,7 @@
       "subtitle": "Luguentz Dort: 3+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLLDORT0-3",
-      "yes_price_usd": 0.64
+      "yes_price_usd": 0.62
     },
     {
       "away_code": "CHA",
@@ -5706,7 +5706,7 @@
       "subtitle": "Kingston Flemings: 2+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-2",
-      "yes_price_usd": 0.06
+      "yes_price_usd": 0.07
     },
     {
       "away_code": "CHA",
@@ -5723,7 +5723,7 @@
       "subtitle": "Kingston Flemings: 1+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-1",
-      "yes_price_usd": 0.34
+      "yes_price_usd": 0.33
     },
     {
       "away_code": "CHA",
@@ -5757,7 +5757,7 @@
       "subtitle": "Corey Kispert: 4+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-4",
-      "yes_price_usd": 0.02
+      "yes_price_usd": 0.03
     },
     {
       "away_code": "CHA",
@@ -5774,7 +5774,7 @@
       "subtitle": "Corey Kispert: 3+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-3",
-      "yes_price_usd": 0.08
+      "yes_price_usd": 0.09
     },
     {
       "away_code": "CHA",
@@ -5808,7 +5808,7 @@
       "subtitle": "Corey Kispert: 1+",
       "team": "ATL",
       "ticker": "KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-1",
-      "yes_price_usd": 0.56
+      "yes_price_usd": 0.57
     },
     {
       "away_code": "CHA",
@@ -9871,7 +9871,7 @@
       "subtitle": "Immanuel Quickley: 3+",
       "team": "TOR",
       "ticker": "KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-3",
-      "yes_price_usd": 0.0
+      "yes_price_usd": 0.01
     },
     {
       "away_code": "TOR",
@@ -12115,7 +12115,7 @@
       "subtitle": "Daniss Jenkins: 15+",
       "team": "DET",
       "ticker": "KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-15",
-      "yes_price_usd": 0.01
+      "yes_price_usd": 0.0
     },
     {
       "away_code": "DET",
@@ -12761,7 +12761,7 @@
       "subtitle": "John Collins: 6+",
       "team": "DET",
       "ticker": "KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-6",
-      "yes_price_usd": 0.0
+      "yes_price_usd": 0.01
     },
     {
       "away_code": "DET",
@@ -16399,7 +16399,7 @@
       "subtitle": "Dejounte Murray: 15+",
       "team": "PHX",
       "ticker": "KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-15",
-      "yes_price_usd": 0.45
+      "yes_price_usd": 0.0
     },
     {
       "away_code": "PHX",
@@ -17215,7 +17215,7 @@
       "subtitle": "Dejounte Murray: 4+",
       "team": "PHX",
       "ticker": "KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-4",
-      "yes_price_usd": 0.01
+      "yes_price_usd": 0.0
     },
     {
       "away_code": "PHX",
@@ -18439,7 +18439,7 @@
       "subtitle": "Santi Aldama: 2+",
       "team": "DAL",
       "ticker": "KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-2",
-      "yes_price_usd": 0.0
+      "yes_price_usd": 0.01
     },
     {
       "away_code": "PHX",
@@ -18456,7 +18456,7 @@
       "subtitle": "Santi Aldama: 1+",
       "team": "DAL",
       "ticker": "KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-1",
-      "yes_price_usd": 0.0
+      "yes_price_usd": 0.01
     },
     {
       "away_code": "PHX",
@@ -19799,7 +19799,7 @@
       "subtitle": "Jordan Goodwin: 2+",
       "team": "PHX",
       "ticker": "KXNBASTL-26DEC26PHXDAL-PHXJGOODWIN23-2",
-      "yes_price_usd": 0.0
+      "yes_price_usd": 0.01
     },
     {
       "away_code": "PHX",
@@ -21074,7 +21074,7 @@
       "subtitle": "Cedric Coward: 20+",
       "team": "MEM",
       "ticker": "KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-20",
-      "yes_price_usd": 0.0
+      "yes_price_usd": 0.01
     },
     {
       "away_code": "MEM",
@@ -24730,10 +24730,10 @@
           "gamelogs_fetched": 60,
           "players_matched": 66,
           "prior_season_fetched": 53,
-          "props_modeled": 115,
+          "props_modeled": 112,
           "rosters_fetched": 10,
           "skipped_injured": 0,
-          "skipped_no_price": 1135
+          "skipped_no_price": 1138
         },
         "parsed": 1845,
         "series_counts": {
@@ -24767,33 +24767,33 @@
       "weather_markets": 28
     },
     "http_status": 200,
-    "retrieved_at": "2026-12-26T21:31:00Z",
-    "sha256": "78f846048786f2b73a3961a2336773e10292f1f76ef40ae316b5307552289017",
+    "retrieved_at": "2026-12-26T21:34:15Z",
+    "sha256": "9eedf30bec07ae0124f288d6597ddfbc3cba92762d5bc0327e7c5efc80e652e5",
     "source_class": "UNOFFICIAL_FLAGGED_ESPN",
     "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
   },
   "report_rows": [
     {
       "decision": "CONSIDERED_NO_TRADE",
-      "edge": 0.1841,
+      "edge": -0.2232,
       "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 7,
+      "gates_passed": 6,
       "gates_total": 10,
-      "id": 473,
-      "market_price_usd": 0.34,
-      "model_prob": 0.5241,
-      "selection": "Atlanta Hawks (YES)",
+      "id": 631,
+      "market_price_usd": 0.74,
+      "model_prob": 0.5168,
+      "selection": "Charlotte Hornets (NO)",
       "strategy_id": "STRAT-FULLGAME-SIM",
       "units": 0
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0441,
+      "edge": -0.2041,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 474,
-      "market_price_usd": 0.09,
+      "id": 632,
+      "market_price_usd": 0.25,
       "model_prob": 0.0459,
       "selection": "Onyeka Okongwu OVER 24.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24801,12 +24801,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.2017,
+      "edge": -0.4517,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 475,
-      "market_price_usd": 0.4,
+      "id": 633,
+      "market_price_usd": 0.65,
       "model_prob": 0.1983,
       "selection": "Onyeka Okongwu OVER 19.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24814,12 +24814,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.3837,
+      "edge": -0.4537,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 476,
-      "market_price_usd": 0.88,
+      "id": 634,
+      "market_price_usd": 0.95,
       "model_prob": 0.4963,
       "selection": "Onyeka Okongwu OVER 14.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24827,12 +24827,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0452,
+      "edge": 0.0048,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 477,
-      "market_price_usd": 0.53,
+      "id": 635,
+      "market_price_usd": 0.48,
       "model_prob": 0.4848,
       "selection": "Onyeka Okongwu OVER 7.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24840,12 +24840,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1626,
+      "edge": -0.1326,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 478,
-      "market_price_usd": 0.87,
+      "id": 636,
+      "market_price_usd": 0.84,
       "model_prob": 0.7074,
       "selection": "Onyeka Okongwu OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24857,7 +24857,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 479,
+      "id": 637,
       "market_price_usd": 0.96,
       "model_prob": 0.8707,
       "selection": "Onyeka Okongwu OVER 3.5",
@@ -24870,7 +24870,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 480,
+      "id": 638,
       "market_price_usd": 0.06,
       "model_prob": 0.1139,
       "selection": "Onyeka Okongwu OVER 11.5",
@@ -24879,12 +24879,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.107,
+      "edge": 0.067,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 481,
-      "market_price_usd": 0.16,
+      "id": 639,
+      "market_price_usd": 0.2,
       "model_prob": 0.267,
       "selection": "Onyeka Okongwu OVER 9.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24892,12 +24892,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2172,
+      "edge": 0.2272,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 482,
-      "market_price_usd": 0.15,
+      "id": 640,
+      "market_price_usd": 0.14,
       "model_prob": 0.3672,
       "selection": "Onyeka Okongwu OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24905,12 +24905,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.033,
+      "edge": -0.023,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 483,
-      "market_price_usd": 0.77,
+      "id": 641,
+      "market_price_usd": 0.76,
       "model_prob": 0.737,
       "selection": "Onyeka Okongwu OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24918,12 +24918,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.007,
+      "edge": -0.017,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 484,
-      "market_price_usd": 0.1,
+      "id": 642,
+      "market_price_usd": 0.11,
       "model_prob": 0.093,
       "selection": "Onyeka Okongwu OVER 4.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24931,12 +24931,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.0986,
+      "edge": -0.0914,
       "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 7,
+      "gates_passed": 6,
       "gates_total": 10,
-      "id": 485,
-      "market_price_usd": 0.11,
+      "id": 643,
+      "market_price_usd": 0.3,
       "model_prob": 0.2086,
       "selection": "Onyeka Okongwu OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24944,12 +24944,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.0822,
+      "edge": -0.2478,
       "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 7,
+      "gates_passed": 6,
       "gates_total": 10,
-      "id": 486,
-      "market_price_usd": 0.3,
+      "id": 644,
+      "market_price_usd": 0.63,
       "model_prob": 0.3822,
       "selection": "Onyeka Okongwu OVER 2.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24957,25 +24957,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0861,
+      "edge": -0.0439,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 487,
-      "market_price_usd": 0.67,
-      "model_prob": 0.5839,
-      "selection": "Onyeka Okongwu OVER 1.5",
-      "strategy_id": "STRAT-PROP-9OF10",
-      "units": 0
-    },
-    {
-      "decision": "REJECTED",
-      "edge": -0.0739,
-      "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 6,
-      "gates_total": 10,
-      "id": 488,
-      "market_price_usd": 0.3,
+      "id": 645,
+      "market_price_usd": 0.27,
       "model_prob": 0.2261,
       "selection": "Naz Reid OVER 24.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24983,12 +24970,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.222,
+      "edge": -0.212,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 489,
-      "market_price_usd": 0.66,
+      "id": 646,
+      "market_price_usd": 0.65,
       "model_prob": 0.438,
       "selection": "Naz Reid OVER 19.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -24996,12 +24983,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.2202,
+      "edge": -0.2502,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 490,
-      "market_price_usd": 0.89,
+      "id": 647,
+      "market_price_usd": 0.92,
       "model_prob": 0.6698,
       "selection": "Naz Reid OVER 14.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25009,25 +24996,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0697,
+      "edge": 0.0021,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 491,
-      "market_price_usd": 0.97,
-      "model_prob": 0.9003,
-      "selection": "Naz Reid OVER 3.5",
-      "strategy_id": "STRAT-PROP-9OF10",
-      "units": 0
-    },
-    {
-      "decision": "REJECTED",
-      "edge": 0.0921,
-      "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 7,
-      "gates_total": 10,
-      "id": 492,
-      "market_price_usd": 0.52,
+      "id": 648,
+      "market_price_usd": 0.61,
       "model_prob": 0.6121,
       "selection": "Naz Reid OVER 7.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25035,12 +25009,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0165,
+      "edge": -0.0965,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 493,
-      "market_price_usd": 0.8,
+      "id": 649,
+      "market_price_usd": 0.88,
       "model_prob": 0.7835,
       "selection": "Naz Reid OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25048,12 +25022,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.1978,
+      "edge": 0.1478,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 494,
-      "market_price_usd": 0.04,
+      "id": 650,
+      "market_price_usd": 0.09,
       "model_prob": 0.2378,
       "selection": "Naz Reid OVER 11.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25061,12 +25035,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2252,
+      "edge": 0.1452,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 495,
-      "market_price_usd": 0.19,
+      "id": 651,
+      "market_price_usd": 0.27,
       "model_prob": 0.4152,
       "selection": "Naz Reid OVER 9.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25074,12 +25048,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.144,
+      "edge": -0.134,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 496,
-      "market_price_usd": 0.18,
+      "id": 652,
+      "market_price_usd": 0.17,
       "model_prob": 0.036,
       "selection": "Naz Reid OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25087,12 +25061,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.4794,
+      "edge": -0.4694,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 497,
-      "market_price_usd": 0.78,
+      "id": 653,
+      "market_price_usd": 0.77,
       "model_prob": 0.3006,
       "selection": "Naz Reid OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25100,12 +25074,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0197,
+      "edge": 0.0003,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 498,
-      "market_price_usd": 0.15,
+      "id": 654,
+      "market_price_usd": 0.13,
       "model_prob": 0.1303,
       "selection": "Naz Reid OVER 4.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25113,12 +25087,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0558,
+      "edge": -0.0358,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 499,
-      "market_price_usd": 0.35,
+      "id": 655,
+      "market_price_usd": 0.33,
       "model_prob": 0.2942,
       "selection": "Naz Reid OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25126,12 +25100,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1529,
+      "edge": -0.1329,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 500,
-      "market_price_usd": 0.67,
+      "id": 656,
+      "market_price_usd": 0.65,
       "model_prob": 0.5171,
       "selection": "Naz Reid OVER 2.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25139,12 +25113,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0954,
+      "edge": -0.0654,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 501,
-      "market_price_usd": 0.21,
+      "id": 657,
+      "market_price_usd": 0.18,
       "model_prob": 0.1146,
       "selection": "Brandon Miller OVER 29.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25152,12 +25126,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.2035,
+      "edge": -0.1935,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 502,
-      "market_price_usd": 0.48,
+      "id": 658,
+      "market_price_usd": 0.47,
       "model_prob": 0.2765,
       "selection": "Brandon Miller OVER 24.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25165,12 +25139,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.2736,
+      "edge": -0.2636,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 503,
-      "market_price_usd": 0.78,
+      "id": 659,
+      "market_price_usd": 0.77,
       "model_prob": 0.5064,
       "selection": "Brandon Miller OVER 19.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25182,7 +25156,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 504,
+      "id": 660,
       "market_price_usd": 0.96,
       "model_prob": 0.734,
       "selection": "Brandon Miller OVER 14.5",
@@ -25191,12 +25165,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.1269,
+      "edge": 0.1369,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 505,
-      "market_price_usd": 0.06,
+      "id": 661,
+      "market_price_usd": 0.05,
       "model_prob": 0.1869,
       "selection": "Brandon Miller OVER 7.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25204,12 +25178,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2284,
+      "edge": 0.1484,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 506,
-      "market_price_usd": 0.16,
+      "id": 662,
+      "market_price_usd": 0.24,
       "model_prob": 0.3884,
       "selection": "Brandon Miller OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25217,12 +25191,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0836,
+      "edge": -0.0236,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 507,
-      "market_price_usd": 0.71,
+      "id": 663,
+      "market_price_usd": 0.65,
       "model_prob": 0.6264,
       "selection": "Brandon Miller OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25230,12 +25204,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0394,
+      "edge": -0.0494,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 508,
-      "market_price_usd": 0.04,
+      "id": 664,
+      "market_price_usd": 0.05,
       "model_prob": 0.0006,
       "selection": "Brandon Miller OVER 7.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25247,7 +25221,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 509,
+      "id": 665,
       "market_price_usd": 0.28,
       "model_prob": 0.0392,
       "selection": "Brandon Miller OVER 5.5",
@@ -25256,27 +25230,14 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.4543,
+      "edge": -0.4443,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 510,
-      "market_price_usd": 0.85,
+      "id": 666,
+      "market_price_usd": 0.84,
       "model_prob": 0.3957,
       "selection": "Brandon Miller OVER 3.5",
-      "strategy_id": "STRAT-PROP-9OF10",
-      "units": 0
-    },
-    {
-      "decision": "REJECTED",
-      "edge": -0.0241,
-      "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 6,
-      "gates_total": 10,
-      "id": 511,
-      "market_price_usd": 0.03,
-      "model_prob": 0.0059,
-      "selection": "Brandon Miller OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
       "units": 0
     },
@@ -25286,7 +25247,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 512,
+      "id": 667,
       "market_price_usd": 0.09,
       "model_prob": 0.0578,
       "selection": "Brandon Miller OVER 4.5",
@@ -25299,7 +25260,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 513,
+      "id": 668,
       "market_price_usd": 0.22,
       "model_prob": 0.2645,
       "selection": "Brandon Miller OVER 3.5",
@@ -25308,12 +25269,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.1634,
+      "edge": 0.1834,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 514,
-      "market_price_usd": 0.46,
+      "id": 669,
+      "market_price_usd": 0.44,
       "model_prob": 0.6234,
       "selection": "Brandon Miller OVER 2.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25321,12 +25282,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.1159,
+      "edge": 0.1259,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 515,
-      "market_price_usd": 0.78,
+      "id": 670,
+      "market_price_usd": 0.77,
       "model_prob": 0.8959,
       "selection": "Brandon Miller OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25334,12 +25295,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.5176,
+      "edge": -0.5076,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 516,
-      "market_price_usd": 0.53,
+      "id": 671,
+      "market_price_usd": 0.52,
       "model_prob": 0.0124,
       "selection": "Dennis Schroder OVER 19.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25351,7 +25312,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 517,
+      "id": 672,
       "market_price_usd": 0.92,
       "model_prob": 0.0928,
       "selection": "Dennis Schroder OVER 14.5",
@@ -25364,7 +25325,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 518,
+      "id": 673,
       "market_price_usd": 0.21,
       "model_prob": 0.2762,
       "selection": "Dennis Schroder OVER 3.5",
@@ -25373,12 +25334,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1204,
+      "edge": -0.1104,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 519,
-      "market_price_usd": 0.78,
+      "id": 674,
+      "market_price_usd": 0.77,
       "model_prob": 0.6596,
       "selection": "Dennis Schroder OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25386,12 +25347,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0572,
+      "edge": -0.0472,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 520,
-      "market_price_usd": 0.06,
+      "id": 675,
+      "market_price_usd": 0.05,
       "model_prob": 0.0028,
       "selection": "Dennis Schroder OVER 7.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25399,12 +25360,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1607,
+      "edge": -0.1507,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 521,
-      "market_price_usd": 0.24,
+      "id": 676,
+      "market_price_usd": 0.23,
       "model_prob": 0.0793,
       "selection": "Dennis Schroder OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25412,12 +25373,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1917,
+      "edge": -0.1717,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 522,
-      "market_price_usd": 0.67,
+      "id": 677,
+      "market_price_usd": 0.65,
       "model_prob": 0.4783,
       "selection": "Dennis Schroder OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25429,7 +25390,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 523,
+      "id": 678,
       "market_price_usd": 0.14,
       "model_prob": 0.0003,
       "selection": "Dennis Schroder OVER 4.5",
@@ -25442,7 +25403,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 524,
+      "id": 679,
       "market_price_usd": 0.47,
       "model_prob": 0.0058,
       "selection": "Dennis Schroder OVER 3.5",
@@ -25451,12 +25412,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.0058,
+      "edge": 0.0258,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 525,
-      "market_price_usd": 0.09,
+      "id": 680,
+      "market_price_usd": 0.07,
       "model_prob": 0.0958,
       "selection": "Nickeil Alexander-Walker OVER 29.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25464,12 +25425,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.043,
+      "edge": 0.083,
       "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 6,
+      "gates_passed": 7,
       "gates_total": 10,
-      "id": 526,
-      "market_price_usd": 0.27,
+      "id": 681,
+      "market_price_usd": 0.23,
       "model_prob": 0.313,
       "selection": "Nickeil Alexander-Walker OVER 24.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25477,12 +25438,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.0296,
+      "edge": 0.0996,
       "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 6,
+      "gates_passed": 7,
       "gates_total": 10,
-      "id": 527,
-      "market_price_usd": 0.6,
+      "id": 682,
+      "market_price_usd": 0.53,
       "model_prob": 0.6296,
       "selection": "Nickeil Alexander-Walker OVER 19.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25490,12 +25451,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0153,
+      "edge": 0.0147,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 528,
-      "market_price_usd": 0.89,
+      "id": 683,
+      "market_price_usd": 0.86,
       "model_prob": 0.8747,
       "selection": "Nickeil Alexander-Walker OVER 14.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25503,25 +25464,25 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0107,
+      "edge": 0.0564,
       "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 6,
+      "gates_passed": 7,
       "gates_total": 10,
-      "id": 529,
-      "market_price_usd": 0.03,
-      "model_prob": 0.0193,
-      "selection": "Nickeil Alexander-Walker OVER 7.5",
+      "id": 684,
+      "market_price_usd": 0.1,
+      "model_prob": 0.1564,
+      "selection": "Nickeil Alexander-Walker OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
       "units": 0
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0203,
+      "edge": 0.0497,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 530,
-      "market_price_usd": 0.54,
+      "id": 685,
+      "market_price_usd": 0.47,
       "model_prob": 0.5197,
       "selection": "Nickeil Alexander-Walker OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25533,7 +25494,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 531,
+      "id": 686,
       "market_price_usd": 0.96,
       "model_prob": 0.8662,
       "selection": "Nickeil Alexander-Walker OVER 1.5",
@@ -25542,12 +25503,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1298,
+      "edge": -0.1098,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 532,
-      "market_price_usd": 0.19,
+      "id": 687,
+      "market_price_usd": 0.17,
       "model_prob": 0.0602,
       "selection": "Nickeil Alexander-Walker OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25555,12 +25516,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.2884,
+      "edge": -0.2784,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 533,
-      "market_price_usd": 0.76,
+      "id": 688,
+      "market_price_usd": 0.75,
       "model_prob": 0.4716,
       "selection": "Nickeil Alexander-Walker OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25568,25 +25529,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.0339,
-      "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 6,
-      "gates_total": 10,
-      "id": 534,
-      "market_price_usd": 0.03,
-      "model_prob": 0.0639,
-      "selection": "Nickeil Alexander-Walker OVER 5.5",
-      "strategy_id": "STRAT-PROP-9OF10",
-      "units": 0
-    },
-    {
-      "decision": "REJECTED",
-      "edge": 0.1251,
+      "edge": 0.1351,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 535,
-      "market_price_usd": 0.08,
+      "id": 689,
+      "market_price_usd": 0.07,
       "model_prob": 0.2051,
       "selection": "Nickeil Alexander-Walker OVER 4.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25594,12 +25542,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2306,
+      "edge": 0.2406,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 536,
-      "market_price_usd": 0.22,
+      "id": 690,
+      "market_price_usd": 0.21,
       "model_prob": 0.4506,
       "selection": "Nickeil Alexander-Walker OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25607,12 +25555,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2575,
+      "edge": 0.2875,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 537,
-      "market_price_usd": 0.46,
+      "id": 691,
+      "market_price_usd": 0.43,
       "model_prob": 0.7175,
       "selection": "Nickeil Alexander-Walker OVER 2.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25620,12 +25568,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.1788,
+      "edge": 0.1688,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 538,
-      "market_price_usd": 0.72,
+      "id": 692,
+      "market_price_usd": 0.73,
       "model_prob": 0.8988,
       "selection": "Nickeil Alexander-Walker OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25637,7 +25585,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 539,
+      "id": 693,
       "market_price_usd": 0.1,
       "model_prob": 0.0957,
       "selection": "Kingston Flemings OVER 19.5",
@@ -25646,12 +25594,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1171,
+      "edge": -0.0971,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 540,
-      "market_price_usd": 0.44,
+      "id": 694,
+      "market_price_usd": 0.42,
       "model_prob": 0.3229,
       "selection": "Kingston Flemings OVER 14.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25663,7 +25611,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 541,
+      "id": 695,
       "market_price_usd": 0.93,
       "model_prob": 0.6508,
       "selection": "Kingston Flemings OVER 9.5",
@@ -25672,12 +25620,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.4509,
+      "edge": 0.4409,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 542,
-      "market_price_usd": 0.1,
+      "id": 696,
+      "market_price_usd": 0.11,
       "model_prob": 0.5509,
       "selection": "Kingston Flemings OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25685,12 +25633,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.3089,
+      "edge": 0.3289,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 543,
-      "market_price_usd": 0.55,
+      "id": 697,
+      "market_price_usd": 0.53,
       "model_prob": 0.8589,
       "selection": "Kingston Flemings OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25698,12 +25646,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.4964,
+      "edge": -0.5464,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 544,
-      "market_price_usd": 0.9,
+      "id": 698,
+      "market_price_usd": 0.95,
       "model_prob": 0.4036,
       "selection": "Kingston Flemings OVER 7.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25711,12 +25659,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.3217,
+      "edge": -0.4317,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 545,
-      "market_price_usd": 0.56,
+      "id": 699,
+      "market_price_usd": 0.67,
       "model_prob": 0.2383,
       "selection": "Kingston Flemings OVER 9.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25724,12 +25672,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.1838,
+      "edge": 0.1738,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 546,
-      "market_price_usd": 0.06,
+      "id": 700,
+      "market_price_usd": 0.07,
       "model_prob": 0.2438,
       "selection": "Kingston Flemings OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25737,12 +25685,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.3453,
+      "edge": 0.3553,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 547,
-      "market_price_usd": 0.34,
+      "id": 701,
+      "market_price_usd": 0.33,
       "model_prob": 0.6853,
       "selection": "Kingston Flemings OVER 0.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25750,12 +25698,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.5137,
+      "edge": -0.4937,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 548,
-      "market_price_usd": 0.57,
+      "id": 702,
+      "market_price_usd": 0.55,
       "model_prob": 0.0563,
       "selection": "Dyson Daniels OVER 19.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25763,12 +25711,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.5037,
+      "edge": -0.5237,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 549,
-      "market_price_usd": 0.63,
+      "id": 703,
+      "market_price_usd": 0.65,
       "model_prob": 0.1263,
       "selection": "Dyson Daniels OVER 11.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25780,7 +25728,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 550,
+      "id": 704,
       "market_price_usd": 0.9,
       "model_prob": 0.3068,
       "selection": "Dyson Daniels OVER 9.5",
@@ -25789,12 +25737,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.171,
+      "edge": -0.131,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 551,
-      "market_price_usd": 0.42,
+      "id": 705,
+      "market_price_usd": 0.38,
       "model_prob": 0.249,
       "selection": "Dyson Daniels OVER 7.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25802,12 +25750,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.2548,
+      "edge": -0.2348,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 552,
-      "market_price_usd": 0.81,
+      "id": 706,
+      "market_price_usd": 0.79,
       "model_prob": 0.5552,
       "selection": "Dyson Daniels OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25815,12 +25763,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0824,
+      "edge": -0.0624,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 553,
-      "market_price_usd": 0.15,
+      "id": 707,
+      "market_price_usd": 0.13,
       "model_prob": 0.0676,
       "selection": "Dyson Daniels OVER 9.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25828,12 +25776,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1671,
+      "edge": -0.1271,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 554,
-      "market_price_usd": 0.3,
+      "id": 708,
+      "market_price_usd": 0.26,
       "model_prob": 0.1329,
       "selection": "Luguentz Dort OVER 19.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25841,12 +25789,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.4034,
+      "edge": -0.3834,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 555,
-      "market_price_usd": 0.74,
+      "id": 709,
+      "market_price_usd": 0.72,
       "model_prob": 0.3366,
       "selection": "Luguentz Dort OVER 14.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25854,12 +25802,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2516,
+      "edge": 0.2616,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 556,
-      "market_price_usd": 0.07,
+      "id": 710,
+      "market_price_usd": 0.06,
       "model_prob": 0.3216,
       "selection": "Luguentz Dort OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25867,12 +25815,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2451,
+      "edge": 0.2851,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 557,
-      "market_price_usd": 0.36,
+      "id": 711,
+      "market_price_usd": 0.32,
       "model_prob": 0.6051,
       "selection": "Luguentz Dort OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25880,12 +25828,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.0005,
+      "edge": 0.0205,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 558,
-      "market_price_usd": 0.84,
+      "id": 712,
+      "market_price_usd": 0.82,
       "model_prob": 0.8405,
       "selection": "Luguentz Dort OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25893,12 +25841,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.3567,
+      "edge": 0.3667,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 559,
-      "market_price_usd": 0.2,
+      "id": 713,
+      "market_price_usd": 0.19,
       "model_prob": 0.5567,
       "selection": "Luguentz Dort OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25910,7 +25858,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 560,
+      "id": 714,
       "market_price_usd": 0.09,
       "model_prob": 0.0211,
       "selection": "Luguentz Dort OVER 4.5",
@@ -25919,12 +25867,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1641,
+      "edge": -0.1541,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 561,
-      "market_price_usd": 0.28,
+      "id": 715,
+      "market_price_usd": 0.27,
       "model_prob": 0.1159,
       "selection": "Luguentz Dort OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25932,12 +25880,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.2808,
+      "edge": -0.2608,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 562,
-      "market_price_usd": 0.64,
+      "id": 716,
+      "market_price_usd": 0.62,
       "model_prob": 0.3592,
       "selection": "Luguentz Dort OVER 2.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25945,14 +25893,27 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.6319,
+      "edge": 0.4219,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 563,
-      "market_price_usd": 0.12,
+      "id": 717,
+      "market_price_usd": 0.33,
       "model_prob": 0.7519,
       "selection": "Ryan Kalkbrenner OVER 4.5",
+      "strategy_id": "STRAT-PROP-9OF10",
+      "units": 0
+    },
+    {
+      "decision": "REJECTED",
+      "edge": 0.296,
+      "event_key": "NBA|2026-12-26|CHA@ATL",
+      "gates_passed": 7,
+      "gates_total": 10,
+      "id": 718,
+      "market_price_usd": 0.05,
+      "model_prob": 0.346,
+      "selection": "Ryan Kalkbrenner OVER 9.5",
       "strategy_id": "STRAT-PROP-9OF10",
       "units": 0
     },
@@ -25962,7 +25923,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 564,
+      "id": 719,
       "market_price_usd": 0.16,
       "model_prob": 0.4523,
       "selection": "Ryan Kalkbrenner OVER 7.5",
@@ -25971,12 +25932,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2149,
+      "edge": 0.2349,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 565,
-      "market_price_usd": 0.45,
+      "id": 720,
+      "market_price_usd": 0.43,
       "model_prob": 0.6649,
       "selection": "Ryan Kalkbrenner OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -25988,7 +25949,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 566,
+      "id": 721,
       "market_price_usd": 0.78,
       "model_prob": 0.8343,
       "selection": "Ryan Kalkbrenner OVER 3.5",
@@ -26001,7 +25962,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 567,
+      "id": 722,
       "market_price_usd": 0.04,
       "model_prob": 0.2529,
       "selection": "Ryan Kalkbrenner OVER 9.5",
@@ -26010,12 +25971,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0153,
+      "edge": -0.0253,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 568,
-      "market_price_usd": 0.03,
+      "id": 723,
+      "market_price_usd": 0.04,
       "model_prob": 0.0147,
       "selection": "Ryan Kalkbrenner OVER 5.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -26023,27 +25984,14 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.1111,
+      "edge": -0.0911,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 569,
-      "market_price_usd": 0.25,
+      "id": 724,
+      "market_price_usd": 0.23,
       "model_prob": 0.1389,
       "selection": "Ryan Kalkbrenner OVER 3.5",
-      "strategy_id": "STRAT-PROP-9OF10",
-      "units": 0
-    },
-    {
-      "decision": "REJECTED",
-      "edge": -0.4566,
-      "event_key": "NBA|2026-12-26|CHA@ATL",
-      "gates_passed": 6,
-      "gates_total": 10,
-      "id": 570,
-      "market_price_usd": 0.96,
-      "model_prob": 0.5034,
-      "selection": "Ryan Kalkbrenner OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
       "units": 0
     },
@@ -26053,7 +26001,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 571,
+      "id": 725,
       "market_price_usd": 0.04,
       "model_prob": 0.4166,
       "selection": "Corey Kispert OVER 14.5",
@@ -26066,7 +26014,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 572,
+      "id": 726,
       "market_price_usd": 0.17,
       "model_prob": 0.8084,
       "selection": "Corey Kispert OVER 9.5",
@@ -26075,12 +26023,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.35,
+      "edge": 0.34,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 573,
-      "market_price_usd": 0.19,
+      "id": 727,
+      "market_price_usd": 0.2,
       "model_prob": 0.54,
       "selection": "Corey Kispert OVER 3.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -26092,7 +26040,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 574,
+      "id": 728,
       "market_price_usd": 0.73,
       "model_prob": 0.7992,
       "selection": "Corey Kispert OVER 1.5",
@@ -26101,12 +26049,25 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.2405,
+      "edge": 0.1239,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 575,
-      "market_price_usd": 0.4,
+      "id": 729,
+      "market_price_usd": 0.04,
+      "model_prob": 0.1639,
+      "selection": "Corey Kispert OVER 3.5",
+      "strategy_id": "STRAT-PROP-9OF10",
+      "units": 0
+    },
+    {
+      "decision": "REJECTED",
+      "edge": 0.1005,
+      "event_key": "NBA|2026-12-26|CHA@ATL",
+      "gates_passed": 7,
+      "gates_total": 10,
+      "id": 730,
+      "market_price_usd": 0.54,
       "model_prob": 0.6405,
       "selection": "Corey Kispert OVER 1.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -26114,12 +26075,25 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.421,
+      "edge": 0.1725,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 576,
-      "market_price_usd": 0.08,
+      "id": 731,
+      "market_price_usd": 0.03,
+      "model_prob": 0.2025,
+      "selection": "Corey Kispert OVER 3.5",
+      "strategy_id": "STRAT-PROP-9OF10",
+      "units": 0
+    },
+    {
+      "decision": "REJECTED",
+      "edge": 0.411,
+      "event_key": "NBA|2026-12-26|CHA@ATL",
+      "gates_passed": 7,
+      "gates_total": 10,
+      "id": 732,
+      "market_price_usd": 0.09,
       "model_prob": 0.501,
       "selection": "Corey Kispert OVER 2.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -26131,7 +26105,7 @@
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 577,
+      "id": 733,
       "market_price_usd": 0.27,
       "model_prob": 0.7989,
       "selection": "Corey Kispert OVER 1.5",
@@ -26140,12 +26114,12 @@
     },
     {
       "decision": "REJECTED",
-      "edge": 0.3928,
+      "edge": 0.3828,
       "event_key": "NBA|2026-12-26|CHA@ATL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 578,
-      "market_price_usd": 0.56,
+      "id": 734,
+      "market_price_usd": 0.57,
       "model_prob": 0.9528,
       "selection": "Corey Kispert OVER 0.5",
       "strategy_id": "STRAT-PROP-9OF10",
@@ -26157,7 +26131,7 @@
       "event_key": "NBA|2026-12-26|IND@UTAH",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 579,
+      "id": 735,
       "market_price_usd": 0.56,
       "model_prob": 0.566,
       "selection": "Indiana Pacers (NO)",
@@ -26170,7 +26144,7 @@
       "event_key": "NBA|2026-12-26|NO@BKN",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 580,
+      "id": 736,
       "market_price_usd": 0.45,
       "model_prob": 0.5348,
       "selection": "Brooklyn Nets (YES)",
@@ -26183,7 +26157,7 @@
       "event_key": "NBA|2026-12-27|TOR@ORL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 581,
+      "id": 737,
       "market_price_usd": 0.65,
       "model_prob": 0.5203,
       "selection": "Toronto Raptors (NO)",
@@ -26196,7 +26170,7 @@
       "event_key": "NBA|2026-12-27|TOR@ORL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 582,
+      "id": 738,
       "market_price_usd": 0.6,
       "model_prob": 0.3858,
       "selection": "Immanuel Quickley OVER 19.5",
@@ -26209,7 +26183,7 @@
       "event_key": "NBA|2026-12-27|DET@CHI",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 583,
+      "id": 739,
       "market_price_usd": 0.61,
       "model_prob": 0.5329,
       "selection": "Chicago Bulls (YES)",
@@ -26222,7 +26196,7 @@
       "event_key": "NBA|2026-12-27|DET@CHI",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 584,
+      "id": 740,
       "market_price_usd": 0.07,
       "model_prob": 0.5658,
       "selection": "Matas Buzelis OVER 14.5",
@@ -26235,7 +26209,7 @@
       "event_key": "NBA|2026-12-27|DET@CHI",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 585,
+      "id": 741,
       "market_price_usd": 0.59,
       "model_prob": 0.4582,
       "selection": "John Collins OVER 14.5",
@@ -26248,7 +26222,7 @@
       "event_key": "NBA|2026-12-27|PHX@DAL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 586,
+      "id": 742,
       "market_price_usd": 0.44,
       "model_prob": 0.5517,
       "selection": "Dallas Mavericks (YES)",
@@ -26257,24 +26231,11 @@
     },
     {
       "decision": "REJECTED",
-      "edge": -0.0971,
-      "event_key": "NBA|2026-12-27|PHX@DAL",
-      "gates_passed": 6,
-      "gates_total": 10,
-      "id": 587,
-      "market_price_usd": 0.45,
-      "model_prob": 0.3529,
-      "selection": "Dejounte Murray OVER 14.5",
-      "strategy_id": "STRAT-PROP-9OF10",
-      "units": 0
-    },
-    {
-      "decision": "REJECTED",
       "edge": 0.0732,
       "event_key": "NBA|2026-12-27|PHX@DAL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 588,
+      "id": 743,
       "market_price_usd": 0.19,
       "model_prob": 0.2632,
       "selection": "Dejounte Murray OVER 5.5",
@@ -26287,7 +26248,7 @@
       "event_key": "NBA|2026-12-27|PHX@DAL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 589,
+      "id": 744,
       "market_price_usd": 0.42,
       "model_prob": 0.3899,
       "selection": "Devin Booker OVER 2.5",
@@ -26300,7 +26261,7 @@
       "event_key": "NBA|2026-12-27|PHX@DAL",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 590,
+      "id": 745,
       "market_price_usd": 0.62,
       "model_prob": 0.6832,
       "selection": "Santi Aldama OVER 9.5",
@@ -26313,7 +26274,7 @@
       "event_key": "NBA|2026-12-27|MEM@LAC",
       "gates_passed": 5,
       "gates_total": 10,
-      "id": 591,
+      "id": 746,
       "market_price_usd": 0.76,
       "model_prob": 0.5307,
       "selection": "LA Clippers (YES)",
@@ -26326,7 +26287,7 @@
       "event_key": "NBA|2026-12-27|MEM@LAC",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 592,
+      "id": 747,
       "market_price_usd": 0.06,
       "model_prob": 0.462,
       "selection": "Cedric Coward OVER 2.5",
@@ -26339,7 +26300,7 @@
       "event_key": "NBA|2026-12-27|MEM@LAC",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 593,
+      "id": 748,
       "market_price_usd": 0.05,
       "model_prob": 0.5556,
       "selection": "Cam Spencer OVER 2.5",
@@ -26352,7 +26313,7 @@
       "event_key": "NBA|2026-12-27|MEM@LAC",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 594,
+      "id": 749,
       "market_price_usd": 0.43,
       "model_prob": 0.3975,
       "selection": "Aaron Gordon OVER 5.5",
@@ -26365,7 +26326,7 @@
       "event_key": "NBA|2026-12-27|OKC@HOU",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 595,
+      "id": 750,
       "market_price_usd": 0.72,
       "model_prob": 0.5065,
       "selection": "Oklahoma City Thunder (NO)",
@@ -26374,13 +26335,13 @@
     },
     {
       "decision": "CONSIDERED_NO_TRADE",
-      "edge": -0.0377,
+      "edge": -0.0279,
       "event_key": "NBA|2026-12-27|CHA@MIA",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 596,
-      "market_price_usd": 0.77,
-      "model_prob": 0.7323,
+      "id": 751,
+      "market_price_usd": 0.75,
+      "model_prob": 0.7221,
       "selection": "Miami Heat (YES)",
       "strategy_id": "STRAT-FULLGAME-SIM",
       "units": 0
@@ -26391,7 +26352,7 @@
       "event_key": "NBA|2026-12-27|BKN@NY",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 597,
+      "id": 752,
       "market_price_usd": 0.74,
       "model_prob": 0.7354,
       "selection": "New York Knicks (YES)",
@@ -26404,7 +26365,7 @@
       "event_key": "NBA|2026-12-27|MIL@ORL",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 598,
+      "id": 753,
       "market_price_usd": 0.74,
       "model_prob": 0.7651,
       "selection": "Orlando Magic (YES)",
@@ -26417,7 +26378,7 @@
       "event_key": "NBA|2026-12-27|UTAH@SAC",
       "gates_passed": 5,
       "gates_total": 10,
-      "id": 599,
+      "id": 754,
       "market_price_usd": 0.56,
       "model_prob": 0.5198,
       "selection": "Sacramento Kings (YES)",
@@ -26430,7 +26391,7 @@
       "event_key": "NBA|2026-12-28|POR@DET",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 600,
+      "id": 755,
       "market_price_usd": 0.59,
       "model_prob": 0.5076,
       "selection": "Portland Trail Blazers (NO)",
@@ -26443,7 +26404,7 @@
       "event_key": "NBA|2026-12-28|ATL@SA",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 601,
+      "id": 756,
       "market_price_usd": 0.79,
       "model_prob": 0.7562,
       "selection": "San Antonio Spurs (YES)",
@@ -26456,7 +26417,7 @@
       "event_key": "NBA|2026-12-28|IND@DEN",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 602,
+      "id": 757,
       "market_price_usd": 0.6,
       "model_prob": 0.5056,
       "selection": "Indiana Pacers (NO)",
@@ -26469,7 +26430,7 @@
       "event_key": "KXHIGHNY-26DEC27-T53",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 603,
+      "id": 758,
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "selection": "KXHIGHNY > 53.0F",
@@ -26482,7 +26443,7 @@
       "event_key": "KXHIGHNY-26DEC27-T46",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 604,
+      "id": 759,
       "market_price_usd": 0.16,
       "model_prob": 0.7475,
       "selection": "KXHIGHNY > 46.0F",
@@ -26495,7 +26456,7 @@
       "event_key": "KXHIGHNY-26DEC26-T51",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 605,
+      "id": 760,
       "market_price_usd": 0.0,
       "model_prob": 0.1587,
       "selection": "KXHIGHNY > 51.0F",
@@ -26508,7 +26469,7 @@
       "event_key": "KXHIGHNY-26DEC26-T44",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 606,
+      "id": 761,
       "market_price_usd": 0.1,
       "model_prob": 0.9088,
       "selection": "KXHIGHNY > 44.0F",
@@ -26521,7 +26482,7 @@
       "event_key": "KXHIGHCHI-26DEC27-T49",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 607,
+      "id": 762,
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "selection": "KXHIGHCHI > 49.0F",
@@ -26534,7 +26495,7 @@
       "event_key": "KXHIGHCHI-26DEC27-T42",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 608,
+      "id": 763,
       "market_price_usd": 0.02,
       "model_prob": 0.7475,
       "selection": "KXHIGHCHI > 42.0F",
@@ -26547,7 +26508,7 @@
       "event_key": "KXHIGHCHI-26DEC26-T48",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 609,
+      "id": 764,
       "market_price_usd": 0.0,
       "model_prob": 0.0912,
       "selection": "KXHIGHCHI > 48.0F",
@@ -26560,7 +26521,7 @@
       "event_key": "KXHIGHCHI-26DEC26-T41",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 610,
+      "id": 765,
       "market_price_usd": 0.0,
       "model_prob": 0.8413,
       "selection": "KXHIGHCHI > 41.0F",
@@ -26573,7 +26534,7 @@
       "event_key": "KXHIGHLAX-26DEC27-T78",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 611,
+      "id": 766,
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "selection": "KXHIGHLAX > 78.0F",
@@ -26586,7 +26547,7 @@
       "event_key": "KXHIGHLAX-26DEC27-T71",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 612,
+      "id": 767,
       "market_price_usd": 0.07,
       "model_prob": 0.7475,
       "selection": "KXHIGHLAX > 71.0F",
@@ -26599,7 +26560,7 @@
       "event_key": "KXHIGHLAX-26DEC26-T74",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 613,
+      "id": 768,
       "market_price_usd": 0.0,
       "model_prob": 0.3694,
       "selection": "KXHIGHLAX > 74.0F",
@@ -26612,7 +26573,7 @@
       "event_key": "KXHIGHLAX-26DEC26-T67",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 614,
+      "id": 769,
       "market_price_usd": 0.15,
       "model_prob": 0.9772,
       "selection": "KXHIGHLAX > 67.0F",
@@ -26625,7 +26586,7 @@
       "event_key": "KXHIGHAUS-26DEC27-T68",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 615,
+      "id": 770,
       "market_price_usd": 0.0,
       "model_prob": 0.9522,
       "selection": "KXHIGHAUS > 68.0F",
@@ -26638,7 +26599,7 @@
       "event_key": "KXHIGHAUS-26DEC27-T61",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 616,
+      "id": 771,
       "market_price_usd": 0.0,
       "model_prob": 1.0,
       "selection": "KXHIGHAUS > 61.0F",
@@ -26651,7 +26612,7 @@
       "event_key": "KXHIGHAUS-26DEC26-T78",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 617,
+      "id": 772,
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "selection": "KXHIGHAUS > 78.0F",
@@ -26664,7 +26625,7 @@
       "event_key": "KXHIGHAUS-26DEC26-T71",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 618,
+      "id": 773,
       "market_price_usd": 0.19,
       "model_prob": 0.7475,
       "selection": "KXHIGHAUS > 71.0F",
@@ -26677,7 +26638,7 @@
       "event_key": "KXHIGHDEN-26DEC27-T54",
       "gates_passed": 6,
       "gates_total": 10,
-      "id": 619,
+      "id": 774,
       "market_price_usd": 0.11,
       "model_prob": 0.1587,
       "selection": "KXHIGHDEN > 54.0F",
@@ -26690,7 +26651,7 @@
       "event_key": "KXHIGHDEN-26DEC27-T47",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 620,
+      "id": 775,
       "market_price_usd": 0.0,
       "model_prob": 0.9088,
       "selection": "KXHIGHDEN > 47.0F",
@@ -26703,7 +26664,7 @@
       "event_key": "KXHIGHDEN-26DEC26-T51",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 621,
+      "id": 776,
       "market_price_usd": 0.0,
       "model_prob": 0.5,
       "selection": "KXHIGHDEN > 51.0F",
@@ -26716,7 +26677,7 @@
       "event_key": "KXHIGHDEN-26DEC26-T44",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 622,
+      "id": 777,
       "market_price_usd": 0.0,
       "model_prob": 0.9902,
       "selection": "KXHIGHDEN > 44.0F",
@@ -26729,7 +26690,7 @@
       "event_key": "KXHIGHPHIL-26DEC27-T53",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 623,
+      "id": 778,
       "market_price_usd": 0.0,
       "model_prob": 0.0912,
       "selection": "KXHIGHPHIL > 53.0F",
@@ -26742,7 +26703,7 @@
       "event_key": "KXHIGHPHIL-26DEC27-T46",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 624,
+      "id": 779,
       "market_price_usd": 0.06,
       "model_prob": 0.8413,
       "selection": "KXHIGHPHIL > 46.0F",
@@ -26755,7 +26716,7 @@
       "event_key": "KXHIGHPHIL-26DEC26-T51",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 625,
+      "id": 780,
       "market_price_usd": 0.01,
       "model_prob": 0.2525,
       "selection": "KXHIGHPHIL > 51.0F",
@@ -26768,7 +26729,7 @@
       "event_key": "KXHIGHPHIL-26DEC26-T44",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 626,
+      "id": 781,
       "market_price_usd": 0.0,
       "model_prob": 0.9522,
       "selection": "KXHIGHPHIL > 44.0F",
@@ -26781,7 +26742,7 @@
       "event_key": "KXHIGHMIA-26DEC27-T83",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 627,
+      "id": 782,
       "market_price_usd": 0.0,
       "model_prob": 0.0912,
       "selection": "KXHIGHMIA > 83.0F",
@@ -26794,7 +26755,7 @@
       "event_key": "KXHIGHMIA-26DEC27-T76",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 628,
+      "id": 783,
       "market_price_usd": 0.0,
       "model_prob": 0.8413,
       "selection": "KXHIGHMIA > 76.0F",
@@ -26807,7 +26768,7 @@
       "event_key": "KXHIGHMIA-26DEC26-T80",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 629,
+      "id": 784,
       "market_price_usd": 0.0,
       "model_prob": 0.3694,
       "selection": "KXHIGHMIA > 80.0F",
@@ -26820,7 +26781,7 @@
       "event_key": "KXHIGHMIA-26DEC26-T73",
       "gates_passed": 7,
       "gates_total": 10,
-      "id": 630,
+      "id": 785,
       "market_price_usd": 0.0,
       "model_prob": 0.9772,
       "selection": "KXHIGHMIA > 73.0F",
@@ -26830,22 +26791,1219 @@
   ],
   "summary": {
     "decisions_by_type": {
-      "CONSIDERED_NO_TRADE": 100,
-      "REJECTED": 530
+      "CONSIDERED_NO_TRADE": 115,
+      "REJECTED": 670
     },
     "outcomes": {},
     "price_ticks": 0,
     "tickers_tracked": 0
   },
-  "tracked_series": [],
+  "tracked_series": [
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T53499.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T53499.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T53749.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T53749.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T53999.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T53999.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T54249.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T54249.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T54499.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T54499.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T54749.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T54749.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T54999.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T54999.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T55249.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T55249.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T55499.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T55499.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T55749.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T55749.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T55999.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T55999.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T56249.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T56249.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T56499.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T56499.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T56749.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T56749.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T56999.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T56999.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T57249.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T57249.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T57499.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T57499.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T57749.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T57749.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T57999.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T57999.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXBTCD-26DEC2717-T58249.99",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXBTCD-26DEC2717-T58249.99",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27APR-T4.75",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.23,
+          "ticker": "KXFED-27APR-T4.75",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27APR-T5.00",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27APR-T5.00",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27APR-T5.25",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27APR-T5.25",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27APR-T5.50",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27APR-T5.50",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27APR-T5.75",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27APR-T5.75",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27APR-T6.00",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27APR-T6.00",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27JAN-T4.50",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.48,
+          "ticker": "KXFED-27JAN-T4.50",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27JAN-T4.75",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.48,
+          "ticker": "KXFED-27JAN-T4.75",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27JAN-T5.00",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.48,
+          "ticker": "KXFED-27JAN-T5.00",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27JAN-T5.25",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27JAN-T5.25",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27JAN-T5.50",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27JAN-T5.50",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27JAN-T5.75",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27JAN-T5.75",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27JAN-T6.00",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.02,
+          "ticker": "KXFED-27JAN-T6.00",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27MAR-T4.50",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27MAR-T4.50",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27MAR-T4.75",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27MAR-T4.75",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27MAR-T5.00",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27MAR-T5.00",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27MAR-T5.25",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27MAR-T5.25",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27MAR-T5.50",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27MAR-T5.50",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27MAR-T5.75",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27MAR-T5.75",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXFED-27MAR-T6.00",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXFED-27MAR-T6.00",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC26-B44.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.17,
+          "ticker": "KXHIGHNY-26DEC26-B44.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC26-B46.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.6,
+          "ticker": "KXHIGHNY-26DEC26-B46.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC26-B48.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXHIGHNY-26DEC26-B48.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC26-B50.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXHIGHNY-26DEC26-B50.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC26-T44",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.1,
+          "ticker": "KXHIGHNY-26DEC26-T44",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC26-T51",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXHIGHNY-26DEC26-T51",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC27-B46.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.36,
+          "ticker": "KXHIGHNY-26DEC27-B46.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC27-B48.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.3,
+          "ticker": "KXHIGHNY-26DEC27-B48.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC27-B50.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXHIGHNY-26DEC27-B50.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC27-B52.5",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXHIGHNY-26DEC27-B52.5",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC27-T46",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.16,
+          "ticker": "KXHIGHNY-26DEC27-T46",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXHIGHNY-26DEC27-T53",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXHIGHNY-26DEC27-T53",
+          "ts_epoch_sec": 1798320662.0,
+          "ts_iso": "2026-12-26T21:31:02Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-HOU",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.06,
+          "ticker": "KXNBA-27-HOU",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-IND",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-IND",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-LAC",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-LAC",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-LAL",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.04,
+          "ticker": "KXNBA-27-LAL",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-MEM",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-MEM",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-MIA",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.03,
+          "ticker": "KXNBA-27-MIA",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-MIL",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-MIL",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-MIN",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.08,
+          "ticker": "KXNBA-27-MIN",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-NOP",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-NOP",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-NYK",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.04,
+          "ticker": "KXNBA-27-NYK",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-OKC",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.06,
+          "ticker": "KXNBA-27-OKC",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-ORL",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-ORL",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-PHI",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.08,
+          "ticker": "KXNBA-27-PHI",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-PHX",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-PHX",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-POR",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.01,
+          "ticker": "KXNBA-27-POR",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-SAC",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-SAC",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-SAS",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.26,
+          "ticker": "KXNBA-27-SAS",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-TOR",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.01,
+          "ticker": "KXNBA-27-TOR",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-UTA",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-UTA",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNBA-27-WAS",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.0,
+          "ticker": "KXNBA-27-WAS",
+          "ts_epoch_sec": 1798320664.0,
+          "ts_iso": "2026-12-26T21:31:04Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-26DEC31BALCIN-BAL",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.26,
+          "ticker": "KXNFLGAME-26DEC31BALCIN-BAL",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-26DEC31BALCIN-CIN",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.73,
+          "ticker": "KXNFLGAME-26DEC31BALCIN-CIN",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN02KCLAC-KC",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.8,
+          "ticker": "KXNFLGAME-27JAN02KCLAC-KC",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN02KCLAC-LAC",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.18,
+          "ticker": "KXNFLGAME-27JAN02KCLAC-LAC",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.76,
+          "ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN02WASJAC-WAS",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.21,
+          "ticker": "KXNFLGAME-27JAN02WASJAC-WAS",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03BUFMIA-BUF",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.9,
+          "ticker": "KXNFLGAME-27JAN03BUFMIA-BUF",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03BUFMIA-MIA",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.09,
+          "ticker": "KXNFLGAME-27JAN03BUFMIA-MIA",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03DENNE-DEN",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.61,
+          "ticker": "KXNFLGAME-27JAN03DENNE-DEN",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03DENNE-NE",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.38,
+          "ticker": "KXNFLGAME-27JAN03DENNE-NE",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03DETCHI-CHI",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.61,
+          "ticker": "KXNFLGAME-27JAN03DETCHI-CHI",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03DETCHI-DET",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.37,
+          "ticker": "KXNFLGAME-27JAN03DETCHI-DET",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03LARTB-LAR",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.61,
+          "ticker": "KXNFLGAME-27JAN03LARTB-LAR",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03LARTB-TB",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.39,
+          "ticker": "KXNFLGAME-27JAN03LARTB-TB",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03NOATL-ATL",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.51,
+          "ticker": "KXNFLGAME-27JAN03NOATL-ATL",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03NOATL-NO",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.45,
+          "ticker": "KXNFLGAME-27JAN03NOATL-NO",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03PHISF-PHI",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.1,
+          "ticker": "KXNFLGAME-27JAN03PHISF-PHI",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN03PHISF-SF",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.9,
+          "ticker": "KXNFLGAME-27JAN03PHISF-SF",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN04HOUGB-GB",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.65,
+          "ticker": "KXNFLGAME-27JAN04HOUGB-GB",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    },
+    {
+      "status": "INSUFFICIENT_TICKS",
+      "ticker": "KXNFLGAME-27JAN04HOUGB-HOU",
+      "ticker_ticks": 1,
+      "ticks": [
+        {
+          "price_usd": 0.34,
+          "ticker": "KXNFLGAME-27JAN04HOUGB-HOU",
+          "ts_epoch_sec": 1798320663.0,
+          "ts_iso": "2026-12-26T21:31:03Z"
+        }
+      ]
+    }
+  ],
   "weather": [
     {
       "decision": "REJECTED",
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "revision_price_analysis": {
-        "n_revisions": 8,
-        "n_ticks": 0,
+        "n_revisions": 9,
+        "n_ticks": 1,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
       },
@@ -26858,8 +28016,8 @@
       "market_price_usd": 0.16,
       "model_prob": 0.7475,
       "revision_price_analysis": {
-        "n_revisions": 8,
-        "n_ticks": 0,
+        "n_revisions": 9,
+        "n_ticks": 1,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
       },
@@ -26872,8 +28030,8 @@
       "market_price_usd": 0.0,
       "model_prob": 0.1587,
       "revision_price_analysis": {
-        "n_revisions": 8,
-        "n_ticks": 0,
+        "n_revisions": 9,
+        "n_ticks": 1,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
       },
@@ -26886,8 +28044,8 @@
       "market_price_usd": 0.1,
       "model_prob": 0.9088,
       "revision_price_analysis": {
-        "n_revisions": 8,
-        "n_ticks": 0,
+        "n_revisions": 9,
+        "n_ticks": 1,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
       },
@@ -26900,7 +28058,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -26914,7 +28072,7 @@
       "market_price_usd": 0.02,
       "model_prob": 0.7475,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -26928,7 +28086,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.0912,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -26942,7 +28100,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.8413,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -26956,7 +28114,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -26970,7 +28128,7 @@
       "market_price_usd": 0.07,
       "model_prob": 0.7475,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -26984,7 +28142,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.3694,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -26998,7 +28156,7 @@
       "market_price_usd": 0.15,
       "model_prob": 0.9772,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27012,7 +28170,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.9522,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27026,7 +28184,7 @@
       "market_price_usd": 0.0,
       "model_prob": 1.0,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27040,7 +28198,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.0478,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27054,7 +28212,7 @@
       "market_price_usd": 0.19,
       "model_prob": 0.7475,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27068,7 +28226,7 @@
       "market_price_usd": 0.11,
       "model_prob": 0.1587,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27082,7 +28240,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.9088,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27096,7 +28254,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.5,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27110,7 +28268,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.9902,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27124,7 +28282,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.0912,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27138,7 +28296,7 @@
       "market_price_usd": 0.06,
       "model_prob": 0.8413,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27152,7 +28310,7 @@
       "market_price_usd": 0.01,
       "model_prob": 0.2525,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27166,7 +28324,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.9522,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27180,7 +28338,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.0912,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27194,7 +28352,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.8413,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27208,7 +28366,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.3694,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
@@ -27222,7 +28380,7 @@
       "market_price_usd": 0.0,
       "model_prob": 0.9772,
       "revision_price_analysis": {
-        "n_revisions": 8,
+        "n_revisions": 9,
         "n_ticks": 0,
         "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.",
         "status": "INSUFFICIENT_DATA"
