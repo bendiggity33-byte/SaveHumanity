@@ -1,0 +1,53 @@
+name: "sh_e7bad6cb deep-analysis cycle (auth -> collect -> gates -> report)"
+# Canonical session workflow for arena/e7bad6cb-savehumanity.
+# Order is contractual: read-only Kalshi DEMO auth check FIRST, then official
+# refresh, then the gated cycle, then deep analysis + dashboard rebuild.
+# Demo only: real-money hosts are never called (guarded client asserts demo host).
+on:
+  schedule:
+    - cron: "15 */2 * * *"   # every 2h; the 30-min main pipeline remains the high-frequency collector
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: sh_e7bad6cb-cycle
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Tests (gates, staking, ledger, deep analysis)
+        run: python -m pytest tests/sh_e7bad6cb__test_deep_analysis.py tests/h419a1ce8db1__test_gates.py tests/h6401e958518__test_staking.py tests/h2114c15d340__test_ledger.py -q
+      - name: Read-only Kalshi demo auth check (never trades)
+        run: python scripts/ha7435206100__auth_check.py
+        continue-on-error: true
+      - name: Refresh official slate (freshness/provenance gated)
+        run: python scripts/h15856c230f3__refresh_official.py
+        continue-on-error: true
+      - name: Deep analysis -> report + dashboard (sh_e7bad6cb)
+        run: python src/sh_e7bad6cb__deep_analysis.py --refresh-live
+      - name: Verify tamper-evident ledger chain
+        run: python -c "import json; d=json.load(open('data/sh_e7bad6cb__deep_analysis.json')); assert d['ledger_chain']['ok'], d['ledger_chain']; print('chain ok', d['ledger_chain'])"
+      - name: Commit artifacts
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/sh_e7bad6cb__deep_analysis.json reports/sh_e7bad6cb__TRADE_ANALYSIS_STRATEGY_RESEARCH.md dashboard/sh_e7bad6cb__index.html
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "chore(sh_e7bad6cb): deep-analysis cycle $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
