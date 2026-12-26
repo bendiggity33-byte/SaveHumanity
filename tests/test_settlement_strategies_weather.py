@@ -21,8 +21,10 @@ def _game(conn, gid, status="final", verified=1, hs=110, as_=100):
 
 
 def _trade(conn, gid, side="yes"):
-    cur = conn.execute("INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,status,source) "
-                       "VALUES(?,?,?,?,?,?,?,?)", (f"c-{gid}-{side}", f"MK-{gid}", side, 10, 0.50, 1, "filled", "test"))
+    # A settled position must have a SENT order (Kalshi order id) — issue #109.
+    cur = conn.execute("INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,status,source,"
+                       "kalshi_order_id) VALUES(?,?,?,?,?,?,?,?,?)",
+                       (f"c-{gid}-{side}", f"MK-{gid}", side, 10, 0.50, 1, "filled", "test", f"KOID-{gid}-{side}"))
     conn.commit()
     return cur.lastrowid
 

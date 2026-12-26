@@ -104,7 +104,13 @@ DEFAULT_MAX_CONTRACTS_PER_TRADE = 500
 
 def contracts_for_units(units: float, unit_usd: float, price_usd: float,
                         max_contracts: int | None = DEFAULT_MAX_CONTRACTS_PER_TRADE) -> int:
-    """Contracts for `units` at `price_usd`, hard-capped.
+    """LEGACY raw-price sizing (kept for reproduction tests only).
+
+    WARNING (issues #109 / #111): this sizes at the RAW price, but the order is
+    sent at a whole-cent limit, so cost can exceed the stake. The live order
+    paths use ``order_plan`` (sent-price sizing). Do not use this for orders.
+
+    Contracts for `units` at `price_usd`, hard-capped.
 
     Dollar stake is floor(units * unit_usd / price) contracts (never spends
     more than the unit budget), additionally capped at `max_contracts`
@@ -123,3 +129,56 @@ def client_order_id(strategy_id: str, signal_key: str) -> str:
     """Deterministic idempotency key: the same signal can never double-order."""
     import hashlib
     return "sh-" + hashlib.sha256(f"{strategy_id}|{signal_key}".encode()).hexdigest()[:24]
+
+
+# --- sent-price sizing plan (session arena/3615704a, issues #109 / #111) ---
+def executable_limit_cents(price_usd: float | None) -> int | None:
+    """Whole-cent BUY limit actually sent to Kalshi (issue #111).
+
+    Kalshi rejects off-grid prices (e.g. $0.5450 on a linear_cent market).
+    Whole cents are valid in every price structure, so we floor the model
+    price to the cent: the order never pays more than the priced limit,
+    and the sizing price and the sent price are the same number (issue
+    #109). Returns None when the result is outside the 1..99 cent range
+    (sub-cent or >= $1 prices are not tradable through this client).
+    """
+    if price_usd is None:
+        return None
+    cents = math.floor(float(price_usd) * 100 + 1e-9)
+    return cents if 1 <= cents <= 99 else None
+
+
+def order_plan(units: float, unit_usd: float, price_usd: float,
+               max_units: float | None = 1.0, max_contracts: int | None = None) -> dict:
+    """Single source of truth for one order's size (issues #109 / #111).
+
+    * units are clamped to ``max_units`` (standardized 1-unit cap);
+    * the dollar stake is ``units * unit_usd``;
+    * contracts = floor(stake / limit_price), where limit_price is the
+      whole-cent price that will actually be sent;
+    * cost = contracts * limit_price is guaranteed <= stake (+ float noise).
+    """
+    limit_cents = executable_limit_cents(price_usd)
+    out = {"contracts": 0, "limit_cents": limit_cents,
+           "limit_price_usd": (limit_cents / 100.0) if limit_cents else None,
+           "units": 0.0, "stake_cap_usd": 0.0, "cost_usd": 0.0, "reason": ""}
+    if units is None or units <= 0 or unit_usd is None or unit_usd <= 0:
+        out["reason"] = "no units"
+        return out
+    if limit_cents is None:
+        out["reason"] = f"non-tradable price {price_usd!r} (outside whole-cent range 1..99)"
+        return out
+    capped = float(units) if max_units is None else min(float(units), float(max_units))
+    stake = round(capped * float(unit_usd), 6)
+    limit_px = limit_cents / 100.0
+    contracts = int(math.floor(stake / limit_px + 1e-9))
+    if max_contracts is not None:
+        contracts = min(contracts, int(max_contracts))  # only ever lowers the size
+    cost = round(contracts * limit_px, 6)
+    if cost > stake + 1e-6:  # invariant: never exceed the unit stake
+        raise AssertionError(f"sizing invariant broken: cost {cost} > stake {stake}")
+    out.update({"contracts": contracts, "units": capped, "stake_cap_usd": stake,
+                "cost_usd": cost,
+                "reason": (f"{capped:g} unit(s) x ${unit_usd:.2f} = ${stake:.2f} cap; "
+                           f"{contracts} x ${limit_px:.2f} = ${cost:.2f}")})
+    return out

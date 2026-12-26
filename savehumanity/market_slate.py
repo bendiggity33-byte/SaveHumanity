@@ -54,7 +54,7 @@ from .ids import sha256_hex
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
 from .simulation import blend_with_market
-from .staking import (client_order_id, confidence_tier_units, contracts_for_units,
+from .staking import (client_order_id, confidence_tier_units, contracts_for_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
 
@@ -688,17 +688,21 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         summary["rejections"] += 1
         return
 
-    contracts = contracts_for_units(units, cfg.unit_usd, ask)
+    # Issues #109 / #111: same single order plan as pipeline._emit_signal.
+    plan = order_plan(units, cfg.unit_usd, ask, max_units=cfg.max_units_per_trade,
+                      max_contracts=getattr(cfg, "max_contracts_per_trade", None))
+    contracts = plan["contracts"]
     if contracts <= 0:
         summary["rejections"] += 1
         return
+    ask = plan["limit_price_usd"]  # the whole-cent price actually sent / recorded
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:
         try:
             order_resp = kalshi_client.place_order(
                 ticker=leg["ticker"], action="buy", side="yes", count=contracts,
-                yes_price_cents=max(1, min(99, round(ask * 100))), client_order_id=coid)
+                yes_price_cents=plan["limit_cents"], client_order_id=coid)
             order = (order_resp or {}).get("order") or {}
             kalshi_oid = order.get("order_id")
             if not kalshi_oid:

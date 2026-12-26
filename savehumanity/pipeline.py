@@ -32,7 +32,7 @@ from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
-                      contracts_for_units, ev_per_contract, kelly_fraction)
+                      contracts_for_units, ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
 from .validation import (align_moneyline, current_injury_rows, decision_from_gates,
@@ -653,11 +653,16 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         summary["rejections"] += 1
         return
     # --- gated demo order (demo hosts only; idempotent) ---
-    contracts = contracts_for_units(units, cfg.unit_usd, price,
-                                    max_contracts=cfg.max_contracts_per_trade)
+    # Issues #109 / #111: ONE plan sets the whole-cent limit that is SENT and the
+    # contracts sized from it, so cost <= the 1-unit stake (sizing at the raw price
+    # while sending a rounded cent price could overspend the stake).
+    plan = order_plan(units, cfg.unit_usd, price, max_units=cfg.max_units_per_trade,
+                      max_contracts=cfg.max_contracts_per_trade)
+    contracts = plan["contracts"]
     if contracts <= 0:
         summary["rejections"] += 1
         return
+    limit_px = plan["limit_price_usd"]
     if summary.get("geo_blocked"):
         # Circuit breaker (#110): an earlier order this run hit Kalshi's
         # 403 geo-restriction. Do not attempt more orders from a blocked
@@ -670,10 +675,14 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:
+        # ORDER_ATTEMPT is recorded BEFORE the request, so the audit trail shows every send.
+        append_entry(conn, "order_attempt", {"ticker": ticker, "signal_id": sid, "side": side,
+                                             "contracts": contracts, "limit_price_usd": limit_px,
+                                             "cost_usd": plan["cost_usd"], "client_order_id": coid})
         try:
             order_resp = kalshi_client.place_order(
                 ticker=ticker, action="buy", side=side, count=contracts,
-                yes_price_cents=max(1, min(99, round(price * 100))), client_order_id=coid)
+                yes_price_cents=plan["limit_cents"], client_order_id=coid)
             order = (order_resp or {}).get("order") or {}
             kalshi_oid = order.get("order_id")
             if not kalshi_oid:
@@ -703,13 +712,15 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
     conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
                  "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (sid, coid, ticker, side, contracts, price, units, strategy_id,
+                 (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
                   mkt["category"] if mkt else categorize_series(ticker, cfg),
                   mkt["league"] if mkt else game["league"], status,
-                  f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
+                  f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
+                  f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
                   "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
     conn.commit()
-    append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": price,
+    append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
+                                      "cost_usd": plan["cost_usd"],
                                       "client_order_id": coid, "kalshi_order_id": kalshi_oid})
     summary["bets"] += 1
 

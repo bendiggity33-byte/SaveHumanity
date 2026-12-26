@@ -43,8 +43,8 @@ def _setup(conn, status, *, gstatus="final", verified=1, hs=110, as_=100, yes_as
                   "BET", "fixture", time.time()))
     cur = conn.execute(
         "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
-        "strategy_id,category,league,status,entry_reason,placed_at,source) "
-        "VALUES(1,'coid-1','T1','yes',10,0.60,1,'SH-TEST','NBA','NBA',?,?,?,'kalshi_demo')",
+        "strategy_id,category,league,status,entry_reason,placed_at,source,kalshi_order_id) "
+        "VALUES(1,'coid-1','T1','yes',10,0.60,1,'SH-TEST','NBA','NBA',?,?,?,'kalshi_demo','KOID-FIXTURE')",
         (status, "fixture", time.time() - 7200))
     conn.commit()
     return cur.lastrowid
@@ -69,6 +69,8 @@ def test_status_lists_are_disjoint_and_complete():
 
 @pytest.mark.parametrize("status", LIVE_STATUSES)
 def test_accepted_and_siblings_are_settled_and_counted(conn, status):
+    if status == "placed_local":
+        pytest.skip("placed_local = never sent to Kalshi; covered by test_unsent_position_never_settles (issue #109)")
     tid = _setup(conn, status)
     assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
         "an unclosed position must count toward exposure before it settles"
