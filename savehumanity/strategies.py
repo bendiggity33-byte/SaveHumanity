@@ -129,9 +129,11 @@ def default_strategies(cfg: Config) -> list[dict]:
                       "HARD gate for this strategy: a 9/10 pass with a failed AGREEMENT is a REJECT"),
         "dedup": ("one open position per event across all strategy ids (event-level, both legs); "
                   "client_order_id dedup is kept as a second check"),
-        "gates": (slate_v1["gates"].replace("EDGE_EV, AGREEMENT,", "EDGE_EV, AGREEMENT*,")
+        "gates": (slate_v1["gates"].replace("EDGE_VS_MARKET, EDGE_EV, AGREEMENT,",
+                                            "EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT*,")
                   .replace("AND both hard gates (*) required",
-                           "AND all three hard gates (*) required: PROVENANCE, RISK_LIMITS, AGREEMENT")),
+                           "AND every hard gate (*) required: PROVENANCE, RISK_LIMITS, "
+                           "EDGE_VS_MARKET, EDGE_EV, AGREEMENT (the union in market_slate.slate_hard_gates)")),
         "thresholds": {**slate_v1["thresholds"],
                        "slate_decided_price_usd": cfg.slate_decided_price_usd,
                        "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates},

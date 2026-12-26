@@ -305,6 +305,14 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
     return {"created": created, "skipped": skipped, "reasons": reasons}
 
 
+def slate_hard_gates(cfg: Config) -> tuple:
+    """Every gate that is hard on the slate path: the edge-sanity hard gates
+    (``market_hard_gates``, a0e84508) UNION the SH-STRAT-006 additions
+    (``slate_hard_gates``: AGREEMENT). Union, never either alone, so neither
+    tightening is lost in a merge. Order preserved, duplicates removed."""
+    return tuple(dict.fromkeys(tuple(cfg.market_hard_gates) + tuple(cfg.slate_hard_gates)))
+
+
 def decided_reason(legs, cfg: Config) -> str | None:
     """Why this event's quotes say it is already decided, or None.
 
@@ -531,7 +539,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                 model_ll=None, market_ll=None) -> None:
     """One market-slate signal: simulate, blend, gate, (maybe) order."""
     # slate-only hard gates (AGREEMENT added); the sports profile is untouched
-    cfg = replace(cfg, hard_gates=tuple(cfg.slate_hard_gates))
+    cfg = replace(cfg, hard_gates=slate_hard_gates(cfg))
     ask = leg.get("yes_ask")
     bid = leg.get("yes_bid")
     if ask is None or not 0.0 < float(ask) < 1.0:
@@ -598,14 +606,14 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         cfg=cfg, market_age_hours=market_age,
         ratings_age_hours=(ratings_age if ratings_age is not None else float("inf")),
         provenance_ok=provenance_ok, provenance_reasons=provenance_reasons,
-        edge_prob=abs(p_final - ask), ev_usd=ev, disagreement=disagreement,
+        edge_prob=abs(p_final - ask), entry_price_usd=ask, ev_usd=ev, disagreement=disagreement,
         n_sims=sim["n_sims"], mc_stderr=sim["mc_stderr"],
         spreads_usd=[spread, _spread_of(other)],
         open_interests=[leg.get("open_interest"), other.get("open_interest")],
         event_integrity=integrity, exposure_after_fraction=exposure_after,
         units_planned=units, units_used_today=_units_used_today(conn),
         duplicate_open_order=dup, execution_ready=execution_ready)
-    dec = decision_from_gates(gates, cfg)
+    dec = decision_from_gates(gates, cfg, hard_gates=cfg.hard_gates)
     reason = (dec["reason"] + f"; EV=${ev:.3f}/contract at ask ${ask:.2f}; tier={stake['tier']} "
               f"{stake['reason']}; kelly={kelly_fraction(p_final, ask):.3f}; MC n={sim['n_sims']} "
               f"stderr={sim['mc_stderr']:.4f}; neutral-venue slate (HCA=0); "

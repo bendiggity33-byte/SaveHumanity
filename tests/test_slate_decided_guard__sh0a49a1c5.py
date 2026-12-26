@@ -211,7 +211,7 @@ def _gates_with_only(failed: str):
 def test_agreement_failure_is_a_reject_for_the_slate_only():
     cfg = Config()
     gates = _gates_with_only("AGREEMENT")           # 9/10 pass, AGREEMENT is the one failure
-    slate_cfg = replace(cfg, hard_gates=tuple(cfg.slate_hard_gates))
+    slate_cfg = replace(cfg, hard_gates=ms.slate_hard_gates(cfg))
     assert decision_from_gates(gates, slate_cfg)["decision"] == "REJECT"
     # the policy this replaces: 9/10 with no hard AGREEMENT is a BET
     assert decision_from_gates(gates, replace(cfg, hard_gates=("PROVENANCE", "RISK_LIMITS")))[
@@ -221,6 +221,13 @@ def test_agreement_failure_is_a_reject_for_the_slate_only():
 def test_sports_profile_hard_gates_are_unchanged():
     assert Config().hard_gates == ("PROVENANCE", "RISK_LIMITS")
     assert "AGREEMENT" in Config().slate_hard_gates
+
+
+def test_slate_hard_gates_is_the_union_of_both_hard_sets():
+    cfg = Config()
+    hard = ms.slate_hard_gates(cfg)
+    assert set(hard) == {"PROVENANCE", "RISK_LIMITS", "EDGE_VS_MARKET", "EDGE_EV", "AGREEMENT"}
+    assert len(hard) == len(set(hard))
 
 
 def test_slate_strategy_is_a_new_preregistered_id_and_v1_is_frozen_history():
