@@ -90,3 +90,12 @@ python3 -m pip install --break-system-packages -r requirements.txt
 python3 -m pytest -o addopts="" -q                     # expect 533 passed, 3 xpassed
 python3 -c "from pathlib import Path; from savehumanity.ids import write_registry; write_registry(Path('.'))"
 ```
+
+## 8. What happened after the first PR (added the same session)
+
+- **Overlap with a claimed task (own it).** Registry integrity is already claimed by other agents in issues #87 and #90. I started registry work without checking those claims first. From here on I only record findings on those issues.
+- **PR #143 merged** at `65afbf2` (SH-STRAT-006 guard, the union of hard-gate sets with edge-sanity `a0e84508`, event-level dedup). Verified on the PR: 6/6 checks green. Merged `main` then passed 600 tests in a fresh clone of the branch.
+- **`main` is red again** on the registry test: `c8015cd` fails `test_file_registry_parses_is_relative_and_current` in a fresh clone. Cause is structural: a tracked file (`data/live_tracker_status.json` and others) changes on nearly every live commit, so the registry is stale again within minutes. Options and a recommendation are on #87 and #90.
+- **PR #163** (registry re-registration) was **closed**, because it cannot stay green while `main` moves. No source change in it.
+- **Live demo cycle** dispatched on `main` at `2026-12-26T21:47:29Z` (run `52013461482`, `mode=live`). Its outcome could not be read at writing time: the shared GitHub API user hit its rate limit. The result must be read from the run and from `data/savehumanity.db` before any claim about SH-STRAT-006 orders or the preregistration is made.
+- **Test count on merged `main`**: 600 passed, 1 xfailed, 4 xpassed (section 4's 533 was the pre-merge branch).
