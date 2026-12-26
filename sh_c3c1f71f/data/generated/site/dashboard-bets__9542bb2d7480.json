@@ -84,7 +84,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_s": 1798247037,
+ "generated_at_s": 1798268349,
  "jumps": [
   {
    "attribution_status": "pending-news-review",
@@ -224,7 +224,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T01:03:57Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T06:59:09Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -232,7 +232,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798247037
+   "verified_at_s": 1798268349
   }
  },
  "limitations": [
@@ -390,7 +390,7 @@
  "portfolio": {
   "balance_dollars": 9985.05,
   "environment": "mock",
-  "fetched_at_s": 1798247037,
+  "fetched_at_s": 1798268349,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,

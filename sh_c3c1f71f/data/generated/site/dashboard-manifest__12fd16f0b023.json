@@ -3,10 +3,10 @@
  "files": {
   "bets": "data/generated/site/dashboard-bets__9542bb2d7480.json",
   "projection": "data/generated/site/dashboard-projection__27bc59fd6627.json",
-  "report_md": "reports/trade-analysis-strategy-research-2026-12-26-af2392__5bd6b0a7039d.md"
+  "report_md": "reports/trade-analysis-strategy-research-2026-12-26-a5e74b__8b6b47445728.md"
  },
- "generated_at_s": 1798247037,
+ "generated_at_s": 1798268349,
  "notes": "projection surface is safe to publish; bet surface is gated and never mixed into the projection file",
- "run_id": "2026-12-26-af2392",
- "settlement_stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T01:03:57Z"
+ "run_id": "2026-12-26-a5e74b",
+ "settlement_stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T06:59:09Z"
 }

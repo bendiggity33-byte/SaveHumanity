@@ -2922,7 +2922,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_iso": "2026-12-26T01:03:56Z",
+ "generated_at_iso": "2026-12-26T06:59:09Z",
  "injury_changes": [
   {
    "from": "out",
@@ -3089,7 +3089,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T01:03:57Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T06:59:09Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -3097,7 +3097,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798247037
+   "verified_at_s": 1798268349
   }
  },
  "limitations": [
@@ -3324,7 +3324,7 @@
  "portfolio": {
   "balance_dollars": 9985.05,
   "environment": "mock",
-  "fetched_at_s": 1798247037,
+  "fetched_at_s": 1798268349,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,
@@ -3434,7 +3434,7 @@
    "title": "tracked"
   }
  ],
- "run_id": "2026-12-26-af2392",
+ "run_id": "2026-12-26-a5e74b",
  "selfimprove": {
   "applied": [
    {
@@ -3599,7 +3599,7 @@
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 5,
+      "n": 6,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 50,
@@ -3616,7 +3616,7 @@
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 2,
+      "n": 3,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 40,
@@ -3899,9 +3899,9 @@
    },
    {
     "bucket_h_to_settlement": ">12h",
-    "mean_distance_from_extremes_c": 39.62,
-    "mean_price_c": 47.8,
-    "n": 21
+    "mean_distance_from_extremes_c": 40.09,
+    "mean_price_c": 47.6,
+    "n": 23
    }
   ]
  },
