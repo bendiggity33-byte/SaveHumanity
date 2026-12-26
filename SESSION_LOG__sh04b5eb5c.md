@@ -1,0 +1,60 @@
+# Session log — arena/04b5eb5c-savehumanity (sh04b5eb5c)
+
+Base: `main` @ `22c718893d4f6627bd65488803dee919f7d7fd7f`
+Date (UTC): 2026-12-26
+
+## Scope decision
+The open GitHub Issues board was reviewed before any work started. At the time
+of review, every open coordination item in the requirements that was not
+already a PR or claim was checked:
+
+| Item | Status found | Action |
+|---|---|---|
+| Registry integrity test failure (`data/live_tracker_status.json` stale in `file_registry.json`) | Claimed in #90 (`arena/cfe21722`) and #87, #65 | Not touched. Owner regenerates the registry. |
+| Gate taxonomy duplicated (#95) | Claimed by `arena/a386f1d1` | Not touched. |
+| Kalshi DEMO geo-403 (#110) | Claimed by `arena/3615704a` (order path) | Not touched. |
+| Invalid price / 1-unit cap / SYN P&L (#108, #109, #111) | Claimed by #122, #123 | Not touched. |
+| Injury banner (revision + retrieval time) | Already implemented in `savehumanity/dashboard.py` (`injuries.html`) | No change needed. |
+
+No new claim was posted because no unclaimed, non-overlapping task remained.
+Creating duplicate modules on top of the parallel branches would add merge
+conflicts without new evidence.
+
+## Verified in this session
+- **Unit tests** (`python -m pytest tests/ -q`, Python 3.11 venv, `requirements.txt`):
+  the run completed with 1 failure, `tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_relative_and_current`.
+  The failure is a stale SHA-256 entry for `data/live_tracker_status.json`
+  (runtime artifact drift), not a code defect. Owner: #90.
+- **Kalshi DEMO read-only auth (GitHub Actions evidence, not sandbox):**
+  the latest `data/auth_checks/latest_auth_check.json` on this branch records
+  `authenticated: true`, `exchange_status_ok: true`, `secrets_present: "true"`,
+  `ts_utc 2026-12-26T21:19:25Z`, `commit_ref c3e35c7ab4f96bfbdbf559fbac5f2ac5d7b1a257`.
+  Recent `Kalshi DEMO read-only auth check` runs on other branches concluded
+  `success`, for example https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52010811690
+  and https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52010163054.
+  The sandbox itself cannot reach Kalshi (egress is limited to github.com,
+  api.github.com, codeload.github.com, registry.npmjs.org, pypi.org,
+  files.pythonhosted.org).
+
+## Limitations observed (for manual review)
+1. **Sandbox egress**: Kalshi, NBA, NWS and ESPN endpoints are unreachable from
+   the agent sandbox. Live market and stats data must come from GitHub Actions
+   runs.
+2. **Board saturation**: 64 open GitHub Issues (most are `[CLAIM]` items) and 11 open PRs were
+   active at review time. Several branches target the same files
+   (`savehumanity/validation.py`, `savehumanity/gates.py`,
+   `file_registry.json`, `docs/*.html`). Merge conflicts are expected.
+3. **Registry drift**: `file_registry.json` must be regenerated after any
+   runtime artifact changes. Otherwise `test_file_registry_parses_is_relative_and_current`
+   fails.
+4. **Workflow sprawl**: 60 workflow files exist under `.github/workflows/`.
+   Consolidation is tracked in #71 and #88.
+5. **No real-money path**: all orders are demo-only per the existing
+   `ALLOW_REAL_MONEY = False` guard. No orders were placed in this session.
+
+## Not done in this session (left to claimants)
+- Demo trades, settlement, and performance tracking for this session: none
+  were placed. Placing trades requires a successful auth-check run on this
+  branch and would overlap the claimed order-path work (#109, #111, #110).
+- Parlays, time-price study, weather study, and staking standardization are
+  claimed by #107, #127, #130, #131, #132.
