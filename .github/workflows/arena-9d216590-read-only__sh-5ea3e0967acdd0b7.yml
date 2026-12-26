@@ -6,6 +6,21 @@ name: arena 9d216590 — isolated Kalshi DEMO read-only evidence
 # It never runs pipeline live/trade mode.
 on:
   workflow_dispatch:
+    inputs:
+      capture_mode:
+        description: "full capture or a small repeated targeted REST tick sample"
+        required: true
+        default: full
+        type: choice
+        options: [full, targeted_ticks]
+      repeat_captures:
+        description: "captures for targeted_ticks mode"
+        required: false
+        default: "3"
+      repeat_delay_s:
+        description: "seconds between targeted captures"
+        required: false
+        default: "2"
   # Session-branch push registration is required before GitHub lists a new
   # workflow for workflow_dispatch.  Restrict it to this session and paths;
   # artifact commits use [skip ci], so they cannot recursively trigger a run.
@@ -49,7 +64,7 @@ jobs:
             echo "Demo secrets are present; values will not be printed."
           fi
       - name: Live read-only authentication and market capture
-        if: steps.secrets.outputs.present == 'true'
+        if: steps.secrets.outputs.present == 'true' && (github.event_name != 'workflow_dispatch' || inputs.capture_mode == 'full')
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
@@ -60,6 +75,20 @@ jobs:
             --max-pages 16 --series-max-pages 2 --page-size 200 \
             --series-from-db data/savehumanity.db \
             --db-path data/savehumanity.db \
+            --output-dir research/arena-9d216590/artifacts
+      - name: Live repeated targeted GET-only tick sample
+        if: steps.secrets.outputs.present == 'true' && github.event_name == 'workflow_dispatch' && inputs.capture_mode == 'targeted_ticks'
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 research/arena-9d216590/read_only_research__sh-0cabfab98b9fe4ec.py \
+            --mode live_demo \
+            --targeted-only \
+            --targeted-series 'KXNBAGAME,KXNFLGAME,KXHIGH,KXCRYPTOLEAD15M' \
+            --repeat-captures "${{ inputs.repeat_captures || '3' }}" \
+            --repeat-delay-s "${{ inputs.repeat_delay_s || '2' }}" \
+            --page-size 200 \
             --output-dir research/arena-9d216590/artifacts
       - name: Synthetic fallback when demo secrets are absent
         if: steps.secrets.outputs.present != 'true'

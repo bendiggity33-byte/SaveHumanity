@@ -484,8 +484,9 @@ def collect_markets(
     errors: list[dict[str, Any]],
     market_source: str = "kalshi_demo",
     extra_series: list[str] | None = None,
+    include_global: bool = True,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
-    listings = [("global", None)]
+    listings = [("global", None)] if include_global else []
     if include_sports_series:
         listings.extend((series, series) for series in SPORTS_FULLGAME_SERIES)
     existing_series = {series for _, series in listings if series}
@@ -553,6 +554,7 @@ def capture_read_only(
     series_max_pages: int = 2,
     page_size: int = 200,
     include_portfolio: bool = True,
+    include_global: bool = True,
     captured_at: float | None = None,
     initial_errors: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
@@ -622,6 +624,7 @@ def capture_read_only(
         errors=errors,
         market_source="SYNTHETIC_MOCK" if mode == "mock" else "kalshi_demo",
         extra_series=extra_series,
+        include_global=include_global,
     )
     evidence["markets"] = markets
     evidence["market_listings"] = listings
@@ -632,7 +635,8 @@ def capture_read_only(
         "with_parseable_close_time": sum(row["seconds_to_close_s"] is not None for row in markets),
         "duplicate_rows_removed": duplicates,
         "listings_truncated": sum(bool(item["truncated"]) for item in listings),
-        "complete_universe": bool(listings) and not any(item["truncated"] for item in listings),
+        "universe_scope": "global_and_targeted" if include_global else "targeted_series",
+        "complete_universe": bool(listings) and include_global and not any(item["truncated"] for item in listings),
     }
 
     if include_portfolio and evidence["authentication"].get("authenticated"):
@@ -660,7 +664,7 @@ def capture_read_only(
             evidence["data_class"] = "KALSHI_DEMO_LIVE_DEGRADED"
         elif not markets:
             evidence["data_class"] = "KALSHI_DEMO_LIVE_EMPTY"
-        elif evidence["coverage"]["listings_truncated"]:
+        elif not include_global or evidence["coverage"]["listings_truncated"]:
             evidence["data_class"] = "KALSHI_DEMO_LIVE_PARTIAL"
         else:
             evidence["data_class"] = "KALSHI_DEMO_LIVE_CAPTURED"
@@ -670,6 +674,103 @@ def capture_read_only(
     evidence["write_methods_attempted"] = []
     evidence["errors"] = errors
     return evidence
+
+
+def capture_repeated_ticks(
+    client: Any,
+    *,
+    targeted_series: list[str],
+    captures: int = 3,
+    delay_s: float = 2.0,
+    page_size: int = 200,
+    initial_errors: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Collect a small, explicitly partial time series using GETs only."""
+    targeted_series = list(dict.fromkeys(targeted_series))
+    if not targeted_series:
+        raise ValueError("at least one exact targeted series is required")
+    if captures < 1 or delay_s < 0 or page_size < 1:
+        raise ValueError("captures/page size must be positive and delay must be nonnegative")
+
+    base: dict[str, Any] | None = None
+    ticks: list[dict[str, Any]] = []
+    listings: list[dict[str, Any]] = []
+    errors: list[dict[str, Any]] = list(initial_errors or [])
+    duplicates = 0
+    truncated = 0
+    tick_fields = (
+        "ticker", "category", "captured_at_epoch_s", "seconds_to_close_s",
+        "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
+        "close_time", "source",
+    )
+    for index in range(captures):
+        if index:
+            time.sleep(delay_s)
+        captured_at = time.time()
+        evidence = capture_read_only(
+            client,
+            mode="live_demo",
+            include_sports_series=False,
+            extra_series=targeted_series,
+            max_pages=1,
+            series_max_pages=1,
+            page_size=page_size,
+            include_portfolio=False,
+            include_global=False,
+            captured_at=captured_at,
+        )
+        if base is None:
+            base = evidence
+            errors.extend(evidence["errors"])
+        else:
+            for error in evidence["errors"]:
+                item = dict(error)
+                item["area"] = f"capture-{index + 1}:{item.get('area', 'unknown')}"
+                errors.append(item)
+        for listing in evidence["market_listings"]:
+            item = dict(listing)
+            item["capture"] = index + 1
+            listings.append(item)
+        duplicates += int(evidence["coverage"].get("duplicate_rows_removed", 0))
+        truncated += int(evidence["coverage"].get("listings_truncated", 0))
+        for row in evidence["markets"]:
+            ticks.append({key: row.get(key) for key in tick_fields})
+
+    if base is None:
+        raise RuntimeError("no capture was created")
+    latest: dict[str, dict[str, Any]] = {}
+    for tick in ticks:
+        latest[str(tick["ticker"])] = tick
+    base["markets"] = sorted(latest.values(), key=lambda row: (row["category"], row["ticker"]))
+    base["price_ticks"] = ticks
+    base["market_listings"] = listings
+    base["errors"] = errors
+    base["coverage"] = dict(base["coverage"])
+    base["coverage"].update({
+        "unique_markets": len(latest),
+        "priced_markets": sum(has_observed_price(row) for row in latest.values()),
+        "unpriced_markets": sum(not has_observed_price(row) for row in latest.values()),
+        "with_parseable_close_time": sum(row["seconds_to_close_s"] is not None for row in latest.values()),
+        "duplicate_rows_removed": duplicates,
+        "listings_truncated": truncated,
+        "universe_scope": "targeted_series_repeated_rest",
+        "complete_universe": False,
+        "capture_count": captures,
+        "tick_rows": len(ticks),
+    })
+    if errors:
+        base["data_class"] = "KALSHI_DEMO_LIVE_DEGRADED"
+    elif not latest:
+        base["data_class"] = "KALSHI_DEMO_LIVE_EMPTY"
+    else:
+        base["data_class"] = "KALSHI_DEMO_LIVE_PARTIAL"
+    base["notes"] = list(base["notes"]) + [
+        "Targeted repeated REST ticks are a small observational sample, not a persistent WebSocket tracker or a complete market universe.",
+        "Each tick retains its capture epoch and seconds-to-close; no causal time-price conclusion is implied.",
+    ]
+    base["orders_placed"] = 0
+    base["write_methods_attempted"] = []
+    return base
 
 
 def pearson(xs: list[float], ys: list[float]) -> float | None:
@@ -683,6 +784,52 @@ def pearson(xs: list[float], ys: list[float]) -> float | None:
     if denominator == 0:
         return None
     return round(numerator / denominator, 6)
+
+
+def _tick_price(row: dict[str, Any]) -> float | None:
+    for key in ("yes_mid_usd", "last_price_usd", "yes_bid_usd", "yes_ask_usd"):
+        if _positive_number(row.get(key)):
+            return float(row[key])
+    return None
+
+
+def analyze_price_ticks(ticks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Compute descriptive price/time statistics for repeated REST ticks."""
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for tick in ticks:
+        grouped.setdefault(str(tick.get("ticker") or ""), []).append(tick)
+    results: list[dict[str, Any]] = []
+    for ticker, rows in sorted(grouped.items()):
+        points: list[tuple[float, float, float]] = []
+        for row in rows:
+            price = _tick_price(row)
+            seconds = row.get("seconds_to_close_s")
+            captured = row.get("captured_at_epoch_s")
+            if price is not None and isinstance(seconds, (int, float)) and isinstance(captured, (int, float)):
+                points.append((float(seconds), price, float(captured)))
+        points.sort(key=lambda point: point[2])
+        if not points:
+            continue
+        xs = [point[0] for point in points]
+        ys = [point[1] for point in points]
+        correlation = pearson(xs, ys) if len(points) >= 3 else None
+        mean_x, mean_y = statistics.fmean(xs), statistics.fmean(ys)
+        variance = sum((value - mean_x) ** 2 for value in xs)
+        slope = None
+        if variance > 0 and len(points) >= 2:
+            slope = round(3600 * sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys)) / variance, 8)
+        results.append({
+            "ticker": ticker,
+            "n": len(points),
+            "correlation_seconds_to_close_vs_price": correlation,
+            "slope_usd_per_hour": slope,
+            "first_price_usd": ys[0],
+            "last_price_usd": ys[-1],
+            "first_seconds_to_close_s": xs[0],
+            "last_seconds_to_close_s": xs[-1],
+            "reliable": len(points) >= 10 and len({point[2] for point in points}) >= 3,
+        })
+    return results
 
 
 def _read_only_connection(path: str | Path) -> sqlite3.Connection:
@@ -1025,6 +1172,8 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
                 ["Nonzero-price markets", evidence["coverage"].get("priced_markets", 0)],
                 ["Zero/unpriced markets", evidence["coverage"].get("unpriced_markets", 0)],
                 ["Parseable close times", evidence["coverage"].get("with_parseable_close_time", 0)],
+                ["Repeated tick rows", evidence["coverage"].get("tick_rows", 0)],
+                ["Capture count", evidence["coverage"].get("capture_count", 1)],
                 ["Listings truncated", evidence["coverage"].get("listings_truncated", 0)],
                 ["Targeted series candidates", len(evidence.get("targeted_series_candidates", []))],
                 ["Orders placed", evidence["orders_placed"]],
@@ -1158,8 +1307,19 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
         lines.append("_No historical signals supplied. No new gate evaluation was performed in read-only mode._\n")
     lines.append("\n**1 unit = 1% of demo bankroll.** Existing canonical tiers are High 1.0u, Medium 0.5u, Low 0.25u, and 0u when EV is non-positive; disagreement and after-fee EV determine the tier. This capture places **0 contracts and 0 units** because it has no model probabilities, verified official sports provenance, or order authorization. Fractional Kelly is never allowed to exceed the one-unit cap.\n")
 
+    lines.append("\n## Repeated targeted REST tick sample (observational)\n\n")
+    tick_rows = analyze_price_ticks(evidence.get("price_ticks") or [])
+    if tick_rows:
+        lines.append(_table(["Ticker", "n", "r(seconds,price)", "Slope USD/hour", "First price $", "Last price $", "First sec", "Last sec", "Reliable (n>=10)"], [[p["ticker"], p["n"], p["correlation_seconds_to_close_vs_price"], p["slope_usd_per_hour"], p["first_price_usd"], p["last_price_usd"], p["first_seconds_to_close_s"], p["last_seconds_to_close_s"], p.get("reliable", False)] for p in tick_rows]))
+        lines.append("_This is a small targeted REST sample, not a persistent stream or proof of causation. Zero/unpriced rows are excluded from the price series._\n")
+    else:
+        lines.append("_No repeated targeted tick sample was collected. A single snapshot cannot estimate a time-price slope._\n")
+
     lines.append("\n## Time-price research (observational)\n\n")
-    lines.append("The current capture supplies seconds-to-close for each market but only one timestamp per market. It therefore cannot estimate a time-price slope or claim causation. If a read-only historical DB was supplied, the table below uses only `source='kalshi_demo'` ticks, requires at least three points and two distinct times per ticker, and reports Pearson correlation plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
+    if evidence.get("price_ticks"):
+        lines.append("The repeated targeted sample above supplements the historical DB view. The table below uses only `source='kalshi_demo'` database ticks, requires at least three points and two distinct times per ticker, and reports Pearson correlation plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
+    else:
+        lines.append("The current capture supplies seconds-to-close for each market but only one timestamp per market. It therefore cannot estimate a time-price slope or claim causation. If a read-only historical DB was supplied, the table below uses only `source='kalshi_demo'` ticks, requires at least three points and two distinct times per ticker, and reports Pearson correlation plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
     lines.append(_table(["Ticker", "n", "r(seconds,price)", "Slope USD/hour", "First price $", "Last price $", "First sec", "Last sec", "Reliable (n>=10)"], [[p["ticker"], p["n"], p["correlation_seconds_to_close_vs_price"], p["slope_usd_per_hour"], p["first_price_usd"], p["last_price_usd"], p["first_seconds_to_close_s"], p["last_seconds_to_close_s"], p.get("reliable", False)] for p in historical.get("price_time", [])]))
     lines.append("_Three-point correlations are displayed only to expose data-quality questions; they are not reliable trading evidence. Require at least 10 points and out-of-sample validation before strategy use._\n")
     correlations = historical.get("correlations", {})
@@ -1295,9 +1455,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-pages", type=int, default=3)
     parser.add_argument("--series-max-pages", type=int, default=2)
     parser.add_argument("--page-size", type=int, default=200)
+    parser.add_argument("--targeted-only", action="store_true", help="use exact series only; never fetch the global listing")
+    parser.add_argument("--targeted-series", help="comma-separated exact Kalshi series tickers for targeted-only mode")
+    parser.add_argument("--repeat-captures", type=int, default=1, help="number of targeted REST captures; requires --targeted-only when >1")
+    parser.add_argument("--repeat-delay-s", type=float, default=2.0, help="delay between repeated targeted captures")
     args = parser.parse_args(argv)
-    if min(args.max_pages, args.series_max_pages, args.page_size) < 1:
-        parser.error("page counts and page size must be positive")
+    if min(args.max_pages, args.series_max_pages, args.page_size, args.repeat_captures) < 1:
+        parser.error("page counts, capture count, and page size must be positive")
+    if args.repeat_delay_s < 0:
+        parser.error("repeat delay must be nonnegative")
+    if args.repeat_captures > 1 and not args.targeted_only:
+        parser.error("repeated captures require --targeted-only")
+    targeted_series = [item.strip() for item in (args.targeted_series or "").split(",") if item.strip()]
+    if args.targeted_only:
+        if args.mode != "live_demo":
+            parser.error("--targeted-only requires --mode live_demo")
+        if not targeted_series:
+            parser.error("--targeted-only requires --targeted-series")
+        if args.series_from_db:
+            parser.error("--series-from-db cannot be combined with exact --targeted-only series")
+        if any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", item) for item in targeted_series):
+            parser.error("targeted series must contain only ASCII letters, digits, dot, underscore, or hyphen")
 
     captured_at = time.time()
     initial_errors: list[dict[str, Any]] = []
@@ -1324,17 +1502,29 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as fallback_exc:
                 initial_errors.append(error_record("client-fallback", fallback_exc))
 
-    extra_series = list(args.series)
-    if args.series_from_db:
-        try:
-            extra_series.extend(discover_targeted_series(args.series_from_db))
-        except Exception as exc:
-            initial_errors.append(error_record("series-discovery", exc))
+    if args.targeted_only:
+        extra_series = targeted_series + [item for item in args.series if item not in targeted_series]
+    else:
+        extra_series = list(args.series)
+        if args.series_from_db:
+            try:
+                extra_series.extend(discover_targeted_series(args.series_from_db))
+            except Exception as exc:
+                initial_errors.append(error_record("series-discovery", exc))
 
     if client is None:
         evidence = base_evidence(args.mode, captured_at)
         evidence["errors"] = initial_errors
         evidence["targeted_series_candidates"] = extra_series
+    elif args.mode == "live_demo" and args.targeted_only and args.repeat_captures > 1:
+        evidence = capture_repeated_ticks(
+            client,
+            targeted_series=extra_series,
+            captures=args.repeat_captures,
+            delay_s=args.repeat_delay_s,
+            page_size=args.page_size,
+            initial_errors=initial_errors,
+        )
     else:
         evidence = capture_read_only(
             client,
@@ -1345,6 +1535,7 @@ def main(argv: list[str] | None = None) -> int:
             series_max_pages=args.series_max_pages,
             page_size=args.page_size,
             include_portfolio=args.mode == "live_demo",
+            include_global=not args.targeted_only,
             captured_at=captured_at,
             initial_errors=initial_errors,
         )

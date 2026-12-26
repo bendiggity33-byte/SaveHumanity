@@ -329,3 +329,65 @@ def test_ed25519_key_type_is_recorded_without_key_material():
     ).decode()
     assert research.signing_key_type(pem) == "ed25519"
     assert pem not in json.dumps({"key_type": research.signing_key_type(pem)})
+
+
+def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
+    times = iter((1000.0, 1001.0, 1002.0))
+    monkeypatch.setattr(research.time, "time", lambda: next(times))
+
+    class TickClient:
+        base_url = "https://external-api.demo.kalshi.co/trade-api/v2"
+        key_id = "offline-test-key"
+        _signer = lambda message: "offline-signature"
+        signing_key_type = "ed25519"
+
+        def __init__(self):
+            self.calls = []
+            self.sequence = 0
+
+        def get_balance(self):
+            return {"balance": 1}
+
+        def exchange_status(self):
+            return {"trading_active": True}
+
+        def get_markets(self, **kwargs):
+            self.calls.append(kwargs)
+            series = kwargs["series_ticker"]
+            self.sequence += 1
+            price = f"{0.40 + self.sequence * 0.01:.4f}"
+            return {
+                "markets": [{
+                    "ticker": f"{series}-OFFLINE",
+                    "event_ticker": f"{series}-EVENT",
+                    "series_ticker": series,
+                    "title": "SYNTHETIC offline tick",
+                    "status": "open",
+                    "yes_bid_dollars": price,
+                    "yes_ask_dollars": price,
+                    "last_price_dollars": price,
+                    "close_time": "2026-12-27T00:00:00Z",
+                }]
+            }
+
+    client = TickClient()
+    evidence = research.capture_repeated_ticks(
+        client,
+        targeted_series=["KXNBAGAME", "KXNFLGAME"],
+        captures=3,
+        delay_s=0,
+    )
+    assert evidence["data_class"] == "KALSHI_DEMO_LIVE_PARTIAL"
+    assert evidence["coverage"]["capture_count"] == 3
+    assert evidence["coverage"]["tick_rows"] == 6
+    assert evidence["coverage"]["unique_markets"] == 2
+    assert evidence["coverage"]["complete_universe"] is False
+    assert len(evidence["price_ticks"]) == 6
+    assert len({tick["captured_at_epoch_s"] for tick in evidence["price_ticks"]}) >= 2
+    assert all(call.get("series_ticker") in {"KXNBAGAME", "KXNFLGAME"} for call in client.calls)
+    assert evidence["orders_placed"] == 0
+    assert evidence["write_methods_attempted"] == []
+    analysis = research.analyze_price_ticks(evidence["price_ticks"])
+    assert len(analysis) == 2
+    assert all(row["n"] == 3 for row in analysis)
+    assert "Repeated targeted REST tick sample" in research.render_report(evidence)
