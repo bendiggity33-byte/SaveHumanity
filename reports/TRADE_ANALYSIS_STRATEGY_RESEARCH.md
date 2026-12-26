@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-26 21:38:46Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:45:48Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -25,8 +25,8 @@ _Resolved = realized PnL on the row: an expiry settlement from a VERIFIED offici
 ## Every trade placed — entry/exit reasoning
 | # | Ticker | Side | Contracts | Price $ | Units | Strategy | Status | Outcome | PnL $ | Settled (UTC stamp) | Entry reasoning | Exit reasoning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | loss | -1.25 | 2026-12-26 00:45 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/con | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae |
-| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | win | 0.66 | 2026-12-26 21:18 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/con | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11  |
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | loss | -1.25 | 2026-12-26 00:45 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/con | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 move=-$0.01 adverse EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | closed | win | 0.66 | 2026-12-26 21:18 UTC | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/con | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 move=+$0.11 fav |
 | 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.089/contract at ask $0.36; tier=Low Low tier: disagreement=0.2308 EV=$0.0893/con | — |
 | 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.138/contract at ask $0.25; tier=Low Low tier: disagreement=0.3626 EV=$0.1382/con | — |
 | 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | resting | — | — | — | gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.057/contract at ask $0.37; tier=Low Low tier: disagreement=0.1671 EV=$0.0572/con | — |
@@ -46,8 +46,8 @@ Every exit-closed position is re-priced as if it had been held to the **verified
 | Pending (no verified final or resolution yet) | 2 |
 | Unresolvable (no linked game) | 0 |
 | Realized PnL on those positions ($) | -0.59 |
-| Hold-to-resolution PnL ($) | 0 |
-| Delta (exit − hold) ($) | 0 |
+| Hold-to-resolution PnL ($) | not measurable yet (0 measured; the hold side is unmeasured, not $0.00) |
+| Delta (exit − hold) ($) | — |
 | Verdict threshold | n >= 10 measured |
 _No exit-closed position has a verified final yet, so the ladder is not yet scored. The harness runs every cycle and resolves automatically when the official finals feed covers each game._
 | Trade | Ticker | Status | Why |
@@ -266,8 +266,8 @@ Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll;
 Pre-registered exit rules are evaluated for every open position every cycle (HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by settlement at expiry value, never by the exiter.
 | Trade | Ticker | Side | Contracts | Entry $ | Units | Realized PnL $ | Exit reasoning |
 |---|---|---|---|---|---|---|---|
-| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | 0.66 | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$- |
-| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | -1.25 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | 0.66 | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 move=+$0.11 favourable EV_now=$-0.0 |
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | -1.25 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 move=-$0.01 adverse EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5] |
 
 ## Signal strength
 | Game | Est A | Est B | Disagreement (headline) | Blend | Market | Final | Injury swing |

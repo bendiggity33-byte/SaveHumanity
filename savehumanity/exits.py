@@ -40,22 +40,34 @@ def evaluate_exit(*, entry_price: float, current_price: float,
                   fee_rate: float | None = None) -> dict:
     """Pure exit evaluation. Prices are held-side (see module docstring).
 
-    Returns {action: 'EXIT'|'HOLD', rule, reason, adverse_usd, gain_usd, ev_now}.
+    Returns {action: 'EXIT'|'HOLD', rule, reason, price_change_usd, direction,
+    adverse_usd, gain_usd, ev_now}.
+
+    `price_change_usd` is the signed held-side move from entry (>0 favourable)
+    and `direction` says so in words. The older `adverse_usd` / `gain_usd` pair
+    is kept for stored rows, but only the signed move is printed: emitting
+    "adverse=-$0.11" on a gain (as the old wording did) reads as a loss.
     """
     fee = cfg.fee_rate if fee_rate is None else fee_rate
     if entry_price is None or current_price is None or entry_price <= 0:
         return {"action": "HOLD", "rule": "NO_MARKET_PRICE",
                 "reason": "no tradable current price; hold (cannot evaluate exit)",
+                "price_change_usd": 0.0, "direction": "unknown",
                 "adverse_usd": 0.0, "gain_usd": 0.0, "ev_now": None}
-    adverse = round(entry_price - current_price, 4)   # >0 means losing
-    gain = round(current_price - entry_price, 4)      # >0 means winning
+    move = round(current_price - entry_price, 4)      # >0 means the held side won
+    direction = "favourable" if move > 0 else ("adverse" if move < 0 else "unchanged")
+    # "$+0.11" reads strangely; write "+$0.11" / "-$0.30".
+    move_txt = ("+" if move > 0 else "-" if move < 0 else "") + f"${abs(move):.2f}"
+    adverse = round(entry_price - current_price, 4)   # >0 means losing (legacy field)
+    gain = move                                       # >0 means winning (legacy field)
     ev_now = ev_per_contract(model_prob_now, current_price, fee) if model_prob_now is not None else None
 
     def exit_(rule, why):
         return {"action": "EXIT", "rule": rule,
                 "reason": f"{rule}: {why} (entry=${entry_price:.2f} now=${current_price:.2f} "
-                          f"adverse=${adverse:.2f} gain=${gain:.2f} EV_now=" +
+                          f"move={move_txt} {direction} EV_now=" +
                           (f"${ev_now:.3f}" if ev_now is not None else "n/a") + ")",
+                "price_change_usd": move, "direction": direction,
                 "adverse_usd": adverse, "gain_usd": gain, "ev_now": ev_now}
 
     if current_price <= cfg.exit_hard_stop_fraction * entry_price:
@@ -72,8 +84,9 @@ def evaluate_exit(*, entry_price: float, current_price: float,
                      f"favorable move >= ${cfg.exit_take_profit_usd:.2f} or price >= ${cfg.exit_take_profit_price:.2f}; lock in, re-entry must re-pass gates")
     return {"action": "HOLD", "rule": "HOLD",
             "reason": (f"HOLD: no exit rule triggered (entry=${entry_price:.2f} now=${current_price:.2f} "
-                       f"adverse=${adverse:.2f} gain=${gain:.2f} EV_now=" +
+                       f"move={move_txt} {direction} EV_now=" +
                        (f"${ev_now:.3f}" if ev_now is not None else "n/a") + ")"),
+            "price_change_usd": move, "direction": direction,
             "adverse_usd": adverse, "gain_usd": gain, "ev_now": ev_now}
 
 

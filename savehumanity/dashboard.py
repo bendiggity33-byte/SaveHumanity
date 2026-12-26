@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .config import Config
 from .db import rows
+from .reports import pretty_exit_reason
 
 CSS = """
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1419;color:#e6edf3}
@@ -118,7 +119,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
              f"PnL ${pnl:.2f} · ROI {(pnl/cost*100 if cost else 0):.1f}% · "
              f"win rate {(wins/len(resolved)*100 if resolved else 0):.0f}% · Open: {open_n}</p>")
     body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $", "Settled stamp (UTC)"],
-                   [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
+                   [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (pretty_exit_reason(t["exit_reason"]) or "open")[:160],
                      t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"] for t in trades])
     # Rankings by event type and by trade type (strategy x league), computed over
     # resolved trades only, with the small-n label kept visible next to each row.
@@ -141,11 +142,20 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     cf = exit_vs_hold(conn, log_ledger=False)
     cs = cf["summary"]
     body += "<h2>Exit ladder vs hold-to-resolution (counterfactual)</h2>"
+    measured = (cs["measured_from_verified_final"] + cs["measured_from_exchange_resolution"])
+    if measured:
+        cmp_txt = (f"Realized ${cs['realized_pnl_total']:.2f} vs hold ${cs['hold_pnl_total']:.2f} "
+                   f"(delta ${cs['delta_total']:.2f})")
+    else:
+        # 0 measured rows means the hold side is UNMEASURED, not $0.00. Printing
+        # "$0.00 (delta $0.00)" next to a realized loss reads as "holding would
+        # have broken even", which is the opposite of what the data says.
+        cmp_txt = (f"Hold side not yet measurable (0 of {cs['exit_trades']} exits have a verified "
+                   f"final or exchange resolution), so no exit-vs-hold delta is claimed")
     body += (f"<p>Exit-closed positions: {cs['exit_trades']} · measured from a verified final: "
              f"{cs['measured_from_verified_final']} · measured from an exchange resolution: "
              f"{cs['measured_from_exchange_resolution']} · pending: {cs['pending_verified_final']} · "
-             f"unresolvable: {cs['unresolvable']}. Realized ${cs['realized_pnl_total']:.2f} vs hold "
-             f"${cs['hold_pnl_total']:.2f} (delta ${cs['delta_total']:.2f}); verdicts stay provisional "
+             f"unresolvable: {cs['unresolvable']}. {cmp_txt}; verdicts stay provisional "
              f"below n={cs['min_n_for_verdict']}. Unresolved positions are never back-filled.</p>")
     body += _table(["Exit rule", "n", "from final", "from resolution", "Realized $", "Hold $", "Delta $", "Verdict"],
                    [[b["rule"], b["n"], b["from_verified_final"], b["from_exchange_resolution"],

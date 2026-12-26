@@ -178,6 +178,18 @@ de-duplicates by title. Before this, the same "collect more OOS" line was logged
 by repeated cycles, which made the user-facing suggestions list useless. The report now
 aggregates historical duplicates ("13x") rather than hiding them.
 
+## 5e. Reporting-wording defects closed
+
+* **Exit reasoning.** `adverse=$a gain=$b` with `b = -a` meant a winning exit read
+  "adverse=$-0.11" — a negative "adverse" on a gain. Exits now emit one signed
+  `price_change_usd` + a direction word (`move=+$0.11 favourable`); the legacy pair is still
+  written for stored-row compatibility. Stored historical reasons are normalised **for display
+  only** (`reports.pretty_exit_reason`), so the audit text and hash-chained ledger are unchanged.
+* **Unmeasured hold side.** The counterfactual paragraph used to print
+  "Realized $-0.59 vs hold $0.00 (delta $0.00)" when 0 of 2 exits had a verified final —
+  which reads as "holding would have broken even". It now says the hold side is not yet
+  measurable and shows "—" for the delta.
+
 ## 6. New data-driven questions added to `OPEN_QUESTIONS.md`
 
 1. Which single change moves ROI most on the next 30 resolved trades (pre-registered v2, never a

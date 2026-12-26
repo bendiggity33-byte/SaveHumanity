@@ -6,6 +6,7 @@ All tables distinguish verified-live data from synthetic seed data."""
 from __future__ import annotations
 
 import json
+import re
 import statistics
 import time
 from pathlib import Path
@@ -30,6 +31,26 @@ def performance_predicate(alias: str = "") -> str:
 #: git history retains everything regardless (see reports/LIMITATIONS notes).
 SNAPSHOT_RETENTION = 12
 
+
+_LEGACY_EXIT = re.compile(r"adverse=\$(-?\d+\.\d+) gain=\$(-?\d+\.\d+)")
+
+
+def pretty_exit_reason(reason: str | None) -> str:
+    """Render a stored exit reason without the old double-signed wording.
+
+    Exits written before session cef4217e store "adverse=$a gain=$b" where
+    b == -a, so a winning exit reads "adverse=$-0.11". The stored text is audit
+    evidence and is NOT rewritten; it is normalised for display only: the pair
+    collapses to one signed move with a direction word.
+    """
+    if not reason:
+        return ""
+    def _sub(m):
+        gain = float(m.group(2))
+        move = ("+" if gain > 0 else "-" if gain < 0 else "") + f"${abs(gain):.2f}"
+        direction = "favourable" if gain > 0 else ("adverse" if gain < 0 else "unchanged")
+        return f"move={move} {direction}"
+    return _LEGACY_EXIT.sub(_sub, reason)
 
 def _md_table(headers, data_rows) -> str:
     if not data_rows:
@@ -240,7 +261,8 @@ def _trade_report(conn, cfg):
         trows = [[t["id"], t["ticker"], t["side"], t["contracts"], t["price_usd"], t["units"],
                   t["strategy_id"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—",
                   _fmt_ts(t.get("settled_at")),
-                  (t["entry_reason"] or "")[:140], (t["exit_reason"] or "—")[:140]] for t in trades]
+                  (t["entry_reason"] or "")[:140],
+                  (pretty_exit_reason(t["exit_reason"]) or "—")[:140]] for t in trades]
         lines.append(_md_table(["#", "Ticker", "Side", "Contracts", "Price $", "Units", "Strategy",
                                 "Status", "Outcome", "PnL $", "Settled (UTC stamp)", "Entry reasoning", "Exit reasoning"], trows))
     else:
@@ -264,8 +286,13 @@ def _trade_report(conn, cfg):
         ["Pending (no verified final or resolution yet)", s_["pending_verified_final"]],
         ["Unresolvable (no linked game)", s_["unresolvable"]],
         ["Realized PnL on those positions ($)", s_["realized_pnl_total"]],
-        ["Hold-to-resolution PnL ($)", s_["hold_pnl_total"]],
-        ["Delta (exit − hold) ($)", s_["delta_total"]],
+        ["Hold-to-resolution PnL ($)",
+         s_["hold_pnl_total"] if (s_["measured_from_verified_final"] +
+                                  s_["measured_from_exchange_resolution"]) else
+         "not measurable yet (0 measured; the hold side is unmeasured, not $0.00)"],
+        ["Delta (exit − hold) ($)",
+         s_["delta_total"] if (s_["measured_from_verified_final"] +
+                               s_["measured_from_exchange_resolution"]) else "—"],
         ["Verdict threshold", f"n >= {s_['min_n_for_verdict']} measured"],
     ]))
     if cf["by_rule"]:
@@ -312,7 +339,8 @@ def _trade_report(conn, cfg):
     closed = rows(conn, "SELECT * FROM trades WHERE status='closed' ORDER BY id DESC LIMIT 100")
     lines.append(_md_table(["Trade", "Ticker", "Side", "Contracts", "Entry $", "Units", "Realized PnL $", "Exit reasoning"],
                            [[t["id"], t["ticker"], t["side"], t["contracts"], t["price_usd"], t["units"],
-                             t["pnl_usd"], (t["exit_reason"] or "")[:160]] for t in closed])
+                             t["pnl_usd"], (pretty_exit_reason(t["exit_reason"]) or "")[:160]]
+                            for t in closed])
                  if closed else "No positions have exited early yet (open positions show HOLD reasoning in the ledger `exit_evaluation` entries).\n")
     lines.append("\n## Signal strength\n")
     sims = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 50")
@@ -403,7 +431,8 @@ def _rankings_report(conn, cfg):
                             for t in resolved]))
     lines.append("\n## Worst performing trades (what to stop doing)\n")
     lines.append(_md_table(["#", "Ticker", "Strategy", "Exit rule / settlement", "Outcome", "PnL $"],
-                           [[t["id"], t["ticker"], t["strategy_id"], (t["exit_reason"] or "")[:90],
+                           [[t["id"], t["ticker"], t["strategy_id"],
+                             (pretty_exit_reason(t["exit_reason"]) or "")[:90],
                              t["outcome"] or "—", t["pnl_usd"]]
                             for t in sorted(resolved, key=lambda x: (x["pnl_usd"] or 0))[:10]]))
     lines.append("\n## Best performing trade types (strategy x league) — small-n flagged\n")

@@ -1,6 +1,6 @@
 # RANKINGS — BEST TRADES, TRADE TYPES & EVENT TYPES
 
-_Generated 2026-12-26 21:28:05Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:45:48Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -18,7 +18,7 @@ Rankings are computed over **resolved** trades only (expiry settlement from a ve
 ## Worst performing trades (what to stop doing)
 | # | Ticker | Strategy | Exit rule / settlement | Outcome | PnL $ |
 |---|---|---|---|---|---|
-| 1 | KXNBAGAME-26DEC25PHILAL-LAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.0 | loss | -1.25 |
+| 1 | KXNBAGAME-26DEC25PHILAL-LAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 move=-$0.01 adverse EV_n | loss | -1.25 |
 | 2 | KXNBAGAME-26DEC25OKCMIN-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports t | win | 0.66 |
 
 ## Best performing trade types (strategy x league) — small-n flagged
