@@ -1,4 +1,4 @@
-# file-uid: d4c127b67e171492 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 3929a588b6ea5ad0 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -872,6 +872,7 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
     _now = datetime.now(timezone.utc)
     _season_end = _now.year + 1 if _now.month >= 7 else _now.year
     prior_season_year = _season_end - 1  # ESPN gamelog ?season= is the year the season ENDS
+    diag["skipped_injured"] = 0
     by_player: dict[tuple, list] = {}
     for g in slate.get("games", []):
         for pm in g.get("raw_prop_markets", []):
@@ -924,7 +925,14 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
             matched.append((athlete, listings))
     diag["players_matched"] = len(matched)
     matched.sort(key=lambda t: -len(t[1]))  # most-listed players first under the cap
+    out_now = {str(inj.get("player")) for g in slate.get("games", [])
+               for tb in (g.get("home") or {}, g.get("away") or {})
+               for inj in (tb.get("injuries") or [])
+               if str(inj.get("status", "")).lower().startswith("out")}
     for athlete, listings in matched[:max_gamelogs]:
+        if athlete["name"] in out_now:
+            diag["skipped_injured"] += len(listings)
+            continue
         try:
             gp, _ = sports_data.fetch_json(
                 sports_data.ESPN_GAMELOG_URL.format(athlete_id=athlete["id"]),

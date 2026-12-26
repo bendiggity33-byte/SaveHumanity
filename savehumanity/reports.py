@@ -1,4 +1,4 @@
-# file-uid: 1da03d8c96608e19 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 2c7a88ecf513ec86 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """TRADE ANALYSIS & STRATEGY RESEARCH report generator.
 
 The report is the main focus surface (per requirements): every trade with
@@ -130,11 +130,15 @@ def build_report(*, decisions: list[dict], settled: list[dict], backtest: dict |
     if not decisions:
         L.append("_No decisions recorded yet._")
     L.append("## 6. Daily parlays (9-of-10 legs; measured-rho price vs naive product)")
+    _parlays_shown = 0
     for p in (parlays or []):
         pr = p.get("pricing", {})
+        if not pr.get("legs"):
+            continue
+        _parlays_shown += 1
         L.append(f"- Event `{p.get('event_key')}`: legs={pr.get('leg_count')}, naive fair {pr.get('fair_price_usd_naive')} vs measured-rho copula fair {pr.get('fair_price_usd_copula')} (rho={pr.get('rho_used')}, uplift x{pr.get('rho_price_uplift_vs_naive')}). Legs: " +
                  ", ".join(f"{l.get('player')} > {l.get('line')}" for l in (pr.get("legs") or [])))
-    if not parlays:
+    if not _parlays_shown:
         L.append("- _No qualifying 9-of-10 parlays this cycle._")
     L.append("")
     L.append("## 7. Today's player props — every listed market (price USD + retrieval time)")

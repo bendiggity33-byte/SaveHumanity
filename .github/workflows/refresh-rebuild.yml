@@ -1,4 +1,4 @@
-# file-uid: c31016a7c1d1beaa (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: e35a2c07e6167c60 (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Refresh Official Data, Rebuild, Settle
 on:
   workflow_dispatch:
@@ -77,6 +77,8 @@ jobs:
             echo "::warning::No Kalshi demo secrets; PAPER/projection mode only."
             python -m savehumanity.pipeline run --live
           fi
+      - name: Append price ticks (price as function of time; durable on this branch even before tracker schedule merges)
+        run: python -m savehumanity.pipeline track || echo "::warning::track poll failed; continuing"
       - name: Verify sealed ledger
         run: python -m savehumanity.pipeline verify-ledger
       - name: Commit refreshed artifacts
