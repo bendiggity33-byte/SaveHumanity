@@ -1,0 +1,55 @@
+name: SH 38396c98 Tier-B rolling monitor
+
+# Rolling-window Tier-B policy monitor (claim #176, issue #97 follow-up).
+# READ-ONLY consumer of the sh_9ff923da live-agreement evidence: runs after
+# the 13:00 UTC agreement refresh (13:33 UTC daily) plus manual dispatch.
+# Purely additive: writes only under sh_38396c98/. Never touches
+# savehumanity/pipeline.py, sh_9ff923da/, or any canonical file.
+
+on:
+  schedule:
+    - cron: "33 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sh-38396c98-tierb-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependency
+        run: python -m pip install --quiet pytest
+
+      - name: Monitor self-tests (offline)
+        run: python -m pytest sh_38396c98/tests -q
+
+      - name: Run rolling-window monitor (read-only on sh_9ff923da evidence)
+        run: python3 sh_38396c98/src/monitor.py .
+
+      - name: Commit monitor snapshot if changed
+        run: |
+          git config user.name "arena-agent-38396c98"
+          git config user.email "arena-agent@users.noreply.github.com"
+          git add sh_38396c98/report sh_38396c98/data/monitor
+          if git diff --cached --quiet; then
+            echo "No monitor changes to commit."
+          else
+            git commit -m "sh_38396c98: tier-b rolling-window monitor snapshot (run ${{ github.run_id }})"
+            git push || (git pull --rebase origin main && git push)
+          fi

@@ -62,6 +62,27 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 
 | S10 | Merging `main` (unrelated root commit b0a1e41) brought in `tests/h5b2e8c4d071__test_live_sources.py`, whose 3 tests target a `KalshiDemoClient(force_simulated=...)` API absent on this branch. Marked xfail; owner of that test should reconcile. | pytest output after merge. | OPEN for owner review. |
 
+## Session arena/4f0ec78d-savehumanity — 2026-12-25 (UTC)
+
+**Scope actually completed this session (verified):**
+- Read-only Kalshi DEMO authentication check re-run through the GitHub Actions workflow `demo-auth-check (read-only)` on this branch (run 51860985261, success). Result committed by the workflow to `data/sh-arena8804f45e-auth-check-result.json`: `status: ok`, endpoint `/portfolio/balance`, base `https://external-api.demo.kalshi.co/trade-api/v2`, `demo_only: true`, key type Ed25519. No key material is stored in the repo.
+- Local test suite (`pytest`, stdlib + cryptography/requests/websockets) passed after one fix: nine committed snapshot files in `reports/snapshots/` contained real merge-conflict blocks (`<<<<<<<` / `>>>>>>>` / `=======`) and failed `tests/h9c4e2a7b803__test_data_integrity.py::test_no_conflict_markers_in_committed_artefacts`. Those duplicate snapshots were removed; their content remains in git history at commit `0ebcd06`. No code referenced them except manifest entries.
+
+**Sandbox limitations (confirmed by direct probe, not assumed):**
+- The agent sandbox can reach only `github.com`, `api.github.com`, `pypi.org`, `registry.npmjs.org` (plus codeload/files.pythonhosted). It returned HTTP 000 (no connection) for `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `site.api.espn.com`, and `api.weather.gov`.
+- Consequence: Kalshi demo order placement, market-price pulls, and official sports/weather data pulls cannot be executed or verified from the agent sandbox. They can only run inside GitHub Actions, which holds the `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` secrets. The agent cannot read secret values (`gh secret list` returns 403 for this token).
+- `gh workflow run` only works for a workflow on a branch that exists on origin; the branch was pushed for this reason.
+- Running `pytest` regenerates and deletes tracked files under `reports/`, `docs/`, `dashboard/`, and `file_registry.json`. Run tests on a clean checkout or restore with `git checkout -- .` afterwards.
+
+**Not completed this session (honest status):**
+- Demo trade placement from this session: not performed. Placing orders needs a workflow run with the gated execution path; not run here to avoid unreviewed demo orders.
+- The repository holds several overlapping, parallel-agent implementations (`savehumanity/`, `src/`, `sh_arena8804f45e/`, `sh8c4f2a9e1b7d6c/`, `savehumanity_534a81c9/`, `sh_c3c1f71f/`, `arena_11840982/`, `sh_030118ca/`) and about 30 overlapping workflow files. Consolidating them into one pipeline is a required manual-review decision and was not attempted.
+- Unverified items remaining: the 10-gates-per-event catalogue, the 75% gate-pass threshold, 1-unit staking per event, and the "9 of 10 games" parlay rule need source-backed backtests before they are treated as validated.
+- The SUPREME master-links document, GitHub Project board, and Pages deployment were not updated in this session.
+
+### 2026-12-25 fix: Deploy Dashboard workflow file was invalid
+- `.github/workflows/deploy_dashboard__sh05e56a7778408887.yml` declared `environment.url` at workflow level with `${{ steps.deployment.outputs.page_url }}`. The `steps` context is not available there, so every run failed in 0s with "workflow file issue" (runs 51861042447 and earlier on main).
+- Fix: moved `environment` into the `deploy` job, matching the working `pages.yml`. Verified by YAML parse only; the deploy itself still requires Settings > Pages > Source = GitHub Actions (flagged for manual check).
 ## Session sh3b07645c addendum (2026-12-25)
 | # | Finding | Status |
 |---|---|---|
@@ -153,3 +174,4 @@ to releases/LFS) before the next crossing, or main pushes will start failing the
 ## Merge reconciliation sh20e0bddf × main (2026-12-26)
 PR #153 conflicted with main's SH-STRAT-006 merge (session 0a49a1c5): two independent v2 fixes for the same estimator-B bug. Resolution: emitting strategy = SH-STRAT-005-v2 (independent estimator B + sigma fix), amended pre-first-bet to carry 006's decided-market/past-date refusal, event-level dedup, and AGREEMENT-hard (union in `market_slate.slate_hard_gates`); SH-STRAT-006 kept frozen-not-emitting (`emitting: False` in spec). Neither v2 had been frozen in the canonical DB at merge time. Canonical DB taken from main (193 signals, 10 trades preserved), compacted 89MB→12.9MB, both v2 specs then frozen (hashes in preregistrations). Reports/dashboard regenerated from the merged DB.
 | L19 | DEFECT #134 fixed in canonical path (sh909f6a0c, claim #165): injury landing page HTML was archived as .pdf (40/40 files, 0% %PDF). Now: %PDF magic validation, __NEXT_DATA__ extraction of ak-static PDF URLs + lastUpdated revision, latest-PDF resolution, HTML landings stored honestly as .html. Archived mislabeled files left in place as #132 evidence; forward path verified by tests/test_injury_pdf__sh909f6a0c.py. Live confirmation on next canonical Actions cycle (expect injury_report_pdf ingestion from ak-static URL or explicit landing_html limitation). Residual: ESPN injuries snapshots had rows=0 in #134 audit (item 3) — parser diagnosis belongs to collectors owners (#132/#107 trees), not this fix. | SESSION_LOG__sh909f6a0c.md | Fixed (pending live-cycle confirmation). |
+| L20 | GitHub REST API rate limit (shared integration user, fleet-wide burn) blocked workflow dispatch/read verification for the #134 fix live run; dispatch 52013781841 also cancelled in queue contention. Code is merged + unit-verified; live confirmation deferred to next landed canonical live cycle (checkable via git only: ingestions.kind/source_url in data/savehumanity.db). | gh HTTP 403 rate-limit 2026-12-26T22:05Z; SESSION_LOG__sh909f6a0c.md addendum | Open — verify on next landed live cycle; do not claim live-verified until DB shows it. |

@@ -1,0 +1,104 @@
+{
+  "as_of_date": "2026-12-26",
+  "bytes": 13650586,
+  "columns": [
+    {
+      "default": null,
+      "name": "id",
+      "notnull": false,
+      "pk": true,
+      "type": "INTEGER"
+    },
+    {
+      "default": null,
+      "name": "ticker",
+      "notnull": true,
+      "pk": false,
+      "type": "TEXT"
+    },
+    {
+      "default": null,
+      "name": "ts",
+      "notnull": true,
+      "pk": false,
+      "type": "REAL"
+    },
+    {
+      "default": null,
+      "name": "seconds_to_close",
+      "notnull": false,
+      "pk": false,
+      "type": "REAL"
+    },
+    {
+      "default": null,
+      "name": "yes_bid",
+      "notnull": false,
+      "pk": false,
+      "type": "REAL"
+    },
+    {
+      "default": null,
+      "name": "yes_ask",
+      "notnull": false,
+      "pk": false,
+      "type": "REAL"
+    },
+    {
+      "default": null,
+      "name": "yes_mid",
+      "notnull": false,
+      "pk": false,
+      "type": "REAL"
+    },
+    {
+      "default": null,
+      "name": "last_price",
+      "notnull": false,
+      "pk": false,
+      "type": "REAL"
+    },
+    {
+      "default": null,
+      "name": "source",
+      "notnull": false,
+      "pk": false,
+      "type": "TEXT"
+    }
+  ],
+  "format": "savehumanity-price-ticks/1",
+  "generated_at": "2026-12-26T21:53:16+00:00",
+  "include_today": true,
+  "partition_count": 1,
+  "partitions": [
+    {
+      "bytes": 13650586,
+      "date": "2026-12-26",
+      "file": "price_ticks_2026-12-26__sh00c4a6f4__1baadc61b5bc9f70af6390f5c69fe6a7cbe081fac4b2697e7ab3f4cecddf60aa.jsonl.gz",
+      "first_id": 120001,
+      "first_ts": 1798247713.7675705,
+      "last_id": 693413,
+      "last_ts": 1798320662.1352,
+      "rows": 573413,
+      "rows_sha256": "cd618dde44f7d05dcc057cb746cd0e8eae5cf5daaef086196a1d299e1f799db5",
+      "sha256": "1baadc61b5bc9f70af6390f5c69fe6a7cbe081fac4b2697e7ab3f4cecddf60aa",
+      "sources": {
+        "SEED_SYNTHETIC": 18,
+        "kalshi_demo": 573155,
+        "seed_synthetic": 240
+      },
+      "state": "open",
+      "tickers": 26228,
+      "uncompressed_bytes": 118784759,
+      "uncompressed_sha256": "cd618dde44f7d05dcc057cb746cd0e8eae5cf5daaef086196a1d299e1f799db5"
+    }
+  ],
+  "retain_days": 7,
+  "rows": 573413,
+  "session": "arena/00c4a6f4-savehumanity",
+  "source": {
+    "bytes": 89350144,
+    "path": "data/savehumanity.db",
+    "sha256": "c94e9103996a07faa9f992a5e2956f5523815b9e414c9cc39b944b60f7fad27e"
+  }
+}
