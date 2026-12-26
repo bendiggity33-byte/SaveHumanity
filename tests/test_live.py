@@ -1,4 +1,4 @@
-# file-uid: f6a9ac2a74c5109b (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: c8b7cb69bd0396fb (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -558,7 +558,7 @@ def test_record_weather_outcomes_dedup(tmp_path, monkeypatch):
 def test_parse_nfl_prop_ticker_and_protected():
     p = sports_data.parse_prop_ticker("KXNFLRECYDS-26NOV22JACNYG-JACPWASHINGTON11-50")
     assert p["league"] == "NFL" and p["stat"] == "receiving yards" and p["protected"] is False
-    assert p["away_code"] == "JAC" and p["home_code"] == "NYG" and p["date"] == "2026-11-22"
+    assert p["away_code"] == "JAX" and p["home_code"] == "NYG" and p["date"] == "2026-11-22"  # Kalshi JAC -> ESPN JAX
     prot = sports_data.parse_prop_ticker("KXNFLRSHYDSPROT-26NOV22JACNYG-JACPWASHINGTON11-50")
     assert prot["protected"] is True and prot["stat"] == "rushing yards"
     rec = sports_data.parse_prop_ticker("KXNFLREC-26OCT25MIANYJ-MIATYREEK10-5")
@@ -576,16 +576,26 @@ def test_nfl_gamelog_stat_keys():
 
 
 def test_attach_nfl_prop_and_subtitle_match():
-    games = [{"league": "NFL", "away": {"code": "JAC"}, "home": {"code": "NYG"}, "raw_prop_markets": []},
-             {"league": "NBA", "away": {"code": "JAC"}, "home": {"code": "NYG"}, "raw_prop_markets": []}]
+    games = [{"league": "NFL", "away": {"code": "JAX"}, "home": {"code": "NYG"}, "raw_prop_markets": []},
+             {"league": "NBA", "away": {"code": "JAX"}, "home": {"code": "NYG"}, "raw_prop_markets": []},
+             {"league": "NFL", "away": {"code": "TB"}, "home": {"code": "ATL"}, "raw_prop_markets": []}]
     markets = [{"ticker": "KXNFLRECYDS-26NOV22JACNYG-JACPWASHINGTON11-50",
                 "series_ticker": "KXNFLRECYDS", "yes_bid_dollars": "0.4800",
                 "subtitle": "Parker Washington: 50+ receiving yards"}]
     diag = live_slate.attach_prop_markets(games, markets)
-    assert diag["attached"] == 1 and len(games[0]["raw_prop_markets"]) == 1 and not games[1]["raw_prop_markets"]
+    assert diag["attached"] == 1 and len(games[0]["raw_prop_markets"]) == 1 and not games[1]["raw_prop_markets"] and not games[2]["raw_prop_markets"]
     from savehumanity import pipeline as pl
     idx = {("name", "parker washington"): {"id": "1", "name": "Parker Washington", "jersey": 11},
            ("jersey", 11): {"id": "1", "name": "Parker Washington", "jersey": 11}}
     a = pl._match_athlete(idx, "PWASHINGTON", 11, "Parker Washington")
     assert a["name"] == "Parker Washington"
     assert pl._subtitle_player_name(markets[0]) == "Parker Washington"
+
+
+def test_parse_nfl_two_letter_team_codes():
+    # TB@ATL: fixed 3+3 split misparses ("TBA"/"TL"); dictionary split must win.
+    p = sports_data.parse_prop_ticker("KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-350")
+    assert p["away_code"] == "TB" and p["home_code"] == "ATL" and p["team"] == "TB"
+    assert p["player_code"] == "BMAYFIELD" and p["jersey"] == 6 and p["stat"] == "passing yards"
+    q = sports_data.parse_prop_ticker("KXNFLRSHYDS-26DEC27KCDAL-KCISIAHPP-10")
+    assert q["away_code"] == "KC" and q["home_code"] == "DAL" and q["team"] == "KC" and q["jersey"] is None

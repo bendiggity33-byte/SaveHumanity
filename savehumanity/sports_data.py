@@ -1,4 +1,4 @@
-# file-uid: 7b99a7c679d720d1 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: ec0b9cf4c618b005 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -619,7 +619,36 @@ _PROP_STAT = {"PTS": "points", "REB": "rebounds", "AST": "assists", "3PT": "thre
 NFL_PROP_SERIES = ("KXNFLPASSYDS", "KXNFLRSHYDS", "KXNFLRECYDS", "KXNFLREC",
                    "KXNFLRSHATT", "KXNFLPASSTDS", "KXNFLPASSCOMP")
 _PROP_TICKER_RE = re.compile(
-    r"^(KXN(BA|FL)[A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z]{3})([A-Z]{3})-([A-Z]{3})([A-Z]+?)(\d*)-(\d+(?:\.\d+)?)$")
+    r"^(KXN(BA|FL)[A-Z0-9]+)-(\d{2})([A-Z]{3})(\d{2})([A-Z]{4,6})-([A-Z]+?)(\d*)-(\d+(?:\.\d+)?)$")
+# Team-code dialect union (NBA tricodes + NFL abbreviations incl. Kalshi's JAC
+# spelling; ESPN uses JAX). Splits are validated against this set because NFL
+# codes may be 2 letters (TB/KC/SF...) — a fixed 3+3 split misparses them.
+_TEAM_CODES = set(
+    "ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTAH WAS".split())
+_TEAM_CODES.update(
+    "ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX JAC KC LAC LAR LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS".split())
+_NFL_CODE_ALIASES = {"JAC": "JAX"}  # Kalshi spelling -> ESPN spelling (observed on-runner 2026-12-26)
+
+
+def _split_team_pair(seg: str):
+    for a_len, h_len in ((3, 3), (2, 3), (3, 2), (2, 2)):
+        if len(seg) == a_len + h_len and seg[:a_len] in _TEAM_CODES and seg[a_len:] in _TEAM_CODES:
+            return seg[:a_len], seg[a_len:]
+    n = len(seg)
+    if n == 6:
+        return seg[:3], seg[3:]
+    if n == 5:
+        return seg[:2], seg[2:]
+    if n == 4:
+        return seg[:2], seg[2:]
+    return None, None
+
+
+def _split_team_player(seg: str):
+    for t_len in (3, 2):
+        if len(seg) > t_len and seg[:t_len] in _TEAM_CODES:
+            return seg[:t_len], seg[t_len:]
+    return (seg[:3], seg[3:]) if len(seg) > 3 else (seg, "")
 _MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
            "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
 
@@ -631,12 +660,21 @@ def parse_prop_ticker(ticker: str) -> dict | None:
     m = _PROP_TICKER_RE.match(ticker.strip().upper())
     if not m or m.group(4) not in _MONTHS:
         return None
-    series, league_code, yy, mon, dd, away, home, team, player, jersey, strike = m.groups()
+    series, league_code, yy, mon, dd, event_seg, player_seg, jersey, strike = m.groups()
+    league = "NBA" if league_code == "BA" else "NFL"
+    away, home = _split_team_pair(event_seg)
+    if away is None:
+        return None
+    team, player = _split_team_player(player_seg)
+    if league == "NFL":  # normalize Kalshi spellings to ESPN slate codes
+        away = _NFL_CODE_ALIASES.get(away, away)
+        home = _NFL_CODE_ALIASES.get(home, home)
+        team = _NFL_CODE_ALIASES.get(team, team)
     suffix = series[len("KXN" + league_code):]
     protected = suffix.endswith("PROT")
     if protected:
         suffix = suffix[:-len("PROT")]
-    return {"ticker": ticker, "series": series, "league": "NBA" if league_code == "BA" else "NFL",
+    return {"ticker": ticker, "series": series, "league": league,
             "protected": protected, "stat": _PROP_STAT.get(suffix, suffix.lower()),
             "date": f"20{yy}-{_MONTHS[mon]:02d}-{int(dd):02d}",
             "away_code": away, "home_code": home, "team": team,
@@ -736,14 +774,13 @@ def parse_espn_roster(payload: dict) -> list[dict]:
     found: list = []
 
     def walk(node, depth=0):
-        if found or depth > 4:
+        if depth > 6:
             return
         if isinstance(node, dict):
             athletes = node.get("athletes")
             if isinstance(athletes, list) and athletes and isinstance(athletes[0], dict) and (
                     "displayName" in athletes[0] or "fullName" in athletes[0] or "id" in athletes[0]):
                 found.extend(athletes)
-                return
             for v in node.values():
                 walk(v, depth + 1)
         elif isinstance(node, list):
@@ -752,7 +789,11 @@ def parse_espn_roster(payload: dict) -> list[dict]:
 
     walk(payload or {})
     out = []
+    _seen_ids = set()
     for a in found:
+        if str(a.get("id") or "") in _seen_ids:
+            continue
+        _seen_ids.add(str(a.get("id") or ""))
         name = a.get("displayName") or a.get("fullName") or ""
         jersey = a.get("jersey")
         out.append({"id": str(a.get("id") or ""), "name": str(name),
