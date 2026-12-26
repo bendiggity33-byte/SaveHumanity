@@ -100,3 +100,12 @@ python3 -c "from pathlib import Path; from savehumanity.ids import write_registr
 - **Live demo cycle** dispatched on `main` at `2026-12-26T21:47:29Z` (run `52013461482`, `mode=live`). Its outcome could not be read at writing time: the shared GitHub API user hit its rate limit. The result must be read from the run and from `data/savehumanity.db` before any claim about SH-STRAT-006 orders or the preregistration is made.
 - **Test count on merged `main`**: 600 passed, 1 xfailed, 4 xpassed (section 4's 533 was the pre-merge branch).
 - **Reconciled with a parallel strategy (sh20e0bddf).** Another agent merged `SH-STRAT-005-market-slate-neutral-fullgame-v2` (estimator B independent of the market, margin sigma fix) and reconciled it with this session's protections at merge (`a665961`, carried into `main`). **The emitting slate strategy on `main` is now `SH-STRAT-005-…-v2`.** `SH-STRAT-006` stays frozen and non-emitting as audit history, and the slate hard gates are the union of `market_hard_gates` and `slate_hard_gates` (`market_slate.slate_hard_gates`). This branch therefore makes no further strategy-id changes; any further change belongs to the sh20e0bddf claim.
+
+## 9. Incident: live cycle ran but its artifacts were not persisted (issue #182)
+
+- Dispatched `Canonical cycle (sh98297a21)` with `mode=live` at `21:47:29Z` (run `52013461482`). Its `Canonical cycle` step **succeeded**, so the live pipeline ran against the demo exchange. Its `Commit artifacts` step **failed** after 8 push attempts: `artifact push failed after 8 attempts — cycle artifacts LOST`.
+- Run `52010688607` (21:23Z, dispatched by another agent, mode not recorded) had the same pattern. Scheduled runs since 17:57Z failed at the commit step too. By the workflow's mode selection they are `collect` mode, which places no orders. That is inferred from source, not verified from logs.
+- **Unknown, and not verifiable from this sandbox:** whether those live steps placed orders. The job logs and the `canonical-cycle-logs` artifact both fail to download (blob host EOF), and the Kalshi DEMO host is unreachable here.
+- **Do not re-dispatch live mode** until the orders from those runs are reconciled. The repository DB does not contain them, so dedup cannot see them.
+- Likely root cause (not proven here): `data/savehumanity.db` is a binary tracked file rewritten by many writers on a `main` that moves every minute, so the rebase-and-retry cannot resolve conflicts.
+- Tracked in issue #182. A reconciliation needs someone with Actions log access and Kalshi DEMO portfolio access.
