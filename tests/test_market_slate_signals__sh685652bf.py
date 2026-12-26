@@ -44,7 +44,20 @@ ESPN_PAYLOAD = {
     }]
 }
 
-EV = "KXNFLGAME-26DEC25BUFDEN"
+def _future_event(series, a, b, days=3):
+    """Kalshi-format event ticker dated ``days`` ahead (UTC).
+
+    The original fixture hard-coded 26DEC25, which the past-date guard
+    (session 0a49a1c5) now correctly refuses once that day has passed. A
+    fixed date would silently turn these tests into tests of the refusal.
+    """
+    import datetime as _dt
+    months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+    d = _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)
+    return f"{series}-{d:%y}{months[d.month - 1]}{d:%d}{a}{b}"
+
+
+EV = _future_event("KXNFLGAME", "BUF", "DEN")
 LEG_BUF = f"{EV}-BUF"
 LEG_DEN = f"{EV}-DEN"
 
@@ -69,7 +82,7 @@ def _market(conn, ticker, event, series, title, bid, ask, oi, *, close=None, ret
         "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (ticker, event, series, title, "NFL", bid, ask,
          (bid + ask) / 2 if bid is not None and ask is not None else None, ask, oi, oi * 3,
-         close or "2026-12-27T21:30:00Z", None, None, None, None, source,
+         close or "2099-12-27T21:30:00Z", None, None, None, None, source,
          retrieved if retrieved is not None else time.time()))
     conn.commit()
 

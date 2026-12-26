@@ -598,11 +598,11 @@
       "unique_id": "sh-a4d9036c7cb16cd8"
     },
     {
-      "bytes": 411917,
+      "bytes": 414160,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "6b1f55d4c961d68f9f5eeea7c47121724689dfc487d3ead60edcc01425b7a8f6",
-      "unique_id": "sh-6b1f55d4c961d68f"
+      "sha256": "59b66ae36eb7255bc136a76af3a5c4edc56865fe2535f0f9515ee0aecbe716f5",
+      "unique_id": "sh-59b66ae36eb7255b"
     },
     {
       "bytes": 9107,
@@ -4574,11 +4574,11 @@
       "unique_id": "sh-13b787e9bddbdb18"
     },
     {
-      "bytes": 8383,
+      "bytes": 9982,
       "logical_name": "reports/RESEARCH_MARKET_SLATE__sh685652bf.md",
       "path": "reports/RESEARCH_MARKET_SLATE__sh685652bf.md",
-      "sha256": "8c33ca4b21cf3e2a524bcf87b4ca41c7aa67676137bfd7f9abd32f382dfbe7ee",
-      "unique_id": "sh-8c33ca4b21cf3e2a"
+      "sha256": "e33c86813807fc7551ad4cb5e6201556f7878d36ce75f56c39eca607682d037c",
+      "unique_id": "sh-e33c86813807fc75"
     },
     {
       "bytes": 3671,
@@ -4600,6 +4600,13 @@
       "path": "reports/SESSION_2026-12-25__sh685652bf__INTEGRITY_ORDERING.md",
       "sha256": "057ebc8220c4ce80f7bef22725844917c9aa8fe8ef25e0adf6986b282337b893",
       "unique_id": "sh-057ebc8220c4ce80"
+    },
+    {
+      "bytes": 7699,
+      "logical_name": "reports/SESSION_2026-12-26__sh0a49a1c5__DECIDED_EVENT_GUARD.md",
+      "path": "reports/SESSION_2026-12-26__sh0a49a1c5__DECIDED_EVENT_GUARD.md",
+      "sha256": "267043e83056577599b5d81bd045d2a9d4568dc71932b5b9767e383a5ba1a194",
+      "unique_id": "sh-267043e830565775"
     },
     {
       "bytes": 21071,
@@ -6009,11 +6016,11 @@
       "unique_id": "sh-3761e86b314e3794"
     },
     {
-      "bytes": 11740,
+      "bytes": 12648,
       "logical_name": "savehumanity/config.py",
       "path": "savehumanity/config.py",
-      "sha256": "9e597a43481e3fc71168260575e0150c8244609ad0878ff1eb7679371e34f9ca",
-      "unique_id": "sh-9e597a43481e3fc7"
+      "sha256": "4012edc4b9adb97cbfdeb52e0378ea064f13802eab3afc035ac9ccc8094d3fdf",
+      "unique_id": "sh-4012edc4b9adb97c"
     },
     {
       "bytes": 13198,
@@ -6093,11 +6100,11 @@
       "unique_id": "sh-41c555ac50526fc3"
     },
     {
-      "bytes": 32210,
+      "bytes": 35498,
       "logical_name": "savehumanity/market_slate.py",
       "path": "savehumanity/market_slate.py",
-      "sha256": "0ab5c196543816c9b9ec014d377b35899dd793227ea7c3263d687bf82909b373",
-      "unique_id": "sh-0ab5c196543816c9"
+      "sha256": "643fd1054170188b57f3c91eac03148328cf1bde49db5689cf3ff5d626430240",
+      "unique_id": "sh-643fd1054170188b"
     },
     {
       "bytes": 15082,
@@ -6177,11 +6184,11 @@
       "unique_id": "sh-a54e5996cba0556e"
     },
     {
-      "bytes": 10682,
+      "bytes": 12827,
       "logical_name": "savehumanity/strategies.py",
       "path": "savehumanity/strategies.py",
-      "sha256": "0d205a1346d1aae5f71958060f3bb7789175f62da7c2798c034ab32d202a3c58",
-      "unique_id": "sh-0d205a1346d1aae5"
+      "sha256": "a4ee262ef3f06f2c623a3b86739364c9c08475131bdb49fb9f878eddc02c74d4",
+      "unique_id": "sh-a4ee262ef3f06f2c"
     },
     {
       "bytes": 6301,
@@ -9341,11 +9348,11 @@
       "unique_id": "sh-f755babd930255eb"
     },
     {
-      "bytes": 21427,
+      "bytes": 22032,
       "logical_name": "tests/test_market_slate_signals__sh685652bf.py",
       "path": "tests/test_market_slate_signals__sh685652bf.py",
-      "sha256": "1a56e5e6c202166f9343c2b1dfebe199d03e10bcac4b3579a5a925e4ad694be1",
-      "unique_id": "sh-1a56e5e6c202166f"
+      "sha256": "d22c223a7eaa599ac840ad340c6cad56c4034d4f9fd73d98303e91e02bb5d496",
+      "unique_id": "sh-d22c223a7eaa599a"
     },
     {
       "bytes": 2285,
@@ -9444,6 +9451,13 @@
       "path": "tests/test_sizing_props_sh20648628f002bbb65.py",
       "sha256": "e6d4e45b5cc0938c0f4cc11e162d8cc1b6896253646231a68e5924bab1fe2eed",
       "unique_id": "sh-e6d4e45b5cc0938c"
+    },
+    {
+      "bytes": 13828,
+      "logical_name": "tests/test_slate_decided_guard__sh0a49a1c5.py",
+      "path": "tests/test_slate_decided_guard__sh0a49a1c5.py",
+      "sha256": "a02ef6991b2e8872460e5fec95e79b39150c8affe13f790df8f3dd8722952ccc",
+      "unique_id": "sh-a02ef6991b2e8872"
     },
     {
       "bytes": 6171,
