@@ -243,3 +243,24 @@ def test_standings_store():
     assert n == 1
     r = c.execute("SELECT off_rtg, def_rtg FROM team_stats WHERE team='Kansas City Chiefs'").fetchone()
     assert abs(r["off_rtg"] - 27.1) < 1e-9
+
+def test_kelly_and_staking_study():
+    from savehumanity.strategy import kelly_fraction, kelly_units
+    assert kelly_fraction(0.4, 50) == 0.0
+    assert abs(kelly_fraction(0.6, 50) - 0.2) < 1e-9
+    assert kelly_units(0.99, 5) <= 1.0 and kelly_units(0.4, 50) == 0.0
+    from savehumanity.analysis import staking_study
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    seed_synthetic(c, 20261225)
+    sk = staking_study(c, "NBA")
+    assert "synthetic" in sk["market"]
+    for pol in sk["policies"].values():
+        if pol.get("n"): assert pol["units_staked"] >= pol["n"]*0.2 - 1e-6
+    assert sk["policies"]["flat_1u"].get("n", 0) >= 0  # may be 0 on thin seed; structure must exist
+
+def test_resolved_events():
+    from savehumanity.analysis import resolved_events_report
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    seed_synthetic(c, 20261225)
+    rr = resolved_events_report(c)
+    assert rr["verified_finals"] == 60 and rr["open_games"] == 0

@@ -1,6 +1,6 @@
 # Weather Deep Dive — forecasts vs prices (Kalshi demo)
 
-Generated 2026-12-26T21:20:40.421651+00:00 UTC. Source: NWS api.weather.gov (official) stored in `forecasts`.
+Generated 2026-12-26T21:23:38.152935+00:00 UTC. Source: NWS api.weather.gov (official) stored in `forecasts`.
 
 No forecasts stored yet (NWS unreachable in sandbox; GitHub Actions populates). Collection is implemented in weather.record_forecasts.
 ## Lessons / method

@@ -106,3 +106,16 @@ def stake_units(confidence: float, edge: float, ev: float, max_units: float = 1.
 def contracts_for_units(stake_dollars: float, price_cents: float, max_contracts: int = 100) -> int:
     if price_cents <= 0: return 0
     return max(0, min(max_contracts, int(stake_dollars / (price_cents / 100.0))))
+
+
+def kelly_fraction(model_p: float, price_cents: float) -> float:
+    """Full-Kelly bankroll fraction for a $1-payout binary bought at price_cents.
+    f* = (p - c) / (1 - c), floored at 0. Pure function — unit-tested."""
+    c = max(0.0, min(0.99, price_cents/100.0))
+    return max(0.0, (model_p - c) / (1.0 - c)) if c < 1 else 0.0
+
+def kelly_units(model_p: float, price_cents: float, bankroll_units: float = 100.0,
+                fraction: float = 0.25, max_units: float = 1.0) -> float:
+    """Quarter-Kelly expressed in standardized units, capped at the 1-unit system maximum."""
+    f = kelly_fraction(model_p, price_cents) * fraction * bankroll_units
+    return round(min(max_units, max(0.0, f)), 4)

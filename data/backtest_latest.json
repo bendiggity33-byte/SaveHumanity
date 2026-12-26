@@ -59,7 +59,7 @@
   "mean_disagreement": 0.0843,
   "scored": [
     {
-      "date": "2026-10-19",
+      "date": "2026-10-20",
       "home": "Atlanta Hawks",
       "away": "Chicago Bulls",
       "y": 0,
@@ -69,7 +69,7 @@
       "disagreement": 0.07069768545954336
     },
     {
-      "date": "2026-10-29",
+      "date": "2026-10-30",
       "home": "Dallas Mavericks",
       "away": "Boston Celtics",
       "y": 1,
@@ -79,7 +79,7 @@
       "disagreement": 0.10247368710661675
     },
     {
-      "date": "2026-10-31",
+      "date": "2026-11-01",
       "home": "Los Angeles Lakers",
       "away": "Chicago Bulls",
       "y": 1,
@@ -89,7 +89,7 @@
       "disagreement": 0.10129635112463031
     },
     {
-      "date": "2026-11-02",
+      "date": "2026-11-03",
       "home": "Boston Celtics",
       "away": "Chicago Bulls",
       "y": 1,
@@ -99,7 +99,7 @@
       "disagreement": 0.030448804228546567
     },
     {
-      "date": "2026-11-03",
+      "date": "2026-11-04",
       "home": "Chicago Bulls",
       "away": "Milwaukee Bucks",
       "y": 1,
@@ -140,5 +140,50 @@
         "empirical": 0.7273
       }
     ]
+  },
+  "staking_study": {
+    "league": "NBA",
+    "n_gates_passed_signals": 9,
+    "market": "synthetic (blend + seeded noise sd=0.04) \u2014 simulation only, not live prices",
+    "policies": {
+      "flat_1u": {
+        "n": 9,
+        "units_staked": 9.0,
+        "pnl_units": 1.195,
+        "roi_pct": 13.28,
+        "win_rate": 0.5556,
+        "max_drawdown_units": 3.0
+      },
+      "confidence_tiers": {
+        "n": 9,
+        "units_staked": 5.87,
+        "pnl_units": -0.3816,
+        "roi_pct": -6.5,
+        "win_rate": 0.5556,
+        "max_drawdown_units": 2.2703
+      },
+      "quarter_kelly_capped": {
+        "n": 9,
+        "units_staked": 9.0,
+        "pnl_units": 1.195,
+        "roi_pct": 13.28,
+        "win_rate": 0.5556,
+        "max_drawdown_units": 3.0
+      }
+    },
+    "tier_calibration": {
+      "0.25u": {
+        "n": 1,
+        "win_rate": 1.0
+      },
+      "0.5u": {
+        "n": 4,
+        "win_rate": 0.75
+      },
+      "1.0u": {
+        "n": 4,
+        "win_rate": 0.25
+      }
+    }
   }
 }

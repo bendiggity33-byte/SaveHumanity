@@ -94,6 +94,15 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
     for j in jumps:
         L.append(f"- `{j['ticker']}` at epoch {j['ts_epoch']:.0f}: ${j['prev_mid']} → ${j['mid']} (Δ ${j['delta']:+.2f}) · [news search]({j['news_search_url']})")
     if not jumps: L.append("- None flagged yet.")
+    try:
+        from .analysis import resolved_events_report as _res
+        _rr = _res(c)
+        L.append(f"\n## Live events tracked until resolution\n")
+        L.append(f"- Verified finals stored: {_rr['verified_finals']} · still-open games: {_rr['open_games']} · settlements: {_rr['settlements_total']} (latest stamp {_ts(_rr['latest_settlement_epoch'])})")
+        for row in _rr["by_outcome"]:
+            L.append(f"- Settled outcome result_yes={row['result_yes']} won={row['won']}: n={row['n']}")
+    except Exception as _e:
+        L.append(f"\nResolved-events section unavailable: {_e}")
     L.append("\n## Weather markets — forecast vs price\n")
     L.append(f"Latest NYC forecast record: `{summary.get('weather_nyc')}`. Method: NWS official forecast (api.weather.gov) stored with timestamp; revisions correlated with Kalshi bucket midnight changes in analysis.py (`bucket_probs_normal`, sd flagged). Settlement always from Kalshi's named station/rules, never from forecast.")
     L.append("\n## Correlations & lessons\n")
@@ -128,7 +137,7 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
 <p>Portfolio: P&amp;L ${stats['pnl_dollars']:.2f} · ROI {stats['roi_pct']:.1f}% · Settled {stats['n_settled']}/{stats['n_trades']}</p>
 <table><tr><th>Ticker/Event</th><th>Mode</th><th>Size @ price</th><th>Units</th><th>Status</th></tr>{bet_rows or '<tr><td colspan=5>No gated trades placed yet</td></tr>'}</table></section>
 <section><h2>Injuries banner</h2><p>Revision/retrieval times are stored per PDF in <code>data/injury_pdfs/</code> + DB; freshness gate G07 fails closed when stale. Latest: {inj_age}.<br>Ledger settlement: {settle_stamp}.</p></section>
-<p><a href="../reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md">Trade Analysis &amp; Strategy Research</a> · <a href="../reports/BACKTEST_OOS.md">Walk-forward backtest</a> · <a href="../reports/WEATHER_DEEP_DIVE.md">Weather deep dive</a> · <a href="LIMITATIONS.md">Limitations</a> · <a href="SUGGESTIONS.md">Suggestions</a> · <a href="../reports/VERIFICATION.md">Verification</a></p>
+<p><a href="../reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md">Trade Analysis &amp; Strategy Research</a> · <a href="../reports/BACKTEST_OOS.md">Walk-forward backtest</a> · <a href="../reports/WEATHER_DEEP_DIVE.md">Weather deep dive</a> · <a href="LIMITATIONS.md">Limitations</a> · <a href="SUGGESTIONS.md">Suggestions</a> · <a href="../reports/VERIFICATION.md">Verification</a> · <a href="../reports/TIME_PRICE_STUDY.md">Time–price study</a></p>
 <p>Daily slate files (DAILY_SLATE_YYYY-MM-DD.md) are generated in reports/ each cycle; see SUPREME MASTER RESEARCH LINKS for the full index.</p>
 </body></html>"""
     (docs_dir / "index.html").write_text(html_doc, encoding="utf-8")

@@ -181,6 +181,7 @@ def walkforward_oos(c: sqlite3.Connection, league: str = "NBA", min_prior_games:
         out["calibration_blend"] = bins
         out["mean_disagreement"] = round(sum(s["disagreement"] for s in scored)/len(scored), 4)
         out["scored"] = scored[:5]
+        out["scored_all"] = scored
     return out
 
 def prop_walkforward(c: sqlite3.Connection, league: str = "NBA", min_prior: int = 10) -> dict:
@@ -262,3 +263,59 @@ def time_price_study(c: sqlite3.Connection, min_ticks: int = 10) -> dict:
             "first_mid": ys[0], "last_mid": ys[-1]})
     out["tickers_scored"].sort(key=lambda x: -abs(x["corr_time_price"]))
     return out
+
+def staking_study(c: sqlite3.Connection, league: str = "NBA", seed: int = 20261225, bankroll_units: float = 100.0) -> dict:
+    """Compare staking policies on walk-forward scored games with SYNTHETIC market prices
+    (blend + seeded noise, labelled simulation — not live prices). Policies: flat 1u whenever
+    gates-lite pass (edge>=3c, disagreement<=0.12), confidence tiers (stake_units), quarter-Kelly
+    capped at 1u. Reports ROI on staked units, units wagered, max drawdown in units, and
+    calibration of tiers (does the 1.0u tier actually win more?)."""
+    import random as _random
+    from .strategy import stake_units, kelly_units
+    wf = walkforward_oos(c, league)
+    scored = wf.get("scored_all") or []
+    rng = _random.Random(seed)
+    policies = {"flat_1u": [], "confidence_tiers": [], "quarter_kelly_capped": []}
+    tier_stats: dict[str, list[int]] = {}
+    for s in scored:
+        mkt = min(max(s["blend"] + rng.gauss(0, 0.04), 0.02), 0.98)
+        price_cents = max(1, min(99, round(mkt*100)))
+        p_side = s["blend"] if s["blend"] >= 0.5 else 1-s["blend"]
+        y_side = s["y"] if s["blend"] >= 0.5 else 1-s["y"]
+        edge = p_side - price_cents/100.0
+        ev = p_side - price_cents/100.0
+        if edge < 0.03 or s["disagreement"] > 0.12: continue
+        u_conf = stake_units(s["disagreement"], edge, ev, 1.0)
+        u_kelly = kelly_units(p_side, price_cents, bankroll_units)
+        for name, u in (("flat_1u", 1.0), ("confidence_tiers", u_conf), ("quarter_kelly_capped", u_kelly)):
+            if u <= 0: continue
+            # u is units STAKED (dollars at risk). P&L per unit staked: win -> (1-c)/c ; lose -> -1.
+            pnl = u * (((1-price_cents/100.0)/(price_cents/100.0)) if y_side else -1.0)
+            policies[name].append({"u": u, "pnl": pnl, "won": y_side})
+        tier = "0.25u" if u_conf <= 0.3 else ("0.5u" if u_conf <= 0.65 else "1.0u")
+        tier_stats.setdefault(tier, []).append(y_side)
+    def summarize(rows):
+        if not rows: return {"n": 0}
+        staked = sum(r["u"] for r in rows); pnl = sum(r["pnl"] for r in rows)
+        peak = cur = 0.0; dd = 0.0
+        for r in rows:
+            cur += r["pnl"]; peak = max(peak, cur); dd = max(dd, peak-cur)
+        return {"n": len(rows), "units_staked": round(staked,2), "pnl_units": round(pnl,4),
+                "roi_pct": round(100*pnl/staked,2) if staked else 0.0, "win_rate": round(sum(r["won"] for r in rows)/len(rows),4),
+                "max_drawdown_units": round(dd,4)}
+    return {"league": league, "n_gates_passed_signals": len(policies["flat_1u"]),
+            "market": "synthetic (blend + seeded noise sd=0.04) — simulation only, not live prices",
+            "policies": {k: summarize(v) for k, v in policies.items()},
+            "tier_calibration": {k: {"n": len(v), "win_rate": round(sum(v)/len(v),4)} for k, v in sorted(tier_stats.items())}}
+
+def resolved_events_report(c: sqlite3.Connection) -> dict:
+    """Live-event tracking until resolution: verified finals (resolved yes/no per pick side),
+    settlements from official finals with stamps, and still-open games list."""
+    finals = c.execute("SELECT COUNT(*) n FROM games WHERE verified=1").fetchone()["n"]
+    open_games = c.execute("SELECT COUNT(*) n FROM games WHERE verified=0").fetchone()["n"]
+    settles = c.execute("SELECT result_yes, won, COUNT(*) n FROM settlements GROUP BY result_yes, won").fetchall()
+    latest = c.execute("SELECT MAX(settled_epoch) m, COUNT(*) n FROM settlements").fetchone()
+    return {"verified_finals": finals, "open_games": open_games,
+            "settlements_total": latest["n"] if latest else 0,
+            "latest_settlement_epoch": latest["m"] if latest else None,
+            "by_outcome": [{"result_yes": r["result_yes"], "won": r["won"], "n": r["n"]} for r in settles]}

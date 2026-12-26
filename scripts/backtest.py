@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from savehumanity.config import Settings, ROOT
 from savehumanity.db import connect
-from savehumanity.analysis import walkforward_oos, prop_walkforward
+from savehumanity.analysis import walkforward_oos, prop_walkforward, staking_study
 
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--league", default="NBA"); a = ap.parse_args()
@@ -43,6 +43,18 @@ def main() -> int:
         L += ["", f"Prop walk-forward unavailable: {e}"]
     out = ROOT / "reports" / "BACKTEST_OOS.md"; out.write_text("\n".join(L), encoding="utf-8")
     (ROOT / "data").mkdir(exist_ok=True)
+    try:
+        sk = staking_study(c, a.league)
+        L += ["", f"## Staking study — {a.league} ({sk['market']})", "",
+              f"Gates-passed signals simulated: {sk['n_gates_passed_signals']}", "",
+              "| Policy | n | Units staked | P&L (units) | ROI % | Win rate | Max DD (u) |", "|---|---|---|---|---|---|---|"]
+        for name, srow in sk["policies"].items():
+            if srow.get("n"): L.append(f"| {name} | {srow['n']} | {srow['units_staked']} | {srow['pnl_units']} | {srow['roi_pct']} | {srow['win_rate']} | {srow['max_drawdown_units']} |")
+        L += ["", "Tier calibration (confidence tiers): " + json.dumps(sk["tier_calibration"])]
+        wf["staking_study"] = sk
+    except Exception as e:
+        L.append(f"\nStaking study unavailable: {e}")
+    wf.pop("scored_all", None)  # keep JSON artefact small; staking study consumed it in-process
     (ROOT / "data" / "backtest_latest.json").write_text(json.dumps(wf, indent=2), encoding="utf-8")
     print(f"scored={wf.get('n_scored')} ll_blend={wf.get('ll_blend')} -> {out}")
     return 0
