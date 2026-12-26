@@ -591,6 +591,32 @@ def _questions_report(conn, cfg):
                      "**Question:** would relaxing ONE gate (never PROVENANCE or RISK_LIMITS) have been "
                      "profitable, or did the failing gate correctly save capital? Track these near-misses "
                      "to resolution before touching any threshold.\n")
+    # Time-vs-price evidence: is there anything to trade, or is it a null?
+    try:
+        from .time_edge import drift_after_signal
+        dr = drift_after_signal(conn, max_tickers=500)
+        if dr["tickers"] >= 10 and dr["share_moved_toward_model"] is not None:
+            lines.append(f"- Price follows the model after the signal in only "
+                         f"{dr['share_moved_toward_model']:.0%} of {dr['tickers']} signaled tickers "
+                         f"(mean {dr['mean_move_toward_model_usd']:+.4f}/contract). **Question:** is the "
+                         "model informative but already priced (no drift), or is the sample too thin/"
+                         "stale to tell? Re-run once the two-sided tick history spans multiple "
+                         "seconds-to-close buckets — a drift strategy must not be pre-registered on a "
+                         "null.\n")
+    except Exception:  # noqa: BLE001
+        pass
+    # Weather: forecasts are captured, actuals decide whether surprises matter.
+    try:
+        n_actuals = conn.execute("SELECT COUNT(*) FROM weather_actuals").fetchone()[0]
+        n_revs = conn.execute("SELECT COUNT(*) FROM weather_revisions").fetchone()[0]
+        if n_revs and not n_actuals:
+            lines.append(f"- {n_revs} weather forecast revision(s) are stored but 0 actual "
+                         "observations, so \"unexpected weather\" cannot be measured yet. "
+                         "**Question:** does a larger |actual − forecast| surprise produce a larger "
+                         "contract move? Needs a live cycle (weather.ingest_nws_actuals) before any "
+                         "SH-STRAT-004 drift variant is pre-registered.\n")
+    except Exception:  # noqa: BLE001
+        pass
     # Exit-ladder attribution: which rule is doing the work?
     ladder = rows(conn, "SELECT substr(exit_reason,1,instr(exit_reason||':',':')-1) rule, "
                         "COUNT(*) n, ROUND(SUM(pnl_usd),2) pnl FROM trades "

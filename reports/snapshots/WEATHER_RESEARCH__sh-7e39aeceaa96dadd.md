@@ -1,6 +1,6 @@
 # WEATHER RESEARCH — FORECASTS, REVISIONS, ACTUALS → PRICES
 
-_Generated 2026-12-26 21:28:19Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:46:31Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -19,6 +19,9 @@ _Generated 2026-12-26 21:28:19Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 | 1798319880.970695 | -0.7999999999999972 | 0.0 |
 | 1798320062.1352 | 0.0 | 0.0 |
 - Interpretation: beta>0 with lag vs forecast timestamps implies slow incorporation (candidate drift signal SH-STRAT-004). Actual-vs-forecast misses resolve threshold contracts non-linearly — always price P(actual>threshold) from the forecast distribution (weather.threshold_prob), never a point forecast.
+
+## Actual observations → the "unexpected weather" leg
+No actual observations recorded yet (`weather_actuals` is empty), so the surprise → price leg of this study cannot be measured. The ingestion adapter `weather.ingest_nws_actuals(conn, ticker, station_id)` is wired for live Actions runs (api.weather.gov observations, no key); offline runs record nothing rather than fabricating an actual.
 
 ## Method
 Event study: Δprice over [revision, +15min] minus pre-revision drift; regression beta across revisions. Unexpected weather = |actual - forecast| in the tail of the historical station distribution; those revisions produce the largest jumps and the clearest news-attribution cases in PRICE_TIME_RESEARCH.md.
