@@ -1,9 +1,9 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: 2026-12-26T14:38:44.115115+00:00
+- Generated: 2026-12-26T15:11:05.766884+00:00
 - Run mode: **LIVE**  (Live demo collection. Orders only if KALSHI_DEMO_LIVE=1 with credentials.)
-- Ledger entries: 4416 · tip hash `db2e0a540c828cdf…` · chain verification: **OK**
-- Evaluations: 642 · trades (gate-passing): 245 · rejections: 397 · settled: 7
+- Ledger entries: 4664 · tip hash `8919b3f8b98685fe…` · chain verification: **OK**
+- Evaluations: 675 · trades (gate-passing): 255 · rejections: 420 · settled: 7
 
 > **How to read this report.** Every evaluated opportunity appears below — accepted (gates passed ≥75%) and rejected — with the full gate table as reasoning. Projections (model probabilities) and Bets (gated decisions) are reported in separate sections and are never mixed. Unrealised rows are labelled; nothing here is presented as settled unless a verified final exists.
 
@@ -11,18 +11,18 @@
 
 | Strategy | Evals | Settled | Win rate | Stake $ | PnL $ | ROI | Mean EV |
 |---|---|---|---|---|---|---|---|
-| SH-FULLGAME-FADE-BLEND-V1 | 216 | 7 | 0.71 | 89.25 | 38.89 | 0.436 | 0.1049 |
-| SH-PROP-9OF10-V1 | 426 | 0 | n/a | 0.00 | 0.00 | n/a | 0.2031 |
+| SH-FULLGAME-FADE-BLEND-V1 | 225 | 7 | 0.71 | 89.25 | 38.89 | 0.436 | 0.1058 |
+| SH-PROP-9OF10-V1 | 450 | 0 | n/a | 0.00 | 0.00 | n/a | 0.2032 |
 
 ## 2. Event-type ranking (measured performance)
 
 | Event family | Evals | Settled | Win rate | PnL $ | ROI |
 |---|---|---|---|---|---|
-| NFL_FULL_GAME | 34 | 1 | 1.00 | 15.69 | 1.588 |
+| NFL_FULL_GAME | 35 | 1 | 1.00 | 15.69 | 1.588 |
 | NCAAMB_FULL_GAME | 2 | 1 | 1.00 | 21.58 | 1.458 |
-| NBA_FULL_GAME | 142 | 5 | 0.60 | 1.63 | 0.025 |
-| NBA_PLAYER_PROP | 426 | 0 | n/a | 0.00 | n/a |
-| NCAAF_FULL_GAME | 38 | 0 | n/a | 0.00 | n/a |
+| NBA_FULL_GAME | 148 | 5 | 0.60 | 1.63 | 0.025 |
+| NBA_PLAYER_PROP | 450 | 0 | n/a | 0.00 | n/a |
+| NCAAF_FULL_GAME | 40 | 0 | n/a | 0.00 | n/a |
 
 ## 3. Best trades (settled, ranked by ROI)
 
@@ -12478,8 +12478,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 402.25} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
@@ -12499,13 +12499,682 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'open_interest': 207.03} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 207.03, 'spread': 0.020000000000000018} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `024cf358-399c-574f-89a6-ca22a947405a`)
 
 ### 5.612 NBA: Toronto Raptors @ Orlando Magic (2026-12-27) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26TORORL-TOR`
+- Model P: 0.432 · Market P: 0.395 · Edge: 0.037 · EV/contract: $0.0201 · Price: $0.40 · Units: 1.000 · Contracts: 25
+- Estimator disagreement (headline confidence): 0.008 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0368 | >=0.03 | Model edge +3.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0201 | >0.0 | EV/contract $+0.0201 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0077 | <=0.15 | \|P_A - P_B\| = 0.008 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 61.07, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DUPLICATE_PREVENTED (client_order_id `abec4243-11ca-571e-a01a-53394e4ee18a`)
+
+### 5.613 NBA: Detroit Pistons @ Chicago Bulls (2026-12-27) — **NO_TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26DETCHI-DET`
+- Model P: 0.597 · Market P: 0.595 · Edge: 0.002 · EV/contract: $-0.0146 · Price: $0.59 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.044 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | FAIL | 0.0023 | >=0.03 | Model edge +0.2% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | FAIL | -0.0146 | >0.0 | EV/contract $-0.0146 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0439 | <=0.15 | \|P_A - P_B\| = 0.044 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 602.4} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 74.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.75 (6/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.614 NBA: Phoenix Suns @ Dallas Mavericks (2026-12-27) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26PHXDAL-PHX`
+- Model P: 0.511 · Market P: 0.430 · Edge: 0.081 · EV/contract: $0.0643 · Price: $0.43 · Units: 1.000 · Contracts: 23
+- Estimator disagreement (headline confidence): 0.007 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0814 | >=0.03 | Model edge +8.1% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0643 | >0.0 | EV/contract $+0.0643 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0069 | <=0.15 | \|P_A - P_B\| = 0.007 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': -883.5} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 251.0, 'spread': 0.020000000000000018} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `2d73bc55-ae0f-52df-ba9b-e44ddaf0c4f8`)
+
+### 5.615 NBA: Memphis Grizzlies @ LA Clippers (2026-12-27) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: yes · Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Model P: 0.675 · Market P: 0.235 · Edge: 0.440 · EV/contract: $0.4274 · Price: $0.23 · Units: 1.000 · Contracts: 42
+- Estimator disagreement (headline confidence): 0.069 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.4399 | >=0.03 | Model edge +44.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.4274 | >0.0 | EV/contract $+0.4274 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0686 | <=0.15 | \|P_A - P_B\| = 0.069 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 1322.28, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DUPLICATE_PREVENTED (client_order_id `6f92ecdf-b7f3-5fb6-a7eb-f3e159c2db42`)
+
+### 5.616 NFL: Cincinnati Bengals @ Indianapolis Colts (2026-12-26) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NFL_FULL_GAME · Side: yes · Ticker: `KXNFLGAME-26DEC26CININD-IND`
+- Model P: 0.386 · Market P: 0.205 · Edge: 0.180 · EV/contract: $0.1691 · Price: $0.20 · Units: 1.500 · Contracts: 73
+- Estimator disagreement (headline confidence): 0.046 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1805 | >=0.03 | Model edge +18.1% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1691 | >0.0 | EV/contract $+0.1691 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0464 | <=0.15 | \|P_A - P_B\| = 0.046 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 53433.91, 'spread': 0.009999999999999981} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (7/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DUPLICATE_PREVENTED (client_order_id `ba92e673-6719-50fd-9235-237dece8ec24`)
+
+### 5.617 NCAAF: Illinois Fighting Illini @ North Carolina Tar Heels (2026-12-26) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NCAAF_FULL_GAME · Side: no · Ticker: `KXNCAAFGAME-26DEC26ILLUNC-UNC`
+- Model P: 0.411 · Market P: 0.275 · Edge: 0.137 · EV/contract: $0.1226 · Price: $0.28 · Units: 1.000 · Contracts: 36
+- Estimator disagreement (headline confidence): 0.100 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1365 | >=0.03 | Model edge +13.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1226 | >0.0 | EV/contract $+0.1226 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0996 | <=0.15 | \|P_A - P_B\| = 0.100 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (7/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
+
+### 5.618 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NCAAF_FULL_GAME · Side: no · Ticker: `KXNCAAFGAME-26DEC26MINNUCF-UCF`
+- Model P: 0.369 · Market P: 0.135 · Edge: 0.234 · EV/contract: $0.2255 · Price: $0.14 · Units: 1.000 · Contracts: 74
+- Estimator disagreement (headline confidence): 0.109 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2337 | >=0.03 | Model edge +23.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2255 | >0.0 | EV/contract $+0.2255 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1086 | <=0.15 | \|P_A - P_B\| = 0.109 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 6.0, 'spread': 0.27} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DUPLICATE_PREVENTED (client_order_id `dee426b5-84df-548b-98a8-65b362c81edf`)
+
+### 5.619 NBA PROP: Paul Reed pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26DETCHI-DETPREED7-10`
+- Model P: 0.766 · Market P: 0.500 · Edge: 0.266 · EV/contract: $0.2485 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.166 · tier: LOW_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.266 | >=0.03 | Model edge +26.6% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2485 | >0.0 | EV/contract $+0.2485 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | FAIL | 0.166 | <=0.15 | \|P_A - P_B\| = 0.166 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.71 (5/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.620 NBA PROP: Kevin Porter Jr. pts 14.5 (KXNBAPTS-26DEC26TORORL) — **TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26TORORL-ORLKPORTER7-15`
+- Model P: 0.848 · Market P: 0.500 · Edge: 0.348 · EV/contract: $0.3305 · Price: $0.50 · Units: 1.500 · Contracts: 30
+- Estimator disagreement (headline confidence): 0.048 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.348 | >=0.03 | Model edge +34.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.3305 | >0.0 | EV/contract $+0.3305 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.048 | <=0.15 | \|P_A - P_B\| = 0.048 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `7ad5eb86-29dc-50f3-9da9-8dfd41b3af55`)
+
+### 5.621 NBA PROP: Kevin Huerter pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-10`
+- Model P: 0.550 · Market P: 0.500 · Edge: 0.050 · EV/contract: $0.0328 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.050 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0503 | >=0.03 | Model edge +5.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0328 | >0.0 | EV/contract $+0.0328 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0503 | <=0.15 | \|P_A - P_B\| = 0.050 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.622 NBA PROP: Nic Claxton pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-10`
+- Model P: 0.632 · Market P: 0.500 · Edge: 0.132 · EV/contract: $0.1148 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.068 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1323 | >=0.03 | Model edge +13.2% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1148 | >0.0 | EV/contract $+0.1148 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0677 | <=0.15 | \|P_A - P_B\| = 0.068 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.623 NBA PROP: Ivica Zubac pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDIZUBAC40-20`
+- Model P: 0.897 · Market P: 0.500 · Edge: 0.397 · EV/contract: $0.3795 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.003 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.397 | >=0.03 | Model edge +39.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.3795 | >0.0 | EV/contract $+0.3795 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.003 | <=0.15 | \|P_A - P_B\| = 0.003 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.624 NBA PROP: Yves Missi pts 4.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPYMISSI21-5`
+- Model P: 0.639 · Market P: 0.500 · Edge: 0.139 · EV/contract: $0.1212 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.039 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1387 | >=0.03 | Model edge +13.9% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1212 | >0.0 | EV/contract $+0.1212 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0387 | <=0.15 | \|P_A - P_B\| = 0.039 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.625 NBA PROP: Day'Ron Sharpe pts 9.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-BKNDSHARPE20-10`
+- Model P: 0.747 · Market P: 0.500 · Edge: 0.247 · EV/contract: $0.2292 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.031 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2467 | >=0.03 | Model edge +24.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2292 | >0.0 | EV/contract $+0.2292 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0311 | <=0.15 | \|P_A - P_B\| = 0.031 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 0.94} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.626 NBA PROP: Ryan Dunn pts 4.5 (KXNBAPTS-26DEC26PHXDAL) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26PHXDAL-PHXRDUNN0-5`
+- Model P: 0.623 · Market P: 0.500 · Edge: 0.123 · EV/contract: $0.1058 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.023 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1233 | >=0.03 | Model edge +12.3% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1058 | >0.0 | EV/contract $+0.1058 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0233 | <=0.15 | \|P_A - P_B\| = 0.023 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.627 NBA PROP: Lauri Markkanen pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTALMARKKANEN23-20`
+- Model P: 0.627 · Market P: 0.500 · Edge: 0.127 · EV/contract: $0.1092 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.055 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1267 | >=0.03 | Model edge +12.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1092 | >0.0 | EV/contract $+0.1092 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0552 | <=0.15 | \|P_A - P_B\| = 0.055 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.628 NBA PROP: Keyonte George pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAKGEORGE3-20`
+- Model P: 0.594 · Market P: 0.500 · Edge: 0.094 · EV/contract: $0.0762 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.006 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0937 | >=0.03 | Model edge +9.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0762 | >0.0 | EV/contract $+0.0762 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0063 | <=0.15 | \|P_A - P_B\| = 0.006 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.629 NBA PROP: Jaren Jackson Jr. pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAJJACKSON20-15`
+- Model P: 0.734 · Market P: 0.500 · Edge: 0.234 · EV/contract: $0.2165 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.066 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.234 | >=0.03 | Model edge +23.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2165 | >0.0 | EV/contract $+0.2165 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.066 | <=0.15 | \|P_A - P_B\| = 0.066 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.630 NBA PROP: Brice Sensabaugh pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-UTABSENSABAUGH28-15`
+- Model P: 0.532 · Market P: 0.500 · Edge: 0.032 · EV/contract: $0.0142 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.132 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0317 | >=0.03 | Model edge +3.2% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0142 | >0.0 | EV/contract $+0.0142 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1317 | <=0.15 | \|P_A - P_B\| = 0.132 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.631 NBA PROP: Ace Bailey pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAABAILEY19-15`
+- Model P: 0.712 · Market P: 0.500 · Edge: 0.212 · EV/contract: $0.1948 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.112 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2123 | >=0.03 | Model edge +21.2% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1948 | >0.0 | EV/contract $+0.1948 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1123 | <=0.15 | \|P_A - P_B\| = 0.112 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.632 NBA PROP: Pascal Siakam pts 24.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDPSIAKAM43-25`
+- Model P: 0.661 · Market P: 0.500 · Edge: 0.161 · EV/contract: $0.1438 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.239 · tier: LOW_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1613 | >=0.03 | Model edge +16.1% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1438 | >0.0 | EV/contract $+0.1438 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | FAIL | 0.2387 | <=0.15 | \|P_A - P_B\| = 0.239 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.71 (5/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.633 NBA PROP: Obi Toppin pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDOTOPPIN1-15`
+- Model P: 0.723 · Market P: 0.500 · Edge: 0.223 · EV/contract: $0.2058 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.023 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2233 | >=0.03 | Model edge +22.3% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2058 | >0.0 | EV/contract $+0.2058 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0233 | <=0.15 | \|P_A - P_B\| = 0.023 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.634 NBA PROP: Kelly Oubre Jr. pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDKOUBRE10-15`
+- Model P: 0.587 · Market P: 0.500 · Edge: 0.087 · EV/contract: $0.0698 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.113 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0873 | >=0.03 | Model edge +8.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0698 | >0.0 | EV/contract $+0.0698 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1127 | <=0.15 | \|P_A - P_B\| = 0.113 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.635 NBA PROP: Aaron Nesmith pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-INDANESMITH23-15`
+- Model P: 0.724 · Market P: 0.500 · Edge: 0.224 · EV/contract: $0.2062 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.024 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2237 | >=0.03 | Model edge +22.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2062 | >0.0 | EV/contract $+0.2062 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0237 | <=0.15 | \|P_A - P_B\| = 0.024 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.636 NBA PROP: Andrew Nembhard pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDANEMBHARD2-15`
+- Model P: 0.938 · Market P: 0.500 · Edge: 0.438 · EV/contract: $0.4205 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.038 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.438 | >=0.03 | Model edge +43.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.4205 | >0.0 | EV/contract $+0.4205 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.038 | <=0.15 | \|P_A - P_B\| = 0.038 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.637 NBA PROP: Zion Williamson pts 24.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPZWILLIAMSON1-25`
+- Model P: 0.670 · Market P: 0.500 · Edge: 0.170 · EV/contract: $0.1525 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.003 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.17 | >=0.03 | Model edge +17.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1525 | >0.0 | EV/contract $+0.1525 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0033 | <=0.15 | \|P_A - P_B\| = 0.003 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.638 NBA PROP: Saddiq Bey pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPSBEY41-20`
+- Model P: 0.959 · Market P: 0.500 · Edge: 0.459 · EV/contract: $0.4412 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.059 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.4587 | >=0.03 | Model edge +45.9% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.4412 | >0.0 | EV/contract $+0.4412 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0587 | <=0.15 | \|P_A - P_B\| = 0.059 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.639 NBA PROP: Michael Porter Jr. pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPMPORTER17-20`
+- Model P: 0.700 · Market P: 0.500 · Edge: 0.200 · EV/contract: $0.1825 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.075 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2 | >=0.03 | Model edge +20.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1825 | >0.0 | EV/contract $+0.1825 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.075 | <=0.15 | \|P_A - P_B\| = 0.075 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.640 NBA PROP: Jalen Green pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPJGREEN4-20`
+- Model P: 0.738 · Market P: 0.500 · Edge: 0.238 · EV/contract: $0.2208 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.039 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2383 | >=0.03 | Model edge +23.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2208 | >0.0 | EV/contract $+0.2208 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0394 | <=0.15 | \|P_A - P_B\| = 0.039 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.641 NBA PROP: Jeremiah Fears pts 14.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPJFEARS0-15`
+- Model P: 0.606 · Market P: 0.500 · Edge: 0.106 · EV/contract: $0.0882 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.094 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1057 | >=0.03 | Model edge +10.6% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0882 | >0.0 | EV/contract $+0.0882 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0943 | <=0.15 | \|P_A - P_B\| = 0.094 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.642 NBA PROP: Derik Queen pts 9.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPDQUEEN22-10`
+- Model P: 0.617 · Market P: 0.500 · Edge: 0.117 · EV/contract: $0.0998 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.017 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1173 | >=0.03 | Model edge +11.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0998 | >0.0 | EV/contract $+0.0998 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0173 | <=0.15 | \|P_A - P_B\| = 0.017 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.643 NBA: Charlotte Hornets @ Atlanta Hawks (2026-12-26) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Model P: 0.434 · Market P: 0.335 · Edge: 0.099 · EV/contract: $0.0834 · Price: $0.34 · Units: 1.000 · Contracts: 29
+- Estimator disagreement (headline confidence): 0.011 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.099 | >=0.03 | Model edge +9.9% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0834 | >0.0 | EV/contract $+0.0834 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0106 | <=0.15 | \|P_A - P_B\| = 0.011 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 402.25} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
+
+### 5.644 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26NOPBKN-NOP`
+- Model P: 0.475 · Market P: 0.440 · Edge: 0.035 · EV/contract: $0.0178 · Price: $0.44 · Units: 1.000 · Contracts: 22
+- Estimator disagreement (headline confidence): 0.030 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0351 | >=0.03 | Model edge +3.5% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0178 | >0.0 | EV/contract $+0.0178 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0302 | <=0.15 | \|P_A - P_B\| = 0.030 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'open_interest': 276.59} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DUPLICATE_PREVENTED (client_order_id `024cf358-399c-574f-89a6-ca22a947405a`)
+
+### 5.645 NBA: Toronto Raptors @ Orlando Magic (2026-12-27) — **TRADE**
 
 - Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26TORORL-TOR`
 - Model P: 0.432 · Market P: 0.395 · Edge: 0.037 · EV/contract: $0.0201 · Price: $0.40 · Units: 1.000 · Contracts: 25
@@ -12526,48 +13195,49 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `abec4243-11ca-571e-a01a-53394e4ee18a`)
 
-### 5.613 NBA: Detroit Pistons @ Chicago Bulls (2026-12-27) — **NO_TRADE**
+### 5.646 NBA: Detroit Pistons @ Chicago Bulls (2026-12-27) — **TRADE**
 
-- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26DETCHI-DET`
-- Model P: 0.597 · Market P: 0.595 · Edge: 0.002 · EV/contract: $-0.0146 · Price: $0.59 · Units: 0.000 · Contracts: 0
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: yes · Ticker: `KXNBAGAME-26DEC26DETCHI-DET`
+- Model P: 0.403 · Market P: 0.375 · Edge: 0.028 · EV/contract: $0.0113 · Price: $0.38 · Units: 1.000 · Contracts: 26
 - Estimator disagreement (headline confidence): 0.044 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | FAIL | 0.0023 | >=0.03 | Model edge +0.2% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | FAIL | -0.0146 | >0.0 | EV/contract $-0.0146 after estimated fees. |
+| G03 | EDGE_VS_MARKET | FAIL | 0.0277 | >=0.03 | Model edge +2.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0113 | >0.0 | EV/contract $+0.0113 after estimated fees. |
 | G05 | ESTIMATOR_AGREEMENT | PASS | 0.0439 | <=0.15 | \|P_A - P_B\| = 0.044 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 602.4} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 74.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 77.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.75 (6/8 applicable)
+- Pass fraction: 0.88 (7/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `bd315de8-393f-58dc-828e-e930499c3120`)
 
-### 5.614 NBA: Phoenix Suns @ Dallas Mavericks (2026-12-27) — **TRADE**
+### 5.647 NBA: Phoenix Suns @ Dallas Mavericks (2026-12-27) — **TRADE**
 
 - Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC26PHXDAL-PHX`
-- Model P: 0.511 · Market P: 0.430 · Edge: 0.081 · EV/contract: $0.0643 · Price: $0.43 · Units: 1.000 · Contracts: 23
+- Model P: 0.511 · Market P: 0.435 · Edge: 0.076 · EV/contract: $0.0592 · Price: $0.43 · Units: 1.000 · Contracts: 22
 - Estimator disagreement (headline confidence): 0.007 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.0814 | >=0.03 | Model edge +8.1% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0643 | >0.0 | EV/contract $+0.0643 after estimated fees. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0764 | >=0.03 | Model edge +7.6% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0592 | >0.0 | EV/contract $+0.0592 after estimated fees. |
 | G05 | ESTIMATOR_AGREEMENT | PASS | 0.0069 | <=0.15 | \|P_A - P_B\| = 0.007 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': -883.5} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'open_interest': 251.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 251.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
-- Order: DRY_RUN (client_order_id `2d73bc55-ae0f-52df-ba9b-e44ddaf0c4f8`)
+- Order: DRY_RUN (client_order_id `de7e73f9-9320-5ba8-8689-33e5006eef1d`)
 
-### 5.615 NBA: Memphis Grizzlies @ LA Clippers (2026-12-27) — **TRADE**
+### 5.648 NBA: Memphis Grizzlies @ LA Clippers (2026-12-27) — **TRADE**
 
 - Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: yes · Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
 - Model P: 0.675 · Market P: 0.235 · Edge: 0.440 · EV/contract: $0.4274 · Price: $0.23 · Units: 1.000 · Contracts: 42
@@ -12582,13 +13252,13 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 1322.28} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 1228.7} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `6f92ecdf-b7f3-5fb6-a7eb-f3e159c2db42`)
 
-### 5.616 NFL: Cincinnati Bengals @ Indianapolis Colts (2026-12-26) — **TRADE**
+### 5.649 NFL: Cincinnati Bengals @ Indianapolis Colts (2026-12-26) — **TRADE**
 
 - Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NFL_FULL_GAME · Side: yes · Ticker: `KXNFLGAME-26DEC26CININD-IND`
 - Model P: 0.386 · Market P: 0.205 · Edge: 0.180 · EV/contract: $0.1691 · Price: $0.20 · Units: 1.500 · Contracts: 73
@@ -12603,13 +13273,13 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.009999999999999981, 'open_interest': 53433.91} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.009999999999999981, 'open_interest': 55811.62} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `ba92e673-6719-50fd-9235-237dece8ec24`)
 
-### 5.617 NCAAF: Illinois Fighting Illini @ North Carolina Tar Heels (2026-12-26) — **TRADE**
+### 5.650 NCAAF: Illinois Fighting Illini @ North Carolina Tar Heels (2026-12-26) — **TRADE**
 
 - Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NCAAF_FULL_GAME · Side: no · Ticker: `KXNCAAFGAME-26DEC26ILLUNC-UNC`
 - Model P: 0.411 · Market P: 0.275 · Edge: 0.137 · EV/contract: $0.1226 · Price: $0.28 · Units: 1.000 · Contracts: 36
@@ -12630,7 +13300,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
-### 5.618 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
+### 5.651 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
 
 - Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NCAAF_FULL_GAME · Side: no · Ticker: `KXNCAAFGAME-26DEC26MINNUCF-UCF`
 - Model P: 0.369 · Market P: 0.135 · Edge: 0.234 · EV/contract: $0.2255 · Price: $0.14 · Units: 1.000 · Contracts: 74
@@ -12651,18 +13321,18 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `dee426b5-84df-548b-98a8-65b362c81edf`)
 
-### 5.619 NBA PROP: Paul Reed pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
+### 5.652 NBA PROP: Paul Reed pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26DETCHI-DETPREED7-10`
-- Model P: 0.766 · Market P: 0.500 · Edge: 0.266 · EV/contract: $0.2485 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.166 · tier: LOW_AGREEMENT
+- Model P: 0.767 · Market P: 0.500 · Edge: 0.267 · EV/contract: $0.2495 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.167 · tier: LOW_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.266 | >=0.03 | Model edge +26.6% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2485 | >0.0 | EV/contract $+0.2485 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | FAIL | 0.166 | <=0.15 | \|P_A - P_B\| = 0.166 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.267 | >=0.03 | Model edge +26.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2495 | >0.0 | EV/contract $+0.2495 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | FAIL | 0.167 | <=0.15 | \|P_A - P_B\| = 0.167 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -12671,18 +13341,38 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.71 (5/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.620 NBA PROP: Kevin Porter Jr. pts 14.5 (KXNBAPTS-26DEC26TORORL) — **TRADE**
+### 5.653 NBA PROP: Jordan Goodwin pts 14.5 (KXNBAPTS-26DEC26PHXDAL) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26PHXDAL-PHXJGOODWIN23-15`
+- Model P: 0.988 · Market P: 0.500 · Edge: 0.488 · EV/contract: $0.4705 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.012 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.488 | >=0.03 | Model edge +48.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.4705 | >0.0 | EV/contract $+0.4705 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.012 | <=0.15 | \|P_A - P_B\| = 0.012 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.654 NBA PROP: Kevin Porter Jr. pts 14.5 (KXNBAPTS-26DEC26TORORL) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26TORORL-ORLKPORTER7-15`
-- Model P: 0.848 · Market P: 0.500 · Edge: 0.348 · EV/contract: $0.3305 · Price: $0.50 · Units: 1.500 · Contracts: 30
-- Estimator disagreement (headline confidence): 0.048 · tier: HIGH_AGREEMENT
+- Model P: 0.830 · Market P: 0.500 · Edge: 0.330 · EV/contract: $0.3125 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.030 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.348 | >=0.03 | Model edge +34.8% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.3305 | >0.0 | EV/contract $+0.3305 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.048 | <=0.15 | \|P_A - P_B\| = 0.048 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.33 | >=0.03 | Model edge +33.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.3125 | >0.0 | EV/contract $+0.3125 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.03 | <=0.15 | \|P_A - P_B\| = 0.030 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -12690,20 +13380,19 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
-- Order: DRY_RUN (client_order_id `7ad5eb86-29dc-50f3-9da9-8dfd41b3af55`)
 
-### 5.621 NBA PROP: Kevin Huerter pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
+### 5.655 NBA PROP: Kevin Huerter pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-10`
-- Model P: 0.550 · Market P: 0.500 · Edge: 0.050 · EV/contract: $0.0328 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.050 · tier: MODERATE_AGREEMENT
+- Model P: 0.567 · Market P: 0.500 · Edge: 0.067 · EV/contract: $0.0492 · Price: $0.50 · Units: 0.500 · Contracts: 10
+- Estimator disagreement (headline confidence): 0.067 · tier: MODERATE_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.0503 | >=0.03 | Model edge +5.0% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0328 | >0.0 | EV/contract $+0.0328 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0503 | <=0.15 | \|P_A - P_B\| = 0.050 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.0667 | >=0.03 | Model edge +6.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0492 | >0.0 | EV/contract $+0.0492 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0667 | <=0.15 | \|P_A - P_B\| = 0.067 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -12711,19 +13400,20 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `afd854bc-c5ca-5c4c-89b4-2b6a3288b7f4`)
 
-### 5.622 NBA PROP: Nic Claxton pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
+### 5.656 NBA PROP: Nic Claxton pts 9.5 (KXNBAPTS-26DEC26DETCHI) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-10`
-- Model P: 0.632 · Market P: 0.500 · Edge: 0.132 · EV/contract: $0.1148 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.068 · tier: MODERATE_AGREEMENT
+- Model P: 0.619 · Market P: 0.500 · Edge: 0.119 · EV/contract: $0.1018 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.081 · tier: MODERATE_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.1323 | >=0.03 | Model edge +13.2% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1148 | >0.0 | EV/contract $+0.1148 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0677 | <=0.15 | \|P_A - P_B\| = 0.068 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.1193 | >=0.03 | Model edge +11.9% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1018 | >0.0 | EV/contract $+0.1018 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0807 | <=0.15 | \|P_A - P_B\| = 0.081 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -12732,18 +13422,18 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.623 NBA PROP: Ivica Zubac pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+### 5.657 NBA PROP: Ivica Zubac pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDIZUBAC40-20`
-- Model P: 0.897 · Market P: 0.500 · Edge: 0.397 · EV/contract: $0.3795 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.003 · tier: HIGH_AGREEMENT
+- Model P: 0.891 · Market P: 0.500 · Edge: 0.391 · EV/contract: $0.3732 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.009 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.397 | >=0.03 | Model edge +39.7% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.3795 | >0.0 | EV/contract $+0.3795 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.003 | <=0.15 | \|P_A - P_B\| = 0.003 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.3907 | >=0.03 | Model edge +39.1% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.3732 | >0.0 | EV/contract $+0.3732 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0093 | <=0.15 | \|P_A - P_B\| = 0.009 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -12752,257 +13442,17 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.624 NBA PROP: Yves Missi pts 4.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+### 5.658 NBA PROP: Yves Missi pts 4.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPYMISSI21-5`
-- Model P: 0.639 · Market P: 0.500 · Edge: 0.139 · EV/contract: $0.1212 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.039 · tier: HIGH_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.1387 | >=0.03 | Model edge +13.9% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1212 | >0.0 | EV/contract $+0.1212 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0387 | <=0.15 | \|P_A - P_B\| = 0.039 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.625 NBA PROP: Day'Ron Sharpe pts 9.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-BKNDSHARPE20-10`
-- Model P: 0.747 · Market P: 0.500 · Edge: 0.247 · EV/contract: $0.2292 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.031 · tier: HIGH_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.2467 | >=0.03 | Model edge +24.7% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2292 | >0.0 | EV/contract $+0.2292 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0311 | <=0.15 | \|P_A - P_B\| = 0.031 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 0.94, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.626 NBA PROP: Ryan Dunn pts 4.5 (KXNBAPTS-26DEC26PHXDAL) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26PHXDAL-PHXRDUNN0-5`
-- Model P: 0.623 · Market P: 0.500 · Edge: 0.123 · EV/contract: $0.1058 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.023 · tier: HIGH_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.1233 | >=0.03 | Model edge +12.3% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1058 | >0.0 | EV/contract $+0.1058 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0233 | <=0.15 | \|P_A - P_B\| = 0.023 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.627 NBA PROP: Lauri Markkanen pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTALMARKKANEN23-20`
-- Model P: 0.627 · Market P: 0.500 · Edge: 0.127 · EV/contract: $0.1092 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.055 · tier: MODERATE_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.1267 | >=0.03 | Model edge +12.7% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1092 | >0.0 | EV/contract $+0.1092 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0552 | <=0.15 | \|P_A - P_B\| = 0.055 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.628 NBA PROP: Keyonte George pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAKGEORGE3-20`
-- Model P: 0.594 · Market P: 0.500 · Edge: 0.094 · EV/contract: $0.0762 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.006 · tier: HIGH_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.0937 | >=0.03 | Model edge +9.4% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0762 | >0.0 | EV/contract $+0.0762 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0063 | <=0.15 | \|P_A - P_B\| = 0.006 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.629 NBA PROP: Jaren Jackson Jr. pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAJJACKSON20-15`
-- Model P: 0.734 · Market P: 0.500 · Edge: 0.234 · EV/contract: $0.2165 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.066 · tier: MODERATE_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.234 | >=0.03 | Model edge +23.4% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2165 | >0.0 | EV/contract $+0.2165 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.066 | <=0.15 | \|P_A - P_B\| = 0.066 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.630 NBA PROP: Brice Sensabaugh pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-UTABSENSABAUGH28-15`
-- Model P: 0.532 · Market P: 0.500 · Edge: 0.032 · EV/contract: $0.0142 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.132 · tier: MODERATE_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.0317 | >=0.03 | Model edge +3.2% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0142 | >0.0 | EV/contract $+0.0142 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1317 | <=0.15 | \|P_A - P_B\| = 0.132 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.631 NBA PROP: Ace Bailey pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAABAILEY19-15`
-- Model P: 0.712 · Market P: 0.500 · Edge: 0.212 · EV/contract: $0.1948 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.112 · tier: MODERATE_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.2123 | >=0.03 | Model edge +21.2% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1948 | >0.0 | EV/contract $+0.1948 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1123 | <=0.15 | \|P_A - P_B\| = 0.112 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.632 NBA PROP: Pascal Siakam pts 24.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDPSIAKAM43-25`
-- Model P: 0.661 · Market P: 0.500 · Edge: 0.161 · EV/contract: $0.1438 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.239 · tier: LOW_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.1613 | >=0.03 | Model edge +16.1% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1438 | >0.0 | EV/contract $+0.1438 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | FAIL | 0.2387 | <=0.15 | \|P_A - P_B\| = 0.239 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.71 (5/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.633 NBA PROP: Obi Toppin pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDOTOPPIN1-15`
-- Model P: 0.723 · Market P: 0.500 · Edge: 0.223 · EV/contract: $0.2058 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.023 · tier: HIGH_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.2233 | >=0.03 | Model edge +22.3% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2058 | >0.0 | EV/contract $+0.2058 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0233 | <=0.15 | \|P_A - P_B\| = 0.023 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.634 NBA PROP: Kelly Oubre Jr. pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDKOUBRE10-15`
-- Model P: 0.587 · Market P: 0.500 · Edge: 0.087 · EV/contract: $0.0698 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.113 · tier: MODERATE_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.0873 | >=0.03 | Model edge +8.7% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0698 | >0.0 | EV/contract $+0.0698 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1127 | <=0.15 | \|P_A - P_B\| = 0.113 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.635 NBA PROP: Aaron Nesmith pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-INDANESMITH23-15`
-- Model P: 0.724 · Market P: 0.500 · Edge: 0.224 · EV/contract: $0.2062 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.024 · tier: HIGH_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.2237 | >=0.03 | Model edge +22.4% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2062 | >0.0 | EV/contract $+0.2062 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0237 | <=0.15 | \|P_A - P_B\| = 0.024 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.636 NBA PROP: Andrew Nembhard pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDANEMBHARD2-15`
-- Model P: 0.938 · Market P: 0.500 · Edge: 0.438 · EV/contract: $0.4205 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Model P: 0.638 · Market P: 0.500 · Edge: 0.138 · EV/contract: $0.1205 · Price: $0.50 · Units: 0.000 · Contracts: 0
 - Estimator disagreement (headline confidence): 0.038 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.438 | >=0.03 | Model edge +43.8% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.4205 | >0.0 | EV/contract $+0.4205 after estimated fees. |
+| G03 | EDGE_VS_MARKET | PASS | 0.138 | >=0.03 | Model edge +13.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1205 | >0.0 | EV/contract $+0.1205 after estimated fees. |
 | G05 | ESTIMATOR_AGREEMENT | PASS | 0.038 | <=0.15 | \|P_A - P_B\| = 0.038 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
@@ -13012,18 +13462,258 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.637 NBA PROP: Zion Williamson pts 24.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+### 5.659 NBA PROP: Day'Ron Sharpe pts 9.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-BKNDSHARPE20-10`
+- Model P: 0.750 · Market P: 0.500 · Edge: 0.250 · EV/contract: $0.2322 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.028 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2497 | >=0.03 | Model edge +25.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2322 | >0.0 | EV/contract $+0.2322 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0281 | <=0.15 | \|P_A - P_B\| = 0.028 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.660 NBA PROP: Ryan Dunn pts 4.5 (KXNBAPTS-26DEC26PHXDAL) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26PHXDAL-PHXRDUNN0-5`
+- Model P: 0.631 · Market P: 0.500 · Edge: 0.131 · EV/contract: $0.1138 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.031 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1313 | >=0.03 | Model edge +13.1% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1138 | >0.0 | EV/contract $+0.1138 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0313 | <=0.15 | \|P_A - P_B\| = 0.031 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.661 NBA PROP: Lauri Markkanen pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTALMARKKANEN23-20`
+- Model P: 0.644 · Market P: 0.500 · Edge: 0.144 · EV/contract: $0.1265 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.073 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.144 | >=0.03 | Model edge +14.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1265 | >0.0 | EV/contract $+0.1265 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0726 | <=0.15 | \|P_A - P_B\| = 0.073 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.662 NBA PROP: Keyonte George pts 19.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAKGEORGE3-20`
+- Model P: 0.588 · Market P: 0.500 · Edge: 0.088 · EV/contract: $0.0705 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.012 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.088 | >=0.03 | Model edge +8.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0705 | >0.0 | EV/contract $+0.0705 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.012 | <=0.15 | \|P_A - P_B\| = 0.012 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.663 NBA PROP: Jaren Jackson Jr. pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAJJACKSON20-15`
+- Model P: 0.730 · Market P: 0.500 · Edge: 0.230 · EV/contract: $0.2128 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.070 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2303 | >=0.03 | Model edge +23.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2128 | >0.0 | EV/contract $+0.2128 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0697 | <=0.15 | \|P_A - P_B\| = 0.070 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.664 NBA PROP: Brice Sensabaugh pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-UTABSENSABAUGH28-15`
+- Model P: 0.517 · Market P: 0.500 · Edge: 0.017 · EV/contract: $-0.0002 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.117 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | FAIL | 0.0173 | >=0.03 | Model edge +1.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | FAIL | -0.0002 | >0.0 | EV/contract $-0.0002 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1173 | <=0.15 | \|P_A - P_B\| = 0.117 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.57 (4/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.665 NBA PROP: Ace Bailey pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-UTAABAILEY19-15`
+- Model P: 0.717 · Market P: 0.500 · Edge: 0.217 · EV/contract: $0.1998 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.117 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2173 | >=0.03 | Model edge +21.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1998 | >0.0 | EV/contract $+0.1998 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1173 | <=0.15 | \|P_A - P_B\| = 0.117 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.666 NBA PROP: Pascal Siakam pts 24.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDPSIAKAM43-25`
+- Model P: 0.659 · Market P: 0.500 · Edge: 0.159 · EV/contract: $0.1418 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.241 · tier: LOW_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1593 | >=0.03 | Model edge +15.9% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1418 | >0.0 | EV/contract $+0.1418 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | FAIL | 0.2407 | <=0.15 | \|P_A - P_B\| = 0.241 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.71 (5/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.667 NBA PROP: Obi Toppin pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDOTOPPIN1-15`
+- Model P: 0.712 · Market P: 0.500 · Edge: 0.212 · EV/contract: $0.1942 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.012 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2117 | >=0.03 | Model edge +21.2% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1942 | >0.0 | EV/contract $+0.1942 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0117 | <=0.15 | \|P_A - P_B\| = 0.012 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.668 NBA PROP: Kelly Oubre Jr. pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDKOUBRE10-15`
+- Model P: 0.564 · Market P: 0.500 · Edge: 0.064 · EV/contract: $0.0465 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.136 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.064 | >=0.03 | Model edge +6.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0465 | >0.0 | EV/contract $+0.0465 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.136 | <=0.15 | \|P_A - P_B\| = 0.136 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.669 NBA PROP: Aaron Nesmith pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAPTS-26DEC26INDUTA-INDANESMITH23-15`
+- Model P: 0.733 · Market P: 0.500 · Edge: 0.233 · EV/contract: $0.2158 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.033 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2333 | >=0.03 | Model edge +23.3% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2158 | >0.0 | EV/contract $+0.2158 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0333 | <=0.15 | \|P_A - P_B\| = 0.033 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.670 NBA PROP: Andrew Nembhard pts 14.5 (KXNBAPTS-26DEC26INDUTA) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26INDUTA-INDANEMBHARD2-15`
+- Model P: 0.935 · Market P: 0.280 · Edge: 0.655 · EV/contract: $0.6409 · Price: $0.28 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.035 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.655 | >=0.03 | Model edge +65.5% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.6409 | >0.0 | EV/contract $+0.6409 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.035 | <=0.15 | \|P_A - P_B\| = 0.035 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 0.56, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.671 NBA PROP: Zion Williamson pts 24.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPZWILLIAMSON1-25`
-- Model P: 0.670 · Market P: 0.500 · Edge: 0.170 · EV/contract: $0.1525 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Model P: 0.669 · Market P: 0.500 · Edge: 0.169 · EV/contract: $0.1518 · Price: $0.50 · Units: 0.000 · Contracts: 0
 - Estimator disagreement (headline confidence): 0.003 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.17 | >=0.03 | Model edge +17.0% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1525 | >0.0 | EV/contract $+0.1525 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0033 | <=0.15 | \|P_A - P_B\| = 0.003 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.1693 | >=0.03 | Model edge +16.9% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1518 | >0.0 | EV/contract $+0.1518 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0027 | <=0.15 | \|P_A - P_B\| = 0.003 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -13032,18 +13722,18 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.638 NBA PROP: Saddiq Bey pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+### 5.672 NBA PROP: Saddiq Bey pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPSBEY41-20`
-- Model P: 0.959 · Market P: 0.500 · Edge: 0.459 · EV/contract: $0.4412 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.059 · tier: MODERATE_AGREEMENT
+- Model P: 0.960 · Market P: 0.500 · Edge: 0.460 · EV/contract: $0.4425 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.060 · tier: MODERATE_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.4587 | >=0.03 | Model edge +45.9% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.4412 | >0.0 | EV/contract $+0.4412 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0587 | <=0.15 | \|P_A - P_B\| = 0.059 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.46 | >=0.03 | Model edge +46.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.4425 | >0.0 | EV/contract $+0.4425 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.06 | <=0.15 | \|P_A - P_B\| = 0.060 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -13052,38 +13742,18 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.639 NBA PROP: Michael Porter Jr. pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
-
-- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPMPORTER17-20`
-- Model P: 0.700 · Market P: 0.500 · Edge: 0.200 · EV/contract: $0.1825 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.075 · tier: MODERATE_AGREEMENT
-| Gate | Name | Status | Value | Threshold | Reasoning |
-|---|---|---|---|---|---|
-| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
-| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.2 | >=0.03 | Model edge +20.0% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1825 | >0.0 | EV/contract $+0.1825 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.075 | <=0.15 | \|P_A - P_B\| = 0.075 (headline confidence). |
-| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
-| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
-| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
-- Pass fraction: 0.86 (6/7 applicable)
-- Settled: **pending** (no verified final/resolution matched yet).
-
-### 5.640 NBA PROP: Jalen Green pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+### 5.673 NBA PROP: Jalen Green pts 19.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPJGREEN4-20`
-- Model P: 0.738 · Market P: 0.500 · Edge: 0.238 · EV/contract: $0.2208 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.039 · tier: HIGH_AGREEMENT
+- Model P: 0.750 · Market P: 0.500 · Edge: 0.250 · EV/contract: $0.2328 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.027 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.2383 | >=0.03 | Model edge +23.8% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2208 | >0.0 | EV/contract $+0.2208 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0394 | <=0.15 | \|P_A - P_B\| = 0.039 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.2503 | >=0.03 | Model edge +25.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2328 | >0.0 | EV/contract $+0.2328 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0274 | <=0.15 | \|P_A - P_B\| = 0.027 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -13092,18 +13762,18 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.641 NBA PROP: Jeremiah Fears pts 14.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+### 5.674 NBA PROP: Jeremiah Fears pts 14.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPJFEARS0-15`
-- Model P: 0.606 · Market P: 0.500 · Edge: 0.106 · EV/contract: $0.0882 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.094 · tier: MODERATE_AGREEMENT
+- Model P: 0.611 · Market P: 0.500 · Edge: 0.111 · EV/contract: $0.0938 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.089 · tier: MODERATE_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.1057 | >=0.03 | Model edge +10.6% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0882 | >0.0 | EV/contract $+0.0882 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0943 | <=0.15 | \|P_A - P_B\| = 0.094 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.1113 | >=0.03 | Model edge +11.1% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0938 | >0.0 | EV/contract $+0.0938 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0887 | <=0.15 | \|P_A - P_B\| = 0.089 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -13112,18 +13782,18 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
-### 5.642 NBA PROP: Derik Queen pts 9.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
+### 5.675 NBA PROP: Derik Queen pts 9.5 (KXNBAPTS-26DEC26NOPBKN) — **NO_TRADE**
 
 - Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC26NOPBKN-NOPDQUEEN22-10`
-- Model P: 0.617 · Market P: 0.500 · Edge: 0.117 · EV/contract: $0.0998 · Price: $0.50 · Units: 0.000 · Contracts: 0
-- Estimator disagreement (headline confidence): 0.017 · tier: HIGH_AGREEMENT
+- Model P: 0.607 · Market P: 0.500 · Edge: 0.107 · EV/contract: $0.0895 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.007 · tier: HIGH_AGREEMENT
 | Gate | Name | Status | Value | Threshold | Reasoning |
 |---|---|---|---|---|---|
 | G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
 | G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
-| G03 | EDGE_VS_MARKET | PASS | 0.1173 | >=0.03 | Model edge +11.7% vs market (min 3%). |
-| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0998 | >0.0 | EV/contract $+0.0998 after estimated fees. |
-| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0173 | <=0.15 | \|P_A - P_B\| = 0.017 (headline confidence). |
+| G03 | EDGE_VS_MARKET | PASS | 0.107 | >=0.03 | Model edge +10.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0895 | >0.0 | EV/contract $+0.0895 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.007 | <=0.15 | \|P_A - P_B\| = 0.007 (headline confidence). |
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
@@ -13137,51 +13807,51 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo bracket prices. Settlement follows each contract's rules_primary (quoted below).
 
 ### New York (KXHIGHNY)
-- NWS forecast high: 49°F (retrieved 2026-12-26T14:38:43.654047+00:00, https://api.weather.gov/gridpoints/OKX/33,42/forecast)
-- `KXHIGHNY-26DEC27-T53` Will the maximum temperature be >53° on Dec 27, 2026?: $0.5
-- `KXHIGHNY-26DEC27-T46` Will the maximum temperature be <46° on Dec 27, 2026?: $0.0
+- NWS forecast high: 49°F (retrieved 2026-12-26T15:11:03.524931+00:00, https://api.weather.gov/gridpoints/OKX/33,42/forecast)
+- `KXHIGHNY-26DEC27-T53` Will the maximum temperature be >53° on Dec 27, 2026?: $0.415
+- `KXHIGHNY-26DEC27-T46` Will the maximum temperature be <46° on Dec 27, 2026?: $0.565
 - `KXHIGHNY-26DEC27-B52.5` Will the maximum temperature be 52-53° on Dec 27, 2026?: $0.0
 - `KXHIGHNY-26DEC27-B50.5` Will the maximum temperature be 50-51° on Dec 27, 2026?: $0.0
-- `KXHIGHNY-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.0
-- `KXHIGHNY-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.0
+- `KXHIGHNY-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.43
+- `KXHIGHNY-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.395
 - `KXHIGHNY-26DEC26-T51` Will the maximum temperature be >51° on Dec 26, 2026?: $0.045
 - `KXHIGHNY-26DEC26-T44` Will the maximum temperature be <44° on Dec 26, 2026?: $0.555
 - `KXHIGHNY-26DEC26-B50.5` Will the maximum temperature be 50-51° on Dec 26, 2026?: $0.01
-- `KXHIGHNY-26DEC26-B48.5` Will the maximum temperature be 48-49° on Dec 26, 2026?: $0.08
-- `KXHIGHNY-26DEC26-B46.5` Will the maximum temperature be 46-47° on Dec 26, 2026?: $0.665
+- `KXHIGHNY-26DEC26-B48.5` Will the maximum temperature be 48-49° on Dec 26, 2026?: $0.075
+- `KXHIGHNY-26DEC26-B46.5` Will the maximum temperature be 46-47° on Dec 26, 2026?: $0.645
 - `KXHIGHNY-26DEC26-B44.5` Will the maximum temperature be 44-45° on Dec 26, 2026?: $0.22499999999999998
 - Rules (first bracket): If the maximum temperature recorded at New York City (CLINYC) for Dec 27, 2026, is greater than 53° fahrenheit according to The Weather Company, then the market resolves to Yes.
 
 ### Chicago (KXHIGHCHI)
-- NWS forecast high: 44°F (retrieved 2026-12-26T14:38:43.837163+00:00, https://api.weather.gov/gridpoints/LOT/76,73/forecast)
-- `KXHIGHCHI-26DEC27-T49` Will the maximum temperature be >49° on Dec 27, 2026?: $0.0
-- `KXHIGHCHI-26DEC27-T42` Will the maximum temperature be <42° on Dec 27, 2026?: $0.0
-- `KXHIGHCHI-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.045
-- `KXHIGHCHI-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.5
-- `KXHIGHCHI-26DEC27-B44.5` Will the maximum temperature be 44-45° on Dec 27, 2026?: $0.5
-- `KXHIGHCHI-26DEC27-B42.5` Will the maximum temperature be 42-43° on Dec 27, 2026?: $0.5
+- NWS forecast high: 44°F (retrieved 2026-12-26T15:11:04.325806+00:00, https://api.weather.gov/gridpoints/LOT/76,73/forecast)
+- `KXHIGHCHI-26DEC27-T49` Will the maximum temperature be >49° on Dec 27, 2026?: $0.47000000000000003
+- `KXHIGHCHI-26DEC27-T42` Will the maximum temperature be <42° on Dec 27, 2026?: $0.47000000000000003
+- `KXHIGHCHI-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.5
+- `KXHIGHCHI-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.265
+- `KXHIGHCHI-26DEC27-B44.5` Will the maximum temperature be 44-45° on Dec 27, 2026?: $0.385
+- `KXHIGHCHI-26DEC27-B42.5` Will the maximum temperature be 42-43° on Dec 27, 2026?: $0.21
 - `KXHIGHCHI-26DEC26-T48` Will the maximum temperature be >48° on Dec 26, 2026?: $0.005
 - `KXHIGHCHI-26DEC26-T41` Will the maximum temperature be <41° on Dec 26, 2026?: $0.135
-- `KXHIGHCHI-26DEC26-B47.5` Will the maximum temperature be 47-48° on Dec 26, 2026?: $0.075
-- `KXHIGHCHI-26DEC26-B45.5` Will the maximum temperature be 45-46° on Dec 26, 2026?: $0.425
+- `KXHIGHCHI-26DEC26-B47.5` Will the maximum temperature be 47-48° on Dec 26, 2026?: $0.065
+- `KXHIGHCHI-26DEC26-B45.5` Will the maximum temperature be 45-46° on Dec 26, 2026?: $0.405
 - `KXHIGHCHI-26DEC26-B43.5` Will the maximum temperature be 43-44° on Dec 26, 2026?: $0.345
 - `KXHIGHCHI-26DEC26-B41.5` Will the maximum temperature be 41-42° on Dec 26, 2026?: $0.095
 - Rules (first bracket): If the maximum temperature recorded at Chicago (CLIMDW) for Dec 27, 2026, is greater than 49° fahrenheit according to The Weather Company, then the market resolves to Yes.
 
 ### Denver (KXHIGHDEN)
-- NWS forecast high: 60°F (retrieved 2026-12-26T14:38:44.003696+00:00, https://api.weather.gov/gridpoints/BOU/63,62/forecast)
-- `KXHIGHDEN-26DEC27-T54` Will the maximum temperature be >54° on Dec 27, 2026?: $0.0
+- NWS forecast high: 60°F (retrieved 2026-12-26T15:11:05.220838+00:00, https://api.weather.gov/gridpoints/BOU/63,62/forecast)
+- `KXHIGHDEN-26DEC27-T54` Will the maximum temperature be >54° on Dec 27, 2026?: $0.25
 - `KXHIGHDEN-26DEC27-T47` Will the maximum temperature be <47° on Dec 27, 2026?: $0.5
-- `KXHIGHDEN-26DEC27-B53.5` Will the maximum temperature be 53-54° on Dec 27, 2026?: $0.5
-- `KXHIGHDEN-26DEC27-B51.5` Will the maximum temperature be 51-52° on Dec 27, 2026?: $0.5
-- `KXHIGHDEN-26DEC27-B49.5` Will the maximum temperature be 49-50° on Dec 27, 2026?: $0.5
+- `KXHIGHDEN-26DEC27-B53.5` Will the maximum temperature be 53-54° on Dec 27, 2026?: $0.375
+- `KXHIGHDEN-26DEC27-B51.5` Will the maximum temperature be 51-52° on Dec 27, 2026?: $0.325
+- `KXHIGHDEN-26DEC27-B49.5` Will the maximum temperature be 49-50° on Dec 27, 2026?: $0.19
 - `KXHIGHDEN-26DEC27-B47.5` Will the maximum temperature be 47-48° on Dec 27, 2026?: $0.5
 - `KXHIGHDEN-26DEC26-T51` Will the maximum temperature be >51° on Dec 26, 2026?: $0.1
-- `KXHIGHDEN-26DEC26-T44` Will the maximum temperature be <44° on Dec 26, 2026?: $0.485
+- `KXHIGHDEN-26DEC26-T44` Will the maximum temperature be <44° on Dec 26, 2026?: $0.48
 - `KXHIGHDEN-26DEC26-B50.5` Will the maximum temperature be 50-51° on Dec 26, 2026?: $0.065
 - `KXHIGHDEN-26DEC26-B48.5` Will the maximum temperature be 48-49° on Dec 26, 2026?: $0.06
 - `KXHIGHDEN-26DEC26-B46.5` Will the maximum temperature be 46-47° on Dec 26, 2026?: $0.03
-- `KXHIGHDEN-26DEC26-B44.5` Will the maximum temperature be 44-45° on Dec 26, 2026?: $0.55
+- `KXHIGHDEN-26DEC26-B44.5` Will the maximum temperature be 44-45° on Dec 26, 2026?: $0.45499999999999996
 - Rules (first bracket): If the maximum temperature recorded at Denver (CLIDEN) for Dec 27, 2026, is greater than 54° fahrenheit according to The Weather Company, then the market resolves to Yes.
 
 
@@ -13190,18 +13860,18 @@ Tracked tickers this run: KXNBAGAME-26DEC26MEMLAC-LAC, KXNBAGAME-26DEC26MEMLAC-M
 
 ## 7. Price-vs-time & live-event tracking
 
-- `KXNBAGAME-26DEC26MEMLAC-LAC`: ticks=10, span=24616s, net change=-0.01, mean |tick move|=0.0078, lag-1 autocorr of changes=-0.1631 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNBAGAME-26DEC26MEMLAC-MEM`: ticks=10, span=24616s, net change=0.01, mean |tick move|=0.01, lag-1 autocorr of changes=-0.5527 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNBAGAME-26DEC26PORWAS-POR`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27SFKC-KC`: ticks=23, span=61982s, net change=0.01, mean |tick move|=0.005, lag-1 autocorr of changes=-0.3695 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27SFKC-SF`: ticks=18, span=46478s, net change=-0.01, mean |tick move|=0.0065, lag-1 autocorr of changes=-0.0672 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27JACDAL-DAL`: ticks=14, span=46478s, net change=0.01, mean |tick move|=0.0008, lag-1 autocorr of changes=-0.0064 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01BYUUGA-UGA`: ticks=23, span=61983s, net change=0.01, mean |tick move|=0.0041, lag-1 autocorr of changes=-0.4469 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01BYUUGA-BYU`: ticks=23, span=61983s, net change=0.01, mean |tick move|=0.0059, lag-1 autocorr of changes=-0.531 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01IOWAND-IOWA`: ticks=13, span=33128s, net change=0.0, mean |tick move|=0.005, lag-1 autocorr of changes=-0.5 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXHIGHNY-26DEC26-B46.5`: ticks=13, span=33128s, net change=0.06, mean |tick move|=0.0233, lag-1 autocorr of changes=-0.008 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
-- `KXHIGHNY-26DEC26-B48.5`: ticks=13, span=33128s, net change=-0.21, mean |tick move|=0.0175, lag-1 autocorr of changes=-0.1912 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXHIGHNY-26DEC26-B44.5`: ticks=13, span=33128s, net change=0.13, mean |tick move|=0.0108, lag-1 autocorr of changes=-0.0985 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
+- `KXNBAGAME-26DEC26MEMLAC-LAC`: ticks=11, span=26575s, net change=0.0, mean |tick move|=0.008, lag-1 autocorr of changes=-0.25 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNBAGAME-26DEC26MEMLAC-MEM`: ticks=11, span=26575s, net change=0.02, mean |tick move|=0.01, lag-1 autocorr of changes=-0.5912 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNBAGAME-26DEC26PORWAS-POR`: ticks=2, span=1959s, net change=0.01, mean |tick move|=0.01, lag-1 autocorr of changes=None (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
+- `KXNFLGAME-26DEC27SFKC-KC`: ticks=24, span=63941s, net change=0.0, mean |tick move|=0.0052, lag-1 autocorr of changes=-0.4167 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNFLGAME-26DEC27SFKC-SF`: ticks=19, span=48437s, net change=-0.03, mean |tick move|=0.0072, lag-1 autocorr of changes=-0.0556 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
+- `KXNFLGAME-26DEC27JACDAL-DAL`: ticks=15, span=48437s, net change=0.01, mean |tick move|=0.0007, lag-1 autocorr of changes=-0.0055 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
+- `KXNCAAFGAME-27JAN01BYUUGA-UGA`: ticks=24, span=63942s, net change=0.01, mean |tick move|=0.0039, lag-1 autocorr of changes=-0.4468 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNCAAFGAME-27JAN01BYUUGA-BYU`: ticks=24, span=63942s, net change=0.01, mean |tick move|=0.0057, lag-1 autocorr of changes=-0.5309 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNCAAFGAME-27JAN01IOWAND-IOWA`: ticks=14, span=35088s, net change=0.0, mean |tick move|=0.0046, lag-1 autocorr of changes=-0.5 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXHIGHNY-26DEC26-B46.5`: ticks=14, span=35088s, net change=0.06, mean |tick move|=0.0215, lag-1 autocorr of changes=-0.0073 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
+- `KXHIGHNY-26DEC26-B48.5`: ticks=14, span=35088s, net change=-0.21, mean |tick move|=0.0162, lag-1 autocorr of changes=-0.1731 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXHIGHNY-26DEC26-B44.5`: ticks=14, span=35088s, net change=0.13, mean |tick move|=0.01, lag-1 autocorr of changes=-0.0897 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
 
 ## 8. Lessons learned (accumulated, evidence-based)
 
