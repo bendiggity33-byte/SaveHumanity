@@ -4,12 +4,13 @@
   "connects": 1,
   "last_error": "",
   "msg_types": {
-    "subscribed": 1,
-    "ticker": 3
+    "subscribed": 1
   },
   "server_error": "",
   "tickers_subscribed": 50,
+  "unpriced_frames": 0,
+  "sample_ticker_frame": "",
   "markets": 5,
   "jumps": 2,
-  "ts_utc": "2026-12-26T21:45:25Z"
+  "ts_utc": "2026-12-26T22:02:13Z"
 }
