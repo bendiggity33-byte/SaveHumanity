@@ -1,8 +1,11 @@
-"""The 10 validation gates. Every signal gets exactly 10 gate rows.
+"""Canonical validation-gate profiles. Every execution signal gets exactly
+10 weighted gate rows; an optional sourced REST_TRAVEL row is advisory only.
 
-A BET requires: exactly ten distinct gates evaluated, >= min_gate_fraction
-(default 75% -> at least 8 of 10) passed, every hard gate passed
-(PROVENANCE, RISK_LIMITS), and an authenticated demo-execution-ready context.
+A BET requires: exactly ten distinct canonical weighted gates in the sports or
+market_slate profile, >= min_gate_fraction (default 75% -> at least 8 of 10)
+passed, every hard gate passed (PROVENANCE, RISK_LIMITS), and an authenticated
+demo-execution-ready context. The legacy_context roster is compatibility-only
+and cannot authorize a BET through this function.
 NA/incomplete input is never dropped to improve the ratio. Anything else is
 logged as a projection/rejection with its reasons — those rejections are
 training data for strategy improvement, not waste.
@@ -29,6 +32,136 @@ import time
 from .config import Config, KALSHI_DEMO_BASE_URLS
 
 
+# ---------------------------------------------------------------------------
+# Canonical gate identity (issue #95, session arena/a386f1d1)
+# ---------------------------------------------------------------------------
+# The execution profiles deliberately contain different risk checks: a sports
+# game has luck/injury inputs, while a market-only slate has event integrity.
+# Those are *profiles*, not permission to give the same concept different
+# names in different reports.  Every emitted row carries ``gate_name`` (the
+# display name used by the original API) and ``gate_key`` (the stable identity
+# used for audits and hard-gate decisions).  Existing persisted rows remain
+# readable by applying ``canonical_gate_key`` to their legacy ``gate_name``.
+# Aliases keep historical rows and third-party callers readable without
+# weakening any threshold.
+CANONICAL_GATE_ALIASES: dict[str, str] = {
+    # freshness / provenance
+    "freshness": "freshness",
+    "data_freshness": "freshness",
+    "data_freshness_provenance": "freshness_provenance",
+    "provenance": "provenance",
+    "provenance_verified": "provenance",
+    "provenance_official": "provenance",
+    # market edge and expected value are separate checks in the market profile
+    "edge": "edge_vs_market",
+    "edge_vs_market": "edge_vs_market",
+    "model_edge": "edge_vs_market",
+    "edge_ev": "edge_ev",
+    "expected_value": "edge_ev",
+    "expected_value_edge": "edge_ev",
+    "expected_value_after_fees": "edge_ev",
+    "positive_ev": "edge_ev",
+    # estimator agreement
+    "agreement": "agreement",
+    "estimator_agreement": "agreement",
+    # luck / simulation sample
+    "luck_band": "luck_band",
+    "luck_within_noise_band": "luck_band",
+    "luck_noise_band": "luck_band",
+    "sample_mc": "sample_mc",
+    "sample_size": "sample_mc",
+    "simulation_convergence": "sample_mc",
+    "simulation_stability": "sample_mc",
+    # injuries / fatigue
+    "injury_risk": "injury_risk",
+    "injury_status_known": "injury_risk",
+    "injury_certainty": "injury_risk",
+    "availability_injuries": "injury_risk",
+    "rest_travel": "rest_travel",
+    "rest_and_travel_computed": "rest_travel",
+    "rest_travel_sanity": "rest_travel",
+    # market / portfolio / execution
+    "liquidity": "liquidity",
+    "market_liquidity": "liquidity",
+    "market_quality": "liquidity",
+    "concentration": "concentration",
+    "event_integrity": "event_integrity",
+    "risk_limits": "risk_limits",
+    "risk_limits_demo_only_no_duplicates": "risk_limits",
+    "demo_risk_hard_gate": "risk_limits",
+    "risk_reward": "risk_reward",
+    "preregistration_ledger": "preregistration_ledger",
+    "calibration": "calibration",
+    "out_of_sample_skill": "out_of_sample_skill",
+}
+
+# Profiles declare exactly which canonical keys are weighted.  Advisory checks
+# are reported separately and can never be silently removed from the denominator
+# to manufacture a passing percentage.
+SPORT_PROFILE_GATES: tuple[str, ...] = (
+    "freshness", "provenance", "edge_ev", "agreement", "luck_band",
+    "sample_mc", "injury_risk", "liquidity", "concentration", "risk_limits",
+)
+MARKET_PROFILE_GATES: tuple[str, ...] = (
+    "freshness", "provenance", "edge_vs_market", "edge_ev", "agreement",
+    "sample_mc", "liquidity", "event_integrity", "concentration", "risk_limits",
+)
+CONTEXT_PROFILE_GATES: tuple[str, ...] = (
+    "freshness", "provenance", "edge_vs_market", "edge_ev", "agreement",
+    "luck_band", "injury_risk", "rest_travel", "liquidity", "risk_limits",
+)
+ADVISORY_GATE_KEYS: tuple[str, ...] = ("rest_travel",)
+
+# The roster is part of the decision, not just documentation. In particular,
+# ten unrelated names must not be able to satisfy the completeness check.
+# Only these two profiles are eligible for an executable BET decision.
+EXECUTION_PROFILE_GATES: dict[str, tuple[str, ...]] = {
+    "sports": SPORT_PROFILE_GATES,
+    "market_slate": MARKET_PROFILE_GATES,
+}
+# Keep the standalone context API's historical roster visible for compatibility,
+# but never let it substitute for either execution profile.
+PROFILE_GATES: dict[str, tuple[str, ...]] = {
+    **EXECUTION_PROFILE_GATES,
+    "legacy_context": CONTEXT_PROFILE_GATES,
+}
+
+
+def canonical_gate_key(name: str) -> str:
+    """Return the stable audit identity for a legacy or current gate name."""
+    normalized = re.sub(r"[^a-z0-9]+", "_", str(name or "").strip().lower()).strip("_")
+    return CANONICAL_GATE_ALIASES.get(normalized, normalized)
+
+
+def gate_with_key(gate_name: str, passed: bool, value, detail: str, *,
+                  advisory: bool = False) -> dict:
+    """Build one gate row without changing its legacy display name."""
+    row = {"gate_name": gate_name, "gate_key": canonical_gate_key(gate_name),
+           "passed": bool(passed), "value": str(value), "detail": detail}
+    if advisory:
+        row["advisory"] = True
+    return row
+
+
+def rest_travel_advisory(rest_diff_days, travel_miles_diff) -> dict | None:
+    """Return a non-voting rest/travel row when sourced values are supplied.
+
+    Advisory rows are deliberately excluded by ``decision_from_gates`` from
+    both the numerator and denominator.  They make fatigue evidence visible
+    without changing a frozen strategy's ten weighted gates.
+    """
+    if rest_diff_days is None and travel_miles_diff is None:
+        return None
+    complete = rest_diff_days is not None and travel_miles_diff is not None
+    return gate_with_key(
+        "REST_TRAVEL", complete,
+        {"rest_diff_days": rest_diff_days, "travel_miles_diff": travel_miles_diff},
+        "Sourced rest/travel evidence; advisory only and never a hidden veto."
+        if complete else "Rest/travel advisory is incomplete; weighted gates are unchanged.",
+        advisory=True,
+    )
+
+
 def evaluate_gates(*, cfg: Config, freshness_hours: dict, provenance_ok: bool,
                    ev_usd: float, disagreement: float, luck_z_abs: float,
                    n_sims: int, mc_stderr: float, injury_swing: float,
@@ -36,9 +169,11 @@ def evaluate_gates(*, cfg: Config, freshness_hours: dict, provenance_ok: bool,
                    spread_usd: float | None, open_interest: int | None,
                    exposure_after_fraction: float, units_planned: int,
                    units_used_today: int, duplicate_open_order: bool,
-                   demo_only: bool = True, execution_ready: bool = True) -> list[dict]:
+                   demo_only: bool = True, execution_ready: bool = True,
+                   rest_diff_days: float | None = None,
+                   travel_miles_diff: float | None = None) -> list[dict]:
     def g(name, passed, value, detail):
-        return {"gate_name": name, "passed": bool(passed), "value": str(value), "detail": detail}
+        return gate_with_key(name, passed, value, detail)
 
     required_freshness = ("schedule", "stats", "injuries", "market")
     freshness_problems = []
@@ -102,25 +237,136 @@ def evaluate_gates(*, cfg: Config, freshness_hours: dict, provenance_ok: bool,
                    f"units={units_planned} used_today={units_used_today} dup={duplicate_open_order} "
                    f"execution_ready={execution_ready}",
                    "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id"))
+    advisory = rest_travel_advisory(rest_diff_days, travel_miles_diff)
+    if advisory is not None:
+        gates.append(advisory)
     return gates
 
 
-def decision_from_gates(gates: list[dict], cfg: Config) -> dict:
-    by_name = {g["gate_name"]: g["passed"] for g in gates}
-    n_pass = sum(1 for g in gates if g["passed"])
-    frac = n_pass / len(gates) if gates else 0.0
-    # Ten distinct gate rows are required for an executable decision. A
-    # partial list must not become a high percentage merely by omitting the
-    # gates that would have failed.
-    complete = len(gates) == 10 and len(by_name) == 10
-    hard_ok = complete and all(by_name.get(h, False) for h in cfg.hard_gates)
+def _decision_row_key(gate: dict) -> str | None:
+    """Derive identity from the name and reject contradictory metadata.
+
+    ``gate_key`` is a convenience for readers, not an authority supplied by a
+    caller. If both fields are present they must normalize to the same key;
+    otherwise a row could relabel a failing risk gate as an unrelated pass.
+    """
+    name = gate.get("gate_name") or gate.get("name") or ""
+    key = canonical_gate_key(name)
+    supplied = gate.get("gate_key")
+    if supplied is not None and canonical_gate_key(supplied) != key:
+        return None
+    return key or None
+
+
+def _valid_pass_flag(gate: dict) -> bool:
+    """Accept only boolean/numeric 0/1 flags, never truthy strings."""
+    value = gate.get("passed")
+    return isinstance(value, (bool, int, float)) and value in (0, 1)
+
+
+def _gate_passed(gate: dict) -> bool:
+    return _valid_pass_flag(gate) and bool(gate.get("passed"))
+
+
+def _decision_profile(keys: list[str], profile: str | None) -> tuple[str | None, tuple[str, ...]]:
+    """Resolve an exact roster, never infer it from a passing subset."""
+    if profile is not None:
+        roster = EXECUTION_PROFILE_GATES.get(profile)
+        return (profile, roster) if roster is not None else (None, ())
+    key_set = set(keys)
+    matches = [name for name, roster in EXECUTION_PROFILE_GATES.items() if set(roster) == key_set]
+    # The shipped profiles currently have disjoint rosters. Refuse ambiguity
+    # rather than letting a caller choose whichever profile happens to pass.
+    if len(matches) == 1:
+        return matches[0], EXECUTION_PROFILE_GATES[matches[0]]
+    return None, ()
+
+
+def decision_from_gates(gates: list[dict], cfg: Config, *,
+                        profile: str | None = None) -> dict:
+    """Apply the frozen ten-gate rule to one explicit profile.
+
+    With no ``profile`` argument the exact weighted roster is matched against
+    the executable profiles. Unknown rosters, duplicate keys, contradictory
+    ``gate_key`` metadata, and non-rest advisory rows are rejected. Advisory
+    rows remain visible but never alter the weighted numerator or denominator.
+    """
+    weighted = [g for g in gates if not g.get("advisory", False)]
+    advisory_rows = [g for g in gates if g.get("advisory", False)]
+    keys = [_decision_row_key(g) for g in weighted]
+    advisory_keys = [_decision_row_key(g) for g in advisory_rows]
+    # Invalid/missing identities remain in the lists as None so audit output
+    # cannot accidentally make them look like a valid canonical gate.
+    concrete_keys = [key for key in keys if key is not None]
+    by_key: dict[str, list[dict]] = {}
+    for gate, key in zip(weighted, keys):
+        if key is not None:
+            by_key.setdefault(key, []).append(gate)
+    resolved_profile, roster = _decision_profile(concrete_keys, profile)
+    duplicates = sorted(key for key, rows in by_key.items() if len(rows) != 1)
+    invalid_keys = [key for key in keys if key is None]
+    roster_ok = (bool(roster) and len(keys) == len(roster)
+                 and len(concrete_keys) == len(roster)
+                 and set(concrete_keys) == set(roster)
+                 and not duplicates and not invalid_keys)
+    invalid_advisory = [
+        key for key in advisory_keys
+        if key is None or key not in ADVISORY_GATE_KEYS
+    ]
+    duplicate_advisory = sorted({
+        key for key in advisory_keys
+        if key is not None and advisory_keys.count(key) > 1
+    })
+    invalid_pass_flags = [
+        index for index, gate in enumerate(gates) if not _valid_pass_flag(gate)
+    ]
+    # Exactly ten rows, ten distinct keys, and the exact declared roster are
+    # all required. A partial list cannot become a high percentage by
+    # omitting failed checks.
+    complete = (len(weighted) == 10 and len(by_key) == 10 and not duplicates
+                and not invalid_keys and roster_ok and not invalid_advisory
+                and not duplicate_advisory and not invalid_pass_flags)
+    n_pass = sum(1 for g in weighted if _gate_passed(g))
+    frac = n_pass / len(weighted) if weighted else 0.0
+    hard_ok = complete and all(
+        len(by_key.get(canonical_gate_key(h), [])) == 1
+        and _gate_passed(by_key[canonical_gate_key(h)][0])
+        for h in cfg.hard_gates
+    )
+    base = {"n_pass": n_pass, "fraction": frac, "hard_ok": hard_ok,
+            "profile": resolved_profile or profile,
+            "profile_ok": roster_ok, "gate_keys": keys,
+            "duplicate_gate_keys": duplicates, "invalid_gate_keys": invalid_keys,
+            "advisory_gates": advisory_rows, "advisory_gate_keys": advisory_keys,
+            "invalid_advisory_gate_keys": invalid_advisory,
+            "duplicate_advisory_gate_keys": duplicate_advisory,
+            "invalid_pass_flag_rows": invalid_pass_flags}
     if complete and frac >= cfg.min_gate_fraction and hard_ok:
-        return {"decision": "BET", "n_pass": n_pass, "fraction": frac, "hard_ok": hard_ok,
-                "reason": f"{n_pass}/10 gates passed ({frac:.0%}) incl. hard gates"}
-    failed = ", ".join(g["gate_name"] for g in gates if not g["passed"]) or "none"
-    completeness = "complete" if complete else "incomplete: exactly 10 distinct gates required"
-    return {"decision": "REJECT", "n_pass": n_pass, "fraction": frac, "hard_ok": hard_ok,
-            "reason": f"{n_pass}/10 gates ({frac:.0%}); {completeness}; hard_ok={hard_ok}; failed: {failed}"}
+        return {**base, "decision": "BET",
+                "reason": f"{n_pass}/10 weighted gates passed ({frac:.0%}) incl. hard gates"}
+    failed = ", ".join(
+        (g.get("gate_name") or g.get("name") or "?") +
+        (f" [{_decision_row_key(g)}]" if _decision_row_key(g) else "")
+        for g in weighted if not _gate_passed(g)
+    ) or "none"
+    problems = []
+    if not complete:
+        problems.append("incomplete: exactly 10 distinct canonical weighted gates in a declared profile required")
+    if not roster_ok:
+        problems.append(f"profile roster mismatch (resolved={resolved_profile or 'none'}; expected={list(roster) or 'unknown'})")
+    if duplicates:
+        problems.append(f"duplicate weighted keys: {duplicates}")
+    if invalid_keys:
+        problems.append("missing or contradictory gate identities")
+    if invalid_advisory:
+        problems.append(f"invalid advisory keys: {invalid_advisory}")
+    if duplicate_advisory:
+        problems.append(f"duplicate advisory keys: {duplicate_advisory}")
+    if invalid_pass_flags:
+        problems.append(f"invalid pass flags at rows: {invalid_pass_flags}")
+    completeness = "; ".join(problems) if problems else "complete"
+    return {**base, "decision": "REJECT",
+            "reason": f"{n_pass}/10 weighted gates ({frac:.0%}); {completeness}; hard_ok={hard_ok}; failed: {failed}"}
 
 
 # ---------------------------------------------------------------------------
@@ -402,9 +648,11 @@ def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_h
                           event_integrity: tuple[bool, str],
                           exposure_after_fraction: float, units_planned: float,
                           units_used_today: int, duplicate_open_order: bool,
-                          demo_only: bool = True, execution_ready: bool = True) -> list[dict]:
+                          demo_only: bool = True, execution_ready: bool = True,
+                          rest_diff_days: float | None = None,
+                          travel_miles_diff: float | None = None) -> list[dict]:
     def g(name, passed, value, detail):
-        return {"gate_name": name, "passed": bool(passed), "value": str(value), "detail": detail}
+        return gate_with_key(name, passed, value, detail)
 
     fresh_problems = []
     if market_age_hours is None or not math.isfinite(market_age_hours) or market_age_hours > cfg.sla_market_h:
@@ -449,4 +697,7 @@ def evaluate_market_gates(*, cfg: Config, market_age_hours: float, ratings_age_h
                    f"units={units_planned} used_today={units_used_today} dup={duplicate_open_order} "
                    f"execution_ready={execution_ready}",
                    "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id"))
+    advisory = rest_travel_advisory(rest_diff_days, travel_miles_diff)
+    if advisory is not None:
+        gates.append(advisory)
     return gates
