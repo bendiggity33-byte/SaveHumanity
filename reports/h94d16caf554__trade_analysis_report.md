@@ -5,11 +5,11 @@ Demo account only. No real-money trades.
 
 ## Summary
 
-- Trades recorded: 25 (live demo: 13, replay: 12)
+- Trades recorded: 27 (live demo: 15, replay: 12)
 - Settled trades: 13
 - Total PnL (demo): $35.86
-- ROI (demo): 35.39%
-- Gate evaluations logged: 51
+- ROI (demo): 33.98%
+- Gate evaluations logged: 53
 - Sharp jumps (>= $0.10) detected: 4
 
 ## Best performing trades (ranked)
@@ -32,7 +32,7 @@ Demo account only. No real-money trades.
 | Event type | Trades | PnL | ROI |
 |------------|--------|-----|-----|
 | sports_full_game_backtest | 12 | $38.25 | 67.4% |
-| sports_full_game | 13 | $-2.39 | -5.4% |
+| sports_full_game | 15 | $-2.39 | -4.9% |
 
 ## Every trade: reasoning
 
@@ -153,6 +153,24 @@ Demo account only. No real-money trades.
 - **Price / time:** $0.28 at 2026-12-26T06:13:16Z
 - **Outcome:** open | PnL: $0.00
 
+### ESPN-401910189 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNBAGAME-26DEC26INDUTA-UTA` — yes
+- **Entry reasoning:** Buy YES on UTAH at $0.43: model 0.391 (home 0.391) vs market 0.452 after fees (EV -0.061); estimators A=0.504 B=0.279, disagreement 0.225; luck_z -1.12; 0.25 unit (Low confidence); pick hash c1c9669fe60a062e published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.225, EV=-0.061, luck_z=-1.12
+- **Price / time:** $0.43 at 2026-12-26T16:31:34Z
+- **Outcome:** open | PnL: $0.00
+
+### ESPN-401910188 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNBAGAME-26DEC26CHAATL-CHA` — yes
+- **Entry reasoning:** Buy YES on CHA at $0.34: model 0.244 (home 0.756) vs market 0.351 after fees (EV -0.107); estimators A=0.719 B=0.793, disagreement 0.074; luck_z +0.32; 0.25 unit (Low confidence); pick hash 108d11f7d47fd3d0 published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.074, EV=-0.107, luck_z=+0.32
+- **Price / time:** $0.34 at 2026-12-26T16:31:34Z
+- **Outcome:** open | PnL: $0.00
+
 ### BT-NBA-1000 — TRADE [REPLAY]
 
 - **Market / side:** `KXNBAGAME-NBA-1000-MIA` — yes
@@ -265,11 +283,11 @@ Demo account only. No real-money trades.
 
 - ESPN-401873146: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.176, EV=-0.058, luck_z=-0.96
 - ESPN-401873148: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.072, luck_z=+0.85
-- ESPN-401873151: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.240, EV=-0.129, luck_z=-0.65
+- ESPN-401873151: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.237, EV=-0.132, luck_z=-0.65
 - ESPN-401873153: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.330, EV=-0.009, luck_z=+1.32
 - ESPN-401874320: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.197, EV=-0.043, luck_z=+23.22
 - ESPN-401874342: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.528, luck_z=+24.25
-- ESPN-401874419: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.100, EV=-0.072, luck_z=+2.24
+- ESPN-401874419: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.079, luck_z=+2.24
 - ESPN-401874420: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.278, EV=-0.208, luck_z=+4.90
 - ESPN-401874425: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.100, EV=+0.023, luck_z=+2.51
 - ESPN-401874428: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.141, EV=-0.116, luck_z=+2.49
