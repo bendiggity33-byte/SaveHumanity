@@ -232,7 +232,11 @@ def test_microstructure_and_trade_audit_real_db() -> None:
     assert au["forensic_findings"]["risk_limits_double_count_pct"] > 50.0
 
 
-def test_full_build_and_dashboard_separation() -> None:
+def test_full_build_and_dashboard_separation(monkeypatch) -> None:
+    # Defect #171: pin the build stamp so this in-test build is byte-deterministic
+    # and rewrites the committed artifacts with IDENTICAL bytes (no registry drift,
+    # suite stays idempotent). The live pipeline still uses the wall-clock stamp.
+    monkeypatch.setenv("BUILD_STAMP_UTC", "2026-12-26T22:00:00+00:00")
     res = build_all(REPO_ROOT)
     assert res["ledger_verify"]["valid"] is True
     assert res["all_windows_safe"] is True
