@@ -10419,11 +10419,11 @@
       "unique_id": "sh-f755babd930255eb"
     },
     {
-      "bytes": 22032,
+      "bytes": 22078,
       "logical_name": "tests/test_market_slate_signals__sh685652bf.py",
       "path": "tests/test_market_slate_signals__sh685652bf.py",
-      "sha256": "d22c223a7eaa599ac840ad340c6cad56c4034d4f9fd73d98303e91e02bb5d496",
-      "unique_id": "sh-d22c223a7eaa599a"
+      "sha256": "1532c5f6642312b6d53a85f699b8ba4799fca3463033a6321395d426a25e2775",
+      "unique_id": "sh-1532c5f6642312b6"
     },
     {
       "bytes": 7504,
