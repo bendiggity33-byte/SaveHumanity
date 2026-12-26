@@ -11,8 +11,13 @@ import time
 from pathlib import Path
 
 from .config import Config
-from .db import rows
+from .db import OPEN_TRADE_STATUSES, rows, open_status_sql
 from .ids import sha256_hex, unique_filename
+
+#: How many content-addressed snapshots to keep on disk per report. Older
+#: snapshots are audit evidence, so this is a generous ceiling rather than 1;
+#: git history retains everything regardless (see reports/LIMITATIONS notes).
+SNAPSHOT_RETENTION = 12
 
 
 def _md_table(headers, data_rows) -> str:
@@ -50,7 +55,8 @@ def _trade_stats(conn):
     return {"settled": len(settled), "cost": cost, "pnl": pnl,
             "roi_pct": (pnl / cost * 100 if cost else 0.0),
             "win_rate": (wins / len(settled) if settled else 0.0),
-            "open": conn.execute("SELECT COUNT(*) FROM trades WHERE status IN ('open','resting','filled')").fetchone()[0]}
+            "open": conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
+                                 OPEN_TRADE_STATUSES).fetchone()[0]}
 
 
 def _category_ranking(conn):
@@ -110,15 +116,23 @@ def generate_all_reports(conn, cfg: Config, out_dir: Path) -> dict:
         text = fn(conn, cfg)
         path = out_dir / name
         path.write_text(text, encoding="utf-8")
-        # content-addressed snapshot copy (unique Windows-safe name);
-        # keep only the latest snapshot per report (git history keeps the rest)
-        snap = unique_filename(name.replace(".md", ""), text.encode(), "md")
+        # Content-addressed snapshot copy (unique Windows-safe name).
+        # Snapshots are APPEND-ONLY audit evidence: an already-published
+        # snapshot whose content matches is never rewritten, and old ones are
+        # only pruned beyond a generous retention window (git history keeps
+        # everything regardless). Rewriting/deleting published snapshots would
+        # break the tamper-evident property the ledger depends on.
+        base = name.replace(".md", "")
+        snap = unique_filename(base, text.encode(), "md")
         snap_dir = out_dir / "snapshots"
         snap_dir.mkdir(exist_ok=True)
-        for old in snap_dir.glob(name.replace(".md", "") + "__sh-*.md"):
-            if old.name != snap:
-                old.unlink()
-        (snap_dir / snap).write_text(text, encoding="utf-8")
+        snap_path = snap_dir / snap
+        if not snap_path.exists():
+            snap_path.write_text(text, encoding="utf-8")
+        existing = sorted(snap_dir.glob(base + "__sh-*.md"),
+                          key=lambda p: p.stat().st_mtime, reverse=True)
+        for stale in existing[SNAPSHOT_RETENTION:]:
+            stale.unlink()
         written[name] = {"path": path.as_posix(), "sha256": sha256_hex(text.encode()),
                          "snapshot": f"reports/snapshots/{snap}"}
     return written
@@ -352,6 +366,15 @@ STATIC_QUESTIONS = [
      "Track forward win% for flagged teams; if no reversion, widen band only via pre-registered strategy v2."),
     ("9-of-10 legs: is last-10 hit rate persistent or noise (multiple testing)?",
      "Permutation test across all players; apply Bonferroni/BH before any parlay promotion."),
+    ("SH-STRAT-005 prices every slate event neutral-venue (HCA=0): how much EV does that assumption cost?",
+     "Once an official schedule pins the venue for a slate event, re-simulate the same margins with the "
+     "cfg-pinned HCA and compare gate pass-rate, EV and realised log-loss on identical demo quotes."),
+    ("Are the market-slate club codes (Tier-B ESPN) sufficient, or do ambiguous splits hide edge?",
+     "build_market_slate() reports reasons {'club codes ambiguous or unknown', 'no sourced club-code map "
+     "for league'} per cycle; a league-official abbreviation feed should drive both counters to 0."),
+    ("Does a Tier-B-ratings model edge survive out-of-sample against Kalshi closing prices?",
+     "Score every SH-STRAT-005 BET with evaluate_predictions() at close_time; promote only if model "
+     "log-loss stays below the market's on held-out slate events."),
     ("Fee assumption: is 7% on p(1-p) accurate vs actual Kalshi fills?",
      "Compare predicted vs realized fees on demo fills; refit fee_rate from fill data."),
 ]
@@ -387,6 +410,10 @@ def _suggestions_report(conn, cfg):
         "Parlays priced at joint simulated probability with naive product printed beside (measured rho).",
         "Market-anchored prior weighted by measured OOS log-loss; calibration table tracked.",
         "Projection vs bet dashboard surfaces physically separated; bets surface shows gated trades only.",
+        "Market-derived slate (SH-STRAT-005): real demo events parsed from hashed ticker batches, priced on "
+        "the executable ask, judged by its own ten gates — the ingested-but-never-traded gap closed.",
+        "Live-position status list (db.OPEN_TRADE_STATUSES): 'accepted' orders now exit, settle and count "
+        "toward exposure instead of vanishing from the risk math.",
     ]:
         lines.append(f"- {item}\n")
     lines.append("\n## Implemented in v2 (session arena/3210d634, 2026-12-25)\n")
@@ -417,6 +444,17 @@ def _limitations_report(conn, cfg):
         "GitHub secrets cannot be listed with the sandbox token (403 Resource not accessible by integration): KALSHI_KEY_ID/KALSHI_PRIVATE_KEY presence is verified by the auth-check workflow result, not from here.",
         "GitHub Pages/Actions cron cannot poll per-second 24/7: price-time series is per-run ticks in Actions + optional long-running WS recorder job (see workflows).",
         "Pythagorean exponents, margin SDs, fatigue coefficients, fee_rate=7% are documented calibration inputs flagged VERIFY — re-estimate from official fills/finals before trusting live edges.",
+        "Market-derived slate (SH-STRAT-005) is priced neutral-venue: a Kalshi game event ticker does not "
+        "encode which club is home, so HCA is pinned to 0 points instead of the cfg-pinned measured rate. "
+        "Slate edges are therefore systematically conservative for the home club (open question #12).",
+        "Slate ratings come from the Tier-B ESPN fallback, not a league-official feed, and its standings "
+        "payload reported games_played=82 for a December slate — a season-schedule denominator, not games "
+        "completed. Per-game nets are diluted until the official feed is reachable; treat slate EV as an "
+        "upper bound until re-ingested (limitation logged by the pipeline).",
+        "Slate provenance needs the ESPN batch hash to equal the hash stamped on the team rows. It did not "
+        "(two different json.dumps encodings), so every real fallback row was un-provable; fixed "
+        "2026-12-25 in sports_data._espn_fallback_team_rows. Rows ingested BEFORE that fix keep the old "
+        "mismatched hash and stay refused until the next successful fetch.",
         "Arena coordinates are city-center PROVISIONAL (verify) values pending a sourced arena table.",
         "Kalshi fee schedule and prop-market availability change over time; verify against current Kalshi docs before live placement.",
         "v2 exit thresholds ($0.10 stop, $0.30 take-profit, 50% hard stop) are pre-registered assumptions, not yet calibrated on live closes (zero live closes to date): calibrate from exit_evaluation ledger history before treating them as fitted.",

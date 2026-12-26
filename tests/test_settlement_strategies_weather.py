@@ -4,8 +4,8 @@ from savehumanity import db as dbmod
 from savehumanity.config import Config
 from savehumanity.settlement import settle_ready_trades
 from savehumanity.price_tracker import detect_moves, record_tick
-from savehumanity.strategies import (calibration_table, evaluate_predictions,
-                                     freeze_all)
+from savehumanity.strategies import (calibration_table, default_strategies,
+                                     evaluate_predictions, freeze_all)
 from savehumanity.weather import revision_event_study, threshold_prob, record_revision
 
 
@@ -51,9 +51,30 @@ def test_no_side_loss_settles_negative(tmp_path):
 
 
 def test_preregistrations_freeze(tmp_path):
+    """Every registered strategy must be frozen with a content hash, and the
+    frozen set must equal the registry (no silent additions/removals).
+
+    Updated (session sh685652bf) from `len(out) == 4`: the registry gained
+    SH-STRAT-005-market-slate-neutral-fullgame-v1, a NEW id for the
+    market-derived slate. Per the freeze rule nothing existing was edited in
+    place — SH-STRAT-001..004 keep their original specs.
+    """
     conn = dbmod.connect(tmp_path / "t.db")
     out = freeze_all(conn, Config())
-    assert len(out) == 4 and all(len(o["sha256"]) == 64 for o in out)
+    assert all(len(o["sha256"]) == 64 for o in out)
+    assert {o["strategy_id"] for o in out} == {s["strategy_id"] for s in default_strategies(Config())}
+    assert {"SH-STRAT-001-fullgame-dual-estimator-v2", "SH-STRAT-002-player-prop-edge-z-v2",
+            "SH-STRAT-003-parlay-rho-9of10-v2",
+            "SH-STRAT-004-weather-revision-drift-v2"} <= {o["strategy_id"] for o in out}
+    # re-freezing an unchanged spec is a no-op; changing it must raise
+    assert freeze_all(conn, Config())
+    mutated = dict(default_strategies(Config())[0])
+    mutated["thresholds"] = dict(mutated["thresholds"], min_ev_usd=99.0)
+    conn2 = conn
+    import pytest as _pt
+    from savehumanity.ledger import freeze_preregistration
+    with _pt.raises(ValueError):
+        freeze_preregistration(conn2, mutated["strategy_id"], mutated)
 
 
 def test_oos_evaluation_and_calibration():

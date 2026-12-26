@@ -1,0 +1,34 @@
+{
+  "results": {
+    "schedule": {
+      "source_url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+      "status": "FAILED",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "team_stats": [
+      {
+        "source_url": "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&PerMode=PerGame&MeasureType=Base",
+        "kind": "traditional",
+        "status": "FAILED",
+        "error": "The read operation timed out"
+      },
+      {
+        "source_url": "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&PerMode=PerGame&MeasureType=Opponent",
+        "kind": "opponent",
+        "status": "FAILED",
+        "error": "The read operation timed out"
+      },
+      {
+        "source_url": "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&PerMode=PerGame&MeasureType=Advanced",
+        "kind": "advanced",
+        "status": "FAILED",
+        "error": "The read operation timed out"
+      }
+    ],
+    "injuries": {
+      "status": "FAILED",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  },
+  "freshness_gate_pass": false
+}

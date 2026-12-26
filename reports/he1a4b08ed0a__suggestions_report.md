@@ -6,7 +6,9 @@ Out-of-sample confirmation runs in the scheduled workflow before a change is pro
 | Suggestion | Status | Rationale | Test verdict |
 |------------|--------|-----------|--------------|
 | Tighten or re-threshold gate 'estimator_agreement' (fails most often: 38x) | implemented-candidate | Most-failed gate is the binding constraint on trade flow. | keep |
+| Remove or down-weight event type 'sports_full_game' (ROI -4.9%) | implemented-candidate | Negative ROI after fees over >= 3 trades. | keep |
 
 ## Implemented changes
 
 - Tighten or re-threshold gate 'estimator_agreement' (fails most often: 38x) — promoted for out-of-sample validation.
+- Remove or down-weight event type 'sports_full_game' (ROI -4.9%) — promoted for out-of-sample validation.
