@@ -82,8 +82,8 @@ def summarize(body: bytes, label: str) -> dict:
     return out
 
 
-def probe(url: str, timeout_s: float = 20.0) -> dict:
-    req = urllib.request.Request(url, headers=UA)
+def probe(url: str, timeout_s: float = 20.0, headers: dict | None = None) -> dict:
+    req = urllib.request.Request(url, headers=headers or UA)
     try:
         with urllib.request.urlopen(req, timeout=timeout_s) as r:
             body = r.read()
