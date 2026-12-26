@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "083e32836aadb937"
+      "uid": "c6eb600bcb7102ea"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -298,8 +298,8 @@
       "uid": "6b13d3672141922d"
     },
     "savehumanity/sports_data.py": {
-      "bytes": 43169,
-      "uid": "5176474e9f944395"
+      "bytes": 44127,
+      "uid": "cdd095dd942fd227"
     },
     "savehumanity/strategies.py": {
       "bytes": 6691,

@@ -1,4 +1,4 @@
-# file-uid: 5176474e9f944395 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: cdd095dd942fd227 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -770,6 +770,26 @@ def parse_espn_team_ids(payload: dict) -> dict[str, str]:
     return out
 
 
+def _collect_athlete_dicts(node, out: list, depth: int = 0) -> None:
+    """Fallback roster walker: any dict that looks like an athlete record.
+
+    ESPN's NFL roster payload nests players differently from NBA (no plain
+    'athletes' list at a shallow level); collect dicts carrying an id plus a
+    display name (directly or under an 'athlete' wrapper) at any depth."""
+    if depth > 8 or not isinstance(node, (dict, list)):
+        return
+    if isinstance(node, list):
+        for v in node:
+            _collect_athlete_dicts(v, out, depth + 1)
+        return
+    cand = node.get("athlete") if isinstance(node.get("athlete"), dict) else node
+    if cand.get("id") and (cand.get("displayName") or cand.get("fullName")):
+        out.append(cand)
+        return
+    for v in node.values():
+        _collect_athlete_dicts(v, out, depth + 1)
+
+
 def parse_espn_roster(payload: dict) -> list[dict]:
     """ESPN roster payload -> [{id, name, jersey}] from any nested 'athletes' list."""
     found: list = []
@@ -789,6 +809,8 @@ def parse_espn_roster(payload: dict) -> list[dict]:
                 walk(v, depth + 1)
 
     walk(payload or {})
+    if not found:
+        _collect_athlete_dicts(payload or {}, found)  # NFL roster shape fallback (see helper)
     out = []
     _seen_ids = set()
     for a in found:
