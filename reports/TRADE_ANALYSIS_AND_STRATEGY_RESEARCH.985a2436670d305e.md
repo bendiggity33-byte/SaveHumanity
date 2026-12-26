@@ -1,12 +1,12 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: `2026-12-26T22:01:22Z`
-- Provenance: `{"enrichment": {"historical_finals": 1, "injury_rows": 107, "markets_seen": 100, "mode": "espn_fallback", "nfl_diag": {"games_built": 10, "markets_seen": 64, "skipped": [{"game": "WSH@MIN", "reason": "no Kalshi demo market matched both teams"}, {"game": "JAX@DAL", "reason": "no Kalshi demo market matched both teams"}], "teams_rated": 32}, "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "prop_diag": {"attached": 2394, "markets_seen": 4799, "modeling": {"errors": [], "gamelogs_fetched": 66, "players_matched": 66, "prior_season_fetched": 57, "props_modeled": 131, "rosters_fetched": 20, "skipped_injured": 0, "skipped_no_price": 1179, "skipped_protected": 0, "usage_bumped": 0}, "parsed": 3487, "series_counts": {"KXNBA3PT": 377, "KXNBAAST": 283, "KXNBABLK": 65, "KXNBAPRA": 244, "KXNBAPTS": 334, "KXNBAREB": 369, "KXNBASTL": 173, "KXNFLPASSCOMP": 66, "KXNFLPASSTDS": 103, "KXNFLPASSYDS": 213, "KXNFLREC": 891, "KXNFLRECYDS": 1000, "KXNFLRSHATT": 101, "KXNFLRSHYDS": 580}, "unmatched": 1093, "unparsed_sample": ["KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-350", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-325", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-300", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-275", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-250", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-225", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-200", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-175", "KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-150", "KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-350"]}, "slate_meta": {"games_built": 15, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": [{"game": "WSH@CLE", "reason": "no Kalshi demo market matched both teams"}]}, "teams_rated": 30, "weather_diag": {"built": 28, "forecasts_ok": 7, "markets_seen": 84}, "weather_markets": 28}, "http_status": 200, "retrieved_at": "2026-12-26T22:01:11Z", "sha256": "d72649c0e8dd34d6133530e842e2968762121bcba8ea60b9458a2b198e381cb7", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
-- Ledger: `{"entries": 1610, "message": "chain intact: 1610 entries", "valid": true}`
+- Generated: `2026-12-26T22:05:55Z`
+- Provenance: `{"enrichment": {"historical_finals": 1, "injury_rows": 107, "markets_seen": 100, "mode": "espn_fallback", "nfl_diag": {"games_built": 10, "markets_seen": 64, "skipped": [{"game": "WSH@MIN", "reason": "no Kalshi demo market matched both teams"}, {"game": "JAX@DAL", "reason": "no Kalshi demo market matched both teams"}], "teams_rated": 32}, "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "prop_diag": {"attached": 3703, "markets_seen": 4799, "modeling": {"errors": [], "gamelogs_fetched": 66, "players_matched": 66, "prior_season_fetched": 57, "props_modeled": 115, "rosters_fetched": 30, "skipped_injured": 0, "skipped_no_price": 1195, "skipped_protected": 0, "usage_bumped": 0}, "parsed": 4799, "series_counts": {"KXNBA3PT": 377, "KXNBAAST": 283, "KXNBABLK": 65, "KXNBAPRA": 244, "KXNBAPTS": 334, "KXNBAREB": 369, "KXNBASTL": 173, "KXNFLPASSCOMP": 66, "KXNFLPASSTDS": 103, "KXNFLPASSYDS": 213, "KXNFLREC": 891, "KXNFLRECYDS": 1000, "KXNFLRSHATT": 101, "KXNFLRSHYDS": 580}, "unmatched": 1096, "unparsed_sample": []}, "slate_meta": {"games_built": 15, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": [{"game": "WSH@CLE", "reason": "no Kalshi demo market matched both teams"}]}, "teams_rated": 30, "weather_diag": {"built": 28, "forecasts_ok": 7, "markets_seen": 84}, "weather_markets": 28}, "http_status": 200, "retrieved_at": "2026-12-26T22:05:48Z", "sha256": "e10ba5b366e65e547a6e6fb462e40e5a0ae45a71690085fc1a190be18c47d36d", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
+- Ledger: `{"entries": 1778, "message": "chain intact: 1778 entries", "valid": true}`
 - Mode note: trades are labelled PAPER / DEMO_API / MOCK in every row. Paper fills assume the quoted price; they are not evidence of executable edge.
 
 ## 1. Executive summary
-- Decisions recorded: 1555 (0 placed, 1555 rejected/considered).
+- Decisions recorded: 1723 (0 placed, 1723 rejected/considered).
 - Settled trades: 0; total realised PnL (gross of fees): $0.00.
 - Walk-forward backtest: n=None, model log-loss None, market log-loss None, beats market: None, gross ROI None.
 
@@ -32678,110 +32678,3638 @@ _No rows._
 | G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
 | G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
 
+### Decision #1556 — NBA|2026-12-26|CHA@ATL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Atlanta Hawks (YES) | Model prob: 0.5446 | Market price (USD): 0.38 | Edge: 0.1646 | EV/contract: 0.1646
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.758 B=0.676 disagreement=0.082 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.665; market-anchored blended=0.545; side price $0.38; edge +0.165. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 26.6% -> half-Kelly x confidence x0.42 (MEDIUM) = 5.58 raw units -> capped/rounded 3.00 units = 78 contracts at $0.38 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.164614 | 0.04 | edge +0.165 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.08215 | 0.12 | estimator disagreement 0.082 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 92904.64} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1557 — NBA|2026-12-26|CHA@ATL|Onyeka Okongwu|points>24.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Onyeka Okongwu OVER 24.5 points | Model prob: 0.0459 | Market price (USD): 0.85 | Edge: -0.8041 | EV/contract: -0.8041
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=14.4 sd=6.0 P(over)=0.046 (MC 0.041); empirical 9/10 flag=False (hit rate 10%); market $0.85; edge -0.804. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.804122 | 0.05 | edge -0.804 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004878 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1558 — NBA|2026-12-26|CHA@ATL|Onyeka Okongwu|rebounds>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Onyeka Okongwu OVER 7.5 rebounds | Model prob: 0.4848 | Market price (USD): 0.87 | Edge: -0.3852 | EV/contract: -0.3852
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.4 sd=3.4 P(over)=0.485 (MC 0.491); empirical 9/10 flag=False (hit rate 50%); market $0.87; edge -0.385. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.38518 | 0.05 | edge -0.385 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00593 | 0.15 | estimator disagreement 0.006 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1559 — NBA|2026-12-26|CHA@ATL|Onyeka Okongwu|rebounds>11.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Onyeka Okongwu OVER 11.5 rebounds | Model prob: 0.1139 | Market price (USD): 0.13 | Edge: -0.0161 | EV/contract: -0.0161
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.4 sd=3.4 P(over)=0.114 (MC 0.114); empirical 9/10 flag=False (hit rate 10%); market $0.13; edge -0.016. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.016054 | 0.05 | edge -0.016 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 5.4e-05 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1560 — NBA|2026-12-26|CHA@ATL|Onyeka Okongwu|rebounds>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Onyeka Okongwu OVER 9.5 rebounds | Model prob: 0.267 | Market price (USD): 0.44 | Edge: -0.173 | EV/contract: -0.173
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.4 sd=3.4 P(over)=0.267 (MC 0.266); empirical 9/10 flag=False (hit rate 30%); market $0.44; edge -0.173. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.173007 | 0.05 | edge -0.173 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000993 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1561 — NBA|2026-12-26|CHA@ATL|Onyeka Okongwu|assists>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Onyeka Okongwu OVER 3.5 assists | Model prob: 0.3672 | Market price (USD): 0.22 | Edge: 0.1472 | EV/contract: 0.1472
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.8 sd=2.1 P(over)=0.367 (MC 0.372); empirical 9/10 flag=False (hit rate 20%); market $0.22; edge +0.147. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 18.9% -> half-Kelly x confidence x1.0 (HIGH) = 9.43 raw units -> capped/rounded 3.00 units = 136 contracts at $0.22 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.147174 | 0.05 | edge +0.147 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005076 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1562 — NBA|2026-12-26|CHA@ATL|Onyeka Okongwu|threes>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Onyeka Okongwu OVER 4.5 threes | Model prob: 0.093 | Market price (USD): 0.16 | Edge: -0.067 | EV/contract: -0.067
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.9 sd=2.0 P(over)=0.093 (MC 0.089); empirical 9/10 flag=False (hit rate 20%); market $0.16; edge -0.067. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.067025 | 0.05 | edge -0.067 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003975 | 0.15 | estimator disagreement 0.004 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1563 — NBA|2026-12-26|CHA@ATL|Onyeka Okongwu|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Onyeka Okongwu OVER 3.5 threes | Model prob: 0.2086 | Market price (USD): 0.49 | Edge: -0.2814 | EV/contract: -0.2814
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.9 sd=2.0 P(over)=0.209 (MC 0.207); empirical 9/10 flag=False (hit rate 30%); market $0.49; edge -0.281. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.281363 | 0.05 | edge -0.281 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001137 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1564 — NBA|2026-12-26|CHA@ATL|Naz Reid|points>29.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 29.5 points | Model prob: 0.089 | Market price (USD): 0.26 | Edge: -0.171 | EV/contract: -0.171
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=18.2 sd=8.4 P(over)=0.089 (MC 0.086); empirical 9/10 flag=False (hit rate 0%); market $0.26; edge -0.171. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.171036 | 0.05 | edge -0.171 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002464 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1565 — NBA|2026-12-26|CHA@ATL|Naz Reid|points>24.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 24.5 points | Model prob: 0.2261 | Market price (USD): 0.68 | Edge: -0.4539 | EV/contract: -0.4539
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=18.2 sd=8.4 P(over)=0.226 (MC 0.226); empirical 9/10 flag=False (hit rate 10%); market $0.68; edge -0.454. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.453862 | 0.05 | edge -0.454 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000388 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1566 — NBA|2026-12-26|CHA@ATL|Naz Reid|rebounds>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 7.5 rebounds | Model prob: 0.6121 | Market price (USD): 0.91 | Edge: -0.2979 | EV/contract: -0.2979
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=8.6 sd=4.0 P(over)=0.612 (MC 0.615); empirical 9/10 flag=False (hit rate 80%); market $0.91; edge -0.298. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.297877 | 0.05 | edge -0.298 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003127 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1567 — NBA|2026-12-26|CHA@ATL|Naz Reid|rebounds>13.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 13.5 rebounds | Model prob: 0.1127 | Market price (USD): 0.05 | Edge: 0.0627 | EV/contract: 0.0627
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=8.6 sd=4.0 P(over)=0.113 (MC 0.113); empirical 9/10 flag=False (hit rate 30%); market $0.05; edge +0.063. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 6.6% -> half-Kelly x confidence x1.0 (HIGH) = 3.30 raw units -> capped/rounded 3.00 units = 600 contracts at $0.05 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.062652 | 0.05 | edge +0.063 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000598 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1568 — NBA|2026-12-26|CHA@ATL|Naz Reid|rebounds>11.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 11.5 rebounds | Model prob: 0.2378 | Market price (USD): 0.15 | Edge: 0.0878 | EV/contract: 0.0878
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=8.6 sd=4.0 P(over)=0.238 (MC 0.240); empirical 9/10 flag=False (hit rate 30%); market $0.15; edge +0.088. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 10.3% -> half-Kelly x confidence x1.0 (HIGH) = 5.16 raw units -> capped/rounded 3.00 units = 200 contracts at $0.15 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.087796 | 0.05 | edge +0.088 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001954 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1569 — NBA|2026-12-26|CHA@ATL|Naz Reid|rebounds>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 9.5 rebounds | Model prob: 0.4152 | Market price (USD): 0.51 | Edge: -0.0948 | EV/contract: -0.0948
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=8.6 sd=4.0 P(over)=0.415 (MC 0.426); empirical 9/10 flag=False (hit rate 30%); market $0.51; edge -0.095. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.094834 | 0.05 | edge -0.095 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.011084 | 0.15 | estimator disagreement 0.011 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1570 — NBA|2026-12-26|CHA@ATL|Naz Reid|assists>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 5.5 assists | Model prob: 0.036 | Market price (USD): 0.07 | Edge: -0.034 | EV/contract: -0.034
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.7 sd=1.6 P(over)=0.036 (MC 0.030); empirical 9/10 flag=False (hit rate 10%); market $0.07; edge -0.034. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.033998 | 0.05 | edge -0.034 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005502 | 0.15 | estimator disagreement 0.006 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1571 — NBA|2026-12-26|CHA@ATL|Naz Reid|assists>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 3.5 assists | Model prob: 0.3006 | Market price (USD): 0.64 | Edge: -0.3394 | EV/contract: -0.3394
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.7 sd=1.6 P(over)=0.301 (MC 0.301); empirical 9/10 flag=False (hit rate 20%); market $0.64; edge -0.339. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.339439 | 0.05 | edge -0.339 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000439 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1572 — NBA|2026-12-26|CHA@ATL|Naz Reid|threes>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 4.5 threes | Model prob: 0.1303 | Market price (USD): 0.04 | Edge: 0.0903 | EV/contract: 0.0903
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.6 sd=1.7 P(over)=0.130 (MC 0.131); empirical 9/10 flag=False (hit rate 10%); market $0.04; edge +0.090. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 9.4% -> half-Kelly x confidence x1.0 (HIGH) = 4.70 raw units -> capped/rounded 3.00 units = 750 contracts at $0.04 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.090296 | 0.05 | edge +0.090 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000454 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1573 — NBA|2026-12-26|CHA@ATL|Naz Reid|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 3.5 threes | Model prob: 0.2942 | Market price (USD): 0.22 | Edge: 0.0742 | EV/contract: 0.0742
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.6 sd=1.7 P(over)=0.294 (MC 0.295); empirical 9/10 flag=False (hit rate 20%); market $0.22; edge +0.074. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 9.5% -> half-Kelly x confidence x1.0 (HIGH) = 4.76 raw units -> capped/rounded 3.00 units = 136 contracts at $0.22 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.074212 | 0.05 | edge +0.074 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000788 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1574 — NBA|2026-12-26|CHA@ATL|Naz Reid|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Naz Reid OVER 2.5 threes | Model prob: 0.5171 | Market price (USD): 0.54 | Edge: -0.0229 | EV/contract: -0.0229
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.6 sd=1.7 P(over)=0.517 (MC 0.522); empirical 9/10 flag=False (hit rate 40%); market $0.54; edge -0.023. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.022949 | 0.05 | edge -0.023 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004949 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1575 — NBA|2026-12-26|CHA@ATL|Brandon Miller|points>29.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 29.5 points | Model prob: 0.1146 | Market price (USD): 0.03 | Edge: 0.0846 | EV/contract: 0.0846
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=19.6 sd=8.2 P(over)=0.115 (MC 0.116); empirical 9/10 flag=False (hit rate 10%); market $0.03; edge +0.085. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 8.7% -> half-Kelly x confidence x1.0 (HIGH) = 4.36 raw units -> capped/rounded 3.00 units = 1000 contracts at $0.03 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.084624 | 0.05 | edge +0.085 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001376 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1576 — NBA|2026-12-26|CHA@ATL|Brandon Miller|points>24.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 24.5 points | Model prob: 0.2765 | Market price (USD): 0.17 | Edge: 0.1065 | EV/contract: 0.1065
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=19.6 sd=8.2 P(over)=0.277 (MC 0.275); empirical 9/10 flag=False (hit rate 20%); market $0.17; edge +0.107. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 12.8% -> half-Kelly x confidence x1.0 (HIGH) = 6.42 raw units -> capped/rounded 3.00 units = 176 contracts at $0.17 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.106536 | 0.05 | edge +0.107 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001536 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1577 — NBA|2026-12-26|CHA@ATL|Brandon Miller|points>19.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 19.5 points | Model prob: 0.5064 | Market price (USD): 0.5 | Edge: 0.0064 | EV/contract: 0.0064
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=19.6 sd=8.2 P(over)=0.506 (MC 0.512); empirical 9/10 flag=False (hit rate 40%); market $0.50; edge +0.006. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 1.3% -> half-Kelly x confidence x1.0 (HIGH) = 0.64 raw units -> capped/rounded 0.50 units = 10 contracts at $0.50 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.00637 | 0.05 | edge +0.006 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00538 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1578 — NBA|2026-12-26|CHA@ATL|Brandon Miller|points>14.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 14.5 points | Model prob: 0.734 | Market price (USD): 0.86 | Edge: -0.126 | EV/contract: -0.126
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=19.6 sd=8.2 P(over)=0.734 (MC 0.732); empirical 9/10 flag=False (hit rate 60%); market $0.86; edge -0.126. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.125952 | 0.05 | edge -0.126 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002298 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1579 — NBA|2026-12-26|CHA@ATL|Brandon Miller|rebounds>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 5.5 rebounds | Model prob: 0.3884 | Market price (USD): 0.2 | Edge: 0.1884 | EV/contract: 0.1884
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.6 sd=3.3 P(over)=0.388 (MC 0.398); empirical 9/10 flag=False (hit rate 20%); market $0.20; edge +0.188. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 23.6% -> half-Kelly x confidence x1.0 (HIGH) = 11.78 raw units -> capped/rounded 3.00 units = 150 contracts at $0.20 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.188411 | 0.05 | edge +0.188 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.009589 | 0.15 | estimator disagreement 0.010 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1580 — NBA|2026-12-26|CHA@ATL|Brandon Miller|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 3.5 rebounds | Model prob: 0.6264 | Market price (USD): 0.76 | Edge: -0.1336 | EV/contract: -0.1336
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.6 sd=3.3 P(over)=0.626 (MC 0.627); empirical 9/10 flag=False (hit rate 70%); market $0.76; edge -0.134. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.133605 | 0.05 | edge -0.134 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000855 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1581 — NBA|2026-12-26|CHA@ATL|Brandon Miller|assists>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 7.5 assists | Model prob: 0.0006 | Market price (USD): 0.12 | Edge: -0.1194 | EV/contract: -0.1194
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.1 sd=1.3 P(over)=0.001 (MC 0.000); empirical 9/10 flag=False (hit rate 0%); market $0.12; edge -0.119. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.119434 | 0.05 | edge -0.119 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000566 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1582 — NBA|2026-12-26|CHA@ATL|Brandon Miller|assists>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 5.5 assists | Model prob: 0.0392 | Market price (USD): 0.69 | Edge: -0.6508 | EV/contract: -0.6508
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.1 sd=1.3 P(over)=0.039 (MC 0.033); empirical 9/10 flag=False (hit rate 10%); market $0.69; edge -0.651. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.650792 | 0.05 | edge -0.651 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005958 | 0.15 | estimator disagreement 0.006 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1583 — NBA|2026-12-26|CHA@ATL|Brandon Miller|threes>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 4.5 threes | Model prob: 0.0578 | Market price (USD): 0.03 | Edge: 0.0278 | EV/contract: 0.0278
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.8 sd=1.1 P(over)=0.058 (MC 0.053); empirical 9/10 flag=False (hit rate 0%); market $0.03; edge +0.028. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 2.9% -> half-Kelly x confidence x1.0 (HIGH) = 1.43 raw units -> capped/rounded 1.25 units = 416 contracts at $0.03 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.027799 | 0.05 | edge +0.028 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005049 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1584 — NBA|2026-12-26|CHA@ATL|Brandon Miller|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 3.5 threes | Model prob: 0.2645 | Market price (USD): 0.08 | Edge: 0.1845 | EV/contract: 0.1845
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.8 sd=1.1 P(over)=0.264 (MC 0.265); empirical 9/10 flag=False (hit rate 20%); market $0.08; edge +0.184. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 20.1% -> half-Kelly x confidence x1.0 (HIGH) = 10.03 raw units -> capped/rounded 3.00 units = 375 contracts at $0.08 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.184496 | 0.05 | edge +0.184 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 4e-06 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1585 — NBA|2026-12-26|CHA@ATL|Brandon Miller|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 2.5 threes | Model prob: 0.6234 | Market price (USD): 0.24 | Edge: 0.3834 | EV/contract: 0.3834
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.8 sd=1.1 P(over)=0.623 (MC 0.624); empirical 9/10 flag=False (hit rate 30%); market $0.24; edge +0.383. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 50.4% -> half-Kelly x confidence x1.0 (HIGH) = 25.22 raw units -> capped/rounded 3.00 units = 125 contracts at $0.24 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.383402 | 0.05 | edge +0.383 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000848 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1586 — NBA|2026-12-26|CHA@ATL|Brandon Miller|threes>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Brandon Miller OVER 1.5 threes | Model prob: 0.8959 | Market price (USD): 0.61 | Edge: 0.2859 | EV/contract: 0.2859
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.8 sd=1.1 P(over)=0.896 (MC 0.897); empirical 9/10 flag=False (hit rate 80%); market $0.61; edge +0.286. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 73.3% -> half-Kelly x confidence x1.0 (HIGH) = 36.65 raw units -> capped/rounded 3.00 units = 49 contracts at $0.61 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.285877 | 0.05 | edge +0.286 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001373 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1587 — NBA|2026-12-26|CHA@ATL|Dennis Schroder|points>19.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dennis Schroder OVER 19.5 points | Model prob: 0.0124 | Market price (USD): 0.53 | Edge: -0.5176 | EV/contract: -0.5176
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.3 sd=5.4 P(over)=0.012 (MC 0.011); empirical 9/10 flag=False (hit rate 0%); market $0.53; edge -0.518. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.517649 | 0.05 | edge -0.518 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001601 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1588 — NBA|2026-12-26|CHA@ATL|Dennis Schroder|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dennis Schroder OVER 3.5 rebounds | Model prob: 0.2762 | Market price (USD): 0.24 | Edge: 0.0362 | EV/contract: 0.0362
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.3 sd=2.0 P(over)=0.276 (MC 0.275); empirical 9/10 flag=False (hit rate 20%); market $0.24; edge +0.036. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 4.8% -> half-Kelly x confidence x1.0 (HIGH) = 2.38 raw units -> capped/rounded 2.25 units = 93 contracts at $0.24 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.036158 | 0.05 | edge +0.036 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001408 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1589 — NBA|2026-12-26|CHA@ATL|Dennis Schroder|rebounds>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dennis Schroder OVER 1.5 rebounds | Model prob: 0.6596 | Market price (USD): 0.61 | Edge: 0.0496 | EV/contract: 0.0496
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.3 sd=2.0 P(over)=0.660 (MC 0.664); empirical 9/10 flag=False (hit rate 60%); market $0.61; edge +0.050. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 12.7% -> half-Kelly x confidence x1.0 (HIGH) = 6.36 raw units -> capped/rounded 3.00 units = 49 contracts at $0.61 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.049577 | 0.05 | edge +0.050 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004673 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1590 — NBA|2026-12-26|CHA@ATL|Dennis Schroder|assists>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dennis Schroder OVER 7.5 assists | Model prob: 0.0028 | Market price (USD): 0.12 | Edge: -0.1172 | EV/contract: -0.1172
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.4 sd=1.5 P(over)=0.003 (MC 0.002); empirical 9/10 flag=False (hit rate 0%); market $0.12; edge -0.117. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.117154 | 0.05 | edge -0.117 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001346 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1591 — NBA|2026-12-26|CHA@ATL|Dennis Schroder|assists>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dennis Schroder OVER 5.5 assists | Model prob: 0.0793 | Market price (USD): 0.48 | Edge: -0.4007 | EV/contract: -0.4007
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.4 sd=1.5 P(over)=0.079 (MC 0.077); empirical 9/10 flag=False (hit rate 10%); market $0.48; edge -0.401. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.400699 | 0.05 | edge -0.401 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002301 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1592 — NBA|2026-12-26|CHA@ATL|Dennis Schroder|threes>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dennis Schroder OVER 4.5 threes | Model prob: 0.0003 | Market price (USD): 0.07 | Edge: -0.0697 | EV/contract: -0.0697
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=0.7 sd=1.1 P(over)=0.000 (MC 0.000); empirical 9/10 flag=False (hit rate 0%); market $0.07; edge -0.070. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.069702 | 0.05 | edge -0.070 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000298 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1593 — NBA|2026-12-26|CHA@ATL|Dennis Schroder|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dennis Schroder OVER 3.5 threes | Model prob: 0.0058 | Market price (USD): 0.32 | Edge: -0.3142 | EV/contract: -0.3142
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=0.7 sd=1.1 P(over)=0.006 (MC 0.004); empirical 9/10 flag=False (hit rate 0%); market $0.32; edge -0.314. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.31421 | 0.05 | edge -0.314 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00204 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1594 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|points>24.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 24.5 points | Model prob: 0.313 | Market price (USD): 0.09 | Edge: 0.223 | EV/contract: 0.223
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=21.5 sd=6.1 P(over)=0.313 (MC 0.315); empirical 9/10 flag=False (hit rate 10%); market $0.09; edge +0.223. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 24.5% -> half-Kelly x confidence x1.0 (HIGH) = 12.25 raw units -> capped/rounded 3.00 units = 333 contracts at $0.09 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.22299 | 0.05 | edge +0.223 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00201 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1595 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|points>19.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 19.5 points | Model prob: 0.6296 | Market price (USD): 0.35 | Edge: 0.2796 | EV/contract: 0.2796
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=21.5 sd=6.1 P(over)=0.630 (MC 0.631); empirical 9/10 flag=False (hit rate 60%); market $0.35; edge +0.280. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 43.0% -> half-Kelly x confidence x1.0 (HIGH) = 21.51 raw units -> capped/rounded 3.00 units = 85 contracts at $0.35 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.279603 | 0.05 | edge +0.280 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001647 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1596 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|points>14.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 14.5 points | Model prob: 0.8747 | Market price (USD): 0.78 | Edge: 0.0947 | EV/contract: 0.0947
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=21.5 sd=6.1 P(over)=0.875 (MC 0.875); empirical 9/10 flag=True (hit rate 90%); market $0.78; edge +0.095. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 43.1% -> half-Kelly x confidence x1.0 (HIGH) = 21.53 raw units -> capped/rounded 3.00 units = 38 contracts at $0.78 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.094721 | 0.05 | edge +0.095 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000221 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1597 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|rebounds>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 5.5 rebounds | Model prob: 0.1564 | Market price (USD): 0.03 | Edge: 0.1264 | EV/contract: 0.1264
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.6 sd=1.9 P(over)=0.156 (MC 0.154); empirical 9/10 flag=False (hit rate 20%); market $0.03; edge +0.126. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 13.0% -> half-Kelly x confidence x1.0 (HIGH) = 6.51 raw units -> capped/rounded 3.00 units = 1000 contracts at $0.03 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.126368 | 0.05 | edge +0.126 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002368 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1598 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 3.5 rebounds | Model prob: 0.5197 | Market price (USD): 0.28 | Edge: 0.2397 | EV/contract: 0.2397
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.6 sd=1.9 P(over)=0.520 (MC 0.524); empirical 9/10 flag=False (hit rate 30%); market $0.28; edge +0.240. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 33.3% -> half-Kelly x confidence x1.0 (HIGH) = 16.65 raw units -> capped/rounded 3.00 units = 107 contracts at $0.28 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.239743 | 0.05 | edge +0.240 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004507 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1599 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|assists>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 5.5 assists | Model prob: 0.0602 | Market price (USD): 0.26 | Edge: -0.1998 | EV/contract: -0.1998
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.4 sd=1.3 P(over)=0.060 (MC 0.055); empirical 9/10 flag=False (hit rate 10%); market $0.26; edge -0.200. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.199781 | 0.05 | edge -0.200 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004969 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1600 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|assists>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 3.5 assists | Model prob: 0.4716 | Market price (USD): 0.81 | Edge: -0.3384 | EV/contract: -0.3384
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.4 sd=1.3 P(over)=0.472 (MC 0.479); empirical 9/10 flag=False (hit rate 40%); market $0.81; edge -0.338. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.338438 | 0.05 | edge -0.338 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.007688 | 0.15 | estimator disagreement 0.008 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1601 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 3.5 threes | Model prob: 0.4506 | Market price (USD): 0.07 | Edge: 0.3806 | EV/contract: 0.3806
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.3 sd=1.4 P(over)=0.451 (MC 0.458); empirical 9/10 flag=False (hit rate 10%); market $0.07; edge +0.381. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 40.9% -> half-Kelly x confidence x1.0 (HIGH) = 20.46 raw units -> capped/rounded 3.00 units = 428 contracts at $0.07 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.380645 | 0.05 | edge +0.381 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.007355 | 0.15 | estimator disagreement 0.007 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1602 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 2.5 threes | Model prob: 0.7175 | Market price (USD): 0.22 | Edge: 0.4975 | EV/contract: 0.4975
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.3 sd=1.4 P(over)=0.717 (MC 0.715); empirical 9/10 flag=False (hit rate 60%); market $0.22; edge +0.497. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 63.8% -> half-Kelly x confidence x1.0 (HIGH) = 31.89 raw units -> capped/rounded 3.00 units = 136 contracts at $0.22 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.497471 | 0.05 | edge +0.497 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002721 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1603 — NBA|2026-12-26|CHA@ATL|Nickeil Alexander-Walker|threes>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Nickeil Alexander-Walker OVER 1.5 threes | Model prob: 0.8988 | Market price (USD): 0.56 | Edge: 0.3388 | EV/contract: 0.3388
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.3 sd=1.4 P(over)=0.899 (MC 0.901); empirical 9/10 flag=False (hit rate 70%); market $0.56; edge +0.339. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 77.0% -> half-Kelly x confidence x1.0 (HIGH) = 38.50 raw units -> capped/rounded 3.00 units = 53 contracts at $0.56 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.338797 | 0.05 | edge +0.339 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002453 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1604 — NBA|2026-12-26|CHA@ATL|Kingston Flemings|points>14.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Kingston Flemings OVER 14.5 points | Model prob: 0.3229 | Market price (USD): 0.2 | Edge: 0.1229 | EV/contract: 0.1229
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=11.8 sd=5.9 P(over)=0.323 (MC 0.325); empirical 9/10 flag=False (hit rate 30%); market $0.20; edge +0.123. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 15.4% -> half-Kelly x confidence x1.0 (HIGH) = 7.68 raw units -> capped/rounded 3.00 units = 150 contracts at $0.20 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.122928 | 0.05 | edge +0.123 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002072 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1605 — NBA|2026-12-26|CHA@ATL|Kingston Flemings|points>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Kingston Flemings OVER 9.5 points | Model prob: 0.6508 | Market price (USD): 0.79 | Edge: -0.1392 | EV/contract: -0.1392
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=11.8 sd=5.9 P(over)=0.651 (MC 0.653); empirical 9/10 flag=False (hit rate 70%); market $0.79; edge -0.139. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.139188 | 0.05 | edge -0.139 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001938 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1606 — NBA|2026-12-26|CHA@ATL|Kingston Flemings|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Kingston Flemings OVER 3.5 rebounds | Model prob: 0.5509 | Market price (USD): 0.13 | Edge: 0.4209 | EV/contract: 0.4209
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.8 sd=2.1 P(over)=0.551 (MC 0.556); empirical 9/10 flag=False (hit rate 60%); market $0.13; edge +0.421. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 48.4% -> half-Kelly x confidence x1.0 (HIGH) = 24.19 raw units -> capped/rounded 3.00 units = 230 contracts at $0.13 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.420912 | 0.05 | edge +0.421 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005338 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1607 — NBA|2026-12-26|CHA@ATL|Kingston Flemings|rebounds>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Kingston Flemings OVER 1.5 rebounds | Model prob: 0.8589 | Market price (USD): 0.64 | Edge: 0.2189 | EV/contract: 0.2189
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.8 sd=2.1 P(over)=0.859 (MC 0.857); empirical 9/10 flag=True (hit rate 90%); market $0.64; edge +0.219. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 60.8% -> half-Kelly x confidence x1.0 (HIGH) = 30.41 raw units -> capped/rounded 3.00 units = 46 contracts at $0.64 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.218917 | 0.05 | edge +0.219 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001667 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1608 — NBA|2026-12-26|CHA@ATL|Kingston Flemings|assists>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Kingston Flemings OVER 7.5 assists | Model prob: 0.4036 | Market price (USD): 0.86 | Edge: -0.4564 | EV/contract: -0.4564
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=6.5 sd=4.3 P(over)=0.404 (MC 0.413); empirical 9/10 flag=False (hit rate 30%); market $0.86; edge -0.456. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.456372 | 0.05 | edge -0.456 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.009622 | 0.15 | estimator disagreement 0.010 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1609 — NBA|2026-12-26|CHA@ATL|Kingston Flemings|assists>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Kingston Flemings OVER 9.5 assists | Model prob: 0.2383 | Market price (USD): 0.62 | Edge: -0.3817 | EV/contract: -0.3817
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=6.5 sd=4.3 P(over)=0.238 (MC 0.240); empirical 9/10 flag=False (hit rate 10%); market $0.62; edge -0.382. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.381742 | 0.05 | edge -0.382 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002242 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1610 — NBA|2026-12-26|CHA@ATL|Kingston Flemings|threes>0.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Kingston Flemings OVER 0.5 threes | Model prob: 0.6853 | Market price (USD): 0.24 | Edge: 0.4453 | EV/contract: 0.4453
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=0.9 sd=0.8 P(over)=0.685 (MC 0.691); empirical 9/10 flag=False (hit rate 30%); market $0.24; edge +0.445. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 58.6% -> half-Kelly x confidence x1.0 (HIGH) = 29.29 raw units -> capped/rounded 3.00 units = 125 contracts at $0.24 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.445267 | 0.05 | edge +0.445 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005483 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1611 — NBA|2026-12-26|CHA@ATL|Dyson Daniels|points>19.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dyson Daniels OVER 19.5 points | Model prob: 0.0563 | Market price (USD): 0.3 | Edge: -0.2437 | EV/contract: -0.2437
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=10.2 sd=5.9 P(over)=0.056 (MC 0.052); empirical 9/10 flag=False (hit rate 0%); market $0.30; edge -0.244. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.243656 | 0.05 | edge -0.244 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004344 | 0.15 | estimator disagreement 0.004 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1612 — NBA|2026-12-26|CHA@ATL|Dyson Daniels|rebounds>11.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dyson Daniels OVER 11.5 rebounds | Model prob: 0.1263 | Market price (USD): 0.59 | Edge: -0.4637 | EV/contract: -0.4637
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.9 sd=3.1 P(over)=0.126 (MC 0.126); empirical 9/10 flag=False (hit rate 10%); market $0.59; edge -0.464. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.463699 | 0.05 | edge -0.464 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000301 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1613 — NBA|2026-12-26|CHA@ATL|Dyson Daniels|rebounds>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dyson Daniels OVER 9.5 rebounds | Model prob: 0.3068 | Market price (USD): 0.92 | Edge: -0.6132 | EV/contract: -0.6132
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.9 sd=3.1 P(over)=0.307 (MC 0.309); empirical 9/10 flag=False (hit rate 40%); market $0.92; edge -0.613. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.613155 | 0.05 | edge -0.613 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002655 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1614 — NBA|2026-12-26|CHA@ATL|Dyson Daniels|assists>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dyson Daniels OVER 7.5 assists | Model prob: 0.249 | Market price (USD): 0.16 | Edge: 0.089 | EV/contract: 0.089
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=5.8 sd=2.4 P(over)=0.249 (MC 0.249); empirical 9/10 flag=False (hit rate 20%); market $0.16; edge +0.089. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 10.6% -> half-Kelly x confidence x1.0 (HIGH) = 5.30 raw units -> capped/rounded 3.00 units = 187 contracts at $0.16 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.089001 | 0.05 | edge +0.089 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000249 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1615 — NBA|2026-12-26|CHA@ATL|Dyson Daniels|assists>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dyson Daniels OVER 5.5 assists | Model prob: 0.5552 | Market price (USD): 0.59 | Edge: -0.0348 | EV/contract: -0.0348
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=5.8 sd=2.4 P(over)=0.555 (MC 0.558); empirical 9/10 flag=False (hit rate 60%); market $0.59; edge -0.035. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.034781 | 0.05 | edge -0.035 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003031 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1616 — NBA|2026-12-26|CHA@ATL|Dyson Daniels|assists>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dyson Daniels OVER 9.5 assists | Model prob: 0.0676 | Market price (USD): 0.03 | Edge: 0.0376 | EV/contract: 0.0376
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=5.8 sd=2.4 P(over)=0.068 (MC 0.064); empirical 9/10 flag=False (hit rate 10%); market $0.03; edge +0.038. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 3.9% -> half-Kelly x confidence x1.0 (HIGH) = 1.94 raw units -> capped/rounded 1.75 units = 583 contracts at $0.03 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.03757 | 0.05 | edge +0.038 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00332 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1617 — NBA|2026-12-26|CHA@ATL|Dyson Daniels|threes>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Dyson Daniels OVER 1.5 threes | Model prob: 0.0001 | Market price (USD): 0.17 | Edge: -0.1699 | EV/contract: -0.1699
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=0.3 sd=0.3 P(over)=0.000 (MC 0.000); empirical 9/10 flag=False (hit rate 0%); market $0.17; edge -0.170. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.169876 | 0.05 | edge -0.170 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000124 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1618 — NBA|2026-12-26|CHA@ATL|Luguentz Dort|points>19.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Luguentz Dort OVER 19.5 points | Model prob: 0.1329 | Market price (USD): 0.28 | Edge: -0.1471 | EV/contract: -0.1471
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=11.4 sd=7.2 P(over)=0.133 (MC 0.133); empirical 9/10 flag=False (hit rate 10%); market $0.28; edge -0.147. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.147132 | 0.05 | edge -0.147 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000382 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1619 — NBA|2026-12-26|CHA@ATL|Luguentz Dort|points>14.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Luguentz Dort OVER 14.5 points | Model prob: 0.3366 | Market price (USD): 0.8 | Edge: -0.4634 | EV/contract: -0.4634
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=11.4 sd=7.2 P(over)=0.337 (MC 0.340); empirical 9/10 flag=False (hit rate 40%); market $0.80; edge -0.463. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.463378 | 0.05 | edge -0.463 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003378 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1620 — NBA|2026-12-26|CHA@ATL|Luguentz Dort|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Luguentz Dort OVER 3.5 rebounds | Model prob: 0.6051 | Market price (USD): 0.14 | Edge: 0.4651 | EV/contract: 0.4651
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.2 sd=2.7 P(over)=0.605 (MC 0.609); empirical 9/10 flag=False (hit rate 60%); market $0.14; edge +0.465. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 54.1% -> half-Kelly x confidence x1.0 (HIGH) = 27.04 raw units -> capped/rounded 3.00 units = 214 contracts at $0.14 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.465127 | 0.05 | edge +0.465 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003623 | 0.15 | estimator disagreement 0.004 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1621 — NBA|2026-12-26|CHA@ATL|Luguentz Dort|rebounds>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Luguentz Dort OVER 1.5 rebounds | Model prob: 0.8405 | Market price (USD): 0.72 | Edge: 0.1205 | EV/contract: 0.1205
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.2 sd=2.7 P(over)=0.840 (MC 0.839); empirical 9/10 flag=False (hit rate 80%); market $0.72; edge +0.120. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 43.0% -> half-Kelly x confidence x1.0 (HIGH) = 21.51 raw units -> capped/rounded 3.00 units = 41 contracts at $0.72 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.120472 | 0.05 | edge +0.120 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001222 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1622 — NBA|2026-12-26|CHA@ATL|Luguentz Dort|assists>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Luguentz Dort OVER 1.5 assists | Model prob: 0.5567 | Market price (USD): 0.11 | Edge: 0.4467 | EV/contract: 0.4467
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.7 sd=1.4 P(over)=0.557 (MC 0.560); empirical 9/10 flag=False (hit rate 30%); market $0.11; edge +0.447. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 50.2% -> half-Kelly x confidence x1.0 (HIGH) = 25.09 raw units -> capped/rounded 3.00 units = 272 contracts at $0.11 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.446682 | 0.05 | edge +0.447 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003318 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1623 — NBA|2026-12-26|CHA@ATL|Luguentz Dort|threes>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Luguentz Dort OVER 4.5 threes | Model prob: 0.0211 | Market price (USD): 0.14 | Edge: -0.1189 | EV/contract: -0.1189
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.1 sd=1.2 P(over)=0.021 (MC 0.018); empirical 9/10 flag=False (hit rate 0%); market $0.14; edge -0.119. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.118881 | 0.05 | edge -0.119 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003369 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1624 — NBA|2026-12-26|CHA@ATL|Luguentz Dort|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Luguentz Dort OVER 3.5 threes | Model prob: 0.1159 | Market price (USD): 0.47 | Edge: -0.3541 | EV/contract: -0.3541
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.1 sd=1.2 P(over)=0.116 (MC 0.117); empirical 9/10 flag=False (hit rate 10%); market $0.47; edge -0.354. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.354133 | 0.05 | edge -0.354 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000633 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1625 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|points>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 4.5 points | Model prob: 0.7519 | Market price (USD): 0.57 | Edge: 0.1819 | EV/contract: 0.1819
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.7 sd=4.6 P(over)=0.752 (MC 0.750); empirical 9/10 flag=False (hit rate 50%); market $0.57; edge +0.182. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 42.3% -> half-Kelly x confidence x1.0 (HIGH) = 21.15 raw units -> capped/rounded 3.00 units = 52 contracts at $0.57 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.181889 | 0.05 | edge +0.182 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001639 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1626 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|points>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 9.5 points | Model prob: 0.346 | Market price (USD): 0.03 | Edge: 0.316 | EV/contract: 0.316
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.7 sd=4.6 P(over)=0.346 (MC 0.349); empirical 9/10 flag=False (hit rate 20%); market $0.03; edge +0.316. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 32.6% -> half-Kelly x confidence x1.0 (HIGH) = 16.29 raw units -> capped/rounded 3.00 units = 1000 contracts at $0.03 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.315974 | 0.05 | edge +0.316 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003026 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1627 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|rebounds>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 7.5 rebounds | Model prob: 0.4523 | Market price (USD): 0.19 | Edge: 0.2623 | EV/contract: 0.2623
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.1 sd=3.7 P(over)=0.452 (MC 0.460); empirical 9/10 flag=False (hit rate 30%); market $0.19; edge +0.262. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 32.4% -> half-Kelly x confidence x1.0 (HIGH) = 16.19 raw units -> capped/rounded 3.00 units = 157 contracts at $0.19 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.262295 | 0.05 | edge +0.262 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.007205 | 0.15 | estimator disagreement 0.007 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1628 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|rebounds>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 5.5 rebounds | Model prob: 0.6649 | Market price (USD): 0.57 | Edge: 0.0949 | EV/contract: 0.0949
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.1 sd=3.7 P(over)=0.665 (MC 0.669); empirical 9/10 flag=False (hit rate 50%); market $0.57; edge +0.095. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 22.1% -> half-Kelly x confidence x1.0 (HIGH) = 11.03 raw units -> capped/rounded 3.00 units = 52 contracts at $0.57 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.094878 | 0.05 | edge +0.095 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004372 | 0.15 | estimator disagreement 0.004 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1629 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 3.5 rebounds | Model prob: 0.8343 | Market price (USD): 0.92 | Edge: -0.0857 | EV/contract: -0.0857
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.1 sd=3.7 P(over)=0.834 (MC 0.835); empirical 9/10 flag=False (hit rate 70%); market $0.92; edge -0.086. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.085651 | 0.05 | edge -0.086 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000651 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1630 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|rebounds>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 9.5 rebounds | Model prob: 0.2529 | Market price (USD): 0.04 | Edge: 0.2129 | EV/contract: 0.2129
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.1 sd=3.7 P(over)=0.253 (MC 0.254); empirical 9/10 flag=False (hit rate 20%); market $0.04; edge +0.213. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 22.2% -> half-Kelly x confidence x1.0 (HIGH) = 11.09 raw units -> capped/rounded 3.00 units = 750 contracts at $0.04 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.212851 | 0.05 | edge +0.213 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000899 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1631 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|assists>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 5.5 assists | Model prob: 0.0147 | Market price (USD): 0.03 | Edge: -0.0153 | EV/contract: -0.0153
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.5 sd=1.8 P(over)=0.015 (MC 0.012); empirical 9/10 flag=False (hit rate 10%); market $0.03; edge -0.015. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.015322 | 0.05 | edge -0.015 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002428 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1632 — NBA|2026-12-26|CHA@ATL|Ryan Kalkbrenner|assists>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Ryan Kalkbrenner OVER 3.5 assists | Model prob: 0.1389 | Market price (USD): 0.4 | Edge: -0.2611 | EV/contract: -0.2611
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.5 sd=1.8 P(over)=0.139 (MC 0.139); empirical 9/10 flag=False (hit rate 10%); market $0.40; edge -0.261. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.261051 | 0.05 | edge -0.261 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000301 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1633 — NBA|2026-12-26|CHA@ATL|Christian Anderson|points>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Christian Anderson OVER 9.5 points | Model prob: 0.4388 | Market price (USD): 0.33 | Edge: 0.1088 | EV/contract: 0.1088
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=8.7 sd=5.4 P(over)=0.439 (MC 0.448); empirical 9/10 flag=False (hit rate 40%); market $0.33; edge +0.109. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 16.2% -> half-Kelly x confidence x1.0 (HIGH) = 8.12 raw units -> capped/rounded 3.00 units = 90 contracts at $0.33 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.108841 | 0.05 | edge +0.109 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.009409 | 0.15 | estimator disagreement 0.009 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1634 — NBA|2026-12-26|CHA@ATL|Christian Anderson|rebounds>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Christian Anderson OVER 1.5 rebounds | Model prob: 0.6809 | Market price (USD): 0.18 | Edge: 0.5009 | EV/contract: 0.5009
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.3 sd=1.6 P(over)=0.681 (MC 0.685); empirical 9/10 flag=False (hit rate 80%); market $0.18; edge +0.501. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 61.1% -> half-Kelly x confidence x1.0 (HIGH) = 30.54 raw units -> capped/rounded 3.00 units = 166 contracts at $0.18 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.500875 | 0.05 | edge +0.501 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003875 | 0.15 | estimator disagreement 0.004 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1635 — NBA|2026-12-26|CHA@ATL|Christian Anderson|assists>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Christian Anderson OVER 1.5 assists | Model prob: 0.7777 | Market price (USD): 0.26 | Edge: 0.5177 | EV/contract: 0.5177
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.9 sd=1.9 P(over)=0.778 (MC 0.778); empirical 9/10 flag=False (hit rate 50%); market $0.26; edge +0.518. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 70.0% -> half-Kelly x confidence x1.0 (HIGH) = 34.98 raw units -> capped/rounded 3.00 units = 115 contracts at $0.26 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.517656 | 0.05 | edge +0.518 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000344 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1636 — NBA|2026-12-26|CHA@ATL|Christian Anderson|threes>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Christian Anderson OVER 4.5 threes | Model prob: 0.0582 | Market price (USD): 0.03 | Edge: 0.0282 | EV/contract: 0.0282
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.7 sd=1.8 P(over)=0.058 (MC 0.053); empirical 9/10 flag=False (hit rate 0%); market $0.03; edge +0.028. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 2.9% -> half-Kelly x confidence x1.0 (HIGH) = 1.45 raw units -> capped/rounded 1.25 units = 416 contracts at $0.03 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.02821 | 0.05 | edge +0.028 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00546 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1637 — NBA|2026-12-26|CHA@ATL|Christian Anderson|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Christian Anderson OVER 3.5 threes | Model prob: 0.1577 | Market price (USD): 0.12 | Edge: 0.0377 | EV/contract: 0.0377
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.7 sd=1.8 P(over)=0.158 (MC 0.155); empirical 9/10 flag=False (hit rate 30%); market $0.12; edge +0.038. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 4.3% -> half-Kelly x confidence x1.0 (HIGH) = 2.14 raw units -> capped/rounded 2.00 units = 166 contracts at $0.12 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.03768 | 0.05 | edge +0.038 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00268 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1638 — NBA|2026-12-26|CHA@ATL|Christian Anderson|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Christian Anderson OVER 2.5 threes | Model prob: 0.3307 | Market price (USD): 0.4 | Edge: -0.0693 | EV/contract: -0.0693
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.7 sd=1.8 P(over)=0.331 (MC 0.334); empirical 9/10 flag=False (hit rate 30%); market $0.40; edge -0.069. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.069344 | 0.05 | edge -0.069 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002844 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1639 — NBA|2026-12-26|CHA@ATL|Corey Kispert|points>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 9.5 points | Model prob: 0.8084 | Market price (USD): 0.13 | Edge: 0.6784 | EV/contract: 0.6784
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=13.5 sd=4.6 P(over)=0.808 (MC 0.809); empirical 9/10 flag=False (hit rate 60%); market $0.13; edge +0.678. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 78.0% -> half-Kelly x confidence x1.0 (HIGH) = 38.99 raw units -> capped/rounded 3.00 units = 230 contracts at $0.13 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.678388 | 0.05 | edge +0.678 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000862 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1640 — NBA|2026-12-26|CHA@ATL|Corey Kispert|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 3.5 rebounds | Model prob: 0.54 | Market price (USD): 0.14 | Edge: 0.4 | EV/contract: 0.4
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.8 sd=2.7 P(over)=0.540 (MC 0.544); empirical 9/10 flag=False (hit rate 50%); market $0.14; edge +0.400. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 46.5% -> half-Kelly x confidence x1.0 (HIGH) = 23.25 raw units -> capped/rounded 3.00 units = 214 contracts at $0.14 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.399956 | 0.05 | edge +0.400 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004544 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1641 — NBA|2026-12-26|CHA@ATL|Corey Kispert|rebounds>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 1.5 rebounds | Model prob: 0.7992 | Market price (USD): 0.68 | Edge: 0.1192 | EV/contract: 0.1192
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=3.8 sd=2.7 P(over)=0.799 (MC 0.798); empirical 9/10 flag=True (hit rate 90%); market $0.68; edge +0.119. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 37.3% -> half-Kelly x confidence x1.0 (HIGH) = 18.63 raw units -> capped/rounded 3.00 units = 44 contracts at $0.68 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.119229 | 0.05 | edge +0.119 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000729 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1642 — NBA|2026-12-26|CHA@ATL|Corey Kispert|assists>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 3.5 assists | Model prob: 0.1639 | Market price (USD): 0.03 | Edge: 0.1339 | EV/contract: 0.1339
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.0 sd=1.5 P(over)=0.164 (MC 0.162); empirical 9/10 flag=False (hit rate 10%); market $0.03; edge +0.134. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 13.8% -> half-Kelly x confidence x1.0 (HIGH) = 6.90 raw units -> capped/rounded 3.00 units = 1000 contracts at $0.03 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.133893 | 0.05 | edge +0.134 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001643 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1643 — NBA|2026-12-26|CHA@ATL|Corey Kispert|assists>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 1.5 assists | Model prob: 0.6405 | Market price (USD): 0.47 | Edge: 0.1705 | EV/contract: 0.1705
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.0 sd=1.5 P(over)=0.640 (MC 0.642); empirical 9/10 flag=False (hit rate 30%); market $0.47; edge +0.170. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 32.2% -> half-Kelly x confidence x1.0 (HIGH) = 16.08 raw units -> capped/rounded 3.00 units = 63 contracts at $0.47 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.17047 | 0.05 | edge +0.170 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00128 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1644 — NBA|2026-12-26|CHA@ATL|Corey Kispert|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 2.5 threes | Model prob: 0.501 | Market price (USD): 0.07 | Edge: 0.431 | EV/contract: 0.431
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.5 sd=1.2 P(over)=0.501 (MC 0.506); empirical 9/10 flag=False (hit rate 20%); market $0.07; edge +0.431. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 46.3% -> half-Kelly x confidence x1.0 (HIGH) = 23.17 raw units -> capped/rounded 3.00 units = 428 contracts at $0.07 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.430963 | 0.05 | edge +0.431 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005287 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1645 — NBA|2026-12-26|CHA@ATL|Corey Kispert|threes>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 1.5 threes | Model prob: 0.7989 | Market price (USD): 0.23 | Edge: 0.5689 | EV/contract: 0.5689
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.5 sd=1.2 P(over)=0.799 (MC 0.798); empirical 9/10 flag=False (hit rate 50%); market $0.23; edge +0.569. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 73.9% -> half-Kelly x confidence x1.0 (HIGH) = 36.94 raw units -> capped/rounded 3.00 units = 130 contracts at $0.23 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.568896 | 0.05 | edge +0.569 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000396 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1646 — NBA|2026-12-26|CHA@ATL|Corey Kispert|threes>0.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Corey Kispert OVER 0.5 threes | Model prob: 0.9528 | Market price (USD): 0.55 | Edge: 0.4028 | EV/contract: 0.4028
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.5 sd=1.2 P(over)=0.953 (MC 0.953); empirical 9/10 flag=True (hit rate 100%); market $0.55; edge +0.403. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 89.5% -> half-Kelly x confidence x1.0 (HIGH) = 44.76 raw units -> capped/rounded 3.00 units = 54 contracts at $0.55 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.402832 | 0.05 | edge +0.403 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 8.2e-05 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1647 — NBA|2026-12-26|CHA@ATL|Grant Williams|points>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Grant Williams OVER 4.5 points | Model prob: 0.6712 | Market price (USD): 0.73 | Edge: -0.0588 | EV/contract: -0.0588
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.3 sd=6.3 P(over)=0.671 (MC 0.676); empirical 9/10 flag=False (hit rate 70%); market $0.73; edge -0.059. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.058796 | 0.05 | edge -0.059 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004796 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1648 — NBA|2026-12-26|CHA@ATL|Grant Williams|points>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Grant Williams OVER 9.5 points | Model prob: 0.3652 | Market price (USD): 0.18 | Edge: 0.1852 | EV/contract: 0.1852
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.3 sd=6.3 P(over)=0.365 (MC 0.368); empirical 9/10 flag=False (hit rate 40%); market $0.18; edge +0.185. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 22.6% -> half-Kelly x confidence x1.0 (HIGH) = 11.29 raw units -> capped/rounded 3.00 units = 166 contracts at $0.18 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.185158 | 0.05 | edge +0.185 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003342 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1649 — NBA|2026-12-26|CHA@ATL|Grant Williams|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Grant Williams OVER 3.5 rebounds | Model prob: 0.3274 | Market price (USD): 0.05 | Edge: 0.2774 | EV/contract: 0.2774
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.7 sd=1.7 P(over)=0.327 (MC 0.330); empirical 9/10 flag=False (hit rate 40%); market $0.05; edge +0.277. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 29.2% -> half-Kelly x confidence x1.0 (HIGH) = 14.60 raw units -> capped/rounded 3.00 units = 600 contracts at $0.05 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.277365 | 0.05 | edge +0.277 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002635 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1650 — NBA|2026-12-26|CHA@ATL|Grant Williams|rebounds>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Grant Williams OVER 1.5 rebounds | Model prob: 0.761 | Market price (USD): 0.37 | Edge: 0.391 | EV/contract: 0.391
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.7 sd=1.7 P(over)=0.761 (MC 0.759); empirical 9/10 flag=False (hit rate 50%); market $0.37; edge +0.391. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 62.1% -> half-Kelly x confidence x1.0 (HIGH) = 31.03 raw units -> capped/rounded 3.00 units = 81 contracts at $0.37 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.391037 | 0.05 | edge +0.391 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001537 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1651 — NBA|2026-12-26|CHA@ATL|Grant Williams|threes>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Grant Williams OVER 3.5 threes | Model prob: 0.0724 | Market price (USD): 0.03 | Edge: 0.0424 | EV/contract: 0.0424
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.5 sd=1.3 P(over)=0.072 (MC 0.069); empirical 9/10 flag=False (hit rate 0%); market $0.03; edge +0.042. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 4.4% -> half-Kelly x confidence x1.0 (HIGH) = 2.19 raw units -> capped/rounded 2.00 units = 666 contracts at $0.03 Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.042417 | 0.05 | edge +0.042 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003167 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1652 — NBA|2026-12-26|CHA@ATL|Grant Williams|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Grant Williams OVER 2.5 threes | Model prob: 0.2387 | Market price (USD): 0.14 | Edge: 0.0987 | EV/contract: 0.0987
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.5 sd=1.3 P(over)=0.239 (MC 0.240); empirical 9/10 flag=False (hit rate 40%); market $0.14; edge +0.099. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 11.5% -> half-Kelly x confidence x1.0 (HIGH) = 5.74 raw units -> capped/rounded 3.00 units = 214 contracts at $0.14 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.098741 | 0.05 | edge +0.099 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001759 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1653 — NBA|2026-12-26|CHA@ATL|Grant Williams|threes>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Grant Williams OVER 1.5 threes | Model prob: 0.5149 | Market price (USD): 0.45 | Edge: 0.0649 | EV/contract: 0.0649
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=1.5 sd=1.3 P(over)=0.515 (MC 0.520); empirical 9/10 flag=False (hit rate 60%); market $0.45; edge +0.065. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 11.8% -> half-Kelly x confidence x1.0 (HIGH) = 5.90 raw units -> capped/rounded 3.00 units = 66 contracts at $0.45 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.064881 | 0.05 | edge +0.065 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005369 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1654 — NBA|2026-12-26|CHA@ATL|Zuby Ejiofor|points>4.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Zuby Ejiofor OVER 4.5 points | Model prob: 0.7952 | Market price (USD): 0.73 | Edge: 0.0652 | EV/contract: 0.0652
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=8.0 sd=4.2 P(over)=0.795 (MC 0.795); empirical 9/10 flag=False (hit rate 80%); market $0.73; edge +0.065. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 24.1% -> half-Kelly x confidence x1.0 (HIGH) = 12.07 raw units -> capped/rounded 3.00 units = 41 contracts at $0.73 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.065203 | 0.05 | edge +0.065 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000297 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1655 — NBA|2026-12-26|CHA@ATL|Zuby Ejiofor|points>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Zuby Ejiofor OVER 9.5 points | Model prob: 0.3556 | Market price (USD): 0.2 | Edge: 0.1556 | EV/contract: 0.1556
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=8.0 sd=4.2 P(over)=0.356 (MC 0.358); empirical 9/10 flag=False (hit rate 30%); market $0.20; edge +0.156. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 19.5% -> half-Kelly x confidence x1.0 (HIGH) = 9.73 raw units -> capped/rounded 3.00 units = 150 contracts at $0.20 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.155601 | 0.05 | edge +0.156 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002399 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1656 — NBA|2026-12-26|CHA@ATL|Zuby Ejiofor|rebounds>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Zuby Ejiofor OVER 5.5 rebounds | Model prob: 0.4191 | Market price (USD): 0.07 | Edge: 0.3491 | EV/contract: 0.3491
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.9 sd=2.8 P(over)=0.419 (MC 0.431); empirical 9/10 flag=False (hit rate 30%); market $0.07; edge +0.349. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 37.5% -> half-Kelly x confidence x1.0 (HIGH) = 18.77 raw units -> capped/rounded 3.00 units = 428 contracts at $0.07 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.349086 | 0.05 | edge +0.349 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.011914 | 0.15 | estimator disagreement 0.012 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1657 — NBA|2026-12-26|CHA@ATL|Zuby Ejiofor|rebounds>3.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Zuby Ejiofor OVER 3.5 rebounds | Model prob: 0.6932 | Market price (USD): 0.27 | Edge: 0.4232 | EV/contract: 0.4232
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.9 sd=2.8 P(over)=0.693 (MC 0.696); empirical 9/10 flag=False (hit rate 70%); market $0.27; edge +0.423. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 58.0% -> half-Kelly x confidence x1.0 (HIGH) = 28.98 raw units -> capped/rounded 3.00 units = 111 contracts at $0.27 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.423167 | 0.05 | edge +0.423 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003083 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1658 — NBA|2026-12-26|CHA@ATL|Zuby Ejiofor|rebounds>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Zuby Ejiofor OVER 1.5 rebounds | Model prob: 0.8876 | Market price (USD): 0.76 | Edge: 0.1276 | EV/contract: 0.1276
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.9 sd=2.8 P(over)=0.888 (MC 0.888); empirical 9/10 flag=False (hit rate 80%); market $0.76; edge +0.128. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 53.2% -> half-Kelly x confidence x1.0 (HIGH) = 26.59 raw units -> capped/rounded 3.00 units = 39 contracts at $0.76 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.127612 | 0.05 | edge +0.128 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000138 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1659 — NBA|2026-12-26|CHA@ATL|Zuby Ejiofor|threes>1.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Zuby Ejiofor OVER 1.5 threes | Model prob: 0.2595 | Market price (USD): 0.04 | Edge: 0.2195 | EV/contract: 0.2195
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=0.9 sd=1.0 P(over)=0.260 (MC 0.260); empirical 9/10 flag=False (hit rate 40%); market $0.04; edge +0.220. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 22.9% -> half-Kelly x confidence x1.0 (HIGH) = 11.43 raw units -> capped/rounded 3.00 units = 750 contracts at $0.04 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.219536 | 0.05 | edge +0.220 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000464 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1660 — NBA|2026-12-26|CHA@ATL|Zuby Ejiofor|threes>0.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Zuby Ejiofor OVER 0.5 threes | Model prob: 0.6409 | Market price (USD): 0.26 | Edge: 0.3809 | EV/contract: 0.3809
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=0.9 sd=1.0 P(over)=0.641 (MC 0.642); empirical 9/10 flag=False (hit rate 50%); market $0.26; edge +0.381. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 51.5% -> half-Kelly x confidence x1.0 (HIGH) = 25.74 raw units -> capped/rounded 3.00 units = 115 contracts at $0.26 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.380885 | 0.05 | edge +0.381 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.000865 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 92904.64} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=92904.64 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1661 — NBA|2026-12-26|IND@UTAH [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26INDUTA-UTA`
+- Selection: Indiana Pacers (NO) | Model prob: 0.5609 | Market price (USD): 0.55 | Edge: 0.0109 | EV/contract: 0.0109
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.377 B=0.479 disagreement=0.102 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.487; market-anchored blended=0.439; side price $0.55; edge +0.011. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 2.4% -> half-Kelly x confidence x0.42 (MEDIUM) = 0.51 raw units -> capped/rounded 0.50 units = 9 contracts at $0.55 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.010871 | 0.04 | edge +0.011 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.102001 | 0.12 | estimator disagreement 0.102 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 27106.13} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=27106.13 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1662 — NBA|2026-12-26|NO@BKN [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26NOPBKN-NOP`
+- Selection: Brooklyn Nets (YES) | Model prob: 0.5296 | Market price (USD): 0.44 | Edge: 0.0896 | EV/contract: 0.0896
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.637 B=0.610 disagreement=0.027 (HIGH_AGREEMENT); MonteCarlo home WP=0.602; market-anchored blended=0.530; side price $0.44; edge +0.090. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 16.0% -> half-Kelly x confidence x0.7 (HIGH) = 5.60 raw units -> capped/rounded 3.00 units = 68 contracts at $0.44 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.089637 | 0.04 | edge +0.090 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.02727 | 0.12 | estimator disagreement 0.027 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 75973.54} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=75973.54 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1663 — NBA|2026-12-27|TOR@ORL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28NOPTOR-NOP`
+- Selection: Toronto Raptors (NO) | Model prob: 0.5203 | Market price (USD): 0.65 | Edge: -0.1297 | EV/contract: -0.1297
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.624 B=0.608 disagreement=0.016 (HIGH_AGREEMENT); MonteCarlo home WP=0.594; market-anchored blended=0.480; side price $0.65; edge -0.130. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.129744 | 0.04 | edge -0.130 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.015565 | 0.12 | estimator disagreement 0.016 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 192.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=192.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1664 — NBA|2026-12-27|TOR@ORL|Immanuel Quickley|points>19.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28NOPTOR-NOP`
+- Selection: Immanuel Quickley OVER 19.5 points | Model prob: 0.3858 | Market price (USD): 0.6 | Edge: -0.2142 | EV/contract: -0.2142
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=16.6 sd=10.0 P(over)=0.386 (MC 0.395); empirical 9/10 flag=False (hit rate 20%); market $0.60; edge -0.214. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.214206 | 0.05 | edge -0.214 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.009206 | 0.15 | estimator disagreement 0.009 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 192.0} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=192.0 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1665 — NBA|2026-12-27|DET@CHI [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26DETCHI-DET`
+- Selection: Chicago Bulls (YES) | Model prob: 0.5329 | Market price (USD): 0.61 | Edge: -0.0771 | EV/contract: -0.0771
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.408 B=0.496 disagreement=0.088 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.491; market-anchored blended=0.533; side price $0.61; edge -0.077. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.077087 | 0.04 | edge -0.077 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.088114 | 0.12 | estimator disagreement 0.088 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 148.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=148.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1666 — NBA|2026-12-27|DET@CHI|Matas Buzelis|points>14.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26DETCHI-DET`
+- Selection: Matas Buzelis OVER 14.5 points | Model prob: 0.5658 | Market price (USD): 0.07 | Edge: 0.4958 | EV/contract: 0.4958
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=15.1 sd=3.9 P(over)=0.566 (MC 0.569); empirical 9/10 flag=False (hit rate 40%); market $0.07; edge +0.496. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 53.3% -> half-Kelly x confidence x1.0 (HIGH) = 26.66 raw units -> capped/rounded 3.00 units = 428 contracts at $0.07 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.495839 | 0.05 | edge +0.496 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.002661 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 148.0} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=148.0 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1667 — NBA|2026-12-27|DET@CHI|John Collins|points>14.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26DETCHI-DET`
+- Selection: John Collins OVER 14.5 points | Model prob: 0.4582 | Market price (USD): 0.59 | Edge: -0.1318 | EV/contract: -0.1318
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=14.1 sd=3.9 P(over)=0.458 (MC 0.464); empirical 9/10 flag=False (hit rate 50%); market $0.59; edge -0.132. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.131766 | 0.05 | edge -0.132 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005516 | 0.15 | estimator disagreement 0.006 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 148.0} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=148.0 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1668 — NBA|2026-12-27|PHX@DAL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26PHXDAL-PHX`
+- Selection: Dallas Mavericks (YES) | Model prob: 0.5517 | Market price (USD): 0.44 | Edge: 0.1117 | EV/contract: 0.1117
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.694 B=0.644 disagreement=0.050 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.632; market-anchored blended=0.552; side price $0.44; edge +0.112. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 20.0% -> half-Kelly x confidence x0.56 (MEDIUM_HIGH) = 5.59 raw units -> capped/rounded 3.00 units = 68 contracts at $0.44 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.111733 | 0.04 | edge +0.112 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.050385 | 0.12 | estimator disagreement 0.050 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 28693.22} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=28693.22 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1669 — NBA|2026-12-27|PHX@DAL|Dejounte Murray|assists>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26PHXDAL-PHX`
+- Selection: Dejounte Murray OVER 5.5 assists | Model prob: 0.2632 | Market price (USD): 0.19 | Edge: 0.0732 | EV/contract: 0.0732
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.5 sd=1.6 P(over)=0.263 (MC 0.263); empirical 9/10 flag=False (hit rate 0%); market $0.19; edge +0.073. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 9.0% -> half-Kelly x confidence x1.0 (HIGH) = 4.52 raw units -> capped/rounded 3.00 units = 157 contracts at $0.19 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.073217 | 0.05 | edge +0.073 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 3.3e-05 | 0.15 | estimator disagreement 0.000 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 28693.22} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=28693.22 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1670 — NBA|2026-12-27|PHX@DAL|Devin Booker|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26PHXDAL-PHX`
+- Selection: Devin Booker OVER 2.5 threes | Model prob: 0.3899 | Market price (USD): 0.42 | Edge: -0.0301 | EV/contract: -0.0301
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.0 sd=1.6 P(over)=0.390 (MC 0.400); empirical 9/10 flag=False (hit rate 40%); market $0.42; edge -0.030. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.03009 | 0.05 | edge -0.030 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00984 | 0.15 | estimator disagreement 0.010 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 28693.22} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=28693.22 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1671 — NBA|2026-12-27|PHX@DAL|Santi Aldama|points>9.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26PHXDAL-PHX`
+- Selection: Santi Aldama OVER 9.5 points | Model prob: 0.6832 | Market price (USD): 0.62 | Edge: 0.0632 | EV/contract: 0.0632
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=12.9 sd=7.1 P(over)=0.683 (MC 0.688); empirical 9/10 flag=False (hit rate 40%); market $0.62; edge +0.063. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 16.6% -> half-Kelly x confidence x1.0 (HIGH) = 8.31 raw units -> capped/rounded 3.00 units = 48 contracts at $0.62 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.063153 | 0.05 | edge +0.063 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.004847 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 28693.22} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=28693.22 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1672 — NBA|2026-12-27|MEM@LAC [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Selection: LA Clippers (YES) | Model prob: 0.5307 | Market price (USD): 0.76 | Edge: -0.2293 | EV/contract: -0.2293
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.198 B=0.382 disagreement=0.184 (LOW_AGREEMENT_CONTESTED); MonteCarlo home WP=0.407; market-anchored blended=0.531; side price $0.76; edge -0.229. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.229349 | 0.04 | edge -0.229 vs floor +0.040 |
+| G02_AGREEMENT | FAIL | 0.183643 | 0.12 | estimator disagreement 0.184 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 178617.93} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=178617.93 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1673 — NBA|2026-12-27|MEM@LAC|Cedric Coward|rebounds>7.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Selection: Cedric Coward OVER 7.5 rebounds | Model prob: 0.4577 | Market price (USD): 0.05 | Edge: 0.4077 | EV/contract: 0.4077
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=7.2 sd=2.5 P(over)=0.458 (MC 0.463); empirical 9/10 flag=False (hit rate 60%); market $0.05; edge +0.408. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 42.9% -> half-Kelly x confidence x1.0 (HIGH) = 21.46 raw units -> capped/rounded 3.00 units = 600 contracts at $0.05 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.407666 | 0.05 | edge +0.408 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005584 | 0.15 | estimator disagreement 0.006 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 178617.93} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=178617.93 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1674 — NBA|2026-12-27|MEM@LAC|Cedric Coward|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Selection: Cedric Coward OVER 2.5 threes | Model prob: 0.462 | Market price (USD): 0.06 | Edge: 0.402 | EV/contract: 0.402
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.3 sd=2.1 P(over)=0.462 (MC 0.469); empirical 9/10 flag=False (hit rate 60%); market $0.06; edge +0.402. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 42.8% -> half-Kelly x confidence x1.0 (HIGH) = 21.38 raw units -> capped/rounded 3.00 units = 500 contracts at $0.06 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.402025 | 0.05 | edge +0.402 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.007225 | 0.15 | estimator disagreement 0.007 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 178617.93} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=178617.93 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1675 — NBA|2026-12-27|MEM@LAC|Cam Spencer|threes>2.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Selection: Cam Spencer OVER 2.5 threes | Model prob: 0.5556 | Market price (USD): 0.05 | Edge: 0.5056 | EV/contract: 0.5056
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=2.7 sd=1.4 P(over)=0.556 (MC 0.559); empirical 9/10 flag=False (hit rate 60%); market $0.05; edge +0.506. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 53.2% -> half-Kelly x confidence x1.0 (HIGH) = 26.61 raw units -> capped/rounded 3.00 units = 600 contracts at $0.05 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.505592 | 0.05 | edge +0.506 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003158 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 178617.93} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=178617.93 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1676 — NBA|2026-12-27|MEM@LAC|Aaron Gordon|rebounds>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Selection: Aaron Gordon OVER 5.5 rebounds | Model prob: 0.3975 | Market price (USD): 0.43 | Edge: -0.0325 | EV/contract: -0.0325
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=5.0 sd=2.0 P(over)=0.398 (MC 0.408); empirical 9/10 flag=False (hit rate 40%); market $0.43; edge -0.032. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.032464 | 0.05 | edge -0.032 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.010714 | 0.15 | estimator disagreement 0.011 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 178617.93} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=178617.93 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1677 — NBA|2026-12-27|MEM@LAC|Yanic Konan Niederhauser|rebounds>5.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Selection: Yanic Konan Niederhauser OVER 5.5 rebounds | Model prob: 0.3024 | Market price (USD): 0.06 | Edge: 0.2424 | EV/contract: 0.2424
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=4.2 sd=2.5 P(over)=0.302 (MC 0.304); empirical 9/10 flag=False (hit rate 38%); market $0.06; edge +0.242. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 25.8% -> half-Kelly x confidence x0.7 (HIGH) = 9.02 raw units -> capped/rounded 3.00 units = 500 contracts at $0.06 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.242372 | 0.05 | edge +0.242 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.001628 | 0.15 | estimator disagreement 0.002 vs max 0.150 |
+| G03_SAMPLE | PASS | 32 | 10 | sample 32 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 178617.93} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=178617.93 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1678 — NBA|2026-12-27|OKC@HOU [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27OKCHOU-OKC`
+- Selection: Oklahoma City Thunder (NO) | Model prob: 0.5065 | Market price (USD): 0.72 | Edge: -0.2135 | EV/contract: -0.2135
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.758 B=0.677 disagreement=0.081 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.667; market-anchored blended=0.494; side price $0.72; edge -0.214. no positive edge / invalid inputs — zero size Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.213547 | 0.04 | edge -0.214 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.08122 | 0.12 | estimator disagreement 0.081 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'volume': 420.67} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.009999999999999953 volume=420.67 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.462 | |z| <= 2.0 | max |luck z| 1.46 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1679 — NBA|2026-12-27|CHA@MIA [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27CHAMIA-MIA`
+- Selection: Miami Heat (YES) | Model prob: 0.7272 | Market price (USD): 0.76 | Edge: -0.0328 | EV/contract: -0.0328
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.694 B=0.691 disagreement=0.003 (HIGH_AGREEMENT); MonteCarlo home WP=0.662; market-anchored blended=0.727; side price $0.76; edge -0.033. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.032831 | 0.04 | edge -0.033 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.003151 | 0.12 | estimator disagreement 0.003 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 822.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=822.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | -1.8 | 2.5 | unadjusted rest/travel disadvantage -1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1680 — NBA|2026-12-27|BKN@NY [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27BKNNYK-NYK`
+- Selection: New York Knicks (YES) | Model prob: 0.7405 | Market price (USD): 0.75 | Edge: -0.0095 | EV/contract: -0.0095
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.746 B=0.715 disagreement=0.031 (HIGH_AGREEMENT); MonteCarlo home WP=0.675; market-anchored blended=0.741; side price $0.75; edge -0.009. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.009491 | 0.04 | edge -0.009 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.031053 | 0.12 | estimator disagreement 0.031 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 357.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=357.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | -1.8 | 2.5 | unadjusted rest/travel disadvantage -1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1681 — NBA|2026-12-27|MIL@ORL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27MILORL-ORL`
+- Selection: Orlando Magic (YES) | Model prob: 0.7651 | Market price (USD): 0.74 | Edge: 0.0251 | EV/contract: 0.0251
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.847 B=0.735 disagreement=0.112 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.713; market-anchored blended=0.765; side price $0.74; edge +0.025. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 9.7% -> half-Kelly x confidence x0.42 (MEDIUM) = 2.03 raw units -> capped/rounded 2.00 units = 27 contracts at $0.74 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.025102 | 0.04 | edge +0.025 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.111886 | 0.12 | estimator disagreement 0.112 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 64.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=64.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1682 — NBA|2026-12-27|UTAH@SAC [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27UTASAC-UTA`
+- Selection: Sacramento Kings (YES) | Model prob: 0.5198 | Market price (USD): 0.56 | Edge: -0.0402 | EV/contract: -0.0402
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.407 B=0.548 disagreement=0.140 (LOW_AGREEMENT_CONTESTED); MonteCarlo home WP=0.544; market-anchored blended=0.520; side price $0.56; edge -0.040. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.040221 | 0.04 | edge -0.040 vs floor +0.040 |
+| G02_AGREEMENT | FAIL | 0.140295 | 0.12 | estimator disagreement 0.140 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.019999999999999907, 'volume': 699.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.019999999999999907 volume=699.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | -1.8 | 2.5 | unadjusted rest/travel disadvantage -1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1683 — NBA|2026-12-28|POR@DET [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27PORDET-POR`
+- Selection: Portland Trail Blazers (NO) | Model prob: 0.5076 | Market price (USD): 0.59 | Edge: -0.0824 | EV/contract: -0.0824
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.606 B=0.551 disagreement=0.055 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.557; market-anchored blended=0.492; side price $0.59; edge -0.082. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.082446 | 0.04 | edge -0.082 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.05479 | 0.12 | estimator disagreement 0.055 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 186.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=186.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 1.8 | 2.5 | unadjusted rest/travel disadvantage +1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1684 — NBA|2026-12-28|ATL@SA [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27ATLSAS-SAS`
+- Selection: San Antonio Spurs (YES) | Model prob: 0.7613 | Market price (USD): 0.8 | Edge: -0.0387 | EV/contract: -0.0387
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.763 B=0.678 disagreement=0.085 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.671; market-anchored blended=0.761; side price $0.80; edge -0.039. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.038722 | 0.04 | edge -0.039 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.085285 | 0.12 | estimator disagreement 0.085 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 292.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=292.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1685 — NBA|2026-12-28|IND@DEN [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28MINDEN-MIN`
+- Selection: Indiana Pacers (NO) | Model prob: 0.5158 | Market price (USD): 0.62 | Edge: -0.1042 | EV/contract: -0.1042
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.594 B=0.593 disagreement=0.001 (HIGH_AGREEMENT); MonteCarlo home WP=0.585; market-anchored blended=0.484; side price $0.62; edge -0.104. no positive edge / invalid inputs — zero size Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.10419 | 0.04 | edge -0.104 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.001104 | 0.12 | estimator disagreement 0.001 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.02999999999999997, 'volume': 150.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.02999999999999997 volume=150.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.092 | |z| <= 2.0 | max |luck z| 1.09 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1686 — NFL|2026-12-26|CIN@IND [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC26CININD-IND`
+- Selection: Cincinnati Bengals (NO) | Model prob: 0.7502 | Market price (USD): 0.86 | Edge: -0.1098 | EV/contract: -0.1098
+- Gates: 4/10 passed (0.4); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.302 B=0.427 disagreement=0.125 (LOW_AGREEMENT_CONTESTED); MonteCarlo home WP=0.464; market-anchored blended=0.250; side price $0.86; edge -0.110. no positive edge / invalid inputs — zero size Gate verdict: 4/10 gates passed (40%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.109805 | 0.04 | edge -0.110 vs floor +0.040 |
+| G02_AGREEMENT | FAIL | 0.124877 | 0.12 | estimator disagreement 0.125 vs max 0.120 |
+| G03_SAMPLE | FAIL | 14 | 15 | sample 14 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.009999999999999981, 'volume': 1347221.06} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.009999999999999981 volume=1347221.06 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1687 — NFL|2026-12-27|TB@ATL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC27TBATL-TB`
+- Selection: Atlanta Falcons (YES) | Model prob: 0.5222 | Market price (USD): 0.61 | Edge: -0.0878 | EV/contract: -0.0878
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.387 B=0.473 disagreement=0.086 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.481; market-anchored blended=0.522; side price $0.61; edge -0.088. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.087788 | 0.04 | edge -0.088 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.085729 | 0.12 | estimator disagreement 0.086 vs max 0.120 |
+| G03_SAMPLE | FAIL | 14 | 15 | sample 14 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 266084.09} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=266084.09 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1688 — NFL|2026-12-27|LAC@MIA [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC27LACMIA-MIA`
+- Selection: Los Angeles Chargers (NO) | Model prob: 0.593 | Market price (USD): 0.68 | Edge: -0.087 | EV/contract: -0.087
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.470 B=0.526 disagreement=0.056 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.522; market-anchored blended=0.407; side price $0.68; edge -0.087. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.087037 | 0.04 | edge -0.087 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.056211 | 0.12 | estimator disagreement 0.056 vs max 0.120 |
+| G03_SAMPLE | FAIL | 14 | 15 | sample 14 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 1025.31} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=1025.31 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1689 — NFL|2026-12-27|ARI@NO [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC27ARINO-NO`
+- Selection: New Orleans Saints (YES) | Model prob: 0.7064 | Market price (USD): 0.72 | Edge: -0.0136 | EV/contract: -0.0136
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.734 B=0.651 disagreement=0.083 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.625; market-anchored blended=0.706; side price $0.72; edge -0.014. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.013578 | 0.04 | edge -0.014 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.082827 | 0.12 | estimator disagreement 0.083 vs max 0.120 |
+| G03_SAMPLE | FAIL | 14 | 15 | sample 14 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 633.88} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=633.88 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1690 — NFL|2026-12-27|NE@NYJ [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-27JAN03MINNYJ-NYJ`
+- Selection: New England Patriots (NO) | Model prob: 0.5736 | Market price (USD): 0.65 | Edge: -0.0764 | EV/contract: -0.0764
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.489 B=0.524 disagreement=0.036 (HIGH_AGREEMENT); MonteCarlo home WP=0.525; market-anchored blended=0.426; side price $0.65; edge -0.076. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.076378 | 0.04 | edge -0.076 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.035859 | 0.12 | estimator disagreement 0.036 vs max 0.120 |
+| G03_SAMPLE | FAIL | 14 | 15 | sample 14 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 182.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=182.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1691 — NFL|2026-12-27|CAR@PIT [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC27CARPIT-PIT`
+- Selection: Carolina Panthers (NO) | Model prob: 0.5297 | Market price (USD): 0.6 | Edge: -0.0703 | EV/contract: -0.0703
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.539 B=0.549 disagreement=0.011 (HIGH_AGREEMENT); MonteCarlo home WP=0.544; market-anchored blended=0.470; side price $0.60; edge -0.070. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.070316 | 0.04 | edge -0.070 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.010697 | 0.12 | estimator disagreement 0.011 vs max 0.120 |
+| G03_SAMPLE | FAIL | 13 | 15 | sample 13 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'volume': 680372.58} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.009999999999999953 volume=680372.58 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1692 — NFL|2026-12-27|CLE@BAL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC27CLEBAL-CLE`
+- Selection: Cleveland Browns (NO) | Model prob: 0.563 | Market price (USD): 0.61 | Edge: -0.047 | EV/contract: -0.047
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.462 B=0.511 disagreement=0.049 (HIGH_AGREEMENT); MonteCarlo home WP=0.507; market-anchored blended=0.437; side price $0.61; edge -0.047. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.046989 | 0.04 | edge -0.047 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.049305 | 0.12 | estimator disagreement 0.049 vs max 0.120 |
+| G03_SAMPLE | FAIL | 13 | 15 | sample 13 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 509884.73} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=509884.73 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1693 — NFL|2026-12-27|TEN@LV [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC27TENLV-TEN`
+- Selection: Las Vegas Raiders (YES) | Model prob: 0.5008 | Market price (USD): 0.4 | Edge: 0.1008 | EV/contract: 0.1008
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.622 B=0.591 disagreement=0.031 (HIGH_AGREEMENT); MonteCarlo home WP=0.573; market-anchored blended=0.501; side price $0.40; edge +0.101. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 16.8% -> half-Kelly x confidence x0.45 (HIGH) = 3.78 raw units -> capped/rounded 3.00 units = 75 contracts at $0.40 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.100793 | 0.04 | edge +0.101 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.030569 | 0.12 | estimator disagreement 0.031 vs max 0.120 |
+| G03_SAMPLE | FAIL | 14 | 15 | sample 14 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'volume': 854.58} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.009999999999999953 volume=854.58 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1694 — NFL|2026-12-27|SF@KC [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC27SFKC-SF`
+- Selection: Kansas City Chiefs (YES) | Model prob: 0.5387 | Market price (USD): 0.59 | Edge: -0.0513 | EV/contract: -0.0513
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.460 B=0.510 disagreement=0.050 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.505; market-anchored blended=0.539; side price $0.59; edge -0.051. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.051277 | 0.04 | edge -0.051 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.050158 | 0.12 | estimator disagreement 0.050 vs max 0.120 |
+| G03_SAMPLE | FAIL | 14 | 15 | sample 14 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 2102470.67} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=2102470.67 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1695 — NFL|2026-12-29|NYG@DET [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC28NYGDET-NYG`
+- Selection: New York Giants (NO) | Model prob: 0.5155 | Market price (USD): 0.72 | Edge: -0.2045 | EV/contract: -0.2045
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.742 B=0.656 disagreement=0.086 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.622; market-anchored blended=0.484; side price $0.72; edge -0.204. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.204452 | 0.04 | edge -0.204 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.086483 | 0.12 | estimator disagreement 0.086 vs max 0.120 |
+| G03_SAMPLE | FAIL | 13 | 15 | sample 13 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'volume': 488.86} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.009999999999999953 volume=488.86 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1696 — KXHIGHNY-26DEC27-T53 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC27-T53`
+- Selection: YES above 53.0F (KXHIGHNY) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 53.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1697 — KXHIGHNY-26DEC27-T46 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC27-T46`
+- Selection: YES above 46.0F (KXHIGHNY) | Model prob: 0.7475 | Market price (USD): 0.17 | Edge: 0.5775 | EV/contract: 0.5775
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 46.0F (sd 3.0F) -> P(YES)=0.748; market $0.17; edge +0.578. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 69.6% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 12.52 raw units -> capped/rounded 3.00 units = 176 contracts at $0.17
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.577507 | 0.06 | edge +0.578 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1698 — KXHIGHNY-26DEC26-T51 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC26-T51`
+- Selection: YES above 51.0F (KXHIGHNY) | Model prob: 0.1587 | Market price (USD): 0.0 | Edge: 0.1587 | EV/contract: 0.1587
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 51.0F (sd 3.0F) -> P(YES)=0.159; market $0.00; edge +0.159. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.158655 | 0.06 | edge +0.159 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1699 — KXHIGHNY-26DEC26-T44 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC26-T44`
+- Selection: YES above 44.0F (KXHIGHNY) | Model prob: 0.9088 | Market price (USD): 0.1 | Edge: 0.8088 | EV/contract: 0.8088
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 44.0F (sd 3.0F) -> P(YES)=0.909; market $0.10; edge +0.809. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 89.9% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 16.18 raw units -> capped/rounded 3.00 units = 300 contracts at $0.10
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.808789 | 0.06 | edge +0.809 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1700 — KXHIGHCHI-26DEC27-T49 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC27-T49`
+- Selection: YES above 49.0F (KXHIGHCHI) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 49.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1701 — KXHIGHCHI-26DEC27-T42 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC27-T42`
+- Selection: YES above 42.0F (KXHIGHCHI) | Model prob: 0.7475 | Market price (USD): 0.2 | Edge: 0.5475 | EV/contract: 0.5475
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 42.0F (sd 3.0F) -> P(YES)=0.748; market $0.20; edge +0.548. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 68.4% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 12.32 raw units -> capped/rounded 3.00 units = 150 contracts at $0.20
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.547507 | 0.06 | edge +0.548 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1702 — KXHIGHCHI-26DEC26-T48 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC26-T48`
+- Selection: YES above 48.0F (KXHIGHCHI) | Model prob: 0.0912 | Market price (USD): 0.0 | Edge: 0.0912 | EV/contract: 0.0912
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 48.0F (sd 3.0F) -> P(YES)=0.091; market $0.00; edge +0.091. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.091211 | 0.06 | edge +0.091 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1703 — KXHIGHCHI-26DEC26-T41 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC26-T41`
+- Selection: YES above 41.0F (KXHIGHCHI) | Model prob: 0.8413 | Market price (USD): 0.0 | Edge: 0.8413 | EV/contract: 0.8413
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 41.0F (sd 3.0F) -> P(YES)=0.841; market $0.00; edge +0.841. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.841345 | 0.06 | edge +0.841 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1704 — KXHIGHLAX-26DEC27-T78 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC27-T78`
+- Selection: YES above 78.0F (KXHIGHLAX) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 78.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1705 — KXHIGHLAX-26DEC27-T71 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC27-T71`
+- Selection: YES above 71.0F (KXHIGHLAX) | Model prob: 0.7475 | Market price (USD): 0.07 | Edge: 0.6775 | EV/contract: 0.6775
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 71.0F (sd 3.0F) -> P(YES)=0.748; market $0.07; edge +0.678. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 72.9% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 13.11 raw units -> capped/rounded 3.00 units = 428 contracts at $0.07
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.677507 | 0.06 | edge +0.678 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1706 — KXHIGHLAX-26DEC26-T74 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC26-T74`
+- Selection: YES above 74.0F (KXHIGHLAX) | Model prob: 0.3694 | Market price (USD): 0.0 | Edge: 0.3694 | EV/contract: 0.3694
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 74.0F (sd 3.0F) -> P(YES)=0.369; market $0.00; edge +0.369. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.369441 | 0.06 | edge +0.369 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1707 — KXHIGHLAX-26DEC26-T67 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC26-T67`
+- Selection: YES above 67.0F (KXHIGHLAX) | Model prob: 0.9772 | Market price (USD): 0.15 | Edge: 0.8272 | EV/contract: 0.8272
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 67.0F (sd 3.0F) -> P(YES)=0.977; market $0.15; edge +0.827. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 97.3% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 17.52 raw units -> capped/rounded 3.00 units = 200 contracts at $0.15
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.82725 | 0.06 | edge +0.827 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1708 — KXHIGHAUS-26DEC27-T68 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC27-T68`
+- Selection: YES above 68.0F (KXHIGHAUS) | Model prob: 0.9522 | Market price (USD): 0.0 | Edge: 0.9522 | EV/contract: 0.9522
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 68.0F (sd 3.0F) -> P(YES)=0.952; market $0.00; edge +0.952. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.95221 | 0.06 | edge +0.952 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1709 — KXHIGHAUS-26DEC27-T61 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC27-T61`
+- Selection: YES above 61.0F (KXHIGHAUS) | Model prob: 1.0 | Market price (USD): 0.0 | Edge: 1.0 | EV/contract: 1.0
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 61.0F (sd 3.0F) -> P(YES)=1.000; market $0.00; edge +1.000. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.999968 | 0.06 | edge +1.000 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1710 — KXHIGHAUS-26DEC26-T78 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC26-T78`
+- Selection: YES above 78.0F (KXHIGHAUS) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 78.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1711 — KXHIGHAUS-26DEC26-T71 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC26-T71`
+- Selection: YES above 71.0F (KXHIGHAUS) | Model prob: 0.7475 | Market price (USD): 0.19 | Edge: 0.5575 | EV/contract: 0.5575
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 71.0F (sd 3.0F) -> P(YES)=0.748; market $0.19; edge +0.558. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 68.8% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 12.39 raw units -> capped/rounded 3.00 units = 157 contracts at $0.19
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.557507 | 0.06 | edge +0.558 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1712 — KXHIGHDEN-26DEC27-T54 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC27-T54`
+- Selection: YES above 54.0F (KXHIGHDEN) | Model prob: 0.1587 | Market price (USD): 0.11 | Edge: 0.0487 | EV/contract: 0.0487
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 51.0F vs strike 54.0F (sd 3.0F) -> P(YES)=0.159; market $0.11; edge +0.049. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 5.5% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 0.98 raw units -> capped/rounded 0.75 units = 68 contracts at $0.11
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.048655 | 0.06 | edge +0.049 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1713 — KXHIGHDEN-26DEC27-T47 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC27-T47`
+- Selection: YES above 47.0F (KXHIGHDEN) | Model prob: 0.9088 | Market price (USD): 0.0 | Edge: 0.9088 | EV/contract: 0.9088
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 51.0F vs strike 47.0F (sd 3.0F) -> P(YES)=0.909; market $0.00; edge +0.909. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.908789 | 0.06 | edge +0.909 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1714 — KXHIGHDEN-26DEC26-T51 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC26-T51`
+- Selection: YES above 51.0F (KXHIGHDEN) | Model prob: 0.5 | Market price (USD): 0.0 | Edge: 0.5 | EV/contract: 0.5
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 51.0F vs strike 51.0F (sd 3.0F) -> P(YES)=0.500; market $0.00; edge +0.500. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.5 | 0.06 | edge +0.500 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1715 — KXHIGHDEN-26DEC26-T44 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC26-T44`
+- Selection: YES above 44.0F (KXHIGHDEN) | Model prob: 0.9902 | Market price (USD): 0.0 | Edge: 0.9902 | EV/contract: 0.9902
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 51.0F vs strike 44.0F (sd 3.0F) -> P(YES)=0.990; market $0.00; edge +0.990. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.990185 | 0.06 | edge +0.990 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1716 — KXHIGHPHIL-26DEC27-T53 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC27-T53`
+- Selection: YES above 53.0F (KXHIGHPHIL) | Model prob: 0.0912 | Market price (USD): 0.0 | Edge: 0.0912 | EV/contract: 0.0912
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 49.0F vs strike 53.0F (sd 3.0F) -> P(YES)=0.091; market $0.00; edge +0.091. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.091211 | 0.06 | edge +0.091 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1717 — KXHIGHPHIL-26DEC27-T46 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC27-T46`
+- Selection: YES above 46.0F (KXHIGHPHIL) | Model prob: 0.8413 | Market price (USD): 0.04 | Edge: 0.8013 | EV/contract: 0.8013
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 49.0F vs strike 46.0F (sd 3.0F) -> P(YES)=0.841; market $0.04; edge +0.801. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 83.5% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 15.03 raw units -> capped/rounded 3.00 units = 750 contracts at $0.04
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.801345 | 0.06 | edge +0.801 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1718 — KXHIGHPHIL-26DEC26-T51 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC26-T51`
+- Selection: YES above 51.0F (KXHIGHPHIL) | Model prob: 0.2525 | Market price (USD): 0.01 | Edge: 0.2425 | EV/contract: 0.2425
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 49.0F vs strike 51.0F (sd 3.0F) -> P(YES)=0.252; market $0.01; edge +0.242. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 24.5% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 4.41 raw units -> capped/rounded 3.00 units = 3000 contracts at $0.01
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.242493 | 0.06 | edge +0.242 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1719 — KXHIGHPHIL-26DEC26-T44 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC26-T44`
+- Selection: YES above 44.0F (KXHIGHPHIL) | Model prob: 0.9522 | Market price (USD): 0.0 | Edge: 0.9522 | EV/contract: 0.9522
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 49.0F vs strike 44.0F (sd 3.0F) -> P(YES)=0.952; market $0.00; edge +0.952. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.95221 | 0.06 | edge +0.952 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1720 — KXHIGHMIA-26DEC27-T83 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC27-T83`
+- Selection: YES above 83.0F (KXHIGHMIA) | Model prob: 0.0912 | Market price (USD): 0.0 | Edge: 0.0912 | EV/contract: 0.0912
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 79.0F vs strike 83.0F (sd 3.0F) -> P(YES)=0.091; market $0.00; edge +0.091. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.091211 | 0.06 | edge +0.091 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1721 — KXHIGHMIA-26DEC27-T76 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC27-T76`
+- Selection: YES above 76.0F (KXHIGHMIA) | Model prob: 0.8413 | Market price (USD): 0.0 | Edge: 0.8413 | EV/contract: 0.8413
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 79.0F vs strike 76.0F (sd 3.0F) -> P(YES)=0.841; market $0.00; edge +0.841. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.841345 | 0.06 | edge +0.841 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1722 — KXHIGHMIA-26DEC26-T80 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC26-T80`
+- Selection: YES above 80.0F (KXHIGHMIA) | Model prob: 0.3694 | Market price (USD): 0.0 | Edge: 0.3694 | EV/contract: 0.3694
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 79.0F vs strike 80.0F (sd 3.0F) -> P(YES)=0.369; market $0.00; edge +0.369. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.369441 | 0.06 | edge +0.369 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #1723 — KXHIGHMIA-26DEC26-T73 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC26-T73`
+- Selection: YES above 73.0F (KXHIGHMIA) | Model prob: 0.9772 | Market price (USD): 0.0 | Edge: 0.9772 | EV/contract: 0.9772
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 79.0F vs strike 73.0F (sd 3.0F) -> P(YES)=0.977; market $0.00; edge +0.977. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.97725 | 0.06 | edge +0.977 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
 ## 6. Daily parlays (9-of-10 legs; measured-rho price vs naive product)
 - Event `NBA|2026-12-26|CHA@ATL`: legs=4, naive fair 0.5721 vs measured-rho copula fair 0.5777 (rho=0.0, uplift x1.01). Legs: Corey Kispert > 0.5, Nickeil Alexander-Walker > 14.5, Kingston Flemings > 1.5, Corey Kispert > 1.5
 
 ## 7. Today's player props — every listed market (price USD + retrieval time)
-- 2394 Kalshi NBA prop listings matched to today's slate games, retrieved 2026-12-26T22:01:22Z. UNPRICED: per-player season/career stat inputs are not yet wired into the live slate (limitation L17), so no model probability is shown — prices below are the market's own YES price at retrieval.
+- 3703 Kalshi NBA prop listings matched to today's slate games, retrieved 2026-12-26T22:05:55Z. UNPRICED: per-player season/career stat inputs are not yet wired into the live slate (limitation L17), so no model probability is shown — prices below are the market's own YES price at retrieval.
 | Game | Ticker | Player (jersey, team) | Stat | Line (YES if >=) | YES price USD |
 |---|---|---|---|---|---|
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-1 | BMILLER (#24, CHA) | threes | 1+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | threes | 2+ | $0.69 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-3 | BMILLER (#24, CHA) | threes | 3+ | $0.33 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | threes | 4+ | $0.12 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-5 | BMILLER (#24, CHA) | threes | 5+ | $0.05 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | threes | 2+ | $0.61 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-3 | BMILLER (#24, CHA) | threes | 3+ | $0.24 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | threes | 4+ | $0.08 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-5 | BMILLER (#24, CHA) | threes | 5+ | $0.03 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | threes | 6+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-1 | CANDERSON (#5, CHA) | threes | 1+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | threes | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-3 | CANDERSON (#5, CHA) | threes | 3+ | $0.55 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | threes | 4+ | $0.23 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-5 | CANDERSON (#5, CHA) | threes | 5+ | $0.08 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-1 | CKISPERT (#24, ATL) | threes | 1+ | $0.59 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | threes | 2+ | $0.26 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-3 | CANDERSON (#5, CHA) | threes | 3+ | $0.40 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | threes | 4+ | $0.12 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-5 | CANDERSON (#5, CHA) | threes | 5+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-1 | CKISPERT (#24, ATL) | threes | 1+ | $0.55 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | threes | 2+ | $0.23 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-3 | CKISPERT (#24, ATL) | threes | 3+ | $0.07 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | threes | 4+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-5 | CKISPERT (#24, ATL) | threes | 5+ | $0.01 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | threes | 4+ | $0.01 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-5 | CKISPERT (#24, ATL) | threes | 5+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-1 | DDANIELS (#5, ATL) | threes | 1+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-2 | DDANIELS (#5, ATL) | threes | 2+ | $0.19 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-3 | DDANIELS (#5, ATL) | threes | 3+ | $0.02 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-2 | DDANIELS (#5, ATL) | threes | 2+ | $0.17 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-3 | DDANIELS (#5, ATL) | threes | 3+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | threes | 4+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-1 | DSCHRODERPG (#None, CHA) | threes | 1+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-2 | DSCHRODERPG (#None, CHA) | threes | 2+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-3 | DSCHRODERPG (#None, CHA) | threes | 3+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | threes | 4+ | $0.39 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-5 | DSCHRODERPG (#None, CHA) | threes | 5+ | $0.09 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | threes | 4+ | $0.32 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-5 | DSCHRODERPG (#None, CHA) | threes | 5+ | $0.07 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-1 | GWILLIAMS (#2, CHA) | threes | 1+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | threes | 2+ | $0.42 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-3 | GWILLIAMS (#2, CHA) | threes | 3+ | $0.13 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | threes | 2+ | $0.45 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-3 | GWILLIAMS (#2, CHA) | threes | 3+ | $0.14 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-4 | GWILLIAMS (#2, CHA) | threes | 4+ | $0.03 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-5 | GWILLIAMS (#2, CHA) | threes | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-1 | KFLEMINGS (#4, ATL) | threes | 1+ | $0.26 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | threes | 2+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-1 | KFLEMINGS (#4, ATL) | threes | 1+ | $0.24 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | threes | 2+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-3 | KFLEMINGS (#4, ATL) | threes | 3+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | threes | 4+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-1 | LDORT (#0, ATL) | threes | 1+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | threes | 2+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-3 | LDORT (#0, ATL) | threes | 3+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | threes | 4+ | $0.51 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-5 | LDORT (#0, ATL) | threes | 5+ | $0.17 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | threes | 2+ | $0.62 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-3 | NALEXANDERWALKER (#7, ATL) | threes | 3+ | $0.28 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | threes | 4+ | $0.10 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-5 | NALEXANDERWALKER (#7, ATL) | threes | 5+ | $0.04 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | threes | 6+ | $0.02 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | threes | 4+ | $0.47 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-5 | LDORT (#0, ATL) | threes | 5+ | $0.14 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | threes | 2+ | $0.56 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-3 | NALEXANDERWALKER (#7, ATL) | threes | 3+ | $0.22 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | threes | 4+ | $0.07 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-5 | NALEXANDERWALKER (#7, ATL) | threes | 5+ | $0.02 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | threes | 6+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-1 | NREID (#0, CHA) | threes | 1+ | $0.99 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | threes | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-3 | NREID (#0, CHA) | threes | 3+ | $0.57 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | threes | 4+ | $0.23 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-5 | NREID (#0, CHA) | threes | 5+ | $0.06 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-3 | NREID (#0, CHA) | threes | 3+ | $0.54 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | threes | 4+ | $0.22 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-5 | NREID (#0, CHA) | threes | 5+ | $0.04 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-1 | OOKONGWU (#17, ATL) | threes | 1+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | threes | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | threes | 3+ | $0.52 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | threes | 4+ | $0.20 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-5 | OOKONGWU (#17, ATL) | threes | 5+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-1 | ZEJIOFOR (#20, ATL) | threes | 1+ | $0.36 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | threes | 2+ | $0.08 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | threes | 3+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | threes | 4+ | $0.49 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-5 | OOKONGWU (#17, ATL) | threes | 5+ | $0.16 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-1 | ZEJIOFOR (#20, ATL) | threes | 1+ | $0.26 |
+| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | threes | 2+ | $0.04 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-3 | ZEJIOFOR (#20, ATL) | threes | 3+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-4 | ZEJIOFOR (#20, ATL) | threes | 4+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | assists | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | assists | 4+ | $0.85 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | assists | 6+ | $0.42 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-8 | BMILLER (#24, CHA) | assists | 8+ | $0.06 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | assists | 2+ | $0.39 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | assists | 4+ | $0.04 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | assists | 4+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | assists | 6+ | $0.69 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-8 | BMILLER (#24, CHA) | assists | 8+ | $0.12 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | assists | 2+ | $0.26 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | assists | 4+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-6 | CANDERSON (#5, CHA) | assists | 6+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-8 | CANDERSON (#5, CHA) | assists | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | assists | 2+ | $0.48 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | assists | 2+ | $0.47 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | assists | 4+ | $0.03 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-6 | CKISPERT (#24, ATL) | assists | 6+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | assists | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-6 | DDANIELS (#5, ATL) | assists | 6+ | $0.62 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-8 | DDANIELS (#5, ATL) | assists | 8+ | $0.17 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-6 | DDANIELS (#5, ATL) | assists | 6+ | $0.59 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-8 | DDANIELS (#5, ATL) | assists | 8+ | $0.16 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | assists | 10+ | $0.03 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-2 | DSCHRODERPG (#None, CHA) | assists | 2+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | assists | 4+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-6 | DSCHRODERPG (#None, CHA) | assists | 6+ | $0.56 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-8 | DSCHRODERPG (#None, CHA) | assists | 8+ | $0.15 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-6 | DSCHRODERPG (#None, CHA) | assists | 6+ | $0.48 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-8 | DSCHRODERPG (#None, CHA) | assists | 8+ | $0.12 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | assists | 2+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | assists | 4+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-6 | KFLEMINGS (#4, ATL) | assists | 6+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-8 | KFLEMINGS (#4, ATL) | assists | 8+ | $0.89 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | assists | 10+ | $0.50 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | assists | 2+ | $0.14 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-8 | KFLEMINGS (#4, ATL) | assists | 8+ | $0.86 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | assists | 10+ | $0.62 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | assists | 2+ | $0.11 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | assists | 4+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-6 | LDORT (#0, ATL) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | assists | 4+ | $0.65 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | assists | 6+ | $0.11 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | assists | 2+ | $0.00 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | assists | 4+ | $0.81 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | assists | 6+ | $0.26 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | assists | 4+ | $0.67 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-6 | NREID (#0, CHA) | assists | 6+ | $0.09 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | assists | 2+ | $0.81 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | assists | 4+ | $0.27 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | assists | 6+ | $0.02 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | assists | 4+ | $0.64 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-6 | NREID (#0, CHA) | assists | 6+ | $0.07 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | assists | 2+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | assists | 4+ | $0.22 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | assists | 6+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-2 | RKALKBRENNER (#11, CHA) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | assists | 4+ | $0.51 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | assists | 6+ | $0.05 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | assists | 4+ | $0.40 |
+| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | assists | 6+ | $0.03 |
 | CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-1 | OOKONGWU (#17, ATL) | blocks | 1+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | blocks | 2+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | blocks | 3+ | $0.00 |
@@ -32821,106 +36349,106 @@ _No rows._
 | CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-15 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 15+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-20 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 20+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-25 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-15 | BMILLER (#24, CHA) | points | 15+ | $0.93 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-20 | BMILLER (#24, CHA) | points | 20+ | $0.63 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-25 | BMILLER (#24, CHA) | points | 25+ | $0.26 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-30 | BMILLER (#24, CHA) | points | 30+ | $0.07 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-10 | CANDERSON (#5, CHA) | points | 10+ | $0.49 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-15 | CANDERSON (#5, CHA) | points | 15+ | $0.11 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-15 | BMILLER (#24, CHA) | points | 15+ | $0.86 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-20 | BMILLER (#24, CHA) | points | 20+ | $0.50 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-25 | BMILLER (#24, CHA) | points | 25+ | $0.17 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-30 | BMILLER (#24, CHA) | points | 30+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-10 | CANDERSON (#5, CHA) | points | 10+ | $0.33 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-15 | CANDERSON (#5, CHA) | points | 15+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-20 | CANDERSON (#5, CHA) | points | 20+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-10 | CKISPERT (#24, ATL) | points | 10+ | $0.16 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-15 | CKISPERT (#24, ATL) | points | 15+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-10 | CKISPERT (#24, ATL) | points | 10+ | $0.13 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-15 | CKISPERT (#24, ATL) | points | 15+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-20 | CKISPERT (#24, ATL) | points | 20+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | points | 10+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-15 | DDANIELS (#5, ATL) | points | 15+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-20 | DDANIELS (#5, ATL) | points | 20+ | $0.40 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-20 | DDANIELS (#5, ATL) | points | 20+ | $0.30 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-10 | DSCHRODERPG (#None, CHA) | points | 10+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-15 | DSCHRODERPG (#None, CHA) | points | 15+ | $0.86 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-20 | DSCHRODERPG (#None, CHA) | points | 20+ | $0.38 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-5 | GWILLIAMS (#2, CHA) | points | 5+ | $0.65 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-10 | GWILLIAMS (#2, CHA) | points | 10+ | $0.13 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-15 | GWILLIAMS (#2, CHA) | points | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | points | 10+ | $0.84 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-15 | KFLEMINGS (#4, ATL) | points | 15+ | $0.28 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-20 | KFLEMINGS (#4, ATL) | points | 20+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-15 | DSCHRODERPG (#None, CHA) | points | 15+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-20 | DSCHRODERPG (#None, CHA) | points | 20+ | $0.53 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-5 | GWILLIAMS (#2, CHA) | points | 5+ | $0.73 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-10 | GWILLIAMS (#2, CHA) | points | 10+ | $0.18 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-15 | GWILLIAMS (#2, CHA) | points | 15+ | $0.02 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | points | 10+ | $0.79 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-15 | KFLEMINGS (#4, ATL) | points | 15+ | $0.20 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-20 | KFLEMINGS (#4, ATL) | points | 20+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-10 | LDORT (#0, ATL) | points | 10+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-15 | LDORT (#0, ATL) | points | 15+ | $0.84 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-20 | LDORT (#0, ATL) | points | 20+ | $0.36 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-15 | NALEXANDERWALKER (#7, ATL) | points | 15+ | $0.74 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-20 | NALEXANDERWALKER (#7, ATL) | points | 20+ | $0.34 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-25 | NALEXANDERWALKER (#7, ATL) | points | 25+ | $0.10 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-30 | NALEXANDERWALKER (#7, ATL) | points | 30+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-15 | LDORT (#0, ATL) | points | 15+ | $0.80 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-20 | LDORT (#0, ATL) | points | 20+ | $0.28 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-15 | NALEXANDERWALKER (#7, ATL) | points | 15+ | $0.78 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-20 | NALEXANDERWALKER (#7, ATL) | points | 20+ | $0.35 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-25 | NALEXANDERWALKER (#7, ATL) | points | 25+ | $0.09 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-30 | NALEXANDERWALKER (#7, ATL) | points | 30+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-10 | NREID (#0, CHA) | points | 10+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-15 | NREID (#0, CHA) | points | 15+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-20 | NREID (#0, CHA) | points | 20+ | $0.91 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-25 | NREID (#0, CHA) | points | 25+ | $0.56 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-30 | NREID (#0, CHA) | points | 30+ | $0.21 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-15 | NREID (#0, CHA) | points | 15+ | $0.00 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-20 | NREID (#0, CHA) | points | 20+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-25 | NREID (#0, CHA) | points | 25+ | $0.68 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-30 | NREID (#0, CHA) | points | 30+ | $0.26 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-10 | OOKONGWU (#17, ATL) | points | 10+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-15 | OOKONGWU (#17, ATL) | points | 15+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-20 | OOKONGWU (#17, ATL) | points | 20+ | $0.85 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-25 | OOKONGWU (#17, ATL) | points | 25+ | $0.39 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-5 | RKALKBRENNER (#11, CHA) | points | 5+ | $0.66 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-10 | RKALKBRENNER (#11, CHA) | points | 10+ | $0.07 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-15 | RKALKBRENNER (#11, CHA) | points | 15+ | $0.01 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-15 | OOKONGWU (#17, ATL) | points | 15+ | $0.00 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-20 | OOKONGWU (#17, ATL) | points | 20+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-25 | OOKONGWU (#17, ATL) | points | 25+ | $0.85 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-5 | RKALKBRENNER (#11, CHA) | points | 5+ | $0.57 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-10 | RKALKBRENNER (#11, CHA) | points | 10+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-15 | RKALKBRENNER (#11, CHA) | points | 15+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-5 | ZEJIOFOR (#20, ATL) | points | 5+ | $0.73 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-10 | ZEJIOFOR (#20, ATL) | points | 10+ | $0.28 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-15 | ZEJIOFOR (#20, ATL) | points | 15+ | $0.04 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-10 | ZEJIOFOR (#20, ATL) | points | 10+ | $0.20 |
+| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-15 | ZEJIOFOR (#20, ATL) | points | 15+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | rebounds | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | rebounds | 4+ | $0.46 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | rebounds | 6+ | $0.13 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | rebounds | 4+ | $0.76 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | rebounds | 6+ | $0.20 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-8 | BMILLER (#24, CHA) | rebounds | 8+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | rebounds | 2+ | $0.28 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | rebounds | 4+ | $0.09 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | rebounds | 2+ | $0.18 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | rebounds | 4+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-6 | CANDERSON (#5, CHA) | rebounds | 6+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-8 | CANDERSON (#5, CHA) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | rebounds | 2+ | $0.74 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | rebounds | 4+ | $0.19 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | rebounds | 2+ | $0.68 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | rebounds | 4+ | $0.14 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-6 | CKISPERT (#24, ATL) | rebounds | 6+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-8 | CKISPERT (#24, ATL) | rebounds | 8+ | $0.01 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-8 | CKISPERT (#24, ATL) | rebounds | 8+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | rebounds | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-6 | DDANIELS (#5, ATL) | rebounds | 6+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-6 | DDANIELS (#5, ATL) | rebounds | 6+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-8 | DDANIELS (#5, ATL) | rebounds | 8+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | rebounds | 10+ | $0.94 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-12 | DDANIELS (#5, ATL) | rebounds | 12+ | $0.66 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | rebounds | 10+ | $0.92 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-12 | DDANIELS (#5, ATL) | rebounds | 12+ | $0.59 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-2 | DSCHRODERPG (#None, CHA) | rebounds | 2+ | $0.61 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | rebounds | 4+ | $0.33 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-6 | DSCHRODERPG (#None, CHA) | rebounds | 6+ | $0.03 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | rebounds | 4+ | $0.24 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-6 | DSCHRODERPG (#None, CHA) | rebounds | 6+ | $0.02 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-8 | DSCHRODERPG (#None, CHA) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | rebounds | 2+ | $0.33 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | rebounds | 2+ | $0.37 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-4 | GWILLIAMS (#2, CHA) | rebounds | 4+ | $0.05 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-6 | GWILLIAMS (#2, CHA) | rebounds | 6+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-8 | GWILLIAMS (#2, CHA) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | rebounds | 2+ | $0.81 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | rebounds | 4+ | $0.18 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-6 | KFLEMINGS (#4, ATL) | rebounds | 6+ | $0.02 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | rebounds | 2+ | $0.64 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | rebounds | 4+ | $0.13 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-6 | KFLEMINGS (#4, ATL) | rebounds | 6+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-8 | KFLEMINGS (#4, ATL) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | rebounds | 2+ | $0.75 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | rebounds | 4+ | $0.24 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | rebounds | 2+ | $0.72 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | rebounds | 4+ | $0.14 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-6 | LDORT (#0, ATL) | rebounds | 6+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-8 | LDORT (#0, ATL) | rebounds | 8+ | $0.01 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-8 | LDORT (#0, ATL) | rebounds | 8+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | rebounds | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | rebounds | 4+ | $0.37 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | rebounds | 6+ | $0.05 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | rebounds | 4+ | $0.28 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | rebounds | 6+ | $0.03 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-8 | NALEXANDERWALKER (#7, ATL) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | rebounds | 4+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | rebounds | 4+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-6 | NREID (#0, CHA) | rebounds | 6+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-8 | NREID (#0, CHA) | rebounds | 8+ | $0.83 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-10 | NREID (#0, CHA) | rebounds | 10+ | $0.42 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-12 | NREID (#0, CHA) | rebounds | 12+ | $0.14 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-14 | NREID (#0, CHA) | rebounds | 14+ | $0.04 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | rebounds | 4+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | rebounds | 6+ | $0.94 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-8 | OOKONGWU (#17, ATL) | rebounds | 8+ | $0.72 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-10 | OOKONGWU (#17, ATL) | rebounds | 10+ | $0.34 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-12 | OOKONGWU (#17, ATL) | rebounds | 12+ | $0.09 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | rebounds | 4+ | $0.89 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | rebounds | 6+ | $0.45 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-8 | RKALKBRENNER (#11, CHA) | rebounds | 8+ | $0.17 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-8 | NREID (#0, CHA) | rebounds | 8+ | $0.91 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-10 | NREID (#0, CHA) | rebounds | 10+ | $0.51 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-12 | NREID (#0, CHA) | rebounds | 12+ | $0.15 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-14 | NREID (#0, CHA) | rebounds | 14+ | $0.05 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | rebounds | 4+ | $0.00 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | rebounds | 6+ | $0.99 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-8 | OOKONGWU (#17, ATL) | rebounds | 8+ | $0.87 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-10 | OOKONGWU (#17, ATL) | rebounds | 10+ | $0.44 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-12 | OOKONGWU (#17, ATL) | rebounds | 12+ | $0.13 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | rebounds | 4+ | $0.92 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | rebounds | 6+ | $0.57 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-8 | RKALKBRENNER (#11, CHA) | rebounds | 8+ | $0.19 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-10 | RKALKBRENNER (#11, CHA) | rebounds | 10+ | $0.04 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-12 | RKALKBRENNER (#11, CHA) | rebounds | 12+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | rebounds | 2+ | $0.51 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-4 | ZEJIOFOR (#20, ATL) | rebounds | 4+ | $0.16 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-6 | ZEJIOFOR (#20, ATL) | rebounds | 6+ | $0.02 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | rebounds | 2+ | $0.76 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-4 | ZEJIOFOR (#20, ATL) | rebounds | 4+ | $0.27 |
+| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-6 | ZEJIOFOR (#20, ATL) | rebounds | 6+ | $0.07 |
 | CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-8 | ZEJIOFOR (#20, ATL) | rebounds | 8+ | $0.01 |
 | CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-1 | BMILLER (#24, CHA) | steals | 1+ | $0.00 |
 | CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | steals | 2+ | $0.00 |
@@ -32957,103 +36485,103 @@ _No rows._
 | CIN@IND 2026-12-26 | KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-32 | JBURROW (#9, CIN) | completions | 32+ | $0.00 |
 | CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1 | ARICHARDSON (#5, IND) | passing touchdowns | 1+ | $0.62 |
 | CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-2 | ARICHARDSON (#5, IND) | passing touchdowns | 2+ | $0.20 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-3 | ARICHARDSON (#5, IND) | passing touchdowns | 3+ | $0.03 |
+| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-3 | ARICHARDSON (#5, IND) | passing touchdowns | 3+ | $0.04 |
 | CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-4 | ARICHARDSON (#5, IND) | passing touchdowns | 4+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-1 | JBURROW (#9, CIN) | passing touchdowns | 1+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2 | JBURROW (#9, CIN) | passing touchdowns | 2+ | $0.92 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-3 | JBURROW (#9, CIN) | passing touchdowns | 3+ | $0.68 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-4 | JBURROW (#9, CIN) | passing touchdowns | 4+ | $0.31 |
+| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2 | JBURROW (#9, CIN) | passing touchdowns | 2+ | $0.93 |
+| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-3 | JBURROW (#9, CIN) | passing touchdowns | 3+ | $0.71 |
+| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-4 | JBURROW (#9, CIN) | passing touchdowns | 4+ | $0.38 |
 | CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-5 | JBURROW (#9, CIN) | passing touchdowns | 5+ | $0.12 |
 | CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-6 | JBURROW (#9, CIN) | passing touchdowns | 6+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-125 | ARICHARDSON (#5, IND) | passing yards | 125+ | $0.89 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-150 | ARICHARDSON (#5, IND) | passing yards | 150+ | $0.78 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-175 | ARICHARDSON (#5, IND) | passing yards | 175+ | $0.63 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-200 | ARICHARDSON (#5, IND) | passing yards | 200+ | $0.47 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-175 | ARICHARDSON (#5, IND) | passing yards | 175+ | $0.62 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-200 | ARICHARDSON (#5, IND) | passing yards | 200+ | $0.46 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-225 | ARICHARDSON (#5, IND) | passing yards | 225+ | $0.30 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-250 | ARICHARDSON (#5, IND) | passing yards | 250+ | $0.18 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-275 | ARICHARDSON (#5, IND) | passing yards | 275+ | $0.11 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-300 | ARICHARDSON (#5, IND) | passing yards | 300+ | $0.06 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-325 | ARICHARDSON (#5, IND) | passing yards | 325+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-200 | JBURROW (#9, CIN) | passing yards | 200+ | $0.80 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-225 | JBURROW (#9, CIN) | passing yards | 225+ | $0.68 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-200 | JBURROW (#9, CIN) | passing yards | 200+ | $0.81 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-225 | JBURROW (#9, CIN) | passing yards | 225+ | $0.65 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-250 | JBURROW (#9, CIN) | passing yards | 250+ | $0.49 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-275 | JBURROW (#9, CIN) | passing yards | 275+ | $0.35 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-300 | JBURROW (#9, CIN) | passing yards | 300+ | $0.21 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-325 | JBURROW (#9, CIN) | passing yards | 325+ | $0.15 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-350 | JBURROW (#9, CIN) | passing yards | 350+ | $0.06 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-275 | JBURROW (#9, CIN) | passing yards | 275+ | $0.32 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-300 | JBURROW (#9, CIN) | passing yards | 300+ | $0.20 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-325 | JBURROW (#9, CIN) | passing yards | 325+ | $0.11 |
+| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-350 | JBURROW (#9, CIN) | passing yards | 350+ | $0.05 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-375 | JBURROW (#9, CIN) | passing yards | 375+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-400 | JBURROW (#9, CIN) | passing yards | 400+ | $0.02 |
 | CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-425 | JBURROW (#9, CIN) | passing yards | 425+ | $0.02 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-2 | ADULIN (#16, IND) | receptions | 2+ | $0.31 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-3 | ADULIN (#16, IND) | receptions | 3+ | $0.11 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-3 | ADULIN (#16, IND) | receptions | 3+ | $0.12 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-4 | ADULIN (#16, IND) | receptions | 4+ | $0.04 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-5 | ADULIN (#16, IND) | receptions | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-2 | AGOULD (#6, IND) | receptions | 2+ | $0.85 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-5 | ADULIN (#16, IND) | receptions | 5+ | $0.02 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-2 | AGOULD (#6, IND) | receptions | 2+ | $0.86 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-3 | AGOULD (#6, IND) | receptions | 3+ | $0.63 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-4 | AGOULD (#6, IND) | receptions | 4+ | $0.37 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-5 | AGOULD (#6, IND) | receptions | 5+ | $0.18 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-4 | AGOULD (#6, IND) | receptions | 4+ | $0.38 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-5 | AGOULD (#6, IND) | receptions | 5+ | $0.19 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-6 | AGOULD (#6, IND) | receptions | 6+ | $0.10 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-7 | AGOULD (#6, IND) | receptions | 7+ | $0.03 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-7 | AGOULD (#6, IND) | receptions | 7+ | $0.04 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-2 | AIOSIVAS (#80, CIN) | receptions | 2+ | $0.25 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-3 | AIOSIVAS (#80, CIN) | receptions | 3+ | $0.07 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-3 | AIOSIVAS (#80, CIN) | receptions | 3+ | $0.06 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-4 | AIOSIVAS (#80, CIN) | receptions | 4+ | $0.02 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-5 | AIOSIVAS (#80, CIN) | receptions | 5+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-1 | DBURKS (#80, IND) | receptions | 1+ | $0.50 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-2 | DBURKS (#80, IND) | receptions | 2+ | $0.17 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-3 | DBURKS (#80, IND) | receptions | 3+ | $0.03 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-2 | DBURKS (#80, IND) | receptions | 2+ | $0.18 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-3 | DBURKS (#80, IND) | receptions | 3+ | $0.06 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-4 | DBURKS (#80, IND) | receptions | 4+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-1 | DMEYERS (#81, CIN) | receptions | 1+ | $0.48 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-2 | DMEYERS (#81, CIN) | receptions | 2+ | $0.19 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-3 | DMEYERS (#81, CIN) | receptions | 3+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-4 | DMEYERS (#81, CIN) | receptions | 4+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-4 | JCHASE (#1, CIN) | receptions | 4+ | $0.82 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-5 | JCHASE (#1, CIN) | receptions | 5+ | $0.69 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-6 | JCHASE (#1, CIN) | receptions | 6+ | $0.48 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-7 | JCHASE (#1, CIN) | receptions | 7+ | $0.34 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-8 | JCHASE (#1, CIN) | receptions | 8+ | $0.21 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-9 | JCHASE (#1, CIN) | receptions | 9+ | $0.14 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-4 | JCHASE (#1, CIN) | receptions | 4+ | $0.83 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-5 | JCHASE (#1, CIN) | receptions | 5+ | $0.68 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-6 | JCHASE (#1, CIN) | receptions | 6+ | $0.51 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-7 | JCHASE (#1, CIN) | receptions | 7+ | $0.37 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-8 | JCHASE (#1, CIN) | receptions | 8+ | $0.25 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-9 | JCHASE (#1, CIN) | receptions | 9+ | $0.15 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-10 | JCHASE (#1, CIN) | receptions | 10+ | $0.08 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-11 | JCHASE (#1, CIN) | receptions | 11+ | $0.04 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-12 | JCHASE (#1, CIN) | receptions | 12+ | $0.02 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-13 | JCHASE (#1, CIN) | receptions | 13+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-14 | JCHASE (#1, CIN) | receptions | 14+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-2 | JENDRIES (#84, CIN) | receptions | 2+ | $0.66 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-2 | JENDRIES (#84, CIN) | receptions | 2+ | $0.64 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-3 | JENDRIES (#84, CIN) | receptions | 3+ | $0.30 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-4 | JENDRIES (#84, CIN) | receptions | 4+ | $0.09 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-5 | JENDRIES (#84, CIN) | receptions | 5+ | $0.02 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-4 | JENDRIES (#84, CIN) | receptions | 4+ | $0.11 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-5 | JENDRIES (#84, CIN) | receptions | 5+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-2 | JTAYLOR (#28, IND) | receptions | 2+ | $0.77 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-3 | JTAYLOR (#28, IND) | receptions | 3+ | $0.54 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-4 | JTAYLOR (#28, IND) | receptions | 4+ | $0.33 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-5 | JTAYLOR (#28, IND) | receptions | 5+ | $0.19 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-6 | JTAYLOR (#28, IND) | receptions | 6+ | $0.07 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-6 | JTAYLOR (#28, IND) | receptions | 6+ | $0.09 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-7 | JTAYLOR (#28, IND) | receptions | 7+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-8 | JTAYLOR (#28, IND) | receptions | 8+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-9 | JTAYLOR (#28, IND) | receptions | 9+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-2 | LTREADWELL (#13, IND) | receptions | 2+ | $0.62 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-3 | LTREADWELL (#13, IND) | receptions | 3+ | $0.37 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-2 | LTREADWELL (#13, IND) | receptions | 2+ | $0.61 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-3 | LTREADWELL (#13, IND) | receptions | 3+ | $0.36 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-4 | LTREADWELL (#13, IND) | receptions | 4+ | $0.18 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-5 | LTREADWELL (#13, IND) | receptions | 5+ | $0.08 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-6 | LTREADWELL (#13, IND) | receptions | 6+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-7 | LTREADWELL (#13, IND) | receptions | 7+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-8 | LTREADWELL (#13, IND) | receptions | 8+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-2 | MGESICKI (#88, CIN) | receptions | 2+ | $0.78 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-3 | MGESICKI (#88, CIN) | receptions | 3+ | $0.43 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-4 | MGESICKI (#88, CIN) | receptions | 4+ | $0.20 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-5 | MGESICKI (#88, CIN) | receptions | 5+ | $0.08 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-2 | MGESICKI (#88, CIN) | receptions | 2+ | $0.74 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-3 | MGESICKI (#88, CIN) | receptions | 3+ | $0.39 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-4 | MGESICKI (#88, CIN) | receptions | 4+ | $0.17 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-5 | MGESICKI (#88, CIN) | receptions | 5+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-6 | MGESICKI (#88, CIN) | receptions | 6+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-2 | SPERINE (#34, CIN) | receptions | 2+ | $0.72 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-3 | SPERINE (#34, CIN) | receptions | 3+ | $0.50 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-4 | SPERINE (#34, CIN) | receptions | 4+ | $0.28 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-5 | SPERINE (#34, CIN) | receptions | 5+ | $0.06 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-6 | SPERINE (#34, CIN) | receptions | 6+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-7 | SPERINE (#34, CIN) | receptions | 7+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-8 | SPERINE (#34, CIN) | receptions | 8+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-3 | THIGGINS (#5, CIN) | receptions | 3+ | $0.65 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-4 | THIGGINS (#5, CIN) | receptions | 4+ | $0.49 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-5 | THIGGINS (#5, CIN) | receptions | 5+ | $0.33 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-6 | THIGGINS (#5, CIN) | receptions | 6+ | $0.18 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-7 | THIGGINS (#5, CIN) | receptions | 7+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-8 | THIGGINS (#5, CIN) | receptions | 8+ | $0.04 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-2 | SPERINE (#34, CIN) | receptions | 2+ | $0.87 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-3 | SPERINE (#34, CIN) | receptions | 3+ | $0.63 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-4 | SPERINE (#34, CIN) | receptions | 4+ | $0.42 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-5 | SPERINE (#34, CIN) | receptions | 5+ | $0.16 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-6 | SPERINE (#34, CIN) | receptions | 6+ | $0.06 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-7 | SPERINE (#34, CIN) | receptions | 7+ | $0.01 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-8 | SPERINE (#34, CIN) | receptions | 8+ | $0.02 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-3 | THIGGINS (#5, CIN) | receptions | 3+ | $0.63 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-4 | THIGGINS (#5, CIN) | receptions | 4+ | $0.43 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-5 | THIGGINS (#5, CIN) | receptions | 5+ | $0.24 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-6 | THIGGINS (#5, CIN) | receptions | 6+ | $0.16 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-7 | THIGGINS (#5, CIN) | receptions | 7+ | $0.06 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-8 | THIGGINS (#5, CIN) | receptions | 8+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-9 | THIGGINS (#5, CIN) | receptions | 9+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-10 | THIGGINS (#5, CIN) | receptions | 10+ | $0.01 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-11 | THIGGINS (#5, CIN) | receptions | 11+ | $0.01 |
@@ -33061,7 +36589,7 @@ _No rows._
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-4 | TWARREN (#84, IND) | receptions | 4+ | $0.90 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-5 | TWARREN (#84, IND) | receptions | 5+ | $0.78 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-6 | TWARREN (#84, IND) | receptions | 6+ | $0.60 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-7 | TWARREN (#84, IND) | receptions | 7+ | $0.42 |
+| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-7 | TWARREN (#84, IND) | receptions | 7+ | $0.43 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-8 | TWARREN (#84, IND) | receptions | 8+ | $0.27 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-9 | TWARREN (#84, IND) | receptions | 9+ | $0.16 |
 | CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-10 | TWARREN (#84, IND) | receptions | 10+ | $0.10 |
@@ -33070,91 +36598,91 @@ _No rows._
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-15 | DBURKS (#80, IND) | receiving yards | 15+ | $0.23 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-20 | DBURKS (#80, IND) | receiving yards | 20+ | $0.17 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-25 | DBURKS (#80, IND) | receiving yards | 25+ | $0.11 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-30 | DBURKS (#80, IND) | receiving yards | 30+ | $0.08 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-30 | DBURKS (#80, IND) | receiving yards | 30+ | $0.09 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-40 | DBURKS (#80, IND) | receiving yards | 40+ | $0.03 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-50 | DBURKS (#80, IND) | receiving yards | 50+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | receiving yards | 10+ | $0.69 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-15 | SPERINE (#34, CIN) | receiving yards | 15+ | $0.57 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-20 | SPERINE (#34, CIN) | receiving yards | 20+ | $0.49 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-25 | SPERINE (#34, CIN) | receiving yards | 25+ | $0.35 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-30 | SPERINE (#34, CIN) | receiving yards | 30+ | $0.30 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-40 | SPERINE (#34, CIN) | receiving yards | 40+ | $0.16 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-50 | SPERINE (#34, CIN) | receiving yards | 50+ | $0.11 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | receiving yards | 10+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-15 | SPERINE (#34, CIN) | receiving yards | 15+ | $0.98 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-20 | SPERINE (#34, CIN) | receiving yards | 20+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-25 | SPERINE (#34, CIN) | receiving yards | 25+ | $0.96 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-30 | SPERINE (#34, CIN) | receiving yards | 30+ | $0.73 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-40 | SPERINE (#34, CIN) | receiving yards | 40+ | $0.52 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-50 | SPERINE (#34, CIN) | receiving yards | 50+ | $0.31 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-15 | TWARREN (#84, IND) | receiving yards | 15+ | $0.99 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-20 | TWARREN (#84, IND) | receiving yards | 20+ | $0.94 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-25 | TWARREN (#84, IND) | receiving yards | 25+ | $0.90 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-25 | TWARREN (#84, IND) | receiving yards | 25+ | $0.89 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-30 | TWARREN (#84, IND) | receiving yards | 30+ | $0.86 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-40 | TWARREN (#84, IND) | receiving yards | 40+ | $0.77 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-40 | TWARREN (#84, IND) | receiving yards | 40+ | $0.76 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-50 | TWARREN (#84, IND) | receiving yards | 50+ | $0.62 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-60 | TWARREN (#84, IND) | receiving yards | 60+ | $0.47 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-70 | TWARREN (#84, IND) | receiving yards | 70+ | $0.33 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-80 | TWARREN (#84, IND) | receiving yards | 80+ | $0.23 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-90 | TWARREN (#84, IND) | receiving yards | 90+ | $0.15 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-70 | TWARREN (#84, IND) | receiving yards | 70+ | $0.32 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-80 | TWARREN (#84, IND) | receiving yards | 80+ | $0.22 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-90 | TWARREN (#84, IND) | receiving yards | 90+ | $0.16 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-100 | TWARREN (#84, IND) | receiving yards | 100+ | $0.11 |
 | CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-110 | TWARREN (#84, IND) | receiving yards | 110+ | $0.07 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-120 | TWARREN (#84, IND) | receiving yards | 120+ | $0.04 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-6 | ARICHARDSON (#5, IND) | carries | 6+ | $0.88 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-9 | ARICHARDSON (#5, IND) | carries | 9+ | $0.65 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-12 | ARICHARDSON (#5, IND) | carries | 12+ | $0.36 |
+| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-120 | TWARREN (#84, IND) | receiving yards | 120+ | $0.03 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-6 | ARICHARDSON (#5, IND) | carries | 6+ | $0.93 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-9 | ARICHARDSON (#5, IND) | carries | 9+ | $0.66 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-12 | ARICHARDSON (#5, IND) | carries | 12+ | $0.28 |
 | CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-12 | JTAYLOR (#28, IND) | carries | 12+ | $0.80 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-15 | JTAYLOR (#28, IND) | carries | 15+ | $0.49 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-18 | JTAYLOR (#28, IND) | carries | 18+ | $0.28 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-3 | SMCGOWAN (#20, IND) | carries | 3+ | $0.82 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-6 | SMCGOWAN (#20, IND) | carries | 6+ | $0.25 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-9 | SMCGOWAN (#20, IND) | carries | 9+ | $0.00 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-15 | JTAYLOR (#28, IND) | carries | 15+ | $0.48 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-18 | JTAYLOR (#28, IND) | carries | 18+ | $0.25 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-3 | SMCGOWAN (#20, IND) | carries | 3+ | $0.86 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-6 | SMCGOWAN (#20, IND) | carries | 6+ | $0.43 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-9 | SMCGOWAN (#20, IND) | carries | 9+ | $0.09 |
 | CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-CINSPERINE34-4 | SPERINE (#34, CIN) | carries | 4+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-CINSPERINE34-7 | SPERINE (#34, CIN) | carries | 7+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | carries | 10+ | $0.89 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-CINSPERINE34-7 | SPERINE (#34, CIN) | carries | 7+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | carries | 10+ | $0.97 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-20 | ARICHARDSON (#5, IND) | rushing yards | 20+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-25 | ARICHARDSON (#5, IND) | rushing yards | 25+ | $0.96 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-25 | ARICHARDSON (#5, IND) | rushing yards | 25+ | $0.97 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-30 | ARICHARDSON (#5, IND) | rushing yards | 30+ | $0.94 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-40 | ARICHARDSON (#5, IND) | rushing yards | 40+ | $0.85 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-50 | ARICHARDSON (#5, IND) | rushing yards | 50+ | $0.71 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-60 | ARICHARDSON (#5, IND) | rushing yards | 60+ | $0.55 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-70 | ARICHARDSON (#5, IND) | rushing yards | 70+ | $0.39 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-40 | ARICHARDSON (#5, IND) | rushing yards | 40+ | $0.83 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-50 | ARICHARDSON (#5, IND) | rushing yards | 50+ | $0.70 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-60 | ARICHARDSON (#5, IND) | rushing yards | 60+ | $0.54 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-70 | ARICHARDSON (#5, IND) | rushing yards | 70+ | $0.38 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-80 | ARICHARDSON (#5, IND) | rushing yards | 80+ | $0.26 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-90 | ARICHARDSON (#5, IND) | rushing yards | 90+ | $0.18 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-90 | ARICHARDSON (#5, IND) | rushing yards | 90+ | $0.17 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-100 | ARICHARDSON (#5, IND) | rushing yards | 100+ | $0.11 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-10 | JBURROW (#9, CIN) | rushing yards | 10+ | $0.35 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-15 | JBURROW (#9, CIN) | rushing yards | 15+ | $0.23 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-20 | JBURROW (#9, CIN) | rushing yards | 20+ | $0.13 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-25 | JBURROW (#9, CIN) | rushing yards | 25+ | $0.09 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-30 | JBURROW (#9, CIN) | rushing yards | 30+ | $0.07 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-40 | JBURROW (#9, CIN) | rushing yards | 40+ | $0.03 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-10 | JBURROW (#9, CIN) | rushing yards | 10+ | $0.32 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-15 | JBURROW (#9, CIN) | rushing yards | 15+ | $0.19 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-20 | JBURROW (#9, CIN) | rushing yards | 20+ | $0.12 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-25 | JBURROW (#9, CIN) | rushing yards | 25+ | $0.08 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-30 | JBURROW (#9, CIN) | rushing yards | 30+ | $0.05 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-40 | JBURROW (#9, CIN) | rushing yards | 40+ | $0.02 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-40 | JTAYLOR (#28, IND) | rushing yards | 40+ | $0.87 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-50 | JTAYLOR (#28, IND) | rushing yards | 50+ | $0.76 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-60 | JTAYLOR (#28, IND) | rushing yards | 60+ | $0.63 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-70 | JTAYLOR (#28, IND) | rushing yards | 70+ | $0.51 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-80 | JTAYLOR (#28, IND) | rushing yards | 80+ | $0.37 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-90 | JTAYLOR (#28, IND) | rushing yards | 90+ | $0.25 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-100 | JTAYLOR (#28, IND) | rushing yards | 100+ | $0.20 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-60 | JTAYLOR (#28, IND) | rushing yards | 60+ | $0.62 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-70 | JTAYLOR (#28, IND) | rushing yards | 70+ | $0.48 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-80 | JTAYLOR (#28, IND) | rushing yards | 80+ | $0.36 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-90 | JTAYLOR (#28, IND) | rushing yards | 90+ | $0.24 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-100 | JTAYLOR (#28, IND) | rushing yards | 100+ | $0.18 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-110 | JTAYLOR (#28, IND) | rushing yards | 110+ | $0.13 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-120 | JTAYLOR (#28, IND) | rushing yards | 120+ | $0.07 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-120 | JTAYLOR (#28, IND) | rushing yards | 120+ | $0.06 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-130 | JTAYLOR (#28, IND) | rushing yards | 130+ | $0.04 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-140 | JTAYLOR (#28, IND) | rushing yards | 140+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-150 | JTAYLOR (#28, IND) | rushing yards | 150+ | $0.02 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-140 | JTAYLOR (#28, IND) | rushing yards | 140+ | $0.01 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-150 | JTAYLOR (#28, IND) | rushing yards | 150+ | $0.00 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-10 | SMCGOWAN (#20, IND) | rushing yards | 10+ | $0.77 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-15 | SMCGOWAN (#20, IND) | rushing yards | 15+ | $0.64 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-20 | SMCGOWAN (#20, IND) | rushing yards | 20+ | $0.52 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-15 | SMCGOWAN (#20, IND) | rushing yards | 15+ | $0.61 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-20 | SMCGOWAN (#20, IND) | rushing yards | 20+ | $0.50 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-25 | SMCGOWAN (#20, IND) | rushing yards | 25+ | $0.39 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-30 | SMCGOWAN (#20, IND) | rushing yards | 30+ | $0.30 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-30 | SMCGOWAN (#20, IND) | rushing yards | 30+ | $0.29 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-40 | SMCGOWAN (#20, IND) | rushing yards | 40+ | $0.17 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-50 | SMCGOWAN (#20, IND) | rushing yards | 50+ | $0.09 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-50 | SMCGOWAN (#20, IND) | rushing yards | 50+ | $0.10 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-60 | SMCGOWAN (#20, IND) | rushing yards | 60+ | $0.05 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-70 | SMCGOWAN (#20, IND) | rushing yards | 70+ | $0.02 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | rushing yards | 10+ | $0.99 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-15 | SPERINE (#34, CIN) | rushing yards | 15+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-20 | SPERINE (#34, CIN) | rushing yards | 20+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-25 | SPERINE (#34, CIN) | rushing yards | 25+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-20 | SPERINE (#34, CIN) | rushing yards | 20+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-25 | SPERINE (#34, CIN) | rushing yards | 25+ | $0.98 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-30 | SPERINE (#34, CIN) | rushing yards | 30+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-40 | SPERINE (#34, CIN) | rushing yards | 40+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-50 | SPERINE (#34, CIN) | rushing yards | 50+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-40 | SPERINE (#34, CIN) | rushing yards | 40+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-50 | SPERINE (#34, CIN) | rushing yards | 50+ | $0.98 |
 | CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-60 | SPERINE (#34, CIN) | rushing yards | 60+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-70 | SPERINE (#34, CIN) | rushing yards | 70+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-80 | SPERINE (#34, CIN) | rushing yards | 80+ | $0.94 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-90 | SPERINE (#34, CIN) | rushing yards | 90+ | $0.81 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-100 | SPERINE (#34, CIN) | rushing yards | 100+ | $0.83 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-110 | SPERINE (#34, CIN) | rushing yards | 110+ | $0.69 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-70 | SPERINE (#34, CIN) | rushing yards | 70+ | $0.99 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-80 | SPERINE (#34, CIN) | rushing yards | 80+ | $0.97 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-90 | SPERINE (#34, CIN) | rushing yards | 90+ | $0.96 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-100 | SPERINE (#34, CIN) | rushing yards | 100+ | $0.86 |
+| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-110 | SPERINE (#34, CIN) | rushing yards | 110+ | $0.83 |
 | DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-1 | CWILSON (#8, CHI) | threes | 1+ | $0.01 |
 | DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-2 | CWILSON (#8, CHI) | threes | 2+ | $0.01 |
 | DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-3 | CWILSON (#8, CHI) | threes | 3+ | $0.01 |
@@ -33241,7 +36769,7 @@ _No rows._
 | DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-4 | PREED (#7, DET) | assists | 4+ | $0.00 |
 | DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-6 | PREED (#7, DET) | assists | 6+ | $0.00 |
 | DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-2 | TJONES (#30, CHI) | assists | 2+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-4 | TJONES (#30, CHI) | assists | 4+ | $0.01 |
+| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-4 | TJONES (#30, CHI) | assists | 4+ | $0.02 |
 | DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-6 | TJONES (#30, CHI) | assists | 6+ | $0.01 |
 | DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-8 | TJONES (#30, CHI) | assists | 8+ | $0.01 |
 | DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETATHOMPSON9-1 | ATHOMPSON (#9, DET) | blocks | 1+ | $0.00 |
@@ -33251,7 +36779,7 @@ _No rows._
 | DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | blocks | 2+ | $0.00 |
 | DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-3 | JCOLLINS (#20, DET) | blocks | 3+ | $0.00 |
 | DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-1 | MBUZELIS (#14, CHI) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | blocks | 2+ | $0.02 |
+| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | blocks | 2+ | $0.00 |
 | DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-3 | MBUZELIS (#14, CHI) | blocks | 3+ | $0.00 |
 | DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-1 | NCLAXTON (#9, CHI) | blocks | 1+ | $0.00 |
 | DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-2 | NCLAXTON (#9, CHI) | blocks | 2+ | $0.00 |
@@ -33443,7 +36971,7 @@ _No rows._
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-5 | CBOOZER (#27, MEM) | threes | 5+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-1 | CCOWARD (#23, MEM) | threes | 1+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-2 | CCOWARD (#23, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-3 | CCOWARD (#23, MEM) | threes | 3+ | $0.05 |
+| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-3 | CCOWARD (#23, MEM) | threes | 3+ | $0.06 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | threes | 4+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-5 | CCOWARD (#23, MEM) | threes | 5+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-1 | CSPENCER (#24, MEM) | threes | 1+ | $0.00 |
@@ -33466,7 +36994,7 @@ _No rows._
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-3 | KMURRAY (#24, MEM) | threes | 3+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-4 | KMURRAY (#24, MEM) | threes | 4+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-1 | KSANDERS (#4, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | threes | 2+ | $0.00 |
+| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | threes | 2+ | $0.01 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-3 | KSANDERS (#4, LAC) | threes | 3+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-4 | KSANDERS (#4, LAC) | threes | 4+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-5 | KSANDERS (#4, LAC) | threes | 5+ | $0.00 |
@@ -33625,7 +37153,7 @@ _No rows._
 | MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-10 | CBOOZER (#27, MEM) | rebounds | 10+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | rebounds | 4+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-6 | CCOWARD (#23, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-8 | CCOWARD (#23, MEM) | rebounds | 8+ | $0.03 |
+| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-8 | CCOWARD (#23, MEM) | rebounds | 8+ | $0.05 |
 | MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-10 | CCOWARD (#23, MEM) | rebounds | 10+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-12 | CCOWARD (#23, MEM) | rebounds | 12+ | $0.00 |
 | MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-2 | CSPENCER (#24, MEM) | rebounds | 2+ | $0.00 |
@@ -33955,7 +37483,7 @@ _No rows._
 | TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-5 | IQUICKLEY (#5, TOR) | threes | 5+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-6 | IQUICKLEY (#5, TOR) | threes | 6+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-1 | JSHEAD (#1, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | threes | 2+ | $0.00 |
+| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | threes | 2+ | $0.01 |
 | TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-3 | JSHEAD (#1, TOR) | threes | 3+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-4 | JSHEAD (#1, TOR) | threes | 4+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-5 | JSHEAD (#1, TOR) | threes | 5+ | $0.00 |
@@ -34158,7 +37686,7 @@ _No rows._
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-8 | KPORTER (#7, ORL) | rebounds | 8+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-4 | NVUCEVIC (#9, ORL) | rebounds | 4+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-6 | NVUCEVIC (#9, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-8 | NVUCEVIC (#9, ORL) | rebounds | 8+ | $0.00 |
+| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-8 | NVUCEVIC (#9, ORL) | rebounds | 8+ | $0.01 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-10 | NVUCEVIC (#9, ORL) | rebounds | 10+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-12 | NVUCEVIC (#9, ORL) | rebounds | 12+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | rebounds | 2+ | $0.00 |
@@ -34166,7 +37694,7 @@ _No rows._
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-6 | RBARRETT (#9, TOR) | rebounds | 6+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-8 | RBARRETT (#9, TOR) | rebounds | 8+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | rebounds | 4+ | $0.00 |
+| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | rebounds | 4+ | $0.01 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-6 | TDASILVA (#23, ORL) | rebounds | 6+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-8 | TDASILVA (#23, ORL) | rebounds | 8+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-4 | WCARTER (#34, ORL) | rebounds | 4+ | $0.00 |
@@ -34201,6 +37729,258 @@ _No rows._
 | TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | steals | 2+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLTDASILVA23-1 | TDASILVA (#23, ORL) | steals | 1+ | $0.00 |
 | TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | steals | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-ARICBECK19-16 | CBECK (#19, ARI) | completions | 16+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-ARICBECK19-21 | CBECK (#19, ARI) | completions | 21+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-ARICBECK19-26 | CBECK (#19, ARI) | completions | 26+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-NOSRATTLER2-18 | SRATTLER (#2, NO) | completions | 18+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-NOSRATTLER2-23 | SRATTLER (#2, NO) | completions | 23+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-NOSRATTLER2-28 | SRATTLER (#2, NO) | completions | 28+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-1 | CBECK (#19, ARI) | passing touchdowns | 1+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-2 | CBECK (#19, ARI) | passing touchdowns | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-3 | CBECK (#19, ARI) | passing touchdowns | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-4 | CBECK (#19, ARI) | passing touchdowns | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-1 | SRATTLER (#2, NO) | passing touchdowns | 1+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-2 | SRATTLER (#2, NO) | passing touchdowns | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-3 | SRATTLER (#2, NO) | passing touchdowns | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-4 | SRATTLER (#2, NO) | passing touchdowns | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-5 | SRATTLER (#2, NO) | passing touchdowns | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-125 | CBECK (#19, ARI) | passing yards | 125+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-150 | CBECK (#19, ARI) | passing yards | 150+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-175 | CBECK (#19, ARI) | passing yards | 175+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-200 | CBECK (#19, ARI) | passing yards | 200+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-225 | CBECK (#19, ARI) | passing yards | 225+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-250 | CBECK (#19, ARI) | passing yards | 250+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-275 | CBECK (#19, ARI) | passing yards | 275+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-300 | CBECK (#19, ARI) | passing yards | 300+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-325 | CBECK (#19, ARI) | passing yards | 325+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-350 | CBECK (#19, ARI) | passing yards | 350+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-175 | SRATTLER (#2, NO) | passing yards | 175+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-200 | SRATTLER (#2, NO) | passing yards | 200+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-225 | SRATTLER (#2, NO) | passing yards | 225+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-250 | SRATTLER (#2, NO) | passing yards | 250+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-275 | SRATTLER (#2, NO) | passing yards | 275+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-300 | SRATTLER (#2, NO) | passing yards | 300+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-325 | SRATTLER (#2, NO) | passing yards | 325+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-350 | SRATTLER (#2, NO) | passing yards | 350+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-375 | SRATTLER (#2, NO) | passing yards | 375+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-3 | COLAVE (#12, NO) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-4 | COLAVE (#12, NO) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-5 | COLAVE (#12, NO) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-6 | COLAVE (#12, NO) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-7 | COLAVE (#12, NO) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-8 | COLAVE (#12, NO) | receptions | 8+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-9 | COLAVE (#12, NO) | receptions | 9+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-10 | COLAVE (#12, NO) | receptions | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-11 | COLAVE (#12, NO) | receptions | 11+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-2 | DVELE (#14, NO) | receptions | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-3 | DVELE (#14, NO) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-4 | DVELE (#14, NO) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-5 | DVELE (#14, NO) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-6 | DVELE (#14, NO) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-7 | DVELE (#14, NO) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-3 | HWALLACE (#30, ARI) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-4 | HWALLACE (#30, ARI) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-5 | HWALLACE (#30, ARI) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-6 | HWALLACE (#30, ARI) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-7 | HWALLACE (#30, ARI) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-8 | HWALLACE (#30, ARI) | receptions | 8+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-9 | HWALLACE (#30, ARI) | receptions | 9+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-10 | HWALLACE (#30, ARI) | receptions | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-11 | HWALLACE (#30, ARI) | receptions | 11+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-12 | HWALLACE (#30, ARI) | receptions | 12+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-2 | JJOHNSON (#83, NO) | receptions | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-3 | JJOHNSON (#83, NO) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-4 | JJOHNSON (#83, NO) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-5 | JJOHNSON (#83, NO) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-6 | JJOHNSON (#83, NO) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-7 | JJOHNSON (#83, NO) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-8 | JJOHNSON (#83, NO) | receptions | 8+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-9 | JJOHNSON (#83, NO) | receptions | 9+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-2 | JTYSON (#0, NO) | receptions | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-3 | JTYSON (#0, NO) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-4 | JTYSON (#0, NO) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-5 | JTYSON (#0, NO) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-6 | JTYSON (#0, NO) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-7 | JTYSON (#0, NO) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-8 | JTYSON (#0, NO) | receptions | 8+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-9 | JTYSON (#0, NO) | receptions | 9+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-2 | RVIRGIL (#82, ARI) | receptions | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-3 | RVIRGIL (#82, ARI) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-4 | RVIRGIL (#82, ARI) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-5 | RVIRGIL (#82, ARI) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-6 | RVIRGIL (#82, ARI) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-7 | RVIRGIL (#82, ARI) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-2 | SFEHOKO (#80, ARI) | receptions | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-3 | SFEHOKO (#80, ARI) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-4 | SFEHOKO (#80, ARI) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-5 | SFEHOKO (#80, ARI) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-6 | SFEHOKO (#80, ARI) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-2 | TETIENNE (#3, NO) | receptions | 2+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-3 | TETIENNE (#3, NO) | receptions | 3+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-4 | TETIENNE (#3, NO) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-5 | TETIENNE (#3, NO) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-6 | TETIENNE (#3, NO) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-7 | TETIENNE (#3, NO) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-4 | TMCBRIDE (#85, ARI) | receptions | 4+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-5 | TMCBRIDE (#85, ARI) | receptions | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-6 | TMCBRIDE (#85, ARI) | receptions | 6+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-7 | TMCBRIDE (#85, ARI) | receptions | 7+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-8 | TMCBRIDE (#85, ARI) | receptions | 8+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-9 | TMCBRIDE (#85, ARI) | receptions | 9+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-10 | TMCBRIDE (#85, ARI) | receptions | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-11 | TMCBRIDE (#85, ARI) | receptions | 11+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-12 | TMCBRIDE (#85, ARI) | receptions | 12+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-13 | TMCBRIDE (#85, ARI) | receptions | 13+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-14 | TMCBRIDE (#85, ARI) | receptions | 14+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-30 | COLAVE (#12, NO) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-40 | COLAVE (#12, NO) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-50 | COLAVE (#12, NO) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-60 | COLAVE (#12, NO) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-70 | COLAVE (#12, NO) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-80 | COLAVE (#12, NO) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-90 | COLAVE (#12, NO) | receiving yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-100 | COLAVE (#12, NO) | receiving yards | 100+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-110 | COLAVE (#12, NO) | receiving yards | 110+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-120 | COLAVE (#12, NO) | receiving yards | 120+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-130 | COLAVE (#12, NO) | receiving yards | 130+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-140 | COLAVE (#12, NO) | receiving yards | 140+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-150 | COLAVE (#12, NO) | receiving yards | 150+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-10 | DVELE (#14, NO) | receiving yards | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-15 | DVELE (#14, NO) | receiving yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-20 | DVELE (#14, NO) | receiving yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-25 | DVELE (#14, NO) | receiving yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-30 | DVELE (#14, NO) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-40 | DVELE (#14, NO) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-50 | DVELE (#14, NO) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-60 | DVELE (#14, NO) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-70 | DVELE (#14, NO) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-80 | DVELE (#14, NO) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-90 | DVELE (#14, NO) | receiving yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-20 | HWALLACE (#30, ARI) | receiving yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-25 | HWALLACE (#30, ARI) | receiving yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-30 | HWALLACE (#30, ARI) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-40 | HWALLACE (#30, ARI) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-50 | HWALLACE (#30, ARI) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-60 | HWALLACE (#30, ARI) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-70 | HWALLACE (#30, ARI) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-80 | HWALLACE (#30, ARI) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-90 | HWALLACE (#30, ARI) | receiving yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-100 | HWALLACE (#30, ARI) | receiving yards | 100+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-110 | HWALLACE (#30, ARI) | receiving yards | 110+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-120 | HWALLACE (#30, ARI) | receiving yards | 120+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-10 | JJOHNSON (#83, NO) | receiving yards | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-15 | JJOHNSON (#83, NO) | receiving yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-20 | JJOHNSON (#83, NO) | receiving yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-25 | JJOHNSON (#83, NO) | receiving yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-30 | JJOHNSON (#83, NO) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-40 | JJOHNSON (#83, NO) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-50 | JJOHNSON (#83, NO) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-60 | JJOHNSON (#83, NO) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-70 | JJOHNSON (#83, NO) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-80 | JJOHNSON (#83, NO) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-90 | JJOHNSON (#83, NO) | receiving yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-15 | JTYSON (#0, NO) | receiving yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-20 | JTYSON (#0, NO) | receiving yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-25 | JTYSON (#0, NO) | receiving yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-30 | JTYSON (#0, NO) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-40 | JTYSON (#0, NO) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-50 | JTYSON (#0, NO) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-60 | JTYSON (#0, NO) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-70 | JTYSON (#0, NO) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-80 | JTYSON (#0, NO) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-90 | JTYSON (#0, NO) | receiving yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-100 | JTYSON (#0, NO) | receiving yards | 100+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-10 | RVIRGIL (#82, ARI) | receiving yards | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-15 | RVIRGIL (#82, ARI) | receiving yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-20 | RVIRGIL (#82, ARI) | receiving yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-25 | RVIRGIL (#82, ARI) | receiving yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-30 | RVIRGIL (#82, ARI) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-40 | RVIRGIL (#82, ARI) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-50 | RVIRGIL (#82, ARI) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-60 | RVIRGIL (#82, ARI) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-70 | RVIRGIL (#82, ARI) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-80 | RVIRGIL (#82, ARI) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-90 | RVIRGIL (#82, ARI) | receiving yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-10 | SFEHOKO (#80, ARI) | receiving yards | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-15 | SFEHOKO (#80, ARI) | receiving yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-20 | SFEHOKO (#80, ARI) | receiving yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-25 | SFEHOKO (#80, ARI) | receiving yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-30 | SFEHOKO (#80, ARI) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-40 | SFEHOKO (#80, ARI) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-50 | SFEHOKO (#80, ARI) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-60 | SFEHOKO (#80, ARI) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-70 | SFEHOKO (#80, ARI) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-80 | SFEHOKO (#80, ARI) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-10 | TETIENNE (#3, NO) | receiving yards | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-15 | TETIENNE (#3, NO) | receiving yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-20 | TETIENNE (#3, NO) | receiving yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-25 | TETIENNE (#3, NO) | receiving yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-30 | TETIENNE (#3, NO) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-40 | TETIENNE (#3, NO) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-50 | TETIENNE (#3, NO) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-60 | TETIENNE (#3, NO) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-30 | TMCBRIDE (#85, ARI) | receiving yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-40 | TMCBRIDE (#85, ARI) | receiving yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-50 | TMCBRIDE (#85, ARI) | receiving yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-60 | TMCBRIDE (#85, ARI) | receiving yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-70 | TMCBRIDE (#85, ARI) | receiving yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-80 | TMCBRIDE (#85, ARI) | receiving yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-90 | TMCBRIDE (#85, ARI) | receiving yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-100 | TMCBRIDE (#85, ARI) | receiving yards | 100+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-110 | TMCBRIDE (#85, ARI) | receiving yards | 110+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-120 | TMCBRIDE (#85, ARI) | receiving yards | 120+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-130 | TMCBRIDE (#85, ARI) | receiving yards | 130+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-140 | TMCBRIDE (#85, ARI) | receiving yards | 140+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOAESTIME30-5 | AESTIME (#30, NO) | carries | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOAESTIME30-8 | AESTIME (#30, NO) | carries | 8+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOAESTIME30-11 | AESTIME (#30, NO) | carries | 11+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOTETIENNE3-10 | TETIENNE (#3, NO) | carries | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOTETIENNE3-13 | TETIENNE (#3, NO) | carries | 13+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOTETIENNE3-16 | TETIENNE (#3, NO) | carries | 16+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-15 | AESTIME (#30, NO) | rushing yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-20 | AESTIME (#30, NO) | rushing yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-25 | AESTIME (#30, NO) | rushing yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-30 | AESTIME (#30, NO) | rushing yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-40 | AESTIME (#30, NO) | rushing yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-50 | AESTIME (#30, NO) | rushing yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-60 | AESTIME (#30, NO) | rushing yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-70 | AESTIME (#30, NO) | rushing yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-80 | AESTIME (#30, NO) | rushing yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-5 | CBECK (#19, ARI) | rushing yards | 5+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-10 | CBECK (#19, ARI) | rushing yards | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-15 | CBECK (#19, ARI) | rushing yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-20 | CBECK (#19, ARI) | rushing yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-25 | CBECK (#19, ARI) | rushing yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-30 | CBECK (#19, ARI) | rushing yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-15 | JLOVE (#4, ARI) | rushing yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-20 | JLOVE (#4, ARI) | rushing yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-25 | JLOVE (#4, ARI) | rushing yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-30 | JLOVE (#4, ARI) | rushing yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-40 | JLOVE (#4, ARI) | rushing yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-50 | JLOVE (#4, ARI) | rushing yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-60 | JLOVE (#4, ARI) | rushing yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-70 | JLOVE (#4, ARI) | rushing yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-80 | JLOVE (#4, ARI) | rushing yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-90 | JLOVE (#4, ARI) | rushing yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-10 | SRATTLER (#2, NO) | rushing yards | 10+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-15 | SRATTLER (#2, NO) | rushing yards | 15+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-20 | SRATTLER (#2, NO) | rushing yards | 20+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-25 | SRATTLER (#2, NO) | rushing yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-30 | SRATTLER (#2, NO) | rushing yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-40 | SRATTLER (#2, NO) | rushing yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-50 | SRATTLER (#2, NO) | rushing yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-60 | SRATTLER (#2, NO) | rushing yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-25 | TETIENNE (#3, NO) | rushing yards | 25+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-30 | TETIENNE (#3, NO) | rushing yards | 30+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-40 | TETIENNE (#3, NO) | rushing yards | 40+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-50 | TETIENNE (#3, NO) | rushing yards | 50+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-60 | TETIENNE (#3, NO) | rushing yards | 60+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-70 | TETIENNE (#3, NO) | rushing yards | 70+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-80 | TETIENNE (#3, NO) | rushing yards | 80+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-90 | TETIENNE (#3, NO) | rushing yards | 90+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-100 | TETIENNE (#3, NO) | rushing yards | 100+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-110 | TETIENNE (#3, NO) | rushing yards | 110+ | $0.00 |
+| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-120 | TETIENNE (#3, NO) | rushing yards | 120+ | $0.00 |
 | CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-CARBYOUNG9-16 | BYOUNG (#9, CAR) | completions | 16+ | $0.00 |
 | CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-CARBYOUNG9-21 | BYOUNG (#9, CAR) | completions | 21+ | $0.00 |
 | CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-CARBYOUNG9-26 | BYOUNG (#9, CAR) | completions | 26+ | $0.00 |
@@ -34879,6 +38659,1063 @@ _No rows._
 | LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-130 | OHAMPTON (#8, LAC) | rushing yards | 130+ | $0.00 |
 | LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-140 | OHAMPTON (#8, LAC) | rushing yards | 140+ | $0.00 |
 | LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-150 | OHAMPTON (#8, LAC) | rushing yards | 150+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSCOMP-26DEC27NENYJ-NYJGSMITH7-15 | GSMITH (#7, NYJ) | completions | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSCOMP-26DEC27NENYJ-NYJGSMITH7-20 | GSMITH (#7, NYJ) | completions | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSCOMP-26DEC27NENYJ-NYJGSMITH7-25 | GSMITH (#7, NYJ) | completions | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-1 | GSMITH (#7, NYJ) | passing touchdowns | 1+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-2 | GSMITH (#7, NYJ) | passing touchdowns | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-3 | GSMITH (#7, NYJ) | passing touchdowns | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-4 | GSMITH (#7, NYJ) | passing touchdowns | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-1 | TDEVITO (#16, NE) | passing touchdowns | 1+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-2 | TDEVITO (#16, NE) | passing touchdowns | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-3 | TDEVITO (#16, NE) | passing touchdowns | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-4 | TDEVITO (#16, NE) | passing touchdowns | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-150 | GSMITH (#7, NYJ) | passing yards | 150+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-175 | GSMITH (#7, NYJ) | passing yards | 175+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-200 | GSMITH (#7, NYJ) | passing yards | 200+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-225 | GSMITH (#7, NYJ) | passing yards | 225+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-250 | GSMITH (#7, NYJ) | passing yards | 250+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-275 | GSMITH (#7, NYJ) | passing yards | 275+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-300 | GSMITH (#7, NYJ) | passing yards | 300+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-325 | GSMITH (#7, NYJ) | passing yards | 325+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-350 | GSMITH (#7, NYJ) | passing yards | 350+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-125 | TDEVITO (#16, NE) | passing yards | 125+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-150 | TDEVITO (#16, NE) | passing yards | 150+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-175 | TDEVITO (#16, NE) | passing yards | 175+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-200 | TDEVITO (#16, NE) | passing yards | 200+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-225 | TDEVITO (#16, NE) | passing yards | 225+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-250 | TDEVITO (#16, NE) | passing yards | 250+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-275 | TDEVITO (#16, NE) | passing yards | 275+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-300 | TDEVITO (#16, NE) | passing yards | 300+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-2 | AMITCHELL (#15, NYJ) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-3 | AMITCHELL (#15, NYJ) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-4 | AMITCHELL (#15, NYJ) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-5 | AMITCHELL (#15, NYJ) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-6 | AMITCHELL (#15, NYJ) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-7 | AMITCHELL (#15, NYJ) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-2 | BALLEN (#0, NYJ) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-3 | BALLEN (#0, NYJ) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-4 | BALLEN (#0, NYJ) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-5 | BALLEN (#0, NYJ) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-2 | BHALL (#20, NYJ) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-3 | BHALL (#20, NYJ) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-4 | BHALL (#20, NYJ) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-5 | BHALL (#20, NYJ) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-6 | BHALL (#20, NYJ) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-7 | BHALL (#20, NYJ) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-2 | DDOUGLAS (#3, NE) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-3 | DDOUGLAS (#3, NE) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-4 | DDOUGLAS (#3, NE) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-5 | DDOUGLAS (#3, NE) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-6 | DDOUGLAS (#3, NE) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-7 | DDOUGLAS (#3, NE) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-2 | ERARIDON (#82, NE) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-3 | ERARIDON (#82, NE) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-4 | ERARIDON (#82, NE) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-5 | ERARIDON (#82, NE) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-6 | ERARIDON (#82, NE) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-7 | ERARIDON (#82, NE) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-2 | GWILSON (#5, NYJ) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-3 | GWILSON (#5, NYJ) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-4 | GWILSON (#5, NYJ) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-5 | GWILSON (#5, NYJ) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-6 | GWILSON (#5, NYJ) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-7 | GWILSON (#5, NYJ) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-8 | GWILSON (#5, NYJ) | receptions | 8+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-9 | GWILSON (#5, NYJ) | receptions | 9+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-10 | GWILSON (#5, NYJ) | receptions | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-11 | GWILSON (#5, NYJ) | receptions | 11+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-2 | HHENRY (#85, NE) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-3 | HHENRY (#85, NE) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-4 | HHENRY (#85, NE) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-5 | HHENRY (#85, NE) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-6 | HHENRY (#85, NE) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-7 | HHENRY (#85, NE) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-8 | HHENRY (#85, NE) | receptions | 8+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-2 | KSADIQ (#16, NYJ) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-3 | KSADIQ (#16, NYJ) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-4 | KSADIQ (#16, NYJ) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-5 | KSADIQ (#16, NYJ) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-6 | KSADIQ (#16, NYJ) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-7 | KSADIQ (#16, NYJ) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-2 | MHOLLINS (#13, NE) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-3 | MHOLLINS (#13, NE) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-4 | MHOLLINS (#13, NE) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-5 | MHOLLINS (#13, NE) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-6 | MHOLLINS (#13, NE) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-7 | MHOLLINS (#13, NE) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-8 | MHOLLINS (#13, NE) | receptions | 8+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-9 | MHOLLINS (#13, NE) | receptions | 9+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-2 | MTAYLOR (#85, NYJ) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-3 | MTAYLOR (#85, NYJ) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-4 | MTAYLOR (#85, NYJ) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-5 | MTAYLOR (#85, NYJ) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-6 | MTAYLOR (#85, NYJ) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-7 | MTAYLOR (#85, NYJ) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-8 | MTAYLOR (#85, NYJ) | receptions | 8+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-2 | OCOOPER (#11, NYJ) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-3 | OCOOPER (#11, NYJ) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-4 | OCOOPER (#11, NYJ) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-5 | OCOOPER (#11, NYJ) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-6 | OCOOPER (#11, NYJ) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-7 | OCOOPER (#11, NYJ) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-2 | RDOUBS (#87, NE) | receptions | 2+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-3 | RDOUBS (#87, NE) | receptions | 3+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-4 | RDOUBS (#87, NE) | receptions | 4+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-5 | RDOUBS (#87, NE) | receptions | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-6 | RDOUBS (#87, NE) | receptions | 6+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-7 | RDOUBS (#87, NE) | receptions | 7+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-10 | AMITCHELL (#15, NYJ) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-15 | AMITCHELL (#15, NYJ) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-20 | AMITCHELL (#15, NYJ) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-25 | AMITCHELL (#15, NYJ) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-30 | AMITCHELL (#15, NYJ) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-40 | AMITCHELL (#15, NYJ) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-50 | AMITCHELL (#15, NYJ) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-60 | AMITCHELL (#15, NYJ) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-70 | AMITCHELL (#15, NYJ) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-80 | AMITCHELL (#15, NYJ) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-90 | AMITCHELL (#15, NYJ) | receiving yards | 90+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-100 | AMITCHELL (#15, NYJ) | receiving yards | 100+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-10 | BALLEN (#0, NYJ) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-15 | BALLEN (#0, NYJ) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-20 | BALLEN (#0, NYJ) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-25 | BALLEN (#0, NYJ) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-30 | BALLEN (#0, NYJ) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-40 | BALLEN (#0, NYJ) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-10 | BHALL (#20, NYJ) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-15 | BHALL (#20, NYJ) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-20 | BHALL (#20, NYJ) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-25 | BHALL (#20, NYJ) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-30 | BHALL (#20, NYJ) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-40 | BHALL (#20, NYJ) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-50 | BHALL (#20, NYJ) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-60 | BHALL (#20, NYJ) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-70 | BHALL (#20, NYJ) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-10 | DDOUGLAS (#3, NE) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-15 | DDOUGLAS (#3, NE) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-20 | DDOUGLAS (#3, NE) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-25 | DDOUGLAS (#3, NE) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-30 | DDOUGLAS (#3, NE) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-40 | DDOUGLAS (#3, NE) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-50 | DDOUGLAS (#3, NE) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-60 | DDOUGLAS (#3, NE) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-70 | DDOUGLAS (#3, NE) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-80 | DDOUGLAS (#3, NE) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-10 | ERARIDON (#82, NE) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-15 | ERARIDON (#82, NE) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-20 | ERARIDON (#82, NE) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-25 | ERARIDON (#82, NE) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-30 | ERARIDON (#82, NE) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-40 | ERARIDON (#82, NE) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-50 | ERARIDON (#82, NE) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-60 | ERARIDON (#82, NE) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-70 | ERARIDON (#82, NE) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-80 | ERARIDON (#82, NE) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-25 | GWILSON (#5, NYJ) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-30 | GWILSON (#5, NYJ) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-40 | GWILSON (#5, NYJ) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-50 | GWILSON (#5, NYJ) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-60 | GWILSON (#5, NYJ) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-70 | GWILSON (#5, NYJ) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-80 | GWILSON (#5, NYJ) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-90 | GWILSON (#5, NYJ) | receiving yards | 90+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-100 | GWILSON (#5, NYJ) | receiving yards | 100+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-110 | GWILSON (#5, NYJ) | receiving yards | 110+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-120 | GWILSON (#5, NYJ) | receiving yards | 120+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-130 | GWILSON (#5, NYJ) | receiving yards | 130+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-10 | HHENRY (#85, NE) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-15 | HHENRY (#85, NE) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-20 | HHENRY (#85, NE) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-25 | HHENRY (#85, NE) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-30 | HHENRY (#85, NE) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-40 | HHENRY (#85, NE) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-50 | HHENRY (#85, NE) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-60 | HHENRY (#85, NE) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-70 | HHENRY (#85, NE) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-80 | HHENRY (#85, NE) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-90 | HHENRY (#85, NE) | receiving yards | 90+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-10 | KSADIQ (#16, NYJ) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-15 | KSADIQ (#16, NYJ) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-20 | KSADIQ (#16, NYJ) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-25 | KSADIQ (#16, NYJ) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-30 | KSADIQ (#16, NYJ) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-40 | KSADIQ (#16, NYJ) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-50 | KSADIQ (#16, NYJ) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-60 | KSADIQ (#16, NYJ) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-70 | KSADIQ (#16, NYJ) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-10 | MHOLLINS (#13, NE) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-15 | MHOLLINS (#13, NE) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-20 | MHOLLINS (#13, NE) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-25 | MHOLLINS (#13, NE) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-30 | MHOLLINS (#13, NE) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-40 | MHOLLINS (#13, NE) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-50 | MHOLLINS (#13, NE) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-60 | MHOLLINS (#13, NE) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-70 | MHOLLINS (#13, NE) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-80 | MHOLLINS (#13, NE) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-90 | MHOLLINS (#13, NE) | receiving yards | 90+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-10 | MTAYLOR (#85, NYJ) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-15 | MTAYLOR (#85, NYJ) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-20 | MTAYLOR (#85, NYJ) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-25 | MTAYLOR (#85, NYJ) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-30 | MTAYLOR (#85, NYJ) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-40 | MTAYLOR (#85, NYJ) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-50 | MTAYLOR (#85, NYJ) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-60 | MTAYLOR (#85, NYJ) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-70 | MTAYLOR (#85, NYJ) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-10 | OCOOPER (#11, NYJ) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-15 | OCOOPER (#11, NYJ) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-20 | OCOOPER (#11, NYJ) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-25 | OCOOPER (#11, NYJ) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-30 | OCOOPER (#11, NYJ) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-40 | OCOOPER (#11, NYJ) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-50 | OCOOPER (#11, NYJ) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-60 | OCOOPER (#11, NYJ) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-70 | OCOOPER (#11, NYJ) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-80 | OCOOPER (#11, NYJ) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-90 | OCOOPER (#11, NYJ) | receiving yards | 90+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-10 | RDOUBS (#87, NE) | receiving yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-15 | RDOUBS (#87, NE) | receiving yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-20 | RDOUBS (#87, NE) | receiving yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-25 | RDOUBS (#87, NE) | receiving yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-30 | RDOUBS (#87, NE) | receiving yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-40 | RDOUBS (#87, NE) | receiving yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-50 | RDOUBS (#87, NE) | receiving yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-60 | RDOUBS (#87, NE) | receiving yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-70 | RDOUBS (#87, NE) | receiving yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-80 | RDOUBS (#87, NE) | receiving yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBALLEN0-12 | BALLEN (#0, NYJ) | carries | 12+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBALLEN0-15 | BALLEN (#0, NYJ) | carries | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBALLEN0-18 | BALLEN (#0, NYJ) | carries | 18+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBHALL20-9 | BHALL (#20, NYJ) | carries | 9+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBHALL20-12 | BHALL (#20, NYJ) | carries | 12+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBHALL20-15 | BHALL (#20, NYJ) | carries | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-30 | BALLEN (#0, NYJ) | rushing yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-40 | BALLEN (#0, NYJ) | rushing yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-50 | BALLEN (#0, NYJ) | rushing yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-60 | BALLEN (#0, NYJ) | rushing yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-70 | BALLEN (#0, NYJ) | rushing yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-80 | BALLEN (#0, NYJ) | rushing yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-90 | BALLEN (#0, NYJ) | rushing yards | 90+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-100 | BALLEN (#0, NYJ) | rushing yards | 100+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-110 | BALLEN (#0, NYJ) | rushing yards | 110+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-120 | BALLEN (#0, NYJ) | rushing yards | 120+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-130 | BALLEN (#0, NYJ) | rushing yards | 130+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-20 | BHALL (#20, NYJ) | rushing yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-25 | BHALL (#20, NYJ) | rushing yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-30 | BHALL (#20, NYJ) | rushing yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-40 | BHALL (#20, NYJ) | rushing yards | 40+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-50 | BHALL (#20, NYJ) | rushing yards | 50+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-60 | BHALL (#20, NYJ) | rushing yards | 60+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-70 | BHALL (#20, NYJ) | rushing yards | 70+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-80 | BHALL (#20, NYJ) | rushing yards | 80+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-90 | BHALL (#20, NYJ) | rushing yards | 90+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-100 | BHALL (#20, NYJ) | rushing yards | 100+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-5 | GSMITH (#7, NYJ) | rushing yards | 5+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-10 | GSMITH (#7, NYJ) | rushing yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-15 | GSMITH (#7, NYJ) | rushing yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-20 | GSMITH (#7, NYJ) | rushing yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-25 | GSMITH (#7, NYJ) | rushing yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-30 | GSMITH (#7, NYJ) | rushing yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-10 | TDEVITO (#16, NE) | rushing yards | 10+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-15 | TDEVITO (#16, NE) | rushing yards | 15+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-20 | TDEVITO (#16, NE) | rushing yards | 20+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-25 | TDEVITO (#16, NE) | rushing yards | 25+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-30 | TDEVITO (#16, NE) | rushing yards | 30+ | $0.00 |
+| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-40 | TDEVITO (#16, NE) | rushing yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-SFBPURDY13-18 | BPURDY (#13, SF) | completions | 18+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-SFBPURDY13-23 | BPURDY (#13, SF) | completions | 23+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-SFBPURDY13-28 | BPURDY (#13, SF) | completions | 28+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-KCPMAHOMES15-18 | PMAHOMES (#15, KC) | completions | 18+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-KCPMAHOMES15-23 | PMAHOMES (#15, KC) | completions | 23+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-KCPMAHOMES15-28 | PMAHOMES (#15, KC) | completions | 28+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-1 | BPURDY (#13, SF) | passing touchdowns | 1+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-2 | BPURDY (#13, SF) | passing touchdowns | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-3 | BPURDY (#13, SF) | passing touchdowns | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-4 | BPURDY (#13, SF) | passing touchdowns | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-5 | BPURDY (#13, SF) | passing touchdowns | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-1 | PMAHOMES (#15, KC) | passing touchdowns | 1+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-2 | PMAHOMES (#15, KC) | passing touchdowns | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-3 | PMAHOMES (#15, KC) | passing touchdowns | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-4 | PMAHOMES (#15, KC) | passing touchdowns | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-175 | BPURDY (#13, SF) | passing yards | 175+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-200 | BPURDY (#13, SF) | passing yards | 200+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-225 | BPURDY (#13, SF) | passing yards | 225+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-250 | BPURDY (#13, SF) | passing yards | 250+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-275 | BPURDY (#13, SF) | passing yards | 275+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-300 | BPURDY (#13, SF) | passing yards | 300+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-325 | BPURDY (#13, SF) | passing yards | 325+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-350 | BPURDY (#13, SF) | passing yards | 350+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-375 | BPURDY (#13, SF) | passing yards | 375+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-400 | BPURDY (#13, SF) | passing yards | 400+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-175 | PMAHOMES (#15, KC) | passing yards | 175+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-200 | PMAHOMES (#15, KC) | passing yards | 200+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-225 | PMAHOMES (#15, KC) | passing yards | 225+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-250 | PMAHOMES (#15, KC) | passing yards | 250+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-275 | PMAHOMES (#15, KC) | passing yards | 275+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-300 | PMAHOMES (#15, KC) | passing yards | 300+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-325 | PMAHOMES (#15, KC) | passing yards | 325+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-350 | PMAHOMES (#15, KC) | passing yards | 350+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-375 | PMAHOMES (#15, KC) | passing yards | 375+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-2 | BCOOKS (#84, SF) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-3 | BCOOKS (#84, SF) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-4 | BCOOKS (#84, SF) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-5 | BCOOKS (#84, SF) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-2 | CALLEN (#13, KC) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-3 | CALLEN (#13, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-4 | CALLEN (#13, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-5 | CALLEN (#13, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-2 | CMCCAFFREY (#23, SF) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-3 | CMCCAFFREY (#23, SF) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-4 | CMCCAFFREY (#23, SF) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-5 | CMCCAFFREY (#23, SF) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-6 | CMCCAFFREY (#23, SF) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-7 | CMCCAFFREY (#23, SF) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-8 | CMCCAFFREY (#23, SF) | receptions | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-9 | CMCCAFFREY (#23, SF) | receptions | 9+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-10 | CMCCAFFREY (#23, SF) | receptions | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-2 | DROBINSON (#11, SF) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-3 | DROBINSON (#11, SF) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-4 | DROBINSON (#11, SF) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-5 | DROBINSON (#11, SF) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-2 | EJOHNSON (#10, KC) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-3 | EJOHNSON (#10, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-4 | EJOHNSON (#10, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-5 | EJOHNSON (#10, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-3 | GKITTLE (#85, SF) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-4 | GKITTLE (#85, SF) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-5 | GKITTLE (#85, SF) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-6 | GKITTLE (#85, SF) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-7 | GKITTLE (#85, SF) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-8 | GKITTLE (#85, SF) | receptions | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-9 | GKITTLE (#85, SF) | receptions | 9+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-10 | GKITTLE (#85, SF) | receptions | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-11 | GKITTLE (#85, SF) | receptions | 11+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-12 | GKITTLE (#85, SF) | receptions | 12+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-2 | JDOWNS (#2, KC) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-3 | JDOWNS (#2, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-4 | JDOWNS (#2, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-5 | JDOWNS (#2, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-6 | JDOWNS (#2, KC) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-7 | JDOWNS (#2, KC) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-8 | JDOWNS (#2, KC) | receptions | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-2 | JWATKINS (#17, SF) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-3 | JWATKINS (#17, SF) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-4 | JWATKINS (#17, SF) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-5 | JWATKINS (#17, SF) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-6 | JWATKINS (#17, SF) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-7 | JWATKINS (#17, SF) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-2 | KALLEN (#10, SF) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-3 | KALLEN (#10, SF) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-4 | KALLEN (#10, SF) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-5 | KALLEN (#10, SF) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-6 | KALLEN (#10, SF) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-7 | KALLEN (#10, SF) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-8 | KALLEN (#10, SF) | receptions | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-9 | KALLEN (#10, SF) | receptions | 9+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-10 | KALLEN (#10, SF) | receptions | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-2 | KWALKER (#9, KC) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-3 | KWALKER (#9, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-4 | KWALKER (#9, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-5 | KWALKER (#9, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-6 | KWALKER (#9, KC) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-7 | KWALKER (#9, KC) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-8 | KWALKER (#9, KC) | receptions | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-2 | NGRAY (#83, KC) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-3 | NGRAY (#83, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-4 | NGRAY (#83, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-5 | NGRAY (#83, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-6 | NGRAY (#83, KC) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-2 | RRICE (#4, KC) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-3 | RRICE (#4, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-4 | RRICE (#4, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-5 | RRICE (#4, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-6 | RRICE (#4, KC) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-7 | RRICE (#4, KC) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-8 | RRICE (#4, KC) | receptions | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-9 | RRICE (#4, KC) | receptions | 9+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-3 | TKELCE (#87, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-4 | TKELCE (#87, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-5 | TKELCE (#87, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-6 | TKELCE (#87, KC) | receptions | 6+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-7 | TKELCE (#87, KC) | receptions | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-8 | TKELCE (#87, KC) | receptions | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-9 | TKELCE (#87, KC) | receptions | 9+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-10 | TKELCE (#87, KC) | receptions | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-11 | TKELCE (#87, KC) | receptions | 11+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-2 | XWORTHY (#1, KC) | receptions | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-3 | XWORTHY (#1, KC) | receptions | 3+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-4 | XWORTHY (#1, KC) | receptions | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-5 | XWORTHY (#1, KC) | receptions | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-10 | BCOOKS (#84, SF) | receiving yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-15 | BCOOKS (#84, SF) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-20 | BCOOKS (#84, SF) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-25 | BCOOKS (#84, SF) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-30 | BCOOKS (#84, SF) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-40 | BCOOKS (#84, SF) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-50 | BCOOKS (#84, SF) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCCALLEN13-20 | CALLEN (#13, KC) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCCALLEN13-25 | CALLEN (#13, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCCALLEN13-30 | CALLEN (#13, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCCALLEN13-40 | CALLEN (#13, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCCALLEN13-50 | CALLEN (#13, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCCALLEN13-60 | CALLEN (#13, KC) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCCALLEN13-70 | CALLEN (#13, KC) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-15 | CMCCAFFREY (#23, SF) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-20 | CMCCAFFREY (#23, SF) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-25 | CMCCAFFREY (#23, SF) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-30 | CMCCAFFREY (#23, SF) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-40 | CMCCAFFREY (#23, SF) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-50 | CMCCAFFREY (#23, SF) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-60 | CMCCAFFREY (#23, SF) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-70 | CMCCAFFREY (#23, SF) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-80 | CMCCAFFREY (#23, SF) | receiving yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-90 | CMCCAFFREY (#23, SF) | receiving yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-100 | CMCCAFFREY (#23, SF) | receiving yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-10 | DROBINSON (#11, SF) | receiving yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-15 | DROBINSON (#11, SF) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-20 | DROBINSON (#11, SF) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-25 | DROBINSON (#11, SF) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-30 | DROBINSON (#11, SF) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-40 | DROBINSON (#11, SF) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-50 | DROBINSON (#11, SF) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-60 | DROBINSON (#11, SF) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-70 | DROBINSON (#11, SF) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-10 | EJOHNSON (#10, KC) | receiving yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-15 | EJOHNSON (#10, KC) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-20 | EJOHNSON (#10, KC) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-25 | EJOHNSON (#10, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-30 | EJOHNSON (#10, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-40 | EJOHNSON (#10, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-50 | EJOHNSON (#10, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-20 | GKITTLE (#85, SF) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-25 | GKITTLE (#85, SF) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-30 | GKITTLE (#85, SF) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-40 | GKITTLE (#85, SF) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-50 | GKITTLE (#85, SF) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-60 | GKITTLE (#85, SF) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-70 | GKITTLE (#85, SF) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-80 | GKITTLE (#85, SF) | receiving yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-90 | GKITTLE (#85, SF) | receiving yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-100 | GKITTLE (#85, SF) | receiving yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-110 | GKITTLE (#85, SF) | receiving yards | 110+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-120 | GKITTLE (#85, SF) | receiving yards | 120+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-130 | GKITTLE (#85, SF) | receiving yards | 130+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-15 | JDOWNS (#2, KC) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-20 | JDOWNS (#2, KC) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-25 | JDOWNS (#2, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-30 | JDOWNS (#2, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-40 | JDOWNS (#2, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-50 | JDOWNS (#2, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-60 | JDOWNS (#2, KC) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-70 | JDOWNS (#2, KC) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-80 | JDOWNS (#2, KC) | receiving yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-90 | JDOWNS (#2, KC) | receiving yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCJDOWNS2-100 | JDOWNS (#2, KC) | receiving yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-10 | JWATKINS (#17, SF) | receiving yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-15 | JWATKINS (#17, SF) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-20 | JWATKINS (#17, SF) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-25 | JWATKINS (#17, SF) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-30 | JWATKINS (#17, SF) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-40 | JWATKINS (#17, SF) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-50 | JWATKINS (#17, SF) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-60 | JWATKINS (#17, SF) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-70 | JWATKINS (#17, SF) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-80 | JWATKINS (#17, SF) | receiving yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-90 | JWATKINS (#17, SF) | receiving yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-100 | JWATKINS (#17, SF) | receiving yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-15 | KALLEN (#10, SF) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-20 | KALLEN (#10, SF) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-25 | KALLEN (#10, SF) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-30 | KALLEN (#10, SF) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-40 | KALLEN (#10, SF) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-50 | KALLEN (#10, SF) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-60 | KALLEN (#10, SF) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-70 | KALLEN (#10, SF) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-80 | KALLEN (#10, SF) | receiving yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-90 | KALLEN (#10, SF) | receiving yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-100 | KALLEN (#10, SF) | receiving yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-10 | KWALKER (#9, KC) | receiving yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-15 | KWALKER (#9, KC) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-20 | KWALKER (#9, KC) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-25 | KWALKER (#9, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-30 | KWALKER (#9, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-40 | KWALKER (#9, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-50 | KWALKER (#9, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-60 | KWALKER (#9, KC) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-10 | NGRAY (#83, KC) | receiving yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-15 | NGRAY (#83, KC) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-20 | NGRAY (#83, KC) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-25 | NGRAY (#83, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-30 | NGRAY (#83, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-40 | NGRAY (#83, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-50 | NGRAY (#83, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-60 | NGRAY (#83, KC) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-70 | NGRAY (#83, KC) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-15 | RRICE (#4, KC) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-20 | RRICE (#4, KC) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-25 | RRICE (#4, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-30 | RRICE (#4, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-40 | RRICE (#4, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-50 | RRICE (#4, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-60 | RRICE (#4, KC) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-70 | RRICE (#4, KC) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-80 | RRICE (#4, KC) | receiving yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-90 | RRICE (#4, KC) | receiving yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-100 | RRICE (#4, KC) | receiving yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-25 | TKELCE (#87, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-30 | TKELCE (#87, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-40 | TKELCE (#87, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-50 | TKELCE (#87, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-60 | TKELCE (#87, KC) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-70 | TKELCE (#87, KC) | receiving yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-80 | TKELCE (#87, KC) | receiving yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-90 | TKELCE (#87, KC) | receiving yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-100 | TKELCE (#87, KC) | receiving yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-110 | TKELCE (#87, KC) | receiving yards | 110+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-120 | TKELCE (#87, KC) | receiving yards | 120+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-130 | TKELCE (#87, KC) | receiving yards | 130+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-140 | TKELCE (#87, KC) | receiving yards | 140+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-10 | XWORTHY (#1, KC) | receiving yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-15 | XWORTHY (#1, KC) | receiving yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-20 | XWORTHY (#1, KC) | receiving yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-25 | XWORTHY (#1, KC) | receiving yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-30 | XWORTHY (#1, KC) | receiving yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-40 | XWORTHY (#1, KC) | receiving yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-50 | XWORTHY (#1, KC) | receiving yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-60 | XWORTHY (#1, KC) | receiving yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFBPURDY13-2 | BPURDY (#13, SF) | carries | 2+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFBPURDY13-5 | BPURDY (#13, SF) | carries | 5+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFBPURDY13-8 | BPURDY (#13, SF) | carries | 8+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFCMCCAFFREY23-11 | CMCCAFFREY (#23, SF) | carries | 11+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFCMCCAFFREY23-14 | CMCCAFFREY (#23, SF) | carries | 14+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFCMCCAFFREY23-17 | CMCCAFFREY (#23, SF) | carries | 17+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFKBLACK26-4 | KBLACK (#26, SF) | carries | 4+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFKBLACK26-7 | KBLACK (#26, SF) | carries | 7+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFKBLACK26-10 | KBLACK (#26, SF) | carries | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-KCKWALKER9-17 | KWALKER (#9, KC) | carries | 17+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-KCKWALKER9-20 | KWALKER (#9, KC) | carries | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-KCKWALKER9-23 | KWALKER (#9, KC) | carries | 23+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-10 | BPURDY (#13, SF) | rushing yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-15 | BPURDY (#13, SF) | rushing yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-20 | BPURDY (#13, SF) | rushing yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-25 | BPURDY (#13, SF) | rushing yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-30 | BPURDY (#13, SF) | rushing yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-40 | BPURDY (#13, SF) | rushing yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-50 | BPURDY (#13, SF) | rushing yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-30 | CMCCAFFREY (#23, SF) | rushing yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-40 | CMCCAFFREY (#23, SF) | rushing yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-50 | CMCCAFFREY (#23, SF) | rushing yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-60 | CMCCAFFREY (#23, SF) | rushing yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-70 | CMCCAFFREY (#23, SF) | rushing yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-80 | CMCCAFFREY (#23, SF) | rushing yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-90 | CMCCAFFREY (#23, SF) | rushing yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-100 | CMCCAFFREY (#23, SF) | rushing yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-110 | CMCCAFFREY (#23, SF) | rushing yards | 110+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-120 | CMCCAFFREY (#23, SF) | rushing yards | 120+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-10 | EJOHNSON (#10, KC) | rushing yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-15 | EJOHNSON (#10, KC) | rushing yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-20 | EJOHNSON (#10, KC) | rushing yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-25 | EJOHNSON (#10, KC) | rushing yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-30 | EJOHNSON (#10, KC) | rushing yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-40 | EJOHNSON (#10, KC) | rushing yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-10 | KBLACK (#26, SF) | rushing yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-15 | KBLACK (#26, SF) | rushing yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-20 | KBLACK (#26, SF) | rushing yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-25 | KBLACK (#26, SF) | rushing yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-30 | KBLACK (#26, SF) | rushing yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-40 | KBLACK (#26, SF) | rushing yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-50 | KBLACK (#26, SF) | rushing yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-60 | KBLACK (#26, SF) | rushing yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-70 | KBLACK (#26, SF) | rushing yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-80 | KBLACK (#26, SF) | rushing yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-50 | KWALKER (#9, KC) | rushing yards | 50+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-60 | KWALKER (#9, KC) | rushing yards | 60+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-70 | KWALKER (#9, KC) | rushing yards | 70+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-80 | KWALKER (#9, KC) | rushing yards | 80+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-90 | KWALKER (#9, KC) | rushing yards | 90+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-100 | KWALKER (#9, KC) | rushing yards | 100+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-110 | KWALKER (#9, KC) | rushing yards | 110+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-120 | KWALKER (#9, KC) | rushing yards | 120+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-130 | KWALKER (#9, KC) | rushing yards | 130+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-140 | KWALKER (#9, KC) | rushing yards | 140+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-150 | KWALKER (#9, KC) | rushing yards | 150+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-160 | KWALKER (#9, KC) | rushing yards | 160+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-170 | KWALKER (#9, KC) | rushing yards | 170+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-10 | PMAHOMES (#15, KC) | rushing yards | 10+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-15 | PMAHOMES (#15, KC) | rushing yards | 15+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-20 | PMAHOMES (#15, KC) | rushing yards | 20+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-25 | PMAHOMES (#15, KC) | rushing yards | 25+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-30 | PMAHOMES (#15, KC) | rushing yards | 30+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-40 | PMAHOMES (#15, KC) | rushing yards | 40+ | $0.00 |
+| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-50 | PMAHOMES (#15, KC) | rushing yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSCOMP-26DEC27TBATL-TBBMAYFIELD6-15 | BMAYFIELD (#6, TB) | completions | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSCOMP-26DEC27TBATL-TBBMAYFIELD6-20 | BMAYFIELD (#6, TB) | completions | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSCOMP-26DEC27TBATL-TBBMAYFIELD6-25 | BMAYFIELD (#6, TB) | completions | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-1 | BMAYFIELD (#6, TB) | passing touchdowns | 1+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-2 | BMAYFIELD (#6, TB) | passing touchdowns | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-3 | BMAYFIELD (#6, TB) | passing touchdowns | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-4 | BMAYFIELD (#6, TB) | passing touchdowns | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-150 | BMAYFIELD (#6, TB) | passing yards | 150+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-175 | BMAYFIELD (#6, TB) | passing yards | 175+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-200 | BMAYFIELD (#6, TB) | passing yards | 200+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-225 | BMAYFIELD (#6, TB) | passing yards | 225+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-250 | BMAYFIELD (#6, TB) | passing yards | 250+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-275 | BMAYFIELD (#6, TB) | passing yards | 275+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-300 | BMAYFIELD (#6, TB) | passing yards | 300+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-325 | BMAYFIELD (#6, TB) | passing yards | 325+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-350 | BMAYFIELD (#6, TB) | passing yards | 350+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-2 | CGODWIN (#14, TB) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-3 | CGODWIN (#14, TB) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-4 | CGODWIN (#14, TB) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-5 | CGODWIN (#14, TB) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-6 | CGODWIN (#14, TB) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-7 | CGODWIN (#14, TB) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-2 | COTTON (#88, TB) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-3 | COTTON (#88, TB) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-4 | COTTON (#88, TB) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-5 | COTTON (#88, TB) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-6 | COTTON (#88, TB) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-7 | COTTON (#88, TB) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-8 | COTTON (#88, TB) | receptions | 8+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-2 | EEGBUKA (#2, TB) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-3 | EEGBUKA (#2, TB) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-4 | EEGBUKA (#2, TB) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-5 | EEGBUKA (#2, TB) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-6 | EEGBUKA (#2, TB) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-7 | EEGBUKA (#2, TB) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-8 | EEGBUKA (#2, TB) | receptions | 8+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-9 | EEGBUKA (#2, TB) | receptions | 9+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-2 | JDOTSON (#4, ATL) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-3 | JDOTSON (#4, ATL) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-4 | JDOTSON (#4, ATL) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-5 | JDOTSON (#4, ATL) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-6 | JDOTSON (#4, ATL) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-7 | JDOTSON (#4, ATL) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-8 | JDOTSON (#4, ATL) | receptions | 8+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-2 | JMCMILLAN (#11, TB) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-3 | JMCMILLAN (#11, TB) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-4 | JMCMILLAN (#11, TB) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-5 | JMCMILLAN (#11, TB) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-6 | JMCMILLAN (#11, TB) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-7 | JMCMILLAN (#11, TB) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-2 | JWILLIAMS (#18, TB) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-3 | JWILLIAMS (#18, TB) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-4 | JWILLIAMS (#18, TB) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-5 | JWILLIAMS (#18, TB) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-6 | JWILLIAMS (#18, TB) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-7 | JWILLIAMS (#18, TB) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-8 | JWILLIAMS (#18, TB) | receptions | 8+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-2 | KPITTS (#8, ATL) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-3 | KPITTS (#8, ATL) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-4 | KPITTS (#8, ATL) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-5 | KPITTS (#8, ATL) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-6 | KPITTS (#8, ATL) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-7 | KPITTS (#8, ATL) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-8 | KPITTS (#8, ATL) | receptions | 8+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-9 | KPITTS (#8, ATL) | receptions | 9+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-10 | KPITTS (#8, ATL) | receptions | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-2 | THURST (#17, TB) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-3 | THURST (#17, TB) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-4 | THURST (#17, TB) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-5 | THURST (#17, TB) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-6 | THURST (#17, TB) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-7 | THURST (#17, TB) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-8 | THURST (#17, TB) | receptions | 8+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-1 | TJOHNSON (#15, TB) | receptions | 1+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-2 | TJOHNSON (#15, TB) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-3 | TJOHNSON (#15, TB) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-4 | TJOHNSON (#15, TB) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-2 | ZBRANCH (#17, ATL) | receptions | 2+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-3 | ZBRANCH (#17, ATL) | receptions | 3+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-4 | ZBRANCH (#17, ATL) | receptions | 4+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-5 | ZBRANCH (#17, ATL) | receptions | 5+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-6 | ZBRANCH (#17, ATL) | receptions | 6+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-7 | ZBRANCH (#17, ATL) | receptions | 7+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-8 | ZBRANCH (#17, ATL) | receptions | 8+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-9 | ZBRANCH (#17, ATL) | receptions | 9+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-10 | ZBRANCH (#17, ATL) | receptions | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-10 | CGODWIN (#14, TB) | receiving yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-15 | CGODWIN (#14, TB) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-20 | CGODWIN (#14, TB) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-25 | CGODWIN (#14, TB) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-30 | CGODWIN (#14, TB) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-40 | CGODWIN (#14, TB) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-50 | CGODWIN (#14, TB) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-60 | CGODWIN (#14, TB) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-10 | COTTON (#88, TB) | receiving yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-15 | COTTON (#88, TB) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-20 | COTTON (#88, TB) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-25 | COTTON (#88, TB) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-30 | COTTON (#88, TB) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-40 | COTTON (#88, TB) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-50 | COTTON (#88, TB) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-60 | COTTON (#88, TB) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-70 | COTTON (#88, TB) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-80 | COTTON (#88, TB) | receiving yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-15 | EEGBUKA (#2, TB) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-20 | EEGBUKA (#2, TB) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-25 | EEGBUKA (#2, TB) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-30 | EEGBUKA (#2, TB) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-40 | EEGBUKA (#2, TB) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-50 | EEGBUKA (#2, TB) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-60 | EEGBUKA (#2, TB) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-70 | EEGBUKA (#2, TB) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-80 | EEGBUKA (#2, TB) | receiving yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-90 | EEGBUKA (#2, TB) | receiving yards | 90+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-100 | EEGBUKA (#2, TB) | receiving yards | 100+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-15 | JDOTSON (#4, ATL) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-20 | JDOTSON (#4, ATL) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-25 | JDOTSON (#4, ATL) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-30 | JDOTSON (#4, ATL) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-40 | JDOTSON (#4, ATL) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-50 | JDOTSON (#4, ATL) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-60 | JDOTSON (#4, ATL) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-70 | JDOTSON (#4, ATL) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-80 | JDOTSON (#4, ATL) | receiving yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-90 | JDOTSON (#4, ATL) | receiving yards | 90+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-100 | JDOTSON (#4, ATL) | receiving yards | 100+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-110 | JDOTSON (#4, ATL) | receiving yards | 110+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-120 | JDOTSON (#4, ATL) | receiving yards | 120+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-10 | JMCMILLAN (#11, TB) | receiving yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-15 | JMCMILLAN (#11, TB) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-20 | JMCMILLAN (#11, TB) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-25 | JMCMILLAN (#11, TB) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-30 | JMCMILLAN (#11, TB) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-40 | JMCMILLAN (#11, TB) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-50 | JMCMILLAN (#11, TB) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-60 | JMCMILLAN (#11, TB) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-70 | JMCMILLAN (#11, TB) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-80 | JMCMILLAN (#11, TB) | receiving yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-10 | JWILLIAMS (#18, TB) | receiving yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-15 | JWILLIAMS (#18, TB) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-20 | JWILLIAMS (#18, TB) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-25 | JWILLIAMS (#18, TB) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-30 | JWILLIAMS (#18, TB) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-40 | JWILLIAMS (#18, TB) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-50 | JWILLIAMS (#18, TB) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-60 | JWILLIAMS (#18, TB) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-70 | JWILLIAMS (#18, TB) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-15 | KPITTS (#8, ATL) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-20 | KPITTS (#8, ATL) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-25 | KPITTS (#8, ATL) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-30 | KPITTS (#8, ATL) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-40 | KPITTS (#8, ATL) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-45 | KPITTS (#8, ATL) | receiving yards | 45+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-50 | KPITTS (#8, ATL) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-60 | KPITTS (#8, ATL) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-70 | KPITTS (#8, ATL) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-80 | KPITTS (#8, ATL) | receiving yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-90 | KPITTS (#8, ATL) | receiving yards | 90+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-100 | KPITTS (#8, ATL) | receiving yards | 100+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-110 | KPITTS (#8, ATL) | receiving yards | 110+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-120 | KPITTS (#8, ATL) | receiving yards | 120+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-10 | THURST (#17, TB) | receiving yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-15 | THURST (#17, TB) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-20 | THURST (#17, TB) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-25 | THURST (#17, TB) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-30 | THURST (#17, TB) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-40 | THURST (#17, TB) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-50 | THURST (#17, TB) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-60 | THURST (#17, TB) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-70 | THURST (#17, TB) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-80 | THURST (#17, TB) | receiving yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-90 | THURST (#17, TB) | receiving yards | 90+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-100 | THURST (#17, TB) | receiving yards | 100+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-10 | TJOHNSON (#15, TB) | receiving yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-15 | TJOHNSON (#15, TB) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-20 | TJOHNSON (#15, TB) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-25 | TJOHNSON (#15, TB) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-30 | TJOHNSON (#15, TB) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-40 | TJOHNSON (#15, TB) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-50 | TJOHNSON (#15, TB) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-60 | TJOHNSON (#15, TB) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-10 | ZBRANCH (#17, ATL) | receiving yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-15 | ZBRANCH (#17, ATL) | receiving yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-20 | ZBRANCH (#17, ATL) | receiving yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-25 | ZBRANCH (#17, ATL) | receiving yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-30 | ZBRANCH (#17, ATL) | receiving yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-40 | ZBRANCH (#17, ATL) | receiving yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-50 | ZBRANCH (#17, ATL) | receiving yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-60 | ZBRANCH (#17, ATL) | receiving yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-70 | ZBRANCH (#17, ATL) | receiving yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-80 | ZBRANCH (#17, ATL) | receiving yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-90 | ZBRANCH (#17, ATL) | receiving yards | 90+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-100 | ZBRANCH (#17, ATL) | receiving yards | 100+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-ATLBROBINSON15-13 | BROBINSON (#15, ATL) | carries | 13+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-ATLBROBINSON15-16 | BROBINSON (#15, ATL) | carries | 16+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-ATLBROBINSON15-19 | BROBINSON (#15, ATL) | carries | 19+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-TBSTUCKER44-16 | STUCKER (#44, TB) | carries | 16+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-TBSTUCKER44-19 | STUCKER (#44, TB) | carries | 19+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-TBSTUCKER44-22 | STUCKER (#44, TB) | carries | 22+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-10 | BMAYFIELD (#6, TB) | rushing yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-15 | BMAYFIELD (#6, TB) | rushing yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-20 | BMAYFIELD (#6, TB) | rushing yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-25 | BMAYFIELD (#6, TB) | rushing yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-30 | BMAYFIELD (#6, TB) | rushing yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-40 | BMAYFIELD (#6, TB) | rushing yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-50 | BMAYFIELD (#6, TB) | rushing yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-60 | BMAYFIELD (#6, TB) | rushing yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-30 | BROBINSON (#15, ATL) | rushing yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-40 | BROBINSON (#15, ATL) | rushing yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-50 | BROBINSON (#15, ATL) | rushing yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-60 | BROBINSON (#15, ATL) | rushing yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-70 | BROBINSON (#15, ATL) | rushing yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-80 | BROBINSON (#15, ATL) | rushing yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-90 | BROBINSON (#15, ATL) | rushing yards | 90+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-100 | BROBINSON (#15, ATL) | rushing yards | 100+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-110 | BROBINSON (#15, ATL) | rushing yards | 110+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-120 | BROBINSON (#15, ATL) | rushing yards | 120+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-130 | BROBINSON (#15, ATL) | rushing yards | 130+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-10 | JWILLIAMS (#18, TB) | rushing yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-15 | JWILLIAMS (#18, TB) | rushing yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-20 | JWILLIAMS (#18, TB) | rushing yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-25 | JWILLIAMS (#18, TB) | rushing yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-30 | JWILLIAMS (#18, TB) | rushing yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-40 | JWILLIAMS (#18, TB) | rushing yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-50 | JWILLIAMS (#18, TB) | rushing yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-10 | KHERBERT (#25, ATL) | rushing yards | 10+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-15 | KHERBERT (#25, ATL) | rushing yards | 15+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-20 | KHERBERT (#25, ATL) | rushing yards | 20+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-25 | KHERBERT (#25, ATL) | rushing yards | 25+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-30 | KHERBERT (#25, ATL) | rushing yards | 30+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-40 | KHERBERT (#25, ATL) | rushing yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-40 | STUCKER (#44, TB) | rushing yards | 40+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-50 | STUCKER (#44, TB) | rushing yards | 50+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-60 | STUCKER (#44, TB) | rushing yards | 60+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-70 | STUCKER (#44, TB) | rushing yards | 70+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-80 | STUCKER (#44, TB) | rushing yards | 80+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-90 | STUCKER (#44, TB) | rushing yards | 90+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-100 | STUCKER (#44, TB) | rushing yards | 100+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-110 | STUCKER (#44, TB) | rushing yards | 110+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-120 | STUCKER (#44, TB) | rushing yards | 120+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-130 | STUCKER (#44, TB) | rushing yards | 130+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-140 | STUCKER (#44, TB) | rushing yards | 140+ | $0.00 |
+| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-150 | STUCKER (#44, TB) | rushing yards | 150+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-TENCWARD1-18 | CWARD (#1, TEN) | completions | 18+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-TENCWARD1-23 | CWARD (#1, TEN) | completions | 23+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-TENCWARD1-28 | CWARD (#1, TEN) | completions | 28+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-LVFMENDOZA15-16 | FMENDOZA (#15, LV) | completions | 16+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-LVFMENDOZA15-21 | FMENDOZA (#15, LV) | completions | 21+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-LVFMENDOZA15-26 | FMENDOZA (#15, LV) | completions | 26+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-1 | CWARD (#1, TEN) | passing touchdowns | 1+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-2 | CWARD (#1, TEN) | passing touchdowns | 2+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-3 | CWARD (#1, TEN) | passing touchdowns | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-4 | CWARD (#1, TEN) | passing touchdowns | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-1 | FMENDOZA (#15, LV) | passing touchdowns | 1+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-2 | FMENDOZA (#15, LV) | passing touchdowns | 2+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-3 | FMENDOZA (#15, LV) | passing touchdowns | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-4 | FMENDOZA (#15, LV) | passing touchdowns | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-5 | FMENDOZA (#15, LV) | passing touchdowns | 5+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-150 | CWARD (#1, TEN) | passing yards | 150+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-175 | CWARD (#1, TEN) | passing yards | 175+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-200 | CWARD (#1, TEN) | passing yards | 200+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-225 | CWARD (#1, TEN) | passing yards | 225+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-250 | CWARD (#1, TEN) | passing yards | 250+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-275 | CWARD (#1, TEN) | passing yards | 275+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-300 | CWARD (#1, TEN) | passing yards | 300+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-325 | CWARD (#1, TEN) | passing yards | 325+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-350 | CWARD (#1, TEN) | passing yards | 350+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-125 | FMENDOZA (#15, LV) | passing yards | 125+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-150 | FMENDOZA (#15, LV) | passing yards | 150+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-175 | FMENDOZA (#15, LV) | passing yards | 175+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-200 | FMENDOZA (#15, LV) | passing yards | 200+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-225 | FMENDOZA (#15, LV) | passing yards | 225+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-250 | FMENDOZA (#15, LV) | passing yards | 250+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-275 | FMENDOZA (#15, LV) | passing yards | 275+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-300 | FMENDOZA (#15, LV) | passing yards | 300+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-325 | FMENDOZA (#15, LV) | passing yards | 325+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-350 | FMENDOZA (#15, LV) | passing yards | 350+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-2 | AJEANTY (#2, LV) | receptions | 2+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-3 | AJEANTY (#2, LV) | receptions | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-4 | AJEANTY (#2, LV) | receptions | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-5 | AJEANTY (#2, LV) | receptions | 5+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-6 | AJEANTY (#2, LV) | receptions | 6+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-7 | AJEANTY (#2, LV) | receptions | 7+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-8 | AJEANTY (#2, LV) | receptions | 8+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-9 | AJEANTY (#2, LV) | receptions | 9+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-10 | AJEANTY (#2, LV) | receptions | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-3 | BBOWERS (#89, LV) | receptions | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-4 | BBOWERS (#89, LV) | receptions | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-5 | BBOWERS (#89, LV) | receptions | 5+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-6 | BBOWERS (#89, LV) | receptions | 6+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-7 | BBOWERS (#89, LV) | receptions | 7+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-8 | BBOWERS (#89, LV) | receptions | 8+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-9 | BBOWERS (#89, LV) | receptions | 9+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-10 | BBOWERS (#89, LV) | receptions | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-11 | BBOWERS (#89, LV) | receptions | 11+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-12 | BBOWERS (#89, LV) | receptions | 12+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-13 | BBOWERS (#89, LV) | receptions | 13+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-2 | EAYOMANOR (#5, TEN) | receptions | 2+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-3 | EAYOMANOR (#5, TEN) | receptions | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-4 | EAYOMANOR (#5, TEN) | receptions | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-5 | EAYOMANOR (#5, TEN) | receptions | 5+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-6 | EAYOMANOR (#5, TEN) | receptions | 6+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-7 | EAYOMANOR (#5, TEN) | receptions | 7+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-8 | EAYOMANOR (#5, TEN) | receptions | 8+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-9 | EAYOMANOR (#5, TEN) | receptions | 9+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-10 | EAYOMANOR (#5, TEN) | receptions | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-2 | TPOLLARD (#20, TEN) | receptions | 2+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-3 | TPOLLARD (#20, TEN) | receptions | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-4 | TPOLLARD (#20, TEN) | receptions | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-5 | TPOLLARD (#20, TEN) | receptions | 5+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-6 | TPOLLARD (#20, TEN) | receptions | 6+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-7 | TPOLLARD (#20, TEN) | receptions | 7+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-8 | TPOLLARD (#20, TEN) | receptions | 8+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-2 | TTUCKER (#1, LV) | receptions | 2+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-3 | TTUCKER (#1, LV) | receptions | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-4 | TTUCKER (#1, LV) | receptions | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-5 | TTUCKER (#1, LV) | receptions | 5+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-6 | TTUCKER (#1, LV) | receptions | 6+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-7 | TTUCKER (#1, LV) | receptions | 7+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-3 | XRESTREPO (#87, TEN) | receptions | 3+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-4 | XRESTREPO (#87, TEN) | receptions | 4+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-5 | XRESTREPO (#87, TEN) | receptions | 5+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-6 | XRESTREPO (#87, TEN) | receptions | 6+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-7 | XRESTREPO (#87, TEN) | receptions | 7+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-8 | XRESTREPO (#87, TEN) | receptions | 8+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-9 | XRESTREPO (#87, TEN) | receptions | 9+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-10 | XRESTREPO (#87, TEN) | receptions | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-11 | XRESTREPO (#87, TEN) | receptions | 11+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-12 | XRESTREPO (#87, TEN) | receptions | 12+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-10 | AJEANTY (#2, LV) | receiving yards | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-15 | AJEANTY (#2, LV) | receiving yards | 15+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-20 | AJEANTY (#2, LV) | receiving yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-25 | AJEANTY (#2, LV) | receiving yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-30 | AJEANTY (#2, LV) | receiving yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-40 | AJEANTY (#2, LV) | receiving yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-50 | AJEANTY (#2, LV) | receiving yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-60 | AJEANTY (#2, LV) | receiving yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-70 | AJEANTY (#2, LV) | receiving yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-80 | AJEANTY (#2, LV) | receiving yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-40 | BBOWERS (#89, LV) | receiving yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-50 | BBOWERS (#89, LV) | receiving yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-60 | BBOWERS (#89, LV) | receiving yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-70 | BBOWERS (#89, LV) | receiving yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-80 | BBOWERS (#89, LV) | receiving yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-90 | BBOWERS (#89, LV) | receiving yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-100 | BBOWERS (#89, LV) | receiving yards | 100+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-110 | BBOWERS (#89, LV) | receiving yards | 110+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-120 | BBOWERS (#89, LV) | receiving yards | 120+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-130 | BBOWERS (#89, LV) | receiving yards | 130+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-140 | BBOWERS (#89, LV) | receiving yards | 140+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-150 | BBOWERS (#89, LV) | receiving yards | 150+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-160 | BBOWERS (#89, LV) | receiving yards | 160+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-20 | EAYOMANOR (#5, TEN) | receiving yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-25 | EAYOMANOR (#5, TEN) | receiving yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-30 | EAYOMANOR (#5, TEN) | receiving yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-40 | EAYOMANOR (#5, TEN) | receiving yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-50 | EAYOMANOR (#5, TEN) | receiving yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-60 | EAYOMANOR (#5, TEN) | receiving yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-70 | EAYOMANOR (#5, TEN) | receiving yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-80 | EAYOMANOR (#5, TEN) | receiving yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-90 | EAYOMANOR (#5, TEN) | receiving yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-100 | EAYOMANOR (#5, TEN) | receiving yards | 100+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-110 | EAYOMANOR (#5, TEN) | receiving yards | 110+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-120 | EAYOMANOR (#5, TEN) | receiving yards | 120+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-130 | EAYOMANOR (#5, TEN) | receiving yards | 130+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-10 | MMAYER (#87, LV) | receiving yards | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-15 | MMAYER (#87, LV) | receiving yards | 15+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-20 | MMAYER (#87, LV) | receiving yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-25 | MMAYER (#87, LV) | receiving yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-30 | MMAYER (#87, LV) | receiving yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-40 | MMAYER (#87, LV) | receiving yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-50 | MMAYER (#87, LV) | receiving yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-60 | MMAYER (#87, LV) | receiving yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-70 | MMAYER (#87, LV) | receiving yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-80 | MMAYER (#87, LV) | receiving yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-90 | MMAYER (#87, LV) | receiving yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-10 | TPOLLARD (#20, TEN) | receiving yards | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-15 | TPOLLARD (#20, TEN) | receiving yards | 15+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-20 | TPOLLARD (#20, TEN) | receiving yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-25 | TPOLLARD (#20, TEN) | receiving yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-30 | TPOLLARD (#20, TEN) | receiving yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-40 | TPOLLARD (#20, TEN) | receiving yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-50 | TPOLLARD (#20, TEN) | receiving yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-60 | TPOLLARD (#20, TEN) | receiving yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-10 | TTUCKER (#1, LV) | receiving yards | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-15 | TTUCKER (#1, LV) | receiving yards | 15+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-20 | TTUCKER (#1, LV) | receiving yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-25 | TTUCKER (#1, LV) | receiving yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-30 | TTUCKER (#1, LV) | receiving yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-40 | TTUCKER (#1, LV) | receiving yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-50 | TTUCKER (#1, LV) | receiving yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-60 | TTUCKER (#1, LV) | receiving yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-70 | TTUCKER (#1, LV) | receiving yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-80 | TTUCKER (#1, LV) | receiving yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-90 | TTUCKER (#1, LV) | receiving yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-20 | XRESTREPO (#87, TEN) | receiving yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-25 | XRESTREPO (#87, TEN) | receiving yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-30 | XRESTREPO (#87, TEN) | receiving yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-40 | XRESTREPO (#87, TEN) | receiving yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-50 | XRESTREPO (#87, TEN) | receiving yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-60 | XRESTREPO (#87, TEN) | receiving yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-70 | XRESTREPO (#87, TEN) | receiving yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-80 | XRESTREPO (#87, TEN) | receiving yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-90 | XRESTREPO (#87, TEN) | receiving yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-100 | XRESTREPO (#87, TEN) | receiving yards | 100+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-110 | XRESTREPO (#87, TEN) | receiving yards | 110+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-120 | XRESTREPO (#87, TEN) | receiving yards | 120+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-LVAJEANTY2-10 | AJEANTY (#2, LV) | carries | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-LVAJEANTY2-13 | AJEANTY (#2, LV) | carries | 13+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-LVAJEANTY2-16 | AJEANTY (#2, LV) | carries | 16+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-TENTPOLLARD20-18 | TPOLLARD (#20, TEN) | carries | 18+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-TENTPOLLARD20-21 | TPOLLARD (#20, TEN) | carries | 21+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-TENTPOLLARD20-24 | TPOLLARD (#20, TEN) | carries | 24+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-20 | AJEANTY (#2, LV) | rushing yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-25 | AJEANTY (#2, LV) | rushing yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-30 | AJEANTY (#2, LV) | rushing yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-40 | AJEANTY (#2, LV) | rushing yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-45 | AJEANTY (#2, LV) | rushing yards | 45+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-50 | AJEANTY (#2, LV) | rushing yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-60 | AJEANTY (#2, LV) | rushing yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-70 | AJEANTY (#2, LV) | rushing yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-80 | AJEANTY (#2, LV) | rushing yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-90 | AJEANTY (#2, LV) | rushing yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-100 | AJEANTY (#2, LV) | rushing yards | 100+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-110 | AJEANTY (#2, LV) | rushing yards | 110+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-120 | AJEANTY (#2, LV) | rushing yards | 120+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-10 | CWARD (#1, TEN) | rushing yards | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-15 | CWARD (#1, TEN) | rushing yards | 15+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-20 | CWARD (#1, TEN) | rushing yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-25 | CWARD (#1, TEN) | rushing yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-30 | CWARD (#1, TEN) | rushing yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-40 | CWARD (#1, TEN) | rushing yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-50 | CWARD (#1, TEN) | rushing yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-60 | CWARD (#1, TEN) | rushing yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-10 | FMENDOZA (#15, LV) | rushing yards | 10+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-15 | FMENDOZA (#15, LV) | rushing yards | 15+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-20 | FMENDOZA (#15, LV) | rushing yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-25 | FMENDOZA (#15, LV) | rushing yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-30 | FMENDOZA (#15, LV) | rushing yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-40 | FMENDOZA (#15, LV) | rushing yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-50 | FMENDOZA (#15, LV) | rushing yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-15 | MWASHINGTON (#4, LV) | rushing yards | 15+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-20 | MWASHINGTON (#4, LV) | rushing yards | 20+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-25 | MWASHINGTON (#4, LV) | rushing yards | 25+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-30 | MWASHINGTON (#4, LV) | rushing yards | 30+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-40 | MWASHINGTON (#4, LV) | rushing yards | 40+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-50 | MWASHINGTON (#4, LV) | rushing yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-60 | MWASHINGTON (#4, LV) | rushing yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-70 | MWASHINGTON (#4, LV) | rushing yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-80 | MWASHINGTON (#4, LV) | rushing yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-90 | MWASHINGTON (#4, LV) | rushing yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-100 | MWASHINGTON (#4, LV) | rushing yards | 100+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-50 | TPOLLARD (#20, TEN) | rushing yards | 50+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-60 | TPOLLARD (#20, TEN) | rushing yards | 60+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-70 | TPOLLARD (#20, TEN) | rushing yards | 70+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-80 | TPOLLARD (#20, TEN) | rushing yards | 80+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-90 | TPOLLARD (#20, TEN) | rushing yards | 90+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-100 | TPOLLARD (#20, TEN) | rushing yards | 100+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-110 | TPOLLARD (#20, TEN) | rushing yards | 110+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-120 | TPOLLARD (#20, TEN) | rushing yards | 120+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-130 | TPOLLARD (#20, TEN) | rushing yards | 130+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-140 | TPOLLARD (#20, TEN) | rushing yards | 140+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-150 | TPOLLARD (#20, TEN) | rushing yards | 150+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-160 | TPOLLARD (#20, TEN) | rushing yards | 160+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-170 | TPOLLARD (#20, TEN) | rushing yards | 170+ | $0.00 |
+| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-180 | TPOLLARD (#20, TEN) | rushing yards | 180+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-18 | JGOFF (#16, DET) | completions | 18+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-23 | JGOFF (#16, DET) | completions | 23+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-28 | JGOFF (#16, DET) | completions | 28+ | $0.00 |
@@ -35081,34 +39918,34 @@ _No rows._
 | NYG@DET 2026-12-28 | KXNFLRSHYDS-26DEC28NYGDET-NYGTTRACY29-70 | TTRACY (#29, NYG) | rushing yards | 70+ | $0.00 |
 
 ## 8. Weather markets — forecasts, revisions, actuals
-- `KXHIGHNY-26DEC27-T53` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 5, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHNY-26DEC27-T46` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.17, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 5, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.07}, {"forecast_change_F": 0.0, "price_change_usd": -0.07}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHNY-26DEC26-T51` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 5, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHNY-26DEC26-T44` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.1, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 5, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHCHI-26DEC27-T49` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC27-T42` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.02, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC26-T48` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC26-T41` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC27-T78` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC27-T71` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.07, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC26-T74` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC26-T67` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.15, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC27-T68` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9522, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC27-T61` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 1.0, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC26-T78` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC26-T71` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.19, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC27-T54` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.11, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC27-T47` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC26-T51` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.5, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC26-T44` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9902, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC27-T53` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC27-T46` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.04, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC26-T51` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.2525, market 0.01, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC26-T44` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9522, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC27-T83` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC27-T76` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC26-T80` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC26-T73` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 14, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC27-T53` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 6, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
+- `KXHIGHNY-26DEC27-T46` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.17, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 6, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.07}, {"forecast_change_F": 0.0, "price_change_usd": -0.07}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.01}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
+- `KXHIGHNY-26DEC26-T51` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 6, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
+- `KXHIGHNY-26DEC26-T44` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.1, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 6, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
+- `KXHIGHCHI-26DEC27-T49` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC27-T42` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.2, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC26-T48` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC26-T41` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC27-T78` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC27-T71` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.07, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC26-T74` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC26-T67` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.15, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC27-T68` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9522, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC27-T61` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 1.0, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC26-T78` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC26-T71` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.19, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC27-T54` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.11, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC27-T47` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC26-T51` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.5, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC26-T44` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9902, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC27-T53` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC27-T46` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.04, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC26-T51` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.2525, market 0.01, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC26-T44` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9522, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC27-T83` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC27-T76` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC26-T80` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC26-T73` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 15, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
 - Settlement caution: settle only from the source named in live market rules (currently The Weather Company); NWS CLI station values are cross-checks.
 - Settled weather outcomes recorded: 14 (model log-loss 1.285 vs market log-loss 0.392; public Kalshi results).
   - SURPRISE `KXHIGHCHI-26DEC25-T35` settled NO vs model prob 0.9987 (market $0.23) — forecast bust or price miss to investigate.
@@ -35121,98 +39958,98 @@ _No rows._
 - `KXFED-27JAN-T5.00` 2026-12-26T21:31:03Z -> 2026-12-26T21:34:17Z: $0.48 -> $0.0 (-0.48 USD in 194.0s). News: https://news.google.com/search?q=KXFED-27JAN-T5.00&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXFED-27JAN-T5.00&mode=artlist&maxrecords=10&format=json&timespan=48h
 - `KXHIGHNY-26DEC26-B46.5` 2026-12-26T21:40:27Z -> 2026-12-26T21:45:30Z: $0.6 -> $0.92 (+0.32 USD in 303.0s). News: https://news.google.com/search?q=KXHIGHNY-26DEC26-B46.5&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXHIGHNY-26DEC26-B46.5&mode=artlist&maxrecords=10&format=json&timespan=48h
 - `KXHIGHNY-26DEC26-B48.5` 2026-12-26T21:45:30Z -> 2026-12-26T21:58:10Z: $0.0 -> $0.23 (+0.23 USD in 760.0s). News: https://news.google.com/search?q=KXHIGHNY-26DEC26-B48.5&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXHIGHNY-26DEC26-B48.5&mode=artlist&maxrecords=10&format=json&timespan=48h
-- `KXBTCD-26DEC2717-T53499.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T53749.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T53999.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54249.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54499.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54749.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54999.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55249.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55499.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55749.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55999.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56249.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56499.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56749.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56999.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57249.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57499.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57749.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57999.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T58249.99` ticks=5 span=1629.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T4.75` ticks=5 span=1628.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.00` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.25` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.50` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.75` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T6.00` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T4.50` ticks=5 span=1628.0s corr(price,time)=-0.5678 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
-- `KXFED-27JAN-T4.75` ticks=5 span=1628.0s corr(price,time)=-0.5678 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
-- `KXFED-27JAN-T5.00` ticks=5 span=1628.0s corr(price,time)=-0.5678 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
-- `KXFED-27JAN-T5.25` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T5.50` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T5.75` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T6.00` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T4.50` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T4.75` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.00` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.25` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.50` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.75` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T6.00` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC26-B44.5` ticks=6 span=1628.0s corr(price,time)=-0.671 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0035/min.
-- `KXHIGHNY-26DEC26-B46.5` ticks=6 span=1628.0s corr(price,time)=0.8537 range=$0.32 maxDD=$0.0 velocity median=$0.0/min p95=$0.0634/min.
-- `KXHIGHNY-26DEC26-B48.5` ticks=6 span=1628.0s corr(price,time)=0.8584 range=$0.23 maxDD=$0.0 velocity median=$0.0/min p95=$0.0182/min.
-- `KXHIGHNY-26DEC26-B50.5` ticks=6 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC26-T44` ticks=6 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC26-T51` ticks=6 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC27-B46.5` ticks=6 span=1628.0s corr(price,time)=0.7498 range=$0.05 maxDD=$0.01 velocity median=$0.0008/min p95=$0.0121/min.
-- `KXHIGHNY-26DEC27-B48.5` ticks=6 span=1628.0s corr(price,time)=0.4973 range=$0.06 maxDD=$0.06 velocity median=$0.0032/min p95=$0.0182/min.
-- `KXHIGHNY-26DEC27-B50.5` ticks=6 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC27-B52.5` ticks=6 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC27-T46` ticks=6 span=1628.0s corr(price,time)=-0.3427 range=$0.07 maxDD=$0.07 velocity median=$0.0/min p95=$0.0244/min.
-- `KXHIGHNY-26DEC27-T53` ticks=6 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-HOU` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-IND` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-LAC` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-LAL` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MEM` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MIA` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MIL` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MIN` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-NOP` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-NYK` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-OKC` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-ORL` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-PHI` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-PHX` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-POR` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-SAC` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-SAS` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-TOR` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-UTA` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-WAS` ticks=5 span=1627.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-26DEC31BALCIN-BAL` ticks=5 span=1628.0s corr(price,time)=0.8529 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-26DEC31BALCIN-CIN` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN02KCLAC-KC` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN02KCLAC-LAC` ticks=5 span=1628.0s corr(price,time)=0.8529 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN02WASJAC-JAC` ticks=5 span=1628.0s corr(price,time)=0.789 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0016/min.
-- `KXNFLGAME-27JAN02WASJAC-WAS` ticks=5 span=1628.0s corr(price,time)=0.8529 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN03BUFMIA-BUF` ticks=5 span=1628.0s corr(price,time)=-0.8529 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN03BUFMIA-MIA` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03DENNE-DEN` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03DENNE-NE` ticks=5 span=1628.0s corr(price,time)=0.5683 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0031/min.
-- `KXNFLGAME-27JAN03DETCHI-CHI` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03DETCHI-DET` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03LARTB-LAR` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03LARTB-TB` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03NOATL-ATL` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03NOATL-NO` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03PHISF-PHI` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03PHISF-SF` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN04HOUGB-GB` ticks=5 span=1628.0s corr(price,time)=-0.8529 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN04HOUGB-HOU` ticks=5 span=1628.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T53499.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T53749.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T53999.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54249.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54499.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54749.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54999.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55249.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55499.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55749.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55999.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56249.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56499.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56749.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56999.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57249.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57499.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57749.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57999.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T58249.99` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T4.75` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.00` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.25` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.50` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.75` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T6.00` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T4.50` ticks=6 span=1820.0s corr(price,time)=-0.5554 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
+- `KXFED-27JAN-T4.75` ticks=6 span=1820.0s corr(price,time)=-0.5554 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
+- `KXFED-27JAN-T5.00` ticks=6 span=1820.0s corr(price,time)=-0.5554 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
+- `KXFED-27JAN-T5.25` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T5.50` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T5.75` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T6.00` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T4.50` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T4.75` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.00` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.25` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.50` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.75` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T6.00` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC26-B44.5` ticks=7 span=1821.0s corr(price,time)=-0.6596 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0035/min.
+- `KXHIGHNY-26DEC26-B46.5` ticks=7 span=1821.0s corr(price,time)=0.878 range=$0.32 maxDD=$0.0 velocity median=$0.0/min p95=$0.0634/min.
+- `KXHIGHNY-26DEC26-B48.5` ticks=7 span=1821.0s corr(price,time)=0.9214 range=$0.26 maxDD=$0.0 velocity median=$0.0/min p95=$0.0182/min.
+- `KXHIGHNY-26DEC26-B50.5` ticks=7 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC26-T44` ticks=7 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC26-T51` ticks=7 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC27-B46.5` ticks=7 span=1821.0s corr(price,time)=0.1855 range=$0.06 maxDD=$0.06 velocity median=$0.002/min p95=$0.0155/min.
+- `KXHIGHNY-26DEC27-B48.5` ticks=7 span=1821.0s corr(price,time)=0.2005 range=$0.06 maxDD=$0.06 velocity median=$0.0119/min p95=$0.0182/min.
+- `KXHIGHNY-26DEC27-B50.5` ticks=7 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC27-B52.5` ticks=7 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC27-T46` ticks=7 span=1821.0s corr(price,time)=-0.2752 range=$0.07 maxDD=$0.07 velocity median=$0.0031/min p95=$0.0244/min.
+- `KXHIGHNY-26DEC27-T53` ticks=7 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-HOU` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-IND` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-LAC` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-LAL` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MEM` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MIA` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MIL` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MIN` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-NOP` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-NYK` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-OKC` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-ORL` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-PHI` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-PHX` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-POR` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-SAC` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-SAS` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-TOR` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-UTA` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-WAS` ticks=6 span=1820.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-26DEC31BALCIN-BAL` ticks=6 span=1821.0s corr(price,time)=0.9124 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-26DEC31BALCIN-CIN` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN02KCLAC-KC` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN02KCLAC-LAC` ticks=6 span=1821.0s corr(price,time)=0.9124 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN02WASJAC-JAC` ticks=6 span=1821.0s corr(price,time)=0.7774 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0016/min.
+- `KXNFLGAME-27JAN02WASJAC-WAS` ticks=6 span=1821.0s corr(price,time)=0.9124 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN03BUFMIA-BUF` ticks=6 span=1821.0s corr(price,time)=-0.9124 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN03BUFMIA-MIA` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03DENNE-DEN` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03DENNE-NE` ticks=6 span=1821.0s corr(price,time)=0.5557 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0031/min.
+- `KXNFLGAME-27JAN03DETCHI-CHI` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03DETCHI-DET` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03LARTB-LAR` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03LARTB-TB` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03NOATL-ATL` ticks=6 span=1821.0s corr(price,time)=0.6405 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0031/min.
+- `KXNFLGAME-27JAN03NOATL-NO` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03PHISF-PHI` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03PHISF-SF` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN04HOUGB-GB` ticks=6 span=1821.0s corr(price,time)=-0.9124 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN04HOUGB-HOU` ticks=6 span=1821.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
 
 ## 10. Lessons learned
 - Paper/mock fills do not validate executable liquidity (G05) or fees; promote paper-positive strategies only after demo-API fills confirm prices.
@@ -35240,4 +40077,4 @@ _No rows._
 14. Demo-vs-live behaviour: do Kalshi demo books have enough volume for G05 liquidity to pass honestly, or is paper trading inflating fill assumptions?
 15. No settled trades yet in this journal: which upcoming events will provide the first settlement-grade evidence, and are their pre-tip ledger hashes published?
 
-_Report content hash (sha256-16): 2c8a7d275f7003ff_
+_Report content hash (sha256-16): 47daad402d6714a0_
