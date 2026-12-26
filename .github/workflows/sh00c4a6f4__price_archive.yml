@@ -1,0 +1,126 @@
+name: sh00c4a6f4 price archive (lossless, copy-only)
+
+# Isolated scope: reads the canonical database; never edits it or shared Git files.
+# Closed UTC days are archived daily; branch push includes today for a reproducible
+# evidence snapshot. GitHub Releases retain content-addressed assets; Actions
+# artifacts are a 90-day secondary copy. No order endpoint is called.
+on:
+  workflow_dispatch:
+    inputs:
+      include_today:
+        description: Include the current UTC day (open evidence; never prune-eligible)
+        type: boolean
+        default: false
+      retain_days:
+        description: Days to retain in the hot database (prune-copy is separate)
+        type: number
+        default: 7
+      publish_release:
+        description: Publish immutable assets to a prerelease for this UTC day
+        type: boolean
+        default: false
+  push:
+    branches:
+      - arena/00c4a6f4-savehumanity
+      - main
+    paths:
+      - 'research/arena_00c4a6f4/**'
+      - 'docs/arena_00c4a6f4/**'
+      - 'tests/test_sh00c4a6f4__*.py'
+      - '.github/workflows/sh00c4a6f4__price_archive.yml'
+  schedule:
+    - cron: '17 2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sh00c4a6f4-price-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline archive and dashboard regressions (stdlib only)
+        run: python -m unittest discover -s tests -p 'test_sh00c4a6f4__*.py' -v
+      - name: Read-only audit of canonical SQLite
+        env:
+          RETAIN_DAYS: ${{ inputs.retain_days || 7 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/sh00c4a6f4/archives" "$RUNNER_TEMP/sh00c4a6f4/release"
+          python -m research.arena_00c4a6f4.archive__sh00c4a6f4 audit \
+            --db data/savehumanity.db --retain-days "$RETAIN_DAYS" \
+            --output "$RUNNER_TEMP/sh00c4a6f4/operations.json"
+      - name: Archive closed UTC days (current day only when explicitly requested)
+        env:
+          RETAIN_DAYS: ${{ inputs.retain_days || 7 }}
+          INCLUDE_TODAY: ${{ inputs.include_today || false }}
+        run: |
+          INCLUDE="$INCLUDE_TODAY"
+          if [ "$GITHUB_EVENT_NAME" = 'push' ] && [ "$GITHUB_REF_NAME" = 'arena/00c4a6f4-savehumanity' ]; then
+            INCLUDE=true
+          fi
+          EXTRA=''
+          if [ "$INCLUDE" = 'true' ]; then EXTRA='--include-today'; fi
+          python -m research.arena_00c4a6f4.archive__sh00c4a6f4 archive \
+            --db data/savehumanity.db --retain-days "$RETAIN_DAYS" $EXTRA \
+            --output "$RUNNER_TEMP/sh00c4a6f4/archives"
+      - name: Verify every archive against the source database
+        run: |
+          python -m research.arena_00c4a6f4.archive__sh00c4a6f4 verify \
+            --manifest "$RUNNER_TEMP/sh00c4a6f4/archives/manifest__sh00c4a6f4.json" \
+            --db data/savehumanity.db
+      - name: Build dependency-free dashboard from the audit
+        run: |
+          python -m research.arena_00c4a6f4.dashboard__sh00c4a6f4 \
+            --snapshot "$RUNNER_TEMP/sh00c4a6f4/operations.json" \
+            --manifest "$RUNNER_TEMP/sh00c4a6f4/archives/manifest__sh00c4a6f4.json" \
+            --release-url "https://github.com/$GITHUB_REPOSITORY/releases/tag/sh00c4a6f4-price-ticks-$(date -u +%F)" \
+            --output "$RUNNER_TEMP/sh00c4a6f4/dashboard.html"
+      - name: Upload archive, manifest, audit and dashboard (90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh00c4a6f4-price-ticks-${{ github.run_id }}
+          path: ${{ runner.temp }}/sh00c4a6f4/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Publish immutable, content-addressed release assets
+        if: (github.event_name == 'schedule' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish_release) || (github.event_name == 'push' && github.ref_name == 'arena/00c4a6f4-savehumanity')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/sh00c4a6f4"
+          DAY=$(date -u +%F)
+          TAG="sh00c4a6f4-price-ticks-$DAY"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --prerelease \
+              --title "SaveHumanity price ticks — $DAY (demo evidence)" \
+              --notes "Lossless UTC-day price-tick archives. Filenames contain full SHA-256. Open-day snapshots are explicitly labeled and never prune-eligible. No orders are placed by this workflow."
+          fi
+          python - <<'PY'
+          import hashlib, os, shutil
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'sh00c4a6f4'
+          for src, label in [(root/'archives'/'manifest__sh00c4a6f4.json','manifest__sh00c4a6f4'),
+                             (root/'operations.json','operations__sh00c4a6f4'),
+                             (root/'dashboard.html','dashboard__sh00c4a6f4')]:
+              digest = hashlib.sha256(src.read_bytes()).hexdigest()
+              shutil.copy2(src, root/'release'/f'{label}__{digest}{src.suffix}')
+          PY
+          for file in "$OUT"/archives/*.gz "$OUT"/release/*; do
+            [ -e "$file" ] || continue
+            name=$(basename "$file")
+            if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
+              echo "already published: $name"
+            else
+              gh release upload "$TAG" "$file"
+            fi
+          done
