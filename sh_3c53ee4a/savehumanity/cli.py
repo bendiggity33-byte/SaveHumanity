@@ -618,7 +618,32 @@ def cmd_daily_slate(_args) -> int:
                             "yes_bid": None, "yes_ask": None})
     label = ("LIVE Kalshi demo poll + stored ticks (USD, epoch s)" if poll_ok
              else "Stored ticks only — live poll unavailable this run (see findings)")
-    report = build_daily_slate_report(markets=markets, ticks_by_ticker=ticks_by, data_label=label)
+    # Sharp-move scan: |move| >= $0.10 within 1h over stored ticks, with
+    # news-search links (queries, never fabricated article URLs).
+    sharp_section = ""
+    try:
+        from .engine.sharp_moves import detect_sharp_moves
+        flat = [dict(t, ticker=tk) for tk, rows in ticks_by.items() for t in rows]
+        moves = detect_sharp_moves(flat)
+        moves.sort(key=lambda m: -abs(m["move_usd"]))
+        store.log_finding(now_iso(), "sharp_moves",
+                          json.dumps({"count": len(moves), "top": moves[:5]}, default=str)[:400])
+        if moves:
+            ls = ["", "## Sharp moves (>= $0.10 within 1h, stored ticks)", "",
+                  "| Ticker | Window (s) | From $ | To $ | Move $ | News search |",
+                  "|---|---:|---:|---:|---:|---|"]
+            for m in moves[:25]:
+                ls.append(f"| `{m['ticker']}` | {m['window_s']} | {m['from_price']:.2f} | "
+                          f"{m['to_price']:.2f} | {m['move_usd']:+.2f} | [search]({m['news_search_url']}) |")
+            ls.append(f"\n_Top {min(len(moves), 25)} of {len(moves)} moves; search links are queries, "
+                      f"not verified articles (attach cause after review)._")
+            sharp_section = "\n".join(ls) + "\n"
+        else:
+            sharp_section = "\n## Sharp moves (>= $0.10 within 1h, stored ticks)\n\n_None detected this run._\n"
+    except Exception as e:
+        store.log_finding(now_iso(), "sharp_moves_failure", str(e))
+        sharp_section = f"\n## Sharp moves\n\n_Detection failed (logged): {e}_\n"
+    report = build_daily_slate_report(markets=markets, ticks_by_ticker=ticks_by, data_label=label) + sharp_section
     rname = uid_filename("daily-slate", report, "md")
     (PACK / "reports").mkdir(parents=True, exist_ok=True)
     (PACK / "reports" / rname).write_text(report, encoding="utf-8")
