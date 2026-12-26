@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1292,
+  "count": 1295,
   "files": [
     {
       "bytes": 359,
@@ -6245,6 +6245,27 @@
       "path": "scripts/rename_with_hash.py",
       "sha256": "19598ef4601d2e5c4eb5febe705719771a98cd053f192cdd880f5234c595d80b",
       "unique_id": "sh-19598ef4601d2e5c"
+    },
+    {
+      "bytes": 12622,
+      "logical_name": "sessions/arena-7833df27-savehumanity/checkpoint_generator.py",
+      "path": "sessions/arena-7833df27-savehumanity/checkpoint_generator.py",
+      "sha256": "d6eaeb472ee11b0071b075081a4288b37a02acc78ddb79064b9eeb72d3012475",
+      "unique_id": "sh-d6eaeb472ee11b00"
+    },
+    {
+      "bytes": 5488,
+      "logical_name": "sessions/arena-7833df27-savehumanity/session-checkpoint__sh-a3e0e1e014bd7eb0.md",
+      "path": "sessions/arena-7833df27-savehumanity/session-checkpoint__sh-a3e0e1e014bd7eb0.md",
+      "sha256": "a3e0e1e014bd7eb023cb159d1e45770313d995dc8e69d85185312e4602946e6a",
+      "unique_id": "sh-a3e0e1e014bd7eb0"
+    },
+    {
+      "bytes": 2989,
+      "logical_name": "sessions/arena-7833df27-savehumanity/session-checkpoint__sh-c37075f08711f431.json",
+      "path": "sessions/arena-7833df27-savehumanity/session-checkpoint__sh-c37075f08711f431.json",
+      "sha256": "c37075f08711f431aeeafb57fb80b9fc2ca0a67f54f6037c4e40fd549a2fbbf0",
+      "unique_id": "sh-c37075f08711f431"
     },
     {
       "bytes": 317,
