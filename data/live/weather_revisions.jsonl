@@ -68,3 +68,10 @@
 {"forecast_high_F": 51.0, "series": "KXHIGHDEN", "source": "api.weather.gov", "ts_epoch": 1798321025, "ts_iso": "2026-12-26T21:37:05Z"}
 {"forecast_high_F": 48.0, "series": "KXHIGHPHIL", "source": "api.weather.gov", "ts_epoch": 1798321025, "ts_iso": "2026-12-26T21:37:05Z"}
 {"forecast_high_F": 79.0, "series": "KXHIGHMIA", "source": "api.weather.gov", "ts_epoch": 1798321025, "ts_iso": "2026-12-26T21:37:05Z"}
+{"forecast_high_F": 48.0, "series": "KXHIGHNY", "source": "api.weather.gov", "ts_epoch": 1798321187, "ts_iso": "2026-12-26T21:39:47Z"}
+{"forecast_high_F": 44.0, "series": "KXHIGHCHI", "source": "api.weather.gov", "ts_epoch": 1798321187, "ts_iso": "2026-12-26T21:39:47Z"}
+{"forecast_high_F": 73.0, "series": "KXHIGHLAX", "source": "api.weather.gov", "ts_epoch": 1798321187, "ts_iso": "2026-12-26T21:39:47Z"}
+{"forecast_high_F": 73.0, "series": "KXHIGHAUS", "source": "api.weather.gov", "ts_epoch": 1798321187, "ts_iso": "2026-12-26T21:39:47Z"}
+{"forecast_high_F": 51.0, "series": "KXHIGHDEN", "source": "api.weather.gov", "ts_epoch": 1798321187, "ts_iso": "2026-12-26T21:39:47Z"}
+{"forecast_high_F": 49.0, "series": "KXHIGHPHIL", "source": "api.weather.gov", "ts_epoch": 1798321187, "ts_iso": "2026-12-26T21:39:47Z"}
+{"forecast_high_F": 79.0, "series": "KXHIGHMIA", "source": "api.weather.gov", "ts_epoch": 1798321187, "ts_iso": "2026-12-26T21:39:47Z"}
