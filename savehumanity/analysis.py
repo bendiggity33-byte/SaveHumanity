@@ -49,8 +49,28 @@ def pearson(xs: list[float], ys: list[float]) -> float | None:
     return round(num / den, 4) if den else None
 
 
+def is_synthetic_record(r: dict) -> bool:
+    """Fictional-fixture record (#108): seed tickers/labels or an explicit
+    synthetic flag. Such records are counted separately and excluded from
+    every performance aggregate (ROI, win rate, calibration, rankings)."""
+    if r.get("synthetic"):
+        return True
+    ticker = str(r.get("ticker") or "").upper()
+    label = str(r.get("event_label") or "").upper()
+    source = str(r.get("source") or "").lower()
+    return ("-SYN-" in ticker or "(SYN" in ticker or "(SYN" in label
+            or "seed" in source or "synthetic" in source)
+
+
 def analyse_trades(records: list[dict]) -> dict:
-    """records: merged evaluation+settlement dicts (see pipeline.merge_outcomes)."""
+    """records: merged evaluation+settlement dicts (see pipeline.merge_outcomes).
+
+    Synthetic fixture records (#108) are split out FIRST: all aggregates
+    below (ROI by strategy/event, calibration, rankings, suggestions)
+    are computed on real records only; fixtures appear solely in the
+    ``synthetic_excluded`` summary."""
+    synthetic = [r for r in records if is_synthetic_record(r)]
+    records = [r for r in records if not is_synthetic_record(r)]
     settled = [r for r in records if r.get("pnl", {}).get("settled")]
     by_strategy: dict[str, dict] = {}
     by_event: dict[str, dict] = {}
@@ -116,6 +136,12 @@ def analyse_trades(records: list[dict]) -> dict:
                            key=lambda kv: (kv[1]["roi"] is None, -(kv[1]["roi"] or 0)))
 
     return {
+        "synthetic_excluded": {
+            "n": len(synthetic),
+            "settled": sum(1 for r in synthetic if r.get("pnl", {}).get("settled")),
+            "pnl_dollars": round(sum(r["pnl"]["pnl_dollars"] for r in synthetic
+                                     if r.get("pnl", {}).get("settled")), 4),
+        },
         "total_evaluations": len(records),
         "trades_placed": sum(1 for r in records if r.get("decision") == "TRADE"),
         "rejections": sum(1 for r in records if r.get("decision") == "NO_TRADE"),
