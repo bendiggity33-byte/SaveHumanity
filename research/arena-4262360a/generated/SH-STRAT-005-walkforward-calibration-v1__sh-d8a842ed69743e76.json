@@ -1,0 +1,66 @@
+{
+  "payload": {
+    "account": "paper_only_no_orders",
+    "settlement_rule": "Settle only when verified_final=true and both final scores are present; paper fixtures remain explicitly synthetic and never count as official settlements",
+    "signal": "Analytic pinned-HCA margin vs Monte Carlo score simulation; market-anchor log-loss blend",
+    "strategy_id": "SH-STRAT-005-walkforward-calibration-v1",
+    "thresholds": {
+      "default_home_win_rate": 0.59,
+      "fee_rate": 0.07,
+      "gate_pass_fraction": 0.75,
+      "hard_gates": [
+        "FRESHNESS",
+        "PROVENANCE",
+        "SAMPLE_MC",
+        "INJURY_RISK",
+        "LIQUIDITY",
+        "CONCENTRATION",
+        "RISK_LIMITS"
+      ],
+      "margin_sd": {
+        "NBA": 12.0,
+        "NCAA Football": 17.0,
+        "NCAA Men's Basketball": 11.0,
+        "NCAA Women's Basketball": 13.0,
+        "NFL": 13.5
+      },
+      "max_daily_units": 20.0,
+      "max_data_age_hours": 24.0,
+      "max_estimator_disagreement": 0.15,
+      "max_event_exposure_fraction": 0.2,
+      "max_injury_swing": 0.1,
+      "max_luck_z": 3.0,
+      "max_mc_stderr": 0.03,
+      "max_spread_usd": 0.06,
+      "max_units_per_trade": 1.0,
+      "min_calibration_events": 8,
+      "min_ev_per_contract_usd": 0.01,
+      "min_open_interest": 50,
+      "min_simulations": 500,
+      "pythagorean_exponent": {
+        "NBA": 13.91,
+        "NCAA Football": 2.36,
+        "NCAA Men's Basketball": 10.0,
+        "NCAA Women's Basketball": 10.0,
+        "NFL": 2.37
+      },
+      "tier_high_max_disagreement": 0.03,
+      "tier_high_min_ev_usd": 0.05,
+      "tier_high_units": 1.0,
+      "tier_low_units": 0.25,
+      "tier_medium_max_disagreement": 0.08,
+      "tier_medium_min_ev_usd": 0.02,
+      "tier_medium_units": 0.5,
+      "unit_fraction": 0.01
+    },
+    "universe": [
+      "NBA",
+      "NFL",
+      "NCAA Football",
+      "NCAA Men's Basketball",
+      "NCAA Women's Basketball"
+    ]
+  },
+  "payload_sha256": "d8a842ed69743e7617d2a93a834ab7a9b2852b4ffce0f193c2b9edbdfb06cfd8",
+  "strategy_id": "SH-STRAT-005-walkforward-calibration-v1"
+}

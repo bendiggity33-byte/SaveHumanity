@@ -801,3 +801,15 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 | [SUGGESTIONS_AND_CHANGES.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/SUGGESTIONS_AND_CHANGES.md) | S16-S19 appended (epsilon implemented; RISK_LIMITS semantics queued behind pre-registration; category coverage implemented; deep_analysis as standing step). |
 | [LIMITATIONS_AND_FLAGGED_REVIEW.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/LIMITATIONS_AND_FLAGGED_REVIEW.md) | S18-S22 appended (gates.py twin float bug flagged for #95; RISK_LIMITS attribution; category self-heal; empty-book ticks; zero settled trades). |
 | Dashboard (published from `main`) | https://bendiggity33-byte.github.io/SaveHumanity/ — Pages workflow active (verified /pages API 2026-12-26); this session verified projection/bet surface separation locally against a DB copy. |
+
+## sh_e7bad6cb session (2026-12-26, branch arena/e7bad6cb-savehumanity)
+
+| Resource | What it is |
+|----------|------------|
+| [src/sh_e7bad6cb__deep_analysis.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/src/sh_e7bad6cb__deep_analysis.py) | Deep-analysis engine: calibration, gate ablation, ROI rankings, 1-unit staking standardization, real tick time-price correlation, ledger audit |
+| [reports/sh_e7bad6cb__TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/reports/sh_e7bad6cb__TRADE_ANALYSIS_STRATEGY_RESEARCH.md) | Every-trade reasoning report, ranking tables, open questions |
+| [dashboard/sh_e7bad6cb__index.html](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/dashboard/sh_e7bad6cb__index.html) | Polished dashboard: PROJECTION vs BET(gated) split, price-time chart, disagreement headline |
+| [data/sh_e7bad6cb__deep_analysis.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/data/sh_e7bad6cb__deep_analysis.json) | Machine-readable results of the cycle |
+| [data/sh_e7bad6cb__kalshi_demo_markets_snapshot.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/data/sh_e7bad6cb__kalshi_demo_markets_snapshot.json) | Verified Kalshi DEMO public markets snapshot 2026-12-26 (NBA/NFL/weather) via official demo API |
+| [.github/workflows/sh_e7bad6cb__daily_cycle.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/.github/workflows/sh_e7bad6cb__daily_cycle.yml) | Auth-first (read-only) -> refresh -> gated cycle -> deep analysis workflow |
+| [tests/sh_e7bad6cb__test_deep_analysis.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e7bad6cb-savehumanity/tests/sh_e7bad6cb__test_deep_analysis.py) | Tests: pearson/Brier/log-loss, 1-unit geometry, chain breaks, settlement join, staking |

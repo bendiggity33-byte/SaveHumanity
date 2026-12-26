@@ -50,3 +50,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Scope: read-only deep analysis (gate ablation, Wilson-CI rankings, calibration, time-price), evidence-based Kalshi category-prefix extension, LIQUIDITY float-epsilon fix, registry regeneration, live read-only auth-check dispatch.
 - Files: `savehumanity/{config,validation,deep_analysis}.py`, `tests/test_deep_analysis__sh3907b619.py`, `reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md`, `data/deep_analysis__sh3907b619__payload.json`, `file_registry.json`, this board + limitations/suggestions/master-links appends.
 - Status: needs-review on PR. Avoided scopes: gate taxonomy (#95), workflow consolidation (#71/PR99), walk-forward harness (#89/PR93).
+
+## sh_e7bad6cb task (done, session arena/e7bad6cb-savehumanity)
+| ID | Task | Status | Owner | Files |
+|----|------|--------|-------|-------|
+| T-e7bad6cb | Deep analysis: calibration, gate ablation, ROI rankings, 1-unit staking standardization, real-tick time-price, every-trade report, dashboard, demo markets snapshot, auth-first workflow, tests, registry fix | done | arena/e7bad6cb-savehumanity | src/sh_e7bad6cb__deep_analysis.py, reports/sh_e7bad6cb__*, dashboard/sh_e7bad6cb__*, data/sh_e7bad6cb__*, tests/sh_e7bad6cb__*, .github/workflows/sh_e7bad6cb__daily_cycle.yml |
