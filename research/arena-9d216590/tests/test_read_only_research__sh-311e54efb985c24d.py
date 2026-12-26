@@ -168,6 +168,25 @@ def test_error_sanitizer_removes_private_key_material():
     assert "REDACTED" in json.dumps(record)
 
 
+def test_historical_sanitizer_preserves_reasoning_while_redacting_credentials():
+    reason = "entry reasoning " + ("x" * 400)
+    cleaned = research.sanitize_payload(
+        {
+            "trades": [{
+                "entry_reason": reason,
+                "exit_reason": "order_id=do-not-publish",
+                "account_id": "do-not-publish",
+            }]
+        },
+        truncate_lists=False,
+        truncate_strings=False,
+    )
+    row = cleaned["trades"][0]
+    assert row["entry_reason"] == reason
+    assert "account_id" not in row
+    assert "do-not-publish" not in json.dumps(cleaned)
+
+
 def test_payload_sanitizer_removes_account_order_and_cursor_identifiers():
     payload = research.sanitize_payload(
         {
@@ -316,6 +335,26 @@ def test_public_evidence_and_report_withhold_raw_account_state(tmp_path):
         },
         "orders": {"orders": [{"order_id": marker, "yes_price_dollars": "0.5"}]},
     }
+    evidence["exchange_status"] = {
+        "trading_active": True,
+        "account_id": marker,
+        "balance_dollars": marker,
+    }
+    evidence["market_listings"] = [{
+        "label": "legacy",
+        "pages": 1,
+        "rows": [{"order_id": marker, "position_fp": marker}],
+    }]
+    evidence["raw_account"] = {"order_id": marker}
+    evidence["markets"] = [
+        *evidence["markets"],
+        {"ticker": "LEGACY-SAFE", "account_id": marker, "yes_bid_usd": 0.5},
+    ]
+    evidence["coverage"] = {**evidence["coverage"], "account_id": marker}
+    evidence["historical_view"] = {
+        "available": True,
+        "trades": [{"id": 1, "ticker": "LEGACY-SAFE", "account_id": marker}],
+    }
 
     public = research.public_evidence(evidence)
     encoded = json.dumps(public)
@@ -325,11 +364,21 @@ def test_public_evidence_and_report_withhold_raw_account_state(tmp_path):
     assert public["portfolio"]["resting_order_rows"] == 1
     assert public["portfolio"]["raw_account_state_published"] is False
     assert public["authentication"]["balance"] == {"received": True}
+    assert public["exchange_status"] == {"trading_active": True}
+    assert "rows" not in public["market_listings"][0]
+    assert "raw_account" not in public
+    assert all("account_id" not in row for row in public["markets"])
+    assert "account_id" not in public["coverage"]
+    assert "account_id" not in public["historical_view"]["trades"][0]
 
     report = research.render_report(evidence)
     assert marker not in report
     assert "raw account state withheld" in report
-    paths = research.write_artifacts(evidence, {"available": False}, tmp_path)
+    historical = {
+        "available": True,
+        "trades": [research._trade_view({"id": 1, "ticker": "LEGACY-SAFE", "account_id": marker})],
+    }
+    paths = research.write_artifacts(evidence, historical, tmp_path)
     for path in paths.values():
         assert marker not in Path(path).read_text()
 

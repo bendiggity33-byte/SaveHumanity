@@ -103,7 +103,9 @@ MOCK_MARKETS = (
 
 _FORBIDDEN_PAYLOAD_KEY = re.compile(
     r"(?i)(private.?key|access.?key|signature|secret|token|password|credential|"
-    r"user.?id|client.?order.?id|order.?id|sub.?account|account.?id|account.?number|account.?identifier|cursor|pem|(?:^|_)key(?:$|_))"
+    r"user.?id|client.?order.?id|order.?id|sub.?account|account.?id|account.?number|account.?identifier|"
+    r"event.?positions|market.?positions|balance(?:_?dollars)?|portfolio.?value|"
+    r"position.?fp|event.?exposure|market.?exposure|cursor|pem|(?:^|_)key(?:$|_))"
 )
 _SAFE_PAYLOAD_KEY = re.compile(r"^[A-Za-z0-9_ .-]{1,80}$")
 
@@ -225,12 +227,20 @@ def parse_seconds_to_close(close_time: Any, captured_at: float) -> float | None:
         return None
 
 
-def sanitize_payload(value: Any, depth: int = 0) -> Any:
+def sanitize_payload(
+    value: Any,
+    depth: int = 0,
+    *,
+    truncate_lists: bool = True,
+    truncate_strings: bool = True,
+) -> Any:
     """Keep small scalar API fields while removing credential-like keys.
 
     Raw request headers, signatures, private keys, and unknown nested objects
     are never copied into evidence.  This is intentionally conservative: a
-    missing field is preferable to accidentally publishing a secret.
+    missing field is preferable to accidentally publishing a secret.  Public
+    historical views can disable list truncation because their rows are
+    already allowlisted/normalized; ordinary API payloads remain capped.
     """
     if depth > 4:
         return "[truncated]"
@@ -240,34 +250,50 @@ def sanitize_payload(value: Any, depth: int = 0) -> Any:
             key_text = str(key)
             if not _SAFE_PAYLOAD_KEY.fullmatch(key_text) or _FORBIDDEN_PAYLOAD_KEY.search(key_text):
                 continue
-            out[key_text] = sanitize_payload(item, depth + 1)
+            out[key_text] = sanitize_payload(
+                item,
+                depth + 1,
+                truncate_lists=truncate_lists,
+                truncate_strings=truncate_strings,
+            )
         return out
     if isinstance(value, (list, tuple)):
-        return [sanitize_payload(item, depth + 1) for item in value[:100]]
+        items = value if not truncate_lists else value[:100]
+        return [
+            sanitize_payload(
+                item,
+                depth + 1,
+                truncate_lists=truncate_lists,
+                truncate_strings=truncate_strings,
+            )
+            for item in items
+        ]
     if value is None or isinstance(value, (bool, int, float)):
         return value
-    text = str(value)
-    return text[:300]
+    text = _redact_sensitive_text(str(value))
+    return text if not truncate_strings else text[:300]
 
 
-def sanitize_error(exc: BaseException | str) -> dict[str, Any]:
-    """Return a troubleshooting record without copying key material."""
-    text = str(exc)
+def _redact_sensitive_text(text: str) -> str:
     text = re.sub(
         r"-----BEGIN[^\n]*-----.*?-----END[^\n]*-----",
         "[REDACTED_PRIVATE_KEY]",
         text,
         flags=re.S,
     )
-    text = re.sub(
+    return re.sub(
         r"(?i)(private.?key|access.?key|signature|secret|token|password|user.?id|client.?order.?id|order.?id|sub.?account|account.?id|account.?number|account.?identifier|cursor)\s*[:=]\s*\S+",
         "[REDACTED]",
         text,
     )
+
+
+def sanitize_error(exc: BaseException | str) -> dict[str, Any]:
+    """Return a troubleshooting record without copying key material."""
     return {
         "error_type": type(exc).__name__ if isinstance(exc, BaseException) else "Error",
         "status": getattr(exc, "status", None) if isinstance(exc, BaseException) else None,
-        "message": text[:500],
+        "message": _redact_sensitive_text(str(exc))[:500],
     }
 
 
@@ -320,18 +346,124 @@ def summarize_portfolio(payloads: Any) -> dict[str, Any]:
     }
 
 
-def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
-    """Return an evidence copy safe for branch-local publication.
+_PUBLIC_MARKET_FIELDS = (
+    "ticker", "event_ticker", "series_ticker", "title", "category", "league",
+    "status", "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
+    "open_interest", "volume", "close_time", "captured_at_epoch_s",
+    "seconds_to_close_s", "source",
+)
+_PUBLIC_TICK_FIELDS = (
+    "ticker", "category", "captured_at_epoch_s", "seconds_to_close_s",
+    "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
+    "close_time", "source",
+)
+_PUBLIC_LISTING_FIELDS = ("label", "series_ticker", "pages", "duplicates", "truncated", "capture")
+_PUBLIC_COVERAGE_FIELDS = (
+    "unique_markets", "priced_markets", "unpriced_markets", "with_parseable_close_time",
+    "duplicate_rows_removed", "listings_truncated", "universe_scope", "complete_universe",
+    "capture_count", "tick_rows",
+)
+_PUBLIC_SCALAR_FIELDS = (
+    "schema_version", "session_id", "issue_url", "mode", "data_class",
+    "captured_at_epoch_s", "captured_at_utc", "official_sports_provenance_verified",
+    "orders_placed", "targeted_series_source",
+)
 
-    This is deliberately applied again at artifact-write time so legacy raw
-    dictionaries cannot leak balance amounts, positions, orders, or identifiers.
+
+def _public_scalar_mapping(value: Any, fields: tuple[str, ...]) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        return {}
+    return {
+        key: value[key]
+        for key in fields
+        if key in value and (value[key] is None or isinstance(value[key], (str, int, float, bool)))
+    }
+
+
+def _public_scalar_rows(
+    value: Any, fields: tuple[str, ...], required: tuple[str, ...] = ()
+) -> list[dict[str, Any]]:
+    if not isinstance(value, list):
+        return []
+    rows = []
+    for row in value:
+        if not isinstance(row, dict):
+            continue
+        clean = _public_scalar_mapping(row, fields)
+        if all(field in clean for field in required):
+            rows.append(clean)
+    return rows
+
+
+def _public_demo_url(value: Any, *, base: bool = False) -> str | None:
+    """Retain only credential-free URLs on the exact demo API hosts."""
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = urlparse(value)
+        port = parsed.port
+    except ValueError:
+        return None
+    paths = {API_PREFIX} if base else {
+        API_PREFIX,
+        API_PREFIX + "/portfolio/balance",
+        API_PREFIX + "/exchange/status",
+        API_PREFIX + "/markets",
+        API_PREFIX + "/portfolio/positions",
+        API_PREFIX + "/portfolio/orders",
+    }
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname not in DEMO_HOSTS
+        or parsed.path.rstrip("/") not in paths
+        or parsed.query
+        or parsed.fragment
+        or parsed.username is not None
+        or parsed.password is not None
+        or port not in (None, 443)
+    ):
+        return None
+    return value
+
+
+def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
+    """Build a publication allowlist instead of shallow-copying raw payloads.
+
+    Normalized market/tick rows retain their research fields, while unknown
+    top-level fields, raw listing rows, credentials, account identifiers, and
+    raw balance/position fields are discarded.  This is applied at artifact
+    write time as a second boundary for legacy evidence dictionaries.
     """
-    result = dict(evidence)
+    result: dict[str, Any] = {}
+    for key in _PUBLIC_SCALAR_FIELDS:
+        if key in evidence and (
+            evidence[key] is None or isinstance(evidence[key], (str, int, float, bool))
+        ):
+            result[key] = evidence[key]
+
+    base_url = _public_demo_url(evidence.get("base_url"), base=True)
+    if base_url is not None:
+        result["base_url"] = base_url
+    source_urls = []
+    raw_source_urls = evidence.get("source_urls")
+    if not isinstance(raw_source_urls, list):
+        raw_source_urls = []
+    for value in raw_source_urls:
+        url = _public_demo_url(value)
+        if url is not None:
+            source_urls.append(url)
+    result["source_urls"] = source_urls
+
     authentication = evidence.get("authentication") or {}
+    if not isinstance(authentication, dict):
+        authentication = {}
     safe_authentication: dict[str, Any] = {}
     for key in ("attempted", "authenticated", "key_type"):
-        if key in authentication:
-            safe_authentication[key] = authentication[key]
+        if key not in authentication:
+            continue
+        value = authentication[key]
+        if value is None or isinstance(value, (str, int, float, bool)):
+            safe_authentication[key] = value
     if "error" in authentication:
         safe_authentication["error"] = sanitize_payload(authentication["error"])
     if authentication.get("balance") is not None:
@@ -340,8 +472,46 @@ def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
         safe_authentication["key_type"] = "synthetic"
     result["authentication"] = safe_authentication
     result["portfolio"] = summarize_portfolio(evidence.get("portfolio") or {})
+    if result["portfolio"].get("scope") not in {
+        "PRE_EXISTING_DEMO_ACCOUNT_STATE_NOT_SESSION_PERFORMANCE",
+        "SYNTHETIC_MOCK_NO_ACCOUNT_STATE",
+        "AUTH_BALANCE_CHECK_ONLY_NO_POSITION_OR_ORDER_READS",
+    }:
+        result["portfolio"]["scope"] = "PRE_EXISTING_DEMO_ACCOUNT_STATE_NOT_SESSION_PERFORMANCE"
     if evidence.get("mode") == "mock":
         result["portfolio"]["scope"] = "SYNTHETIC_MOCK_NO_ACCOUNT_STATE"
+
+    result["exchange_status"] = sanitize_payload(evidence.get("exchange_status"), truncate_lists=False)
+    result["markets"] = _public_scalar_rows(
+        evidence.get("markets"),
+        _PUBLIC_MARKET_FIELDS,
+        required=("ticker", "category", "captured_at_epoch_s", "seconds_to_close_s"),
+    )
+    if "price_ticks" in evidence:
+        result["price_ticks"] = _public_scalar_rows(
+            evidence.get("price_ticks"),
+            _PUBLIC_TICK_FIELDS,
+            required=("ticker", "captured_at_epoch_s", "seconds_to_close_s"),
+        )
+    result["market_listings"] = _public_scalar_rows(evidence.get("market_listings"), _PUBLIC_LISTING_FIELDS)
+    result["coverage"] = _public_scalar_mapping(evidence.get("coverage"), _PUBLIC_COVERAGE_FIELDS)
+    result["errors"] = sanitize_payload(evidence.get("errors") or [], truncate_lists=False)
+    result["notes"] = sanitize_payload(evidence.get("notes") or [], truncate_lists=False)
+    raw_candidates = evidence.get("targeted_series_candidates")
+    if not isinstance(raw_candidates, list):
+        raw_candidates = []
+    result["targeted_series_candidates"] = [
+        item for item in raw_candidates
+        if isinstance(item, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", item)
+    ]
+    raw_write_methods = evidence.get("write_methods_attempted")
+    if not isinstance(raw_write_methods, list):
+        raw_write_methods = []
+    result["write_methods_attempted"] = [item for item in raw_write_methods if isinstance(item, str)]
+    if "historical_view" in evidence:
+        result["historical_view"] = sanitize_payload(
+            evidence.get("historical_view"), truncate_lists=False, truncate_strings=False
+        )
     return result
 
 
@@ -1185,7 +1355,9 @@ def _question_list(historical: dict[str, Any] | None) -> list[str]:
 def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = None) -> str:
     """Render the main trade-analysis and market-evidence Markdown report."""
     evidence = public_evidence(evidence)
-    historical = historical or {"available": False}
+    historical = sanitize_payload(
+        historical or {"available": False}, truncate_lists=False, truncate_strings=False
+    )
     lines = [
         "# TRADE ANALYSIS & STRATEGY RESEARCH — arena/9d216590\n\n",
         f"_Captured {evidence['captured_at_utc']} (epoch {evidence['captured_at_epoch_s']} s). Session: `{SESSION_ID}`._\n\n",
@@ -1391,7 +1563,9 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
 
 def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | None = None) -> str:
     evidence = public_evidence(evidence)
-    historical = historical or {"available": False}
+    historical = sanitize_payload(
+        historical or {"available": False}, truncate_lists=False, truncate_strings=False
+    )
     lines = [
         "# RESEARCH LIMITATIONS & FLAGGED FOR REVIEW — arena/9d216590\n\n",
         "_Manual review is required for the items below. They do not authorize orders or suppress other research._\n\n",
@@ -1432,10 +1606,11 @@ def write_artifacts(
     """Write content-addressed, Windows-safe JSON/Markdown/manifest artifacts."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    snapshot_evidence = public_evidence(evidence)
+    publication_input = dict(evidence)
     if historical and historical.get("available"):
-        # Make the artifact self-contained while retaining the read-only label.
-        snapshot_evidence["historical_view"] = historical
+        # Make the artifact self-contained through the same publication allowlist.
+        publication_input["historical_view"] = historical
+    snapshot_evidence = public_evidence(publication_input)
     snapshot_bytes = (json.dumps(snapshot_evidence, indent=2, sort_keys=True, default=str) + "\n").encode()
     snapshot_name = unique_filename("read_only_demo_snapshot", snapshot_bytes, "json")
     (out / snapshot_name).write_bytes(snapshot_bytes)
