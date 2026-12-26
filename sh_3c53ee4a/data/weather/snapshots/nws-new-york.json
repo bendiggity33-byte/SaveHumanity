@@ -2,11 +2,11 @@
  "city": "new york",
  "lat": 40.7128,
  "lon": -74.006,
- "retrieved_iso": "2026-12-26T21:25:10Z",
+ "retrieved_iso": "2026-12-26T21:26:44Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast/hourly",
-  "retrieved_at": "2026-12-26T21:25:10Z",
-  "sha256": "6f175c4839cac2baf4be8be53a6a63b1487a30c0b46b07ee090df8d7551fc3fd",
+  "retrieved_at": "2026-12-26T21:26:44Z",
+  "sha256": "d7aa60fbf8a40701e4631fc37bbde0ba8cc1952aeb1ece100d23110aef16054a",
   "http_status": 200,
   "official": true
  },

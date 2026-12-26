@@ -52,8 +52,8 @@
   "verified": false,
   "provenance": {
    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261226",
-   "retrieved_at": "2026-12-26T21:24:10Z",
-   "sha256": "acf2adb0e358966737b4f2f6c0f8b21f464675c8ab53ecc72df3861ac7cc466c",
+   "retrieved_at": "2026-12-26T21:25:44Z",
+   "sha256": "baea674aba267008123c70f9d58c941b28a18a35fcc7ae68503d80f4b5d2d393",
    "http_status": 200,
    "official": false,
    "note": "ESPN fallback (NBA official feed 403) \u2014 projections only, never settlement"
