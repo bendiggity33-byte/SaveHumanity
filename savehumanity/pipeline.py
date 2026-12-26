@@ -849,13 +849,23 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
                        "provenance gate will fail; projections only",
                        "retry from Actions; check stats.nba.com blocking/headers", status="open")
         summary["errors"].append(f"official NBA ingest: {e}")
-    # Injury report blob (best-effort): store the official page/PDF payload
-    # verbatim with timestamp; parsed row diffs use diff_injuries().
+    # Injury report (best-effort): the official URL is an HTML landing page
+    # (DEFECT #134) — resolve the real ak-static PDF behind it, verify %PDF
+    # magic, then store content-addressed with revision+retrieval times.
+    # HTML landings are stored honestly as .html, never as '*.pdf'.
     try:
-        from .sports_data import OFFICIAL_SOURCES, fetch_bytes, store_injury_report
-        blob = fetch_bytes(OFFICIAL_SOURCES["nba_injuries_pdf"])
-        stored = store_injury_report(blob, OFFICIAL_SOURCES["nba_injuries_pdf"], conn, league="NBA")
+        from .sports_data import OFFICIAL_SOURCES, fetch_latest_injury_pdf, store_injury_report
+        resolved = fetch_latest_injury_pdf(OFFICIAL_SOURCES["nba_injuries_pdf"])
+        stored = store_injury_report(resolved["blob"], resolved["source_url"], conn,
+                                     league="NBA", report_time=resolved.get("revision_time"))
         summary["injury_report_stored"] = stored["path"]
+        summary["injury_content_kind"] = resolved["content_kind"]
+        summary["injury_revision_time"] = resolved.get("revision_time")
+        if resolved["content_kind"] != "pdf":
+            log_limitation(conn, "injuries",
+                           "official landing page contained no resolvable injury PDF URL; HTML landing archived as .html",
+                           "injury PDF diffing stalls until NBA page shape changes or a PDF URL resolves",
+                           "re-probe __NEXT_DATA__ shape; see scripts/probe_cdn_nba__sh3cd693a6.py pattern", status="open")
     except Exception as e:
         log_limitation(conn, "injuries", f"official injury report fetch failed: {e}",
                        "injury freshness relies on last stored report",
