@@ -68,8 +68,8 @@
       }
     ]
   },
-  "generated_at": 1798320682.0592875,
-  "generated_at_utc": "2026-12-26T21:31:22Z",
+  "generated_at": 1798321003.3705795,
+  "generated_at_utc": "2026-12-26T21:36:43Z",
   "ingestions": [
     {
       "n": 34,
@@ -114,7 +114,7 @@
     "total": 4231,
     "with_news_link": 21
   },
-  "registry_file_count": 1292,
+  "registry_file_count": 1295,
   "session_id": "arena/7833df27-savehumanity",
   "signals": {
     "bet": 12,
@@ -122,7 +122,7 @@
     "total": 177
   },
   "source_db": "data/savehumanity.db",
-  "source_db_sha256": "81f94cad4ce9be019746995fd5609f7580b192eeeb0c8478dc3c5131c7738aa1",
+  "source_db_sha256": "586cd7a53d8d644aa9ad6da33f5cf15dd5ac6526d27cf7c8e875821e531908f4",
   "stake_check": {
     "bet_signals": 12,
     "ev_max": 0.23937799999999998,

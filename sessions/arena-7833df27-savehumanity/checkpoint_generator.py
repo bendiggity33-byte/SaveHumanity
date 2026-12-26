@@ -220,7 +220,16 @@ Per-trade rows: see the JSON snapshot. Trade #1 (125 contracts @ $0.02, LAL) is 
 Representative ingest rows (live pipeline, prior sessions): `kalshi_demo` (4,466 markets, 20-page scans, truncated), `official.nba.com` (injury report PDF stored), `site.api.espn.com` (Tier-B standings fallback, provenance stays official-only).
 
 ## 7. Auth verification (this session, first action)
-Read-only `kalshi-auth-check` was requested via GitHub Actions on this branch before any trade. The step is recorded in the issue log on #37 and in the session JSON. The sandbox cannot reach Kalshi hosts (SSL blocked), so live success is only provable from the Actions runner.
+A **read-only** `kalshi-auth-check` workflow (`kalshi-auth-check.yml`, `contents: read`) was dispatched on this branch before any trade.
+Result (run id `52011734729`): **COMPLETED / conclusion=success / step conclusion=success** — the read-only probe step exited 0, which means
+the repo secrets (`KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`) are configured and the signed `GET /exchange/status` + `GET /portfolio/balance` probe passed.
+
+> **Caveat, stated plainly:** the job-log download endpoint is outside this sandbox's allowlist (results-receiver host, `EOF`), so the exact balance payload
+> cannot be independently audited from here. The workflow job conclusion is the only evidence available in-session; treat the balance figure as
+> "passed, unverified payload". The run is recorded in issue #37. No orders were placed by this session (and none are possible from the sandbox).
+
+Also observed on this branch (pre-existing, not session-caused): `deploy_dashboard__sh05e56a7778408887.yml` fails with "workflow file issue"
+and `CI — tests` failed on the first push until the registry was regenerated to include this session's files (fixed in `bce8f58`).
 
 ## 8. Questions to answer to significantly increase performance
 1. **Win-rate vs gates**: which gate combinations on accepted signals predict eventual settlement wins? (gate ablation at n>=100 settled trades — already issue #18.)
