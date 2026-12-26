@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798312440.7653532,
-  "finished_at": 1798312536.829087,
+  "started_at": 1798315086.5896332,
+  "finished_at": 1798315186.89996,
   "games_evaluated": 27,
   "trades_placed_this_run": 0,
   "trades_total": 15,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 1035651,
+        "balance": 1035611,
         "balance_breakdown": [
           {
-            "balance": "10245.7953",
+            "balance": "10245.3953",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "10356.5185",
-        "portfolio_value": 410038,
-        "portfolio_value_dollars": "4100.3840",
-        "updated_ts": 1798312521
+        "balance_dollars": "10356.1185",
+        "portfolio_value": 410498,
+        "portfolio_value_dollars": "4104.9870",
+        "updated_ts": 1798315167
       }
     },
     "positions": {
@@ -53,6 +53,22 @@
       "data": {
         "cursor": "CiBLWFNXSVNTTEVBR1VFVE9UQUwtMjZERUMxOUZDQkZDWiIMCNDYndkGEOiN9fkC",
         "event_positions": [
+          {
+            "event_exposure_dollars": "121.935277",
+            "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
+            "fees_paid_dollars": "3.499500",
+            "realized_pnl_dollars": "-0.364622",
+            "total_cost_dollars": "129.299900",
+            "total_cost_shares_fp": "416.29"
+          },
+          {
+            "event_exposure_dollars": "2.150000",
+            "event_ticker": "KXNBAGAME-26DEC26INDUTA",
+            "fees_paid_dollars": "0.165800",
+            "realized_pnl_dollars": "-0.050000",
+            "total_cost_dollars": "7.200000",
+            "total_cost_shares_fp": "15.00"
+          },
           {
             "event_exposure_dollars": "3.410000",
             "event_ticker": "KXNFLGAME-27JAN03INDCLE",
@@ -188,14 +204,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "7.430000",
             "total_cost_shares_fp": "29.00"
-          },
-          {
-            "event_exposure_dollars": "124.049900",
-            "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
-            "fees_paid_dollars": "3.499500",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "124.049900",
-            "total_cost_shares_fp": "409.29"
           },
           {
             "event_exposure_dollars": "99.590000",
@@ -484,14 +492,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "4.900000",
             "total_cost_shares_fp": "7.00"
-          },
-          {
-            "event_exposure_dollars": "0.000000",
-            "event_ticker": "KXNBAGAME-26DEC26INDUTA",
-            "fees_paid_dollars": "0.165800",
-            "realized_pnl_dollars": "-0.050000",
-            "total_cost_dollars": "5.050000",
-            "total_cost_shares_fp": "10.00"
           },
           {
             "event_exposure_dollars": "236.480000",
@@ -857,6 +857,39 @@
         "market_positions": [
           {
             "exchange_index": 0,
+            "fees_paid_dollars": "3.499500",
+            "last_updated_ts": "2026-12-26T19:45:00.035898Z",
+            "market_exposure_dollars": "121.225277",
+            "netting_enabled": false,
+            "position_fp": "401.29",
+            "realized_pnl_dollars": "-0.364622",
+            "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+            "total_traded_dollars": "128.589900"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.000000",
+            "last_updated_ts": "2026-12-25T00:28:49.03123Z",
+            "market_exposure_dollars": "0.710000",
+            "netting_enabled": false,
+            "position_fp": "1.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
+            "total_traded_dollars": "0.710000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.165800",
+            "last_updated_ts": "2026-12-26T19:30:23.8683Z",
+            "market_exposure_dollars": "2.150000",
+            "netting_enabled": false,
+            "position_fp": "5.00",
+            "realized_pnl_dollars": "-0.050000",
+            "ticker": "KXNBAGAME-26DEC26INDUTA-UTA",
+            "total_traded_dollars": "7.200000"
+          },
+          {
+            "exchange_index": 0,
             "fees_paid_dollars": "0.164800",
             "last_updated_ts": "2026-12-26T17:58:27.952829Z",
             "market_exposure_dollars": "3.410000",
@@ -1140,28 +1173,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
             "total_traded_dollars": "5.000000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "3.499500",
-            "last_updated_ts": "2026-12-26T00:45:21.78125Z",
-            "market_exposure_dollars": "123.339900",
-            "netting_enabled": false,
-            "position_fp": "408.29",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
-            "total_traded_dollars": "123.339900"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.000000",
-            "last_updated_ts": "2026-12-25T00:28:49.03123Z",
-            "market_exposure_dollars": "0.710000",
-            "netting_enabled": false,
-            "position_fp": "1.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
-            "total_traded_dollars": "0.710000"
           },
           {
             "exchange_index": 0,
@@ -1800,17 +1811,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNBAGAME-26DEC28NOPTOR-TOR",
             "total_traded_dollars": "4.900000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.165800",
-            "last_updated_ts": "2026-12-25T02:59:08.582567Z",
-            "market_exposure_dollars": "0.000000",
-            "netting_enabled": false,
-            "position_fp": "0.00",
-            "realized_pnl_dollars": "-0.050000",
-            "ticker": "KXNBAGAME-26DEC26INDUTA-UTA",
-            "total_traded_dollars": "5.050000"
           },
           {
             "exchange_index": 0,
@@ -2497,7 +2497,7 @@
         ]
       }
     },
-    "checked_at": 1798312522.2667027
+    "checked_at": 1798315167.8900409
   },
   "limitations_logged": 16,
   "time_price_events": 5,
