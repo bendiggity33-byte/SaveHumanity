@@ -24,7 +24,7 @@ accepted and rejected opportunities.
 | Event | Passed | Fraction | Decision | Reasoning |
 |-------|--------|----------|----------|-----------|
 | ESPN-401873145 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.351, EV=+0.074, luck_z=-0.56 |
-| ESPN-401873144 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.099, EV=+0.135, luck_z=+0.51 |
+| ESPN-401873144 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.102, EV=+0.139, luck_z=+0.51 |
 | ESPN-401873146 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.176, EV=-0.058, luck_z=-0.96 |
 | ESPN-401873148 | 7/10 | 70% | NO_TRADE | 7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.072, luck_z=+0.85 |
 | ESPN-401873149 | 9/10 | 90% | TRADE | 9/10 gates passed (90% vs required 75%); disagreement=0.219, EV=+0.145, luck_z=+0.73 |
