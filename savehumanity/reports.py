@@ -1,4 +1,4 @@
-# file-uid: 2c7a88ecf513ec86 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 95685c82042f8f1c (over content excluding this line; see FILE_IDENTIFIERS.json)
 """TRADE ANALYSIS & STRATEGY RESEARCH report generator.
 
 The report is the main focus surface (per requirements): every trade with
@@ -169,6 +169,9 @@ def build_report(*, decisions: list[dict], settled: list[dict], backtest: dict |
     if not jumps:
         L.append("- _No >=$0.10 jumps detected in tracked ticks this cycle._")
     for pt in (price_time or []):
+        if pt.get("status") == "INSUFFICIENT_TICKS":
+            L.append(f"- `{pt.get('ticker')}` ticks={pt.get('ticker_ticks')} (insufficient for price-time stats yet; archive accumulating)")
+            continue
         L.append(f"- `{pt.get('ticker')}` ticks={pt.get('ticker_ticks')} span={pt.get('span_seconds')}s corr(price,time)={pt.get('corr_price_vs_time')} range=${pt.get('range_usd')} maxDD=${pt.get('max_drawdown_usd')} velocity median=${pt.get('velocity_usd_per_min_median')}/min p95=${pt.get('velocity_usd_per_min_p95')}/min.")
     L.append("")
     L.append("## 10. Lessons learned")

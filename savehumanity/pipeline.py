@@ -1,4 +1,4 @@
-# file-uid: bc758baf452c4f78 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 10b3786848476b31 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -970,6 +970,17 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
                for tb in (g.get("home") or {}, g.get("away") or {})
                for inj in (tb.get("injuries") or [])
                if str(inj.get("status", "")).lower().startswith("out")}
+    # minutes redistribution: healthy teammates of Out players absorb usage.
+    # bump capped at 0.4 of team minutes share; sim applies x(1+0.55*bump) to mean.
+    bump_by_team: dict[str, float] = {}
+    for g in slate.get("games", []):
+        for tb in (g.get("home") or {}, g.get("away") or {}):
+            code = str(tb.get("code") or "")
+            share = sum(float(inj.get("minutes_share") or 0.0) for inj in (tb.get("injuries") or [])
+                        if str(inj.get("status", "")).lower().startswith("out"))
+            if share:
+                bump_by_team[code] = max(bump_by_team.get(code, 0.0), min(0.4, 0.5 * share))
+    diag["usage_bumped"] = 0
     for athlete, listings in matched[:max_gamelogs]:
         if athlete["name"] in out_now:
             diag["skipped_injured"] += len(listings)
@@ -1015,11 +1026,14 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
             line = pm.get("floor_strike")
             if line is None:
                 line = (pm.get("strike") or 0.0) - 0.5
+            bump = bump_by_team.get(str(pm.get("team") or ""), 0.0)
+            if bump:
+                diag["usage_bumped"] += 1
             g.setdefault("player_props", []).append({
                 "player": athlete["name"], "team": pm.get("team"), "prop": stat,
                 "line": float(line), "season_avg": inp["season_avg"],
                 "minutes": inp["minutes"], "season_minutes": inp["season_minutes"],
-                "usage_bump": 0.0, "last10_values": inp["last10_values"],
+                "usage_bump": round(bump, 4), "last10_values": inp["last10_values"],
                 "prop_market_price_usd": float(price), "market_ticker": pm.get("ticker"),
                 "input_games": inp["games"], "input_source": "ESPN_FLAGGED",
                 "prior_season_avg": inp.get("prior_season_avg")})
