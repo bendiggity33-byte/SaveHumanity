@@ -1,13 +1,14 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: `2026-12-26T21:20:13Z`
-- Provenance: `{"enrichment": {"historical_finals": 1, "injury_rows": 107, "markets_seen": 100, "mode": "espn_fallback", "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "prop_diag": {"attached": 1248, "markets_seen": 1845, "modeling": {"errors": [], "gamelogs_fetched": 60, "players_matched": 63, "props_modeled": 120, "rosters_fetched": 10, "skipped_no_price": 1103}, "parsed": 1783, "series_counts": {"KXNBA3PT": 377, "KXNBAAST": 283, "KXNBABLK": 65, "KXNBAPRA": 244, "KXNBAPTS": 334, "KXNBAREB": 369, "KXNBASTL": 173}, "unmatched": 535, "unparsed_sample": ["KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-5", "KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-20", "KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-15", "KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-10", "KXNBAPTS-26DEC26DETCHI-DETIJOESF-25", "KXNBAPTS-26DEC26DETCHI-DETIJOESF-20", "KXNBAPTS-26DEC26DETCHI-DETIJOESF-15", "KXNBAPTS-26DEC26DETCHI-DETIJOESF-10", "KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-20", "KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-15"]}, "slate_meta": {"games_built": 15, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": [{"game": "WSH@CLE", "reason": "no Kalshi demo market matched both teams"}]}, "teams_rated": 30, "weather_diag": {"built": 28, "forecasts_ok": 7, "markets_seen": 84}, "weather_markets": 28}, "http_status": 200, "retrieved_at": "2026-12-26T21:20:12Z", "sha256": "b61c4db5fca3c9e9afc26d7db32bfbfd634d16e1a6af7bc3094c64d0b061ec2d", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
-- Ledger: `{"entries": 334, "message": "chain intact: 334 entries", "valid": true}`
+- Generated: `2026-12-26T21:23:45Z`
+- Provenance: `{"enrichment": {"historical_finals": 1, "injury_rows": 107, "markets_seen": 100, "mode": "espn_fallback", "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "prop_diag": {"attached": 0, "markets_seen": 0, "modeling": {"errors": [], "gamelogs_fetched": 0, "players_matched": 0, "props_modeled": 0, "rosters_fetched": 0, "skipped_no_price": 0}, "parsed": 0, "series_counts": {"KXNBA3PT": "error: Kalshi demo API GET /markets -> HTTP 429: {'error': {'code': 'too_many_requests', 'message': 'too many requests'}}", "KXNBAAST": "error: Kalshi demo API GET /markets -> HTTP 429: {'error': {'code': 'too_many_requests', 'message': 'too many requests'}}", "KXNBABLK": "error: Kalshi demo API GET /markets -> HTTP 429: {'error': {'code': 'too_many_requests', 'message': 'too many requests'}}", "KXNBAPRA": "error: Kalshi demo API GET /markets -> HTTP 429: {'error': {'code': 'too_many_requests', 'message': 'too many requests'}}", "KXNBAPTS": "error: Kalshi demo API GET /markets -> HTTP 429: {'error': {'code': 'too_many_requests', 'message': 'too many requests'}}", "KXNBAREB": "error: Kalshi demo API GET /markets -> HTTP 429: {'error': {'code': 'too_many_requests', 'message': 'too many requests'}}", "KXNBASTL": "error: Kalshi demo API GET /markets -> HTTP 429: {'error': {'code': 'too_many_requests', 'message': 'too many requests'}}"}, "unmatched": 0, "unparsed_sample": []}, "slate_meta": {"games_built": 15, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": [{"game": "WSH@CLE", "reason": "no Kalshi demo market matched both teams"}]}, "teams_rated": 30, "weather_diag": {"built": 16, "forecasts_ok": 7, "markets_seen": 48}, "weather_markets": 16}, "http_status": 200, "retrieved_at": "2026-12-26T21:23:45Z", "sha256": "7438aede8d567b4e1821577a618c58d067838f783ff8045b5ec92745c33cf1a7", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
+- Ledger: `{"entries": 365, "message": "chain intact: 365 entries", "valid": true}`
 - Mode note: trades are labelled PAPER / DEMO_API / MOCK in every row. Paper fills assume the quoted price; they are not evidence of executable edge.
 
 ## 1. Executive summary
-- Decisions recorded: 279 (0 placed, 279 rejected/considered).
+- Decisions recorded: 310 (0 placed, 310 rejected/considered).
 - Settled trades: 0; total realised PnL (gross of fees): $0.00.
+- Walk-forward backtest: n=None, model log-loss None, market log-loss None, beats market: None, gross ROI None.
 
 ## 2. Strategy scorecard (self-improvement input)
 _No rows._
@@ -5881,1295 +5882,680 @@ _No rows._
 | G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
 | G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
 
+### Decision #280 — NBA|2026-12-26|CHA@ATL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26CHAATL-CHA`
+- Selection: Atlanta Hawks (YES) | Model prob: 0.5804 | Market price (USD): 0.45 | Edge: 0.1304 | EV/contract: 0.1304
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.758 B=0.676 disagreement=0.082 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.665; market-anchored blended=0.580; side price $0.45; edge +0.130. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 23.7% -> half-Kelly x confidence x0.42 (MEDIUM) = 4.98 raw units -> capped/rounded 3.00 units = 66 contracts at $0.45 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.130441 | 0.04 | edge +0.130 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.08215 | 0.12 | estimator disagreement 0.082 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 57352.39} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=57352.39 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #281 — NBA|2026-12-26|IND@UTAH [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26INDUTA-UTA`
+- Selection: Indiana Pacers (NO) | Model prob: 0.566 | Market price (USD): 0.56 | Edge: 0.006 | EV/contract: 0.006
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.377 B=0.479 disagreement=0.102 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.487; market-anchored blended=0.434; side price $0.56; edge +0.006. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 1.4% -> half-Kelly x confidence x0.42 (MEDIUM) = 0.29 raw units -> capped/rounded 0.25 units = 4 contracts at $0.56 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.005989 | 0.04 | edge +0.006 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.102001 | 0.12 | estimator disagreement 0.102 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 20295.25} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=20295.25 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #282 — NBA|2026-12-26|NO@BKN [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26NOPBKN-NOP`
+- Selection: Brooklyn Nets (YES) | Model prob: 0.5348 | Market price (USD): 0.45 | Edge: 0.0848 | EV/contract: 0.0848
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.637 B=0.610 disagreement=0.027 (HIGH_AGREEMENT); MonteCarlo home WP=0.602; market-anchored blended=0.535; side price $0.45; edge +0.085. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 15.4% -> half-Kelly x confidence x0.7 (HIGH) = 5.39 raw units -> capped/rounded 3.00 units = 66 contracts at $0.45 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.084756 | 0.04 | edge +0.085 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.02727 | 0.12 | estimator disagreement 0.027 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 68926.35} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=68926.35 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #283 — NBA|2026-12-27|TOR@ORL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28NOPTOR-NOP`
+- Selection: Toronto Raptors (NO) | Model prob: 0.5203 | Market price (USD): 0.65 | Edge: -0.1297 | EV/contract: -0.1297
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.624 B=0.608 disagreement=0.016 (HIGH_AGREEMENT); MonteCarlo home WP=0.594; market-anchored blended=0.480; side price $0.65; edge -0.130. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.129744 | 0.04 | edge -0.130 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.015565 | 0.12 | estimator disagreement 0.016 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.030000000000000027, 'volume': 158.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.030000000000000027 volume=158.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #284 — NBA|2026-12-27|DET@CHI [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26DETCHI-DET`
+- Selection: Chicago Bulls (YES) | Model prob: 0.5329 | Market price (USD): 0.61 | Edge: -0.0771 | EV/contract: -0.0771
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.408 B=0.496 disagreement=0.088 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.491; market-anchored blended=0.533; side price $0.61; edge -0.077. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.077087 | 0.04 | edge -0.077 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.088114 | 0.12 | estimator disagreement 0.088 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 148.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=148.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #285 — NBA|2026-12-27|PHX@DAL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26PHXDAL-PHX`
+- Selection: Dallas Mavericks (YES) | Model prob: 0.5517 | Market price (USD): 0.44 | Edge: 0.1117 | EV/contract: 0.1117
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.694 B=0.644 disagreement=0.050 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.632; market-anchored blended=0.552; side price $0.44; edge +0.112. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 20.0% -> half-Kelly x confidence x0.56 (MEDIUM_HIGH) = 5.59 raw units -> capped/rounded 3.00 units = 68 contracts at $0.44 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.111733 | 0.04 | edge +0.112 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.050385 | 0.12 | estimator disagreement 0.050 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 22114.74} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=22114.74 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #286 — NBA|2026-12-27|MEM@LAC [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC26MEMLAC-MEM`
+- Selection: LA Clippers (YES) | Model prob: 0.5307 | Market price (USD): 0.76 | Edge: -0.2293 | EV/contract: -0.2293
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.198 B=0.382 disagreement=0.184 (LOW_AGREEMENT_CONTESTED); MonteCarlo home WP=0.407; market-anchored blended=0.531; side price $0.76; edge -0.229. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.229349 | 0.04 | edge -0.229 vs floor +0.040 |
+| G02_AGREEMENT | FAIL | 0.183643 | 0.12 | estimator disagreement 0.184 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 169938.21} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=169938.21 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #287 — NBA|2026-12-27|OKC@HOU [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27OKCHOU-OKC`
+- Selection: Oklahoma City Thunder (NO) | Model prob: 0.5065 | Market price (USD): 0.72 | Edge: -0.2135 | EV/contract: -0.2135
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.758 B=0.677 disagreement=0.081 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.667; market-anchored blended=0.494; side price $0.72; edge -0.214. no positive edge / invalid inputs — zero size Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.213547 | 0.04 | edge -0.214 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.08122 | 0.12 | estimator disagreement 0.081 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'volume': 420.67} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.009999999999999953 volume=420.67 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.462 | |z| <= 2.0 | max |luck z| 1.46 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #288 — NBA|2026-12-27|CHA@MIA [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27CHAMIA-MIA`
+- Selection: Miami Heat (YES) | Model prob: 0.7323 | Market price (USD): 0.77 | Edge: -0.0377 | EV/contract: -0.0377
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.694 B=0.691 disagreement=0.003 (HIGH_AGREEMENT); MonteCarlo home WP=0.662; market-anchored blended=0.732; side price $0.77; edge -0.038. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.037713 | 0.04 | edge -0.038 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.003151 | 0.12 | estimator disagreement 0.003 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 821.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=821.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | -1.8 | 2.5 | unadjusted rest/travel disadvantage -1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #289 — NBA|2026-12-27|BKN@NY [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27BKNNYK-NYK`
+- Selection: New York Knicks (YES) | Model prob: 0.7354 | Market price (USD): 0.74 | Edge: -0.0046 | EV/contract: -0.0046
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.746 B=0.715 disagreement=0.031 (HIGH_AGREEMENT); MonteCarlo home WP=0.675; market-anchored blended=0.735; side price $0.74; edge -0.005. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.004609 | 0.04 | edge -0.005 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.031053 | 0.12 | estimator disagreement 0.031 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 356.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=356.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | -1.8 | 2.5 | unadjusted rest/travel disadvantage -1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #290 — NBA|2026-12-27|MIL@ORL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27MILORL-ORL`
+- Selection: Orlando Magic (YES) | Model prob: 0.7651 | Market price (USD): 0.74 | Edge: 0.0251 | EV/contract: 0.0251
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.847 B=0.735 disagreement=0.112 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.713; market-anchored blended=0.765; side price $0.74; edge +0.025. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 9.7% -> half-Kelly x confidence x0.42 (MEDIUM) = 2.03 raw units -> capped/rounded 2.00 units = 27 contracts at $0.74 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.025102 | 0.04 | edge +0.025 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.111886 | 0.12 | estimator disagreement 0.112 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 64.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=64.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #291 — NBA|2026-12-27|UTAH@SAC [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27UTASAC-UTA`
+- Selection: Sacramento Kings (YES) | Model prob: 0.5198 | Market price (USD): 0.56 | Edge: -0.0402 | EV/contract: -0.0402
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.407 B=0.548 disagreement=0.140 (LOW_AGREEMENT_CONTESTED); MonteCarlo home WP=0.544; market-anchored blended=0.520; side price $0.56; edge -0.040. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.040221 | 0.04 | edge -0.040 vs floor +0.040 |
+| G02_AGREEMENT | FAIL | 0.140295 | 0.12 | estimator disagreement 0.140 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.019999999999999907, 'volume': 699.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.019999999999999907 volume=699.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | -1.8 | 2.5 | unadjusted rest/travel disadvantage -1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #292 — NBA|2026-12-28|POR@DET [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27PORDET-POR`
+- Selection: Portland Trail Blazers (NO) | Model prob: 0.5076 | Market price (USD): 0.59 | Edge: -0.0824 | EV/contract: -0.0824
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.606 B=0.551 disagreement=0.055 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.557; market-anchored blended=0.492; side price $0.59; edge -0.082. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.082446 | 0.04 | edge -0.082 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.05479 | 0.12 | estimator disagreement 0.055 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.030000000000000027, 'volume': 186.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.030000000000000027 volume=186.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 1.8 | 2.5 | unadjusted rest/travel disadvantage +1.80 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #293 — NBA|2026-12-28|ATL@SA [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC27ATLSAS-SAS`
+- Selection: San Antonio Spurs (YES) | Model prob: 0.7562 | Market price (USD): 0.79 | Edge: -0.0338 | EV/contract: -0.0338
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.763 B=0.678 disagreement=0.085 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.671; market-anchored blended=0.756; side price $0.79; edge -0.034. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.03384 | 0.04 | edge -0.034 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.085285 | 0.12 | estimator disagreement 0.085 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 291.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=291.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #294 — NBA|2026-12-28|IND@DEN [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28MINDEN-MIN`
+- Selection: Indiana Pacers (NO) | Model prob: 0.5056 | Market price (USD): 0.6 | Edge: -0.0944 | EV/contract: -0.0944
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.594 B=0.593 disagreement=0.001 (HIGH_AGREEMENT); MonteCarlo home WP=0.585; market-anchored blended=0.494; side price $0.60; edge -0.094. no positive edge / invalid inputs — zero size Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 1.0 (n=1). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.094426 | 0.04 | edge -0.094 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.001104 | 0.12 | estimator disagreement 0.001 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.02999999999999997, 'volume': 150.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.02999999999999997 volume=150.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.092 | |z| <= 2.0 | max |luck z| 1.09 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #295 — KXHIGHNY-26DEC27-T53 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC27-T53`
+- Selection: YES above 53.0F (KXHIGHNY) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 53.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #296 — KXHIGHNY-26DEC27-T46 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC27-T46`
+- Selection: YES above 46.0F (KXHIGHNY) | Model prob: 0.7475 | Market price (USD): 0.16 | Edge: 0.5875 | EV/contract: 0.5875
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 46.0F (sd 3.0F) -> P(YES)=0.748; market $0.16; edge +0.588. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 69.9% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 12.59 raw units -> capped/rounded 3.00 units = 187 contracts at $0.16
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.587507 | 0.06 | edge +0.588 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #297 — KXHIGHNY-26DEC26-T51 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC26-T51`
+- Selection: YES above 51.0F (KXHIGHNY) | Model prob: 0.1587 | Market price (USD): 0.0 | Edge: 0.1587 | EV/contract: 0.1587
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 51.0F (sd 3.0F) -> P(YES)=0.159; market $0.00; edge +0.159. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.158655 | 0.06 | edge +0.159 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #298 — KXHIGHNY-26DEC26-T44 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC26-T44`
+- Selection: YES above 44.0F (KXHIGHNY) | Model prob: 0.9088 | Market price (USD): 0.1 | Edge: 0.8088 | EV/contract: 0.8088
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 44.0F (sd 3.0F) -> P(YES)=0.909; market $0.10; edge +0.809. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 89.9% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 16.18 raw units -> capped/rounded 3.00 units = 300 contracts at $0.10
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.808789 | 0.06 | edge +0.809 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #299 — KXHIGHCHI-26DEC27-T49 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC27-T49`
+- Selection: YES above 49.0F (KXHIGHCHI) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 49.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #300 — KXHIGHCHI-26DEC27-T42 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC27-T42`
+- Selection: YES above 42.0F (KXHIGHCHI) | Model prob: 0.7475 | Market price (USD): 0.02 | Edge: 0.7275 | EV/contract: 0.7275
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 42.0F (sd 3.0F) -> P(YES)=0.748; market $0.02; edge +0.728. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 74.2% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 13.36 raw units -> capped/rounded 3.00 units = 1500 contracts at $0.02
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.727507 | 0.06 | edge +0.728 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #301 — KXHIGHCHI-26DEC26-T48 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC26-T48`
+- Selection: YES above 48.0F (KXHIGHCHI) | Model prob: 0.0912 | Market price (USD): 0.0 | Edge: 0.0912 | EV/contract: 0.0912
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 48.0F (sd 3.0F) -> P(YES)=0.091; market $0.00; edge +0.091. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.091211 | 0.06 | edge +0.091 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #302 — KXHIGHCHI-26DEC26-T41 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC26-T41`
+- Selection: YES above 41.0F (KXHIGHCHI) | Model prob: 0.8413 | Market price (USD): 0.0 | Edge: 0.8413 | EV/contract: 0.8413
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 44.0F vs strike 41.0F (sd 3.0F) -> P(YES)=0.841; market $0.00; edge +0.841. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.841345 | 0.06 | edge +0.841 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #303 — KXHIGHLAX-26DEC27-T78 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC27-T78`
+- Selection: YES above 78.0F (KXHIGHLAX) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 78.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #304 — KXHIGHLAX-26DEC27-T71 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC27-T71`
+- Selection: YES above 71.0F (KXHIGHLAX) | Model prob: 0.7475 | Market price (USD): 0.14 | Edge: 0.6075 | EV/contract: 0.6075
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 71.0F (sd 3.0F) -> P(YES)=0.748; market $0.14; edge +0.608. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 70.6% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 12.72 raw units -> capped/rounded 3.00 units = 214 contracts at $0.14
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.607507 | 0.06 | edge +0.608 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #305 — KXHIGHLAX-26DEC26-T74 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC26-T74`
+- Selection: YES above 74.0F (KXHIGHLAX) | Model prob: 0.3694 | Market price (USD): 0.0 | Edge: 0.3694 | EV/contract: 0.3694
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 74.0F (sd 3.0F) -> P(YES)=0.369; market $0.00; edge +0.369. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.369441 | 0.06 | edge +0.369 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #306 — KXHIGHLAX-26DEC26-T67 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC26-T67`
+- Selection: YES above 67.0F (KXHIGHLAX) | Model prob: 0.9772 | Market price (USD): 0.15 | Edge: 0.8272 | EV/contract: 0.8272
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 67.0F (sd 3.0F) -> P(YES)=0.977; market $0.15; edge +0.827. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 97.3% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 17.52 raw units -> capped/rounded 3.00 units = 200 contracts at $0.15
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.82725 | 0.06 | edge +0.827 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #307 — KXHIGHAUS-26DEC27-T68 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC27-T68`
+- Selection: YES above 68.0F (KXHIGHAUS) | Model prob: 0.9902 | Market price (USD): 0.0 | Edge: 0.9902 | EV/contract: 0.9902
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 75.0F vs strike 68.0F (sd 3.0F) -> P(YES)=0.990; market $0.00; edge +0.990. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.990185 | 0.06 | edge +0.990 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #308 — KXHIGHAUS-26DEC27-T61 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC27-T61`
+- Selection: YES above 61.0F (KXHIGHAUS) | Model prob: 1.0 | Market price (USD): 0.0 | Edge: 1.0 | EV/contract: 1.0
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 75.0F vs strike 61.0F (sd 3.0F) -> P(YES)=1.000; market $0.00; edge +1.000. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.999998 | 0.06 | edge +1.000 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #309 — KXHIGHAUS-26DEC26-T78 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC26-T78`
+- Selection: YES above 78.0F (KXHIGHAUS) | Model prob: 0.1587 | Market price (USD): 0.0 | Edge: 0.1587 | EV/contract: 0.1587
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 75.0F vs strike 78.0F (sd 3.0F) -> P(YES)=0.159; market $0.00; edge +0.159. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.158655 | 0.06 | edge +0.159 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #310 — KXHIGHAUS-26DEC26-T71 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC26-T71`
+- Selection: YES above 71.0F (KXHIGHAUS) | Model prob: 0.9088 | Market price (USD): 0.19 | Edge: 0.7188 | EV/contract: 0.7188
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 75.0F vs strike 71.0F (sd 3.0F) -> P(YES)=0.909; market $0.19; edge +0.719. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 88.7% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 15.97 raw units -> capped/rounded 3.00 units = 157 contracts at $0.19
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.718789 | 0.06 | edge +0.719 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
 ## 6. Daily parlays (9-of-10 legs; measured-rho price vs naive product)
-- Event `NBA|2026-12-26|CHA@ATL`: legs=4, naive fair 0.7051 vs measured-rho copula fair 0.7086 (rho=0.0, uplift x1.005). Legs: Corey Kispert > 0.5, Naz Reid > 3.5, Nickeil Alexander-Walker > 1.5, Nickeil Alexander-Walker > 14.5
-- Event `NBA|2026-12-27|TOR@ORL`: legs=0, naive fair None vs measured-rho copula fair None (rho=None, uplift xNone). Legs: 
-- Event `NBA|2026-12-27|DET@CHI`: legs=0, naive fair None vs measured-rho copula fair None (rho=None, uplift xNone). Legs: 
-- Event `NBA|2026-12-27|PHX@DAL`: legs=0, naive fair None vs measured-rho copula fair None (rho=None, uplift xNone). Legs: 
-- Event `NBA|2026-12-27|MEM@LAC`: legs=0, naive fair None vs measured-rho copula fair None (rho=None, uplift xNone). Legs: 
+- _No qualifying 9-of-10 parlays this cycle._
 
 ## 7. Today's player props — every listed market (price USD + retrieval time)
-- 1248 Kalshi NBA prop listings matched to today's slate games, retrieved 2026-12-26T21:20:13Z. UNPRICED: per-player season/career stat inputs are not yet wired into the live slate (limitation L17), so no model probability is shown — prices below are the market's own YES price at retrieval.
-| Game | Ticker | Player (jersey, team) | Stat | Line (YES if >=) | YES price USD |
-|---|---|---|---|---|---|
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-1 | BMILLER (#24, CHA) | threes | 1+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | threes | 2+ | $0.84 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-3 | BMILLER (#24, CHA) | threes | 3+ | $0.55 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | threes | 4+ | $0.30 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-5 | BMILLER (#24, CHA) | threes | 5+ | $0.13 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | threes | 6+ | $0.04 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-1 | CANDERSON (#5, CHA) | threes | 1+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | threes | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-3 | CANDERSON (#5, CHA) | threes | 3+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | threes | 4+ | $0.09 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-5 | CANDERSON (#5, CHA) | threes | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-1 | CKISPERT (#24, ATL) | threes | 1+ | $0.63 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | threes | 2+ | $0.35 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-3 | CKISPERT (#24, ATL) | threes | 3+ | $0.12 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | threes | 4+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-5 | CKISPERT (#24, ATL) | threes | 5+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-1 | DDANIELS (#5, ATL) | threes | 1+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-2 | DDANIELS (#5, ATL) | threes | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-3 | DDANIELS (#5, ATL) | threes | 3+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | threes | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-1 | GWILLIAMS (#2, CHA) | threes | 1+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | threes | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-3 | GWILLIAMS (#2, CHA) | threes | 3+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-4 | GWILLIAMS (#2, CHA) | threes | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-5 | GWILLIAMS (#2, CHA) | threes | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-1 | KFLEMINGS (#4, ATL) | threes | 1+ | $0.33 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | threes | 2+ | $0.10 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-3 | KFLEMINGS (#4, ATL) | threes | 3+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | threes | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-1 | LDORT (#0, ATL) | threes | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | threes | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-3 | LDORT (#0, ATL) | threes | 3+ | $0.73 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | threes | 4+ | $0.39 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-5 | LDORT (#0, ATL) | threes | 5+ | $0.14 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | threes | 2+ | $0.84 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-3 | NALEXANDERWALKER (#7, ATL) | threes | 3+ | $0.59 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | threes | 4+ | $0.32 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-5 | NALEXANDERWALKER (#7, ATL) | threes | 5+ | $0.13 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | threes | 6+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-1 | NREID (#0, CHA) | threes | 1+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | threes | 2+ | $0.73 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-3 | NREID (#0, CHA) | threes | 3+ | $0.41 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | threes | 4+ | $0.19 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-5 | NREID (#0, CHA) | threes | 5+ | $0.06 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-1 | OOKONGWU (#17, ATL) | threes | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | threes | 2+ | $0.71 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | threes | 3+ | $0.34 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | threes | 4+ | $0.13 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-5 | OOKONGWU (#17, ATL) | threes | 5+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-1 | ZEJIOFOR (#20, ATL) | threes | 1+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | threes | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-3 | ZEJIOFOR (#20, ATL) | threes | 3+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-4 | ZEJIOFOR (#20, ATL) | threes | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | assists | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | assists | 4+ | $0.89 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | assists | 6+ | $0.38 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-8 | BMILLER (#24, CHA) | assists | 8+ | $0.09 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | assists | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | assists | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-6 | CANDERSON (#5, CHA) | assists | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-8 | CANDERSON (#5, CHA) | assists | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | assists | 2+ | $0.54 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | assists | 4+ | $0.04 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-6 | CKISPERT (#24, ATL) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | assists | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-6 | DDANIELS (#5, ATL) | assists | 6+ | $0.86 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-8 | DDANIELS (#5, ATL) | assists | 8+ | $0.52 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | assists | 10+ | $0.25 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | assists | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | assists | 4+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-6 | KFLEMINGS (#4, ATL) | assists | 6+ | $0.96 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-8 | KFLEMINGS (#4, ATL) | assists | 8+ | $0.71 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | assists | 10+ | $0.41 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | assists | 2+ | $0.26 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | assists | 4+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-6 | LDORT (#0, ATL) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | assists | 2+ | $0.82 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | assists | 4+ | $0.30 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | assists | 6+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | assists | 4+ | $0.79 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-6 | NREID (#0, CHA) | assists | 6+ | $0.17 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | assists | 2+ | $0.75 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | assists | 4+ | $0.19 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | assists | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-2 | RKALKBRENNER (#11, CHA) | assists | 2+ | $0.26 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | assists | 4+ | $0.04 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-1 | OOKONGWU (#17, ATL) | blocks | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | blocks | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | blocks | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-CHARKALKBRENNER11-1 | RKALKBRENNER (#11, CHA) | blocks | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-CHARKALKBRENNER11-2 | RKALKBRENNER (#11, CHA) | blocks | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-CHARKALKBRENNER11-3 | RKALKBRENNER (#11, CHA) | blocks | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHABMILLER24-25 | BMILLER (#24, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHABMILLER24-30 | BMILLER (#24, CHA) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHABMILLER24-35 | BMILLER (#24, CHA) | points+rebounds+assists | 35+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHACANDERSON5-15 | CANDERSON (#5, CHA) | points+rebounds+assists | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHACANDERSON5-20 | CANDERSON (#5, CHA) | points+rebounds+assists | 20+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHACANDERSON5-25 | CANDERSON (#5, CHA) | points+rebounds+assists | 25+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLCKISPERT24-15 | CKISPERT (#24, ATL) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLCKISPERT24-20 | CKISPERT (#24, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLCKISPERT24-25 | CKISPERT (#24, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLDDANIELS5-20 | DDANIELS (#5, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLDDANIELS5-25 | DDANIELS (#5, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLDDANIELS5-30 | DDANIELS (#5, ATL) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLKFLEMINGS4-15 | KFLEMINGS (#4, ATL) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLKFLEMINGS4-20 | KFLEMINGS (#4, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLKFLEMINGS4-25 | KFLEMINGS (#4, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLLDORT0-15 | LDORT (#0, ATL) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLLDORT0-20 | LDORT (#0, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLLDORT0-25 | LDORT (#0, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLNALEXANDERWALKER7-25 | NALEXANDERWALKER (#7, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLNALEXANDERWALKER7-30 | NALEXANDERWALKER (#7, ATL) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLNALEXANDERWALKER7-35 | NALEXANDERWALKER (#7, ATL) | points+rebounds+assists | 35+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHANREID0-25 | NREID (#0, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHANREID0-30 | NREID (#0, CHA) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHANREID0-35 | NREID (#0, CHA) | points+rebounds+assists | 35+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLOOKONGWU17-20 | OOKONGWU (#17, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLOOKONGWU17-25 | OOKONGWU (#17, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLOOKONGWU17-30 | OOKONGWU (#17, ATL) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-15 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-20 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-25 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-15 | BMILLER (#24, CHA) | points | 15+ | $0.98 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-20 | BMILLER (#24, CHA) | points | 20+ | $0.90 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-25 | BMILLER (#24, CHA) | points | 25+ | $0.64 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-30 | BMILLER (#24, CHA) | points | 30+ | $0.33 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-10 | CANDERSON (#5, CHA) | points | 10+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-15 | CANDERSON (#5, CHA) | points | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-20 | CANDERSON (#5, CHA) | points | 20+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-10 | CKISPERT (#24, ATL) | points | 10+ | $0.25 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-15 | CKISPERT (#24, ATL) | points | 15+ | $0.07 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-20 | CKISPERT (#24, ATL) | points | 20+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | points | 10+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-15 | DDANIELS (#5, ATL) | points | 15+ | $0.75 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-20 | DDANIELS (#5, ATL) | points | 20+ | $0.25 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-5 | GWILLIAMS (#2, CHA) | points | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-10 | GWILLIAMS (#2, CHA) | points | 10+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-15 | GWILLIAMS (#2, CHA) | points | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | points | 10+ | $0.69 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-15 | KFLEMINGS (#4, ATL) | points | 15+ | $0.25 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-20 | KFLEMINGS (#4, ATL) | points | 20+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-10 | LDORT (#0, ATL) | points | 10+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-15 | LDORT (#0, ATL) | points | 15+ | $0.85 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-20 | LDORT (#0, ATL) | points | 20+ | $0.45 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-15 | NALEXANDERWALKER (#7, ATL) | points | 15+ | $0.87 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-20 | NALEXANDERWALKER (#7, ATL) | points | 20+ | $0.67 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-25 | NALEXANDERWALKER (#7, ATL) | points | 25+ | $0.31 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-30 | NALEXANDERWALKER (#7, ATL) | points | 30+ | $0.13 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-10 | NREID (#0, CHA) | points | 10+ | $0.92 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-15 | NREID (#0, CHA) | points | 15+ | $0.76 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-20 | NREID (#0, CHA) | points | 20+ | $0.44 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-25 | NREID (#0, CHA) | points | 25+ | $0.15 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-30 | NREID (#0, CHA) | points | 30+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-10 | OOKONGWU (#17, ATL) | points | 10+ | $0.93 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-15 | OOKONGWU (#17, ATL) | points | 15+ | $0.62 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-20 | OOKONGWU (#17, ATL) | points | 20+ | $0.24 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-25 | OOKONGWU (#17, ATL) | points | 25+ | $0.07 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-5 | RKALKBRENNER (#11, CHA) | points | 5+ | $0.45 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-10 | RKALKBRENNER (#11, CHA) | points | 10+ | $0.11 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-15 | RKALKBRENNER (#11, CHA) | points | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-5 | ZEJIOFOR (#20, ATL) | points | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-10 | ZEJIOFOR (#20, ATL) | points | 10+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-15 | ZEJIOFOR (#20, ATL) | points | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | rebounds | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | rebounds | 4+ | $0.78 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | rebounds | 6+ | $0.37 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-8 | BMILLER (#24, CHA) | rebounds | 8+ | $0.11 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | rebounds | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | rebounds | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-6 | CANDERSON (#5, CHA) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-8 | CANDERSON (#5, CHA) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | rebounds | 2+ | $0.75 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | rebounds | 4+ | $0.25 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-6 | CKISPERT (#24, ATL) | rebounds | 6+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-8 | CKISPERT (#24, ATL) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | rebounds | 4+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-6 | DDANIELS (#5, ATL) | rebounds | 6+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-8 | DDANIELS (#5, ATL) | rebounds | 8+ | $0.94 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | rebounds | 10+ | $0.73 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-12 | DDANIELS (#5, ATL) | rebounds | 12+ | $0.41 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | rebounds | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-4 | GWILLIAMS (#2, CHA) | rebounds | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-6 | GWILLIAMS (#2, CHA) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-8 | GWILLIAMS (#2, CHA) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | rebounds | 2+ | $0.28 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | rebounds | 4+ | $0.24 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-6 | KFLEMINGS (#4, ATL) | rebounds | 6+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-8 | KFLEMINGS (#4, ATL) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | rebounds | 2+ | $0.71 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | rebounds | 4+ | $0.45 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-6 | LDORT (#0, ATL) | rebounds | 6+ | $0.14 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-8 | LDORT (#0, ATL) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | rebounds | 2+ | $0.72 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | rebounds | 4+ | $0.33 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | rebounds | 6+ | $0.09 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-8 | NALEXANDERWALKER (#7, ATL) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | rebounds | 4+ | $0.97 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-6 | NREID (#0, CHA) | rebounds | 6+ | $0.85 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-8 | NREID (#0, CHA) | rebounds | 8+ | $0.56 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-10 | NREID (#0, CHA) | rebounds | 10+ | $0.28 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-12 | NREID (#0, CHA) | rebounds | 12+ | $0.12 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-14 | NREID (#0, CHA) | rebounds | 14+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | rebounds | 4+ | $0.89 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | rebounds | 6+ | $0.62 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-8 | OOKONGWU (#17, ATL) | rebounds | 8+ | $0.30 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-10 | OOKONGWU (#17, ATL) | rebounds | 10+ | $0.12 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-12 | OOKONGWU (#17, ATL) | rebounds | 12+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | rebounds | 4+ | $0.75 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | rebounds | 6+ | $0.44 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-8 | RKALKBRENNER (#11, CHA) | rebounds | 8+ | $0.20 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-10 | RKALKBRENNER (#11, CHA) | rebounds | 10+ | $0.06 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-12 | RKALKBRENNER (#11, CHA) | rebounds | 12+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | rebounds | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-4 | ZEJIOFOR (#20, ATL) | rebounds | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-6 | ZEJIOFOR (#20, ATL) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-8 | ZEJIOFOR (#20, ATL) | rebounds | 8+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-1 | BMILLER (#24, CHA) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-3 | BMILLER (#24, CHA) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLDDANIELS5-2 | DDANIELS (#5, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLDDANIELS5-3 | DDANIELS (#5, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | steals | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLKFLEMINGS4-1 | KFLEMINGS (#4, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLKFLEMINGS4-3 | KFLEMINGS (#4, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLLDORT0-1 | LDORT (#0, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLLDORT0-3 | LDORT (#0, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLNALEXANDERWALKER7-1 | NALEXANDERWALKER (#7, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLNALEXANDERWALKER7-3 | NALEXANDERWALKER (#7, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHANREID0-1 | NREID (#0, CHA) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHANREID0-3 | NREID (#0, CHA) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLOOKONGWU17-1 | OOKONGWU (#17, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHARKALKBRENNER11-1 | RKALKBRENNER (#11, CHA) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHARKALKBRENNER11-2 | RKALKBRENNER (#11, CHA) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHARKALKBRENNER11-3 | RKALKBRENNER (#11, CHA) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-1 | CWILSON (#8, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-2 | CWILSON (#8, CHI) | threes | 2+ | $0.02 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-3 | CWILSON (#8, CHI) | threes | 3+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-4 | CWILSON (#8, CHI) | threes | 4+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-5 | CWILSON (#8, CHI) | threes | 5+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-1 | DJENKINS (#24, DET) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-3 | DJENKINS (#24, DET) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-4 | DJENKINS (#24, DET) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-5 | DJENKINS (#24, DET) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-1 | DROBINSON (#55, DET) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-3 | DROBINSON (#55, DET) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-4 | DROBINSON (#55, DET) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-5 | DROBINSON (#55, DET) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-6 | DROBINSON (#55, DET) | threes | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-1 | IOKORO (#35, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-2 | IOKORO (#35, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-3 | IOKORO (#35, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-4 | IOKORO (#35, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-5 | IOKORO (#35, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-1 | JCOLLINS (#20, DET) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-3 | JCOLLINS (#20, DET) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-4 | JCOLLINS (#20, DET) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-5 | JCOLLINS (#20, DET) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-1 | JGIDDEY (#3, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-2 | JGIDDEY (#3, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-3 | JGIDDEY (#3, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-4 | JGIDDEY (#3, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-5 | JGIDDEY (#3, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-1 | MBUZELIS (#14, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-3 | MBUZELIS (#14, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-4 | MBUZELIS (#14, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-5 | MBUZELIS (#14, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-1 | NPOWELL (#24, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-3 | NPOWELL (#24, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-4 | NPOWELL (#24, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-5 | NPOWELL (#24, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-2 | ATHOMPSON (#9, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-4 | ATHOMPSON (#9, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-6 | ATHOMPSON (#9, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-8 | ATHOMPSON (#9, DET) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-4 | DJENKINS (#24, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-6 | DJENKINS (#24, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-8 | DJENKINS (#24, DET) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDROBINSON55-4 | DROBINSON (#55, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDROBINSON55-6 | DROBINSON (#55, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIIOKORO35-2 | IOKORO (#35, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIIOKORO35-4 | IOKORO (#35, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIIOKORO35-6 | IOKORO (#35, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-4 | JGIDDEY (#3, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-6 | JGIDDEY (#3, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-8 | JGIDDEY (#3, CHI) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-10 | JGIDDEY (#3, CHI) | assists | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-12 | JGIDDEY (#3, CHI) | assists | 12+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIMBUZELIS14-4 | MBUZELIS (#14, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIMBUZELIS14-6 | MBUZELIS (#14, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINCLAXTON9-2 | NCLAXTON (#9, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINCLAXTON9-4 | NCLAXTON (#9, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINCLAXTON9-6 | NCLAXTON (#9, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINPOWELL24-4 | NPOWELL (#24, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINPOWELL24-6 | NPOWELL (#24, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-4 | PREED (#7, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-6 | PREED (#7, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-2 | TJONES (#30, CHI) | assists | 2+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-4 | TJONES (#30, CHI) | assists | 4+ | $0.02 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-6 | TJONES (#30, CHI) | assists | 6+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-8 | TJONES (#30, CHI) | assists | 8+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETATHOMPSON9-1 | ATHOMPSON (#9, DET) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETATHOMPSON9-2 | ATHOMPSON (#9, DET) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETATHOMPSON9-3 | ATHOMPSON (#9, DET) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-1 | JCOLLINS (#20, DET) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-3 | JCOLLINS (#20, DET) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-1 | MBUZELIS (#14, CHI) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-3 | MBUZELIS (#14, CHI) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-1 | NCLAXTON (#9, CHI) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-2 | NCLAXTON (#9, CHI) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-3 | NCLAXTON (#9, CHI) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETPREED7-1 | PREED (#7, DET) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETPREED7-3 | PREED (#7, DET) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETATHOMPSON9-20 | ATHOMPSON (#9, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETATHOMPSON9-25 | ATHOMPSON (#9, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETATHOMPSON9-30 | ATHOMPSON (#9, DET) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDJENKINS24-20 | DJENKINS (#24, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDJENKINS24-25 | DJENKINS (#24, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDJENKINS24-30 | DJENKINS (#24, DET) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDROBINSON55-15 | DROBINSON (#55, DET) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDROBINSON55-20 | DROBINSON (#55, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDROBINSON55-25 | DROBINSON (#55, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-10 | IOKORO (#35, CHI) | points+rebounds+assists | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-15 | IOKORO (#35, CHI) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-20 | IOKORO (#35, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-20 | JGIDDEY (#3, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-25 | JGIDDEY (#3, CHI) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-30 | JGIDDEY (#3, CHI) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-35 | JGIDDEY (#3, CHI) | points+rebounds+assists | 35+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-15 | MBUZELIS (#14, CHI) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-20 | MBUZELIS (#14, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-25 | MBUZELIS (#14, CHI) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-30 | MBUZELIS (#14, CHI) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-20 | NPOWELL (#24, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-25 | NPOWELL (#24, CHI) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-30 | NPOWELL (#24, CHI) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-35 | NPOWELL (#24, CHI) | points+rebounds+assists | 35+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETPREED7-15 | PREED (#7, DET) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETPREED7-20 | PREED (#7, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETPREED7-25 | PREED (#7, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETATHOMPSON9-10 | ATHOMPSON (#9, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETATHOMPSON9-15 | ATHOMPSON (#9, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETATHOMPSON9-20 | ATHOMPSON (#9, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHICWILSON8-10 | CWILSON (#8, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHICWILSON8-15 | CWILSON (#8, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHICWILSON8-20 | CWILSON (#8, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-10 | DJENKINS (#24, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-15 | DJENKINS (#24, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-20 | DJENKINS (#24, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-25 | DJENKINS (#24, DET) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-10 | DROBINSON (#55, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-15 | DROBINSON (#55, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-20 | DROBINSON (#55, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-25 | DROBINSON (#55, DET) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIIOKORO35-5 | IOKORO (#35, CHI) | points | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIIOKORO35-10 | IOKORO (#35, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIIOKORO35-15 | IOKORO (#35, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-10 | JCOLLINS (#20, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-15 | JCOLLINS (#20, DET) | points | 15+ | $0.59 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-20 | JCOLLINS (#20, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-25 | JCOLLINS (#20, DET) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIJGIDDEY3-10 | JGIDDEY (#3, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIJGIDDEY3-15 | JGIDDEY (#3, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIJGIDDEY3-20 | JGIDDEY (#3, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-10 | MBUZELIS (#14, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-15 | MBUZELIS (#14, CHI) | points | 15+ | $0.07 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-20 | MBUZELIS (#14, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-25 | MBUZELIS (#14, CHI) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-5 | NCLAXTON (#9, CHI) | points | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-10 | NCLAXTON (#9, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-15 | NCLAXTON (#9, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-20 | NCLAXTON (#9, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-15 | NPOWELL (#24, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-20 | NPOWELL (#24, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-25 | NPOWELL (#24, CHI) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-30 | NPOWELL (#24, CHI) | points | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-5 | PREED (#7, DET) | points | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-10 | PREED (#7, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-15 | PREED (#7, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-20 | PREED (#7, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHITJONES30-10 | TJONES (#30, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHITJONES30-15 | TJONES (#30, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHITJONES30-20 | TJONES (#30, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-4 | ATHOMPSON (#9, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-6 | ATHOMPSON (#9, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-8 | ATHOMPSON (#9, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-10 | ATHOMPSON (#9, DET) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-12 | ATHOMPSON (#9, DET) | rebounds | 12+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-2 | CWILSON (#8, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-4 | CWILSON (#8, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-6 | CWILSON (#8, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-8 | CWILSON (#8, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-4 | DJENKINS (#24, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-6 | DJENKINS (#24, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-8 | DJENKINS (#24, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDROBINSON55-4 | DROBINSON (#55, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDROBINSON55-6 | DROBINSON (#55, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIIOKORO35-2 | IOKORO (#35, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIIOKORO35-4 | IOKORO (#35, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIIOKORO35-6 | IOKORO (#35, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-4 | JCOLLINS (#20, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-6 | JCOLLINS (#20, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-8 | JCOLLINS (#20, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-10 | JCOLLINS (#20, DET) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-4 | JGIDDEY (#3, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-6 | JGIDDEY (#3, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-8 | JGIDDEY (#3, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-10 | JGIDDEY (#3, CHI) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-12 | JGIDDEY (#3, CHI) | rebounds | 12+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-4 | MBUZELIS (#14, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-6 | MBUZELIS (#14, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-8 | MBUZELIS (#14, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-2 | NCLAXTON (#9, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-4 | NCLAXTON (#9, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-6 | NCLAXTON (#9, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-8 | NCLAXTON (#9, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-10 | NCLAXTON (#9, CHI) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINPOWELL24-4 | NPOWELL (#24, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINPOWELL24-6 | NPOWELL (#24, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-4 | PREED (#7, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-6 | PREED (#7, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-8 | PREED (#7, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-10 | PREED (#7, DET) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETATHOMPSON9-1 | ATHOMPSON (#9, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETATHOMPSON9-2 | ATHOMPSON (#9, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETATHOMPSON9-3 | ATHOMPSON (#9, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDJENKINS24-1 | DJENKINS (#24, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDJENKINS24-3 | DJENKINS (#24, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDROBINSON55-1 | DROBINSON (#55, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDROBINSON55-3 | DROBINSON (#55, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIJGIDDEY3-1 | JGIDDEY (#3, CHI) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIJGIDDEY3-2 | JGIDDEY (#3, CHI) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIMBUZELIS14-1 | MBUZELIS (#14, CHI) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHINPOWELL24-1 | NPOWELL (#24, CHI) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHINPOWELL24-3 | NPOWELL (#24, CHI) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETPREED7-1 | PREED (#7, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETPREED7-3 | PREED (#7, DET) | steals | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-1 | AGORDON (#32, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-3 | AGORDON (#32, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-4 | AGORDON (#32, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-5 | AGORDON (#32, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-1 | BINGRAM (#7, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-3 | BINGRAM (#7, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-4 | BINGRAM (#7, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-5 | BINGRAM (#7, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-1 | BLOPEZ (#11, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-3 | BLOPEZ (#11, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-4 | BLOPEZ (#11, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-5 | BLOPEZ (#11, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-1 | CBOOZER (#27, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-2 | CBOOZER (#27, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-3 | CBOOZER (#27, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-4 | CBOOZER (#27, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-5 | CBOOZER (#27, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-1 | CCOWARD (#23, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-2 | CCOWARD (#23, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-3 | CCOWARD (#23, MEM) | threes | 3+ | $0.05 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-5 | CCOWARD (#23, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-1 | CSPENCER (#24, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-2 | CSPENCER (#24, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-3 | CSPENCER (#24, MEM) | threes | 3+ | $0.05 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-4 | CSPENCER (#24, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-5 | CSPENCER (#24, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-1 | JGRANT (#9, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-2 | JGRANT (#9, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-3 | JGRANT (#9, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-4 | JGRANT (#9, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-5 | JGRANT (#9, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-1 | JWELLS (#0, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-2 | JWELLS (#0, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-3 | JWELLS (#0, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-4 | JWELLS (#0, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-5 | JWELLS (#0, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-1 | KMURRAY (#24, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-3 | KMURRAY (#24, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-4 | KMURRAY (#24, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-1 | KSANDERS (#4, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-3 | KSANDERS (#4, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-4 | KSANDERS (#4, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-5 | KSANDERS (#4, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-1 | KWAGLER (#1, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-3 | KWAGLER (#1, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-4 | KWAGLER (#1, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-5 | KWAGLER (#1, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACAGORDON32-4 | AGORDON (#32, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACAGORDON32-6 | AGORDON (#32, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-4 | BINGRAM (#7, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-6 | BINGRAM (#7, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-8 | BINGRAM (#7, LAC) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBLOPEZ11-4 | BLOPEZ (#11, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBLOPEZ11-6 | BLOPEZ (#11, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBMILLER18-2 | BMILLER (#18, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBMILLER18-4 | BMILLER (#18, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBMILLER18-6 | BMILLER (#18, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-2 | CBOOZER (#27, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-4 | CBOOZER (#27, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-6 | CBOOZER (#27, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-8 | CBOOZER (#27, MEM) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-2 | CCOWARD (#23, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-6 | CCOWARD (#23, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-8 | CCOWARD (#23, MEM) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-4 | CSPENCER (#24, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-6 | CSPENCER (#24, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-8 | CSPENCER (#24, MEM) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-10 | CSPENCER (#24, MEM) | assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMJWELLS0-2 | JWELLS (#0, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMJWELLS0-4 | JWELLS (#0, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMJWELLS0-6 | JWELLS (#0, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMKMURRAY24-4 | KMURRAY (#24, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMKMURRAY24-6 | KMURRAY (#24, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKSANDERS4-4 | KSANDERS (#4, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKSANDERS4-6 | KSANDERS (#4, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKWAGLER1-4 | KWAGLER (#1, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKWAGLER1-6 | KWAGLER (#1, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-LACBLOPEZ11-1 | BLOPEZ (#11, LAC) | blocks | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | blocks | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-MEMZEDEY14-1 | ZEDEY (#14, MEM) | blocks | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-MEMZEDEY14-2 | ZEDEY (#14, MEM) | blocks | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-MEMZEDEY14-3 | ZEDEY (#14, MEM) | blocks | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-15 | AGORDON (#32, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-20 | AGORDON (#32, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-25 | AGORDON (#32, LAC) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-30 | AGORDON (#32, LAC) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBINGRAM7-25 | BINGRAM (#7, LAC) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBINGRAM7-30 | BINGRAM (#7, LAC) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBINGRAM7-35 | BINGRAM (#7, LAC) | points+rebounds+assists | 35+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBLOPEZ11-10 | BLOPEZ (#11, LAC) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBLOPEZ11-15 | BLOPEZ (#11, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBLOPEZ11-20 | BLOPEZ (#11, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-10 | BMILLER (#18, LAC) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-15 | BMILLER (#18, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-20 | BMILLER (#18, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-15 | CBOOZER (#27, MEM) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-20 | CBOOZER (#27, MEM) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-25 | CBOOZER (#27, MEM) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-30 | CBOOZER (#27, MEM) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCCOWARD23-25 | CCOWARD (#23, MEM) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCCOWARD23-30 | CCOWARD (#23, MEM) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCCOWARD23-35 | CCOWARD (#23, MEM) | points+rebounds+assists | 35+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCSPENCER24-20 | CSPENCER (#24, MEM) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCSPENCER24-25 | CSPENCER (#24, MEM) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCSPENCER24-30 | CSPENCER (#24, MEM) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMJWELLS0-10 | JWELLS (#0, MEM) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMJWELLS0-15 | JWELLS (#0, MEM) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMJWELLS0-20 | JWELLS (#0, MEM) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMKMURRAY24-10 | KMURRAY (#24, MEM) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMKMURRAY24-15 | KMURRAY (#24, MEM) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKSANDERS4-10 | KSANDERS (#4, LAC) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKSANDERS4-15 | KSANDERS (#4, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKSANDERS4-20 | KSANDERS (#4, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKWAGLER1-20 | KWAGLER (#1, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKWAGLER1-25 | KWAGLER (#1, LAC) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKWAGLER1-30 | KWAGLER (#1, LAC) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACAGORDON32-10 | AGORDON (#32, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACAGORDON32-15 | AGORDON (#32, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACAGORDON32-20 | AGORDON (#32, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-10 | BINGRAM (#7, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-15 | BINGRAM (#7, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-20 | BINGRAM (#7, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-25 | BINGRAM (#7, LAC) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-30 | BINGRAM (#7, LAC) | points | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-5 | BLOPEZ (#11, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-10 | BLOPEZ (#11, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-15 | BLOPEZ (#11, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-20 | BLOPEZ (#11, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-5 | BMILLER (#18, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-10 | BMILLER (#18, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-15 | BMILLER (#18, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-20 | BMILLER (#18, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-10 | CBOOZER (#27, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-15 | CBOOZER (#27, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-20 | CBOOZER (#27, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-10 | CCOWARD (#23, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-15 | CCOWARD (#23, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-20 | CCOWARD (#23, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-25 | CCOWARD (#23, MEM) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-30 | CCOWARD (#23, MEM) | points | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-10 | CSPENCER (#24, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-15 | CSPENCER (#24, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-20 | CSPENCER (#24, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-25 | CSPENCER (#24, MEM) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJGRANT9-10 | JGRANT (#9, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJGRANT9-15 | JGRANT (#9, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJGRANT9-20 | JGRANT (#9, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-5 | JWELLS (#0, MEM) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-10 | JWELLS (#0, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-15 | JWELLS (#0, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-20 | JWELLS (#0, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMKMURRAY24-5 | KMURRAY (#24, MEM) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMKMURRAY24-10 | KMURRAY (#24, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMKMURRAY24-15 | KMURRAY (#24, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKSANDERS4-5 | KSANDERS (#4, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKSANDERS4-10 | KSANDERS (#4, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKSANDERS4-15 | KSANDERS (#4, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-10 | KWAGLER (#1, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-15 | KWAGLER (#1, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-20 | KWAGLER (#1, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-25 | KWAGLER (#1, LAC) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACYNIEDERHAUSER14-5 | YNIEDERHAUSER (#14, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACYNIEDERHAUSER14-10 | YNIEDERHAUSER (#14, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACYNIEDERHAUSER14-15 | YNIEDERHAUSER (#14, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-5 | ZEDEY (#14, MEM) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-10 | ZEDEY (#14, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-15 | ZEDEY (#14, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-20 | ZEDEY (#14, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-4 | AGORDON (#32, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-6 | AGORDON (#32, LAC) | rebounds | 6+ | $0.43 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-8 | AGORDON (#32, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-4 | BINGRAM (#7, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-6 | BINGRAM (#7, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-8 | BINGRAM (#7, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-4 | BLOPEZ (#11, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-6 | BLOPEZ (#11, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-8 | BLOPEZ (#11, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-2 | BMILLER (#18, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-4 | BMILLER (#18, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-6 | BMILLER (#18, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-8 | BMILLER (#18, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-4 | CBOOZER (#27, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-6 | CBOOZER (#27, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-8 | CBOOZER (#27, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-10 | CBOOZER (#27, MEM) | rebounds | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-6 | CCOWARD (#23, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-8 | CCOWARD (#23, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-10 | CCOWARD (#23, MEM) | rebounds | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-12 | CCOWARD (#23, MEM) | rebounds | 12+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-2 | CSPENCER (#24, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-4 | CSPENCER (#24, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-6 | CSPENCER (#24, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-8 | CSPENCER (#24, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJGRANT9-2 | JGRANT (#9, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJGRANT9-4 | JGRANT (#9, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJGRANT9-6 | JGRANT (#9, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJWELLS0-2 | JWELLS (#0, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJWELLS0-4 | JWELLS (#0, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJWELLS0-6 | JWELLS (#0, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-4 | KMURRAY (#24, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-6 | KMURRAY (#24, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-8 | KMURRAY (#24, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKSANDERS4-4 | KSANDERS (#4, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKSANDERS4-6 | KSANDERS (#4, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-4 | KWAGLER (#1, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-6 | KWAGLER (#1, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-8 | KWAGLER (#1, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-2 | YNIEDERHAUSER (#14, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-4 | YNIEDERHAUSER (#14, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-6 | YNIEDERHAUSER (#14, LAC) | rebounds | 6+ | $0.06 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-8 | YNIEDERHAUSER (#14, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-4 | ZEDEY (#14, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-6 | ZEDEY (#14, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-8 | ZEDEY (#14, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-10 | ZEDEY (#14, MEM) | rebounds | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-12 | ZEDEY (#14, MEM) | rebounds | 12+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACAGORDON32-1 | AGORDON (#32, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACBINGRAM7-1 | BINGRAM (#7, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCCOWARD23-1 | CCOWARD (#23, MEM) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCCOWARD23-2 | CCOWARD (#23, MEM) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCCOWARD23-3 | CCOWARD (#23, MEM) | steals | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCSPENCER24-1 | CSPENCER (#24, MEM) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCSPENCER24-2 | CSPENCER (#24, MEM) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCSPENCER24-3 | CSPENCER (#24, MEM) | steals | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMKMURRAY24-1 | KMURRAY (#24, MEM) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKSANDERS4-1 | KSANDERS (#4, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKWAGLER1-1 | KWAGLER (#1, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKWAGLER1-3 | KWAGLER (#1, LAC) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-1 | CFLAGG (#32, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-2 | CFLAGG (#32, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-3 | CFLAGG (#32, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-4 | CFLAGG (#32, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-5 | CFLAGG (#32, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-1 | CMARTIN (#16, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-3 | CMARTIN (#16, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-4 | CMARTIN (#16, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-5 | CMARTIN (#16, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-1 | DBOOKER (#15, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-3 | DBOOKER (#15, PHX) | threes | 3+ | $0.42 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-4 | DBOOKER (#15, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-5 | DBOOKER (#15, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-1 | DMURRAY (#5, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-3 | DMURRAY (#5, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-4 | DMURRAY (#5, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-5 | DMURRAY (#5, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-1 | JGOODWIN (#23, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-2 | JGOODWIN (#23, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-3 | JGOODWIN (#23, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-4 | JGOODWIN (#23, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-5 | JGOODWIN (#23, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-1 | MBRIDGES (#22, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-3 | MBRIDGES (#22, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-4 | MBRIDGES (#22, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-5 | MBRIDGES (#22, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-1 | MJOHNSON (#14, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-2 | MJOHNSON (#14, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-3 | MJOHNSON (#14, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-4 | MJOHNSON (#14, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-1 | RDUNN (#0, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-3 | RDUNN (#0, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-4 | RDUNN (#0, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-1 | SALDAMA (#34, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-2 | SALDAMA (#34, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-3 | SALDAMA (#34, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-4 | SALDAMA (#34, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-5 | SALDAMA (#34, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-1 | ZRISACHER (#10, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-3 | ZRISACHER (#10, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-4 | ZRISACHER (#10, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-5 | ZRISACHER (#10, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-4 | CFLAGG (#32, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-6 | CFLAGG (#32, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-8 | CFLAGG (#32, DAL) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-10 | CFLAGG (#32, DAL) | assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-12 | CFLAGG (#32, DAL) | assists | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-4 | CMARTIN (#16, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-6 | CMARTIN (#16, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-8 | CMARTIN (#16, DAL) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-4 | DBOOKER (#15, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-6 | DBOOKER (#15, PHX) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-8 | DBOOKER (#15, PHX) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALDGAFFORD21-2 | DGAFFORD (#21, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALDGAFFORD21-4 | DGAFFORD (#21, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALDGAFFORD21-6 | DGAFFORD (#21, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-4 | DMURRAY (#5, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-6 | DMURRAY (#5, PHX) | assists | 6+ | $0.19 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-8 | DMURRAY (#5, PHX) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXMBRIDGES22-4 | MBRIDGES (#22, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXMBRIDGES22-6 | MBRIDGES (#22, PHX) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALMJOHNSON14-2 | MJOHNSON (#14, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALMJOHNSON14-4 | MJOHNSON (#14, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALMJOHNSON14-6 | MJOHNSON (#14, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXRDUNN0-4 | RDUNN (#0, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXRDUNN0-6 | RDUNN (#0, PHX) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALSALDAMA34-2 | SALDAMA (#34, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALSALDAMA34-4 | SALDAMA (#34, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALSALDAMA34-6 | SALDAMA (#34, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALZRISACHER10-4 | ZRISACHER (#10, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALZRISACHER10-6 | ZRISACHER (#10, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALCFLAGG32-1 | CFLAGG (#32, DAL) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALCFLAGG32-2 | CFLAGG (#32, DAL) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALDGAFFORD21-1 | DGAFFORD (#21, DAL) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALDGAFFORD21-2 | DGAFFORD (#21, DAL) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALDGAFFORD21-3 | DGAFFORD (#21, DAL) | blocks | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-PHXKMALUACH10-1 | KMALUACH (#10, PHX) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-PHXKMALUACH10-2 | KMALUACH (#10, PHX) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-PHXKMALUACH10-3 | KMALUACH (#10, PHX) | blocks | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALZRISACHER10-1 | ZRISACHER (#10, DAL) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALZRISACHER10-3 | ZRISACHER (#10, DAL) | blocks | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCFLAGG32-40 | CFLAGG (#32, DAL) | points+rebounds+assists | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCFLAGG32-45 | CFLAGG (#32, DAL) | points+rebounds+assists | 45+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCFLAGG32-50 | CFLAGG (#32, DAL) | points+rebounds+assists | 50+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCMARTIN16-10 | CMARTIN (#16, DAL) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCMARTIN16-15 | CMARTIN (#16, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCMARTIN16-20 | CMARTIN (#16, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDBOOKER15-35 | DBOOKER (#15, PHX) | points+rebounds+assists | 35+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDBOOKER15-40 | DBOOKER (#15, PHX) | points+rebounds+assists | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDBOOKER15-45 | DBOOKER (#15, PHX) | points+rebounds+assists | 45+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALDGAFFORD21-20 | DGAFFORD (#21, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALDGAFFORD21-25 | DGAFFORD (#21, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALDGAFFORD21-30 | DGAFFORD (#21, DAL) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDMURRAY5-20 | DMURRAY (#5, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDMURRAY5-25 | DMURRAY (#5, PHX) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDMURRAY5-30 | DMURRAY (#5, PHX) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXJGOODWIN23-10 | JGOODWIN (#23, PHX) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXJGOODWIN23-15 | JGOODWIN (#23, PHX) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXJGOODWIN23-20 | JGOODWIN (#23, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXKMALUACH10-10 | KMALUACH (#10, PHX) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXKMALUACH10-15 | KMALUACH (#10, PHX) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXKMALUACH10-20 | KMALUACH (#10, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXMBRIDGES22-20 | MBRIDGES (#22, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXMBRIDGES22-25 | MBRIDGES (#22, PHX) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXMBRIDGES22-30 | MBRIDGES (#22, PHX) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-15 | MJOHNSON (#14, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-20 | MJOHNSON (#14, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-25 | MJOHNSON (#14, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-30 | MJOHNSON (#14, DAL) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXRDUNN0-10 | RDUNN (#0, PHX) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXRDUNN0-15 | RDUNN (#0, PHX) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-10 | SALDAMA (#34, DAL) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-15 | SALDAMA (#34, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-20 | SALDAMA (#34, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-25 | SALDAMA (#34, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALZRISACHER10-15 | ZRISACHER (#10, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALZRISACHER10-20 | ZRISACHER (#10, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALZRISACHER10-25 | ZRISACHER (#10, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-20 | CFLAGG (#32, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-25 | CFLAGG (#32, DAL) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-30 | CFLAGG (#32, DAL) | points | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-35 | CFLAGG (#32, DAL) | points | 35+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-40 | CFLAGG (#32, DAL) | points | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-5 | CMARTIN (#16, DAL) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-10 | CMARTIN (#16, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-15 | CMARTIN (#16, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-20 | CMARTIN (#16, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-20 | DBOOKER (#15, PHX) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-25 | DBOOKER (#15, PHX) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-30 | DBOOKER (#15, PHX) | points | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-35 | DBOOKER (#15, PHX) | points | 35+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-40 | DBOOKER (#15, PHX) | points | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALDGAFFORD21-10 | DGAFFORD (#21, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALDGAFFORD21-15 | DGAFFORD (#21, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALDGAFFORD21-20 | DGAFFORD (#21, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-10 | DMURRAY (#5, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-15 | DMURRAY (#5, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-20 | DMURRAY (#5, PHX) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-25 | DMURRAY (#5, PHX) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXJGOODWIN23-5 | JGOODWIN (#23, PHX) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXJGOODWIN23-10 | JGOODWIN (#23, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXJGOODWIN23-15 | JGOODWIN (#23, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXKMALUACH10-5 | KMALUACH (#10, PHX) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXKMALUACH10-10 | KMALUACH (#10, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXKMALUACH10-15 | KMALUACH (#10, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-10 | MBRIDGES (#22, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-15 | MBRIDGES (#22, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-20 | MBRIDGES (#22, PHX) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-25 | MBRIDGES (#22, PHX) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALMJOHNSON14-10 | MJOHNSON (#14, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALMJOHNSON14-15 | MJOHNSON (#14, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALMJOHNSON14-20 | MJOHNSON (#14, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXRDUNN0-5 | RDUNN (#0, PHX) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXRDUNN0-10 | RDUNN (#0, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-5 | SALDAMA (#34, DAL) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-10 | SALDAMA (#34, DAL) | points | 10+ | $0.62 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-15 | SALDAMA (#34, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-20 | SALDAMA (#34, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALZRISACHER10-10 | ZRISACHER (#10, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALZRISACHER10-15 | ZRISACHER (#10, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALZRISACHER10-20 | ZRISACHER (#10, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-4 | CFLAGG (#32, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-6 | CFLAGG (#32, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-8 | CFLAGG (#32, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-10 | CFLAGG (#32, DAL) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-12 | CFLAGG (#32, DAL) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-4 | CMARTIN (#16, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-6 | CMARTIN (#16, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-8 | CMARTIN (#16, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-4 | DBOOKER (#15, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-6 | DBOOKER (#15, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-8 | DBOOKER (#15, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-4 | DGAFFORD (#21, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-6 | DGAFFORD (#21, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-8 | DGAFFORD (#21, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-10 | DGAFFORD (#21, DAL) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-12 | DGAFFORD (#21, DAL) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-4 | DMURRAY (#5, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-6 | DMURRAY (#5, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-8 | DMURRAY (#5, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-2 | JGOODWIN (#23, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-4 | JGOODWIN (#23, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-6 | JGOODWIN (#23, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-8 | JGOODWIN (#23, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-4 | KMALUACH (#10, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-6 | KMALUACH (#10, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-8 | KMALUACH (#10, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-10 | KMALUACH (#10, PHX) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-12 | KMALUACH (#10, PHX) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-4 | MBRIDGES (#22, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-6 | MBRIDGES (#22, PHX) | rebounds | 6+ | $0.05 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-8 | MBRIDGES (#22, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-4 | MJOHNSON (#14, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-6 | MJOHNSON (#14, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-8 | MJOHNSON (#14, DAL) | rebounds | 8+ | $0.41 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-10 | MJOHNSON (#14, DAL) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-12 | MJOHNSON (#14, DAL) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-4 | RDUNN (#0, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-6 | RDUNN (#0, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-8 | RDUNN (#0, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-2 | SALDAMA (#34, DAL) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-4 | SALDAMA (#34, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-6 | SALDAMA (#34, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-8 | SALDAMA (#34, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-4 | ZRISACHER (#10, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-6 | ZRISACHER (#10, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-8 | ZRISACHER (#10, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCFLAGG32-1 | CFLAGG (#32, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCFLAGG32-2 | CFLAGG (#32, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCFLAGG32-3 | CFLAGG (#32, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCMARTIN16-1 | CMARTIN (#16, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCMARTIN16-3 | CMARTIN (#16, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDBOOKER15-1 | DBOOKER (#15, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALDGAFFORD21-1 | DGAFFORD (#21, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALDGAFFORD21-2 | DGAFFORD (#21, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALDGAFFORD21-3 | DGAFFORD (#21, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDMURRAY5-1 | DMURRAY (#5, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDMURRAY5-3 | DMURRAY (#5, PHX) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXJGOODWIN23-1 | JGOODWIN (#23, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXJGOODWIN23-2 | JGOODWIN (#23, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXJGOODWIN23-3 | JGOODWIN (#23, PHX) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXMBRIDGES22-1 | MBRIDGES (#22, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXMBRIDGES22-3 | MBRIDGES (#22, PHX) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALMJOHNSON14-1 | MJOHNSON (#14, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALMJOHNSON14-2 | MJOHNSON (#14, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALMJOHNSON14-3 | MJOHNSON (#14, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXRDUNN0-1 | RDUNN (#0, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALZRISACHER10-1 | ZRISACHER (#10, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALZRISACHER10-3 | ZRISACHER (#10, DAL) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-1 | ABLACK (#0, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-3 | ABLACK (#0, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-4 | ABLACK (#0, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-5 | ABLACK (#0, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-1 | AGRAVES (#22, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-3 | AGRAVES (#22, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-4 | AGRAVES (#22, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-5 | AGRAVES (#22, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-1 | CMURRAYBOYLES (#30, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-3 | CMURRAYBOYLES (#30, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-4 | CMURRAYBOYLES (#30, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-3 | DBANE (#3, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-4 | DBANE (#3, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-5 | DBANE (#3, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-6 | DBANE (#3, ORL) | threes | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-1 | IQUICKLEY (#5, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-3 | IQUICKLEY (#5, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-4 | IQUICKLEY (#5, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-5 | IQUICKLEY (#5, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-6 | IQUICKLEY (#5, TOR) | threes | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-1 | JSHEAD (#1, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-3 | JSHEAD (#1, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-4 | JSHEAD (#1, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-5 | JSHEAD (#1, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-1 | JSUGGS (#4, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-3 | JSUGGS (#4, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-4 | JSUGGS (#4, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-5 | JSUGGS (#4, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-1 | JWALTER (#14, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-3 | JWALTER (#14, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-4 | JWALTER (#14, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-5 | JWALTER (#14, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-1 | KPORTER (#7, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-3 | KPORTER (#7, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-4 | KPORTER (#7, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-1 | RBARRETT (#9, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-3 | RBARRETT (#9, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-4 | RBARRETT (#9, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-5 | RBARRETT (#9, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-1 | TDASILVA (#23, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-3 | TDASILVA (#23, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-5 | TDASILVA (#23, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-1 | WCARTER (#34, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-2 | WCARTER (#34, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-3 | WCARTER (#34, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-4 | WCARTER (#34, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-4 | ABLACK (#0, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-6 | ABLACK (#0, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-8 | ABLACK (#0, ORL) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORAGRAVES22-4 | AGRAVES (#22, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORAGRAVES22-6 | AGRAVES (#22, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-4 | CMURRAYBOYLES (#30, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-6 | CMURRAYBOYLES (#30, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLDBANE3-4 | DBANE (#3, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLDBANE3-6 | DBANE (#3, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-4 | IQUICKLEY (#5, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-6 | IQUICKLEY (#5, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-8 | IQUICKLEY (#5, TOR) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-10 | IQUICKLEY (#5, TOR) | assists | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-4 | JSHEAD (#1, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-6 | JSHEAD (#1, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-8 | JSHEAD (#1, TOR) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-4 | JSUGGS (#4, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-6 | JSUGGS (#4, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-8 | JSUGGS (#4, ORL) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJWALTER14-4 | JWALTER (#14, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJWALTER14-6 | JWALTER (#14, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLKPORTER7-4 | KPORTER (#7, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLKPORTER7-6 | KPORTER (#7, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLNVUCEVIC9-2 | NVUCEVIC (#9, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLNVUCEVIC9-4 | NVUCEVIC (#9, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLNVUCEVIC9-6 | NVUCEVIC (#9, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-4 | RBARRETT (#9, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-6 | RBARRETT (#9, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-8 | RBARRETT (#9, TOR) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLTDASILVA23-6 | TDASILVA (#23, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLWCARTER34-2 | WCARTER (#34, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLWCARTER34-4 | WCARTER (#34, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLWCARTER34-6 | WCARTER (#34, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLABLACK0-1 | ABLACK (#0, ORL) | blocks | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | blocks | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-TORCMURRAYBOYLES30-1 | CMURRAYBOYLES (#30, TOR) | blocks | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | blocks | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-TORCMURRAYBOYLES30-3 | CMURRAYBOYLES (#30, TOR) | blocks | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLWCARTER34-1 | WCARTER (#34, ORL) | blocks | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLWCARTER34-2 | WCARTER (#34, ORL) | blocks | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLABLACK0-15 | ABLACK (#0, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLABLACK0-20 | ABLACK (#0, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLABLACK0-25 | ABLACK (#0, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORCMURRAYBOYLES30-20 | CMURRAYBOYLES (#30, TOR) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORCMURRAYBOYLES30-25 | CMURRAYBOYLES (#30, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORCMURRAYBOYLES30-30 | CMURRAYBOYLES (#30, TOR) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-20 | DBANE (#3, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-25 | DBANE (#3, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-30 | DBANE (#3, ORL) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-35 | DBANE (#3, ORL) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORIQUICKLEY5-25 | IQUICKLEY (#5, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORIQUICKLEY5-30 | IQUICKLEY (#5, TOR) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORIQUICKLEY5-35 | IQUICKLEY (#5, TOR) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORJSHEAD1-15 | JSHEAD (#1, TOR) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORJSHEAD1-20 | JSHEAD (#1, TOR) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORJSHEAD1-25 | JSHEAD (#1, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLJSUGGS4-25 | JSUGGS (#4, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLJSUGGS4-30 | JSUGGS (#4, ORL) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLJSUGGS4-35 | JSUGGS (#4, ORL) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLKPORTER7-10 | KPORTER (#7, ORL) | points+rebounds+assists | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLKPORTER7-15 | KPORTER (#7, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLKPORTER7-20 | KPORTER (#7, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLNVUCEVIC9-15 | NVUCEVIC (#9, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLNVUCEVIC9-20 | NVUCEVIC (#9, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLNVUCEVIC9-25 | NVUCEVIC (#9, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORRBARRETT9-25 | RBARRETT (#9, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORRBARRETT9-30 | RBARRETT (#9, TOR) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORRBARRETT9-35 | RBARRETT (#9, TOR) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLTDASILVA23-15 | TDASILVA (#23, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLTDASILVA23-20 | TDASILVA (#23, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLTDASILVA23-25 | TDASILVA (#23, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLWCARTER34-15 | WCARTER (#34, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLWCARTER34-20 | WCARTER (#34, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLWCARTER34-25 | WCARTER (#34, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-10 | ABLACK (#0, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-15 | ABLACK (#0, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-20 | ABLACK (#0, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-25 | ABLACK (#0, ORL) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORAGRAVES22-5 | AGRAVES (#22, TOR) | points | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORAGRAVES22-10 | AGRAVES (#22, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORAGRAVES22-15 | AGRAVES (#22, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORCMURRAYBOYLES30-10 | CMURRAYBOYLES (#30, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORCMURRAYBOYLES30-15 | CMURRAYBOYLES (#30, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORCMURRAYBOYLES30-20 | CMURRAYBOYLES (#30, TOR) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-10 | DBANE (#3, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-15 | DBANE (#3, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-20 | DBANE (#3, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-25 | DBANE (#3, ORL) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-30 | DBANE (#3, ORL) | points | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-10 | IQUICKLEY (#5, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-15 | IQUICKLEY (#5, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-20 | IQUICKLEY (#5, TOR) | points | 20+ | $0.60 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-25 | IQUICKLEY (#5, TOR) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-30 | IQUICKLEY (#5, TOR) | points | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-5 | JSHEAD (#1, TOR) | points | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-10 | JSHEAD (#1, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-15 | JSHEAD (#1, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-20 | JSHEAD (#1, TOR) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-10 | JSUGGS (#4, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-15 | JSUGGS (#4, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-20 | JSUGGS (#4, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-25 | JSUGGS (#4, ORL) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJWALTER14-10 | JWALTER (#14, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJWALTER14-15 | JWALTER (#14, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJWALTER14-20 | JWALTER (#14, TOR) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLKPORTER7-10 | KPORTER (#7, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLKPORTER7-15 | KPORTER (#7, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLKPORTER7-20 | KPORTER (#7, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLNVUCEVIC9-10 | NVUCEVIC (#9, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLNVUCEVIC9-15 | NVUCEVIC (#9, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLNVUCEVIC9-20 | NVUCEVIC (#9, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-10 | RBARRETT (#9, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-15 | RBARRETT (#9, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-20 | RBARRETT (#9, TOR) | points | 20+ | $0.01 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-25 | RBARRETT (#9, TOR) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-30 | RBARRETT (#9, TOR) | points | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLTDASILVA23-10 | TDASILVA (#23, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLTDASILVA23-15 | TDASILVA (#23, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLTDASILVA23-20 | TDASILVA (#23, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLWCARTER34-10 | WCARTER (#34, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLWCARTER34-15 | WCARTER (#34, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLWCARTER34-20 | WCARTER (#34, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-4 | ABLACK (#0, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-6 | ABLACK (#0, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-8 | ABLACK (#0, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-4 | AGRAVES (#22, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-6 | AGRAVES (#22, TOR) | rebounds | 6+ | $0.37 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-8 | AGRAVES (#22, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-4 | CMURRAYBOYLES (#30, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-6 | CMURRAYBOYLES (#30, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-8 | CMURRAYBOYLES (#30, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-10 | CMURRAYBOYLES (#30, TOR) | rebounds | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-4 | DBANE (#3, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-6 | DBANE (#3, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-8 | DBANE (#3, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-4 | IQUICKLEY (#5, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-6 | IQUICKLEY (#5, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-8 | IQUICKLEY (#5, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJSHEAD1-4 | JSHEAD (#1, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJSHEAD1-6 | JSHEAD (#1, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-4 | JSUGGS (#4, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-6 | JSUGGS (#4, ORL) | rebounds | 6+ | $0.36 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-8 | JSUGGS (#4, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-4 | JWALTER (#14, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-6 | JWALTER (#14, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-8 | JWALTER (#14, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-4 | KPORTER (#7, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-6 | KPORTER (#7, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-8 | KPORTER (#7, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-4 | NVUCEVIC (#9, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-6 | NVUCEVIC (#9, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-8 | NVUCEVIC (#9, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-10 | NVUCEVIC (#9, ORL) | rebounds | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-12 | NVUCEVIC (#9, ORL) | rebounds | 12+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-4 | RBARRETT (#9, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-6 | RBARRETT (#9, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-8 | RBARRETT (#9, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-6 | TDASILVA (#23, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-8 | TDASILVA (#23, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-4 | WCARTER (#34, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-6 | WCARTER (#34, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-8 | WCARTER (#34, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-10 | WCARTER (#34, ORL) | rebounds | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-12 | WCARTER (#34, ORL) | rebounds | 12+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLABLACK0-1 | ABLACK (#0, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLABLACK0-3 | ABLACK (#0, ORL) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORAGRAVES22-1 | AGRAVES (#22, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORCMURRAYBOYLES30-1 | CMURRAYBOYLES (#30, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORCMURRAYBOYLES30-3 | CMURRAYBOYLES (#30, TOR) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLDBANE3-1 | DBANE (#3, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORIQUICKLEY5-1 | IQUICKLEY (#5, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJSHEAD1-1 | JSHEAD (#1, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJSHEAD1-3 | JSHEAD (#1, TOR) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLJSUGGS4-1 | JSUGGS (#4, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLJSUGGS4-3 | JSUGGS (#4, ORL) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJWALTER14-1 | JWALTER (#14, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJWALTER14-3 | JWALTER (#14, TOR) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLKPORTER7-1 | KPORTER (#7, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORRBARRETT9-1 | RBARRETT (#9, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLTDASILVA23-1 | TDASILVA (#23, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | steals | 2+ | $0.00 |
+- _No Kalshi prop listings matched today's games this cycle (see prop_diag in provenance)._
 
 ## 8. Weather markets — forecasts, revisions, actuals
-- `KXHIGHNY-26DEC27-T53` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHNY-26DEC27-T46` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.16, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHNY-26DEC26-T51` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHNY-26DEC26-T44` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.1, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC27-T49` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC27-T42` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.02, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC26-T48` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC26-T41` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC27-T78` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC27-T71` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.14, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC26-T74` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC26-T67` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.15, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC27-T68` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9902, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC27-T61` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 1.0, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC26-T78` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC26-T71` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.19, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC27-T54` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.11, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC27-T47` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC26-T51` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.5, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC26-T44` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9902, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC27-T53` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC27-T46` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.06, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC26-T51` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.01, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC26-T44` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC27-T83` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC27-T76` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC26-T80` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC26-T73` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 5, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC27-T53` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC27-T46` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.16, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC26-T51` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC26-T44` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.1, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC27-T49` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC27-T42` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.02, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC26-T48` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC26-T41` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC27-T78` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC27-T71` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.14, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC26-T74` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC26-T67` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.15, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC27-T68` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9902, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC27-T61` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 1.0, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC26-T78` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC26-T71` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.19, decision REJECTED. Revision analysis: {"n_revisions": 6, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
 - Settlement caution: settle only from the source named in live market rules (currently The Weather Company); NWS CLI station values are cross-checks.
 
 ## 9. Price as a function of time — jumps >= $0.10 and news attribution
@@ -7201,4 +6587,4 @@ _No rows._
 14. Demo-vs-live behaviour: do Kalshi demo books have enough volume for G05 liquidity to pass honestly, or is paper trading inflating fill assumptions?
 15. No settled trades yet in this journal: which upcoming events will provide the first settlement-grade evidence, and are their pre-tip ledger hashes published?
 
-_Report content hash (sha256-16): b0f294c580d1b519_
+_Report content hash (sha256-16): 3a2769a3dde747bd_
