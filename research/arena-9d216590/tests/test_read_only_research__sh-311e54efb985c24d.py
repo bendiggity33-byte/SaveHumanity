@@ -487,6 +487,36 @@ def test_targeted_cli_rejects_conflicting_or_ignored_inputs(argv):
     assert exc.value.code == 2
 
 
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--repeat-captures", "21"],
+        ["--repeat-delay-s", "nan"],
+        ["--repeat-delay-s", "inf"],
+        ["--repeat-delay-s", "61"],
+    ],
+)
+def test_targeted_cli_rejects_unsafe_repeat_bounds(extra):
+    argv = [
+        "--mode", "live_demo", "--targeted-only", "--targeted-series", "KXNBAGAME",
+        *extra,
+    ]
+    with pytest.raises(SystemExit) as exc:
+        research.main(argv)
+    assert exc.value.code == 2
+
+
+def test_workflow_passes_dispatch_inputs_through_quoted_environment():
+    workflow = Path(__file__).resolve().parents[3] / ".github/workflows/arena-9d216590-read-only__sh-5ea3e0967acdd0b7.yml"
+    text = workflow.read_text()
+    assert '--repeat-captures "${{' not in text
+    assert '--repeat-delay-s "${{' not in text
+    assert "REPEAT_CAPTURES: ${{ inputs.repeat_captures" in text
+    assert "REPEAT_DELAY_S: ${{ inputs.repeat_delay_s" in text
+    assert '--repeat-captures "$REPEAT_CAPTURES"' in text
+    assert '--repeat-delay-s "$REPEAT_DELAY_S"' in text
+
+
 def test_repeated_capture_preserves_setup_errors_once(monkeypatch):
     monkeypatch.setattr(research.time, "time", lambda: 1000.0)
 

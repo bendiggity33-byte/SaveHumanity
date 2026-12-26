@@ -81,13 +81,15 @@ jobs:
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          REPEAT_CAPTURES: ${{ inputs.repeat_captures || '3' }}
+          REPEAT_DELAY_S: ${{ inputs.repeat_delay_s || '2' }}
         run: |
           python3 research/arena-9d216590/read_only_research__sh-0cabfab98b9fe4ec.py \
             --mode live_demo \
             --targeted-only \
             --targeted-series 'KXNBAGAME,KXNFLGAME,KXHIGH,KXCRYPTOLEAD15M' \
-            --repeat-captures "${{ inputs.repeat_captures || '3' }}" \
-            --repeat-delay-s "${{ inputs.repeat_delay_s || '2' }}" \
+            --repeat-captures "$REPEAT_CAPTURES" \
+            --repeat-delay-s "$REPEAT_DELAY_S" \
             --page-size 200 \
             --output-dir research/arena-9d216590/artifacts
       - name: Synthetic fallback when demo secrets are absent

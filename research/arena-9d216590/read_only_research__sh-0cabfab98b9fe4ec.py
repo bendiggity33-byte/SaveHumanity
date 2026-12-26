@@ -896,8 +896,13 @@ def capture_repeated_ticks(
     targeted_series = list(dict.fromkeys(targeted_series))
     if not targeted_series:
         raise ValueError("at least one exact targeted series is required")
-    if captures < 1 or delay_s < 0 or page_size < 1:
-        raise ValueError("captures/page size must be positive and delay must be nonnegative")
+    if (
+        not 1 <= captures <= 20
+        or page_size < 1
+        or not math.isfinite(delay_s)
+        or not 0 <= delay_s <= 60
+    ):
+        raise ValueError("captures must be 1..20, page size positive, and delay finite in 0..60 seconds")
 
     base: dict[str, Any] | None = None
     ticks: list[dict[str, Any]] = []
@@ -1684,8 +1689,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if min(args.max_pages, args.series_max_pages, args.page_size, args.repeat_captures) < 1:
         parser.error("page counts, capture count, and page size must be positive")
-    if args.repeat_delay_s < 0:
-        parser.error("repeat delay must be nonnegative")
+    if args.repeat_captures > 20:
+        parser.error("repeat captures must be between 1 and 20")
+    if not math.isfinite(args.repeat_delay_s) or not 0 <= args.repeat_delay_s <= 60:
+        parser.error("repeat delay must be finite and between 0 and 60 seconds")
     if args.repeat_captures > 1 and not args.targeted_only:
         parser.error("repeated captures require --targeted-only")
     targeted_series = [item.strip() for item in (args.targeted_series or "").split(",") if item.strip()]
