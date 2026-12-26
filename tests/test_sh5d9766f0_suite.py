@@ -232,12 +232,16 @@ def test_microstructure_and_trade_audit_real_db() -> None:
     assert au["forensic_findings"]["risk_limits_double_count_pct"] > 50.0
 
 
-def test_full_build_and_dashboard_separation() -> None:
-    # build_all() rewrites its tracked reports/dashboard/ledger with fresh
-    # timestamps on every run; without restoring them, the repo-wide
-    # registry-integrity test (h9c4e2a7b803) fails depending on test order
-    # (hash drift). Snapshot the artifacts build_all owns and restore them
-    # after assertions -- same class as limitation S7/S13. (cf882b50 fix)
+def test_full_build_and_dashboard_separation(monkeypatch) -> None:
+    # Defect #171 (two complementary fixes, both kept):
+    # (1) arena/38396c98: pin BUILD_STAMP_UTC so build_all() is byte-deterministic
+    #     in tests and rewrites the committed artifacts with IDENTICAL bytes (no
+    #     registry hash drift). The live pipeline leaves the env unset and gets
+    #     the wall-clock stamp as before.
+    # (2) cf882b50: snapshot the artifacts build_all() owns and restore them
+    #     after assertions, so even a future nondeterminism source cannot drift
+    #     the repo-wide registry-integrity test (h9c4e2a7b803) via test order.
+    monkeypatch.setenv("BUILD_STAMP_UTC", "2026-12-26T22:00:00+00:00")
     _owned = [
         "reports/sh_5d9766f0/research_bundle__sh5d9766f0.json",
         "reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md",
