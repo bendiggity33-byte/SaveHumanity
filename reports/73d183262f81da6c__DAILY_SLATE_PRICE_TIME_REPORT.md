@@ -1,31 +1,56 @@
 # DAILY SLATE — PRICE (USD) & TIME (SECONDS) REPORT
 
-- Generated: 2026-12-26T03:59:51.533530+00:00 · Mode: **LIVE**
+- Generated: 2026-12-26T04:43:26.548051+00:00 · Mode: **LIVE**
 - Epoch seconds are shown alongside ISO-8601 UTC for every price observation.
 
 ## Full-game markets + model projections
 
 | Event | P_A home | P_B home | |A−B| | Market P home | Price $ | ts_s (epoch) | Time (UTC) |
 |---|---|---|---|---|---|---|---|
-| NBA: Portland Trail Blazers @ Washington Wizards (2026-12-26) | 0.408 | 0.433 | 0.025 | n/a | n/a | 1798257577 | 2026-12-26T03:59:37.917845+00:00 |
-| NBA: Charlotte Hornets @ Atlanta Hawks (2026-12-26) | 0.561 | 0.571 | 0.011 | 0.635 | 0.64 | 1798257579 | 2026-12-26T03:59:39.612244+00:00 |
-| NBA: Indiana Pacers @ Utah Jazz (2026-12-26) | 0.593 | 0.558 | 0.035 | n/a | n/a | 1798257577 | 2026-12-26T03:59:37.917845+00:00 |
-| NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) | 0.510 | 0.540 | 0.030 | 0.555 | 0.56 | 1798257581 | 2026-12-26T03:59:41.198932+00:00 |
-| NBA: Toronto Raptors @ Orlando Magic (2026-12-27) | 0.564 | 0.572 | 0.008 | 0.595 | 0.59 | 1798257581 | 2026-12-26T03:59:41.949307+00:00 |
-| NBA: Detroit Pistons @ Chicago Bulls (2026-12-27) | 0.381 | 0.425 | 0.044 | 0.380 | 0.38 | 1798257582 | 2026-12-26T03:59:42.807213+00:00 |
-| NBA: Phoenix Suns @ Dallas Mavericks (2026-12-27) | 0.485 | 0.492 | 0.007 | 0.600 | 0.60 | 1798257583 | 2026-12-26T03:59:43.709954+00:00 |
-| NBA: Memphis Grizzlies @ LA Clippers (2026-12-27) | 0.709 | 0.641 | 0.069 | 0.250 | 0.25 | 1798257584 | 2026-12-26T03:59:44.591610+00:00 |
-| NFL: Cincinnati Bengals @ Indianapolis Colts (2026-12-26) | 0.409 | 0.362 | 0.046 | 0.215 | 0.21 | 1798257585 | 2026-12-26T03:59:45.183548+00:00 |
-| NFL: Washington Commanders @ Minnesota Vikings (2026-12-27) | 0.617 | 0.484 | 0.133 | n/a | n/a | 1798257577 | 2026-12-26T03:59:37.917845+00:00 |
-| NCAAF: Virginia Cavaliers @ Northwestern Wildcats (2026-12-26) | 0.570 | 0.539 | 0.031 | n/a | n/a | 1798257577 | 2026-12-26T03:59:37.917845+00:00 |
-| NCAAF: Illinois Fighting Illini @ North Carolina Tar Heels (2026-12-26) | 0.638 | 0.539 | 0.100 | 0.500 | 0.50 | 1798257586 | 2026-12-26T03:59:46.738289+00:00 |
-| NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) | 0.686 | 0.577 | 0.109 | 0.865 | 0.86 | 1798257587 | 2026-12-26T03:59:47.122858+00:00 |
+| NBA: Portland Trail Blazers @ Washington Wizards (2026-12-26) | 0.408 | 0.433 | 0.025 | n/a | n/a | 1798260179 | 2026-12-26T04:42:59.107935+00:00 |
+| NBA: Charlotte Hornets @ Atlanta Hawks (2026-12-26) | 0.561 | 0.571 | 0.011 | 0.645 | 0.65 | 1798260181 | 2026-12-26T04:43:01.558183+00:00 |
+| NBA: Indiana Pacers @ Utah Jazz (2026-12-26) | 0.593 | 0.558 | 0.035 | n/a | n/a | 1798260179 | 2026-12-26T04:42:59.107935+00:00 |
+| NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) | 0.510 | 0.540 | 0.030 | 0.535 | 0.54 | 1798260184 | 2026-12-26T04:43:04.040189+00:00 |
+| NBA: Toronto Raptors @ Orlando Magic (2026-12-27) | 0.564 | 0.572 | 0.008 | 0.595 | 0.59 | 1798260185 | 2026-12-26T04:43:05.147902+00:00 |
+| NBA: Detroit Pistons @ Chicago Bulls (2026-12-27) | 0.381 | 0.425 | 0.044 | 0.395 | 0.40 | 1798260186 | 2026-12-26T04:43:06.374939+00:00 |
+| NBA: Phoenix Suns @ Dallas Mavericks (2026-12-27) | 0.485 | 0.492 | 0.007 | 0.580 | 0.58 | 1798260187 | 2026-12-26T04:43:07.560511+00:00 |
+| NBA: Memphis Grizzlies @ LA Clippers (2026-12-27) | 0.709 | 0.641 | 0.069 | 0.255 | 0.26 | 1798260188 | 2026-12-26T04:43:08.879072+00:00 |
+| NFL: Cincinnati Bengals @ Indianapolis Colts (2026-12-26) | 0.409 | 0.362 | 0.046 | 0.215 | 0.21 | 1798260189 | 2026-12-26T04:43:09.928513+00:00 |
+| NFL: Washington Commanders @ Minnesota Vikings (2026-12-27) | 0.617 | 0.484 | 0.133 | n/a | n/a | 1798260179 | 2026-12-26T04:42:59.107935+00:00 |
+| NCAAF: Virginia Cavaliers @ Northwestern Wildcats (2026-12-26) | 0.570 | 0.539 | 0.031 | n/a | n/a | 1798260179 | 2026-12-26T04:42:59.107935+00:00 |
+| NCAAF: Illinois Fighting Illini @ North Carolina Tar Heels (2026-12-26) | 0.638 | 0.539 | 0.100 | 0.500 | 0.50 | 1798260192 | 2026-12-26T04:43:12.043112+00:00 |
+| NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) | 0.686 | 0.577 | 0.109 | 0.865 | 0.86 | 1798260192 | 2026-12-26T04:43:12.770742+00:00 |
 
 ## Player props (last-10 clear counts drive the 9/10 parlay builder)
 
 | Player | Stat | Line | Clears (last 10) | Sim P(over) | Market $ | ts_s | Time (UTC) |
 |---|---|---|---|---|---|---|---|
+| Trae Young | pts | 19.5 | 2 | 0.276 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Alex Sarr | pts | 9.5 | 5 | 0.489 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| AJ Dybantsa | pts | 14.5 | 8 | 0.709 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Anthony Davis | pts | 24.5 | 3 | 0.349 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Sidy Cissoko | pts | 9.5 | 2 | 0.077 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Ja Morant | pts | 19.5 | 5 | 0.283 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Jrue Holiday | pts | 14.5 | 1 | 0.023 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Donovan Clingan | pts | 9.5 | 6 | 0.583 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Trae Young | reb | 5.5 | 0 | 0.065 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| AJ Dybantsa | reb | 9.5 | 3 | 0.272 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Anthony Davis | reb | 11.5 | 6 | 0.678 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Scoot Henderson | reb | 3.5 | 2 | 0.353 | 0.40 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Trae Young | ast | 5.5 | 9 | 0.866 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Alex Sarr | ast | 3.5 | 1 | 0.145 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Toumani Camara | ast | 5.5 | 0 | 0.007 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Ja Morant | ast | 1.5 | 7 | 0.920 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Jrue Holiday | ast | 5.5 | 3 | 0.158 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Donovan Clingan | ast | 5.5 | 0 | 0.021 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Trae Young | pts | 9.5 | 10 | 0.928 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| AJ Dybantsa | reb | 3.5 | 10 | 0.932 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
+| Scoot Henderson | reb | 1.5 | 9 | 0.774 | 0.50 | 1798260194 | 2026-12-26T04:43:14.317971+00:00 |
 
 ## Daily parlays (9-of-10 legs; copula price printed next to naive product)
 
-- Legs: 0 · P(all hit, copula rho) = n/a · P naive product = 1.000
+- Legs: 4 · P(all hit, copula rho) = 0.609 · P naive product = 0.580
+  - AJ Dybantsa reb > 3.5 (cleared 10/10, sim P=0.932)
+  - Trae Young pts > 9.5 (cleared 10/10, sim P=0.928)
+  - Trae Young ast > 5.5 (cleared 9/10, sim P=0.866)
+  - Scoot Henderson reb > 1.5 (cleared 9/10, sim P=0.774)
