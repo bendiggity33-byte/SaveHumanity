@@ -696,7 +696,6 @@ def cmd_weather_track(_args) -> int:
     (turn-6 evidence machinery; see engine/weather_live.track_weather)."""
     from .canonical import uid_filename
     from .collectors.kalshi_public import normalize_markets
-    from .engine.weather_live import track_weather
     from .kalshi.client import KalshiDemoClient
 
     cfg = Config.from_env()
@@ -803,7 +802,29 @@ def cmd_weather_track(_args) -> int:
         return 0
     tickers = [q.ticker for q in markets]
     ticks_by = {t: store.ticks(t) for t in tickers}
-    summary = track_weather(markets, ticks_by, DATA / "weather" / "snapshots")
+    try:
+        from .engine.weather_live import track_weather
+        summary = track_weather(markets, ticks_by, DATA / "weather" / "snapshots")
+    except Exception as e:
+        # Never die silently behind the workflow's || echo guard: persist the
+        # traceback as a finding + crash report, export findings, exit 0.
+        import traceback
+        store.log_finding(now_iso(), "weather_track_crash", traceback.format_exc()[-1500:])
+        md = (f"# WEATHER TRACKING — STEP CRASH (logged)\n\n_Generated {now_iso()} UTC_\n\n"
+              f"- track_weather raised; full traceback in findings (kind=weather_track_crash).\n"
+              f"- Exception: {type(e).__name__}: {e}\n")
+        rname = uid_filename("weather-track", md, "md")
+        (PACK / "reports").mkdir(parents=True, exist_ok=True)
+        (PACK / "reports" / rname).write_text(md, encoding="utf-8")
+        print(md)
+        print(f"Wrote reports/{rname}")
+        try:
+            (RUNTIME / "findings.json").write_text(
+                json.dumps(store.findings(), indent=1, default=str)[:200000], encoding="utf-8")
+        except Exception as e2:
+            print(f"findings export failed: {e2}")
+        store.close()
+        return 0
     forecasts = summary.pop("_forecasts", {})
     summary["raw_market_keys"] = raw_keys
     # --- STRAT-WEATHER-REV v2: candidates through the 10 gates ---
@@ -830,19 +851,40 @@ def cmd_weather_track(_args) -> int:
             exposure_units_now=float(exposure_now), bankroll_ok=bankroll_ok,
             prereg_ok=prereg_ok, now_epoch_s=epoch_s(now_utc()))
         ledger = _ledger()
+        # Seal ONLY would-trade revision signals (standing evaluations are not
+        # picks), deduped by pick hash so reruns cannot spam the ledger.
+        from .canonical import canonical_json, sha256_hex
+        existing_seals = set()
+        try:
+            for r0 in ledger.records("sealed_pick"):
+                h0 = (r0.get("payload") or {}).get("pick_sha256")
+                if h0:
+                    existing_seals.add(h0)
+        except Exception:
+            pass
         cand_path = DATA / "weather" / "candidates.jsonl"
         persisted = 0
         for rec in built["records"]:
-            if rec.get("allows_trade_any_kind"):
+            if rec["kind"] == "revision_signal" and rec.get("allows_trade_any_kind"):
+                pick = {"candidate_id": rec["candidate_id"], "side": rec["side"],
+                        "ticker": rec["ticker"], "strategy_id": rec["strategy_id"],
+                        "kind": rec["kind"], "tip_iso": rec.get("valid_iso"),
+                        "prob_a": rec["prob_a"], "price_exec": rec["price_exec"]}
                 try:
-                    seal = ledger.seal_pick({"candidate_id": rec["candidate_id"], "side": rec["side"],
-                                              "ticker": rec["ticker"], "strategy_id": rec["strategy_id"],
-                                              "kind": rec["kind"], "tip_iso": rec.get("valid_iso"),
-                                              "prob_a": rec["prob_a"], "price_exec": rec["price_exec"]})
-                    rec["seal"] = {"pick_sha256": seal.get("payload", {}).get("pick_sha256"),
-                                   "recorded_at": seal.get("recorded_at")}
-                except Exception as e:
-                    rec["seal_error"] = str(e)
+                    pick_hash = sha256_hex(canonical_json(pick))
+                except Exception:
+                    pick_hash = None
+                if pick_hash and pick_hash in existing_seals:
+                    rec["seal"] = {"pick_sha256": pick_hash, "duplicate_skipped": True}
+                else:
+                    try:
+                        seal = ledger.seal_pick(pick)
+                        rec["seal"] = {"pick_sha256": seal.get("payload", {}).get("pick_sha256"),
+                                       "recorded_at": seal.get("recorded_at")}
+                        if pick_hash:
+                            existing_seals.add(pick_hash)
+                    except Exception as e:
+                        rec["seal_error"] = str(e)
             if rec.get("allows_trade"):
                 rec["execution"] = execute_weather_candidate(rec, cfg, client, store, ledger, now_iso())
             if rec["kind"] == "revision_signal" or abs(rec["prob_a"] - rec["mid"]) >= 0.03:
