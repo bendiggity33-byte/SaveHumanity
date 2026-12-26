@@ -2,7 +2,7 @@
   "probe": "cdn.nba.com candidate endpoints",
   "session": "arena/3cd693a6",
   "claim": 105,
-  "probed_at": "2026-12-26T21:32:06.749975+00:00",
+  "probed_at": "2026-12-26T21:37:30.763603+00:00",
   "today": "2026-12-26",
   "results": [
     {
@@ -44,6 +44,30 @@
     {
       "label": "teams_static",
       "url": "https://cdn.nba.com/static/json/staticData/teams.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_undated__B_stats_style",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_undated__C_browser",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_YYYY-MMDD__B_stats_style",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_2026-1226.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_YYYY-MMDD__C_browser",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_2026-1226.json",
       "status": 403,
       "error": "HTTP 403"
     }

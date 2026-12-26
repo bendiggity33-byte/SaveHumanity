@@ -169,6 +169,38 @@ def test_espn_json_event_fixture():
     assert g.status == "Final"
 
 
+def test_espn_json_normalizes_utc_date_to_us_game_date():
+    from espn_json import us_game_date
+    # Late West Coast game: UTC Dec 26 02:00 is a Dec 25 US-evening tip-off.
+    assert us_game_date("2026-12-26T02:00Z") == "2026-12-25"
+    assert us_game_date("2026-12-26T06:30Z") == "2026-12-25"
+    # Early-evening ET game: UTC 00:00 next day is a same-US-date tip-off.
+    assert us_game_date("2026-12-24T00:00Z") == "2026-12-23"
+    # Afternoon/evening starts stay on the UTC date.
+    assert us_game_date("2026-12-25T17:00Z") == "2026-12-25"
+    assert us_game_date("2026-12-25T19:30Z") == "2026-12-25"
+    assert us_game_date("2026-12-25T22:00Z") == "2026-12-25"
+    # Whole-payload check: a 02:00Z event lands on the US game date.
+    payload = {
+        "events": [{
+            "id": "2", "date": "2026-12-26T02:00Z",
+            "competitions": [{
+                "id": "2",
+                "status": {"type": {"name": "STATUS_FINAL", "detail": "Final"}},
+                "competitors": [
+                    {"homeAway": "home", "team": {"abbreviation": "GS"},
+                     "score": "108", "linescores": []},
+                    {"homeAway": "away", "team": {"abbreviation": "DEN"},
+                     "score": "116", "linescores": []},
+                ],
+            }],
+        }],
+    }
+    games = parse_espn_scoreboard_json(payload)
+    assert games[0].key() == ("2026-12-25", "DEN", "GSW")
+    assert (games[0].away_pts, games[0].home_pts) == (116, 108)
+
+
 def test_espn_json_skips_non_final():
     payload = {
         "events": [{
@@ -351,6 +383,45 @@ def test_looks_like_markdown():
     import live_probe
     assert live_probe._looks_like_markdown("# NBA Games Played on December 22, 2026\n| [x](y) | 1 |")
     assert not live_probe._looks_like_markdown("<html><table></table></html>")
+
+
+def test_is_raw_html():
+    import live_probe
+    assert live_probe._is_raw_html("<!DOCTYPE html><html><body>x</body></html>")
+    assert live_probe._is_raw_html("junk <div class=\"game_summary\"> more")
+    assert not live_probe._is_raw_html("# NBA Games Played on December 22, 2026\n\n| [x](y) | 1 |")
+
+
+def test_parse_br_raw_html_generic_rows_fallback():
+    import live_probe
+    # No <table class="teams"> blocks: strategy 2 (generic team rows) applies.
+    html = """
+    <tr class="loser"><td class="right">&nbsp;</td>
+      <td><a href="/teams/DAL/2027.html">Dallas</a></td>
+      <td class="right">128</td></tr>
+    <tr class="winner"><td class="right">o</td>
+      <td><a href="/teams/GSW/2027.html">Golden State</a></td>
+      <td class="right">118</td></tr>
+    """
+    games = live_probe._parse_br_raw_html(html, "2026-12-22")
+    assert len(games) == 1
+    g = games[0]
+    assert (g.away, g.away_pts, g.home, g.home_pts) == ("DAL", 128, "GSW", 118)
+
+
+def test_parse_br_raw_html_dedupes_repeated_blocks():
+    import live_probe
+    html = """
+    <table class="teams">
+      <tr class="loser"><td><a href="/teams/TOR/2027.html">Toronto</a></td>
+          <td class="right">102</td></tr>
+      <tr class="winner"><td><a href="/teams/WAS/2027.html">Washington</a></td>
+          <td class="right">109</td></tr>
+    </table>
+    """ * 2
+    games = live_probe._parse_br_raw_html(html, "2026-12-22")
+    assert len(games) == 1
+    assert (games[0].away, games[0].home) == ("TOR", "WAS")
 
 
 def test_append_record_roundtrip(tmp_path):

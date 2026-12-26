@@ -134,31 +134,67 @@ def probe() -> int:
 def _parse_br_raw_html(html: str, day: str) -> list:
     """Best-effort parse of the RAW BR day-page HTML (no markdown conversion
     available inside Actions). BR blocks bots from some cloud IPs; a 403 or a
-    zero-game parse is recorded, never hidden."""
+    zero-game parse is recorded, never hidden.
+
+    Two strategies, tried in order; the first that yields games wins:
+      1. <table class="teams"> blocks (two team rows each: team link +
+         right-aligned score cells).
+      2. Generic rows: any <tr> containing a /teams/{CODE}/ link and a numeric
+         right-aligned cell, paired consecutively.
+    """
     import re
     from canonical import canonical_from_br_code
-    games = []
-    # Each game renders as a <table class="teams"> with two rows; team links
-    # carry /teams/{CODE}/ and the right-aligned cells carry the points.
-    chunks = re.findall(r'<table class="teams">(.*?)</table>', html, re.S)
+
     date = day
-    for chunk in chunks:
+    games = []
+    seen = set()
+
+    def _add(away_code, away_pts, home_code, home_pts):
+        try:
+            away = canonical_from_br_code(away_code)
+            home = canonical_from_br_code(home_code)
+        except ValueError:
+            return
+        if away == home:
+            return
+        key = (date, away, home)
+        if key in seen:
+            return
+        seen.add(key)
+        games.append(Game(date=date, away=away, away_pts=int(away_pts),
+                          home=home, home_pts=int(home_pts), source="br-live-html"))
+
+    # Strategy 1: teams tables.
+    for chunk in re.findall(r'<table class="teams">(.*?)</table>', html, re.S):
         codes = re.findall(r'/teams/([A-Z]{3})/\d{4}\.html', chunk)
         pts = re.findall(r'<td class="right">\s*(\d+)\s*</td>', chunk)
-        if len(codes) < 2 or len(pts) < 2:
-            continue
-        try:
-            away_code = canonical_from_br_code(codes[0])
-            home_code = canonical_from_br_code(codes[1])
-        except ValueError:
-            continue
-        games.append(Game(date=date, away=away_code, away_pts=int(pts[0]),
-                          home=home_code, home_pts=int(pts[1]), source="br-live-html"))
+        if len(codes) >= 2 and len(pts) >= 2:
+            _add(codes[0], pts[0], codes[1], pts[1])
+
+    # Strategy 2: generic team rows, paired in document order (only if
+    # strategy 1 found nothing).
+    if not games:
+        rows = []
+        for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S):
+            codes = re.findall(r'/teams/([A-Z]{3})/\d{4}\.html', tr)
+            pts = re.findall(r'<td class="right">\s*(\d+)\s*</td>', tr)
+            if len(codes) == 1 and len(pts) == 1:
+                rows.append((codes[0], int(pts[0])))
+        for i in range(0, len(rows) - 1, 2):
+            (ac, ap), (hc, hp) = rows[i], rows[i + 1]
+            _add(ac, ap, hc, hp)
+
     return games
 
 
 def _looks_like_markdown(text: str) -> bool:
     return "| [" in text and "NBA Games Played on" in text
+
+
+def _is_raw_html(text: str) -> bool:
+    head = text[:4000].lower()
+    return ("<html" in head or "<!doctype" in head or "<table" in head
+            or "<div" in head)
 
 
 def refresh(target: str) -> int:
@@ -193,13 +229,16 @@ def refresh(target: str) -> int:
     br_games = []
     if br["status"] == 200 and br.get("body"):
         body = br["body"]
+        record["br"]["body_head"] = body[:200]
         try:
-            if _looks_like_markdown(body):
+            if _is_raw_html(body):
+                br_games = _parse_br_raw_html(body, target)
+                record["br"]["parse_mode"] = "raw-html-teams-table"
+            elif _looks_like_markdown(body):
                 br_games = parse_br_day_text(body, "br-live-text")
                 record["br"]["parse_mode"] = "markdown-tables"
             else:
-                br_games = _parse_br_raw_html(body, target)
-                record["br"]["parse_mode"] = "raw-html-teams-table"
+                record["br"]["parse_mode"] = "unrecognized-format"
             record["br"]["games"] = len(br_games)
         except Exception as e:
             record["br"]["parse_error"] = "%s: %s" % (type(e).__name__, e)

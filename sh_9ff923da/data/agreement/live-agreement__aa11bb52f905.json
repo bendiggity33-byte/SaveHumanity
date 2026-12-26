@@ -16,7 +16,113 @@
         "games": 0
       },
       "agreement": null
+    },
+    {
+      "run_id": "2026-12-26T21:37:46Z",
+      "date": "2026-12-25",
+      "espn": {
+        "http_status": 200,
+        "error": null,
+        "games_final": 5
+      },
+      "br": {
+        "http_status": 200,
+        "error": null,
+        "body_head": "\n<!DOCTYPE html>\n<html data-version=\"klecko-\" data-root=\"/home/bbr/deploy/www\" lang=\"en\" class=\"no-js\" >\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"x-ua-compatible\" content=\"ie=edge\">\n   ",
+        "parse_mode": "raw-html-teams-table",
+        "games": 5
+      },
+      "agreement": {
+        "primary_label": "espn",
+        "independent_label": "br",
+        "games_espn": 5,
+        "games_br": 5,
+        "games_matched": 3,
+        "games_only_in_espn": [
+          [
+            "2026-12-26",
+            "DEN",
+            "GSW"
+          ],
+          [
+            "2026-12-26",
+            "OKC",
+            "MIN"
+          ]
+        ],
+        "games_only_in_br": [
+          [
+            "2026-12-25",
+            "DEN",
+            "GSW"
+          ],
+          [
+            "2026-12-25",
+            "OKC",
+            "MIN"
+          ]
+        ],
+        "finals_compared": 6,
+        "finals_mismatches": [],
+        "finals_agreement_rate": 1.0,
+        "winner_compared": 3,
+        "winner_mismatches": [],
+        "winner_agreement_rate": 1.0,
+        "quarters_compared": 0,
+        "quarter_mismatches": [],
+        "quarter_agreement_rate": null,
+        "internal_integrity_espn": {
+          "checked": 5,
+          "failures": []
+        },
+        "internal_integrity_br": {
+          "checked": 0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "run_id": "2026-12-26T21:40:00Z",
+      "date": "2026-12-25",
+      "espn": {
+        "http_status": 200,
+        "error": null,
+        "games_final": 5
+      },
+      "br": {
+        "http_status": 200,
+        "error": null,
+        "body_head": "\n<!DOCTYPE html>\n<html data-version=\"klecko-\" data-root=\"/home/bbr/deploy/www\" lang=\"en\" class=\"no-js\" >\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"x-ua-compatible\" content=\"ie=edge\">\n   ",
+        "parse_mode": "raw-html-teams-table",
+        "games": 5
+      },
+      "agreement": {
+        "primary_label": "espn",
+        "independent_label": "br",
+        "games_espn": 5,
+        "games_br": 5,
+        "games_matched": 5,
+        "games_only_in_espn": [],
+        "games_only_in_br": [],
+        "finals_compared": 10,
+        "finals_mismatches": [],
+        "finals_agreement_rate": 1.0,
+        "winner_compared": 5,
+        "winner_mismatches": [],
+        "winner_agreement_rate": 1.0,
+        "quarters_compared": 0,
+        "quarter_mismatches": [],
+        "quarter_agreement_rate": null,
+        "internal_integrity_espn": {
+          "checked": 5,
+          "failures": []
+        },
+        "internal_integrity_br": {
+          "checked": 0,
+          "failures": []
+        }
+      }
     }
   ],
-  "last_run": "2026-12-26T21:35:02Z"
+  "last_run": "2026-12-26T21:40:00Z"
 }
