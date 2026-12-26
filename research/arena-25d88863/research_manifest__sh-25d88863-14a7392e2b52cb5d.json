@@ -1,0 +1,120 @@
+{
+  "artifacts": [
+    {
+      "bytes": 45056,
+      "name": "DAILY_PROPS_AND_FULLGAME_MARKETS__sh-25d88863-44fda17b9a4ae57d.md",
+      "path": "research/arena-25d88863/DAILY_PROPS_AND_FULLGAME_MARKETS__sh-25d88863-44fda17b9a4ae57d.md",
+      "sha256": "d7cd48c2d8dc16891a5d9b3cccedb9393f3491f0672531364077d885b7ad2fa6"
+    },
+    {
+      "bytes": 24207,
+      "name": "DASHBOARD__sh-25d88863-9e65cced7f280936.html",
+      "path": "research/arena-25d88863/DASHBOARD__sh-25d88863-9e65cced7f280936.html",
+      "sha256": "974c4180929c330d7059b88b14fb16733c4fe9da58271788ccdf945790b5392c"
+    },
+    {
+      "bytes": 26542,
+      "name": "LIMITATIONS_AND_FLAGGED_FOR_REVIEW__sh-25d88863-db692b75b2375539.md",
+      "path": "research/arena-25d88863/LIMITATIONS_AND_FLAGGED_FOR_REVIEW__sh-25d88863-db692b75b2375539.md",
+      "sha256": "7add8f99382015bf937b2edd5f97fe3c138f548785875c61ce5957ed4b367b7d"
+    },
+    {
+      "bytes": 6808,
+      "name": "README__sh-25d88863-e0341b99f3f24a09.md",
+      "path": "research/arena-25d88863/README__sh-25d88863-e0341b99f3f24a09.md",
+      "sha256": "36a4aae1a0001350ed3f259f4b4b13c4734996bf96627db4165aff6f6b038b0f"
+    },
+    {
+      "bytes": 5767357,
+      "name": "RESEARCH_AUDIT__sh-25d88863-40b3aaaef27a7c11.json",
+      "path": "research/arena-25d88863/RESEARCH_AUDIT__sh-25d88863-40b3aaaef27a7c11.json",
+      "sha256": "414076f1e9330b4cec0a73a7e2775090154664c279df7d0960525f3130be7cf9"
+    },
+    {
+      "bytes": 76506,
+      "name": "TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-25d88863-bad7b343162f559a.md",
+      "path": "research/arena-25d88863/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-25d88863-bad7b343162f559a.md",
+      "sha256": "a64038c8aef3a611c16bb3891202d4bfd7bcfdf7929fdcd2c5fd81bf2c0fbc48"
+    },
+    {
+      "bytes": 75946,
+      "name": "audit_core__sh-25d88863-37eb007b9ab44b8d.py",
+      "path": "research/arena-25d88863/audit_core__sh-25d88863-37eb007b9ab44b8d.py",
+      "sha256": "7244344726474bd27ddb049621ba5ecdb3ee7f22df997c6282edbef3c4cb34c3"
+    },
+    {
+      "bytes": 23242,
+      "name": "readonly_capture__sh-25d88863-3d00f41bcf46cb12.py",
+      "path": "research/arena-25d88863/readonly_capture__sh-25d88863-3d00f41bcf46cb12.py",
+      "sha256": "ca6887a61edac6dc5da28601d5deb036e576443bbfd2f376168b665ce8d2cb17"
+    },
+    {
+      "bytes": 15732,
+      "name": "test_audit_core__sh-25d88863-c198809f04bf3d09.py",
+      "path": "research/arena-25d88863/test_audit_core__sh-25d88863-c198809f04bf3d09.py",
+      "sha256": "250eb2f984f5eb6002f4ae706d9edefa809d7a7324b29413b43a0016097f986d"
+    },
+    {
+      "bytes": 3961,
+      "name": "SUPREME_MASTER_RESEARCH_LINKS__sh-25d88863-45b04bad338f0fd2.md",
+      "path": "research/arena-25d88863/SUPREME_MASTER_RESEARCH_LINKS__sh-25d88863-45b04bad338f0fd2.md",
+      "sha256": "d8a3cc74b1c36b2a109782cdd911da366393ad81860a5ec21c08f60c6af07f96"
+    }
+  ],
+  "branch": "arena/25d88863-savehumanity",
+  "current": {
+    "DAILY_PROPS_AND_FULLGAME_MARKETS.md": "DAILY_PROPS_AND_FULLGAME_MARKETS__sh-25d88863-44fda17b9a4ae57d.md",
+    "DASHBOARD.html": "DASHBOARD__sh-25d88863-9e65cced7f280936.html",
+    "LIMITATIONS_AND_FLAGGED_FOR_REVIEW.md": "LIMITATIONS_AND_FLAGGED_FOR_REVIEW__sh-25d88863-db692b75b2375539.md",
+    "RESEARCH_AUDIT.json": "RESEARCH_AUDIT__sh-25d88863-40b3aaaef27a7c11.json",
+    "TRADE_ANALYSIS_STRATEGY_RESEARCH.md": "TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-25d88863-bad7b343162f559a.md"
+  },
+  "generated_at": "2026-12-26T21:25:10.217813Z",
+  "manifest_name": "research_manifest__sh-25d88863-14a7392e2b52cb5d.json",
+  "repository": "https://github.com/bendiggity33-byte/SaveHumanity",
+  "schema_version": "1.0",
+  "session_id": "arena/25d88863-savehumanity",
+  "sources": [
+    {
+      "bytes": 75946,
+      "name": "audit_core__sh-25d88863-37eb007b9ab44b8d.py",
+      "path": "/home/user/SaveHumanity/research/arena-25d88863/audit_core__sh-25d88863-37eb007b9ab44b8d.py",
+      "sha256": "7244344726474bd27ddb049621ba5ecdb3ee7f22df997c6282edbef3c4cb34c3"
+    },
+    {
+      "bytes": 23242,
+      "name": "readonly_capture__sh-25d88863-3d00f41bcf46cb12.py",
+      "path": "/home/user/SaveHumanity/research/arena-25d88863/readonly_capture__sh-25d88863-3d00f41bcf46cb12.py",
+      "sha256": "ca6887a61edac6dc5da28601d5deb036e576443bbfd2f376168b665ce8d2cb17"
+    },
+    {
+      "bytes": 15732,
+      "name": "test_audit_core__sh-25d88863-c198809f04bf3d09.py",
+      "path": "/home/user/SaveHumanity/research/arena-25d88863/test_audit_core__sh-25d88863-c198809f04bf3d09.py",
+      "sha256": "250eb2f984f5eb6002f4ae706d9edefa809d7a7324b29413b43a0016097f986d"
+    },
+    {
+      "bytes": 6808,
+      "name": "README__sh-25d88863-e0341b99f3f24a09.md",
+      "path": "/home/user/SaveHumanity/research/arena-25d88863/README__sh-25d88863-e0341b99f3f24a09.md",
+      "sha256": "36a4aae1a0001350ed3f259f4b4b13c4734996bf96627db4165aff6f6b038b0f"
+    },
+    {
+      "bytes": 2994,
+      "name": "arena-25d88863-read-only__sh-507ea24ad7bba85d.yml",
+      "path": "/home/user/SaveHumanity/.github/workflows/arena-25d88863-read-only__sh-507ea24ad7bba85d.yml",
+      "sha256": "73a1bff0d5255cd0c218ada3f62d32fb94111f5d2d6e89e0c83350054861eca5"
+    },
+    {
+      "bytes": 104603648,
+      "name": "savehumanity.db",
+      "path": "/home/user/SaveHumanity/data/savehumanity.db",
+      "sha256": "586cd7a53d8d644aa9ad6da33f5cf15dd5ac6526d27cf7c8e875821e531908f4"
+    }
+  ],
+  "verification": {
+    "api_verification": "requires Actions capture; not asserted offline",
+    "hash_algorithm": "sha256",
+    "local_files_present": true
+  }
+}
