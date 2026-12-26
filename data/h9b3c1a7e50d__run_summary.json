@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798256066.5106723,
-  "finished_at": 1798256158.7094443,
+  "started_at": 1798259822.428417,
+  "finished_at": 1798259911.2607467,
   "games_evaluated": 25,
   "trades_placed_this_run": 0,
   "trades_total": 12,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 989529,
+        "balance": 1020030,
         "balance_breakdown": [
           {
-            "balance": "9819.5753",
+            "balance": "10124.5853",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "9895.2985",
-        "portfolio_value": 457818,
-        "portfolio_value_dollars": "4578.1823",
-        "updated_ts": 1798256147
+        "balance_dollars": "10200.3085",
+        "portfolio_value": 427972,
+        "portfolio_value_dollars": "4279.7202",
+        "updated_ts": 1798259903
       }
     },
     "positions": {
@@ -53,6 +53,14 @@
       "data": {
         "cursor": "ChFLWE5HQVNNQVgtMjZERUMzMSIMCIakrNkGEICgoM0C",
         "event_positions": [
+          {
+            "event_exposure_dollars": "0.050000",
+            "event_ticker": "KXHIGHLAX-26DEC25",
+            "fees_paid_dollars": "0.000000",
+            "realized_pnl_dollars": "0.000000",
+            "total_cost_dollars": "0.050000",
+            "total_cost_shares_fp": "1.00"
+          },
           {
             "event_exposure_dollars": "26.750000",
             "event_ticker": "KXNBAGAME-26DEC28MINDEN",
@@ -140,14 +148,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "67.240000",
             "total_cost_shares_fp": "179.00"
-          },
-          {
-            "event_exposure_dollars": "105.360400",
-            "event_ticker": "KXNBAGAME-26DEC25OKCMIN",
-            "fees_paid_dollars": "4.800100",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "105.360400",
-            "total_cost_shares_fp": "307.06"
           },
           {
             "event_exposure_dollars": "56.100000",
@@ -857,6 +857,17 @@
         "market_positions": [
           {
             "exchange_index": 0,
+            "fees_paid_dollars": "0.000000",
+            "last_updated_ts": "2026-12-26T03:49:38.660631Z",
+            "market_exposure_dollars": "0.050000",
+            "netting_enabled": false,
+            "position_fp": "1.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXHIGHLAX-26DEC25-B67.5",
+            "total_traded_dollars": "0.050000"
+          },
+          {
+            "exchange_index": 0,
             "fees_paid_dollars": "0.645300",
             "last_updated_ts": "2026-12-25T17:58:57.153697Z",
             "market_exposure_dollars": "17.390000",
@@ -1096,28 +1107,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
             "total_traded_dollars": "4.880000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "4.800100",
-            "last_updated_ts": "2026-12-26T00:45:21.533577Z",
-            "market_exposure_dollars": "104.140400",
-            "netting_enabled": false,
-            "position_fp": "305.06",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
-            "total_traded_dollars": "104.140400"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.000000",
-            "last_updated_ts": "2026-12-25T21:45:00.988359Z",
-            "market_exposure_dollars": "1.220000",
-            "netting_enabled": false,
-            "position_fp": "2.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
-            "total_traded_dollars": "1.220000"
           },
           {
             "exchange_index": 0,
@@ -2552,7 +2541,7 @@
         ]
       }
     },
-    "checked_at": 1798256147.9129431
+    "checked_at": 1798259903.1766245
   },
   "limitations_logged": 13,
   "time_price_events": 5,
