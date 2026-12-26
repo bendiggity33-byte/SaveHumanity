@@ -1,0 +1,55 @@
+name: SH 38396c98 Kalshi demo order reconciliation (read-only)
+# Incident #182 / claim #189 (session arena/38396c98): the canonical live cycle
+# lost its artifact push after the trading step on runs 52010688607 and
+# 52013461482 (2026-12-26) — demo orders may exist on the Kalshi DEMO account
+# that the repository does not record. This DISPATCH-ONLY workflow reconciles:
+# GET-only queries (balance, positions, orders across statuses) through the
+# canonical savehumanity.kalshi_client (demo base enforced in code), diffed
+# against data/savehumanity.db trades. It never places/cancels orders and never
+# writes canonical state. Evidence lands under sh_38396c98/ (hash-suffixed,
+# self-replacing snapshots) and the commit step always rebuilds
+# file_registry.json (defect #183 pattern) so evidence commits can't drift
+# the registry-invariant tests.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install --no-cache-dir -r requirements.txt
+      - name: Reconciliation self-tests (offline, no secrets)
+        run: python3 -m pytest sh_38396c98/tests -q 2>&1 | tail -3
+      - name: Read-only Kalshi DEMO reconciliation (never trades)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 sh_38396c98/src/reconcile_orders.py .
+      - name: Commit reconciliation evidence + registry heal if changed
+        run: |
+          git config user.name "arena-agent-38396c98"
+          git config user.email "arena-agent@users.noreply.github.com"
+          git add sh_38396c98/report sh_38396c98/data/reconcile
+          # Defect #183 pattern: ALWAYS rebuild the registry (idempotent heal)
+          # so evidence commits (and parallel merges) can't leave the
+          # registry-invariant tests red on main.
+          python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
+          git add file_registry.json
+          if git diff --cached --quiet; then
+            echo "No reconciliation evidence or registry changes to commit."
+          else
+            git commit -m "sh_38396c98: Kalshi demo order reconciliation evidence (run ${{ github.run_id }})"
+            if ! git push; then
+              git pull --rebase origin main
+              python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
+              git add file_registry.json
+              git diff --cached --quiet || git commit --amend --no-edit
+              git push
+            fi
+          fi
