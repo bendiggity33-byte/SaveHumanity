@@ -23,6 +23,15 @@
 - Generated the detailed report, complete JSON audit, and research-only pre-registration listed in the adjacent README.
 - No Kalshi request, order, credential use, or database mutation was performed by this harness.
 
+## Checkpoint 4 — read-only DEMO authentication
+
+- Added an isolated manual/PR workflow with no repository contents write and no order endpoint.
+- Initial run failed with `ModuleNotFoundError: No module named 'savehumanity'`; fixed standalone import paths and made sanitized artifact creation fail-safe.
+- Successful run `52010874441` at commit `36b30e9c110cdec1e13de44aecab32c9102946f2`: signed balance GET and exchange-status GET both passed; `orders_placed=0`.
+- Sanitized result is preserved in `auth_result__sh-762b177ef650b6395904098d.json` and `AUTH_CHECK__sh-985c8cfad2963bb1a15afaa4.md`.
+- Azure artifact download is blocked by sandbox egress; the same sanitized result was logged to issue #18 comment `8103646324` for accessible review.
+- No market provenance or order authorization is inferred from authentication.
+
 ## Handoff
 
 The next integration owner can review the isolated pack and, after official settled history reaches 100 picks, rerun the same command. Any executable variant must receive a new frozen strategy ID; the baseline `SH-SIM-GATE-v1` was not edited.

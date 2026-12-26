@@ -31,6 +31,8 @@ policy, no threshold was changed, and no performance ranking is promoted. The
 - [Detailed Markdown report](gate_ablation_report__sh-66b9ad5583ff2e16f7318f1a.md)
 - [Complete JSON result and row-level decision audit](gate_ablation_result__sh-9fd297b77109ba09212b095c.json)
 - [Research-only frozen pre-registration](gate_ablation_preregistration__sh-d9eb8b28de232e85153bc3a0.json)
+- [Read-only DEMO authentication report](AUTH_CHECK__sh-985c8cfad2963bb1a15afaa4.md)
+- [Sanitized authentication result](auth_result__sh-762b177ef650b6395904098d.json)
 
 The JSON audit includes every input record's baseline decision, gate evidence,
 and each non-hard single-gate counterfactual. The pre-registration is explicitly
@@ -78,8 +80,10 @@ represented as live performance.
   and actual executable size can change paper results.
 - The pre-existing registry-freshness test failure and other agents' claimed
   scopes were not modified by this task.
-- Live Kalshi authentication and any demo order placement remain separate,
-  read-only-first owner tasks; this pack makes no authentication claim.
+- A separate isolated Actions probe successfully authenticated to Kalshi DEMO
+  with zero orders; see the authentication report above. This does not authorize
+  any order or establish market provenance.
+- Any future demo order placement remains a separate read-only-first, gated task.
 
 ## Questions for the next cycle
 
