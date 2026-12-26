@@ -1,4 +1,4 @@
-# file-uid: 3cf30091791f690f (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 02b16bccaa6a4dc5 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Build a pipeline-ready slate from fetched OFFICIAL inputs + Kalshi demo markets.
 
 Inputs are already-fetched payloads (schedule, ratings, standings, injury rows,
@@ -73,7 +73,9 @@ def attach_prop_markets(games: list[dict], markets: list[dict]) -> dict:
     carried for the organized daily props report (price USD + retrieval time)."""
     from . import sports_data
     parsed = [p for p in (sports_data.parse_prop_market(m) for m in markets) if p]
-    diag = {"markets_seen": len(markets), "parsed": len(parsed), "attached": 0, "unmatched": 0}
+    parsed_tickers = {p["ticker"] for p in parsed}
+    diag = {"markets_seen": len(markets), "parsed": len(parsed), "attached": 0, "unmatched": 0,
+            "unparsed_sample": [str(m.get("ticker")) for m in markets if m.get("ticker") not in parsed_tickers][:10]}
     for g in games:
         g.setdefault("raw_prop_markets", [])
     by_pair = {}

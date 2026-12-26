@@ -1,4 +1,4 @@
-# file-uid: 085a7dba22ea51bc (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 8ce2a3163935ae9c (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -385,3 +385,56 @@ def test_refresh_record_merges_existing_keys(tmp_path):
     assert merged["schedule_file"] == "sched.json"  # 6h keys survive 10-min records
     assert merged["cdn_ok"] is True and merged["official_finals_rows"] == 3
     assert merged["recorded_at_utc"] != "old"
+
+
+def _gamelog_payload():
+    names = ["minutes", "totalRebounds", "assists",
+             "threePointFieldGoalsMade-threePointFieldGoalsAttempted", "points"]
+    games = [("2026-12-20", "30:00", 8, 5, "2-6", 22),
+             ("2026-12-22", "34:00", 11, 7, "3-7", 28),
+             ("2026-12-24", "28:00", 6, 9, "1-5", 19),
+             ("2026-12-25", "36:00", 10, 6, "4-9", 31)]
+    events, cats = {}, []
+    for i, (date, mins, reb, ast, tpm, pts) in enumerate(games):
+        eid = str(4000 + i)
+        events[eid] = {"gameDate": f"{date}T00:00Z", "opponent": {"abbreviation": "DAL"},
+                       "atVs": "@", "gameResult": "W"}
+        cats.append({"eventId": eid, "stats": [mins, reb, ast, tpm, pts]})
+    return {"names": names, "events": events,
+            "seasonTypes": [{"displayName": "2026-27 Regular Season", "categories": [{"events": cats}]}]}
+
+
+def test_parse_espn_gamelog_and_prop_inputs():
+    rows = sports_data.parse_espn_gamelog(_gamelog_payload())
+    assert len(rows) == 4 and rows[0]["_date"] == "2026-12-25"  # newest first
+    pts = sports_data.player_prop_inputs(rows, "points")
+    assert pts["season_avg"] == 25.0 and pts["last10_values"] == [31.0, 19.0, 28.0, 22.0]
+    assert pts["season_minutes"] == 32.0 and pts["minutes"] == 32.0
+    threes = sports_data.player_prop_inputs(rows, "threes")  # combined "made-att" columns
+    assert threes["season_avg"] == 2.5
+    pra = sports_data.player_prop_inputs(rows, "points+rebounds+assists")
+    assert pra["season_avg"] == 25.0 + 8.75 + 6.75
+    assert sports_data.player_prop_inputs(rows[:2], "points") is None  # <3 games -> None
+
+
+def test_parse_espn_roster_and_team_ids():
+    teams = {"sports": [{"leagues": [{"teams": [
+        {"team": {"id": "13", "abbreviation": "LAL"}},
+        {"team": {"id": "8", "abbreviation": "DAL"}}]}]}]}
+    assert sports_data.parse_espn_team_ids(teams) == {"LAL": "13", "DAL": "8"}
+    roster = {"athletes": [{"id": 1966, "displayName": "LeBron James", "jersey": "23"},
+                           {"id": 443, "displayName": "Anthony Davis", "jersey": "3"}]}
+    parsed = sports_data.parse_espn_roster(roster)
+    assert parsed[0] == {"id": "1966", "name": "LeBron James", "jersey": 23}
+
+
+def test_parse_espn_boxscore():
+    payload = {"boxscore": {"players": [
+        {"team": {"id": "13"}, "statistics": [
+            {"names": ["minutes", "totalRebounds", "assists", "points"],
+             "athletes": [{"athlete": {"displayName": "LeBron James"}, "stats": ["36:12", "12", "9", "30"]},
+                          {"athlete": {"displayName": "Austin Reaves"}, "stats": ["30:00", "4", "6", "18"]}]}]}]}}
+    box = sports_data.parse_espn_boxscore(payload)
+    assert box["LeBron James"]["points"] == 30.0
+    assert sports_data._stat_series([box["LeBron James"]], "points+rebounds") == [42.0]
+    assert sports_data._stat_series([box["Austin Reaves"]], "assists") == [6.0]

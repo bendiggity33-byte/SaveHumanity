@@ -1,4 +1,4 @@
-# file-uid: cc8029efae628f8e (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 2dcb9f93794d5763 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -648,6 +648,85 @@ def _rehydrate_journal(journal) -> int:
     return n
 
 
+def _settle_props_espn() -> dict:
+    """Settle PLACED player-prop decisions from ESPN-flagged box scores.
+
+    Evidence-grade only (UNOFFICIAL_FLAGGED_ESPN): full-game finals settle
+    officials/flagged separately; prop stat lines come from the ESPN summary
+    boxscore for the game's ESPN event id. DNP/no-stat players are skipped
+    (Kalshi settles those at fair price — void, never a loss)."""
+    finals_path = DATA / "live" / "espn_finals.jsonl"
+    if not finals_path.exists():
+        return {"skipped": "espn_finals.jsonl not present"}
+    by_key = {}
+    for line in finals_path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            try:
+                r = json.loads(line)
+                by_key[r["event_key"]] = r
+            except Exception:
+                pass
+    journal = TradeJournal(DB_PATH)
+    n_rehydrated = _rehydrate_journal(journal)
+    ledger = ledger_mod.Ledger(LEDGER_PATH)
+    targets: dict[str, list[dict]] = {}
+    for d in journal.all_decisions():
+        if not str(d.get("decision", "")).startswith("PLACED"):
+            continue
+        parts = str(d.get("event_key", "")).split("|")
+        if len(parts) < 5 or ">" not in parts[-1]:
+            continue
+        base = "|".join(parts[:3])
+        if base in by_key:
+            targets.setdefault(base, []).append(d)
+    settled, skipped = 0, []
+    for base, decs in targets.items():
+        gid = str(by_key[base].get("game_id") or "")
+        event_id = gid[len("ESPN-"):] if gid.startswith("ESPN-") else gid
+        src_url = sports_data.ESPN_SUMMARY_URL.format(event_id=event_id)
+        if not event_id.isdigit():
+            skipped.append(f"{base}: no ESPN event id")
+            continue
+        try:
+            payload, _prov = sports_data.fetch_json(src_url, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+        except Exception as e:
+            skipped.append(f"{base}: {str(e)[:100]}")
+            continue
+        box = sports_data.parse_espn_boxscore(payload)
+        for d in decs:
+            parts = str(d["event_key"]).split("|")
+            stat, line_s = parts[-1].split(">", 1)
+            try:
+                line = float(line_s)
+            except ValueError:
+                continue
+            player = parts[3]
+            row = box.get(player) or next((v for k2, v in box.items() if k2.lower() == player.lower()), None)
+            if row is None:
+                skipped.append(f"{base}|{player}: not in boxscore (DNP/void)")
+                continue
+            vals = sports_data._stat_series([row], stat)
+            if not vals:
+                skipped.append(f"{base}|{player}: no {stat} in boxscore")
+                continue
+            won = vals[0] > line
+            price = float(d.get("market_price_usd") or 0)
+            cnt = float(d.get("contracts") or 0)
+            pnl = cnt * (1 - price) if won else -cnt * price
+            if journal.record_outcome(
+                    d["id"], "WIN" if won else "LOSS", round(pnl, 4),
+                    f"ESPN-flagged boxscore: {player} {stat}={vals[0]:g} vs line {line:g} "
+                    f"(game {base}) via {src_url}"):
+                settled += 1
+            ph = sha256_of_pick(ledger, d)
+            if ph:
+                ledger.settle_pick(ph, "YES" if won else "NO", src_url)
+    _export_journal(journal)
+    journal.close()
+    return {"settled_props": settled, "games": len(targets), "rehydrated": n_rehydrated,
+            "skipped": skipped[:10]}
+
+
 def settle_from_file(finals_path: Path, source_url: str) -> dict:
     """Settle ONLY from verified FINAL rows. Journal outcomes are insert-or-ignore."""
     data = json.loads(Path(finals_path).read_text(encoding="utf-8"))
@@ -764,6 +843,114 @@ def _attach_live_props(slate: dict, client) -> dict:
             print(f"prop series {s}: {e}", file=sys.stderr)
     diag = live_slate.attach_prop_markets(slate.get("games", []), pm)
     diag["series_counts"] = counts
+    try:
+        diag["modeling"] = _model_attached_props(slate)
+    except Exception as e:  # modeling must never break the cycle; listings stay unpriced
+        diag["modeling"] = {"error": str(e)[:200]}
+        print(f"prop modeling unavailable ({e}); listings remain unpriced", file=sys.stderr)
+    return diag
+
+
+def _surname_key(name: str) -> str:
+    parts = str(name or "").replace(".", " ").split()
+    if not parts:
+        return ""
+    return "".join(ch for ch in parts[-1].upper() if ch.isalpha())
+
+
+def _model_attached_props(slate: dict, max_gamelogs: int = 60) -> dict:
+    """Build modelable player_props entries for attached Kalshi prop listings.
+
+    Player identity: ticker segment TEAM+CODE+JERSEY matched to ESPN rosters by
+    (team, jersey) primarily, surname containment in CODE as fallback. Inputs per
+    player from ESPN gamelog (season avg, last-10 values, minutes profile) —
+    UNOFFICIAL_FLAGGED_ESPN grade, same as the rest of the fallback slate.
+    Only listings with a tradeable YES price (0.02..0.98) are modeled."""
+    diag: dict = {"rosters_fetched": 0, "players_matched": 0, "gamelogs_fetched": 0,
+                  "props_modeled": 0, "skipped_no_price": 0, "errors": []}
+    by_player: dict[tuple, list] = {}
+    for g in slate.get("games", []):
+        for pm in g.get("raw_prop_markets", []):
+            key = (pm.get("team"), pm.get("player_code"), pm.get("jersey"))
+            by_player.setdefault(key, []).append((g, pm))
+    if not by_player:
+        return diag
+    try:
+        teams_payload, _ = sports_data.fetch_json(sports_data.ESPN_TEAMS_URL,
+                                                  "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+    except Exception as e:
+        diag["errors"].append(f"teams: {str(e)[:120]}")
+        return diag
+    team_ids = sports_data.parse_espn_team_ids(teams_payload)
+    idx_by_team: dict[str, dict] = {}
+    for team in {k[0] for k in by_player if k[0]}:
+        tid = team_ids.get(str(team).upper())
+        if not tid:
+            continue
+        try:
+            rp, _ = sports_data.fetch_json(sports_data.ESPN_ROSTER_URL.format(team_id=tid),
+                                           "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+        except Exception as e:
+            diag["errors"].append(f"roster {team}: {str(e)[:120]}")
+            continue
+        roster = sports_data.parse_espn_roster(rp)
+        diag["rosters_fetched"] += 1
+        idx: dict = {}
+        for a in roster:
+            if a["jersey"] is not None:
+                idx[("jersey", a["jersey"])] = a
+            sk = _surname_key(a["name"])
+            if sk:
+                idx[("surname", sk)] = a
+        idx_by_team[str(team).upper()] = idx
+    matched = []
+    for (team, code, jersey), listings in by_player.items():
+        idx = idx_by_team.get(str(team or "").upper()) or {}
+        athlete = idx.get(("jersey", jersey)) if jersey is not None else None
+        if athlete is None and code:
+            code_u = str(code).upper()
+            for (kind, val), a in idx.items():
+                if kind == "surname" and val and code_u.endswith(val):
+                    athlete = a
+                    break
+        if athlete:
+            matched.append((athlete, listings))
+    diag["players_matched"] = len(matched)
+    matched.sort(key=lambda t: -len(t[1]))  # most-listed players first under the cap
+    for athlete, listings in matched[:max_gamelogs]:
+        try:
+            gp, _ = sports_data.fetch_json(
+                sports_data.ESPN_GAMELOG_URL.format(athlete_id=athlete["id"]),
+                "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+        except Exception as e:
+            diag["errors"].append(f"gamelog {athlete['name']}: {str(e)[:120]}")
+            continue
+        rows = sports_data.parse_espn_gamelog(gp)
+        diag["gamelogs_fetched"] += 1
+        cache: dict[str, dict | None] = {}
+        for g, pm in listings:
+            price = pm.get("yes_price_usd")
+            if price is None or price <= 0.02 or price >= 0.98:
+                diag["skipped_no_price"] += 1
+                continue
+            stat = pm.get("stat") or "points"
+            if stat not in cache:
+                cache[stat] = sports_data.player_prop_inputs(rows, stat)
+            inp = cache[stat]
+            if not inp:
+                continue
+            line = pm.get("floor_strike")
+            if line is None:
+                line = (pm.get("strike") or 0.0) - 0.5
+            g.setdefault("player_props", []).append({
+                "player": athlete["name"], "team": pm.get("team"), "prop": stat,
+                "line": float(line), "season_avg": inp["season_avg"],
+                "minutes": inp["minutes"], "season_minutes": inp["season_minutes"],
+                "usage_bump": 0.0, "last10_values": inp["last10_values"],
+                "prop_market_price_usd": float(price), "market_ticker": pm.get("ticker"),
+                "input_games": inp["games"], "input_source": "ESPN_FLAGGED"})
+            diag["props_modeled"] += 1
+    diag["errors"] = diag["errors"][:10]
     return diag
 
 
@@ -991,6 +1178,10 @@ def main(argv=None) -> int:
                 out[label] = settle_from_file(tmp, src)
             finally:
                 tmp.unlink(missing_ok=True)
+        try:
+            out["props_espn_flagged"] = _settle_props_espn()
+        except Exception as e:
+            out["props_espn_flagged"] = {"error": str(e)[:200]}
         print(json.dumps(out, indent=2, default=str))
         return 0
     if args.cmd == "track":

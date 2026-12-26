@@ -26,8 +26,8 @@
       "uid": "ed65871ec0761eb8"
     },
     "SUPREME_MASTER_RESEARCH_LINKS.md": {
-      "bytes": 19112,
-      "uid": "5e38b251a99b686d"
+      "bytes": 19742,
+      "uid": "2e28a839a8dbe06b"
     },
     "data/arena_coordinates.csv": {
       "bytes": 2928,
@@ -150,8 +150,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 9638,
-      "uid": "c832527a91cd78eb"
+      "bytes": 9689,
+      "uid": "2ef584f3939e8dec"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -210,16 +210,16 @@
       "uid": "0a3b57223d0a315c"
     },
     "savehumanity/live_slate.py": {
-      "bytes": 9051,
-      "uid": "3cf30091791f690f"
+      "bytes": 9220,
+      "uid": "02b16bccaa6a4dc5"
     },
     "savehumanity/parlay.py": {
       "bytes": 4221,
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 64632,
-      "uid": "cc8029efae628f8e"
+      "bytes": 73338,
+      "uid": "2dcb9f93794d5763"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
@@ -242,8 +242,8 @@
       "uid": "6b13d3672141922d"
     },
     "savehumanity/sports_data.py": {
-      "bytes": 32211,
-      "uid": "964554b7419c4575"
+      "bytes": 39332,
+      "uid": "add7325d8cf802be"
     },
     "savehumanity/strategies.py": {
       "bytes": 6114,
@@ -306,8 +306,8 @@
       "uid": "645f4009c5abaf0d"
     },
     "tests/test_live.py": {
-      "bytes": 21340,
-      "uid": "085a7dba22ea51bc"
+      "bytes": 24240,
+      "uid": "8ce2a3163935ae9c"
     },
     "tools/build_master_links.py": {
       "bytes": 5265,

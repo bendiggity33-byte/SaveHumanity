@@ -1,4 +1,4 @@
-# file-uid: 964554b7419c4575 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: add7325d8cf802be (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -654,6 +654,189 @@ def parse_prop_market(market: dict) -> dict | None:
     out["yes_price_usd"] = price
     out["subtitle"] = market.get("subtitle") or market.get("yes_sub_title") or ""
     out["event_ticker"] = market.get("event_ticker") or ""
+    return out
+
+
+# --- ESPN per-player inputs (UNOFFICIAL_FLAGGED_ESPN; same class as standings) ---
+# Gamelog shape (verified vs public recon of ESPN common/v3, 2026-11):
+#   GET https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{id}/gamelog
+#   -> {names: [...stat columns...], events: {eventId: {gameDate, opponent, atVs, gameResult}},
+#       seasonTypes: [{categories: [{events: [{eventId, stats: [...aligned with names...]}]}]}]}
+ESPN_TEAMS_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams"
+ESPN_ROSTER_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/roster"
+ESPN_GAMELOG_URL = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{athlete_id}/gamelog"
+ESPN_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={event_id}"
+
+_LABEL_TO_NAME = {"MIN": "minutes", "REB": "totalRebounds", "AST": "assists", "PTS": "points",
+                  "STL": "steals", "BLK": "blocks", "3PT": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"}
+
+
+def _num(v) -> float | None:
+    """Defensive numeric parse: '4-9' combined -> 4.0 (made part); '34:12' minutes -> 34.2."""
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip()
+    if not s:
+        return None
+    if ":" in s:  # minutes as MM:SS
+        try:
+            mm, ss = s.split(":", 1)
+            return float(mm) + float(ss) / 60.0
+        except ValueError:
+            return None
+    if "-" in s:  # made-attempted combined column
+        s = s.split("-", 1)[0]
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def parse_espn_team_ids(payload: dict) -> dict[str, str]:
+    """ESPN teams payload -> {ABBR: team_id} (defensive walk; ids as strings)."""
+    out: dict[str, str] = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            team = node.get("team")
+            if isinstance(team, dict) and team.get("id") and team.get("abbreviation"):
+                out[str(team["abbreviation"]).upper()] = str(team["id"])
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(payload or {})
+    return out
+
+
+def parse_espn_roster(payload: dict) -> list[dict]:
+    """ESPN roster payload -> [{id, name, jersey}] from any nested 'athletes' list."""
+    found: list = []
+
+    def walk(node, depth=0):
+        if found or depth > 4:
+            return
+        if isinstance(node, dict):
+            athletes = node.get("athletes")
+            if isinstance(athletes, list) and athletes and isinstance(athletes[0], dict) and (
+                    "displayName" in athletes[0] or "fullName" in athletes[0] or "id" in athletes[0]):
+                found.extend(athletes)
+                return
+            for v in node.values():
+                walk(v, depth + 1)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v, depth + 1)
+
+    walk(payload or {})
+    out = []
+    for a in found:
+        name = a.get("displayName") or a.get("fullName") or ""
+        jersey = a.get("jersey")
+        out.append({"id": str(a.get("id") or ""), "name": str(name),
+                    "jersey": int(jersey) if str(jersey).isdigit() else None})
+    return [r for r in out if r["id"] and r["name"]]
+
+
+def parse_espn_gamelog(payload: dict) -> list[dict]:
+    """ESPN common/v3 gamelog -> per-game stat dicts (newest first), joined with event meta."""
+    payload = payload or {}
+    names = payload.get("names") or [_LABEL_TO_NAME.get(str(x).upper(), str(x)) for x in (payload.get("labels") or [])]
+    events_meta = payload.get("events") or {}
+    rows = []
+    for st in payload.get("seasonTypes") or []:
+        for cat in (st or {}).get("categories") or []:
+            for ev in (cat or {}).get("events") or []:
+                stats = ev.get("stats") or []
+                d = {names[i]: stats[i] for i in range(min(len(names), len(stats)))}
+                meta = events_meta.get(str(ev.get("eventId"))) or {}
+                d["_event_id"] = str(ev.get("eventId") or "")
+                d["_date"] = str(meta.get("gameDate") or "")[:10]
+                rows.append(d)
+    rows.sort(key=lambda r: r.get("_date", ""), reverse=True)
+    return rows
+
+
+_STAT_KEYS = {
+    "points": ("points", "PTS"),
+    "rebounds": ("totalRebounds", "REB"),
+    "assists": ("assists", "AST"),
+    "threes": ("threePointFieldGoalsMade-threePointFieldGoalsAttempted", "3PT"),
+    "steals": ("steals", "STL"),
+    "blocks": ("blocks", "BLK"),
+    "minutes": ("minutes", "MIN"),
+}
+
+
+def _stat_series(rows: list[dict], stat: str) -> list[float]:
+    """Per-game values for a stat (combo stats like 'points+rebounds' summed)."""
+    parts = [p.strip() for p in str(stat).split("+")]
+    vals = []
+    for r in rows:
+        total = 0.0
+        ok = True
+        for part in parts:
+            got = None
+            for key in _STAT_KEYS.get(part, (part,)):
+                if key in r:
+                    got = _num(r[key])
+                    if got is not None:
+                        break
+            if got is None:
+                ok = False
+                break
+            total += got
+        if ok:
+            vals.append(total)
+    return vals
+
+
+def player_prop_inputs(gamelog_rows: list[dict], stat: str) -> dict | None:
+    """Season avg + last-10 values (+ minutes profile) for one stat from gamelog rows."""
+    vals = _stat_series(gamelog_rows, stat)
+    if len(vals) < 3:
+        return None
+    mins = _stat_series(gamelog_rows, "minutes")
+    season_min = (sum(mins) / len(mins)) if mins else 30.0
+    last5_min = (sum(mins[:5]) / len(mins[:5])) if mins else season_min
+    return {"season_avg": round(sum(vals) / len(vals), 3),
+            "games": len(vals),
+            "last10_values": [round(v, 3) for v in vals[:10]],
+            "season_minutes": round(season_min, 2),
+            "minutes": round(last5_min, 2)}
+
+
+def parse_espn_boxscore(payload: dict) -> dict[str, dict]:
+    """ESPN summary/boxscore payload -> {player displayName: {stat_name: value}}.
+
+    Shape: boxscore.players[].statistics[].{names, athletes[].{athlete, stats[]}}."""
+    out: dict[str, dict] = {}
+    players = (((payload or {}).get("boxscore") or {}).get("players")) or []
+
+    def visit(block):
+        names = block.get("names") or []
+        for a in block.get("athletes") or []:
+            athlete = a.get("athlete") or {}
+            name = athlete.get("displayName") or athlete.get("fullName")
+            if not name:
+                continue
+            stats = a.get("stats") or []
+            d = {}
+            for i, key in enumerate(names):
+                if i < len(stats):
+                    v = _num(stats[i])
+                    if v is not None:
+                        d[str(key)] = v
+            if d:
+                out[str(name)] = d
+
+    for team_block in players:
+        for block in (team_block.get("statistics") or []):
+            visit(block)
     return out
 
 
