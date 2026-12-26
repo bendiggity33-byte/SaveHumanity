@@ -34,7 +34,13 @@ jobs:
           git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "SH2 daily settlement/verification $(date -u +%FT%TZ) [demo-only]"
-          git push
+          if git push; then echo "pushed"; else
+            for attempt in 1 2 3 4 5; do
+              sleep 10
+              git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+              git push && break || echo "push retry $attempt failed"
+            done
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

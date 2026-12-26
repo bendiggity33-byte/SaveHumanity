@@ -1,0 +1,22 @@
+{
+  "frozen_at": "2026-12-25T21:10:20.034872+00:00",
+  "sha256": "5f3528d65445ba0d5a6cb87b3ea1e20d7d3847acd23e14abfd6edf675fa23adc",
+  "spec": {
+    "exit_rule": "Legs are priced as parlays with copula rho; no standalone exit \u2014 parlay settles on all legs or loses on first failed leg per contract terms (disclosed).",
+    "settlement": "Official player game log for that game (points/yards/etc > line). Pushes excluded and logged.",
+    "signal": "Player cleared prop line in >=9 of last 10 games AND Normal-sim p_over >= line-implied market p",
+    "thresholds": {
+      "gate_pass_fraction": 0.75,
+      "min_cleared": 9
+    },
+    "universe": [
+      "NBA",
+      "NFL",
+      "NCAAF",
+      "NCAAM",
+      "NCAAW"
+    ]
+  },
+  "strategy": "prop_9of10_parlay_leg",
+  "version": "v1-2026-12-25"
+}

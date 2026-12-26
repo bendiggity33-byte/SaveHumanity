@@ -1,0 +1,73 @@
+name: sh_3dcf8352 Rolling Refresh, Injury PDF Archive & Rebuild
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs every 2 hours on rolling game days (UTC)
+    - cron: "5 */2 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  rolling-refresh-and-verify:
+    name: Refresh official feeds (freshness + provenance gated) & rebuild
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install "cryptography>=42.0.0" "pytest>=8.0.0"
+
+      - name: Probe official external sources (non-destructive)
+        run: |
+          mkdir -p /tmp/sh_refresh
+          python - <<'PY'
+          import json, time, urllib.request
+
+          targets = {
+              "kalshi_demo_status": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status",
+              "nba_injury_pdf_dec25": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf",
+              "nws_chi_mdw_obs": "https://api.weather.gov/stations/KMDW/observations/latest",
+              "nws_nyc_obs": "https://api.weather.gov/stations/KNYC/observations/latest",
+              "nws_den_obs": "https://api.weather.gov/stations/KDEN/observations/latest",
+              "nba_stats_traditional_hint": "https://www.nba.com/stats/teams/traditional",
+              "nba_stats_opponent_hint": "https://www.nba.com/stats/teams/opponent",
+              "nba_stats_advanced_hint": "https://www.nba.com/stats/teams/advanced",
+          }
+          report = {"checked_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "results": {}}
+          for name, url in targets.items():
+              req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "SaveHumanity-ResearchBot/1.0 (github.com/bendiggity33-byte/SaveHumanity)"})
+              try:
+                  with urllib.request.urlopen(req, timeout=12) as resp:
+                      report["results"][name] = {"url": url, "http": resp.status, "content_type": resp.headers.get("Content-Type"), "last_modified": resp.headers.get("Last-Modified")}
+              except Exception as exc:
+                  report["results"][name] = {"url": url, "error": str(exc)[:200]}
+          with open("/tmp/sh_refresh/freshness_probe.json", "w") as fh:
+              json.dump(report, fh, indent=2)
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Run pipeline & verify tamper-evident ledger + Windows UID manifest
+        run: python sh_3dcf8352/run_pipeline__d855df1ff4ba.py
+
+      - name: Run test suite
+        run: pytest -v sh_3dcf8352/tests/test_suite__5e96af9401b1.py
+
+      - name: Upload refreshed artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh_3dcf8352-rolling-refresh-bundle
+          path: |
+            /tmp/sh_refresh/freshness_probe.json
+            sh_3dcf8352/data/
+            sh_3dcf8352/reports/
+            sh_3dcf8352/dashboard/
+          retention-days: 14

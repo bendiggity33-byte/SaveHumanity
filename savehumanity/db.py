@@ -32,6 +32,10 @@ CREATE TABLE IF NOT EXISTS team_stats (
   pace REAL, off_rating REAL, def_rating REAL, net_rating REAL,
   source TEXT, retrieved_at REAL, payload_sha256 TEXT,
   UNIQUE(league, team, season));
+CREATE TABLE IF NOT EXISTS team_abbreviations (
+  league TEXT NOT NULL, abbrev TEXT NOT NULL, team_name TEXT NOT NULL,
+  source TEXT, retrieved_at REAL,
+  PRIMARY KEY(league, abbrev));
 CREATE TABLE IF NOT EXISTS injuries (
   id INTEGER PRIMARY KEY AUTOINCREMENT, league TEXT, team TEXT, player TEXT,
   status TEXT, reason TEXT, report_time TEXT, retrieved_at REAL,
@@ -113,6 +117,29 @@ CREATE TABLE IF NOT EXISTS player_game_stats (
   source TEXT, verified INTEGER DEFAULT 0, retrieved_at REAL,
   PRIMARY KEY (game_id, player_id));
 """
+
+
+#: Order statuses that still represent a LIVE position.
+#:
+#: Kalshi's REST order object reports ``pending``/``accepted``/``open``/
+#: ``matched``/``executed`` before it is filled, and the local recorder writes
+#: ``placed_local``/``placed`` when no exchange answer exists. The exit engine,
+#: the settler and the exposure query originally enumerated only
+#: ``('open','resting','filled')``, so a position the demo exchange answered
+#: with ``accepted`` was invisible to every downstream step: never exited,
+#: never settled, and excluded from open exposure (i.e. the risk limit under-
+#: counted it). Verified 2026-12-25 by replaying a gated slate trade through
+#: settlement. Keep this list in sync with kalshi_client order responses.
+OPEN_TRADE_STATUSES: tuple[str, ...] = (
+    "pending", "accepted", "open", "resting", "matched", "executed",
+    "filled", "placed", "placed_local",
+)
+CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
+
+
+def open_status_sql(column: str = "status") -> str:
+    """``status IN (?,?,...)`` for :data:`OPEN_TRADE_STATUSES`."""
+    return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

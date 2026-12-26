@@ -1,378 +1,62 @@
 {
-  "generated_at": 1798233108.1550875,
+  "generated_at": 1798318908.4198759,
   "evaluations": [
     {
-      "event_id": "SEED-NBA-0001",
-      "evaluated_at": 1798233108.0733962,
+      "event_id": "ESPN-401910189",
+      "evaluated_at": 1798318907.3272386,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=True provenance=False source=seed",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0076 n=4000",
-          "reasoning": "Monte Carlo standard error must be <= 0.01."
-        },
-        {
-          "gate": "estimator_agreement",
-          "passed": true,
-          "evidence": "disagreement=0.0229 A=0.678 B=0.655",
-          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
-        },
-        {
-          "gate": "expected_value_edge",
-          "passed": true,
-          "evidence": "EV=0.0366 min_edge=0.03",
-          "reasoning": "Expected value after fees must clear the minimum edge."
-        },
-        {
-          "gate": "luck_band",
-          "passed": false,
-          "evidence": "luck_z=4.40 band=|z|<2.0",
-          "reasoning": "Refuse strategies leaning on a team outside the noise band."
-        },
-        {
-          "gate": "injury_certainty",
-          "passed": false,
-          "evidence": "J. Brunson:questionable",
-          "reasoning": "Key-player injury status must be certain or explicitly modeled."
-        },
-        {
-          "gate": "rest_travel_sanity",
-          "passed": true,
-          "evidence": "BOS rest=99d b2b=False 3in4=False; NYK rest=99d b2b=False 3in4=False; travel=303km",
-          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
-        },
-        {
-          "gate": "market_liquidity",
-          "passed": true,
-          "evidence": "book depth=480 min=25",
-          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
-        },
-        {
-          "gate": "risk_reward",
-          "passed": false,
-          "evidence": "reward:risk=0.61 min=1.0",
-          "reasoning": "Measured risk-reward must meet the minimum."
-        },
-        {
-          "gate": "preregistration_ledger",
-          "passed": true,
-          "evidence": "prereg=True hash_published=True",
-          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
-        }
-      ],
-      "passed_count": 6,
-      "total_gates": 10,
-      "pass_fraction": 0.6,
-      "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.023, EV=+0.037, luck_z=+4.40",
-      "league": "NBA",
-      "event_type": "sports_full_game",
-      "market_ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
-      "model_prob": 0.6666,
-      "market_price": 0.62,
-      "expected_value": 0.0366
-    },
-    {
-      "event_id": "SEED-NBA-0002",
-      "evaluated_at": 1798233108.09044,
-      "gates": [
-        {
-          "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=True provenance=False source=seed",
-          "reasoning": "Data must be fresh and from an official allowlisted source."
-        },
-        {
-          "gate": "simulation_convergence",
-          "passed": true,
-          "evidence": "SE=0.0079 n=4000",
+          "evidence": "SE=0.0065 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.0945 A=0.548 B=0.454",
+          "evidence": "disagreement=0.2276 A=0.504 B=0.276",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0188 min_edge=0.03",
+          "evidence": "EV=-0.0574 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
           "gate": "luck_band",
           "passed": true,
-          "evidence": "luck_z=1.61 band=|z|<2.0",
+          "evidence": "luck_z=-1.12 band=|z|<2.0",
           "reasoning": "Refuse strategies leaning on a team outside the noise band."
         },
         {
           "gate": "injury_certainty",
           "passed": true,
-          "evidence": "no key-player changes",
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
           "reasoning": "Key-player injury status must be certain or explicitly modeled."
         },
         {
           "gate": "rest_travel_sanity",
           "passed": true,
-          "evidence": "LAL rest=99d b2b=False 3in4=False; GSW rest=99d b2b=False 3in4=False; travel=556km",
+          "evidence": "UTAH rest=2d b2b=False 3in4=False; IND rest=2d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
           "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
         },
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=390 min=25",
-          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
-        },
-        {
-          "gate": "risk_reward",
-          "passed": false,
-          "evidence": "reward:risk=0.96 min=1.0",
-          "reasoning": "Measured risk-reward must meet the minimum."
-        },
-        {
-          "gate": "preregistration_ledger",
-          "passed": true,
-          "evidence": "prereg=True hash_published=True",
-          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
-        }
-      ],
-      "passed_count": 6,
-      "total_gates": 10,
-      "pass_fraction": 0.6,
-      "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.094, EV=-0.019, luck_z=+1.61",
-      "league": "NBA",
-      "event_type": "sports_full_game",
-      "market_ticker": "KXNBAGAME-26DEC25LALGSW-LAL",
-      "model_prob": 0.5012,
-      "market_price": 0.51,
-      "expected_value": -0.0188
-    },
-    {
-      "event_id": "SEED-NBA-0003",
-      "evaluated_at": 1798233108.1071012,
-      "gates": [
-        {
-          "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=True provenance=False source=seed",
-          "reasoning": "Data must be fresh and from an official allowlisted source."
-        },
-        {
-          "gate": "simulation_convergence",
-          "passed": true,
-          "evidence": "SE=0.0069 n=4000",
-          "reasoning": "Monte Carlo standard error must be <= 0.01."
-        },
-        {
-          "gate": "estimator_agreement",
-          "passed": true,
-          "evidence": "disagreement=0.0369 A=0.765 B=0.728",
-          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
-        },
-        {
-          "gate": "expected_value_edge",
-          "passed": true,
-          "evidence": "EV=0.1562 min_edge=0.03",
-          "reasoning": "Expected value after fees must clear the minimum edge."
-        },
-        {
-          "gate": "luck_band",
-          "passed": false,
-          "evidence": "luck_z=2.60 band=|z|<2.0",
-          "reasoning": "Refuse strategies leaning on a team outside the noise band."
-        },
-        {
-          "gate": "injury_certainty",
-          "passed": false,
-          "evidence": "D. Booker:doubtful",
-          "reasoning": "Key-player injury status must be certain or explicitly modeled."
-        },
-        {
-          "gate": "rest_travel_sanity",
-          "passed": true,
-          "evidence": "DEN rest=99d b2b=False 3in4=False; PHX rest=99d b2b=False 3in4=False; travel=942km",
-          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
-        },
-        {
-          "gate": "market_liquidity",
-          "passed": true,
-          "evidence": "book depth=210 min=25",
-          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
-        },
-        {
-          "gate": "risk_reward",
-          "passed": false,
-          "evidence": "reward:risk=0.72 min=1.0",
-          "reasoning": "Measured risk-reward must meet the minimum."
-        },
-        {
-          "gate": "preregistration_ledger",
-          "passed": true,
-          "evidence": "prereg=True hash_published=True",
-          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
-        }
-      ],
-      "passed_count": 6,
-      "total_gates": 10,
-      "pass_fraction": 0.6,
-      "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.037, EV=+0.156, luck_z=+2.60",
-      "league": "NBA",
-      "event_type": "sports_full_game",
-      "market_ticker": "KXNBAGAME-26DEC25DENPHX-DEN",
-      "model_prob": 0.7462,
-      "market_price": 0.58,
-      "expected_value": 0.1562
-    },
-    {
-      "event_id": "SEED-NBA-0004",
-      "evaluated_at": 1798233108.1221948,
-      "gates": [
-        {
-          "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=True provenance=False source=seed",
-          "reasoning": "Data must be fresh and from an official allowlisted source."
-        },
-        {
-          "gate": "simulation_convergence",
-          "passed": true,
-          "evidence": "SE=0.0078 n=4000",
-          "reasoning": "Monte Carlo standard error must be <= 0.01."
-        },
-        {
-          "gate": "estimator_agreement",
-          "passed": false,
-          "evidence": "disagreement=0.2104 A=0.595 B=0.385",
-          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
-        },
-        {
-          "gate": "expected_value_edge",
-          "passed": false,
-          "evidence": "EV=0.0100 min_edge=0.03",
-          "reasoning": "Expected value after fees must clear the minimum edge."
-        },
-        {
-          "gate": "luck_band",
-          "passed": true,
-          "evidence": "luck_z=1.09 band=|z|<2.0",
-          "reasoning": "Refuse strategies leaning on a team outside the noise band."
-        },
-        {
-          "gate": "injury_certainty",
-          "passed": true,
-          "evidence": "no key-player changes",
-          "reasoning": "Key-player injury status must be certain or explicitly modeled."
-        },
-        {
-          "gate": "rest_travel_sanity",
-          "passed": true,
-          "evidence": "MIA rest=99d b2b=False 3in4=False; MIL rest=99d b2b=False 3in4=False; travel=2044km",
-          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
-        },
-        {
-          "gate": "market_liquidity",
-          "passed": false,
-          "evidence": "book depth=18 min=25",
+          "evidence": "book depth=15850 min=25; price=$0.43 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=1.13 min=1.0",
-          "reasoning": "Measured risk-reward must meet the minimum."
-        },
-        {
-          "gate": "preregistration_ledger",
-          "passed": true,
-          "evidence": "prereg=True hash_published=True",
-          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
-        }
-      ],
-      "passed_count": 6,
-      "total_gates": 10,
-      "pass_fraction": 0.6,
-      "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.210, EV=+0.010, luck_z=+1.09",
-      "league": "NBA",
-      "event_type": "sports_full_game",
-      "market_ticker": "KXNBAGAME-26DEC25MIAMIL-MIA",
-      "model_prob": 0.49,
-      "market_price": 0.47,
-      "expected_value": 0.01
-    },
-    {
-      "event_id": "SEED-NFL-1001",
-      "evaluated_at": 1798233108.1355686,
-      "gates": [
-        {
-          "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=True provenance=False source=seed",
-          "reasoning": "Data must be fresh and from an official allowlisted source."
-        },
-        {
-          "gate": "simulation_convergence",
-          "passed": true,
-          "evidence": "SE=0.0077 n=4000",
-          "reasoning": "Monte Carlo standard error must be <= 0.01."
-        },
-        {
-          "gate": "estimator_agreement",
-          "passed": true,
-          "evidence": "disagreement=0.0065 A=0.646 B=0.652",
-          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
-        },
-        {
-          "gate": "expected_value_edge",
-          "passed": true,
-          "evidence": "EV=0.0892 min_edge=0.03",
-          "reasoning": "Expected value after fees must clear the minimum edge."
-        },
-        {
-          "gate": "luck_band",
-          "passed": true,
-          "evidence": "luck_z=1.76 band=|z|<2.0",
-          "reasoning": "Refuse strategies leaning on a team outside the noise band."
-        },
-        {
-          "gate": "injury_certainty",
-          "passed": true,
-          "evidence": "no key-player changes",
-          "reasoning": "Key-player injury status must be certain or explicitly modeled."
-        },
-        {
-          "gate": "rest_travel_sanity",
-          "passed": true,
-          "evidence": "SF rest=99d b2b=False 3in4=False; SEA rest=99d b2b=False 3in4=False; travel=1134km",
-          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
-        },
-        {
-          "gate": "market_liquidity",
-          "passed": true,
-          "evidence": "book depth=260 min=25",
-          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
-        },
-        {
-          "gate": "risk_reward",
-          "passed": false,
-          "evidence": "reward:risk=0.82 min=1.0",
+          "evidence": "reward:risk=1.33 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -388,70 +72,319 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.007, EV=+0.089, luck_z=+1.76",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.228, EV=-0.057, luck_z=-1.12",
       "league": "NBA",
       "event_type": "sports_full_game",
-      "market_ticker": "KXNFLGAME-26DEC27SFSFEA-SF",
-      "model_prob": 0.6492,
-      "market_price": 0.55,
-      "expected_value": 0.0892
+      "market_ticker": "KXNBAGAME-26DEC26INDUTA-UTA",
+      "yes_team": "UTAH",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.3898,
+      "model_prob_home": 0.3898,
+      "market_price": 0.43,
+      "expected_value": -0.0574
     },
     {
-      "event_id": "SEED-NFL-1002",
-      "evaluated_at": 1798233108.1507907,
+      "event_id": "ESPN-401910188",
+      "evaluated_at": 1798318907.342601,
       "gates": [
         {
           "gate": "data_freshness_provenance",
-          "passed": false,
-          "evidence": "fresh=True provenance=False source=seed",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
           "reasoning": "Data must be fresh and from an official allowlisted source."
         },
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0077 n=4000",
+          "evidence": "SE=0.0060 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.1050 A=0.644 B=0.539",
+          "evidence": "disagreement=0.1109 A=0.719 B=0.830",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
-          "passed": true,
-          "evidence": "EV=0.0918 min_edge=0.03",
+          "passed": false,
+          "evidence": "EV=-0.0530 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
           "gate": "luck_band",
-          "passed": false,
-          "evidence": "luck_z=3.55 band=|z|<2.0",
+          "passed": true,
+          "evidence": "luck_z=0.32 band=|z|<2.0",
           "reasoning": "Refuse strategies leaning on a team outside the noise band."
         },
         {
           "gate": "injury_certainty",
           "passed": true,
-          "evidence": "no key-player changes",
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
           "reasoning": "Key-player injury status must be certain or explicitly modeled."
         },
         {
           "gate": "rest_travel_sanity",
           "passed": true,
-          "evidence": "BUF rest=99d b2b=False 3in4=False; KC rest=99d b2b=False 3in4=False; travel=1380km",
+          "evidence": "ATL rest=2d b2b=False 3in4=False; CHA rest=2d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
           "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
         },
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=640 min=25",
+          "evidence": "book depth=46859 min=25; price=$0.27 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=1.04 min=1.0",
+          "evidence": "reward:risk=2.77 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 8,
+      "total_gates": 10,
+      "pass_fraction": 0.8,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.111, EV=-0.053, luck_z=+0.32",
+      "league": "NBA",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "yes_team": "CHA",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.2256,
+      "model_prob_home": 0.7744,
+      "market_price": 0.265,
+      "expected_value": -0.053
+    },
+    {
+      "event_id": "ESPN-401873145",
+      "evaluated_at": 1798318907.3580275,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.3563 A=0.466 B=0.110",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.0821 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=-0.56 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "IND rest=6d b2b=False 3in4=False; CIN rest=6d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=1288586 min=25; price=$0.20 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=4.13 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 9,
+      "total_gates": 10,
+      "pass_fraction": 0.9,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.356, EV=+0.082, luck_z=-0.56",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC26CININD-IND",
+      "yes_team": "IND",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.2881,
+      "model_prob_home": 0.2881,
+      "market_price": 0.195,
+      "expected_value": 0.0821
+    },
+    {
+      "event_id": "ESPN-401873144",
+      "evaluated_at": 1798318907.3733811,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.0990 A=0.607 B=0.508",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.1355 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=0.51 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "PIT rest=7d b2b=False 3in4=False; CAR rest=7d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=669290 min=25; price=$0.41 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=1.47 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 9,
+      "total_gates": 10,
+      "pass_fraction": 0.9,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.099, EV=+0.135, luck_z=+0.51",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC27CARPIT-PIT",
+      "yes_team": "PIT",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.5573,
+      "model_prob_home": 0.5573,
+      "market_price": 0.405,
+      "expected_value": 0.1355
+    },
+    {
+      "event_id": "ESPN-401873146",
+      "evaluated_at": 1798318907.3888023,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0065 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1756 A=0.520 B=0.344",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0584 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=-0.96 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "ATL rest=7d b2b=False 3in4=False; TB rest=7d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=255263 min=25; price=$0.61 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.64 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -467,13 +400,1820 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.105, EV=+0.092, luck_z=+3.55",
-      "league": "NBA",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.176, EV=-0.058, luck_z=-0.96",
+      "league": "NFL",
       "event_type": "sports_full_game",
-      "market_ticker": "KXNFLGAME-26DEC27BUFKC-BUF",
-      "model_prob": 0.5918,
-      "market_price": 0.49,
-      "expected_value": 0.0918
+      "market_ticker": "KXNFLGAME-26DEC27TBATL-TB",
+      "yes_team": "TB",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.5683,
+      "model_prob_home": 0.4317,
+      "market_price": 0.61,
+      "expected_value": -0.0584
+    },
+    {
+      "event_id": "ESPN-401873148",
+      "evaluated_at": 1798318907.4041414,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0060 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1007 A=0.718 B=0.617",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0716 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=0.85 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "NO rest=7d b2b=False 3in4=False; ARI rest=7d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=633 min=25; price=$0.72 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.38 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 7,
+      "total_gates": 10,
+      "pass_fraction": 0.7,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.072, luck_z=+0.85",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC27ARINO-NO",
+      "yes_team": "NO",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.6674,
+      "model_prob_home": 0.6674,
+      "market_price": 0.725,
+      "expected_value": -0.0716
+    },
+    {
+      "event_id": "ESPN-401873149",
+      "evaluated_at": 1798318907.4194982,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.2242 A=0.563 B=0.339",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.1372 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=0.73 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "BAL rest=7d b2b=False 3in4=False; CLE rest=7d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=499089 min=25; price=$0.40 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=1.53 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 9,
+      "total_gates": 10,
+      "pass_fraction": 0.9,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.224, EV=+0.137, luck_z=+0.73",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC27CLEBAL-CLE",
+      "yes_team": "CLE",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.549,
+      "model_prob_home": 0.451,
+      "market_price": 0.395,
+      "expected_value": 0.1372
+    },
+    {
+      "event_id": "ESPN-401873150",
+      "evaluated_at": 1798318907.434922,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1591 A=0.568 B=0.409",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.1482 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=-1.17 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "MIA rest=7d b2b=False 3in4=False; LAC rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=1025 min=25; price=$0.33 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=2.08 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 9,
+      "total_gates": 10,
+      "pass_fraction": 0.9,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.159, EV=+0.148, luck_z=-1.17",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC27LACMIA-MIA",
+      "yes_team": "MIA",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.4885,
+      "model_prob_home": 0.4885,
+      "market_price": 0.325,
+      "expected_value": 0.1482
+    },
+    {
+      "event_id": "ESPN-401873151",
+      "evaluated_at": 1798318907.4502516,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.2397 A=0.579 B=0.339",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.1285 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=-0.65 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "NYJ rest=7d b2b=False 3in4=False; NE rest=5d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=1534775 min=25; price=$0.57 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.75 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 7,
+      "total_gates": 10,
+      "pass_fraction": 0.7,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.240, EV=-0.129, luck_z=-0.65",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC27NENYJ-NYJ",
+      "yes_team": "NYJ",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.4587,
+      "model_prob_home": 0.4587,
+      "market_price": 0.57,
+      "expected_value": -0.1285
+    },
+    {
+      "event_id": "ESPN-401873152",
+      "evaluated_at": 1798318907.4655924,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0063 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": true,
+          "evidence": "disagreement=0.0735 A=0.653 B=0.727",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.1119 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=-0.63 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "LV rest=7d b2b=False 3in4=False; TEN rest=7d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=854 min=25; price=$0.41 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=1.47 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 9,
+      "total_gates": 10,
+      "pass_fraction": 0.9,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.073, EV=-0.112, luck_z=-0.63",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC27TENLV-TEN",
+      "yes_team": "TEN",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.3099,
+      "model_prob_home": 0.6901,
+      "market_price": 0.405,
+      "expected_value": -0.1119
+    },
+    {
+      "event_id": "ESPN-401873153",
+      "evaluated_at": 1798318907.481,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.3300 A=0.562 B=0.232",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0090 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.32 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "KC rest=5d b2b=False 3in4=False; SF rest=99d b2b=False 3in4=False; travel=2399km",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=2084144 min=25; price=$0.59 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.68 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 7,
+      "total_gates": 10,
+      "pass_fraction": 0.7,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.330, EV=-0.009, luck_z=+1.32",
+      "league": "NFL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNFLGAME-26DEC27SFKC-SF",
+      "yes_team": "SF",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.6029,
+      "model_prob_home": 0.3971,
+      "market_price": 0.595,
+      "expected_value": -0.009
+    },
+    {
+      "event_id": "ESPN-401874320",
+      "evaluated_at": 1798318907.4960847,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0054 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.2023 A=0.838 B=0.635",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0364 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=23.22 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "ND rest=99d b2b=False 3in4=False; IOWA rest=13d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=879501 min=25; price=$0.76 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.32 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 6,
+      "total_gates": 10,
+      "pass_fraction": 0.6,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.202, EV=-0.036, luck_z=+23.22",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-27JAN01IOWAND-ND",
+      "yes_team": "ND",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.7364,
+      "model_prob_home": 0.7364,
+      "market_price": 0.76,
+      "expected_value": -0.0364
+    },
+    {
+      "event_id": "ESPN-401874342",
+      "evaluated_at": 1798318907.5110955,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0002 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.6898 A=0.000 B=0.690",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.5283 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=24.25 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "UGA rest=99d b2b=False 3in4=False; BYU rest=13d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=2918942 min=25; price=$0.86 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.16 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 6,
+      "total_gates": 10,
+      "pass_fraction": 0.6,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.528, luck_z=+24.25",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-27JAN01BYUUGA-UGA",
+      "yes_team": "UGA",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.3449,
+      "model_prob_home": 0.3449,
+      "market_price": 0.865,
+      "expected_value": -0.5283
+    },
+    {
+      "event_id": "ESPN-401874418",
+      "evaluated_at": 1798318907.5264475,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0062 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": true,
+          "evidence": "disagreement=0.0224 A=0.307 B=0.284",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.2049 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.61 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "PITT rest=99d b2b=False 3in4=False; JMU rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=272928 min=25; price=$0.09 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=10.76 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 10,
+      "total_gates": 10,
+      "pass_fraction": 1.0,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "10/10 gates passed (100% vs required 75%); disagreement=0.022, EV=+0.205, luck_z=+1.61",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC26JMUPITT-PITT",
+      "yes_team": "PITT",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.2954,
+      "model_prob_home": 0.2954,
+      "market_price": 0.085,
+      "expected_value": 0.2049
+    },
+    {
+      "event_id": "ESPN-401874419",
+      "evaluated_at": 1798318907.54174,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0060 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.0970 A=0.717 B=0.620",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0757 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=2.24 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "UNC rest=99d b2b=False 3in4=False; ILL rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=56043 min=25; price=$0.73 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.37 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 6,
+      "total_gates": 10,
+      "pass_fraction": 0.6,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.097, EV=-0.076, luck_z=+2.24",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC26ILLUNC-UNC",
+      "yes_team": "UNC",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.6681,
+      "model_prob_home": 0.6681,
+      "market_price": 0.73,
+      "expected_value": -0.0757
+    },
+    {
+      "event_id": "ESPN-401874420",
+      "evaluated_at": 1798318907.5570076,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0060 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.3169 A=0.721 B=0.404",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.2623 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=4.90 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "CMU rest=99d b2b=False 3in4=False; MRSH rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=19276 min=25; price=$0.69 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.46 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 6,
+      "total_gates": 10,
+      "pass_fraction": 0.6,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.317, EV=-0.262, luck_z=+4.90",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC26MRSHCMU-MRSH",
+      "yes_team": "MRSH",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.4378,
+      "model_prob_home": 0.5622,
+      "market_price": 0.685,
+      "expected_value": -0.2623
+    },
+    {
+      "event_id": "ESPN-401915453",
+      "evaluated_at": 1798318907.572281,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": true,
+          "evidence": "disagreement=0.0011 A=0.587 B=0.588",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.0667 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.13 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "ARIZ rest=99d b2b=False 3in4=False; DUKE rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=79 min=25; price=$0.33 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=2.03 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 10,
+      "total_gates": 10,
+      "pass_fraction": 1.0,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "10/10 gates passed (100% vs required 75%); disagreement=0.001, EV=+0.067, luck_z=+1.13",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
+      "yes_team": "DUKE",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.4121,
+      "model_prob_home": 0.5879,
+      "market_price": 0.33,
+      "expected_value": 0.0667
+    },
+    {
+      "event_id": "ESPN-401874423",
+      "evaluated_at": 1798318907.5874093,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": true,
+          "evidence": "disagreement=0.0105 A=0.552 B=0.542",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0502 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.67 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "VT rest=99d b2b=False 3in4=False; ARMY rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=56 min=25; price=$0.58 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.72 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 8,
+      "total_gates": 10,
+      "pass_fraction": 0.8,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.011, EV=-0.050, luck_z=+1.67",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
+      "yes_team": "VT",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.5469,
+      "model_prob_home": 0.5469,
+      "market_price": 0.58,
+      "expected_value": -0.0502
+    },
+    {
+      "event_id": "ESPN-401874427",
+      "evaluated_at": 1798318907.6026506,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1895 A=0.409 B=0.599",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.1710 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.85 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "AUB rest=99d b2b=False 3in4=False; LOU rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=41 min=25; price=$0.31 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=2.23 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 9,
+      "total_gates": 10,
+      "pass_fraction": 0.9,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.190, EV=+0.171, luck_z=+1.85",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC30LOUAUB-LOU",
+      "yes_team": "LOU",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.496,
+      "model_prob_home": 0.504,
+      "market_price": 0.31,
+      "expected_value": 0.171
+    },
+    {
+      "event_id": "ESPN-401874425",
+      "evaluated_at": 1798318907.6178021,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0063 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.0999 A=0.390 B=0.490",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=0.0229 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=2.51 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "CLEM rest=99d b2b=False 3in4=False; OKST rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": false,
+          "evidence": "book depth=5 min=25; price=$0.52 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.92 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 5,
+      "total_gates": 10,
+      "pass_fraction": 0.5,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "5/10 gates passed (50% vs required 75%); disagreement=0.100, EV=+0.023, luck_z=+2.51",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC29OKSTCLEM-OKST",
+      "yes_team": "OKST",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.5604,
+      "model_prob_home": 0.4396,
+      "market_price": 0.52,
+      "expected_value": 0.0229
+    },
+    {
+      "event_id": "ESPN-401874428",
+      "evaluated_at": 1798318907.6330242,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1406 A=0.391 B=0.531",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.1163 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=2.49 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "UK rest=99d b2b=False 3in4=False; PSU rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": false,
+          "evidence": "book depth=5 min=25; price=$0.56 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.79 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 5,
+      "total_gates": 10,
+      "pass_fraction": 0.5,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "5/10 gates passed (50% vs required 75%); disagreement=0.141, EV=-0.116, luck_z=+2.49",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC30PSUUK-UK",
+      "yes_team": "UK",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.4609,
+      "model_prob_home": 0.4609,
+      "market_price": 0.56,
+      "expected_value": -0.1163
+    },
+    {
+      "event_id": "ESPN-401874429",
+      "evaluated_at": 1798318907.6489086,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0059 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.3024 A=0.761 B=0.458",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.1726 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.72 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "NEB rest=99d b2b=False 3in4=False; FLA rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": false,
+          "evidence": "book depth=2 min=25; price=$0.42 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=1.38 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 8,
+      "total_gates": 10,
+      "pass_fraction": 0.8,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.302, EV=+0.173, luck_z=+1.72",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC31FLANEB-NEB",
+      "yes_team": "NEB",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.6096,
+      "model_prob_home": 0.6096,
+      "market_price": 0.42,
+      "expected_value": 0.1726
+    },
+    {
+      "event_id": "ESPN-401874430",
+      "evaluated_at": 1798318907.6640098,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0062 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1806 A=0.681 B=0.500",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.1078 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.55 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "MISS rest=99d b2b=False 3in4=False; USC rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": false,
+          "evidence": "book depth=0 min=25; price=$0.50 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=1.00 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 7,
+      "total_gates": 10,
+      "pass_fraction": 0.7,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.181, EV=-0.108, luck_z=+1.55",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC31USCMISS-USC",
+      "yes_team": "USC",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.4097,
+      "model_prob_home": 0.5903,
+      "market_price": 0.5,
+      "expected_value": -0.1078
+    },
+    {
+      "event_id": "ESPN-401874396",
+      "evaluated_at": 1798318907.6793427,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0062 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1217 A=0.689 B=0.568",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.0179 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.63 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "UCLA rest=99d b2b=False 3in4=False; SMU rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": false,
+          "evidence": "book depth=5 min=25; price=$0.63 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.59 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 6,
+      "total_gates": 10,
+      "pass_fraction": 0.6,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.122, EV=-0.018, luck_z=+1.63",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-26DEC31SMUUCLA-UCLA",
+      "yes_team": "UCLA",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.6285,
+      "model_prob_home": 0.6285,
+      "market_price": 0.63,
+      "expected_value": -0.0179
+    },
+    {
+      "event_id": "ESPN-401923399",
+      "evaluated_at": 1798318907.6946704,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0059 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.1038 A=0.755 B=0.651",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.0757 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.93 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "NDSU rest=99d b2b=False 3in4=False; OHIO rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": false,
+          "evidence": "book depth=5 min=25; price=$0.21 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": true,
+          "evidence": "reward:risk=3.76 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 8,
+      "total_gates": 10,
+      "pass_fraction": 0.8,
+      "threshold": 0.75,
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.104, EV=+0.076, luck_z=+1.93",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-27JAN02OHIONDSU-OHIO",
+      "yes_team": "OHIO",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.2973,
+      "model_prob_home": 0.7027,
+      "market_price": 0.21,
+      "expected_value": 0.0757
+    },
+    {
+      "event_id": "ESPN-401874433",
+      "evaluated_at": 1798318907.7097945,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0064 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.2064 A=0.597 B=0.391",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": false,
+          "evidence": "EV=-0.2184 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": true,
+          "evidence": "luck_z=1.32 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "LT rest=99d b2b=False 3in4=False; MEM rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": false,
+          "evidence": "book depth=23 min=25; price=$0.71 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.41 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 6,
+      "total_gates": 10,
+      "pass_fraction": 0.6,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "6/10 gates passed (60% vs required 75%); disagreement=0.206, EV=-0.218, luck_z=+1.32",
+      "league": "NCAA_FOOTBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAFGAME-27JAN02MEMLT-MEM",
+      "yes_team": "MEM",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.506,
+      "model_prob_home": 0.494,
+      "market_price": 0.71,
+      "expected_value": -0.2184
+    },
+    {
+      "event_id": "ESPN-401912976",
+      "evaluated_at": 1798318907.7249715,
+      "gates": [
+        {
+          "gate": "data_freshness_provenance",
+          "passed": true,
+          "evidence": "fresh=True provenance=True source=kalshi_demo+espn",
+          "reasoning": "Data must be fresh and from an official allowlisted source."
+        },
+        {
+          "gate": "simulation_convergence",
+          "passed": true,
+          "evidence": "SE=0.0010 n=6000",
+          "reasoning": "Monte Carlo standard error must be <= 0.01."
+        },
+        {
+          "gate": "estimator_agreement",
+          "passed": false,
+          "evidence": "disagreement=0.2392 A=1.000 B=0.760",
+          "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
+        },
+        {
+          "gate": "expected_value_edge",
+          "passed": true,
+          "evidence": "EV=0.3225 min_edge=0.03",
+          "reasoning": "Expected value after fees must clear the minimum edge."
+        },
+        {
+          "gate": "luck_band",
+          "passed": false,
+          "evidence": "luck_z=5.14 band=|z|<2.0",
+          "reasoning": "Refuse strategies leaning on a team outside the noise band."
+        },
+        {
+          "gate": "injury_certainty",
+          "passed": true,
+          "evidence": "ESPN injuries reachable=True; no listed players for these teams",
+          "reasoning": "Key-player injury status must be certain or explicitly modeled."
+        },
+        {
+          "gate": "rest_travel_sanity",
+          "passed": true,
+          "evidence": "LSU rest=7d b2b=False 3in4=False; ALCN rest=99d b2b=False 3in4=False; travel=0km (travel not sourced: no coordinates)",
+          "reasoning": "Rest/back-to-back/3-in-4 and travel must be modeled, not extreme."
+        },
+        {
+          "gate": "market_liquidity",
+          "passed": true,
+          "evidence": "book depth=46 min=25; price=$0.54 floor=$0.05",
+          "reasoning": "Market must have enough liquidity to enter/exit without slippage."
+        },
+        {
+          "gate": "risk_reward",
+          "passed": false,
+          "evidence": "reward:risk=0.85 min=1.0",
+          "reasoning": "Measured risk-reward must meet the minimum."
+        },
+        {
+          "gate": "preregistration_ledger",
+          "passed": true,
+          "evidence": "prereg=True hash_published=True",
+          "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
+        }
+      ],
+      "passed_count": 7,
+      "total_gates": 10,
+      "pass_fraction": 0.7,
+      "threshold": 0.75,
+      "trade_allowed": false,
+      "decision": "NO_TRADE",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.239, EV=+0.323, luck_z=+5.14",
+      "league": "NCAA_WOMENS_BASKETBALL",
+      "event_type": "sports_full_game",
+      "market_ticker": "KXNCAAWBGAME-26DEC27ALCNLSU-LSU",
+      "yes_team": "LSU",
+      "live_source": "kalshi_demo+espn",
+      "model_prob": 0.8799,
+      "model_prob_home": 0.8799,
+      "market_price": 0.54,
+      "expected_value": 0.3225
     }
   ]
 }

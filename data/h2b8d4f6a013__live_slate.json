@@ -1,5 +1,5 @@
 {
-  "generated_at": 1798238715.9695356,
+  "generated_at": 1798318903.291949,
   "provenance": {
     "sources": [
       {
@@ -7,7 +7,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
-        "retrieved_at": 1798238713.4185753,
+        "retrieved_at": 1798318900.192793,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -17,7 +17,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
-        "retrieved_at": 1798238713.46103,
+        "retrieved_at": 1798318900.2738354,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -27,7 +27,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
-        "retrieved_at": 1798238713.8231797,
+        "retrieved_at": 1798318900.6841128,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -37,7 +37,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
-        "retrieved_at": 1798238713.8644276,
+        "retrieved_at": 1798318900.7739935,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -47,7 +47,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-        "retrieved_at": 1798238714.2544491,
+        "retrieved_at": 1798318901.246516,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -57,7 +57,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/football/college-football/standings",
-        "retrieved_at": 1798238714.3390288,
+        "retrieved_at": 1798318901.3755658,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -67,7 +67,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard",
-        "retrieved_at": 1798238714.8875253,
+        "retrieved_at": 1798318901.994512,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -77,7 +77,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/womens-college-basketball/standings",
-        "retrieved_at": 1798238715.0325272,
+        "retrieved_at": 1798318902.14561,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -87,7 +87,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
-        "retrieved_at": 1798238715.3405056,
+        "retrieved_at": 1798318902.5380507,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -97,7 +97,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings",
-        "retrieved_at": 1798238715.4457927,
+        "retrieved_at": 1798318902.6930044,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -106,12 +106,12 @@
     "series_checked": {
       "KXNBAGAME": {
         "ok": true,
-        "count": 62,
+        "count": 72,
         "error": null
       },
       "KXNFLGAME": {
         "ok": true,
-        "count": 68,
+        "count": 64,
         "error": null
       },
       "KXNCAAFGAME": {
@@ -126,18 +126,18 @@
       },
       "KXNCAAWBGAME": {
         "ok": true,
-        "count": 62,
+        "count": 114,
         "error": null
       },
       "KXNCAAMBGAME": {
         "ok": true,
-        "count": 74,
+        "count": 196,
         "error": null
       }
     },
-    "unmatched_markets": 339,
-    "generated_at": 1798238713.3785233,
-    "retrieved_at": 1798238715.96943,
+    "unmatched_markets": 519,
+    "generated_at": 1798318900.1397026,
+    "retrieved_at": 1798318903.2917852,
     "source": "kalshi_demo+espn",
     "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
     "kind": "market_slate",
@@ -147,20 +147,37 @@
   },
   "games": [
     {
-      "game_id": "ESPN-401909099",
+      "game_id": "ESPN-401910189",
       "league": "NBA",
-      "date": "2026-12-25",
-      "tip_utc": "2026-12-25T22:00Z",
-      "home": "LAL",
-      "away": "PHI",
-      "venue": "crypto.com Arena",
-      "market_ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
-      "market_event_ticker": "KXNBAGAME-26DEC25PHILAL",
-      "yes_team": "PHI",
-      "no_team": "LAL",
-      "market_yes_price": 0.255,
-      "market_liquidity_contracts": 892580,
-      "market_close_time": "2026-12-27T22:00:00Z",
+      "date": "2026-12-26",
+      "tip_utc": "2026-12-26T22:00Z",
+      "home": "UTAH",
+      "away": "IND",
+      "venue": "Delta Center",
+      "market_ticker": "KXNBAGAME-26DEC26INDUTA-UTA",
+      "market_event_ticker": "KXNBAGAME-26DEC26INDUTA",
+      "yes_team": "UTAH",
+      "no_team": "IND",
+      "market_yes_price": 0.43,
+      "market_liquidity_contracts": 15850,
+      "market_close_time": "2026-12-28T22:00:00Z",
+      "market_source": "kalshi_demo"
+    },
+    {
+      "game_id": "ESPN-401910188",
+      "league": "NBA",
+      "date": "2026-12-26",
+      "tip_utc": "2026-12-26T20:30Z",
+      "home": "ATL",
+      "away": "CHA",
+      "venue": "State Farm Arena",
+      "market_ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "market_event_ticker": "KXNBAGAME-26DEC26CHAATL",
+      "yes_team": "CHA",
+      "no_team": "ATL",
+      "market_yes_price": 0.265,
+      "market_liquidity_contracts": 46859,
+      "market_close_time": "2026-12-28T20:30:00Z",
       "market_source": "kalshi_demo"
     },
     {
@@ -175,8 +192,8 @@
       "market_event_ticker": "KXNFLGAME-26DEC26CININD",
       "yes_team": "IND",
       "no_team": "CIN",
-      "market_yes_price": 0.215,
-      "market_liquidity_contracts": 216004,
+      "market_yes_price": 0.195,
+      "market_liquidity_contracts": 1288586,
       "market_close_time": "2026-12-28T21:30:00Z",
       "market_source": "kalshi_demo"
     },
@@ -193,7 +210,7 @@
       "yes_team": "PIT",
       "no_team": "CAR",
       "market_yes_price": 0.405,
-      "market_liquidity_contracts": 437970,
+      "market_liquidity_contracts": 669290,
       "market_close_time": "2026-12-29T18:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -209,26 +226,9 @@
       "market_event_ticker": "KXNFLGAME-26DEC27TBATL",
       "yes_team": "TB",
       "no_team": "ATL",
-      "market_yes_price": 0.605,
-      "market_liquidity_contracts": 18188,
+      "market_yes_price": 0.61,
+      "market_liquidity_contracts": 255263,
       "market_close_time": "2026-12-29T18:00:00Z",
-      "market_source": "kalshi_demo"
-    },
-    {
-      "game_id": "ESPN-401873142",
-      "league": "NFL",
-      "date": "2026-12-25",
-      "tip_utc": "2026-12-25T21:30Z",
-      "home": "DEN",
-      "away": "BUF",
-      "venue": "Empower Field at Mile High",
-      "market_ticker": "KXNFLGAME-26DEC25BUFDEN-DEN",
-      "market_event_ticker": "KXNFLGAME-26DEC25BUFDEN",
-      "yes_team": "DEN",
-      "no_team": "BUF",
-      "market_yes_price": 0.225,
-      "market_liquidity_contracts": 2144958,
-      "market_close_time": "2026-12-27T21:30:00Z",
       "market_source": "kalshi_demo"
     },
     {
@@ -260,8 +260,8 @@
       "market_event_ticker": "KXNFLGAME-26DEC27CLEBAL",
       "yes_team": "CLE",
       "no_team": "BAL",
-      "market_yes_price": 0.405,
-      "market_liquidity_contracts": 255292,
+      "market_yes_price": 0.395,
+      "market_liquidity_contracts": 499089,
       "market_close_time": "2026-12-29T18:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -278,7 +278,7 @@
       "yes_team": "MIA",
       "no_team": "LAC",
       "market_yes_price": 0.325,
-      "market_liquidity_contracts": 906,
+      "market_liquidity_contracts": 1025,
       "market_close_time": "2026-12-29T18:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -294,8 +294,8 @@
       "market_event_ticker": "KXNFLGAME-26DEC27NENYJ",
       "yes_team": "NYJ",
       "no_team": "NE",
-      "market_yes_price": 0.575,
-      "market_liquidity_contracts": 793918,
+      "market_yes_price": 0.57,
+      "market_liquidity_contracts": 1534775,
       "market_close_time": "2026-12-29T18:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -311,8 +311,8 @@
       "market_event_ticker": "KXNFLGAME-26DEC27TENLV",
       "yes_team": "TEN",
       "no_team": "LV",
-      "market_yes_price": 0.42,
-      "market_liquidity_contracts": 819,
+      "market_yes_price": 0.405,
+      "market_liquidity_contracts": 854,
       "market_close_time": "2026-12-29T21:05:00Z",
       "market_source": "kalshi_demo"
     },
@@ -328,8 +328,8 @@
       "market_event_ticker": "KXNFLGAME-26DEC27SFKC",
       "yes_team": "SF",
       "no_team": "KC",
-      "market_yes_price": 0.605,
-      "market_liquidity_contracts": 1448513,
+      "market_yes_price": 0.595,
+      "market_liquidity_contracts": 2084144,
       "market_close_time": "2026-12-29T21:25:00Z",
       "market_source": "kalshi_demo"
     },
@@ -346,7 +346,7 @@
       "yes_team": "ND",
       "no_team": "IOWA",
       "market_yes_price": 0.76,
-      "market_liquidity_contracts": 731358,
+      "market_liquidity_contracts": 879501,
       "market_close_time": "2027-01-03T17:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -363,7 +363,7 @@
       "yes_team": "UGA",
       "no_team": "BYU",
       "market_yes_price": 0.865,
-      "market_liquidity_contracts": 2477430,
+      "market_liquidity_contracts": 2918942,
       "market_close_time": "2027-01-03T21:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -379,8 +379,8 @@
       "market_event_ticker": "KXNCAAFGAME-26DEC26JMUPITT",
       "yes_team": "PITT",
       "no_team": "JMU",
-      "market_yes_price": 0.49,
-      "market_liquidity_contracts": 8,
+      "market_yes_price": 0.085,
+      "market_liquidity_contracts": 272928,
       "market_close_time": "2026-12-28T19:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -396,8 +396,8 @@
       "market_event_ticker": "KXNCAAFGAME-26DEC26ILLUNC",
       "yes_team": "UNC",
       "no_team": "ILL",
-      "market_yes_price": 0.61,
-      "market_liquidity_contracts": 5,
+      "market_yes_price": 0.73,
+      "market_liquidity_contracts": 56043,
       "market_close_time": "2026-12-28T20:30:00Z",
       "market_source": "kalshi_demo"
     },
@@ -413,8 +413,8 @@
       "market_event_ticker": "KXNCAAFGAME-26DEC26MRSHCMU",
       "yes_team": "MRSH",
       "no_team": "CMU",
-      "market_yes_price": 0.61,
-      "market_liquidity_contracts": 1,
+      "market_yes_price": 0.685,
+      "market_liquidity_contracts": 19276,
       "market_close_time": "2026-12-28T22:30:00Z",
       "market_source": "kalshi_demo"
     },

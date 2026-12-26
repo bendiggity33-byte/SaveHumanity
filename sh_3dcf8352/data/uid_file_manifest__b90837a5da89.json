@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0.0",
+  "namespace": "savehumanity-3dcf8352",
+  "total_files": 33,
+  "all_windows_safe": true,
+  "all_uid_tagged": true,
+  "issues": {},
+  "files": [
+    {
+      "relative_path": "sh_3dcf8352/core/estimators_and_sim__59bb6fb2caef.py",
+      "filename": "estimators_and_sim__59bb6fb2caef.py",
+      "bytes": 14597,
+      "content_sha256": "b412779c32b6574b7f2d22122d7dfabec5cdba0ec571ea7e3f57c98fb47278e2",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/gate_and_sizing__f535406d12c4.py",
+      "filename": "gate_and_sizing__f535406d12c4.py",
+      "bytes": 8628,
+      "content_sha256": "4b856d06289c325c93a7d6e24b565f7b787524680ed8555455ef85f3d4423654",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/injury_pdf_differ__f0afea98083d.py",
+      "filename": "injury_pdf_differ__f0afea98083d.py",
+      "bytes": 12843,
+      "content_sha256": "a92f1160eb7bd7119f9ffe1d1321bdf8603d2f2b8b133d04e3ff0f799e139b60",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/kalshi_demo_client__9e0bd02262b2.py",
+      "filename": "kalshi_demo_client__9e0bd02262b2.py",
+      "bytes": 15843,
+      "content_sha256": "f8fa13b9d39ad1e5f9329bb08966f863808b48919cefa952dfa078e959cfe2d1",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/ledger_and_prereg__28ee404558f2.py",
+      "filename": "ledger_and_prereg__28ee404558f2.py",
+      "bytes": 5054,
+      "content_sha256": "7784332995782f8aefcf796580b52c6ce80af27163204107a5e9b891e7d15cd9",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/live_tracker_and_improvement_log__afea5cc117c5.py",
+      "filename": "live_tracker_and_improvement_log__afea5cc117c5.py",
+      "bytes": 11032,
+      "content_sha256": "c9dc3fb8a6cf65d89054f4e007cec79822e4a8cf2adbc9bc39dfdde00bbea8e4",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/nba_reference_data__7ddece07ea63.py",
+      "filename": "nba_reference_data__7ddece07ea63.py",
+      "bytes": 37763,
+      "content_sha256": "2c3ff054fef36dcf5d395ca1831d89acc2667f2f4091cd7df834aea97ba18ee7",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/parlay_and_timeprice__baf632a52e79.py",
+      "filename": "parlay_and_timeprice__baf632a52e79.py",
+      "bytes": 7030,
+      "content_sha256": "6989ff9540dc755943109c5e4e0c4fc6dfd494fc16a804ac97c44a0456dc259b",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/portfolio_and_injury_flow__8a32299929a6.py",
+      "filename": "portfolio_and_injury_flow__8a32299929a6.py",
+      "bytes": 6388,
+      "content_sha256": "3a8630cfd90efa2b14f24e9651f2db588f4a45d2bf49564af045bfad73a0239e",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/report_and_dashboard_builder__0edd0cad6b65.py",
+      "filename": "report_and_dashboard_builder__0edd0cad6b65.py",
+      "bytes": 62755,
+      "content_sha256": "51eb7894e33e0cf2e1589cb5f379658cc1e41228ea7172a9f54d54f59f97d9ac",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/self_improve_backtest__479e0cc946c3.py",
+      "filename": "self_improve_backtest__479e0cc946c3.py",
+      "bytes": 9348,
+      "content_sha256": "58e1dc8d2b6b99411d0b584b913e38345bce4acd56b06524256752f5d9d28042",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/team_stats_and_weather_regime__e4298bf08890.py",
+      "filename": "team_stats_and_weather_regime__e4298bf08890.py",
+      "bytes": 12227,
+      "content_sha256": "682ae29adab37c4534ed2a87c9cecfad9e3f1d95c372e52e8ab9d114e6875db9",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/core/uid_manifest__b9af20ffedaa.py",
+      "filename": "uid_manifest__b9af20ffedaa.py",
+      "bytes": 4755,
+      "content_sha256": "c7fc0b828a91921f93133b470ec543b248e0df498b8d5f20b994fba743db8071",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/dashboard/dashboard_index__6dbb781b99a6.html",
+      "filename": "dashboard_index__6dbb781b99a6.html",
+      "bytes": 66054,
+      "content_sha256": "3508fdb381558058e481ac536ed3384711d21dd1340721effa528d4ede65b5c7",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/dec25_2026_verified_slate__b946409d9571.json",
+      "filename": "dec25_2026_verified_slate__b946409d9571.json",
+      "bytes": 28158,
+      "content_sha256": "f9bc03d2235cc64ec5157b82ae9b6d25a1cb268154dc522e66dae095faf5ee49",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/injury_diff_dec24_to_dec25__d4fee04809e5.json",
+      "filename": "injury_diff_dec24_to_dec25__d4fee04809e5.json",
+      "bytes": 3101,
+      "content_sha256": "a97c263fa408562a34a6d1090d1815860f0150126ada5ba459c8826505184a8b",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/kalshi_weather_research__eec3c37cea6f.json",
+      "filename": "kalshi_weather_research__eec3c37cea6f.json",
+      "bytes": 4502,
+      "content_sha256": "caedd6f120f43063a73f7f0e2e0874cd9ec023609ba3084552b33c23561c672c",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/live_tracker_and_improvement_snapshot__069a724b3f80.json",
+      "filename": "live_tracker_and_improvement_snapshot__069a724b3f80.json",
+      "bytes": 9273,
+      "content_sha256": "655fac2bc8e07ae79a2278a7ff92101b7e337a1debf21ff414a4f5842a45d20a",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/market_categories_and_jumps__55d013b776aa.json",
+      "filename": "market_categories_and_jumps__55d013b776aa.json",
+      "bytes": 7008,
+      "content_sha256": "e50eb40a9baeaf80fc650f616315e594c6003e80b3e826e9c153fb607a2bfe84",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/official_results_ledger__28aace6513c3.json",
+      "filename": "official_results_ledger__28aace6513c3.json",
+      "bytes": 7799,
+      "content_sha256": "e2d793626fef9b5e13df05ceed93f5b56bc954f2e9ea48c542c1e155785a41e3",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/portfolio_and_injury_flow_snapshot__627ea997a1ab.json",
+      "filename": "portfolio_and_injury_flow_snapshot__627ea997a1ab.json",
+      "bytes": 3254,
+      "content_sha256": "b77c95c179ea80d61d785375cbdcfb2209d1fca4716a77e543b9a8082fc38b2e",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/self_improve_backtest_results__81cd5204fb18.json",
+      "filename": "self_improve_backtest_results__81cd5204fb18.json",
+      "bytes": 3443,
+      "content_sha256": "41ae1d094a5e6fda2b195d6cf5b16607d9cce0b83b14fc7ba0258fb57c5413bd",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/team_stats_and_weather_regime_snapshot__c201ab51d58d.json",
+      "filename": "team_stats_and_weather_regime_snapshot__c201ab51d58d.json",
+      "bytes": 11946,
+      "content_sha256": "9e59b7318ffb8e456aaf835590576b9d0d468ec90fed31f27474de1b339e0abd",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/data/trade_journal_simulated__edaf5985095c.json",
+      "filename": "trade_journal_simulated__edaf5985095c.json",
+      "bytes": 32369,
+      "content_sha256": "f0d6fea4b1509c1b5d3cc16fa2452c7e2a06cd30f2a4bb009ab82c814560b872",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/prereg/prereg_nba_sim_edge_v1__7d5557bc0965.json",
+      "filename": "prereg_nba_sim_edge_v1__7d5557bc0965.json",
+      "bytes": 743,
+      "content_sha256": "f82c507a605b6767c608718a627ccd48974dafdc983b57c93f3fc92f10956857",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/prereg/prereg_nfl_wind_under_v1__258ba802d417.json",
+      "filename": "prereg_nfl_wind_under_v1__258ba802d417.json",
+      "bytes": 606,
+      "content_sha256": "451c84104304d5bc7c9e6dc5175eaee75f17d1e7f68ad13e05bc97232f10c9e4",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/prereg/prereg_parlay_9of10_v1__e1b435f6a3bc.json",
+      "filename": "prereg_parlay_9of10_v1__e1b435f6a3bc.json",
+      "bytes": 639,
+      "content_sha256": "63579d6b89344106afeede810fac7aab4b88b93fc62fa190279ec622b668dfb7",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/prereg/prereg_weather_twc_v1__be6968fef0dc.json",
+      "filename": "prereg_weather_twc_v1__be6968fef0dc.json",
+      "bytes": 717,
+      "content_sha256": "c5caada668e7f3e889a6c90849bf8419690cbc994c851fa3770e402eeb8352f7",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/reports/flagged_and_limitations__8ec05476bd87.md",
+      "filename": "flagged_and_limitations__8ec05476bd87.md",
+      "bytes": 4716,
+      "content_sha256": "0455417595d9b5a9e96239251dbf034b02e7465bec8920e868ad9e7ba8891f24",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/reports/gameday_props_price_time_report__5fa19e160402.md",
+      "filename": "gameday_props_price_time_report__5fa19e160402.md",
+      "bytes": 9236,
+      "content_sha256": "9c39097593e8c33d160a8376ef10ca529d2b0ba97f31a6905ff059acf1ba9ba3",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/reports/trade_analysis_strategy_report__3482325fb70a.md",
+      "filename": "trade_analysis_strategy_report__3482325fb70a.md",
+      "bytes": 32230,
+      "content_sha256": "3551a44ac61392d070182348939c4c9579305081b3dfdd8f0ed8366e66218b79",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/run_pipeline__d855df1ff4ba.py",
+      "filename": "run_pipeline__d855df1ff4ba.py",
+      "bytes": 29327,
+      "content_sha256": "4ee15960bdc20689ce685c62a1e90e6154cff5133d6d38af05011d64584e54b3",
+      "uid_tagged": true,
+      "windows_safe": true
+    },
+    {
+      "relative_path": "sh_3dcf8352/tests/test_suite__5e96af9401b1.py",
+      "filename": "test_suite__5e96af9401b1.py",
+      "bytes": 13718,
+      "content_sha256": "105548ce9384d775b0251f1cfab35409ed61100e926e4bc6060c109cd93c3db9",
+      "uid_tagged": true,
+      "windows_safe": true
+    }
+  ]
+}

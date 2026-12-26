@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
       - name: Tests
         run: python3 -m unittest discover -s tests
       - name: Full cycle (collect -> simulate -> gates -> demo trade -> settle -> report)
@@ -45,7 +47,13 @@ jobs:
           git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "SH2 cycle $(date -u +%FT%TZ): ledger/ticks/report/dashboard [demo-only]"
-          git push
+          if git push; then echo "pushed"; else
+            for attempt in 1 2 3 4 5; do
+              sleep 10
+              git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+              git push && break || echo "push retry $attempt failed"
+            done
+          fi
       - name: Upload cycle log
         if: always()
         uses: actions/upload-artifact@v4

@@ -137,7 +137,9 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
     applied = apply_exit(conn, trade, dec, current_held_price=0.72, client=client, mode="live")
     assert applied["action"] == "EXIT"
     sells = [json.loads(b.decode()) for (_m, _u, _h, b) in client.transport.calls if b]
-    assert sells and sells[0]["action"] == "sell"
+    # CreateOrder V2 (session sh98297a21): legacy action/side body removed by
+    # Kalshi June 2026 — sell YES is book side "ask" at a dollar-string price.
+    assert sells and sells[0]["side"] == "ask" and sells[0]["price"] == "0.7200"
     conn.close()
 
     conn = dbmod.connect(tmp_path / "y.db")
@@ -334,7 +336,7 @@ def test_seed_pipeline_v2_tiers_and_exits_key(tmp_path):
     from savehumanity.pipeline import run_pipeline
     cfg = Config(); cfg.n_simulations = 800
     dbp = tmp_path / "pipe.db"
-    result = run_pipeline(mode="seed", db_path=dbp, cfg=cfg)
+    result = run_pipeline(mode="seed", db_path=dbp, cfg=cfg, artifact_root=tmp_path / "artifacts")
     assert result["errors"] == []
     assert "exits" in result
     conn = dbmod.connect(dbp)

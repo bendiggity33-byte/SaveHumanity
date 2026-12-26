@@ -1,0 +1,3 @@
+# sh_14e309be — verification pack dependencies (stdlib covers the pack;
+# pytest is the only add for CI).
+pytest>=8.0

@@ -1,6 +1,6 @@
 # RANKINGS — BEST TRADES & BEST EVENT TYPES
 
-_Generated 2026-12-25 22:53:24Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-26 08:08:32Z UTC. Source labels in DB: ['SEED_SYNTHETIC', 'kalshi_demo_event_ticker']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -13,11 +13,28 @@ _No rows._
 ## Signal quality ranking (by EV at decision time)
 | Signal | Ticker | Strategy | Model p | Price $ | EV $/ctr | Units | Decision |
 |---|---|---|---|---|---|---|---|
-| 5 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.779 | 0.51 | 0.251 | 0.25 | REJECT |
-| 3 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.645 | 0.51 | 0.118 | 0.25 | REJECT |
-| 7 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.539 | 0.47 | 0.052 | 0.25 | REJECT |
-| 8 | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.68 | 0.66 | 0.005 | 0 | REJECT |
-| 1 | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.574 | 0.58 | -0.023 | 0 | REJECT |
-| 6 | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.552 | 0.61 | -0.075 | 0 | REJECT |
-| 2 | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.204 | 0.51 | -0.323 | 0 | REJECT |
-| 4 | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.001 | 0.51 | -0.526 | 0 | REJECT |
+| 5 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.775 | 0.51 | 0.247 | 5 | REJECT |
+| 13 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.775 | 0.51 | 0.247 | 5 | REJECT |
+| 21 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.775 | 0.51 | 0.247 | 5 | REJECT |
+| 29 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.775 | 0.51 | 0.247 | 5 | REJECT |
+| 37 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.775 | 0.51 | 0.247 | 5 | REJECT |
+| 45 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 0.775 | 0.51 | 0.247 | 5 | REJECT |
+| 53 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
+| 61 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
+| 69 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
+| 77 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
+| 130 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
+| 81 | KXNBAGAME-26DEC25PHILAL-LAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.261 | 0.02 | 0.239 | 0.25 | BET |
+| 137 | KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.411 | 0.25 | 0.148 | 0.25 | REJECT |
+| 87 | KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.401 | 0.25 | 0.138 | 0.25 | BET |
+| 106 | KXNBAGAME-26DEC27OKCHOU-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.424 | 0.29 | 0.12 | 0.25 | BET |
+| 176 | KXNBAGAME-26DEC29LACIND-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.448 | 0.32 | 0.112 | 0.25 | BET |
+| 156 | KXNBAGAME-26DEC27OKCHOU-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.424 | 0.3 | 0.109 | 0.25 | REJECT |
+| 3 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
+| 11 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
+| 19 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
+| 27 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
+| 35 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
+| 43 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
+| 51 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT |
+| 59 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT |

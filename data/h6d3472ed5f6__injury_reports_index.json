@@ -5,16 +5,274 @@
     "seed_fallback": true
   },
   "revision_time": null,
-  "retrieval_time": null,
-  "reports": [],
+  "retrieval_time": 1798318814.2707517,
+  "reports": [
+    {
+      "sha256": "c28bd7cd990f3b61496cbd1ed23eda631195d4f97623ccb024e64758cb9cc528",
+      "bytes": 1047,
+      "revision_time": null,
+      "retrieval_time": 1798240356.8869648,
+      "stored_at": 1798240356.8872352
+    },
+    {
+      "sha256": "ecd5dff7061360d786b61b38cf081a7ccbe20018c068f4a9083c71c37987ba12",
+      "bytes": 1248,
+      "revision_time": null,
+      "retrieval_time": 1798241151.7283812,
+      "stored_at": 1798241151.7286658
+    },
+    {
+      "sha256": "1cbca9cb2588a859dcfcd4ee1e7d55fb5bea95877d49e95c0c16eb333fc759af",
+      "bytes": 1437,
+      "revision_time": null,
+      "retrieval_time": 1798243076.0722196,
+      "stored_at": 1798243076.0725045
+    },
+    {
+      "sha256": "bcbd415bb67c01533f58eb1b04883964ac611196d2660b875f51d06d680de42e",
+      "bytes": 1626,
+      "revision_time": null,
+      "retrieval_time": 1798245454.7311099,
+      "stored_at": 1798245454.7314293
+    },
+    {
+      "sha256": "eab17413cd0720efa12c0838591474ee27610f4890ab868ecf0750b018c7a6f9",
+      "bytes": 1815,
+      "revision_time": null,
+      "retrieval_time": 1798249710.5163429,
+      "stored_at": 1798249710.5166605
+    },
+    {
+      "sha256": "608bca763060ced3af5319be5194e2db4321fbc9b56005e42ce530067503bc6a",
+      "bytes": 2004,
+      "revision_time": null,
+      "retrieval_time": 1798252637.7260005,
+      "stored_at": 1798252637.7262235
+    },
+    {
+      "sha256": "684a18e380510f2a510e4ca681a8605bade2fc0b60f2ca2257824614d6db49de",
+      "bytes": 2193,
+      "revision_time": null,
+      "retrieval_time": 1798256066.3720438,
+      "stored_at": 1798256066.3723752
+    },
+    {
+      "sha256": "f2a0c13482703ae6b0f06844b2af99d4c6a6e4d4c656f57a0a9c15922f13a734",
+      "bytes": 2382,
+      "revision_time": null,
+      "retrieval_time": 1798259822.2829428,
+      "stored_at": 1798259822.2832592
+    },
+    {
+      "sha256": "d480e017445d515debe4775251df99d93439f91efd73889c0710b3565b486e8f",
+      "bytes": 2571,
+      "revision_time": null,
+      "retrieval_time": 1798263107.4238758,
+      "stored_at": 1798263107.424154
+    },
+    {
+      "sha256": "cfef16a247eb08aeeb9b1a5c89a80d4db4105b4dfb28d28d2e82a4369ee1fdc9",
+      "bytes": 2759,
+      "revision_time": null,
+      "retrieval_time": 1798265500.706504,
+      "stored_at": 1798265500.7067237
+    },
+    {
+      "sha256": "12999beb3e6752d3c2d6eac374ce0f1603ca7c1079b1576c2af20750dc895206",
+      "bytes": 2946,
+      "revision_time": null,
+      "retrieval_time": 1798270286.9152842,
+      "stored_at": 1798270286.9155774
+    },
+    {
+      "sha256": "b20f0cdceced0e4b975e9866a3776f6863241a36ee1ec182502a1ac10ebbc658",
+      "bytes": 3136,
+      "revision_time": null,
+      "retrieval_time": 1798272978.8559694,
+      "stored_at": 1798272978.856151
+    },
+    {
+      "sha256": "f2b0c32cb37d4602e08c0ee54388ce84a4c9e9527302ef2a07e98e1596415a61",
+      "bytes": 3324,
+      "revision_time": null,
+      "retrieval_time": 1798276033.047053,
+      "stored_at": 1798276033.0473855
+    },
+    {
+      "sha256": "5d01075ed6850cc4408e38d9e9691d414af9e0927806fd6689951ebfb00f4855",
+      "bytes": 3511,
+      "revision_time": null,
+      "retrieval_time": 1798279313.4289982,
+      "stored_at": 1798279313.4293122
+    },
+    {
+      "sha256": "8cbf6e059ebb4caf08491cf3a5f382c4e476207afd17c5ce4c3ec00db31afaae",
+      "bytes": 3701,
+      "revision_time": null,
+      "retrieval_time": 1798281150.575509,
+      "stored_at": 1798281150.5758963
+    },
+    {
+      "sha256": "c3b47499b05b267fbd5f7c136e697b94ebfe12654dfa667adeb50a189ec1c9a3",
+      "bytes": 3888,
+      "revision_time": null,
+      "retrieval_time": 1798284152.921651,
+      "stored_at": 1798284152.9220154
+    },
+    {
+      "sha256": "75c2b874abc3b1e25d7e17f63fe2ba534f04870d553d938da9ba581801bcfbd7",
+      "bytes": 4076,
+      "revision_time": null,
+      "retrieval_time": 1798286334.3244221,
+      "stored_at": 1798286334.3248487
+    },
+    {
+      "sha256": "601488adb57b950021af39e10b50abb8c9c23723f1b35eef1f337dc4eb2a0647",
+      "bytes": 4266,
+      "revision_time": null,
+      "retrieval_time": 1798288571.322234,
+      "stored_at": 1798288571.3225548
+    },
+    {
+      "sha256": "eaa7d4883a175481a02405444c35d76d032443365e4694b7eb1f4b1363416f5b",
+      "bytes": 4453,
+      "revision_time": null,
+      "retrieval_time": 1798292301.7556334,
+      "stored_at": 1798292301.755961
+    },
+    {
+      "sha256": "e127e52128cae4e649123a1cd814db7f79d920e5e37fa56385fa9c5989ffbfb0",
+      "bytes": 4642,
+      "revision_time": null,
+      "retrieval_time": 1798295063.4890745,
+      "stored_at": 1798295063.4893696
+    },
+    {
+      "sha256": "178baf94cd67de9302740ab11d2ce3b8c33c65806c0a153694e115ef7c7e59b7",
+      "bytes": 4831,
+      "revision_time": null,
+      "retrieval_time": 1798297178.7439241,
+      "stored_at": 1798297178.744253
+    },
+    {
+      "sha256": "b3a6d59b183837f9b523436ff2a4dcb80c131055018130cf95ea49a6ecf9943d",
+      "bytes": 5019,
+      "revision_time": null,
+      "retrieval_time": 1798298856.7994175,
+      "stored_at": 1798298856.7997658
+    },
+    {
+      "sha256": "34d40f090a9e3e468d08dc30e9074400f0e82b70c7f621269bfe2759a4d1bab9",
+      "bytes": 5208,
+      "revision_time": null,
+      "retrieval_time": 1798300760.6308877,
+      "stored_at": 1798300760.6312845
+    },
+    {
+      "sha256": "cafe1e011689f7de9f0d1071e0679aebc308ab65078c61d217014877f6032589",
+      "bytes": 5397,
+      "revision_time": null,
+      "retrieval_time": 1798302596.464845,
+      "stored_at": 1798302596.4652395
+    },
+    {
+      "sha256": "08428ce8c52760e5706c0b6668dbccfa138874668c64ced0041a965191c7e4b2",
+      "bytes": 5584,
+      "revision_time": null,
+      "retrieval_time": 1798304552.545577,
+      "stored_at": 1798304552.545885
+    },
+    {
+      "sha256": "16f14bfed9ca9154c8d1be726636a27e73e02334e0aee5e4e381aec36d1c2e9c",
+      "bytes": 5771,
+      "revision_time": null,
+      "retrieval_time": 1798307798.6029541,
+      "stored_at": 1798307798.6033115
+    },
+    {
+      "sha256": "2b899e97341b52eef81607070e5adadeee49396219a964022217508976feb5f1",
+      "bytes": 5961,
+      "revision_time": null,
+      "retrieval_time": 1798309633.8473504,
+      "stored_at": 1798309633.8476744
+    },
+    {
+      "sha256": "66b920b9bc037183950889a15794eb0d8685526ef9af67b14514a4e235bda019",
+      "bytes": 6150,
+      "revision_time": null,
+      "retrieval_time": 1798312440.659236,
+      "stored_at": 1798312440.6595907
+    },
+    {
+      "sha256": "13b319b810a65213f39cccd8aa7d40a68464e959e9807ca70af2ada5bf2312a0",
+      "bytes": 6337,
+      "revision_time": null,
+      "retrieval_time": 1798315086.4169776,
+      "stored_at": 1798315086.4174592
+    },
+    {
+      "sha256": "40b8e26d32a11f193056501b2afc57fa8d0916b38af82c2e73ff154d01b76ab4",
+      "bytes": 6527,
+      "revision_time": null,
+      "retrieval_time": 1798316696.2407312,
+      "stored_at": 1798316696.2411103
+    },
+    {
+      "sha256": "036d531aed7b7722733051346496ee61ed0f16e1549ca76531a56b0af1144bac",
+      "bytes": 6716,
+      "revision_time": null,
+      "retrieval_time": 1798318814.2707517,
+      "stored_at": 1798318814.2712367
+    }
+  ],
   "players": [
-    {"name": "J. Tatum", "team": "BOS", "status": "active", "minutes_share": 0.86},
-    {"name": "J. Brunson", "team": "NYK", "status": "questionable", "minutes_share": 0.84},
-    {"name": "L. Doncic", "team": "LAL", "status": "active", "minutes_share": 0.90},
-    {"name": "S. Curry", "team": "GSW", "status": "active", "minutes_share": 0.82},
-    {"name": "N. Jokic", "team": "DEN", "status": "active", "minutes_share": 0.88},
-    {"name": "D. Booker", "team": "PHX", "status": "doubtful", "minutes_share": 0.83},
-    {"name": "B. Adebayo", "team": "MIA", "status": "active", "minutes_share": 0.81},
-    {"name": "G. Antetokounmpo", "team": "MIL", "status": "active", "minutes_share": 0.87}
+    {
+      "name": "J. Tatum",
+      "team": "BOS",
+      "status": "active",
+      "minutes_share": 0.86
+    },
+    {
+      "name": "J. Brunson",
+      "team": "NYK",
+      "status": "questionable",
+      "minutes_share": 0.84
+    },
+    {
+      "name": "L. Doncic",
+      "team": "LAL",
+      "status": "active",
+      "minutes_share": 0.9
+    },
+    {
+      "name": "S. Curry",
+      "team": "GSW",
+      "status": "active",
+      "minutes_share": 0.82
+    },
+    {
+      "name": "N. Jokic",
+      "team": "DEN",
+      "status": "active",
+      "minutes_share": 0.88
+    },
+    {
+      "name": "D. Booker",
+      "team": "PHX",
+      "status": "doubtful",
+      "minutes_share": 0.83
+    },
+    {
+      "name": "B. Adebayo",
+      "team": "MIA",
+      "status": "active",
+      "minutes_share": 0.81
+    },
+    {
+      "name": "G. Antetokounmpo",
+      "team": "MIL",
+      "status": "active",
+      "minutes_share": 0.87
+    }
   ]
 }

@@ -1,0 +1,117 @@
+name: Canonical cycle (sh98297a21) — auth, collect, gated demo trading
+
+# CANONICAL end-to-end cycle for the flagship `savehumanity` package
+# (session arena/98297a21). This supersedes the dozens of per-agent
+# one-off workflows for the canonical path; agent-specific trees keep
+# their own workflows and do not write canonical artifacts.
+#
+# Order of operations every run:
+#   1. tests (offline, no secrets needed)
+#   2. READ-ONLY Kalshi demo auth check (GET /portfolio/balance) — first,
+#      always; a failure is logged and the run CONTINUES with research
+#      (sports ingest + reporting), it never aborts the cycle.
+#   3. mode run: collect (*/15 price ticks) or live (full ingest ->
+#      simulate -> 10-gate eval -> gated DEMO orders only -> settle
+#      verified finals -> exits -> reports/dashboard).
+#   4. commit artifacts back (ledger, ticks, reports, docs dashboard).
+#
+# DEMO ONLY: secrets are the Kalshi demo keypair (KALSHI_KEY_ID /
+# KALSHI_PRIVATE_KEY). The client refuses non-demo hosts in code.
+# NOTE: scheduled workflows run from the DEFAULT branch (main) only —
+# this activates after the session branch merges.
+on:
+  schedule:
+    - cron: "*/15 * * * *"        # 24/7 price-time collection (collect mode)
+    - cron: "15 7 * * *"          # daily full live cycle after official refresh window
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pipeline mode"
+        type: choice
+        options: [collect, live, seed, auth-check]
+        default: collect
+
+permissions:
+  contents: write
+
+# Serialize ALL writers (shared with other canonical workflows) so bot
+# commits never race each other.
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Tests (canonical suite, offline)
+        run: python3 -m pytest tests -q 2>&1 | tail -5
+
+      - name: Read-only Kalshi DEMO auth check (never trades)
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 -m savehumanity --mode auth-check | tee auth-check.log || true
+
+      - name: Canonical cycle
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          set -uo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "15 7 * * *" ]; then
+            MODE="live"
+          else
+            MODE="collect"
+          fi
+          echo "Running canonical pipeline mode=$MODE"
+          python3 -m savehumanity --mode "$MODE" | tee cycle.log
+
+      - name: Commit artifacts (db, ledger, ticks, reports, dashboard)
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "savehumanity-canonical[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/savehumanity.db data/LEDGER.jsonl reports docs file_registry.json SUPREME_MASTER_RESEARCH_LINKS.md 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no artifact changes"; exit 0; fi
+          git commit -m "canonical cycle $(date -u +%FT%TZ): artifacts [demo-only, sh98297a21] [skip ci]"
+          BR="${GITHUB_REF_NAME}"
+          # Session sh0672a977: a live run's artifacts were silently lost when
+          # 4 push attempts all lost the race against concurrent bot commits
+          # on main. Retry longer AND fail loudly if the push never lands.
+          pushed=0
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then
+              pushed=1
+              break
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 8))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::artifact push failed after 8 attempts — cycle artifacts LOST (see logs)"
+            exit 1
+          fi
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-cycle-logs
+          path: |
+            cycle.log
+            auth-check.log
+          if-no-files-found: ignore

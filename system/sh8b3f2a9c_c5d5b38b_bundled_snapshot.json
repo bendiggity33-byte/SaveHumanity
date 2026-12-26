@@ -1,0 +1,81 @@
+{
+  "provenance": {
+    "retrieved_at": "2026-12-25T21:08:00Z",
+    "verified_finals_source": "ESPN public scoreboard JSON fetched via fetch_page 2026-12-25: https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard and .../football/nfl/scoreboard",
+    "warning": "Only fields explicitly seen in fetched chunks are marked verified. Everything under synthetic_fixtures / synthetic_players is a deterministic OFFLINE FIXTURE for pipeline testing, NOT real current statistics. Live GitHub Actions collectors replace fixtures with fetched data; fixture use is logged and gates it (provenance gate fails on fixture-only data for betting beyond paper)."
+  },
+  "verified_finals": [
+    {
+      "game_id": "espn-401909097", "league": "NBA", "date": "2026-12-25",
+      "home": "NY", "away": "SA", "home_name": "New York Knicks", "away_name": "San Antonio Spurs",
+      "home_score": 91, "away_score": 93,
+      "home_linescores": [18, 24, 19, 30], "away_linescores": [21, 33, 14, 25],
+      "status": "final", "venue": "Madison Square Garden, New York, NY",
+      "leaders_seen": [
+        {"player": "Victor Wembanyama", "team": "SA", "points": 41, "rebounds": 13},
+        {"player": "Jalen Brunson", "team": "NY", "points": 32, "assists": 5},
+        {"player": "Karl-Anthony Towns", "team": "NY", "rebounds": 11}
+      ],
+      "records_seen": {"NY": "15-16 (home 7-8, road 8-8)", "SA": "27-6 (home 12-4, road 15-2)"},
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+    },
+    {
+      "game_id": "espn-401873141", "league": "NFL", "date": "2026-12-25",
+      "home": "CHI", "away": "GB", "home_name": "Chicago Bears", "away_name": "Green Bay Packers",
+      "home_score": 21, "away_score": 19,
+      "home_linescores": [7, 0, 7, 7], "away_linescores": [0, 10, 0, 9],
+      "status": "STATUS_FINAL (completed; verified 2026-12-25 fetch session chunks 0-2: CHI winner=true, GB score 19 seen in chunk 2, status block STATUS_FINAL)",
+      "venue": "Soldier Field, Chicago, IL (attendance 60188)",
+      "leaders_seen": [
+        {"player": "Jordan Love", "team": "GB", "passing": "21/37, 270 YDS, 2 TD, 2 INT"},
+        {"player": "D'Andre Swift", "team": "CHI", "rushing": "19 CAR, 63 YDS, 2 TD"},
+        {"player": "Savion Williams", "team": "GB", "receiving": "6 REC, 105 YDS, 1 TD"}
+      ],
+      "records_seen": {"CHI": "12-3 post-game (home 7-1, road 5-2)", "GB": "8-7 post-game (home 4-3, road 4-4)"},
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+    }
+  ],
+  "kalshi_demo_public_sample_seen": [
+    {"ticker": "KXDOGE15M-26DEC261715-15", "title": "DOGE price up in next 15 mins?", "status": "initialized",
+     "note": "Seen via https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=3 on 2026-12-25; prices 0.0000 / not yet open — recorded as collection-provenance evidence only, not traded."}
+  ],
+  "synthetic_fixtures": {
+    "warning": "SYNTHETIC — pipeline test data only. Not official statistics.",
+    "results": [
+      {"league": "NBA", "date": "2026-12-20", "home": "NY", "away": "SA", "home_score": 104, "away_score": 101},
+      {"league": "NBA", "date": "2026-12-21", "home": "SA", "away": "NY", "home_score": 110, "away_score": 99},
+      {"league": "NBA", "date": "2026-12-22", "home": "BOS", "away": "NY", "home_score": 108, "away_score": 105},
+      {"league": "NBA", "date": "2026-12-23", "home": "HOU", "away": "SA", "home_score": 97, "away_score": 112},
+      {"league": "NBA", "date": "2026-12-24", "home": "NY", "away": "BOS", "home_score": 102, "away_score": 100},
+      {"league": "NFL", "date": "2026-12-20", "home": "GB", "away": "CHI", "home_score": 24, "away_score": 17},
+      {"league": "NFL", "date": "2026-12-21", "home": "CHI", "away": "GB", "home_score": 20, "away_score": 27},
+      {"league": "NFL", "date": "2026-12-22", "home": "DAL", "away": "GB", "home_score": 31, "away_score": 28}
+    ],
+    "upcoming": [
+      {"game_id": "fix-nba-1", "league": "NBA", "date_offset_days": 1, "home": "NY", "away": "SA", "date": "2026-12-26",
+       "kalshi_ticker": "KXNBAGAME-SYNTH-NYSA", "market_price": 0.40, "spread": 0.03, "volume_24h": 5000,
+       "synthetic_liquidity": true,
+       "note": "synthetic fixture price/liquidity for paper pipeline; fixture deliberately contains ONE gate-passing candidate (NY) to verify the paper placement path end-to-end, and one failing candidate (CHI). Replaced by live Kalshi price in Actions"},
+      {"game_id": "fix-nfl-1", "league": "NFL", "date_offset_days": 2, "home": "CHI", "away": "GB", "date": "2026-12-27",
+       "kalshi_ticker": "KXNFLGAME-SYNTH-CHIGB", "market_price": 0.58, "spread": 0.04, "volume_24h": 3000,
+       "synthetic_liquidity": true,
+       "note": "synthetic fixture price/liquidity for paper pipeline"}
+    ],
+    "synthetic_players": [
+      {"player": "Synthetic Guard A (NY)", "team": "NY", "league": "NBA", "prop": "points", "line": 24.5,
+       "last10": [31, 28, 26, 30, 25, 29, 27, 33, 26, 28], "season_mean": 27.4, "season_sd": 6.1,
+       "kalshi_price": 0.56, "note": "SYNTHETIC archetype — replace with live player game logs in Actions"},
+      {"player": "Synthetic Forward B (SA)", "team": "SA", "league": "NBA", "prop": "points", "line": 28.5,
+       "last10": [35, 22, 30, 41, 27, 19, 33, 29, 31, 26], "season_mean": 28.9, "season_sd": 7.4,
+       "kalshi_price": 0.52, "note": "SYNTHETIC archetype"},
+      {"player": "Synthetic QB C (CHI)", "team": "CHI", "league": "NFL", "prop": "passing_yards", "line": 225.5,
+       "last10": [248, 231, 240, 219, 252, 236, 228, 244, 233, 251], "season_mean": 236.0, "season_sd": 28.0,
+       "kalshi_price": 0.61, "note": "SYNTHETIC archetype"}
+    ],
+    "injuries_synthetic": [
+      {"team": "NY", "player": "Synthetic Wing D (NY)", "status": "Questionable", "reported_at_offset_h": -30,
+       "impact_pts": 2.5, "synthetic": true,
+       "impact": "synthetic quantified scenario: if Out, NY margin -2.5 pts in scenario test"}
+    ]
+  }
+}

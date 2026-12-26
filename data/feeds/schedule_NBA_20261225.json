@@ -1,0 +1,157 @@
+{
+ "fetched_at": 1798290894.2171009,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261225",
+ "sha256": "62ca37c64eb0e2a449e406676650d91d4359ac48d79eeffab9ff1a8fc2595d7c",
+ "games": [
+  {
+   "game_id": "401909097",
+   "date": "2026-12-25",
+   "home": {
+    "team": "New York Knicks",
+    "abbrev": "NY",
+    "score": 91,
+    "linescores": [
+     18.0,
+     24.0,
+     19.0,
+     30.0
+    ],
+    "record": "15-16"
+   },
+   "away": {
+    "team": "San Antonio Spurs",
+    "abbrev": "SA",
+    "score": 93,
+    "linescores": [
+     21.0,
+     33.0,
+     14.0,
+     25.0
+    ],
+    "record": "27-6"
+   },
+   "status": "STATUS_FINAL",
+   "name": "San Antonio Spurs at New York Knicks"
+  },
+  {
+   "game_id": "401909098",
+   "date": "2026-12-25",
+   "home": {
+    "team": "Boston Celtics",
+    "abbrev": "BOS",
+    "score": 131,
+    "linescores": [
+     33.0,
+     27.0,
+     33.0,
+     38.0
+    ],
+    "record": "23-8"
+   },
+   "away": {
+    "team": "Miami Heat",
+    "abbrev": "MIA",
+    "score": 85,
+    "linescores": [
+     24.0,
+     17.0,
+     18.0,
+     26.0
+    ],
+    "record": "20-11"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Miami Heat at Boston Celtics"
+  },
+  {
+   "game_id": "401909099",
+   "date": "2026-12-25",
+   "home": {
+    "team": "Los Angeles Lakers",
+    "abbrev": "LAL",
+    "score": 104,
+    "linescores": [
+     39.0,
+     22.0,
+     27.0,
+     16.0
+    ],
+    "record": "23-8"
+   },
+   "away": {
+    "team": "Philadelphia 76ers",
+    "abbrev": "PHI",
+    "score": 126,
+    "linescores": [
+     26.0,
+     37.0,
+     32.0,
+     31.0
+    ],
+    "record": "20-11"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Philadelphia 76ers at Los Angeles Lakers"
+  },
+  {
+   "game_id": "401909100",
+   "date": "2026-12-26",
+   "home": {
+    "team": "Minnesota Timberwolves",
+    "abbrev": "MIN",
+    "score": 107,
+    "linescores": [
+     35.0,
+     21.0,
+     22.0,
+     29.0
+    ],
+    "record": "21-11"
+   },
+   "away": {
+    "team": "Oklahoma City Thunder",
+    "abbrev": "OKC",
+    "score": 114,
+    "linescores": [
+     26.0,
+     26.0,
+     28.0,
+     34.0
+    ],
+    "record": "17-14"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Oklahoma City Thunder at Minnesota Timberwolves"
+  },
+  {
+   "game_id": "401909101",
+   "date": "2026-12-26",
+   "home": {
+    "team": "Golden State Warriors",
+    "abbrev": "GS",
+    "score": 108,
+    "linescores": [
+     30.0,
+     29.0,
+     25.0,
+     24.0
+    ],
+    "record": "15-16"
+   },
+   "away": {
+    "team": "Denver Nuggets",
+    "abbrev": "DEN",
+    "score": 116,
+    "linescores": [
+     24.0,
+     31.0,
+     37.0,
+     24.0
+    ],
+    "record": "17-12"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Denver Nuggets at Golden State Warriors"
+  }
+ ]
+}

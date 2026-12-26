@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-12-25T21:10:20.035031+00:00",
+  "sha256": "24754f783a7baf6592cc98e282a2adf061f93d64b1a06f794079f0d19b43d7a7",
+  "spec": {
+    "exit_rule": "Exit if forecast revision reverses edge by >$0.10; reason + forecast timestamps logged.",
+    "settlement": "Kalshi market result field vs settlement source named in market rules (e.g. NWS station). Forecast vs actual vs revision logged separately.",
+    "signal": "Kalshi weather market price vs NWS forecast-implied probability; trade only on forecast REVISION events, not stale forecasts",
+    "thresholds": {
+      "gate_pass_fraction": 0.75,
+      "min_ev_usd": 0.02
+    },
+    "universe": [
+      "weather"
+    ]
+  },
+  "strategy": "weather_forecast_revision",
+  "version": "v1-2026-12-25"
+}

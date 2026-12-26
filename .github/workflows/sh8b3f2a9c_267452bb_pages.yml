@@ -1,0 +1,36 @@
+name: "sh8b3f2a9c Publish dashboard (GitHub Pages)"
+on:
+  workflow_dispatch:
+  push:
+    # arena/** removed: the `github-pages` environment uses a custom deployment
+    # branch policy (Settings > Environments > github-pages > branch policy) that
+    # allows main only, so every agent-branch push produced a guaranteed
+    # failure — "Branch ... is not allowed to deploy to github-pages due to
+    # environment protection rules" — and showed up as a red `deploy` check on
+    # otherwise-green PRs (observed 2026-12-26 on arena/685652bf-savehumanity).
+    branches: ["main"]
+    paths: ["docs/**", "dashboard/**", "system/**"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  # own group, and queue instead of cancelling: this workflow shared the
+  # `pages` group with pages.yml while cancel-in-progress was true, so the two
+  # deploy jobs killed each other and GitHub Pages (build_type: workflow)
+  # received no build at all.
+  group: pages-sh8b3f2a9c
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }   # docs/index.html is the Pages entrypoint (documented naming exception)
+      - id: deployment
+        uses: actions/deploy-pages@v4

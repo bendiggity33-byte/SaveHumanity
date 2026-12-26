@@ -5,6 +5,7 @@ merge-conflict markers or get truncated. These tests fail loudly instead of
 letting a broken ledger or dashboard payload ship.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -13,31 +14,69 @@ DATA = ROOT / "data"
 DOCS = ROOT / "docs"
 
 JSONL = {"h8bfe51cf408__trade_ledger.json", "hf9285d8a43b__backtest_ledger.json"}
-CONFLICT_MARKERS = ("<<<<<<<", ">>>>>>>", "=======")
+# Real merge-conflict markers are LINE-ANCHORED (start of line). A bare
+# substring search for "=======" false-positives on markdown table
+# separators/decorative rules - sessions sh98297a21/sh3b07645c both hit
+# exactly that failure mode. Anchored checks catch the real thing strictly.
+CONFLICT_MARKERS = ("<<<<<<<", ">>>>>>>")
+
+
+def _has_conflict_marker(text: str) -> bool:
+    for line in text.splitlines():
+        if line.startswith(CONFLICT_MARKERS):
+            return True
+        stripped = line.strip()
+        if len(stripped) >= 7 and set(stripped) == {"="}:
+            return True
+    return False
 
 
 def test_no_conflict_markers_in_committed_artefacts():
     offenders = []
+    targets = []
     for directory in (DATA, DOCS, ROOT / "reports", ROOT / "config"):
-        for path in directory.rglob("*"):
-            if not path.is_file() or path.suffix not in (".json", ".html", ".md", ".txt", ".yml"):
-                continue
-            text = path.read_text(errors="ignore")
-            if any(marker in text for marker in CONFLICT_MARKERS):
-                offenders.append(str(path.relative_to(ROOT)))
+        targets += [p for p in directory.rglob("*") if p.is_file()]
+    targets.append(ROOT / "file_registry.json")
+    for path in targets:
+        if path.suffix not in (".json", ".html", ".md", ".txt", ".yml"):
+            continue
+        text = path.read_text(errors="ignore")
+        if _has_conflict_marker(text):
+            offenders.append(str(path.relative_to(ROOT)))
     assert not offenders, f"conflict markers found in: {offenders}"
 
 
 def test_every_data_json_parses():
     broken = []
-    for path in DATA.glob("*.json"):
+    for path in DATA.rglob("*.json"):
         if path.name in JSONL:
             continue
         try:
             json.loads(path.read_text())
         except Exception as exc:
-            broken.append(f"{path.name}: {exc}")
+            broken.append(f"{path.relative_to(ROOT)}: {exc}")
     assert not broken, broken
+
+
+def test_file_registry_parses_is_relative_and_current():
+    """Regression (sh3b07645c): the committed registry once held 281 conflict
+    hunks (invalid JSON) with absolute paths from two different machines.
+    It must parse, use repo-relative paths only, carry no collisions, and
+    match a fresh rebuild of the current tree (regenerate with
+    `python -c "from savehumanity.ids import write_registry; write_registry(Path('.'))"`)."""
+    sys.path.insert(0, str(ROOT))
+    from savehumanity.ids import build_registry
+
+    reg = json.loads((ROOT / "file_registry.json").read_text())
+    assert reg["collisions"] == []
+    assert reg["count"] == len(reg["files"])
+    for rec in reg["files"]:
+        assert not rec["path"].startswith(("/", "\\")), rec["path"]
+        assert rec["unique_id"] == "sh-" + rec["sha256"][:16], rec["path"]
+    fresh = build_registry(ROOT)
+    assert {r["path"] for r in reg["files"]} == {r["path"] for r in fresh["files"]}
+    assert {r["path"]: r["sha256"] for r in reg["files"]} == \
+           {r["path"]: r["sha256"] for r in fresh["files"]}
 
 
 def test_ledgers_are_valid_jsonl_with_hash_chains():
@@ -67,3 +106,21 @@ def test_coordination_board_is_well_formed():
     for task in board["tasks"]:
         assert task["status"] in statuses, task["id"]
         assert task["files_touched"], task["id"]
+
+
+def test_main_never_ships_a_simulated_run_as_the_live_state():
+    """A merged offline run once replaced verified live numbers with seed numbers."""
+    import os
+
+    # Enforce ONLY on an explicit main ref. The previous `None` allowance
+    # made this fail in every local/PR run (session sh98297a21 fix).
+    if os.environ.get("GITHUB_REF_NAME") != "main":
+        return
+    path = DATA / "h9b3c1a7e50d__run_summary.json"
+    if not path.exists():
+        return
+    auth = json.loads(path.read_text()).get("auth_check") or {}
+    assert not auth.get("simulated"), (
+        "data/*__run_summary.json on main describes a simulated run - regenerate the "
+        "artefacts with the scheduled cycle instead of committing a local run"
+    )

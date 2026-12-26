@@ -2922,7 +2922,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_iso": "2026-12-25T21:38:09Z",
+ "generated_at_iso": "2026-12-26T18:47:58Z",
  "injury_changes": [
   {
    "from": "out",
@@ -3080,7 +3080,7 @@
  "ledger": {
   "export": {
    "head_hash": "0b17938a8d4fad49a81e9906830cf8379532db2e8b040f7de8e863360623a7c4",
-   "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/ledger/trade-ledger__8313f7f0cd1e.jsonl",
+   "path": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/data/generated/ledger/trade-ledger__8313f7f0cd1e.jsonl",
    "records": 18,
    "types": {
     "order": 5,
@@ -3089,7 +3089,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-25T21:38:09Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T18:47:58Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -3097,7 +3097,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798234689
+   "verified_at_s": 1798310878
   }
  },
  "limitations": [
@@ -3324,7 +3324,7 @@
  "portfolio": {
   "balance_dollars": 9985.05,
   "environment": "mock",
-  "fetched_at_s": 1798234689,
+  "fetched_at_s": 1798310878,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,
@@ -3365,19 +3365,19 @@
   {
    "already_frozen": true,
    "ok": true,
-   "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s1-sim-value-fullgame__e7ed85f15b24.json",
+   "path": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s1-sim-value-fullgame__e7ed85f15b24.json",
    "strategy": "S1-sim-value-fullgame"
   },
   {
    "already_frozen": true,
    "ok": true,
-   "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s2-prop-value-9of10__9c4791ba45c7.json",
+   "path": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s2-prop-value-9of10__9c4791ba45c7.json",
    "strategy": "S2-prop-value-9of10"
   },
   {
    "already_frozen": true,
    "ok": true,
-   "path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s3-weather-revision-value__b0b5d8879fe3.json",
+   "path": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/data/generated/preregistrations/prereg-s3-weather-revision-value__b0b5d8879fe3.json",
    "strategy": "S3-weather-revision-value"
   }
  ],
@@ -3393,8 +3393,8 @@
   "Does the 9-of-10 clearance rule survive a base-rate correction (players near .900 true rates regress; check the shrinkage-adjusted EV)?",
   "NBA has the worst OOS Brier (0.2538) over 58 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
   "NCAAW has the worst OOS Brier (0.2411) over 29 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
-  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
-  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
+  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
+  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
  ],
  "rejections": [
   {
@@ -3414,25 +3414,29 @@
    "side": "?",
    "ticker": "KXTEST-DUP",
    "title": "test market"
+  },
+  {
+   "concerns": [
+    "no model mapping for this market \u2014 flagged for review"
+   ],
+   "disagreement": null,
+   "edge_c": null,
+   "event_type": "generic",
+   "gate_ratio": null,
+   "gates_detail": [],
+   "league": null,
+   "p_blend": null,
+   "p_market_anchored": null,
+   "p_power": null,
+   "price_c": 42,
+   "side": "?",
+   "ticker": "KXTRACK-1",
+   "title": "tracked"
   }
  ],
- "run_id": "2026-12-25-bdc9c6",
+ "run_id": "2026-12-26-93f8d6",
  "selfimprove": {
   "applied": [
-   {
-    "current": 1.0,
-    "decision": "applied",
-    "evidence": "NBA OOS ROI 0.91% / 12 trades",
-    "id": "P-SLOPE-NBA",
-    "kind": "bounded",
-    "param": "slope:NBA",
-    "proposed": 1.009,
-    "rationale": "size up winning event types, down losers (1-unit standardization preserved)",
-    "tested_against": {
-     "log_loss_blend": 0.6775,
-     "roi_pct": 3.87
-    }
-   },
    {
     "current": 1.0,
     "decision": "applied",
@@ -3446,6 +3450,20 @@
      "log_loss_blend": 0.6775,
      "roi_pct": 3.87
     }
+   },
+   {
+    "current": 1.0,
+    "decision": "applied",
+    "evidence": "NBA OOS ROI 0.91% / 12 trades",
+    "id": "P-SLOPE-NBA",
+    "kind": "bounded",
+    "param": "slope:NBA",
+    "proposed": 1.009,
+    "rationale": "size up winning event types, down losers (1-unit standardization preserved)",
+    "tested_against": {
+     "log_loss_blend": 0.6775,
+     "roi_pct": 3.87
+    }
    }
   ],
   "overrides": {
@@ -3454,7 +3472,7 @@
     "NCAAF": 1.133
    }
   },
-  "overrides_path": "/home/user/SaveHumanity/sh_c3c1f71f/data/generated/config-overrides__4e3e7cdc6923.json",
+  "overrides_path": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/data/generated/config-overrides__4e3e7cdc6923.json",
   "rejected": [],
   "suggestions": [
    {
@@ -3575,25 +3593,42 @@
       "change_mean_c": 0.0,
       "change_sd_c": 0.0,
       "drift_c_per_h": 0.0,
-      "duration_h": 0.0,
-      "duration_s": 1,
+      "duration_h": 37.99,
+      "duration_s": 136757,
       "end_price_c": 50,
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 3,
+      "n": 8,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 50,
       "ticker": "KXTEST-DUP"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": 0.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 0.0,
+      "duration_h": 34.56,
+      "duration_s": 124409,
+      "end_price_c": 40,
+      "enough": true,
+      "max_abs_change_c": 0,
+      "mean_reversion_half_life_s": null,
+      "n": 5,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 40,
+      "ticker": "KXTRACK-1"
      }
     ],
     "mean_abs_drift_c_per_h": 0.0,
     "mean_half_life_s": null,
     "mean_jumps": 0.0,
     "mean_realized_vol": 0.0,
-    "n_enough": 1,
-    "n_markets": 1
+    "n_enough": 2,
+    "n_markets": 2
    },
    "player-props": {
     "enough": false,
@@ -3840,15 +3875,15 @@
   "convergence": [
    {
     "bucket_h_to_settlement": "0-1h",
-    "mean_distance_from_extremes_c": 34.5,
-    "mean_price_c": 47.5,
-    "n": 2
+    "mean_distance_from_extremes_c": 39.67,
+    "mean_price_c": 48.3,
+    "n": 3
    },
    {
     "bucket_h_to_settlement": "1-3h",
-    "mean_distance_from_extremes_c": 46.25,
-    "mean_price_c": 50.2,
-    "n": 4
+    "mean_distance_from_extremes_c": 45.0,
+    "mean_price_c": 48.2,
+    "n": 5
    },
    {
     "bucket_h_to_settlement": "3-6h",
@@ -3864,9 +3899,9 @@
    },
    {
     "bucket_h_to_settlement": ">12h",
-    "mean_distance_from_extremes_c": 39.05,
-    "mean_price_c": 48.1,
-    "n": 19
+    "mean_distance_from_extremes_c": 40.81,
+    "mean_price_c": 47.2,
+    "n": 27
    }
   ]
  },

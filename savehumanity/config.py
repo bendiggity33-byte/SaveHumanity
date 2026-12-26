@@ -46,6 +46,10 @@ class Config:
     exit_take_profit_usd: float = 0.30      # favorable move >= $0.30 -> EXIT (lock in; re-entry must re-pass gates)
     exit_take_profit_price: float = 0.90    # held-side price >= $0.90 -> EXIT regardless of entry
     min_ev_per_contract_usd: float = 0.03
+    # SH-STRAT-005 (market-derived slate): the model must disagree with the
+    # executable ASK by at least this probability before a signal is
+    # considered, so a 1-cent quote noise cannot be read as an edge.
+    min_edge_prob: float = 0.03
     fee_rate: float = 0.07  # assumption on price*(1-price); VERIFY vs current Kalshi fee schedule
     # validation gates (a bet needs >=min_gate_fraction AND all hard gates)
     min_gate_fraction: float = 0.75

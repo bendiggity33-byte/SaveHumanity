@@ -1,0 +1,13 @@
+{
+ "day": "20261225",
+ "session": "arena-dcdc714b-savehumanity",
+ "rows_total": 0,
+ "kept_this_process": 0,
+ "deduped_this_process": 0,
+ "flushes": 1,
+ "updated_at": 1798241874.883,
+ "files": {
+  "ticks": "ticks-20261225__8df648316aad.jsonl",
+  "raw_sample": "raw-sample-20261225__73693bf20d3e.jsonl"
+ }
+}
