@@ -1,0 +1,97 @@
+{
+ "fetched_at": 1798290894.3258953,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261225",
+ "sha256": "20f60cdfe6d6d0e717953f51dfb1aa921a92e35f8b432ace496ca6b40a536a34",
+ "games": [
+  {
+   "game_id": "401873141",
+   "date": "2026-12-25",
+   "home": {
+    "team": "Chicago Bears",
+    "abbrev": "CHI",
+    "score": 21,
+    "linescores": [
+     7.0,
+     0.0,
+     7.0,
+     7.0
+    ],
+    "record": "12-3"
+   },
+   "away": {
+    "team": "Green Bay Packers",
+    "abbrev": "GB",
+    "score": 19,
+    "linescores": [
+     0.0,
+     10.0,
+     0.0,
+     9.0
+    ],
+    "record": "8-7"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Green Bay Packers at Chicago Bears"
+  },
+  {
+   "game_id": "401873142",
+   "date": "2026-12-25",
+   "home": {
+    "team": "Denver Broncos",
+    "abbrev": "DEN",
+    "score": 20,
+    "linescores": [
+     3.0,
+     3.0,
+     3.0,
+     11.0
+    ],
+    "record": "11-4"
+   },
+   "away": {
+    "team": "Buffalo Bills",
+    "abbrev": "BUF",
+    "score": 24,
+    "linescores": [
+     3.0,
+     7.0,
+     0.0,
+     14.0
+    ],
+    "record": "13-2"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Buffalo Bills at Denver Broncos"
+  },
+  {
+   "game_id": "401873143",
+   "date": "2026-12-26",
+   "home": {
+    "team": "Seattle Seahawks",
+    "abbrev": "SEA",
+    "score": 20,
+    "linescores": [
+     3.0,
+     7.0,
+     0.0,
+     10.0
+    ],
+    "record": "10-5"
+   },
+   "away": {
+    "team": "Los Angeles Rams",
+    "abbrev": "LAR",
+    "score": 13,
+    "linescores": [
+     7.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "record": "8-7"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Los Angeles Rams at Seattle Seahawks"
+  }
+ ]
+}
