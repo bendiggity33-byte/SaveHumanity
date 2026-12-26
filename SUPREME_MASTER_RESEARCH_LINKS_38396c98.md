@@ -32,7 +32,7 @@ this per-session index links only this session's deliverables.
 - Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/176
 - Pack PR (merged): https://github.com/bendiggity33-byte/SaveHumanity/pull/177 · registry follow-up: https://github.com/bendiggity33-byte/SaveHumanity/pull/178
 - Pack: [`sh_38396c98/`](./sh_38396c98/) — [`README.md`](./sh_38396c98/README.md) · [`src/monitor.py`](./sh_38396c98/src/monitor.py) (dedupe/evaluate/render, 16 tests) · [`tests/test_monitor.py`](./sh_38396c98/tests/test_monitor.py)
-- Generated snapshots (hash-suffixed, self-replacing): [`report/tier-b-rolling-monitor__89ee7d408baf.md`](./sh_38396c98/report/tier-b-rolling-monitor__89ee7d408baf.md) · [`data/monitor/rolling-status__d2d39a7e5a27.json`](./sh_38396c98/data/monitor/rolling-status__d2d39a7e5a27.json)
+- Generated snapshots (hash-suffixed, self-replacing): [`report/tier-b-rolling-monitor__51397baff885.md`](./sh_38396c98/report/tier-b-rolling-monitor__51397baff885.md) · [`data/monitor/rolling-status__4a231fbba9d3.json`](./sh_38396c98/data/monitor/rolling-status__4a231fbba9d3.json)
 - Workflow (daily 13:33 UTC + dispatch): [`.github/workflows/sh-38396c98-tierb-monitor__b2dd9b4698d7.yml`](./.github/workflows/sh-38396c98-tierb-monitor__b2dd9b4698d7.yml)
 - Reads (read-only) the evidence of the sh_9ff923da agreement loop: [`sh_9ff923da/data/agreement/live-agreement__aa11bb52f905.json`](./sh_9ff923da/data/agreement/live-agreement__aa11bb52f905.json)
 - Current live state: `TIER-C` (fail-closed) — 5/40 matched games toward the PROPOSED min_sample; all measured rates 1.0000; policy remains **DRAFT / NOT ACTIVATED** (owner decision, issue #97)
