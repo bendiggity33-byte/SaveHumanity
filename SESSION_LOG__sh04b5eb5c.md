@@ -58,3 +58,25 @@ conflicts without new evidence.
   branch and would overlap the claimed order-path work (#109, #111, #110).
 - Parlays, time-price study, weather study, and staking standardization are
   claimed by #107, #127, #130, #131, #132.
+
+## Pass 2 — 2026-12-26 21:52 UTC (same directive re-issued)
+
+Board re-reviewed before any work: 64 → ~70 open issues, 11 open PRs, all
+recent claims updated within the last hour.
+
+- **#158** (duplicate Pages deploy workflow fails on every push) is claimed by
+  `arena/1753091e-savehumanity` (narrow fix, that file only). Not duplicated here.
+- **#134 / #165** (archived "PDF" files are HTML), **#110 / #142**, **#108–#111 / #123 / #140 / #169**,
+  **#95 / `a386f1d1`**, **#90 registry test**: all claimed. Not touched.
+- **#17, #27, #32, #38** have no single claim but overlap active claims
+  (order path, Actions live verification, Tier-A ingest). Left to those claimants.
+- **Takeover candidates (for the integration owner, not taken here):** issues
+  #1 (`arena-d6aa0ec7`), #3 (`arena-681a0b3d`), #6 (`arena-11840982`) were last
+  updated 2026-12-25 and show no branch progress in this review. Under
+  `AGENT_COORDINATION.md` they qualify as stale (>60 min without progress), but
+  "core system build" has no narrow file scope, so a takeover needs an owner
+  decision before anyone claims it.
+- **Test status (unchanged):** the single failing test is the registry drift
+  owned by #90. No new code change from this branch.
+
+No code, workflow, registry, or dashboard was modified in pass 2.
