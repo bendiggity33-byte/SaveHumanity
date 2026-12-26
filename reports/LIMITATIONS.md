@@ -1,6 +1,6 @@
 # LIMITATIONS & CONNECTED-TOOL REVIEW LOG
 
-_Generated 2026-12-25 23:24:27Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:31:40Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -8,6 +8,20 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 | ID | Area | Issue | Impact | Workaround | Status |
 |---|---|---|---|---|---|
 | 1 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
+| 2 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
+| 3 | pipeline | seed mode uses SYNTHETIC data (fictional players) | provenance gate fails by design; projections only, no bets | run --mode live in GitHub Actions with official sources | open |
+| 4 | sports_data | official NBA stats fetch failed: The read operation timed out | provenance gate will fail; projections only | retry from Actions; check stats.nba.com blocking/headers | open |
+| 5 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 6 | sports_data | official NBA stats fetch failed: The read operation timed out | provenance gate will fail; projections only | retry from Actions; check stats.nba.com blocking/headers | open |
+| 7 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 8 | sports_data | official NBA stats fetch failed: The read operation timed out | provenance gate will fail; projections only | retry from Actions; check stats.nba.com blocking/headers | open |
+| 9 | kalshi | live auth failed: HTTP 429 GET /portfolio/balance: {"error":{"code":"too_many_requests","message":"too many requests"}} | market ingest skipped; sports ingest continues | verify secrets; demo hosts reachable only from Actions egress | open |
+| 10 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 11 | sports_data | official NBA ingest failed: The read operation timed out | provenance gate will fail; projections only | retry from Actions; check stats.nba.com blocking/headers | open |
+| 12 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 13 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 14 | kalshi | market listing truncated at 20 pages | universe incomplete this run | raise max_pages or filter by series | open |
+| 15 | sports_data | partial official ingest errors: ['nba_stats_traditional: The read operation timed out', 'nba_stats_opponent: The read operation timed out', 'nba_stats_advanced: The read operation timed out', 'player stats: The read operation timed out', 'team abbreviations: no TEAM_ABBREVIATION values in official payloads; Kalshi ticker linker will fall back to title matching only', 'scoreboard 2026-12-26: The read operation timed out', 'scoreboard 2026-12-25: The read operation timed out'] | affected feeds stale this cycle; parsed rows still provenance-valid | check stats.nba.com endpoint responses in Actions logs | open |
 
 ## Standing known limits (documented at build time)
 - Sandbox egress allowlist blocks kalshi.com + official sports hosts (TLS reset observed 2026-12-25): live calls run in GitHub Actions; pipeline degrades gracefully offline.
@@ -23,20 +37,3 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - scoreboardV2 team names resolved via TEAM_ID map built from the same run's team-stats pages; if that map misses an expansion/relocated team, the game row stores the numeric ID and simulation skips it (logged), rather than guessing a name.
 - Thirty workflows accumulated from parallel sessions (many overlapping crons committing to the same branch). The canonical savehumanity cycle is .github/workflows/h<hash>__savehumanity_live_cycle.yml; owner consolidation of the rest is flagged here and in Issue #43, not performed unilaterally.
 - Strategy IDs v1 (SH-STRAT-00x without -v2) remain frozen in preregistrations/ledger as history; reports may show both v1 and v2 signals across the transition. Never edit a frozen spec in place — version the ID.
-
-## Session arena/e2f2e383 — 2026-12-25 (verification pass)
-
-Verified in this sandbox (UTC 2026-12-25):
-
-- **Test suite:** `pytest tests/` run in a venv (`pip install pytest pyyaml cryptography`). One test failed before this session: `test_file_registry_parses_is_relative_and_current` because `file_registry.json` was stale versus the tree. Fixed by regenerating with `write_registry(Path('.'))` as the test docstring prescribes. Now passing.
-- **GitHub API / `gh`:** authenticated and working. Recent Actions runs show `arena-11840982 read-only demo auth` = success.
-- **CI failure, not reproduced locally:** the Actions run named `CI — tests (no Kalshi/secrets needed)` concluded failure, and its log could not be downloaded (`gh run view --log-failed` returned an EOF error from the results receiver). Needs manual review of that run's log in the Actions UI.
-- **Kalshi demo API** (`external-api.demo.kalshi.co`, `demo-api.kalshi.co`): **unreachable from this sandbox** (TLS `SSL_ERROR_SYSCALL`). Sandbox egress is limited to github.com, api.github.com, codeload.github.com, registry.npmjs.org, pypi.org, and files.pythonhosted.org. Consequence: no live demo orders, price ticks, or auth checks can run from this session. These must run in GitHub Actions, which has the `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` secrets.
-- **NBA stats (`stats.nba.com`):** also unreachable from the sandbox. Official stats collection must run from Actions, not here.
-- **Secrets:** this session cannot read Actions secret values and does not attempt to. Secret presence is confirmed only by a successful Actions auth-check run.
-
-Open items carried forward (not resolved this session):
-
-1. No new demo trades were placed in this session. A trade requires Kalshi reachability, which this sandbox does not have.
-2. Dozens of duplicate workflow files from parallel sessions remain under `.github/workflows/`. Consolidation needs the repo owner (see the earlier entry in this file).
-3. The `CI — tests` failure above needs a log review.
