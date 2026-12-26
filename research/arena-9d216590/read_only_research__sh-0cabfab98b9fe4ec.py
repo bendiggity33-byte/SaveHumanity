@@ -1434,15 +1434,26 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
                 ["Captures with rows", evidence["coverage"].get("captures_with_rows", 1)],
                 ["Empty captures", evidence["coverage"].get("empty_captures", 0)],
                 ["Distinct capture epochs", evidence["coverage"].get("distinct_capture_epochs", 1)],
-                ["Capture window UTC", evidence.get("capture_window", {})],
+                ["Capture window first UTC", evidence.get("capture_window", {}).get("first_captured_at_utc", "—")],
+                ["Capture window last UTC", evidence.get("capture_window", {}).get("last_captured_at_utc", "—")],
                 ["Listings truncated", evidence["coverage"].get("listings_truncated", 0)],
                 ["Targeted series candidates", len(evidence.get("targeted_series_candidates", []))],
                 ["Orders placed", evidence["orders_placed"]],
                 ["Official sports provenance verified", evidence["official_sports_provenance_verified"]],
             ],
         ),
-        "\n## Portfolio read summary (demo only; raw account state withheld)\n\n",
     ]
+    if evidence.get("capture_metadata"):
+        lines.append("\n### Repeated capture audit\n\n")
+        lines.append(_table(
+            ["Capture", "UTC", "Epoch s", "Markets", "Priced", "Unpriced", "Truncated", "Authenticated", "Errors"],
+            [[
+                item.get("capture"), item.get("captured_at_utc"), item.get("captured_at_epoch_s"),
+                item.get("market_rows"), item.get("priced_markets"), item.get("unpriced_markets"),
+                item.get("listings_truncated"), item.get("authenticated"), item.get("error_count"),
+            ] for item in evidence["capture_metadata"]],
+        ))
+    lines.append("\n## Portfolio read summary (demo only; raw account state withheld)\n\n")
     portfolio = summarize_portfolio(evidence.get("portfolio") or {})
     account_note = "synthetic mock; no account state" if evidence["mode"] == "mock" else "pre-existing account state"
     positions_summary = (

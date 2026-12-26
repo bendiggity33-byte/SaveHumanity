@@ -479,6 +479,8 @@ def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
     assert all(row["n"] == 3 for row in analysis)
     report = research.render_report(evidence)
     assert "Repeated targeted REST tick sample" in report
+    assert "Repeated capture audit" in report
+    assert "Capture window first UTC" in report
     assert "not fetched; no position rows claimed" in report
     assert "not fetched; no resting-order rows claimed" in report
 
