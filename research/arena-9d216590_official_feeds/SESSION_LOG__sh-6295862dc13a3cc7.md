@@ -22,7 +22,9 @@
 
 - Isolated pytest result: **9 passed**.
 - Mock CLI smoke: four sources, eight fictional games, zero errors, zero verified finals, zero orders.
-- First live Actions run `52010238641` succeeded with seven real Tier-B rows (NFL 2, NCAAF 5), zero request errors, and one period-consistent NCAAF final that remained unverified. It exposed scheduled placeholder-zero and data-class wording issues; those were corrected and a fresh live run is pending. No official final or settlement is claimed.
+- First live Actions run `52010238641` succeeded with seven real Tier-B rows (NFL 2, NCAAF 5), zero request errors, and one period-consistent NCAAF final that remained unverified. It exposed scheduled placeholder-zero and data-class wording issues; those were corrected.
+- Final live Actions run `52010355229` succeeded at `2026-12-26T21:21:39.846539Z`: `TIER_B_FEED_LIVE_CAPTURED`, four sources fetched/parsed, seven real Tier-B rows (NFL 2, NCAAF 5), zero request errors, zero verified finals, zero orders, and no write methods. NCAAF game `401874417` is a period-consistent final candidate but remains unverified because ESPN is Tier-B. NCAAMB and NCAWB returned zero rows; this does not prove those leagues have no markets or games. The superseded first artifact set was removed from this branch.
+- Final artifacts: `official_feed_snapshot__sh-10ac657f3b790da0-674dd820ddff8017.json`, `OFFICIAL_FEED_REPORT__sh-10ac657f3b790da0-f316eab33ac3740d.md`, and `official_feed_manifest__sh-10ac657f3b790da0-70ac0e2f0af46c75.json`.
 
 ## Flagged for review / pending
 
