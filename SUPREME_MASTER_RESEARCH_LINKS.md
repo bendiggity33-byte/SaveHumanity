@@ -785,3 +785,24 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - Kalshi demo WebSocket: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
+
+---
+
+## Session sh20e0bddf (2026-12-26) — slate v2 + exits v3 + report integrity
+
+Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/106 · Branch: `arena/20e0bddf-savehumanity`
+
+| Resource | Link |
+|---|---|
+| Session report (audit evidence, counterfactual table, verification) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/SESSION_2026-12-26__sh20e0bddf__SLATE_V2_EXITS_REPORTS.md |
+| Trade analysis (regenerated: MIXED provenance, realized incl. exits) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md |
+| Rankings (realized trades + event types, small-n flagged) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/RANKINGS.md |
+| Weather research (seed-labelled event study; actuals resolver added) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/WEATHER_RESEARCH.md |
+| Dashboard (Trade Analysis price-vs-time sparklines) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/docs/trades.html |
+| Market slate v2 + estimator B / sigma fix | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/market_slate.py |
+| Exits v3 (penny guard, unfilled deferral, status refresh) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/exits.py |
+| Strategy preregistrations incl. SH-STRAT-005 v2 | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/strategies.py |
+| Reports (provenance banner, realized accounting) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/reports.py |
+| Tests (12 new regressions) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/test_slate_v2_exits_reports__sh20e0bddf.py |
+| Limitations L18–L20 (geo-block 403, seed weather, fleet push race) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/LIMITATIONS_AND_FLAGGED_REVIEW.md |
+| Suggestions S16–S20 (tested → implemented) | https://github.com/bendiggity33-byte/SaveHumanity/blob/main/SUGGESTIONS_AND_CHANGES.md |

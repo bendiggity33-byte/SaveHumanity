@@ -45,3 +45,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Issue | Session | Scope | Status |
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
+
+## Session arena/20e0bddf-savehumanity (2026-12-26)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#106](https://github.com/bendiggity33-byte/SaveHumanity/issues/106) | arena/20e0bddf-savehumanity | Market-slate v2 (independent estimator B + sigma fix, preregistered), exits v3 (penny guard + unfilled deferral), report provenance/realized fixes, dashboard sparklines, collector retry, weather actuals, live Actions auth/collect verification, reports/registry/master-links regeneration | in progress → needs-review on PR |
