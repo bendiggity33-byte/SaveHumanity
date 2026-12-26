@@ -1,6 +1,6 @@
 # OPEN QUESTIONS — ANSWERING THESE MOST INCREASES PERFORMANCE
 
-_Generated 2026-12-26 00:16:43Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-25 23:59:48Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -27,14 +27,8 @@ Each question ships with the exact test already instrumented in this codebase (n
    - How to test: Track forward win% for flagged teams; if no reversion, widen band only via pre-registered strategy v2.
 11. **9-of-10 legs: is last-10 hit rate persistent or noise (multiple testing)?**
    - How to test: Permutation test across all players; apply Bonferroni/BH before any parlay promotion.
-12. **SH-STRAT-005 prices every slate event neutral-venue (HCA=0): how much EV does that assumption cost?**
-   - How to test: Once an official schedule pins the venue for a slate event, re-simulate the same margins with the cfg-pinned HCA and compare gate pass-rate, EV and realised log-loss on identical demo quotes.
-13. **Are the market-slate club codes (Tier-B ESPN) sufficient, or do ambiguous splits hide edge?**
-   - How to test: build_market_slate() reports reasons {'club codes ambiguous or unknown', 'no sourced club-code map for league'} per cycle; a league-official abbreviation feed should drive both counters to 0.
-14. **Does a Tier-B-ratings model edge survive out-of-sample against Kalshi closing prices?**
-   - How to test: Score every SH-STRAT-005 BET with evaluate_predictions() at close_time; promote only if model log-loss stays below the market's on held-out slate events.
-15. **Fee assumption: is 7% on p(1-p) accurate vs actual Kalshi fills?**
+12. **Fee assumption: is 7% on p(1-p) accurate vs actual Kalshi fills?**
    - How to test: Compare predicted vs realized fees on demo fills; refit fee_rate from fill data.
 
 ## Data-driven prompts from current DB
-- Signals logged: 72. Settled trades: 0. Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
+- Signals logged: 64. Settled trades: 0. Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
