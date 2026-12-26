@@ -91,7 +91,9 @@ New disagreement range **0.004–0.052** (sanity: ≤ AGREEMENT threshold 0.15).
   collect run 52010688607: cycle+auth ✓ but artifact push ✗ ×8 → root-caused
   to the 100MiB GitHub file limit (DB at 99.76MiB, ticks 98.4% duplicates).
   Fixed by tick dedupe/prune/compaction (104.6MB→13.0MB; trades/signals/
-  ledger counts unchanged, chain OK) and collect re-dispatched (see PR).
+  ledger counts unchanged, chain OK) and collect re-dispatched: run 52011863321 **success** in 55s — markets
+  26,227→30,227 re-ingested live, ticks recording with dedupe, artifacts
+  committed first attempt, DB 14.8MB, trades unchanged (10).
   No real-money path exists in code (`ALLOW_REAL_MONEY=False`, demo hosts only).
 
 ## Flagged for review (no silent fixes)
