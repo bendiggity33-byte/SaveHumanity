@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-26T21:17:00.920594+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'}; ESPN = {'ok': False, 'error': 'URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'}
+Generated 2026-12-26T22:45:51.934411+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXMVEONEMISS-S20267URJFGONEYOJ7JWM-AL4JZBFDE'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -8,14 +8,14 @@ Generated 2026-12-26T21:17:00.920594+00:00 · demo only · live-refresh probe: K
 | live_gate_evals | 27 |
 | sim_results | 27 |
 | backtest_evals | 26 |
-| ledger_records | 31 |
-| live_trades | 15 |
+| ledger_records | 33 |
+| live_trades | 16 |
 | live_settled | 1 |
 | backtest_trades | 12 |
 | finals_rows | 34 |
 | jump_events | 4 |
 
-Ledger chain audit: {'ok': True, 'records': 31, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 886.7, 'realized_pnl_usd': -2.39, 'open_positions': 14, 'win_rate': 0.0, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 33, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 879.75, 'realized_pnl_usd': -2.39, 'open_positions': 15, 'win_rate': 0.0, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -37,21 +37,21 @@ Ledger chain audit: {'ok': True, 'records': 31, 'linkage_breaks': [], 'method': 
 Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
-- disagreement on live slate: {'n': 27, 'mean': 0.1859, 'median': 0.1756, 'frac_over_0.10_gate': 0.7407, 'corr_disagreement_vs_abs_blend_minus_market': 0.1447}
-- estimator means: {'A': 0.587, 'B': 0.4978, 'mc_se_mean': 0.005813}
+- disagreement on live slate: {'n': 27, 'mean': 0.1981, 'median': 0.1806, 'frac_over_0.10_gate': 0.7407, 'corr_disagreement_vs_abs_blend_minus_market': 0.0533}
+- estimator means: {'A': 0.587, 'B': 0.483, 'mc_se_mean': 0.005803}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
 |---|---|---|---|---|---|
 | data_freshness_provenance | 53 | 0.5094 | None | None | 0 |
-| estimator_agreement | 53 | 0.283 | None | None | 0 |
-| expected_value_edge | 53 | 0.434 | None | None | 0 |
+| estimator_agreement | 53 | 0.3019 | None | None | 0 |
+| expected_value_edge | 53 | 0.4717 | None | None | 0 |
 | injury_certainty | 53 | 0.8491 | None | None | 0 |
 | luck_band | 53 | 0.4717 | None | None | 0 |
-| market_liquidity | 53 | 0.3774 | None | None | 0 |
+| market_liquidity | 53 | 0.3585 | None | None | 0 |
 | preregistration_ledger | 53 | 1.0 | None | None | 0 |
 | rest_travel_sanity | 53 | 1.0 | None | None | 0 |
-| risk_reward | 53 | 0.4717 | None | None | 0 |
+| risk_reward | 53 | 0.4906 | None | None | 0 |
 | simulation_convergence | 53 | 1.0 | None | None | 0 |
 
 Live gate evaluations lack joined official outcomes for most events; win-rate columns populate only where a settlement joins. Backtest (replay) evaluations are counted in pass rates and labelled replay in the report.
@@ -100,7 +100,7 @@ Rows scanned 240284 · tickers 4677 · mean corr(t,p) -0.1289 · mean |corr| 0.3
 | KXNFLRECYDS-26DEC25LARSEA-SEAABARNER88-15 | 79 | 1.37 | 0.8 | 0.45 | -0.35 | -0.9968 | 0.1515 | 2 |
 | KXT20MATCH-26DEC260700BLUSTRFORT-BLUSTR | 66 | 0.97 | 0.5549999999999999 | 0.015 | -0.54 | -0.9965 | 0.181 | 2 |
 
-Seed series (simulated_seed labelled): {'source': 'simulated_seed', 'note': 'Price-vs-time seed paths generated deterministically from the seeded market prices so the time/price analytics and jump detector have input offline. Every row is labelled simulated_seed. Live runs replace this with real Kalshi demo orderbook snapshots from the WebSocket feed.', 'seed_fallback': True}
+Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798323273.7267413}
 
 ## >=$0.10 jumps — news attribution sources
 - [ESPN official scoreboard/news](https://www.espn.com/nba/)
@@ -184,6 +184,11 @@ Jump events on file: 4 (see data/hca571eda900__jump_events.json)
 ### ESPN-401910188 · NBA · KXNBAGAME-26DEC26CHAATL-CHA · price $0.335 · model None · gates 9/10 · Low · contracts 6 · outcome open · PnL None
 - Entry: Buy YES on CHA at $0.34: model 0.244 (home 0.756) vs market 0.351 after fees (EV -0.107); estimators A=0.719 B=0.793, disagreement 0.074; luck_z +0.32; 0.25 unit (Low confidence); pick hash 108d11f7d47fd3d0 published before tip.
 - Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.074, EV=-0.107, luck_z=+0.32
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+
+### ESPN-401874419 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC26ILLUNC-UNC · price $0.435 · model None · gates 8/10 · Low · contracts 5 · outcome open · PnL None
+- Entry: Buy YES on UNC at $0.43: model 0.591 (home 0.591) vs market 0.452 after fees (EV +0.139); estimators A=0.717 B=0.466, disagreement 0.250; luck_z +2.24; 0.25 unit (Low confidence); pick hash 6a54e5d9ac8d22fb published before tip.
+- Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.250, EV=+0.139, luck_z=+2.24
 - Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
 
 ## Questions that would significantly increase performance
