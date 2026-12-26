@@ -79,3 +79,11 @@ The audit log lists these resting orders. They are not in the `trades` table (0 
 - GitHub will not dispatch a new workflow file until it is on the default branch. Workflows added on this branch can only be run by adding steps to existing workflows.
 - `gh run view --log` and artifact downloads fail with EOF from the results receiver. Run status and step conclusions are still available through the API, but log text is not.
 - Kalshi global open-market listing hits the 20-page cap every run (logged). Sports games are covered by per-series fetches (`KXNBAGAME`, `KXNFLGAME`, and others).
+
+## Session arena/e2f2e383 — 2026-12-26 (second pass)
+
+- **Official NBA CDN is blocked from Actions.** `cdn.nba.com` schedule and today's-scoreboard JSON both return HTTP 403 (response in 24–145 ms). This is an explicit block, not a timeout. Requests were not disguised to get past it. `stats.nba.com` (scoreboard, leaguedash, leaguestandings) still times out. Evidence: `data/h7e0d2c9a441__source_probe.json`, claim issue #168, comment on #105. Result: no Tier-A official source is currently reachable, so the provenance gate blocks bets.
+- **GitHub Projects (v2) unavailable.** `createProjectV2` returns `Resource not accessible by integration`. The token lacks the `project` scope, and this `gh` has no `project` subcommand. GitHub Issues remain the coordination board (see `AGENT_COORDINATION.md`). Connector limitation, not resolved here. Owner action: add `project` scope to the GH token, or accept Issues as the board.
+- **Geo-403 conflict (issue #110).** Issue #110 reports Kalshi sports trading blocked from the Actions runner in Washington. This session's Actions runs showed Kalshi market listing returning HTTP 200 (200 markets), and a demo order at 1 contract at $0.01 was accepted. Likely runner-region dependent. Recommend logging the runner region per run. Evidence comment posted on #110.
+- **Provenance policy decision still open (issue #97).** Under Tier-A only, the pipeline makes 0 bets from Actions. Owner decision needed. This session did not change the policy.
+- **Source probe fixed to be read-only.** Order POST probes were removed earlier this session; the probe now only issues GET requests and the hygiene step (dry-run by default).
