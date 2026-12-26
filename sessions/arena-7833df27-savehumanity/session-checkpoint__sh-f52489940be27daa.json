@@ -1,0 +1,149 @@
+{
+  "auth_check": {
+    "conclusion": "success",
+    "note": "Read-only signed probe (GET exchange/status + portfolio/balance). Job-log download blocked by sandbox egress; exact balance payload unverified here; no orders placed by this session.",
+    "run_id": 52011734729,
+    "step_conclusion": "success",
+    "workflow": "kalshi-auth-check (READ-ONLY)"
+  },
+  "env": {
+    "platform": "linux",
+    "python": "3.11.2"
+  },
+  "gates": {
+    "rows": 1770,
+    "table": [
+      {
+        "gate_name": "AGREEMENT",
+        "n": 177,
+        "passed": 118
+      },
+      {
+        "gate_name": "CONCENTRATION",
+        "n": 177,
+        "passed": 177
+      },
+      {
+        "gate_name": "EDGE_EV",
+        "n": 177,
+        "passed": 53
+      },
+      {
+        "gate_name": "EDGE_VS_MARKET",
+        "n": 89,
+        "passed": 67
+      },
+      {
+        "gate_name": "EVENT_INTEGRITY",
+        "n": 89,
+        "passed": 89
+      },
+      {
+        "gate_name": "FRESHNESS",
+        "n": 177,
+        "passed": 160
+      },
+      {
+        "gate_name": "INJURY_RISK",
+        "n": 88,
+        "passed": 88
+      },
+      {
+        "gate_name": "LIQUIDITY",
+        "n": 177,
+        "passed": 83
+      },
+      {
+        "gate_name": "LUCK_BAND",
+        "n": 88,
+        "passed": 88
+      },
+      {
+        "gate_name": "PROVENANCE",
+        "n": 177,
+        "passed": 89
+      },
+      {
+        "gate_name": "RISK_LIMITS",
+        "n": 177,
+        "passed": 42
+      },
+      {
+        "gate_name": "SAMPLE_MC",
+        "n": 177,
+        "passed": 177
+      }
+    ]
+  },
+  "generated_at": 1798321124.8625422,
+  "generated_at_utc": "2026-12-26T21:38:44Z",
+  "ingestions": [
+    {
+      "n": 34,
+      "source": "kalshi_demo"
+    },
+    {
+      "n": 8,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "n": 4,
+      "source": "official.nba.com"
+    },
+    {
+      "n": 3,
+      "source": "site.api.espn.com"
+    }
+  ],
+  "ledger": {
+    "entries": 596,
+    "ok": true
+  },
+  "limitations_logged": 74,
+  "portfolio_snapshots": {
+    "hi": 1000.0,
+    "lo": 1000.0,
+    "n": 11
+  },
+  "preregistrations": [
+    "SH-STRAT-001-fullgame-dual-estimator",
+    "SH-STRAT-001-fullgame-dual-estimator-v2",
+    "SH-STRAT-002-player-prop-edge-z",
+    "SH-STRAT-002-player-prop-edge-z-v2",
+    "SH-STRAT-003-parlay-rho-9of10",
+    "SH-STRAT-003-parlay-rho-9of10-v2",
+    "SH-STRAT-004-weather-revision-drift",
+    "SH-STRAT-004-weather-revision-drift-v2",
+    "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+  ],
+  "price_moves": {
+    "jumps_ge_0_10": 4231,
+    "total": 4231,
+    "with_news_link": 21
+  },
+  "registry_file_count": 1295,
+  "session_id": "arena/7833df27-savehumanity",
+  "signals": {
+    "bet": 12,
+    "reject": 165,
+    "total": 177
+  },
+  "source_db": "data/savehumanity.db",
+  "source_db_sha256": "586cd7a53d8d644aa9ad6da33f5cf15dd5ac6526d27cf7c8e875821e531908f4",
+  "stake_check": {
+    "bet_signals": 12,
+    "ev_max": 0.23937799999999998,
+    "ev_min": 0.035317000000000015,
+    "low_unit_count": 12,
+    "medium_or_high_unit_count": 0,
+    "note": "all BET signals staked at the Low tier (0.25 units) per the 1-unit confidence system; see reports/RANKINGS.md for the shared stand."
+  },
+  "suggestions": 11,
+  "trades": {
+    "closed": 1,
+    "pnl_usd": -1.25,
+    "resting": 9,
+    "total": 10
+  },
+  "weather_revisions": 12
+}
