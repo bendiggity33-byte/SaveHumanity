@@ -23,6 +23,32 @@ UA = {"User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"),
       "Accept": "application/json, text/plain, */*"}
 
+# Probe v2 (2026-12-26): v1 got HTTP 403 on every candidate from Actions
+# egress. Try full-browser header variants before concluding the CDN is
+# bot-walled for datacenter IPs: (B) stats.nba.com-style headers with
+# Referer/Origin/x-nba-stats-token, (C) browser Sec-Fetch set.
+HEADER_VARIANTS = {
+    "B_stats_style": {
+        **UA,
+        "Accept-Language": "en-US,en;q=0.9",
+        "Origin": "https://www.nba.com",
+        "Referer": "https://www.nba.com/stats/",
+        "x-nba-stats-token": "true",
+        "Connection": "keep-alive",
+    },
+    "C_browser": {
+        **UA,
+        "Accept": ("text/html,application/xhtml+xml,application/xml;q=0.9,"
+                   "image/avif,image/webp,*/*;q=0.8"),
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.nba.com/",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-site",
+        "sec-ch-ua": '"Chromium";v="124", "Google Chrome";v="124"',
+    },
+}
+
 CDN = "https://cdn.nba.com/static/json"
 
 
