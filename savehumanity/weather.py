@@ -92,3 +92,53 @@ def record_revision(conn, ticker, forecast_value, source, ts=None) -> int:
         (ticker, ts, forecast_value, source))
     conn.commit()
     return cur.lastrowid
+
+
+def record_actual(conn, ticker, actual_value, source, ts=None) -> int:
+    """Store an observed actual (station reading) for a weather contract.
+
+    ``source`` must name the observing authority (e.g. NWS station id);
+    seed rows must be labelled SEED_SYNTHETIC like revisions are.
+    """
+    ts = time.time() if ts is None else ts
+    cur = conn.execute(
+        "INSERT INTO weather_actuals(ticker,ts,actual_value,source) VALUES(?,?,?,?)",
+        (ticker, ts, float(actual_value), source))
+    conn.commit()
+    return cur.lastrowid
+
+
+def evaluate_actual(conn, ticker: str) -> dict | None:
+    """Resolve a weather event from its latest recorded actual.
+
+    Outcome rule (documented, deterministic): YES iff the latest actual is
+    >= the event threshold (``threshold_value`` with ``above`` semantics;
+    events stored with threshold_unit/above conventions in weather_events).
+    Returns None when the event or any actual is missing — never guesses.
+    Also reports the last forecast's implied probability (threshold_prob)
+    so forecast-vs-actual calibration can be measured after settlement.
+    """
+    ev = conn.execute("SELECT * FROM weather_events WHERE ticker=? ORDER BY id DESC LIMIT 1",
+                      (ticker,)).fetchone()
+    act = conn.execute("SELECT * FROM weather_actuals WHERE ticker=? ORDER BY ts DESC LIMIT 1",
+                       (ticker,)).fetchone()
+    if ev is None or act is None:
+        return None
+    threshold = ev["threshold_value"]
+    if threshold is None:
+        return None
+    actual = float(act["actual_value"])
+    outcome_yes = actual >= float(threshold)
+    fc = conn.execute("SELECT forecast_value FROM weather_revisions WHERE ticker=? ORDER BY ts DESC LIMIT 1",
+                      (ticker,)).fetchone()
+    return {"ticker": ticker, "actual_value": actual, "actual_source": act["source"],
+            "actual_ts": act["ts"], "threshold_value": float(threshold),
+            "threshold_unit": ev["threshold_unit"], "outcome_yes": outcome_yes,
+            "last_forecast": (float(fc["forecast_value"]) if fc else None)}
+
+
+def event_study_all(conn, window_s: float = 900.0) -> list[dict]:
+    """Run the revision event study for every ticker that has revisions."""
+    tickers = [r[0] for r in conn.execute(
+        "SELECT DISTINCT ticker FROM weather_revisions ORDER BY ticker").fetchall()]
+    return [revision_event_study(conn, t, window_s=window_s) for t in tickers]

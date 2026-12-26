@@ -46,6 +46,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
 
+## Session arena/20e0bddf-savehumanity (2026-12-26)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#106](https://github.com/bendiggity33-byte/SaveHumanity/issues/106) | arena/20e0bddf-savehumanity | Market-slate v2 (independent estimator B + sigma fix, preregistered), exits v3 (penny guard + unfilled deferral), report provenance/realized fixes, dashboard sparklines, collector retry, weather actuals, live Actions auth/collect verification, reports/registry/master-links regeneration | in progress → needs-review on PR |
 ## Session arena/3907b619 (2026-12-26, claim #103)
 - Scope: read-only deep analysis (gate ablation, Wilson-CI rankings, calibration, time-price), evidence-based Kalshi category-prefix extension, LIQUIDITY float-epsilon fix, registry regeneration, live read-only auth-check dispatch.
 - Files: `savehumanity/{config,validation,deep_analysis}.py`, `tests/test_deep_analysis__sh3907b619.py`, `reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md`, `data/deep_analysis__sh3907b619__payload.json`, `file_registry.json`, this board + limitations/suggestions/master-links appends.
@@ -56,6 +60,15 @@ project scope is available, coordination runs on **Issues** with these labels:
 |----|------|--------|-------|-------|
 | T-e7bad6cb | Deep analysis: calibration, gate ablation, ROI rankings, 1-unit staking standardization, real-tick time-price, every-trade report, dashboard, demo markets snapshot, auth-first workflow, tests, registry fix | done | arena/e7bad6cb-savehumanity | src/sh_e7bad6cb__deep_analysis.py, reports/sh_e7bad6cb__*, dashboard/sh_e7bad6cb__*, data/sh_e7bad6cb__*, tests/sh_e7bad6cb__*, .github/workflows/sh_e7bad6cb__daily_cycle.yml |
 
+## Session arena/c57367ad-savehumanity (sh_c57367ad, 2026-12-26)
+| Field | Value |
+|---|---|
+| Issue | self-claimed in-repo (no `status:in-progress` conflict found for c57367ad scope) |
+| Session | arena/c57367ad-savehumanity (sh_c57367ad) |
+| Scope | Max-execution engine: 10-gate >=8/10 session rule (hard G02+G10), 1-unit tiers, walk-forward replays on 240k-row demo archive, calibration, parlay copula-vs-naive, preregistration + tamper-evident ledger, split dashboard, Actions auth-first cycle |
+| Files | `savehumanity/maxexec_c57367ad.py`, `tests/test_maxexec_c57367ad.py`, `.github/workflows/sh_c57367ad_daily_cycle.yml`, `strategies/prereg_sh_c57367ad_sim_edge_1unit.json`, `data/sh_c57367ad_{ledger.jsonl,trades.jsonl,run_summary.json}`, `reports/sh_c57367ad_*.md`, `dashboard/sh_c57367ad_index.html`, `docs/sh_c57367ad_LIMITATIONS_AND_FLAGGED_REVIEW.md` |
+| Dependencies | Canonical `savehumanity/{gates,staking,estimators,simulation,config,kalshi_client,signing}.py` (read-only reuse, untouched) |
+| Status | needs-review on PR; live demo POSTs pending owner secrets (`KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`) — logged, not blocking research |
 ## Session arena/76c8e7e5-savehumanity (2026-12-25, claims #88 + #71)
 - Scope: canonical `savehumanity/` only. Consolidated 6 canonical-package scheduled workflows into
   `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml`
@@ -76,3 +89,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Issue | Session | Scope | Status |
 |---|---|---|---|
 | [#165](https://github.com/bendiggity33-byte/SaveHumanity/issues/165) | arena/909f6a0c-savehumanity | DEFECT #134 canonical fix: injury PDF resolver + %PDF validation + honest HTML storage | in progress → needs-review on PR |
+
+## Session arena/4590afe6 (2026-12-26, claim #136)
+- Scope: integration verification pass — full suite baseline, seed E2E, live-source probes, DB price×time slate snapshot for 2026-12-26, read-only defect reproduction for #108–#111 (owner #123), dashboard link check, registry + master-links regeneration.
+- Files: `scripts/daily_slate_snapshot__sh4590afe6.py`, `reports/{DAILY_SLATE_2026-12-26,INTEGRATION_VERIFICATION_2026-12-26}__sh4590afe6.md`, `tests/test_integration_verification__sh4590afe6.py`, `SESSION_LOG__sh4590afe6.md`, `PROJECT_BOARD.md`, regenerated `file_registry.json` + `SUPREME_MASTER_RESEARCH_LINKS.md`.
+- Status: needs-review on PR (#145). Canonical shared code untouched by this session.

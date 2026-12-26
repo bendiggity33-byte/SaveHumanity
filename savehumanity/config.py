@@ -31,6 +31,12 @@ class Config:
     bankroll_usd: float = 1000.0  # demo bankroll baseline; overwritten from API when live
     unit_fraction: float = 0.01  # 1 unit = 1% of bankroll
     max_units_per_trade: float = 1.0  # standardized cap: one unit maximum per event
+    # Hard contract-count cap (#109: a 3,000-contract TRADE at $0.005 was
+    # logged by a legacy branch-local system). Dollar risk per unit is
+    # already capped by floor(units*unit_usd/price), but at penny prices
+    # that formula alone yields absurd contract counts; this cap binds
+    # below ~2c at the default $10 unit and never affects normal prices.
+    max_contracts_per_trade: int = 500
     tier_high_units: float = 1.0
     tier_medium_units: float = 0.5
     tier_low_units: float = 0.25
@@ -42,6 +48,12 @@ class Config:
     # exit discipline (pre-registered in v2 specs; see exits.py). Evaluated
     # every cycle for every open position; first matching rule wins.
     exit_hard_stop_fraction: float = 0.50   # held-side price <= 50% of entry -> EXIT
+    # v3 amendment (session sh20e0bddf, evidence: trade 1 exited $0.02->$0.01
+    # for -$1.25 while EV_now was still +$0.250): the percentage hard stop
+    # additionally requires an absolute adverse move of at least this many
+    # dollars, so one-cent penny noise can never force an exit by itself.
+    # Applies only to sub-$0.10 entries in practice (50% of >=$0.10 is >=$0.05).
+    exit_hard_stop_min_adverse_usd: float = 0.05
     exit_stop_loss_usd: float = 0.10        # adverse move >= $0.10 (same threshold as jump alerts) -> EXIT
     exit_take_profit_usd: float = 0.30      # favorable move >= $0.30 -> EXIT (lock in; re-entry must re-pass gates)
     exit_take_profit_price: float = 0.90    # held-side price >= $0.90 -> EXIT regardless of entry
