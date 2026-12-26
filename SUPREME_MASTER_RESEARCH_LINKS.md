@@ -786,6 +786,22 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
 
+---
+
+## Session arena/3907b619-savehumanity (2026-12-26, claim #103)
+
+| Resource | What it is |
+|---|---|
+| [reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md) | Read-only deep analysis of the live DB snapshot: gate ablation (RISK_LIMITS 135 failures all units=0; LIQUIDITY float artifact x44), near-miss cohort (105), Wilson-CI rankings, calibration INSUFFICIENT_DATA (0 settled), time x price buckets over 640,941 ticks, category coverage 40.76% -> 1.15% Other, 8 data-driven open questions. |
+| [data/deep_analysis__sh3907b619__payload.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/data/deep_analysis__sh3907b619__payload.json) | Machine-readable payload behind the report (regenerate: `python -m savehumanity.deep_analysis`). |
+| [savehumanity/deep_analysis.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/savehumanity/deep_analysis.py) | Read-only analysis module (DB opened `mode=ro`); CLI regenerates report + payload. |
+| [savehumanity/config.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/savehumanity/config.py) | Category-prefix extension (title-verified against ingested demo markets): Crypto (XRP/SOL/BNB/HYPE/DOGE/SHIBA/LEAD15M), Perps/Futures, Politics, Weather (rain/ERCOT), Commodities (WTI/diesel/gas), Economics chokepoints, Culture, Mentions, Tech/Science, Multivariate (MVE), NHL, Soccer, Esports, Intl Basketball/Hockey, Tennis, Cricket, Baseball. |
+| [savehumanity/validation.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/savehumanity/validation.py) | LIQUIDITY 1e-9 epsilon fix (cent-spread float artifact) in both evaluators. |
+| [tests/test_deep_analysis__sh3907b619.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/tests/test_deep_analysis__sh3907b619.py) | 5 tests: category evidence cases + league regressions, epsilon pass/fail both evaluators, fixture-DB analysis, CLI read-only hash check. |
+| [SUGGESTIONS_AND_CHANGES.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/SUGGESTIONS_AND_CHANGES.md) | S16-S19 appended (epsilon implemented; RISK_LIMITS semantics queued behind pre-registration; category coverage implemented; deep_analysis as standing step). |
+| [LIMITATIONS_AND_FLAGGED_REVIEW.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/3907b619-savehumanity/LIMITATIONS_AND_FLAGGED_REVIEW.md) | S18-S22 appended (gates.py twin float bug flagged for #95; RISK_LIMITS attribution; category self-heal; empty-book ticks; zero settled trades). |
+| Dashboard (published from `main`) | https://bendiggity33-byte.github.io/SaveHumanity/ — Pages workflow active (verified /pages API 2026-12-26); this session verified projection/bet surface separation locally against a DB copy. |
+
 ## sh_e7bad6cb session (2026-12-26, branch arena/e7bad6cb-savehumanity)
 
 | Resource | What it is |
