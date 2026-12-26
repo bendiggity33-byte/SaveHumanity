@@ -38,5 +38,25 @@
    "official": false,
    "note": "ESPN fallback (NBA official feed 403) \u2014 projections only, never settlement"
   }
+ },
+ {
+  "game_id": "ESPN-401910187",
+  "league": "NBA",
+  "date_iso": "2026-12-26T18:00Z",
+  "home_team": "WSH",
+  "away_team": "POR",
+  "home_score": 123,
+  "away_score": 113,
+  "home_periods": [],
+  "away_periods": [],
+  "verified": false,
+  "provenance": {
+   "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261226",
+   "retrieved_at": "2026-12-26T21:19:07Z",
+   "sha256": "eaca84959a68401e3f0d85c8508f4d75a8f48026ed1879ffcc1c934bf0de88b0",
+   "http_status": 200,
+   "official": false,
+   "note": "ESPN fallback (NBA official feed 403) \u2014 projections only, never settlement"
+  }
  }
 ]

@@ -1,15 +1,9 @@
-head=b9a4747
+head=37621c2
  M sh_3c53ee4a/data/official/results_feed.json
  M sh_3c53ee4a/data/runtime/commitback_status.txt
  M sh_3c53ee4a/data/runtime/findings.json
- M sh_3c53ee4a/data/weather/model_probs.jsonl
- M sh_3c53ee4a/data/weather/snapshots/nws-chicago.json
- M sh_3c53ee4a/data/weather/snapshots/nws-los-angeles.json
- M sh_3c53ee4a/data/weather/snapshots/nws-miami.json
- M sh_3c53ee4a/data/weather/snapshots/nws-new-york.json
  M sh_3c53ee4a/site/data/bets.json
  M sh_3c53ee4a/site/data/projection.json
  M sh_3c53ee4a/site/data/trades.json
-?? sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-346db64e7df028fc.md
-?? sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-3de114d5bce6076a.md
-?? sh_3c53ee4a/reports/weather-track__sh3c53ee4a-71386778e10730af.md
+?? sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-1805c1e21c365225.md
+?? sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-afe60b3425913ecf.md
