@@ -19,15 +19,31 @@ def parse_close_ts(close_time: str | None) -> float | None:
         return None
 
 
+def live_book_mid(yes_bid, yes_ask) -> float | None:
+    """Mid price ONLY when the book is genuinely two-sided.
+
+    Kalshi reports an empty/absent book as bid 0 / ask 0 or bid 0 / ask 100 (cents).
+    Averaging those gives $0.000 or $0.500 — prices that never traded and that made
+    the stored price series meaningless (98.7% of ticks in the 2026-12-25 audit).
+    A quote is live only when 0 < bid <= ask < 1.
+    """
+    if yes_bid is None or yes_ask is None:
+        return None
+    b, a = float(yes_bid), float(yes_ask)
+    if b <= 0.0 or a >= 1.0 or b > a:
+        return None
+    return round((b + a) / 2.0, 4)
+
+
+def is_live_book(yes_bid, yes_ask) -> bool:
+    return live_book_mid(yes_bid, yes_ask) is not None
+
+
 def record_tick(conn, ticker: str, *, yes_bid=None, yes_ask=None, last_price=None,
                 close_time=None, source="kalshi_demo", ts: float | None = None) -> dict:
     ts = time.time() if ts is None else ts
-    mid = None
-    if yes_bid is not None and yes_ask is not None:
-        mid = (float(yes_bid) + float(yes_ask)) / 200.0 if max(yes_bid, yes_ask) > 1 else (yes_bid + yes_ask) / 2
-        # Kalshi API cents -> dollars handled by caller; here accept dollars.
-        mid = (float(yes_bid) + float(yes_ask)) / 2.0
-    last = float(last_price) if last_price is not None else mid
+    mid = live_book_mid(yes_bid, yes_ask)
+    last = float(last_price) if last_price is not None and float(last_price) > 0 else mid
     close_ts = parse_close_ts(close_time)
     secs = (close_ts - ts) if close_ts else None
     conn.execute(
@@ -38,52 +54,241 @@ def record_tick(conn, ticker: str, *, yes_bid=None, yes_ask=None, last_price=Non
     return {"ticker": ticker, "ts": ts, "seconds_to_close": secs, "yes_mid": mid, "last_price": last}
 
 
+def _has_live_book(row) -> bool:
+    """A stored tick is usable as a price only if its own book was two-sided.
+
+    Rows written before the 2026-12-25 fix can carry yes_mid=0.5 from a 0/100 book;
+    those must never act as a baseline even though a number is present. When no book
+    columns were recorded at all (unit tests, imported series) the stored price is
+    accepted, because there is nothing to contradict it.
+    """
+    b, a = row["yes_bid"], row["yes_ask"]
+    if b is None and a is None:
+        return True
+    return live_book_mid(b, a) is not None
+
+
+def _tick_price(row) -> float | None:
+    p = row["yes_mid"] if row["yes_mid"] is not None else row["last_price"]
+    return None if p is None else float(p)
+
+
+def classify_move(conn, ticker: str, from_price: float, to_price: float, ts: float,
+                  *, min_baseline_age_s: float = 600.0,
+                  zero_book_eps: float = 0.005,
+                  young_series_max_ticks: int = 3) -> tuple[str, str]:
+    """Classify a logged move as REAL_MOVE or a first-quote artifact.
+
+    Root cause this guards against (found 2026-12-25 in the live DB): 219 of 240
+    logged ">= $0.10 moves" started from from_price=0.0, i.e. the very first tick
+    of a freshly listed market where the book is empty (no bid, no ask -> mid 0.0).
+    When the book fills a few minutes later the series "jumps" to ~0.50. That is
+    a listing artifact, not a news-driven repricing. A second artifact class is a
+    move measured from the first ever tick of a series with <= 3 ticks, where the
+    baseline is simply "the first observation" rather than an established price.
+    """
+    if from_price <= zero_book_eps:
+        return "OPEN_BOOK_ARTIFACT", "reference quote is an empty book (no bid/ask)"
+    hist = conn.execute(
+        "SELECT ts, yes_mid, last_price FROM price_ticks WHERE ticker=? ORDER BY ts", (ticker,)
+    ).fetchall()
+    if not hist:
+        return "NO_HISTORY", "no ticks stored for this ticker"
+    first_price = _tick_price(hist[0])
+    before = [h for h in hist if h["ts"] <= ts]
+    span = ts - float(hist[0]["ts"] or 0.0)
+    if span < min_baseline_age_s:
+        return "WARMUP", f"series younger than {min_baseline_age_s:.0f}s at move time"
+    if (len(hist) <= young_series_max_ticks and span < 2 * min_baseline_age_s
+            and first_price is not None and abs(first_price - from_price) < 1e-9):
+        # we watched the whole series appear inside a 20-minute window: that is
+        # an opening book, not a market repricing
+        return "YOUNG_SERIES", f"baseline is first tick of a {len(hist)}-tick series spanning {span:.0f}s"
+    if len(before) <= 1:
+        return "NO_BASELINE", "baseline precedes an established price series"
+    return "REAL_MOVE", "baseline is an established live quote"
+
+
 def detect_moves(conn, *, threshold_usd: float = 0.10, lookback_s: float = 3600.0,
-                 news_fetcher=None) -> list[dict]:
+                 news_fetcher=None, min_baseline_age_s: float = 600.0,
+                 zero_book_eps: float = 0.005, log_artifacts: bool = False,
+                 diag: dict | None = None) -> list[dict]:
     """Compare latest tick per ticker vs the tick closest to lookback_s ago;
-    flag moves >= threshold and attach news links (or PENDING status)."""
+    flag moves >= threshold and attach news links (or PENDING status).
+
+    Artifact suppression (added 2026-12-25): a move is only logged when its
+    baseline is an established live quote (see classify_move). First-quote and
+    empty-book jumps are counted in `diag` instead of being logged as market
+    events, so the >= $0.10 feed and its news attribution stay truthful.
+    Pass log_artifacts=True to persist them anyway (audit/debug runs only).
+    """
+    if diag is not None:
+        diag.update({"scanned": 0, "logged": 0, "warmup": 0, "open_book": 0,
+                     "young_series": 0, "below_threshold": 0, "duplicate": 0,
+                     "no_price": 0, "thin_series": 0})
     tickers = [r[0] for r in conn.execute("SELECT DISTINCT ticker FROM price_ticks").fetchall()]
     moves = []
     for t in tickers:
+        if diag is not None:
+            diag["scanned"] += 1
         rows = conn.execute(
-            "SELECT ts, yes_mid, last_price FROM price_ticks WHERE ticker=? ORDER BY ts DESC LIMIT 40",
-            (t,)).fetchall()
+            "SELECT ts, yes_bid, yes_ask, yes_mid, last_price FROM price_ticks "
+            "WHERE ticker=? ORDER BY ts DESC LIMIT 40", (t,)).fetchall()
         if len(rows) < 2:
+            if diag is not None:
+                diag["thin_series"] += 1
             continue
         latest = rows[0]["yes_mid"] if rows[0]["yes_mid"] is not None else rows[0]["last_price"]
         if latest is None:
+            if diag is not None:
+                diag["no_price"] += 1
+            continue
+        if not _has_live_book(rows[0]) or float(latest) <= 0.0:
+            if diag is not None:
+                diag["no_price"] += 1
             continue
         ref = None
+        oldest = rows[-1]
         for r in rows[1:]:
-            ref = r["yes_mid"] if r["yes_mid"] is not None else r["last_price"]
-            if rows[0]["ts"] - r["ts"] >= lookback_s or r is rows[-1]:
+            if rows[0]["ts"] - r["ts"] >= lookback_s:
+                ref = r
                 break
         if ref is None:
+            # no tick is a full lookback old: only accept the oldest row as the
+            # baseline if it is itself an established quote (>= min_baseline_age_s)
+            if (rows[0]["ts"] - oldest["ts"]) >= min_baseline_age_s:
+                ref = oldest
+            else:
+                if diag is not None:
+                    diag["warmup"] += 1
+                continue
+        ref_price = _tick_price(ref)
+        if ref_price is None or not _has_live_book(ref):
+            if diag is not None:
+                diag["open_book"] += 1
             continue
-        delta = float(latest) - float(ref)
-        if abs(delta) >= threshold_usd:
-            already = conn.execute(
-                "SELECT 1 FROM price_moves WHERE ticker=? AND ABS(to_price-?)<1e-9 AND ts>=?",
-                (t, float(latest), rows[0]["ts"] - lookback_s)).fetchone()
-            if already:
-                continue  # same move already logged+linked; do not duplicate
-            urls, status = ([], "PENDING_NEWS_LOOKUP")
-            if news_fetcher is not None:
-                try:
-                    urls = news_fetcher(t)
-                    status = "LINKED" if urls else "NO_NEWS_FOUND"
-                except Exception as e:
-                    status = f"NEWS_FETCH_FAILED: {e}"
-            cur = conn.execute(
-                "INSERT INTO price_moves(ticker,ts,from_price,to_price,move_usd,news_urls,news_status,notes) "
-                "VALUES(?,?,?,?,?,?,?,?)",
-                (t, rows[0]["ts"], float(ref), float(latest), delta,
-                 ";".join(urls), status,
-                 f"move >= ${threshold_usd} detected; news lookup status={status}"))
-            conn.commit()
-            moves.append({"id": cur.lastrowid, "ticker": t, "from_price": float(ref),
-                          "to_price": float(latest), "move_usd": delta, "news_status": status})
+        delta = float(latest) - float(ref_price)
+        if abs(delta) < threshold_usd:
+            if diag is not None:
+                diag["below_threshold"] += 1
+            continue
+        klass, why = classify_move(conn, t, float(ref_price), float(latest), rows[0]["ts"],
+                                   min_baseline_age_s=min_baseline_age_s,
+                                   zero_book_eps=zero_book_eps)
+        if klass != "REAL_MOVE" and not log_artifacts:
+            if diag is not None:
+                key = {"OPEN_BOOK_ARTIFACT": "open_book", "YOUNG_SERIES": "young_series",
+                       "WARMUP": "warmup"}.get(klass, "thin_series")
+                diag[key] += 1
+            continue
+        already = conn.execute(
+            "SELECT 1 FROM price_moves WHERE ticker=? AND ABS(to_price-?)<1e-9 AND ts>=?",
+            (t, float(latest), rows[0]["ts"] - lookback_s)).fetchone()
+        if already:
+            if diag is not None:
+                diag["duplicate"] += 1
+            continue  # same move already logged+linked; do not duplicate
+        urls, status = ([], "PENDING_NEWS_LOOKUP")
+        if news_fetcher is not None:
+            try:
+                urls = news_fetcher(t)
+                status = "LINKED" if urls else "NO_NEWS_FOUND"
+            except Exception as e:
+                status = f"NEWS_FETCH_FAILED: {e}"
+        cur = conn.execute(
+            "INSERT INTO price_moves(ticker,ts,from_price,to_price,move_usd,news_urls,news_status,notes) "
+            "VALUES(?,?,?,?,?,?,?,?)",
+            (t, rows[0]["ts"], float(ref_price), float(latest), delta,
+             ";".join(urls), status,
+             f"move >= ${threshold_usd}; class={klass} ({why}); "
+             f"baseline_age_s={rows[0]['ts'] - ref['ts']:.0f}; news lookup status={status}"))
+        conn.commit()
+        if diag is not None:
+            diag["logged"] += 1
+        moves.append({"id": cur.lastrowid, "ticker": t, "from_price": float(ref_price),
+                      "to_price": float(latest), "move_usd": delta, "news_status": status,
+                      "move_class": klass})
     return moves
+
+
+def audit_logged_moves(conn, *, min_baseline_age_s: float = 600.0) -> dict:
+    """Retro-audit every already-persisted price_moves row with classify_move so
+    historical artifacts (logged before 2026-12-25) are visible in reports and
+    can be excluded from honest move counts."""
+    out = {"n": 0, "by_class": {}, "rows": [], "real_moves": 0, "artifacts": 0}
+    for m in conn.execute(
+            "SELECT id, ticker, ts, from_price, to_price, move_usd, news_status FROM price_moves ORDER BY id"):
+        klass, why = classify_move(conn, m["ticker"], float(m["from_price"] or 0.0),
+                                   float(m["to_price"] or 0.0), float(m["ts"] or 0.0),
+                                   min_baseline_age_s=min_baseline_age_s)
+        out["n"] += 1
+        out["by_class"][klass] = out["by_class"].get(klass, 0) + 1
+        if klass == "REAL_MOVE":
+            out["real_moves"] += 1
+        else:
+            out["artifacts"] += 1
+        out["rows"].append({"id": m["id"], "ticker": m["ticker"], "from_price": m["from_price"],
+                            "to_price": m["to_price"], "move_usd": m["move_usd"],
+                            "news_status": m["news_status"], "move_class": klass, "reason": why})
+    return out
+
+
+def time_price_decay(conn, *, buckets: int = 5) -> list[dict]:
+    """Price-volatility vs time-to-close (the "theta" question the project asks).
+
+    For every ticker with >= 3 ticks, compute successive |Δmid| per hour and bin
+    the observations by seconds_to_close. Contracts should show larger per-hour
+    moves far from expiry and violent repricing close to it; empty-book ticks
+    (mid == 0.0, no quote) are counted separately, never averaged in as prices.
+    """
+    rows_ = conn.execute(
+        "SELECT ticker, ts, seconds_to_close, yes_bid, yes_ask, yes_mid, last_price "
+        "FROM price_ticks WHERE seconds_to_close IS NOT NULL ORDER BY ticker, ts").fetchall()
+    per_ticker: dict[str, list] = {}
+    for r in rows_:
+        per_ticker.setdefault(r["ticker"], []).append(r)
+    obs = []
+    empty_book_ticks = 0
+    counted_ticks = 0
+    for t, series in per_ticker.items():
+        prev = None
+        for r in series:
+            counted_ticks += 1
+            p = r["yes_mid"] if r["yes_mid"] is not None else r["last_price"]
+            if p is None or not _has_live_book(r):
+                empty_book_ticks += 1
+                prev = None  # never bridge a dead-book gap: it is not a price
+                continue
+            p = float(p)
+            if prev is not None and p > 0.0 and prev[1] > 0.0 and r["ts"] > prev[0]:
+                dt_h = (r["ts"] - prev[0]) / 3600.0
+                if dt_h > 0:
+                    obs.append({"ttc": float(r["seconds_to_close"]),
+                                "abs_dp_per_h": abs(p - prev[1]) / dt_h,
+                                "dt_h": dt_h})
+            prev = (r["ts"], p)
+    if not obs:
+        return []
+    obs.sort(key=lambda o: o["ttc"])
+    size = max(1, len(obs) // buckets)
+    out = []
+    for i in range(buckets):
+        chunk = obs[i * size: (i + 1) * size] if i < buckets - 1 else obs[i * size:]
+        if not chunk:
+            continue
+        out.append({
+            "bucket": i + 1,
+            "ttc_lo_h": round(chunk[0]["ttc"] / 3600.0, 1),
+            "ttc_hi_h": round(chunk[-1]["ttc"] / 3600.0, 1),
+            "n_obs": len(chunk),
+            "mean_abs_move_per_h": round(sum(o["abs_dp_per_h"] for o in chunk) / len(chunk), 4),
+            "median_abs_move_per_h": round(sorted(o["abs_dp_per_h"] for o in chunk)[len(chunk) // 2], 4),
+            "mean_tick_gap_h": round(sum(o["dt_h"] for o in chunk) / len(chunk), 2),
+        })
+    for b in out:
+        b["empty_book_ticks"] = empty_book_ticks
+        b["ticks_examined"] = counted_ticks
+    return out
 
 
 def google_news_rss(query: str, timeout_s: float = 15) -> list[str]:
