@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 884,
+  "count": 885,
   "files": [
     {
       "bytes": 359,
@@ -1179,6 +1179,13 @@
       "unique_id": "sh-c0f7a889599bde06"
     },
     {
+      "bytes": 242109,
+      "logical_name": "data/injury_reports/f4b18e11949babe50bff1c94bf06e5ccdba0aebb9b4f18d2a711398ac0ea7468.pdf",
+      "path": "data/injury_reports/f4b18e11949babe50bff1c94bf06e5ccdba0aebb9b4f18d2a711398ac0ea7468.pdf",
+      "sha256": "f4b18e11949babe50bff1c94bf06e5ccdba0aebb9b4f18d2a711398ac0ea7468",
+      "unique_id": "sh-f4b18e11949babe5"
+    },
+    {
       "bytes": 11636,
       "logical_name": "data/latest_state_sh2state.json",
       "path": "data/latest_state_sh2state.json",
@@ -1487,11 +1494,11 @@
       "unique_id": "sh-5184f41f14e11519"
     },
     {
-      "bytes": 16744448,
+      "bytes": 18624512,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "1309c9fd43877152750aca9ce39dd87072150f5c588b6c9039ae3008df83ee75",
-      "unique_id": "sh-1309c9fd43877152"
+      "sha256": "62f853ac89b6dcc1096b57c43824310d85b1c3d9229e273a80fc0e1573175fae",
+      "unique_id": "sh-62f853ac89b6dcc1"
     },
     {
       "bytes": 77824,
