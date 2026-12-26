@@ -45,3 +45,16 @@ path. Full suite: green except the fleet-wide registry-current test
 ## Process notes
 - One edit at a time per file (parallel same-file edits race — see
   SESSION_LOG__sh3cd693a6.md).
+
+## Live verification status (2026-12-26 ~22:05Z)
+- PR #166 merged. Dispatch 52013781841 was cancelled in fleet queue
+  contention; concurrent dispatch 52013461482 produced no visible injury
+  ingestion on main yet (push contention / queue).
+- GitHub REST API rate limit for the shared integration user blocks new
+  dispatches/reads (`HTTP 403: API rate limit exceeded`) — logged as L20.
+- Confirmation path remains: next landed canonical live cycle on main
+  must show either `injury_report_pdf` ingestion with
+  `source_url` = ak-static...pdf (resolver worked) or
+  `injury_report_landing_html` + injuries limitation (honest fallback).
+  Either outcome is acceptable evidence; a silent *.pdf from the landing
+  URL would mean old code ran.

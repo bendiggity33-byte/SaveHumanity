@@ -1,0 +1,177 @@
+{
+  "as_of_date": "2026-12-26",
+  "context": {
+    "ledger_rows": 633,
+    "market_resolution_rows": 0,
+    "market_rows": 26227,
+    "portfolio_snapshot_rows": 13,
+    "trade_rows": 10,
+    "trade_statuses": {
+      "closed": 2,
+      "resting": 8
+    }
+  },
+  "cutoff_date_exclusive": "2026-12-19",
+  "days": [
+    {
+      "date": "2026-12-26",
+      "first_ts": 1798247713.7675705,
+      "last_ts": 1798320662.1352,
+      "prune_eligible": false,
+      "rows": 573413,
+      "state": "open"
+    }
+  ],
+  "distinct_tickers": 26228,
+  "first_ts": 1798247713.7675705,
+  "format": "savehumanity-price-archive-audit/1",
+  "generated_at": "2026-12-26T21:53:16+00:00",
+  "last_ts": 1798320662.1352,
+  "prune_eligible_rows": 0,
+  "quality": {
+    "blank_ticker": 0,
+    "crossed_book": 0,
+    "duplicate_ticker_timestamp": 0,
+    "invalid_price": 0,
+    "invalid_timestamp": 0,
+    "missing_source": 0,
+    "no_price": 0
+  },
+  "retain_days": 7,
+  "rows": 573413,
+  "session": "arena/00c4a6f4-savehumanity",
+  "source": {
+    "bytes": 89350144,
+    "columns": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "ticker",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "ts",
+        "notnull": true,
+        "pk": false,
+        "type": "REAL"
+      },
+      {
+        "default": null,
+        "name": "seconds_to_close",
+        "notnull": false,
+        "pk": false,
+        "type": "REAL"
+      },
+      {
+        "default": null,
+        "name": "yes_bid",
+        "notnull": false,
+        "pk": false,
+        "type": "REAL"
+      },
+      {
+        "default": null,
+        "name": "yes_ask",
+        "notnull": false,
+        "pk": false,
+        "type": "REAL"
+      },
+      {
+        "default": null,
+        "name": "yes_mid",
+        "notnull": false,
+        "pk": false,
+        "type": "REAL"
+      },
+      {
+        "default": null,
+        "name": "last_price",
+        "notnull": false,
+        "pk": false,
+        "type": "REAL"
+      },
+      {
+        "default": null,
+        "name": "source",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+      }
+    ],
+    "git_limit_bytes": 100000000,
+    "git_status": "WARNING",
+    "git_warning_bytes": 50000000,
+    "path": "data/savehumanity.db",
+    "sha256": "c94e9103996a07faa9f992a5e2956f5523815b9e414c9cc39b944b60f7fad27e",
+    "sqlite_quick_check": "ok"
+  },
+  "source_latest": {
+    "SEED_SYNTHETIC": 1798320662.1352,
+    "kalshi_demo": 1798320097.6865942,
+    "seed_synthetic": 1798320097.6949265
+  },
+  "sources": {
+    "SEED_SYNTHETIC": 18,
+    "kalshi_demo": 573155,
+    "seed_synthetic": 240
+  },
+  "top_tickers": [
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAK-26DEC26-LD"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAK-26DEC26-LI"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAK-26DEC26-MC"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAK-26DEC26-SD"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAK-26DEC26-SI"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAL-26DEC26-LD"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAL-26DEC26-LI"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAL-26DEC26-MC"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAL-26DEC26-SD"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAL-26DEC26-SI"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAR-26DEC26-LD"
+    },
+    {
+      "rows": 30,
+      "ticker": "KXAAAGASCDAR-26DEC26-LI"
+    }
+  ]
+}
