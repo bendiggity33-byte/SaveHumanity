@@ -1,6 +1,7 @@
 {
   "status": "skipped",
-  "reason": "demo WebSocket failed: InvalidStatus: server rejected WebSocket connection: HTTP 401",
+  "reason": "no KALSHI_KEY_ID / KALSHI_PRIVATE_KEY in this runtime",
   "ws_url": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
-  "ts_utc": "2026-12-26T21:22:59Z"
+  "note": "Scheduled workflow injects secrets; local runs record the limitation only.",
+  "ts_utc": "2026-12-26T21:24:02Z"
 }
