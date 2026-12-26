@@ -28,22 +28,120 @@ ______________ test_file_registry_parses_is_relative_and_current _______________
 E       AssertionError: assert {'.gitattribu...0f9.yml', ...} == {'.gitattribu...0f9.yml', ...}
 E         
 E         Extra items in the right set:
-E         'data/injuries/nfl/injuries__20261226T112823Z.json'
+E         'data/official/price_ticks/ticks__20261226T160014Z.csv'
+E         'data/injuries/ncaaw/injuries__20261226T171435Z.json'
+E         'data/injuries/nfl/injuries__20261226T145253Z.json'
+E         'data/injuries/ncaaw/injuries__20261226T165428Z.json'
 E         'data/injuries/nba/injuries__20261226T112822Z.json'
-E         'data/injuries/ncaam/injuries__20261226T120348Z.json'
-E         'data/injury_reports/7c9a6c1caa1aa66594a37d5dc9a347462842c59ed7da8a81d034e37e6a881369.pdf'
-E         'data/injuries/ncaaw/injuries__20261226T120348Z.json'
-E         'data/injuries/nfl/injuries__20261226T120348Z.json'
-E         'data/injuries/ncaaw/injuries__20261226T112823Z.json'
-E         'data/injuries/ncaaf/injuries__20261226T112823Z.json'
-E         'data/injury_reports/3a7d7838cdc5bfed7ddc5f5799386ca08d153fc12d3f04ac1f4be0020ee89e70.pdf'
-E         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-e4041f__cfac01d50368.md'
+E         'data/injuries/ncaam/injuries__20261226T171435Z.json'
+E         'data/official/price_ticks/ticks__20261226T163642Z.csv'
+E         'data/feeds/schedule_NFL_20261225.json'
+E         'data/injuries/nba/injuries__20261226T131042Z.json'
 E         'data/injuries/nba/injuries__20261226T120348Z.json'
-E         'data/official/price_ticks/ticks__20261226T121345Z.csv'
+E         'data/injuries/ncaaf/injuries__20261226T150622Z.json'
+E         'data/injuries/ncaaw/injuries__20261226T142952Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T175001Z.json'
+E         'data/injuries/nba/injuries__20261226T163113Z.json'
+E         'data/injuries/nfl/injuries__20261226T183524Z.json'
+E         'data/injury_reports/f7f7117159b0556ea579f9aeb4a4fc02022e6299f8957d2d3019af2ce7bf035c.pdf'
+E         'data/feeds/schedule_NFL_20261226.json'
+E         'data/injuries/nfl/injuries__20261226T131042Z.json'
+E         'data/injuries/nba/injuries__20261226T150621Z.json'
+E         'data/injuries/ncaaw/injuries__20261226T145253Z.json'
+E         'data/feeds/schedule_MBB_20261225.json'
+E         'data/injuries/nba/injuries__20261226T165428Z.json'
+E         'data/feeds/schedule_WBB_20261226.json'
+E         'data/injuries/nfl/injuries__20261226T135323Z.json'
+E         'data/injury_reports/63a1c2a6400e308b249e4de91fa0d0bc17eaa8a36a046840dd9a82ddc12e6274.pdf'
+E         'data/injuries/ncaaw/injuries__20261226T112823Z.json'
+E         'data/feeds/schedule_NCAAF_20261225.json'
+E         'data/injuries/ncaaw/injuries__20261226T130139Z.json'
+E         'data/injuries/nba/injuries__20261226T154628Z.json'
+E         'data/injuries/ncaaw/injuries__20261226T154629Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T112823Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T154629Z.json'
+E         'data/injuries/ncaaw/injuries__20261226T163114Z.json'
+E         'data/injuries/nba/injuries__20261226T183524Z.json'
+E         'data/injuries/ncaaw/injuries__20261226T175001Z.json'
 E         'data/injury_reports/d05aa3e8dc27dddc84ac00341c2423f17e2297f6065f00ddc7b3159a557aacb2.pdf'
-E         'data/injuries/ncaam/injuries__20261226T112823Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T145253Z.json'
+E         'data/processed/1d61f6128343d79d__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-WAS.jsonl'
+E         'data/injuries/ncaaw/injuries__20261226T150622Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T130139Z.json'
+E         'data/feeds/schedule_NCAAF_20261226.json'
+E         'data/injuries/nfl/injuries__20261226T130139Z.json'
+E         'data/injuries/ncaam/injuries__20261226T130139Z.json'
+E         'data/feeds/schedule_WBB_20261225.json'
+E         'data/official/price_ticks/ticks__20261226T171144Z.csv'
 E         'data/official/price_ticks/ticks__20261226T113813Z.csv'
+E         'data/injuries/nfl/injuries__20261226T154629Z.json'
+E         'data/injury_reports/b44fcaf392ce1f8722167529562d17de9ea0a3baabc02b88f7504829e3147fb4.pdf'
+E         'data/injuries/nfl/injuries__20261226T165428Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T142952Z.json'
+E         'data/injuries/nfl/injuries__20261226T150622Z.json'
+E         'data/processed/a9144852fba124b7__PRICE_SERIES_KXNFLGAME-26DEC27NENYJ-NE.jsonl'
+E         'data/injuries/nfl/injuries__20261226T142952Z.json'
+E         'data/injuries/nba/injuries__20261226T135323Z.json'
+E         'data/injury_reports/3a7d7838cdc5bfed7ddc5f5799386ca08d153fc12d3f04ac1f4be0020ee89e70.pdf'
+E         'data/injuries/ncaam/injuries__20261226T131042Z.json'
+E         'data/processed/f8b04c5659fb8ff3__PRICE_SERIES_KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-5.jsonl'
+E         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-e4041f__cfac01d50368.md'
+E         'data/injury_reports/80345d7511835738f191b76c4ade8e01a21893428264be1057a7dcdee9a59f4a.pdf'
+E         'data/injuries/ncaaf/injuries__20261226T165428Z.json'
+E         'data/injuries/nba/injuries__20261226T171435Z.json'
+E         'data/official/price_ticks/ticks__20261226T141905Z.csv'
+E         'data/injuries/nfl/injuries__20261226T120348Z.json'
+E         'data/injuries/ncaam/injuries__20261226T135323Z.json'
+E         'data/injuries/ncaam/injuries__20261226T150622Z.json'
+E         'data/official/price_ticks/ticks__20261226T130604Z.csv'
+E         'data/processed/79c69df91355b6e7__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-TOL.jsonl'
+E         'data/injuries/ncaam/injuries__20261226T120348Z.json'
+E         'data/injuries/nba/injuries__20261226T130139Z.json'
+E         'data/injury_reports/99ef0a4d08c64b43809b468cd772361322ce2bf9ab360551836440d30356c9d7.pdf'
+E         'data/official/price_ticks/ticks__20261226T181417Z.csv'
+E         'data/injuries/nba/injuries__20261226T175000Z.json'
+E         'data/injuries/nfl/injuries__20261226T163114Z.json'
+E         'data/injuries/ncaam/injuries__20261226T154629Z.json'
+E         'data/processed/74bcdb4406d04576__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-MICH.jsonl'
+E         'data/injury_reports/dbb0ea1c6b19d81256f8706b2e7659f23e65922e98b9baac2b148f289b6037ad.pdf'
+E         'data/official/price_ticks/ticks__20261226T174349Z.csv'
+E         'data/injuries/ncaam/injuries__20261226T175001Z.json'
+E         'data/feeds/schedule_NBA_20261225.json'
+E         'data/injuries/ncaaw/injuries__20261226T120348Z.json'
+E         'data/feeds/schedule_NBA_20261226.json'
+E         'data/injuries/nba/injuries__20261226T142951Z.json'
+E         'data/injuries/nfl/injuries__20261226T171435Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T183524Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T131042Z.json'
+E         'data/processed/ab641e47a5f03bd3__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-DAY.jsonl'
+E         'data/official/price_ticks/ticks__20261226T121345Z.csv'
+E         'data/injuries/ncaam/injuries__20261226T112823Z.json'
+E         'data/official/price_ticks/ticks__20261226T134809Z.csv'
+E         'data/processed/2d426c6cfc9c4773__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-POR.jsonl'
+E         'data/injuries/ncaaw/injuries__20261226T131042Z.json'
+E         'data/injury_reports/549dd366ae4dbda8ce95d126aedfb59d3e5639b8f754cbf1a3b9eee2ffa55be2.pdf'
+E         'data/injuries/ncaaf/injuries__20261226T163114Z.json'
+E         'data/injuries/ncaam/injuries__20261226T142952Z.json'
+E         'data/injuries/ncaam/injuries__20261226T163114Z.json'
 E         'data/injuries/ncaaf/injuries__20261226T120348Z.json'
+E         'data/injuries/nfl/injuries__20261226T112823Z.json'
+E         'data/processed/a3d19a503987aee7__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-GMU.jsonl'
+E         'data/injury_reports/2a71a6fddb7a6c616eb8b9a4cbaab80ef644d0ce67fad33eb80c4a8eb41c665f.pdf'
+E         'data/injury_reports/7c9a6c1caa1aa66594a37d5dc9a347462842c59ed7da8a81d034e37e6a881369.pdf'
+E         'data/injuries/ncaam/injuries__20261226T145253Z.json'
+E         'data/injuries/nfl/injuries__20261226T175000Z.json'
+E         'data/injuries/ncaaw/injuries__20261226T135323Z.json'
+E         'data/feeds/schedule_MBB_20261226.json'
+E         'data/injuries/ncaam/injuries__20261226T165428Z.json'
+E         'data/injuries/nba/injuries__20261226T145253Z.json'
+E         'data/official/price_ticks/ticks__20261226T145527Z.csv'
+E         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-93f8d6__25fd840daf57.md'
+E         'data/injuries/ncaaw/injuries__20261226T183524Z.json'
+E         'data/injury_reports/859f5604e4ef9894bb066566f4868b6e39e4a5dc639ecb6eb36f05a51c7bd1cf.pdf'
+E         'data/injuries/ncaam/injuries__20261226T183524Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T171435Z.json'
+E         'data/injuries/ncaaf/injuries__20261226T135323Z.json'
+E         'data/injury_reports/49bf35a3487679dfeada1c59122c07e9a3235a5a487db6b8820a9bd45d084c03.pdf'
 E         
 E         Full diff: (-: missing in left side, +: extra in left side)
 E           {
@@ -170,6 +268,16 @@ E               'data/auth_checks/latest_auth_check.json',
 E               'data/ci-tests.txt',
 E               'data/evaluations.jsonl',
 E               'data/f923378ea65bccf3__TRADE_LOG.csv',
+E         -     'data/feeds/schedule_MBB_20261225.json',
+E         -     'data/feeds/schedule_MBB_20261226.json',
+E         -     'data/feeds/schedule_NBA_20261225.json',
+E         -     'data/feeds/schedule_NBA_20261226.json',
+E         -     'data/feeds/schedule_NCAAF_20261225.json',
+E         -     'data/feeds/schedule_NCAAF_20261226.json',
+E         -     'data/feeds/schedule_NFL_20261225.json',
+E         -     'data/feeds/schedule_NFL_20261226.json',
+E         -     'data/feeds/schedule_WBB_20261225.json',
+E         -     'data/feeds/schedule_WBB_20261226.json',
 E               'data/finals/official_finals_feed.csv',
 E               'data/h04781b50083__coordination_board.json',
 E               'data/h0a7c3e59b21__run_manifest.json',
@@ -218,6 +326,18 @@ E               'data/injuries/nba/injuries__20261226T104726Z.json',
 E               'data/injuries/nba/injuries__20261226T105129Z.json',
 E         -     'data/injuries/nba/injuries__20261226T112822Z.json',
 E         -     'data/injuries/nba/injuries__20261226T120348Z.json',
+E         -     'data/injuries/nba/injuries__20261226T130139Z.json',
+E         -     'data/injuries/nba/injuries__20261226T131042Z.json',
+E         -     'data/injuries/nba/injuries__20261226T135323Z.json',
+E         -     'data/injuries/nba/injuries__20261226T142951Z.json',
+E         -     'data/injuries/nba/injuries__20261226T145253Z.json',
+E         -     'data/injuries/nba/injuries__20261226T150621Z.json',
+E         -     'data/injuries/nba/injuries__20261226T154628Z.json',
+E         -     'data/injuries/nba/injuries__20261226T163113Z.json',
+E         -     'data/injuries/nba/injuries__20261226T165428Z.json',
+E         -     'data/injuries/nba/injuries__20261226T171435Z.json',
+E         -     'data/injuries/nba/injuries__20261226T175000Z.json',
+E         -     'data/injuries/nba/injuries__20261226T183524Z.json',
 E               'data/injuries/ncaaf/injuries__20261225T220532Z.json',
 E               'data/injuries/ncaaf/injuries__20261225T233032Z.json',
 E               'data/injuries/ncaaf/injuries__20261226T001522Z.json',
@@ -240,6 +360,18 @@ E               'data/injuries/ncaaf/injuries__20261226T104726Z.json',
 E               'data/injuries/ncaaf/injuries__20261226T105130Z.json',
 E         -     'data/injuries/ncaaf/injuries__20261226T112823Z.json',
 E         -     'data/injuries/ncaaf/injuries__20261226T120348Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T130139Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T131042Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T135323Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T142952Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T145253Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T150622Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T154629Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T163114Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T165428Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T171435Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T175001Z.json',
+E         -     'data/injuries/ncaaf/injuries__20261226T183524Z.json',
 E               'data/injuries/ncaam/injuries__20261225T220532Z.json',
 E               'data/injuries/ncaam/injuries__20261225T233032Z.json',
 E               'data/injuries/ncaam/injuries__20261226T001522Z.json',
@@ -262,6 +394,18 @@ E               'data/injuries/ncaam/injuries__20261226T104726Z.json',
 E               'data/injuries/ncaam/injuries__20261226T105130Z.json',
 E         -     'data/injuries/ncaam/injuries__20261226T112823Z.json',
 E         -     'data/injuries/ncaam/injuries__20261226T120348Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T130139Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T131042Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T135323Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T142952Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T145253Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T150622Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T154629Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T163114Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T165428Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T171435Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T175001Z.json',
+E         -     'data/injuries/ncaam/injuries__20261226T183524Z.json',
 E               'data/injuries/ncaaw/injuries__20261225T220532Z.json',
 E               'data/injuries/ncaaw/injuries__20261225T233032Z.json',
 E               'data/injuries/ncaaw/injuries__20261226T001523Z.json',
@@ -284,6 +428,18 @@ E               'data/injuries/ncaaw/injuries__20261226T104726Z.json',
 E               'data/injuries/ncaaw/injuries__20261226T105130Z.json',
 E         -     'data/injuries/ncaaw/injuries__20261226T112823Z.json',
 E         -     'data/injuries/ncaaw/injuries__20261226T120348Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T130139Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T131042Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T135323Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T142952Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T145253Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T150622Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T154629Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T163114Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T165428Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T171435Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T175001Z.json',
+E         -     'data/injuries/ncaaw/injuries__20261226T183524Z.json',
 E               'data/injuries/nfl/injuries__20261225T220532Z.json',
 E               'data/injuries/nfl/injuries__20261225T233032Z.json',
 E               'data/injuries/nfl/injuries__20261226T001522Z.json',
@@ -306,30 +462,52 @@ E               'data/injuries/nfl/injuries__20261226T104726Z.json',
 E               'data/injuries/nfl/injuries__20261226T105130Z.json',
 E         -     'data/injuries/nfl/injuries__20261226T112823Z.json',
 E         -     'data/injuries/nfl/injuries__20261226T120348Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T130139Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T131042Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T135323Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T142952Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T145253Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T150622Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T154629Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T163114Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T165428Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T171435Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T175000Z.json',
+E         -     'data/injuries/nfl/injuries__20261226T183524Z.json',
 E               'data/injury_reports/093b7fda84ba9f45c50234a5e7ae54e0cbb10e9a04264667291a272cb368ae62.pdf',
 E               'data/injury_reports/0b2e2a0e40b953afb449efe175fcc363dcd85dd35e6ed9a3acea72b53f774e56.pdf',
+E         -     'data/injury_reports/2a71a6fddb7a6c616eb8b9a4cbaab80ef644d0ce67fad33eb80c4a8eb41c665f.pdf',
 E               'data/injury_reports/32d3b4795620691b75f0c88fbb3f22f34a342bdfaaf543b3aebeef7caa1c2cad.pdf',
 E               'data/injury_reports/3a4cf7964708891fc1572839b8c2e6b3cb25843a5f683350bc5380e8d427c753.pdf',
 E         -     'data/injury_reports/3a7d7838cdc5bfed7ddc5f5799386ca08d153fc12d3f04ac1f4be0020ee89e70.pdf',
 E               'data/injury_reports/40579ad25c37c11a5e8419dba5579016e01d8c005195188228f67be331802abf.pdf',
+E         -     'data/injury_reports/49bf35a3487679dfeada1c59122c07e9a3235a5a487db6b8820a9bd45d084c03.pdf',
 E               'data/injury_reports/542bcd09a59ad7db27c4376069e31009c10bf96e20281ab3e36a6f2b0fad79fa.pdf',
+E         -     'data/injury_reports/549dd366ae4dbda8ce95d126aedfb59d3e5639b8f754cbf1a3b9eee2ffa55be2.pdf',
 E               'data/injury_reports/54e0ef895ca11693b1fa453f1c2ea549d9da84c461f17eb51cbbb6c77f3848ab.pdf',
 E               'data/injury_reports/6214c6d06bdbbfcfdaf1c86977d1b10a7dc8de010b50ed45f1ba55445a9f20f8.pdf',
+E         -     'data/injury_reports/63a1c2a6400e308b249e4de91fa0d0bc17eaa8a36a046840dd9a82ddc12e6274.pdf',
 E               'data/injury_reports/6563ff33442f3c4b537efdb961b9efb4fe9b501d453ae29ec215e482b2d8128d.pdf',
 E               'data/injury_reports/663b03093d75b74afb9d9b597b5d4b42895fd931ee61b9e93ffafe6af44440bf.pdf',
 E               'data/injury_reports/75de417d607eb227b2f869d9e02c6c745f440cef4c8b97305109833eea1e10af.pdf',
 E               'data/injury_reports/785c23c6afe96df7b0ee974f52bae455c94059edb597d8c7a3890300c8ca1f70.pdf',
 E         -     'data/injury_reports/7c9a6c1caa1aa66594a37d5dc9a347462842c59ed7da8a81d034e37e6a881369.pdf',
+E         -     'data/injury_reports/80345d7511835738f191b76c4ade8e01a21893428264be1057a7dcdee9a59f4a.pdf',
+E         -     'data/injury_reports/859f5604e4ef9894bb066566f4868b6e39e4a5dc639ecb6eb36f05a51c7bd1cf.pdf',
+E         -     'data/injury_reports/99ef0a4d08c64b43809b468cd772361322ce2bf9ab360551836440d30356c9d7.pdf',
 E               'data/injury_reports/a2623f044cac18d2d4e765583be9ff8b2f9c5745e4a95442c8c1a6933cbe0e82.pdf',
 E               'data/injury_reports/a43537488c3f467c10aa0025f6cefbd04cdfea1d259d74a846d643ee37831a78.pdf',
 E               'data/injury_reports/b2e1a6a6357726c4da6476fa9ff78a10d737136486d11d097ce86d3998b94a46.pdf',
+E         -     'data/injury_reports/b44fcaf392ce1f8722167529562d17de9ea0a3baabc02b88f7504829e3147fb4.pdf',
 E               'data/injury_reports/c00770d3a9669611fe69f1266e8fdf074925b3fa3104b4350c567f9b4c5ced99.pdf',
 E               'data/injury_reports/c0f7a889599bde06ce31ef0aef5595fe5800c09f76b28676d49235b45ee5f1c2.pdf',
 E               'data/injury_reports/c1d4e5a45918f731263c90de0b561467f15e5fd56944bdde3c5c5babef1ee236.pdf',
 E               'data/injury_reports/cb8e01c55d769b659d306344234f54124b3dca14915208d11b6ea300169c1b1a.pdf',
 E         -     'data/injury_reports/d05aa3e8dc27dddc84ac00341c2423f17e2297f6065f00ddc7b3159a557aacb2.pdf',
+E         -     'data/injury_reports/dbb0ea1c6b19d81256f8706b2e7659f23e65922e98b9baac2b148f289b6037ad.pdf',
 E               'data/injury_reports/df17e8d9c19247302fe1349ed6d7a31a2f05cbb2bd30ca7716603ecd47117508.pdf',
 E               'data/injury_reports/f4b18e11949babe50bff1c94bf06e5ccdba0aebb9b4f18d2a711398ac0ea7468.pdf',
+E         -     'data/injury_reports/f7f7117159b0556ea579f9aeb4a4fc02022e6299f8957d2d3019af2ce7bf035c.pdf',
 E               'data/latest_state_sh2state.json',
 E               'data/ledger/sealed_ledger.jsonl',
 E               'data/official/games.csv',
@@ -350,6 +528,15 @@ E               'data/official/price_ticks/ticks__20261226T091832Z.csv',
 E               'data/official/price_ticks/ticks__20261226T095707Z.csv',
 E         -     'data/official/price_ticks/ticks__20261226T113813Z.csv',
 E         -     'data/official/price_ticks/ticks__20261226T121345Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T130604Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T134809Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T141905Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T145527Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T160014Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T163642Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T171144Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T174349Z.csv',
+E         -     'data/official/price_ticks/ticks__20261226T181417Z.csv',
 E               'data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json',
 E               'data/preregistrations/PROPS_9OF10_V1__preregistered__shec67f669ac904602.json',
 E               'data/preregistrations/WEATHER_V1__preregistered__sh8605911a3f8fd699.json',
@@ -357,10 +544,12 @@ E               'data/prices/price_time_snapshots.jsonl',
 E               'data/processed/03c972e5c7afc49c__PRICE_SERIES_KXNBAPTS-26DEC25MIABOS-MIABPORTIS95-5.jsonl',
 E               'data/processed/10da15b4ce6fa28a__PRICE_SERIES_KXNBAGAME-26DEC27ATLSAS-ATL.jsonl',
 E               'data/processed/180855e61adfbae7__PRICE_SERIES_KXNBAGAME-26DEC26MEMLAC-LAC.jsonl',
+E         -     'data/processed/1d61f6128343d79d__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-WAS.jsonl',
 E               'data/processed/1e5d628ace4929b7__PRICE_SERIES_KXNFLGAME-26DEC27SFKC-SF.jsonl',
 E               'data/processed/1e68df58279373e0__PRICE_SERIES_KXNCAAMBGAME-26DEC28FITFGCU-FIT.jsonl',
 E               'data/processed/1f98f1d614edaed6__PRICE_SERIES_KXNCAAFGAME-27JAN01BYUUGA-UGA.jsonl',
 E               'data/processed/245dc063470a5145__WEATHER_FORECASTS.jsonl',
+E         -     'data/processed/2d426c6cfc9c4773__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-POR.jsonl',
 E               'data/processed/31b991b030232bac__PRICE_SERIES_KXHIGHNY-26DEC26-B48_5.jsonl',
 E               'data/processed/3f08898df2f7e3d4__PRICE_SERIES_KXNBAPTS-26DEC25DENGSW-GSWBPODZIEMSKI2-20.jsonl',
 E               'data/processed/50b6d6eb99d4d5dc__PRICE_SERIES_KXNFLGAME-26DEC25BUFDEN-BUF.jsonl',
@@ -371,7 +560,9 @@ E               'data/processed/595dcd45d7a6259d__PRICE_SERIES_KXHIGHNY-26DEC25-
 E               'data/processed/5e12d370f9838e4e__PRICE_SERIES_KXNBAGAME-26DEC25OKCMIN-OKC.jsonl',
 E               'data/processed/676464bd1043c9ca__PRICE_SERIES_KXNCAAFGAME-27JAN01IOWAND-IOWA.jsonl',
 E               'data/processed/6df2cab36772e108__PRICE_SERIES_KXHIGHNY-26DEC26-B44_5.jsonl',
+E         -     'data/processed/74bcdb4406d04576__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-MICH.jsonl',
 E               'data/processed/78ba766092422ec1__PRICE_SERIES_KXNFLGAME-26DEC25BUFDEN-DEN.jsonl',
+E         -     'data/processed/79c69df91355b6e7__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-TOL.jsonl',
 E               'data/processed/7e847fea29814831__PRICE_SERIES_KXNBAGAME-26DEC27INDDEN-IND.jsonl',
 E               'data/processed/88fcdd51455e3a62__PRICE_SERIES_KXNBAPTS-26DEC25DENGSW-GSWSCURRY30-35.jsonl',
 E               'data/processed/8dd109a6b54ee231__PRICE_SERIES_KXNFLGAME-26DEC27JACDAL-DAL.jsonl',
@@ -380,8 +571,11 @@ E               'data/processed/93dd5c2efe12d990__PRICE_SERIES_KXNBAGAME-26DEC25
 E               'data/processed/OFFICIAL_RESULTS_FEED.csv',
 E               'data/processed/a2e695a7871fdfd1__PRICE_SERIES_KXNFLGAME-26DEC27SFKC-KC.jsonl',
 E               'data/processed/a384ab767f7787b5__PRICE_SERIES_KXNBAGAME-26DEC25PHILAL-LAL.jsonl',
+E         -     'data/processed/a3d19a503987aee7__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-GMU.jsonl',
 E               'data/processed/a5117db688145648__PRICE_SERIES_KXNBAGAME-26DEC25PHILAL-PHI.jsonl',
+E         -     'data/processed/a9144852fba124b7__PRICE_SERIES_KXNFLGAME-26DEC27NENYJ-NE.jsonl',
 E               'data/processed/a92fdf75b7365e0d__PRICE_SERIES_KXNBAPTS-26DEC25DENGSW-DENDJONES5-20.jsonl',
+E         -     'data/processed/ab641e47a5f03bd3__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-DAY.jsonl',
 E               'data/processed/audit_log.json',
 E               'data/processed/b6370a0d46b61439__PRICE_SERIES_KXNCAAMBGAME-26DEC28FITFGCU-FGCU.jsonl',
 E               'data/processed/c48f25a5dcd794d1__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-MINRGOBERT27-10.jsonl',
@@ -393,6 +587,7 @@ E               'data/processed/e21bb5f6f246af5c__PRICE_SERIES_KXNBAPTS-26DEC25M
 E               'data/processed/e40dfe20eabac632__PRICE_SERIES_KXNBAGAME-26DEC26MEMLAC-MEM.jsonl',
 E               'data/processed/eac0aa9ef4416391__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-OKCAMARA15-10.jsonl',
 E               'data/processed/ef256a61942fa769__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-OKCSGILGEOUSALEXANDER2-30.jsonl',
+E         -     'data/processed/f8b04c5659fb8ff3__PRICE_SERIES_KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-5.jsonl',
 E               'data/processed/f91cc04687140cfb__PRICE_SERIES_KXNBAGAME-26DEC27CHAMIA-CHA.jsonl',
 E               'data/processed/seed_snapshot.json',
 E               'data/processed/suggestions.json',
@@ -948,6 +1143,7 @@ E               'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25
 E               'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-bdc9c6__6bdc0249ffb5.md',
 E               'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-c756e1__1df6105ea2d4.md',
 E               'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-db8c0f__a7fe9fff7126.md',
+E         -     'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-93f8d6__25fd840daf57.md',
 E               'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-a5e74b__8b6b47445728.md',
 E               'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-af2392__5bd6b0a7039d.md',
 E         -     'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-e4041f__cfac01d50368.md',
@@ -1169,22 +1365,120 @@ tests/h9c4e2a7b803__test_data_integrity.py:77: AssertionError
 FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_relative_and_current - AssertionError: assert {'.gitattribu...0f9.yml', ...} == {'.gitattribu...0f9.yml', ...}
   
   Extra items in the right set:
-  'data/injuries/nfl/injuries__20261226T112823Z.json'
+  'data/official/price_ticks/ticks__20261226T160014Z.csv'
+  'data/injuries/ncaaw/injuries__20261226T171435Z.json'
+  'data/injuries/nfl/injuries__20261226T145253Z.json'
+  'data/injuries/ncaaw/injuries__20261226T165428Z.json'
   'data/injuries/nba/injuries__20261226T112822Z.json'
-  'data/injuries/ncaam/injuries__20261226T120348Z.json'
-  'data/injury_reports/7c9a6c1caa1aa66594a37d5dc9a347462842c59ed7da8a81d034e37e6a881369.pdf'
-  'data/injuries/ncaaw/injuries__20261226T120348Z.json'
-  'data/injuries/nfl/injuries__20261226T120348Z.json'
-  'data/injuries/ncaaw/injuries__20261226T112823Z.json'
-  'data/injuries/ncaaf/injuries__20261226T112823Z.json'
-  'data/injury_reports/3a7d7838cdc5bfed7ddc5f5799386ca08d153fc12d3f04ac1f4be0020ee89e70.pdf'
-  'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-e4041f__cfac01d50368.md'
+  'data/injuries/ncaam/injuries__20261226T171435Z.json'
+  'data/official/price_ticks/ticks__20261226T163642Z.csv'
+  'data/feeds/schedule_NFL_20261225.json'
+  'data/injuries/nba/injuries__20261226T131042Z.json'
   'data/injuries/nba/injuries__20261226T120348Z.json'
-  'data/official/price_ticks/ticks__20261226T121345Z.csv'
+  'data/injuries/ncaaf/injuries__20261226T150622Z.json'
+  'data/injuries/ncaaw/injuries__20261226T142952Z.json'
+  'data/injuries/ncaaf/injuries__20261226T175001Z.json'
+  'data/injuries/nba/injuries__20261226T163113Z.json'
+  'data/injuries/nfl/injuries__20261226T183524Z.json'
+  'data/injury_reports/f7f7117159b0556ea579f9aeb4a4fc02022e6299f8957d2d3019af2ce7bf035c.pdf'
+  'data/feeds/schedule_NFL_20261226.json'
+  'data/injuries/nfl/injuries__20261226T131042Z.json'
+  'data/injuries/nba/injuries__20261226T150621Z.json'
+  'data/injuries/ncaaw/injuries__20261226T145253Z.json'
+  'data/feeds/schedule_MBB_20261225.json'
+  'data/injuries/nba/injuries__20261226T165428Z.json'
+  'data/feeds/schedule_WBB_20261226.json'
+  'data/injuries/nfl/injuries__20261226T135323Z.json'
+  'data/injury_reports/63a1c2a6400e308b249e4de91fa0d0bc17eaa8a36a046840dd9a82ddc12e6274.pdf'
+  'data/injuries/ncaaw/injuries__20261226T112823Z.json'
+  'data/feeds/schedule_NCAAF_20261225.json'
+  'data/injuries/ncaaw/injuries__20261226T130139Z.json'
+  'data/injuries/nba/injuries__20261226T154628Z.json'
+  'data/injuries/ncaaw/injuries__20261226T154629Z.json'
+  'data/injuries/ncaaf/injuries__20261226T112823Z.json'
+  'data/injuries/ncaaf/injuries__20261226T154629Z.json'
+  'data/injuries/ncaaw/injuries__20261226T163114Z.json'
+  'data/injuries/nba/injuries__20261226T183524Z.json'
+  'data/injuries/ncaaw/injuries__20261226T175001Z.json'
   'data/injury_reports/d05aa3e8dc27dddc84ac00341c2423f17e2297f6065f00ddc7b3159a557aacb2.pdf'
-  'data/injuries/ncaam/injuries__20261226T112823Z.json'
+  'data/injuries/ncaaf/injuries__20261226T145253Z.json'
+  'data/processed/1d61f6128343d79d__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-WAS.jsonl'
+  'data/injuries/ncaaw/injuries__20261226T150622Z.json'
+  'data/injuries/ncaaf/injuries__20261226T130139Z.json'
+  'data/feeds/schedule_NCAAF_20261226.json'
+  'data/injuries/nfl/injuries__20261226T130139Z.json'
+  'data/injuries/ncaam/injuries__20261226T130139Z.json'
+  'data/feeds/schedule_WBB_20261225.json'
+  'data/official/price_ticks/ticks__20261226T171144Z.csv'
   'data/official/price_ticks/ticks__20261226T113813Z.csv'
+  'data/injuries/nfl/injuries__20261226T154629Z.json'
+  'data/injury_reports/b44fcaf392ce1f8722167529562d17de9ea0a3baabc02b88f7504829e3147fb4.pdf'
+  'data/injuries/nfl/injuries__20261226T165428Z.json'
+  'data/injuries/ncaaf/injuries__20261226T142952Z.json'
+  'data/injuries/nfl/injuries__20261226T150622Z.json'
+  'data/processed/a9144852fba124b7__PRICE_SERIES_KXNFLGAME-26DEC27NENYJ-NE.jsonl'
+  'data/injuries/nfl/injuries__20261226T142952Z.json'
+  'data/injuries/nba/injuries__20261226T135323Z.json'
+  'data/injury_reports/3a7d7838cdc5bfed7ddc5f5799386ca08d153fc12d3f04ac1f4be0020ee89e70.pdf'
+  'data/injuries/ncaam/injuries__20261226T131042Z.json'
+  'data/processed/f8b04c5659fb8ff3__PRICE_SERIES_KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-5.jsonl'
+  'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-e4041f__cfac01d50368.md'
+  'data/injury_reports/80345d7511835738f191b76c4ade8e01a21893428264be1057a7dcdee9a59f4a.pdf'
+  'data/injuries/ncaaf/injuries__20261226T165428Z.json'
+  'data/injuries/nba/injuries__20261226T171435Z.json'
+  'data/official/price_ticks/ticks__20261226T141905Z.csv'
+  'data/injuries/nfl/injuries__20261226T120348Z.json'
+  'data/injuries/ncaam/injuries__20261226T135323Z.json'
+  'data/injuries/ncaam/injuries__20261226T150622Z.json'
+  'data/official/price_ticks/ticks__20261226T130604Z.csv'
+  'data/processed/79c69df91355b6e7__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-TOL.jsonl'
+  'data/injuries/ncaam/injuries__20261226T120348Z.json'
+  'data/injuries/nba/injuries__20261226T130139Z.json'
+  'data/injury_reports/99ef0a4d08c64b43809b468cd772361322ce2bf9ab360551836440d30356c9d7.pdf'
+  'data/official/price_ticks/ticks__20261226T181417Z.csv'
+  'data/injuries/nba/injuries__20261226T175000Z.json'
+  'data/injuries/nfl/injuries__20261226T163114Z.json'
+  'data/injuries/ncaam/injuries__20261226T154629Z.json'
+  'data/processed/74bcdb4406d04576__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-MICH.jsonl'
+  'data/injury_reports/dbb0ea1c6b19d81256f8706b2e7659f23e65922e98b9baac2b148f289b6037ad.pdf'
+  'data/official/price_ticks/ticks__20261226T174349Z.csv'
+  'data/injuries/ncaam/injuries__20261226T175001Z.json'
+  'data/feeds/schedule_NBA_20261225.json'
+  'data/injuries/ncaaw/injuries__20261226T120348Z.json'
+  'data/feeds/schedule_NBA_20261226.json'
+  'data/injuries/nba/injuries__20261226T142951Z.json'
+  'data/injuries/nfl/injuries__20261226T171435Z.json'
+  'data/injuries/ncaaf/injuries__20261226T183524Z.json'
+  'data/injuries/ncaaf/injuries__20261226T131042Z.json'
+  'data/processed/ab641e47a5f03bd3__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-DAY.jsonl'
+  'data/official/price_ticks/ticks__20261226T121345Z.csv'
+  'data/injuries/ncaam/injuries__20261226T112823Z.json'
+  'data/official/price_ticks/ticks__20261226T134809Z.csv'
+  'data/processed/2d426c6cfc9c4773__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-POR.jsonl'
+  'data/injuries/ncaaw/injuries__20261226T131042Z.json'
+  'data/injury_reports/549dd366ae4dbda8ce95d126aedfb59d3e5639b8f754cbf1a3b9eee2ffa55be2.pdf'
+  'data/injuries/ncaaf/injuries__20261226T163114Z.json'
+  'data/injuries/ncaam/injuries__20261226T142952Z.json'
+  'data/injuries/ncaam/injuries__20261226T163114Z.json'
   'data/injuries/ncaaf/injuries__20261226T120348Z.json'
+  'data/injuries/nfl/injuries__20261226T112823Z.json'
+  'data/processed/a3d19a503987aee7__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-GMU.jsonl'
+  'data/injury_reports/2a71a6fddb7a6c616eb8b9a4cbaab80ef644d0ce67fad33eb80c4a8eb41c665f.pdf'
+  'data/injury_reports/7c9a6c1caa1aa66594a37d5dc9a347462842c59ed7da8a81d034e37e6a881369.pdf'
+  'data/injuries/ncaam/injuries__20261226T145253Z.json'
+  'data/injuries/nfl/injuries__20261226T175000Z.json'
+  'data/injuries/ncaaw/injuries__20261226T135323Z.json'
+  'data/feeds/schedule_MBB_20261226.json'
+  'data/injuries/ncaam/injuries__20261226T165428Z.json'
+  'data/injuries/nba/injuries__20261226T145253Z.json'
+  'data/official/price_ticks/ticks__20261226T145527Z.csv'
+  'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-93f8d6__25fd840daf57.md'
+  'data/injuries/ncaaw/injuries__20261226T183524Z.json'
+  'data/injury_reports/859f5604e4ef9894bb066566f4868b6e39e4a5dc639ecb6eb36f05a51c7bd1cf.pdf'
+  'data/injuries/ncaam/injuries__20261226T183524Z.json'
+  'data/injuries/ncaaf/injuries__20261226T171435Z.json'
+  'data/injuries/ncaaf/injuries__20261226T135323Z.json'
+  'data/injury_reports/49bf35a3487679dfeada1c59122c07e9a3235a5a487db6b8820a9bd45d084c03.pdf'
   
   Full diff: (-: missing in left side, +: extra in left side)
     {
@@ -1311,6 +1605,16 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/ci-tests.txt',
         'data/evaluations.jsonl',
         'data/f923378ea65bccf3__TRADE_LOG.csv',
+  -     'data/feeds/schedule_MBB_20261225.json',
+  -     'data/feeds/schedule_MBB_20261226.json',
+  -     'data/feeds/schedule_NBA_20261225.json',
+  -     'data/feeds/schedule_NBA_20261226.json',
+  -     'data/feeds/schedule_NCAAF_20261225.json',
+  -     'data/feeds/schedule_NCAAF_20261226.json',
+  -     'data/feeds/schedule_NFL_20261225.json',
+  -     'data/feeds/schedule_NFL_20261226.json',
+  -     'data/feeds/schedule_WBB_20261225.json',
+  -     'data/feeds/schedule_WBB_20261226.json',
         'data/finals/official_finals_feed.csv',
         'data/h04781b50083__coordination_board.json',
         'data/h0a7c3e59b21__run_manifest.json',
@@ -1359,6 +1663,18 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/injuries/nba/injuries__20261226T105129Z.json',
   -     'data/injuries/nba/injuries__20261226T112822Z.json',
   -     'data/injuries/nba/injuries__20261226T120348Z.json',
+  -     'data/injuries/nba/injuries__20261226T130139Z.json',
+  -     'data/injuries/nba/injuries__20261226T131042Z.json',
+  -     'data/injuries/nba/injuries__20261226T135323Z.json',
+  -     'data/injuries/nba/injuries__20261226T142951Z.json',
+  -     'data/injuries/nba/injuries__20261226T145253Z.json',
+  -     'data/injuries/nba/injuries__20261226T150621Z.json',
+  -     'data/injuries/nba/injuries__20261226T154628Z.json',
+  -     'data/injuries/nba/injuries__20261226T163113Z.json',
+  -     'data/injuries/nba/injuries__20261226T165428Z.json',
+  -     'data/injuries/nba/injuries__20261226T171435Z.json',
+  -     'data/injuries/nba/injuries__20261226T175000Z.json',
+  -     'data/injuries/nba/injuries__20261226T183524Z.json',
         'data/injuries/ncaaf/injuries__20261225T220532Z.json',
         'data/injuries/ncaaf/injuries__20261225T233032Z.json',
         'data/injuries/ncaaf/injuries__20261226T001522Z.json',
@@ -1381,6 +1697,18 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/injuries/ncaaf/injuries__20261226T105130Z.json',
   -     'data/injuries/ncaaf/injuries__20261226T112823Z.json',
   -     'data/injuries/ncaaf/injuries__20261226T120348Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T130139Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T131042Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T135323Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T142952Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T145253Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T150622Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T154629Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T163114Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T165428Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T171435Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T175001Z.json',
+  -     'data/injuries/ncaaf/injuries__20261226T183524Z.json',
         'data/injuries/ncaam/injuries__20261225T220532Z.json',
         'data/injuries/ncaam/injuries__20261225T233032Z.json',
         'data/injuries/ncaam/injuries__20261226T001522Z.json',
@@ -1403,6 +1731,18 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/injuries/ncaam/injuries__20261226T105130Z.json',
   -     'data/injuries/ncaam/injuries__20261226T112823Z.json',
   -     'data/injuries/ncaam/injuries__20261226T120348Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T130139Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T131042Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T135323Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T142952Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T145253Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T150622Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T154629Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T163114Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T165428Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T171435Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T175001Z.json',
+  -     'data/injuries/ncaam/injuries__20261226T183524Z.json',
         'data/injuries/ncaaw/injuries__20261225T220532Z.json',
         'data/injuries/ncaaw/injuries__20261225T233032Z.json',
         'data/injuries/ncaaw/injuries__20261226T001523Z.json',
@@ -1425,6 +1765,18 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/injuries/ncaaw/injuries__20261226T105130Z.json',
   -     'data/injuries/ncaaw/injuries__20261226T112823Z.json',
   -     'data/injuries/ncaaw/injuries__20261226T120348Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T130139Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T131042Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T135323Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T142952Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T145253Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T150622Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T154629Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T163114Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T165428Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T171435Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T175001Z.json',
+  -     'data/injuries/ncaaw/injuries__20261226T183524Z.json',
         'data/injuries/nfl/injuries__20261225T220532Z.json',
         'data/injuries/nfl/injuries__20261225T233032Z.json',
         'data/injuries/nfl/injuries__20261226T001522Z.json',
@@ -1447,30 +1799,52 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/injuries/nfl/injuries__20261226T105130Z.json',
   -     'data/injuries/nfl/injuries__20261226T112823Z.json',
   -     'data/injuries/nfl/injuries__20261226T120348Z.json',
+  -     'data/injuries/nfl/injuries__20261226T130139Z.json',
+  -     'data/injuries/nfl/injuries__20261226T131042Z.json',
+  -     'data/injuries/nfl/injuries__20261226T135323Z.json',
+  -     'data/injuries/nfl/injuries__20261226T142952Z.json',
+  -     'data/injuries/nfl/injuries__20261226T145253Z.json',
+  -     'data/injuries/nfl/injuries__20261226T150622Z.json',
+  -     'data/injuries/nfl/injuries__20261226T154629Z.json',
+  -     'data/injuries/nfl/injuries__20261226T163114Z.json',
+  -     'data/injuries/nfl/injuries__20261226T165428Z.json',
+  -     'data/injuries/nfl/injuries__20261226T171435Z.json',
+  -     'data/injuries/nfl/injuries__20261226T175000Z.json',
+  -     'data/injuries/nfl/injuries__20261226T183524Z.json',
         'data/injury_reports/093b7fda84ba9f45c50234a5e7ae54e0cbb10e9a04264667291a272cb368ae62.pdf',
         'data/injury_reports/0b2e2a0e40b953afb449efe175fcc363dcd85dd35e6ed9a3acea72b53f774e56.pdf',
+  -     'data/injury_reports/2a71a6fddb7a6c616eb8b9a4cbaab80ef644d0ce67fad33eb80c4a8eb41c665f.pdf',
         'data/injury_reports/32d3b4795620691b75f0c88fbb3f22f34a342bdfaaf543b3aebeef7caa1c2cad.pdf',
         'data/injury_reports/3a4cf7964708891fc1572839b8c2e6b3cb25843a5f683350bc5380e8d427c753.pdf',
   -     'data/injury_reports/3a7d7838cdc5bfed7ddc5f5799386ca08d153fc12d3f04ac1f4be0020ee89e70.pdf',
         'data/injury_reports/40579ad25c37c11a5e8419dba5579016e01d8c005195188228f67be331802abf.pdf',
+  -     'data/injury_reports/49bf35a3487679dfeada1c59122c07e9a3235a5a487db6b8820a9bd45d084c03.pdf',
         'data/injury_reports/542bcd09a59ad7db27c4376069e31009c10bf96e20281ab3e36a6f2b0fad79fa.pdf',
+  -     'data/injury_reports/549dd366ae4dbda8ce95d126aedfb59d3e5639b8f754cbf1a3b9eee2ffa55be2.pdf',
         'data/injury_reports/54e0ef895ca11693b1fa453f1c2ea549d9da84c461f17eb51cbbb6c77f3848ab.pdf',
         'data/injury_reports/6214c6d06bdbbfcfdaf1c86977d1b10a7dc8de010b50ed45f1ba55445a9f20f8.pdf',
+  -     'data/injury_reports/63a1c2a6400e308b249e4de91fa0d0bc17eaa8a36a046840dd9a82ddc12e6274.pdf',
         'data/injury_reports/6563ff33442f3c4b537efdb961b9efb4fe9b501d453ae29ec215e482b2d8128d.pdf',
         'data/injury_reports/663b03093d75b74afb9d9b597b5d4b42895fd931ee61b9e93ffafe6af44440bf.pdf',
         'data/injury_reports/75de417d607eb227b2f869d9e02c6c745f440cef4c8b97305109833eea1e10af.pdf',
         'data/injury_reports/785c23c6afe96df7b0ee974f52bae455c94059edb597d8c7a3890300c8ca1f70.pdf',
   -     'data/injury_reports/7c9a6c1caa1aa66594a37d5dc9a347462842c59ed7da8a81d034e37e6a881369.pdf',
+  -     'data/injury_reports/80345d7511835738f191b76c4ade8e01a21893428264be1057a7dcdee9a59f4a.pdf',
+  -     'data/injury_reports/859f5604e4ef9894bb066566f4868b6e39e4a5dc639ecb6eb36f05a51c7bd1cf.pdf',
+  -     'data/injury_reports/99ef0a4d08c64b43809b468cd772361322ce2bf9ab360551836440d30356c9d7.pdf',
         'data/injury_reports/a2623f044cac18d2d4e765583be9ff8b2f9c5745e4a95442c8c1a6933cbe0e82.pdf',
         'data/injury_reports/a43537488c3f467c10aa0025f6cefbd04cdfea1d259d74a846d643ee37831a78.pdf',
         'data/injury_reports/b2e1a6a6357726c4da6476fa9ff78a10d737136486d11d097ce86d3998b94a46.pdf',
+  -     'data/injury_reports/b44fcaf392ce1f8722167529562d17de9ea0a3baabc02b88f7504829e3147fb4.pdf',
         'data/injury_reports/c00770d3a9669611fe69f1266e8fdf074925b3fa3104b4350c567f9b4c5ced99.pdf',
         'data/injury_reports/c0f7a889599bde06ce31ef0aef5595fe5800c09f76b28676d49235b45ee5f1c2.pdf',
         'data/injury_reports/c1d4e5a45918f731263c90de0b561467f15e5fd56944bdde3c5c5babef1ee236.pdf',
         'data/injury_reports/cb8e01c55d769b659d306344234f54124b3dca14915208d11b6ea300169c1b1a.pdf',
   -     'data/injury_reports/d05aa3e8dc27dddc84ac00341c2423f17e2297f6065f00ddc7b3159a557aacb2.pdf',
+  -     'data/injury_reports/dbb0ea1c6b19d81256f8706b2e7659f23e65922e98b9baac2b148f289b6037ad.pdf',
         'data/injury_reports/df17e8d9c19247302fe1349ed6d7a31a2f05cbb2bd30ca7716603ecd47117508.pdf',
         'data/injury_reports/f4b18e11949babe50bff1c94bf06e5ccdba0aebb9b4f18d2a711398ac0ea7468.pdf',
+  -     'data/injury_reports/f7f7117159b0556ea579f9aeb4a4fc02022e6299f8957d2d3019af2ce7bf035c.pdf',
         'data/latest_state_sh2state.json',
         'data/ledger/sealed_ledger.jsonl',
         'data/official/games.csv',
@@ -1491,6 +1865,15 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/official/price_ticks/ticks__20261226T095707Z.csv',
   -     'data/official/price_ticks/ticks__20261226T113813Z.csv',
   -     'data/official/price_ticks/ticks__20261226T121345Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T130604Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T134809Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T141905Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T145527Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T160014Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T163642Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T171144Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T174349Z.csv',
+  -     'data/official/price_ticks/ticks__20261226T181417Z.csv',
         'data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json',
         'data/preregistrations/PROPS_9OF10_V1__preregistered__shec67f669ac904602.json',
         'data/preregistrations/WEATHER_V1__preregistered__sh8605911a3f8fd699.json',
@@ -1498,10 +1881,12 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/processed/03c972e5c7afc49c__PRICE_SERIES_KXNBAPTS-26DEC25MIABOS-MIABPORTIS95-5.jsonl',
         'data/processed/10da15b4ce6fa28a__PRICE_SERIES_KXNBAGAME-26DEC27ATLSAS-ATL.jsonl',
         'data/processed/180855e61adfbae7__PRICE_SERIES_KXNBAGAME-26DEC26MEMLAC-LAC.jsonl',
+  -     'data/processed/1d61f6128343d79d__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-WAS.jsonl',
         'data/processed/1e5d628ace4929b7__PRICE_SERIES_KXNFLGAME-26DEC27SFKC-SF.jsonl',
         'data/processed/1e68df58279373e0__PRICE_SERIES_KXNCAAMBGAME-26DEC28FITFGCU-FIT.jsonl',
         'data/processed/1f98f1d614edaed6__PRICE_SERIES_KXNCAAFGAME-27JAN01BYUUGA-UGA.jsonl',
         'data/processed/245dc063470a5145__WEATHER_FORECASTS.jsonl',
+  -     'data/processed/2d426c6cfc9c4773__PRICE_SERIES_KXNBAGAME-26DEC26PORWAS-POR.jsonl',
         'data/processed/31b991b030232bac__PRICE_SERIES_KXHIGHNY-26DEC26-B48_5.jsonl',
         'data/processed/3f08898df2f7e3d4__PRICE_SERIES_KXNBAPTS-26DEC25DENGSW-GSWBPODZIEMSKI2-20.jsonl',
         'data/processed/50b6d6eb99d4d5dc__PRICE_SERIES_KXNFLGAME-26DEC25BUFDEN-BUF.jsonl',
@@ -1512,7 +1897,9 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/processed/5e12d370f9838e4e__PRICE_SERIES_KXNBAGAME-26DEC25OKCMIN-OKC.jsonl',
         'data/processed/676464bd1043c9ca__PRICE_SERIES_KXNCAAFGAME-27JAN01IOWAND-IOWA.jsonl',
         'data/processed/6df2cab36772e108__PRICE_SERIES_KXHIGHNY-26DEC26-B44_5.jsonl',
+  -     'data/processed/74bcdb4406d04576__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-MICH.jsonl',
         'data/processed/78ba766092422ec1__PRICE_SERIES_KXNFLGAME-26DEC25BUFDEN-DEN.jsonl',
+  -     'data/processed/79c69df91355b6e7__PRICE_SERIES_KXNCAAMBGAME-26DEC30TOLMICH-TOL.jsonl',
         'data/processed/7e847fea29814831__PRICE_SERIES_KXNBAGAME-26DEC27INDDEN-IND.jsonl',
         'data/processed/88fcdd51455e3a62__PRICE_SERIES_KXNBAPTS-26DEC25DENGSW-GSWSCURRY30-35.jsonl',
         'data/processed/8dd109a6b54ee231__PRICE_SERIES_KXNFLGAME-26DEC27JACDAL-DAL.jsonl',
@@ -1521,8 +1908,11 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/processed/OFFICIAL_RESULTS_FEED.csv',
         'data/processed/a2e695a7871fdfd1__PRICE_SERIES_KXNFLGAME-26DEC27SFKC-KC.jsonl',
         'data/processed/a384ab767f7787b5__PRICE_SERIES_KXNBAGAME-26DEC25PHILAL-LAL.jsonl',
+  -     'data/processed/a3d19a503987aee7__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-GMU.jsonl',
         'data/processed/a5117db688145648__PRICE_SERIES_KXNBAGAME-26DEC25PHILAL-PHI.jsonl',
+  -     'data/processed/a9144852fba124b7__PRICE_SERIES_KXNFLGAME-26DEC27NENYJ-NE.jsonl',
         'data/processed/a92fdf75b7365e0d__PRICE_SERIES_KXNBAPTS-26DEC25DENGSW-DENDJONES5-20.jsonl',
+  -     'data/processed/ab641e47a5f03bd3__PRICE_SERIES_KXNCAAWBGAME-26DEC30DAYGMU-DAY.jsonl',
         'data/processed/audit_log.json',
         'data/processed/b6370a0d46b61439__PRICE_SERIES_KXNCAAMBGAME-26DEC28FITFGCU-FGCU.jsonl',
         'data/processed/c48f25a5dcd794d1__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-MINRGOBERT27-10.jsonl',
@@ -1534,6 +1924,7 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'data/processed/e40dfe20eabac632__PRICE_SERIES_KXNBAGAME-26DEC26MEMLAC-MEM.jsonl',
         'data/processed/eac0aa9ef4416391__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-OKCAMARA15-10.jsonl',
         'data/processed/ef256a61942fa769__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-OKCSGILGEOUSALEXANDER2-30.jsonl',
+  -     'data/processed/f8b04c5659fb8ff3__PRICE_SERIES_KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-5.jsonl',
         'data/processed/f91cc04687140cfb__PRICE_SERIES_KXNBAGAME-26DEC27CHAMIA-CHA.jsonl',
         'data/processed/seed_snapshot.json',
         'data/processed/suggestions.json',
@@ -2089,6 +2480,7 @@ FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_
         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-bdc9c6__6bdc0249ffb5.md',
         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-c756e1__1df6105ea2d4.md',
         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-25-db8c0f__a7fe9fff7126.md',
+  -     'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-93f8d6__25fd840daf57.md',
         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-a5e74b__8b6b47445728.md',
         'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-af2392__5bd6b0a7039d.md',
   -     'sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-e4041f__cfac01d50368.md',
