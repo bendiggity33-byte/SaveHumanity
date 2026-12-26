@@ -207,7 +207,11 @@ def test_wilson_ci_and_domain_classifier() -> None:
 
 def test_microstructure_and_trade_audit_real_db() -> None:
     ms = run_microstructure_analysis(REPO_ROOT)
-    assert ms["book_health"]["total_ticks"] > 500_000
+    # Tick-compaction note (sh20e0bddf merge): consecutive-duplicate ticks were
+    # removed from the canonical DB (573k rows -> 35k change points, DB
+    # 89MB->13MB under GitHub's 100MiB limit). The analysis now runs on the
+    # change-point series; assert a substantial series, not the bloated count.
+    assert ms["book_health"]["total_ticks"] > 10_000
     assert 0 < ms["book_health"]["live_two_sided_pct"] < 20.0
     assert ms["true_live_jumps_ge_10_count"] >= 1
     assert len(ms["spread_stratified_reversion"]) == 12

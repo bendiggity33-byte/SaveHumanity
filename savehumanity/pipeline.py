@@ -300,7 +300,18 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
         summary["price_move_scan"] = move_diag
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
-    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"]})
+    # DB-size guard (session sh20e0bddf): duplicate-tick compaction + prune +
+    # VACUUM keeps data/savehumanity.db under GitHub's 100MiB committed-file
+    # limit (at 99.76MiB every artifact push was rejected). Self-healing here
+    # so scheduled cycles recover without operator action.
+    try:
+        from .price_tracker import maybe_compact_db
+        _db_file = conn.execute("PRAGMA database_list").fetchone()[2]
+        summary["db_compaction"] = maybe_compact_db(conn, _db_file)
+    except Exception as e:
+        summary["errors"].append(f"db compaction: {e}")
+    append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"],
+                                       "db_compaction": summary.get("db_compaction")})
     from .ids import write_registry
     write_registry(Path(artifact_root) if artifact_root else ROOT)
     conn.close()
@@ -642,9 +653,16 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         summary["rejections"] += 1
         return
     # --- gated demo order (demo hosts only; idempotent) ---
-    contracts = contracts_for_units(units, cfg.unit_usd, price)
+    contracts = contracts_for_units(units, cfg.unit_usd, price,
+                                    max_contracts=cfg.max_contracts_per_trade)
     if contracts <= 0:
         summary["rejections"] += 1
+        return
+    if summary.get("geo_blocked"):
+        # Circuit breaker (#110): an earlier order this run hit Kalshi's
+        # 403 geo-restriction. Do not attempt more orders from a blocked
+        # region; signals remain logged as projections/rejections.
+        summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
         return
     coid = client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}")
     if conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone():
@@ -664,6 +682,20 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             if status in {"rejected", "cancelled", "expired"}:
                 raise ValueError(f"demo order was not accepted: {status}")
         except Exception as e:
+            from .kalshi_client import GeoRestrictedError
+            if isinstance(e, GeoRestrictedError) or getattr(e, "status", None) == 403:
+                # Geo circuit breaker (#110): log ONCE per run, then skip
+                # every remaining order instead of repeating doomed 403s.
+                if not summary.get("geo_blocked"):
+                    summary["geo_blocked"] = True
+                    log_limitation(conn, "kalshi",
+                                   f"Kalshi DEMO geo-restriction (403) on {ticker}: {e}",
+                                   "orders blocked from this runner region this run; signals logged as projections",
+                                   "run from a permitted region or accept no-trade for restricted categories; do not retry-loop", status="open")
+                    summary["errors"].append(f"geo-restricted (403) on {ticker}: {e}")
+                else:
+                    summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
+                return
             log_limitation(conn, "kalshi", f"order failed for {ticker}: {e}",
                            "signal logged; no position taken", "retry next run; check demo balance/limits", status="open")
             summary["errors"].append(f"order {ticker}: {e}")

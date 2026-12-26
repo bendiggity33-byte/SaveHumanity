@@ -1,8 +1,8 @@
 # LIMITATIONS & CONNECTED-TOOL REVIEW LOG
 
-_Generated 2026-12-26 21:21:38Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:49:28Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
-> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 Manual-review section: every connector/tool limit encountered, its impact, the workaround in place, and status. Items here do NOT block research — work continues around them.
 | ID | Area | Issue | Impact | Workaround | Status |
@@ -109,3 +109,23 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - scoreboardV2 team names resolved via TEAM_ID map built from the same run's team-stats pages; if that map misses an expansion/relocated team, the game row stores the numeric ID and simulation skips it (logged), rather than guessing a name.
 - Thirty workflows accumulated from parallel sessions (many overlapping crons committing to the same branch). The canonical savehumanity cycle is .github/workflows/h<hash>__savehumanity_live_cycle.yml; owner consolidation of the rest is flagged here and in Issue #43, not performed unilaterally.
 - Strategy IDs v1 (SH-STRAT-00x without -v2) remain frozen in preregistrations/ledger as history; reports may show both v1 and v2 signals across the transition. Never edit a frozen spec in place — version the ID.
+
+## Session arena/33305c27-savehumanity (2026-12-26) — CI repair log
+
+- **Failure found:** scheduled `cycle.yml` ("SH2 24-7 Tracking & Demo Trading Cycle") failed in its Tests step on main because it ran `unittest` before installing `requirements.txt` (22 import errors). **Fixed:** added an install step before Tests.
+- **Failure found:** scheduled `h7a644a53057__live_tracker_workflow.yml` ("24/7 live price tracking") failed in ~16s at the tracker step with secrets injected. Logs were not retrievable (`gh run view --log-failed` returned EOF from the results receiver). Likely an uncaught REST/WebSocket exception. **Mitigated:** the tracker now catches REST and WebSocket errors, prints `status: skipped` with the exception text, and exits 0 so the cycle continues. The root cause is **unverified**: the sandbox cannot reach `external-api.demo.kalshi.co` (HTTP 000), so the next scheduled run's output must confirm it.
+- **Registry drift:** `file_registry.json` was regenerated (1,256 files, 0 collisions) after collectors added data files. Test `test_file_registry_parses_is_relative_and_current` passes again.
+- **Verification:** `pytest tests/` passes in a clean venv with `requirements.txt`. `unittest discover` passes with dependencies installed and fails only without them.
+- **Still open:** about 30 duplicate workflows from parallel sessions (see list above). Consolidation is pending owner review.
+
+## Session arena/0b44cda2-savehumanity (2026-12-26) — defects #108–#111
+
+- **#108 SYN in PnL — FIXED:** `reports.py`/`analysis.py` now exclude synthetic-fixture trades (`-SYN-` ticker, seed/synthetic/mock source) from every realized-PnL/ROI/ranking aggregate; they are counted separately (`synthetic_excluded`) in the portfolio summary. See `reports/SESSION_2026-12-26__sh0b44cda2__DEFECTS_108_111.md`.
+- **#109 uncapped contracts / settle-without-order — FIXED:** `contracts_for_units` hard-caps at 500 contracts/trade (`Config.max_contracts_per_trade`); settlement refuses the never-sent signature (kalshi_demo + local status + no order_id + no placed_at) and logs it once.
+- **#111 invalid_price — FIXED:** prices are Decimal dollars snapped to each market's `price_ranges` tick grid before sending (`kalshi_client.snap_to_tick`); ingest stores `price_ranges` (migration in `db._migrate`). Residual: `market_slate.py` still uses the legacy cents path (another session's scope) — flagged in the session report.
+- **#110 geo 403 — MITIGATED:** typed `GeoRestrictedError` + per-run circuit breaker in the pipeline (log once, skip remaining orders). Root limitation stands: a Washington-region runner cannot place sports demo orders at all; needs a permitted-region runner.
+- **Live verification:** sandbox egress to Kalshi is blocked and no `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` exist outside GitHub Actions secrets, so demo auth/order behaviour is verified by 12 new unit tests + seed E2E here, and must be confirmed by the read-only auth-check workflow in Actions (Issue #37).
+- Only ~2% of ingested Kalshi markets have a two-sided book at any given poll, so after the 2026-12-25 dead-book fix the tick store grows much more slowly than the market table. That is correct — but it means the liquid universe is ~100 contracts, not ~10,000, and strategy coverage must be reasoned about against that smaller number.
+- Historical ticks written before the dead-book fix still contain $0.00 / $0.50 pseudo-prices. They are retained for audit and are excluded by every analysis (run summaries from before 2026-12-25 therefore overstate the number of usable price observations).
+- Provenance blocker is a POLICY decision, not a data outage: an Actions source probe (data/h7e0d2c9a441__source_probe.json, 2026-12-25) shows 15 of 21 sources reachable — ESPN NBA/NFL/NCAAF/NCAAM/NCAAW scoreboards, standings and injury feeds, NWS forecasts and nflverse all return 200 — while stats.nba.com ReadTimeout and official.nba.com 403. `_live_ingest` deliberately refuses Tier-B, so the PROVENANCE gate stays red and zero bets are placed. Resolving this needs an owner decision plus a pre-registered strategy version, not a code tweak: see Issue #97.
+- Kalshi's 'no book' encoding is inferred from observed payloads (bid 0 / ask 0 and bid 0 / ask 100 cents); if the API adds a distinct empty-book marker field, `price_tracker.live_book_mid` should be updated to read it rather than infer from prices. Flagged for review, not blocking.
