@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798249710.6678023,
-  "finished_at": 1798249803.631823,
+  "started_at": 1798252637.8267214,
+  "finished_at": 1798252733.166645,
   "games_evaluated": 25,
   "trades_placed_this_run": 0,
   "trades_total": 12,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 990500,
+        "balance": 989529,
         "balance_breakdown": [
           {
-            "balance": "9829.2839",
+            "balance": "9819.5753",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "9905.0071",
-        "portfolio_value": 434548,
-        "portfolio_value_dollars": "4345.4852",
-        "updated_ts": 1798249791
+        "balance_dollars": "9895.2985",
+        "portfolio_value": 440879,
+        "portfolio_value_dollars": "4408.7927",
+        "updated_ts": 1798252718
       }
     },
     "positions": {
@@ -53,6 +53,14 @@
       "data": {
         "cursor": "ChFLWE5HQVNNQVgtMjZERUMzMSIMCIakrNkGEICgoM0C",
         "event_positions": [
+          {
+            "event_exposure_dollars": "26.750000",
+            "event_ticker": "KXNBAGAME-26DEC28MINDEN",
+            "fees_paid_dollars": "0.993900",
+            "realized_pnl_dollars": "0.000000",
+            "total_cost_dollars": "26.750000",
+            "total_cost_shares_fp": "57.00"
+          },
           {
             "event_exposure_dollars": "116.199100",
             "event_ticker": "KXNFLGAME-26DEC27TENLV",
@@ -340,14 +348,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "2.600000",
             "total_cost_shares_fp": "5.00"
-          },
-          {
-            "event_exposure_dollars": "17.390000",
-            "event_ticker": "KXNBAGAME-26DEC28MINDEN",
-            "fees_paid_dollars": "0.645300",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "17.390000",
-            "total_cost_shares_fp": "37.00"
           },
           {
             "event_exposure_dollars": "41.986132",
@@ -855,6 +855,28 @@
           }
         ],
         "market_positions": [
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.645300",
+            "last_updated_ts": "2026-12-25T17:58:57.153697Z",
+            "market_exposure_dollars": "17.390000",
+            "netting_enabled": false,
+            "position_fp": "37.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+            "total_traded_dollars": "17.390000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.348600",
+            "last_updated_ts": "2026-12-26T02:36:25.573852Z",
+            "market_exposure_dollars": "9.360000",
+            "netting_enabled": false,
+            "position_fp": "-20.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+            "total_traded_dollars": "9.360000"
+          },
           {
             "exchange_index": 0,
             "fees_paid_dollars": "5.133800",
@@ -1602,17 +1624,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNFLTOTAL-26DEC31BALCIN-51",
             "total_traded_dollars": "2.600000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.645300",
-            "last_updated_ts": "2026-12-25T17:58:57.153697Z",
-            "market_exposure_dollars": "17.390000",
-            "netting_enabled": false,
-            "position_fp": "37.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
-            "total_traded_dollars": "17.390000"
           },
           {
             "exchange_index": 0,
@@ -2541,7 +2552,7 @@
         ]
       }
     },
-    "checked_at": 1798249791.8836305
+    "checked_at": 1798252719.1517289
   },
   "limitations_logged": 13,
   "time_price_events": 5,
