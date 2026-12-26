@@ -31,22 +31,42 @@ from .unique_names import unique_name
 USER_AGENT = "SaveHumanity-Research/1.0 (demo research; contact via GitHub repo)"
 
 
-def _fetch(url: str, timeout_s: float = 25.0) -> tuple[bytes | None, dict]:
+def _fetch(url: str, timeout_s: float = 25.0, attempts: int = 3) -> tuple[bytes | None, dict]:
+    """Fetch with bounded retry (session sh20e0bddf).
+
+    ESPN/NWS single-shot fetches timed out intermittently from Actions
+    egress; a transient timeout should not discard a whole feed. Retries
+    apply only to transient failures (timeout/DNS/connection, HTTP 5xx,
+    HTTP 429); deterministic 4xx (400/403/404) return immediately. The
+    provenance dict always describes the LAST attempt, and ``attempts``
+    records how many tries were made.
+    """
     prov = {"source_url": url, "retrieved_at": datetime.now(timezone.utc).isoformat(),
             "ts_s": int(time.time()), "http_status": None, "sha256": None,
-            "bytes": 0, "error": None}
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
-                                                 "Accept": "application/json,*/*"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
-            body = resp.read()
-            prov["http_status"] = resp.status
-    except Exception as exc:  # DNS, HTTP, timeout — log and continue
-        prov["error"] = f"{type(exc).__name__}: {exc}"
-        return None, prov
-    prov["sha256"] = hashlib.sha256(body).hexdigest()
-    prov["bytes"] = len(body)
-    return body, prov
+            "bytes": 0, "error": None, "attempts": 0}
+    for attempt in range(1, max(1, attempts) + 1):
+        prov["attempts"] = attempt
+        prov["retrieved_at"] = datetime.now(timezone.utc).isoformat()
+        prov["ts_s"] = int(time.time())
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
+                                                     "Accept": "application/json,*/*"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                body = resp.read()
+                prov["http_status"] = resp.status
+                prov["error"] = None
+        except Exception as exc:  # DNS, HTTP, timeout — log and continue
+            prov["error"] = f"{type(exc).__name__}: {exc}"
+            code = getattr(exc, "code", None)
+            transient = (code is None or code >= 500 or code == 429)
+            if transient and attempt < attempts:
+                time.sleep(min(8.0, 0.5 * (2 ** (attempt - 1))))
+                continue
+            return None, prov
+        prov["sha256"] = hashlib.sha256(body).hexdigest()
+        prov["bytes"] = len(body)
+        return body, prov
+    return None, prov
 
 
 def fetch_json(url: str) -> tuple[Any | None, dict]:

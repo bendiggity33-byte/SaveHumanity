@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -464,7 +465,15 @@ def _render_master_links(manifest_files: list[dict[str, Any]], meta: dict[str, A
 
 def build_all(repo_root: Path | None = None) -> dict[str, Any]:
     root = repo_root or Path(__file__).resolve().parent.parent
-    now_utc = dt.datetime.now(dt.timezone.utc).isoformat()
+    # Determinism hook (defect #171): BUILD_STAMP_UTC pins the artifact
+    # "Generated" stamp and the sealed-ledger ts_utc so a build is
+    # byte-reproducible (tests use it; the live pipeline leaves it unset and
+    # gets the wall-clock stamp as before).
+    _stamp = os.environ.get("BUILD_STAMP_UTC", "").strip()
+    if _stamp:
+        now_utc = _stamp
+    else:
+        now_utc = dt.datetime.now(dt.timezone.utc).isoformat()
     meta = {
         "session_id": SESSION_ID,
         "session_token": SESSION_TOKEN,

@@ -129,8 +129,12 @@ def test_apply_exit_closes_once_and_realizes_pnl(tmp_path):
     conn.close()
 
 def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
+    # v3 (session sh20e0bddf): a SELL requires a FILLED position. The fixture
+    # default status="resting" (accepted-but-unfilled) is now correctly
+    # deferred without a sell attempt (see test_slate_v2_exits_reports), so
+    # this live-sell test uses status="executed" — the position actually held.
     conn = dbmod.connect(tmp_path / "x.db")
-    tid = _open_trade(conn, tmp_path, entry=0.40, contracts=10)
+    tid = _open_trade(conn, tmp_path, entry=0.40, contracts=10, status="executed")
     trade = conn.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
     dec = evaluate_exit(entry_price=0.40, current_price=0.72, model_prob_now=0.80, cfg=CFG)
     client = KalshiClient(transport=MockKalshiTransport())
@@ -143,13 +147,13 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
     conn.close()
 
     conn = dbmod.connect(tmp_path / "y.db")
-    tid = _open_trade(conn, tmp_path, ticker="KXFAIL-1", entry=0.60, contracts=10)
+    tid = _open_trade(conn, tmp_path, ticker="KXFAIL-1", entry=0.60, contracts=10, status="executed")
     trade = conn.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
     dec = evaluate_exit(entry_price=0.60, current_price=0.49, model_prob_now=0.55, cfg=CFG)
     bad = KalshiClient(transport=lambda *a: (500, {"error": "boom"}))
     res = apply_exit(conn, trade, dec, current_held_price=0.49, client=bad, mode="live")
     assert res["action"] == "EXIT_FAILED"
-    assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "resting"
+    assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "executed"
     conn.close()
 
 def test_evaluate_open_exits_skips_final_verified(tmp_path):

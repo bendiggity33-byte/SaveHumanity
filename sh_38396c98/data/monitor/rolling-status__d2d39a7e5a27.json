@@ -1,0 +1,50 @@
+{
+  "policy": {
+    "min_finals_agreement": 0.995,
+    "min_winner_agreement": 0.99,
+    "min_coverage": 0.95,
+    "min_sample_games": 40,
+    "stats_expiry_days": 90,
+    "reactivation_streak_days": 7,
+    "policy_status": "DRAFT-NOT-ACTIVATED"
+  },
+  "window": {
+    "compared_dates": [
+      "2026-12-25"
+    ],
+    "skipped_dates": [],
+    "per_day": [
+      {
+        "date": "2026-12-25",
+        "games_matched": 5,
+        "finals_mismatches": 0,
+        "winner_mismatches": 0,
+        "coverage_gaps": 0,
+        "run_id": "2026-12-26T21:40:00Z"
+      }
+    ],
+    "games_matched": 5,
+    "games_only_in_espn": 0,
+    "games_only_in_br": 0,
+    "distinct_games": 5,
+    "finals_compared": 10,
+    "finals_mismatches": 0,
+    "finals_agreement_rate": 1.0,
+    "winner_compared": 5,
+    "winner_mismatches": 0,
+    "winner_agreement_rate": 1.0,
+    "coverage_rate": 1.0,
+    "last_successful_comparison": "2026-12-26T21:40:00Z",
+    "stats_expired": false
+  },
+  "checks": {
+    "finals_agreement": true,
+    "winner_agreement": true,
+    "coverage": true,
+    "sample": false,
+    "not_expired": true
+  },
+  "state": "TIER-C",
+  "reason": "insufficient sample: 5/40 matched games (fail closed until min_sample met)",
+  "generated_at_utc": "2026-12-26T22:07:53Z"
+}

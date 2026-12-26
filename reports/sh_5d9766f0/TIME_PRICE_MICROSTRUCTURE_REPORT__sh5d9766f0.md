@@ -1,17 +1,17 @@
 # Live Two-Sided Cross-Asset Time×Price Microstructure Report (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:35:51.675244+00:00`
-- **Data Window:** `2026-12-26T01:15:13.767570+00:00` to `2026-12-26T21:31:02.135200+00:00` (**20.26 hours**)
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T22:00:00+00:00`
+- **Data Window:** `2026-12-26T01:15:13.767570+00:00` to `2026-12-26T21:20:02.135200+00:00` (**20.08 hours**)
 - **Source:** Read-only audit of `data/savehumanity.db` (`price_ticks`, `price_moves`, `markets`)
 
 ## 1. Order-Book Health Audit (Why Dead Books Must Be Filtered)
 
 | Metric | Count | Share |
 |---|---|---|
-| Total `price_ticks` rows | **573,413** | 100.0% |
-| Live two-sided (`0 < bid ≤ ask < 1`) | **23,327** | **4.07%** |
-| Dead book (`bid=0 / ask=0`) | 401,778 | 70.07% |
-| Dead book (`bid=0 / ask=1`) | 128,386 | 22.39% |
+| Total `price_ticks` rows | **35,217** | 100.0% |
+| Live two-sided (`0 < bid ≤ ask < 1`) | **4,946** | **14.04%** |
+| Dead book (`bid=0 / ask=0`) | 20,702 | 58.78% |
+| Dead book (`bid=0 / ask=1`) | 6,011 | 17.07% |
 | Distinct tickers observed | 26,228 | — |
 
 ### `price_moves` Table Artifact Audit
@@ -24,25 +24,25 @@
 
 ## 2. Spread & Volatility vs Time-to-Close (Live Two-Sided Only)
 
-- OLS `spread ~ log10(seconds_to_close)`: **slope = -0.049572**, **r = -0.0549**, **R² = 0.003**, **n = 21,889**
+- OLS `spread ~ log10(seconds_to_close)`: **slope = -0.102802**, **r = -0.1554**, **R² = 0.0242**, **n = 4,920**
 
 | Time-to-Close Bucket | Ticks | Mean Spread | Median Spread | P90 Spread | Vol Samples | Mean |Δp|/√hr |
 |---|---|---|---|---|---|---|
-| past_close | 1,432 | $0.3499 | $0.4000 | $0.4000 | 1,341 | $0.0000 |
-| <1h | 62 | $0.2902 | $0.4000 | $0.4000 | 20 | $0.0000 |
-| 1h-6h | 63 | $0.0178 | $0.0100 | $0.0800 | 54 | $0.0000 |
-| 6h-24h | 68 | $0.5362 | $0.8100 | $0.8700 | 53 | $0.0004 |
-| 24h-48h | 3,643 | $0.2156 | $0.0300 | $0.7800 | 3,138 | $0.0152 |
-| 2d-5d | 15,362 | $0.0754 | $0.0100 | $0.0600 | 14,021 | $0.0031 |
-| >5d | 2,697 | $0.1542 | $0.0400 | $0.8300 | 2,439 | $0.0040 |
+| past_close | 20 | $0.4000 | $0.4000 | $0.4000 | 0 | $0.0000 |
+| <1h | 44 | $0.4016 | $0.4000 | $0.4000 | 2 | $0.0000 |
+| 1h-6h | 9 | $0.0178 | $0.0100 | $0.0100 | 0 | $0.0000 |
+| 6h-24h | 3 | $0.8367 | $0.8300 | $0.8700 | 1 | $0.0160 |
+| 24h-48h | 580 | $0.1480 | $0.0400 | $0.6300 | 398 | $0.1193 |
+| 2d-5d | 3,469 | $0.0981 | $0.0200 | $0.1600 | 2,592 | $0.0147 |
+| >5d | 821 | $0.0812 | $0.0400 | $0.1100 | 655 | $0.0133 |
 
 ## 3. Post-Move Mean-Reversion vs Momentum (True Live Moves Only)
 
 | Threshold | n | Reversions | Continuations | Reversion Rate | Mean Next/Move | Lag-1 r | t-stat |
 |---|---|---|---|---|---|---|---|
-| |Δp| ≥ $0.01 | 1167 | 395 | 231 | 0.631 | -0.1955 | -0.2279 | -4.124 |
-| |Δp| ≥ $0.05 | 192 | 90 | 55 | 0.6207 | -0.2717 | -0.267 | -3.817 |
-| |Δp| ≥ $0.10 | 113 | 51 | 34 | 0.6 | -0.212 | -0.2679 | -2.931 |
+| |Δp| ≥ $0.01 | 925 | 540 | 312 | 0.6338 | -0.3224 | -0.2653 | -5.168 |
+| |Δp| ≥ $0.05 | 156 | 92 | 56 | 0.6216 | -0.3578 | -0.3103 | -4.005 |
+| |Δp| ≥ $0.10 | 89 | 51 | 35 | 0.593 | -0.2687 | -0.3047 | -2.952 |
 
 ### Spread-Stratified Regime Control (Critical Simpson's-Paradox Discovery)
 
@@ -50,43 +50,43 @@
 
 | Spread Regime | |Δp| ≥ | n | Rev | Cont | Rev % (nonzero) | E[next/move] | Lag-1 r | t-stat |
 |---|---|---|---|---|---|---|---|---|
-| ALL live 2-sided | $0.02 | 409 | 165 | 110 | 0.6 | **-0.1923** | -0.2379 | **-2.25** |
-| ALL live 2-sided | $0.05 | 192 | 90 | 55 | 0.6207 | **-0.2717** | -0.267 | **-3.817** |
-| ALL live 2-sided | $0.10 | 113 | 51 | 34 | 0.6 | **-0.212** | -0.2679 | **-2.931** |
-| Tight <= $0.10 | $0.02 | 202 | 65 | 61 | 0.5159 | **0.1966** | 0.0193 | **1.708** |
-| Tight <= $0.10 | $0.05 | 69 | 29 | 26 | 0.5273 | **-0.0111** | 0.0083 | **-0.131** |
-| Tight <= $0.10 | $0.10 | 36 | 17 | 15 | 0.5312 | **0.0151** | 0.0219 | **0.114** |
-| Tight <= $0.05 | $0.02 | 135 | 37 | 43 | 0.4625 | **0.3632** | 0.1278 | **2.272** |
-| Tight <= $0.05 | $0.05 | 47 | 19 | 19 | 0.5 | **0.0686** | 0.1283 | **0.651** |
-| Tight <= $0.05 | $0.10 | 30 | 13 | 13 | 0.5 | **0.0663** | 0.1276 | **0.443** |
-| Ultra-tight <= $0.02 | $0.02 | 49 | 9 | 18 | 0.3333 | **0.7934** | 0.2565 | **2.373** |
-| Ultra-tight <= $0.02 | $0.05 | 21 | 7 | 10 | 0.4118 | **0.1354** | 0.2748 | **0.977** |
+| ALL live 2-sided | $0.02 | 342 | 192 | 125 | 0.6057 | **-0.2564** | -0.2763 | **-2.495** |
+| ALL live 2-sided | $0.05 | 156 | 92 | 56 | 0.6216 | **-0.3578** | -0.3103 | **-4.005** |
+| ALL live 2-sided | $0.10 | 89 | 51 | 35 | 0.593 | **-0.2687** | -0.3047 | **-2.952** |
+| Tight <= $0.10 | $0.02 | 176 | 87 | 71 | 0.5506 | **0.1814** | 0.0107 | **1.348** |
+| Tight <= $0.10 | $0.05 | 61 | 31 | 26 | 0.5439 | **-0.0732** | -0.002 | **-0.653** |
+| Tight <= $0.10 | $0.10 | 34 | 17 | 15 | 0.5312 | **0.016** | 0.025 | **0.114** |
+| Tight <= $0.05 | $0.02 | 119 | 53 | 52 | 0.5048 | **0.364** | 0.1214 | **1.968** |
+| Tight <= $0.05 | $0.05 | 43 | 20 | 19 | 0.5128 | **-0.0088** | 0.1236 | **-0.061** |
+| Tight <= $0.05 | $0.10 | 28 | 13 | 13 | 0.5 | **0.0711** | 0.1376 | **0.442** |
+| Ultra-tight <= $0.02 | $0.02 | 40 | 11 | 21 | 0.3438 | **0.9116** | 0.233 | **2.175** |
+| Ultra-tight <= $0.02 | $0.05 | 19 | 8 | 10 | 0.4444 | **-0.0398** | 0.2442 | **-0.159** |
 | Ultra-tight <= $0.02 | $0.10 | 12 | 4 | 7 | 0.3636 | **0.1818** | 0.2525 | **0.79** |
 
 ## 4. Cross-Market Same-Event Correlations (15-Minute Mid Δp)
 
 | Pair | Common 15-min Buckets | Pearson r | Note |
 |---|---|---|---|
-| `KXNBAGAME__vs__KXNBASPREAD` | 165 | **-0.0259** | Empirical co-movement |
-| `KXNBAGAME__vs__KXNBATOTAL` | 165 | **-0.12** | Empirical co-movement |
-| `KXNBASPREAD__vs__KXNBATOTAL` | 165 | **0.0338** | Empirical co-movement |
-| `KXNBAGAME_opposing_sides_sanity` | 1001 | **-0.9245** | ~ -1.00 (no-arbitrage complement check) |
+| `KXNBAGAME__vs__KXNBASPREAD` | 40 | **-0.1216** | Empirical co-movement |
+| `KXNBAGAME__vs__KXNBATOTAL` | 40 | **-0.043** | Empirical co-movement |
+| `KXNBASPREAD__vs__KXNBATOTAL` | 74 | **-0.0396** | Empirical co-movement |
+| `KXNBAGAME_opposing_sides_sanity` | 230 | **-0.9455** | ~ -1.00 (no-arbitrage complement check) |
 
 ## 5. Domain Summary (Live Two-Sided Quotes)
 
 | Domain | Series | Live Tickers | Live Ticks | Avg Spread | Representative Series |
 |---|---|---|---|---|---|
-| NBA | 35 | 910 | 16,452 | $0.0699 | KXNBA1HSPREAD, KXNBA1HTEAMTOTAL, KXNBA1HTOTAL, KXNBA1QSPREAD |
-| NFL | 14 | 132 | 3,277 | $0.1622 | KXNFL, KXNFL4QSPREAD, KXNFLFIRSTTD, KXNFLGAME |
-| QuickSettle/Test | 1 | 61 | 1,279 | $0.4000 | KXQUICKSETTLE |
-| Other Sports/Global | 24 | 116 | 1,128 | $0.3811 | KXABASPREAD, KXAFCCLSCORE, KXAFCCLTEAMTOTAL, KXALEAGUETOTAL |
-| NCAA Football | 1 | 12 | 294 | $0.0113 | KXNCAAFGAME |
-| Commodities | 2 | 9 | 270 | $0.0178 | KXAAAGASD, KXDIESELD |
-| Weather | 2 | 36 | 228 | $0.0388 | KXHIGH, KXRAINSHARD2 |
-| Politics/Elections | 3 | 6 | 180 | $0.9133 | KXACTBLUETOP, KXAPRPOTUS, KXTRUMPNOMNUM |
-| Mentions/Culture | 2 | 4 | 102 | $0.8816 | KXTRUMPPHOTO, KXTRUTHSOCIALD |
-| NCAA MBB | 2 | 3 | 87 | $0.0208 | KXNCAAM, KXNCAAMBGAME |
-| Economics/Logistics | 1 | 1 | 30 | $0.6700 | KXSUEZWEEKLY |
+| NBA | 35 | 910 | 3,713 | $0.0967 | KXNBA1HSPREAD, KXNBA1HTEAMTOTAL, KXNBA1HTOTAL, KXNBA1QSPREAD |
+| NFL | 14 | 132 | 734 | $0.0949 | KXNFL, KXNFL4QSPREAD, KXNFLFIRSTTD, KXNFLGAME |
+| Other Sports/Global | 24 | 116 | 159 | $0.3227 | KXABASPREAD, KXAFCCLSCORE, KXAFCCLTEAMTOTAL, KXALEAGUETOTAL |
+| NCAA Football | 1 | 12 | 144 | $0.0116 | KXNCAAFGAME |
+| Weather | 2 | 36 | 81 | $0.0385 | KXHIGH, KXRAINSHARD2 |
+| QuickSettle/Test | 1 | 61 | 63 | $0.4000 | KXQUICKSETTLE |
+| NCAA MBB | 2 | 3 | 31 | $0.0116 | KXNCAAM, KXNCAAMBGAME |
+| Commodities | 2 | 9 | 9 | $0.0178 | KXAAAGASD, KXDIESELD |
+| Politics/Elections | 3 | 6 | 6 | $0.9133 | KXACTBLUETOP, KXAPRPOTUS, KXTRUMPNOMNUM |
+| Mentions/Culture | 2 | 4 | 5 | $0.8660 | KXTRUMPPHOTO, KXTRUTHSOCIALD |
+| Economics/Logistics | 1 | 1 | 1 | $0.6700 | KXSUEZWEEKLY |
 
 ## 6. Top 25 True Live-Book Moves ≥ $0.10 (149 total)
 
@@ -103,18 +103,18 @@
 | `KXNBA1QTOTAL-26DEC26PORWAS-50` | NBA | `2026-12-26T08:37:43Z` | 0.03/0.95 | 0.80/0.93 | **+0.3750** | None | 206536.0 |
 | `KXNBAPRA-26DEC25DENGSW-GSWCBASSEY28-10` | NBA | `2026-12-26T03:40:24Z` | 0.01/0.84 | 0.78/0.82 | **+0.3750** | -0.15 | 172175.0 |
 | `KXNBA1HTEAMTOTAL-26DEC26CHAATL-ATL63` | NBA | `2026-12-26T10:45:19Z` | 0.01/0.28 | 0.01/0.99 | **+0.3550** | -0.355 | 207880.0 |
-| `KXNBA1HTEAMTOTAL-26DEC26CHAATL-ATL63` | NBA | `2026-12-26T11:04:11Z` | 0.01/0.99 | 0.01/0.28 | **-0.3550** | 0.0 | 206749.0 |
+| `KXNBA1HTEAMTOTAL-26DEC26CHAATL-ATL63` | NBA | `2026-12-26T11:04:11Z` | 0.01/0.99 | 0.01/0.28 | **-0.3550** | None | 206749.0 |
 | `KXNBA1HTEAMTOTAL-26DEC26PORWAS-POR53` | NBA | `2026-12-26T10:45:19Z` | 0.73/0.98 | 0.01/0.99 | **-0.3550** | None | 198880.0 |
 | `KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-4` | NBA | `2026-12-26T02:09:34Z` | 0.27/0.28 | 0.62/0.63 | **+0.3500** | 0.01 | 168626.0 |
 | `KXNBA1HTEAMTOTAL-26DEC26PORWAS-POR65` | NBA | `2026-12-26T10:45:19Z` | 0.02/0.29 | 0.01/0.99 | **+0.3450** | None | 198880.0 |
 | `KXNFLRECYDS-26DEC25LARSEA-SEAJMIXON28-40` | NFL | `2026-12-26T02:23:41Z` | 0.01/0.05 | 0.01/0.68 | **+0.3150** | -0.315 | 168679.0 |
-| `KXNFLRECYDS-26DEC25LARSEA-SEAJMIXON28-40` | NFL | `2026-12-26T02:56:50Z` | 0.01/0.68 | 0.01/0.05 | **-0.3150** | 0.0 | 166689.0 |
+| `KXNFLRECYDS-26DEC25LARSEA-SEAJMIXON28-40` | NFL | `2026-12-26T02:56:50Z` | 0.01/0.68 | 0.01/0.05 | **-0.3150** | None | 166689.0 |
 | `KXNBA1HTEAMTOTAL-26DEC26CHAATL-ATL61` | NBA | `2026-12-26T10:45:19Z` | 0.01/0.37 | 0.01/0.99 | **+0.3100** | -0.31 | 207880.0 |
-| `KXNBA1HTEAMTOTAL-26DEC26CHAATL-ATL61` | NBA | `2026-12-26T11:04:11Z` | 0.01/0.99 | 0.01/0.37 | **-0.3100** | 0.0 | 206749.0 |
+| `KXNBA1HTEAMTOTAL-26DEC26CHAATL-ATL61` | NBA | `2026-12-26T11:04:11Z` | 0.01/0.99 | 0.01/0.37 | **-0.3100** | None | 206749.0 |
 | `KXNBA1HTEAMTOTAL-26DEC26PORWAS-WAS52` | NBA | `2026-12-26T10:29:25Z` | 0.65/0.97 | 0.02/0.98 | **-0.3100** | None | 199834.0 |
 | `KXNBA3QSPREAD-26DEC26PORWAS-WAS3` | NBA | `2026-12-26T09:18:28Z` | 0.31/0.37 | 0.31/0.99 | **+0.3100** | None | 204092.0 |
-| `KXNBATEAMTOTAL-26DEC26PORWAS-WAS122` | NBA | `2026-12-26T08:08:21Z` | 0.02/0.86 | 0.09/0.18 | **-0.3050** | 0.0 | 208299.0 |
-| `KXNBA1HTEAMTOTAL-26DEC26CHAATL-CHA51` | NBA | `2026-12-26T11:04:11Z` | 0.01/0.99 | 0.62/0.98 | **+0.3000** | 0.0 | 206749.0 |
+| `KXNBATEAMTOTAL-26DEC26PORWAS-WAS122` | NBA | `2026-12-26T08:08:21Z` | 0.02/0.86 | 0.09/0.18 | **-0.3050** | None | 208299.0 |
+| `KXNBA1HTEAMTOTAL-26DEC26CHAATL-CHA51` | NBA | `2026-12-26T11:04:11Z` | 0.01/0.99 | 0.62/0.98 | **+0.3000** | None | 206749.0 |
 | `KXNBA1HTEAMTOTAL-26DEC26PORWAS-POR63` | NBA | `2026-12-26T10:45:19Z` | 0.02/0.38 | 0.01/0.99 | **+0.3000** | None | 198880.0 |
 | `KXNFLRRYDS-26DEC25LARSEA-SEAEWILSON23-106` | NFL | `2026-12-26T03:16:01Z` | 0.47/0.62 | 0.71/0.98 | **+0.3000** | None | 165539.0 |
 

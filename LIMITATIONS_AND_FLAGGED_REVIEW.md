@@ -62,6 +62,27 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 
 | S10 | Merging `main` (unrelated root commit b0a1e41) brought in `tests/h5b2e8c4d071__test_live_sources.py`, whose 3 tests target a `KalshiDemoClient(force_simulated=...)` API absent on this branch. Marked xfail; owner of that test should reconcile. | pytest output after merge. | OPEN for owner review. |
 
+## Session arena/4f0ec78d-savehumanity — 2026-12-25 (UTC)
+
+**Scope actually completed this session (verified):**
+- Read-only Kalshi DEMO authentication check re-run through the GitHub Actions workflow `demo-auth-check (read-only)` on this branch (run 51860985261, success). Result committed by the workflow to `data/sh-arena8804f45e-auth-check-result.json`: `status: ok`, endpoint `/portfolio/balance`, base `https://external-api.demo.kalshi.co/trade-api/v2`, `demo_only: true`, key type Ed25519. No key material is stored in the repo.
+- Local test suite (`pytest`, stdlib + cryptography/requests/websockets) passed after one fix: nine committed snapshot files in `reports/snapshots/` contained real merge-conflict blocks (`<<<<<<<` / `>>>>>>>` / `=======`) and failed `tests/h9c4e2a7b803__test_data_integrity.py::test_no_conflict_markers_in_committed_artefacts`. Those duplicate snapshots were removed; their content remains in git history at commit `0ebcd06`. No code referenced them except manifest entries.
+
+**Sandbox limitations (confirmed by direct probe, not assumed):**
+- The agent sandbox can reach only `github.com`, `api.github.com`, `pypi.org`, `registry.npmjs.org` (plus codeload/files.pythonhosted). It returned HTTP 000 (no connection) for `external-api.demo.kalshi.co`, `demo-api.kalshi.co`, `site.api.espn.com`, and `api.weather.gov`.
+- Consequence: Kalshi demo order placement, market-price pulls, and official sports/weather data pulls cannot be executed or verified from the agent sandbox. They can only run inside GitHub Actions, which holds the `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` secrets. The agent cannot read secret values (`gh secret list` returns 403 for this token).
+- `gh workflow run` only works for a workflow on a branch that exists on origin; the branch was pushed for this reason.
+- Running `pytest` regenerates and deletes tracked files under `reports/`, `docs/`, `dashboard/`, and `file_registry.json`. Run tests on a clean checkout or restore with `git checkout -- .` afterwards.
+
+**Not completed this session (honest status):**
+- Demo trade placement from this session: not performed. Placing orders needs a workflow run with the gated execution path; not run here to avoid unreviewed demo orders.
+- The repository holds several overlapping, parallel-agent implementations (`savehumanity/`, `src/`, `sh_arena8804f45e/`, `sh8c4f2a9e1b7d6c/`, `savehumanity_534a81c9/`, `sh_c3c1f71f/`, `arena_11840982/`, `sh_030118ca/`) and about 30 overlapping workflow files. Consolidating them into one pipeline is a required manual-review decision and was not attempted.
+- Unverified items remaining: the 10-gates-per-event catalogue, the 75% gate-pass threshold, 1-unit staking per event, and the "9 of 10 games" parlay rule need source-backed backtests before they are treated as validated.
+- The SUPREME master-links document, GitHub Project board, and Pages deployment were not updated in this session.
+
+### 2026-12-25 fix: Deploy Dashboard workflow file was invalid
+- `.github/workflows/deploy_dashboard__sh05e56a7778408887.yml` declared `environment.url` at workflow level with `${{ steps.deployment.outputs.page_url }}`. The `steps` context is not available there, so every run failed in 0s with "workflow file issue" (runs 51861042447 and earlier on main).
+- Fix: moved `environment` into the `deploy` job, matching the working `pages.yml`. Verified by YAML parse only; the deploy itself still requires Settings > Pages > Source = GitHub Actions (flagged for manual check).
 ## Session sh3b07645c addendum (2026-12-25)
 | # | Finding | Status |
 |---|---|---|
@@ -86,8 +107,13 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 | L16-update | Live-verified 2026-12-26: stats.nba.com STILL times out from Actions egress with browser headers+retries (all 3 endpoints), but ESPN Tier-B fallback stored 30 real team rows (ingestion 23:54:47Z, signals 56->64, trades 0 — provenance correctly still blocks bets). official.nba.com IS reachable (injury PDF ingested). Next: probe cdn.nba.com static JSON in Actions as official mirror candidate. | main DB (bot commit ff5d98d); run 51866606287 | Open — CDN probe is the follow-up task. |
 | L17-update | Push-loud-failure verified live: dispatch 51866797922 pipeline succeeded, artifact commit step FAILED visibly after 8 raced attempts (vs silent loss before). Root cause: fleet-wide bot commits to main every few minutes from many workflows/trees with separate concurrency groups. | run 51866797922 steps; main log 00:02/00:10/00:15 bot commits | Open — needs fleet single-writer enforcement (workflow consolidation #71 scope). |
 
-## Session arena/a0e84508-savehumanity (2026-12-26) — edge-sanity audit
+## Session sh20e0bddf additions (2026-12-26)
 | # | Finding | Evidence | Status |
+|---|---|---|---|
+| L18 | Kalshi DEMO account is geo-blocked for Sports (403 `Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,...`) on orders AND exit sells; the 9 open v1 positions remain `resting` (unfilled). | `limitations_log` rows for trade-2 SELL + slate orders; trades.status='resting' ×9 | OPEN — owner decision (demo account region) or research-only sports slate. Exits v3 now defers unfilled sells instead of 403-spamming. |
+| L19 | Seed weather demo event-study yields Δprice≡0.0 at the 900s window (seed tick spacing vs revision offsets); beta/corr None. Method demo only, labelled in WEATHER_RESEARCH.md. | reports/WEATHER_RESEARCH.md (2026-12-26 regen) | OPEN — regenerate seed weather ticks aligned to revision windows, or drop seed demo when live NWS mapping lands (needs verified ticker→station table; not invented). |
+| L20 | **ROOT CAUSE FOUND (supersedes race-only theory):** `data/savehumanity.db` reached 99.76MiB vs GitHub's 100MiB committed-file limit (price_ticks+index ≈96MB; 98.4% of ticks consecutive duplicates). Every collect/live artifact push is rejected deterministically. Evidence: branch collect run 52010688607 — cycle+auth ✓, artifact push ✗ ×8 with zero racing commits on the branch. | dbstat on committed DB; gh run views 52004828228 / 52010688607 | **FIXED on branch sh20e0bddf**: record-time tick dedupe + retention prune + self-healing compaction in `_collect`; one-time compaction 104.6MB→13.0MB (604,318 dup ticks removed, ledger chain OK). Fleet race (L17) remains a secondary risk under #71. |
+## Session arena/a0e84508-savehumanity (2026-12-26) — edge-sanity audit
 |---|---------|----------|--------|
 | A1 | BET at ask $0.02 with model 0.26 (gap 0.24) passed 9/10 gates; closed at −$1.25. | `data/savehumanity.db` signals 81 / trades 1; `docs/a0e84508_edge_sanity_audit.md` §1 | FIXED: price floor $0.10 + gap cap 0.20, EDGE_VS_MARKET and EDGE_EV hard on the market path |
 | A3 | EDGE_VS_MARKET had no upper bound or price floor; EDGE_EV was soft. | `savehumanity/validation.py`, `config.py` | FIXED (market path only; main pipeline hard_gates unchanged) |
@@ -99,7 +125,6 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 ## Session arena/3907b619 (2026-12-26, claim #103) — new findings
 
 | # | Finding | Evidence | Status / next step |
-|---|---|---|---|
 | S18 | LIQUIDITY float-threshold artifact: true 6-cent spreads stored as `0.06000000000000005` failed `<= $0.06` in both canonical evaluators (44 DB rows). | `validation_gates.value` strings; deep_analysis `failed_float_threshold=44`; fix + tests in `savehumanity/validation.py`, `tests/test_deep_analysis__sh3907b619.py`. | FIXED for future signals (1e-9 epsilon). Historical rows stay as audit evidence. Twin comparison in `gates.py` G09 (used only by arena_d6aa subpackage/tests, not the canonical pipeline) left untouched per claim #95 ownership — flagged here for that owner. |
 | S19 | RISK_LIMITS hard gate fails whenever the 1-unit ladder plans 0 units (EV below first priced tier): 135/177 signals, incl. 105 near-miss rejects whose pass fractions are depressed by a second gate failing on the same root cause as EDGE_EV. | deep_analysis gate ablation on 2026-12-26 DB snapshot. | OPEN — policy question Q1 in the deep-analysis report. Correct REJECTs today; semantics change requires pre-registered -v3 + replay proof of identical decisions. |
 | S20 | Category backlog: 40.76% of stored demo markets were category "Other". Extended prefix mapping (title-verified) remaps to 1.15% without touching the DB; upsert refreshes stored category on next ingest. | deep_analysis category_coverage; `savehumanity/config.py`; tests. | FIXED prospectively. Verify convergence after first post-merge live cycle (report Q7). |
@@ -117,8 +142,6 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 
 ## Session arena/76c8e7e5-savehumanity (2026-12-25) — workflow consolidation + canonical gap fixes
 
-| # | Finding | Evidence | Status |
-|---|---|---|---|
 | W1 | **Six canonical-package workflows ran overlapping crons committing to the same branch** (canonical-cycle__sh98297a21, hb0fdf__live_cycle__sh3210d634, daily-slate-refresh, kalshi-demo-auth-check, market-price-collector, settle-and-report). Consolidated into ONE: `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml` (tests → read-only auth-check first → */15 collect + hourly full live on :00 → ledger verify → artifact commit, shared `savehumanity-write` concurrency). Superseded files keep `workflow_dispatch`, schedules removed (YAML-validated). Remaining ~50 workflows belong to isolated parallel trees (src/savehumanity_ea3c7a92, sh_c3c1f71f, sh_3dcf8352, system, ...) and were deliberately NOT touched — their owners consolidate them tree-by-tree (Issue #71 stays open for that). | Claim #88; workflow files; `gh workflow list` | DONE for canonical package; tree workflows flagged |
 | W2 | **GitHub Pages is enabled** (contradicts older "manual step required" notes): `GET /repos/.../pages` → `build_type=workflow`, `html_url=https://bendiggity33-byte.github.io/SaveHumanity/`; live fetch returns the docs dashboard (disagreement headline). Branch dashboard publishes on merge to main via pages.yml samples. | gh api + fetch 2026-12-25 | RESOLVED (docs updated) |
 | W3 | **OOS circularity fixed**: market-anchor log-loss weights were trained on `signals.model_prob`, which is already the market-blended final prob — the market was partly compared to itself. `_oos_evaluation` now uses `simulations.blended_home_win` (pre-market A+B blend) vs `market_home_win` on verified finals only. | `savehumanity/pipeline.py`; test `test_oos_evaluation_uses_blended_not_final_prob` | FIXED |
@@ -138,6 +161,17 @@ Pruned ticks remain recoverable from prior DB blobs in git history. **Follow-up 
 maintainers:** the scheduled collect/live bot commits will re-cross 100MB within days at current
 tick rates — add tick rotation (e.g. keep last N ticks in the committed DB, archive full series
 to releases/LFS) before the next crossing, or main pushes will start failing the same way.
+
+## Session arena/87ff47d5-savehumanity (2026-12-26) — arena coordinates (issue #19)
+| ID | Finding | Source / evidence | Status |
+|---|---|---|---|
+| C1 | `data/arena_coordinates.csv` (read by the pipeline) held non-NBA placeholder teams; NBA travel miles were always 0.0. | `savehumanity/pipeline.py:176`, CSV content, schedule team names | FIXED — CSV regenerated from the NBA table with ESPN names (`scripts/build_nba_arena_coords__sh87ff47d5.py`). |
+| C2 | LA Clippers pin was ~1.3 km off the Intuit Dome Wikipedia coordinate. | https://en.wikipedia.org/wiki/Intuit_Dome (33.9451N 118.3431W) | FIXED. |
+| C3 | 22 of 30 NBA arena coordinates still unverified against a source this session (several Wikipedia fetches returned HTTP 500). | `reports/SESSION_2026-12-26__sh87ff47d5__ARENA_COORDS.md` | OPEN — flagged; status column `UNVERIFIED_...`. Issue #19 stays open. |
+| C4 | Arena names may be stale (Cleveland "Rocket Arena", Phoenix "Mortgage Matchup Center"). | Not confirmed against team pages. | FLAGGED FOR REVIEW. |
 | L18 | cdn.nba.com probe (sh3cd693a6, claim #105): every candidate (scoreboard x4 date formats, standings, leagueLeaders, teams) returns HTTP 403 from GitHub Actions egress under minimal, stats-style, and full-browser header sets (runs 52011075031 + 52012287505, data/probe_cdn_nba__sh3cd693a6.json). Combined with stats.nba.com timeouts, NO official NBA HTTP stats host is reachable from Actions; official.nba.com (injury PDF) is the exception. Tier-A from Actions HTTP is not achievable today — Tier-B demo policy (#97) is the operating path; a Tier-A route needs non-datacenter egress (cf. #39 always-on host). | probe JSON on main; SESSION_LOG__sh3cd693a6.md | Closed for CDN-from-Actions; reopen only with a different egress. |
+
+## Merge reconciliation sh20e0bddf × main (2026-12-26)
+PR #153 conflicted with main's SH-STRAT-006 merge (session 0a49a1c5): two independent v2 fixes for the same estimator-B bug. Resolution: emitting strategy = SH-STRAT-005-v2 (independent estimator B + sigma fix), amended pre-first-bet to carry 006's decided-market/past-date refusal, event-level dedup, and AGREEMENT-hard (union in `market_slate.slate_hard_gates`); SH-STRAT-006 kept frozen-not-emitting (`emitting: False` in spec). Neither v2 had been frozen in the canonical DB at merge time. Canonical DB taken from main (193 signals, 10 trades preserved), compacted 89MB→12.9MB, both v2 specs then frozen (hashes in preregistrations). Reports/dashboard regenerated from the merged DB.
 | L19 | DEFECT #134 fixed in canonical path (sh909f6a0c, claim #165): injury landing page HTML was archived as .pdf (40/40 files, 0% %PDF). Now: %PDF magic validation, __NEXT_DATA__ extraction of ak-static PDF URLs + lastUpdated revision, latest-PDF resolution, HTML landings stored honestly as .html. Archived mislabeled files left in place as #132 evidence; forward path verified by tests/test_injury_pdf__sh909f6a0c.py. Live confirmation on next canonical Actions cycle (expect injury_report_pdf ingestion from ak-static URL or explicit landing_html limitation). Residual: ESPN injuries snapshots had rows=0 in #134 audit (item 3) — parser diagnosis belongs to collectors owners (#132/#107 trees), not this fix. | SESSION_LOG__sh909f6a0c.md | Fixed (pending live-cycle confirmation). |
 | L20 | GitHub REST API rate limit (shared integration user, fleet-wide burn) blocked workflow dispatch/read verification for the #134 fix live run; dispatch 52013781841 also cancelled in queue contention. Code is merged + unit-verified; live confirmation deferred to next landed canonical live cycle (checkable via git only: ingestions.kind/source_url in data/savehumanity.db). | gh HTTP 403 rate-limit 2026-12-26T22:05Z; SESSION_LOG__sh909f6a0c.md addendum | Open — verify on next landed live cycle; do not claim live-verified until DB shows it. |
