@@ -50,3 +50,20 @@ Evidence for the #109 numbers: the issue audit in `arena/32ab3ab8`
 - #108 (synthetic `(SYN)` picks counted in realized P&L) is unclaimed and still open.
 - `file_registry.json` is a shared output. Other sessions editing source files will
   need to regenerate it again, so expect a merge conflict to resolve by regeneration.
+
+## Additional verified items (same session)
+
+- **Read-only Kalshi DEMO auth check passed on this branch.** The
+  `Kalshi DEMO read-only auth check` workflow (repo secrets, `GET /portfolio/balance`
+  + exchange status only, no orders) returned `authenticated: true` at
+  `2026-12-26T21:27:53Z`. Sanitized result committed at
+  `data/auth_checks/latest_auth_check.json` (commit `2c20dab`). Actions run
+  `52011100610`.
+- **Pages deploy workflow fixed.** `deploy_dashboard__sh05e56a7778408887.yml` had
+  `environment:` at the workflow root, where `steps.*` is not valid. GitHub rejected the
+  whole file, so every push logged a 0-second "workflow file issue" failure. The block
+  now sits inside `jobs.deploy`. The file parses; the workflow itself runs only on
+  `main` pushes or manual dispatch. GitHub Pages is already enabled with
+  `build_type: workflow` (checked via `gh api repos/.../pages`).
+- CI on head commit `f87598f`: `tests` and `CI — tests (no Kalshi/secrets needed)` both pass.
+- Registry regenerated again after the workflow edit (`file_registry.json` hashes workflow files too).
