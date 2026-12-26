@@ -12,8 +12,6 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # `environment` must sit inside the job: `steps.*` is only valid there.
-    # A root-level block made GitHub reject the whole file ("workflow file issue").
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
