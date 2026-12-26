@@ -17,7 +17,6 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Issue | Session | Scope | Status |
 |---|---|---|---|
 | [#1](https://github.com/bendiggity33-byte/SaveHumanity/issues/1) | arena-d6aa0ec7-savehumanity | Full initial build (empty repo) | in progress → needs-review on push |
-| [#88](https://github.com/bendiggity33-byte/SaveHumanity/issues/88) | arena/76c8e7e5-savehumanity | Canonical workflow consolidation (Issue #71) + canonical gap fixes: OOS circularity, priced 9-of-10 parlays, yes/no resolution sweep, injury game-flow, settlement stamps, slate unlinked markets | in progress → needs-review on PR |
 
 ## Task list (mirror to Issues as they are claimed)
 - [x] Kalshi demo client (REST+WS, Ed25519/RSA-PSS, idempotent orders)
@@ -47,6 +46,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
 
+## sh_e7bad6cb task (done, session arena/e7bad6cb-savehumanity)
+| ID | Task | Status | Owner | Files |
+|----|------|--------|-------|-------|
+| T-e7bad6cb | Deep analysis: calibration, gate ablation, ROI rankings, 1-unit staking standardization, real-tick time-price, every-trade report, dashboard, demo markets snapshot, auth-first workflow, tests, registry fix | done | arena/e7bad6cb-savehumanity | src/sh_e7bad6cb__deep_analysis.py, reports/sh_e7bad6cb__*, dashboard/sh_e7bad6cb__*, data/sh_e7bad6cb__*, tests/sh_e7bad6cb__*, .github/workflows/sh_e7bad6cb__daily_cycle.yml |
 
 ## Session arena/76c8e7e5-savehumanity (2026-12-25, claims #88 + #71)
 - Scope: canonical `savehumanity/` only. Consolidated 6 canonical-package scheduled workflows into

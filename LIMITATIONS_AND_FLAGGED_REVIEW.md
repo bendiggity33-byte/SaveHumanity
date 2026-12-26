@@ -86,6 +86,14 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 | L16-update | Live-verified 2026-12-26: stats.nba.com STILL times out from Actions egress with browser headers+retries (all 3 endpoints), but ESPN Tier-B fallback stored 30 real team rows (ingestion 23:54:47Z, signals 56->64, trades 0 — provenance correctly still blocks bets). official.nba.com IS reachable (injury PDF ingested). Next: probe cdn.nba.com static JSON in Actions as official mirror candidate. | main DB (bot commit ff5d98d); run 51866606287 | Open — CDN probe is the follow-up task. |
 | L17-update | Push-loud-failure verified live: dispatch 51866797922 pipeline succeeded, artifact commit step FAILED visibly after 8 raced attempts (vs silent loss before). Root cause: fleet-wide bot commits to main every few minutes from many workflows/trees with separate concurrency groups. | run 51866797922 steps; main log 00:02/00:10/00:15 bot commits | Open — needs fleet single-writer enforcement (workflow consolidation #71 scope). |
 
+## sh_e7bad6cb (2026-12-26) — flagged for review
+- Sandbox direct TLS to Kalshi demo + ESPN is blocked (URLError EOF in probe); verified demo markets were collected via agent fetch tool instead. GitHub Actions remains canonical collector/executor. See data/sh_e7bad6cb__deep_analysis.json:live_refresh_attempt.
+- Live ledger: 15 demo_simulated trades, only 1 settled (NFL, -$2.39, gates 9/10). Calibration/ROI live conclusions are provisional until Actions settles gated demo orders vs official finals (n>=100 target).
+- Gate ablation: 0/53 evaluations outcome-joined (settled event ESPN-401873142 is absent from gate_evaluations). Settlement joiner needed before trusting per-gate win rates.
+- Degenerate few-tick Kalshi series show |corr(t,p)|=1.0 artifacts; deep analysis ranks only tickers with >=50 ticks.
+- ~50 workflows exist from parallel sessions; sh_e7bad6cb adds one canonical auth-first cycle and flags consolidation as integration-agent work.
+- gh token cannot list Actions secrets (403) or use Projects (extension absent): secret presence verified indirectly via successful auth-check runs on main.
+
 ## Session arena/76c8e7e5-savehumanity (2026-12-25) — workflow consolidation + canonical gap fixes
 
 | # | Finding | Evidence | Status |

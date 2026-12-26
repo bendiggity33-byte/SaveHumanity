@@ -1,6 +1,6 @@
 # OPEN QUESTIONS — ANSWERING THESE MOST INCREASES PERFORMANCE
 
-_Generated 2026-12-26 21:18:37Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:21:38Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -37,4 +37,4 @@ Each question ships with the exact test already instrumented in this codebase (n
    - How to test: Compare predicted vs realized fees on demo fills; refit fee_rate from fill data.
 
 ## Data-driven prompts from current DB
-- Signals logged: 185. Settled trades: 0. Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
+- Signals logged: 193. Settled trades: 0. Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).
