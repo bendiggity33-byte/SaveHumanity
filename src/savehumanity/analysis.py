@@ -282,15 +282,18 @@ def staking_study(c: sqlite3.Connection, league: str = "NBA", seed: int = 202612
         price_cents = max(1, min(99, round(mkt*100)))
         p_side = s["blend"] if s["blend"] >= 0.5 else 1-s["blend"]
         y_side = s["y"] if s["blend"] >= 0.5 else 1-s["y"]
-        edge = p_side - price_cents/100.0
-        ev = p_side - price_cents/100.0
+        from .strategy import fee_per_contract_usd as _fee
+        _f = _fee(price_cents)
+        edge = p_side - price_cents/100.0 - _f
+        ev = edge
         if edge < 0.03 or s["disagreement"] > 0.12: continue
         u_conf = stake_units(s["disagreement"], edge, ev, 1.0)
         u_kelly = kelly_units(p_side, price_cents, bankroll_units)
         for name, u in (("flat_1u", 1.0), ("confidence_tiers", u_conf), ("quarter_kelly_capped", u_kelly)):
             if u <= 0: continue
             # u is units STAKED (dollars at risk). P&L per unit staked: win -> (1-c)/c ; lose -> -1.
-            pnl = u * (((1-price_cents/100.0)/(price_cents/100.0)) if y_side else -1.0)
+            _c = price_cents/100.0
+            pnl = u * (((1-_c-_f)/_c) if y_side else (-1.0 - _f/_c))  # net of taker fee per contract
             policies[name].append({"u": u, "pnl": pnl, "won": y_side})
         tier = "0.25u" if u_conf <= 0.3 else ("0.5u" if u_conf <= 0.65 else "1.0u")
         tier_stats.setdefault(tier, []).append(y_side)

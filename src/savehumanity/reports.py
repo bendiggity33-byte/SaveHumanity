@@ -43,6 +43,7 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
     except Exception as _e:
         L.append(f"- Walk-forward unavailable: {_e}")
     L.append(f"- Pinned home win rate: {summary.get('home_win_rate_pinned')}")
+    L.append("- Fees: EV/edge/settlement are net of the Kalshi taker fee 0.07·P·(1−P) per contract (official schedule eff. 2026-07-07, https://kalshi.com/docs/kalshi-fee-schedule.pdf); resting-order maker treatment varies by series multiplier — see LIMITATIONS.")
     L.append("\n## Ranked tables — best-performing trades & event types\n")
     L.append("| Rank | Ticker/Event | Settled trades | P&L $|")
     L.append("|---|---|---|---|")

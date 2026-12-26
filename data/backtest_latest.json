@@ -143,32 +143,32 @@
   },
   "staking_study": {
     "league": "NBA",
-    "n_gates_passed_signals": 9,
+    "n_gates_passed_signals": 8,
     "market": "synthetic (blend + seeded noise sd=0.04) \u2014 simulation only, not live prices",
     "policies": {
       "flat_1u": {
-        "n": 9,
-        "units_staked": 9.0,
-        "pnl_units": 1.195,
-        "roi_pct": 13.28,
-        "win_rate": 0.5556,
-        "max_drawdown_units": 3.0
+        "n": 8,
+        "units_staked": 8.0,
+        "pnl_units": -0.1557,
+        "roi_pct": -1.95,
+        "win_rate": 0.5,
+        "max_drawdown_units": 3.1256
       },
       "confidence_tiers": {
-        "n": 9,
-        "units_staked": 5.87,
-        "pnl_units": -0.3816,
-        "roi_pct": -6.5,
-        "win_rate": 0.5556,
-        "max_drawdown_units": 2.2703
+        "n": 8,
+        "units_staked": 4.96,
+        "pnl_units": -1.0815,
+        "roi_pct": -21.8,
+        "win_rate": 0.5,
+        "max_drawdown_units": 2.1422
       },
       "quarter_kelly_capped": {
-        "n": 9,
-        "units_staked": 9.0,
-        "pnl_units": 1.195,
-        "roi_pct": 13.28,
-        "win_rate": 0.5556,
-        "max_drawdown_units": 3.0
+        "n": 8,
+        "units_staked": 8.0,
+        "pnl_units": -0.1557,
+        "roi_pct": -1.95,
+        "win_rate": 0.5,
+        "max_drawdown_units": 3.1256
       }
     },
     "tier_calibration": {
@@ -178,11 +178,11 @@
       },
       "0.5u": {
         "n": 4,
-        "win_rate": 0.75
+        "win_rate": 0.5
       },
       "1.0u": {
-        "n": 4,
-        "win_rate": 0.25
+        "n": 3,
+        "win_rate": 0.3333
       }
     }
   }

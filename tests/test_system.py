@@ -264,3 +264,13 @@ def test_resolved_events():
     seed_synthetic(c, 20261225)
     rr = resolved_events_report(c)
     assert rr["verified_finals"] == 60 and rr["open_games"] == 0
+
+def test_kalshi_fee_formula():
+    from savehumanity.strategy import fee_per_contract_usd, ev_per_contract, break_even_prob
+    assert abs(fee_per_contract_usd(50) - 0.0175) < 1e-9
+    assert abs(fee_per_contract_usd(10) - 0.0063) < 1e-9
+    assert abs(fee_per_contract_usd(99) - 0.0007) < 1e-9  # 0.07*0.99*0.01=0.000693 -> ceil centicent 0.0007
+    assert abs(fee_per_contract_usd(50, taker=False, multiplier=1.0) - 0.0044) < 1e-9
+    assert abs(ev_per_contract(0.6, 40, include_fees=True) - (0.6-0.4-fee_per_contract_usd(40))) < 1e-12
+    assert abs(break_even_prob(40, fee_per_contract_usd(40)) - (0.4 + fee_per_contract_usd(40))) < 1e-12
+    assert ev_per_contract(0.6, 40) == 0.6-0.4  # fee-free legacy default preserved

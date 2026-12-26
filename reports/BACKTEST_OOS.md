@@ -37,12 +37,12 @@ Question answered by this table: does the 9-of-10 flag beat its own predicted pr
 
 ## Staking study — NBA (synthetic (blend + seeded noise sd=0.04) — simulation only, not live prices)
 
-Gates-passed signals simulated: 9
+Gates-passed signals simulated: 8
 
 | Policy | n | Units staked | P&L (units) | ROI % | Win rate | Max DD (u) |
 |---|---|---|---|---|---|---|
-| flat_1u | 9 | 9.0 | 1.195 | 13.28 | 0.5556 | 3.0 |
-| confidence_tiers | 9 | 5.87 | -0.3816 | -6.5 | 0.5556 | 2.2703 |
-| quarter_kelly_capped | 9 | 9.0 | 1.195 | 13.28 | 0.5556 | 3.0 |
+| flat_1u | 8 | 8.0 | -0.1557 | -1.95 | 0.5 | 3.1256 |
+| confidence_tiers | 8 | 4.96 | -1.0815 | -21.8 | 0.5 | 2.1422 |
+| quarter_kelly_capped | 8 | 8.0 | -0.1557 | -1.95 | 0.5 | 3.1256 |
 
-Tier calibration (confidence tiers): {"0.25u": {"n": 1, "win_rate": 1.0}, "0.5u": {"n": 4, "win_rate": 0.75}, "1.0u": {"n": 4, "win_rate": 0.25}}
+Tier calibration (confidence tiers): {"0.25u": {"n": 1, "win_rate": 1.0}, "0.5u": {"n": 4, "win_rate": 0.5}, "1.0u": {"n": 3, "win_rate": 0.3333}}

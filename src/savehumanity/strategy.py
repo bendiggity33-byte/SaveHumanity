@@ -88,13 +88,26 @@ def gates_allow_trade(results: list[GateResult], min_fraction: float = 0.75) -> 
     failed = ",".join(r.gate_id for r in results if not r.passed) or "none"
     return ok, frac, f"passed {sum(r.passed for r in results)}/{len(results)} ({frac:.0%}), hard_ok={hard_ok}, failed={failed}"
 
-def break_even_prob(price_cents: float, fee_per_contract: float = 0.0) -> float:
-    p = price_cents / 100.0
-    return (p + fee_per_contract) / (1.0 + fee_per_contract) if fee_per_contract else p  # $1 payout
+def fee_per_contract_usd(price_cents: float, taker: bool = True, multiplier: float = 1.0) -> float:
+    """Kalshi fee per contract in dollars. Official schedule (effective 2026-07-07):
+    taker fee = round_up(0.07 * C * P * (1-P)) per order; maker = round_up(0.0175 * M * C * P * (1-P)),
+    P in dollars, rounded up to a centicent ($0.0001). Source: https://kalshi.com/docs/kalshi-fee-schedule.pdf
+    Fees charge only on matched orders; series multipliers vary (see LIMITATIONS)."""
+    import math as _m
+    P = max(0.0, min(1.0, price_cents/100.0))
+    rate = 0.07 if taker else 0.0175 * multiplier
+    raw = rate * P * (1-P)
+    return _m.ceil(raw * 10000 - 1e-9) / 10000.0  # epsilon guards float repr at exact centicents
 
-def ev_per_contract(model_p: float, price_cents: float) -> float:
-    """Expected profit per $1-payout contract bought at price_cents (before fees)."""
-    return model_p * 1.0 - price_cents / 100.0
+def break_even_prob(price_cents: float, fee_per_contract: float = 0.0) -> float:
+    """Win probability needed to break even on a $1-payout contract: cost + fee (both $/contract)."""
+    return price_cents/100.0 + fee_per_contract
+
+def ev_per_contract(model_p: float, price_cents: float, include_fees: bool = False) -> float:
+    """Expected profit per $1-payout contract. include_fees=True deducts the taker fee
+    (conservative for immediately-matched orders; resting orders may pay maker/none by series)."""
+    fee = fee_per_contract_usd(price_cents) if include_fees else 0.0
+    return model_p * 1.0 - price_cents/100.0 - fee
 
 def stake_units(confidence: float, edge: float, ev: float, max_units: float = 1.0) -> float:
     """Standardized 1-unit confidence staking: base 0.25, scaled by edge/EV/disagreement, capped at 1."""

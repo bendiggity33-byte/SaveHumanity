@@ -12,7 +12,7 @@ from .kalshi_client import KalshiDemoClient, deterministic_client_order_id, buil
 from .simulation import (TeamInput, estimate_matchup, market_anchor_blend, luck_zscore,
                          player_points_mc, over_prob, gaussian_copula_joint, naive_product, injury_adjustment, quarter_winprob_path)
 from .strategy import (default_strategies, evaluate_gates, gates_allow_trade, ev_per_contract,
-                       stake_units, contracts_for_units, break_even_prob, canonical, sha256_hex)
+                       stake_units, contracts_for_units, break_even_prob, canonical, sha256_hex, fee_per_contract_usd)
 from .ledger import seal_pick, verify_chain
 from . import data_feeds
 
@@ -195,7 +195,8 @@ def settle_trades(c: sqlite3.Connection) -> dict:
             outcome_yes = None
         if outcome_yes is None: continue
         won = outcome_yes
-        pnl = (r["contracts"] * (1 - r["price_cents"]/100)) if won else -(r["contracts"] * r["price_cents"]/100)
+        _fee_total = fee_per_contract_usd(r["price_cents"]) * (r["contracts"] or 0)  # taker-fee assumption, labelled
+        pnl = ((r["contracts"] * (1 - r["price_cents"]/100)) if won else -(r["contracts"] * r["price_cents"]/100)) - _fee_total
         c.execute("INSERT OR REPLACE INTO settlements(trade_id,pick_id,settled_epoch,result_yes,won,pnl_dollars,source) VALUES(?,?,?,?,?,?,?)", (r["trade_id"], r["pick_id"], time.time(), outcome_yes, won, pnl, src))
         c.execute("UPDATE trades SET status='settled', exit_reason=? WHERE trade_id=?", (f"settled from verified final: {src}", r["trade_id"]))
         settled += 1
@@ -392,7 +393,8 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
         model_p = anchored if side_home else 1 - anchored
         mkt_p_side = market_p if side_home else 1 - market_p
         price_cents = max(1, min(99, round(mkt_p_side * 100)))
-        ev = ev_per_contract(model_p, price_cents); edge = model_p - break_even_prob(price_cents)
+        fee_pc = fee_per_contract_usd(price_cents)  # taker fee, official 0.07 formula
+        ev = ev_per_contract(model_p, price_cents, include_fees=True); edge = model_p - break_even_prob(price_cents, fee_pc)
         units = stake_units(est.disagreement, edge, ev, settings.max_units_per_event)
         tip_epoch = _tip_epoch(g)
         pick = {"league":lg,"event_key":f"{lg}|{g['away_team']}@{g['home_team']}|{g['game_id']}","side":"yes",
@@ -401,7 +403,7 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
                 "stake_units":units,"strategy_id":strat_id,"tip_epoch":tip_epoch,"surface":"bet",
                 "backed_team": g["home_team"] if side_home else g["away_team"],
                 "exp_home_pts":est.exp_home_pts,"exp_away_pts":est.exp_away_pts,"market_p_synthetic":synthetic_market,
-                "anchor_weight_model":w_model,"rest":rt,
+                "anchor_weight_model":w_model,"fee_per_contract_usd":round(fee_pc,6),"rest":rt,
                 "injury_adj_home_pts":adj_h,"injury_adj_away_pts":adj_a,"injury_out_home":out_h,"injury_out_away":out_a,
                 "quarter_winprob_path_home": [round(x, 4) for x in quarter_winprob_path(est.exp_margin, sd)]}
         sealed = seal_pick(c, pick)

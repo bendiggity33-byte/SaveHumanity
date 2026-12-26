@@ -2,7 +2,7 @@
 
 Mechanical checks only; anything unverifiable offline is listed, not assumed.
 
-## 1. Ledger hash-chain: PASS (count=4, head=c6388e8d59ec381c…, broken=[])
+## 1. Ledger hash-chain: PASS (count=4, head=e65f3adbd709595e…, broken=[])
 
 ## 2. Pre-registration freezes
 - SH-FULLGAME-EDGE v1.0.0: PASS db_digest=5fe7492ab2e1 code_digest=5fe7492ab2e1 frozen_files=['SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.json']
