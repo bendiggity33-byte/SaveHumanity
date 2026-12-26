@@ -1,0 +1,75 @@
+{
+  "probe": "cdn.nba.com candidate endpoints",
+  "session": "arena/3cd693a6",
+  "claim": 105,
+  "probed_at": "2026-12-26T21:37:30.763603+00:00",
+  "today": "2026-12-26",
+  "results": [
+    {
+      "label": "scoreboard_today_undated",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_YYYY-MMDD",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_2026-1226.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_ISO",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_2026-12-26.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_compact",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_20261226.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "standings_undated",
+      "url": "https://cdn.nba.com/static/json/liveData/standings/standings.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "league_leaders",
+      "url": "https://cdn.nba.com/static/json/liveData/leagueLeaders/leagueLeaders.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "teams_static",
+      "url": "https://cdn.nba.com/static/json/staticData/teams.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_undated__B_stats_style",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_undated__C_browser",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_YYYY-MMDD__B_stats_style",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_2026-1226.json",
+      "status": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "label": "scoreboard_today_YYYY-MMDD__C_browser",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_2026-1226.json",
+      "status": 403,
+      "error": "HTTP 403"
+    }
+  ]
+}

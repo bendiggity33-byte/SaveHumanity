@@ -1,8 +1,9 @@
+# SUPERSEDED (schedule removed) by 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# (Issue #71 consolidation, session arena/76c8e7e5). Kept for manual workflow_dispatch
+# only; do not re-add a schedule — the consolidated canonical workflow owns the cron.
 name: Settle sealed ledger from verified finals + regenerate reports
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 13 * * *"  # daily 13:30 UTC, after typical overnight finals post
 permissions:
   contents: write
 concurrency:

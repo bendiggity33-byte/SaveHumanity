@@ -1,0 +1,93 @@
+name: sh_5d9766f0 isolated CI & optional read-only auth check
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_auth_check:
+        description: "Run read-only Kalshi DEMO Ed25519 exchange status check"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+  pull_request:
+    paths:
+      - "sh_5d9766f0/**"
+      - "tests/test_sh5d9766f0_suite.py"
+      - ".github/workflows/sh_5d9766f0_ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sh-5d9766f0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-isolated-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pytest
+        run: pip install -q pytest
+      - name: Run sh_5d9766f0 test suite (stdlib + read-only data)
+        run: python -m pytest tests/test_sh5d9766f0_suite.py -v
+      - name: Verify tamper-evident ledger & Windows-safe filenames
+        run: |
+          python -c "
+          from pathlib import Path
+          from sh_5d9766f0.naming__sh5d9766f0 import HashChainLedger
+          v = HashChainLedger.verify_file(Path('reports/sh_5d9766f0/ledger__sh5d9766f0.jsonl'))
+          print('LEDGER_VERIFY:', v)
+          assert v['valid'], f'Ledger invalid: {v}'
+          "
+
+  kalshi-demo-readonly-auth:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_auth_check == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install auth deps
+        run: pip install -q cryptography requests
+      - name: Read-only Kalshi DEMO Ed25519 auth check (never prints secrets)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python -c "
+          import base64, json, os, time, requests
+          from cryptography.hazmat.primitives import serialization
+          key_id = os.environ.get('KALSHI_KEY_ID', '').strip()
+          pem = os.environ.get('KALSHI_PRIVATE_KEY', '').strip()
+          if not key_id or not pem:
+              print(json.dumps({'secrets_present': False, 'authenticated': False}))
+              raise SystemExit(0)
+          # Normalize escaped newlines if present
+          pem = pem.replace('\\\\n', '\n')
+          priv = serialization.load_pem_private_key(pem.encode(), password=None)
+          ts = str(int(time.time() * 1000))
+          path = '/trade-api/v2/portfolio/balance'
+          msg = (ts + 'GET' + path).encode('utf-8')
+          sig = base64.b64encode(priv.sign(msg)).decode('ascii')
+          headers = {
+              'KALSHI-ACCESS-KEY': key_id,
+              'KALSHI-ACCESS-SIGNATURE': sig,
+              'KALSHI-ACCESS-TIMESTAMP': ts,
+          }
+          r = requests.get('https://external-api.demo.kalshi.co' + path, headers=headers, timeout=15)
+          st = requests.get('https://external-api.demo.kalshi.co/trade-api/v2/exchange/status', timeout=15)
+          print(json.dumps({
+              'secrets_present': True,
+              'balance_http_status': r.status_code,
+              'authenticated': r.status_code == 200,
+              'exchange_status_http': st.status_code,
+              'key_type': type(priv).__name__,
+          }))
+          "
