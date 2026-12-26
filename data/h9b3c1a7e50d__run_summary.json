@@ -1,13 +1,13 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798286334.4795468,
-  "finished_at": 1798286427.3408628,
+  "started_at": 1798288571.4331846,
+  "finished_at": 1798288665.9250484,
   "games_evaluated": 25,
   "trades_placed_this_run": 0,
   "trades_total": 13,
   "trades_settled": 1,
   "realized_pnl_usd": -2.39,
-  "gates_passed_avg": 7.36,
+  "gates_passed_avg": 7.4,
   "jumps_detected": 4,
   "parlay_legs": 2,
   "suggestions": 2,
@@ -19,7 +19,7 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 1045398,
+        "balance": 1046598,
         "balance_breakdown": [
           {
             "balance": "10378.2653",
@@ -30,7 +30,7 @@
             "exchange_index": 1
           },
           {
-            "balance": "36.1251",
+            "balance": "48.1251",
             "exchange_index": 2
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "10453.9885",
-        "portfolio_value": 395669,
-        "portfolio_value_dollars": "3956.6996",
-        "updated_ts": 1798286415
+        "balance_dollars": "10465.9885",
+        "portfolio_value": 396226,
+        "portfolio_value_dollars": "3962.2635",
+        "updated_ts": 1798288652
       }
     },
     "positions": {
@@ -262,12 +262,12 @@
             "total_cost_shares_fp": "654.00"
           },
           {
-            "event_exposure_dollars": "18.720000",
+            "event_exposure_dollars": "12.480000",
             "event_ticker": "KXRAINSHARD2-26DEC25",
-            "fees_paid_dollars": "0.629400",
+            "fees_paid_dollars": "0.419600",
             "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "18.720000",
-            "total_cost_shares_fp": "36.00"
+            "total_cost_dollars": "12.480000",
+            "total_cost_shares_fp": "24.00"
           },
           {
             "event_exposure_dollars": "10.220000",
@@ -1408,17 +1408,6 @@
           {
             "exchange_index": 2,
             "fees_paid_dollars": "0.104900",
-            "last_updated_ts": "2026-12-25T22:00:26.963057Z",
-            "market_exposure_dollars": "3.120000",
-            "netting_enabled": false,
-            "position_fp": "6.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXRAINSHARD2-26DEC25-NYC",
-            "total_traded_dollars": "3.120000"
-          },
-          {
-            "exchange_index": 2,
-            "fees_paid_dollars": "0.104900",
             "last_updated_ts": "2026-12-25T22:00:28.305168Z",
             "market_exposure_dollars": "3.120000",
             "netting_enabled": false,
@@ -1447,17 +1436,6 @@
             "position_fp": "6.00",
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXRAINSHARD2-26DEC25-SEA",
-            "total_traded_dollars": "3.120000"
-          },
-          {
-            "exchange_index": 2,
-            "fees_paid_dollars": "0.104900",
-            "last_updated_ts": "2026-12-25T22:00:27.500695Z",
-            "market_exposure_dollars": "3.120000",
-            "netting_enabled": false,
-            "position_fp": "6.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXRAINSHARD2-26DEC25-BOS",
             "total_traded_dollars": "3.120000"
           },
           {
@@ -2552,7 +2530,7 @@
         ]
       }
     },
-    "checked_at": 1798286415.9090214
+    "checked_at": 1798288652.9268095
   },
   "limitations_logged": 14,
   "time_price_events": 5,
