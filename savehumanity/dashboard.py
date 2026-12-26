@@ -89,8 +89,8 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
           s["price_usd"], s["units"], (s["decision_reason"] or "")[:140]] for s in bets]) +
         "<h2>Demo trades placed</h2>" + _table(
-        ["ID", "Ticker", "Contracts", "Price $", "Units", "Status", "Outcome", "PnL $"],
-        [[t["id"], t["ticker"], t["contracts"], t["price_usd"], t["units"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"] for t in trades]),
+        ["ID", "Ticker", "Contracts", "Price $", "Units", "Status", "Outcome", "PnL $", "Settled stamp (UTC)"],
+        [[t["id"], t["ticker"], t["contracts"], t["price_usd"], t["units"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"] for t in trades]),
         surface="bet")
 
     # trades page = main focus: reuse report logic in miniature
@@ -99,9 +99,9 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
     body = "<h1>Trade Analysis (main focus)</h1>"
     body += f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · ROI {(pnl/cost*100 if cost else 0):.1f}% · Open: {len(trades)-len(settled)}</p>"
-    body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $"],
+    body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $", "Settled stamp (UTC)"],
                    [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
-                     t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"] for t in trades])
+                     t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"] for t in trades])
     body += "<p>Full report: <code>reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md</code> (rankings, correlations, lessons, weather).</p>"
     written["trades.html"] = _page("Trade Analysis", body)
 
