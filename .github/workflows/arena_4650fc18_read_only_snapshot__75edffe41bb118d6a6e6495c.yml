@@ -1,6 +1,6 @@
 name: Arena 4650fc18 read-only DEMO snapshot
 
-# Manual/PR-only read-only market and portfolio collection.  No repository
+# Manual/PR-only read-only market and portfolio collection. No repository
 # contents write, no scheduled orders, and no order endpoint.
 on:
   workflow_dispatch:
@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/arena_4650fc18_read_only_snapshot__75edffe41bb118d6a6e6495c.yml"
       - "arena_4650fc18/demo_snapshot__sh_f3d6922c09f951dc39de9faf.py"
+      - "tests/test_demo_snapshot__sh_f2ee1cb1e2770a4499adb48f.py"
 
 permissions:
   contents: read
@@ -51,33 +52,53 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python arena_4650fc18/demo_snapshot__sh_f3d6922c09f951dc39de9faf.py \
-            --output "$GITHUB_WORKSPACE/arena_4650fc18_demo_snapshot.json" \
-            --issue 10 --log-issue
+            --output "$GITHUB_WORKSPACE/arena_4650fc18_snapshot/arena_4650fc18_demo_snapshot.json" \
+            --issue 10 --log-issue \
+            --page-size 1000 --max-pages 20 --max-markets 5000 \
+            --portfolio-limit 1000 --max-portfolio-pages 10 --max-held-details 300
       - name: Validate snapshot safety and authentication
         if: always()
         env:
           SECRETS_PRESENT: ${{ steps.secrets.outputs.present }}
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
-          path = Path(os.environ['GITHUB_WORKSPACE']) / 'arena_4650fc18_demo_snapshot.json'
+          root = Path(os.environ['GITHUB_WORKSPACE']) / 'arena_4650fc18_snapshot'
+          path = root / 'arena_4650fc18_demo_snapshot.json'
           if not path.exists():
               raise SystemExit('snapshot JSON was not created')
-          result = json.loads(path.read_text())
+          text = path.read_text()
+          result = json.loads(text)
           assert result.get('demo_only') is True
           assert result.get('orders_placed') == 0
+          assert all(call.get('method') == 'GET' for call in result.get('api_calls', []))
+          for secret in (os.environ.get('KALSHI_KEY_ID'), os.environ.get('KALSHI_PRIVATE_KEY')):
+              if secret and secret in text:
+                  raise SystemExit('credential material found in snapshot; refusing artifact')
           if os.environ.get('SECRETS_PRESENT') == 'true' and not result.get('authenticated'):
               raise SystemExit('DEMO authentication failed; inspect issue #10 snapshot warnings')
-          print(json.dumps({'authenticated': result.get('authenticated'),
-                            'markets': result['markets']['count'],
-                            'positions': len(result['portfolio']['positions']),
-                            'orders_placed': result['orders_placed']}))
+          summary = result.get('summary', {})
+          print(json.dumps({
+              'authenticated': result.get('authenticated'),
+              'markets': result['markets']['count'],
+              'current_event_positions': summary.get('current_event_position_count'),
+              'current_market_positions': summary.get('current_market_position_count'),
+              'traded_event_positions': summary.get('traded_event_position_count'),
+              'traded_market_positions': summary.get('traded_market_position_count'),
+              'resting_orders': summary.get('resting_order_count'),
+              'settlements': summary.get('settlement_count'),
+              'collection_complete': summary.get('collection_complete'),
+              'orders_placed': result['orders_placed'],
+          }))
           PY
       - name: Upload full read-only snapshot artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: arena-4650fc18-read-only-demo-snapshot
-          path: ${{ github.workspace }}/arena_4650fc18_demo_snapshot.json
+          path: ${{ github.workspace }}/arena_4650fc18_snapshot
           if-no-files-found: warn
+          retention-days: 7
