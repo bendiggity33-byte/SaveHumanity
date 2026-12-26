@@ -1,43 +1,37 @@
 # WEATHER MARKET STUDY — FORECASTS, ACTUALS & CONTRACT PRICES
 
-- Generated: 2026-12-26T05:26:18.550553+00:00 · Mode: **LIVE**
+- Generated: 2026-12-26T06:06:35.915017+00:00 · Mode: **LIVE**
 
 Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo bracket prices. Settlement follows each contract's rules_primary (quoted below).
 
 ### New York (KXHIGHNY)
-- NWS forecast high: 50°F (retrieved 2026-12-26T05:26:17.606311+00:00, https://api.weather.gov/gridpoints/OKX/33,42/forecast)
-- `KXHIGHNY-26DEC26-T51` Will the maximum temperature be >51° on Dec 26, 2026?: $0.065
-- `KXHIGHNY-26DEC26-T44` Will the maximum temperature be <44° on Dec 26, 2026?: $0.15000000000000002
-- `KXHIGHNY-26DEC26-B50.5` Will the maximum temperature be 50-51° on Dec 26, 2026?: $0.095
-- `KXHIGHNY-26DEC26-B48.5` Will the maximum temperature be 48-49° on Dec 26, 2026?: $0.23500000000000001
-- `KXHIGHNY-26DEC26-B46.5` Will the maximum temperature be 46-47° on Dec 26, 2026?: $0.52
-- `KXHIGHNY-26DEC26-B44.5` Will the maximum temperature be 44-45° on Dec 26, 2026?: $0.16
+- NWS forecast high: 50°F (retrieved 2026-12-26T06:06:34.398191+00:00, https://api.weather.gov/gridpoints/OKX/33,42/forecast)
+- `KXHIGHNY-26DEC26-T51` Will the maximum temperature be >51° on Dec 26, 2026?: $0.465
+- `KXHIGHNY-26DEC26-T44` Will the maximum temperature be <44° on Dec 26, 2026?: $0.29
+- `KXHIGHNY-26DEC26-B50.5` Will the maximum temperature be 50-51° on Dec 26, 2026?: $0.5
+- `KXHIGHNY-26DEC26-B48.5` Will the maximum temperature be 48-49° on Dec 26, 2026?: $0.21000000000000002
+- `KXHIGHNY-26DEC26-B46.5` Will the maximum temperature be 46-47° on Dec 26, 2026?: $0.525
+- `KXHIGHNY-26DEC26-B44.5` Will the maximum temperature be 44-45° on Dec 26, 2026?: $0.14
 - Rules (first bracket): If the maximum temperature recorded at New York City (CLINYC) for Dec 26, 2026, is greater than 51° fahrenheit according to The Weather Company, then the market resolves to Yes.
 
 ### Chicago (KXHIGHCHI)
-- NWS forecast high: 44°F (retrieved 2026-12-26T05:26:17.897519+00:00, https://api.weather.gov/gridpoints/LOT/76,73/forecast)
+- NWS forecast high: 44°F (retrieved 2026-12-26T06:06:34.957494+00:00, https://api.weather.gov/gridpoints/LOT/76,73/forecast)
 - `KXHIGHCHI-26DEC26-T48` Will the maximum temperature be >48° on Dec 26, 2026?: $0.005
-- `KXHIGHCHI-26DEC26-T41` Will the maximum temperature be <41° on Dec 26, 2026?: $0.055
+- `KXHIGHCHI-26DEC26-T41` Will the maximum temperature be <41° on Dec 26, 2026?: $0.0455
 - `KXHIGHCHI-26DEC26-B47.5` Will the maximum temperature be 47-48° on Dec 26, 2026?: $0.16999999999999998
-- `KXHIGHCHI-26DEC26-B45.5` Will the maximum temperature be 45-46° on Dec 26, 2026?: $0.475
+- `KXHIGHCHI-26DEC26-B45.5` Will the maximum temperature be 45-46° on Dec 26, 2026?: $0.38
 - `KXHIGHCHI-26DEC26-B43.5` Will the maximum temperature be 43-44° on Dec 26, 2026?: $0.345
 - `KXHIGHCHI-26DEC26-B41.5` Will the maximum temperature be 41-42° on Dec 26, 2026?: $0.095
-- `KXHIGHCHI-26DEC25-T42` Will the maximum temperature be >42° on Dec 25, 2026?: $0.03
-- `KXHIGHCHI-26DEC25-T35` Will the maximum temperature be <35° on Dec 25, 2026?: $0.62
-- `KXHIGHCHI-26DEC25-B41.5` Will the maximum temperature be 41-42° on Dec 25, 2026?: $0.03
-- `KXHIGHCHI-26DEC25-B39.5` Will the maximum temperature be 39-40° on Dec 25, 2026?: $0.005
-- `KXHIGHCHI-26DEC25-B37.5` Will the maximum temperature be 37-38° on Dec 25, 2026?: $0.13
-- `KXHIGHCHI-26DEC25-B35.5` Will the maximum temperature be 35-36° on Dec 25, 2026?: $0.865
 - Rules (first bracket): If the maximum temperature recorded at Chicago (CLIMDW) for Dec 26, 2026, is greater than 48° fahrenheit according to The Weather Company, then the market resolves to Yes.
 
 ### Denver (KXHIGHDEN)
-- NWS forecast high: 60°F (retrieved 2026-12-26T05:26:18.230391+00:00, https://api.weather.gov/gridpoints/BOU/63,62/forecast)
+- NWS forecast high: 60°F (retrieved 2026-12-26T06:06:35.462046+00:00, https://api.weather.gov/gridpoints/BOU/63,62/forecast)
 - `KXHIGHDEN-26DEC26-T51` Will the maximum temperature be >51° on Dec 26, 2026?: $0.5
-- `KXHIGHDEN-26DEC26-T44` Will the maximum temperature be <44° on Dec 26, 2026?: $0.475
+- `KXHIGHDEN-26DEC26-T44` Will the maximum temperature be <44° on Dec 26, 2026?: $0.48
 - `KXHIGHDEN-26DEC26-B50.5` Will the maximum temperature be 50-51° on Dec 26, 2026?: $0.5
 - `KXHIGHDEN-26DEC26-B48.5` Will the maximum temperature be 48-49° on Dec 26, 2026?: $0.455
 - `KXHIGHDEN-26DEC26-B46.5` Will the maximum temperature be 46-47° on Dec 26, 2026?: $0.01
-- `KXHIGHDEN-26DEC26-B44.5` Will the maximum temperature be 44-45° on Dec 26, 2026?: $0.535
+- `KXHIGHDEN-26DEC26-B44.5` Will the maximum temperature be 44-45° on Dec 26, 2026?: $0.455
 - `KXHIGHDEN-26DEC25-T57` Will the maximum temperature be >57° on Dec 25, 2026?: $0.035
 - `KXHIGHDEN-26DEC25-T50` Will the maximum temperature be <50° on Dec 25, 2026?: $0.03
 - `KXHIGHDEN-26DEC25-B56.5` Will the maximum temperature be 56-57° on Dec 25, 2026?: $0.08
@@ -48,7 +42,7 @@ Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo bra
 
 
 Live weather study accumulates: NWS forecasts per issue (api.weather.gov), settlement actuals, and Kalshi demo price ticks in data/processed/.
-Tracked tickers this run: KXNBAGAME-26DEC25DENGSW-GSW, KXNBAGAME-26DEC25DENGSW-DEN, KXNBAGAME-26DEC27INDDEN-IND, KXNFLGAME-26DEC27SFKC-KC, KXNFLGAME-26DEC27SFKC-SF, KXNFLGAME-26DEC27JACDAL-DAL, KXNCAAFGAME-27JAN01BYUUGA-UGA, KXNCAAFGAME-27JAN01BYUUGA-BYU, KXNCAAFGAME-27JAN01IOWAND-IOWA, KXHIGHNY-26DEC26-B46.5, KXHIGHNY-26DEC26-B48.5, KXHIGHNY-26DEC26-B44.5.
+Tracked tickers this run: KXNBAGAME-26DEC27INDDEN-IND, KXNFLGAME-26DEC27SFKC-KC, KXNFLGAME-26DEC27SFKC-SF, KXNFLGAME-26DEC27JACDAL-DAL, KXNCAAFGAME-27JAN01BYUUGA-UGA, KXNCAAFGAME-27JAN01BYUUGA-BYU, KXNCAAFGAME-27JAN01IOWAND-IOWA, KXHIGHNY-26DEC26-B46.5, KXHIGHNY-26DEC26-B48.5, KXHIGHNY-26DEC26-B44.5.
 
 ## Method
 - Forecasts: NWS api.weather.gov point forecasts (Tier A, provenance per fetch).
