@@ -20,8 +20,29 @@ def parse_close_ts(close_time: str | None) -> float | None:
 
 
 def record_tick(conn, ticker: str, *, yes_bid=None, yes_ask=None, last_price=None,
-                close_time=None, source="kalshi_demo", ts: float | None = None) -> dict:
+                close_time=None, source="kalshi_demo", ts: float | None = None,
+                dedupe: bool = True) -> dict:
+    """Record one tick; skip consecutive duplicates by default.
+
+    Session sh20e0bddf: 98.4% of consecutive stored ticks were identical
+    (613k of 641k rows) and price_ticks+index had grown to ~96MB of the
+    ~100MB DB — pushing data/savehumanity.db over GitHub's 100MiB file
+    limit so every canonical artifact commit failed. A tick whose
+    (bid, ask, last) equals the previous tick carries no price information;
+    time-price analysis works on change points. ``dedupe=False`` forces insert.
+    """
     ts = time.time() if ts is None else ts
+    if dedupe:
+        prev = conn.execute(
+            "SELECT yes_bid, yes_ask, last_price FROM price_ticks WHERE ticker=? ORDER BY ts DESC, id DESC LIMIT 1",
+            (ticker,)).fetchone()
+        if prev is not None:
+            def _eq(a, b):
+                return (a is None and b is None) or (a is not None and b is not None and float(a) == float(b))
+            if _eq(prev["yes_bid"], yes_bid) and _eq(prev["yes_ask"], yes_ask) and _eq(prev["last_price"], last_price):
+                return {"ticker": ticker, "ts": ts, "seconds_to_close": None,
+                        "yes_mid": prev["yes_mid"] if "yes_mid" in prev.keys() else None,
+                        "last_price": last_price, "deduped": True}
     mid = None
     if yes_bid is not None and yes_ask is not None:
         mid = (float(yes_bid) + float(yes_ask)) / 200.0 if max(yes_bid, yes_ask) > 1 else (yes_bid + yes_ask) / 2
@@ -102,6 +123,59 @@ def google_news_rss(query: str, timeout_s: float = 15) -> list[str]:
         if len(links) >= 3:
             break
     return links
+
+
+def compact_duplicate_ticks(conn) -> int:
+    """Delete consecutive-duplicate ticks (keep first of each identical run
+    per ticker, predecessor by id). One-time / periodic maintenance; returns
+    rows deleted. Logical price history (change points) is preserved."""
+    cur = conn.execute(
+        "DELETE FROM price_ticks WHERE id IN ("
+        "  SELECT t.id FROM price_ticks t"
+        "  JOIN price_ticks p ON p.id = (SELECT MAX(id) FROM price_ticks x"
+        "                                WHERE x.ticker = t.ticker AND x.id < t.id)"
+        "  WHERE t.yes_bid IS p.yes_bid AND t.yes_ask IS p.yes_ask"
+        "    AND t.last_price IS p.last_price)")
+    conn.commit()
+    return cur.rowcount or 0
+
+
+def prune_old_ticks(conn, *, max_age_hours: float = 720.0, keep_per_ticker: int = 500,
+                    now: float | None = None) -> int:
+    """Retention: delete ticks older than ``max_age_hours`` beyond the newest
+    ``keep_per_ticker`` ticks of each ticker. Young ticks are never pruned.
+    Returns rows deleted. (30d/500 defaults: move detection needs ~1h, reports
+    use latest ticks; long-window research uses the archived change series.)"""
+    now = time.time() if now is None else now
+    cutoff = now - max_age_hours * 3600.0
+    cur = conn.execute(
+        "DELETE FROM price_ticks WHERE ts < ? AND id NOT IN ("
+        "  SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY ts DESC, id DESC) AS rn"
+        "                  FROM price_ticks) WHERE rn <= ?)",
+        (cutoff, int(keep_per_ticker)))
+    conn.commit()
+    return cur.rowcount or 0
+
+
+def maybe_compact_db(conn, db_path, *, threshold_bytes: int = 85 * 1024 * 1024) -> dict:
+    """If the DB file exceeds ``threshold_bytes``, compact duplicate ticks,
+    prune old ticks, and VACUUM in place. Returns a summary dict; no-op
+    (``{"ran": False}``) below threshold. Keeps data/savehumanity.db under
+    GitHub's 100MiB committed-file limit so cycle artifact pushes succeed."""
+    try:
+        from pathlib import Path as _P
+        size = _P(db_path).stat().st_size
+    except Exception:
+        return {"ran": False}
+    if size <= threshold_bytes:
+        return {"ran": False, "bytes_before": size}
+    deleted_dups = compact_duplicate_ticks(conn)
+    deleted_old = prune_old_ticks(conn)
+    conn.execute("VACUUM")
+    conn.commit()
+    new_size = _P(db_path).stat().st_size
+    return {"ran": True, "bytes_before": size, "bytes_after": new_size,
+            "duplicate_ticks_removed": deleted_dups, "old_ticks_pruned": deleted_old}
 
 
 def time_price_summary(conn, ticker: str) -> dict:

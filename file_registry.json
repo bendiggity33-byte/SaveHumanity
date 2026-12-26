@@ -451,11 +451,11 @@
       "unique_id": "sh-35d3b128cc390a4b"
     },
     {
-      "bytes": 17223,
+      "bytes": 17486,
       "logical_name": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
       "path": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
-      "sha256": "f3ea30cedb3a07cd1e243ba1caaca6526f2adc939549cbaa02971b0e20e54e15",
-      "unique_id": "sh-f3ea30cedb3a07cd"
+      "sha256": "509ee183f810c4f81129947179d38699d6f34452f31e31d6112375ec772d68d1",
+      "unique_id": "sh-509ee183f810c4f8"
     },
     {
       "bytes": 10128,
@@ -3517,11 +3517,11 @@
       "unique_id": "sh-5184f41f14e11519"
     },
     {
-      "bytes": 104603648,
+      "bytes": 12996608,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "586cd7a53d8d644aa9ad6da33f5cf15dd5ac6526d27cf7c8e875821e531908f4",
-      "unique_id": "sh-586cd7a53d8d644a"
+      "sha256": "8c3439622a852244bb119e9943ace94474055440295f5058c48088715479e936",
+      "unique_id": "sh-8c3439622a852244"
     },
     {
       "bytes": 548864,
@@ -4448,11 +4448,11 @@
       "unique_id": "sh-057ebc8220c4ce80"
     },
     {
-      "bytes": 6497,
+      "bytes": 6871,
       "logical_name": "reports/SESSION_2026-12-26__sh20e0bddf__SLATE_V2_EXITS_REPORTS.md",
       "path": "reports/SESSION_2026-12-26__sh20e0bddf__SLATE_V2_EXITS_REPORTS.md",
-      "sha256": "1c35d1317d83f3606bf9b9041340f60ba6bd6e9e32c0d20c3a842d85b48e02b2",
-      "unique_id": "sh-1c35d1317d83f360"
+      "sha256": "b1cb741a39f4e2abbdcc49ee761f90766dfb9e00e1fd414bef9ea8cbc72baaca",
+      "unique_id": "sh-b1cb741a39f4e2ab"
     },
     {
       "bytes": 11552,
@@ -5848,18 +5848,18 @@
       "unique_id": "sh-82fb7b32c98711a2"
     },
     {
-      "bytes": 44628,
+      "bytes": 45288,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "e1342f14dc4f09bfc8d49db7c74ae901f41f0e499e32bf47e0c27d86f04c3610",
-      "unique_id": "sh-e1342f14dc4f09bf"
+      "sha256": "17aa1c3397eb1b9811fa84ddd8489942d108f1cbfe8c853b19d0102fc64e9e99",
+      "unique_id": "sh-17aa1c3397eb1b98"
     },
     {
-      "bytes": 5455,
+      "bytes": 9275,
       "logical_name": "savehumanity/price_tracker.py",
       "path": "savehumanity/price_tracker.py",
-      "sha256": "ac0300bb418f8bd0cda2558452f1b2b022336b7d00787dc13baffecd9e976fd6",
-      "unique_id": "sh-ac0300bb418f8bd0"
+      "sha256": "9b26093c5ef1e94f649fcb0b7bc0be94e3d37c57f5611b3503853e4250c2fc51",
+      "unique_id": "sh-9b26093c5ef1e94f"
     },
     {
       "bytes": 37220,
@@ -8774,11 +8774,11 @@
       "unique_id": "sh-e6d4e45b5cc0938c"
     },
     {
-      "bytes": 12011,
+      "bytes": 13840,
       "logical_name": "tests/test_slate_v2_exits_reports__sh20e0bddf.py",
       "path": "tests/test_slate_v2_exits_reports__sh20e0bddf.py",
-      "sha256": "bca2bc8b27317f09229ff871452fe6d93a0b07c30dc3d4ed39b4a586b8720fe3",
-      "unique_id": "sh-bca2bc8b27317f09"
+      "sha256": "fed0c198b1a9f2ed2b191b2cc504274967837448d3e7e4c053090735803d36d2",
+      "unique_id": "sh-fed0c198b1a9f2ed"
     },
     {
       "bytes": 6171,

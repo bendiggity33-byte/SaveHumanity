@@ -245,3 +245,36 @@ def test_weather_actual_resolution(tmp_path):
     studies = event_study_all(conn)
     assert studies and studies[0]["ticker"] == "KX-T"
     conn.close()
+
+
+# ------------------------------------------------------- tick compaction
+def test_record_tick_dedupe_and_compaction(tmp_path):
+    from savehumanity.price_tracker import record_tick, compact_duplicate_ticks
+    conn = connect(tmp_path / "t.db")
+    t0 = time.time()
+    r1 = record_tick(conn, "TK", yes_bid=0.40, yes_ask=0.44, last_price=0.42, ts=t0)
+    r2 = record_tick(conn, "TK", yes_bid=0.40, yes_ask=0.44, last_price=0.42, ts=t0 + 60)
+    r3 = record_tick(conn, "TK", yes_bid=0.41, yes_ask=0.45, last_price=0.43, ts=t0 + 120)
+    assert not r1.get("deduped") and r2.get("deduped") is True and not r3.get("deduped")
+    conn.execute("INSERT INTO price_ticks(ticker,ts,yes_bid,yes_ask,last_price,source) VALUES('TK',?,?,?,?,'x')",
+                 (t0 + 180, 0.41, 0.45, 0.43))
+    conn.commit()
+    deleted = compact_duplicate_ticks(conn)
+    assert deleted == 1  # the raw-inserted duplicate of r3
+    assert conn.execute("SELECT COUNT(*) FROM price_ticks WHERE ticker='TK'").fetchone()[0] == 2
+    conn.close()
+
+
+def test_prune_old_ticks_keeps_newest_per_ticker(tmp_path):
+    from savehumanity.price_tracker import prune_old_ticks
+    conn = connect(tmp_path / "t.db")
+    now = time.time()
+    for i in range(5):  # all older than cutoff; keep newest 2
+        conn.execute("INSERT INTO price_ticks(ticker,ts,yes_mid,source) VALUES('TK',?,?,?)",
+                     (now - 40 * 86400 + i * 60, 0.5, "x"))
+    conn.execute("INSERT INTO price_ticks(ticker,ts,yes_mid,source) VALUES('TK',?,?,?)", (now - 10, 0.6, "x"))
+    conn.commit()
+    deleted = prune_old_ticks(conn, max_age_hours=24 * 30, keep_per_ticker=2, now=now)
+    assert deleted == 4  # 5 old - newest-old kept within top-2, plus young kept
+    assert conn.execute("SELECT COUNT(*) FROM price_ticks WHERE ticker='TK'").fetchone()[0] == 2
+    conn.close()

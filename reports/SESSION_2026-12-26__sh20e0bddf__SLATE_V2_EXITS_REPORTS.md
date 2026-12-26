@@ -85,8 +85,13 @@ New disagreement range **0.004–0.052** (sanity: ≤ AGREEMENT threshold 0.15).
   44 v2 signals emitted, **AGREEMENT passed 44/44** (v1 BETs: 1/12),
   e.g. sig 228 disagreement 0.0136 → High tier candidate, correctly REJECTED
   in mock on FRESHNESS + RISK_LIMITS (stale stored quotes/execution not ready).
-- Live verification: canonical-cycle workflow dispatched on this branch —
-  read-only auth-check first, then collect mode (see PR thread for run ids).
+- Live verification on this branch (canonical-cycle workflow):
+  auth-check run 52010357669 **success** (ledger `auth_check` appended, v2
+  prereg frozen into branch DB, trades unchanged at 10 — read-only confirmed);
+  collect run 52010688607: cycle+auth ✓ but artifact push ✗ ×8 → root-caused
+  to the 100MiB GitHub file limit (DB at 99.76MiB, ticks 98.4% duplicates).
+  Fixed by tick dedupe/prune/compaction (104.6MB→13.0MB; trades/signals/
+  ledger counts unchanged, chain OK) and collect re-dispatched (see PR).
   No real-money path exists in code (`ALLOW_REAL_MONEY=False`, demo hosts only).
 
 ## Flagged for review (no silent fixes)
