@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "d5f58f930372551c"
+      "uid": "7524ec9391e76ea7"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -166,8 +166,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 9740,
-      "uid": "b8f76a7910f75ed2"
+      "bytes": 9908,
+      "uid": "a629461e3ce366ed"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -234,8 +234,8 @@
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 75263,
-      "uid": "3929a588b6ea5ad0"
+      "bytes": 76882,
+      "uid": "bc758baf452c4f78"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
@@ -322,8 +322,8 @@
       "uid": "645f4009c5abaf0d"
     },
     "tests/test_live.py": {
-      "bytes": 24586,
-      "uid": "d15b49dc7d1d5230"
+      "bytes": 25406,
+      "uid": "692b457ea73ace32"
     },
     "tools/build_master_links.py": {
       "bytes": 5265,

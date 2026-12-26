@@ -1,4 +1,4 @@
-# file-uid: d15b49dc7d1d5230 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 692b457ea73ace32 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -445,3 +445,18 @@ def test_parse_prop_ticker_no_jersey_variant():
     assert p is not None and p["jersey"] is None and p["strike"] == 5.0
     p2 = sports_data.parse_prop_ticker("KXNBAPTS-26DEC26DALLAL-LALLJAMES23-25")
     assert p2["jersey"] == 23 and p2["player_code"] == "LJAMES"
+
+
+def test_load_price_ticks_normalizes_archive(tmp_path, monkeypatch):
+    from savehumanity import pipeline as pl
+    monkeypatch.setattr(pl, "DATA", tmp_path)
+    (tmp_path / "price_ticks.jsonl").write_text(
+        json.dumps({"ticker": "KXBTCD-1", "price_usd": 0.5, "ts_iso": "2026-12-26T21:00:00+00:00", "source": "x"}) + "\n"
+        + json.dumps({"ticker": "KXBTCD-1", "price_usd": 0.65, "ts_iso": "2026-12-26T21:10:00Z", "source": "x"}) + "\n"
+        + "not json\n", encoding="utf-8")
+    ticks = pl._load_price_ticks()
+    assert len(ticks) == 2 and ticks[1]["ts_epoch_sec"] > ticks[0]["ts_epoch_sec"]
+    from savehumanity import tracker
+    jumps = tracker.detect_jumps(ticks)
+    assert len(jumps) == 1 and jumps[0]["change_usd"] == 0.15
+    assert "google" in jumps[0]["news_links"]["google_news"].lower()

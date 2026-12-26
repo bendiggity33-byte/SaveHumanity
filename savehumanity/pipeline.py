@@ -1,4 +1,4 @@
-# file-uid: 3929a588b6ea5ad0 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: bc758baf452c4f78 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -353,6 +353,7 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
             parl = parlay_mod.build_daily_parlay(prop_legs)
             parlays_out.append({"event_key": g["event_key"], **parl})
 
+    durable_ticks = _load_price_ticks()
     # ---- weather ----
     for w in slate.get("weather_markets", []):
         revs = sorted(w.get("forecast_revisions", []), key=lambda r: r["ts_epoch"])
@@ -403,13 +404,14 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
                             "strategy_id": "STRAT-WEATHER-REV", "decision": wtype, "model_prob": round(p_yes, 4),
                             "market_price_usd": mkt, "edge": round(edge_w, 4), "gates_passed": ge_w["gates_passed"],
                             "gates_total": ge_w["gates_total"], "units": size_w.get("units", 0) if wtype.startswith("PLACED") else 0})
-        ticks_w = [{"ts_epoch_sec": r["ts_epoch"], "price_usd": None} for r in revs]
+        ticks_w = [t for t in durable_ticks if t.get("ticker") == w["ticker"]]
         weather_out.append({"ticker": w["ticker"], "series": w.get("series"), "station": w.get("station"),
                             "model_prob": round(p_yes, 4), "market_price_usd": mkt, "decision": wtype,
-                            "revision_price_analysis": weather_mod.revision_price_analysis(revs, [])})
+                            "revision_price_analysis": weather_mod.revision_price_analysis(revs, ticks_w)})
 
     # ---- tracker ticks ----
     all_jumps, series_out = [], []
+    _seen_tickers = set()
     for s in slate.get("tracked_series", []):
         for t in s.get("ticks", []):
             journal.record_tick(t["ticker"], t.get("price_usd"), ts_epoch_sec=t.get("ts_epoch_sec"), source="fixture" if not live_official else "kalshi-demo-rest")
@@ -417,6 +419,16 @@ def run_pipeline(*, slate: dict, provenance: dict, execute_demo: bool = False,
         jumps = tracker_mod.detect_jumps(s.get("ticks", []))
         all_jumps.extend(jumps)
         series_out.append({"ticker": s["ticker"], "ticks": s.get("ticks", []), **rel})
+        _seen_tickers.add(s["ticker"])
+    _by_ticker: dict[str, list] = {}
+    for _t in durable_ticks:
+        _by_ticker.setdefault(str(_t.get("ticker")), []).append(_t)
+    for _ticker, _ts in sorted(_by_ticker.items()):
+        if _ticker in _seen_tickers:
+            continue
+        rel = tracker_mod.price_time_relationship(_ts)
+        all_jumps.extend(tracker_mod.detect_jumps(_ts))
+        series_out.append({"ticker": _ticker, "ticks": _ts, **rel})
 
     decisions = journal.all_decisions()
     settled = journal.settled_trades()
@@ -536,6 +548,35 @@ def _load_observations() -> list[dict]:
                 except Exception:
                     pass
     return out
+
+
+def _load_price_ticks() -> list[dict]:
+    """Durable price-tick archive (data/price_ticks.jsonl) -> normalized ticks.
+
+    The SQLite journal's tick table is runner-ephemeral; jump detection,
+    price-time stats and weather revision->price analysis must read the
+    committed archive instead (previously they silently saw zero ticks)."""
+    from datetime import datetime
+    path = DATA / "price_ticks.jsonl"
+    out = []
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        ts_iso = r.get("ts_iso") or ""
+        epoch = None
+        try:
+            epoch = datetime.fromisoformat(ts_iso.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            epoch = None
+        out.append({"ticker": r.get("ticker"), "price_usd": r.get("price_usd"),
+                    "ts_iso": ts_iso, "ts_epoch_sec": epoch})
+    return [t for t in out if t["ts_epoch_sec"] is not None]
 
 
 def _observation_evidence(obs: list[dict]) -> dict:
