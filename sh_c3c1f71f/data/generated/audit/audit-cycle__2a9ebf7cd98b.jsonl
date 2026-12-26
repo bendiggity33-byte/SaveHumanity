@@ -56,3 +56,4 @@
 {"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-26-93f8d6", "t_s": 1798310878}
 {"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798310878}
 {"duration_s": 0.11, "event": "done", "kind": "cycle", "rejections": 2, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-26-93f8d6__25fd840daf57.md", "run_id": "2026-12-26-93f8d6", "t_s": 1798310878, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-c05980", "t_s": 1798312220}
