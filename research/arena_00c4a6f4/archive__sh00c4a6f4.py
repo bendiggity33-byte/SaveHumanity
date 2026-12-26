@@ -406,21 +406,33 @@ def load_manifest(path: Path) -> dict:
         raise ArchiveError(f"cannot read archive manifest: {exc}") from exc
     if manifest.get("format") != FORMAT:
         raise ArchiveError("unsupported archive format")
+    if not isinstance(manifest.get("as_of_date"), str):
+        raise ArchiveError("manifest as_of_date is required")
+    parse_date(manifest["as_of_date"])
     if not isinstance(manifest.get("partitions"), list):
         raise ArchiveError("manifest partitions must be a list")
+    columns = manifest.get("columns", [])
+    if not isinstance(columns, list) or not set(REQUIRED_COLUMNS) <= {c.get("name") for c in columns if isinstance(c, dict)}:
+        raise ArchiveError("manifest schema is missing required columns")
+    if len({c.get("name") for c in columns if isinstance(c, dict)}) != len(columns):
+        raise ArchiveError("manifest schema contains duplicate columns")
+    source_hash = (manifest.get("source") or {}).get("sha256", "")
+    if not isinstance(source_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", source_hash):
+        raise ArchiveError("manifest source SHA-256 is invalid")
     return manifest
 
 
-def partition_path(manifest_path: Path, item: dict) -> Path:
+def partition_path(manifest_path: Path, item: dict, archive_dir: Path | None = None) -> Path:
     name = item.get("file", "")
     if (not isinstance(name, str) or not re.fullmatch(
             r"price_ticks_\d{4}-\d{2}-\d{2}__sh00c4a6f4__[0-9a-f]{64}\.jsonl\.gz", name)):
         raise ArchiveError(f"unsafe archive filename: {name!r}")
-    return Path(manifest_path).resolve().parent / name
+    base = Path(archive_dir).resolve() if archive_dir is not None else Path(manifest_path).resolve().parent
+    return base / name
 
 
-def iter_partition(manifest_path: Path, item: dict) -> Iterator[dict]:
-    path = partition_path(manifest_path, item)
+def iter_partition(manifest_path: Path, item: dict, archive_dir: Path | None = None) -> Iterator[dict]:
+    path = partition_path(manifest_path, item, archive_dir)
     if not path.is_file():
         raise ArchiveError(f"archive partition missing: {path}")
     if file_sha256(path) != item.get("sha256"):
@@ -462,7 +474,7 @@ def iter_partition(manifest_path: Path, item: dict) -> Iterator[dict]:
         raise ArchiveError(f"row/uncompressed SHA-256 mismatch: {path.name}")
 
 
-def verify_manifest(path: Path, source: Path | None = None) -> dict:
+def verify_manifest(path: Path, source: Path | None = None, archive_dir: Path | None = None) -> dict:
     path = Path(path)
     manifest = load_manifest(path)
     if manifest.get("partition_count") != len(manifest["partitions"]):
@@ -486,9 +498,17 @@ def verify_manifest(path: Path, source: Path | None = None) -> dict:
             if day.isoformat() in days:
                 raise ArchiveError(f"duplicate partition day: {day}")
             days.add(day.isoformat())
+            partition_path(path, item, archive_dir)
             if not item.get("file", "").startswith(f"price_ticks_{day.isoformat()}__"):
                 raise ArchiveError(f"archive filename does not match partition date: {day}")
-            rows = iter_partition(path, item)
+            if not isinstance(item.get("sha256"), str) or not item["file"].endswith(f"__{item['sha256']}.jsonl.gz"):
+                raise ArchiveError(f"archive filename does not contain its SHA-256: {day}")
+            if item.get("state") not in ("open", "closed"):
+                raise ArchiveError(f"invalid partition state: {day}")
+            as_of = parse_date(manifest["as_of_date"])
+            if (item["state"] == "open") != (day >= as_of):
+                raise ArchiveError(f"partition state disagrees with as-of date: {day}")
+            rows = iter_partition(path, item, archive_dir)
             digest = row_digest(rows)
             for key in ("rows", "rows_sha256", "first_id", "last_id", "first_ts", "last_ts", "sources", "tickers"):
                 if digest[key] != item.get(key):
@@ -543,7 +563,7 @@ def backup(source: Path, output: Path) -> None:
 
 
 def copy_prune(source: Path, manifest_path: Path, output: Path, *, as_of: date | None = None,
-               retain_days: int = 7) -> dict:
+               retain_days: int = 7, archive_dir: Path | None = None) -> dict:
     if retain_days < 1:
         raise ArchiveError("retain-days must be >= 1")
     source, output = Path(source).resolve(strict=True), Path(output).resolve()
@@ -552,7 +572,7 @@ def copy_prune(source: Path, manifest_path: Path, output: Path, *, as_of: date |
     as_of = as_of or utc_now().date()
     cutoff = as_of - timedelta(days=retain_days)
     manifest = load_manifest(manifest_path)
-    verified = verify_manifest(manifest_path)
+    verified = verify_manifest(manifest_path, archive_dir=archive_dir)
     by_day = {p["date"]: p for p in manifest["partitions"]}
     audit = audit_database(source, as_of=as_of, retain_days=retain_days)
     if audit["quality"]["invalid_timestamp"]:
@@ -636,12 +656,13 @@ def create_price_table(conn: sqlite3.Connection, columns: list[dict]) -> None:
     conn.execute("CREATE TABLE price_ticks (" + ",".join(fields) + ")")
 
 
-def restore_archive(manifest_path: Path, output: Path, *, base: Path | None = None) -> dict:
+def restore_archive(manifest_path: Path, output: Path, *, base: Path | None = None,
+                    archive_dir: Path | None = None) -> dict:
     manifest_path, output = Path(manifest_path), Path(output).resolve()
     if output.exists():
         raise ArchiveError(f"output already exists; refusing to overwrite: {output}")
     manifest = load_manifest(manifest_path)
-    verified = verify_manifest(manifest_path)
+    verified = verify_manifest(manifest_path, archive_dir=archive_dir)
     columns = manifest.get("columns") or []
     if not columns or not set(REQUIRED_COLUMNS) <= {c["name"] for c in columns}:
         raise ArchiveError("manifest schema is missing required columns")
@@ -663,7 +684,7 @@ def restore_archive(manifest_path: Path, output: Path, *, base: Path | None = No
                 raise ArchiveError("base database price_ticks schema differs from archive")
             inserted = skipped = 0
             for item in manifest["partitions"]:
-                for row in iter_partition(manifest_path, item):
+                for row in iter_partition(manifest_path, item, archive_dir):
                     if set(row) != set(names):
                         raise ArchiveError("archive row columns differ from manifest")
                     values = []
@@ -713,16 +734,19 @@ def main(argv: list[str] | None = None) -> int:
     verify_p = sub.add_parser("verify", help="verify hashes and optional live-source equality")
     verify_p.add_argument("--manifest", type=Path, required=True)
     verify_p.add_argument("--db", type=Path)
+    verify_p.add_argument("--archive-dir", type=Path)
     prune_p = sub.add_parser("prune-copy", help="archive-verified prune to a NEW database copy only")
     prune_p.add_argument("--db", type=Path, required=True)
     prune_p.add_argument("--manifest", type=Path, required=True)
     prune_p.add_argument("--output", type=Path, required=True)
     prune_p.add_argument("--as-of", type=parse_date)
     prune_p.add_argument("--retain-days", type=int, default=7)
+    prune_p.add_argument("--archive-dir", type=Path)
     restore_p = sub.add_parser("restore", help="restore archives into a NEW database")
     restore_p.add_argument("--manifest", type=Path, required=True)
     restore_p.add_argument("--output", type=Path, required=True)
     restore_p.add_argument("--base", type=Path)
+    restore_p.add_argument("--archive-dir", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "audit":
@@ -733,12 +757,12 @@ def main(argv: list[str] | None = None) -> int:
             result = archive_database(args.db, args.output, as_of=args.as_of,
                                       retain_days=args.retain_days, include_today=args.include_today)
         elif args.command == "verify":
-            result = verify_manifest(args.manifest, args.db)
+            result = verify_manifest(args.manifest, args.db, args.archive_dir)
         elif args.command == "prune-copy":
             result = copy_prune(args.db, args.manifest, args.output, as_of=args.as_of,
-                                retain_days=args.retain_days)
+                                retain_days=args.retain_days, archive_dir=args.archive_dir)
         else:
-            result = restore_archive(args.manifest, args.output, base=args.base)
+            result = restore_archive(args.manifest, args.output, base=args.base, archive_dir=args.archive_dir)
         print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False))
         return 0
     except (ArchiveError, OSError, sqlite3.Error, ValueError) as exc:

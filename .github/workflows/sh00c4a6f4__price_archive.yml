@@ -80,6 +80,8 @@ jobs:
         run: |
           python -m research.arena_00c4a6f4.dashboard__sh00c4a6f4 \
             --snapshot "$RUNNER_TEMP/sh00c4a6f4/operations.json" \
+            --manifest "$RUNNER_TEMP/sh00c4a6f4/archives/manifest__sh00c4a6f4.json" \
+            --release-url "https://github.com/$GITHUB_REPOSITORY/releases/tag/sh00c4a6f4-price-ticks-$(date -u +%F)" \
             --output "$RUNNER_TEMP/sh00c4a6f4/dashboard.html"
       - name: Upload archive, manifest, audit and dashboard (90 days)
         if: always()

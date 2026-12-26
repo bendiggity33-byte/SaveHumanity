@@ -194,10 +194,51 @@ class ArchiveTests(unittest.TestCase):
             archive_database(self.db, self.archives, as_of=date(2026, 12, 26))
         self.assertFalse((self.archives / "manifest__sh00c4a6f4.json").exists())
 
+    def test_manifest_rejects_path_traversal_and_wrong_filename_hash(self):
+        p = self.manifest()
+        manifest = load_manifest(p)
+        original = manifest["partitions"][0]["file"]
+        manifest["partitions"][0]["file"] = "../escape.jsonl.gz"
+        p.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ArchiveError, "unsafe archive filename"):
+            verify_manifest(p)
+        manifest["partitions"][0]["file"] = original.replace(manifest["partitions"][0]["sha256"], "0" * 64)
+        p.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ArchiveError, "filename does not contain"):
+            verify_manifest(p)
+
+    def test_manifest_can_reference_a_separate_archive_directory(self):
+        p = self.manifest()
+        elsewhere = self.root / "manifest-copy.json"
+        elsewhere.write_bytes(p.read_bytes())
+        self.assertEqual(verify_manifest(elsewhere, self.db, self.archives)["rows"], 3)
+        restored = self.root / "restored-external.db"
+        self.assertEqual(restore_archive(elsewhere, restored, archive_dir=self.archives)["inserted"], 3)
+
+    def test_empty_archive_is_valid_when_no_closed_days_exist(self):
+        archive_database(self.db, self.archives, as_of=date(2026, 12, 17))
+        p = self.archives / "manifest__sh00c4a6f4.json"
+        self.assertEqual(load_manifest(p)["rows"], 0)
+        self.assertEqual(verify_manifest(p, self.db)["partitions"], 0)
+
+    def test_prune_refuses_missing_archive_and_leaves_source_unchanged(self):
+        p = self.manifest()
+        manifest = load_manifest(p)
+        (self.archives / manifest["partitions"][0]["file"]).unlink()
+        before = file_sha256(self.db)
+        with self.assertRaisesRegex(ArchiveError, "missing"):
+            copy_prune(self.db, p, self.root / "pruned.db", as_of=date(2026, 12, 26), retain_days=7)
+        self.assertEqual(file_sha256(self.db), before)
+        self.assertFalse((self.root / "pruned.db").exists())
+
     def test_dashboard_escapes_and_keeps_surfaces_separate(self):
         report = audit_database(self.db, as_of=date(2026, 12, 26))
         report["top_tickers"] = [{"ticker": "<script>alert(1)</script>", "rows": 2}]
-        page = render(report)
+        page = render(report, archive_manifest={"rows": 4, "bytes": 1234,
+                                                "partitions": [{"sha256": "a" * 64}]})
+        self.assertIn("Archive evidence", page)
+        self.assertIn("a" * 64, page)
+        self.assertIn('id="source-hash"', page)
         self.assertNotIn("<script>alert(1)</script>", page)
         self.assertIn("&lt;script&gt;", page)
         self.assertIn("not a live browser feed", page)
