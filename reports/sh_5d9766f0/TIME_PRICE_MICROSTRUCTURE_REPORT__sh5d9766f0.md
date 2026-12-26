@@ -1,6 +1,6 @@
 # Live Two-Sided Cross-Asset Time×Price Microstructure Report (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:51:19.238747+00:00`
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:51:59.579431+00:00`
 - **Data Window:** `2026-12-26T01:15:13.767570+00:00` to `2026-12-26T21:31:02.135200+00:00` (**20.26 hours**)
 - **Source:** Read-only audit of `data/savehumanity.db` (`price_ticks`, `price_moves`, `markets`)
 

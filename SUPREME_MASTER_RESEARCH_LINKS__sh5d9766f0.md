@@ -5,7 +5,7 @@
 
 - **Repository:** https://github.com/bendiggity33-byte/SaveHumanity
 - **Branch:** `arena/5d9766f0-savehumanity` (base commit `7dd31e595249`)
-- **Generated (UTC):** `2026-12-26T21:51:19.238747+00:00`
+- **Generated (UTC):** `2026-12-26T21:51:59.579431+00:00`
 - **Canonical Live Dashboard (GitHub Pages):** https://bendiggity33-byte.github.io/SaveHumanity/
 - **Claim Issue:** https://github.com/bendiggity33-byte/SaveHumanity/issues/132
 - **New Defect Filed (NBA Injury HTML-as-PDF):** https://github.com/bendiggity33-byte/SaveHumanity/issues/134
@@ -24,13 +24,13 @@
 
 | Path | Size (B) | SHA-256 (prefix) | Windows-Safe |
 |---|---|---|---|
-| [`docs/sh_5d9766f0/index.html`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/docs/sh_5d9766f0/index.html) | 49,745 | `47fdc53e3f1226d2` | ✓ |
-| [`reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md) | 7,889 | `4c56537b22ecc57a` | ✓ |
-| [`reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md) | 2,992 | `70f5d7ad8d3af3ba` | ✓ |
-| [`reports/sh_5d9766f0/TIME_PRICE_MICROSTRUCTURE_REPORT__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/TIME_PRICE_MICROSTRUCTURE_REPORT__sh5d9766f0.md) | 9,314 | `2146c903c9d9adcd` | ✓ |
-| [`reports/sh_5d9766f0/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh5d9766f0.md) | 7,443 | `a32543c0e1305827` | ✓ |
-| [`reports/sh_5d9766f0/WEATHER_METAR_AND_PARLAY_COPULA__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/WEATHER_METAR_AND_PARLAY_COPULA__sh5d9766f0.md) | 7,102 | `ac805ef5a0845b15` | ✓ |
-| [`reports/sh_5d9766f0/research_bundle__sh5d9766f0.json`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/research_bundle__sh5d9766f0.json) | 165,101 | `f1729e872acad01a` | ✓ |
+| [`docs/sh_5d9766f0/index.html`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/docs/sh_5d9766f0/index.html) | 49,745 | `7719c159f855fde4` | ✓ |
+| [`reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md) | 7,889 | `237fb56be4f6b302` | ✓ |
+| [`reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md) | 2,992 | `d75ce6a0dd7447ec` | ✓ |
+| [`reports/sh_5d9766f0/TIME_PRICE_MICROSTRUCTURE_REPORT__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/TIME_PRICE_MICROSTRUCTURE_REPORT__sh5d9766f0.md) | 9,314 | `0cc2af68e35ad402` | ✓ |
+| [`reports/sh_5d9766f0/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh5d9766f0.md) | 7,443 | `de06387717c4341b` | ✓ |
+| [`reports/sh_5d9766f0/WEATHER_METAR_AND_PARLAY_COPULA__sh5d9766f0.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/WEATHER_METAR_AND_PARLAY_COPULA__sh5d9766f0.md) | 7,102 | `a67ea9e2996c91c0` | ✓ |
+| [`reports/sh_5d9766f0/research_bundle__sh5d9766f0.json`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/research_bundle__sh5d9766f0.json) | 165,101 | `ba3e40ae8be350d6` | ✓ |
 | [`sh_5d9766f0/__init__.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/sh_5d9766f0/__init__.py) | 498 | `078bf01df01c4953` | ✓ |
 | [`sh_5d9766f0/audit_and_trades__sh5d9766f0.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/sh_5d9766f0/audit_and_trades__sh5d9766f0.py) | 13,770 | `dfdffb5f95114bdc` | ✓ |
 | [`sh_5d9766f0/build_all__sh5d9766f0.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/sh_5d9766f0/build_all__sh5d9766f0.py) | 35,590 | `5670dece50501828` | ✓ |
@@ -44,8 +44,8 @@
 | [`sh_5d9766f0/naming__sh5d9766f0.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/sh_5d9766f0/naming__sh5d9766f0.py) | 5,110 | `773c18761559164e` | ✓ |
 | [`sh_5d9766f0/parlay_copula_engine__sh5d9766f0.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/sh_5d9766f0/parlay_copula_engine__sh5d9766f0.py) | 9,846 | `5e78c459dc4c7cd3` | ✓ |
 | [`sh_5d9766f0/weather_metar_engine__sh5d9766f0.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/sh_5d9766f0/weather_metar_engine__sh5d9766f0.py) | 6,306 | `4156d0bfb7766f05` | ✓ |
-| [`reports/sh_5d9766f0/ledger__sh5d9766f0.jsonl`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/ledger__sh5d9766f0.jsonl) | 9,905 | `cdbb371d3b3bf3a6` | ✓ |
-| [`reports/sh_5d9766f0/manifest__sh5d9766f0.json`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/manifest__sh5d9766f0.json) | 5,583 | `c06c5a01db3ed67a` | ✓ |
+| [`reports/sh_5d9766f0/ledger__sh5d9766f0.jsonl`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/ledger__sh5d9766f0.jsonl) | 9,905 | `12c01bc60c273301` | ✓ |
+| [`reports/sh_5d9766f0/manifest__sh5d9766f0.json`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/5d9766f0-savehumanity/reports/sh_5d9766f0/manifest__sh5d9766f0.json) | 5,583 | `957f5897754f2dfb` | ✓ |
 
 ## Flagged for Review
 

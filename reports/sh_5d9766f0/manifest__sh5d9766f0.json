@@ -4,49 +4,49 @@
   "files": [
     {
       "path": "docs/sh_5d9766f0/index.html",
-      "sha256": "47fdc53e3f1226d278474645be3cce30461cb57b0be8f050094ff12bf1eef8ce",
+      "sha256": "7719c159f855fde48d068f3d6bf350bbcb3d418d904e00ac25af6db974c0d8a6",
       "size_bytes": 49745,
       "windows_issues": [],
       "windows_safe": true
     },
     {
       "path": "reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md",
-      "sha256": "4c56537b22ecc57a3733aa456a2a3b7a4fbb771510a6688e245c67c2ceeb29f7",
+      "sha256": "237fb56be4f6b302f569fcb3e8311ab46327b8e4799434fb43bea98d93e98c01",
       "size_bytes": 7889,
       "windows_issues": [],
       "windows_safe": true
     },
     {
       "path": "reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md",
-      "sha256": "70f5d7ad8d3af3ba6703514cf31448ccd713f638b034ae91254be14eabbb17be",
+      "sha256": "d75ce6a0dd7447ec4976b2c4dbc838132aa47db0dc4a433137e50ee53092d53f",
       "size_bytes": 2992,
       "windows_issues": [],
       "windows_safe": true
     },
     {
       "path": "reports/sh_5d9766f0/TIME_PRICE_MICROSTRUCTURE_REPORT__sh5d9766f0.md",
-      "sha256": "2146c903c9d9adcd4c01f599f9c1673f2698d77488b6058f3833a4568692888c",
+      "sha256": "0cc2af68e35ad402d61bc093f55235080507c35478c2b08a6170c41397e62279",
       "size_bytes": 9314,
       "windows_issues": [],
       "windows_safe": true
     },
     {
       "path": "reports/sh_5d9766f0/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh5d9766f0.md",
-      "sha256": "a32543c0e1305827d5e03a8a9c81ad49d9d6234602cb4db90fcbb0a523b5ff9b",
+      "sha256": "de06387717c4341bb81a33466dd6c103d8b9c26bdfb3cb75bebd425e76d1f831",
       "size_bytes": 7443,
       "windows_issues": [],
       "windows_safe": true
     },
     {
       "path": "reports/sh_5d9766f0/WEATHER_METAR_AND_PARLAY_COPULA__sh5d9766f0.md",
-      "sha256": "ac805ef5a0845b157b20ae6c4c79b88e4e12fc5d7283261fcc5aca67ef79a829",
+      "sha256": "a67ea9e2996c91c0d6ae8d37ac3854d5126f06586273983f67d2aa48900da797",
       "size_bytes": 7102,
       "windows_issues": [],
       "windows_safe": true
     },
     {
       "path": "reports/sh_5d9766f0/research_bundle__sh5d9766f0.json",
-      "sha256": "f1729e872acad01a108a65c1ec6e2d1d8c7a380ce466029f3e9b869cc499f57b",
+      "sha256": "ba3e40ae8be350d604255ee9eb364ca22a1924c445b27b71fc67f04d296dc21f",
       "size_bytes": 165101,
       "windows_issues": [],
       "windows_safe": true
@@ -144,16 +144,16 @@
     }
   ],
   "ledger_path": "reports/sh_5d9766f0/ledger__sh5d9766f0.jsonl",
-  "ledger_sha256": "cdbb371d3b3bf3a680659d5c3562713c0edf85b232ce6b4e1aa296e18d48959f",
+  "ledger_sha256": "12c01bc60c273301ec6e91c692ace2140ed6315d5f5c949cac1880a5e85e025d",
   "ledger_verification": {
     "entries": 21,
-    "head_hash": "c45fa4cda51ecf2c34a7f9b277549d488af838e367c22573343a94d08aa7ad85",
+    "head_hash": "c4fdc5e4bb0b0f4750c28dc46f336c431388c92abaa3655dfe65c84354bc383d",
     "valid": true
   },
   "meta": {
     "base_commit": "7dd31e59524991a3ec1b5497316fd2d98678e063",
     "branch": "arena/5d9766f0-savehumanity",
-    "generated_at_utc": "2026-12-26T21:51:19.238747+00:00",
+    "generated_at_utc": "2026-12-26T21:51:59.579431+00:00",
     "session_id": "arena/5d9766f0-savehumanity",
     "session_token": "sh5d9766f0"
   }
