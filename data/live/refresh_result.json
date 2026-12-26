@@ -1,9 +1,9 @@
 {
-  "recorded_at_utc": "2026-12-26T21:39:47.879182+00:00",
+  "recorded_at_utc": "2026-12-26T21:45:15.124402+00:00",
   "schedule_error": "HTTP Error 403: Forbidden",
   "injuries_file": "injury-report.2026-12-26_04_30PM.071d629a6dfd4ce5.pdf",
   "revision_label": "2026-12-26_04_30PM",
-  "retrieved_at": "2026-12-26T21:38:16Z",
+  "retrieved_at": "2026-12-26T21:43:43Z",
   "sha256": "071d629a6dfd4ce510e881d6bc1a4b80fe43aa2fbf98b76d688c699f0f436aaa",
   "status_changes": [],
   "official_finals_rows": 0,
