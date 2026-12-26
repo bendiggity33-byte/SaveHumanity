@@ -46,7 +46,28 @@ project scope is available, coordination runs on **Issues** with these labels:
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
 
+## Session arena/3907b619 (2026-12-26, claim #103)
+- Scope: read-only deep analysis (gate ablation, Wilson-CI rankings, calibration, time-price), evidence-based Kalshi category-prefix extension, LIQUIDITY float-epsilon fix, registry regeneration, live read-only auth-check dispatch.
+- Files: `savehumanity/{config,validation,deep_analysis}.py`, `tests/test_deep_analysis__sh3907b619.py`, `reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md`, `data/deep_analysis__sh3907b619__payload.json`, `file_registry.json`, this board + limitations/suggestions/master-links appends.
+- Status: needs-review on PR. Avoided scopes: gate taxonomy (#95), workflow consolidation (#71/PR99), walk-forward harness (#89/PR93).
+
 ## sh_e7bad6cb task (done, session arena/e7bad6cb-savehumanity)
 | ID | Task | Status | Owner | Files |
 |----|------|--------|-------|-------|
 | T-e7bad6cb | Deep analysis: calibration, gate ablation, ROI rankings, 1-unit staking standardization, real-tick time-price, every-trade report, dashboard, demo markets snapshot, auth-first workflow, tests, registry fix | done | arena/e7bad6cb-savehumanity | src/sh_e7bad6cb__deep_analysis.py, reports/sh_e7bad6cb__*, dashboard/sh_e7bad6cb__*, data/sh_e7bad6cb__*, tests/sh_e7bad6cb__*, .github/workflows/sh_e7bad6cb__daily_cycle.yml |
+
+## Session arena/76c8e7e5-savehumanity (2026-12-25, claims #88 + #71)
+- Scope: canonical `savehumanity/` only. Consolidated 6 canonical-package scheduled workflows into
+  `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml`
+  (auth-check first → */15 collect → hourly live refresh → gated demo orders → verified-finals
+  settlement → reports/dashboard); superseded files are dispatch-only.
+- Code fixes: OOS market-anchor weights now trained on pre-market `simulations.blended_home_win`
+  (was circular on already-blended signal prob); 9-of-10 parlay legs priced in-simulation
+  (measured joint vs naive product printed in PARLAYS.md); Kalshi `status=settled` resolution
+  sweep into new `market_resolutions` table (yes/no tracked to resolution); injury game-flow
+  (minutes/production redistribution + win-prob trajectory) in simulation notes + trade report;
+  settlement stamps in trade report/dashboard; daily slate lists unlinked sports markets
+  (price USD · seconds-to-close); API category preferred, token-based category heuristics.
+- Verification: 7 new tests `tests/test_canonical_gaps__sh76c8e7e5.py`; full suite green;
+  seed pipeline: 8 signals, 0 bets (PROVENANCE hard gate, by design), 3 parlays priced, ledger ok.
+- Live dispatch from branch + limitations: see SESSION_LOG__sh76c8e7e5.md.
