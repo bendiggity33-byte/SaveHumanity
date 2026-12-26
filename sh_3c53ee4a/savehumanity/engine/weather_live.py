@@ -166,7 +166,7 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
                "model_probs_tracked": 0, "model_probs_total": 0,
                "probs_skipped_no_threshold": 0, "probs_skipped_no_valid": 0,
                "lag_events": [], "oos_weather": {"n": 0, "note": "no resolved tracked markets yet"},
-               "subtitle_samples": [], "notes": [],
+               "subtitle_samples": [], "_forecasts": {}, "notes": [],
                "markets_scanned": len(markets),
                "categories_seen": dict(cat_counts.most_common(15)),
                "series_seen_top": dict(series_counts.most_common(15))}
@@ -210,6 +210,8 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
                           {"ts_iso": issued, "city": city, "diffs": diffs})
             summary["revisions_logged"] += 1
         source_url = getattr(prov, "source_url", "") or ""
+        summary["_forecasts"][city] = {"current": hourly, "prev": prev,
+                                       "source_url": source_url, "retrieved_iso": issued}
         for q in qs:
             text = (f"{getattr(q, 'title', '')} {getattr(q, 'subtitle', '')} "
                     f"{getattr(q, 'rules_primary', '')}")

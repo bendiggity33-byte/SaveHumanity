@@ -1,0 +1,48 @@
+{
+  "entry_thresholds": {
+    "candidate_kinds": {
+      "revision_signal": "previous issue exists and |pA-pB|>=0.08 (preregistered min_implied_shift); only this kind may ever reach execution.",
+      "standing_evaluation": "no material revision; logged gate reasoning for opportunity tracking, never executable in v2."
+    },
+    "gate_ctx_mapping": {
+      "G1": "NWS api.weather.gov forecast with provenance (source_url+retrieved_at+sha256) and age_h<=36; source_url missing -> fail.",
+      "G10": "prereg v2 verifies; rules_primary present AND threshold/interval parsed from returned text; market open; demo host.",
+      "G2": "Estimator A = current-issue Normal(forecast,sd=3.5F) prob. Estimator B = previous-issue prob at same valid hourpoint (independent issue); if no previous issue, B = sd-inflated (x2) prob. disagreement=|pA-pB|<=0.12.",
+      "G3": "EV/$1 at executable ask (YES ask or 1-NO bid), net modelled fee 0.07*C*p*(1-p) + half-spread slippage, mirroring staking.size_order math.",
+      "G4": "Monte Carlo 20000 draws from Normal(forecast,sd); decision prob stays analytic; SE=sqrt(phat(1-phat)/N) must be <=0.02.",
+      "G5": "OOS tracked model_probs joined to resolved outcomes (data/weather/model_probs.jsonl): n>=20 and model log-loss <= market log-loss.",
+      "G6": "spread<=0.10, quote age<=120s, 0.01<mid<0.99.",
+      "G7": "Weather has no injury surface: mapped to 'external observation feed (NWS) current AND accounted' (same freshness test as G1). Documented substitution, not a silent pass.",
+      "G8": "No team luck surface: luck_z=None (gate passes on absence of flagged-league signal).",
+      "G9": "Store exposure units + 1.0 standard unit <= daily cap; bankroll_ok = demo balance fetch succeeded this run."
+    },
+    "gate_pass_threshold": 0.75,
+    "mandatory_gates": [
+      "G1",
+      "G7",
+      "G9",
+      "G10"
+    ],
+    "mandatory_note": "G7 mandatory: current official injury report loaded AND material absences (incl. an Out bet player) accounted; cannot be outvoted.",
+    "mandatory_note_weather": "Global mandatory gates are G1,G7,G9,G10. For this strategy G5 is additionally mandatory (builder-enforced): no resolved OOS sample (n>=20, model log-loss <= market) means no weather execution regardless of the 75% vote. Stricter than the global floor by design.",
+    "min_implied_shift": 0.08,
+    "staking": "1 unit standardised",
+    "strategy_mandatory_supplement": [
+      "G5"
+    ],
+    "supersedes": "STRAT-WEATHER-REV v1 (frozen 2026-12-25T21:40:00Z); v2 adds only the gate-context mapping below. Frozen before any weather bet was placed."
+  },
+  "exit_rule": "Hold to settlement in v1; lag-exit variants require separate preregistration after IMP-03 measurement.",
+  "frozen_at": "2026-12-26T21:18:34Z",
+  "hypothesis": "Kalshi weather contracts underreact to NOAA/NWS forecast revisions: after a material revision (temperature >=3F or PoP >=20pts for the settled hourpoint), the contract price needs >30 minutes to reach its new level, leaving a tradeable lag.",
+  "leagues_or_categories": [
+    "Kalshi Weather (demo)",
+    "NWS api.weather.gov"
+  ],
+  "prereg_sha256": "ba80f4df180217a92ee1b8779dae6d9d72807d2e40ba0f66710e135dfedd4142",
+  "settlement_rule": "Exactly as written in the market's Kalshi rules (station, rounding, observation window). If the rule text cannot be parsed unambiguously, gate G10 fails and no trade is placed.",
+  "signal_definition": "Kalshi weather market on a US city/hourpoint covered by api.weather.gov. Signal fires when the latest NWS revision vs the revision embedded in price at first observation implies >=0.08 probability shift, gated by the standard 10 gates.",
+  "strategy_id": "STRAT-WEATHER-REV",
+  "universe": "Kalshi demo weather series only; cities with NWS gridpoints; excludes markets whose settlement source is not the named weather station/Daily Weather Summary as written in market rules.",
+  "version": 2
+}

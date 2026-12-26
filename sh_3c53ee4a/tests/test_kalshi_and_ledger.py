@@ -145,7 +145,8 @@ class TestLedgerAndPrereg(unittest.TestCase):
         import json as js
         from savehumanity.preregistration import load_registry
         reg = load_registry(Path(__file__).resolve().parent.parent / "data" / "preregistrations")
-        self.assertEqual(len(reg), 3)
+        self.assertEqual(set(reg), {"STRAT-NBA-GAME-SIM@v1", "STRAT-NBA-PROP-9OF10@v1",
+                                    "STRAT-WEATHER-REV@v1", "STRAT-WEATHER-REV@v2"})
         for s in reg.values():
             self.assertTrue(s.verify())
 

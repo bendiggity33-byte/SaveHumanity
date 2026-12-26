@@ -804,7 +804,90 @@ def cmd_weather_track(_args) -> int:
     tickers = [q.ticker for q in markets]
     ticks_by = {t: store.ticks(t) for t in tickers}
     summary = track_weather(markets, ticks_by, DATA / "weather" / "snapshots")
+    forecasts = summary.pop("_forecasts", {})
     summary["raw_market_keys"] = raw_keys
+    # --- STRAT-WEATHER-REV v2: candidates through the 10 gates ---
+    wx_lines: list[str] = []
+    try:
+        from .engine.portfolio import fetch_demo_portfolio, summarize_store
+        from .engine.weather_candidates import build_weather_candidates, execute_weather_candidate
+        from .preregistration import load_prereg
+        from .timeutil import epoch_s, now_utc
+        bankroll_ok = False
+        try:
+            fetch_demo_portfolio(client)
+            bankroll_ok = True
+        except Exception as e:
+            store.log_finding(now_iso(), "weather_candidate_bankroll_failure", str(e))
+        exposure_now = summarize_store(store, unit_usd=cfg.unit_usd).get("total_units_exposure") or 0.0
+        prereg_ok = False
+        try:
+            prereg_ok = load_prereg(DATA / "preregistrations" / "STRAT-WEATHER-REV__v2.json").verify()
+        except Exception as e:
+            store.log_finding(now_iso(), "weather_prereg_failure", str(e))
+        built = build_weather_candidates(
+            markets, forecasts, cfg, oos=summary.get("oos_weather") or {},
+            exposure_units_now=float(exposure_now), bankroll_ok=bankroll_ok,
+            prereg_ok=prereg_ok, now_epoch_s=epoch_s(now_utc()))
+        ledger = _ledger()
+        cand_path = DATA / "weather" / "candidates.jsonl"
+        persisted = 0
+        for rec in built["records"]:
+            if rec.get("allows_trade_any_kind"):
+                try:
+                    seal = ledger.seal_pick({"candidate_id": rec["candidate_id"], "side": rec["side"],
+                                              "ticker": rec["ticker"], "strategy_id": rec["strategy_id"],
+                                              "kind": rec["kind"], "tip_iso": rec.get("valid_iso"),
+                                              "prob_a": rec["prob_a"], "price_exec": rec["price_exec"]})
+                    rec["seal"] = {"pick_sha256": seal.get("payload", {}).get("pick_sha256"),
+                                   "recorded_at": seal.get("recorded_at")}
+                except Exception as e:
+                    rec["seal_error"] = str(e)
+            if rec.get("allows_trade"):
+                rec["execution"] = execute_weather_candidate(rec, cfg, client, store, ledger, now_iso())
+            if rec["kind"] == "revision_signal" or abs(rec["prob_a"] - rec["mid"]) >= 0.03:
+                cand_path.parent.mkdir(parents=True, exist_ok=True)
+                with cand_path.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"ts_iso": now_iso(), **rec}, default=str) + "\n")
+                persisted += 1
+        n_sig = sum(1 for r in built["records"] if r["kind"] == "revision_signal")
+        n_allow = sum(1 for r in built["records"] if r["allows_trade"])
+        summary["wx_evaluated"] = built["evaluated"]
+        summary["wx_revision_signals"] = n_sig
+        summary["wx_allows_trade"] = n_allow
+        summary["wx_persisted"] = persisted
+        store.log_finding(now_iso(), "weather_candidates",
+                          json.dumps({"evaluated": built["evaluated"], "revision_signals": n_sig,
+                                      "allows_trade": n_allow, "persisted": persisted,
+                                      "skipped_no_price": built["skipped_no_price"],
+                                      "skipped_no_forecast": built["skipped_no_forecast"],
+                                      "bankroll_ok": bankroll_ok, "prereg_ok": prereg_ok},
+                                     default=str)[:400])
+        wx_lines.append("")
+        wx_lines.append("## Gate evaluations this run (STRAT-WEATHER-REV v2)")
+        wx_lines.append(f"- Evaluated {built['evaluated']} weather candidates "
+                        f"({n_sig} revision signals, {built['evaluated'] - n_sig} standing evaluations); "
+                        f"persisted {persisted} to data/weather/candidates.jsonl "
+                        f"(floor: revision signals + |model-mid|>=0.03).")
+        wx_lines.append(f"- allows_trade (mandatory gates + >=75% + revision_signal): {n_allow}. "
+                        f"Gate G5 needs n>=20 resolved OOS markets; currently "
+                        f"n={(summary.get('oos_weather') or {}).get('n', 0)} — expect 0 until tracked sample resolves.")
+        top = sorted(built["records"], key=lambda r: (-r["gate_report"]["pass_fraction"],
+                                                      -(r["ev_per_dollar"] or -9)))[:12]
+        if top:
+            wx_lines.append("")
+            wx_lines.append("| Ticker | Kind | Side | Model p | Market mid | EV/$1 | Gates | Mandatory fails |")
+            wx_lines.append("|---|---|---|---:|---:|---:|---:|---|")
+            for r in top:
+                gr = r["gate_report"]
+                ev_txt = "None" if r["ev_per_dollar"] is None else f"{r['ev_per_dollar']:.3f}"
+                wx_lines.append(f"| `{r['ticker']}` | {r['kind']} | {r['side']} | {r['prob_a']} | "
+                                f"{r['mid']:.3f} | {ev_txt} | {gr['passed_count']}/10 | "
+                                f"{','.join(gr['mandatory_failures']) or '-'} |")
+    except Exception as e:
+        store.log_finding(now_iso(), "weather_candidates_failure", str(e))
+        wx_lines = ["", "## Gate evaluations this run (STRAT-WEATHER-REV v2)",
+                    f"- Weather candidate evaluation FAILED (logged; tracking continues): {e}"]
     store.log_finding(now_iso(), "weather_track", json.dumps(summary, default=str)[:400])
     lines = ["# WEATHER TRACKING (NWS revisions × Kalshi demo weather markets)", "",
              f"_Generated {now_iso()} UTC · event-time approximation flagged in lag rows_",
@@ -816,6 +899,10 @@ def cmd_weather_track(_args) -> int:
              f"- Model probs tracked this run / total: {summary.get('model_probs_tracked', 0)} / {summary.get('model_probs_total', 0)}",
              f"- Probs skipped (no threshold / no valid hourpoint): {summary.get('probs_skipped_no_threshold', 0)} / {summary.get('probs_skipped_no_valid', 0)}",
              f"- OOS weather scoring (gate G5 feeder): {summary.get('oos_weather')}",
+             f"- Gate evaluations: {summary.get('wx_evaluated', 0)} evaluated, "
+             f"{summary.get('wx_revision_signals', 0)} revision signals, "
+             f"{summary.get('wx_allows_trade', 0)} allows_trade, "
+             f"{summary.get('wx_persisted', 0)} persisted to candidates.jsonl",
              f"- Markets scanned: {summary.get('markets_scanned', 0)}", ""]
     if summary.get("categories_seen"):
         lines.append(f"- Categories seen: {summary['categories_seen']}")
@@ -834,6 +921,7 @@ def cmd_weather_track(_args) -> int:
         for e in summary["lag_events"]:
             lines.append(f"| `{e['ticker']}` | {e['city']} | {e['revisions']} | {e.get('measured', 0)} | {e['median_half_reaction_minutes']} |")
         lines.append("")
+    lines += wx_lines
     for n in summary["notes"]:
         lines.append(f"- Note: {n}")
     md = "\n".join(lines) + "\n"
