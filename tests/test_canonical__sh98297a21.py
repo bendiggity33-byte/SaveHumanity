@@ -101,6 +101,14 @@ def test_live_ingest_continues_after_kalshi_auth_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(sd, "fetch_official_nba",
                         lambda conn: sports_ran.setdefault("ran", True) or {"ok": False, "errors": []})
     monkeypatch.setattr(sd, "link_markets_to_games", lambda conn: 0)
+    # Isolate the injury-report leg: _live_ingest otherwise performs a REAL
+    # network fetch of the official NBA injury PDF and stores it into the
+    # repo's data/injury_reports/ (default base_dir), which flips
+    # test_sh5d9766f0's archived-defect audit REAL_PDF==0 -> 1 in CI (where
+    # egress works) while passing offline. (cf882b50 fix, cf. S7/S13 class.)
+    def _offline_injury(url, **kwargs):
+        raise RuntimeError("offline injury fixture")
+    monkeypatch.setattr(sd, "fetch_latest_injury_pdf", _offline_injury)
     conn = connect(tmp_path / "t.db")
     summary = {"errors": []}
     ok = pl._live_ingest(conn, Config(), FailingClient(transport=MockKalshiTransport()), summary)
