@@ -1,0 +1,160 @@
+{
+  "all_windows_safe": true,
+  "artifact_count": 20,
+  "files": [
+    {
+      "path": "docs/sh_5d9766f0/index.html",
+      "sha256": "fbfc4861dd7b4c1e181092f5f85456a628799fb7591294d2d6ddc07876d6bf42",
+      "size_bytes": 49277,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md",
+      "sha256": "96d92cfacf0d1caf609d900d43863c5579290caf1295c5e3887083c4021a680e",
+      "size_bytes": 7925,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md",
+      "sha256": "3488eb6a90157023b25587a51c4076f9eff8af6fe62fc279235c0aa6e08dcf4d",
+      "size_bytes": 2992,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "reports/sh_5d9766f0/TIME_PRICE_MICROSTRUCTURE_REPORT__sh5d9766f0.md",
+      "sha256": "0011c8deef67057efd710954b03b14b6123d9f12732ba58d9efc73977f7059f1",
+      "size_bytes": 9289,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "reports/sh_5d9766f0/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh5d9766f0.md",
+      "sha256": "04b5ce2896ba39577fd4564dd6572ba271fd9f1c0ced5fab149f4c65d714a811",
+      "size_bytes": 7443,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "reports/sh_5d9766f0/WEATHER_METAR_AND_PARLAY_COPULA__sh5d9766f0.md",
+      "sha256": "48b76a11b583f5eafc1864046d0853d9700dbdb39a4cd6291360fa4e963bb6e7",
+      "size_bytes": 7102,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "reports/sh_5d9766f0/research_bundle__sh5d9766f0.json",
+      "sha256": "3cd83f7d32b305f645494014abab2601cdda3b6491e9cb7198eead6a8fc56fa7",
+      "size_bytes": 165171,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/__init__.py",
+      "sha256": "078bf01df01c4953621f3d522a6875f06d870e67cf2e17f6037ba16c71325659",
+      "size_bytes": 498,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/audit_and_trades__sh5d9766f0.py",
+      "sha256": "dfdffb5f95114bdcd2825d80ce95663607fa043be2967344794d7eb051c49117",
+      "size_bytes": 13770,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/build_all__sh5d9766f0.py",
+      "sha256": "5670dece505018287a7143527d161eb76e5162551b07f83cab657752a4dccd3b",
+      "size_bytes": 35590,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/dashboard_html__sh5d9766f0.py",
+      "sha256": "04d9859d6eafe39b8c7ae08bc2f27d58a62e8479c60add1577203cb242fdfb84",
+      "size_bytes": 34924,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/data/nws_live_obs_20261226__sh5d9766f0.json",
+      "sha256": "0609f83e68945f08a417be3ff31d2d65c2700df7ebd0e9641b9bce286bbb45a3",
+      "size_bytes": 1212,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/data/official_nba_injury_snapshots_20261226__sh5d9766f0.json",
+      "sha256": "59707358cf9eb0adc76dd2572b5f09e40d337bf91f8cd0c627c869be440f3f86",
+      "size_bytes": 55521,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/data/prereg_momentum_tight_spread_v1__sh5d9766f0.json",
+      "sha256": "53866ec04ab50a424bbd3d93f17fd4e2b656c629aa0d43a326a5dc746d236fa5",
+      "size_bytes": 2238,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/fatigue_engine__sh5d9766f0.py",
+      "sha256": "b6060086397c1aa76e8e1dde7f4fe34038d580b5937d2a1c5612ad82b4128573",
+      "size_bytes": 6552,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/injury_pdf_engine__sh5d9766f0.py",
+      "sha256": "e90c01c64d3591ced847e47fea04500822f66e512a98bba97d4b8687fe5862d1",
+      "size_bytes": 18094,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/microstructure_engine__sh5d9766f0.py",
+      "sha256": "26a5179d316bedfbbfae84316fa157de24252f435196acde1b68be3b7657e4e5",
+      "size_bytes": 23154,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/naming__sh5d9766f0.py",
+      "sha256": "773c18761559164ef89d9b2553798cf9aca0af51247910eed0562e1029dcc0b9",
+      "size_bytes": 5110,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/parlay_copula_engine__sh5d9766f0.py",
+      "sha256": "5e78c459dc4c7cd3c98c7d6975fcd8774478a3dd994c4bfe1871935b0d0a353f",
+      "size_bytes": 9846,
+      "windows_issues": [],
+      "windows_safe": true
+    },
+    {
+      "path": "sh_5d9766f0/weather_metar_engine__sh5d9766f0.py",
+      "sha256": "4156d0bfb7766f05f0fb1c8e2df5bae75e7c721d2ccaccc02a3cdf462f2cd2ad",
+      "size_bytes": 6306,
+      "windows_issues": [],
+      "windows_safe": true
+    }
+  ],
+  "ledger_path": "reports/sh_5d9766f0/ledger__sh5d9766f0.jsonl",
+  "ledger_sha256": "72285934f2eb1d1af31ee06b89e9d4cf5f6315da18bde5846ed40d638d13fe27",
+  "ledger_verification": {
+    "entries": 21,
+    "head_hash": "6bfe88b7a49ae9a69eee0218c92be30bb0a9fce17f982fc2621bef1dbd8ea7a7",
+    "valid": true
+  },
+  "meta": {
+    "base_commit": "7dd31e59524991a3ec1b5497316fd2d98678e063",
+    "branch": "arena/5d9766f0-savehumanity",
+    "generated_at_utc": "2026-12-26T21:51:21.954368+00:00",
+    "session_id": "arena/5d9766f0-savehumanity",
+    "session_token": "sh5d9766f0"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "gold_parser_runs": {
+    "espn_text_day_20261222": {
+      "games": 3
+    },
+    "espn_text_ot_excerpt_20261223": {
+      "games": 2
+    },
+    "br_text_day_20261222": {
+      "games": 3
+    },
+    "espn_json_event_20261225_sas_nyk": {
+      "games": 1
+    }
+  },
+  "parser_cross_validation": {
+    "checks": 9,
+    "failures": []
+  },
+  "agreement": {
+    "primary_label": "espn",
+    "independent_label": "br",
+    "games_espn": 43,
+    "games_br": 43,
+    "games_matched": 43,
+    "games_only_in_espn": [],
+    "games_only_in_br": [],
+    "finals_compared": 86,
+    "finals_mismatches": [],
+    "finals_agreement_rate": 1.0,
+    "winner_compared": 43,
+    "winner_mismatches": [],
+    "winner_agreement_rate": 1.0,
+    "quarters_compared": 24,
+    "quarter_mismatches": [],
+    "quarter_agreement_rate": 1.0,
+    "internal_integrity_espn": {
+      "checked": 43,
+      "failures": []
+    },
+    "internal_integrity_br": {
+      "checked": 3,
+      "failures": []
+    },
+    "corpus_window": {
+      "dates": [
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-25"
+      ],
+      "espn_capture": "2026-12-25/26 by agent session arena/9ff923da (claim issue #116)",
+      "br_capture": "2026-12-25/26 by agent session arena/9ff923da (claim issue #116); Dec 20/21/22/23/25 finals captured from the day pages, Dec 22 quarter lines re-captured verbatim (see fixture br-day-20261222)"
+    }
+  }
+}

@@ -38,7 +38,8 @@ def _page(title, body, surface=None, extra_banner=""):
         ("index.html", "Headline"), ("projections.html", "Projections"),
         ("bets.html", "Bets (gated)"), ("trades.html", "Trade Analysis"),
         ("slate.html", "Daily Slate"), ("injuries.html", "Injuries"),
-        ("weather.html", "Weather"), ("limitations.html", "Limitations")])
+        ("weather.html", "Weather"), ("integrity.html", "Data Integrity"),
+        ("limitations.html", "Limitations")])
     banner = ""
     if surface == "projection":
         banner = '<div class="banner proj">PROJECTION SURFACE — safe to publish. Model output only; nothing here is a bet recommendation.</div>'
@@ -50,11 +51,49 @@ def _page(title, body, surface=None, extra_banner=""):
             f"<nav>{nav}</nav></header><main>{banner}{extra_banner}{body}</main></body></html>")
 
 
+def _sparkline_svg(conn, ticker, width=140, height=36, max_points=60):
+    """Inline SVG price-vs-time sparkline for one ticker (no JS deps).
+
+    Uses the last ``max_points`` price ticks (yes_mid, else last_price).
+    Returns an escaped-free SVG string (values are numeric DB floats), or
+    an em-dash when no usable ticks exist. Presentation only — the gated
+    numbers in the adjacent columns remain the decision record.
+    """
+    try:
+        ticks = rows(conn, "SELECT yes_mid, last_price FROM price_ticks WHERE ticker=? "
+                           "ORDER BY ts DESC LIMIT ?", (ticker, max_points))
+    except Exception:
+        return "—"
+    pts = []
+    for t in reversed(ticks):
+        v = t["yes_mid"] if t["yes_mid"] is not None else t["last_price"]
+        if v is not None:
+            pts.append(float(v))
+    if len(pts) < 2:
+        return "—"
+    lo, hi = min(pts), max(pts)
+    span = (hi - lo) or 0.01
+    coords = " ".join(f"{i * width / (len(pts) - 1):.1f},{height - 2 - (p - lo) / span * (height - 4):.1f}"
+                      for i, p in enumerate(pts))
+    return (f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+            f'style="background:#161b22;border:1px solid #30363d;border-radius:4px" '
+            f'aria-label="price vs time {html.escape(str(ticker))}">'
+            f'<polyline fill="none" stroke="#58a6ff" stroke-width="1.5" points="{coords}"/></svg>')
+def _move_ts(m):
+    """Move rows carry their detection timestamp; default to now when absent."""
+    return float(m["ts"]) if "ts" in m.keys() and m["ts"] is not None else time.time()
+
+
 def _table(headers, data):
     if not data:
         return "<p><em>No rows.</em></p>"
     th = "".join(f"<th>{html.escape(str(h))}</th>" for h in headers)
-    trs = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in data)
+    # Cells built by this module's own helpers (inline SVG sparklines, numeric
+    # content only) are inserted raw; everything else is escaped.
+    def _cell(c):
+        s = str(c)
+        return s if s.startswith("<svg") else html.escape(s)
+    trs = "".join("<tr>" + "".join(f"<td>{_cell(c)}</td>" for c in r) + "</tr>" for r in data)
     return f"<table><tr>{th}</tr>{trs}</table>"
 
 
@@ -89,19 +128,28 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
           s["price_usd"], s["units"], (s["decision_reason"] or "")[:140]] for s in bets]) +
         "<h2>Demo trades placed</h2>" + _table(
-        ["ID", "Ticker", "Contracts", "Price $", "Units", "Status", "Outcome", "PnL $"],
-        [[t["id"], t["ticker"], t["contracts"], t["price_usd"], t["units"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"] for t in trades]),
+        ["ID", "Ticker", "Contracts", "Price $", "Units", "Status", "Outcome", "PnL $", "Settled stamp (UTC)"],
+        [[t["id"], t["ticker"], t["contracts"], t["price_usd"], t["units"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"] for t in trades]),
         surface="bet")
 
     # trades page = main focus: reuse report logic in miniature
     settled = [t for t in trades if t["status"] == "settled"]
+    exited = [t for t in trades if t["status"] == "closed"]
+    realized = settled + exited  # both are realized cash (fix sh20e0bddf)
     pnl = sum(t["pnl_usd"] or 0 for t in settled)
+    r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
     cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
+    r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
     body = "<h1>Trade Analysis (main focus)</h1>"
-    body += f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · ROI {(pnl/cost*100 if cost else 0):.1f}% · Open: {len(trades)-len(settled)}</p>"
-    body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $"],
-                   [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
-                     t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"] for t in trades])
+    body += (f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · Exited: {len(exited)} · "
+             f"Realized (settled+exited): ${r_pnl:.2f} · Realized ROI {(r_pnl/r_cost*100 if r_cost else 0):.1f}% · "
+             f"Open/resting: {len(trades)-len(realized)}</p>")
+    body += _table(["ID", "Ticker", "Price vs time", "Entry reasoning", "Exit reasoning", "Status", "Outcome", "PnL $", "Settled stamp (UTC)"],
+                   [[t["id"], t["ticker"], _sparkline_svg(conn, t["ticker"]),
+                     (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
+                     t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—",
+                     time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"]
+                    for t in trades])
     body += "<p>Full report: <code>reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md</code> (rankings, correlations, lessons, weather).</p>"
     written["trades.html"] = _page("Trade Analysis", body)
 
@@ -135,6 +183,42 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
                                                               time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(r["ts"]))] for r in revs])
     body += "<p>Event-study detail (Δprice per forecast revision): <code>reports/WEATHER_RESEARCH.md</code></p>"
     written["weather.html"] = _page("Weather", body, surface="projection")
+
+    # data-integrity page: book quality + honest move counts (added 2026-12-25)
+    tq = conn.execute(
+        "SELECT COUNT(*) n,"
+        " SUM(CASE WHEN yes_bid>0 AND yes_ask<1 AND yes_bid<=yes_ask THEN 1 ELSE 0 END) live,"
+        " SUM(CASE WHEN yes_bid=0 AND yes_ask=0 THEN 1 ELSE 0 END) zero_zero,"
+        " SUM(CASE WHEN yes_bid=0 AND yes_ask>=0.99 THEN 1 ELSE 0 END) zero_one"
+        " FROM price_ticks").fetchone()
+    body = "<h1>Data integrity — what the numbers are actually made of</h1>"
+    body += ('<div class="banner warn">A price is a price only when the book was two-sided: '
+             '<code>0 &lt; yes_bid &lt;= yes_ask &lt; 1</code>. Empty books (bid 0 / ask 0, or bid 0 / ask 100) '
+             'are recorded as <em>no quote</em>, never averaged into $0.00 or $0.50.</div>')
+    if tq["n"]:
+        dead = tq["n"] - tq["live"]
+        body += _table(["Tick store metric", "Ticks", "Share"], [
+            ["Total ticks", tq["n"], "100.0%"],
+            ["Live two-sided book", tq["live"], f"{tq['live'] / tq['n']:.1%}"],
+            ["Empty book (bid 0 / ask 0)", tq["zero_zero"], f"{tq['zero_zero'] / tq['n']:.1%}"],
+            ["Empty book (bid 0 / ask 100)", tq["zero_one"], f"{tq['zero_one'] / tq['n']:.1%}"],
+            ["Dead-book ticks (no usable price)", dead, f"{dead / tq['n']:.1%}"],
+        ])
+    moves = rows(conn, "SELECT id, ts, ticker, from_price, to_price, move_usd, news_status FROM price_moves "
+                       "ORDER BY id DESC LIMIT 50")
+    if moves:
+        from .price_tracker import classify_move
+        body += "<h2>Logged >= $0.10 moves, audited</h2>"
+        body += _table(["ID", "Ticker", "From $", "To $", "Move $", "Class", "News"], [
+            [m["id"], m["ticker"], round(float(m["from_price"] or 0), 3), round(float(m["to_price"] or 0), 3),
+             round(float(m["move_usd"] or 0), 3),
+             (classify_move(conn, m["ticker"], float(m["from_price"] or 0), float(m["to_price"] or 0),
+                            _move_ts(m))[0]),
+             m["news_status"]] for m in moves])
+        body += ("<p>Artifact classes (OPEN_BOOK_ARTIFACT / WARMUP / YOUNG_SERIES) are listing noise and are "
+                 "excluded from event counts. Only REAL_MOVE rows belong in a news-attribution study.</p>")
+    body += "<p>Full analysis: <code>reports/PRICE_TIME_RESEARCH.md</code>.</p>"
+    written["integrity.html"] = _page("Data Integrity", body, surface="projection")
 
     # limitations page mirrors report
     lims = rows(conn, "SELECT * FROM limitations_log ORDER BY id DESC LIMIT 50")
