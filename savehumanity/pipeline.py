@@ -24,10 +24,12 @@ import time
 from pathlib import Path
 
 from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
-from .db import connect, log_limitation, rows
+from .db import (OPEN_TRADE_STATUSES, connect, log_limitation, rows,
+                   open_status_sql)
 from .estimators import (adjusted_player_minutes, estimator_a, luck_zscore,
                           rest_profile)
 from .ledger import append_entry, publish_pick_hash, verify_chain
+from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       contracts_for_units, ev_per_contract, kelly_fraction)
@@ -100,8 +102,9 @@ def _freshness_hours(conn):
 
 
 def _open_exposure(conn, cfg: Config) -> float:
+    from .db import OPEN_TRADE_STATUSES as _OPEN, open_status_sql as _sql
     r = conn.execute("SELECT COALESCE(SUM(contracts*price_usd),0) s FROM trades "
-                     "WHERE status IN ('open','resting','filled')").fetchone()
+                     "WHERE " + _sql(), _OPEN).fetchone()
     return (r["s"] or 0.0) / cfg.bankroll_usd if cfg.bankroll_usd else 0.0
 
 
@@ -183,7 +186,12 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     provenance_ok = bool(summary["provenance_ok"] and chain["ok"])
 
     # 3) simulate + gate every upcoming game/market
-    games = rows(conn, "SELECT * FROM games WHERE status='scheduled' ORDER BY date, tip_time")
+    # The market-derived slate (source kalshi_demo_event_ticker) is handled by
+    # savehumanity.market_slate below: its rows carry no official schedule, so
+    # feeding them through the sports profile would score them against gates
+    # (LUCK_BAND, INJURY_RISK) whose inputs they provably do not have.
+    games = rows(conn, "SELECT * FROM games WHERE status='scheduled' "
+                       "AND source!=? ORDER BY date, tip_time", (SLATE_SOURCE,))
     for game in games:
         try:
             _process_game(conn, cfg, game, coords, model_ll, market_ll,
@@ -192,6 +200,20 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
             summary["errors"].append(f"{game['game_id']}: {e}")
             log_limitation(conn, "pipeline", f"game {game['game_id']} failed: {e}",
                            "signal skipped this run", "see traceback in run summary", status="open")
+
+    # 3b) market-derived slate: real demo events the cycle already ingested.
+    # Own ten-gate profile (validation.evaluate_market_gates), own frozen
+    # strategy id, priced on the executable ask.
+    if mode in ("live", "mock"):
+        try:
+            from .market_slate import evaluate_market_slate
+            evaluate_market_slate(conn, cfg, kalshi_client=kalshi_client, mode=mode,
+                                  summary=summary, model_ll=model_ll, market_ll=market_ll)
+        except Exception as e:  # noqa: BLE001 - the slate must never break the sports cycle
+            summary["errors"].append(f"market_slate: {e}")
+            log_limitation(conn, "market_slate", f"slate evaluation failed: {e}",
+                           "no market-slate signals this run",
+                           "check team_abbreviations capture and demo batch hashes", status="open")
 
     # 4) price ticks + sharp-move detection (news links best-effort)
     _record_price_ticks(conn, kalshi_client, summary)

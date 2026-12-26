@@ -652,12 +652,20 @@ def _espn_fallback_team_rows(conn, season: str, ts: float, out: dict) -> int:
                 if nm:
                     st = e.get("stats") or []
                     wins_by_name[nm] = (_stat_value(st, "wins"), _stat_value(st, "losses"))
-        digest = hashlib.sha256(
-            json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
-        record_ingestion(conn, "site.api.espn.com",
-                         prov.get("source_url", ""), json.dumps(data, default=str).encode(),
-                         "espn_standings_fallback", len(lines),
-                         "Tier-B fallback: provenance gate remains official-only (projections only)")
+        # The hash stamped on the team rows and the hash in `ingestions` MUST be
+        # the digest of the identical bytes. They were not: the row digest used
+        # json.dumps(sort_keys=True) while the ingestion hashed
+        # json.dumps(default) — two different payloads, two different digests.
+        # Any hash-based provenance check against these rows therefore failed
+        # forever, no matter how fresh the feed was (found 2026-12-25 while
+        # wiring the market slate: 0/48 PROVENANCE passes on real ESPN rows).
+        canonical = json.dumps(data, sort_keys=True, default=str).encode()
+        rec = record_ingestion(conn, "site.api.espn.com",
+                               prov.get("source_url", ""), canonical,
+                               "espn_standings_fallback", len(lines),
+                               "Tier-B fallback: provenance gate remains official-only (projections only)",
+                               retrieved_at=ts)
+        digest = rec["sha256"]
         rows = []
         for name, ln in lines.items():
             w, l = wins_by_name.get(name, (None, None))
@@ -671,7 +679,26 @@ def _espn_fallback_team_rows(conn, season: str, ts: float, out: dict) -> int:
                 "pace": None, "off_rating": None, "def_rating": None, "net_rating": None,
             })
         src = "site.api.espn.com (Tier B fallback)"
-        return upsert_team_stats(conn, rows, src, digest, ts)
+        n = upsert_team_stats(conn, rows, src, digest, ts)
+        # Persist the club codes the SAME hashed payload carries (session
+        # sh685652bf). Without them Kalshi game event tickers
+        # (KXNBAGAME-26DEC25PHILAL) cannot be resolved to team names, so the
+        # 10k+ ingested demo markets never reach the signal path at all. This
+        # is sourced mapping only: espn_abbrev_map returns nothing for a
+        # payload without a code field, and the market slate refuses to guess.
+        try:
+            from .market_slate import espn_abbrev_map
+            abbr = espn_abbrev_map(data)
+            if abbr:
+                out["abbrev_captured"] = upsert_team_abbreviations(
+                    conn, abbr, "NBA", src, ts)
+            else:
+                out["errors"].append(
+                    "espn fallback: payload carried no team code field; "
+                    "market slate stays empty rather than guessing abbreviations")
+        except Exception as e2:  # noqa: BLE001
+            out["errors"].append(f"espn abbreviation capture failed: {e2}")
+        return n
     except Exception as e:  # noqa: BLE001 - fallback must never crash the cycle
         out["errors"].append(f"espn fallback failed: {e}")
         return 0

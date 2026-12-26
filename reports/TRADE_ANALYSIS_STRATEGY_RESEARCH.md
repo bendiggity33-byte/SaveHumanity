@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-25 23:59:48Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-26 00:32:35Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -22,6 +22,14 @@ No trades placed yet. In seed mode the PROVENANCE hard gate fails by design (syn
 ## Signals considered — accepted vs rejected (with gate reasons)
 | Signal | Game | Ticker | Strategy | Model p | Price $ | EV $/ctr | Units | Decision | Gates | Failed gates |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 72 | SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.679 | 0.66 | 0.004 | 0 | REJECT | 6/10 | EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 71 | SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.538 | 0.47 | 0.051 | 0.25 | REJECT | 6/10 | AGREEMENT, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 70 | SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.552 | 0.61 | -0.075 | 0 | REJECT | 5/10 | AGREEMENT, EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
+| 69 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 68 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.001 | 0.51 | -0.526 | 0 | REJECT | 6/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 67 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT | 7/10 | LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 66 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.197 | 0.51 | -0.331 | 0 | REJECT | 6/10 | EDGE_EV, LIQUIDITY, PROVENANCE, RISK_LIMITS |
+| 65 | SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.573 | 0.58 | -0.024 | 0 | REJECT | 7/10 | EDGE_EV, PROVENANCE, RISK_LIMITS |
 | 64 | SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.679 | 0.66 | 0.004 | 0 | REJECT | 6/10 | EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
 | 63 | SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.538 | 0.47 | 0.051 | 0.25 | REJECT | 7/10 | AGREEMENT, FRESHNESS, PROVENANCE |
 | 62 | SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.552 | 0.61 | -0.075 | 0 | REJECT | 5/10 | AGREEMENT, EDGE_EV, FRESHNESS, PROVENANCE, RISK_LIMITS |
@@ -94,8 +102,8 @@ Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll;
 | 5 | 6 |
 | 4 | 6 |
 | 2 | 6 |
-| 0.25 | 6 |
-| 0 | 40 |
+| 0.25 | 9 |
+| 0 | 45 |
 
 ## Exit discipline
 Pre-registered exit rules are evaluated for every open position every cycle (HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by settlement at expiry value, never by the exiter.
@@ -136,18 +144,22 @@ No positions have exited early yet (open positions show HOLD reasoning in the le
 | SEED-NBA-20261227-HAR-LAK | 0.525 | 0.688 | 0.163 | 0.606 | 0.47 | 0.538 | 0 |
 | SEED-NFL-20261227-MTN-SUM | 0.687 | 0.301 | 0.386 | 0.494 | 0.61 | 0.552 | 0 |
 | SEED-NBA-20261226-AUR-EMP | 0.621 | 0.513 | 0.108 | 0.567 | 0.58 | 0.573 | 0.081 |
+| SEED-NCAA-20261228-GLK-PAC | 0.738 | 0.66 | 0.078 | 0.699 | 0.66 | 0.679 | 0 |
+| SEED-NBA-20261227-HAR-LAK | 0.525 | 0.688 | 0.163 | 0.606 | 0.47 | 0.538 | 0 |
+| SEED-NFL-20261227-MTN-SUM | 0.687 | 0.301 | 0.386 | 0.494 | 0.61 | 0.552 | 0 |
+| SEED-NBA-20261226-AUR-EMP | 0.621 | 0.513 | 0.108 | 0.567 | 0.58 | 0.573 | 0.081 |
 Reading: disagreement is the headline confidence signal. When A and B disagree, the 1-unit ladder automatically stakes less (see staking.py). The blended/final probability is printed underneath, never as the headline.
 
 ## Correlations between event categories (settled-trade PnL)
 No settled trades yet — correlations require settled history (n>=3 per pair).
 
 ## Lessons (auto-derived from rejections)
-- Gate `PROVENANCE` blocked 64 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `RISK_LIMITS` blocked 40 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `EDGE_EV` blocked 40 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `LIQUIDITY` blocked 32 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `AGREEMENT` blocked 16 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
-- Gate `FRESHNESS` blocked 3 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `PROVENANCE` blocked 72 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `RISK_LIMITS` blocked 48 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `EDGE_EV` blocked 45 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `LIQUIDITY` blocked 36 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `AGREEMENT` blocked 18 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
+- Gate `FRESHNESS` blocked 6 signal(s). Repeated blocks of the same gate indicate either a data-pipeline gap (fix ingestion) or a genuinely thin edge (do not loosen the gate to force trades).
 
 ## Weather markets — what to watch
 See WEATHER_RESEARCH.md: forecast revisions precede price moves; the event study estimates Δprice per unit forecast revision. Unexpected weather (actuals far from forecast) resolves threshold contracts abruptly — injury-style swing analysis applies: price the contract off the forecast distribution, never off a point forecast.
