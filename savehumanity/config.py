@@ -169,9 +169,39 @@ class Config:
         return round(self.bankroll_usd * self.unit_fraction, 2)
 
 
+# Token heuristics for tickers whose series prefix is not in
+# series_categories (session sh76c8e7e5). Tokens are the '-'-separated
+# segments of series/event tickers, so e.g. KXPERP-BTC... or an event
+# ticker containing BTC classify without inventing series names.
+_TOKEN_CATEGORIES = (
+    ({"PERP", "PERPS"}, "Perps (crypto/finance)"),
+    ({"BTC", "BITCOIN", "ETH", "ETHEREUM", "DOGE", "DOGECOIN", "SOL", "SOLANA",
+      "XRP", "CRYPTO"}, "Crypto"),
+    ({"MENTION", "MENTIONS"}, "Mentions"),
+    ({"PRECIP", "RAIN", "SNOW", "WIND", "TEMP", "TEMPERATURE", "HURRICANE",
+      "TORNADO"}, "Weather"),
+    ({"SENATE", "CONGRESS", "GOVERNOR", "ELECTION", "ELECTIONS", "VOTE"},
+     "Elections/Politics"),
+    ({"CPI", "FOMC", "PAYROLL", "PAYROLLS", "INFLATION", "GDP", "UNEMPLOYMENT"},
+     "Economics"),
+    ({"GOLD", "SILVER", "COPPER", "OIL", "WTI", "BRENT", "NATURALGAS"},
+     "Commodities"),
+    ({"SPX", "QQQ", "INX", "DOW", "NASDAQ", "R2000"}, "Finance"),
+    ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
+    ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
+      "SUPERBOWL", "WORLDUP"}, "Culture"),
+)
+
+
 def categorize_series(ticker_or_series: str, cfg: Config) -> str:
     s = (ticker_or_series or "").upper()
     for prefix, cat in sorted(cfg.series_categories.items(), key=lambda kv: -len(kv[0])):
         if s.startswith(prefix):
+            return cat
+    tokens = {t for t in s.replace("_", "-").split("-") if t}
+    # series tickers glue the asset token to the KX prefix (KXPERP, KXBTC...):
+    tokens |= {t[2:] for t in tokens if t.startswith("KX") and len(t) > 2}
+    for wanted, cat in _TOKEN_CATEGORIES:
+        if tokens & wanted:
             return cat
     return "Other"

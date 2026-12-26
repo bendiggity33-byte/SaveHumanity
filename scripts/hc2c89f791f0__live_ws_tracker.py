@@ -59,6 +59,19 @@ def _save_snapshot(event_id: str, price: float, ts: float | None = None) -> None
     data_path("market_snapshots").write_text(json.dumps(store, indent=2))
 
 
+def ws_auth_headers(client) -> dict:
+    """WebSocket handshake headers. Kalshi signs the WS path exactly as
+    '/trade-api/ws/v2'. Going through client._headers() would prefix the
+    REST base path and sign '/trade-api/v2/trade-api/ws/v2' -> HTTP 401
+    (the cause of the 2026-12-26 scheduled-run failures)."""
+    ts = int(time.time() * 1000)
+    return {
+        "KALSHI-ACCESS-KEY": client.key_id,
+        "KALSHI-ACCESS-TIMESTAMP": str(ts),
+        "KALSHI-ACCESS-SIGNATURE": client._sign(ts, "GET", "/trade-api/ws/v2"),
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=55.0)
@@ -96,7 +109,7 @@ def main() -> int:
 
     async def run() -> int:
         count = 0
-        async for ws in websockets.connect(KALSHI_DEMO_WS, additional_headers=client._headers("GET", "/trade-api/ws/v2")):
+        async for ws in websockets.connect(KALSHI_DEMO_WS, additional_headers=ws_auth_headers(client)):
             await ws.send(json.dumps({"id": 1, "cmd": "subscribe", "params": {"channels": ["ticker"], "market_tickers": tickers[:50]}}))
             while time.time() < deadline:
                 try:

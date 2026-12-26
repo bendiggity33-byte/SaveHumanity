@@ -29,6 +29,16 @@ def _md_table(headers, data_rows) -> str:
     return "\n".join(out) + "\n"
 
 
+def _fmt_ts(epoch) -> str:
+    """Epoch seconds -> 'YYYY-MM-DD HH:MM UTC' settlement/provenance stamp."""
+    if epoch is None:
+        return "—"
+    try:
+        return time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(float(epoch)))
+    except (TypeError, ValueError, OSError):
+        return "—"
+
+
 def _header(title: str, conn) -> str:
     srcs = [r["source"] for r in rows(conn, "SELECT DISTINCT source FROM games")]
     synth = any("SEED" in str(s) for s in srcs)
@@ -147,9 +157,10 @@ def _trade_report(conn, cfg):
     if trades:
         trows = [[t["id"], t["ticker"], t["side"], t["contracts"], t["price_usd"], t["units"],
                   t["strategy_id"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—",
+                  _fmt_ts(t.get("settled_at")),
                   (t["entry_reason"] or "")[:140], (t["exit_reason"] or "—")[:140]] for t in trades]
         lines.append(_md_table(["#", "Ticker", "Side", "Contracts", "Price $", "Units", "Strategy",
-                                "Status", "Outcome", "PnL $", "Entry reasoning", "Exit reasoning"], trows))
+                                "Status", "Outcome", "PnL $", "Settled (UTC stamp)", "Entry reasoning", "Exit reasoning"], trows))
     else:
         lines.append("No trades placed yet. In seed mode the PROVENANCE hard gate fails by design "
                      "(synthetic data), so every signal below is a logged projection/rejection — "
@@ -196,6 +207,40 @@ def _trade_report(conn, cfg):
     lines.append("Reading: disagreement is the headline confidence signal. When A and B disagree, "
                  "the 1-unit ladder automatically stakes less (see staking.py). The blended/final "
                  "probability is printed underneath, never as the headline.\n")
+    lines.append("\n## Injury flow — minutes & production redistribution, win-prob swings\n")
+    lines.append("From the latest simulations (`simulations.notes.injury_flow`): per-player expected-points "
+                 "delta after minutes redistribution (injured players produce at their status factor; healthy "
+                 "teammates absorb lost minutes at 85% replacement efficiency), team expected-points deltas, "
+                 "and the home win-probability trajectory injured-vs-healthy. Trajectory assumption: injury "
+                 "impact uniform across quarters (no per-quarter rotation feed exists yet).\n")
+    flow_rows = []
+    for srow in sims:
+        try:
+            notes = json.loads(srow.get("notes") or "{}")
+        except Exception:
+            notes = {}
+        flow = notes.get("injury_flow") or {}
+        for pl in (flow.get("players") or []):
+            if abs(pl.get("delta_expected_points") or 0) >= 0.05 or pl.get("status"):
+                flow_rows.append([srow["game_id"], pl.get("name"), pl.get("team"), pl.get("status") or "—",
+                                  pl.get("minutes_share_before"), pl.get("minutes_share_after"),
+                                  pl.get("delta_expected_points")])
+    lines.append(_md_table(["Game", "Player", "Team", "Status", "Min share before", "Min share after", "\u0394 expected pts"],
+                           flow_rows[:100]) if flow_rows else "No injury-flow deltas >= 0.05 pts in latest simulations.\n")
+    traj_rows = []
+    for srow in sims[:10]:
+        try:
+            notes = json.loads(srow.get("notes") or "{}")
+        except Exception:
+            notes = {}
+        flow = notes.get("injury_flow") or {}
+        for pt in (flow.get("win_prob_trajectory") or []):
+            traj_rows.append([srow["game_id"], pt.get("point"), pt.get("home_win_prob_healthy"),
+                              pt.get("home_win_prob_injured"), pt.get("injury_swing")])
+    if traj_rows:
+        lines.append("\nHome win-prob trajectory (healthy vs injured, uniform-across-quarters assumption):\n")
+        lines.append(_md_table(["Game", "Point", "P(home) healthy", "P(home) injured", "Injury swing"], traj_rows))
+
     lines.append("\n## Correlations between event categories (settled-trade PnL)\n")
     cats, matrix = _pnl_correlations(conn)
     if cats:
@@ -260,6 +305,33 @@ def _slate_report(conn, cfg):
                                [[m["ticker"], m["market_kind"], m["title"], m["yes_bid"], m["yes_ask"], m["yes_mid"],
                                  m["last_price"], _seconds_to_close(conn, m["ticker"], m["close_time"]), m["open_interest"]]
                                 for m in mkts]))
+    # Unlinked Kalshi markets in the sports universe (props + full-game
+    # markets not yet matched to an official game row): the day's tradable
+    # price list in USD with seconds-to-close, grouped by league.
+    unlinked_total = conn.execute("SELECT COUNT(*) FROM markets WHERE game_id IS NULL").fetchone()[0]
+    lines.append(f"\n### Unlinked Kalshi sports markets (price USD · seconds to close) — {unlinked_total} unlinked in DB\n")
+    lines.append("Markets fetched from Kalshi DEMO that the ticker/title linker has not matched to an "
+                 "official game yet (linkage is conservative: both team names required). These are still "
+                 "the day's full-game/prop universe — price and time are shown so nothing is hidden.\n")
+    sports = rows(conn, "SELECT * FROM markets WHERE game_id IS NULL AND league IS NOT NULL "
+                        "ORDER BY league, (close_time IS NULL), close_time, ticker LIMIT 500")
+    if sports:
+        by_league: dict[str, list] = {}
+        for m in sports:
+            by_league.setdefault(m["league"], []).append(m)
+        for league in sorted(by_league):
+            lines.append(f"\n#### {league} ({len(by_league[league])} shown)\n")
+            lines.append(_md_table(["Ticker", "Title", "Category", "Mid $", "Last $", "Secs to close", "OI"],
+                                   [[m["ticker"], (m["title"] or "")[:60], m["category"], m["yes_mid"], m["last_price"],
+                                     _seconds_to_close(conn, m["ticker"], m["close_time"]), m["open_interest"]]
+                                    for m in by_league[league]]))
+    else:
+        lines.append("No unlinked sports-league markets in DB (seed/linked universe, or live ingest pending).\n")
+    resols = rows(conn, "SELECT * FROM market_resolutions ORDER BY retrieved_at DESC LIMIT 50")
+    lines.append("\n### Resolved Kalshi events (yes/no — tracked to resolution)\n")
+    lines.append(_md_table(["Ticker", "Category", "Result", "Settlement ts", "Title"],
+                           [[r["ticker"], r["category"], r["result"], r["settlement_ts"], (r["title"] or "")[:60]]
+                            for r in resols]) if resols else "No resolutions recorded yet (live sweep runs each collect/live cycle).\n")
     lines.append("\n### Completed / final (verified=1 required for settlement)\n")
     finals = rows(conn, "SELECT * FROM games WHERE status='final' ORDER BY date")
     lines.append(_md_table(["Game", "Date", "Away", "Home", "Final", "Q1 A-H", "Q2 A-H", "Q3 A-H", "Q4 A-H", "Verified"],
@@ -464,7 +536,21 @@ def _parlay_report(conn, cfg):
             if v >= 9:
                 srows.append([p["team"], p["name"], k, f"{v}/10", p["season_ppg"], p["season_sd"]])
     lines.append(_md_table(["Team", "Player", "Line (over)", "Hit last 10", "Season ppg", "SD"], srows) if srows else "No 9-of-10 legs in current data.\n")
-    sims = rows(conn, "SELECT game_id, notes FROM simulations ORDER BY id DESC LIMIT 20")
-    lines.append("\nJoint-vs-naive parlay probabilities are stored in simulation results (see TRADE_ANALYSIS report "
-                 "for the latest games) whenever prop lines are priced in the same simulation.\n")
+    # Priced parlay candidates from the hash-chained ledger (appended at
+    # simulation time, before tip): measured joint prob beside naive product.
+    priced = []
+    for e in rows(conn, "SELECT payload FROM ledger WHERE kind='parlay_candidate' ORDER BY seq DESC LIMIT 100"):
+        try:
+            pl = json.loads(e["payload"])
+        except Exception:
+            continue
+        legs_txt = ", ".join(f"{l.get('player')} o{l.get('line')}" for l in (pl.get("legs") or []))
+        priced.append([pl.get("game_id"), legs_txt[:140], pl.get("measured_prob"), pl.get("naive_prob"),
+                       (round(pl["measured_prob"] / pl["naive_prob"], 3)
+                        if pl.get("measured_prob") is not None and pl.get("naive_prob") else "—"),
+                       (pl.get("rho_note") or "")[:80]])
+    lines.append("\n## Priced 9-of-10 parlay candidates (ledger `parlay_candidate` entries)\n")
+    lines.append(_md_table(["Game", "Legs", "Measured joint P (rho-priced)", "Naive product P", "Measured/naive", "Pricing note"],
+                           priced[:50]) if priced else
+                 "No priced parlay candidates in ledger yet (a candidate is appended whenever a game has 9-of-10 legs; the price comes from the same simulation run).\n")
     return "".join(lines)
