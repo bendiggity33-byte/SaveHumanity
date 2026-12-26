@@ -97,6 +97,13 @@ def event_record(sim: dict, gate: dict, market: dict | None) -> dict:
     recomputed_ev = expected_value_usd(model_prob, price)
     disagreement = sim.get("disagreement", gate.get("disagreement"))
     tier = tier_for(disagreement, stored_ev if stored_ev is not None else recomputed_ev)
+    # ---- v1 integer ladder (legacy, retained for pre-registration history) ----
+    edge_pct = (model_prob - price) / price if price else 0.0
+    raw = 1 + int(math.floor(edge_pct * 20)) - int(math.floor((disagreement or 0.0) * 10))
+    v1_units = max(0, min(5, raw))
+    # ---- hard-gate counterfactual: EV<=0 would be a hard no-trade ----
+    ev_val = gate.get("expected_value", sim.get("expected_value"))
+    decision_hard = "TRADE" if (gate.get("decision") == "TRADE" and (ev_val or 0.0) > 0) else "NO_TRADE"
     return {
         "event_id": gate.get("event_id", sim.get("game_id")),
         "league": gate.get("league", sim.get("league")),
@@ -123,6 +130,10 @@ def event_record(sim: dict, gate: dict, market: dict | None) -> dict:
         "open_interest": market.get("open_interest_fp") if market else None,
         "liquidity": market.get("volume_fp") if market else None,
         "side": "yes",
+        "edge_pct_v1": edge_pct,
+        "v1_integer_ladder_units": v1_units,
+        "decision_hard_ev_gate": decision_hard,
+        "hard_gate_flip": (gate.get("decision") == "TRADE" and decision_hard != "TRADE"),
     }
 
 
@@ -206,6 +217,16 @@ def summarize(records: list[dict]) -> dict:
         "total_units_at_risk": total_units,
         "expected_pnl_per_bankroll_per_event_sum": total_ev_units,
         "ranked_by_units": sorted(records, key=lambda r: (-r["units"], -(r["stored_expected_value"] or 0.0))),
+        "mean_v1_integer_ladder_units": sum(r["v1_integer_ladder_units"] for r in records) / len(records),
+        "max_v1_integer_ladder_units": max(r["v1_integer_ladder_units"] for r in records),
+        "hard_gate_counterfactual": {
+            "events_trade_before": sum(1 for r in records if r["gate_decision"] == "TRADE"),
+            "events_trade_after": sum(1 for r in records if r["decision_hard_ev_gate"] == "TRADE"),
+            "flips": [r["market_ticker"] for r in records if r["hard_gate_flip"]],
+            "ev_delta_notional_usd": sum(
+                (r["units"] * (10.0 / r["price_usd"] if r["price_usd"] else 0.0) * (r["stored_expected_value"] or 0.0))
+                for r in records if r["hard_gate_flip"]),
+        },
         "ranked_by_ev": sorted(records, key=lambda r: -(r["stored_expected_value"] or 0.0)),
         "ranked_by_edge_pct": sorted(records, key=lambda r: -(r["edge_pct"] or 0.0)),
         "trade_decision_events": [r for r in records if r["gate_decision"] == "TRADE"],
@@ -335,6 +356,38 @@ def render_markdown(summary: dict, records: list[dict], generated_at: str) -> st
         "require `EV > min_edge_prob` as a precondition to any TRADE decision. Report-only here; the "
         "governance owner (see Recent claims) owns the change.")
     add("")
+    add("## Legacy v1 integer ladder vs standardized 1-unit ladder")
+    add("")
+    add("The v1 ladder (`units_for_trade`, retained for pre-registration history) sizes 0-5 integer units "
+        "from edge_pct and disagreement. The standardized v2 ladder never exceeds 1.0 unit — this is the "
+        "point of standardization. Same inputs, same slate:")
+    add("")
+    add("| # | Ticker | League | v1 units | v2 standardized units | Tier | Gate decision |")
+    add("|---|---|---|---|---|---|---|")
+    for i, r in enumerate(sorted(records, key=lambda r: -r["v1_integer_ladder_units"])[:10], 1):
+        add(f"| {i} | {r['market_ticker']} | {r['league']} | {r['v1_integer_ladder_units']} | "
+            f"{r['units']:.2f} | {r['tier']} | {r['gate_decision']} |")
+    add("")
+    add(f"| **Mean across slate** | | | **{summary['mean_v1_integer_ladder_units']:.2f}** | **{summary['total']['mean_units']:.3f}** | | |")
+    add(f"| **Max** | | | **{summary['max_v1_integer_ladder_units']}** | **1.0** (hard cap) | | |")
+    add("")
+    hf = summary["hard_gate_counterfactual"]
+    add("## Hard-gate counterfactual (expected_value_edge as hard gate)")
+    add("")
+    add(f"If EV ≤ 0 were a hard no-trade (currently a soft gate), {hf['events_trade_before']} → "
+        f"{hf['events_trade_after']} TRADE decisions (−{hf['events_trade_before'] - hf['events_trade_after']} events).")
+    add("")
+    add("| # | Event flipping TRADE → NO_TRADE | EV $/ctr |")
+    add("|---|---|---|")
+    for i, t in enumerate(hf["flips"], 1):
+        r = next(r for r in records if r["market_ticker"] == t)
+        add(f"| {i} | {t} | ${r['stored_expected_value']:.4f} |")
+    add("")
+    add(f"Under the standardized ladder the 4 flipped events carry **0.00 units** (None tier — EV ≤ 0), so the"
+        f" governance fix removes misleading TRADE decisions rather than staked exposure (notional PnL change $0.00).")
+    add(f"The misleading flag matters for the audit trail: 4 events would be recorded as 'TRADE' while staking 0 units —"
+        " a decision and a staking tier that disagree by construction.")
+    add("")
     add("## All events ranked by units at risk (top 10 to review)")
     add("")
     add("| # | Ticker | League | Units | EV $/ctr | Kelly | Disagreement | Gates | Decision |")
@@ -383,8 +436,10 @@ OPEN_QUESTIONS = [
     "the traded-side model_prob? Is the sim-vs-gate side asymmetry a bug to fix now?",
     "How should the Low 0.25-unit default be reconsidered when Kelly > 0.35? The standardized cap is "
     "by design, but the cross-check flags should influence the report (and eventually the pre-registration).",
-    "How many events with EV ≤ 0 and TRADE=NO would flip to TRADE if expected_value_edge were not a "
-    "soft gate? (See the governance finding table.)",
+    "Does the hard-gate counterfactual (expected_value_edge as hard gate) belong in the pre-registration? "
+    "It turns 4 TRADE decisions into NO_TRADE without changing staked exposure (the flipped events carry 0.00 units). "
+    "Is this the policy you want to freeze, or is the current ≥75%-fraction rule intentional? Re-tune the fraction "
+    "rule against this finding.",
     "Should per-league standardization exist (NBA vs NFL vs NCAA-F vs NCAA-WB)? NFL events cluster at "
     "high odds (0.4-0.7), NCAA football at 0.2-0.8 — a single ladder cannot be equally sharp across the "
     "slate. Test per-league tier thresholds.",

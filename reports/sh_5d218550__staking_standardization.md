@@ -1,6 +1,6 @@
 # 1-UNIT CONFIDENCE STAKING STANDARDIZATION — SIMULATION-BASED STUDY
 
-_Generated 2026-12-26T21:30:54Z UTC — session arena/5d218550-savehumanity — READ-ONLY study; no trades placed; no shared outputs modified._
+_Generated 2026-12-26T21:33:47Z UTC — session arena/5d218550-savehumanity — READ-ONLY study; no trades placed; no shared outputs modified._
 
 ## Scope & method
 
@@ -98,6 +98,40 @@ not for aggressive sizing. Fractional Kelly flags (>0.35) are the cross-check th
 
 **Recommended fix (logged, not applied):** make the expected_value_edge gate a HARD gate, or require `EV > min_edge_prob` as a precondition to any TRADE decision. Report-only here; the governance owner (see Recent claims) owns the change.
 
+## Legacy v1 integer ladder vs standardized 1-unit ladder
+
+The v1 ladder (`units_for_trade`, retained for pre-registration history) sizes 0-5 integer units from edge_pct and disagreement. The standardized v2 ladder never exceeds 1.0 unit — this is the point of standardization. Same inputs, same slate:
+
+| # | Ticker | League | v1 units | v2 standardized units | Tier | Gate decision |
+|---|---|---|---|---|---|---|
+| 1 | KXNFLGAME-26DEC26CININD-IND | NFL | 5 | 0.25 | Low | TRADE |
+| 2 | KXNFLGAME-26DEC27CARPIT-PIT | NFL | 5 | 0.25 | Low | TRADE |
+| 3 | KXNFLGAME-26DEC27CLEBAL-CLE | NFL | 5 | 0.25 | Low | TRADE |
+| 4 | KXNFLGAME-26DEC27LACMIA-MIA | NFL | 5 | 0.25 | Low | TRADE |
+| 5 | KXNCAAFGAME-26DEC28DUKEARIZ-DUKE | NCAA_FOOTBALL | 5 | 1.00 | High | TRADE |
+| 6 | KXNCAAFGAME-26DEC30LOUAUB-LOU | NCAA_FOOTBALL | 5 | 0.25 | Low | TRADE |
+| 7 | KXNCAAFGAME-26DEC31FLANEB-NEB | NCAA_FOOTBALL | 5 | 0.25 | Low | TRADE |
+| 8 | KXNCAAFGAME-27JAN02OHIONDSU-OHIO | NCAA_FOOTBALL | 5 | 0.25 | Low | TRADE |
+| 9 | KXNCAAWBGAME-26DEC27ALCNLSU-LSU | NCAA_WOMENS_BASKETBALL | 5 | 0.25 | Low | NO_TRADE |
+| 10 | KXNCAAFGAME-26DEC26JMUPITT-PITT | NCAA_FOOTBALL | 2 | 1.00 | High | TRADE |
+
+| **Mean across slate** | | | **1.81** | **0.157** | | |
+| **Max** | | | **5** | **1.0** (hard cap) | | |
+
+## Hard-gate counterfactual (expected_value_edge as hard gate)
+
+If EV ≤ 0 were a hard no-trade (currently a soft gate), 13 → 9 TRADE decisions (−4 events).
+
+| # | Event flipping TRADE → NO_TRADE | EV $/ctr |
+|---|---|---|
+| 1 | KXNBAGAME-26DEC26INDUTA-UTA | $-0.0574 |
+| 2 | KXNBAGAME-26DEC26CHAATL-CHA | $-0.0530 |
+| 3 | KXNFLGAME-26DEC27TENLV-TEN | $-0.1119 |
+| 4 | KXNCAAFGAME-26DEC28ARMYVT-VT | $-0.0502 |
+
+Under the standardized ladder the 4 flipped events carry **0.00 units** (None tier — EV ≤ 0), so the governance fix removes misleading TRADE decisions rather than staked exposure (notional PnL change $0.00).
+The misleading flag matters for the audit trail: 4 events would be recorded as 'TRADE' while staking 0 units — a decision and a staking tier that disagree by construction.
+
 ## All events ranked by units at risk (top 10 to review)
 
 | # | Ticker | League | Units | EV $/ctr | Kelly | Disagreement | Gates | Decision |
@@ -119,7 +153,7 @@ not for aggressive sizing. Fractional Kelly flags (>0.35) are the cross-check th
 2. The gate-allowed trades with negative EV: should EV>0 be a hard gate (expected_value_edge), or is the current ≥75%-fraction rule intentional? What is the empirical EV distribution of gate-allowed events vs gate-rejected events?
 3. Which side of the market should the standardized ladder be evaluated on — the yes-side sim blend or the traded-side model_prob? Is the sim-vs-gate side asymmetry a bug to fix now?
 4. How should the Low 0.25-unit default be reconsidered when Kelly > 0.35? The standardized cap is by design, but the cross-check flags should influence the report (and eventually the pre-registration).
-5. How many events with EV ≤ 0 and TRADE=NO would flip to TRADE if expected_value_edge were not a soft gate? (See the governance finding table.)
+5. Does the hard-gate counterfactual (expected_value_edge as hard gate) belong in the pre-registration? It turns 4 TRADE decisions into NO_TRADE without changing staked exposure (the flipped events carry 0.00 units). Is this the policy you want to freeze, or is the current ≥75%-fraction rule intentional? Re-tune the fraction rule against this finding.
 6. Should per-league standardization exist (NBA vs NFL vs NCAA-F vs NCAA-WB)? NFL events cluster at high odds (0.4-0.7), NCAA football at 0.2-0.8 — a single ladder cannot be equally sharp across the slate. Test per-league tier thresholds.
 7. Should the standardized 1-unit system be conditioned on market liquidity (open_interest, volume)? Full slate has events with bid=0/ask=1.0 (no liquidity) — should these be hard-excluded rather than sized?
 8. Should the EV math use the effective ask the market would give at execution (ask + half-spread) rather than last_price? Sensitivity to the spread should be published as a range, not a point.

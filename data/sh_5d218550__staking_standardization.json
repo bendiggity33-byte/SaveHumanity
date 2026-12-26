@@ -1,6 +1,6 @@
 {
   "session": "arena/5d218550-savehumanity",
-  "generated_at": "2026-12-26T21:30:54Z",
+  "generated_at": "2026-12-26T21:33:47Z",
   "inputs": [
     "data/h34ffd845025__gate_evaluations.json",
     "data/h2d037dc5999__simulation_results.json",
@@ -132,7 +132,11 @@
         "risk_reward_ok": true,
         "open_interest": 1234.31,
         "liquidity": 70591.4,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.09407407407407399,
+        "v1_integer_ladder_units": 2,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401915453",
@@ -159,7 +163,11 @@
         "risk_reward_ok": true,
         "open_interest": 63,
         "liquidity": 79,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.2487878787878788,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401912976",
@@ -186,7 +194,11 @@
         "risk_reward_ok": false,
         "open_interest": 0,
         "liquidity": 46,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.6294444444444444,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874429",
@@ -213,7 +225,11 @@
         "risk_reward_ok": true,
         "open_interest": 2,
         "liquidity": 2,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.45142857142857157,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874427",
@@ -240,7 +256,11 @@
         "risk_reward_ok": true,
         "open_interest": 41,
         "liquidity": 41,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.6,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873150",
@@ -267,7 +287,11 @@
         "risk_reward_ok": true,
         "open_interest": 840.56,
         "liquidity": 907.56,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4803030303030302,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873149",
@@ -294,7 +318,11 @@
         "risk_reward_ok": true,
         "open_interest": 2186.48,
         "liquidity": 391099.72,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.40769230769230774,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873144",
@@ -321,7 +349,11 @@
         "risk_reward_ok": true,
         "open_interest": 5006.41,
         "liquidity": 569141.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.39325,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873145",
@@ -348,7 +380,11 @@
         "risk_reward_ok": true,
         "open_interest": 46834.87,
         "liquidity": 789254.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.44050000000000006,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401923399",
@@ -375,7 +411,11 @@
         "risk_reward_ok": true,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4157142857142858,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874425",
@@ -402,7 +442,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.07769230769230767,
+        "v1_integer_ladder_units": 2,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873153",
@@ -429,7 +473,11 @@
         "risk_reward_ok": false,
         "open_interest": 31081.74,
         "liquidity": 1749487.33,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.021864406779661057,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874396",
@@ -456,7 +504,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.0023809523809524714,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874320",
@@ -483,7 +535,11 @@
         "risk_reward_ok": false,
         "open_interest": 6803.41,
         "liquidity": 808441.37,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.031052631578947307,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874423",
@@ -510,7 +566,11 @@
         "risk_reward_ok": false,
         "open_interest": 56.52,
         "liquidity": 56.52,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.05706896551724122,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401910188",
@@ -537,7 +597,11 @@
         "risk_reward_ok": true,
         "open_interest": 399.25,
         "liquidity": 463.25,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.37333333333333335,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401910189",
@@ -564,7 +628,11 @@
         "risk_reward_ok": true,
         "open_interest": 31,
         "liquidity": 55,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.09348837209302328,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401873146",
@@ -591,7 +659,11 @@
         "risk_reward_ok": false,
         "open_interest": 1407.1,
         "liquidity": 152165.49,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.0833870967741935,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873148",
@@ -618,7 +690,11 @@
         "risk_reward_ok": false,
         "open_interest": 506.88,
         "liquidity": 633.88,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.08575342465753423,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874419",
@@ -645,7 +721,11 @@
         "risk_reward_ok": false,
         "open_interest": 15,
         "liquidity": 15,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.08479452054794515,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874430",
@@ -672,7 +752,11 @@
         "risk_reward_ok": true,
         "open_interest": 0,
         "liquidity": 0,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.18059999999999998,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873152",
@@ -699,7 +783,11 @@
         "risk_reward_ok": true,
         "open_interest": 582.58,
         "liquidity": 850.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2621428571428571,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874428",
@@ -726,7 +814,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.17696428571428582,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873151",
@@ -753,7 +845,11 @@
         "risk_reward_ok": false,
         "open_interest": 30585.51,
         "liquidity": 1077950.41,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.18089285714285722,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874433",
@@ -780,7 +876,11 @@
         "risk_reward_ok": false,
         "open_interest": 18,
         "liquidity": 23,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2873239436619718,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874420",
@@ -807,7 +907,11 @@
         "risk_reward_ok": false,
         "open_interest": 1,
         "liquidity": 1,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.28229508196721304,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874342",
@@ -834,9 +938,26 @@
         "risk_reward_ok": false,
         "open_interest": 47902.63,
         "liquidity": 2780695.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.6035632183908046,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       }
     ],
+    "mean_v1_integer_ladder_units": 1.8148148148148149,
+    "max_v1_integer_ladder_units": 5,
+    "hard_gate_counterfactual": {
+      "events_trade_before": 13,
+      "events_trade_after": 9,
+      "flips": [
+        "KXNBAGAME-26DEC26INDUTA-UTA",
+        "KXNBAGAME-26DEC26CHAATL-CHA",
+        "KXNFLGAME-26DEC27TENLV-TEN",
+        "KXNCAAFGAME-26DEC28ARMYVT-VT"
+      ],
+      "ev_delta_notional_usd": 0.0
+    },
     "ranked_by_ev": [
       {
         "event_id": "ESPN-401912976",
@@ -863,7 +984,11 @@
         "risk_reward_ok": false,
         "open_interest": 0,
         "liquidity": 46,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.6294444444444444,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874418",
@@ -890,7 +1015,11 @@
         "risk_reward_ok": true,
         "open_interest": 1234.31,
         "liquidity": 70591.4,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.09407407407407399,
+        "v1_integer_ladder_units": 2,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874429",
@@ -917,7 +1046,11 @@
         "risk_reward_ok": true,
         "open_interest": 2,
         "liquidity": 2,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.45142857142857157,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874427",
@@ -944,7 +1077,11 @@
         "risk_reward_ok": true,
         "open_interest": 41,
         "liquidity": 41,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.6,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873150",
@@ -971,7 +1108,11 @@
         "risk_reward_ok": true,
         "open_interest": 840.56,
         "liquidity": 907.56,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4803030303030302,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873149",
@@ -998,7 +1139,11 @@
         "risk_reward_ok": true,
         "open_interest": 2186.48,
         "liquidity": 391099.72,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.40769230769230774,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873144",
@@ -1025,7 +1170,11 @@
         "risk_reward_ok": true,
         "open_interest": 5006.41,
         "liquidity": 569141.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.39325,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873145",
@@ -1052,7 +1201,11 @@
         "risk_reward_ok": true,
         "open_interest": 46834.87,
         "liquidity": 789254.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.44050000000000006,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401923399",
@@ -1079,7 +1232,11 @@
         "risk_reward_ok": true,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4157142857142858,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401915453",
@@ -1106,7 +1263,11 @@
         "risk_reward_ok": true,
         "open_interest": 63,
         "liquidity": 79,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.2487878787878788,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874425",
@@ -1133,7 +1294,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.07769230769230767,
+        "v1_integer_ladder_units": 2,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873153",
@@ -1160,7 +1325,11 @@
         "risk_reward_ok": false,
         "open_interest": 31081.74,
         "liquidity": 1749487.33,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.021864406779661057,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874396",
@@ -1187,7 +1356,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.0023809523809524714,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874320",
@@ -1214,7 +1387,11 @@
         "risk_reward_ok": false,
         "open_interest": 6803.41,
         "liquidity": 808441.37,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.031052631578947307,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874423",
@@ -1241,7 +1418,11 @@
         "risk_reward_ok": false,
         "open_interest": 56.52,
         "liquidity": 56.52,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.05706896551724122,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401910188",
@@ -1268,7 +1449,11 @@
         "risk_reward_ok": true,
         "open_interest": 399.25,
         "liquidity": 463.25,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.37333333333333335,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401910189",
@@ -1295,7 +1480,11 @@
         "risk_reward_ok": true,
         "open_interest": 31,
         "liquidity": 55,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.09348837209302328,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401873146",
@@ -1322,7 +1511,11 @@
         "risk_reward_ok": false,
         "open_interest": 1407.1,
         "liquidity": 152165.49,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.0833870967741935,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873148",
@@ -1349,7 +1542,11 @@
         "risk_reward_ok": false,
         "open_interest": 506.88,
         "liquidity": 633.88,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.08575342465753423,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874419",
@@ -1376,7 +1573,11 @@
         "risk_reward_ok": false,
         "open_interest": 15,
         "liquidity": 15,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.08479452054794515,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874430",
@@ -1403,7 +1604,11 @@
         "risk_reward_ok": true,
         "open_interest": 0,
         "liquidity": 0,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.18059999999999998,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873152",
@@ -1430,7 +1635,11 @@
         "risk_reward_ok": true,
         "open_interest": 582.58,
         "liquidity": 850.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2621428571428571,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874428",
@@ -1457,7 +1666,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.17696428571428582,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873151",
@@ -1484,7 +1697,11 @@
         "risk_reward_ok": false,
         "open_interest": 30585.51,
         "liquidity": 1077950.41,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.18089285714285722,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874433",
@@ -1511,7 +1728,11 @@
         "risk_reward_ok": false,
         "open_interest": 18,
         "liquidity": 23,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2873239436619718,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874420",
@@ -1538,7 +1759,11 @@
         "risk_reward_ok": false,
         "open_interest": 1,
         "liquidity": 1,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.28229508196721304,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874342",
@@ -1565,7 +1790,11 @@
         "risk_reward_ok": false,
         "open_interest": 47902.63,
         "liquidity": 2780695.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.6035632183908046,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       }
     ],
     "ranked_by_edge_pct": [
@@ -1594,7 +1823,11 @@
         "risk_reward_ok": false,
         "open_interest": 0,
         "liquidity": 46,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.6294444444444444,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874427",
@@ -1621,7 +1854,11 @@
         "risk_reward_ok": true,
         "open_interest": 41,
         "liquidity": 41,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.6,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873150",
@@ -1648,7 +1885,11 @@
         "risk_reward_ok": true,
         "open_interest": 840.56,
         "liquidity": 907.56,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4803030303030302,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874429",
@@ -1675,7 +1916,11 @@
         "risk_reward_ok": true,
         "open_interest": 2,
         "liquidity": 2,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.45142857142857157,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873145",
@@ -1702,7 +1947,11 @@
         "risk_reward_ok": true,
         "open_interest": 46834.87,
         "liquidity": 789254.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.44050000000000006,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401923399",
@@ -1729,7 +1978,11 @@
         "risk_reward_ok": true,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4157142857142858,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873149",
@@ -1756,7 +2009,11 @@
         "risk_reward_ok": true,
         "open_interest": 2186.48,
         "liquidity": 391099.72,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.40769230769230774,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873144",
@@ -1783,7 +2040,11 @@
         "risk_reward_ok": true,
         "open_interest": 5006.41,
         "liquidity": 569141.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.39325,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401915453",
@@ -1810,7 +2071,11 @@
         "risk_reward_ok": true,
         "open_interest": 63,
         "liquidity": 79,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.2487878787878788,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874418",
@@ -1837,7 +2102,11 @@
         "risk_reward_ok": true,
         "open_interest": 1234.31,
         "liquidity": 70591.4,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.09407407407407399,
+        "v1_integer_ladder_units": 2,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874425",
@@ -1864,7 +2133,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.07769230769230767,
+        "v1_integer_ladder_units": 2,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873153",
@@ -1891,7 +2164,11 @@
         "risk_reward_ok": false,
         "open_interest": 31081.74,
         "liquidity": 1749487.33,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.021864406779661057,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874396",
@@ -1918,7 +2195,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.0023809523809524714,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874320",
@@ -1945,7 +2226,11 @@
         "risk_reward_ok": false,
         "open_interest": 6803.41,
         "liquidity": 808441.37,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.031052631578947307,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874423",
@@ -1972,7 +2257,11 @@
         "risk_reward_ok": false,
         "open_interest": 56.52,
         "liquidity": 56.52,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.05706896551724122,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401873146",
@@ -1999,7 +2288,11 @@
         "risk_reward_ok": false,
         "open_interest": 1407.1,
         "liquidity": 152165.49,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.0833870967741935,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874419",
@@ -2026,7 +2319,11 @@
         "risk_reward_ok": false,
         "open_interest": 15,
         "liquidity": 15,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.08479452054794515,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873148",
@@ -2053,7 +2350,11 @@
         "risk_reward_ok": false,
         "open_interest": 506.88,
         "liquidity": 633.88,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.08575342465753423,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401910189",
@@ -2080,7 +2381,11 @@
         "risk_reward_ok": true,
         "open_interest": 31,
         "liquidity": 55,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.09348837209302328,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874428",
@@ -2107,7 +2412,11 @@
         "risk_reward_ok": false,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.17696428571428582,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874430",
@@ -2134,7 +2443,11 @@
         "risk_reward_ok": true,
         "open_interest": 0,
         "liquidity": 0,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.18059999999999998,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873151",
@@ -2161,7 +2474,11 @@
         "risk_reward_ok": false,
         "open_interest": 30585.51,
         "liquidity": 1077950.41,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.18089285714285722,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873152",
@@ -2188,7 +2505,11 @@
         "risk_reward_ok": true,
         "open_interest": 582.58,
         "liquidity": 850.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2621428571428571,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874420",
@@ -2215,7 +2536,11 @@
         "risk_reward_ok": false,
         "open_interest": 1,
         "liquidity": 1,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.28229508196721304,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874433",
@@ -2242,7 +2567,11 @@
         "risk_reward_ok": false,
         "open_interest": 18,
         "liquidity": 23,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2873239436619718,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401910188",
@@ -2269,7 +2598,11 @@
         "risk_reward_ok": true,
         "open_interest": 399.25,
         "liquidity": 463.25,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.37333333333333335,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874342",
@@ -2296,7 +2629,11 @@
         "risk_reward_ok": false,
         "open_interest": 47902.63,
         "liquidity": 2780695.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.6035632183908046,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": false
       }
     ],
     "trade_decision_events": [
@@ -2325,7 +2662,11 @@
         "risk_reward_ok": true,
         "open_interest": 31,
         "liquidity": 55,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.09348837209302328,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401910188",
@@ -2352,7 +2693,11 @@
         "risk_reward_ok": true,
         "open_interest": 399.25,
         "liquidity": 463.25,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.37333333333333335,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401873145",
@@ -2379,7 +2724,11 @@
         "risk_reward_ok": true,
         "open_interest": 46834.87,
         "liquidity": 789254.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.44050000000000006,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873144",
@@ -2406,7 +2755,11 @@
         "risk_reward_ok": true,
         "open_interest": 5006.41,
         "liquidity": 569141.45,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.39325,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873149",
@@ -2433,7 +2786,11 @@
         "risk_reward_ok": true,
         "open_interest": 2186.48,
         "liquidity": 391099.72,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.40769230769230774,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873150",
@@ -2460,7 +2817,11 @@
         "risk_reward_ok": true,
         "open_interest": 840.56,
         "liquidity": 907.56,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4803030303030302,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401873152",
@@ -2487,7 +2848,11 @@
         "risk_reward_ok": true,
         "open_interest": 582.58,
         "liquidity": 850.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2621428571428571,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874418",
@@ -2514,7 +2879,11 @@
         "risk_reward_ok": true,
         "open_interest": 1234.31,
         "liquidity": 70591.4,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.09407407407407399,
+        "v1_integer_ladder_units": 2,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401915453",
@@ -2541,7 +2910,11 @@
         "risk_reward_ok": true,
         "open_interest": 63,
         "liquidity": 79,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.2487878787878788,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874423",
@@ -2568,7 +2941,11 @@
         "risk_reward_ok": false,
         "open_interest": 56.52,
         "liquidity": 56.52,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.05706896551724122,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874427",
@@ -2595,7 +2972,11 @@
         "risk_reward_ok": true,
         "open_interest": 41,
         "liquidity": 41,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.6,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401874429",
@@ -2622,7 +3003,11 @@
         "risk_reward_ok": true,
         "open_interest": 2,
         "liquidity": 2,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.45142857142857157,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       },
       {
         "event_id": "ESPN-401923399",
@@ -2649,7 +3034,11 @@
         "risk_reward_ok": true,
         "open_interest": 5,
         "liquidity": 5,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": 0.4157142857142858,
+        "v1_integer_ladder_units": 5,
+        "decision_hard_ev_gate": "TRADE",
+        "hard_gate_flip": false
       }
     ],
     "cross_tab": {
@@ -2684,7 +3073,11 @@
         "risk_reward_ok": true,
         "open_interest": 31,
         "liquidity": 55,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.09348837209302328,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401910188",
@@ -2711,7 +3104,11 @@
         "risk_reward_ok": true,
         "open_interest": 399.25,
         "liquidity": 463.25,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.37333333333333335,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401873152",
@@ -2738,7 +3135,11 @@
         "risk_reward_ok": true,
         "open_interest": 582.58,
         "liquidity": 850.58,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.2621428571428571,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       },
       {
         "event_id": "ESPN-401874423",
@@ -2765,7 +3166,11 @@
         "risk_reward_ok": false,
         "open_interest": 56.52,
         "liquidity": 56.52,
-        "side": "yes"
+        "side": "yes",
+        "edge_pct_v1": -0.05706896551724122,
+        "v1_integer_ladder_units": 0,
+        "decision_hard_ev_gate": "NO_TRADE",
+        "hard_gate_flip": true
       }
     ]
   },
@@ -2795,7 +3200,11 @@
       "risk_reward_ok": true,
       "open_interest": 31,
       "liquidity": 55,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.09348837209302328,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": true
     },
     {
       "event_id": "ESPN-401910188",
@@ -2822,7 +3231,11 @@
       "risk_reward_ok": true,
       "open_interest": 399.25,
       "liquidity": 463.25,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.37333333333333335,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": true
     },
     {
       "event_id": "ESPN-401873145",
@@ -2849,7 +3262,11 @@
       "risk_reward_ok": true,
       "open_interest": 46834.87,
       "liquidity": 789254.45,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.44050000000000006,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401873144",
@@ -2876,7 +3293,11 @@
       "risk_reward_ok": true,
       "open_interest": 5006.41,
       "liquidity": 569141.45,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.39325,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401873146",
@@ -2903,7 +3324,11 @@
       "risk_reward_ok": false,
       "open_interest": 1407.1,
       "liquidity": 152165.49,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.0833870967741935,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401873148",
@@ -2930,7 +3355,11 @@
       "risk_reward_ok": false,
       "open_interest": 506.88,
       "liquidity": 633.88,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.08575342465753423,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401873149",
@@ -2957,7 +3386,11 @@
       "risk_reward_ok": true,
       "open_interest": 2186.48,
       "liquidity": 391099.72,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.40769230769230774,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401873150",
@@ -2984,7 +3417,11 @@
       "risk_reward_ok": true,
       "open_interest": 840.56,
       "liquidity": 907.56,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.4803030303030302,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401873151",
@@ -3011,7 +3448,11 @@
       "risk_reward_ok": false,
       "open_interest": 30585.51,
       "liquidity": 1077950.41,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.18089285714285722,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401873152",
@@ -3038,7 +3479,11 @@
       "risk_reward_ok": true,
       "open_interest": 582.58,
       "liquidity": 850.58,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.2621428571428571,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": true
     },
     {
       "event_id": "ESPN-401873153",
@@ -3065,7 +3510,11 @@
       "risk_reward_ok": false,
       "open_interest": 31081.74,
       "liquidity": 1749487.33,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.021864406779661057,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874320",
@@ -3092,7 +3541,11 @@
       "risk_reward_ok": false,
       "open_interest": 6803.41,
       "liquidity": 808441.37,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.031052631578947307,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874342",
@@ -3119,7 +3572,11 @@
       "risk_reward_ok": false,
       "open_interest": 47902.63,
       "liquidity": 2780695.58,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.6035632183908046,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874418",
@@ -3146,7 +3603,11 @@
       "risk_reward_ok": true,
       "open_interest": 1234.31,
       "liquidity": 70591.4,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.09407407407407399,
+      "v1_integer_ladder_units": 2,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874419",
@@ -3173,7 +3634,11 @@
       "risk_reward_ok": false,
       "open_interest": 15,
       "liquidity": 15,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.08479452054794515,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874420",
@@ -3200,7 +3665,11 @@
       "risk_reward_ok": false,
       "open_interest": 1,
       "liquidity": 1,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.28229508196721304,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401915453",
@@ -3227,7 +3696,11 @@
       "risk_reward_ok": true,
       "open_interest": 63,
       "liquidity": 79,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.2487878787878788,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874423",
@@ -3254,7 +3727,11 @@
       "risk_reward_ok": false,
       "open_interest": 56.52,
       "liquidity": 56.52,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.05706896551724122,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": true
     },
     {
       "event_id": "ESPN-401874427",
@@ -3281,7 +3758,11 @@
       "risk_reward_ok": true,
       "open_interest": 41,
       "liquidity": 41,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.6,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874425",
@@ -3308,7 +3789,11 @@
       "risk_reward_ok": false,
       "open_interest": 5,
       "liquidity": 5,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.07769230769230767,
+      "v1_integer_ladder_units": 2,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874428",
@@ -3335,7 +3820,11 @@
       "risk_reward_ok": false,
       "open_interest": 5,
       "liquidity": 5,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.17696428571428582,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874429",
@@ -3362,7 +3851,11 @@
       "risk_reward_ok": true,
       "open_interest": 2,
       "liquidity": 2,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.45142857142857157,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874430",
@@ -3389,7 +3882,11 @@
       "risk_reward_ok": true,
       "open_interest": 0,
       "liquidity": 0,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.18059999999999998,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874396",
@@ -3416,7 +3913,11 @@
       "risk_reward_ok": false,
       "open_interest": 5,
       "liquidity": 5,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.0023809523809524714,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401923399",
@@ -3443,7 +3944,11 @@
       "risk_reward_ok": true,
       "open_interest": 5,
       "liquidity": 5,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.4157142857142858,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401874433",
@@ -3470,7 +3975,11 @@
       "risk_reward_ok": false,
       "open_interest": 18,
       "liquidity": 23,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": -0.2873239436619718,
+      "v1_integer_ladder_units": 0,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     },
     {
       "event_id": "ESPN-401912976",
@@ -3497,7 +4006,11 @@
       "risk_reward_ok": false,
       "open_interest": 0,
       "liquidity": 46,
-      "side": "yes"
+      "side": "yes",
+      "edge_pct_v1": 0.6294444444444444,
+      "v1_integer_ladder_units": 5,
+      "decision_hard_ev_gate": "NO_TRADE",
+      "hard_gate_flip": false
     }
   ]
 }

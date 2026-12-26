@@ -101,3 +101,27 @@ def test_json_summary_has_summary_and_records():
     assert "cross_tab" in summary
     assert summary["cross_tab"]["TRADE_pos"] + summary["cross_tab"]["TRADE_neg"] + \
         summary["cross_tab"]["NO_TRADE_pos"] + summary["cross_tab"]["NO_TRADE_neg"] == 27
+
+
+def test_v1_integer_ladder_fields_present():
+    out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
+    for r in out["records"]:
+        assert 0 <= r["v1_integer_ladder_units"] <= 5
+        assert r["decision_hard_ev_gate"] in {"TRADE", "NO_TRADE"}
+        assert r["hard_gate_flip"] in {True, False}
+
+
+def test_hard_gate_counterfactual_consistency():
+    out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
+    hf = out["summary"]["hard_gate_counterfactual"]
+    assert hf["events_trade_after"] == hf["events_trade_before"] - len(hf["flips"])
+    # flipped events are exactly the events whose gate decision is TRADE but EV <= 0
+    for ticker in hf["flips"]:
+        r = next(r for r in out["records"] if r["market_ticker"] == ticker)
+        assert r["gate_decision"] == "TRADE"
+        assert (r["stored_expected_value"] or 0.0) <= 0
+
+
+def test_v1_avg_much_higher_than_v2():
+    out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
+    assert out["summary"]["mean_v1_integer_ladder_units"] > out["summary"]["total"]["mean_units"] * 5
