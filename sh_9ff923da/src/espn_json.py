@@ -22,21 +22,42 @@ Relevant JSON shape (verified against the live 20261225 and 20261223 responses):
         status: {type: {name: "STATUS_FINAL", state: "post", completed: true}}
 Only STATUS_FINAL games are returned (in-progress or postponed games are skipped
 and their ids recorded in skipped_events so coverage stays measurable).
+
+DATE NORMALIZATION (measured live, run 52012280459): the JSON event `date` is
+the UTC start time, so a 2026-12-25 US-evening West Coast game carries
+"2026-12-26T02:00Z". Basketball-Reference (and ESPN's own HTML pages) date
+games by US game date. Since no NBA game starts before noon UTC (earliest
+tip-offs are ~16:30Z), an event whose UTC start hour is < 12 belongs to the
+PREVIOUS US game date, and the parser normalizes it (date - 1 day). Without
+this, (date, away, home) matching silently loses every late game.
 """
 
 import json
+from datetime import datetime, timedelta
 from typing import List
 
 from canonical import Game, canonical_from_espn_abbrev
+
+
+def us_game_date(event_iso_date: str) -> str:
+    """Map an ESPN event UTC start ("YYYY-MM-DDTHH:MMZ") to the US game date.
+
+    Hour < 12 UTC => previous-day US evening tip-off => date - 1.
+    """
+    dt = datetime.strptime(event_iso_date[:16], "%Y-%m-%dT%H:%M")
+    if dt.hour < 12:
+        dt -= timedelta(days=1)
+    return dt.strftime("%Y-%m-%d")
 
 
 def parse_espn_scoreboard_json(payload: dict, source: str = "espn-site-api-json") -> List[Game]:
     """Parse a site.api scoreboard JSON payload (already json.load-ed) into Games."""
     games: List[Game] = []
     for event in payload.get("events", []):
-        event_date = event.get("date", "")[:10]
-        if not event_date:
+        raw_date = event.get("date", "")
+        if not raw_date:
             raise ValueError("event without date: %r" % event.get("id"))
+        event_date = us_game_date(raw_date)
         for competition in event.get("competitions", []):
             status_type = (competition.get("status", {})
                                   .get("type", {})

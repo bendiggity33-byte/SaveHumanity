@@ -169,6 +169,38 @@ def test_espn_json_event_fixture():
     assert g.status == "Final"
 
 
+def test_espn_json_normalizes_utc_date_to_us_game_date():
+    from espn_json import us_game_date
+    # Late West Coast game: UTC Dec 26 02:00 is a Dec 25 US-evening tip-off.
+    assert us_game_date("2026-12-26T02:00Z") == "2026-12-25"
+    assert us_game_date("2026-12-26T06:30Z") == "2026-12-25"
+    # Early-evening ET game: UTC 00:00 next day is a same-US-date tip-off.
+    assert us_game_date("2026-12-24T00:00Z") == "2026-12-23"
+    # Afternoon/evening starts stay on the UTC date.
+    assert us_game_date("2026-12-25T17:00Z") == "2026-12-25"
+    assert us_game_date("2026-12-25T19:30Z") == "2026-12-25"
+    assert us_game_date("2026-12-25T22:00Z") == "2026-12-25"
+    # Whole-payload check: a 02:00Z event lands on the US game date.
+    payload = {
+        "events": [{
+            "id": "2", "date": "2026-12-26T02:00Z",
+            "competitions": [{
+                "id": "2",
+                "status": {"type": {"name": "STATUS_FINAL", "detail": "Final"}},
+                "competitors": [
+                    {"homeAway": "home", "team": {"abbreviation": "GS"},
+                     "score": "108", "linescores": []},
+                    {"homeAway": "away", "team": {"abbreviation": "DEN"},
+                     "score": "116", "linescores": []},
+                ],
+            }],
+        }],
+    }
+    games = parse_espn_scoreboard_json(payload)
+    assert games[0].key() == ("2026-12-25", "DEN", "GSW")
+    assert (games[0].away_pts, games[0].home_pts) == (116, 108)
+
+
 def test_espn_json_skips_non_final():
     payload = {
         "events": [{
