@@ -1,0 +1,60 @@
+{
+  "fixture_note": "Minimal-but-realistic site.api.espn.com scoreboard JSON for the SAS@NYK 2026-12-25 game. Structure and field values follow the live response captured 2026-12-26 UTC (event 401909097): competitors[].homeAway, .team.abbreviation, .score (string), .linescores[].displayValue, status.type.name STATUS_FINAL. Trivia fields (links, logos, statistics, leaders) elided; parsing-relevant fields kept verbatim from the capture.",
+  "leagues": [
+    {
+      "id": "46",
+      "abbreviation": "NBA",
+      "season": {"year": 2027, "type": 2, "name": "Regular Season", "abbreviation": "reg"}
+    }
+  ],
+  "events": [
+    {
+      "id": "401909097",
+      "date": "2026-12-25T17:00Z",
+      "name": "San Antonio Spurs at New York Knicks",
+      "competitions": [
+        {
+          "id": "401909097",
+          "date": "2026-12-25T17:00Z",
+          "competitors": [
+            {
+              "id": "18",
+              "homeAway": "home",
+              "winner": false,
+              "team": {"id": "18", "abbreviation": "NY", "displayName": "New York Knicks"},
+              "score": "91",
+              "linescores": [
+                {"value": 18.0, "displayValue": "18", "period": 1},
+                {"value": 24.0, "displayValue": "24", "period": 2},
+                {"value": 19.0, "displayValue": "19", "period": 3},
+                {"value": 30.0, "displayValue": "30", "period": 4}
+              ]
+            },
+            {
+              "id": "24",
+              "homeAway": "away",
+              "winner": true,
+              "team": {"id": "24", "abbreviation": "SA", "displayName": "San Antonio Spurs"},
+              "score": "93",
+              "linescores": [
+                {"value": 21.0, "displayValue": "21", "period": 1},
+                {"value": 33.0, "displayValue": "33", "period": 2},
+                {"value": 14.0, "displayValue": "14", "period": 3},
+                {"value": 25.0, "displayValue": "25", "period": 4}
+              ]
+            }
+          ],
+          "status": {
+            "type": {
+              "id": "3",
+              "name": "STATUS_FINAL",
+              "state": "post",
+              "completed": true,
+              "description": "Final"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

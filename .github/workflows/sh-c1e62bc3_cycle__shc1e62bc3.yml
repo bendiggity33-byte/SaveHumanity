@@ -1,0 +1,56 @@
+name: sh-c1e62bc3 injury-flow + gate-ablation cycle
+# UID: sh-c1e62bc3_cycle__shc1e62bc3
+# Session arena/c1e62bc3-savehumanity (claim #118). Isolated scope: injury-flow
+# simulation + counterfactual gate ablation over the canonical DB.
+# Order is deliberate: READ-ONLY Kalshi DEMO auth check FIRST (GET only, no
+# orders), then unit tests, then the cycle. A failed/blocked auth check is
+# logged and the cycle still runs (collect/analyze other data) — never the
+# reverse. Scheduled runs execute from the default branch after merge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sh-c1e62bc3-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt || pip install pytest cryptography requests
+      - name: Read-only Kalshi DEMO auth check FIRST (never trades)
+        continue-on-error: true
+        run: |
+          python -m savehumanity.auth_check | tee /tmp/auth-check.txt || true
+          mkdir -p sh_c1e62bc3/artifacts
+          cp /tmp/auth-check.txt sh_c1e62bc3/artifacts/auth_check__sh-c1e62bc3.txt || true
+      - name: Unit tests (isolated session tests, fast)
+        run: python -m pytest tests/test_shc1e62bc3_injury_flow_ablation.py -q
+      - name: Injury-flow + gate-ablation cycle over canonical DB (read-only)
+        run: |
+          python -m sh_c1e62bc3.run_cycle__shc1e62bc3 \
+            --db data/savehumanity.db \
+            --out sh_c1e62bc3/artifacts \
+            --n-sims 6000 --exit-hazard 0.02
+      - name: Upload cycle artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh-c1e62bc3-cycle-${{ github.run_id }}
+          path: sh_c1e62bc3/artifacts/
+          if-no-files-found: warn
