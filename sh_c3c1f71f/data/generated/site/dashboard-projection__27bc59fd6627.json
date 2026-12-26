@@ -1,7 +1,7 @@
 {
  "candidates": [],
  "environment": "mock-sandbox",
- "generated_at_s": 1798234689,
+ "generated_at_s": 1798310878,
  "headline": "estimator disagreement",
  "parlays": {
   "n_qualifying": 2,
@@ -136,25 +136,42 @@
       "change_mean_c": 0.0,
       "change_sd_c": 0.0,
       "drift_c_per_h": 0.0,
-      "duration_h": 0.0,
-      "duration_s": 1,
+      "duration_h": 37.99,
+      "duration_s": 136757,
       "end_price_c": 50,
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 3,
+      "n": 8,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 50,
       "ticker": "KXTEST-DUP"
+     },
+     {
+      "ar1": 0.0,
+      "change_mean_c": 0.0,
+      "change_sd_c": 0.0,
+      "drift_c_per_h": 0.0,
+      "duration_h": 34.56,
+      "duration_s": 124409,
+      "end_price_c": 40,
+      "enough": true,
+      "max_abs_change_c": 0,
+      "mean_reversion_half_life_s": null,
+      "n": 5,
+      "n_jumps_ge_10c": 0,
+      "realized_vol_c_per_sqrth": 0.0,
+      "start_price_c": 40,
+      "ticker": "KXTRACK-1"
      }
     ],
     "mean_abs_drift_c_per_h": 0.0,
     "mean_half_life_s": null,
     "mean_jumps": 0.0,
     "mean_realized_vol": 0.0,
-    "n_enough": 1,
-    "n_markets": 1
+    "n_enough": 2,
+    "n_markets": 2
    },
    "player-props": {
     "enough": false,
@@ -401,15 +418,15 @@
   "convergence": [
    {
     "bucket_h_to_settlement": "0-1h",
-    "mean_distance_from_extremes_c": 34.5,
-    "mean_price_c": 47.5,
-    "n": 2
+    "mean_distance_from_extremes_c": 39.67,
+    "mean_price_c": 48.3,
+    "n": 3
    },
    {
     "bucket_h_to_settlement": "1-3h",
-    "mean_distance_from_extremes_c": 46.25,
-    "mean_price_c": 50.2,
-    "n": 4
+    "mean_distance_from_extremes_c": 45.0,
+    "mean_price_c": 48.2,
+    "n": 5
    },
    {
     "bucket_h_to_settlement": "3-6h",
@@ -425,9 +442,9 @@
    },
    {
     "bucket_h_to_settlement": ">12h",
-    "mean_distance_from_extremes_c": 39.05,
-    "mean_price_c": 48.1,
-    "n": 19
+    "mean_distance_from_extremes_c": 40.81,
+    "mean_price_c": 47.2,
+    "n": 27
    }
   ]
  },

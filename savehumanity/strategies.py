@@ -16,6 +16,10 @@ import time
 from .config import Config
 from .simulation import inverse_logloss_weights, log_loss
 
+# frozen in the spec below; kept as a constant so pipeline/reports reference
+# one value (session sh685652bf market-derived slate)
+STRATEGY_ID_MARKET_SLATE = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+
 
 def default_strategies(cfg: Config) -> list[dict]:
     # v2 (session arena/3210d634): standardized 1-unit tiers replace the v1
@@ -65,6 +69,45 @@ def default_strategies(cfg: Config) -> list[dict]:
          "market_kinds": ["weather_threshold"],
          "thresholds": {"min_abs_dprice_usd": 0.10, "window_s": 900, **tiers},
          **base},
+        # SH-STRAT-005 (session sh685652bf, frozen BEFORE its first bet): the
+        # market-derived slate. Its provenance rule is deliberately different
+        # from SH-STRAT-001's, because its inputs are different: there is no
+        # official schedule or injury feed behind a ticker-derived event, so
+        # instead of pretending the sports gates apply, the spec freezes (a) a
+        # hashed kalshi_demo batch requirement, (b) hashed + timed non-synthetic
+        # team ratings, (c) neutral-venue pricing, and (d) its own ten gates.
+        # It is NOT a relaxation of the sports profile: a SEED_SYNTHETIC market
+        # fails here too (no demo batch), and the sports path still refuses
+        # anything that is not stats.nba.com-verified.
+        {"strategy_id": STRATEGY_ID_MARKET_SLATE,
+         "signal": ("Full-game Monte Carlo of the margin from stored team ratings (estimator A) "
+                    "vs the same demo event's opposite-leg executable quote (estimator B); "
+                    "disagreement published as the headline; signal priced on the ASK, never the mid"),
+         "universe": ["NBA", "NFL", "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football"],
+         "market_kinds": ["moneyline_market_slate"],
+         "provenance": ("market row must match a hashed kalshi_demo ingestion batch AND both clubs must "
+                        "have non-synthetic team_stats rows carrying payload_sha256 + retrieved_at with a "
+                        "matching ingestion batch; club codes come from the sourced payload, never a "
+                        "hand-written map; games.source='kalshi_demo_event_ticker' is neutral-venue"),
+         "venue": ("home side is NOT derivable from market data, so HCA is pinned to 0 points "
+                   "(cfg-pinned measured HCA is not applied); a venue-aware variant requires a new, "
+                   "separately frozen strategy id once an official schedule feed is verified"),
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd,
+                        "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "max_market_spread_usd": cfg.max_market_spread_usd,
+                        "min_market_open_interest": cfg.min_market_open_interest,
+                        "max_event_exposure_fraction": cfg.max_event_exposure_fraction,
+                        "sla_market_h": cfg.sla_market_h, "sla_stats_h": cfg.sla_stats_h,
+                        **tiers},
+         "gates": ("ten market-profile gates (validation.evaluate_market_gates): FRESHNESS, PROVENANCE*, "
+                   "EDGE_VS_MARKET, EDGE_EV, AGREEMENT, SAMPLE_MC, LIQUIDITY, EVENT_INTEGRITY, "
+                   "CONCENTRATION, RISK_LIMITS*; >=75% of ten AND both hard gates (*) required"),
+         "settlement": ("same rule as base, plus: a slate position whose event closes without a verified "
+                        "official final is exited by the pre-registered exit ladder from live demo prices "
+                        "(TAKE_PROFIT at price >= $0.90 / HARD_STOP at <= 50% of entry) and the unresolved "
+                        "settlement is logged, never back-filled from a guessed outcome"),
+         "account": "Kalshi DEMO only"},
     ]
 
 

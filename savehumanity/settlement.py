@@ -12,9 +12,11 @@ from .ledger import append_entry
 def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
     """Settle every open trade whose game has a verified final."""
     now_ts = time.time() if now_ts is None else now_ts
+    from .db import OPEN_TRADE_STATUSES, open_status_sql
     open_trades = conn.execute(
         "SELECT t.*, m.game_id AS m_game_id, m.market_kind, m.side_team, m.line AS market_line FROM trades t "
-        "JOIN markets m ON m.ticker=t.ticker WHERE t.status IN ('open','resting','filled')").fetchall()
+        "JOIN markets m ON m.ticker=t.ticker WHERE " + open_status_sql("t.status"),
+        OPEN_TRADE_STATUSES).fetchall()
     # trades without a linked market row (props) settle via signals.game_id
     settled = []
     for t in open_trades:

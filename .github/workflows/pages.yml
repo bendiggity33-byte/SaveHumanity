@@ -9,8 +9,13 @@ permissions:
   pages: write
   id-token: write
 concurrency:
+  # cancel-in-progress was true: with several agents pushing docs/ within the
+  # same minute, every deploy was cancelled inside ~1s and GitHub Pages never
+  # received a build (observed 2026-12-25: runs 51866591046 and 51864689164 both
+  # 'cancelled' after 1s on main). Queue instead, so the last writer still
+  # publishes; the job itself is ~20s.
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest

@@ -134,7 +134,14 @@ def test_gate_counterfactual_only_credits_legitimate_repairs(tmp_path):
     conn.commit()
     cf = gate_counterfactual(conn, cfg)
     by_gate = {r["gate"]: r["unlockable"] for r in cf["repairs"]}
-    assert by_gate["PROVENANCE"] == 1, "repairing the hard provenance gate should unlock this signal"
+    # Hard gates are reported as blocks, never offered as repairs.
+    assert "PROVENANCE" not in by_gate and "RISK_LIMITS" not in by_gate, \
+        "a hard gate must never appear as a repair candidate"
+    assert cf["hard_gate_failures"]["PROVENANCE"] == 1
+    assert cf["hard_gate_failures"]["RISK_LIMITS"] == 0
     assert by_gate["EDGE_EV"] == 0, "patching an edge gate alone must not unlock while PROVENANCE fails"
+    combos = {c["repair"]: c["unlockable"] for c in cf["combos"]}
+    assert combos["PROVENANCE + EDGE_EV"] == 1, \
+        "repairing provenance (ingestion) plus the edge gate should clear 9/10 with both hard gates"
     assert all("RISK_LIMITS" not in c["repair"] for c in cf["combos"]), \
         "a hard safety gate must never be patched in a scenario"

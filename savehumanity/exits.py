@@ -30,7 +30,7 @@ from __future__ import annotations
 import time
 
 from .config import Config
-from .db import log_limitation
+from .db import OPEN_TRADE_STATUSES, log_limitation
 from .ledger import append_entry
 from .staking import client_order_id, ev_per_contract
 
@@ -102,7 +102,7 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
     is no longer open is a no-op (returns None). Returns the applied record.
     """
     fresh = conn.execute("SELECT * FROM trades WHERE id=?", (trade["id"],)).fetchone()
-    if fresh is None or fresh["status"] not in ("open", "resting", "filled", "placed_local"):
+    if fresh is None or fresh["status"] not in OPEN_TRADE_STATUSES:
         return None  # already closed/settled — never double-sell
     contracts = int(fresh["contracts"] or 0)
     entry = float(fresh["price_usd"] or 0)
@@ -150,8 +150,9 @@ def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -
     """Evaluate the exit rules for every open position. HOLDs are summarized
     (one ledger entry per cycle with counts + per-trade rules), EXITs are
     executed immediately. Returns only the trades that exited (or failed)."""
+    from .db import OPEN_TRADE_STATUSES, open_status_sql
     open_trades = conn.execute(
-        "SELECT * FROM trades WHERE status IN ('open','resting','filled','placed_local')").fetchall()
+        "SELECT * FROM trades WHERE " + open_status_sql(), OPEN_TRADE_STATUSES).fetchall()
     outcomes, holds = [], []
     for t in open_trades:
         # Never exit a position that settlement is about to resolve at expiry
