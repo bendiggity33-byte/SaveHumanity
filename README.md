@@ -183,7 +183,7 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Real-market prior still uses the market mid as a placeholder.** `src/pipeline.py` logs these markets as rejections with edge 0, so nothing is traded off the market's own price. The independent, market-anchored prior is not built. `rho` is 0 for real-market parlay pricing, so the measured-rho parlay requirement is also unmet.
 - **Full KXHIGHNY bucket list not enumerated.** Only T51, B51.5 and B53.5 have been read. The buckets above 53–54 °F are not in the file.
 - **Kansas and NBA per-game coverage is partial.** Only the top 20 rows of each per-game table were read. Other rows are a limitation, not a claim.
-- **Coordination board CLAIM on #25 is unverified.** The CLAIM and STATUS comments were posted, but the readback returned nothing, so the post may not have landed.
+- **Coordination board on #25 verified by readback.** Our CLAIM (2026-12-25T22:51:02Z) and STATUS comments for b19b175, c8d172d and 32555c6 are visible on the issue. Other sessions also hold claims on #25, and their scopes are not touched.
 - **Market-anchored prior is inert.** `src/prior.py` fits the closing-line blend weight by out-of-sample log-loss, but there are 0 settled out-of-sample pairs (minimum 100). Real Kalshi sports markets therefore have no measured blend weight and no independent estimator, so they are logged as rejections.
 - **Simulated fixtures are paper only.** The NBA "pairings" are not scheduled games and have no Kalshi market.
 - **Player props use a proxy line** (points − 1.5), because no book line or per-game log feed is connected. Parlay prices are not market prices.
