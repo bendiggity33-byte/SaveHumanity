@@ -107,27 +107,40 @@ def main() -> int:
 
     deadline = time.time() + args.minutes * 60
 
+    stats = {"snapshots": 0, "connects": 0, "last_error": ""}
+
     async def run() -> int:
-        count = 0
-        async for ws in websockets.connect(KALSHI_DEMO_WS, additional_headers=ws_auth_headers(client)):
-            await ws.send(json.dumps({"id": 1, "cmd": "subscribe", "params": {"channels": ["ticker"], "market_tickers": tickers[:50]}}))
-            while time.time() < deadline:
-                try:
-                    raw = await asyncio.wait_for(ws.recv(), timeout=max(5.0, deadline - time.time()))
-                except asyncio.TimeoutError:
-                    break
-                msg = json.loads(raw)
-                data = (msg.get("msg") or {})
-                if msg.get("type") == "ticker" and data.get("market_ticker") and data.get("price") is not None:
-                    _save_snapshot(data["market_ticker"], float(data["price"]) / 100.0)
-                    count += 1
-            break
-        return count
+        """Stay subscribed until the deadline. The server may close idle or
+        long sessions (observed: 1000 OK after ~10 min), so reconnect with a
+        short backoff instead of ending the cycle early."""
+        while time.time() < deadline:
+            try:
+                stats["connects"] += 1
+                async with websockets.connect(KALSHI_DEMO_WS, additional_headers=ws_auth_headers(client)) as ws:
+                    await ws.send(json.dumps({"id": 1, "cmd": "subscribe", "params": {"channels": ["ticker"], "market_tickers": tickers[:50]}}))
+                    while time.time() < deadline:
+                        try:
+                            raw = await asyncio.wait_for(ws.recv(), timeout=min(30.0, max(1.0, deadline - time.time())))
+                        except asyncio.TimeoutError:
+                            continue
+                        msg = json.loads(raw)
+                        data = (msg.get("msg") or {})
+                        if msg.get("type") == "ticker" and data.get("market_ticker") and data.get("price") is not None:
+                            _save_snapshot(data["market_ticker"], float(data["price"]) / 100.0)
+                            stats["snapshots"] += 1
+            except websockets.ConnectionClosed as exc:
+                stats["last_error"] = f"ConnectionClosed: {exc}"[:300]
+                await asyncio.sleep(2.0)
+            except Exception as exc:  # handshake 401 etc.: record and stop
+                stats["last_error"] = f"{type(exc).__name__}: {exc}"[:300]
+                raise
+        return stats["snapshots"]
 
     try:
         count = asyncio.run(run())
     except Exception as exc:  # e.g. HTTP 401 on WebSocket handshake; keep the cycle alive
-        _emit({"status": "skipped", "reason": f"demo WebSocket failed: {type(exc).__name__}: {exc}"[:500], "ws_url": KALSHI_DEMO_WS})
+        _emit({"status": "skipped", "reason": f"demo WebSocket failed: {type(exc).__name__}: {exc}"[:500],
+               "ws_url": KALSHI_DEMO_WS, "snapshots_before_failure": stats["snapshots"], "connects": stats["connects"]})
         return 0
     series = _load("market_snapshots", {"series": {}}).get("series", {})
     jumps = detect_jumps(series)
@@ -136,7 +149,7 @@ def main() -> int:
     store["jumps"] = jumps
     store["updated_at"] = time.time()
     jump_path.write_text(json.dumps(store, indent=2))
-    _emit({"status": "ok", "snapshots": count, "markets": len(series), "jumps": len(jumps)})
+    _emit({"status": "ok", "snapshots": count, "connects": stats["connects"], "last_error": stats["last_error"], "markets": len(series), "jumps": len(jumps)})
     return 0
 
 
