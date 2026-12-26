@@ -19,6 +19,13 @@ from .simulation import inverse_logloss_weights, log_loss
 # frozen in the spec below; kept as a constant so pipeline/reports reference
 # one value (session sh685652bf market-derived slate)
 STRATEGY_ID_MARKET_SLATE = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+# v2 (session sh20e0bddf, frozen BEFORE its first bet — see spec in
+# default_strategies): v1's "estimator B" was the opposite leg's market quote,
+# so v1 disagreement measured edge-vs-market, not model uncertainty (11 of 12
+# v1 BET signals failed AGREEMENT precisely because their edge was large).
+# v2 estimator B is independent of the market (win-rate logistic). v1 remains
+# frozen as audit history; no new signal is emitted under v1.
+STRATEGY_ID_MARKET_SLATE_V2 = "SH-STRAT-005-market-slate-neutral-fullgame-v2"
 
 
 def default_strategies(cfg: Config) -> list[dict]:
@@ -107,6 +114,58 @@ def default_strategies(cfg: Config) -> list[dict]:
                         "official final is exited by the pre-registered exit ladder from live demo prices "
                         "(TAKE_PROFIT at price >= $0.90 / HARD_STOP at <= 50% of entry) and the unresolved "
                         "settlement is logged, never back-filled from a guessed outcome"),
+         "account": "Kalshi DEMO only"},
+        # SH-STRAT-005 v2 (session sh20e0bddf): same universe/provenance/venue
+        # as v1; the changes are (1) estimator B independent of the market,
+        # (2) margin sigma = MARGIN_SD (v1 used sd*sqrt(2), inconsistent with
+        # estimators.py/simulation.py), (3) exits v3 (penny guard + unfilled
+        # deferral). Frozen before the first v2 signal is emitted.
+        {"strategy_id": STRATEGY_ID_MARKET_SLATE_V2,
+         "signal": ("Estimator A: Normal-margin Monte Carlo, exp_margin from stored team ratings, "
+                    "sigma = MARGIN_SD[league] (margin s.d.). Estimator B (independent of the market): "
+                    "win-rate logistic pB = 0.5 + 0.5*(wp_home - wp_away) with wins shrunk "
+                    "(wins+2)/(games+4). Headline confidence = |pA - pB|. Model prob = mean(pA, pB), "
+                    "then market-anchored blend with the opposite-leg quote (a prior, NOT an "
+                    "estimator); signal priced on the executable ASK"),
+         "universe": ["NBA", "NFL", "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football"],
+         "market_kinds": ["moneyline_market_slate"],
+         "provenance": ("market row must match a hashed kalshi_demo ingestion batch AND both clubs must "
+                        "have non-synthetic team_stats rows carrying payload_sha256 + retrieved_at with a "
+                        "matching ingestion batch; club codes come from the sourced payload, never a "
+                        "hand-written map; games.source='kalshi_demo_event_ticker' is neutral-venue"),
+         "venue": ("home side is NOT derivable from market data, so HCA is pinned to 0 points "
+                   "(cfg-pinned measured HCA is not applied); a venue-aware variant requires a new, "
+                   "separately frozen strategy id once an official schedule feed is verified"),
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd,
+                        "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "max_market_spread_usd": cfg.max_market_spread_usd,
+                        "min_market_open_interest": cfg.min_market_open_interest,
+                        "max_event_exposure_fraction": cfg.max_event_exposure_fraction,
+                        "sla_market_h": cfg.sla_market_h, "sla_stats_h": cfg.sla_stats_h,
+                        "margin_sigma": "MARGIN_SD[league] (not sd*sqrt(2))",
+                        "estimator_b": "win-rate logistic, shrinkage (wins+2)/(games+4); fat-tail margin fallback only if wins/games absent",
+                        **tiers},
+         "gates": ("ten market-profile gates (validation.evaluate_market_gates): FRESHNESS, PROVENANCE*, "
+                   "EDGE_VS_MARKET, EDGE_EV, AGREEMENT, SAMPLE_MC, LIQUIDITY, EVENT_INTEGRITY, "
+                   "CONCENTRATION, RISK_LIMITS*; >=75% of ten AND both hard gates (*) required. "
+                   "AGREEMENT now compares the two MODEL estimators (v1 compared model vs market, "
+                   "punishing large edges); edge-vs-market is gated separately by EDGE_VS_MARKET"),
+         "staking": ("standardized 1-unit confidence tiers: High 1.0u if disagreement<=0.03 & EV>=$0.05; "
+                     "Medium 0.5u if disagreement<=0.08 & EV>=$0.02; Low 0.25u if EV>0; else 0. "
+                     "1 unit = 1% of bankroll; Kelly logged as cross-check, never sizes"),
+         "exits": ("pre-registered exit rules v3 (exits.py), evaluated every cycle: HARD_STOP held-side "
+                   "price <=50% of entry AND adverse move >=$0.05 (penny-noise guard: a 1-cent adverse "
+                   "move on a $0.02 contract must not force exit); STOP_LOSS adverse >=$0.10; "
+                   "THESIS_INVALIDATED model EV<0 at current price; TAKE_PROFIT favorable >=$0.30 or "
+                   "held-side >=$0.90. Resting/unfilled orders are never blindly sold: the exit is "
+                   "deferred until an exchange fill is confirmed. First match wins; every decision "
+                   "logged with reasoning; re-entry must re-pass all gates"),
+         "settlement": ("verified official final only (games.verified=1, status=final); totals push = "
+                        "no settle; a slate position whose event closes without a verified official "
+                        "final is exited by the v3 ladder from live demo prices and the unresolved "
+                        "settlement is logged, never back-filled from a guessed outcome"),
+         "supersedes": STRATEGY_ID_MARKET_SLATE,
          "account": "Kalshi DEMO only"},
     ]
 

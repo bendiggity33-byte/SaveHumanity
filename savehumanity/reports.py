@@ -33,7 +33,22 @@ def _header(title: str, conn) -> str:
     srcs = [r["source"] for r in rows(conn, "SELECT DISTINCT source FROM games")]
     synth = any("SEED" in str(s) for s in srcs)
     stamp = time.strftime("%Y-%m-%d %H:%M:%SZ", time.gmtime())
-    flag = "\n> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.\n" if synth else ""
+    # Per-source labelling (fix, session sh20e0bddf): the old banner labelled
+    # the WHOLE report "SYNTHETIC SEED" whenever any seed game existed in the
+    # DB — including after real kalshi_demo trades were placed, mislabelling
+    # demo trades as fictional. Seed rows still fail provenance by design;
+    # demo rows are labelled demo. Both statements are now printed precisely.
+    n_demo_trades = conn.execute(
+        "SELECT COUNT(*) FROM trades WHERE source='kalshi_demo'").fetchone()[0]
+    if synth and n_demo_trades:
+        flag = (f"\n> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional "
+                f"(projections only; seed rows never authorize orders). "
+                f"**{n_demo_trades} demo trade(s) are `kalshi_demo`-sourced** and are identified "
+                f"by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).\n")
+    elif synth:
+        flag = "\n> **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.\n"
+    else:
+        flag = ""
     return f"# {title}\n\n_Generated {stamp} UTC. Source labels in DB: {srcs}._\n{flag}\n"
 
 
@@ -42,23 +57,41 @@ def _trade_stats(conn):
     cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
     pnl = sum(t["pnl_usd"] or 0 for t in settled)
     wins = sum(1 for t in settled if t["outcome"] == "win")
-    return {"settled": len(settled), "cost": cost, "pnl": pnl,
-            "roi_pct": (pnl / cost * 100 if cost else 0.0),
-            "win_rate": (wins / len(settled) if settled else 0.0),
-            "open": conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
-                                 OPEN_TRADE_STATUSES).fetchone()[0]}
+    stats = {"settled": len(settled), "cost": cost, "pnl": pnl,
+             "roi_pct": (pnl / cost * 100 if cost else 0.0),
+             "win_rate": (wins / len(settled) if settled else 0.0),
+             "open": conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
+                                  OPEN_TRADE_STATUSES).fetchone()[0]}
+    # Realized = settled + closed-by-exit (fix, session sh20e0bddf): an exited
+    # trade's PnL is realized cash, but the old summary counted settled only,
+    # so the first demo exit (-$1.25) vanished from every headline number.
+    realized = rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed') AND pnl_usd IS NOT NULL")
+    r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
+    r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
+    stats.update({
+        "exited": sum(1 for t in realized if t["status"] == "closed"),
+        "realized_n": len(realized), "realized_cost": r_cost, "realized_pnl": r_pnl,
+        "realized_roi_pct": (r_pnl / r_cost * 100 if r_cost else 0.0),
+    })
+    return stats
 
 
 def _category_ranking(conn):
     agg = {}
-    for t in rows(conn, "SELECT * FROM trades WHERE status='settled'"):
-        a = agg.setdefault(t["category"] or "Other", {"n": 0, "wins": 0, "pnl": 0.0, "cost": 0.0})
+    # Realized trades only (settled at expiry OR closed by a pre-registered
+    # exit) — both are realized cash; exited trades keep outcome=None and are
+    # counted in n/exited, never as wins (fix, session sh20e0bddf).
+    for t in rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed')"):
+        a = agg.setdefault(t["category"] or "Other",
+                           {"n": 0, "wins": 0, "exited": 0, "pnl": 0.0, "cost": 0.0})
         a["n"] += 1
         a["wins"] += 1 if t["outcome"] == "win" else 0
+        a["exited"] += 1 if t["status"] == "closed" else 0
         a["pnl"] += t["pnl_usd"] or 0
         a["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
     out = [{"category": k, **v, "roi_pct": (v["pnl"] / v["cost"] * 100 if v["cost"] else 0.0),
-            "win_rate": (v["wins"] / v["n"] if v["n"] else 0.0),
+            # win rate is over SETTLED trades only; exits are not wins/losses
+            "win_rate": (v["wins"] / (v["n"] - v["exited"]) if (v["n"] - v["exited"]) else 0.0),
             "reliable": "yes" if v["n"] >= 5 else "NO — small n, do not trust"}
            for k, v in agg.items()]
     return sorted(out, key=lambda x: -x["roi_pct"])
@@ -135,10 +168,13 @@ def _trade_report(conn, cfg):
     lines = [_header("TRADE ANALYSIS & STRATEGY RESEARCH", conn)]
     lines.append("## Portfolio summary (Kalshi DEMO)\n")
     lines.append(_md_table(["Metric", "Value"], [
-        ["Settled trades", stats["settled"]], ["Open trades", stats["open"]],
+        ["Settled trades", stats["settled"]], ["Exited early (closed)", stats.get("exited", 0)],
+        ["Open trades", stats["open"]],
         ["Cost basis settled ($)", round(stats["cost"], 2)],
-        ["Realized PnL ($)", round(stats["pnl"], 2)],
+        ["Realized PnL — settled only ($)", round(stats["pnl"], 2)],
+        ["Realized PnL — settled + exited ($)", round(stats.get("realized_pnl", stats["pnl"]), 2)],
         ["ROI on settled cost (%)", round(stats["roi_pct"], 2)],
+        ["ROI on realized cost (%)", round(stats.get("realized_roi_pct", 0.0), 2)],
         ["Win rate", round(stats["win_rate"], 3)],
         ["Bankroll baseline ($)", cfg.bankroll_usd],
         ["1 unit ($)", cfg.unit_usd],
@@ -177,10 +213,12 @@ def _trade_report(conn, cfg):
                            [[r["u"], r["c"]] for r in tier_rows]) if tier_rows else "No signals yet.\n")
     lines.append("\n## Exit discipline\n")
     lines.append("Pre-registered exit rules are evaluated for every open position every cycle "
-                 "(HARD_STOP <=50% of entry; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current "
+                 "(HARD_STOP <=50% of entry AND adverse >= $0.05 — v3 penny-noise guard, session "
+                 "sh20e0bddf; STOP_LOSS adverse >= $0.10; THESIS_INVALIDATED model EV<0 at current "
                  "price; TAKE_PROFIT gain >= $0.30 or price >= $0.90). First match wins; every exit carries "
-                 "reasoning and a hash-chained ledger entry. Positions on final+verified games are resolved by "
-                 "settlement at expiry value, never by the exiter.\n")
+                 "reasoning and a hash-chained ledger entry. Resting/unfilled orders are never blindly sold "
+                 "(exit deferred until an exchange fill is confirmed). Positions on final+verified games are "
+                 "resolved by settlement at expiry value, never by the exiter.\n")
     closed = rows(conn, "SELECT * FROM trades WHERE status='closed' ORDER BY id DESC LIMIT 100")
     lines.append(_md_table(["Trade", "Ticker", "Side", "Contracts", "Entry $", "Units", "Realized PnL $", "Exit reasoning"],
                            [[t["id"], t["ticker"], t["side"], t["contracts"], t["price_usd"], t["units"],
@@ -223,15 +261,18 @@ def _trade_report(conn, cfg):
 
 def _rankings_report(conn, cfg):
     lines = [_header("RANKINGS — BEST TRADES & BEST EVENT TYPES", conn)]
-    settled = rows(conn, "SELECT * FROM trades WHERE status='settled' ORDER BY pnl_usd DESC")
+    # Realized ranking: settled + exited (both are realized cash). Status is
+    # printed so an exit can never masquerade as a settlement win/loss.
+    settled = rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed') ORDER BY pnl_usd DESC")
     lines.append("## Best performing trades (by realized PnL)\n")
-    lines.append(_md_table(["#", "Ticker", "Category", "Contracts", "Entry $", "Outcome", "PnL $", "ROI %"],
-                           [[t["id"], t["ticker"], t["category"], t["contracts"], t["price_usd"], t["outcome"],
-                             t["pnl_usd"], round((t["pnl_usd"] / max((t["contracts"] or 1) * (t["price_usd"] or 1), 1e-9)) * 100, 1)]
+    lines.append(_md_table(["#", "Ticker", "Category", "Contracts", "Entry $", "Status", "Outcome", "PnL $", "ROI %"],
+                           [[t["id"], t["ticker"], t["category"], t["contracts"], t["price_usd"], t["status"],
+                             t["outcome"] or "— (exited)", t["pnl_usd"],
+                             round(((t["pnl_usd"] or 0) / max((t["contracts"] or 1) * (t["price_usd"] or 1), 1e-9)) * 100, 1)]
                             for t in settled]))
     lines.append("\n## Best performing event types (small-n flagged)\n")
-    lines.append(_md_table(["Event type", "Trades", "Wins", "Win rate", "PnL $", "ROI %", "Reliable (n>=5)?"],
-                           [[c["category"], c["n"], c["wins"], round(c["win_rate"], 3), round(c["pnl"], 2),
+    lines.append(_md_table(["Event type", "Realized trades", "Wins (settled)", "Exited", "Win rate (settled)", "PnL $", "ROI %", "Reliable (n>=5)?"],
+                           [[c["category"], c["n"], c["wins"], c.get("exited", 0), round(c["win_rate"], 3), round(c["pnl"], 2),
                              round(c["roi_pct"], 1), c["reliable"]] for c in _category_ranking(conn)]))
     lines.append("\n## Signal quality ranking (by EV at decision time)\n")
     sigs = rows(conn, "SELECT * FROM signals ORDER BY ev_per_contract DESC LIMIT 25")

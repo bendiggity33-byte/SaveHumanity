@@ -58,9 +58,19 @@ def evaluate_exit(*, entry_price: float, current_price: float,
                           (f"${ev_now:.3f}" if ev_now is not None else "n/a") + ")",
                 "adverse_usd": adverse, "gain_usd": gain, "ev_now": ev_now}
 
-    if current_price <= cfg.exit_hard_stop_fraction * entry_price:
+    # v3 penny guard (session sh20e0bddf): a <=50%-of-entry print on a cheap
+    # contract can be a single cent of noise (trade 1: $0.02->$0.01, adverse
+    # $0.01, realized -$1.25 on 125 contracts while EV_now was +$0.250). The
+    # percentage rule therefore also requires a minimum ABSOLUTE adverse move;
+    # below it the position falls through to the $-based rules below.
+    _min_adv = getattr(cfg, "exit_hard_stop_min_adverse_usd", 0.05)
+    penny_deferred = (current_price <= cfg.exit_hard_stop_fraction * entry_price
+                      and adverse < _min_adv)
+    if (current_price <= cfg.exit_hard_stop_fraction * entry_price
+            and adverse >= _min_adv):
         return exit_("HARD_STOP",
-                     f"held-side price <= {cfg.exit_hard_stop_fraction:.0%} of entry")
+                     f"held-side price <= {cfg.exit_hard_stop_fraction:.0%} of entry "
+                     f"and adverse move >= ${_min_adv:.2f} (penny-noise guard)")
     if adverse >= cfg.exit_stop_loss_usd:
         return exit_("STOP_LOSS",
                      f"adverse move >= ${cfg.exit_stop_loss_usd:.2f} sharp-move threshold")
@@ -73,7 +83,10 @@ def evaluate_exit(*, entry_price: float, current_price: float,
     return {"action": "HOLD", "rule": "HOLD",
             "reason": (f"HOLD: no exit rule triggered (entry=${entry_price:.2f} now=${current_price:.2f} "
                        f"adverse=${adverse:.2f} gain=${gain:.2f} EV_now=" +
-                       (f"${ev_now:.3f}" if ev_now is not None else "n/a") + ")"),
+                       (f"${ev_now:.3f}" if ev_now is not None else "n/a") + ")"
+                       + (f"; penny guard: price <=50% of entry but adverse ${adverse:.2f} < "
+                          f"${_min_adv:.2f} minimum — 1-cent noise must not force an exit"
+                          if penny_deferred else "")),
             "adverse_usd": adverse, "gain_usd": gain, "ev_now": ev_now}
 
 
@@ -104,6 +117,20 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
     fresh = conn.execute("SELECT * FROM trades WHERE id=?", (trade["id"],)).fetchone()
     if fresh is None or fresh["status"] not in OPEN_TRADE_STATUSES:
         return None  # already closed/settled — never double-sell
+    # v3 unfilled-order guard (session sh20e0bddf): a 'resting' order is
+    # accepted-but-unfilled on Kalshi — there are no contracts to sell yet.
+    # Blindly SELLing it produced HTTP 403s against the demo account (see
+    # limitations_log, trade 2) and no position change. Defer instead: keep
+    # the trade open, log the deferral, and let refresh_open_order_statuses()
+    # (called each cycle) promote it once the exchange reports a fill.
+    if (fresh["status"] or "") == "resting" and mode == "live" and client is not None:
+        append_entry(conn, "exit_deferred_unfilled",
+                     {"trade_id": fresh["id"], "ticker": fresh["ticker"],
+                      "rule": decision["rule"], "kalshi_order_id": fresh["kalshi_order_id"],
+                      "reason": "order still resting/unfilled; no contracts held to sell"})
+        return {"trade_id": fresh["id"], "action": "EXIT_DEFERRED_UNFILLED",
+                "rule": decision["rule"],
+                "reason": "resting order unfilled; sell deferred until a fill is confirmed"}
     contracts = int(fresh["contracts"] or 0)
     entry = float(fresh["price_usd"] or 0)
     exit_coid = client_order_id(fresh["strategy_id"] or "SH-EXIT",
@@ -146,11 +173,53 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
             "exit_client_order_id": exit_coid, "kalshi_order_id": kalshi_oid}
 
 
+def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> list[dict]:
+    """Promote resting orders the demo exchange reports as executed.
+
+    Defensive by design: ``get_orders`` shapes/status names are taken from
+    the client already in repo use; any failure leaves DB status untouched
+    and is logged once per call. Returns the trades whose status changed.
+    A resting buy that never fills is resolved by expiry/settlement handling,
+    never by a blind SELL (see apply_exit v3 guard).
+    """
+    if client is None or mode != "live" or not hasattr(client, "get_orders"):
+        return []
+    changed = []
+    try:
+        payload = client.get_orders(status="executed") or {}
+    except Exception as e:  # noqa: BLE001 - refresh must never break the cycle
+        log_limitation(conn, "exits", f"order-status refresh failed: {e}",
+                       "resting trades keep their DB status this cycle; sells stay deferred",
+                       "check demo get_orders status names in Actions logs", status="open")
+        return []
+    orders = payload.get("orders") if isinstance(payload, dict) else []
+    by_id = {}
+    for o in orders or []:
+        oid = o.get("order_id") if isinstance(o, dict) else None
+        if oid:
+            by_id[oid] = o
+    if not by_id:
+        return []
+    for t in conn.execute("SELECT * FROM trades WHERE status='resting' AND kalshi_order_id IS NOT NULL").fetchall():
+        if t["kalshi_order_id"] in by_id:
+            conn.execute("UPDATE trades SET status='executed' WHERE id=?", (t["id"],))
+            changed.append({"trade_id": t["id"], "ticker": t["ticker"],
+                            "from": "resting", "to": "executed"})
+    if changed:
+        conn.commit()
+        append_entry(conn, "order_status_refresh", {"promoted": changed})
+    return changed
+
+
 def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -> list[dict]:
     """Evaluate the exit rules for every open position. HOLDs are summarized
     (one ledger entry per cycle with counts + per-trade rules), EXITs are
     executed immediately. Returns only the trades that exited (or failed)."""
     from .db import OPEN_TRADE_STATUSES, open_status_sql
+    try:
+        refresh_open_order_statuses(conn, client=client, mode=mode)
+    except Exception:  # noqa: BLE001 - refresh is best-effort; evaluation continues
+        pass
     open_trades = conn.execute(
         "SELECT * FROM trades WHERE " + open_status_sql(), OPEN_TRADE_STATUSES).fetchall()
     outcomes, holds = [], []

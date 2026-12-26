@@ -50,11 +50,46 @@ def _page(title, body, surface=None, extra_banner=""):
             f"<nav>{nav}</nav></header><main>{banner}{extra_banner}{body}</main></body></html>")
 
 
+def _sparkline_svg(conn, ticker, width=140, height=36, max_points=60):
+    """Inline SVG price-vs-time sparkline for one ticker (no JS deps).
+
+    Uses the last ``max_points`` price ticks (yes_mid, else last_price).
+    Returns an escaped-free SVG string (values are numeric DB floats), or
+    an em-dash when no usable ticks exist. Presentation only — the gated
+    numbers in the adjacent columns remain the decision record.
+    """
+    try:
+        ticks = rows(conn, "SELECT yes_mid, last_price FROM price_ticks WHERE ticker=? "
+                           "ORDER BY ts DESC LIMIT ?", (ticker, max_points))
+    except Exception:
+        return "—"
+    pts = []
+    for t in reversed(ticks):
+        v = t["yes_mid"] if t["yes_mid"] is not None else t["last_price"]
+        if v is not None:
+            pts.append(float(v))
+    if len(pts) < 2:
+        return "—"
+    lo, hi = min(pts), max(pts)
+    span = (hi - lo) or 0.01
+    coords = " ".join(f"{i * width / (len(pts) - 1):.1f},{height - 2 - (p - lo) / span * (height - 4):.1f}"
+                      for i, p in enumerate(pts))
+    return (f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+            f'style="background:#161b22;border:1px solid #30363d;border-radius:4px" '
+            f'aria-label="price vs time {html.escape(str(ticker))}">'
+            f'<polyline fill="none" stroke="#58a6ff" stroke-width="1.5" points="{coords}"/></svg>')
+
+
 def _table(headers, data):
     if not data:
         return "<p><em>No rows.</em></p>"
     th = "".join(f"<th>{html.escape(str(h))}</th>" for h in headers)
-    trs = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in data)
+    # Cells built by this module's own helpers (inline SVG sparklines, numeric
+    # content only) are inserted raw; everything else is escaped.
+    def _cell(c):
+        s = str(c)
+        return s if s.startswith("<svg") else html.escape(s)
+    trs = "".join("<tr>" + "".join(f"<td>{_cell(c)}</td>" for c in r) + "</tr>" for r in data)
     return f"<table><tr>{th}</tr>{trs}</table>"
 
 
@@ -95,13 +130,21 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
 
     # trades page = main focus: reuse report logic in miniature
     settled = [t for t in trades if t["status"] == "settled"]
+    exited = [t for t in trades if t["status"] == "closed"]
+    realized = settled + exited  # both are realized cash (fix sh20e0bddf)
     pnl = sum(t["pnl_usd"] or 0 for t in settled)
+    r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
     cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
+    r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
     body = "<h1>Trade Analysis (main focus)</h1>"
-    body += f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · ROI {(pnl/cost*100 if cost else 0):.1f}% · Open: {len(trades)-len(settled)}</p>"
-    body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $"],
-                   [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
-                     t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"] for t in trades])
+    body += (f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · Exited: {len(exited)} · "
+             f"Realized (settled+exited): ${r_pnl:.2f} · Realized ROI {(r_pnl/r_cost*100 if r_cost else 0):.1f}% · "
+             f"Open/resting: {len(trades)-len(realized)}</p>")
+    body += _table(["ID", "Ticker", "Price vs time", "Entry reasoning", "Exit reasoning", "Status", "Outcome", "PnL $"],
+                   [[t["id"], t["ticker"], _sparkline_svg(conn, t["ticker"]),
+                     (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
+                     t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—"]
+                    for t in trades])
     body += "<p>Full report: <code>reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md</code> (rankings, correlations, lessons, weather).</p>"
     written["trades.html"] = _page("Trade Analysis", body)
 
