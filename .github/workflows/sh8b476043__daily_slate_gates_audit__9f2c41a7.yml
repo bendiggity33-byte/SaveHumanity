@@ -1,0 +1,47 @@
+# Session arena/8b476043 — isolated read-only research pack.
+# Deliberately NOT a canonical cycle: no orders, no commit-back, no secrets.
+# Consolidation of the ~50 accumulated workflows is issue #71 (other owner).
+name: sh8b476043 slate/gates audit (read-only)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays 14:00 UTC — after weekend settlement windows, refresh the
+    # gate/staking/time-price audit from the committed DB snapshot.
+    - cron: "0 14 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -q -r requirements.txt
+      - name: Session tests
+        run: python -m pytest tests/test_sh8b476043_gates_slate_timeprice.py -q
+      - name: Read-only Kalshi demo reachability probe (unauthenticated, no keys, no orders)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          url = "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1"
+          try:
+              with urllib.request.urlopen(url, timeout=20) as r:
+                  print("demo markets reachable:", r.status)
+          except Exception as e:
+              print("demo unreachable from runner (logged, continuing):", type(e).__name__, e)
+          PY
+      - name: Build read-only audit artifacts from committed DB
+        run: python -m sh_8b476043 --db data/savehumanity.db --skip-probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sh8b476043-audit-${{ github.run_id }}
+          path: sh_8b476043/artifacts__sh8b476043/
+          if-no-files-found: error
