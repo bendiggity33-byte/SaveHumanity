@@ -45,6 +45,11 @@ divergence governance finding, rankings, and open questions for the owner.
 - The slate's mean gate fraction is 0.748 (just below the 0.75 hard bar) — 13/27 gate-allowed;
   the median gate fraction is too close to the bar to distinguish confident trades.
 
+## Extension (2026-12-26, same session)
+- v1 integer ladder vs v2 standardized ladder per event (mean 1.81 -> 0.157 across the slate; v1 max 5, v2 hard cap 1.0).
+- Hard-gate counterfactual: 13 -> 9 TRADE decisions if EV<=0 were a hard no-trade; flipped events carry 0.00 units under the standardized ladder (audit-trail flag, not staked-exposure change).
+- 15/15 unit tests pass (ephemeral venv).
+
 ## Files touched (all session-scoped; no shared outputs modified)
 - sh_5d218550__staking_standardization.py (analysis script)
 - reports/sh_5d218550__staking_standardization.md (main report)
