@@ -50,3 +50,13 @@ project scope is available, coordination runs on **Issues** with these labels:
 | ID | Task | Status | Owner | Files |
 |----|------|--------|-------|-------|
 | T-e7bad6cb | Deep analysis: calibration, gate ablation, ROI rankings, 1-unit staking standardization, real-tick time-price, every-trade report, dashboard, demo markets snapshot, auth-first workflow, tests, registry fix | done | arena/e7bad6cb-savehumanity | src/sh_e7bad6cb__deep_analysis.py, reports/sh_e7bad6cb__*, dashboard/sh_e7bad6cb__*, data/sh_e7bad6cb__*, tests/sh_e7bad6cb__*, .github/workflows/sh_e7bad6cb__daily_cycle.yml |
+
+## Session arena/c57367ad-savehumanity (sh_c57367ad, 2026-12-26)
+| Field | Value |
+|---|---|
+| Issue | self-claimed in-repo (no `status:in-progress` conflict found for c57367ad scope) |
+| Session | arena/c57367ad-savehumanity (sh_c57367ad) |
+| Scope | Max-execution engine: 10-gate >=8/10 session rule (hard G02+G10), 1-unit tiers, walk-forward replays on 240k-row demo archive, calibration, parlay copula-vs-naive, preregistration + tamper-evident ledger, split dashboard, Actions auth-first cycle |
+| Files | `savehumanity/maxexec_c57367ad.py`, `tests/test_maxexec_c57367ad.py`, `.github/workflows/sh_c57367ad_daily_cycle.yml`, `strategies/prereg_sh_c57367ad_sim_edge_1unit.json`, `data/sh_c57367ad_{ledger.jsonl,trades.jsonl,run_summary.json}`, `reports/sh_c57367ad_*.md`, `dashboard/sh_c57367ad_index.html`, `docs/sh_c57367ad_LIMITATIONS_AND_FLAGGED_REVIEW.md` |
+| Dependencies | Canonical `savehumanity/{gates,staking,estimators,simulation,config,kalshi_client,signing}.py` (read-only reuse, untouched) |
+| Status | needs-review on PR; live demo POSTs pending owner secrets (`KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`) — logged, not blocking research |
