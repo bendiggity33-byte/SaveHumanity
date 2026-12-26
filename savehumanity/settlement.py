@@ -9,6 +9,32 @@ import time
 from .ledger import append_entry
 
 
+def was_order_sent(trade) -> bool:
+    """Settle-only-if-sent (#109, defense in depth).
+
+    The canonical pipeline inserts a live trade row only AFTER the demo
+    exchange returns an order_id, so a ``source='kalshi_demo'`` row that
+    still has a purely-local status (``placed_local``/``placed``) and no
+    ``kalshi_order_id`` never reached the exchange — settling it would
+    book fictitious P&L exactly as in the legacy 3,000-contract defect.
+    Mock/offline rows (``source='mock_kalshi_demo'``) are exempt: the mock
+    transport IS their exchange. Rows with an exchange status
+    (resting/accepted/filled/...) and no stored id are treated as sent —
+    their status could only have been written from an exchange answer.
+    The blocked signature is therefore precise: live source + local-only
+    status + no order id + ``placed_at IS NULL`` (the pipeline always
+    stamps placed_at before attempting an order, so such a row could
+    only come from a hand/legacy insert that bypassed order placement).
+    """
+    if str(trade["source"] or "") != "kalshi_demo":
+        return True
+    if trade["kalshi_order_id"]:
+        return True
+    if str(trade["status"] or "") not in ("placed_local", "placed", ""):
+        return True
+    return trade["placed_at"] is not None
+
+
 def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
     """Settle every open trade whose game has a verified final."""
     now_ts = time.time() if now_ts is None else now_ts
@@ -20,6 +46,19 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
     # trades without a linked market row (props) settle via signals.game_id
     settled = []
     for t in open_trades:
+        if not was_order_sent(t):
+            # Never settle an order that was never sent (#109). Log once
+            # per ticker so repeated cycles don't spam the limitations log.
+            from .db import log_limitation
+            issue = f"trade {t['id']} {t['ticker']}: kalshi_demo row settled-blocked — order never sent (no kalshi_order_id, local status)"
+            already = conn.execute(
+                "SELECT 1 FROM limitations_log WHERE area='settlement' AND issue=? LIMIT 1",
+                (issue,)).fetchone()
+            if not already:
+                log_limitation(conn, "settlement", issue,
+                               "trade excluded from settlement/P&L until a sent order exists",
+                               "investigate pipeline insert path; live rows must carry kalshi_order_id", status="open")
+            continue
         game_id = t["m_game_id"]
         if not game_id and t["signal_id"]:
             s = conn.execute("SELECT game_id FROM signals WHERE id=?", (t["signal_id"],)).fetchone()

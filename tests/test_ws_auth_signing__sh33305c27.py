@@ -37,3 +37,15 @@ def test_ws_handshake_signs_bare_ws_path():
     (_, method, path), = client.messages
     assert method == "GET"
     assert path == "/trade-api/ws/v2"
+
+
+def test_ticker_price_uses_current_dollar_schema():
+    """Official schema: price_dollars / yes_bid_dollars / yes_ask_dollars are
+    dollar strings (docs.kalshi.com/websockets/market-ticker). The legacy integer
+    `price` field alone must not drop frames silently."""
+    mod = _load_tracker()
+    assert mod.ticker_price_dollars({"price_dollars": "0.4800"}) == 0.48
+    assert mod.ticker_price_dollars(
+        {"price_dollars": None, "yes_bid_dollars": "0.45", "yes_ask_dollars": "0.53"}) == 0.49
+    assert mod.ticker_price_dollars({"price": 42}) == 0.42
+    assert mod.ticker_price_dollars({}) is None

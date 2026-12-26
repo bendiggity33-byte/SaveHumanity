@@ -1,13 +1,31 @@
-team,lat,lon,venue_note,status
-Aurora Aces,41.8781,-87.6298,city-center provisional (Chicago IL area),PROVISIONAL_VERIFY
-Bay City Mariners,37.7749,-122.4194,city-center provisional (San Francisco CA area),PROVISIONAL_VERIFY
-Capital Comets,38.9072,-77.0369,city-center provisional (Washington DC area),PROVISIONAL_VERIFY
-Desert Vipers,33.4484,-112.0740,city-center provisional (Phoenix AZ area),PROVISIONAL_VERIFY
-Empire Statesmen,40.7128,-74.0060,city-center provisional (New York NY area),PROVISIONAL_VERIFY
-Great Lakes Whitecaps,41.4993,-81.6944,city-center provisional (Cleveland OH area),PROVISIONAL_VERIFY
-Harbor City Tides,47.6062,-122.3321,city-center provisional (Seattle WA area),PROVISIONAL_VERIFY
-Lakeside Otters,44.9778,-93.2650,city-center provisional (Minneapolis MN area),PROVISIONAL_VERIFY
-Mountain Lions,39.7392,-104.9903,city-center provisional (Denver CO area),PROVISIONAL_VERIFY
-Pacific Current,32.7157,-117.1611,city-center provisional (San Diego CA area),PROVISIONAL_VERIFY
-River City Racers,29.7604,-95.3698,city-center provisional (Houston TX area),PROVISIONAL_VERIFY
-Summit Peaks,40.7608,-111.8910,city-center provisional (Salt Lake City UT area),PROVISIONAL_VERIFY
+team,abbr,lat,lon,arena,source_url,status
+Atlanta Hawks,ATL,33.757,-84.396,State Farm Arena,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Boston Celtics,BOS,42.366,-71.062,TD Garden,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Brooklyn Nets,BKN,40.683,-73.978,Barclays Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Charlotte Hornets,CHA,35.224,-80.839,Spectrum Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Chicago Bulls,CHI,41.881,-87.674,United Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Cleveland Cavaliers,CLE,41.496,-81.688,Rocket Arena,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Dallas Mavericks,DAL,32.79,-96.81,American Airlines Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Denver Nuggets,DEN,39.748,-105.007,Ball Arena,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Detroit Pistons,DET,42.333,-83.055,Little Caesars Arena,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Golden State Warriors,GSW,37.768,-122.387,Chase Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Houston Rockets,HOU,29.75083,-95.36222,Toyota Center,https://en.wikipedia.org/wiki/Toyota_Center,VERIFIED_WIKIPEDIA_2026-12-26
+Indiana Pacers,IND,39.76389,-86.15556,Gainbridge Fieldhouse,https://en.wikipedia.org/wiki/Gainbridge_Fieldhouse,VERIFIED_WIKIPEDIA_2026-12-26
+LA Clippers,LAC,33.9451,-118.3431,Intuit Dome,https://en.wikipedia.org/wiki/Intuit_Dome,VERIFIED_WIKIPEDIA_2026-12-26
+Los Angeles Lakers,LAL,34.043,-118.267,Crypto.com Arena,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Memphis Grizzlies,MEM,35.138,-90.051,FedExForum,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Miami Heat,MIA,25.781,-80.188,Kaseya Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Milwaukee Bucks,MIL,43.045,-87.917,Fiserv Forum,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Minnesota Timberwolves,MIN,44.97944,-93.27611,Target Center,https://en.wikipedia.org/wiki/Target_Center,VERIFIED_WIKIPEDIA_2026-12-26
+New Orleans Pelicans,NOP,29.94889,-90.08194,Smoothie King Center,https://en.wikipedia.org/wiki/Smoothie_King_Center,VERIFIED_WIKIPEDIA_2026-12-26
+New York Knicks,NYK,40.75,-73.993,Madison Square Garden,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Oklahoma City Thunder,OKC,35.463,-97.515,Paycom Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Orlando Magic,ORL,28.53917,-81.38361,Kia Center,https://en.wikipedia.org/wiki/Kia_Center,VERIFIED_WIKIPEDIA_2026-12-26
+Philadelphia 76ers,PHI,39.90111,-75.17194,Wells Fargo Center,https://en.wikipedia.org/wiki/Xfinity_Mobile_Arena,VERIFIED_WIKIPEDIA_2026-12-26
+Phoenix Suns,PHX,33.445,-112.071,Mortgage Matchup Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Portland Trail Blazers,POR,45.53167,-122.66667,Moda Center,https://en.wikipedia.org/wiki/Moda_Center,VERIFIED_WIKIPEDIA_2026-12-26
+Sacramento Kings,SAC,38.58,-121.499,Golden 1 Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+San Antonio Spurs,SAS,29.427,-98.438,Frost Bank Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Toronto Raptors,TOR,43.643,-79.379,Scotiabank Arena,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Utah Jazz,UTA,40.768,-111.901,Delta Center,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25
+Washington Wizards,WAS,38.898,-77.02,Capital One Arena,https://en.wikipedia.org/wiki/List_of_NBA_arenas,UNVERIFIED_ROUNDED_COMPILED_2025-12-25

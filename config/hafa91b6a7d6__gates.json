@@ -1,58 +1,61 @@
 {
-  "_provenance": {
-    "note": "The ten validation gates per event. A trade is allowed at >= 75% pass (8 of 10)."
-  },
+  "schema_version": 2,
+  "canonical_module": "savehumanity.validation",
   "threshold": 0.75,
-  "gates": [
-    {
-      "n": 1,
-      "name": "data_freshness_provenance",
-      "protects_against": "stale or unofficial inputs"
+  "decision_rule": "Exactly 10 distinct canonical weighted gates in an executable profile; pass_fraction >= 0.75; all configured hard gates must pass. Incomplete, unknown, contradictory, or duplicate canonical keys never authorize a trade.",
+  "executable_profiles": ["sports", "market_slate"],
+  "canonical_keys": {
+    "freshness": ["FRESHNESS", "DATA_FRESHNESS"],
+    "freshness_provenance": ["data_freshness_provenance"],
+    "provenance": ["PROVENANCE", "PROVENANCE_VERIFIED", "provenance_official"],
+    "edge_vs_market": ["EDGE_VS_MARKET", "edge", "model_edge"],
+    "edge_ev": ["EDGE_EV", "EXPECTED_VALUE", "EXPECTED_VALUE_AFTER_FEES", "expected_value_edge", "positive_ev"],
+    "agreement": ["AGREEMENT", "ESTIMATOR_AGREEMENT", "estimator_agreement"],
+    "luck_band": ["LUCK_BAND", "LUCK_WITHIN_NOISE_BAND", "luck_noise_band"],
+    "sample_mc": ["SAMPLE_MC", "sample_size", "simulation_convergence", "simulation_stability"],
+    "injury_risk": ["INJURY_RISK", "INJURY_STATUS_KNOWN", "injury_certainty", "availability_injuries"],
+    "rest_travel": ["REST_TRAVEL", "REST_AND_TRAVEL_COMPUTED", "rest_travel_sanity"],
+    "liquidity": ["LIQUIDITY", "market_liquidity", "market_quality"],
+    "concentration": ["CONCENTRATION"],
+    "event_integrity": ["EVENT_INTEGRITY"],
+    "risk_limits": ["RISK_LIMITS", "RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES", "demo_risk_hard_gate"],
+    "risk_reward": ["risk_reward"],
+    "preregistration_ledger": ["preregistration_ledger"],
+    "calibration": ["calibration"],
+    "out_of_sample_skill": ["out_of_sample_skill"]
+  },
+  "profiles": {
+    "sports": {
+      "weighted_gates": ["freshness", "provenance", "edge_ev", "agreement", "luck_band", "sample_mc", "injury_risk", "liquidity", "concentration", "risk_limits"],
+      "advisory_gates": ["rest_travel"],
+      "note": "Rest/travel is computed from the official schedule and arena table; it is advisory in this profile and never changes the frozen 10-gate denominator."
     },
-    {
-      "n": 2,
-      "name": "simulation_convergence",
-      "protects_against": "Monte Carlo noise dominating the edge"
+    "market_slate": {
+      "weighted_gates": ["freshness", "provenance", "edge_vs_market", "edge_ev", "agreement", "sample_mc", "liquidity", "event_integrity", "concentration", "risk_limits"],
+      "advisory_gates": ["rest_travel"],
+      "note": "Market-only events do not have official venue/rest inputs; rest/travel remains an explicitly labelled advisory when supplied, never a hidden veto."
     },
-    {
-      "n": 3,
-      "name": "estimator_agreement",
-      "protects_against": "one model being confidently wrong"
-    },
-    {
-      "n": 4,
-      "name": "expected_value_edge",
-      "protects_against": "paying fees with no edge"
-    },
-    {
-      "n": 5,
-      "name": "luck_band",
-      "protects_against": "leaning on a team whose record is noise"
-    },
-    {
-      "n": 6,
-      "name": "injury_certainty",
-      "protects_against": "trading into unresolved key-player status"
-    },
-    {
-      "n": 7,
-      "name": "rest_travel_sanity",
-      "protects_against": "ignoring fatigue and travel"
-    },
-    {
-      "n": 8,
-      "name": "market_liquidity",
-      "protects_against": "being unable to exit"
-    },
-    {
-      "n": 9,
-      "name": "risk_reward",
-      "protects_against": "bad payoff geometry"
-    },
-    {
-      "n": 10,
-      "name": "preregistration_ledger",
-      "protects_against": "post-hoc rationalisation"
+    "legacy_context": {
+      "weighted_gates": ["freshness", "provenance", "edge_vs_market", "edge_ev", "agreement", "luck_band", "injury_risk", "rest_travel", "liquidity", "risk_limits"],
+      "advisory_gates": [],
+      "note": "Backward-compatible context API. Its original weighted roster is retained so existing callers do not silently change execution semantics; new execution should use the sports or market_slate profile."
     }
-  ]
+  },
+  "legacy_catalogue": {
+    "executable": false,
+    "note": "Original third taxonomy retained for audit and migration review; it is not an executable profile. In particular, risk_reward and preregistration_ledger remain visible rather than being silently discarded.",
+    "gates": [
+      {"n": 1, "name": "data_freshness_provenance", "protects_against": "stale or unofficial inputs"},
+      {"n": 2, "name": "simulation_convergence", "protects_against": "Monte Carlo noise dominating the edge"},
+      {"n": 3, "name": "estimator_agreement", "protects_against": "one model being confidently wrong"},
+      {"n": 4, "name": "expected_value_edge", "protects_against": "paying fees with no edge"},
+      {"n": 5, "name": "luck_band", "protects_against": "leaning on a team whose record is noise"},
+      {"n": 6, "name": "injury_certainty", "protects_against": "trading into unresolved key-player status"},
+      {"n": 7, "name": "rest_travel_sanity", "protects_against": "ignoring fatigue and travel"},
+      {"n": 8, "name": "market_liquidity", "protects_against": "being unable to exit"},
+      {"n": 9, "name": "risk_reward", "protects_against": "bad payoff geometry"},
+      {"n": 10, "name": "preregistration_ledger", "protects_against": "post-hoc rationalisation"}
+    ]
+  },
+  "migration_note": "gate_name remains the display/legacy name in persisted rows. New emitted rows include gate_key; historical rows are mapped with savehumanity.validation.canonical_gate_key(gate_name). No threshold or frozen pre-registration is changed by this mapping. DB gate_key persistence and report integration remain pending."
 }
