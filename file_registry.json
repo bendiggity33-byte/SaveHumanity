@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1292,
+  "count": 1293,
   "files": [
     {
       "bytes": 359,
@@ -2843,6 +2843,13 @@
       "path": "data/ledger/sealed_ledger.jsonl",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "unique_id": "sh-e3b0c44298fc1c14"
+    },
+    {
+      "bytes": 287,
+      "logical_name": "data/live_tracker_status.json",
+      "path": "data/live_tracker_status.json",
+      "sha256": "95939b1d603760c581943f336e3b7e1fd8fa14ca1d333da91f0d1dcd7d973984",
+      "unique_id": "sh-95939b1d603760c5"
     },
     {
       "bytes": 137,
@@ -6219,11 +6226,11 @@
       "unique_id": "sh-1b7abf7432b809ac"
     },
     {
-      "bytes": 4762,
+      "bytes": 5078,
       "logical_name": "scripts/hc2c89f791f0__live_ws_tracker.py",
       "path": "scripts/hc2c89f791f0__live_ws_tracker.py",
-      "sha256": "5e2b443582cc5af973cd316dcca496072ac6627f2990eab465c4f3f8b84e86b8",
-      "unique_id": "sh-5e2b443582cc5af9"
+      "sha256": "c286bba6c9cb3797796580210333a33312824d02e4f041d5f20200bb6414618e",
+      "unique_id": "sh-c286bba6c9cb3797"
     },
     {
       "bytes": 8673,
