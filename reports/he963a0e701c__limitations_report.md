@@ -4,7 +4,6 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 
 | Area | Issue | Impact | Next step |
 |------|-------|--------|-----------|
-| duplicate_prevention | ESPN-401874418 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401915453 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874423 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874427 already traded | No second order placed. | Fingerprint + game ledger check. |
@@ -39,6 +38,7 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 | duplicate_prevention | ESPN-401873150 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873152 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874418 already traded | No second order placed. | Fingerprint + game ledger check. |
+| duplicate_prevention | ESPN-401874419 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401915453 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874423 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874427 already traded | No second order placed. | Fingerprint + game ledger check. |
