@@ -1,4 +1,4 @@
-# file-uid: 80af6d175d2a14af (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: c31016a7c1d1beaa (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Refresh Official Data, Rebuild, Settle
 on:
   workflow_dispatch:
@@ -64,6 +64,8 @@ jobs:
           Path("data/live_enrichment_result.json").write_text(json.dumps(out, indent=2) + "\n")
           print(json.dumps(out)[:500])
           PYEOF
+      - name: Settle prior picks FIRST (so G07/G08 evidence + outcomes feed this cycle's gates/report)
+        run: python -m savehumanity.pipeline settle-all || echo "::warning::settle-all incomplete (logged); continuing"
       - name: Run pipeline (live mode; demo execution only with secrets + official provenance + gates)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
@@ -75,8 +77,6 @@ jobs:
             echo "::warning::No Kalshi demo secrets; PAPER/projection mode only."
             python -m savehumanity.pipeline run --live
           fi
-      - name: Settle prior picks (official finals + flagged-ESPN paper-shadow evidence)
-        run: python -m savehumanity.pipeline settle-all || echo "::warning::settle-all incomplete (logged); continuing"
       - name: Verify sealed ledger
         run: python -m savehumanity.pipeline verify-ledger
       - name: Commit refreshed artifacts
