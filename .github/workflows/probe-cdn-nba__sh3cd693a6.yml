@@ -1,0 +1,53 @@
+name: Probe cdn.nba.com official mirror (sh3cd693a6)
+
+# One-off verification probe (session arena/3cd693a6, claim #105):
+# stats.nba.com times out from Actions egress; test whether the official
+# NBA CDN (cdn.nba.com static JSON) is reachable and what shapes it
+# returns. Dispatch-only; commits the probe JSON back to the branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe cdn.nba.com candidates
+        run: python3 scripts/probe_cdn_nba__sh3cd693a6.py | tee probe.log
+      - name: Commit probe result
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "savehumanity-cdn-probe[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/probe_cdn_nba__sh3cd693a6.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no probe output"; exit 0; fi
+          git commit -m "cdn.nba.com probe $(date -u +%FT%TZ) [sh3cd693a6] [skip ci]"
+          BR="${GITHUB_REF_NAME}"
+          pushed=0
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then
+              pushed=1; break
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 8))
+          done
+          if [ "$pushed" != "1" ]; then echo "::error::probe push failed"; exit 1; fi
+      - name: Upload probe log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cdn-probe-log
+          path: probe.log
+          if-no-files-found: ignore
