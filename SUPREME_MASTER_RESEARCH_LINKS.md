@@ -1497,3 +1497,6 @@ Registry: 1363 files, 0 unique-id collisions, 36 identical-content duplicate pai
 
 ## Session arena/3cd693a6 addition (2026-12-26)
 CDN probe (claim: [#105](https://github.com/bendiggity33-byte/SaveHumanity/issues/105)): all cdn.nba.com candidates 403 from Actions under every header variant — conclusion in [`SESSION_LOG__sh3cd693a6.md`](./SESSION_LOG__sh3cd693a6.md), raw evidence [`data/probe_cdn_nba__sh3cd693a6.json`](./data/probe_cdn_nba__sh3cd693a6.json), probe [`scripts/probe_cdn_nba__sh3cd693a6.py`](./scripts/probe_cdn_nba__sh3cd693a6.py).
+
+## Session arena/909f6a0c addition (2026-12-26)
+Canonical fix for DEFECT [#134](https://github.com/bendiggity33-byte/SaveHumanity/issues/134) (claim [#165](https://github.com/bendiggity33-byte/SaveHumanity/issues/165)): injury-report resolver in `savehumanity/sports_data.py` (%PDF validation, __NEXT_DATA__ ak-static URL extraction, honest .html storage) + pipeline wiring. Log: [`SESSION_LOG__sh909f6a0c.md`](./SESSION_LOG__sh909f6a0c.md) · Tests: [`tests/test_injury_pdf__sh909f6a0c.py`](./tests/test_injury_pdf__sh909f6a0c.py)
