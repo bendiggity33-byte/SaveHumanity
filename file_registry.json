@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1553,
+  "count": 1556,
   "files": [
     {
       "bytes": 359,
@@ -4777,6 +4777,13 @@
       "unique_id": "sh-781983d9a81fd4ef"
     },
     {
+      "bytes": 179,
+      "logical_name": "reconcile.log",
+      "path": "reconcile.log",
+      "sha256": "42c8b48f110873ec35cbcefdd77031193c85b44fd9e5a36d4fa16a91b851afe3",
+      "unique_id": "sh-42c8b48f110873ec"
+    },
+    {
       "bytes": 760,
       "logical_name": "registry/sh8b3f2a9c_0275592c_weather_forecast_revision__v1-2026-12-25.json",
       "path": "registry/sh8b3f2a9c_0275592c_weather_forecast_revision__v1-2026-12-25.json",
@@ -7666,6 +7673,20 @@
       "path": "sh_38396c98/data/monitor/rolling-status__4a231fbba9d3.json",
       "sha256": "4a231fbba9d37c2d0aa201d4ea80f7993acc23842daaf4cbeeebabcf2f2ab703",
       "unique_id": "sh-4a231fbba9d37c2d"
+    },
+    {
+      "bytes": 107652,
+      "logical_name": "sh_38396c98/data/reconcile/kalshi-reconcile__06a40ab76f03.json",
+      "path": "sh_38396c98/data/reconcile/kalshi-reconcile__06a40ab76f03.json",
+      "sha256": "029199b6860ad9b699044c4a9902c22d1eaf554ab9f1fb51b5fef91a6270c54e",
+      "unique_id": "sh-029199b6860ad9b6"
+    },
+    {
+      "bytes": 15479,
+      "logical_name": "sh_38396c98/report/kalshi-reconcile-report__97d4ed264523.md",
+      "path": "sh_38396c98/report/kalshi-reconcile-report__97d4ed264523.md",
+      "sha256": "97d4ed264523a8cc3ae173528f6bca5fcc04ffbdfa6d024be409cd86024ee012",
+      "unique_id": "sh-97d4ed264523a8cc"
     },
     {
       "bytes": 1926,
