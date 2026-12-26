@@ -27,3 +27,5 @@ run-summary.json
 settle-summary.json
 track-summary.json
 ledger-verify.json
+.arena-venv/
+venv/
