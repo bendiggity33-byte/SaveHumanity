@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:51:21.954368+00:00`
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:52:56.346733+00:00`
 - **Mode:** Kalshi DEMO exclusively — never real money. Read-only audit of canonical `data/savehumanity.db` and `data/LEDGER.jsonl`.
 
 ## 1. Real vs Resting vs Synthetic Trade Separation

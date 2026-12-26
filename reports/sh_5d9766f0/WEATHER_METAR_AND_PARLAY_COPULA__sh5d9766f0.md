@@ -1,6 +1,6 @@
 # Weather METAR Recovery, Parlay Gaussian Copula & Schedule Fatigue (sh5d9766f0)
 
-- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:51:21.954368+00:00`
+- **Session:** `arena/5d9766f0-savehumanity` | **Generated:** `2026-12-26T21:52:56.346733+00:00`
 
 ## 1. Live NWS Observations & METAR RMK T-Group Recovery (2026-12-26)
 
@@ -100,4 +100,4 @@ Same-game positive correlation (rho > 0) INCREASES joint hit probability above t
 | 2026-12-27 | TOR@ORL | Kia Center | 1049.5 | False | False |
 | 2026-12-27 | DET@CHI | United Center | 238.8 | False | False |
 | 2026-12-27 | PHX@DAL | American Airlines Center | 883.5 | False | False |
-| 2026-12-27 | MEM@LAC | Intuit Dome | 1607.1 | False | False |
+| 2026-12-27 | MEM@LAC | Intuit Dome | 1606.9 | False | False |
