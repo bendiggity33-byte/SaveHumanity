@@ -55,7 +55,7 @@ jobs:
             --output "$GITHUB_WORKSPACE/arena_4650fc18_snapshot/arena_4650fc18_demo_snapshot.json" \
             --issue 10 --log-issue --issue-mode summary --issue-row-limit 100 \
             --page-size 1000 --max-pages 20 --max-markets 10000 \
-            --portfolio-limit 1000 --max-portfolio-pages 10 --max-held-details 300
+            --portfolio-limit 1000 --max-portfolio-pages 10 --max-held-details 300 --include-order-history
       - name: Validate snapshot safety and authentication
         if: always()
         env:

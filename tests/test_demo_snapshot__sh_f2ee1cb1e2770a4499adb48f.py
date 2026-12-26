@@ -53,6 +53,8 @@ class FakeClient:
                 "cursor": "",
             }
         if path.startswith("/portfolio/orders"):
+            if query.get("status", ["resting"])[0] != "resting":
+                return {"orders": [], "cursor": ""}
             return {"orders": [{
                 "order_id": "order-1", "client_order_id": "client-1", "user_id": "user-secret",
                 "ticker": "KXNBAGAME-T1", "status": "resting", "action": "buy", "side": "yes",
@@ -163,6 +165,28 @@ def test_issue_bodies_are_bounded_valid_jsonl_and_hide_account_ids():
             for line in block.splitlines():
                 json.loads(line)
     json.dumps(result)
+
+
+def test_order_history_and_empty_client_id_are_explicit():
+    result, fake = collect(include_order_history=True)
+    assert result["summary"]["executed_order_count"] == 0
+    assert result["summary"]["canceled_order_count"] == 0
+    assert any("status=executed" in call["path"] for call in fake.calls)
+    assert any("status=canceled" in call["path"] for call in fake.calls)
+    compact = snap._compact_order({"order_id": "o", "client_order_id": ""})
+    assert compact["client_order_id_present"] is False
+    assert "client_order_id_sha256" not in compact
+    assert snap._hash_id("") is None
+
+
+def test_subcent_balance_difference_is_review_flag_not_scale_error():
+    result = snap._balance_summary({
+        "balance": 100000, "balance_dollars": "1000.0069",
+        "portfolio_value": 110000, "portfolio_value_dollars": "1100.0022",
+    })
+    assert result["status"] == "subcent_rounding_difference"
+    assert result["balance_difference_dollars"] == "0.006900"
+    assert result["portfolio_value_difference_dollars"] == "0.002200"
 
 
 def test_summary_mode_is_bounded_and_includes_reconciliation_fields():
