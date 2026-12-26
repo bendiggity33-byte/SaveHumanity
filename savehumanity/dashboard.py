@@ -93,12 +93,21 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         [[t["id"], t["ticker"], t["contracts"], t["price_usd"], t["units"], t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"] for t in trades]),
         surface="bet")
 
-    # trades page = main focus: reuse report logic in miniature
-    settled = [t for t in trades if t["status"] == "settled"]
-    pnl = sum(t["pnl_usd"] or 0 for t in settled)
-    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
+    # trades page = main focus: reuse report logic in miniature.
+    # Resolved = realized PnL on the row (expiry settlement OR exit rule).
+    # Filtering status=='settled' made every exited position invisible here.
+    overview = rows(conn, "SELECT * FROM trades")
+    resolved = [t for t in overview if t["pnl_usd"] is not None]
+    expiry = [t for t in resolved if (t["status"] or "").lower() == "settled"]
+    exited = [t for t in resolved if (t["status"] or "").lower() == "closed"]
+    open_n = len(overview) - len(resolved)
+    pnl = sum(t["pnl_usd"] or 0 for t in resolved)
+    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in resolved)
+    wins = sum(1 for t in resolved if t["outcome"] == "win")
     body = "<h1>Trade Analysis (main focus)</h1>"
-    body += f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · ROI {(pnl/cost*100 if cost else 0):.1f}% · Open: {len(trades)-len(settled)}</p>"
+    body += (f"<p>Resolved: {len(resolved)} ({len(expiry)} at expiry · {len(exited)} by exit rule) · "
+             f"PnL ${pnl:.2f} · ROI {(pnl/cost*100 if cost else 0):.1f}% · "
+             f"win rate {(wins/len(resolved)*100 if resolved else 0):.0f}% · Open: {open_n}</p>")
     body += _table(["ID", "Ticker", "Entry reasoning", "Exit reasoning", "Outcome", "PnL $", "Settled stamp (UTC)"],
                    [[t["id"], t["ticker"], (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
                      t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"] for t in trades])

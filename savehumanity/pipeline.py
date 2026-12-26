@@ -172,6 +172,17 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     else:
         raise ValueError(f"unknown mode {mode!r}")
 
+    # 2b) re-cut DERIVED market categories from the frozen rule table. Stored
+    # `category` is a function of series/ticker; a mapping extension must not
+    # wait for the next successful live upsert (which cannot happen offline).
+    try:
+        from .categories import apply_recut
+        recut = apply_recut(conn, cfg)
+        summary["category_recut"] = {"applied": recut["applied"],
+                                     "by_new_category": recut["by_new_category"][:10]}
+    except Exception as e:  # noqa: BLE001 - never break a cycle on derived data
+        summary["errors"].append(f"category re-cut: {e}")
+
     coords = {}
     coord_path = ROOT / "data" / "arena_coordinates.csv"
     if coord_path.exists():
@@ -240,15 +251,33 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
                        "open positions held unevaluated this cycle",
                        "see traceback in run summary; exits retry next cycle", status="open")
 
-    # 5) settle ONLY verified finals
+    # 5) settle ONLY verified finals, then (only for positions with no
+    # verified final at all) close out from the exchange's own resolution of
+    # the exact ticker, under pre-registered policy SH-SETTLE-POLICY-002.
     from .settlement import settle_ready_trades
     settled = settle_ready_trades(conn) if chain["ok"] else []
     summary["settled"] = len(settled)
+    summary["settled_from_resolution"] = []
+    if chain["ok"]:
+        try:
+            from .kalshi_settlement import settle_from_exchange_resolutions
+            closed_out = settle_from_exchange_resolutions(conn)
+            summary["settled_from_resolution"] = closed_out
+            summary["settled"] += len(closed_out)
+        except Exception as e:  # noqa: BLE001 - never break the cycle on closeout
+            summary["errors"].append(f"exchange-resolution closeout: {e}")
+            log_limitation(conn, "settlement", f"exchange-resolution closeout failed: {e}",
+                           "market-slate positions remain open this cycle",
+                           "retries next cycle; policy requires a frozen preregistration",
+                           status="open")
 
     # 6) suggestions from OOS performance
     suggest_strategy_changes(conn, eval_state)
 
-    snap = conn.execute("SELECT COALESCE(SUM(pnl_usd),0) s FROM trades WHERE status='settled'").fetchone()
+    # Realized PnL = every resolved trade (expiry settlement OR exit rule), not
+    # only settlements: exited positions banked real PnL into the demo account.
+    from .db import RESOLVED_PNL_PREDICATE
+    snap = conn.execute(f"SELECT COALESCE(SUM(pnl_usd),0) s FROM trades WHERE {RESOLVED_PNL_PREDICATE}").fetchone()
     conn.execute("INSERT INTO portfolio_snapshots(ts,bankroll_usd,open_exposure_usd,note) VALUES(?,?,?,?)",
                  (time.time(), cfg.bankroll_usd + (snap["s"] or 0),
                   _open_exposure(conn, cfg) * cfg.bankroll_usd, f"mode={mode}"))

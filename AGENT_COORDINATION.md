@@ -41,3 +41,11 @@ GitHub Projects (classic) is deprecated and this environment's `gh` has no
   is PR #29; integration owner should compare parallel implementations and merge
   one core deliberately (see comment on central board #25). Owner setup: #20.
   Live-verification tasks: #17, #23.
+
+## Session arena/cef4217e-savehumanity (2026-12-26)
+
+- Branch: `arena/cef4217e-savehumanity`, base `7dd31e5`. Single agent, no conflicting claims.
+- Files owned this session: `savehumanity/{db,exits,reports,deep_analysis,pipeline,dashboard,price_tracker,strategies,counterfactual,kalshi_settlement,categories}.py`; the four `tests/*__shcef4217e.py` files plus `tests/test_settlement_strategies_weather.py`; `docs/SESSION_2026-12-26__shcef4217e__*.md`; regenerated shared outputs (`reports/**`, `docs/*.html`, `data/savehumanity.db`, `file_registry.json`, `SUPREME_MASTER_RESEARCH_LINKS.md`, `LIMITATIONS_AND_FLAGGED_REVIEW.md`, `PROJECT_BOARD.md`).
+- Not touched (other owners): `src/**`, `sh_*/**`, `savehumanity_534a81c9/**`, `arena_d6aa/**`, `sh8c4f2a9e1b7d6c/**`, `research/**`, and every workflow except none (no workflow changed this session).
+- New frozen artifact: `SH-SETTLE-POLICY-002-kalshi-resolution-closeout-v1`. Do not edit it in place — `freeze_preregistration` will raise; create `-003` instead.
+- Verification for takeover: `python -m pytest -q` (green), `python -c "from savehumanity.ledger import verify_chain; ..."` (chain ok), `docs/SESSION_2026-12-26__shcef4217e__RESOLVED_PERFORMANCE_QUOTE_QUALITY_CLOSEOUT.md` §7.

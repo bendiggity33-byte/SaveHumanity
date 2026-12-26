@@ -1,18 +1,17 @@
 # WEATHER RESEARCH — FORECASTS, REVISIONS, ACTUALS → PRICES
 
-_Generated 2026-12-26 21:21:38Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-26 21:31:43Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
 > NOTE: 18 revision(s) below are SYNTHETIC_SEED demo data (method demonstration only, rows labeled in DB source).
 
 ### KXHIGH-SEED-DEMO
-- Revisions: 18; usable event windows: 7
+- Revisions: 18; usable event windows: 6
 - Δprice per unit forecast revision (beta): None
 - Correlation(Δforecast, Δprice): None
 | Revision ts | Δforecast | Δprice (15m) |
 |---|---|---|
-| 1798245134.4866412 | -0.7999999999999972 | 0.0 |
 | 1798312690.970695 | -1.7000000000000028 | 0.0 |
 | 1798312872.1352 | 0.0 | 0.0 |
 | 1798316290.970695 | 2.5 | 0.0 |

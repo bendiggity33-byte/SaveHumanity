@@ -62,7 +62,12 @@ def test_preregistrations_freeze(tmp_path):
     conn = dbmod.connect(tmp_path / "t.db")
     out = freeze_all(conn, Config())
     assert all(len(o["sha256"]) == 64 for o in out)
-    assert {o["strategy_id"] for o in out} == {s["strategy_id"] for s in default_strategies(Config())}
+    # freeze_all() also freezes the SETTLEMENT POLICY (session cef4217e): a
+    # policy that changes how realized PnL is produced must be pre-registered
+    # exactly like a strategy. The frozen set is therefore strategies + policy.
+    from savehumanity.kalshi_settlement import POLICY_ID
+    assert {o["strategy_id"] for o in out} == (
+        {s["strategy_id"] for s in default_strategies(Config())} | {POLICY_ID})
     assert {"SH-STRAT-001-fullgame-dual-estimator-v2", "SH-STRAT-002-player-prop-edge-z-v2",
             "SH-STRAT-003-parlay-rho-9of10-v2",
             "SH-STRAT-004-weather-revision-drift-v2"} <= {o["strategy_id"] for o in out}

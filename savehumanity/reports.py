@@ -11,8 +11,14 @@ import time
 from pathlib import Path
 
 from .config import Config
-from .db import OPEN_TRADE_STATUSES, rows, open_status_sql
+from .db import (OPEN_TRADE_STATUSES, outcome_from_pnl, open_status_sql, resolution_kind,
+                 resolved_sql, rows)
 from .ids import sha256_hex, unique_filename
+
+
+def resolved_predicate(alias: str = "") -> str:
+    """SQL predicate for performance-resolved trades (settled OR exit-closed)."""
+    return resolved_sql(alias)
 
 #: How many content-addressed snapshots to keep on disk per report. Older
 #: snapshots are audit evidence, so this is a generous ceiling rather than 1;
@@ -48,20 +54,41 @@ def _header(title: str, conn) -> str:
 
 
 def _trade_stats(conn):
-    settled = rows(conn, "SELECT * FROM trades WHERE status='settled'")
-    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
-    pnl = sum(t["pnl_usd"] or 0 for t in settled)
-    wins = sum(1 for t in settled if t["outcome"] == "win")
-    return {"settled": len(settled), "cost": cost, "pnl": pnl,
+    """Realized performance over EVERY resolved trade.
+
+    Resolved = expiry settlement from a verified final (``status='settled'``)
+    OR a pre-registered exit rule firing (``status='closed'``). Both realize
+    PnL; only the first has an expiry payout. Counting only settlements hid
+    every exited position from PnL/ROI/win-rate (see db.RESOLVED_PNL_PREDICATE).
+    """
+    resolved = rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()} ORDER BY id")
+    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in resolved)
+    pnl = sum(t["pnl_usd"] or 0 for t in resolved)
+    wins = sum(1 for t in resolved if t["outcome"] == "win")
+    losses = sum(1 for t in resolved if t["outcome"] == "loss")
+    pushes = sum(1 for t in resolved if t["outcome"] == "push")
+    by_kind: dict[str, dict] = {}
+    for t in resolved:
+        k = resolution_kind(t["status"])
+        agg = by_kind.setdefault(k, {"n": 0, "pnl": 0.0, "cost": 0.0, "wins": 0})
+        agg["n"] += 1
+        agg["pnl"] += t["pnl_usd"] or 0.0
+        agg["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
+        agg["wins"] += 1 if t["outcome"] == "win" else 0
+    return {"settled": len(resolved), "cost": cost, "pnl": pnl,
             "roi_pct": (pnl / cost * 100 if cost else 0.0),
-            "win_rate": (wins / len(settled) if settled else 0.0),
+            "win_rate": (wins / len(resolved) if resolved else 0.0),
+            "wins": wins, "losses": losses, "pushes": pushes,
+            "expiry": by_kind.get("expiry (verified final)", {"n": 0, "pnl": 0.0, "cost": 0.0, "wins": 0}),
+            "exit": by_kind.get("exit rule", {"n": 0, "pnl": 0.0, "cost": 0.0, "wins": 0}),
+            "by_kind": by_kind,
             "open": conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
                                  OPEN_TRADE_STATUSES).fetchone()[0]}
 
 
 def _category_ranking(conn):
     agg = {}
-    for t in rows(conn, "SELECT * FROM trades WHERE status='settled'"):
+    for t in rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()}"):
         a = agg.setdefault(t["category"] or "Other", {"n": 0, "wins": 0, "pnl": 0.0, "cost": 0.0})
         a["n"] += 1
         a["wins"] += 1 if t["outcome"] == "win" else 0
@@ -74,10 +101,48 @@ def _category_ranking(conn):
     return sorted(out, key=lambda x: -x["roi_pct"])
 
 
+def _strategy_ranking(conn):
+    """Ranking by trade type = strategy_id x league (the 'event type' cut).
+
+    Small-n is always labelled; a 1-trade bucket with a big ROI is noise and
+    the report says so rather than promoting it.
+    """
+    agg: dict[tuple, dict] = {}
+    for t in rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()}"):
+        key = ((t["strategy_id"] or "unknown"), (t["league"] or t["category"] or "Other"))
+        a = agg.setdefault(key, {"strategy": key[0], "event_type": key[1], "n": 0,
+                                 "wins": 0, "pnl": 0.0, "cost": 0.0})
+        a["n"] += 1
+        a["wins"] += 1 if t["outcome"] == "win" else 0
+        a["pnl"] += t["pnl_usd"] or 0.0
+        a["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
+    out = []
+    for a in agg.values():
+        out.append({**a, "win_rate": round(a["wins"] / a["n"], 3) if a["n"] else 0.0,
+                    "roi_pct": round(a["pnl"] / a["cost"] * 100, 2) if a["cost"] else 0.0,
+                    "reliable": "yes" if a["n"] >= 5 else "NO — small n, do not trust"})
+    return sorted(out, key=lambda x: (-x["roi_pct"], -x["n"]))
+
+
+def _signal_decision_ranking(conn):
+    """Which strategy converts signals into gated bets, and at what mean EV."""
+    out = []
+    for r in rows(conn, "SELECT strategy_id, COUNT(*) n, SUM(decision='BET') bets, "
+                        "AVG(ev_per_contract) mean_ev, AVG(price_usd) mean_price, "
+                        "AVG(units) mean_units, SUM(model_prob) sum_p FROM signals "
+                        "GROUP BY strategy_id ORDER BY (SUM(decision='BET')*1.0/COUNT(*)) DESC"):
+        out.append({"strategy": r["strategy_id"], "signals": r["n"], "bets": int(r["bets"] or 0),
+                    "bet_rate": round((r["bets"] or 0) / r["n"], 3) if r["n"] else 0.0,
+                    "mean_ev": round(r["mean_ev"], 4) if r["mean_ev"] is not None else None,
+                    "mean_price": round(r["mean_price"], 3) if r["mean_price"] is not None else None,
+                    "mean_units": round(r["mean_units"], 3) if r["mean_units"] is not None else None})
+    return out
+
+
 def _pnl_correlations(conn):
     """Pearson correlation of per-trade PnL between event categories."""
     by_cat: dict[str, list[float]] = {}
-    for t in rows(conn, "SELECT category, pnl_usd FROM trades WHERE status='settled' ORDER BY id"):
+    for t in rows(conn, f"SELECT category, pnl_usd FROM trades WHERE {resolved_predicate()} ORDER BY id"):
         by_cat.setdefault(t["category"] or "Other", []).append(t["pnl_usd"] or 0.0)
     cats = sorted(by_cat)
     matrix = []
@@ -145,14 +210,21 @@ def _trade_report(conn, cfg):
     lines = [_header("TRADE ANALYSIS & STRATEGY RESEARCH", conn)]
     lines.append("## Portfolio summary (Kalshi DEMO)\n")
     lines.append(_md_table(["Metric", "Value"], [
-        ["Settled trades", stats["settled"]], ["Open trades", stats["open"]],
-        ["Cost basis settled ($)", round(stats["cost"], 2)],
+        ["Resolved trades (expiry + exit)", stats["settled"]],
+        ["  · resolved at expiry (verified final)", stats["expiry"]["n"]],
+        ["  · resolved by pre-registered exit rule", stats["exit"]["n"]],
+        ["Open trades", stats["open"]],
+        ["Wins / losses / pushes", f"{stats['wins']} / {stats['losses']} / {stats['pushes']}"],
+        ["Cost basis resolved ($)", round(stats["cost"], 2)],
         ["Realized PnL ($)", round(stats["pnl"], 2)],
-        ["ROI on settled cost (%)", round(stats["roi_pct"], 2)],
-        ["Win rate", round(stats["win_rate"], 3)],
+        ["ROI on resolved cost (%)", round(stats["roi_pct"], 2)],
+        ["Win rate (pushes excluded)", round(stats["win_rate"], 3)],
         ["Bankroll baseline ($)", cfg.bankroll_usd],
         ["1 unit ($)", cfg.unit_usd],
     ]))
+    lines.append("\n_Resolved = realized PnL on the row: an expiry settlement from a VERIFIED official "
+                 "final, or a pre-registered exit rule that fired. Open positions have no realized "
+                 "PnL and are excluded from every performance number above._\n")
     lines.append("\n## Every trade placed — entry/exit reasoning\n")
     if trades:
         trows = [[t["id"], t["ticker"], t["side"], t["contracts"], t["price_usd"], t["units"],
@@ -165,6 +237,41 @@ def _trade_report(conn, cfg):
         lines.append("No trades placed yet. In seed mode the PROVENANCE hard gate fails by design "
                      "(synthetic data), so every signal below is a logged projection/rejection — "
                      "that is correct behavior, not a malfunction.\n")
+    # Exit ladder vs hold-to-expiry: the exit rules are a DECISION and must be
+    # scored like any other. Resolved only against verified official finals.
+    from .counterfactual import exit_vs_hold
+    cf = exit_vs_hold(conn, log_ledger=False)
+    lines.append("\n## Exit ladder vs hold-to-expiry (counterfactual on identical positions)\n")
+    lines.append("Every exit-closed position is re-priced as if it had been held to the **verified "
+                 "official final** using the same settlement rule as the live settler. A position "
+                 "without a verified final is reported as *pending*, never back-filled from a "
+                 "market price.\n")
+    s_ = cf["summary"]
+    lines.append(_md_table(["Metric", "Value"], [
+        ["Exit-closed positions", s_["exit_trades"]],
+        ["Measured from verified official final", s_["measured_from_verified_final"]],
+        ["Measured from exchange resolution", s_["measured_from_exchange_resolution"]],
+        ["Pending (no verified final or resolution yet)", s_["pending_verified_final"]],
+        ["Unresolvable (no linked game)", s_["unresolvable"]],
+        ["Realized PnL on those positions ($)", s_["realized_pnl_total"]],
+        ["Hold-to-resolution PnL ($)", s_["hold_pnl_total"]],
+        ["Delta (exit − hold) ($)", s_["delta_total"]],
+        ["Verdict threshold", f"n >= {s_['min_n_for_verdict']} measured"],
+    ]))
+    if cf["by_rule"]:
+        lines.append(_md_table(["Exit rule", "n", "from final", "from resolution", "Realized $",
+                                "Hold $", "Delta $", "Verdict"],
+                               [[b["rule"], b["n"], b["from_verified_final"],
+                                 b["from_exchange_resolution"], b["realized_pnl"], b["hold_pnl"],
+                                 b["delta"], b["verdict"]] for b in cf["by_rule"].values()]))
+    else:
+        lines.append("_No exit-closed position has a verified final yet, so the ladder is not yet "
+                     "scored. The harness runs every cycle and resolves automatically when the "
+                     "official finals feed covers each game._\n")
+    if cf["unresolved"]:
+        lines.append(_md_table(["Trade", "Ticker", "Status", "Why"],
+                               [[u["trade_id"], u["ticker"], u["status"], u["why"]]
+                                for u in cf["unresolved"][:20]]))
     lines.append("\n## Signals considered — accepted vs rejected (with gate reasons)\n")
     srows = []
     for s in signals:
@@ -267,17 +374,41 @@ def _trade_report(conn, cfg):
 
 
 def _rankings_report(conn, cfg):
-    lines = [_header("RANKINGS — BEST TRADES & BEST EVENT TYPES", conn)]
-    settled = rows(conn, "SELECT * FROM trades WHERE status='settled' ORDER BY pnl_usd DESC")
-    lines.append("## Best performing trades (by realized PnL)\n")
-    lines.append(_md_table(["#", "Ticker", "Category", "Contracts", "Entry $", "Outcome", "PnL $", "ROI %"],
-                           [[t["id"], t["ticker"], t["category"], t["contracts"], t["price_usd"], t["outcome"],
-                             t["pnl_usd"], round((t["pnl_usd"] / max((t["contracts"] or 1) * (t["price_usd"] or 1), 1e-9)) * 100, 1)]
-                            for t in settled]))
-    lines.append("\n## Best performing event types (small-n flagged)\n")
+    lines = [_header("RANKINGS — BEST TRADES, TRADE TYPES & EVENT TYPES", conn)]
+    stats = _trade_stats(conn)
+    lines.append("Rankings are computed over **resolved** trades only (expiry settlement from a verified "
+                 "final, or a pre-registered exit rule). Every bucket carries an explicit small-n label: "
+                 "a bucket with n<5 is noise and must not be promoted into a strategy.\n")
+    lines.append(_md_table(["Resolution", "Trades", "Wins", "PnL $", "ROI %"], [
+        [k, v["n"], v["wins"], round(v["pnl"], 2),
+         round(v["pnl"] / v["cost"] * 100, 1) if v["cost"] else "—"]
+        for k, v in sorted(stats["by_kind"].items())] or [["none", 0, 0, 0.0, "—"]]))
+    resolved = rows(conn, f"SELECT * FROM trades WHERE {resolved_predicate()} ORDER BY pnl_usd DESC")
+    lines.append("\n## Best performing trades (by realized PnL)\n")
+    lines.append(_md_table(["#", "Ticker", "Category", "Contracts", "Entry $", "Resolution", "Outcome", "PnL $", "ROI %"],
+                           [[t["id"], t["ticker"], t["category"], t["contracts"], t["price_usd"],
+                             resolution_kind(t["status"]), t["outcome"] or outcome_from_pnl(t["pnl_usd"]),
+                             t["pnl_usd"],
+                             round((t["pnl_usd"] / max((t["contracts"] or 1) * (t["price_usd"] or 1), 1e-9)) * 100, 1)]
+                            for t in resolved]))
+    lines.append("\n## Worst performing trades (what to stop doing)\n")
+    lines.append(_md_table(["#", "Ticker", "Strategy", "Exit rule / settlement", "Outcome", "PnL $"],
+                           [[t["id"], t["ticker"], t["strategy_id"], (t["exit_reason"] or "")[:90],
+                             t["outcome"] or "—", t["pnl_usd"]]
+                            for t in sorted(resolved, key=lambda x: (x["pnl_usd"] or 0))[:10]]))
+    lines.append("\n## Best performing trade types (strategy x league) — small-n flagged\n")
+    lines.append(_md_table(["Strategy", "Event type", "Trades", "Wins", "Win rate", "PnL $", "ROI %", "Reliable (n>=5)?"],
+                           [[s["strategy"], s["event_type"], s["n"], s["wins"], s["win_rate"],
+                             round(s["pnl"], 2), s["roi_pct"], s["reliable"]]
+                            for s in _strategy_ranking(conn)]))
+    lines.append("\n## Best performing event types (category) — small-n flagged\n")
     lines.append(_md_table(["Event type", "Trades", "Wins", "Win rate", "PnL $", "ROI %", "Reliable (n>=5)?"],
                            [[c["category"], c["n"], c["wins"], round(c["win_rate"], 3), round(c["pnl"], 2),
                              round(c["roi_pct"], 1), c["reliable"]] for c in _category_ranking(conn)]))
+    lines.append("\n## Signal → bet conversion by strategy (research throughput)\n")
+    lines.append(_md_table(["Strategy", "Signals", "Bets", "Bet rate", "Mean EV $/ctr", "Mean price $", "Mean units"],
+                           [[s["strategy"], s["signals"], s["bets"], s["bet_rate"], s["mean_ev"],
+                             s["mean_price"], s["mean_units"]] for s in _signal_decision_ranking(conn)]))
     lines.append("\n## Signal quality ranking (by EV at decision time)\n")
     sigs = rows(conn, "SELECT * FROM signals ORDER BY ev_per_contract DESC LIMIT 25")
     lines.append(_md_table(["Signal", "Ticker", "Strategy", "Model p", "Price $", "EV $/ctr", "Units", "Decision"],
@@ -388,9 +519,56 @@ def _questions_report(conn, cfg):
         lines.append(f"{i}. **{q}**\n   - How to test: {how}\n")
     lines.append("\n## Data-driven prompts from current DB\n")
     n_sig = conn.execute("SELECT COUNT(*) FROM signals").fetchone()[0]
-    n_set = conn.execute("SELECT COUNT(*) FROM trades WHERE status='settled'").fetchone()[0]
-    lines.append(f"- Signals logged: {n_sig}. Settled trades: {n_set}. "
-                 "Until settled n >= 30, threshold tuning is prohibited (overfitting guard in strategies.suggest_strategy_changes).\n")
+    n_res = conn.execute(f"SELECT COUNT(*) FROM trades WHERE {resolved_predicate()}").fetchone()[0]
+    n_open = conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
+                          OPEN_TRADE_STATUSES).fetchone()[0]
+    stats = _trade_stats(conn)
+    lines.append(f"- Signals logged: {n_sig}. Resolved trades: {n_res} "
+                 f"({stats['expiry']['n']} expiry, {stats['exit']['n']} exit). Open positions: {n_open}. "
+                 "Until resolved n >= 30, threshold tuning is prohibited "
+                 "(overfitting guard in strategies.suggest_strategy_changes).\n")
+    if n_res:
+        lines.append(f"- Realized PnL is ${stats['pnl']:.2f} on ${stats['cost']:.2f} cost basis "
+                     f"(ROI {stats['roi_pct']:.1f}%, win rate {stats['win_rate']:.0%}). "
+                     "**Question:** which single change (gate set, price floor, sizing tier) moves this "
+                     "ROI the most on the *next* 30 resolved trades? Test with a pre-registered v2 "
+                     "strategy id, never by editing frozen thresholds.\n")
+    # Which gate is the binding constraint, and how close are the rejections?
+    rej = rows(conn, "SELECT v.gate_name, COUNT(*) c FROM validation_gates v "
+                     "JOIN signals s ON s.id=v.signal_id WHERE s.decision='REJECT' AND v.passed=0 "
+                     "GROUP BY v.gate_name ORDER BY c DESC")
+    if rej:
+        top = rej[0]
+        lines.append(f"- Binding constraint is gate `{top['gate_name']}` ({top['c']} rejections). "
+                     f"**Question:** is that gate failing on *data quality* (fixable in ingestion) or on "
+                     f"*absent edge* (not fixable by loosening)? Run deep_analysis.gate_profile(): "
+                     f"failures that repeat with the same value string are pipeline gaps, failures spread "
+                     f"across values are genuine edge gaps.\n")
+    near = conn.execute(
+        "SELECT COUNT(*) FROM (SELECT signal_id, SUM(passed) p FROM validation_gates "
+        "GROUP BY signal_id HAVING p>=7)").fetchone()[0]
+    if near:
+        lines.append(f"- {near} signal(s) passed >=7/10 gates yet were rejected. "
+                     "**Question:** would relaxing ONE gate (never PROVENANCE or RISK_LIMITS) have been "
+                     "profitable, or did the failing gate correctly save capital? Track these near-misses "
+                     "to resolution before touching any threshold.\n")
+    # Exit-ladder attribution: which rule is doing the work?
+    ladder = rows(conn, "SELECT substr(exit_reason,1,instr(exit_reason||':',':')-1) rule, "
+                        "COUNT(*) n, ROUND(SUM(pnl_usd),2) pnl FROM trades "
+                        "WHERE status='closed' GROUP BY rule ORDER BY pnl DESC")
+    if ladder:
+        lines.append("- Exit-rule attribution so far: "
+                     + "; ".join(f"`{r['rule']}` n={r['n']} PnL ${r['pnl']}" for r in ladder)
+                     + ". **Question:** does the exit ladder beat simply holding to expiry? "
+                     "Requires the same positions replayed to settlement on verified finals "
+                     "(counterfactual harness, no new data needed).\n")
+    # Price-level sanity: sub-5c asks carry huge notional for tiny cost.
+    cheap = conn.execute("SELECT COUNT(*) FROM trades WHERE price_usd < 0.05").fetchone()[0]
+    if cheap:
+        lines.append(f"- {cheap} position(s) were entered below $0.05. At those prices a 1-cent move is "
+                     "a >20% PnL swing and quotes are usually stale/thin. **Question:** should a minimum "
+                     "executable-price floor (e.g. >=$0.05) be part of the frozen RISK_LIMITS gate "
+                     "profile in the next pre-registration?\n")
     return "".join(lines)
 
 
@@ -503,18 +681,43 @@ def _weather_report(conn, cfg):
 def _price_time_report(conn, cfg):
     from .price_tracker import time_price_summary
     lines = [_header("PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)", conn)]
-    moves = rows(conn, "SELECT * FROM price_moves ORDER BY ts DESC LIMIT 100")
-    lines.append("## Sharp moves >= $0.10 (news-linked when lookup succeeds)\n")
+    # Quote quality first: a "move" from an empty book (bid=ask=0, mid=0.00) to
+    # a real quote is quote initialisation, not news. Those rows stay in the DB
+    # as audit evidence but are excluded from the watchlist below.
+    qq = {r["quote_quality"] or "ok": r["n"] for r in rows(
+        conn, "SELECT COALESCE(quote_quality,'ok') quote_quality, COUNT(*) n FROM price_moves GROUP BY 1")}
+    artifact = (qq.get("stale_reference_no_quote", 0) + qq.get("empty_book_artifact", 0))
+    total_moves = sum(qq.values())
+    lines.append("## Quote quality of the sharp-move feed\n")
+    lines.append(_md_table(["Quote quality", "Rows", "Meaning"], [
+        ["ok", qq.get("ok", 0), "genuine move against a two-sided reference quote"],
+        ["stale_reference_no_quote", qq.get("stale_reference_no_quote", 0),
+         "pre-2026-12-26 artifact: reference was an empty book stored as mid 0.00 (0 → price)"],
+        ["empty_book_artifact", qq.get("empty_book_artifact", 0),
+         "pre-2026-12-26 artifact: target tick was an empty book stored as mid 0.50 (bid 0 / ask 1.00)"],
+        ["total stored", total_moves, "all rows retained — nothing is deleted"],
+    ]))
+    lines.append(f"\n_Headline: **{qq.get('ok', 0)} verified ≥$0.10 moves** of {total_moves} stored "
+                 f"alerts ({artifact} were quote-initialisation artifacts, i.e. "
+                 f"{(artifact / total_moves * 100 if total_moves else 0):.0f}%). Fixed in "
+                 f"`price_tracker.detect_moves` (two-sided reference required, ≥60s baseline)._\n")
+    moves = rows(conn, "SELECT * FROM price_moves WHERE COALESCE(quote_quality,'ok')='ok' "
+                       "ORDER BY ts DESC LIMIT 100")
+    lines.append("\n## Sharp moves >= $0.10 (news-linked when lookup succeeds)\n")
     lines.append(_md_table(["ID", "Ticker", "From $", "To $", "Move $", "News status", "News links"],
                            [[m["id"], m["ticker"], m["from_price"], m["to_price"], m["move_usd"], m["news_status"],
-                             (m["news_urls"] or "—")[:160]] for m in moves]) if moves else "No >=$0.10 moves recorded yet.\n")
+                             (m["news_urls"] or "—")[:160]] for m in moves]) if moves else
+                 "No verified >=$0.10 moves recorded yet (quote-initialisation artifacts excluded).\n")
     lines.append("\n## Per-contract time-price summaries\n")
-    tickers = [r["ticker"] for r in rows(conn, "SELECT DISTINCT ticker FROM price_ticks ORDER BY ticker LIMIT 50")]
+    tickers = [r["ticker"] for r in rows(
+        conn, "SELECT ticker, COUNT(*) n FROM price_ticks WHERE yes_mid IS NOT NULL AND yes_mid > 0 "
+              "AND yes_mid < 1 GROUP BY ticker ORDER BY n DESC LIMIT 50")]
     srows = []
     for t in tickers:
         s = time_price_summary(conn, t)
         srows.append([t, s.get("ticks"), s.get("first_usd"), s.get("last_usd"), s.get("range_u")])
-    lines.append(_md_table(["Ticker", "Ticks", "First $", "Last $", "Range $"], srows) if srows else "No ticks yet.\n")
+    lines.append(_md_table(["Ticker", "Ticks", "First $", "Last $", "Range $"], srows) if srows else
+                 "No two-sided quotes recorded yet.\n")
     lines.append("\nHypotheses tracked here: (1) convergence to model/fundamental prob as seconds_to_close→0; "
                  "(2) jump clustering around news/revision timestamps; (3) overnight illiquidity widening. "
                  "All are testable directly on price_ticks without new collection.\n")

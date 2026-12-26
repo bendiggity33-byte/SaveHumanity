@@ -164,11 +164,14 @@ def _ranked_buckets(conn, key_sql: str) -> list[dict]:
                                                 "settled": 0, "wins": 0, "pnl": 0.0,
                                                 "cost": 0.0})
         b["n"] += 1
-        if t["status"] == "settled":
+        # Resolved = realized PnL on the row: an expiry settlement from a
+        # verified final OR a pre-registered exit rule. Filtering status
+        # =='settled' alone hid every exit-closed position from rankings.
+        if t["pnl_usd"] is not None:
             b["settled"] += 1
             b["pnl"] += t["pnl_usd"] or 0.0
             b["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
-            if t["outcome"] == "win":
+            if t["outcome"] == "win" or (t["outcome"] is None and (t["pnl_usd"] or 0) > 0):
                 b["wins"] += 1
     out = []
     for b in agg.values():
@@ -200,13 +203,20 @@ def signal_strategies(conn) -> list[dict]:
 # 3. Calibration
 # ---------------------------------------------------------------------------
 def calibration(conn) -> dict:
-    """Predicted (side prob) vs realised win for settled trades joined to signals."""
+    """Predicted (side prob) vs realised win for RESOLVED trades joined to signals.
+
+    Resolved covers expiry settlements *and* pre-registered exits (both realize
+    PnL and therefore carry a win/loss label). An exit does not settle the
+    underlying event, so this measures "did the position make money", which is
+    what the staking ladder actually optimises.
+    """
     pairs = []
-    for t in _rows(conn, "SELECT s.model_prob, s.side, t.outcome FROM trades t "
+    for t in _rows(conn, "SELECT s.model_prob, s.side, t.outcome, t.pnl_usd FROM trades t "
                          "JOIN signals s ON s.id = t.signal_id "
-                         "WHERE t.status='settled' AND t.outcome IN ('win','loss') "
+                         "WHERE t.pnl_usd IS NOT NULL AND t.pnl_usd <> 0 "
                          "AND s.model_prob IS NOT NULL"):
-        pairs.append((t["model_prob"], 1 if t["outcome"] == "win" else 0))
+        won = t["outcome"] == "win" if t["outcome"] else (t["pnl_usd"] or 0) > 0
+        pairs.append((t["model_prob"], 1 if won else 0))
     if not pairs:
         return {"n": 0, "status": "INSUFFICIENT_DATA",
                 "note": "No settled trades with linked model probabilities yet; "
@@ -251,13 +261,22 @@ def time_price(conn) -> dict:
     tickers_seen: set[str] = set()
     cur = conn.execute("SELECT ticker, yes_mid, yes_bid, yes_ask, seconds_to_close "
                        "FROM price_ticks ORDER BY ticker, ts")
+    unquoted_ticks = 0
     for ticker, mid, bid, ask, stc in cur:
         n_ticks += 1
         tickers_seen.add(ticker)
-        if mid is not None:
-            first_mid.setdefault(ticker, mid)
-            last_mid[ticker] = mid
-        if bid is not None and ask is not None:
+        # A 0.00 / 1.00 "mid" is the absence of a two-sided quote (empty book),
+        # not a price level. Counting it produced fake -100% "moves" and
+        # inflated |Δmid|, jump rates and spreads (401,778 of 573,413 ticks in
+        # the 2026-12-26 snapshot were empty-book zeros).
+        quoted = mid is not None and 0.0 < mid < 1.0
+        if not quoted:
+            unquoted_ticks += 1
+            prev_ticker, prev_mid = ticker, None
+            continue
+        first_mid.setdefault(ticker, mid)
+        last_mid[ticker] = mid
+        if bid is not None and ask is not None and 0.0 < float(bid) <= float(ask) < 1.0:
             b = buckets[_bucket_label(stc)]
             b["spread_sum"] += abs(ask - bid)
             b["spread_n"] += 1
@@ -299,7 +318,10 @@ def time_price(conn) -> dict:
             "mean_abs_gap_first": round(statistics.fmean(c["abs_gap_first"] for c in convergence), 4),
             "mean_abs_gap_last": round(statistics.fmean(c["abs_gap_last"] for c in convergence), 4),
         }
-    return {"ticks": n_ticks, "tickers": len(tickers_seen), "buckets": bucket_rows,
+    return {"ticks": n_ticks, "tickers": len(tickers_seen),
+            "quoted_ticks": n_ticks - unquoted_ticks, "unquoted_ticks": unquoted_ticks,
+            "unquoted_pct": round(unquoted_ticks / n_ticks * 100, 2) if n_ticks else None,
+            "buckets": bucket_rows,
             "convergence_summary": conv_summary, "convergence": convergence[:50]}
 
 
@@ -360,10 +382,16 @@ def open_questions(payload: dict) -> list[dict]:
             "Offline replay of validation_gates value strings is lossy; definitive check is the per-signal "
             "stored spread in gate value text plus decision_reason timestamps around the fix deploy.")
     settled = payload["calibration"].get("n", 0)
-    add(f"Calibration has n={settled} settled outcomes. Once n>=30 per strategy, which estimator (A, B, blend, "
-        "market) has the lowest log-loss - and does the market-anchored prior still earn its weight?",
-        "calibration() bins + per-strategy log-loss on newly settled trades only (never re-fit on betted data). "
+    add(f"Calibration has n={settled} resolved outcomes (expiry settlement + pre-registered exits). Once n>=30 "
+        "per strategy, which estimator (A, B, blend, market) has the lowest log-loss - and does the "
+        "market-anchored prior still earn its weight?",
+        "calibration() bins + per-strategy log-loss on newly resolved trades only (never re-fit on betted data). "
         "Promote blend-weight changes only on held-out games.")
+    add("Exit ladder vs hold-to-expiry: does realizing on the pre-registered exit rules beat running every "
+        "position to its verified final?",
+        "Replay each exit-closed trade's entry against its final settlement value (settlement._side_won on the "
+        "verified final). The counterfactual needs no new data, only the finals feed; report the delta in PnL "
+        "per exit rule so a rule can be dropped only on measured evidence.")
     add("Does estimator disagreement predict calibration error (the headline-confidence hypothesis)?",
         "Regress |model_p - outcome| on simulations.disagreement over settled games; if |r| is weak, re-weight "
         "the 1-unit staking ladder tiers instead of the gate limit.")
@@ -379,10 +407,16 @@ def open_questions(payload: dict) -> list[dict]:
         f"ingest (stored Other was {payload['category_coverage']['stored_other_pct']}% of demo markets)?",
         "Re-run category_coverage() after one live cycle: stored_other_pct should converge to remapped_other_pct; "
         "any gap = series prefixes still unmapped - extend config from title evidence only.")
-    add("Resting demo trades (2026-12-26 snapshot: 9 resting, 1 closed, 0 settled): does settlement fire from "
-        "verified official finals for market-slate tickers without a games row, or is a Kalshi resolution poll needed?",
-        "Trace each resting ticker: games linkage -> settlement.settle_ready_trades inputs. Log the exact "
-        "missing link per ticker in LIMITATIONS; this blocks all calibration above.")
+    open_n = payload["trades_overview"].get("open") if "trades_overview" in payload else None
+    add("Open demo positions: does settlement fire from verified official finals for market-slate tickers that "
+        "have no verified games row, or is a Kalshi resolution poll (market_resolutions) needed?",
+        "Trace each open ticker: games linkage -> settlement.settle_ready_trades inputs. Log the exact missing "
+        "link per ticker in LIMITATIONS; unresolved positions block every calibration claim above.")
+    add("Sub-5c entries: is a minimum executable-price floor needed? A 1-cent move at a $0.02 ask is a 50% PnL "
+        "swing and these quotes are usually stale or one-sided.",
+        "Bucket resolved trades by entry price (<$0.05, $0.05-0.20, $0.20-0.50, >$0.50) and compare ROI and "
+        "realised slippage. If the cheap bucket is negative on n>=10, add the floor as a NEW frozen v3 gate "
+        "value - never edit the live threshold.")
     return qs
 
 

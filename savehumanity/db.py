@@ -63,7 +63,8 @@ CREATE INDEX IF NOT EXISTS idx_ticks_ticker_ts ON price_ticks(ticker, ts);
 CREATE TABLE IF NOT EXISTS price_moves (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ticker TEXT, ts REAL,
   from_price REAL, to_price REAL, move_usd REAL, news_urls TEXT,
-  news_status TEXT, notes TEXT);
+  news_status TEXT, notes TEXT,
+  quote_quality TEXT DEFAULT 'ok');
 CREATE TABLE IF NOT EXISTS simulations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, ts REAL,
   estimator_a_home_win REAL, estimator_b_home_win REAL,
@@ -141,10 +142,142 @@ OPEN_TRADE_STATUSES: tuple[str, ...] = (
 )
 CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
 
+#: A trade is PERFORMANCE-RESOLVED once realized PnL exists on the row.
+#:
+#: There are exactly two ways a position stops being open:
+#:   1. ``settled`` — expiry value from a VERIFIED official final
+#:      (settlement.settle_ready_trades; also writes a ``settlements`` row), or
+#:   2. ``closed``  — the pre-registered exit ladder fired
+#:      (exits.apply_exit: HARD_STOP / STOP_LOSS / THESIS_INVALIDATED /
+#:      TAKE_PROFIT), which realizes PnL WITHOUT an expiry settlement.
+#:
+#: Analytics used to filter ``status='settled'``, so every exit-closed
+#: position (real money, real ROI) silently disappeared from PnL, ROI, win
+#: rate, category/strategy rankings, correlations and calibration. Verified
+#: 2026-12-26 on the committed DB: trades #1 (-$1.25, HARD_STOP) and #2
+#: (+$0.66, THESIS_INVALIDATED) were both invisible, so the dashboard read
+#: "Settled: 0 · PnL $0.00" while a net +$0.59 of realized PnL existed.
+#: Every performance query must therefore key off ``pnl_usd IS NOT NULL``
+#: (:func:`resolved_sql`) and treat ``outcome`` as the win/loss label.
+RESOLVED_PNL_PREDICATE = "pnl_usd IS NOT NULL"
+
 
 def open_status_sql(column: str = "status") -> str:
     """``status IN (?,?,...)`` for :data:`OPEN_TRADE_STATUSES`."""
     return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
+
+
+def resolved_sql(alias: str = "") -> str:
+    """SQL predicate for performance-resolved trades (settled OR exit-closed)."""
+    return f"{alias + '.' if alias else ''}pnl_usd IS NOT NULL"
+
+
+def outcome_from_pnl(pnl) -> str | None:
+    """Win/loss label implied by realized PnL. ``None`` when unresolved."""
+    if pnl is None:
+        return None
+    try:
+        value = float(pnl)
+    except (TypeError, ValueError):
+        return None
+    if value > 0:
+        return "win"
+    if value < 0:
+        return "loss"
+    return "push"
+
+
+def resolution_kind(status: str | None) -> str:
+    """Human label for *why* a row is resolved (audit/report wording)."""
+    return {"settled": "expiry (verified final)",
+            "closed": "exit rule"}.get((status or "").lower(), status or "unknown")
+
+
+def backfill_outcomes(conn) -> dict:
+    """Fill ``outcome`` on resolved trades whose label is NULL.
+
+    Idempotent repair for rows written before ``exits.apply_exit`` labelled
+    exits (and for any future path that realizes PnL without a label). It only
+    ever *adds* the label implied by the row's own realized PnL; it never
+    rewrites an existing outcome and never invents PnL.
+    """
+    fixed, skipped = [], []
+    for row in conn.execute(
+            f"SELECT id, status, pnl_usd, outcome FROM trades WHERE {RESOLVED_PNL_PREDICATE} "
+            "AND (outcome IS NULL OR outcome='')").fetchall():
+        label = outcome_from_pnl(row["pnl_usd"])
+        if label is None:
+            skipped.append(row["id"])
+            continue
+        conn.execute("UPDATE trades SET outcome=? WHERE id=?", (label, row["id"]))
+        fixed.append({"trade_id": row["id"], "status": row["status"],
+                      "pnl_usd": row["pnl_usd"], "outcome": label})
+    if fixed:
+        conn.commit()
+    return {"labelled": fixed, "skipped": skipped}
+
+
+#: Additive column migrations for stores created by an older SCHEMA_VERSION.
+#: ``CREATE TABLE IF NOT EXISTS`` never adds a column to an existing table, so
+#: new nullable columns must be appended explicitly (additive only — never a
+#: destructive rewrite of audit evidence).
+COLUMN_MIGRATIONS: dict[str, dict[str, str]] = {
+    "price_moves": {"quote_quality": "TEXT DEFAULT 'ok'"},
+}
+
+
+def ensure_columns(conn) -> list[str]:
+    """Append any missing additive columns. Returns ``table.column`` added."""
+    added = []
+    for table, columns in COLUMN_MIGRATIONS.items():
+        existing = {r[1] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+        if not existing:
+            continue
+        for column, decl in columns.items():
+            if column in existing:
+                continue
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
+            added.append(f"{table}.{column}")
+    if added:
+        conn.commit()
+    return added
+
+
+def backfill_price_move_quality(conn) -> int:
+    """Label pre-fix sharp-move rows whose quote was not a real two-sided book.
+
+    Two artifact classes existed before the 2026-12-26 fix:
+      * ``stale_reference_no_quote`` — the reference was an empty book that the
+        old recorder stored as mid 0.00 (0 -> price), or a 1.00/0.00 level.
+      * ``empty_book_artifact``      — the *target* tick was an empty book the
+        old recorder stored as mid 0.50 (bid 0 / ask 1.00), which is why 1,448
+        stored "moves" land exactly on $0.50.
+
+    Classification is data-driven where the source tick still exists (joined on
+    ticker+ts and requiring a two-sided book), so a genuine 50c print is kept.
+    Rows stay in the DB as audit evidence and are only labelled.
+    """
+    changed = 0
+    cur = conn.execute(
+        "UPDATE price_moves SET quote_quality='stale_reference_no_quote' "
+        "WHERE (from_price IS NULL OR from_price <= 0 OR from_price >= 1) "
+        "AND COALESCE(quote_quality,'ok')='ok'")
+    changed += cur.rowcount or 0
+    # Target-tick check: the tick that produced to_price must have been a real
+    # two-sided quote. Only rows we can positively disambiguate are relabelled.
+    bad = conn.execute(
+        "SELECT m.id FROM price_moves m JOIN price_ticks t "
+        "  ON t.ticker = m.ticker AND ABS(t.ts - m.ts) < 1e-6 "
+        "WHERE COALESCE(m.quote_quality,'ok')='ok' "
+        "  AND (t.yes_bid IS NULL OR t.yes_ask IS NULL OR t.yes_bid <= 0 "
+        "       OR t.yes_ask >= 1 OR t.yes_bid > t.yes_ask)").fetchall()
+    for row in bad:
+        conn.execute("UPDATE price_moves SET quote_quality='empty_book_artifact' WHERE id=?",
+                     (row["id"],))
+        changed += 1
+    if changed:
+        conn.commit()
+    return changed
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
@@ -154,6 +287,12 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
     conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version',?)",
                  (str(SCHEMA_VERSION),))
     conn.commit()
+    ensure_columns(conn)
+    # Self-healing label repair: a resolved trade (realized PnL present) must
+    # always carry its win/loss label, otherwise every downstream performance
+    # surface has to guess. Cheap when there is nothing to fix.
+    backfill_outcomes(conn)
+    backfill_price_move_quality(conn)
     return conn
 
 

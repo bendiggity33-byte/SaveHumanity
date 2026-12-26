@@ -112,10 +112,18 @@ def default_strategies(cfg: Config) -> list[dict]:
 
 
 def freeze_all(conn, cfg: Config) -> list[dict]:
+    """Freeze every strategy spec AND the settlement policy, before any bet.
+
+    The settlement policy is pre-registered like a strategy because it changes
+    how realized PnL is produced: an exchange resolution may close a position
+    only where no official verified final exists (see kalshi_settlement.py).
+    """
+    from .kalshi_settlement import POLICY, POLICY_ID
     from .ledger import freeze_preregistration
     out = []
     for spec in default_strategies(cfg):
         out.append(freeze_preregistration(conn, spec["strategy_id"], spec))
+    out.append(freeze_preregistration(conn, POLICY_ID, POLICY))
     return out
 
 

@@ -71,3 +71,20 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Verification: 7 new tests `tests/test_canonical_gaps__sh76c8e7e5.py`; full suite green;
   seed pipeline: 8 signals, 0 bets (PROVENANCE hard gate, by design), 3 parlays priced, ledger ok.
 - Live dispatch from branch + limitations: see SESSION_LOG__sh76c8e7e5.md.
+
+## Session arena/cef4217e-savehumanity (2026-12-26) — measurement integrity, closeout, counterfactual, category re-cut
+
+- Scope (single-agent claim on this branch, no overlapping files with the parallel trees `src/`, `sh_*`, `savehumanity_534a81c9`, `arena_d6aa` — those were not touched):
+  - `savehumanity/{db,exits,reports,deep_analysis,pipeline,dashboard,price_tracker,strategies,counterfactual,kalshi_settlement,categories}.py`
+  - `tests/{test_resolved_performance_accounting,test_quote_quality,test_settlement_policy_and_counterfactual,test_category_recut}__shcef4217e.py`, `tests/test_settlement_strategies_weather.py` (frozen-set expectation updated)
+  - `docs/SESSION_2026-12-26__shcef4217e__RESOLVED_PERFORMANCE_QUOTE_QUALITY_CLOSEOUT.md`, `LIMITATIONS_AND_FLAGGED_REVIEW.md` (S24–S31), regenerated `reports/**`, `docs/*.html`, `data/savehumanity.db`, `file_registry.json`, `SUPREME_MASTER_RESEARCH_LINKS.md`
+- Task list:
+  - [x] Resolved-performance accounting (expiry settlement **or** exit rule) across reports/dashboard/deep-analysis/pipeline + legacy label backfill
+  - [x] Quote-quality gate on ticks and sharp-move detection + legacy artifact labelling (4,231 → 434 verified moves)
+  - [x] Pre-registered settlement policy `SH-SETTLE-POLICY-002` (exchange-resolution closeout, official finals always win) + end-to-end mock verification
+  - [x] Exit-ladder vs hold-to-resolution counterfactual harness (ledger-logged, provisional under n=10)
+  - [x] Category re-cut utility + pipeline wiring (`Other` 10,686 → 302)
+  - [x] Regression tests for all four changes; full suite green; registry rebuilt (0 collisions)
+  - [ ] Owner: first live/collect Actions run after merge → confirm `market_resolutions` populate and closeout settles the 8 open market-slate positions
+  - [ ] Owner: decide on a minimum executable-price floor (OPEN_QUESTIONS #5) via a NEW frozen v3 strategy id — intentionally not changed here
+- Handoff note: the closeout policy is frozen in `preregistrations` (hash verified). Any change to the policy text requires a new `SH-SETTLE-POLICY-00N` id; `ledger.freeze_preregistration` raises on an in-place edit by design.

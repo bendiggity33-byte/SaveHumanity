@@ -132,17 +132,26 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                     "reason": f"sell failed: {e}; trade left open for retry"}
     # Held-side convention: realized PnL = (exit - entry) * contracts either side.
     realized = round((current_held_price - entry) * contracts, 2)
+    # The exit realizes PnL, so the row MUST carry its win/loss label: every
+    # performance surface (PnL, ROI, win rate, rankings, correlations,
+    # calibration) keys off resolved rows, not just expiry settlements.
+    from .db import outcome_from_pnl
+    outcome = outcome_from_pnl(realized)
     now = time.time()
-    conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
-                 (decision["reason"] + f" [exit_coid={exit_coid}]", realized, now, fresh["id"]))
+    conn.execute("UPDATE trades SET status='closed', outcome=?, exit_reason=?, pnl_usd=?, "
+                 "settled_at=? WHERE id=?",
+                 (outcome, decision["reason"] + f" [exit_coid={exit_coid}]",
+                  realized, now, fresh["id"]))
     conn.commit()
     append_entry(conn, "exit", {"trade_id": fresh["id"], "ticker": fresh["ticker"],
                                 "rule": decision["rule"], "exit_price": round(current_held_price, 4),
                                 "entry_price": entry, "contracts": contracts,
-                                "realized_pnl_usd": realized, "client_order_id": exit_coid,
+                                "realized_pnl_usd": realized, "outcome": outcome,
+                                "client_order_id": exit_coid,
                                 "kalshi_order_id": kalshi_oid}, ts=now)
     return {"trade_id": fresh["id"], "action": "EXIT", "rule": decision["rule"],
             "exit_price": round(current_held_price, 4), "realized_pnl_usd": realized,
+            "outcome": outcome,
             "exit_client_order_id": exit_coid, "kalshi_order_id": kalshi_oid}
 
 
