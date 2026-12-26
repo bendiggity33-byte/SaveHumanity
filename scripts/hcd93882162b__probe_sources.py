@@ -36,6 +36,10 @@ TARGETS = {
     "espn_cfb_injuries": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries",
     "espn_nba_window": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=500",
     "espn_nfl_window": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=500",
+    # NBA official public CDN (cdn.nba.com) — static JSON, separate host from stats.nba.com
+    "nba_cdn_schedule": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+    "nba_cdn_todays_scoreboard": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+    "nba_stats_standings": "https://stats.nba.com/stats/leaguestandingsv3?Season=2025-26&SeasonType=Regular%20Season&LeagueID=00",
     "nws_points": "https://api.weather.gov/points/39.7491,-105.0017",
     "nws_denver_forecast": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
     "nflverse_schedule": "https://github.com/nflverse/nfldata/raw/master/data/games.csv",
