@@ -127,7 +127,9 @@ def main() -> int:
         return 0
 
     try:
-        tickers = args.tickers or [m.get("ticker") for m in client.list_markets(limit=50).get("markets", []) if m.get("ticker")]
+        # status=open: unfiltered /markets returns markets of any status (incl. settled),
+        # which subscribe silently with no ticker frames. Source: docs.kalshi.com/api-reference/market/get-markets
+        tickers = args.tickers or [m.get("ticker") for m in client._request("GET", "/markets?limit=50&status=open").get("markets", []) if m.get("ticker")]
     except Exception as exc:  # record the limitation; never fail the cycle
         _emit({"status": "skipped", "reason": f"demo REST market list failed: {type(exc).__name__}: {exc}"[:500]})
         return 0
