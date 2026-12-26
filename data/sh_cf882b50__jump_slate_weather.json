@@ -1,0 +1,2121 @@
+{
+  "session": "sh_cf882b50",
+  "generated_at": "2026-12-26T21:24:59Z",
+  "jumps": {
+    "stored_price_moves_classification": {
+      "genuine_midrange_move": 971,
+      "from_zero_empty_book_artifact": 3186,
+      "news_linked": 21,
+      "to_terminal_099_resolution": 44,
+      "other": 30,
+      "total": 4231
+    },
+    "genuine_jump_clusters_valid_book_only": 40,
+    "genuine_jump_ticks": 52,
+    "top20_clusters": [
+      {
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
+        "n_jump_ticks": 1,
+        "first_ts": 1798254957.4278107,
+        "last_ts": 1798254957.4278107,
+        "max_abs_delta_usd": 0.44,
+        "peak_ts": 1798254957.4278107,
+        "peak_from_mid": 0.485,
+        "peak_to_mid": 0.045,
+        "peak_delta_usd": -0.44,
+        "peak_seconds_to_close": 164642.6,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T03:15:57Z",
+        "first_ts_iso": "2026-12-26T03:15:57Z",
+        "news_trigger": {
+          "headline": "Mirror side of OKC@MIN jump above (MIN -0.44 at the same tick): Thunder Q4 takeover, final 114-107",
+          "sources": [
+            "https://www.espn.com/nba/recap/_/gameId/401909100"
+          ],
+          "verification": "ESPN AP recap, searched 2026-12-26"
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "n_jump_ticks": 1,
+        "first_ts": 1798254957.4267938,
+        "last_ts": 1798254957.4267938,
+        "max_abs_delta_usd": 0.44,
+        "peak_ts": 1798254957.4267938,
+        "peak_from_mid": 0.515,
+        "peak_to_mid": 0.955,
+        "peak_delta_usd": 0.44,
+        "peak_seconds_to_close": 164642.6,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T03:15:57Z",
+        "first_ts_iso": "2026-12-26T03:15:57Z",
+        "news_trigger": {
+          "headline": "Thunder take control after halftime (SGA 38pts, McCain 31 off bench), lead 99-87 with 7:18 left in Q4; OKC wins 114-107 at Minnesota (DiVincenzo returns for MIN; Edwards out)",
+          "sources": [
+            "https://www.espn.com/nba/recap/_/gameId/401909100",
+            "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261225_OKC@MIN/"
+          ],
+          "verification": "ESPN AP recap + CBS Sports gametracker, searched 2026-12-26"
+        }
+      },
+      {
+        "ticker": "KXNBAREB-26DEC25PHILAL-LALWKESSLER14-18",
+        "n_jump_ticks": 1,
+        "first_ts": 1798244884.8615904,
+        "last_ts": 1798244884.8615904,
+        "max_abs_delta_usd": 0.44,
+        "peak_ts": 1798244884.8615904,
+        "peak_from_mid": 0.46,
+        "peak_to_mid": 0.02,
+        "peak_delta_usd": -0.44,
+        "peak_seconds_to_close": 163915.1,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:28:04Z",
+        "first_ts_iso": "2026-12-26T00:28:04Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25BUFDEN-BUF",
+        "n_jump_ticks": 2,
+        "first_ts": 1798243355.9169354,
+        "last_ts": 1798244884.7992485,
+        "max_abs_delta_usd": 0.385,
+        "peak_ts": 1798243355.9169354,
+        "peak_from_mid": 0.77,
+        "peak_to_mid": 0.385,
+        "peak_delta_usd": -0.385,
+        "peak_seconds_to_close": 163644.1,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:02:35Z",
+        "first_ts_iso": "2026-12-26T00:02:35Z",
+        "news_trigger": {
+          "headline": "Mirror side of BUF@DEN jump above (BUF -0.385 as DEN takes 20-17 lead, 1:30 left): Allen 46yd TD wins 24-20",
+          "sources": [
+            "https://www.espn.com/nfl/game/_/gameId/401873142"
+          ],
+          "verification": "ESPN game page, searched 2026-12-26"
+        }
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25BUFDEN-DEN",
+        "n_jump_ticks": 2,
+        "first_ts": 1798243355.9160028,
+        "last_ts": 1798244884.7989247,
+        "max_abs_delta_usd": 0.38,
+        "peak_ts": 1798243355.9160028,
+        "peak_from_mid": 0.235,
+        "peak_to_mid": 0.615,
+        "peak_delta_usd": 0.38,
+        "peak_seconds_to_close": 163644.1,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T00:02:35Z",
+        "first_ts_iso": "2026-12-26T00:02:35Z",
+        "news_trigger": {
+          "headline": "Denver takes 20-17 lead on Lutz 32yd FG with 1:30 left (Kalshi DEN +$0.38 at that moment), then Josh Allen 46yd TD to DJ Moore with 1:10 left wins it 24-20 for Buffalo; ends DEN's 18 straight one-score wins",
+          "sources": [
+            "https://www.espn.com/nfl/game/_/gameId/401873142",
+            "https://www.cbssports.com/nfl/gametracker/boxscore/NFL_20261225_BUF@DEN/",
+            "https://www.buffalobills.com/news/bills-24-broncos-20-final-score-recap-highlights"
+          ],
+          "verification": "ESPN game page + CBS + Bills.com recap, searched 2026-12-26"
+        }
+      },
+      {
+        "ticker": "KXNFLRSHYDS-26DEC25BUFDEN-DENJCOLEMAN20-25",
+        "n_jump_ticks": 1,
+        "first_ts": 1798244884.8591788,
+        "last_ts": 1798244884.8591788,
+        "max_abs_delta_usd": 0.36,
+        "peak_ts": 1798244884.8591788,
+        "peak_from_mid": 0.625,
+        "peak_to_mid": 0.985,
+        "peak_delta_usd": 0.36,
+        "peak_seconds_to_close": 162115.1,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T00:28:04Z",
+        "first_ts_iso": "2026-12-26T00:28:04Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "n_jump_ticks": 3,
+        "first_ts": 1798243177.0098305,
+        "last_ts": 1798244353.7976937,
+        "max_abs_delta_usd": 0.33,
+        "peak_ts": 1798243355.8823895,
+        "peak_from_mid": 0.685,
+        "peak_to_mid": 0.355,
+        "peak_delta_usd": -0.33,
+        "peak_seconds_to_close": 165444.1,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:02:35Z",
+        "first_ts_iso": "2026-12-25T23:59:37Z",
+        "news_trigger": {
+          "headline": "76ers erase 79-72 Lakers lead with 23-9 run to close Q3; PHI wins 126-104 (LeBron James 24pts/12reb in first game back at Lakers since 2017-18; Doncic quad absence, Embiid out)",
+          "sources": [
+            "https://www.espn.com/nba/recap?gameId=401909099",
+            "https://www.reuters.com/sports/basketball/lebron-james-powers-sixers-past-luka-less-lakers-la-return--flm-2026-12-26/"
+          ],
+          "verification": "ESPN AP recap + Reuters, searched 2026-12-26"
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
+        "n_jump_ticks": 2,
+        "first_ts": 1798243355.8816948,
+        "last_ts": 1798244353.7970567,
+        "max_abs_delta_usd": 0.32,
+        "peak_ts": 1798243355.8816948,
+        "peak_from_mid": 0.315,
+        "peak_to_mid": 0.635,
+        "peak_delta_usd": 0.32,
+        "peak_seconds_to_close": 165444.1,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T00:02:35Z",
+        "first_ts_iso": "2026-12-26T00:02:35Z",
+        "news_trigger": {
+          "headline": "Mirror side of PHI@LAL jump above (PHI +0.32 as the 23-9 Q3 run lands): final 126-104",
+          "sources": [
+            "https://www.espn.com/nba/recap?gameId=401909099"
+          ],
+          "verification": "ESPN AP recap, searched 2026-12-26"
+        }
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25DENGSW-DENJMURRAY27-6",
+        "n_jump_ticks": 2,
+        "first_ts": 1798263526.9000337,
+        "last_ts": 1798264670.5367665,
+        "max_abs_delta_usd": 0.27,
+        "peak_ts": 1798264670.5367665,
+        "peak_from_mid": 0.54,
+        "peak_to_mid": 0.27,
+        "peak_delta_usd": -0.27,
+        "peak_seconds_to_close": 163929.5,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T05:57:50Z",
+        "first_ts_iso": "2026-12-26T05:38:46Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25DENGSW-GSW",
+        "n_jump_ticks": 2,
+        "first_ts": 1798262124.5783463,
+        "last_ts": 1798263521.4410026,
+        "max_abs_delta_usd": 0.255,
+        "peak_ts": 1798262124.5783463,
+        "peak_from_mid": 0.545,
+        "peak_to_mid": 0.29,
+        "peak_delta_usd": -0.255,
+        "peak_seconds_to_close": 166475.4,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T05:15:24Z",
+        "first_ts_iso": "2026-12-26T05:15:24Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25DENGSW-DEN",
+        "n_jump_ticks": 2,
+        "first_ts": 1798262124.5786512,
+        "last_ts": 1798263521.4417694,
+        "max_abs_delta_usd": 0.25,
+        "peak_ts": 1798262124.5786512,
+        "peak_from_mid": 0.455,
+        "peak_to_mid": 0.705,
+        "peak_delta_usd": 0.25,
+        "peak_seconds_to_close": 166475.4,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T05:15:24Z",
+        "first_ts_iso": "2026-12-26T05:15:24Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAPRA-26DEC25DENGSW-GSWCBASSEY28-10",
+        "n_jump_ticks": 1,
+        "first_ts": 1798261049.7112892,
+        "last_ts": 1798261049.7112892,
+        "max_abs_delta_usd": 0.21,
+        "peak_ts": 1798261049.7112892,
+        "peak_from_mid": 0.65,
+        "peak_to_mid": 0.44,
+        "peak_delta_usd": -0.21,
+        "peak_seconds_to_close": 167550.3,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T04:57:29Z",
+        "first_ts_iso": "2026-12-26T04:57:29Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLREC-26DEC25BUFDEN-DENATRAUTMAN82-1",
+        "n_jump_ticks": 2,
+        "first_ts": 1798242271.0066662,
+        "last_ts": 1798243352.7953327,
+        "max_abs_delta_usd": 0.205,
+        "peak_ts": 1798243352.7953327,
+        "peak_from_mid": 0.365,
+        "peak_to_mid": 0.16,
+        "peak_delta_usd": -0.205,
+        "peak_seconds_to_close": 163647.2,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:02:32Z",
+        "first_ts_iso": "2026-12-25T23:44:31Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAPRA-26DEC25PHILAL-PHIABONA30-10",
+        "n_jump_ticks": 1,
+        "first_ts": 1798240979.4737616,
+        "last_ts": 1798240979.4737616,
+        "max_abs_delta_usd": 0.19,
+        "peak_ts": 1798240979.4737616,
+        "peak_from_mid": 0.26,
+        "peak_to_mid": 0.45,
+        "peak_delta_usd": 0.19,
+        "peak_seconds_to_close": 167820.5,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-25T23:22:59Z",
+        "first_ts_iso": "2026-12-25T23:22:59Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENEENGRAM1-5",
+        "n_jump_ticks": 2,
+        "first_ts": 1798242271.011854,
+        "last_ts": 1798243352.8002827,
+        "max_abs_delta_usd": 0.19,
+        "peak_ts": 1798243352.8002827,
+        "peak_from_mid": 0.435,
+        "peak_to_mid": 0.245,
+        "peak_delta_usd": -0.19,
+        "peak_seconds_to_close": 163647.2,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:02:32Z",
+        "first_ts_iso": "2026-12-25T23:44:31Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+        "n_jump_ticks": 1,
+        "first_ts": 1798251821.1675947,
+        "last_ts": 1798251821.1675947,
+        "max_abs_delta_usd": 0.185,
+        "peak_ts": 1798251821.1675947,
+        "peak_from_mid": 0.515,
+        "peak_to_mid": 0.7,
+        "peak_delta_usd": 0.185,
+        "peak_seconds_to_close": 168678.8,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T02:23:41Z",
+        "first_ts_iso": "2026-12-26T02:23:41Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25DENGSW-GSWBWILLIAMS10-1",
+        "n_jump_ticks": 1,
+        "first_ts": 1798263523.9439037,
+        "last_ts": 1798263523.9439037,
+        "max_abs_delta_usd": 0.18,
+        "peak_ts": 1798263523.9439037,
+        "peak_from_mid": 0.31,
+        "peak_to_mid": 0.13,
+        "peak_delta_usd": -0.18,
+        "peak_seconds_to_close": 165076.1,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T05:38:43Z",
+        "first_ts_iso": "2026-12-26T05:38:43Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-5",
+        "n_jump_ticks": 1,
+        "first_ts": 1798254959.9218106,
+        "last_ts": 1798254959.9218106,
+        "max_abs_delta_usd": 0.165,
+        "peak_ts": 1798254959.9218106,
+        "peak_from_mid": 0.155,
+        "peak_to_mid": 0.32,
+        "peak_delta_usd": 0.165,
+        "peak_seconds_to_close": 164640.1,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T03:15:59Z",
+        "first_ts_iso": "2026-12-26T03:15:59Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAPRA-26DEC25DENGSW-GSWCBASSEY28-10",
+        "n_jump_ticks": 1,
+        "first_ts": 1798263523.9701629,
+        "last_ts": 1798263523.9701629,
+        "max_abs_delta_usd": 0.16,
+        "peak_ts": 1798263523.9701629,
+        "peak_from_mid": 0.29,
+        "peak_to_mid": 0.13,
+        "peak_delta_usd": -0.16,
+        "peak_seconds_to_close": 165076.0,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T05:38:43Z",
+        "first_ts_iso": "2026-12-26T05:38:43Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+        "n_jump_ticks": 1,
+        "first_ts": 1798248882.2152798,
+        "last_ts": 1798248882.2152798,
+        "max_abs_delta_usd": 0.16,
+        "peak_ts": 1798248882.2152798,
+        "peak_from_mid": 0.655,
+        "peak_to_mid": 0.495,
+        "peak_delta_usd": -0.16,
+        "peak_seconds_to_close": 171617.8,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T01:34:42Z",
+        "first_ts_iso": "2026-12-26T01:34:42Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAPRA-26DEC25DENGSW-GSWCBASSEY28-15",
+        "n_jump_ticks": 1,
+        "first_ts": 1798261049.710468,
+        "last_ts": 1798261049.710468,
+        "max_abs_delta_usd": 0.155,
+        "peak_ts": 1798261049.710468,
+        "peak_from_mid": 0.32,
+        "peak_to_mid": 0.165,
+        "peak_delta_usd": -0.155,
+        "peak_seconds_to_close": 167550.3,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T04:57:29Z",
+        "first_ts_iso": "2026-12-26T04:57:29Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAPTS-26DEC25OKCMIN-MINDDIVINCENZO0-15",
+        "n_jump_ticks": 1,
+        "first_ts": 1798254959.932548,
+        "last_ts": 1798254959.932548,
+        "max_abs_delta_usd": 0.155,
+        "peak_ts": 1798254959.932548,
+        "peak_from_mid": 0.22,
+        "peak_to_mid": 0.375,
+        "peak_delta_usd": 0.155,
+        "peak_seconds_to_close": 164640.1,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T03:15:59Z",
+        "first_ts_iso": "2026-12-26T03:15:59Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAREB-26DEC25PHILAL-LALWKESSLER14-20",
+        "n_jump_ticks": 1,
+        "first_ts": 1798244884.8613296,
+        "last_ts": 1798244884.8613296,
+        "max_abs_delta_usd": 0.155,
+        "peak_ts": 1798244884.8613296,
+        "peak_from_mid": 0.17,
+        "peak_to_mid": 0.015,
+        "peak_delta_usd": -0.155,
+        "peak_seconds_to_close": 163915.1,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:28:04Z",
+        "first_ts_iso": "2026-12-26T00:28:04Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENATRAUTMAN82-5",
+        "n_jump_ticks": 2,
+        "first_ts": 1798242271.013375,
+        "last_ts": 1798243352.8017676,
+        "max_abs_delta_usd": 0.155,
+        "peak_ts": 1798243352.8017676,
+        "peak_from_mid": 0.285,
+        "peak_to_mid": 0.13,
+        "peak_delta_usd": -0.155,
+        "peak_seconds_to_close": 163647.2,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:02:32Z",
+        "first_ts_iso": "2026-12-25T23:44:31Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRRYDS-26DEC25LARSEA-LARKWILLIAMS23-25",
+        "n_jump_ticks": 1,
+        "first_ts": 1798254961.1220589,
+        "last_ts": 1798254961.1220589,
+        "max_abs_delta_usd": 0.145,
+        "peak_ts": 1798254961.1220589,
+        "peak_from_mid": 0.815,
+        "peak_to_mid": 0.67,
+        "peak_delta_usd": -0.145,
+        "peak_seconds_to_close": 165538.9,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T03:16:01Z",
+        "first_ts_iso": "2026-12-26T03:16:01Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25PHILAL-LALSMAMUKELASHVILI54-1",
+        "n_jump_ticks": 1,
+        "first_ts": 1798240979.2550852,
+        "last_ts": 1798240979.2550852,
+        "max_abs_delta_usd": 0.14,
+        "peak_ts": 1798240979.2550852,
+        "peak_from_mid": 0.46,
+        "peak_to_mid": 0.32,
+        "peak_delta_usd": -0.14,
+        "peak_seconds_to_close": 167820.7,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-25T23:22:59Z",
+        "first_ts_iso": "2026-12-25T23:22:59Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRSHYDS-26DEC25BUFDEN-DENBNIX10-5",
+        "n_jump_ticks": 2,
+        "first_ts": 1798242271.0210688,
+        "last_ts": 1798243352.8101048,
+        "max_abs_delta_usd": 0.14,
+        "peak_ts": 1798243352.8101048,
+        "peak_from_mid": 0.325,
+        "peak_to_mid": 0.185,
+        "peak_delta_usd": -0.14,
+        "peak_seconds_to_close": 163647.2,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:02:32Z",
+        "first_ts_iso": "2026-12-25T23:44:31Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAPTS-26DEC25DENGSW-DENJMURRAY27-35",
+        "n_jump_ticks": 1,
+        "first_ts": 1798261049.7231948,
+        "last_ts": 1798261049.7231948,
+        "max_abs_delta_usd": 0.135,
+        "peak_ts": 1798261049.7231948,
+        "peak_from_mid": 0.28,
+        "peak_to_mid": 0.145,
+        "peak_delta_usd": -0.135,
+        "peak_seconds_to_close": 167550.3,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T04:57:29Z",
+        "first_ts_iso": "2026-12-26T04:57:29Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLREC-26DEC25BUFDEN-DENEENGRAM1-1",
+        "n_jump_ticks": 1,
+        "first_ts": 1798242271.0053453,
+        "last_ts": 1798242271.0053453,
+        "max_abs_delta_usd": 0.135,
+        "peak_ts": 1798242271.0053453,
+        "peak_from_mid": 0.65,
+        "peak_to_mid": 0.515,
+        "peak_delta_usd": -0.135,
+        "peak_seconds_to_close": 164729.0,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-25T23:44:31Z",
+        "first_ts_iso": "2026-12-25T23:44:31Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBASTL-26DEC25DENGSW-GSWGSANTOS15-1",
+        "n_jump_ticks": 1,
+        "first_ts": 1798263523.9914384,
+        "last_ts": 1798263523.9914384,
+        "max_abs_delta_usd": 0.13,
+        "peak_ts": 1798263523.9914384,
+        "peak_from_mid": 0.3,
+        "peak_to_mid": 0.17,
+        "peak_delta_usd": -0.13,
+        "peak_seconds_to_close": 165076.0,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T05:38:43Z",
+        "first_ts_iso": "2026-12-26T05:38:43Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRSHYDS-26DEC25LARSEA-SEAJMIXON28-15",
+        "n_jump_ticks": 1,
+        "first_ts": 1798248882.4096794,
+        "last_ts": 1798248882.4096794,
+        "max_abs_delta_usd": 0.12,
+        "peak_ts": 1798248882.4096794,
+        "peak_from_mid": 0.635,
+        "peak_to_mid": 0.515,
+        "peak_delta_usd": -0.12,
+        "peak_seconds_to_close": 171617.6,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T01:34:42Z",
+        "first_ts_iso": "2026-12-26T01:34:42Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-LAR",
+        "n_jump_ticks": 1,
+        "first_ts": 1798256422.0730543,
+        "last_ts": 1798256422.0730543,
+        "max_abs_delta_usd": 0.115,
+        "peak_ts": 1798256422.0730543,
+        "peak_from_mid": 0.305,
+        "peak_to_mid": 0.19,
+        "peak_delta_usd": -0.115,
+        "peak_seconds_to_close": 164077.9,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T03:40:22Z",
+        "first_ts_iso": "2026-12-26T03:40:22Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRSHYDS-26DEC25LARSEA-SEAJMIXON28-20",
+        "n_jump_ticks": 1,
+        "first_ts": 1798248882.4082537,
+        "last_ts": 1798248882.4082537,
+        "max_abs_delta_usd": 0.115,
+        "peak_ts": 1798248882.4082537,
+        "peak_from_mid": 0.52,
+        "peak_to_mid": 0.405,
+        "peak_delta_usd": -0.115,
+        "peak_seconds_to_close": 171617.6,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T01:34:42Z",
+        "first_ts_iso": "2026-12-26T01:34:42Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC28GSWPHX-PHX",
+        "n_jump_ticks": 1,
+        "first_ts": 1798245924.9677837,
+        "last_ts": 1798245924.9677837,
+        "max_abs_delta_usd": 0.11,
+        "peak_ts": 1798245924.9677837,
+        "peak_from_mid": 0.58,
+        "peak_to_mid": 0.47,
+        "peak_delta_usd": -0.11,
+        "peak_seconds_to_close": 436475.0,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T00:45:24Z",
+        "first_ts_iso": "2026-12-26T00:45:24Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAREB-26DEC25DENGSW-GSWBWILLIAMS10-4",
+        "n_jump_ticks": 1,
+        "first_ts": 1798261049.725788,
+        "last_ts": 1798261049.725788,
+        "max_abs_delta_usd": 0.11,
+        "peak_ts": 1798261049.725788,
+        "peak_from_mid": 0.73,
+        "peak_to_mid": 0.62,
+        "peak_delta_usd": -0.11,
+        "peak_seconds_to_close": 167550.3,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T04:57:29Z",
+        "first_ts_iso": "2026-12-26T04:57:29Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+        "n_jump_ticks": 1,
+        "first_ts": 1798256422.0723011,
+        "last_ts": 1798256422.0723011,
+        "max_abs_delta_usd": 0.11,
+        "peak_ts": 1798256422.0723011,
+        "peak_from_mid": 0.695,
+        "peak_to_mid": 0.805,
+        "peak_delta_usd": 0.11,
+        "peak_seconds_to_close": 164077.9,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T03:40:22Z",
+        "first_ts_iso": "2026-12-26T03:40:22Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENRHARVEY12-75",
+        "n_jump_ticks": 1,
+        "first_ts": 1798242271.0104742,
+        "last_ts": 1798242271.0104742,
+        "max_abs_delta_usd": 0.11,
+        "peak_ts": 1798242271.0104742,
+        "peak_from_mid": 0.185,
+        "peak_to_mid": 0.075,
+        "peak_delta_usd": -0.11,
+        "peak_seconds_to_close": 164729.0,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-25T23:44:31Z",
+        "first_ts_iso": "2026-12-25T23:44:31Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAPTS-26DEC25PHILAL-LALQGRIMES5-30",
+        "n_jump_ticks": 1,
+        "first_ts": 1798242271.0245774,
+        "last_ts": 1798242271.0245774,
+        "max_abs_delta_usd": 0.105,
+        "peak_ts": 1798242271.0245774,
+        "peak_from_mid": 0.235,
+        "peak_to_mid": 0.13,
+        "peak_delta_usd": -0.105,
+        "peak_seconds_to_close": 166529.0,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-25T23:44:31Z",
+        "first_ts_iso": "2026-12-25T23:44:31Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNFLRRYDS-26DEC25LARSEA-SEAJMIXON28-34",
+        "n_jump_ticks": 1,
+        "first_ts": 1798251821.231737,
+        "last_ts": 1798251821.231737,
+        "max_abs_delta_usd": 0.105,
+        "peak_ts": 1798251821.231737,
+        "peak_from_mid": 0.325,
+        "peak_to_mid": 0.22,
+        "peak_delta_usd": -0.105,
+        "peak_seconds_to_close": 168678.8,
+        "direction": "down",
+        "peak_ts_iso": "2026-12-26T02:23:41Z",
+        "first_ts_iso": "2026-12-26T02:23:41Z",
+        "news_trigger": null
+      },
+      {
+        "ticker": "KXNBAAST-26DEC25DENGSW-GSWYLENDEBORG1-10",
+        "n_jump_ticks": 1,
+        "first_ts": 1798264670.5392416,
+        "last_ts": 1798264670.5392416,
+        "max_abs_delta_usd": 0.1,
+        "peak_ts": 1798264670.5392416,
+        "peak_from_mid": 0.03,
+        "peak_to_mid": 0.13,
+        "peak_delta_usd": 0.1,
+        "peak_seconds_to_close": 163929.5,
+        "direction": "up",
+        "peak_ts_iso": "2026-12-26T05:57:50Z",
+        "first_ts_iso": "2026-12-26T05:57:50Z",
+        "news_trigger": null
+      }
+    ],
+    "stored_feed_linked_news_sample": [
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "ts_iso": "2026-12-25T23:59:37Z",
+        "from_price": 0.58,
+        "to_price": 0.685,
+        "move_usd": 0.1050000000000001,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUZ2YjJVSUZwbVM0cG1DbGpwWmhVZzY2OUJDa3FEUXlXNWplQU11Wkp5cmFDTk1EcXhnTXlLcFZveGNkdFRrUXJOd3BRLU90Z1JkY3hESHFVWGZxRjVqd0JhTm13YXZyU01hVXMwem9KRFZieHZMOXFjNW5xZVhENzFxa3lWTHg1Rk9pUTVpclB1YU5GZUlQWGN2N3V1UnAyQXd2dmxoMWdhM1k3TG9IRWh6Rjc?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
+        "ts_iso": "2026-12-26T00:02:35Z",
+        "from_price": 0.415,
+        "to_price": 0.635,
+        "move_usd": 0.22000000000000003,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdml2Z2dlUVZ1TjA0Q1pQVzROTGhLVW4wRnpNckQtVzAtMGJDZTEyZUpLUFZXcXlZZHFaczRSb2ZVM2NBYTFkY0VDVTdVVUtERnprTHlneERSZUZWWXRfYmhUVUYybVNfa3pocG1nekE5RlZJSkgzZEg3aWlXb25ZLTZGcVphNkJJQVRxUmJOekN6LVR0SDg0aUhCNkV2a1VENHVPaVhSZW1JUEZ6dVZTbmxIWWQ?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "ts_iso": "2026-12-26T00:02:35Z",
+        "from_price": 0.58,
+        "to_price": 0.355,
+        "move_usd": -0.22499999999999998,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUZ2YjJVSUZwbVM0cG1DbGpwWmhVZzY2OUJDa3FEUXlXNWplQU11Wkp5cmFDTk1EcXhnTXlLcFZveGNkdFRrUXJOd3BRLU90Z1JkY3hESHFVWGZxRjVqd0JhTm13YXZyU01hVXMwem9KRFZieHZMOXFjNW5xZVhENzFxa3lWTHg1Rk9pUTVpclB1YU5GZUlQWGN2N3V1UnAyQXd2dmxoMWdhM1k3TG9IRWh6Rjc?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
+        "ts_iso": "2026-12-26T00:19:13Z",
+        "from_price": 0.415,
+        "to_price": 0.885,
+        "move_usd": 0.47000000000000003,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdml2Z2dlUVZ1TjA0Q1pQVzROTGhLVW4wRnpNckQtVzAtMGJDZTEyZUpLUFZXcXlZZHFaczRSb2ZVM2NBYTFkY0VDVTdVVUtERnprTHlneERSZUZWWXRfYmhUVUYybVNfa3pocG1nekE5RlZJSkgzZEg3aWlXb25ZLTZGcVphNkJJQVRxUmJOekN6LVR0SDg0aUhCNkV2a1VENHVPaVhSZW1JUEZ6dVZTbmxIWWQ?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "ts_iso": "2026-12-26T00:19:13Z",
+        "from_price": 0.58,
+        "to_price": 0.11499999999999999,
+        "move_usd": -0.46499999999999997,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUZ2YjJVSUZwbVM0cG1DbGpwWmhVZzY2OUJDa3FEUXlXNWplQU11Wkp5cmFDTk1EcXhnTXlLcFZveGNkdFRrUXJOd3BRLU90Z1JkY3hESHFVWGZxRjVqd0JhTm13YXZyU01hVXMwem9KRFZieHZMOXFjNW5xZVhENzFxa3lWTHg1Rk9pUTVpclB1YU5GZUlQWGN2N3V1UnAyQXd2dmxoMWdhM1k3TG9IRWh6Rjc?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
+        "ts_iso": "2026-12-26T00:28:04Z",
+        "from_price": 0.415,
+        "to_price": 0.995,
+        "move_usd": 0.5800000000000001,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdml2Z2dlUVZ1TjA0Q1pQVzROTGhLVW4wRnpNckQtVzAtMGJDZTEyZUpLUFZXcXlZZHFaczRSb2ZVM2NBYTFkY0VDVTdVVUtERnprTHlneERSZUZWWXRfYmhUVUYybVNfa3pocG1nekE5RlZJSkgzZEg3aWlXb25ZLTZGcVphNkJJQVRxUmJOekN6LVR0SDg0aUhCNkV2a1VENHVPaVhSZW1JUEZ6dVZTbmxIWWQ?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "ts_iso": "2026-12-26T00:28:04Z",
+        "from_price": 0.58,
+        "to_price": 0.005,
+        "move_usd": -0.575,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUZ2YjJVSUZwbVM0cG1DbGpwWmhVZzY2OUJDa3FEUXlXNWplQU11Wkp5cmFDTk1EcXhnTXlLcFZveGNkdFRrUXJOd3BRLU90Z1JkY3hESHFVWGZxRjVqd0JhTm13YXZyU01hVXMwem9KRFZieHZMOXFjNW5xZVhENzFxa3lWTHg1Rk9pUTVpclB1YU5GZUlQWGN2N3V1UnAyQXd2dmxoMWdhM1k3TG9IRWh6Rjc?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "ts_iso": "2026-12-26T00:45:24Z",
+        "from_price": 0.58,
+        "to_price": 0.01,
+        "move_usd": -0.57,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUZ2YjJVSUZwbVM0cG1DbGpwWmhVZzY2OUJDa3FEUXlXNWplQU11Wkp5cmFDTk1EcXhnTXlLcFZveGNkdFRrUXJOd3BRLU90Z1JkY3hESHFVWGZxRjVqd0JhTm13YXZyU01hVXMwem9KRFZieHZMOXFjNW5xZVhENzFxa3lWTHg1Rk9pUTVpclB1YU5GZUlQWGN2N3V1UnAyQXd2dmxoMWdhM1k3TG9IRWh6Rjc?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-PHI",
+        "ts_iso": "2026-12-26T01:15:21Z",
+        "from_price": 0.635,
+        "to_price": 0.5,
+        "move_usd": -0.135,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdml2Z2dlUVZ1TjA0Q1pQVzROTGhLVW4wRnpNckQtVzAtMGJDZTEyZUpLUFZXcXlZZHFaczRSb2ZVM2NBYTFkY0VDVTdVVUtERnprTHlneERSZUZWWXRfYmhUVUYybVNfa3pocG1nekE5RlZJSkgzZEg3aWlXb25ZLTZGcVphNkJJQVRxUmJOekN6LVR0SDg0aUhCNkV2a1VENHVPaVhSZW1JUEZ6dVZTbmxIWWQ?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "ts_iso": "2026-12-26T01:15:21Z",
+        "from_price": 0.355,
+        "to_price": 0.5,
+        "move_usd": 0.14500000000000002,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWUZ2YjJVSUZwbVM0cG1DbGpwWmhVZzY2OUJDa3FEUXlXNWplQU11Wkp5cmFDTk1EcXhnTXlLcFZveGNkdFRrUXJOd3BRLU90Z1JkY3hESHFVWGZxRjVqd0JhTm13YXZyU01hVXMwem9KRFZieHZMOXFjNW5xZVhENzFxa3lWTHg1Rk9pUTVpclB1YU5GZUlQWGN2N3V1UnAyQXd2dmxoMWdhM1k3TG9IRWh6Rjc?oc=5"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-LAR",
+        "ts_iso": "2026-12-26T01:15:21Z",
+        "from_price": 0.345,
+        "to_price": 0.6950000000000001,
+        "move_usd": 0.3500000000000001,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM0I0OVNtUmVJTVlxc1pqQkxBYTVMMEdYSHV3UTV1RnVsZ3QzTGdUWmVXRGRRQVc3cE9acU1FcEFpaE5lY3I0RHY1MUxLMnZxYWVOMmw2WkZmRlFJQmphYURsem1QdGJsQlQ5Q1lQclJCcjdSQkoxcllUM1BibFd3eFpGYy1vazZIaDZQVHQ0WXp4NmpjR1BCbFhnUEU1a1JfcXhvY2pxMktQUU80MlNVMVlVNnY?oc=5"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+        "ts_iso": "2026-12-26T01:34:42Z",
+        "from_price": 0.655,
+        "to_price": 0.495,
+        "move_usd": -0.16000000000000003,
+        "news_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGR09kY2tENmtEZWdWdWpiRUlMa3MtbTlKVS1yUTU4N1ZzellHOUtvcFlscGNTcXpwdHR5dkVjbEVHUk1lbWZVUFAwRmRCQkRiMkl2RVJyWGVOR2RDMmRIeGhoeVMwaW1XV0pJY0pUcGNRVnBh?oc=5"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-LAR",
+        "ts_iso": "2026-12-26T01:34:42Z",
+        "from_price": 0.345,
+        "to_price": 0.505,
+        "move_usd": 0.16000000000000003,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM0I0OVNtUmVJTVlxc1pqQkxBYTVMMEdYSHV3UTV1RnVsZ3QzTGdUWmVXRGRRQVc3cE9acU1FcEFpaE5lY3I0RHY1MUxLMnZxYWVOMmw2WkZmRlFJQmphYURsem1QdGJsQlQ5Q1lQclJCcjdSQkoxcllUM1BibFd3eFpGYy1vazZIaDZQVHQ0WXp4NmpjR1BCbFhnUEU1a1JfcXhvY2pxMktQUU80MlNVMVlVNnY?oc=5"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-LAR",
+        "ts_iso": "2026-12-26T02:09:32Z",
+        "from_price": 0.345,
+        "to_price": 0.745,
+        "move_usd": 0.4,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM0I0OVNtUmVJTVlxc1pqQkxBYTVMMEdYSHV3UTV1RnVsZ3QzTGdUWmVXRGRRQVc3cE9acU1FcEFpaE5lY3I0RHY1MUxLMnZxYWVOMmw2WkZmRlFJQmphYURsem1QdGJsQlQ5Q1lQclJCcjdSQkoxcllUM1BibFd3eFpGYy1vazZIaDZQVHQ0WXp4NmpjR1BCbFhnUEU1a1JfcXhvY2pxMktQUU80MlNVMVlVNnY?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "ts_iso": "2026-12-26T02:56:50Z",
+        "from_price": 0.385,
+        "to_price": 0.515,
+        "move_usd": 0.13,
+        "news_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBOdUIydnhZdjRXaEIzNzY0bWNVam5GTFB5c1NvdW1XTG9GSmhMUDBYT1hBa1hacTJOTThzbEhicXA0UTA1YzZVTUZhaUp5Y3ZUb3JvRFlGUUZ0TjNWbzJUZDZnR0VzSmhOOE5sam8tSmV3cWc5?oc=5"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-LAR",
+        "ts_iso": "2026-12-26T02:56:50Z",
+        "from_price": 0.505,
+        "to_price": 0.355,
+        "move_usd": -0.15000000000000002,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM0I0OVNtUmVJTVlxc1pqQkxBYTVMMEdYSHV3UTV1RnVsZ3QzTGdUWmVXRGRRQVc3cE9acU1FcEFpaE5lY3I0RHY1MUxLMnZxYWVOMmw2WkZmRlFJQmphYURsem1QdGJsQlQ5Q1lQclJCcjdSQkoxcllUM1BibFd3eFpGYy1vazZIaDZQVHQ0WXp4NmpjR1BCbFhnUEU1a1JfcXhvY2pxMktQUU80MlNVMVlVNnY?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "ts_iso": "2026-12-26T03:15:57Z",
+        "from_price": 0.335,
+        "to_price": 0.955,
+        "move_usd": 0.6199999999999999,
+        "news_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBOdUIydnhZdjRXaEIzNzY0bWNVam5GTFB5c1NvdW1XTG9GSmhMUDBYT1hBa1hacTJOTThzbEhicXA0UTA1YzZVTUZhaUp5Y3ZUb3JvRFlGUUZ0TjNWbzJUZDZnR0VzSmhOOE5sam8tSmV3cWc5?oc=5"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC25LARSEA-LAR",
+        "ts_iso": "2026-12-26T03:15:57Z",
+        "from_price": 0.745,
+        "to_price": 0.305,
+        "move_usd": -0.44,
+        "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM0I0OVNtUmVJTVlxc1pqQkxBYTVMMEdYSHV3UTV1RnVsZ3QzTGdUWmVXRGRRQVc3cE9acU1FcEFpaE5lY3I0RHY1MUxLMnZxYWVOMmw2WkZmRlFJQmphYURsem1QdGJsQlQ5Q1lQclJCcjdSQkoxcllUM1BibFd3eFpGYy1vazZIaDZQVHQ0WXp4NmpjR1BCbFhnUEU1a1JfcXhvY2pxMktQUU80MlNVMVlVNnY?oc=5"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "ts_iso": "2026-12-26T03:40:22Z",
+        "from_price": 0.335,
+        "to_price": 0.5,
+        "move_usd": 0.16499999999999998,
+        "news_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBOdUIydnhZdjRXaEIzNzY0bWNVam5GTFB5c1NvdW1XTG9GSmhMUDBYT1hBa1hacTJOTThzbEhicXA0UTA1YzZVTUZhaUp5Y3ZUb3JvRFlGUUZ0TjNWbzJUZDZnR0VzSmhOOE5sam8tSmV3cWc5?oc=5"
+      },
+      {
+        "ticker": "KXNCAAFGAME-27JAN01IOWAND-ND",
+        "ts_iso": "2026-12-26T04:57:26Z",
+        "from_price": 0.495,
+        "to_price": 0.765,
+        "move_usd": 0.27,
+        "news_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUlRlMmJsSkI1N2pHTHBWbEhBdjM3V0ZPVkstTWZNZHozakIzM1NsZnBhMW8xY3FjTW9kQ0cwLW9ZdXZ5QnNENjczMkN4aTFickpVVUtXRUJyUENwUTFhSXBiMVdYNWdwXzdaVzduS2xNbmw2YUp2UXByQkN3Yi15U0daZlFGN25LanMwVTh4SlBoUmxCZWFEaFNtU3BGbWlDeFBhQmFheHBPNU13dFNpZkVqZEhHTGN4LUtz?oc=5"
+      },
+      {
+        "ticker": "KXNCAAFGAME-27JAN01IOWAND-IOWA",
+        "ts_iso": "2026-12-26T04:57:26Z",
+        "from_price": 0.5,
+        "to_price": 0.245,
+        "move_usd": -0.255,
+        "news_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUlRlMmJsSkI1N2pHTHBWbEhBdjM3V0ZPVkstTWZNZHozakIzM1NsZnBhMW8xY3FjTW9kQ0cwLW9ZdXZ5QnNENjczMkN4aTFickpVVUtXRUJyUENwUTFhSXBiMVdYNWdwXzdaVzduS2xNbmw2YUp2UXByQkN3Yi15U0daZlFGN25LanMwVTh4SlBoUmxCZWFEaFNtU3BGbWlDeFBhQmFheHBPNU13dFNpZkVqZEhHTGN4LUtz?oc=5"
+      }
+    ],
+    "stored_feed_note": "LINKED rows reuse a stale from_price (0.58 across five PHI-LAL rows) and point at opaque Google News redirect URLs; treat stored news_urls as unusable evidence -- use NEWS_TRIGGERS.",
+    "artifact_explanation": "price_moves from_price==0.00 rows (3,186/4,231) are the first valid tick after an empty 0/0 book being compared against the empty-book mid of 0.00. bid=0.00/ask=1.00 placeholder ticks (mid=0.50, last_price=0.99) are the S15 ghost at 0.50. Neither is a tradable price move."
+  },
+  "time_price": {
+    "volatility_by_seconds_to_close": [
+      {
+        "seconds_to_close_bucket": "0-1h",
+        "n_transitions": 9,
+        "mean_abs_delta_mid_usd": 0.0
+      },
+      {
+        "seconds_to_close_bucket": "1-6h",
+        "n_transitions": 126,
+        "mean_abs_delta_mid_usd": 0.0
+      },
+      {
+        "seconds_to_close_bucket": "6-24h",
+        "n_transitions": 0,
+        "mean_abs_delta_mid_usd": null
+      },
+      {
+        "seconds_to_close_bucket": "24-72h",
+        "n_transitions": 10326,
+        "mean_abs_delta_mid_usd": 0.00235
+      },
+      {
+        "seconds_to_close_bucket": ">72h",
+        "n_transitions": 3308,
+        "mean_abs_delta_mid_usd": 0.00184
+      }
+    ],
+    "corr extremes (most negative = price rises as close approaches; tickers with >=30 valid ticks)": [
+      {
+        "ticker": "KXNBAGAME-26DEC26NOPBKN-NOP",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": -0.9091,
+        "first_mid": 0.435,
+        "last_mid": 0.465
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": -0.902,
+        "first_mid": 0.625,
+        "last_mid": 0.665
+      },
+      {
+        "ticker": "KXNFLGAME-27JAN03LARTB-TB",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": -0.8978,
+        "first_mid": 0.34,
+        "last_mid": 0.375
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": -0.8967,
+        "first_mid": 0.355,
+        "last_mid": 0.42
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": -0.8861,
+        "first_mid": 0.58,
+        "last_mid": 0.605
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC26CININD-CIN",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": -0.8785,
+        "first_mid": 0.785,
+        "last_mid": 0.795
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC29PHISAC-PHI",
+        "n_valid_ticks": 31,
+        "corr_seconds_to_close_vs_mid": -0.8738,
+        "first_mid": 0.685,
+        "last_mid": 0.745
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC27SFKC-KC",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": -0.8721,
+        "first_mid": 0.395,
+        "last_mid": 0.405
+      }
+    ],
+    "corr extremes (most positive)": [
+      {
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.9218,
+        "first_mid": 0.52,
+        "last_mid": 0.49
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC27ARINO-ARI",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.9151,
+        "first_mid": 0.285,
+        "last_mid": 0.275
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.9123,
+        "first_mid": 0.445,
+        "last_mid": 0.42
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.9074,
+        "first_mid": 0.42,
+        "last_mid": 0.395
+      },
+      {
+        "ticker": "KXNFLGAME-27JAN03LARTB-LAR",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.9057,
+        "first_mid": 0.66,
+        "last_mid": 0.625
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.9048,
+        "first_mid": 0.37,
+        "last_mid": 0.335
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26NOPBKN-BKN",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.8905,
+        "first_mid": 0.58,
+        "last_mid": 0.535
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
+        "n_valid_ticks": 35,
+        "corr_seconds_to_close_vs_mid": 0.8746,
+        "first_mid": 0.645,
+        "last_mid": 0.58
+      }
+    ],
+    "n_tickers_with_corr": 155,
+    "note": "seconds_to_close is time to the market CLOSE_TIME (often 1-3 days after tip for Kalshi game markets), not to game end -- in-play jumps sit at 160k-210k seconds. Few-tick series give |corr|=1.0 artifacts; >=50-tick filter applied (cf. sh_e7bad6cb finding). Near-close buckets have tiny n (close_time is usually days after the event) and mean |delta|=0.0 -- repeated collector ticks quote an unchanged book; do not read as zero risk."
+  },
+  "slate": {
+    "slate_date": "2026-12-26",
+    "date_code": "26DEC26",
+    "games_table_rows": [
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+        "league": "NBA",
+        "away": "Charlotte Hornets",
+        "home": "Atlanta Hawks",
+        "status": "scheduled",
+        "tip_time": null
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+        "league": "NBA",
+        "away": "Detroit Pistons",
+        "home": "Chicago Bulls",
+        "status": "scheduled",
+        "tip_time": null
+      },
+      {
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "league": "NBA",
+        "away": "Empire Statesmen",
+        "home": "Aurora Aces",
+        "status": "scheduled",
+        "tip_time": "2026-12-26T19:30:00-05:00"
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+        "league": "NBA",
+        "away": "Memphis Grizzlies",
+        "home": "LA Clippers",
+        "status": "scheduled",
+        "tip_time": null
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+        "league": "NBA",
+        "away": "Phoenix Suns",
+        "home": "Dallas Mavericks",
+        "status": "scheduled",
+        "tip_time": null
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+        "league": "NBA",
+        "away": "Toronto Raptors",
+        "home": "Orlando Magic",
+        "status": "scheduled",
+        "tip_time": null
+      }
+    ],
+    "full_game_markets": [
+      {
+        "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
+        "event_ticker": "KXNBAGAME-26DEC26CHAATL",
+        "series": "KXNBAGAME",
+        "title": "Atlanta wins",
+        "stored_yes_bid_usd": 0.66,
+        "stored_yes_ask_usd": 0.67,
+        "stored_last_price_usd": 0.65,
+        "open_interest": 136,
+        "volume": 203,
+        "close_time": "2026-12-28T20:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 206065.2,
+          "yes_bid_usd": 0.66,
+          "yes_ask_usd": 0.67,
+          "last_price_usd": 0.65,
+          "mid_usd": 0.665
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "event_ticker": "KXNBAGAME-26DEC26CHAATL",
+        "series": "KXNBAGAME",
+        "title": "Charlotte wins",
+        "stored_yes_bid_usd": 0.33,
+        "stored_yes_ask_usd": 0.34,
+        "stored_last_price_usd": 0.36,
+        "open_interest": 399.25,
+        "volume": 463.25,
+        "close_time": "2026-12-28T20:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 206065.2,
+          "yes_bid_usd": 0.33,
+          "yes_ask_usd": 0.34,
+          "last_price_usd": 0.36,
+          "mid_usd": 0.335
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26DETCHI-CHI",
+        "event_ticker": "KXNBAGAME-26DEC26DETCHI",
+        "series": "KXNBAGAME",
+        "title": "Chicago wins",
+        "stored_yes_bid_usd": 0.41,
+        "stored_yes_ask_usd": 0.43,
+        "stored_last_price_usd": 0.4,
+        "open_interest": 284.11,
+        "volume": 312.11,
+        "close_time": "2026-12-29T01:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 222265.2,
+          "yes_bid_usd": 0.41,
+          "yes_ask_usd": 0.43,
+          "last_price_usd": 0.4,
+          "mid_usd": 0.42
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26DETCHI-DET",
+        "event_ticker": "KXNBAGAME-26DEC26DETCHI",
+        "series": "KXNBAGAME",
+        "title": "Detroit wins",
+        "stored_yes_bid_usd": 0.58,
+        "stored_yes_ask_usd": 0.6,
+        "stored_last_price_usd": 0.6,
+        "open_interest": 74,
+        "volume": 139,
+        "close_time": "2026-12-29T01:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 222265.2,
+          "yes_bid_usd": 0.58,
+          "yes_ask_usd": 0.6,
+          "last_price_usd": 0.6,
+          "mid_usd": 0.59
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26INDUTA-IND",
+        "event_ticker": "KXNBAGAME-26DEC26INDUTA",
+        "series": "KXNBAGAME",
+        "title": "Indiana wins",
+        "stored_yes_bid_usd": 0.56,
+        "stored_yes_ask_usd": 0.58,
+        "stored_last_price_usd": 0.57,
+        "open_interest": 534.14,
+        "volume": 626.14,
+        "close_time": "2026-12-28T22:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 211465.2,
+          "yes_bid_usd": 0.56,
+          "yes_ask_usd": 0.58,
+          "last_price_usd": 0.57,
+          "mid_usd": 0.57
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26INDUTA-UTA",
+        "event_ticker": "KXNBAGAME-26DEC26INDUTA",
+        "series": "KXNBAGAME",
+        "title": "Utah wins",
+        "stored_yes_bid_usd": 0.43,
+        "stored_yes_ask_usd": 0.44,
+        "stored_last_price_usd": 0.43,
+        "open_interest": 31,
+        "volume": 55,
+        "close_time": "2026-12-28T22:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 211465.2,
+          "yes_bid_usd": 0.43,
+          "yes_ask_usd": 0.44,
+          "last_price_usd": 0.43,
+          "mid_usd": 0.435
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "event_ticker": "KXNBAGAME-26DEC26MEMLAC",
+        "series": "KXNBAGAME",
+        "title": "Los Angeles C wins",
+        "stored_yes_bid_usd": 0.23,
+        "stored_yes_ask_usd": 0.24,
+        "stored_last_price_usd": 0.23,
+        "open_interest": 996.07,
+        "volume": 52226.25,
+        "close_time": "2026-12-29T03:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 231265.2,
+          "yes_bid_usd": 0.23,
+          "yes_ask_usd": 0.24,
+          "last_price_usd": 0.23,
+          "mid_usd": 0.235
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
+        "event_ticker": "KXNBAGAME-26DEC26MEMLAC",
+        "series": "KXNBAGAME",
+        "title": "Memphis wins",
+        "stored_yes_bid_usd": 0.75,
+        "stored_yes_ask_usd": 0.76,
+        "stored_last_price_usd": 0.76,
+        "open_interest": 963,
+        "volume": 42440.04,
+        "close_time": "2026-12-29T03:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 231265.2,
+          "yes_bid_usd": 0.75,
+          "yes_ask_usd": 0.76,
+          "last_price_usd": 0.76,
+          "mid_usd": 0.755
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26NOPBKN-BKN",
+        "event_ticker": "KXNBAGAME-26DEC26NOPBKN",
+        "series": "KXNBAGAME",
+        "title": "Brooklyn wins",
+        "stored_yes_bid_usd": 0.53,
+        "stored_yes_ask_usd": 0.54,
+        "stored_last_price_usd": 0.54,
+        "open_interest": 62,
+        "volume": 69,
+        "close_time": "2026-12-28T23:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 215065.2,
+          "yes_bid_usd": 0.53,
+          "yes_ask_usd": 0.54,
+          "last_price_usd": 0.54,
+          "mid_usd": 0.535
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26NOPBKN-NOP",
+        "event_ticker": "KXNBAGAME-26DEC26NOPBKN",
+        "series": "KXNBAGAME",
+        "title": "New Orleans wins",
+        "stored_yes_bid_usd": 0.46,
+        "stored_yes_ask_usd": 0.47,
+        "stored_last_price_usd": 0.46,
+        "open_interest": 44,
+        "volume": 48,
+        "close_time": "2026-12-28T23:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 215065.2,
+          "yes_bid_usd": 0.46,
+          "yes_ask_usd": 0.47,
+          "last_price_usd": 0.46,
+          "mid_usd": 0.465
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
+        "event_ticker": "KXNBAGAME-26DEC26PHXDAL",
+        "series": "KXNBAGAME",
+        "title": "Dallas wins",
+        "stored_yes_bid_usd": 0.57,
+        "stored_yes_ask_usd": 0.59,
+        "stored_last_price_usd": 0.6,
+        "open_interest": 47,
+        "volume": 91,
+        "close_time": "2026-12-29T01:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 222265.2,
+          "yes_bid_usd": 0.57,
+          "yes_ask_usd": 0.59,
+          "last_price_usd": 0.6,
+          "mid_usd": 0.58
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "event_ticker": "KXNBAGAME-26DEC26PHXDAL",
+        "series": "KXNBAGAME",
+        "title": "Phoenix wins",
+        "stored_yes_bid_usd": 0.41,
+        "stored_yes_ask_usd": 0.43,
+        "stored_last_price_usd": 0.41,
+        "open_interest": 251,
+        "volume": 312,
+        "close_time": "2026-12-29T01:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 222265.2,
+          "yes_bid_usd": 0.41,
+          "yes_ask_usd": 0.43,
+          "last_price_usd": 0.41,
+          "mid_usd": 0.42
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26PORWAS-POR",
+        "event_ticker": "KXNBAGAME-26DEC26PORWAS",
+        "series": "KXNBAGAME",
+        "title": "Portland wins",
+        "stored_yes_bid_usd": 0.67,
+        "stored_yes_ask_usd": 0.69,
+        "stored_last_price_usd": 0.68,
+        "open_interest": 68,
+        "volume": 155,
+        "close_time": "2026-12-28T18:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 197065.2,
+          "yes_bid_usd": 0.67,
+          "yes_ask_usd": 0.69,
+          "last_price_usd": 0.68,
+          "mid_usd": 0.68
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26PORWAS-WAS",
+        "event_ticker": "KXNBAGAME-26DEC26PORWAS",
+        "series": "KXNBAGAME",
+        "title": "Washington wins",
+        "stored_yes_bid_usd": 0.32,
+        "stored_yes_ask_usd": 0.33,
+        "stored_last_price_usd": 0.33,
+        "open_interest": 281.6,
+        "volume": 321.6,
+        "close_time": "2026-12-28T18:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 197065.2,
+          "yes_bid_usd": 0.32,
+          "yes_ask_usd": 0.33,
+          "last_price_usd": 0.33,
+          "mid_usd": 0.325
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
+        "event_ticker": "KXNBAGAME-26DEC26TORORL",
+        "series": "KXNBAGAME",
+        "title": "Orlando wins",
+        "stored_yes_bid_usd": 0.6,
+        "stored_yes_ask_usd": 0.61,
+        "stored_last_price_usd": 0.6,
+        "open_interest": 137.21,
+        "volume": 170.21,
+        "close_time": "2026-12-29T00:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 218665.2,
+          "yes_bid_usd": 0.6,
+          "yes_ask_usd": 0.61,
+          "last_price_usd": 0.6,
+          "mid_usd": 0.605
+        }
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+        "event_ticker": "KXNBAGAME-26DEC26TORORL",
+        "series": "KXNBAGAME",
+        "title": "Toronto wins",
+        "stored_yes_bid_usd": 0.39,
+        "stored_yes_ask_usd": 0.4,
+        "stored_last_price_usd": 0.41,
+        "open_interest": 55.07,
+        "volume": 123.07,
+        "close_time": "2026-12-29T00:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 218665.2,
+          "yes_bid_usd": 0.39,
+          "yes_ask_usd": 0.4,
+          "last_price_usd": 0.41,
+          "mid_usd": 0.395
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26ILLUNC-ILL",
+        "event_ticker": "KXNCAAFGAME-26DEC26ILLUNC",
+        "series": "KXNCAAFGAME",
+        "title": "Illinois wins",
+        "stored_yes_bid_usd": 0.27,
+        "stored_yes_ask_usd": 0.28,
+        "stored_last_price_usd": 0.51,
+        "open_interest": 44,
+        "volume": 44,
+        "close_time": "2026-12-28T20:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 206065.1,
+          "yes_bid_usd": 0.27,
+          "yes_ask_usd": 0.28,
+          "last_price_usd": 0.51,
+          "mid_usd": 0.275
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26ILLUNC-UNC",
+        "event_ticker": "KXNCAAFGAME-26DEC26ILLUNC",
+        "series": "KXNCAAFGAME",
+        "title": "North Carolina wins",
+        "stored_yes_bid_usd": 0.72,
+        "stored_yes_ask_usd": 0.73,
+        "stored_last_price_usd": 0.73,
+        "open_interest": 15,
+        "volume": 15,
+        "close_time": "2026-12-28T20:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 206065.1,
+          "yes_bid_usd": 0.72,
+          "yes_ask_usd": 0.73,
+          "last_price_usd": 0.73,
+          "mid_usd": 0.725
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26JMUPITT-JMU",
+        "event_ticker": "KXNCAAFGAME-26DEC26JMUPITT",
+        "series": "KXNCAAFGAME",
+        "title": "James Madison wins",
+        "stored_yes_bid_usd": 0.72,
+        "stored_yes_ask_usd": 0.73,
+        "stored_last_price_usd": 0.72,
+        "open_interest": 1177.65,
+        "volume": 55930.48,
+        "close_time": "2026-12-28T19:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 200665.1,
+          "yes_bid_usd": 0.72,
+          "yes_ask_usd": 0.73,
+          "last_price_usd": 0.72,
+          "mid_usd": 0.725
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26JMUPITT-PITT",
+        "event_ticker": "KXNCAAFGAME-26DEC26JMUPITT",
+        "series": "KXNCAAFGAME",
+        "title": "Pittsburgh wins",
+        "stored_yes_bid_usd": 0.27,
+        "stored_yes_ask_usd": 0.28,
+        "stored_last_price_usd": 0.27,
+        "open_interest": 1234.31,
+        "volume": 70591.4,
+        "close_time": "2026-12-28T19:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 200665.1,
+          "yes_bid_usd": 0.27,
+          "yes_ask_usd": 0.28,
+          "last_price_usd": 0.27,
+          "mid_usd": 0.275
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26MINNUCF-MINN",
+        "event_ticker": "KXNCAAFGAME-26DEC26MINNUCF",
+        "series": "KXNCAAFGAME",
+        "title": "Minnesota wins",
+        "stored_yes_bid_usd": 0.0,
+        "stored_yes_ask_usd": 1.0,
+        "stored_last_price_usd": 0.42,
+        "open_interest": 26,
+        "volume": 26,
+        "close_time": "2026-12-29T00:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 220465.1,
+          "yes_bid_usd": 0.0,
+          "yes_ask_usd": 1.0,
+          "last_price_usd": 0.42,
+          "mid_usd": null
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26MINNUCF-UCF",
+        "event_ticker": "KXNCAAFGAME-26DEC26MINNUCF",
+        "series": "KXNCAAFGAME",
+        "title": "UCF wins",
+        "stored_yes_bid_usd": 0.73,
+        "stored_yes_ask_usd": 1.0,
+        "stored_last_price_usd": 0.73,
+        "open_interest": 6,
+        "volume": 6,
+        "close_time": "2026-12-29T00:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 220465.1,
+          "yes_bid_usd": 0.73,
+          "yes_ask_usd": 1.0,
+          "last_price_usd": 0.73,
+          "mid_usd": null
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26MRSHCMU-CMU",
+        "event_ticker": "KXNCAAFGAME-26DEC26MRSHCMU",
+        "series": "KXNCAAFGAME",
+        "title": "Central Michigan wins",
+        "stored_yes_bid_usd": 0.0,
+        "stored_yes_ask_usd": 1.0,
+        "stored_last_price_usd": 0.0,
+        "open_interest": 0,
+        "volume": 0,
+        "close_time": "2026-12-28T22:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 213265.1,
+          "yes_bid_usd": 0.0,
+          "yes_ask_usd": 1.0,
+          "last_price_usd": 0.0,
+          "mid_usd": null
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26MRSHCMU-MRSH",
+        "event_ticker": "KXNCAAFGAME-26DEC26MRSHCMU",
+        "series": "KXNCAAFGAME",
+        "title": "Marshall wins",
+        "stored_yes_bid_usd": 0.0,
+        "stored_yes_ask_usd": 1.0,
+        "stored_last_price_usd": 0.61,
+        "open_interest": 1,
+        "volume": 1,
+        "close_time": "2026-12-28T22:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 213265.1,
+          "yes_bid_usd": 0.0,
+          "yes_ask_usd": 1.0,
+          "last_price_usd": 0.61,
+          "mid_usd": null
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26UVANW-NW",
+        "event_ticker": "KXNCAAFGAME-26DEC26UVANW",
+        "series": "KXNCAAFGAME",
+        "title": "Northwestern wins",
+        "stored_yes_bid_usd": 0.56,
+        "stored_yes_ask_usd": 0.58,
+        "stored_last_price_usd": 0.56,
+        "open_interest": 21140.79,
+        "volume": 472345.5,
+        "close_time": "2026-12-28T17:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 193465.1,
+          "yes_bid_usd": 0.56,
+          "yes_ask_usd": 0.58,
+          "last_price_usd": 0.56,
+          "mid_usd": 0.57
+        }
+      },
+      {
+        "ticker": "KXNCAAFGAME-26DEC26UVANW-UVA",
+        "event_ticker": "KXNCAAFGAME-26DEC26UVANW",
+        "series": "KXNCAAFGAME",
+        "title": "Virginia wins",
+        "stored_yes_bid_usd": 0.42,
+        "stored_yes_ask_usd": 0.44,
+        "stored_last_price_usd": 0.42,
+        "open_interest": 21481.63,
+        "volume": 487673.45,
+        "close_time": "2026-12-28T17:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 193465.1,
+          "yes_bid_usd": 0.42,
+          "yes_ask_usd": 0.44,
+          "last_price_usd": 0.42,
+          "mid_usd": 0.43
+        }
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC26CININD-CIN",
+        "event_ticker": "KXNFLGAME-26DEC26CININD",
+        "series": "KXNFLGAME",
+        "title": "Cincinnati wins",
+        "stored_yes_bid_usd": 0.79,
+        "stored_yes_ask_usd": 0.8,
+        "stored_last_price_usd": 0.8,
+        "open_interest": 48572.9,
+        "volume": 778205.54,
+        "close_time": "2026-12-28T21:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 209665.1,
+          "yes_bid_usd": 0.79,
+          "yes_ask_usd": 0.8,
+          "last_price_usd": 0.8,
+          "mid_usd": 0.795
+        }
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC26CININD-IND",
+        "event_ticker": "KXNFLGAME-26DEC26CININD",
+        "series": "KXNFLGAME",
+        "title": "Indianapolis wins",
+        "stored_yes_bid_usd": 0.2,
+        "stored_yes_ask_usd": 0.21,
+        "stored_last_price_usd": 0.2,
+        "open_interest": 46834.87,
+        "volume": 789254.45,
+        "close_time": "2026-12-28T21:30:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 209665.1,
+          "yes_bid_usd": 0.2,
+          "yes_ask_usd": 0.21,
+          "last_price_usd": 0.2,
+          "mid_usd": 0.205
+        }
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC26WASMIN-MIN",
+        "event_ticker": "KXNFLGAME-26DEC26WASMIN",
+        "series": "KXNFLGAME",
+        "title": "Minnesota wins",
+        "stored_yes_bid_usd": 0.75,
+        "stored_yes_ask_usd": 0.76,
+        "stored_last_price_usd": 0.76,
+        "open_interest": 1085.05,
+        "volume": 125387.25,
+        "close_time": "2026-12-29T01:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 222265.1,
+          "yes_bid_usd": 0.75,
+          "yes_ask_usd": 0.76,
+          "last_price_usd": 0.76,
+          "mid_usd": 0.755
+        }
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC26WASMIN-WAS",
+        "event_ticker": "KXNFLGAME-26DEC26WASMIN",
+        "series": "KXNFLGAME",
+        "title": "Washington wins",
+        "stored_yes_bid_usd": 0.24,
+        "stored_yes_ask_usd": 0.25,
+        "stored_last_price_usd": 0.25,
+        "open_interest": 1307.21,
+        "volume": 127835.02,
+        "close_time": "2026-12-29T01:00:00Z",
+        "latest_tick": {
+          "ts_iso": "2026-12-26T11:15:34Z",
+          "seconds_to_close": 222265.1,
+          "yes_bid_usd": 0.24,
+          "yes_ask_usd": 0.25,
+          "last_price_usd": 0.25,
+          "mid_usd": 0.245
+        }
+      }
+    ],
+    "prop_market_counts_by_event": {
+      "KXNBAGAME-26DEC26CHAATL": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 39,
+        "KXNBA3PTPROT": 39,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAAST": 34,
+        "KXNBAASTPROT": 34,
+        "KXNBABLK": 3,
+        "KXNBABLKPROT": 3,
+        "KXNBAPTS": 35,
+        "KXNBAPTSLEADER": 10,
+        "KXNBAPTSPROT": 35,
+        "KXNBAREB": 45,
+        "KXNBAREBPROT": 45,
+        "KXNBASPREAD": 33,
+        "KXNBASTL": 20,
+        "KXNBASTLPROT": 20,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNBAGAME-26DEC26DETCHI": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 41,
+        "KXNBA3PTPROT": 41,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAPTS": 40,
+        "KXNBAPTSPROT": 40,
+        "KXNBAREB": 35,
+        "KXNBAREBPROT": 35,
+        "KXNBASPREAD": 33,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNBAGAME-26DEC26INDUTA": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 51,
+        "KXNBA3PTPROT": 51,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAAST": 38,
+        "KXNBAASTPROT": 38,
+        "KXNBABLK": 5,
+        "KXNBABLKPROT": 5,
+        "KXNBAPTS": 44,
+        "KXNBAPTSLEADER": 11,
+        "KXNBAPTSPROT": 44,
+        "KXNBAREB": 44,
+        "KXNBAREBPROT": 44,
+        "KXNBASPREAD": 33,
+        "KXNBASTL": 17,
+        "KXNBASTLPROT": 17,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNBAGAME-26DEC26MEMLAC": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 34,
+        "KXNBA3PTPROT": 34,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAPTS": 30,
+        "KXNBAPTSPROT": 30,
+        "KXNBASPREAD": 33,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNBAGAME-26DEC26NOPBKN": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 51,
+        "KXNBA3PTPROT": 51,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAAST": 41,
+        "KXNBAASTPROT": 41,
+        "KXNBABLK": 8,
+        "KXNBABLKPROT": 8,
+        "KXNBAPTS": 49,
+        "KXNBAPTSLEADER": 13,
+        "KXNBAPTSPROT": 49,
+        "KXNBAREB": 53,
+        "KXNBAREBPROT": 53,
+        "KXNBASPREAD": 33,
+        "KXNBASTL": 26,
+        "KXNBASTLPROT": 26,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNBAGAME-26DEC26PHXDAL": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 38,
+        "KXNBA3PTPROT": 38,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAAST": 32,
+        "KXNBAASTPROT": 32,
+        "KXNBABLK": 10,
+        "KXNBABLKPROT": 10,
+        "KXNBAPTS": 36,
+        "KXNBAPTSLEADER": 9,
+        "KXNBAPTSPROT": 36,
+        "KXNBAREB": 44,
+        "KXNBAREBPROT": 44,
+        "KXNBASPREAD": 33,
+        "KXNBASTL": 21,
+        "KXNBASTLPROT": 21,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNBAGAME-26DEC26PORWAS": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 42,
+        "KXNBA3PTPROT": 42,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAAST": 36,
+        "KXNBAASTPROT": 36,
+        "KXNBABLK": 9,
+        "KXNBABLKPROT": 9,
+        "KXNBAPTS": 40,
+        "KXNBAPTSLEADER": 11,
+        "KXNBAPTSPROT": 40,
+        "KXNBAREB": 46,
+        "KXNBAREBPROT": 46,
+        "KXNBASPREAD": 33,
+        "KXNBASTL": 26,
+        "KXNBASTLPROT": 26,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNBAGAME-26DEC26TORORL": {
+        "KXNBA1HSPREAD": 19,
+        "KXNBA1HTEAMTOTAL": 22,
+        "KXNBA1HTOTAL": 19,
+        "KXNBA1QSPREAD": 13,
+        "KXNBA1QTOTAL": 13,
+        "KXNBA2HSPREAD": 19,
+        "KXNBA2HTOTAL": 19,
+        "KXNBA3PT": 50,
+        "KXNBA3PTPROT": 50,
+        "KXNBA3QSPREAD": 13,
+        "KXNBA3QTOTAL": 13,
+        "KXNBAAST": 25,
+        "KXNBAASTPROT": 25,
+        "KXNBABLK": 2,
+        "KXNBABLKPROT": 2,
+        "KXNBAPTS": 45,
+        "KXNBAPTSLEADER": 9,
+        "KXNBAPTSPROT": 45,
+        "KXNBAREB": 49,
+        "KXNBAREBPROT": 49,
+        "KXNBASPREAD": 33,
+        "KXNBASTL": 20,
+        "KXNBASTLPROT": 20,
+        "KXNBATEAMTOTAL": 38,
+        "KXNBATOTAL": 29
+      },
+      "KXNCAAFGAME-26DEC26ILLUNC": {
+        "KXNCAAFGAME": 2
+      },
+      "KXNCAAFGAME-26DEC26JMUPITT": {
+        "KXNCAAFGAME": 2
+      },
+      "KXNCAAFGAME-26DEC26MINNUCF": {
+        "KXNCAAFGAME": 2
+      },
+      "KXNCAAFGAME-26DEC26MRSHCMU": {
+        "KXNCAAFGAME": 2
+      },
+      "KXNCAAFGAME-26DEC26UVANW": {
+        "KXNCAAFGAME": 2
+      },
+      "KXNFLGAME-26DEC26CININD": {
+        "KXNFLPASSYDSPRECISE": 387,
+        "KXNFLREC": 7,
+        "KXNFLRECPROT": 7,
+        "KXNFLRECYDS": 7,
+        "KXNFLRECYDSPROT": 7,
+        "KXNFLRRYDS": 3,
+        "KXNFLRRYDSPROT": 3
+      },
+      "KXNFLGAME-26DEC26WASMIN": {}
+    },
+    "players_table_sources": [
+      {
+        "source": "SEED_SYNTHETIC",
+        "n": 60
+      }
+    ],
+    "nines_of_ten_note": "players.last10_over_counts is '{}' for all 60 rows and every row is SEED_SYNTHETIC (fictional names/teams). A 9-of-10 parlay cannot be built from this table; the honest inputs are the live prop ladders counted above (e.g. KXNBAPTS-26DEC26* strike ladders per player). Building 9-of-10 requires real per-game player logs (player_game_stats is empty) -- flagged."
+  },
+  "weather": {
+    "n_weather_markets": 120,
+    "cities": {
+      "Brussels": 12,
+      "Berlin": 12,
+      "London": 12,
+      "Amsterdam": 12,
+      "Geneva": 12,
+      "Istanbul": 12,
+      "Tokyo": 12,
+      "Seoul": 12,
+      "S\u00e3o Paulo": 12,
+      "Hong Kong": 12
+    },
+    "series": [
+      "KXHIGHCEBBR",
+      "KXHIGHCEDDB",
+      "KXHIGHCEGLL",
+      "KXHIGHCEHAM",
+      "KXHIGHCLSGG",
+      "KXHIGHCLTFM",
+      "KXHIGHCRJTT",
+      "KXHIGHCRKSI",
+      "KXHIGHCSBGR",
+      "KXHIGHCVHHH",
+      "KXLOWCEBBR",
+      "KXLOWCEDDB",
+      "KXLOWCEGLL",
+      "KXLOWCEHAM",
+      "KXLOWCLSGG",
+      "KXLOWCLTFM",
+      "KXLOWCRJTT",
+      "KXLOWCRKSI",
+      "KXLOWCSBGR",
+      "KXLOWCVHHH"
+    ],
+    "revision_coverage": {
+      "weather_revisions_rows_by_ticker": {
+        "KXHIGH-SEED-DEMO": 12
+      },
+      "real_markets_with_any_revision": 0,
+      "real_markets_total": 120,
+      "weather_actuals_rows": 0
+    },
+    "sample_markets": [
+      {
+        "ticker": "KXHIGHCEBBR-26DEC26-B10.95",
+        "series": "KXHIGHCEBBR",
+        "title": "Will the maximum temperature in Brussels on Dec 26, 2026 be between 10\u00b0 and 11.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEBBR-26DEC26-B12.95",
+        "series": "KXHIGHCEBBR",
+        "title": "Will the maximum temperature in Brussels on Dec 26, 2026 be between 12\u00b0 and 13.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEBBR-26DEC26-B14.95",
+        "series": "KXHIGHCEBBR",
+        "title": "Will the maximum temperature in Brussels on Dec 26, 2026 be between 14\u00b0 and 15.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEBBR-26DEC26-B8.95",
+        "series": "KXHIGHCEBBR",
+        "title": "Will the maximum temperature in Brussels on Dec 26, 2026 be between 8\u00b0 and 9.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEBBR-26DEC26-T15.9",
+        "series": "KXHIGHCEBBR",
+        "title": "Will the maximum temperature in Brussels on Dec 26, 2026 be 16\u00b0 or above?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEBBR-26DEC26-T8",
+        "series": "KXHIGHCEBBR",
+        "title": "Will the maximum temperature in Brussels on Dec 26, 2026 be 7.9\u00b0 or below?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEDDB-26DEC26-B10.95",
+        "series": "KXHIGHCEDDB",
+        "title": "Will the maximum temperature in Berlin on Dec 26, 2026 be between 10\u00b0 and 11.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEDDB-26DEC26-B12.95",
+        "series": "KXHIGHCEDDB",
+        "title": "Will the maximum temperature in Berlin on Dec 26, 2026 be between 12\u00b0 and 13.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEDDB-26DEC26-B6.95",
+        "series": "KXHIGHCEDDB",
+        "title": "Will the maximum temperature in Berlin on Dec 26, 2026 be between 6\u00b0 and 7.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEDDB-26DEC26-B8.95",
+        "series": "KXHIGHCEDDB",
+        "title": "Will the maximum temperature in Berlin on Dec 26, 2026 be between 8\u00b0 and 9.9\u00b0, inclusive?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEDDB-26DEC26-T13.9",
+        "series": "KXHIGHCEDDB",
+        "title": "Will the maximum temperature in Berlin on Dec 26, 2026 be 14\u00b0 or above?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:30Z"
+      },
+      {
+        "ticker": "KXHIGHCEDDB-26DEC26-T6",
+        "series": "KXHIGHCEDDB",
+        "title": "Will the maximum temperature in Berlin on Dec 26, 2026 be 5.9\u00b0 or below?",
+        "close_time": "2026-12-26T22:59:00Z",
+        "yes_bid_usd": 0.0,
+        "yes_ask_usd": 0.0,
+        "last_price_usd": 0.0,
+        "n_ticks": 39,
+        "first_ts_iso": "2026-12-25T21:41:36Z",
+        "last_ts_iso": "2026-12-26T11:15:29Z"
+      }
+    ],
+    "finding": "Forecast-revision tracking covers ONLY the SEED ticker KXHIGH-SEED-DEMO (12 revision rows); 0/120 real weather markets (10 cities x high/low x 6 buckets, Dec 26) have any stored forecast revision or actual. The revision->price hypothesis therefore has n=0 real observations in this DB; the pipeline must ingest station forecasts (Weather Company for non-US stations per settlement rules -- NWS is US-only) before any weather strategy can pass a provenance gate."
+  },
+  "live_observations": [
+    {
+      "source": "Kalshi DEMO public markets API (unauthenticated GET)",
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?event_ticker=KXHIGHCRJTT-26DEC26&limit=10",
+      "retrieved_at": "2026-12-26T21:23Z (fetch tool)",
+      "finding": "Tokyo (RJTT) Dec 26 high-temp buckets status=closed, result='' (unresolved at retrieval; expected_expiration 2026-12-27T03:00Z), yes prices posted 0.0000 after close. Settlement source per rules_primary = The Weather Company maximum temperature at RJTT -- NOT NWS (US-only)."
+    },
+    {
+      "source": "ESPN NBA scoreboard API",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261226",
+      "retrieved_at": "2026-12-26T21:23Z (fetch tool)",
+      "finding": "POR @ WSH (18:00Z tip): Washington won 123 at Capital One Arena -- an upset vs Kalshi pre-game POR 0.67-0.69 in the stored demo snapshot. Quarter lines WSH 36/28/31/28."
+    }
+  ],
+  "open_questions": [
+    "Fix stored price_moves at the source (valid-book filter + no stale from_price): until then every downstream 'unexplained move' count is 75% artifact. Owner: canonical tracker (cf. PR #96 scope).",
+    "Ingest real per-game player logs into player_game_stats so 9-of-10 parlay construction uses measured hit rates, not synthetic '{}' rows.",
+    "Add Weather Company forecast-revision ingestion per station (10 non-US cities) with revision timestamps; only then can the revision->price hypothesis be tested (currently n=0 real).",
+    "Does in-play jump timing cluster at quarter breaks / timeouts (collector tick cadence) rather than at the underlying play? Join clusters to play-by-play timestamps for the Dec 25 games.",
+    "POR@WSH: market had POR 0.67-0.69 pre-game, WSH won 123 -- what did the 08:37Z valid-book jumps in PORWAS quarter-total markets price in hours before tip? (Possible stale-line / lineup-news effect.)",
+    "Settle-side: games.status still 'scheduled' with NULL scores for final Dec 25 games in DB -- finals ingestion/completion is owned by Tier-B work (#116/#31); jump outcomes cannot be PnL-joined until then."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 1510,
+  "count": 1521,
   "files": [
     {
       "bytes": 359,
@@ -500,11 +500,11 @@
       "unique_id": "sh-4032ff24fff1ea88"
     },
     {
-      "bytes": 590,
+      "bytes": 609,
       "logical_name": ".gitignore",
       "path": ".gitignore",
-      "sha256": "0dab71139bcf795e843385698835aedd56d14eff9dcaf023bcc1bac2302eae60",
-      "unique_id": "sh-0dab71139bcf795e"
+      "sha256": "ef36f8f7d411599a74d741f1866f5707f959208a5c7da1501eb53de95b6f2619",
+      "unique_id": "sh-ef36f8f7d411599a"
     },
     {
       "bytes": 2413,
@@ -661,6 +661,13 @@
       "unique_id": "sh-4d641060748c9aa1"
     },
     {
+      "bytes": 4784,
+      "logical_name": "SESSION_LOG__sh_5d218550.md",
+      "path": "SESSION_LOG__sh_5d218550.md",
+      "sha256": "dfd3e3893bcb85a42db6e2dcc2a5d9d92acc38e58f6e35b280b35ea7dc5900ab",
+      "unique_id": "sh-dfd3e3893bcb85a4"
+    },
+    {
       "bytes": 2007,
       "logical_name": "SESSION_LOG__sh_c57367ad.md",
       "path": "SESSION_LOG__sh_c57367ad.md",
@@ -668,11 +675,18 @@
       "unique_id": "sh-c614312b8986c09d"
     },
     {
-      "bytes": 9828,
+      "bytes": 3789,
+      "logical_name": "SESSION_LOG__shcf882b50.md",
+      "path": "SESSION_LOG__shcf882b50.md",
+      "sha256": "e7bc80149b65a6ba3ec8231a9fddd33e8560739184bbac3fe3a3880919aa8685",
+      "unique_id": "sh-e7bc80149b65a6ba"
+    },
+    {
+      "bytes": 12452,
       "logical_name": "SESSION_NOTES.md",
       "path": "SESSION_NOTES.md",
-      "sha256": "995d7368473a747c2112d869d9a654c09f200a710b13b37cd2219095f159f51c",
-      "unique_id": "sh-995d7368473a747c"
+      "sha256": "1bb700f414a4426acb1a90ec04a5b3f0c6334b99db8b5d71e99743e7539350ac",
+      "unique_id": "sh-1bb700f414a4426a"
     },
     {
       "bytes": 6716,
@@ -689,11 +703,11 @@
       "unique_id": "sh-a4d9036c7cb16cd8"
     },
     {
-      "bytes": 456742,
+      "bytes": 460370,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "7374a66333feea8007b76a1666b10bec5937b4bc114331a9c0d070bb0d144b1c",
-      "unique_id": "sh-7374a66333feea80"
+      "sha256": "9130e77f3421d667a790c54ed761dec642078c79d85e7b5e45082aca73ab284f",
+      "unique_id": "sh-9130e77f3421d667"
     },
     {
       "bytes": 9107,
@@ -1326,11 +1340,11 @@
       "unique_id": "sh-829199455de001ec"
     },
     {
-      "bytes": 1133,
+      "bytes": 1131,
       "logical_name": "data/hca571eda900__jump_events.json",
       "path": "data/hca571eda900__jump_events.json",
-      "sha256": "c4bc4cd7de11f275475de111053892353b7f140e10a0d918904774ebd5247837",
-      "unique_id": "sh-c4bc4cd7de11f275"
+      "sha256": "f94a984b0db36c0b4ec5b979d5beb88c2aafbf318aaa55fb8bef333a299fd118",
+      "unique_id": "sh-f94a984b0db36c0b"
     },
     {
       "bytes": 2426,
@@ -3058,8 +3072,8 @@
       "bytes": 251,
       "logical_name": "data/live_tracker_status.json",
       "path": "data/live_tracker_status.json",
-      "sha256": "52572ecfcbe9265aa546a821b1f09a794764d6b7b4c6df05367c1c9fa951b1e0",
-      "unique_id": "sh-52572ecfcbe9265a"
+      "sha256": "a67ea63f4e23f1349dbd9024fe7360e8147acb5c065bea978760d985a1379d85",
+      "unique_id": "sh-a67ea63f4e23f134"
     },
     {
       "bytes": 137,
@@ -4035,6 +4049,13 @@
       "unique_id": "sh-ec086e0e73daa9dd"
     },
     {
+      "bytes": 142248,
+      "logical_name": "data/sh_5d218550__staking_standardization.json",
+      "path": "data/sh_5d218550__staking_standardization.json",
+      "sha256": "c5833671fcd58bf468c143c34e9e5e531d729a236897d4ddb9d868e7340899db",
+      "unique_id": "sh-c5833671fcd58bf4"
+    },
+    {
       "bytes": 10047,
       "logical_name": "data/sh_c57367ad_ledger.jsonl",
       "path": "data/sh_c57367ad_ledger.jsonl",
@@ -4054,6 +4075,13 @@
       "path": "data/sh_c57367ad_trades.jsonl",
       "sha256": "988bc5fc2d2f2129cac9a1a04acd0466443b7cd1ca5d53c1b03ab41754d2340b",
       "unique_id": "sh-988bc5fc2d2f2129"
+    },
+    {
+      "bytes": 76475,
+      "logical_name": "data/sh_cf882b50__jump_slate_weather.json",
+      "path": "data/sh_cf882b50__jump_slate_weather.json",
+      "sha256": "6316d7ec8fe95e47ad3b8801aebc87167e464418bbf1d3926852bcc29df02c79",
+      "unique_id": "sh-6316d7ec8fe95e47"
     },
     {
       "bytes": 1180144,
@@ -4539,6 +4567,13 @@
       "unique_id": "sh-bacc717159fb15d6"
     },
     {
+      "bytes": 11494,
+      "logical_name": "docs/sh_cf882b50__jump_slate_weather.html",
+      "path": "docs/sh_cf882b50__jump_slate_weather.html",
+      "sha256": "92c3b0384fbafb6bc6def331674130bd657478714d053fe23da5fb7c8c6feae7",
+      "unique_id": "sh-92c3b0384fbafb6b"
+    },
+    {
       "bytes": 3720628,
       "logical_name": "docs/slate.html",
       "path": "docs/slate.html",
@@ -4733,6 +4768,13 @@
       "path": "reports/INTEGRATION_VERIFICATION_2026-12-26__sh4590afe6.md",
       "sha256": "f41916fdcb1c28b148b6152fe77df08688796c688479e9e5fde5b5950b2c76fe",
       "unique_id": "sh-f41916fdcb1c28b1"
+    },
+    {
+      "bytes": 16010,
+      "logical_name": "reports/JUMP_NEWS_SLATE_WEATHER__sh_cf882b50.md",
+      "path": "reports/JUMP_NEWS_SLATE_WEATHER__sh_cf882b50.md",
+      "sha256": "50d1d64479873f5e4b7f6a827abd1860cdab09e13d604809dde7cfaeba1a1b7b",
+      "unique_id": "sh-50d1d64479873f5e"
     },
     {
       "bytes": 17254,
@@ -5006,6 +5048,13 @@
       "path": "reports/limitations-log__sh-673245992b17c949.md",
       "sha256": "d39002898d2de8cdf9719eddf03342fe43318cac307ec0446899bc0b10b90ddb",
       "unique_id": "sh-d39002898d2de8cd"
+    },
+    {
+      "bytes": 12091,
+      "logical_name": "reports/sh_5d218550__staking_standardization.md",
+      "path": "reports/sh_5d218550__staking_standardization.md",
+      "sha256": "462731bdb2c1afbc5a663d8ed811faa946a924045598c625788803b87997eff8",
+      "unique_id": "sh-462731bdb2c1afbc"
     },
     {
       "bytes": 7925,
@@ -7010,6 +7059,13 @@
       "unique_id": "sh-19598ef4601d2e5c"
     },
     {
+      "bytes": 38680,
+      "logical_name": "scripts/sh_cf882b50__jump_slate_weather_analysis.py",
+      "path": "scripts/sh_cf882b50__jump_slate_weather_analysis.py",
+      "sha256": "3f63a6961d2ef5c886b4a5cd2159ac6773f7f78b981d110433cd12b996f54b06",
+      "unique_id": "sh-3f63a6961d2ef5c8"
+    },
+    {
       "bytes": 317,
       "logical_name": "settle-ledger__sh-ee2127982bb1f642.py",
       "path": "settle-ledger__sh-ee2127982bb1f642.py",
@@ -7939,6 +7995,13 @@
       "path": "sh_4262360a/walkforward.py",
       "sha256": "e881efca5078f1534b5011a849149202be09d72b127a1ae3317c201d9799e1c7",
       "unique_id": "sh-e881efca5078f153"
+    },
+    {
+      "bytes": 27789,
+      "logical_name": "sh_5d218550__staking_standardization.py",
+      "path": "sh_5d218550__staking_standardization.py",
+      "sha256": "ade49bbc8d6dfbfc1e2e77613bbba57f09e667fe28b836e53a5471d0bbbb4b2b",
+      "unique_id": "sh-ade49bbc8d6dfbfc"
     },
     {
       "bytes": 498,
@@ -10083,6 +10146,13 @@
       "unique_id": "sh-791b8dd098ceef41"
     },
     {
+      "bytes": 4531,
+      "logical_name": "tests/sh_5d218550__test_staking_standardization.py",
+      "path": "tests/sh_5d218550__test_staking_standardization.py",
+      "sha256": "94a8654c00456706ba21161321329cbf5dcf2e572d6bc96c86fddcc29e9e5973",
+      "unique_id": "sh-94a8654c00456706"
+    },
+    {
       "bytes": 3331,
       "logical_name": "tests/sh_e7bad6cb__test_deep_analysis.py",
       "path": "tests/sh_e7bad6cb__test_deep_analysis.py",
@@ -10118,11 +10188,11 @@
       "unique_id": "sh-33e5ccea60d709fe"
     },
     {
-      "bytes": 7469,
+      "bytes": 8003,
       "logical_name": "tests/test_canonical__sh98297a21.py",
       "path": "tests/test_canonical__sh98297a21.py",
-      "sha256": "742c15707cf8a8858ff5958864aea147d92c625b27d074079a95136fbd03752c",
-      "unique_id": "sh-742c15707cf8a885"
+      "sha256": "ce29ff52ecf345da9b6a9ffbb39765b1dbfe86aa06c85f7f70ba286a9eefc7d4",
+      "unique_id": "sh-ce29ff52ecf345da"
     },
     {
       "bytes": 7642,
@@ -10412,11 +10482,11 @@
       "unique_id": "sh-768eb5b9aa8133bd"
     },
     {
-      "bytes": 10484,
+      "bytes": 11827,
       "logical_name": "tests/test_sh5d9766f0_suite.py",
       "path": "tests/test_sh5d9766f0_suite.py",
-      "sha256": "5d908c604f17f627f0d0157b60ad9f7d9278e0cbeb5a18dfa756300c930361bd",
-      "unique_id": "sh-5d908c604f17f627"
+      "sha256": "382b4c8da401cd163c63a208e0d04b88c3c6150f40f3730d8e9309cd2d7a67e8",
+      "unique_id": "sh-382b4c8da401cd16"
     },
     {
       "bytes": 11022,
@@ -10424,6 +10494,13 @@
       "path": "tests/test_sh8b476043_gates_slate_timeprice.py",
       "sha256": "934b18142bbba94775216c40d2e87e5ce5164362e93ba9af23be5c62ab82bb00",
       "unique_id": "sh-934b18142bbba947"
+    },
+    {
+      "bytes": 2792,
+      "logical_name": "tests/test_sh_cf882b50__analysis.py",
+      "path": "tests/test_sh_cf882b50__analysis.py",
+      "sha256": "3814f0f9a7680cd171c9829ee47f8fd5b0a411642d38f1cba5270e7fc42cf467",
+      "unique_id": "sh-3814f0f9a7680cd1"
     },
     {
       "bytes": 4646,
