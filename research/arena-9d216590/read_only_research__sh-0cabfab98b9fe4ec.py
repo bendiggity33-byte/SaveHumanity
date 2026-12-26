@@ -332,9 +332,8 @@ def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
         "base_url": KALSHI_DEMO_BASE_URLS[0],
         "source_urls": [
             KALSHI_DEMO_BASE_URLS[0] + "/portfolio/balance",
+            KALSHI_DEMO_BASE_URLS[0] + "/exchange/status",
             KALSHI_DEMO_BASE_URLS[0] + "/markets",
-            KALSHI_DEMO_BASE_URLS[0] + "/portfolio/positions",
-            KALSHI_DEMO_BASE_URLS[0] + "/portfolio/orders",
         ],
         "authentication": {"attempted": False, "authenticated": False},
         "exchange_status": None,
@@ -342,6 +341,7 @@ def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
         "markets": [],
         "market_listings": [],
         "targeted_series_candidates": [],
+        "targeted_series_source": "none",
         "coverage": {},
         "errors": [],
         "orders_placed": 0,
@@ -557,6 +557,7 @@ def capture_read_only(
     include_global: bool = True,
     captured_at: float | None = None,
     initial_errors: list[dict[str, Any]] | None = None,
+    series_source: str = "explicit_cli",
 ) -> dict[str, Any]:
     """Collect sanitized evidence, always attempting authentication first."""
     captured_at = captured_at if captured_at is not None else time.time()
@@ -565,18 +566,27 @@ def capture_read_only(
     evidence["base_url"] = actual_base_url
     evidence["source_urls"] = [
         actual_base_url + "/portfolio/balance",
+        actual_base_url + "/exchange/status",
         actual_base_url + "/markets",
-        actual_base_url + "/portfolio/positions",
-        actual_base_url + "/portfolio/orders",
     ]
+    if include_portfolio:
+        evidence["source_urls"].extend(
+            [actual_base_url + "/portfolio/positions", actual_base_url + "/portfolio/orders"]
+        )
     errors = list(initial_errors or [])
     evidence["errors"] = errors
     portfolio_payloads: dict[str, Any] = {}
     evidence["targeted_series_candidates"] = list(extra_series or [])
+    evidence["targeted_series_source"] = series_source if extra_series else "none"
     if extra_series:
-        evidence["notes"].append(
-            "Additional series are candidates discovered from a read-only existing demo DB; current API rows are live demo data, but series provenance still requires verification. Zero rows do not prove absence."
-        )
+        if series_source == "read_only_db":
+            evidence["notes"].append(
+                "Additional series are candidates discovered from a read-only existing demo DB; current API rows are live demo data, but series provenance still requires verification. Zero rows do not prove absence."
+            )
+        else:
+            evidence["notes"].append(
+                "Additional exact series were supplied by the caller; current API rows are live demo data, but series provenance still requires verification. Zero rows do not prove absence."
+            )
 
     # Authentication is intentionally the first API operation.  In live mode
     # with no complete key pair, record the skip and continue with public reads.
@@ -653,6 +663,8 @@ def capture_read_only(
     evidence["portfolio"] = summarize_portfolio(portfolio_payloads)
     if mode == "mock":
         evidence["portfolio"]["scope"] = "SYNTHETIC_MOCK_NO_ACCOUNT_STATE"
+    elif not include_portfolio:
+        evidence["portfolio"]["scope"] = "AUTH_BALANCE_CHECK_ONLY_NO_POSITION_OR_ORDER_READS"
 
     if mode != "mock":
         market_errors = [
@@ -695,6 +707,7 @@ def capture_repeated_ticks(
     base: dict[str, Any] | None = None
     ticks: list[dict[str, Any]] = []
     listings: list[dict[str, Any]] = []
+    # Initial setup errors are global; each capture's own errors are numbered.
     errors: list[dict[str, Any]] = list(initial_errors or [])
     duplicates = 0
     truncated = 0
@@ -718,15 +731,14 @@ def capture_repeated_ticks(
             include_portfolio=False,
             include_global=False,
             captured_at=captured_at,
+            series_source="explicit_cli",
         )
         if base is None:
             base = evidence
-            errors.extend(evidence["errors"])
-        else:
-            for error in evidence["errors"]:
-                item = dict(error)
-                item["area"] = f"capture-{index + 1}:{item.get('area', 'unknown')}"
-                errors.append(item)
+        for error in evidence["errors"]:
+            item = dict(error)
+            item["area"] = f"capture-{index + 1}:{item.get('area', 'unknown')}"
+            errors.append(item)
         for listing in evidence["market_listings"]:
             item = dict(listing)
             item["capture"] = index + 1
@@ -1184,13 +1196,23 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
     ]
     portfolio = summarize_portfolio(evidence.get("portfolio") or {})
     account_note = "synthetic mock; no account state" if evidence["mode"] == "mock" else "pre-existing account state"
+    positions_summary = (
+        f"{portfolio['event_position_rows']} event + {portfolio['market_position_rows']} market rows; {account_note}"
+        if portfolio["positions_payload_received"]
+        else "not fetched; no position rows claimed"
+    )
+    orders_summary = (
+        f"{portfolio['resting_order_rows']} rows; {account_note}"
+        if portfolio["resting_orders_payload_received"]
+        else "not fetched; no resting-order rows claimed"
+    )
     lines.append(
         _table(
             ["Component", "Safe summary"],
             [
                 ["Balance payload", "received; amounts withheld" if portfolio["balance_payload_received"] else "not fetched"],
-                ["Position rows returned", f"{portfolio['event_position_rows']} event + {portfolio['market_position_rows']} market rows; {account_note}"],
-                ["Resting order rows returned", f"{portfolio['resting_order_rows']} rows; {account_note}"],
+                ["Position rows returned", positions_summary],
+                ["Resting order rows returned", orders_summary],
                 ["Session attribution", "0 orders placed by this capture; prior rows are not session performance"],
             ],
         )
@@ -1358,7 +1380,7 @@ def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | No
                 ["Price-field coverage", "A present zero quote is not a nonzero market price", "Coverage separately reports nonzero-price and zero/unpriced market counts"],
                 ["WebSocket / 24/7 tracking", "This pack is a finite REST capture, not a persistent stream", "Persistent tracker ownership remains with Issue #83/#39; repeated REST ticks are required here"],
                 ["Pagination and rate limits", "The captured universe can be incomplete", "Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing"],
-                ["Targeted series candidates", "Weather/crypto candidates may be stale or return zero rows", "Candidates come from a read-only existing demo DB; verify current Kalshi series metadata before interpretation"],
+                ["Targeted series provenance", "Weather/crypto candidates may be stale or return zero rows", "The snapshot records read-only DB discovery versus explicit CLI input; verify current Kalshi series metadata before interpretation"],
                 ["Official sports provenance", "No official schedule/stats/injury verification is performed by this pack", "PROVENANCE remains false for new signals; no order authorization"],
                 ["Historical DB provenance", "Seed/synthetic rows can contaminate performance interpretation", "SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis"],
                 ["Single-snapshot time-price analysis", "No causal or lagged relationship can be estimated", "Collect repeated timestamped ticks and news evidence before drawing conclusions"],
@@ -1474,8 +1496,12 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--targeted-only requires --targeted-series")
         if args.series_from_db:
             parser.error("--series-from-db cannot be combined with exact --targeted-only series")
+        if args.include_sports_series:
+            parser.error("--include-sports-series cannot be combined with exact --targeted-only series")
         if any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", item) for item in targeted_series):
             parser.error("targeted series must contain only ASCII letters, digits, dot, underscore, or hyphen")
+    elif targeted_series:
+        parser.error("--targeted-series requires --targeted-only")
 
     captured_at = time.time()
     initial_errors: list[dict[str, Any]] = []
@@ -1516,6 +1542,19 @@ def main(argv: list[str] | None = None) -> int:
         evidence = base_evidence(args.mode, captured_at)
         evidence["errors"] = initial_errors
         evidence["targeted_series_candidates"] = extra_series
+        evidence["targeted_series_source"] = (
+            "explicit_cli" if args.targeted_only or extra_series else "none"
+        )
+        if not args.targeted_only:
+            evidence["source_urls"] = [
+                KALSHI_DEMO_BASE_URLS[0] + "/portfolio/balance",
+                KALSHI_DEMO_BASE_URLS[0] + "/exchange/status",
+                KALSHI_DEMO_BASE_URLS[0] + "/markets",
+            ]
+            if args.mode == "live_demo":
+                evidence["source_urls"].extend(
+                    [KALSHI_DEMO_BASE_URLS[0] + "/portfolio/positions", KALSHI_DEMO_BASE_URLS[0] + "/portfolio/orders"]
+                )
     elif args.mode == "live_demo" and args.targeted_only and args.repeat_captures > 1:
         evidence = capture_repeated_ticks(
             client,
@@ -1534,10 +1573,11 @@ def main(argv: list[str] | None = None) -> int:
             max_pages=args.max_pages,
             series_max_pages=args.series_max_pages,
             page_size=args.page_size,
-            include_portfolio=args.mode == "live_demo",
+            include_portfolio=args.mode == "live_demo" and not args.targeted_only,
             include_global=not args.targeted_only,
             captured_at=captured_at,
             initial_errors=initial_errors,
+            series_source="read_only_db" if args.series_from_db else "explicit_cli",
         )
     historical = historical_summary(args.db_path) if args.db_path else {"available": False}
     output_dir = Path(args.output_dir)

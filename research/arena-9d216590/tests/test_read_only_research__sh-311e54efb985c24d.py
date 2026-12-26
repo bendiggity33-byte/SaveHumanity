@@ -351,6 +351,12 @@ def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
         def exchange_status(self):
             return {"trading_active": True}
 
+        def get_positions(self):
+            raise AssertionError("targeted ticks must not read positions")
+
+        def get_orders(self):
+            raise AssertionError("targeted ticks must not read orders")
+
         def get_markets(self, **kwargs):
             self.calls.append(kwargs)
             series = kwargs["series_ticker"]
@@ -382,6 +388,9 @@ def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
     assert evidence["coverage"]["tick_rows"] == 6
     assert evidence["coverage"]["unique_markets"] == 2
     assert evidence["coverage"]["complete_universe"] is False
+    assert evidence["targeted_series_source"] == "explicit_cli"
+    assert evidence["portfolio"]["scope"] == "AUTH_BALANCE_CHECK_ONLY_NO_POSITION_OR_ORDER_READS"
+    assert not any("/portfolio/positions" in url or "/portfolio/orders" in url for url in evidence["source_urls"])
     assert len(evidence["price_ticks"]) == 6
     assert len({tick["captured_at_epoch_s"] for tick in evidence["price_ticks"]}) >= 2
     assert all(call.get("series_ticker") in {"KXNBAGAME", "KXNFLGAME"} for call in client.calls)
@@ -390,4 +399,49 @@ def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
     analysis = research.analyze_price_ticks(evidence["price_ticks"])
     assert len(analysis) == 2
     assert all(row["n"] == 3 for row in analysis)
-    assert "Repeated targeted REST tick sample" in research.render_report(evidence)
+    report = research.render_report(evidence)
+    assert "Repeated targeted REST tick sample" in report
+    assert "not fetched; no position rows claimed" in report
+    assert "not fetched; no resting-order rows claimed" in report
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["--mode", "live_demo", "--targeted-series", "KXNBAGAME"],
+        ["--mode", "live_demo", "--targeted-only", "--targeted-series", "KXNBAGAME", "--include-sports-series"],
+        ["--mode", "live_demo", "--targeted-only", "--targeted-series", "KXNBAGAME", "--series-from-db", "data/savehumanity.db"],
+        ["--mode", "live_demo", "--repeat-captures", "2"],
+    ],
+)
+def test_targeted_cli_rejects_conflicting_or_ignored_inputs(argv):
+    with pytest.raises(SystemExit) as exc:
+        research.main(argv)
+    assert exc.value.code == 2
+
+
+def test_repeated_capture_preserves_setup_errors_once(monkeypatch):
+    monkeypatch.setattr(research.time, "time", lambda: 1000.0)
+
+    class EmptyClient:
+        base_url = "https://external-api.demo.kalshi.co/trade-api/v2"
+        key_id = None
+        _signer = None
+
+        def exchange_status(self):
+            return {}
+
+        def get_markets(self, **kwargs):
+            return {"markets": []}
+
+    setup_error = research.error_record("setup", "offline setup warning")
+    evidence = research.capture_repeated_ticks(
+        EmptyClient(),
+        targeted_series=["KXNBAGAME"],
+        captures=2,
+        delay_s=0,
+        initial_errors=[setup_error],
+    )
+    assert sum(error["area"] == "setup" for error in evidence["errors"]) == 1
+    capture_errors = [error for error in evidence["errors"] if error["area"] != "setup"]
+    assert {error["area"].split(":", 1)[0] for error in capture_errors} == {"capture-1", "capture-2"}
