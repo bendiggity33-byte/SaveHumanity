@@ -1,0 +1,113 @@
+name: arena-2ce6636f isolated evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'snapshot is offline; auth-check is GET only; collect is public; live is gated DEMO only'
+        type: choice
+        default: snapshot
+        options: [snapshot, auth-check, collect, live]
+      date:
+        description: 'UTC slate date (YYYY-MM-DD; empty = today)'
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - 'research/arena_2ce6636f/**'
+      - 'docs/arena_2ce6636f/**'
+      - '.github/workflows/arena_2ce6636f_*.yml'
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arena-2ce6636f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install isolated dependencies
+        run: python -m pip install --disable-pip-version-check -r research/arena_2ce6636f/requirements__sh78436f11dedde565.txt
+      - name: Restore isolated state (never canonical)
+        uses: actions/cache/restore@v4
+        with:
+          path: research/arena_2ce6636f/state__sh78436f11dedde565.sqlite3
+          key: arena-2ce6636f-state-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: arena-2ce6636f-state-${{ github.ref_name }}-
+      - name: Run isolated tests
+        run: python -m pytest research/arena_2ce6636f/test_research__sh78436f11dedde565.py -q
+      - name: Select mode and date
+        if: always()
+        id: select
+        shell: bash
+        run: |
+          mode='${{ inputs.mode }}'
+          date='${{ inputs.date }}'
+          if [ -z "$mode" ]; then
+            if [ '${{ github.event_name }}' = 'schedule' ]; then mode=collect; else mode=snapshot; fi
+          fi
+          if [ -z "$date" ]; then date=$(date -u +%F); fi
+          if ! [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo 'invalid date' >&2; exit 1; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+      - name: Read-only demo authentication (no order)
+        if: steps.select.outputs.mode == 'auth-check'
+        run: python -m research.arena_2ce6636f.engine__sh78436f11dedde565 --mode auth-check --date '${{ steps.select.outputs.date }}' --output research/arena_2ce6636f/artifacts__sh78436f11dedde565/auth.json
+      - name: Public collection (no order)
+        if: steps.select.outputs.mode == 'collect'
+        run: python -m research.arena_2ce6636f.engine__sh78436f11dedde565 --mode collect --date '${{ steps.select.outputs.date }}' --max-pages 2 --timeout 10 --output research/arena_2ce6636f/artifacts__sh78436f11dedde565/collect.json
+      - name: Explicit gated DEMO live cycle (no real-money host)
+        if: steps.select.outputs.mode == 'live' && github.event_name == 'workflow_dispatch'
+        run: python -m research.arena_2ce6636f.engine__sh78436f11dedde565 --mode live --date '${{ steps.select.outputs.date }}' --max-pages 2 --timeout 10 --ws-seconds 20 --history-games 35 --max-orders 10 --output research/arena_2ce6636f/artifacts__sh78436f11dedde565/live.json
+      - name: Offline canonical read-only snapshot and isolated publication
+        if: always()
+        run: |
+          date='${{ steps.select.outputs.date }}'
+          if [ -z "$date" ]; then date=$(date -u +%F); fi
+          python -m research.arena_2ce6636f.engine__sh78436f11dedde565 --mode snapshot --date "$date"
+          python -m research.arena_2ce6636f.render__sh78436f11dedde565 --snapshot research/arena_2ce6636f/snapshot__sh78436f11dedde565.json
+      - name: Upload isolated publication and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-2ce6636f-evidence-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            docs/arena_2ce6636f/
+            research/arena_2ce6636f/artifacts__sh78436f11dedde565/
+            research/arena_2ce6636f/snapshot__sh78436f11dedde565.json
+            research/arena_2ce6636f/state__sh78436f11dedde565.sqlite3
+            research/arena_2ce6636f/raw__sh78436f11dedde565/
+      - name: Save isolated state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: research/arena_2ce6636f/state__sh78436f11dedde565.sqlite3
+          key: arena-2ce6636f-state-${{ github.ref_name }}-${{ github.run_id }}
+      - name: Publish sanitized job summary
+        if: always()
+        shell: bash
+        run: |
+          echo '### Isolated DEMO evidence' >> "$GITHUB_STEP_SUMMARY"
+          echo 'No shared canonical data, reports, dashboard or registry was written.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Browser evidence is transcribed; an order acknowledgment is not a verified fill.' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f research/arena_2ce6636f/artifacts__sh78436f11dedde565/auth.json ]; then
+            python -c "import json; d=json.load(open('research/arena_2ce6636f/artifacts__sh78436f11dedde565/auth.json')); print('Auth:', d.get('status'), 'authenticated:', d.get('authenticated'))" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f research/arena_2ce6636f/artifacts__sh78436f11dedde565/live.json ]; then
+            python -c "import json; d=json.load(open('research/arena_2ce6636f/artifacts__sh78436f11dedde565/live.json')); print('Live auth:', d.get('auth',{}).get('status'), 'reconciliation:', d.get('reconciliation',{}).get('status'), 'signals:', len(d.get('signals',[])))" >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -1,0 +1,6 @@
+# Runtime state and raw official payloads are uploaded as workflow artifacts; not tracked.
+state__sh78436f11dedde565.sqlite3*
+snapshot__sh78436f11dedde565.json
+raw__sh78436f11dedde565/
+artifacts__sh78436f11dedde565/
+__pycache__/
