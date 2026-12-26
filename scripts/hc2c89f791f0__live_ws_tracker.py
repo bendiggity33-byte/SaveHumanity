@@ -72,7 +72,11 @@ def main() -> int:
         print(json.dumps({"status": "skipped", "reason": f"websockets unavailable: {exc}"}, indent=2))
         return 0
 
-    tickers = args.tickers or [m.get("ticker") for m in client.list_markets(limit=50).get("markets", []) if m.get("ticker")]
+    try:
+        tickers = args.tickers or [m.get("ticker") for m in client.list_markets(limit=50).get("markets", []) if m.get("ticker")]
+    except Exception as exc:  # record the limitation; never fail the cycle
+        print(json.dumps({"status": "skipped", "reason": f"demo REST market list failed: {type(exc).__name__}: {exc}"[:500]}, indent=2))
+        return 0
     if not tickers:
         print(json.dumps({"status": "skipped", "reason": "no markets returned by demo API"}, indent=2))
         return 0
@@ -96,7 +100,11 @@ def main() -> int:
             break
         return count
 
-    count = asyncio.run(run())
+    try:
+        count = asyncio.run(run())
+    except Exception as exc:  # e.g. HTTP 401 on WebSocket handshake; keep the cycle alive
+        print(json.dumps({"status": "skipped", "reason": f"demo WebSocket failed: {type(exc).__name__}: {exc}"[:500], "ws_url": KALSHI_DEMO_WS}, indent=2))
+        return 0
     series = _load("market_snapshots", {"series": {}}).get("series", {})
     jumps = detect_jumps(series)
     jump_path = data_path("jump_events")

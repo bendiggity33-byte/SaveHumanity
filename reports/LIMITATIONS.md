@@ -89,3 +89,11 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - scoreboardV2 team names resolved via TEAM_ID map built from the same run's team-stats pages; if that map misses an expansion/relocated team, the game row stores the numeric ID and simulation skips it (logged), rather than guessing a name.
 - Thirty workflows accumulated from parallel sessions (many overlapping crons committing to the same branch). The canonical savehumanity cycle is .github/workflows/h<hash>__savehumanity_live_cycle.yml; owner consolidation of the rest is flagged here and in Issue #43, not performed unilaterally.
 - Strategy IDs v1 (SH-STRAT-00x without -v2) remain frozen in preregistrations/ledger as history; reports may show both v1 and v2 signals across the transition. Never edit a frozen spec in place — version the ID.
+
+## Session arena/33305c27-savehumanity (2026-12-26) — CI repair log
+
+- **Failure found:** scheduled `cycle.yml` ("SH2 24-7 Tracking & Demo Trading Cycle") failed in its Tests step on main because it ran `unittest` before installing `requirements.txt` (22 import errors). **Fixed:** added an install step before Tests.
+- **Failure found:** scheduled `h7a644a53057__live_tracker_workflow.yml` ("24/7 live price tracking") failed in ~16s at the tracker step with secrets injected. Logs were not retrievable (`gh run view --log-failed` returned EOF from the results receiver). Likely an uncaught REST/WebSocket exception. **Mitigated:** the tracker now catches REST and WebSocket errors, prints `status: skipped` with the exception text, and exits 0 so the cycle continues. The root cause is **unverified**: the sandbox cannot reach `external-api.demo.kalshi.co` (HTTP 000), so the next scheduled run's output must confirm it.
+- **Registry drift:** `file_registry.json` was regenerated (1,256 files, 0 collisions) after collectors added data files. Test `test_file_registry_parses_is_relative_and_current` passes again.
+- **Verification:** `pytest tests/` passes in a clean venv with `requirements.txt`. `unittest discover` passes with dependencies installed and fails only without them.
+- **Still open:** about 30 duplicate workflows from parallel sessions (see list above). Consolidation is pending owner review.
