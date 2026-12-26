@@ -9873,11 +9873,11 @@
       "unique_id": "sh-33e5ccea60d709fe"
     },
     {
-      "bytes": 7469,
+      "bytes": 8003,
       "logical_name": "tests/test_canonical__sh98297a21.py",
       "path": "tests/test_canonical__sh98297a21.py",
-      "sha256": "742c15707cf8a8858ff5958864aea147d92c625b27d074079a95136fbd03752c",
-      "unique_id": "sh-742c15707cf8a885"
+      "sha256": "ce29ff52ecf345da9b6a9ffbb39765b1dbfe86aa06c85f7f70ba286a9eefc7d4",
+      "unique_id": "sh-ce29ff52ecf345da"
     },
     {
       "bytes": 7642,
