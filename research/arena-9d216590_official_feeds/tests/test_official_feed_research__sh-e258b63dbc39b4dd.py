@@ -75,6 +75,8 @@ def test_tier_b_final_is_consistent_but_not_verified():
     assert final["away_periods"] == [7, 7, 7, 3]
     assert final["home_score"] == 20
     assert rows[1]["final_candidate"] is False
+    assert rows[1]["away_score"] is None
+    assert rows[1]["home_score"] is None
 
 
 def test_inconsistent_periods_cannot_be_verified():
@@ -139,7 +141,7 @@ def test_live_collection_continues_after_individual_source_failures():
     assert len(evidence["sources"]) == 4
     assert len(evidence["games"]) == 2
     assert len(evidence["errors"]) == 3
-    assert evidence["data_class"] == "OFFICIAL_FEED_LIVE_PARTIAL"
+    assert evidence["data_class"] == "TIER_B_FEED_LIVE_PARTIAL"
     assert evidence["orders_placed"] == 0
     assert evidence["write_methods_attempted"] == []
     assert all(row["verified_final"] is False for row in evidence["games"])

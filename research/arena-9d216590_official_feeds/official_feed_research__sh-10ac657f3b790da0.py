@@ -286,8 +286,11 @@ def parse_espn_scoreboard(
             }
         home = competitors.get("home", {})
         away = competitors.get("away", {})
-        home_score = home.get("score")
-        away_score = away.get("score")
+        # ESPN uses zero as a placeholder for some pre-game rows.  Do not present
+        # that placeholder as an observed score; the raw payload hash retains it.
+        pre_game = status_type.get("state") == "pre" or "scheduled" in str(status_label).lower()
+        home_score = None if pre_game else home.get("score")
+        away_score = None if pre_game else away.get("score")
         home_periods = home.get("periods", [])
         away_periods = away.get("periods", [])
         final_candidate = completed and home_score is not None and away_score is not None
@@ -487,7 +490,7 @@ def collect_feeds(
         "session_id": SESSION_ID,
         "issue_url": ISSUE_URL,
         "mode": mode,
-        "data_class": "SYNTHETIC_MOCK" if mode == "mock" else "OFFICIAL_FEED_LIVE_PARTIAL",
+        "data_class": "SYNTHETIC_MOCK" if mode == "mock" else "TIER_B_FEED_LIVE_PARTIAL",
         "captured_at_utc": utc_iso(captured_at),
         "date_yyyymmdd": date_yyyymmdd,
         "sources": [],
@@ -562,11 +565,11 @@ def collect_feeds(
         }
     if mode == "live":
         if evidence["errors"]:
-            evidence["data_class"] = "OFFICIAL_FEED_LIVE_PARTIAL"
+            evidence["data_class"] = "TIER_B_FEED_LIVE_PARTIAL"
         elif not evidence["games"]:
-            evidence["data_class"] = "OFFICIAL_FEED_LIVE_EMPTY"
+            evidence["data_class"] = "TIER_B_FEED_LIVE_EMPTY"
         else:
-            evidence["data_class"] = "OFFICIAL_FEED_LIVE_CAPTURED"
+            evidence["data_class"] = "TIER_B_FEED_LIVE_CAPTURED"
     return evidence
 
 

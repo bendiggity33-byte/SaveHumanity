@@ -22,7 +22,7 @@
 
 - Isolated pytest result: **9 passed**.
 - Mock CLI smoke: four sources, eight fictional games, zero errors, zero verified finals, zero orders.
-- Live Actions verification is pending; no live sports result is claimed yet.
+- First live Actions run `52010238641` succeeded with seven real Tier-B rows (NFL 2, NCAAF 5), zero request errors, and one period-consistent NCAAF final that remained unverified. It exposed scheduled placeholder-zero and data-class wording issues; those were corrected and a fresh live run is pending. No official final or settlement is claimed.
 
 ## Flagged for review / pending
 
