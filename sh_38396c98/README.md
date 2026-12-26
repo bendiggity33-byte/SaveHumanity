@@ -48,3 +48,18 @@ Current live status is in the generated report; the state starts TIER-C
 (insufficient sample) and accumulates one compared day (~5–15 games) per
 scheduled run, so min_sample 40 is expected to be reachable within roughly a
 week of green agreement runs.
+
+## Kalshi DEMO order reconciliation (incident #182, claim #189)
+
+`src/reconcile_orders.py` — dispatch-only read-only audit of the Kalshi DEMO
+account (balance, positions, orders across statuses) through the canonical
+`savehumanity.kalshi_client.KalshiClient`, diffed against the trades recorded
+in `data/savehumanity.db`. Unrecorded orders are attributed to the incident
+run windows (runs 52010688607 / 52013461482, 2026-12-26) by creation
+timestamp. Evidence: `report/kalshi-reconcile-report__*.md` +
+`data/reconcile/kalshi-reconcile__*.json` (hash-suffixed, self-replacing;
+link the directories, not a specific snapshot hash). Workflow:
+`.github/workflows/sh-38396c98-kalshi-reconcile__a4c1e2f90b7d.yml`
+(dispatch-only; commit step always heals `file_registry.json`). Never places
+or cancels orders; never writes canonical state. Offline tests:
+`tests/test_reconcile.py` (11 tests, fake transport).
