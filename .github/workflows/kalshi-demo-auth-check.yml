@@ -1,8 +1,9 @@
+# SUPERSEDED (schedule removed) by 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# (Issue #71 consolidation, session arena/76c8e7e5). Kept for manual workflow_dispatch
+# only; do not re-add a schedule — the consolidated canonical workflow owns the cron.
 name: Kalshi DEMO read-only auth check
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 6 * * *"  # daily 06:00 UTC; READ-ONLY (balance + exchange status only, never orders)
 permissions:
   contents: write  # only to commit the SANITIZED auth result file (no keys, no balances)
 jobs:
