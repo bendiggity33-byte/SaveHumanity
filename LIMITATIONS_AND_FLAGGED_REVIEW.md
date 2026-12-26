@@ -104,3 +104,27 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 - Degenerate few-tick Kalshi series show |corr(t,p)|=1.0 artifacts; deep analysis ranks only tickers with >=50 ticks.
 - ~50 workflows exist from parallel sessions; sh_e7bad6cb adds one canonical auth-first cycle and flags consolidation as integration-agent work.
 - gh token cannot list Actions secrets (403) or use Projects (extension absent): secret presence verified indirectly via successful auth-check runs on main.
+
+## Session arena/76c8e7e5-savehumanity (2026-12-25) — workflow consolidation + canonical gap fixes
+
+| # | Finding | Evidence | Status |
+|---|---|---|---|
+| W1 | **Six canonical-package workflows ran overlapping crons committing to the same branch** (canonical-cycle__sh98297a21, hb0fdf__live_cycle__sh3210d634, daily-slate-refresh, kalshi-demo-auth-check, market-price-collector, settle-and-report). Consolidated into ONE: `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml` (tests → read-only auth-check first → */15 collect + hourly full live on :00 → ledger verify → artifact commit, shared `savehumanity-write` concurrency). Superseded files keep `workflow_dispatch`, schedules removed (YAML-validated). Remaining ~50 workflows belong to isolated parallel trees (src/savehumanity_ea3c7a92, sh_c3c1f71f, sh_3dcf8352, system, ...) and were deliberately NOT touched — their owners consolidate them tree-by-tree (Issue #71 stays open for that). | Claim #88; workflow files; `gh workflow list` | DONE for canonical package; tree workflows flagged |
+| W2 | **GitHub Pages is enabled** (contradicts older "manual step required" notes): `GET /repos/.../pages` → `build_type=workflow`, `html_url=https://bendiggity33-byte.github.io/SaveHumanity/`; live fetch returns the docs dashboard (disagreement headline). Branch dashboard publishes on merge to main via pages.yml samples. | gh api + fetch 2026-12-25 | RESOLVED (docs updated) |
+| W3 | **OOS circularity fixed**: market-anchor log-loss weights were trained on `signals.model_prob`, which is already the market-blended final prob — the market was partly compared to itself. `_oos_evaluation` now uses `simulations.blended_home_win` (pre-market A+B blend) vs `market_home_win` on verified finals only. | `savehumanity/pipeline.py`; test `test_oos_evaluation_uses_blended_not_final_prob` | FIXED |
+| W4 | **9-of-10 parlays were logged unpriced.** Legs are now computed before simulation and priced in the same run (shared pace factor); ledger `parlay_candidate` entries carry `measured_prob` + `naive_prob`, printed side-by-side in PARLAYS.md. Seed verification: 3 priced candidates (e.g. measured 0.1749 vs naive 0.1707). Limitation: one line per player per run (sim `line_map`) — a market-prop line for the same player wins over the 9-of-10 line. | PARLAYS.md; tests | FIXED (documented limitation) |
+| W5 | **No yes/no resolution tracking existed in the canonical DB path.** Added `ingest_resolutions` (Kalshi `status=settled` sweep; fields `result`/`settlement_ts` verified in official Get Markets docs 2026-12-25) into new `market_resolutions` table; DAILY_SLATE.md lists recent resolutions. Runs in collect + live, best-effort. | `kalshi_markets.py`, `db.py`; test | FIXED |
+| W6 | **Injury game-flow was a single swing number.** Simulation now returns per-player minutes/production deltas, team expected-points deltas, and an injured-vs-healthy win-prob trajectory (Q1/half/Q3/final). Assumption flagged in output: uniform across quarters (no per-quarter rotation feed). Shown in TRADE_ANALYSIS report. | `simulation.py`; tests | FIXED (assumption documented) |
+| W7 | **Settlement stamp was stored but not displayed.** `settled_at` now renders as a UTC stamp in the trade report and dashboard bets/trades pages ("awaiting verified final" while open). | reports.py/dashboard.py; test | FIXED |
+| W8 | **Registry freshness trap**: `file_registry.json` built inside the pipeline is stale by the final ledger append (`pipeline_run` entry is appended after `write_registry`). Regenerate standalone (`write_registry(Path('.'))`) as the LAST step before commit; the integrity test then passes. Noted for the integration agent. | tests/h9c4e2a7b803 | WORKAROUND documented; pipeline ordering flagged for owner |
+| W9 | Sandbox egress still blocks Kalshi/NBA/NWS directly (only github/registries + fetch tool): live verification this session is via branch workflow_dispatch (see session log) + unit tests/mock transport. `gh secret list` remains 403 for this token; secret presence is proven by the auth-check step output in Actions, not from here. | session log | OPEN (environment) |
+
+### Addendum (merge of PR #99, 2026-12-26)
+`data/savehumanity.db` on main grew to 104.6MB (667k price_ticks), exceeding GitHub's 100MB
+push limit — the branch push carrying main's blob was declined (GH001). Resolution inside the
+PR #99 merge commit: deleted the oldest 80,000 `price_ticks` rows (all other tables untouched:
+ledger 615, signals 185, trades 10 preserved; integrity_check ok) and VACUUMed to 91.5MB.
+Pruned ticks remain recoverable from prior DB blobs in git history. **Follow-up for owner/bot
+maintainers:** the scheduled collect/live bot commits will re-cross 100MB within days at current
+tick rates — add tick rotation (e.g. keep last N ticks in the committed DB, archive full series
+to releases/LFS) before the next crossing, or main pushes will start failing the same way.
