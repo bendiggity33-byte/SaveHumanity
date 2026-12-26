@@ -6,9 +6,9 @@ Demo account only. No real-money trades.
 ## Summary
 
 - Trades recorded: 28 (live demo: 16, replay: 12)
-- Settled trades: 15
-- Total PnL (demo): $37.57
-- ROI (demo): 34.89%
+- Settled trades: 16
+- Total PnL (demo): $35.40
+- ROI (demo): 32.87%
 - Gate evaluations logged: 51
 - Sharp jumps (>= $0.10) detected: 6
 
@@ -32,7 +32,7 @@ Demo account only. No real-money trades.
 | Event type | Trades | PnL | ROI |
 |------------|--------|-----|-----|
 | sports_full_game_backtest | 12 | $38.25 | 67.4% |
-| sports_full_game | 16 | $-0.68 | -1.3% |
+| sports_full_game | 16 | $-2.85 | -5.6% |
 
 ## Every trade: reasoning
 
@@ -178,7 +178,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.250, EV=+0.139, luck_z=+2.24
 - **Price / time:** $0.43 at 2026-12-26T21:31:22Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.17 | final 14-35
 
 ### BT-NBA-1000 — TRADE [REPLAY]
 
@@ -292,12 +292,12 @@ Demo account only. No real-money trades.
 
 - ESPN-401873146: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.176, EV=-0.058, luck_z=-0.96
 - ESPN-401873148: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.072, luck_z=+0.85
-- ESPN-401873151: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.240, EV=-0.129, luck_z=-0.65
+- ESPN-401873151: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.242, EV=-0.125, luck_z=-0.65
 - ESPN-401873153: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.330, EV=-0.009, luck_z=+1.32
 - ESPN-401874320: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.202, EV=-0.036, luck_z=+23.22
 - ESPN-401874342: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.528, luck_z=+24.25
-- ESPN-401874419: failed gates ['estimator_agreement', 'luck_band', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.471, EV=+0.470, luck_z=+2.24
-- ESPN-401874420: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.343, EV=-0.298, luck_z=+4.90
+- ESPN-401874419: failed gates ['estimator_agreement', 'luck_band', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.372, EV=+0.415, luck_z=+2.09
+- ESPN-401874420: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.244, EV=-0.161, luck_z=+4.90
 - ESPN-401874425: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.100, EV=+0.023, luck_z=+2.51
 - ESPN-401874428: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.141, EV=-0.116, luck_z=+2.49
 - ESPN-401874430: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.181, EV=-0.108, luck_z=+1.55
