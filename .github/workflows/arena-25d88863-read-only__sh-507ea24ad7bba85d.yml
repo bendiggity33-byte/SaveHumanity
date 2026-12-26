@@ -1,0 +1,85 @@
+name: arena-25d88863 isolated read-only audit
+
+# Dispatch-only research/reconciliation workflow for session arena/25d88863.
+# There is deliberately no schedule, push trigger, commit, push, or trade mode.
+# The optional capture performs GET requests only against allowlisted Kalshi
+# DEMO hosts. Credentials are read from Actions secrets and are never logged.
+on:
+  workflow_dispatch:
+    inputs:
+      capture:
+        description: "Run sanitized GET-only Kalshi DEMO capture before the audit"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arena-25d88863-read-only
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout session branch
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install declared dependencies
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Required isolated offline tests
+        run: python -m pytest research/arena-25d88863/test_audit_core__sh-25d88863-c198809f04bf3d09.py -q
+
+      - name: Legacy suite (informational; known registry mismatch)
+        continue-on-error: true
+        run: python -m pytest tests -q > legacy-tests.log 2>&1
+
+      - name: Optional GET-only DEMO capture
+        if: ${{ inputs.capture }}
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ -z "${KALSHI_KEY_ID:-}" ] || [ -z "${KALSHI_PRIVATE_KEY:-}" ]; then
+            echo "::warning::Demo secrets are not configured; continuing with the local-only audit. No API request was made."
+            exit 0
+          fi
+          python research/arena-25d88863/readonly_capture__sh-25d88863-3d00f41bcf46cb12.py \
+            --mode collect \
+            --db data/savehumanity.db \
+            --out-dir research/arena-25d88863 \
+            --require-auth
+
+      - name: Read-only database audit and reports
+        run: |
+          SNAPSHOT="research/arena-25d88863/read_only_demo_snapshot__sh-25d88863-781bff3a1144dad2.json"
+          EXTRA=()
+          if [ -f "$SNAPSHOT" ]; then
+            EXTRA=(--live-snapshot "$SNAPSHOT")
+          fi
+          python research/arena-25d88863/audit_core__sh-25d88863-37eb007b9ab44b8d.py \
+            --db data/savehumanity.db \
+            --out research/arena-25d88863 \
+            "${EXTRA[@]}"
+
+      - name: Upload sanitized branch-local evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-25d88863-read-only-evidence
+          path: |
+            research/arena-25d88863/*.py
+            research/arena-25d88863/*.md
+            research/arena-25d88863/*.json
+            research/arena-25d88863/*.html
+            legacy-tests.log
+          if-no-files-found: ignore

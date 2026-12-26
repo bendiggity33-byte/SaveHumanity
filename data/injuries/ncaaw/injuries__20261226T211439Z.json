@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "report_revision_time": "2026-12-26T21:14:32Z",
+    "retrieved_at": "2026-12-26T21:14:39.960325+00:00",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/injuries"
+  },
+  "rows": [],
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}
