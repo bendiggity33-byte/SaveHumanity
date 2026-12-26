@@ -46,6 +46,11 @@ project scope is available, coordination runs on **Issues** with these labels:
 |---|---|---|---|
 | [#80](https://github.com/bendiggity33-byte/SaveHumanity/issues/80) | arena/0672a977-savehumanity | Official NBA ingest robustness: headers, retries, per-endpoint isolation, ESPN Tier-B fallback | in progress → needs-review on PR |
 
+## Session arena/3907b619 (2026-12-26, claim #103)
+- Scope: read-only deep analysis (gate ablation, Wilson-CI rankings, calibration, time-price), evidence-based Kalshi category-prefix extension, LIQUIDITY float-epsilon fix, registry regeneration, live read-only auth-check dispatch.
+- Files: `savehumanity/{config,validation,deep_analysis}.py`, `tests/test_deep_analysis__sh3907b619.py`, `reports/SESSION_2026-12-26__sh3907b619__DEEP_ANALYSIS.md`, `data/deep_analysis__sh3907b619__payload.json`, `file_registry.json`, this board + limitations/suggestions/master-links appends.
+- Status: needs-review on PR. Avoided scopes: gate taxonomy (#95), workflow consolidation (#71/PR99), walk-forward harness (#89/PR93).
+
 ## sh_e7bad6cb task (done, session arena/e7bad6cb-savehumanity)
 | ID | Task | Status | Owner | Files |
 |----|------|--------|-------|-------|
