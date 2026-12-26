@@ -182,3 +182,15 @@
 {"ticker": "KXNBA-27-LAC", "price_usd": 0.0, "ts_iso": "2026-12-26T21:34:18Z", "source": "kalshi-demo-rest-track"}
 {"ticker": "KXNBA-27-IND", "price_usd": 0.0, "ts_iso": "2026-12-26T21:34:18Z", "source": "kalshi-demo-rest-track"}
 {"ticker": "KXNBA-27-HOU", "price_usd": 0.06, "ts_iso": "2026-12-26T21:34:18Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC27-T53", "price_usd": 0.0, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC27-T46", "price_usd": 0.16, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC27-B52.5", "price_usd": 0.0, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC27-B50.5", "price_usd": 0.0, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC27-B48.5", "price_usd": 0.3, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC27-B46.5", "price_usd": 0.36, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC26-T51", "price_usd": 0.0, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC26-T44", "price_usd": 0.1, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC26-B50.5", "price_usd": 0.0, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC26-B48.5", "price_usd": 0.0, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC26-B46.5", "price_usd": 0.6, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
+{"ticker": "KXHIGHNY-26DEC26-B44.5", "price_usd": 0.16, "ts_iso": "2026-12-26T21:37:09Z", "source": "kalshi-demo-rest-track"}
