@@ -1,6 +1,6 @@
 # RANKINGS — BEST TRADES & BEST EVENT TYPES
 
-_Generated 2026-12-26 00:26:40Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
+_Generated 2026-12-26 00:32:35Z UTC. Source labels in DB: ['SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: SYNTHETIC SEED** — fictional teams/players/prices. Projections only; never bettable.
 
@@ -22,7 +22,6 @@ _No rows._
 | 53 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
 | 61 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
 | 69 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
-| 77 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
 | 3 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
 | 11 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
 | 19 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
@@ -32,9 +31,10 @@ _No rows._
 | 51 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT |
 | 59 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT |
 | 67 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT |
-| 75 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.631 | 0.51 | 0.104 | 0.25 | REJECT |
 | 7 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.538 | 0.47 | 0.051 | 2 | REJECT |
 | 15 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.538 | 0.47 | 0.051 | 2 | REJECT |
 | 23 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.538 | 0.47 | 0.051 | 2 | REJECT |
 | 31 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.538 | 0.47 | 0.051 | 2 | REJECT |
 | 39 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.538 | 0.47 | 0.051 | 2 | REJECT |
+| 47 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 0.538 | 0.47 | 0.051 | 2 | REJECT |
+| 55 | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 0.538 | 0.47 | 0.051 | 0.25 | REJECT |
