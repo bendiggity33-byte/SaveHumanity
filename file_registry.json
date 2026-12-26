@@ -1207,11 +1207,11 @@
       "unique_id": "sh-829199455de001ec"
     },
     {
-      "bytes": 1811,
+      "bytes": 1133,
       "logical_name": "data/hca571eda900__jump_events.json",
       "path": "data/hca571eda900__jump_events.json",
-      "sha256": "b52ee435993043f2ee5a633dd422778ffd93bbbdb321166d1acd46e319c8e121",
-      "unique_id": "sh-b52ee435993043f2"
+      "sha256": "be20d9e67ef0218c573d84787e9e33e1ea08cd2c5a17c36fb96fdd723fb8da2b",
+      "unique_id": "sh-be20d9e67ef0218c"
     },
     {
       "bytes": 2426,
@@ -2929,11 +2929,11 @@
       "unique_id": "sh-e3b0c44298fc1c14"
     },
     {
-      "bytes": 228,
+      "bytes": 142,
       "logical_name": "data/live_tracker_status.json",
       "path": "data/live_tracker_status.json",
-      "sha256": "b9911ccde8c0f9ec65bc0b6db9cb16c76eecb7ac52147132e62c8163c0f018b7",
-      "unique_id": "sh-b9911ccde8c0f9ec"
+      "sha256": "86d8425c76c10305e75405d0e8a5e10311ace090097830e25dd0c6535f4be48d",
+      "unique_id": "sh-86d8425c76c10305"
     },
     {
       "bytes": 137,
