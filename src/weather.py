@@ -38,6 +38,8 @@ RAW_KALSHI = ROOT / "data" / "raw" / "kalshi_kxhighny_26dec25.json"
 RAW_NWS = ROOT / "data" / "raw" / "nws_okx_34_45_forecast.json"
 RAW_NORMALS = ROOT / "data" / "raw" / "noaa_central_park_dec_max_normals.json"
 RAW_KNYC = ROOT / "data" / "raw" / "knyc_observations_2026-12-25.json"
+RAW_KALSHI_SETTLED = ROOT / "data" / "raw" / "kalshi_kxhighny_26dec25_settled.json"
+RAW_NWS_CLI = ROOT / "data" / "raw" / "nws_cli_clinyc_2026-12-25.json"
 OBS_DIR = ROOT / "data" / "weather"
 OBS_PATH = OBS_DIR / "observations.jsonl"
 PREREG_PATH = ROOT / "data" / "db" / "prereg_weather_kxhighny_v2.json"
@@ -467,6 +469,46 @@ def observed_nowcast(path: Path = RAW_KNYC) -> dict | None:
             "not_covered": doc["not_covered"], "source_url": doc["source_url"]}
 
 
+def _bucket_contains(b: dict, v: int) -> bool:
+    """Kalshi strike rules (integer whole-degree F): less = v < cap, between = floor <= v <= cap, greater = v > floor."""
+    st = b.get("strike_type")
+    if st == "less":
+        return v < b["cap_strike"]
+    if st == "greater":
+        return v > b["floor_strike"]
+    if st == "between":
+        return b["floor_strike"] <= v <= b["cap_strike"]
+    return False
+
+
+def settlement_check(kalshi_path: Path = RAW_KALSHI_SETTLED, cli_path: Path = RAW_NWS_CLI) -> dict | None:
+    """Finalized Kalshi settlement for the event day, checked against the NWS CLI daily maximum.
+
+    Returns None if the raw files are missing. 'consistent' is True only when exactly one bucket
+    settled YES and the CLI maximum falls inside that bucket's range.
+    """
+    if not (kalshi_path.exists() and cli_path.exists()):
+        return None
+    k = json.loads(kalshi_path.read_text(encoding="utf-8"))
+    c = json.loads(cli_path.read_text(encoding="utf-8"))
+    yes = [b for b in k["buckets"] if b["result"] == "yes"]
+    cli_max = int(c["parsed"]["max_temp_f"])
+    in_win = [b["ticker"] for b in k["buckets"] if _bucket_contains(b, cli_max)]
+    return {
+        "event_ticker": k["event_ticker"],
+        "status": k.get("event_status"),
+        "settlement_ts": k.get("settlement_ts"),
+        "buckets": [{"ticker": b["ticker"], "title": b["title"], "result": b["result"]} for b in k["buckets"]],
+        "winning": [b["ticker"] for b in yes],
+        "cli_max_f": cli_max,
+        "cli_max_time_lst": c["parsed"].get("max_temp_time_lst"),
+        "cli_bucket_match": in_win,
+        "consistent": len(yes) == 1 and in_win == [yes[0]["ticker"]],
+        "kalshi_source": k["source_url"],
+        "cli_source": c["source_url"],
+    }
+
+
 def _fmt(x, nd=3):
     try:
         return f"{float(x):.{nd}f}"
@@ -494,10 +536,31 @@ def render_report(run: dict, freshness: dict | None = None) -> str:
         a(f"KNYC observed max so far: **{o['observed_max_f']} F** ({o['observed_max_c']} C at {o['time_utc']}). "
           f"Coverage ends {o['coverage_through_utc']}. Not covered: {o['not_covered']} Source: {o['source_url']}")
         a("")
-        a("This is an official ASOS observation, not the Kalshi settlement. The settlement source is The Weather "
-          "Company CLINYC, and the NWS daily climate report has not been read yet. Forecast-based estimator A "
-          "used 41 F from a daytime period whose endTime (18:00 local) is corroborated but whose startTime was "
-          "not re-verified, so it is not the day's high. Either way it missed the observed 54 F by 13 F.")
+        a("**Superseded.** This 54 F is incomplete. The KNYC feed has no record at 05:00Z (the first hour of the "
+          "local day, 12:00 AM LST), so the feed's maximum is not the day's maximum. The official NWS climate report "
+          "reads 55 F, and Kalshi settled the 55-56 bucket YES (section 0a). The 53-54 bucket settled NO.")
+        a("")
+    st = settlement_check()
+    if st:
+        a("## 0a. Finalized settlement (Kalshi API + NWS CLI)")
+        a("")
+        a(f"Kalshi event `{st['event_ticker']}` status **{st['status']}**, settlement_ts {st['settlement_ts']}. "
+          f"Source: {st['kalshi_source']}")
+        a("")
+        a("| Bucket | Title | Result |")
+        a("|---|---|---|")
+        for b in st["buckets"]:
+            a(f"| `{b['ticker']}` | {b['title']} | **{b['result'].upper()}** |")
+        a("")
+        a(f"NWS CLI (Central Park, issued 2026-12-26 06:47Z): daily max **{st['cli_max_f']} F** at "
+          f"{st['cli_max_time_lst']} LST. Source: {st['cli_source']}")
+        a("")
+        a(f"Consistency check: the CLI value falls in {st['cli_bucket_match']}; the Kalshi winner is "
+          f"{st['winning']}. Result: **{'CONSISTENT' if st['consistent'] else 'MISMATCH - investigate'}**. "
+          "Settlement itself is The Weather Company CLINYC, which the Kalshi rules name; the NWS CLI is an "
+          "independent check, not the settlement.")
+        a("")
+        a("No position was held on this event, so no ledger settlement applies.")
         a("")
     a("## 1. Data provenance")
     a("")
@@ -577,8 +640,8 @@ def render_report(run: dict, freshness: dict | None = None) -> str:
       f"their last prints = {last_sum:.2f} for mutually exclusive buckets) while both sides' bids are 0.00 "
       "and asks are 1.00. Prints are stale or from a single earlier trade. Only two-sided quotes are used.")
     a("2. **No executable edge.** With NWS 41 °F and sd 3 °F the model puts ~1.00 on '<51' and ~0 on "
-      "'51-52'. The '<51' YES ask is 1.00, so there is nothing to buy at a fair price. The 53-54 bucket "
-      "is priced at 0.01 with a model probability near 0, so there is no edge there either.")
+      "'51-52'. The '<51' YES ask is 1.00, so there is nothing to buy at a fair price. At the 23:30Z snapshot "
+      "the 53-54 bucket showed a 0.01 ask; that quote is not the outcome (the bucket settled NO, see section 0a).")
     a("3. **Settlement-source mismatch.** Kalshi settles on The Weather Company's CLINYC reading, but the forecast "
       "here is the NWS grid OKX 34,45. The two can differ by 1-2 °F. A forecast-error model must be fitted to the "
       "settlement source, not to the NWS grid.")

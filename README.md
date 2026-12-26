@@ -152,22 +152,22 @@ dashboard, this index) are updated only by the designated integration agent.
 Irregularities and unverified items. They do not block completion. Each has the evidence used.
 
 **Weather, 2026-12-25 (KXHIGHNY-26DEC25)**
-- **The day's observed high was 54 °F, not the forecast 41 °F.** KNYC ASOS observations peak at 12.2 °C (54 °F) at 05:11Z (00:11 EST). Source: `data/raw/knyc_observations_2026-12-25.json` (fetched from the NWS observations API). The official NWS daily climate report for Dec 25 has **not** been read yet. The observed-max figure covers the day up to 22:51Z. The remaining hours were forecast to cool, but this is not verified.
+- **Official high was 55 °F, not 54 °F and not the forecast 41 °F.** The NWS daily climate report for Central Park (issued 2026-12-26 06:47Z, product 34b3ef77) reads a maximum of 55 °F at 12:00 AM LST. Source: https://api.weather.gov/products/34b3ef77-fd9f-4a18-8a5e-38b6b11422a4 (saved verbatim in `data/raw/nws_cli_clinyc_2026-12-25.json`). Our earlier 54 °F came from the KNYC observations feed, which has no record at 05:00Z (the first hour of the local day), so it was incomplete.
 - **Estimator A used the wrong number.** It used "41 °F" from a daytime period whose endTime (18:00 local) is corroborated by the current feed, but whose startTime (17:00) was not re-verified. That period is not the day's high. The Dec 25 daytime period is no longer in the NWS feed, so no forecast estimator can be formed for that day. The pipeline now records `NO_NWS_DAYTIME_FORECAST` and decides nothing.
-- **Likely settlement: B53.5 (53–54 °F) YES; T51 and B51.5 NO.** Not traded. The B53.5 book is YES bid 0.00 / ask 0.01, derived from the NO side, so the yes quotes are not two-sided. It fails the price band and the two-sided liquidity gate. The settlement source is The Weather Company CLINYC, which may differ from the ASOS record by 1 °F.
+- **Earlier settlement guess was wrong.** The v3 README said B53.5 (53–54 °F) would settle YES. Kalshi has since finalized KXHIGHNY-26DEC25: **B55.5 (55–56 °F) settled YES**, and all five other buckets settled NO (settlement_ts 2026-12-26T13:26:12Z). Source: https://external-api.demo.kalshi.co/trade-api/v2/events/KXHIGHNY-26DEC25?with_nested_markets=true (saved in `data/raw/kalshi_kxhighny_26dec25_settled.json`). The settlement source is The Weather Company CLINYC, and the NWS CLI value (55 °F) falls inside the winning bucket. No position was held, so no P&L arises.
 - **The quoted book is inconsistent.** T51 and B51.5 both show YES ask 0.99 and NO bid 0.01. Those are mutually exclusive outcomes, and the NO sides are quoted at 1.00. The last-trade prints (0.99) look stale. This is a data-quality flag, not a trading signal.
-- **Partial capture.** Only 3 buckets were read from the KXHIGHNY event (T51, B51.5, B53.5). The buckets above 53–54 were not read.
+- **Bucket list complete.** All six KXHIGHNY-26DEC25 markets were read from the finalized event: T51, B51.5, B53.5, B55.5, B57.5, T58.
 - **Sigma values are assumptions**: 3 °F for the forecast and 7 °F for climatology. They are not calibrated against CLINYC history.
 - **The NOAA normal (42 °F)** is a 1991–2020 mean, not a same-day forecast.
 
 **Timestamps and provenance (2026-12-25)**
-- **NWS retrieval time conflicts.** An earlier note put the NWS fetch at 22:52Z. The server's own `generatedAt` is 2026-12-25T23:30:41Z, and that is the value kept. The 22:52Z note is treated as wrong, but it has not been checked against a second source.
+- **NWS retrieval time.** Earlier notes put the NWS fetch at 22:52Z. Its server `generatedAt` is 2026-12-25T23:30:41Z (saved value). A later fetch returned `generatedAt` 2026-12-26T21:22:17Z, which matches the sandbox clock. The 22:52Z note is treated as wrong; it is not checked against a second source.
 - **Kalshi self-stamp superseded.** The earlier 22:54Z self-stamp and the yes_ask 1.00 values in the Kalshi file are superseded. The current file holds live values with `retrieved_utc` 23:31:17Z, an upper bound from the clock, not a server time.
 - **NOAA 22:58Z stamp is unflagged.** The NOAA normals stamp was written by hand and has not been verified against the source document's own date.
 - **Dec 25 NWS stub is unverified.** The "Christmas Day" period (17:00–18:00 local, 41 °F) is kept under `expired_periods_NOT_IN_CURRENT_FEED`. Its startTime is not confirmed, and the endTimes of periods 1–13 were assigned by hand.
-- **Official NWS CLI for Dec 25 is unread.** The settlement source is The Weather Company CLINYC, not the NWS feed. Nothing above is a settlement value.
-- **Sandbox clock conflicts with the task date.** At the v4 build the sandbox clock read 2026-12-26T21:20Z. The task date is 2026-12-25, and the last recorded clock reading was 23:31Z on the 25th. Artifacts built in this turn (the link file, reports) carry the sandbox clock. If the clock is right, the KXHIGHNY-26DEC25 market closed at 04:59Z on the 26th, and the weather snapshots are stale. The Dec 25 settlement (official CLI) is still unread.
-- **KNYC observations: gap unread.** Chunks 0–9 were read (05:11Z–22:51Z). The 22:51Z–05:00Z stretch was not read.
+- **Official NWS CLI for Dec 25 is read** (55 °F max, consistent with the Kalshi winner; see above). The CLI is an independent NWS value, not the settlement source.
+- **Clock conflicts with the task date (2026-12-25).** The sandbox clock and the NWS and Kalshi servers now read 2026-12-26 (NWS generatedAt 2026-12-26T21:22:17Z; Kalshi KXHIGHNY-26DEC25 settled 2026-12-26T13:26Z). The task date is 2026-12-25. Both cannot be true. The repo follows the server timestamps for data and flags the task-date mismatch here. If the server clock is right, the Dec 25 event is settled, and the Dec 26 event is the live weather market.
+- **KNYC observations: 05:00Z hour is missing from the feed.** The feed starts at 05:11Z for the local day. A 04:00–06:00Z query returns only 04:15Z and 04:35Z (Dec 24 local, 60 °F) and 05:11Z onward. The CLI reports 55 °F at 12:00 AM LST (05:00Z), which the feed does not return. Treat the feed as incomplete for the first local hour.
 
 **Kalshi auth (v4)**
 - **Signing was corrected to the documented spec (docs.kalshi.com, API keys).** Headers are `KALSHI-ACCESS-KEY`, `KALSHI-ACCESS-SIGNATURE`, `KALSHI-ACCESS-TIMESTAMP`. The signed text is the timestamp in ms plus the method plus the path with no query string. The key loader accepts PEM, base64 PEM, base64 DER, or a raw 32-byte Ed25519 seed. Before this fix, every signed call would have returned 401.
@@ -181,7 +181,7 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Home-advantage constants are not measured.** The NBA 0.60 and other values in `src/estimators.py` and `src/strategy.py` are placeholders, not pinned to measured home-win rates.
 - **Home gate dropped from the kit (scope decision, not reviewed).** The brief asks for measured home-court advantage. v3 removed the `home` gate from the sports kit, because the input is a placeholder. The brief is therefore only partly met until home advantage is measured and the gate is restored.
 - **Real-market prior still uses the market mid as a placeholder.** `src/pipeline.py` logs these markets as rejections with edge 0, so nothing is traded off the market's own price. The independent, market-anchored prior is not built. `rho` is 0 for real-market parlay pricing, so the measured-rho parlay requirement is also unmet.
-- **Full KXHIGHNY bucket list not enumerated.** Only T51, B51.5 and B53.5 have been read. The buckets above 53–54 °F are not in the file.
+- **Full KXHIGHNY bucket list enumerated** for Dec 25 (six markets, see above). The Dec 26 event (KXHIGHNY-26DEC26, close 2026-12-27T04:59Z) is open and is the next weather event; no forecast-based decision has been made for it yet.
 - **Kansas and NBA per-game coverage is partial.** Only the top 20 rows of each per-game table were read. Other rows are a limitation, not a claim.
 - **Coordination board on #25 verified by readback.** Our CLAIM (2026-12-25T22:51:02Z) and STATUS comments for b19b175, c8d172d and 32555c6 are visible on the issue. Other sessions also hold claims on #25, and their scopes are not touched.
 - **Market-anchored prior is inert.** `src/prior.py` fits the closing-line blend weight by out-of-sample log-loss, but there are 0 settled out-of-sample pairs (minimum 100). Real Kalshi sports markets therefore have no measured blend weight and no independent estimator, so they are logged as rejections.
@@ -218,6 +218,11 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Master links:** `SUPREME_MASTER_RESEARCH_LINKS.md`, generated by `tools/build_master_links.py`. `tools/verify_links.py` checks the GitHub links.
 - **Raw data:** `kalshi_kxhighny_26dec25.json` and `nws_okx_34_45_forecast.json` were re-transcribed from the 2026-12-25 fetches. Their timestamps are now server-side or upper-bound, not self-set. New `knyc_observations_2026-12-25.json` (official NWS observations).
 - **Tests:** 45 passing (`python -m unittest discover -s tests`).
+
+### v5 (2026-12-26 server time)
+- **Weather settled.** Kalshi KXHIGHNY-26DEC25 is finalized: B55.5 YES, five other buckets NO. The NWS CLI (55 °F) agrees. The earlier B53.5 guess and the 54 °F "observed max" are both corrected in section 11.
+- **Code:** `src/weather.py` `settlement_check()` reads the finalized event and the CLI, checks the winning bucket matches the CLI value, and adds section "0a" to the report. Test: `tests/test_settlement.py`.
+- **Tests:** 57 passing.
 
 ### v4 (same session, later still)
 - **Kalshi auth corrected** against the documented spec: header names, query-free signed path, PEM and Ed25519/RSA key loading. The auth check and the ping now use documented endpoints. `tests/test_kalshi_auth.py` added.

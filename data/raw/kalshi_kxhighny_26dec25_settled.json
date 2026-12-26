@@ -1,0 +1,26 @@
+{
+  "event_ticker": "KXHIGHNY-26DEC25",
+  "series_ticker": "KXHIGHNY",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXHIGHNY-26DEC25?with_nested_markets=true",
+  "retrieval_method": "fetch_page (Arena), chunks 0-2 of 3, Kalshi DEMO REST, unauthenticated public endpoint. Field values copied from the response; not edited.",
+  "retrieved_utc_note": "Retrieval happened after the market finalized. The fetch tool does not return a server timestamp. The sandbox clock read 2026-12-26T21:22Z when the verification ran, which is an upper bound, not a server time. The market's own settlement_ts is 2026-12-26T13:26:12Z.",
+  "event_status": "finalized (all six markets)",
+  "mutually_exclusive": true,
+  "settlement_sources": [{"name": "The Weather Company", "url": "https://weather.com/kalshi"}],
+  "rule_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 25, 2026, is between 55-56 degrees fahrenheit according to The Weather Company, then the market resolves to Yes.",
+  "settlement_ts": "2026-12-26T13:26:12.204763Z",
+  "winning_bucket": "KXHIGHNY-26DEC25-B55.5",
+  "buckets": [
+    {"ticker": "KXHIGHNY-26DEC25-T51", "title": "Will the maximum temperature be <51 on Dec 25, 2026?", "strike_type": "less", "cap_strike": 51, "floor_strike": null, "result": "no", "settlement_value_dollars": "0.0000", "last_price_dollars": "0.0600", "volume_fp": "304.00", "open_interest_fp": "255.00"},
+    {"ticker": "KXHIGHNY-26DEC25-B51.5", "title": "Will the maximum temperature be 51-52 on Dec 25, 2026?", "strike_type": "between", "cap_strike": 52, "floor_strike": 51, "result": "no", "settlement_value_dollars": "0.0000", "last_price_dollars": "0.0100", "volume_fp": "138.00", "open_interest_fp": "118.00"},
+    {"ticker": "KXHIGHNY-26DEC25-B53.5", "title": "Will the maximum temperature be 53-54 on Dec 25, 2026?", "strike_type": "between", "cap_strike": 54, "floor_strike": 53, "result": "no", "settlement_value_dollars": "0.0000", "last_price_dollars": "0.5200", "volume_fp": "433408.55", "open_interest_fp": "69347.63"},
+    {"ticker": "KXHIGHNY-26DEC25-B55.5", "title": "Will the maximum temperature be 55-56 on Dec 25, 2026?", "strike_type": "between", "cap_strike": 56, "floor_strike": 55, "result": "yes", "settlement_value_dollars": "1.0000", "last_price_dollars": "0.4800", "volume_fp": "407049.31", "open_interest_fp": "62173.14"},
+    {"ticker": "KXHIGHNY-26DEC25-B57.5", "title": "Will the maximum temperature be 57-58 on Dec 25, 2026?", "strike_type": "between", "cap_strike": 58, "floor_strike": 57, "result": "no", "settlement_value_dollars": "0.0000", "last_price_dollars": "0.0600", "volume_fp": "216318.06", "open_interest_fp": "136437.75"},
+    {"ticker": "KXHIGHNY-26DEC25-T58", "title": "Will the maximum temperature be >58 on Dec 25, 2026?", "strike_type": "greater", "cap_strike": null, "floor_strike": 58, "result": "no", "settlement_value_dollars": "0.0000", "last_price_dollars": "0.0100", "volume_fp": "155509.00", "open_interest_fp": "155446.00"}
+  ],
+  "notes": [
+    "Six buckets total. The earlier three-bucket capture (T51, B51.5, B53.5) was partial; this is the full list.",
+    "last_price_dollars is the last-trade print before settlement, not a tradable quote. Do not use it as a price.",
+    "The pre-settlement B53.5 print of 0.52 is not evidence of the outcome; the outcome is the settled result 'no'."
+  ]
+}
