@@ -17,7 +17,7 @@ async def handler(ws):
     seen["n"]+=1
     await ws.recv()  # subscribe
     for i in range(3):
-        await ws.send(json.dumps({"type":"ticker","msg":{"market_ticker":"TEST-A","price":40+i}}))
+        await ws.send(json.dumps({"type":"ticker","msg":{"market_ticker":"TEST-A","price_dollars":f"0.{40+i}00"}}))
         await asyncio.sleep(0.1)
     await ws.close(1000)   # simulate server close -> client must reconnect
 async def main():
