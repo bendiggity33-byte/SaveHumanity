@@ -1,0 +1,28 @@
+{
+  "session": "sh_e7bad6cb",
+  "retrieved_at_utc": "2026-12-26T21:18:00Z",
+  "retrieval_method": "agent fetch tool (sandbox direct TLS to Kalshi/ESPN blocked; GitHub Actions remains canonical high-frequency collector)",
+  "source_urls": [
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=5",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXNFLGAME&status=open&limit=5",
+    "https://external-api.demo.kalshi.co/trade-api/v2/markets?series_ticker=KXHIGHNY&status=open&limit=3"
+  ],
+  "markets": [
+    {"ticker": "KXNBAGAME-26DEC29LACIND-LAC", "title": "Los Angeles C wins (vs Indiana, Dec 29)", "last_price_usd": 0.28, "yes_bid_usd": 0.28, "yes_ask_usd": 0.30, "volume_fp": 69.0, "open_interest_fp": 13.0, "occurrence": "2026-12-30T03:00:00Z"},
+    {"ticker": "KXNBAGAME-26DEC29LACIND-IND", "title": "Indiana wins (vs Los Angeles C, Dec 29)", "last_price_usd": 0.69, "yes_bid_usd": 0.70, "yes_ask_usd": 0.71, "volume_fp": 30.0, "open_interest_fp": 4.0, "occurrence": "2026-12-30T03:00:00Z"},
+    {"ticker": "KXNBAGAME-26DEC29SASMEM-SAS", "title": "San Antonio wins (vs Memphis, Dec 29)", "last_price_usd": 0.67, "yes_bid_usd": 0.63, "yes_ask_usd": 0.66, "volume_fp": 52.0, "open_interest_fp": 38.0, "occurrence": "2026-12-30T04:00:00Z"},
+    {"ticker": "KXNBAGAME-26DEC29SASMEM-MEM", "title": "Memphis wins (vs San Antonio, Dec 29)", "last_price_usd": 0.33, "yes_bid_usd": null, "yes_ask_usd": null, "volume_fp": 27.0, "open_interest_fp": 27.0, "occurrence": "2026-12-30T04:00:00Z"},
+    {"ticker": "KXNFLGAME-27JAN02KCLAC-LAC", "title": "Los Angeles C wins (vs Kansas City, Jan 2)", "last_price_usd": 0.20, "yes_bid_usd": 0.19, "yes_ask_usd": 0.21, "volume_fp": 429.48, "open_interest_fp": 391.48, "occurrence": "2027-01-03T04:00:00Z"},
+    {"ticker": "KXNFLGAME-27JAN02KCLAC-KC", "title": "Kansas City wins (vs Los Angeles C, Jan 2)", "last_price_usd": 0.79, "yes_bid_usd": 0.80, "yes_ask_usd": 0.82, "volume_fp": 85.0, "open_interest_fp": 31.0, "occurrence": "2027-01-03T04:00:00Z"},
+    {"ticker": "KXNFLGAME-27JAN02WASJAC-WAS", "title": "Washington wins (vs Jacksonville, Jan 2)", "last_price_usd": 0.22, "yes_bid_usd": 0.21, "yes_ask_usd": 0.23, "volume_fp": 691.0, "open_interest_fp": 187.0, "occurrence": "2027-01-03T00:30:00Z"},
+    {"ticker": "KXNFLGAME-27JAN02WASJAC-JAC", "title": "Jacksonville wins (vs Washington, Jan 2)", "last_price_usd": 0.79, "yes_bid_usd": 0.76, "yes_ask_usd": 0.78, "volume_fp": null, "open_interest_fp": 394.6, "occurrence": "2027-01-03T00:30:00Z"},
+    {"ticker": "KXHIGHNY-26DEC27-T53", "title": "NYC max temp >53F on Dec 27 (Weather Company)", "last_price_usd": 0.01, "yes_bid_usd": 0.00, "yes_ask_usd": 0.01, "volume_fp": 1.0, "open_interest_fp": 1.0, "note": "weather market; settlement source = The Weather Company per rules_primary"},
+    {"ticker": "KXHIGHNY-26DEC27-T46", "title": "NYC max temp <46F on Dec 27", "last_price_usd": 0.16, "yes_bid_usd": 0.16, "yes_ask_usd": 0.39, "volume_fp": 14.0, "open_interest_fp": 14.0, "note": "wide spread = market_liquidity gate concern"},
+    {"ticker": "KXHIGHNY-26DEC27-T52-53", "title": "NYC max temp 52-53F on Dec 27", "last_price_usd": 0.00, "yes_bid_usd": 0.00, "yes_ask_usd": 0.01, "volume_fp": 0.0, "open_interest_fp": 0.0, "note": "no liquidity"}
+  ],
+  "notes": [
+    "Binary full-game pairs sum to ~$0.99-$1.01 (fees/spread), consistent across NBA/NFL pairs above.",
+    "No order was placed from this sandbox: no KALSHI secrets in env and direct TLS blocked. Authenticated demo execution runs in GitHub Actions behind the read-only auth check (workflows/sh_e7bad6cb__daily_cycle.yml).",
+    "ESPN NBA scoreboard fetch via tool confirmed 2026-12-26 slate events (e.g. POR@WSH final in feed); stored Actions feeds data/feeds/schedule_*_20261226.json hold 8 NBA + 2 NFL + 5 NCAAF games."
+  ]
+}

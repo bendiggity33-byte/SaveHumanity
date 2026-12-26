@@ -48,7 +48,8 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
                   injuries: dict[str, str], home_rest: dict, away_rest: dict,
                   home_travel_miles: float = 0.0, away_travel_miles: float = 0.0,
                   n_sims: int = 20_000, seed: int = 20261225, pace_sd: float = 0.05,
-                  prop_lines: list[dict] | None = None) -> dict:
+                  prop_lines: list[dict] | None = None,
+                  parlay_leg_ids: list[str] | None = None) -> dict:
     """Simulate one game. prop_lines: [{player_id, line, side:'over'|'under'}].
 
     Returns estimator B win prob (player-based), margin distribution inputs,
@@ -77,6 +78,12 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
     prop_sums = {pid: 0.0 for pid in prop_ids}
     prop_hits = {pid: 0 for pid in prop_ids}
     line_map = {l["player_id"]: l for l in (prop_lines or [])}
+    # Subset parlay (e.g. the 9-of-10 legs): priced jointly in the SAME
+    # simulation so its measured probability shares the pace-factor rho
+    # with the legs' marginals instead of being a second, inconsistent run.
+    subset_ids = [pid for pid in (parlay_leg_ids or []) if pid in line_map]
+    subset_set = set(subset_ids)
+    subset_hits = 0
     parlay_hits = 0
     home_wins = 0
     margins = []
@@ -105,14 +112,19 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
             home_wins += 1
         # prop / parlay evaluation with shared pace factor
         all_hit = bool(line_map)
+        subset_all = bool(subset_ids)
         for pid, ln in line_map.items():
             val = player_by_id[pid].get("_last", 0.0)
             over = val > float(ln["line"])
             hit = over if ln.get("side", "over") == "over" else not over
             prop_hits[pid] += 1 if hit else 0
             all_hit = all_hit and hit
+            if pid in subset_set:
+                subset_all = subset_all and hit
         if line_map and all_hit:
             parlay_hits += 1
+        if subset_ids and subset_all:
+            subset_hits += 1
 
     p_b_sim = home_wins / n_sims if n_sims else 0.5
     p_b = analytic(h_exp, a_exp)
@@ -153,6 +165,65 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
         result["parlay"] = {"measured_prob": measured, "naive_prob": naive,
                             "legs": len(line_map),
                             "rho_note": "measured from shared pace-factor simulation"}
+    if subset_ids:
+        subset_naive = 1.0
+        for pid in subset_ids:
+            subset_naive *= props[pid]["prob"]
+        result["parlay_subset"] = {
+            "measured_prob": round(subset_hits / n_sims, 6) if n_sims else 0.0,
+            "naive_prob": round(subset_naive, 6),
+            "legs": len(subset_ids),
+            "leg_ids": list(subset_ids),
+            "rho_note": "joint prob from shared pace-factor simulation (measured rho); naive = independence product",
+        }
+    else:
+        result["parlay_subset"] = None
+    # --- injury game-flow detail (session sh76c8e7e5) ---------------------
+    # Per-player minutes/production redistribution and the resulting
+    # expected-points change per team, plus a win-probability trajectory
+    # through the game. Trajectory assumption (documented, not fitted):
+    # the injury impact is spread uniformly across quarters (we have no
+    # per-quarter rotation data), so cumulative expected margin scales
+    # with fraction f of game played and its sd with sqrt(f).
+    def _player_deltas(players_adj):
+        out = []
+        for p in players_adj:
+            before_pts = float(p.get("season_ppg") or 0)
+            after_pts = float(p.get("adj_expected_points", before_pts))
+            out.append({
+                "player_id": p["player_id"], "name": p.get("name"),
+                "team": p.get("team"), "status": p.get("injury_status") or "",
+                "minutes_share_before": round(float(p.get("minutes_share") or 0), 4),
+                "minutes_share_after": round(float(p.get("adj_minutes_share") or 0), 4),
+                "expected_points_before": round(before_pts, 3),
+                "expected_points_after": round(after_pts, 3),
+                "delta_expected_points": round(after_pts - before_pts, 3),
+            })
+        return sorted(out, key=lambda d: d["delta_expected_points"])
+    flow = {
+        "players": _player_deltas(hp) + _player_deltas(ap),
+        "home_expected_points_injured": round(h_exp, 3),
+        "home_expected_points_healthy": round(h0, 3),
+        "away_expected_points_injured": round(a_exp, 3),
+        "away_expected_points_healthy": round(a0, 3),
+        "home_delta_points": round(h_exp - h0, 3),
+        "away_delta_points": round(a_exp - a0, 3),
+        "win_prob_trajectory": [],
+        "assumption": ("injury impact uniform across quarters (no per-quarter "
+                       "rotation feed); cumulative margin mean scales with "
+                       "fraction played, sd with sqrt(fraction)"),
+    }
+    for label, f in (("Q1", 0.25), ("half", 0.5), ("Q3", 0.75), ("final", 1.0)):
+        sd_f = sd * math.sqrt(f)
+        p_inj = norm_cdf((f * (h_exp - a_exp)) / sd_f) if sd_f > 0 else 0.5
+        p_healthy = norm_cdf((f * (h0 - a0)) / sd_f) if sd_f > 0 else 0.5
+        flow["win_prob_trajectory"].append({
+            "point": label, "fraction_played": f,
+            "home_win_prob_injured": round(p_inj, 4),
+            "home_win_prob_healthy": round(p_healthy, 4),
+            "injury_swing": round(abs(p_inj - p_healthy), 4),
+        })
+    result["injury_flow"] = flow
     for p in (hp + ap):
         p.pop("_last", None)
     return result
