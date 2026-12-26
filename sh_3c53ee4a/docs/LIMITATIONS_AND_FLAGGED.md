@@ -153,3 +153,25 @@ the demo system; they block *live-verified claims* until resolved.
 - EV/$1 extremes at penny-priced brackets (e.g. 78.9 at ask~0.01) are
   arithmetically correct per staking formula but not scalable — G6 mid>0.01
   floor is the only guard; flagged for future size-aware edge capping.
+
+## Turn-8 fixes + OOS baseline (2026-12-26, live)
+- **CRITICAL BUG FIXED**: pack `.gitignore` excluded `data/runtime/*.db`,
+  so the SQLite store (ticks/findings/gate_reports/orders) reset EVERY run —
+  cross-run tick accumulation, lag windows, and sharp-move detection were
+  structurally impossible. Now tracked (249,856 bytes first bot commit);
+  verified live: ticks 1100→2200 across consecutive runs, findings accumulate.
+- **HTTP 429 on GET /events** killed the whole discovery try-block in run
+  52013851236 (series + settled pulls never ran). Fixed three ways: per-stage
+  try isolation (events discovery vs series/settled discovery), GET-only 429
+  backoff retry in the Kalshi client (POSTs never auto-retried), and the
+  findings.json export now keeps the newest 500 rows (head-truncation would
+  have dropped newest findings once DB accumulation began).
+- **Settled-market outcome joins live**: 200 settled weather markets pulled;
+  OOS scoring (gate G5 feeder) now has **n=36 resolved tracked probs**:
+  model log-loss **0.585** vs market-mid **0.231** (Brier 0.114 vs 0.069).
+  Honest read: the config-sd (3.5°F) Normal model at decision time is much
+  worse than the market — G5 correctly blocks weather execution on BOTH
+  sample-size grounds (now satisfied) and performance grounds. Caveats:
+  rows include repeated tracking of the same market across runs (correlated,
+  effective independent n < 36); sd is an uncalibrated config assumption
+  → IMP-06 (per-city sd calibration from station observations).

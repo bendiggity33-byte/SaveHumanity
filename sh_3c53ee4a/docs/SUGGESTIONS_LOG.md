@@ -43,6 +43,15 @@ records (ablation + OOS log-loss). Latest sandbox fixture run:
 - Turn-7 Workflow steps added: read-only portfolio snapshot + time-price
   analysis; daily-slate now includes sharp-move scan (>= $0.10/1h, news-search
   links) and a weather-candidate EV leaderboard with per-city rankings.
+- Turn-8 Store DB gitignore bug fixed (ticks/findings now accumulate across
+  runs — verified live 1100→2200 ticks); discovery stages isolated after a
+  live HTTP 429 on GET /events killed series+settled pulls; GET 429 backoff
+  retry added (POSTs never retried); findings export keeps newest 500 rows.
+- Turn-8 OOS baseline measured (n=36): weather model log-loss 0.585 vs
+  market 0.231 → IMP-03 lag hypothesis currently FAILING vs market efficiency;
+  weather execution stays blocked by G5 (correctly). New IMP-06: per-city
+  forecast-error sd calibration from NWS station observations; falsifiable
+  criterion recorded in self_improve.STANDING_IDEAS.
 
 ## Reviewer actions requested
 1. Run `sh_3c53ee4a_auth_check.yml` once; confirm demo keys/secrets exist.
