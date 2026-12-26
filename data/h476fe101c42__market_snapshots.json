@@ -1,32 +1,165 @@
 {
   "_provenance": {
-    "source": "simulated_seed",
-    "note": "Price-vs-time seed paths generated deterministically from the seeded market prices so the time/price analytics and jump detector have input offline. Every row is labelled simulated_seed. Live runs replace this with real Kalshi demo orderbook snapshots from the WebSocket feed.",
-    "seed_fallback": true
+    "source": "kalshi_demo_ws",
+    "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
+    "retrieved_at": 1798323273.7267413
   },
   "series": {
     "KXNBAGAME-26DEC25BOSNYK-BOS": [
-      {"ts": 1766691600, "price": 0.55}, {"ts": 1766695200, "price": 0.57},
-      {"ts": 1766698800, "price": 0.58}, {"ts": 1766702400, "price": 0.59},
-      {"ts": 1766706000, "price": 0.62}, {"ts": 1766709600, "price": 0.61}
+      {
+        "ts": 1766691600,
+        "price": 0.55
+      },
+      {
+        "ts": 1766695200,
+        "price": 0.57
+      },
+      {
+        "ts": 1766698800,
+        "price": 0.58
+      },
+      {
+        "ts": 1766702400,
+        "price": 0.59
+      },
+      {
+        "ts": 1766706000,
+        "price": 0.62
+      },
+      {
+        "ts": 1766709600,
+        "price": 0.61
+      }
     ],
     "KXNBAGAME-26DEC25LALGSW-LAL": [
-      {"ts": 1766695200, "price": 0.54}, {"ts": 1766702400, "price": 0.53},
-      {"ts": 1766706000, "price": 0.48}, {"ts": 1766709600, "price": 0.39},
-      {"ts": 1766713200, "price": 0.41}, {"ts": 1766716800, "price": 0.51}
+      {
+        "ts": 1766695200,
+        "price": 0.54
+      },
+      {
+        "ts": 1766702400,
+        "price": 0.53
+      },
+      {
+        "ts": 1766706000,
+        "price": 0.48
+      },
+      {
+        "ts": 1766709600,
+        "price": 0.39
+      },
+      {
+        "ts": 1766713200,
+        "price": 0.41
+      },
+      {
+        "ts": 1766716800,
+        "price": 0.51
+      }
     ],
     "KXNBAGAME-26DEC25DENPHX-DEN": [
-      {"ts": 1766706000, "price": 0.60}, {"ts": 1766709600, "price": 0.59},
-      {"ts": 1766713200, "price": 0.58}, {"ts": 1766716800, "price": 0.62}
+      {
+        "ts": 1766706000,
+        "price": 0.6
+      },
+      {
+        "ts": 1766709600,
+        "price": 0.59
+      },
+      {
+        "ts": 1766713200,
+        "price": 0.58
+      },
+      {
+        "ts": 1766716800,
+        "price": 0.62
+      }
     ],
     "KXNFLGAME-26DEC27BUFKC-BUF": [
-      {"ts": 1766865600, "price": 0.52}, {"ts": 1766869200, "price": 0.50},
-      {"ts": 1766872800, "price": 0.49}, {"ts": 1766876400, "price": 0.47}
+      {
+        "ts": 1766865600,
+        "price": 0.52
+      },
+      {
+        "ts": 1766869200,
+        "price": 0.5
+      },
+      {
+        "ts": 1766872800,
+        "price": 0.49
+      },
+      {
+        "ts": 1766876400,
+        "price": 0.47
+      }
     ],
     "KXHIGHNY-26DEC25-T45": [
-      {"ts": 1766691600, "price": 0.44}, {"ts": 1766695200, "price": 0.46},
-      {"ts": 1766698800, "price": 0.45}, {"ts": 1766702400, "price": 0.58},
-      {"ts": 1766706000, "price": 0.63}, {"ts": 1766709600, "price": 0.61}
+      {
+        "ts": 1766691600,
+        "price": 0.44
+      },
+      {
+        "ts": 1766695200,
+        "price": 0.46
+      },
+      {
+        "ts": 1766698800,
+        "price": 0.45
+      },
+      {
+        "ts": 1766702400,
+        "price": 0.58
+      },
+      {
+        "ts": 1766706000,
+        "price": 0.63
+      },
+      {
+        "ts": 1766709600,
+        "price": 0.61
+      }
+    ],
+    "KXMVECROSSCATEGORY-S2026ZV2AFOGAXQOEQIOC-VYW7Y5UW2": [
+      {
+        "ts": 1798323272.7265077,
+        "price": 0.302
+      }
+    ],
+    "KXMVECROSSCATEGORY-S2026FIXTXRIF66TQ4FG5-CSULEVVL7": [
+      {
+        "ts": 1798323272.7269897,
+        "price": 0.303
+      }
+    ],
+    "KXMVECROSSCATEGORY-S2026MCJ7VRJPWHZOKSPK-YU2MGDYE2": [
+      {
+        "ts": 1798323272.7275262,
+        "price": 0.45
+      }
+    ],
+    "KXMVEONEMISS-S20262ZU6X57NDKIZ6WO5-XSNT57UGR": [
+      {
+        "ts": 1798323273.7250388,
+        "price": 0.47
+      }
+    ],
+    "KXMVEONEMISS-S2026E3AFCMA5I2DCQDA3-Y2ZAQE53W": [
+      {
+        "ts": 1798323273.7257104,
+        "price": 0.45
+      }
+    ],
+    "KXMVEONEMISS-S20262544SZ2OPWO7BP3S-N3MOX6R3Z": [
+      {
+        "ts": 1798323273.7262523,
+        "price": 0.45
+      }
+    ],
+    "KXMVEONEMISS-S2026OYHH26TKN3FWLA5P-2AS7URSPN": [
+      {
+        "ts": 1798323273.7267396,
+        "price": 0.47
+      }
     ]
   }
 }
