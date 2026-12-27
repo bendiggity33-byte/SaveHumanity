@@ -597,17 +597,18 @@
    "fills_count": 0,
    "league": "",
    "open_s": 1798371445,
-   "result": null,
-   "status": "open",
+   "result": "no",
+   "settled_at_s": 1798378781,
+   "status": "settled",
    "ticker": "KXTRACK-1",
    "title": "tracked",
    "true_prob": 0.4,
-   "yes_ask_c": 46,
-   "yes_bid_c": 43,
-   "yes_last_trade_price_c": 44
+   "yes_ask_c": 44,
+   "yes_bid_c": 40,
+   "yes_last_trade_price_c": 43
   }
  },
- "now_s": 1798376081,
+ "now_s": 1798397308,
  "orders": {
   "183df322": {
    "client_order_id": "coid-dup-1",
@@ -1005,6 +1006,15 @@
    "result": "yes",
    "t_s": 1798375045,
    "ticker": "KXTEST-DUP"
+  },
+  {
+   "position": {
+    "no": 0,
+    "yes": 0
+   },
+   "result": "no",
+   "t_s": 1798378781,
+   "ticker": "KXTRACK-1"
   }
  ]
 }

@@ -84,7 +84,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_s": 1798376081,
+ "generated_at_s": 1798397308,
  "jumps": [
   {
    "attribution_status": "pending-news-review",
@@ -224,7 +224,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-27T12:54:41Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-27T18:48:28Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -232,7 +232,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798376081
+   "verified_at_s": 1798397308
   }
  },
  "limitations": [
@@ -390,7 +390,7 @@
  "portfolio": {
   "balance_dollars": 9995.05,
   "environment": "mock",
-  "fetched_at_s": 1798376081,
+  "fetched_at_s": 1798397308,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,
@@ -441,36 +441,17 @@
   "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
   "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
  ],
- "rejections": [
-  {
-   "concerns": [
-    "no model mapping for this market \u2014 flagged for review"
-   ],
-   "disagreement": null,
-   "edge_c": null,
-   "event_type": "generic",
-   "gate_ratio": null,
-   "gates_detail": [],
-   "league": null,
-   "p_blend": null,
-   "p_market_anchored": null,
-   "p_power": null,
-   "price_c": 46,
-   "side": "?",
-   "ticker": "KXTRACK-1",
-   "title": "tracked"
-  }
- ],
+ "rejections": [],
  "selfimprove": {
   "applied": [
    {
     "current": 1.0,
     "decision": "applied",
-    "evidence": "NBA OOS ROI 0.91% / 12 trades",
-    "id": "P-SLOPE-NBA",
+    "evidence": "NCAAF OOS ROI 13.26% / 10 trades",
+    "id": "P-SLOPE-NCAAF",
     "kind": "bounded",
-    "param": "slope:NBA",
-    "proposed": 1.009,
+    "param": "slope:NCAAF",
+    "proposed": 1.133,
     "rationale": "size up winning event types, down losers (1-unit standardization preserved)",
     "tested_against": {
      "log_loss_blend": 0.6775,
@@ -480,11 +461,11 @@
    {
     "current": 1.0,
     "decision": "applied",
-    "evidence": "NCAAF OOS ROI 13.26% / 10 trades",
-    "id": "P-SLOPE-NCAAF",
+    "evidence": "NBA OOS ROI 0.91% / 12 trades",
+    "id": "P-SLOPE-NBA",
     "kind": "bounded",
-    "param": "slope:NCAAF",
-    "proposed": 1.133,
+    "param": "slope:NBA",
+    "proposed": 1.009,
     "rationale": "size up winning event types, down losers (1-unit standardization preserved)",
     "tested_against": {
      "log_loss_blend": 0.6775,
