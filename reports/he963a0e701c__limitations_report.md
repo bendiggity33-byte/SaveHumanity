@@ -4,7 +4,6 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 
 | Area | Issue | Impact | Next step |
 |------|-------|--------|-----------|
-| duplicate_prevention | ESPN-401873150 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873152 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401915453 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874423 already traded | No second order placed. | Fingerprint + game ledger check. |
@@ -18,9 +17,10 @@ Every limitation is logged rather than blocking the run. Send corrections back a
 | duplicate_prevention | ESPN-401910199 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401910195 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873144 already traded | No second order placed. | Fingerprint + game ledger check. |
+| duplicate_prevention | ESPN-401873148 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873149 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873150 already traded | No second order placed. | Fingerprint + game ledger check. |
-| order_execution | ESPN-401873151 order rejected: 403 {"error":{"code":"Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports,_Elections,_Politics,_Culture,_Tech_and_Science,_and_Mentions.","message":"Trading is not currently allowed in Washington on markets in Sports, Elections, Politics, Culture, Tech and Science, and Mentions."}} | The pick is sealed in the ledger but no position exists on the exchange; it is labelled unexecuted. | Adjust order payload/price and re-run; the fingerprint prevents a duplicate. |
+| duplicate_prevention | ESPN-401873151 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401873152 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401915453 already traded | No second order placed. | Fingerprint + game ledger check. |
 | duplicate_prevention | ESPN-401874423 already traded | No second order placed. | Fingerprint + game ledger check. |
