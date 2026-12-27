@@ -5522,7 +5522,98 @@
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
       "logged_at": 1798380498.4985902
+    },
+    {
+      "area": "official_data_refresh",
+      "issue": "One or more official sources were unreachable or unverified; seed fallback used.",
+      "impact": "Freshness/provenance gate blocks dependent trades on this run.",
+      "mitigation_or_next_step": "Re-run the refresh job; check source URLs and egress.",
+      "logged_at": 1798383608.4223242
+    },
+    {
+      "area": "data_collection",
+      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
+      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
+      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
+      "logged_at": 1798383689.3229105
+    },
+    {
+      "area": "backtest",
+      "issue": "26 historical games replayed and settled offline (labelled replay)",
+      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
+      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
+      "logged_at": 1798383698.2427297
+    },
+    {
+      "area": "market_slate",
+      "issue": "Live demo slate built: 21 priced games from Kalshi demo + ESPN",
+      "impact": "Trades are evaluated on real demo markets with real official inputs.",
+      "mitigation_or_next_step": "Series coverage is logged per league in the live slate file.",
+      "logged_at": 1798383707.2173276
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873144 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.2273102
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873149 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.2562528
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873150 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.2658937
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401873152 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.2850215
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401915453 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.3227818
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874423 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.3321
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874427 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.3414214
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401874429 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.3694715
+    },
+    {
+      "area": "duplicate_prevention",
+      "issue": "ESPN-401923399 already traded",
+      "impact": "No second order placed.",
+      "mitigation_or_next_step": "Fingerprint + game ledger check.",
+      "logged_at": 1798383707.397412
     }
   ],
-  "updated_at": 1798380499.2159386
+  "updated_at": 1798383707.9841056
 }
