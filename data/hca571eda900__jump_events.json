@@ -13,9 +13,8 @@
       "move": 0.1,
       "ts": 1766716800,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -26,9 +25,8 @@
       "move": 0.13,
       "ts": 1766702400,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -39,9 +37,8 @@
       "move": -0.44,
       "ts": 1798325391.317181,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -52,9 +49,8 @@
       "move": 0.2,
       "ts": 1798336829.4762514,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -65,9 +61,8 @@
       "move": -0.185,
       "ts": 1798336830.4763129,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -78,9 +73,8 @@
       "move": 0.23,
       "ts": 1798336891.4763682,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -91,9 +85,8 @@
       "move": -0.455,
       "ts": 1798405241.254694,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -104,9 +97,8 @@
       "move": 0.25,
       "ts": 1798405242.2546036,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -117,9 +109,8 @@
       "move": -0.25,
       "ts": 1798405247.254708,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -130,132 +121,11 @@
       "move": 0.265,
       "ts": 1798405248.254655,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXNBAGAME-26DEC25LALGSW-LAL",
-      "from_price": 0.41,
-      "to_price": 0.51,
-      "move": 0.1,
-      "ts": 1766716800,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXHIGHNY-26DEC25-T45",
-      "from_price": 0.45,
-      "to_price": 0.58,
-      "move": 0.13,
-      "ts": 1766702400,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXMVEONEMISS-S2026O25XO246Y73OHYLB-JFXZBOEZJ",
-      "from_price": 0.45,
-      "to_price": 0.01,
-      "move": -0.44,
-      "ts": 1798325391.317181,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H03-UP",
-      "from_price": 0.57,
-      "to_price": 0.77,
-      "move": 0.2,
-      "ts": 1798336829.4762514,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H03-UP",
-      "from_price": 0.77,
-      "to_price": 0.585,
-      "move": -0.185,
-      "ts": 1798336830.4763129,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H03-UP",
-      "from_price": 0.63,
-      "to_price": 0.86,
-      "move": 0.23,
-      "ts": 1798336891.4763682,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.755,
-      "to_price": 0.3,
-      "move": -0.455,
-      "ts": 1798405241.254694,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.3,
-      "to_price": 0.55,
-      "move": 0.25,
-      "ts": 1798405242.2546036,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.55,
-      "to_price": 0.3,
-      "move": -0.25,
-      "ts": 1798405247.254708,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
-      ],
-      "note": "Sharp move detected; review linked official sources for the cause."
-    },
-    {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.3,
-      "to_price": 0.565,
-      "move": 0.265,
-      "ts": 1798405248.254655,
-      "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     }
   ],
-  "updated_at": 1798414006.8879664
+  "updated_at": 1798415782.4380608
 }
