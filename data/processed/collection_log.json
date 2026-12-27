@@ -1,186 +1,186 @@
 [
   {
-    "ts": "2026-12-27T05:28:21.634781+00:00",
+    "ts": "2026-12-27T06:14:18.014798+00:00",
     "source": "preregistrations",
     "ok": true,
     "detail": "{'FULLGAME_V1': {'ok': True, 'spec_hash': '6c953d5f32563e6c584ac076b8c1d8e0e9b41adf1f18c3d55adce467b9eccc36', 'frozen_at': '2026-12-25T21:10:14.382819+00:00'}, 'PROPS_9OF10_V1': {'ok': True, 'spec_hash': 'ccc296aa94fc96862b46e19fc5caee40aac11ddbc72aac7ffaa373e847772ea1', 'frozen_at': '2026-12-25T21:10:14.383109+00:00'}, 'WEATHER_V1': {'ok': True, 'spec_hash': 'a146c306591dd3210583d3d1fc3d3a068c5d541b4c5ef8db3796bf2e1874125b', 'frozen_at': '2026-12-25T21:10:14.383276+00:00'}}"
   },
   {
-    "ts": "2026-12-27T05:28:22.069335+00:00",
+    "ts": "2026-12-27T06:14:18.148082+00:00",
     "source": "kalshi:KXNBAGAME",
     "ok": true,
     "detail": "20 open markets"
   },
   {
-    "ts": "2026-12-27T05:28:22.538477+00:00",
+    "ts": "2026-12-27T06:14:18.235254+00:00",
     "source": "kalshi:KXNFLGAME",
     "ok": true,
     "detail": "20 open markets"
   },
   {
-    "ts": "2026-12-27T05:28:22.939809+00:00",
+    "ts": "2026-12-27T06:14:18.322468+00:00",
     "source": "kalshi:KXNCAAMBGAME",
     "ok": true,
     "detail": "20 open markets"
   },
   {
-    "ts": "2026-12-27T05:28:23.336187+00:00",
+    "ts": "2026-12-27T06:14:18.410177+00:00",
     "source": "kalshi:KXNCAAWBGAME",
     "ok": true,
     "detail": "20 open markets"
   },
   {
-    "ts": "2026-12-27T05:28:23.739336+00:00",
+    "ts": "2026-12-27T06:14:18.497108+00:00",
     "source": "kalshi:KXNCAAFGAME",
     "ok": true,
     "detail": "20 open markets"
   },
   {
-    "ts": "2026-12-27T05:28:24.012055+00:00",
+    "ts": "2026-12-27T06:14:18.552722+00:00",
     "source": "kalshi:KXHIGH",
     "ok": true,
     "detail": "0 open markets"
   },
   {
-    "ts": "2026-12-27T05:28:24.345517+00:00",
+    "ts": "2026-12-27T06:14:18.602991+00:00",
     "source": "kalshi:KXBTC",
-    "ok": true,
-    "detail": "20 open markets"
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
   },
   {
-    "ts": "2026-12-27T05:28:24.597144+00:00",
+    "ts": "2026-12-27T06:14:18.694350+00:00",
     "source": "kalshi:KXPRES",
     "ok": true,
     "detail": "0 open markets"
   },
   {
-    "ts": "2026-12-27T05:28:24.940566+00:00",
+    "ts": "2026-12-27T06:14:18.749336+00:00",
     "source": "kalshi:KXFED",
-    "ok": true,
-    "detail": "20 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:25.261932+00:00",
-    "source": "kalshi:KXINX",
-    "ok": true,
-    "detail": "20 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:25.663567+00:00",
-    "source": "kalshi:KXWTI",
-    "ok": true,
-    "detail": "20 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:25.912153+00:00",
-    "source": "kalshi:KXAI",
-    "ok": true,
-    "detail": "0 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:26.252038+00:00",
-    "source": "kalshi:KXOSCARS",
-    "ok": true,
-    "detail": "20 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:26.518137+00:00",
-    "source": "kalshi:KXMENTION",
-    "ok": true,
-    "detail": "0 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:26.764369+00:00",
-    "source": "kalshi:KXEPS",
-    "ok": true,
-    "detail": "0 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:27.030963+00:00",
-    "source": "kalshi:KXSP500",
-    "ok": true,
-    "detail": "0 open markets"
-  },
-  {
-    "ts": "2026-12-27T05:28:27.271287+00:00",
-    "source": "kalshi:KXBTCPERP",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
   },
   {
-    "ts": "2026-12-27T05:28:27.342989+00:00",
-    "source": "espn:NBA",
-    "ok": true,
-    "detail": "finals=7 upcoming=1"
+    "ts": "2026-12-27T06:14:18.802389+00:00",
+    "source": "kalshi:KXINX",
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
   },
   {
-    "ts": "2026-12-27T05:28:27.394753+00:00",
+    "ts": "2026-12-27T06:14:18.853143+00:00",
+    "source": "kalshi:KXWTI",
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
+  },
+  {
+    "ts": "2026-12-27T06:14:18.905659+00:00",
+    "source": "kalshi:KXAI",
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
+  },
+  {
+    "ts": "2026-12-27T06:14:18.957402+00:00",
+    "source": "kalshi:KXOSCARS",
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
+  },
+  {
+    "ts": "2026-12-27T06:14:19.009466+00:00",
+    "source": "kalshi:KXMENTION",
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
+  },
+  {
+    "ts": "2026-12-27T06:14:19.063410+00:00",
+    "source": "kalshi:KXEPS",
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
+  },
+  {
+    "ts": "2026-12-27T06:14:19.114684+00:00",
+    "source": "kalshi:KXSP500",
+    "ok": false,
+    "detail": "Kalshi demo API GET /markets -> HTTP 429: {\"error\":{\"code\":\"too_many_requests\",\"message\":\"too many requests\"}}"
+  },
+  {
+    "ts": "2026-12-27T06:14:19.169043+00:00",
+    "source": "kalshi:KXBTCPERP",
+    "ok": true,
+    "detail": "0 open markets"
+  },
+  {
+    "ts": "2026-12-27T06:14:19.389432+00:00",
+    "source": "espn:NBA",
+    "ok": true,
+    "detail": "finals=8 upcoming=0"
+  },
+  {
+    "ts": "2026-12-27T06:14:19.490370+00:00",
     "source": "espn:NFL",
     "ok": true,
     "detail": "finals=6 upcoming=10"
   },
   {
-    "ts": "2026-12-27T05:28:27.470389+00:00",
+    "ts": "2026-12-27T06:14:19.583113+00:00",
     "source": "espn:NCAAF",
     "ok": true,
     "detail": "finals=28 upcoming=23"
   },
   {
-    "ts": "2026-12-27T05:28:27.532992+00:00",
+    "ts": "2026-12-27T06:14:19.689125+00:00",
     "source": "espn:NCAAM",
     "ok": true,
     "detail": "finals=0 upcoming=4"
   },
   {
-    "ts": "2026-12-27T05:28:27.594836+00:00",
+    "ts": "2026-12-27T06:14:19.805423+00:00",
     "source": "espn:NCAAW",
     "ok": true,
     "detail": "finals=0 upcoming=2"
   },
   {
-    "ts": "2026-12-27T05:28:27.595918+00:00",
+    "ts": "2026-12-27T06:14:19.806385+00:00",
     "source": "finals_feed",
     "ok": true,
-    "detail": "46 rows total (one per game)"
+    "detail": "47 rows total (one per game)"
   },
   {
-    "ts": "2026-12-27T05:28:27.683000+00:00",
+    "ts": "2026-12-27T06:14:19.949017+00:00",
     "source": "injuries:NBA",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-27T05:28:27.927868+00:00",
+    "ts": "2026-12-27T06:14:20.284052+00:00",
     "source": "injuries:NFL",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-27T05:28:27.993935+00:00",
+    "ts": "2026-12-27T06:14:20.410304+00:00",
     "source": "injuries:NCAAF",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-27T05:28:28.060689+00:00",
+    "ts": "2026-12-27T06:14:20.604047+00:00",
     "source": "injuries:NCAAM",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-27T05:28:28.130811+00:00",
+    "ts": "2026-12-27T06:14:20.706095+00:00",
     "source": "injuries:NCAAW",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-27T05:28:28.131665+00:00",
+    "ts": "2026-12-27T06:14:20.706766+00:00",
     "source": "hca_pinned",
     "ok": true,
-    "detail": "home_win_rate=0.5434782608695652 n=46 HCA=1.31 pts source=measured_home_win_rate (never fitted)"
+    "detail": "home_win_rate=0.5319148936170213 n=47 HCA=0.96 pts source=measured_home_win_rate (never fitted)"
   },
   {
-    "ts": "2026-12-27T05:28:28.131974+00:00",
+    "ts": "2026-12-27T06:14:20.707054+00:00",
     "source": "ledger_chain",
     "ok": true,
     "detail": "{'ok': True, 'entries': 0, 'head_hash': '0000000000000000000000000000000000000000000000000000000000000000'}"
