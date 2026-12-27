@@ -1400,6 +1400,16 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba/injuries__20261227T192417Z.json"
     },
     {
+      "path": "data/injuries/nba/injuries__20261227T200038Z.json",
+      "sh_uid": "4bc61432ed25059c",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba/injuries__20261227T200038Z.json"
+    },
+    {
+      "path": "data/injuries/nba/injuries__20261227T205407Z.json",
+      "sh_uid": "c3f581432f6c44e1",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba/injuries__20261227T205407Z.json"
+    },
+    {
       "path": "data/injuries/nba_injury_20261226T211838Z_sh2c12b37cadf75.pdf",
       "sh_uid": "8de8de56248e1ab2",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba_injury_20261226T211838Z_sh2c12b37cadf75.pdf"
@@ -1573,6 +1583,16 @@
       "path": "data/injuries/nba_injury_20261227T192751Z_sh283b7eecf6da0.pdf",
       "sh_uid": "ce988a95b2b56931",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba_injury_20261227T192751Z_sh283b7eecf6da0.pdf"
+    },
+    {
+      "path": "data/injuries/nba_injury_20261227T195852Z_sh249b4f9866a79.pdf",
+      "sh_uid": "a2dae39862f9d5ec",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba_injury_20261227T195852Z_sh249b4f9866a79.pdf"
+    },
+    {
+      "path": "data/injuries/nba_injury_20261227T202618Z_sh284727cdbf713.pdf",
+      "sh_uid": "fefdcf2e45b4830f",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba_injury_20261227T202618Z_sh284727cdbf713.pdf"
     },
     {
       "path": "data/injuries/ncaaf/injuries__20261225T220532Z.json",
@@ -1950,6 +1970,16 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaaf/injuries__20261227T192417Z.json"
     },
     {
+      "path": "data/injuries/ncaaf/injuries__20261227T200039Z.json",
+      "sh_uid": "071cc17aac123738",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaaf/injuries__20261227T200039Z.json"
+    },
+    {
+      "path": "data/injuries/ncaaf/injuries__20261227T205408Z.json",
+      "sh_uid": "5c3aff0b18bca84b",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaaf/injuries__20261227T205408Z.json"
+    },
+    {
       "path": "data/injuries/ncaam/injuries__20261225T220532Z.json",
       "sh_uid": "655003dfe956261b",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaam/injuries__20261225T220532Z.json"
@@ -2323,6 +2353,16 @@
       "path": "data/injuries/ncaam/injuries__20261227T192418Z.json",
       "sh_uid": "ee80c25b53896747",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaam/injuries__20261227T192418Z.json"
+    },
+    {
+      "path": "data/injuries/ncaam/injuries__20261227T200039Z.json",
+      "sh_uid": "f0ddf6dad5bc32ca",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaam/injuries__20261227T200039Z.json"
+    },
+    {
+      "path": "data/injuries/ncaam/injuries__20261227T205408Z.json",
+      "sh_uid": "aa62d4154168617e",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaam/injuries__20261227T205408Z.json"
     },
     {
       "path": "data/injuries/ncaaw/injuries__20261225T220532Z.json",
@@ -2700,6 +2740,16 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaaw/injuries__20261227T192418Z.json"
     },
     {
+      "path": "data/injuries/ncaaw/injuries__20261227T200039Z.json",
+      "sh_uid": "86f93b3f31c152e7",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaaw/injuries__20261227T200039Z.json"
+    },
+    {
+      "path": "data/injuries/ncaaw/injuries__20261227T205408Z.json",
+      "sh_uid": "19c2fdee3dffd691",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaaw/injuries__20261227T205408Z.json"
+    },
+    {
       "path": "data/injuries/nfl/injuries__20261225T220532Z.json",
       "sh_uid": "47bc848b87161ed4",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nfl/injuries__20261225T220532Z.json"
@@ -3073,6 +3123,16 @@
       "path": "data/injuries/nfl/injuries__20261227T192417Z.json",
       "sh_uid": "ad321e42fce1b655",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nfl/injuries__20261227T192417Z.json"
+    },
+    {
+      "path": "data/injuries/nfl/injuries__20261227T200038Z.json",
+      "sh_uid": "9f06375ab75b3aa3",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nfl/injuries__20261227T200038Z.json"
+    },
+    {
+      "path": "data/injuries/nfl/injuries__20261227T205408Z.json",
+      "sh_uid": "aea456ebcbf81539",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nfl/injuries__20261227T205408Z.json"
     },
     {
       "path": "data/injury_reports/093b7fda84ba9f45c50234a5e7ae54e0cbb10e9a04264667291a272cb368ae62.pdf",
@@ -3610,6 +3670,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/official/price_ticks/ticks__20261227T194325Z.csv"
     },
     {
+      "path": "data/official/price_ticks/ticks__20261227T205256Z.csv",
+      "sh_uid": "515dbe66122d1e5e",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/official/price_ticks/ticks__20261227T205256Z.csv"
+    },
+    {
       "path": "data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json",
       "sh_uid": "828cb9d1ae4e44bb",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json"
@@ -3760,6 +3825,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/54c906b7c0de5609__PRICE_SERIES_KXHIGHNY-26DEC26-B46_5.jsonl"
     },
     {
+      "path": "data/processed/57673a0c65374b0f__PRICE_SERIES_KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-20.jsonl",
+      "sh_uid": "547bf9adb436e373",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/57673a0c65374b0f__PRICE_SERIES_KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-20.jsonl"
+    },
+    {
       "path": "data/processed/595dcd45d7a6259d__PRICE_SERIES_KXHIGHNY-26DEC25-B55_5.jsonl",
       "sh_uid": "f523a723f7a405bc",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/595dcd45d7a6259d__PRICE_SERIES_KXHIGHNY-26DEC25-B55_5.jsonl"
@@ -3870,6 +3940,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/a5117db688145648__PRICE_SERIES_KXNBAGAME-26DEC25PHILAL-PHI.jsonl"
     },
     {
+      "path": "data/processed/a61d22c12538ce02__PRICE_SERIES_KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-10.jsonl",
+      "sh_uid": "62aba224efcae62e",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/a61d22c12538ce02__PRICE_SERIES_KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-10.jsonl"
+    },
+    {
       "path": "data/processed/a9144852fba124b7__PRICE_SERIES_KXNFLGAME-26DEC27NENYJ-NE.jsonl",
       "sh_uid": "dabf6955d9d6232e",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/a9144852fba124b7__PRICE_SERIES_KXNFLGAME-26DEC27NENYJ-NE.jsonl"
@@ -3958,6 +4033,11 @@
       "path": "data/processed/eac0aa9ef4416391__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-OKCAMARA15-10.jsonl",
       "sh_uid": "8998b61331f4c735",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/eac0aa9ef4416391__PRICE_SERIES_KXNBAPTS-26DEC25OKCMIN-OKCAMARA15-10.jsonl"
+    },
+    {
+      "path": "data/processed/eb3934631a7850c2__PRICE_SERIES_KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-15.jsonl",
+      "sh_uid": "153bf63be1dff7a2",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/processed/eb3934631a7850c2__PRICE_SERIES_KXNBAPTS-26DEC27OKCHOU-HOUJSMITH10-15.jsonl"
     },
     {
       "path": "data/processed/ed91737032fe9922__PRICE_SERIES_KXNBAGAME-26DEC26CHAATL-CHA.jsonl",
@@ -5655,6 +5735,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade_analysis_report_20261227_sh22f82839a5e0e.md"
     },
     {
+      "path": "reports/trade_analysis_report_20261227_sh22fee2c06067a.md",
+      "sh_uid": "34f1052cf0cbb13b",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade_analysis_report_20261227_sh22fee2c06067a.md"
+    },
+    {
       "path": "reports/trade_analysis_report_20261227_sh2308d518aeba6.md",
       "sh_uid": "b9fc1e5cc06da30f",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade_analysis_report_20261227_sh2308d518aeba6.md"
@@ -5728,6 +5813,11 @@
       "path": "reports/trade_analysis_report_20261227_sh289085ffadf04.md",
       "sh_uid": "ad928dd496862386",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade_analysis_report_20261227_sh289085ffadf04.md"
+    },
+    {
+      "path": "reports/trade_analysis_report_20261227_sh29f9f3ebc0190.md",
+      "sh_uid": "9064e9b99bf324b8",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade_analysis_report_20261227_sh29f9f3ebc0190.md"
     },
     {
       "path": "reports/trade_analysis_report_20261227_sh2a05e38da329d.md",
