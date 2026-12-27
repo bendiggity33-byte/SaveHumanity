@@ -10,8 +10,8 @@
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b7db-f837-7855-96b9-e7dbbd468931\", \"market_ticker\": \"KXMVEONEMISS-S2026FO3MJ5XKJH2R2VJ3-CKHWHIPA7\", \"price_dollars\": \"0.4500\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"776.00\", \"open_interest_fp\": \"776.00\", \"dollar_volume\": 388, \"dollar_open_interest\": 388, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.00\", \"l",
-  "markets": 30,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b7fc-6cf0-70fe-9c28-554eeb4cc14c\", \"market_ticker\": \"KXMVEONEMISS-S2026DKG5VWZRWK52PGEH-OGWE6VZ7I\", \"price_dollars\": \"0.4500\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"664.00\", \"open_interest_fp\": \"664.00\", \"dollar_volume\": 332, \"dollar_open_interest\": 332, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.00\", \"l",
+  "markets": 31,
   "jumps": 6,
-  "ts_utc": "2026-12-27T14:28:20Z"
+  "ts_utc": "2026-12-27T15:09:49Z"
 }
