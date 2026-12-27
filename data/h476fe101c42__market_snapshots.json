@@ -2,7 +2,7 @@
   "_provenance": {
     "source": "kalshi_demo_ws",
     "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
-    "retrieved_at": 1798391716.7143207
+    "retrieved_at": 1798395482.1512258
   },
   "series": {
     "KXNBAGAME-26DEC25BOSNYK-BOS": [
@@ -3669,6 +3669,34 @@
       {
         "ts": 1798391716.714319,
         "price": 0.58
+      }
+    ],
+    "KXMVEONEMISS-S2026MAXKIZZLXXDRIZLE-Y7OLCML3H": [
+      {
+        "ts": 1798394968.152355,
+        "price": 0.44
+      }
+    ],
+    "KXMVEONEMISS-S2026JGAXQ7RW5ZJTQR6V-GM5UY4KOO": [
+      {
+        "ts": 1798394968.156128,
+        "price": 0.45
+      }
+    ],
+    "KXMVEONEMISS-S2026YLYESKXAATFR3NTD-3HKY3NPA7": [
+      {
+        "ts": 1798394968.1595824,
+        "price": 0.46
+      }
+    ],
+    "KXMVEONEMISS-S2026TX3EBCHTIMTXSBWN-EXRRHHS3G": [
+      {
+        "ts": 1798395481.1508453,
+        "price": 0.44
+      },
+      {
+        "ts": 1798395482.151224,
+        "price": 0.44
       }
     ]
   }
