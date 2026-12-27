@@ -1,13 +1,13 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798408931.0236995,
-  "finished_at": 1798409021.3504477,
-  "games_evaluated": 19,
+  "started_at": 1798410881.556683,
+  "finished_at": 1798410979.9578364,
+  "games_evaluated": 18,
   "trades_placed_this_run": 0,
   "trades_total": 21,
   "trades_settled": 11,
   "realized_pnl_usd": -13.74,
-  "gates_passed_avg": 7.47,
+  "gates_passed_avg": 7.33,
   "jumps_detected": 20,
   "parlay_legs": 2,
   "suggestions": 2,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3066145,
+        "balance": 3066345,
         "balance_breakdown": [
           {
-            "balance": "30524.2192",
+            "balance": "30526.2192",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "30661.4585",
-        "portfolio_value": 303491,
-        "portfolio_value_dollars": "3034.9130",
-        "updated_ts": 1798409011
+        "balance_dollars": "30663.4585",
+        "portfolio_value": 323669,
+        "portfolio_value_dollars": "3236.6925",
+        "updated_ts": 1798410962
       }
     },
     "positions": {
@@ -172,14 +172,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "4.800000",
             "total_cost_shares_fp": "12.00"
-          },
-          {
-            "event_exposure_dollars": "56.500000",
-            "event_ticker": "KXNFLGAME-26DEC27CLEBAL",
-            "fees_paid_dollars": "2.721500",
-            "realized_pnl_dollars": "-0.240000",
-            "total_cost_dollars": "68.740000",
-            "total_cost_shares_fp": "161.00"
           },
           {
             "event_exposure_dollars": "60.260000",
@@ -622,14 +614,6 @@
             "total_cost_shares_fp": "526.00"
           },
           {
-            "event_exposure_dollars": "28.000000",
-            "event_ticker": "KXNFLSPREAD-26DEC27CLEBAL",
-            "fees_paid_dollars": "1.411200",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "28.000000",
-            "total_cost_shares_fp": "100.00"
-          },
-          {
             "event_exposure_dollars": "0.910000",
             "event_ticker": "KXRAINHOUM-26DEC",
             "fees_paid_dollars": "0.005800",
@@ -1004,28 +988,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNBAGAME-26DEC29SASMEM-MEM",
             "total_traded_dollars": "4.800000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.436400",
-            "last_updated_ts": "2026-12-25T22:03:43.479965Z",
-            "market_exposure_dollars": "1.220000",
-            "netting_enabled": false,
-            "position_fp": "2.00",
-            "realized_pnl_dollars": "-0.240000",
-            "ticker": "KXNFLGAME-26DEC27CLEBAL-BAL",
-            "total_traded_dollars": "13.460000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "2.285100",
-            "last_updated_ts": "2026-12-27T00:39:22.967871Z",
-            "market_exposure_dollars": "55.280000",
-            "netting_enabled": false,
-            "position_fp": "135.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNFLGAME-26DEC27CLEBAL-CLE",
-            "total_traded_dollars": "55.280000"
           },
           {
             "exchange_index": 0,
@@ -1909,17 +1871,6 @@
           },
           {
             "exchange_index": 0,
-            "fees_paid_dollars": "1.411200",
-            "last_updated_ts": "2026-12-24T21:44:02.532465Z",
-            "market_exposure_dollars": "28.000000",
-            "netting_enabled": false,
-            "position_fp": "100.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNFLSPREAD-26DEC27CLEBAL-CLE4",
-            "total_traded_dollars": "28.000000"
-          },
-          {
-            "exchange_index": 0,
             "fees_paid_dollars": "0.005800",
             "last_updated_ts": "2026-12-24T13:37:46.844174Z",
             "market_exposure_dollars": "0.910000",
@@ -2306,9 +2257,9 @@
         ]
       }
     },
-    "checked_at": 1798409012.0946925
+    "checked_at": 1798410963.0541978
   },
-  "limitations_logged": 13,
+  "limitations_logged": 11,
   "time_price_events": 19,
   "backtest_games": 26,
   "backtest_trades": 12,
