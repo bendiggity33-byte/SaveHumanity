@@ -1,9 +1,9 @@
 {
-  "generated_at": 1798387348.0068717,
+  "generated_at": 1798389219.5980735,
   "provenance": {
     "source": "kalshi_demo_ws",
     "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
-    "retrieved_at": 1798384065.8638453
+    "retrieved_at": 1798387670.8463075
   },
   "jumps": [
     {
@@ -156,6 +156,5 @@
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     }
-  ],
-  "updated_at": 1798387833.5361347
+  ]
 }
