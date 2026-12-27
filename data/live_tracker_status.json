@@ -1,18 +1,18 @@
 {
   "status": "ok",
-  "snapshots": 3,
+  "snapshots": 163,
   "connects": 2,
   "last_error": "ConnectionClosed: received 1000 (OK); then sent 1000 (OK)",
   "msg_types": {
     "subscribed": 2,
-    "ticker": 3,
+    "ticker": 163,
     "unsubscribed": 1
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b4bb-7d9e-7672-a5c3-0d001c287248\", \"market_ticker\": \"KXMVECROSSCATEGORY-S2026IU4VBJZKTSDDT2R7-HCYJGMLPP\", \"price_dollars\": \"0.4700\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"36.00\", \"open_interest_fp\": \"36.00\", \"dollar_volume\": 18, \"dollar_open_interest\": 18, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.00\", ",
-  "markets": 18,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b4cc-09c0-7751-ab2e-965b32c6dde9\", \"market_ticker\": \"KXDEMOFUTHOURLY-26DEC27H01-UP\", \"price_dollars\": \"0.5500\", \"yes_bid_dollars\": \"0.0100\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"12.00\", \"open_interest_fp\": \"12.00\", \"dollar_volume\": 6, \"dollar_open_interest\": 6, \"yes_bid_size_fp\": \"10.00\", \"yes_ask_size_fp\": \"0.00\", \"last_trade_size_fp\": ",
+  "markets": 19,
   "jumps": 3,
-  "ts_utc": "2026-12-26T23:53:58Z"
+  "ts_utc": "2026-12-27T00:20:57Z"
 }
