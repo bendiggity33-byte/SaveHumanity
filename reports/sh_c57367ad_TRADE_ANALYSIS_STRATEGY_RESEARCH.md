@@ -1,24 +1,32 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_c57367ad
 
-Generated 2026-12-26T21:24:37Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
+Generated 2026-12-27T01:27:59Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
 
 ## Executive summary
-- Auth check: `NO_LIVE_CONNECTION (no credentials and/or egress blocked) -> paper mode; research continues on collected archive`
+- Auth check: `PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders`
 - Price/time archive: 240284 rows, 7825 tickers, 13053 sharp moves (|Δ| >= $0.10).
 - Research-replay trades: 32658; sports simulation evaluations: 4 (0 passed session rule — seed provenance blocks live betting by design).
-- Ledger entries: 22, chain VERIFIED.
+- Ledger entries: 28, chain VERIFIED.
 
 ## Rankings by event type
 | Event type | n | Settled n | Win rate | PnL total | ROI on stake |
 |---|---|---|---|---|---|
-| Crypto | 738 | 0 | None | -6.1068 | -0.0139 |
+| Commodities | 124 | 0 | None | -1.1348 | -0.0157 |
+| Cricket | 24 | 0 | None | -0.1508 | -0.0125 |
+| Crypto | 750 | 0 | None | -6.2816 | -0.014 |
+| Economics | 8 | 0 | None | -0.1008 | -0.0403 |
 | Elections/Politics | 316 | 0 | None | -3.0028 | -0.0371 |
 | Finance | 148 | 0 | None | -2.0308 | -0.0242 |
+| Intl Basketball | 56 | 0 | None | -0.7796 | -0.0226 |
+| Mentions | 8 | 0 | None | -0.092 | -0.0146 |
 | NBA | 22360 | 0 | None | -303.996 | -0.0296 |
 | NCAA Football | 96 | 0 | None | -1.3644 | -0.0362 |
 | NFL | 7340 | 0 | None | -86.5484 | -0.035 |
-| Other | 1476 | 0 | None | -15.308 | -0.0219 |
-| Weather | 184 | 0 | None | -1.8306 | -0.0212 |
+| Other | 564 | 0 | None | -6.8236 | -0.0274 |
+| Perps/Futures | 8 | 0 | None | -0.0816 | -0.0125 |
+| Soccer | 416 | 0 | None | -4.456 | -0.0317 |
+| Tennis | 24 | 0 | None | -0.23 | -0.0201 |
+| Weather | 416 | 0 | None | -3.1146 | -0.0128 |
 
 ## Rankings by strategy (best performing signals only)
 | Strategy | n | Settled n | Win rate | Mean PnL/contract | PnL total | ROI |
@@ -119,17 +127,27 @@ Joined 39 of 66 resolutions to archive tickers.
 ## Time vs price relationships
 | Category | Tickers | Obs | Sharp moves | Mean |step| | Median gap (s) |
 |---|---|---|---|---|---|
-| Commodities | 1 | 2 | 0 | 0.0 | 9.0 |
-| Crypto | 264 | 9678 | 201 | 0.0555 | 6.0 |
-| Economics | 27 | 401 | 0 | 0.0004 | 2472.0 |
+| Commodities | 96 | 2170 | 33 | 0.0205 | 2472.0 |
+| Cricket | 8 | 225 | 6 | 0.0139 | 1.0 |
+| Crypto | 312 | 9776 | 213 | 0.0568 | 3.0 |
+| Economics | 49 | 560 | 3 | 0.01 | 1759.0 |
 | Elections/Politics | 146 | 21301 | 80 | 0.0034 | 1.0 |
+| Esports | 556 | 15670 | 0 | 0.0002 | 1.0 |
 | Finance | 43 | 198 | 51 | 0.128 | 3.0 |
+| Intl Basketball | 91 | 2011 | 18 | 0.0211 | 1.0 |
+| Mentions | 5 | 171 | 3 | 0.0951 | 1.0 |
+| Multivariate (MVE) | 39 | 75 | 1 | 0.0472 | 1.0 |
 | NBA | 3085 | 50707 | 9574 | 0.07 | 1.0 |
 | NCAA Football | 123 | 8003 | 26 | 0.0074 | 1.0 |
 | NCAA Men's Basketball | 2 | 467 | 0 | 0.0052 | 1.0 |
 | NFL | 2025 | 56728 | 2603 | 0.037 | 1.0 |
-| Other | 1996 | 87514 | 465 | 0.0173 | 1.0 |
-| Weather | 113 | 508 | 53 | 0.0519 | 1.0 |
+| NHL | 22 | 144 | 2 | 0.015 | 0.0 |
+| Other | 406 | 38329 | 192 | 0.0273 | 1.0 |
+| Perps/Futures | 9 | 79 | 2 | 0.0138 | 3.0 |
+| Politics | 2 | 30 | 0 | 0.0 | 0.5 |
+| Soccer | 449 | 16063 | 130 | 0.0104 | 1.0 |
+| Tennis | 35 | 1013 | 7 | 0.0065 | 1.0 |
+| Weather | 322 | 11787 | 109 | 0.043 | 2.0 |
 
 Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manually):
 | Ticker | Time (UTC) | Δ | Before → After | News search |

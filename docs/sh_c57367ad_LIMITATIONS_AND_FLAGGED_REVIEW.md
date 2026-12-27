@@ -1,11 +1,11 @@
 # Limitations & Flagged-for-Review — sh_c57367ad
 
-Generated 2026-12-26T21:24:37Z. Items here do NOT block research; they need human/tooling review.
+Generated 2026-12-27T01:27:59Z. Items here do NOT block research; they need human/tooling review.
 
 | # | Limitation | Evidence | Workaround / owner |
 |---|-----------|----------|--------------------|
-| 1 | Sandbox egress only allows GitHub/PyPI/npm; Kalshi demo, NWS, ESPN return connection failures locally | Auth check verdict: `NO_LIVE_CONNECTION (no credentials and/or egress blocked) -> paper mode; research continues on collected archive` | Live collection runs in GitHub Actions with `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` secrets (`.github/workflows/sh_c57367ad_daily_cycle.yml`) |
-| 2 | No Kalshi demo credentials in this sandbox environment | `credentials_present=False` | Paper accounting only; rows labeled PAPER, never relabeled placed |
+| 1 | Sandbox egress only allows GitHub/PyPI/npm; Kalshi demo, NWS, ESPN return connection failures locally | Auth check verdict: `PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders` | Live collection runs in GitHub Actions with `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` secrets (`.github/workflows/sh_c57367ad_daily_cycle.yml`) |
+| 2 | No Kalshi demo credentials in this sandbox environment | `credentials_present=True` | Paper accounting only; rows labeled PAPER, never relabeled placed |
 | 3 | Seed slate is SYNTHETIC; provenance gate fails by design | seed warning field; G02 FAIL on all seed sports evals | Official-feed Actions run populates real provenance; seed used for projections/paper research only |
 | 4 | Fee formula is canonical approximation `0.07·C·P·(1−P)` (unrounded) | savehumanity/gates.py `fee_estimate` | Verify against demo-account fee schedule; EV pennies near $0.05 High-tier threshold are provisional |
 | 5 | Archive covers ~35 hours (Dec 25–26) only; calibration join is small (n=39) | `data/sh8b3f2a9c_8753329b_time_price.jsonl` | Accumulate ≥30 days via scheduled Actions collector before trusting bucket calibration |

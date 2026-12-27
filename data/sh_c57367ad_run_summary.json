@@ -1,20 +1,21 @@
 {
   "session": "sh_c57367ad",
-  "generated_at": "2026-12-26T21:24:37Z",
+  "generated_at": "2026-12-27T01:27:59Z",
   "auth": {
-    "checked_at": "2026-12-26T21:24:33Z",
+    "checked_at": "2026-12-27T01:27:54Z",
     "venue": "Kalshi DEMO",
     "mode": "read_only_auth_check",
-    "credentials_present": false,
+    "credentials_present": true,
     "public_probe": {
       "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1",
-      "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+      "http_status": 200,
+      "body_preview": "{\"cursor\":\"CgwIjdPB2QYQwKT2mAMSMktYTVZFQ1JPU1NDQVRFR09SWS1TMjAyNkRVUEJJRTJQU1ZaQ1JMRFUtSklBM1VXQ0ZH\",\"markets\":[{\"allowed_leg_misses\":0,\"can_close_early\":true,\"close_time\":\"2027-01-01T00:00:00Z\",\"created_time\":\"2026-12-27T01:27:41.857576Z\",\"custom_strike\":{\"Associated Events\":\"KXNCAAWBGAME-26DEC29IO"
     },
     "signed_check": {
       "ok": false,
-      "error": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in this environment; set them as GitHub Actions secrets for live demo runs."
+      "error": "ImportError: cannot import name 'KalshiDemoClient' from 'savehumanity.kalshi_client' (/home/runner/work/SaveHumanity/SaveHumanity/savehumanity/kalshi_client.py)"
     },
-    "verdict": "NO_LIVE_CONNECTION (no credentials and/or egress blocked) -> paper mode; research continues on collected archive"
+    "verdict": "PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders"
   },
   "archive": {
     "rows": 240284,
@@ -26,7 +27,7 @@
   "sharp_moves_top": [
     {
       "ticker": "KXRAIN-26DEC27-SGF",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in Springfield on Dec 27, 2026?",
       "ts": 1798300594.0,
       "time_utc": "15:56:34",
@@ -39,7 +40,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC27-DEN",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in Denver on Dec 27, 2026?",
       "ts": 1798300594.0,
       "time_utc": "15:56:34",
@@ -78,7 +79,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC26-WPB",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in West Palm Beach on Dec 26, 2026?",
       "ts": 1798302267.0,
       "time_utc": "16:24:27",
@@ -104,7 +105,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC26-ORL",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in Orlando on Dec 26, 2026?",
       "ts": 1798297149.0,
       "time_utc": "14:59:09",
@@ -130,7 +131,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC27-MCI",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in Kansas City on Dec 27, 2026?",
       "ts": 1798300594.0,
       "time_utc": "15:56:34",
@@ -156,7 +157,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC27-SFO",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in San Francisco on Dec 27, 2026?",
       "ts": 1798300594.0,
       "time_utc": "15:56:34",
@@ -169,7 +170,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC27-BOS",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in Boston on Dec 27, 2026?",
       "ts": 1798300594.0,
       "time_utc": "15:56:34",
@@ -208,7 +209,7 @@
     },
     {
       "ticker": "KXWTI-26DEC2818-T81.49",
-      "category": "Other",
+      "category": "Commodities",
       "title": "Will the WTI crude oil settlement price be above 81.49 USD/Bbl on Dec 28, 2026?",
       "ts": 1798250410.0,
       "time_utc": "02:00:10",
@@ -221,7 +222,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC27-PVD",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in Providence on Dec 27, 2026?",
       "ts": 1798300594.0,
       "time_utc": "15:56:34",
@@ -234,7 +235,7 @@
     },
     {
       "ticker": "KXWTI-26DEC2918-T79.99",
-      "category": "Other",
+      "category": "Commodities",
       "title": "Will the WTI crude oil settlement price be above 79.99 USD/Bbl on Dec 29, 2026?",
       "ts": 1798255315.0,
       "time_utc": "03:21:55",
@@ -299,7 +300,7 @@
     },
     {
       "ticker": "KXRAIN-26DEC25-SLC",
-      "category": "Other",
+      "category": "Weather",
       "title": "Will it rain in Salt Lake City on Dec 25, 2026?",
       "ts": 1798265240.0,
       "time_utc": "06:07:20",
@@ -353,27 +354,35 @@
   "time_price_by_category": [
     {
       "category": "Commodities",
-      "tickers": 1,
-      "obs": 2,
-      "sharp": 0,
-      "mean_abs_step": 0.0,
-      "median_gap_s": 9.0
+      "tickers": 96,
+      "obs": 2170,
+      "sharp": 33,
+      "mean_abs_step": 0.0205,
+      "median_gap_s": 2472.0
+    },
+    {
+      "category": "Cricket",
+      "tickers": 8,
+      "obs": 225,
+      "sharp": 6,
+      "mean_abs_step": 0.0139,
+      "median_gap_s": 1.0
     },
     {
       "category": "Crypto",
-      "tickers": 264,
-      "obs": 9678,
-      "sharp": 201,
-      "mean_abs_step": 0.05549,
-      "median_gap_s": 6.0
+      "tickers": 312,
+      "obs": 9776,
+      "sharp": 213,
+      "mean_abs_step": 0.05681,
+      "median_gap_s": 3.0
     },
     {
       "category": "Economics",
-      "tickers": 27,
-      "obs": 401,
-      "sharp": 0,
-      "mean_abs_step": 0.00044,
-      "median_gap_s": 2472.0
+      "tickers": 49,
+      "obs": 560,
+      "sharp": 3,
+      "mean_abs_step": 0.01,
+      "median_gap_s": 1759.0
     },
     {
       "category": "Elections/Politics",
@@ -384,12 +393,44 @@
       "median_gap_s": 1.0
     },
     {
+      "category": "Esports",
+      "tickers": 556,
+      "obs": 15670,
+      "sharp": 0,
+      "mean_abs_step": 0.00023,
+      "median_gap_s": 1.0
+    },
+    {
       "category": "Finance",
       "tickers": 43,
       "obs": 198,
       "sharp": 51,
       "mean_abs_step": 0.12802,
       "median_gap_s": 3.0
+    },
+    {
+      "category": "Intl Basketball",
+      "tickers": 91,
+      "obs": 2011,
+      "sharp": 18,
+      "mean_abs_step": 0.02107,
+      "median_gap_s": 1.0
+    },
+    {
+      "category": "Mentions",
+      "tickers": 5,
+      "obs": 171,
+      "sharp": 3,
+      "mean_abs_step": 0.09509,
+      "median_gap_s": 1.0
+    },
+    {
+      "category": "Multivariate (MVE)",
+      "tickers": 39,
+      "obs": 75,
+      "sharp": 1,
+      "mean_abs_step": 0.04723,
+      "median_gap_s": 1.0
     },
     {
       "category": "NBA",
@@ -424,20 +465,60 @@
       "median_gap_s": 1.0
     },
     {
+      "category": "NHL",
+      "tickers": 22,
+      "obs": 144,
+      "sharp": 2,
+      "mean_abs_step": 0.01505,
+      "median_gap_s": 0.0
+    },
+    {
       "category": "Other",
-      "tickers": 1996,
-      "obs": 87514,
-      "sharp": 465,
-      "mean_abs_step": 0.01726,
+      "tickers": 406,
+      "obs": 38329,
+      "sharp": 192,
+      "mean_abs_step": 0.02732,
+      "median_gap_s": 1.0
+    },
+    {
+      "category": "Perps/Futures",
+      "tickers": 9,
+      "obs": 79,
+      "sharp": 2,
+      "mean_abs_step": 0.01383,
+      "median_gap_s": 3.0
+    },
+    {
+      "category": "Politics",
+      "tickers": 2,
+      "obs": 30,
+      "sharp": 0,
+      "mean_abs_step": 0.0,
+      "median_gap_s": 0.5
+    },
+    {
+      "category": "Soccer",
+      "tickers": 449,
+      "obs": 16063,
+      "sharp": 130,
+      "mean_abs_step": 0.01044,
+      "median_gap_s": 1.0
+    },
+    {
+      "category": "Tennis",
+      "tickers": 35,
+      "obs": 1013,
+      "sharp": 7,
+      "mean_abs_step": 0.0065,
       "median_gap_s": 1.0
     },
     {
       "category": "Weather",
-      "tickers": 113,
-      "obs": 508,
-      "sharp": 53,
-      "mean_abs_step": 0.05185,
-      "median_gap_s": 1.0
+      "tickers": 322,
+      "obs": 11787,
+      "sharp": 109,
+      "mean_abs_step": 0.04301,
+      "median_gap_s": 2.0
     }
   ],
   "calibration": {
@@ -781,13 +862,40 @@
   ],
   "ranking_by_event_type": [
     {
-      "group": "Crypto",
-      "n": 738,
+      "group": "Commodities",
+      "n": 124,
       "settled_n": 0,
       "win_rate": null,
-      "pnl_total": -6.1068,
-      "roi_on_stake": -0.0139,
-      "mean_pnl": -0.0083
+      "pnl_total": -1.1348,
+      "roi_on_stake": -0.0157,
+      "mean_pnl": -0.0092
+    },
+    {
+      "group": "Cricket",
+      "n": 24,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -0.1508,
+      "roi_on_stake": -0.0125,
+      "mean_pnl": -0.0063
+    },
+    {
+      "group": "Crypto",
+      "n": 750,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -6.2816,
+      "roi_on_stake": -0.014,
+      "mean_pnl": -0.0084
+    },
+    {
+      "group": "Economics",
+      "n": 8,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -0.1008,
+      "roi_on_stake": -0.0403,
+      "mean_pnl": -0.0126
     },
     {
       "group": "Elections/Politics",
@@ -806,6 +914,24 @@
       "pnl_total": -2.0308,
       "roi_on_stake": -0.0242,
       "mean_pnl": -0.0137
+    },
+    {
+      "group": "Intl Basketball",
+      "n": 56,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -0.7796,
+      "roi_on_stake": -0.0226,
+      "mean_pnl": -0.0139
+    },
+    {
+      "group": "Mentions",
+      "n": 8,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -0.092,
+      "roi_on_stake": -0.0146,
+      "mean_pnl": -0.0115
     },
     {
       "group": "NBA",
@@ -836,21 +962,48 @@
     },
     {
       "group": "Other",
-      "n": 1476,
+      "n": 564,
       "settled_n": 0,
       "win_rate": null,
-      "pnl_total": -15.308,
-      "roi_on_stake": -0.0219,
-      "mean_pnl": -0.0104
+      "pnl_total": -6.8236,
+      "roi_on_stake": -0.0274,
+      "mean_pnl": -0.0121
+    },
+    {
+      "group": "Perps/Futures",
+      "n": 8,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -0.0816,
+      "roi_on_stake": -0.0125,
+      "mean_pnl": -0.0102
+    },
+    {
+      "group": "Soccer",
+      "n": 416,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -4.456,
+      "roi_on_stake": -0.0317,
+      "mean_pnl": -0.0107
+    },
+    {
+      "group": "Tennis",
+      "n": 24,
+      "settled_n": 0,
+      "win_rate": null,
+      "pnl_total": -0.23,
+      "roi_on_stake": -0.0201,
+      "mean_pnl": -0.0096
     },
     {
       "group": "Weather",
-      "n": 184,
+      "n": 416,
       "settled_n": 0,
       "win_rate": null,
-      "pnl_total": -1.8306,
-      "roi_on_stake": -0.0212,
-      "mean_pnl": -0.0099
+      "pnl_total": -3.1146,
+      "roi_on_stake": -0.0128,
+      "mean_pnl": -0.0075
     }
   ],
   "gate_ablation": [],
@@ -3258,8 +3411,8 @@
   ],
   "ledger": {
     "ok": true,
-    "entries": 22,
-    "head": "67ddf2dd2c9edaafe4cc12a7a499eeab1d8701495f45f2af3fa1f5981f014475"
+    "entries": 28,
+    "head": "167e408715089ad4a92dfcc53c61090bd4801cd34ee6f9029ea368db9af8e523"
   },
   "open_questions": [
     "Does the momentum sharp-move replay (n=8145, mean PnL/contract $-0.1597) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?",
