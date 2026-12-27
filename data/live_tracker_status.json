@@ -1,16 +1,17 @@
 {
   "status": "ok",
-  "snapshots": 0,
+  "snapshots": 2,
   "connects": 1,
   "last_error": "",
   "msg_types": {
-    "subscribed": 1
+    "subscribed": 1,
+    "ticker": 2
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "",
-  "markets": 38,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b915-4eb5-772c-9fea-ca41584f7298\", \"market_ticker\": \"KXMVEONEMISS-S2026O2MICVF4M4XZX5WY-WD3YULRW5\", \"price_dollars\": \"0.4500\", \"yes_bid_dollars\": \"0.0100\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"772.00\", \"open_interest_fp\": \"772.00\", \"dollar_volume\": 386, \"dollar_open_interest\": 386, \"yes_bid_size_fp\": \"4.00\", \"yes_ask_size_fp\": \"0.00\", \"l",
+  "markets": 40,
   "jumps": 6,
-  "ts_utc": "2026-12-27T19:39:53Z"
+  "ts_utc": "2026-12-27T20:11:12Z"
 }
