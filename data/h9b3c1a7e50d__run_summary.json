@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798346472.5114186,
-  "finished_at": 1798346562.9628391,
+  "started_at": 1798349702.4123917,
+  "finished_at": 1798349792.8820362,
   "games_evaluated": 21,
   "trades_placed_this_run": 0,
   "trades_total": 16,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3070309,
+        "balance": 3070363,
         "balance_breakdown": [
           {
-            "balance": "30559.8549",
+            "balance": "30560.3949",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "30703.0942",
-        "portfolio_value": 344614,
-        "portfolio_value_dollars": "3446.1460",
-        "updated_ts": 1798346553
+        "balance_dollars": "30703.6342",
+        "portfolio_value": 347049,
+        "portfolio_value_dollars": "3470.4960",
+        "updated_ts": 1798349783
       }
     },
     "positions": {
@@ -53,6 +53,14 @@
       "data": {
         "cursor": "",
         "event_positions": [
+          {
+            "event_exposure_dollars": "39.180000",
+            "event_ticker": "KXNBAGAME-26DEC29MIADAL",
+            "fees_paid_dollars": "1.326400",
+            "realized_pnl_dollars": "0.020000",
+            "total_cost_dollars": "40.160000",
+            "total_cost_shares_fp": "77.00"
+          },
           {
             "event_exposure_dollars": "4.800000",
             "event_ticker": "KXNBAGAME-26DEC29SASMEM",
@@ -380,14 +388,6 @@
             "realized_pnl_dollars": "0.503611",
             "total_cost_dollars": "130.090000",
             "total_cost_shares_fp": "363.00"
-          },
-          {
-            "event_exposure_dollars": "39.700000",
-            "event_ticker": "KXNBAGAME-26DEC29MIADAL",
-            "fees_paid_dollars": "1.326400",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "39.700000",
-            "total_cost_shares_fp": "76.00"
           },
           {
             "event_exposure_dollars": "10.080000",
@@ -815,6 +815,28 @@
           }
         ],
         "market_positions": [
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.872100",
+            "last_updated_ts": "2026-12-25T18:44:32.695876Z",
+            "market_exposure_dollars": "26.180000",
+            "netting_enabled": false,
+            "position_fp": "-50.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+            "total_traded_dollars": "26.180000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.454300",
+            "last_updated_ts": "2026-12-27T05:30:57.718926Z",
+            "market_exposure_dollars": "13.000000",
+            "netting_enabled": false,
+            "position_fp": "25.00",
+            "realized_pnl_dollars": "0.020000",
+            "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+            "total_traded_dollars": "13.980000"
+          },
           {
             "exchange_index": 0,
             "fees_paid_dollars": "0.201600",
@@ -1485,28 +1507,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNBAGAME-26DEC27ATLSAS-SAS",
             "total_traded_dollars": "0.270000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.872100",
-            "last_updated_ts": "2026-12-25T18:44:32.695876Z",
-            "market_exposure_dollars": "26.180000",
-            "netting_enabled": false,
-            "position_fp": "-50.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
-            "total_traded_dollars": "26.180000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.454300",
-            "last_updated_ts": "2026-12-25T18:44:18.340002Z",
-            "market_exposure_dollars": "13.520000",
-            "netting_enabled": false,
-            "position_fp": "26.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
-            "total_traded_dollars": "13.520000"
           },
           {
             "exchange_index": 0,
@@ -2336,10 +2336,10 @@
         ]
       }
     },
-    "checked_at": 1798346553.5630462
+    "checked_at": 1798349783.550735
   },
   "limitations_logged": 12,
-  "time_price_events": 11,
+  "time_price_events": 12,
   "backtest_games": 26,
   "backtest_trades": 12,
   "backtest_pnl_usd": 38.25,
