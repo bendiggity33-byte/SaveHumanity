@@ -1,17 +1,17 @@
 {
   "status": "ok",
-  "snapshots": 5,
+  "snapshots": 1,
   "connects": 1,
   "last_error": "",
   "msg_types": {
     "subscribed": 1,
-    "ticker": 5
+    "ticker": 1
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b8b1-6996-722a-8099-a27af45c36a2\", \"market_ticker\": \"KXMVEONEMISS-S2026MAXKIZZLXXDRIZLE-Y7OLCML3H\", \"price_dollars\": \"0.4400\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"144.00\", \"open_interest_fp\": \"144.00\", \"dollar_volume\": 72, \"dollar_open_interest\": 72, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.00\", \"las",
-  "markets": 37,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b8d6-0632-7057-b2fa-b01285d44b46\", \"market_ticker\": \"KXMVECROSSCATEGORY-S2026HKDEVPPL7VUICJHX-F2TKKRQP3\", \"price_dollars\": \"0.4500\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"86.00\", \"open_interest_fp\": \"86.00\", \"dollar_volume\": 43, \"dollar_open_interest\": 43, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.00\", ",
+  "markets": 38,
   "jumps": 6,
-  "ts_utc": "2026-12-27T18:21:24Z"
+  "ts_utc": "2026-12-27T19:01:28Z"
 }
