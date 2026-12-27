@@ -1,28 +1,28 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798396104.4726136,
-  "finished_at": 1798396198.085227,
-  "games_evaluated": 25,
-  "trades_placed_this_run": 0,
-  "trades_total": 19,
+  "started_at": 1798398914.8606033,
+  "finished_at": 1798399005.4329505,
+  "games_evaluated": 24,
+  "trades_placed_this_run": 1,
+  "trades_total": 20,
   "trades_settled": 6,
   "realized_pnl_usd": -7.38,
-  "gates_passed_avg": 7.44,
+  "gates_passed_avg": 7.5,
   "jumps_detected": 12,
   "parlay_legs": 2,
   "suggestions": 2,
   "ledger_ok": true,
-  "ledger_records": 44,
+  "ledger_records": 46,
   "auth_check": {
     "authenticated": true,
     "simulated": false,
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3068912,
+        "balance": 3068536,
         "balance_breakdown": [
           {
-            "balance": "30551.8875",
+            "balance": "30548.1262",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "30689.1268",
-        "portfolio_value": 345717,
-        "portfolio_value_dollars": "3457.1780",
-        "updated_ts": 1798396185
+        "balance_dollars": "30685.3655",
+        "portfolio_value": 326585,
+        "portfolio_value_dollars": "3265.8509",
+        "updated_ts": 1798398995
       }
     },
     "positions": {
@@ -53,6 +53,14 @@
       "data": {
         "cursor": "",
         "event_positions": [
+          {
+            "event_exposure_dollars": "8.500000",
+            "event_ticker": "KXNBAGAME-26DEC28NOPTOR",
+            "fees_paid_dollars": "0.264200",
+            "realized_pnl_dollars": "0.000000",
+            "total_cost_dollars": "8.500000",
+            "total_cost_shares_fp": "17.00"
+          },
           {
             "event_exposure_dollars": "4.840000",
             "event_ticker": "KXNBAGAME-26DEC30PHIPHX",
@@ -486,14 +494,6 @@
             "total_cost_shares_fp": "53.00"
           },
           {
-            "event_exposure_dollars": "4.900000",
-            "event_ticker": "KXNBAGAME-26DEC28NOPTOR",
-            "fees_paid_dollars": "0.102900",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "4.900000",
-            "total_cost_shares_fp": "7.00"
-          },
-          {
             "event_exposure_dollars": "236.480000",
             "event_ticker": "KXNFLGAME-27JAN03DENNE",
             "fees_paid_dollars": "9.932200",
@@ -831,6 +831,28 @@
           }
         ],
         "market_positions": [
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.161300",
+            "last_updated_ts": "2026-12-27T19:13:29.147865Z",
+            "market_exposure_dollars": "3.600000",
+            "netting_enabled": false,
+            "position_fp": "10.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNBAGAME-26DEC28NOPTOR-NOP",
+            "total_traded_dollars": "3.600000"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.102900",
+            "last_updated_ts": "2026-12-25T03:13:16.219786Z",
+            "market_exposure_dollars": "4.900000",
+            "netting_enabled": false,
+            "position_fp": "7.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNBAGAME-26DEC28NOPTOR-TOR",
+            "total_traded_dollars": "4.900000"
+          },
           {
             "exchange_index": 0,
             "fees_paid_dollars": "0.189800",
@@ -1691,17 +1713,6 @@
           },
           {
             "exchange_index": 0,
-            "fees_paid_dollars": "0.102900",
-            "last_updated_ts": "2026-12-25T03:13:16.219786Z",
-            "market_exposure_dollars": "4.900000",
-            "netting_enabled": false,
-            "position_fp": "7.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC28NOPTOR-TOR",
-            "total_traded_dollars": "4.900000"
-          },
-          {
-            "exchange_index": 0,
             "fees_paid_dollars": "1.041600",
             "last_updated_ts": "2026-12-25T02:51:10.282371Z",
             "market_exposure_dollars": "24.800000",
@@ -2363,9 +2374,9 @@
         ]
       }
     },
-    "checked_at": 1798396186.070568
+    "checked_at": 1798398996.0953383
   },
-  "limitations_logged": 14,
+  "limitations_logged": 15,
   "time_price_events": 18,
   "backtest_games": 26,
   "backtest_trades": 12,
