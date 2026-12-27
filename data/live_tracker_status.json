@@ -1,16 +1,17 @@
 {
   "status": "ok",
-  "snapshots": 0,
+  "snapshots": 1,
   "connects": 1,
   "last_error": "",
   "msg_types": {
-    "subscribed": 1
+    "subscribed": 1,
+    "ticker": 1
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "",
-  "markets": 23,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b5b3-d50f-7f06-9879-21d87e4d1b1d\", \"market_ticker\": \"KXMVECROSSCATEGORY-S2026YOMXGWBNTCG54A3M-FF7FNY3WB\", \"price_dollars\": \"0.6600\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"1626.00\", \"open_interest_fp\": \"813.00\", \"dollar_volume\": 813, \"dollar_open_interest\": 406, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.",
+  "markets": 24,
   "jumps": 6,
-  "ts_utc": "2026-12-27T03:41:36Z"
+  "ts_utc": "2026-12-27T04:34:24Z"
 }
