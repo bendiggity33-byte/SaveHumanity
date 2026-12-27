@@ -1,9 +1,9 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798389126.4957502,
-  "finished_at": 1798389219.6109114,
+  "started_at": 1798391187.2425072,
+  "finished_at": 1798391280.3889787,
   "games_evaluated": 25,
-  "trades_placed_this_run": 2,
+  "trades_placed_this_run": 0,
   "trades_total": 18,
   "trades_settled": 6,
   "realized_pnl_usd": -7.38,
@@ -43,9 +43,9 @@
           }
         ],
         "balance_dollars": "30709.6342",
-        "portfolio_value": 343726,
-        "portfolio_value_dollars": "3437.2652",
-        "updated_ts": 1798389207
+        "portfolio_value": 344398,
+        "portfolio_value_dollars": "3443.9858",
+        "updated_ts": 1798391268
       }
     },
     "positions": {
@@ -2287,7 +2287,7 @@
         ]
       }
     },
-    "checked_at": 1798389207.426177
+    "checked_at": 1798391268.3982475
   },
   "limitations_logged": 14,
   "time_price_events": 16,
