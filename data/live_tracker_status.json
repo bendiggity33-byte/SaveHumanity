@@ -1,17 +1,17 @@
 {
   "status": "ok",
-  "snapshots": 261,
+  "snapshots": 1,
   "connects": 1,
   "last_error": "",
   "msg_types": {
     "subscribed": 1,
-    "ticker": 261
+    "ticker": 1
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b539-e791-7055-a352-55b2c5acc97d\", \"market_ticker\": \"KXDEMOFUTHOURLY-26DEC27H03-UP\", \"price_dollars\": \"0.0000\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"0.00\", \"open_interest_fp\": \"0.00\", \"dollar_volume\": 0, \"dollar_open_interest\": 0, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.00\", \"last_trade_size_fp\": \"0.",
-  "markets": 22,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b55f-ba1c-7cca-9a86-8a9330841efb\", \"market_ticker\": \"KXMVECROSSCATEGORY-S2026ICS7UCR5GFVPCU3Y-ZI6IEVUM4\", \"price_dollars\": \"0.4500\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"268.00\", \"open_interest_fp\": \"268.00\", \"dollar_volume\": 134, \"dollar_open_interest\": 134, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.0",
+  "markets": 23,
   "jumps": 6,
-  "ts_utc": "2026-12-27T02:12:03Z"
+  "ts_utc": "2026-12-27T02:55:43Z"
 }
