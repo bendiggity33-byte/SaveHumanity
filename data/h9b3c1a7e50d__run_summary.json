@@ -1,18 +1,18 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798403246.9237025,
-  "finished_at": 1798403338.0477552,
+  "started_at": 1798405254.2555022,
+  "finished_at": 1798405350.1310933,
   "games_evaluated": 24,
-  "trades_placed_this_run": 0,
-  "trades_total": 20,
-  "trades_settled": 6,
-  "realized_pnl_usd": -7.38,
-  "gates_passed_avg": 7.58,
+  "trades_placed_this_run": 1,
+  "trades_total": 21,
+  "trades_settled": 7,
+  "realized_pnl_usd": -7.14,
+  "gates_passed_avg": 7.5,
   "jumps_detected": 12,
   "parlay_legs": 2,
   "suggestions": 2,
   "ledger_ok": true,
-  "ledger_records": 46,
+  "ledger_records": 49,
   "auth_check": {
     "authenticated": true,
     "simulated": false,
@@ -43,9 +43,9 @@
           }
         ],
         "balance_dollars": "30554.3907",
-        "portfolio_value": 326579,
-        "portfolio_value_dollars": "3265.7914",
-        "updated_ts": 1798403328
+        "portfolio_value": 337122,
+        "portfolio_value_dollars": "3371.2207",
+        "updated_ts": 1798405335
       }
     },
     "positions": {
@@ -2398,9 +2398,9 @@
         ]
       }
     },
-    "checked_at": 1798403328.0352302
+    "checked_at": 1798405335.6218064
   },
-  "limitations_logged": 16,
+  "limitations_logged": 15,
   "time_price_events": 18,
   "backtest_games": 26,
   "backtest_trades": 12,
