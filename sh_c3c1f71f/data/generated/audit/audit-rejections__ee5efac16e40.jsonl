@@ -35,3 +35,5 @@
 {"concerns": ["no model mapping for this market \u2014 flagged for review"], "event": "unmapped-market", "kind": "rejections", "t_s": 1798310878, "ticker": "KXTRACK-1", "title": "tracked"}
 {"concerns": ["no model mapping for this market \u2014 flagged for review"], "event": "unmapped-market", "kind": "rejections", "t_s": 1798333404, "ticker": "KXTEST-DUP", "title": "test market"}
 {"concerns": ["no model mapping for this market \u2014 flagged for review"], "event": "unmapped-market", "kind": "rejections", "t_s": 1798333404, "ticker": "KXTRACK-1", "title": "tracked"}
+{"concerns": ["no model mapping for this market \u2014 flagged for review"], "event": "unmapped-market", "kind": "rejections", "t_s": 1798354704, "ticker": "KXTEST-DUP", "title": "test market"}
+{"concerns": ["no model mapping for this market \u2014 flagged for review"], "event": "unmapped-market", "kind": "rejections", "t_s": 1798354704, "ticker": "KXTRACK-1", "title": "tracked"}

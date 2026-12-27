@@ -59,3 +59,5 @@
 {"ask_c": 42, "bid_c": 38, "event_type": "generic", "last_c": 40, "price_c": 40, "price_usd": 0.4, "t_iso": "2026-12-26T18:47:58Z", "t_s": 1798310878, "ticker": "KXTRACK-1", "title": "tracked"}
 {"ask_c": 52, "bid_c": 48, "event_type": "generic", "last_c": 50, "price_c": 50, "price_usd": 0.5, "t_iso": "2026-12-27T01:03:24Z", "t_s": 1798333404, "ticker": "KXTEST-DUP", "title": "test market"}
 {"ask_c": 42, "bid_c": 38, "event_type": "generic", "last_c": 40, "price_c": 40, "price_usd": 0.4, "t_iso": "2026-12-27T01:03:24Z", "t_s": 1798333404, "ticker": "KXTRACK-1", "title": "tracked"}
+{"ask_c": 52, "bid_c": 48, "event_type": "generic", "last_c": 50, "price_c": 50, "price_usd": 0.5, "t_iso": "2026-12-27T06:58:24Z", "t_s": 1798354704, "ticker": "KXTEST-DUP", "title": "test market"}
+{"ask_c": 42, "bid_c": 38, "event_type": "generic", "last_c": 40, "price_c": 40, "price_usd": 0.4, "t_iso": "2026-12-27T06:58:24Z", "t_s": 1798354704, "ticker": "KXTRACK-1", "title": "tracked"}
