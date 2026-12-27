@@ -1,12 +1,12 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_c57367ad
 
-Generated 2026-12-27T01:27:59Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
+Generated 2026-12-27T07:26:25Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
 
 ## Executive summary
 - Auth check: `PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders`
 - Price/time archive: 240284 rows, 7825 tickers, 13053 sharp moves (|Δ| >= $0.10).
 - Research-replay trades: 32658; sports simulation evaluations: 4 (0 passed session rule — seed provenance blocks live betting by design).
-- Ledger entries: 28, chain VERIFIED.
+- Ledger entries: 34, chain VERIFIED.
 
 ## Rankings by event type
 | Event type | n | Settled n | Win rate | PnL total | ROI on stake |
@@ -180,7 +180,7 @@ Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manuall
 
 ## Weather markets
 - Seed-demo event study (synthetic, method only): {"ticker": "KXHIGH-SEED-DEMO", "threshold": 60.0, "unit": "F", "station": "SEED-STATION", "revisions": [{"offset_s": -7200, "forecast_value": 58.5}, {"offset_s": -3600, "forecast_value": 61.0}, {"offset_s": -10, "forecast_value": 60.2}], "final_forecast": 60.2, "forecast_outcome_over": true, "revision_range": 2.5, "note": "SYNTHETIC demo for method validation only \u2014 not a market observation."}
-- Real NWS fetch census from collected file: {"attempts": 16, "ok": 8, "failed": 8, "note": "Failures in sandbox (TLS egress) are WHY live weather polling must run in GitHub Actions; see limitations."}
+- Real NWS fetch census from collected file: {"attempts": 24, "ok": 16, "failed": 8, "note": "Failures in sandbox (TLS egress) are WHY live weather polling must run in GitHub Actions; see limitations."}
 - Protocol: join NWS forecast revisions (timestamped) to KXHIGH/KXLOW/KXPRECIP/KXWIND price series; test revision→price lead/lag; unexpected-event jumps >=$0.10 get the same sharp-move treatment. Live polling runs in GitHub Actions (sandbox egress cannot reach NWS).
 
 ## Parlays (9-of-10 legs, copula vs naive)

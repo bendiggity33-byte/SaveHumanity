@@ -1,15 +1,15 @@
 {
   "session": "sh_c57367ad",
-  "generated_at": "2026-12-27T01:27:59Z",
+  "generated_at": "2026-12-27T07:26:25Z",
   "auth": {
-    "checked_at": "2026-12-27T01:27:54Z",
+    "checked_at": "2026-12-27T07:26:22Z",
     "venue": "Kalshi DEMO",
     "mode": "read_only_auth_check",
     "credentials_present": true,
     "public_probe": {
       "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1",
       "http_status": 200,
-      "body_preview": "{\"cursor\":\"CgwIjdPB2QYQwKT2mAMSMktYTVZFQ1JPU1NDQVRFR09SWS1TMjAyNkRVUEJJRTJQU1ZaQ1JMRFUtSklBM1VXQ0ZH\",\"markets\":[{\"allowed_leg_misses\":0,\"can_close_early\":true,\"close_time\":\"2027-01-01T00:00:00Z\",\"created_time\":\"2026-12-27T01:27:41.857576Z\",\"custom_strike\":{\"Associated Events\":\"KXNCAAWBGAME-26DEC29IO"
+      "body_preview": "{\"cursor\":\"CgwIm_vC2QYQyOPF_AISMktYTVZFQ1JPU1NDQVRFR09SWS1TMjAyNk5ZQkhaTEVSTkI2VUhLMlctWldMMzJVUDVK\",\"markets\":[{\"allowed_leg_misses\":0,\"can_close_early\":true,\"close_time\":\"2026-12-29T21:25:00Z\",\"created_time\":\"2026-12-27T07:26:19.798061Z\",\"custom_strike\":{\"Associated Events\":\"KXNFLPASSYDSPRECISE-26"
     },
     "signed_check": {
       "ok": false,
@@ -798,8 +798,8 @@
       "note": "SYNTHETIC demo for method validation only \u2014 not a market observation."
     },
     "real_fetch_census": {
-      "attempts": 16,
-      "ok": 8,
+      "attempts": 24,
+      "ok": 16,
       "failed": 8,
       "note": "Failures in sandbox (TLS egress) are WHY live weather polling must run in GitHub Actions; see limitations."
     }
@@ -3411,8 +3411,8 @@
   ],
   "ledger": {
     "ok": true,
-    "entries": 28,
-    "head": "167e408715089ad4a92dfcc53c61090bd4801cd34ee6f9029ea368db9af8e523"
+    "entries": 34,
+    "head": "3c3fadfdf0d77fc631d729df419d6078d0e553d8d61c3e5d7edf0844e1be4043"
   },
   "open_questions": [
     "Does the momentum sharp-move replay (n=8145, mean PnL/contract $-0.1597) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?",
