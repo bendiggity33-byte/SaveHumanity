@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798349702.4123917,
-  "finished_at": 1798349792.8820362,
+  "started_at": 1798353329.1379716,
+  "finished_at": 1798353418.4977057,
   "games_evaluated": 21,
   "trades_placed_this_run": 0,
   "trades_total": 16,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3070363,
+        "balance": 3070963,
         "balance_breakdown": [
           {
-            "balance": "30560.3949",
+            "balance": "30566.3949",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "30703.6342",
-        "portfolio_value": 347049,
-        "portfolio_value_dollars": "3470.4960",
-        "updated_ts": 1798349783
+        "balance_dollars": "30709.6342",
+        "portfolio_value": 344601,
+        "portfolio_value_dollars": "3446.0102",
+        "updated_ts": 1798353410
       }
     },
     "positions": {
@@ -260,14 +260,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "99.590000",
             "total_cost_shares_fp": "324.00"
-          },
-          {
-            "event_exposure_dollars": "67.532801",
-            "event_ticker": "KXNBAGAME-26DEC26MEMLAC",
-            "fees_paid_dollars": "2.358500",
-            "realized_pnl_dollars": "3.492801",
-            "total_cost_dollars": "118.040000",
-            "total_cost_shares_fp": "309.00"
           },
           {
             "event_exposure_dollars": "145.260000",
@@ -1254,28 +1246,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
             "total_traded_dollars": "95.840000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "1.708300",
-            "last_updated_ts": "2026-12-25T21:55:46.726608Z",
-            "market_exposure_dollars": "3.932801",
-            "netting_enabled": false,
-            "position_fp": "6.00",
-            "realized_pnl_dollars": "3.492801",
-            "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
-            "total_traded_dollars": "54.440000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.650200",
-            "last_updated_ts": "2026-12-26T00:45:21.603437Z",
-            "market_exposure_dollars": "63.600000",
-            "netting_enabled": false,
-            "position_fp": "195.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
-            "total_traded_dollars": "63.600000"
           },
           {
             "exchange_index": 0,
@@ -2336,7 +2306,7 @@
         ]
       }
     },
-    "checked_at": 1798349783.550735
+    "checked_at": 1798353410.108887
   },
   "limitations_logged": 12,
   "time_price_events": 12,
