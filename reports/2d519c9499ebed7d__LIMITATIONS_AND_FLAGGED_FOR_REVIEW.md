@@ -1,6 +1,6 @@
 # LIMITATIONS LOG & FLAGGED-FOR-REVIEW
 
-- Generated: 2026-12-27T15:49:18.280608+00:00
+- Generated: 2026-12-27T17:57:10.826671+00:00
 
 Anything unverified is listed here, never silently dropped. Items do not block the dashboard/report publication; they block *trading claims* until resolved.
 
