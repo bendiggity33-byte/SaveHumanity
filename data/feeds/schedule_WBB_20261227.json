@@ -1,0 +1,47 @@
+{
+ "fetched_at": 1798377421.0321484,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261227",
+ "sha256": "2189eafe18617b7d8984b597df21e79aa3cbdb9325ec7d352f046ac698b45c9f",
+ "games": [
+  {
+   "game_id": "401912976",
+   "date": "2026-12-27",
+   "home": {
+    "team": "LSU Tigers",
+    "abbrev": "LSU",
+    "score": 0,
+    "linescores": [],
+    "record": "14-0"
+   },
+   "away": {
+    "team": "Alcorn State Lady Braves",
+    "abbrev": "ALCN",
+    "score": 0,
+    "linescores": [],
+    "record": "3-7"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Alcorn State Lady Braves at LSU Tigers"
+  },
+  {
+   "game_id": "401923422",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Ole Miss Rebels",
+    "abbrev": "MISS",
+    "score": 0,
+    "linescores": [],
+    "record": "11-2"
+   },
+   "away": {
+    "team": "Mississippi Valley State Devilettes",
+    "abbrev": "MVSU",
+    "score": 0,
+    "linescores": [],
+    "record": "0-13"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Mississippi Valley State Devilettes at Ole Miss Rebels"
+  }
+ ]
+}

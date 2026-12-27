@@ -1,0 +1,87 @@
+{
+ "fetched_at": 1798377420.8411977,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261227",
+ "sha256": "d99aa40e5d40c5ebe967c723e365a3452eef0b6326b89b2e3af5915122c2245b",
+ "games": [
+  {
+   "game_id": "401925784",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Duquesne Dukes",
+    "abbrev": "DUQ",
+    "score": 0,
+    "linescores": [],
+    "record": "8-5"
+   },
+   "away": {
+    "team": "Cleary University Cougars",
+    "abbrev": "CLRY",
+    "score": 0,
+    "linescores": [],
+    "record": ""
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Cleary University Cougars at Duquesne Dukes"
+  },
+  {
+   "game_id": "401911260",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Saint Louis Billikens",
+    "abbrev": "SLU",
+    "score": 0,
+    "linescores": [],
+    "record": "9-4"
+   },
+   "away": {
+    "team": "Missouri Baptist Spartans",
+    "abbrev": "MOBU",
+    "score": 0,
+    "linescores": [],
+    "record": ""
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Missouri Baptist Spartans at Saint Louis Billikens"
+  },
+  {
+   "game_id": "401928799",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Sam Houston Bearkats",
+    "abbrev": "SHSU",
+    "score": 0,
+    "linescores": [],
+    "record": "7-6"
+   },
+   "away": {
+    "team": "Our Lady of the Lake Saints",
+    "abbrev": "OLLU",
+    "score": 0,
+    "linescores": [],
+    "record": ""
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Our Lady of the Lake Saints at Sam Houston Bearkats"
+  },
+  {
+   "game_id": "401920083",
+   "date": "2026-12-27",
+   "home": {
+    "team": "George Mason Patriots",
+    "abbrev": "GMU",
+    "score": 0,
+    "linescores": [],
+    "record": "11-2"
+   },
+   "away": {
+    "team": "McDaniel Green Terror",
+    "abbrev": "MCD",
+    "score": 0,
+    "linescores": [],
+    "record": ""
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "McDaniel Green Terror at George Mason Patriots"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798290894.8927975,
+ "fetched_at": 1798377419.733209,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261226",
- "sha256": "48a7dc837c90480f94d531d9dea27c8cff8fa275d7f148c9bb76d8d39ff11331",
+ "sha256": "b29d0d04535aaffe8fc8a5cce469d872b0fd9ff24eb1ea8c3c3677457a7bfd3c",
  "games": [
   {
    "game_id": "401873145",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Indianapolis Colts",
     "abbrev": "IND",
-    "score": 0,
-    "linescores": [],
-    "record": "4-10"
+    "score": 23,
+    "linescores": [
+     6.0,
+     10.0,
+     0.0,
+     7.0
+    ],
+    "record": "4-11"
    },
    "away": {
     "team": "Cincinnati Bengals",
     "abbrev": "CIN",
-    "score": 0,
-    "linescores": [],
-    "record": "9-5"
+    "score": 41,
+    "linescores": [
+     7.0,
+     13.0,
+     14.0,
+     7.0
+    ],
+    "record": "10-5"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Cincinnati Bengals at Indianapolis Colts"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Minnesota Vikings",
     "abbrev": "MIN",
-    "score": 0,
-    "linescores": [],
-    "record": "10-4"
+    "score": 10,
+    "linescores": [
+     7.0,
+     3.0,
+     0.0,
+     0.0
+    ],
+    "record": "10-5"
    },
    "away": {
     "team": "Washington Commanders",
     "abbrev": "WSH",
-    "score": 0,
-    "linescores": [],
-    "record": "6-7-1"
+    "score": 17,
+    "linescores": [
+     0.0,
+     3.0,
+     7.0,
+     7.0
+    ],
+    "record": "7-7-1"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Washington Commanders at Minnesota Vikings"
   }
  ]
