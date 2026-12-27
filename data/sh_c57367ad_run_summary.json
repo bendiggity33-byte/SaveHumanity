@@ -1,15 +1,15 @@
 {
   "session": "sh_c57367ad",
-  "generated_at": "2026-12-27T07:39:45Z",
+  "generated_at": "2026-12-27T13:15:28Z",
   "auth": {
-    "checked_at": "2026-12-27T07:39:40Z",
+    "checked_at": "2026-12-27T13:15:25Z",
     "venue": "Kalshi DEMO",
     "mode": "read_only_auth_check",
     "credentials_present": true,
     "public_probe": {
       "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1",
       "http_status": 200,
-      "body_preview": "{\"cursor\":\"CgwIpoHD2QYQsLGj8gISLEtYTVZFT05FTUlTUy1TMjAyNjZBRlZXUkNZUElHTDJPWVMtNVVSSjdFTFdH\",\"markets\":[{\"allowed_leg_misses\":2,\"can_close_early\":true,\"close_time\":\"2027-01-02T21:00:00Z\",\"created_time\":\"2026-12-27T07:39:18.776526Z\",\"custom_strike\":{\"Associated Events\":\"KXNBAGAME-26DEC31DENMIN,KXNCAA"
+      "body_preview": "{\"cursor\":\"CgwIxJ7E2QYQqK2ZqQMSLEtYTVZFT05FTUlTUy1TMjAyNlVTWloyWlVBWVlaS0NXWVYtWk5OUjdUTVZJ\",\"markets\":[{\"allowed_leg_misses\":1,\"can_close_early\":true,\"close_time\":\"2027-01-05T03:00:00Z\",\"created_time\":\"2026-12-27T13:14:44.891705Z\",\"custom_strike\":{\"Associated Events\":\"KXEUROCUPGAME-26DEC301330ROMBO"
     },
     "signed_check": {
       "ok": false,
@@ -3411,8 +3411,8 @@
   ],
   "ledger": {
     "ok": true,
-    "entries": 40,
-    "head": "306fd36963c6175edd90670f57f007ecf1c89bcb3b50cacfbf2d1efb85e43b4c"
+    "entries": 46,
+    "head": "d6484d708f4e253bf987ef0ea4ef26671903d3bd8c5324442a4b71e8b10f95b9"
   },
   "open_questions": [
     "Does the momentum sharp-move replay (n=8145, mean PnL/contract $-0.1597) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?",
