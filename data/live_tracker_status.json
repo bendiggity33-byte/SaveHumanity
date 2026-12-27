@@ -1,17 +1,18 @@
 {
   "status": "ok",
-  "snapshots": 1,
-  "connects": 1,
-  "last_error": "",
+  "snapshots": 2,
+  "connects": 2,
+  "last_error": "ConnectionClosed: received 1000 (OK); then sent 1000 (OK)",
   "msg_types": {
-    "subscribed": 1,
-    "ticker": 1
+    "subscribed": 2,
+    "unsubscribed": 1,
+    "ticker": 2
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b9a6-7e9a-790c-9786-57bc9e2a487c\", \"market_ticker\": \"KXMVECROSSCATEGORY-S2026UBLUACAFRERIR3W4-2C3T4DI3O\", \"price_dollars\": \"0.4300\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"180.00\", \"open_interest_fp\": \"180.00\", \"dollar_volume\": 90, \"dollar_open_interest\": 90, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"0.00\"",
-  "markets": 44,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2b9c6-99b0-71c3-9414-59470a9bd45a\", \"market_ticker\": \"KXMVEONEMISS-S2026M4WABNN4XCVBCGUH-Q26FGSVZD\", \"price_dollars\": \"0.4600\", \"yes_bid_dollars\": \"0.0000\", \"yes_ask_dollars\": \"0.9900\", \"volume_fp\": \"344.00\", \"open_interest_fp\": \"344.00\", \"dollar_volume\": 172, \"dollar_open_interest\": 172, \"yes_bid_size_fp\": \"0.00\", \"yes_ask_size_fp\": \"1.00\", \"l",
+  "markets": 45,
   "jumps": 10,
-  "ts_utc": "2026-12-27T22:57:14Z"
+  "ts_utc": "2026-12-27T23:26:46Z"
 }
