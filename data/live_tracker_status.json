@@ -1,11 +1,10 @@
 {
   "status": "ok",
   "snapshots": 0,
-  "connects": 2,
-  "last_error": "ConnectionClosed: received 1000 (OK); then sent 1000 (OK)",
+  "connects": 1,
+  "last_error": "",
   "msg_types": {
-    "subscribed": 2,
-    "unsubscribed": 1
+    "subscribed": 1
   },
   "server_error": "",
   "tickers_subscribed": 50,
@@ -13,5 +12,5 @@
   "sample_ticker_frame": "",
   "markets": 43,
   "jumps": 10,
-  "ts_utc": "2026-12-27T21:50:45Z"
+  "ts_utc": "2026-12-27T22:24:48Z"
 }
