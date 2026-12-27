@@ -1,9 +1,9 @@
 {
-  "generated_at": 1798407111.3915625,
+  "generated_at": 1798409021.3427856,
   "evaluations": [
     {
       "event_id": "ESPN-401910197",
-      "evaluated_at": 1798407110.491431,
+      "evaluated_at": 1798409020.9608037,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -20,13 +20,13 @@
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.1774 A=0.677 B=0.855",
+          "evidence": "disagreement=0.1800 A=0.677 B=0.857",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=-0.0260 min_edge=0.03",
+          "evidence": "EV=-0.0295 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -50,13 +50,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=42197 min=25; price=$0.78 floor=$0.05",
+          "evidence": "book depth=48461 min=25; price=$0.79 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": false,
-          "evidence": "reward:risk=0.28 min=1.0",
+          "evidence": "reward:risk=0.27 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -72,20 +72,20 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.177, EV=-0.026, luck_z=+1.55",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.180, EV=-0.030, luck_z=+1.55",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
       "yes_team": "MIA",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.766,
-      "model_prob_home": 0.766,
-      "market_price": 0.78,
-      "expected_value": -0.026
+      "model_prob": 0.7673,
+      "model_prob_home": 0.7673,
+      "market_price": 0.785,
+      "expected_value": -0.0295
     },
     {
       "event_id": "ESPN-401910200",
-      "evaluated_at": 1798407110.503119,
+      "evaluated_at": 1798409020.9725442,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -102,13 +102,13 @@
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.2224 A=0.520 B=0.298",
+          "evidence": "disagreement=0.2276 A=0.520 B=0.293",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": false,
-          "evidence": "EV=0.0037 min_edge=0.03",
+          "evidence": "EV=-0.0036 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -132,13 +132,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=765 min=25; price=$0.57 floor=$0.05",
+          "evidence": "book depth=765 min=25; price=$0.58 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": false,
-          "evidence": "reward:risk=0.75 min=1.0",
+          "evidence": "reward:risk=0.72 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -154,20 +154,20 @@
       "threshold": 0.75,
       "trade_allowed": false,
       "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.222, EV=+0.004, luck_z=-0.75",
+      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.228, EV=-0.004, luck_z=-0.75",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC27UTASAC-UTA",
       "yes_team": "UTAH",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.5908,
-      "model_prob_home": 0.4092,
-      "market_price": 0.57,
-      "expected_value": 0.0037
+      "model_prob": 0.5934,
+      "model_prob_home": 0.4066,
+      "market_price": 0.58,
+      "expected_value": -0.0036
     },
     {
       "event_id": "ESPN-401910199",
-      "evaluated_at": 1798407110.5145555,
+      "evaluated_at": 1798409020.984063,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -249,7 +249,7 @@
     },
     {
       "event_id": "ESPN-401910195",
-      "evaluated_at": 1798407110.5259538,
+      "evaluated_at": 1798409020.9967408,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -260,19 +260,19 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0061 n=6000",
+          "evidence": "SE=0.0060 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.1726 A=0.719 B=0.891",
+          "evidence": "disagreement=0.1830 A=0.719 B=0.902",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0727 min_edge=0.03",
+          "evidence": "EV=0.0886 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -296,13 +296,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=1020675 min=25; price=$0.12 floor=$0.05",
+          "evidence": "book depth=1048692 min=25; price=$0.10 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=7.70 min=1.0",
+          "evidence": "reward:risk=9.53 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -318,20 +318,20 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.173, EV=+0.073, luck_z=-0.59",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.183, EV=+0.089, luck_z=-0.59",
       "league": "NBA",
       "event_type": "sports_full_game",
       "market_ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
       "yes_team": "OKC",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.1949,
-      "model_prob_home": 0.8051,
-      "market_price": 0.115,
-      "expected_value": 0.0727
+      "model_prob": 0.1897,
+      "model_prob_home": 0.8103,
+      "market_price": 0.095,
+      "expected_value": 0.0886
     },
     {
       "event_id": "ESPN-401873149",
-      "evaluated_at": 1798407110.537685,
+      "evaluated_at": 1798409021.0084994,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -348,19 +348,19 @@
         {
           "gate": "estimator_agreement",
           "passed": true,
-          "evidence": "disagreement=0.0682 A=0.563 B=0.495",
+          "evidence": "disagreement=0.0020 A=0.574 B=0.576",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.3699 min_edge=0.03",
+          "evidence": "EV=0.4143 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
           "gate": "luck_band",
           "passed": true,
-          "evidence": "luck_z=0.73 band=|z|<2.0",
+          "evidence": "luck_z=0.49 band=|z|<2.0",
           "reasoning": "Refuse strategies leaning on a team outside the noise band."
         },
         {
@@ -377,14 +377,14 @@
         },
         {
           "gate": "market_liquidity",
-          "passed": true,
-          "evidence": "book depth=1474190 min=25; price=$0.10 floor=$0.05",
+          "passed": false,
+          "evidence": "book depth=1477460 min=25; price=$0.01 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=9.53 min=1.0",
+          "evidence": "reward:risk=99.00 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -394,26 +394,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 10,
+      "passed_count": 9,
       "total_gates": 10,
-      "pass_fraction": 1.0,
+      "pass_fraction": 0.9,
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "10/10 gates passed (100% vs required 75%); disagreement=0.068, EV=+0.370, luck_z=+0.73",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.002, EV=+0.414, luck_z=+0.49",
       "league": "NFL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27CLEBAL-CLE",
       "yes_team": "CLE",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.471,
-      "model_prob_home": 0.529,
-      "market_price": 0.095,
-      "expected_value": 0.3699
+      "model_prob": 0.425,
+      "model_prob_home": 0.575,
+      "market_price": 0.01,
+      "expected_value": 0.4143
     },
     {
       "event_id": "ESPN-401873152",
-      "evaluated_at": 1798407110.5493138,
+      "evaluated_at": 1798409021.0203989,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -424,19 +424,19 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0062 n=6000",
+          "evidence": "SE=0.0063 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.0813 A=0.653 B=0.735",
+          "evidence": "disagreement=0.1775 A=0.653 B=0.831",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
-          "passed": false,
-          "evidence": "EV=-0.1006 min_edge=0.03",
+          "passed": true,
+          "evidence": "EV=0.0415 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -460,13 +460,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=81389 min=25; price=$0.39 floor=$0.05",
+          "evidence": "book depth=107872 min=25; price=$0.20 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=1.56 min=1.0",
+          "evidence": "reward:risk=3.88 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -476,26 +476,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 8,
+      "passed_count": 9,
       "total_gates": 10,
-      "pass_fraction": 0.8,
+      "pass_fraction": 0.9,
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.081, EV=-0.101, luck_z=-0.63",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.177, EV=+0.042, luck_z=-0.63",
       "league": "NFL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27TENLV-TEN",
       "yes_team": "TEN",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.306,
-      "model_prob_home": 0.694,
-      "market_price": 0.39,
-      "expected_value": -0.1006
+      "model_prob": 0.2579,
+      "model_prob_home": 0.7421,
+      "market_price": 0.205,
+      "expected_value": 0.0415
     },
     {
       "event_id": "ESPN-401873153",
-      "evaluated_at": 1798407110.5608888,
+      "evaluated_at": 1798409021.032155,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -512,13 +512,13 @@
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.3430 A=0.562 B=0.219",
+          "evidence": "disagreement=0.2832 A=0.562 B=0.279",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
-          "passed": false,
-          "evidence": "EV=-0.0271 min_edge=0.03",
+          "passed": true,
+          "evidence": "EV=0.0570 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -542,13 +542,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=3121813 min=25; price=$0.62 floor=$0.05",
+          "evidence": "book depth=3146665 min=25; price=$0.51 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": false,
-          "evidence": "reward:risk=0.61 min=1.0",
+          "evidence": "reward:risk=0.98 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -558,26 +558,26 @@
           "reasoning": "Strategy must be pre-registered and its pick hash published before tip."
         }
       ],
-      "passed_count": 7,
+      "passed_count": 8,
       "total_gates": 10,
-      "pass_fraction": 0.7,
+      "pass_fraction": 0.8,
       "threshold": 0.75,
-      "trade_allowed": false,
-      "decision": "NO_TRADE",
-      "decision_reasoning": "7/10 gates passed (70% vs required 75%); disagreement=0.343, EV=-0.027, luck_z=+1.32",
+      "trade_allowed": true,
+      "decision": "TRADE",
+      "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.283, EV=+0.057, luck_z=+1.32",
       "league": "NFL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNFLGAME-26DEC27SFKC-SF",
       "yes_team": "SF",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.6094,
-      "model_prob_home": 0.3906,
-      "market_price": 0.62,
-      "expected_value": -0.0271
+      "model_prob": 0.5795,
+      "model_prob_home": 0.4205,
+      "market_price": 0.505,
+      "expected_value": 0.057
     },
     {
       "event_id": "ESPN-401874320",
-      "evaluated_at": 1798407110.5722682,
+      "evaluated_at": 1798409021.04354,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -588,7 +588,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0054 n=6000",
+          "evidence": "SE=0.0055 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -659,7 +659,7 @@
     },
     {
       "event_id": "ESPN-401874342",
-      "evaluated_at": 1798407110.5835342,
+      "evaluated_at": 1798409021.0549424,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -706,7 +706,7 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=3263532 min=25; price=$0.86 floor=$0.05",
+          "evidence": "book depth=3268670 min=25; price=$0.86 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
@@ -741,7 +741,7 @@
     },
     {
       "event_id": "ESPN-401915453",
-      "evaluated_at": 1798407110.5950885,
+      "evaluated_at": 1798409021.066768,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -758,13 +758,13 @@
         {
           "gate": "estimator_agreement",
           "passed": true,
-          "evidence": "disagreement=0.0011 A=0.587 B=0.588",
+          "evidence": "disagreement=0.0453 A=0.587 B=0.633",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0667 min_edge=0.03",
+          "evidence": "EV=0.1321 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -788,13 +788,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=86 min=25; price=$0.33 floor=$0.05",
+          "evidence": "book depth=108 min=25; price=$0.24 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=2.03 min=1.0",
+          "evidence": "reward:risk=3.08 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -810,20 +810,20 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "10/10 gates passed (100% vs required 75%); disagreement=0.001, EV=+0.067, luck_z=+1.13",
+      "decision_reasoning": "10/10 gates passed (100% vs required 75%); disagreement=0.045, EV=+0.132, luck_z=+1.13",
       "league": "NCAA_FOOTBALL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
       "yes_team": "DUKE",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.4121,
-      "model_prob_home": 0.5879,
-      "market_price": 0.33,
-      "expected_value": 0.0667
+      "model_prob": 0.39,
+      "model_prob_home": 0.61,
+      "market_price": 0.245,
+      "expected_value": 0.1321
     },
     {
       "event_id": "ESPN-401874423",
-      "evaluated_at": 1798407110.606639,
+      "evaluated_at": 1798409021.0787275,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -840,13 +840,13 @@
         {
           "gate": "estimator_agreement",
           "passed": false,
-          "evidence": "disagreement=0.0937 A=0.552 B=0.458",
+          "evidence": "disagreement=0.1015 A=0.552 B=0.451",
           "reasoning": "Two independent estimators must agree; disagreement is the headline confidence signal."
         },
         {
           "gate": "expected_value_edge",
           "passed": true,
-          "evidence": "EV=0.0682 min_edge=0.03",
+          "evidence": "EV=0.0795 min_edge=0.03",
           "reasoning": "Expected value after fees must clear the minimum edge."
         },
         {
@@ -870,13 +870,13 @@
         {
           "gate": "market_liquidity",
           "passed": true,
-          "evidence": "book depth=2383 min=25; price=$0.42 floor=$0.05",
+          "evidence": "book depth=7197 min=25; price=$0.41 floor=$0.05",
           "reasoning": "Market must have enough liquidity to enter/exit without slippage."
         },
         {
           "gate": "risk_reward",
           "passed": true,
-          "evidence": "reward:risk=1.38 min=1.0",
+          "evidence": "reward:risk=1.47 min=1.0",
           "reasoning": "Measured risk-reward must meet the minimum."
         },
         {
@@ -892,20 +892,20 @@
       "threshold": 0.75,
       "trade_allowed": true,
       "decision": "TRADE",
-      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.094, EV=+0.068, luck_z=+1.67",
+      "decision_reasoning": "9/10 gates passed (90% vs required 75%); disagreement=0.102, EV=+0.079, luck_z=+1.67",
       "league": "NCAA_FOOTBALL",
       "event_type": "sports_full_game",
       "market_ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
       "yes_team": "VT",
       "live_source": "kalshi_demo+espn",
-      "model_prob": 0.5053,
-      "model_prob_home": 0.5053,
-      "market_price": 0.42,
-      "expected_value": 0.0682
+      "model_prob": 0.5014,
+      "model_prob_home": 0.5014,
+      "market_price": 0.405,
+      "expected_value": 0.0795
     },
     {
       "event_id": "ESPN-401874427",
-      "evaluated_at": 1798407110.6181397,
+      "evaluated_at": 1798409021.0902922,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -987,7 +987,7 @@
     },
     {
       "event_id": "ESPN-401874425",
-      "evaluated_at": 1798407110.6296403,
+      "evaluated_at": 1798409021.1019998,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -998,7 +998,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0063 n=6000",
+          "evidence": "SE=0.0064 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1069,7 +1069,7 @@
     },
     {
       "event_id": "ESPN-401874428",
-      "evaluated_at": 1798407110.6412182,
+      "evaluated_at": 1798409021.113642,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1080,7 +1080,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0064 n=6000",
+          "evidence": "SE=0.0063 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1151,7 +1151,7 @@
     },
     {
       "event_id": "ESPN-401874429",
-      "evaluated_at": 1798407110.6527762,
+      "evaluated_at": 1798409021.125424,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1233,7 +1233,7 @@
     },
     {
       "event_id": "ESPN-401874430",
-      "evaluated_at": 1798407110.664653,
+      "evaluated_at": 1798409021.1370943,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1315,7 +1315,7 @@
     },
     {
       "event_id": "ESPN-401874396",
-      "evaluated_at": 1798407110.676291,
+      "evaluated_at": 1798409021.1486433,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1326,7 +1326,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0062 n=6000",
+          "evidence": "SE=0.0061 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1397,7 +1397,7 @@
     },
     {
       "event_id": "ESPN-401923399",
-      "evaluated_at": 1798407110.688009,
+      "evaluated_at": 1798409021.1603506,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1408,7 +1408,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0058 n=6000",
+          "evidence": "SE=0.0059 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1479,7 +1479,7 @@
     },
     {
       "event_id": "ESPN-401874433",
-      "evaluated_at": 1798407110.699591,
+      "evaluated_at": 1798409021.1718178,
       "gates": [
         {
           "gate": "data_freshness_provenance",

@@ -1,28 +1,28 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798407018.584379,
-  "finished_at": 1798407111.4036927,
+  "started_at": 1798408931.0236995,
+  "finished_at": 1798409021.3504477,
   "games_evaluated": 19,
   "trades_placed_this_run": 0,
   "trades_total": 21,
-  "trades_settled": 10,
-  "realized_pnl_usd": -11.37,
-  "gates_passed_avg": 7.42,
+  "trades_settled": 11,
+  "realized_pnl_usd": -13.74,
+  "gates_passed_avg": 7.47,
   "jumps_detected": 20,
   "parlay_legs": 2,
   "suggestions": 2,
   "ledger_ok": true,
-  "ledger_records": 52,
+  "ledger_records": 53,
   "auth_check": {
     "authenticated": true,
     "simulated": false,
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3066871,
+        "balance": 3066145,
         "balance_breakdown": [
           {
-            "balance": "30531.4792",
+            "balance": "30524.2192",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "30668.7185",
-        "portfolio_value": 312077,
-        "portfolio_value_dollars": "3120.7788",
-        "updated_ts": 1798407099
+        "balance_dollars": "30661.4585",
+        "portfolio_value": 303491,
+        "portfolio_value_dollars": "3034.9130",
+        "updated_ts": 1798409011
       }
     },
     "positions": {
@@ -54,20 +54,20 @@
         "cursor": "",
         "event_positions": [
           {
+            "event_exposure_dollars": "9.570000",
+            "event_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ",
+            "fees_paid_dollars": "0.000000",
+            "realized_pnl_dollars": "0.000000",
+            "total_cost_dollars": "9.570000",
+            "total_cost_shares_fp": "29.00"
+          },
+          {
             "event_exposure_dollars": "23.420000",
             "event_ticker": "KXNFLGAME-26DEC27SFKC",
             "fees_paid_dollars": "0.851700",
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "23.420000",
             "total_cost_shares_fp": "51.00"
-          },
-          {
-            "event_exposure_dollars": "2.310000",
-            "event_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ",
-            "fees_paid_dollars": "0.000000",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "2.310000",
-            "total_cost_shares_fp": "7.00"
           },
           {
             "event_exposure_dollars": "2.320000",
@@ -809,6 +809,17 @@
         "market_positions": [
           {
             "exchange_index": 0,
+            "fees_paid_dollars": "0.000000",
+            "last_updated_ts": "2026-12-27T21:57:57.16958Z",
+            "market_exposure_dollars": "9.570000",
+            "netting_enabled": false,
+            "position_fp": "29.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
+            "total_traded_dollars": "9.570000"
+          },
+          {
+            "exchange_index": 0,
             "fees_paid_dollars": "0.566300",
             "last_updated_ts": "2026-12-25T18:28:35.703309Z",
             "market_exposure_dollars": "13.260000",
@@ -828,17 +839,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNFLGAME-26DEC27SFKC-SF",
             "total_traded_dollars": "10.160000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.000000",
-            "last_updated_ts": "2026-12-27T20:22:49.928147Z",
-            "market_exposure_dollars": "2.310000",
-            "netting_enabled": false,
-            "position_fp": "7.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
-            "total_traded_dollars": "2.310000"
           },
           {
             "exchange_index": 0,
@@ -2306,9 +2306,9 @@
         ]
       }
     },
-    "checked_at": 1798407099.8419566
+    "checked_at": 1798409012.0946925
   },
-  "limitations_logged": 12,
+  "limitations_logged": 13,
   "time_price_events": 19,
   "backtest_games": 26,
   "backtest_trades": 12,
