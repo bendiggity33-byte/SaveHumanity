@@ -1,42 +1,42 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_c57367ad
 
-Generated 2026-12-27T13:15:28Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
+Generated 2026-12-27T19:06:59Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
 
 ## Executive summary
 - Auth check: `PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders`
-- Price/time archive: 240284 rows, 7825 tickers, 13053 sharp moves (|Δ| >= $0.10).
-- Research-replay trades: 32658; sports simulation evaluations: 4 (0 passed session rule — seed provenance blocks live betting by design).
-- Ledger entries: 46, chain VERIFIED.
+- Price/time archive: 316479 rows, 10524 tickers, 17424 sharp moves (|Δ| >= $0.10).
+- Research-replay trades: 45010; sports simulation evaluations: 4 (0 passed session rule — seed provenance blocks live betting by design).
+- Ledger entries: 52, chain VERIFIED.
 
 ## Rankings by event type
 | Event type | n | Settled n | Win rate | PnL total | ROI on stake |
 |---|---|---|---|---|---|
-| Commodities | 124 | 0 | None | -1.1348 | -0.0157 |
+| Commodities | 136 | 0 | None | -1.218 | -0.0164 |
 | Cricket | 24 | 0 | None | -0.1508 | -0.0125 |
-| Crypto | 750 | 0 | None | -6.2816 | -0.014 |
-| Economics | 8 | 0 | None | -0.1008 | -0.0403 |
-| Elections/Politics | 316 | 0 | None | -3.0028 | -0.0371 |
+| Crypto | 898 | 0 | None | -8.1344 | -0.0161 |
+| Economics | 12 | 0 | None | -0.1656 | -0.0329 |
+| Elections/Politics | 364 | 0 | None | -3.4824 | -0.0371 |
 | Finance | 148 | 0 | None | -2.0308 | -0.0242 |
-| Intl Basketball | 56 | 0 | None | -0.7796 | -0.0226 |
+| Intl Basketball | 300 | 0 | None | -4.3872 | -0.0284 |
 | Mentions | 8 | 0 | None | -0.092 | -0.0146 |
-| NBA | 22360 | 0 | None | -303.996 | -0.0296 |
-| NCAA Football | 96 | 0 | None | -1.3644 | -0.0362 |
-| NFL | 7340 | 0 | None | -86.5484 | -0.035 |
-| Other | 564 | 0 | None | -6.8236 | -0.0274 |
-| Perps/Futures | 8 | 0 | None | -0.0816 | -0.0125 |
-| Soccer | 416 | 0 | None | -4.456 | -0.0317 |
-| Tennis | 24 | 0 | None | -0.23 | -0.0201 |
-| Weather | 416 | 0 | None | -3.1146 | -0.0128 |
+| NBA | 33058 | 0 | None | -454.0682 | -0.0297 |
+| NCAA Football | 100 | 0 | None | -1.3764 | -0.0363 |
+| NFL | 7740 | 0 | None | -91.552 | -0.035 |
+| Other | 876 | 0 | None | -10.8696 | -0.0276 |
+| Perps/Futures | 20 | 0 | None | -0.2656 | -0.0193 |
+| Soccer | 500 | 0 | None | -5.2588 | -0.0301 |
+| Tennis | 168 | 0 | None | -2.416 | -0.0318 |
+| Weather | 658 | 0 | None | -5.7482 | -0.0171 |
 
 ## Rankings by strategy (best performing signals only)
 | Strategy | n | Settled n | Win rate | Mean PnL/contract | PnL total | ROI |
 |---|---|---|---|---|---|---|
-| sharp_momentum_h20 | 8145 | 0 | None | -0.1461 | -1189.7349 | -0.3365 |
-| sharp_momentum_h5 | 8145 | 0 | None | -0.1597 | -1300.4909 | -0.3678 |
-| sharp_momentum_h5_quoted | 39 | 0 | None | -0.0978 | -3.8141 | -0.3163 |
-| sharp_reversion_h20 | 8145 | 0 | None | 0.1203 | 980.0351 | 0.2772 |
-| sharp_reversion_h5 | 8145 | 0 | None | 0.1339 | 1090.7911 | 0.3085 |
-| sharp_reversion_h5_quoted | 39 | 0 | None | 0.0776 | 3.0259 | 0.2509 |
+| sharp_momentum_h20 | 11216 | 0 | None | -0.1524 | -1709.0427 | -0.3447 |
+| sharp_momentum_h5 | 11216 | 0 | None | -0.1687 | -1892.6247 | -0.3817 |
+| sharp_momentum_h5_quoted | 73 | 0 | None | -0.0656 | -4.7886 | -0.1963 |
+| sharp_reversion_h20 | 11216 | 0 | None | 0.1261 | 1414.1883 | 0.2852 |
+| sharp_reversion_h5 | 11216 | 0 | None | 0.1425 | 1597.7703 | 0.3223 |
+| sharp_reversion_h5_quoted | 73 | 0 | None | 0.045 | 3.2814 | 0.1345 |
 
 ## Every sports-simulation evaluation (entry reasoning + gates)
 ### KXNRA-SEED-AUREMP-AUR — Empire Statesmen @ Aurora Aces (scheduled)
@@ -106,52 +106,61 @@ Walk-forward, no lookahead: enter at the post-jump observation, exit mark-to-mar
 | sharp_momentum_h5 | KXNBA-27-LAL | NO | $0.06 (6¢) | $0.05 (5¢) | $+0.0014 | Momentum entry after -0.45 jump to $0.06 (6¢); exit after 5 obs at $0.05 (5¢); PnL/contract $+0.0014 net of fee approx. |
 | sharp_momentum_h5 | KXNBA-27-HOU | YES | $0.49 (50¢) | $0.06 (6¢) | $-0.4525 | Momentum entry after +0.43 jump to $0.49 (50¢); exit after 5 obs at $0.06 (6¢); PnL/contract $-0.4525 net of fee approx. |
 
-_…plus 32618 more replay trades in the machine-readable run summary (`data/sh_c57367ad_trades.jsonl`)._
+_…plus 44970 more replay trades in the machine-readable run summary (`data/sh_c57367ad_trades.jsonl`)._
 
 ## Gate ablation (settled sports paper bets)
 _No settled sports bets in this run; ablation appears once finals settle._
 
 ## Market calibration on resolved tickers (last price vs realized)
-Joined 39 of 66 resolutions to archive tickers.
+Joined 152 of 185 resolutions to archive tickers.
 | Last-price bucket | n | Mean last price | Empirical YES rate |
 |---|---|---|---|
-| 0.0-0.1 | 16 | 0.0057 | 0.0 |
-| 0.1-0.2 | 1 | 0.19 | 0.0 |
-| 0.2-0.3 | 1 | 0.27 | 0.0 |
-| 0.3-0.4 | 1 | 0.38 | 1.0 |
-| 0.6-0.7 | 1 | 0.62 | 0.0 |
-| 0.7-0.8 | 1 | 0.73 | 1.0 |
+| 0.0-0.1 | 29 | 0.0218 | 0.0 |
+| 0.1-0.2 | 12 | 0.1342 | 0.0 |
+| 0.2-0.3 | 7 | 0.2321 | 0.1429 |
+| 0.3-0.4 | 4 | 0.3563 | 0.75 |
+| 0.4-0.5 | 4 | 0.4313 | 0.0 |
+| 0.5-0.6 | 7 | 0.5286 | 0.4286 |
+| 0.6-0.7 | 5 | 0.643 | 0.4 |
+| 0.7-0.8 | 5 | 0.761 | 0.8 |
 | 0.8-0.9 | 1 | 0.815 | 1.0 |
-| 0.9-1.0 | 17 | 0.9976 | 0.5882 |
+| 0.9-1.0 | 78 | 0.9986 | 0.141 |
 
 ## Time vs price relationships
 | Category | Tickers | Obs | Sharp moves | Mean |step| | Median gap (s) |
 |---|---|---|---|---|---|
-| Commodities | 96 | 2170 | 33 | 0.0205 | 2472.0 |
-| Cricket | 8 | 225 | 6 | 0.0139 | 1.0 |
-| Crypto | 312 | 9776 | 213 | 0.0568 | 3.0 |
-| Economics | 49 | 560 | 3 | 0.01 | 1759.0 |
-| Elections/Politics | 146 | 21301 | 80 | 0.0034 | 1.0 |
-| Esports | 556 | 15670 | 0 | 0.0002 | 1.0 |
-| Finance | 43 | 198 | 51 | 0.128 | 3.0 |
-| Intl Basketball | 91 | 2011 | 18 | 0.0211 | 1.0 |
+| Commodities | 104 | 3029 | 37 | 0.0266 | 3313.5 |
+| Cricket | 10 | 297 | 6 | 0.0121 | 1.0 |
+| Crypto | 407 | 12866 | 257 | 0.0521 | 3.0 |
+| Economics | 72 | 1105 | 4 | 0.0075 | 1103.2 |
+| Elections/Politics | 148 | 28321 | 91 | 0.0031 | 1.0 |
+| Esports | 774 | 21785 | 0 | 0.0002 | 1.0 |
+| Finance | 56 | 246 | 51 | 0.0983 | 4.0 |
+| Intl Basketball | 139 | 2360 | 91 | 0.0427 | 1.0 |
 | Mentions | 5 | 171 | 3 | 0.0951 | 1.0 |
-| Multivariate (MVE) | 39 | 75 | 1 | 0.0472 | 1.0 |
-| NBA | 3085 | 50707 | 9574 | 0.07 | 1.0 |
-| NCAA Football | 123 | 8003 | 26 | 0.0074 | 1.0 |
-| NCAA Men's Basketball | 2 | 467 | 0 | 0.0052 | 1.0 |
-| NFL | 2025 | 56728 | 2603 | 0.037 | 1.0 |
-| NHL | 22 | 144 | 2 | 0.015 | 0.0 |
-| Other | 406 | 38329 | 192 | 0.0273 | 1.0 |
-| Perps/Futures | 9 | 79 | 2 | 0.0138 | 3.0 |
-| Politics | 2 | 30 | 0 | 0.0 | 0.5 |
-| Soccer | 449 | 16063 | 130 | 0.0104 | 1.0 |
-| Tennis | 35 | 1013 | 7 | 0.0065 | 1.0 |
-| Weather | 322 | 11787 | 109 | 0.043 | 2.0 |
+| Multivariate (MVE) | 45 | 87 | 1 | 0.0483 | 1.0 |
+| NBA | 3900 | 61948 | 13458 | 0.077 | 2.0 |
+| NCAA Football | 128 | 8563 | 26 | 0.0071 | 1.0 |
+| NCAA Men's Basketball | 29 | 1199 | 0 | 0.0028 | 1.0 |
+| NCAA Women's Basketball | 6 | 174 | 0 | 0.0 | 1.0 |
+| NFL | 2841 | 83202 | 2719 | 0.0292 | 1.0 |
+| NHL | 51 | 294 | 3 | 0.012 | 0.0 |
+| Other | 663 | 46897 | 286 | 0.0256 | 1.0 |
+| Perps/Futures | 11 | 93 | 6 | 0.0275 | 2.0 |
+| Politics | 7 | 36 | 0 | 0.0 | 0.0 |
+| Soccer | 661 | 20860 | 164 | 0.0083 | 1.0 |
+| Tennis | 56 | 1320 | 58 | 0.0633 | 1.0 |
+| Weather | 411 | 16188 | 163 | 0.0331 | 2.0 |
 
 Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manually):
 | Ticker | Time (UTC) | Δ | Before → After | News search |
 |---|---|---|---|---|
+| KXRAIN-26DEC27-STL | 15:43:03 | -0.99 | $1.00 (100¢) → $0.01 (1¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20St.%20Louis%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-STL) |
+| KXRAIN-26DEC27-SFO | 15:43:03 | -0.99 | $1.00 (100¢) → $0.01 (1¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20San%20Francisco%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-SFO) |
+| KXRAIN-26DEC27-PVD | 15:43:03 | -0.99 | $1.00 (100¢) → $0.01 (1¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Providence%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-PVD) |
+| KXRAIN-26DEC27-BOS | 15:43:03 | -0.99 | $1.00 (100¢) → $0.01 (1¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Boston%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-BOS) |
+| KXRAIN-26DEC27-SGF | 15:43:03 | -0.99 | $1.00 (100¢) → $0.01 (1¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Springfield%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-SGF) |
+| KXRAIN-26DEC27-MCI | 15:43:03 | -0.99 | $1.00 (100¢) → $0.01 (1¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Kansas%20City%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-MCI) |
 | KXRAIN-26DEC27-SGF | 15:56:34 | 0.985 | $0.01 (2¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Springfield%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-SGF) |
 | KXRAIN-26DEC27-DEN | 15:56:34 | 0.985 | $0.01 (2¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Denver%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-DEN) |
 | KXHIGHNY-26DEC26-B50.5 | 14:59:09 | -0.98 | $1.00 (100¢) → $0.02 (2¢) | [search](https://www.google.com/search?q=Will%20the%20maximum%20temperature%20be%2050-51%C2%B0%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXHIGHNY-26DEC26-B50.5) |
@@ -160,23 +169,17 @@ Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manuall
 | KXBTC-26DEC2617-B47375 | 06:07:20 | -0.98 | $1.00 (100¢) → $0.02 (2¢) | [search](https://www.google.com/search?q=Bitcoin%20price%20range%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXBTC-26DEC2617-B47375) |
 | KXRAIN-26DEC26-ORL | 14:59:09 | -0.98 | $1.00 (100¢) → $0.02 (2¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Orlando%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXRAIN-26DEC26-ORL) |
 | KXECCOMPACT-30 | 15:26:26 | -0.98 | $0.99 (99¢) → $0.01 (1¢) | [search](https://www.google.com/search?q=%20Kalshi%20KXECCOMPACT-30) |
+| KXHIGHNY-26DEC27-B50.5 | 15:43:03 | 0.98 | $0.02 (2¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20the%20maximum%20temperature%20be%2050-51%C2%B0%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXHIGHNY-26DEC27-B50.5) |
+| KXBTCY-27JAN0100-B77500 | 17:25:28 | -0.975 | $0.98 (98¢) → $0.01 (0¢) | [search](https://www.google.com/search?q=%20Kalshi%20KXBTCY-27JAN0100-B77500) |
 | KXRAIN-26DEC27-MCI | 15:56:34 | 0.975 | $0.03 (2¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Kansas%20City%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-MCI) |
+| KXBTCY-27JAN0100-B77500 | 17:25:28 | 0.97 | $0.01 (1¢) → $0.98 (98¢) | [search](https://www.google.com/search?q=%20Kalshi%20KXBTCY-27JAN0100-B77500) |
 | KXBTC-26DEC2617-B47625 | 06:07:20 | -0.97 | $1.00 (100¢) → $0.03 (3¢) | [search](https://www.google.com/search?q=Bitcoin%20price%20range%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXBTC-26DEC2617-B47625) |
+| KXRAIN-26DEC27-SLC | 15:43:03 | -0.97 | $1.00 (100¢) → $0.03 (3¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Salt%20Lake%20City%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-SLC) |
 | KXRAIN-26DEC27-SFO | 15:56:34 | 0.97 | $0.03 (3¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20San%20Francisco%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-SFO) |
 | KXRAIN-26DEC27-BOS | 15:56:34 | 0.97 | $0.03 (3¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Boston%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-BOS) |
 | KXBTC-26DEC2617-B50125 | 06:07:20 | -0.96 | $1.00 (100¢) → $0.04 (4¢) | [search](https://www.google.com/search?q=Bitcoin%20price%20range%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXBTC-26DEC2617-B50125) |
 | KXBTC-26DEC2617-B47875 | 06:07:20 | -0.96 | $1.00 (100¢) → $0.04 (4¢) | [search](https://www.google.com/search?q=Bitcoin%20price%20range%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXBTC-26DEC2617-B47875) |
 | KXWTI-26DEC2818-T81.49 | 02:00:10 | -0.96 | $0.98 (98¢) → $0.02 (2¢) | [search](https://www.google.com/search?q=Will%20the%20WTI%20crude%20oil%20settlement%20price%20be%20above%2081.49%20USD/Bbl%20on%20Dec%2028%2C%202026%3F%20Kalshi%20KXWTI-26DEC2818-T81.49) |
-| KXRAIN-26DEC27-PVD | 15:56:34 | 0.96 | $0.04 (4¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Providence%20on%20Dec%2027%2C%202026%3F%20Kalshi%20KXRAIN-26DEC27-PVD) |
-| KXWTI-26DEC2918-T79.99 | 03:21:55 | -0.95 | $0.98 (98¢) → $0.03 (3¢) | [search](https://www.google.com/search?q=Will%20the%20WTI%20crude%20oil%20settlement%20price%20be%20above%2079.99%20USD/Bbl%20on%20Dec%2029%2C%202026%3F%20Kalshi%20KXWTI-26DEC2918-T79.99) |
-| KXBTCY-27JAN0100-B72500 | 16:25:08 | -0.945 | $0.95 (95¢) → $0.01 (0¢) | [search](https://www.google.com/search?q=%20Kalshi%20KXBTCY-27JAN0100-B72500) |
-| KXBTC-26DEC2617-B49875 | 06:07:20 | -0.94 | $1.00 (100¢) → $0.06 (6¢) | [search](https://www.google.com/search?q=Bitcoin%20price%20range%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXBTC-26DEC2617-B49875) |
-| KXHIGHNY-26DEC25-T51 | 01:59:44 | 0.94 | $0.06 (6¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20the%20maximum%20temperature%20be%20%3C51%C2%B0%20on%20Dec%2025%2C%202026%3F%20Kalshi%20KXHIGHNY-26DEC25-T51) |
-| KXBTCY-27JAN0100-B72500 | 16:25:07 | 0.94 | $0.01 (1¢) → $0.95 (95¢) | [search](https://www.google.com/search?q=%20Kalshi%20KXBTCY-27JAN0100-B72500) |
-| KXRAIN-26DEC25-SLC | 06:07:20 | 0.935 | $0.07 (6¢) → $1.00 (100¢) | [search](https://www.google.com/search?q=Will%20it%20rain%20in%20Salt%20Lake%20City%20on%20Dec%2025%2C%202026%3F%20Kalshi%20KXRAIN-26DEC25-SLC) |
-| KXBTC-26DEC2617-B42875 | 15:26:27 | -0.935 | $1.00 (100¢) → $0.07 (6¢) | [search](https://www.google.com/search?q=Bitcoin%20price%20range%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXBTC-26DEC2617-B42875) |
-| KXBTC-26DEC2617-B41375 | 15:26:43 | -0.935 | $1.00 (100¢) → $0.07 (6¢) | [search](https://www.google.com/search?q=Bitcoin%20price%20range%20on%20Dec%2026%2C%202026%3F%20Kalshi%20KXBTC-26DEC2617-B41375) |
-| KXHIGHNY-26DEC25-B51.5 | 01:59:44 | 0.93 | $0.06 (6¢) → $0.99 (99¢) | [search](https://www.google.com/search?q=Will%20the%20maximum%20temperature%20be%2051-52%C2%B0%20on%20Dec%2025%2C%202026%3F%20Kalshi%20KXHIGHNY-26DEC25-B51.5) |
 
 ## Weather markets
 - Seed-demo event study (synthetic, method only): {"ticker": "KXHIGH-SEED-DEMO", "threshold": 60.0, "unit": "F", "station": "SEED-STATION", "revisions": [{"offset_s": -7200, "forecast_value": 58.5}, {"offset_s": -3600, "forecast_value": 61.0}, {"offset_s": -10, "forecast_value": 60.2}], "final_forecast": 60.2, "forecast_outcome_over": true, "revision_range": 2.5, "note": "SYNTHETIC demo for method validation only \u2014 not a market observation."}
@@ -188,8 +191,8 @@ Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manuall
 - Naive product = **0.0954** · Gaussian-copula (rho=0.1) = **0.1210** over 20000 draws. Copula prob uses shared pace factor rho=0.10 (assumption flagged for recalibration on official player logs; canonical simulation measures rho from shared pace directly).
 
 ## Open questions (answer these to materially increase performance)
-1. Does the momentum sharp-move replay (n=8145, mean PnL/contract $-0.1597) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
-2. Does the reversion sharp-move replay (n=8145, mean PnL/contract $+0.1339) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
+1. Does the momentum sharp-move replay (n=11216, mean PnL/contract $-0.1687) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
+2. Does the reversion sharp-move replay (n=11216, mean PnL/contract $+0.1425) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
 3. What is the measured rho between same-game player-prop legs on official NBA/NCAA logs, and does the assumed pace rho=0.10 over/under-price 9-of-10 parlays vs the naive product?
 4. Do injury-report revisions (status changes between consecutive PDFs) precede >=$0.10 price moves in the linked Kalshi market within 60 minutes? (Needs the Actions injury-diff pipeline + joined timestamps.)
 5. How much of the estimator disagreement on scheduled games is driven by rest/travel vs roster strength — ablate Estimator B inputs one at a time on official schedules.
