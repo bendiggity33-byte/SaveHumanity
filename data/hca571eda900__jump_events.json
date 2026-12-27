@@ -1,9 +1,9 @@
 {
-  "generated_at": 1798405350.1183283,
+  "generated_at": 1798407111.387032,
   "provenance": {
     "source": "kalshi_demo_ws",
     "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
-    "retrieved_at": 1798402090.5164082
+    "retrieved_at": 1798405958.2551665
   },
   "jumps": [
     {
@@ -77,6 +77,58 @@
       "to_price": 0.86,
       "move": 0.23,
       "ts": 1798336891.4763682,
+      "news_links": [
+        "https://www.nba.com",
+        "https://www.nfl.com",
+        "https://www.espn.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
+      "from_price": 0.755,
+      "to_price": 0.3,
+      "move": -0.455,
+      "ts": 1798405241.254694,
+      "news_links": [
+        "https://www.nba.com",
+        "https://www.nfl.com",
+        "https://www.espn.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
+      "from_price": 0.3,
+      "to_price": 0.55,
+      "move": 0.25,
+      "ts": 1798405242.2546036,
+      "news_links": [
+        "https://www.nba.com",
+        "https://www.nfl.com",
+        "https://www.espn.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
+      "from_price": 0.55,
+      "to_price": 0.3,
+      "move": -0.25,
+      "ts": 1798405247.254708,
+      "news_links": [
+        "https://www.nba.com",
+        "https://www.nfl.com",
+        "https://www.espn.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
+      "from_price": 0.3,
+      "to_price": 0.565,
+      "move": 0.265,
+      "ts": 1798405248.254655,
       "news_links": [
         "https://www.nba.com",
         "https://www.nfl.com",
@@ -163,8 +215,8 @@
       "move": -0.455,
       "ts": 1798405241.254694,
       "news_links": [
-        "https://www.reuters.com",
-        "https://www.apnews.com"
+        "https://www.weather.gov",
+        "https://www.noaa.gov"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -175,8 +227,8 @@
       "move": 0.25,
       "ts": 1798405242.2546036,
       "news_links": [
-        "https://www.reuters.com",
-        "https://www.apnews.com"
+        "https://www.weather.gov",
+        "https://www.noaa.gov"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -187,8 +239,8 @@
       "move": -0.25,
       "ts": 1798405247.254708,
       "news_links": [
-        "https://www.reuters.com",
-        "https://www.apnews.com"
+        "https://www.weather.gov",
+        "https://www.noaa.gov"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -199,11 +251,10 @@
       "move": 0.265,
       "ts": 1798405248.254655,
       "news_links": [
-        "https://www.reuters.com",
-        "https://www.apnews.com"
+        "https://www.weather.gov",
+        "https://www.noaa.gov"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     }
-  ],
-  "updated_at": 1798405959.3323233
+  ]
 }
