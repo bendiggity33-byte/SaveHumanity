@@ -1,7 +1,7 @@
 {
  "candidates": [],
  "environment": "mock-sandbox",
- "generated_at_s": 1798333404,
+ "generated_at_s": 1798351775,
  "headline": "estimator disagreement",
  "parlays": {
   "n_qualifying": 2,
@@ -414,39 +414,7 @@
     "n_enough": 5,
     "n_markets": 5
    }
-  },
-  "convergence": [
-   {
-    "bucket_h_to_settlement": "0-1h",
-    "mean_distance_from_extremes_c": 39.67,
-    "mean_price_c": 48.3,
-    "n": 3
-   },
-   {
-    "bucket_h_to_settlement": "1-3h",
-    "mean_distance_from_extremes_c": 45.0,
-    "mean_price_c": 48.2,
-    "n": 5
-   },
-   {
-    "bucket_h_to_settlement": "3-6h",
-    "mean_distance_from_extremes_c": 37.25,
-    "mean_price_c": 54.2,
-    "n": 12
-   },
-   {
-    "bucket_h_to_settlement": "6-12h",
-    "mean_distance_from_extremes_c": 43.62,
-    "mean_price_c": 51.0,
-    "n": 13
-   },
-   {
-    "bucket_h_to_settlement": ">12h",
-    "mean_distance_from_extremes_c": 40.79,
-    "mean_price_c": 46.9,
-    "n": 28
-   }
-  ]
+  }
  },
  "weather": []
 }
