@@ -2922,7 +2922,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_iso": "2026-12-26T18:47:58Z",
+ "generated_at_iso": "2026-12-27T01:03:24Z",
  "injury_changes": [
   {
    "from": "out",
@@ -3089,7 +3089,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T18:47:58Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-27T01:03:24Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -3097,7 +3097,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798310878
+   "verified_at_s": 1798333404
   }
  },
  "limitations": [
@@ -3324,7 +3324,7 @@
  "portfolio": {
   "balance_dollars": 9985.05,
   "environment": "mock",
-  "fetched_at_s": 1798310878,
+  "fetched_at_s": 1798333404,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,
@@ -3393,8 +3393,8 @@
   "Does the 9-of-10 clearance rule survive a base-rate correction (players near .900 true rates regress; check the shrinkage-adjusted EV)?",
   "NBA has the worst OOS Brier (0.2538) over 58 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
   "NCAAW has the worst OOS Brier (0.2411) over 29 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
-  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
-  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
+  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
+  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
  ],
  "rejections": [
   {
@@ -3434,7 +3434,7 @@
    "title": "tracked"
   }
  ],
- "run_id": "2026-12-26-93f8d6",
+ "run_id": "2026-12-27-f4e796",
  "selfimprove": {
   "applied": [
    {
@@ -3599,7 +3599,7 @@
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 8,
+      "n": 9,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 50,
@@ -3616,7 +3616,7 @@
       "enough": true,
       "max_abs_change_c": 0,
       "mean_reversion_half_life_s": null,
-      "n": 5,
+      "n": 6,
       "n_jumps_ge_10c": 0,
       "realized_vol_c_per_sqrth": 0.0,
       "start_price_c": 40,
@@ -3893,15 +3893,15 @@
    },
    {
     "bucket_h_to_settlement": "6-12h",
-    "mean_distance_from_extremes_c": 43.08,
-    "mean_price_c": 51.1,
-    "n": 12
+    "mean_distance_from_extremes_c": 43.62,
+    "mean_price_c": 51.0,
+    "n": 13
    },
    {
     "bucket_h_to_settlement": ">12h",
-    "mean_distance_from_extremes_c": 40.81,
-    "mean_price_c": 47.2,
-    "n": 27
+    "mean_distance_from_extremes_c": 40.79,
+    "mean_price_c": 46.9,
+    "n": 28
    }
   ]
  },
