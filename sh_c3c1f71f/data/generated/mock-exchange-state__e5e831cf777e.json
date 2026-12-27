@@ -1,5 +1,5 @@
 {
- "balance_c": 998505,
+ "balance_c": 999505,
  "fills": [
   {
    "count": 46,
@@ -581,14 +581,15 @@
    "fills_count": 1,
    "league": "",
    "open_s": 1798371445,
-   "result": null,
-   "status": "open",
+   "result": "yes",
+   "settled_at_s": 1798375045,
+   "status": "settled",
    "ticker": "KXTEST-DUP",
    "title": "test market",
    "true_prob": 0.5,
-   "yes_ask_c": 52,
-   "yes_bid_c": 48,
-   "yes_last_trade_price_c": 50
+   "yes_ask_c": 57,
+   "yes_bid_c": 53,
+   "yes_last_trade_price_c": 54
   },
   "KXTRACK-1": {
    "close_s": 1798378645,
@@ -601,12 +602,12 @@
    "ticker": "KXTRACK-1",
    "title": "tracked",
    "true_prob": 0.4,
-   "yes_ask_c": 42,
-   "yes_bid_c": 38,
-   "yes_last_trade_price_c": 40
+   "yes_ask_c": 46,
+   "yes_bid_c": 43,
+   "yes_last_trade_price_c": 44
   }
  },
- "now_s": 1798371445,
+ "now_s": 1798376081,
  "orders": {
   "183df322": {
    "client_order_id": "coid-dup-1",
@@ -682,14 +683,7 @@
   }
  },
  "pnl": [],
- "positions": {
-  "KXTEST-DUP": {
-   "avg_no_c": 100,
-   "avg_yes_c": 52,
-   "no": 0,
-   "yes": 10
-  }
- },
+ "positions": {},
  "settlements": [
   {
    "position": {
@@ -998,6 +992,19 @@
    "result": "no",
    "t_s": 1798342645,
    "ticker": "KXDWX-NYC-HIGH"
+  },
+  {
+   "payout_c": 1000,
+   "position": {
+    "avg_no_c": 100,
+    "avg_yes_c": 52,
+    "no": 0,
+    "yes": 10
+   },
+   "realized_pnl_c": 480,
+   "result": "yes",
+   "t_s": 1798375045,
+   "ticker": "KXTEST-DUP"
   }
  ]
 }
