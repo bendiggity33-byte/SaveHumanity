@@ -1,33 +1,33 @@
 {
   "session_id": "arena/b6744936-savehumanity",
   "bankroll_start": 1000.0,
-  "bankroll": 872.69,
-  "open_exposure_usd": 42.09,
-  "open_positions": 12,
-  "settled_positions": 4,
-  "realized_pnl_usd": -2.85,
-  "win_rate": 0.25,
-  "updated_at": 1798331616.2443497,
+  "bankroll": 865.31,
+  "open_exposure_usd": 37.56,
+  "open_positions": 10,
+  "settled_positions": 6,
+  "realized_pnl_usd": -7.38,
+  "win_rate": 0.1667,
+  "updated_at": 1798335552.4312143,
   "demo_only": true,
   "order_mode": "demo_api",
   "exchange": {
     "balance_ok": true,
     "positions_ok": true,
-    "balance_dollars": "30344.5126",
-    "portfolio_value_dollars": "3795.9673",
+    "balance_dollars": "30340.0942",
+    "portfolio_value_dollars": "3748.0312",
     "open_event_positions": 100,
-    "open_exposure_usd": 4040.6,
-    "realized_pnl_usd": -4.98,
-    "fees_paid_usd": 146.5,
+    "open_exposure_usd": 3974.91,
+    "realized_pnl_usd": -4.43,
+    "fees_paid_usd": 140.72,
     "top_events": [
+      "KXNBAGAME-26DEC29SASMEM",
+      "KXNFLGAME-26DEC27CLEBAL",
       "KXNCAAFGAME-26DEC26MINNUCF",
       "KXNBAGAME-26DEC27INDDEN",
       "KXNBAGAME-26DEC26TORORL",
       "KXNBAGAME-26DEC30NOPDET",
       "KXNFLTD-26DEC27SFKC",
-      "KXHIGHLAX-26DEC27",
-      "KXHIGHAUS-26DEC27",
-      "KXHIGHCHI-26DEC27"
+      "KXHIGHLAX-26DEC27"
     ]
   }
 }
