@@ -1,30 +1,87 @@
 {
   "incident": "#182 lost live run 52013461482",
-  "generated_at": "2026-12-28T00:32:46Z",
-  "window_start_utc": "2026-12-26T21:47:00Z",
+  "generated_at": "2026-12-28T00:33:43Z",
+  "incident_window": {
+    "start_utc": "2026-12-26T21:47:00Z",
+    "end_utc": "2026-12-26T22:47:00Z"
+  },
   "read_only": true,
   "auth_check": "ok",
   "fetch": {
     "resting": {
       "count": 4,
-      "cursor_present": false
+      "pages": 1,
+      "complete": true
     },
     "executed": {
-      "count": 100,
-      "cursor_present": true
+      "count": 1143,
+      "pages": 12,
+      "complete": true
     },
     "canceled": {
       "count": 24,
-      "cursor_present": false
-    },
-    "bare_portfolio_orders": {
-      "count": 100,
-      "cursor_present": true
+      "pages": 1,
+      "complete": true
     }
   },
+  "pagination_complete": true,
   "positions_tickers": [],
   "orders_in_window_recorded": [],
-  "unrecorded_candidates": [
+  "canonical_unrecorded_in_incident_window": [
+    {
+      "order_id": "01a2b45c-1f90-7310-91c7-22b3233c8f09",
+      "client_order_id": "sh-0c8d3a19922adc76afda8497",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T21:57:46.507721Z",
+      "created_epoch": 1798322266.507721
+    },
+    {
+      "order_id": "01a2b45c-1f90-7a17-8072-4d4552d66403",
+      "client_order_id": "sh-62f0d90753390ae20c7ed7d4",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T21:57:46.326396Z",
+      "created_epoch": 1798322266.326396
+    },
+    {
+      "order_id": "01a2b45c-13d8-710c-a99f-529bead72e09",
+      "client_order_id": "sh-bb07ca9f9a7e8af2aaa54c80",
+      "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-26T21:57:43.334232Z",
+      "created_epoch": 1798322263.334232
+    },
+    {
+      "order_id": "01a2b45c-13d8-742e-b85c-e95cdfecd2d1",
+      "client_order_id": "sh-55f07a68ae2207de7d85685c",
+      "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-26T21:57:43.103924Z",
+      "created_epoch": 1798322263.103924
+    }
+  ],
+  "other_system_unrecorded_in_incident_window": [
+    {
+      "order_id": "01a2b45e-deb0-7d80-9c3e-e4ff9c2775e5",
+      "client_order_id": "S65-8aa3263eb7e1-N2-574a787f-H16",
+      "ticker": "KXHIGHAUS-26DEC26-T71",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T22:00:46.872015Z",
+      "created_epoch": 1798322446.872015
+    }
+  ],
+  "unrecorded_candidates_after_window_start": [
     {
       "order_id": "01a2b604-ed90-7329-8b4c-45966a0fa008",
       "client_order_id": "",
@@ -258,5 +315,5 @@
   ],
   "unknown_time_orders": [],
   "errors": [],
-  "verdict": "UNRECORDED_DEMO_ORDERS_POSSIBLE"
+  "verdict": "CONFIRMED_UNRECORDED_CANONICAL_ORDERS"
 }
