@@ -8,7 +8,14 @@ name: SH 38396c98 Tier-B rolling monitor
 
 on:
   schedule:
-    - cron: "33 13 * * *"
+    - cron: "33 13 * * *"  # daily 13:33 UTC: refresh snapshot after the 9ff923da 13:00 agreement run
+    # Hourly at :23 — registry-heal cadence (claim #207). Evidence workflows
+    # still commit without registry rebuilds; the daily-only heal left main
+    # red for up to 24h and blocked the consolidated canonical cycle's
+    # unit-test step (12+ failed runs 2026-12-27). Hourly always-heal bounds
+    # the red window to <=1h. The monitor snapshot itself is deterministic —
+    # identical evidence commits nothing.
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
