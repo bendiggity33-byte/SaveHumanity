@@ -1,4 +1,4 @@
-# file-uid: e35a2c07e6167c60 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 4b8020a19d994ac0 (over content excluding this line; see FILE_IDENTIFIERS.json)
 name: Refresh Official Data, Rebuild, Settle
 on:
   workflow_dispatch:
@@ -15,6 +15,9 @@ on:
       - "savehumanity/live_slate.py"
       - "savehumanity/sports_data.py"
       - "savehumanity/kalshi_client.py"
+      - "savehumanity/journal.py"
+      - "savehumanity/reports.py"
+      - "savehumanity/dashboard.py"
       - "tools/refresh_official.py"
 permissions:
   contents: write
