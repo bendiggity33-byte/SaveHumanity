@@ -272,6 +272,11 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     assert len(result["trades"]) == 3
     assert result["ranked_trades"][0]["roi"] == pytest.approx(0.6)
     assert result["event_type_ranking"][0]["category"] == "NBA"
+    bucket = result["event_type_ranking"][0]
+    assert bucket["win_rate_ci_95"]["low"] < 2 / 3 < bucket["win_rate_ci_95"]["high"]
+    assert bucket["mean_roi_per_trade"] == pytest.approx((0.4 - 0.2 + 0.6) / 3)
+    assert bucket["median_roi_per_trade"] == pytest.approx(0.4)
+    assert bucket["roi_standard_error"] > 0
     assert result["signals"][0]["gate_count"] == 1
     assert result["signals"][0]["hard_ok"] is False
     assert result["gate_audit"]["signal_rows"] == 3
@@ -298,7 +303,27 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     assert result["price_time_summary"]["duplicate_timestamps_excluded"] == 1
     assert result["price_time_summary"]["excluded_negative_seconds"] == 1
     assert research.discover_targeted_series(db_path) == ["KXCRYPTOLEAD15M", "KXHIGHCEHAM"]
+    report = research.render_report(
+        research.capture_read_only(
+            research._mock_client(), mode="mock", include_portfolio=False,
+            captured_at=1798241686.0,
+        ),
+        result,
+    )
+    assert "95% CI" in report
+    assert "Mean ROI/trade" in report
+    assert "Historical gate audit" in report
     assert hashlib.sha256(db_path.read_bytes()).hexdigest() == before
+
+
+def test_wilson_interval_handles_empty_and_small_samples():
+    assert research.wilson_interval(0, 0) is None
+    assert research.wilson_interval(11, 10) is None
+    interval = research.wilson_interval(5, 10)
+    assert interval is not None
+    assert 0 <= interval["low"] < 0.5 < interval["high"] <= 1
+    assert interval["low"] == pytest.approx(0.236593, abs=0.00001)
+    assert interval["high"] == pytest.approx(0.763407, abs=0.00001)
 
 
 def test_price_time_summary_counts_omissions_and_prioritizes_reliable(tmp_path):

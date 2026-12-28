@@ -1229,6 +1229,23 @@ def summarize_gate_audit(signals: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def wilson_interval(wins: int, n: int) -> dict[str, float] | None:
+    """Return a 95% Wilson interval for a binomial win-rate estimate."""
+    if n <= 0 or wins < 0 or wins > n:
+        return None
+    z = 1.959963984540054
+    proportion = wins / n
+    denominator = 1 + z * z / n
+    center = (proportion + z * z / (2 * n)) / denominator
+    half_width = z * math.sqrt(
+        proportion * (1 - proportion) / n + z * z / (4 * n * n)
+    ) / denominator
+    return {
+        "low": round(max(0.0, center - half_width), 6),
+        "high": round(min(1.0, center + half_width), 6),
+    }
+
+
 def _rank_bucket(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
     grouped: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
@@ -1243,6 +1260,7 @@ def _rank_bucket(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
             for r in realized
             if r.get("outcome") == "win" or (r.get("outcome") is None and float(r.get("pnl_usd") or 0) > 0)
         )
+        returns = [float(r["roi"]) for r in realized if r.get("roi") is not None]
         output.append(
             {
                 key: name,
@@ -1250,6 +1268,14 @@ def _rank_bucket(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
                 "realized": len(realized),
                 "wins": wins,
                 "win_rate": wins / len(realized) if realized else None,
+                "win_rate_ci_95": wilson_interval(wins, len(realized)),
+                "mean_roi_per_trade": statistics.fmean(returns) if returns else None,
+                "median_roi_per_trade": statistics.median(returns) if returns else None,
+                "roi_standard_error": (
+                    statistics.stdev(returns) / math.sqrt(len(returns))
+                    if len(returns) >= 2
+                    else None
+                ),
                 "pnl_usd": pnl,
                 "cost_basis_usd": cost,
                 "roi": pnl / cost if cost > 0 else None,
@@ -1545,6 +1571,12 @@ def _pct(value: Any) -> str:
     return f"{value:.2%}" if isinstance(value, (int, float)) else "—"
 
 
+def _interval(value: Any) -> str:
+    if not isinstance(value, dict):
+        return "—"
+    return f"{_pct(value.get('low'))} to {_pct(value.get('high'))}"
+
+
 def _question_list(historical: dict[str, Any] | None) -> list[str]:
     questions = [
         "Does estimator disagreement predict calibration error out-of-sample, rather than only in-sample?",
@@ -1561,6 +1593,7 @@ def _question_list(historical: dict[str, Any] | None) -> list[str]:
         "Are 9-of-10 player form screens persistent after multiple-testing correction?",
         "Do actual Kalshi fees and spread at fills match the assumed EV formula?",
         "What settled sample size is needed before ROI rankings are distinguishable from luck?",
+        "Do event and strategy ROI rankings remain stable after uncertainty intervals, multiple-comparison correction, and out-of-sample validation?",
     ]
     if historical and historical.get("available"):
         n = len([t for t in historical.get("trades", []) if t.get("roi") is not None])
@@ -1747,12 +1780,29 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
             lines.append("_No trades are present. Empty rankings are intentional; no synthetic bet is presented as a verified demo fill._\n")
 
     lines.append("\n## Best performing trades and event types\n\n")
+    lines.append("_Aggregate ROI is PnL divided by realized cost basis. Mean/median per-trade ROI are unweighted and can differ; Wilson intervals describe win-rate uncertainty only. The n>=5 flag is descriptive, not proof of predictive edge or out-of-sample performance._\n\n")
     lines.append("### Ranked realized trades (ROI; small samples are provisional)\n\n")
     lines.append(_table(["#", "Ticker", "Strategy", "PnL $", "ROI", "Outcome"], [[t["id"], t["ticker"], t["strategy_id"], t["pnl_usd"], _pct(t["roi"]), t["outcome"]] for t in historical.get("ranked_trades", [])]))
     lines.append("\n### Event-type ranking\n\n")
-    lines.append(_table(["Event type", "Rows", "Realized", "Wins", "Win rate", "PnL $", "ROI", "Reliable (n>=5)"], [[r["category"], r["n"], r["realized"], r["wins"], _pct(r["win_rate"]), round(r["pnl_usd"], 4), _pct(r["roi"]), r["reliable"]] for r in historical.get("event_type_ranking", [])]))
+    lines.append(_table(
+        ["Event type", "Rows", "Realized", "Wins", "Win rate", "95% CI", "Mean ROI/trade", "Median ROI/trade", "ROI SE", "PnL $", "ROI", "Reliable (n>=5)"],
+        [[
+            r["category"], r["n"], r["realized"], r["wins"], _pct(r["win_rate"]),
+            _interval(r.get("win_rate_ci_95")), _pct(r.get("mean_roi_per_trade")),
+            _pct(r.get("median_roi_per_trade")), _pct(r.get("roi_standard_error")),
+            round(r["pnl_usd"], 4), _pct(r["roi"]), r["reliable"],
+        ] for r in historical.get("event_type_ranking", [])],
+    ))
     lines.append("\n### Strategy ranking\n\n")
-    lines.append(_table(["Strategy", "Rows", "Realized", "Win rate", "PnL $", "ROI", "Reliable"], [[r["strategy_id"], r["n"], r["realized"], _pct(r["win_rate"]), round(r["pnl_usd"], 4), _pct(r["roi"]), r["reliable"]] for r in historical.get("strategy_ranking", [])]))
+    lines.append(_table(
+        ["Strategy", "Rows", "Realized", "Win rate", "95% CI", "Mean ROI/trade", "Median ROI/trade", "ROI SE", "PnL $", "ROI", "Reliable"],
+        [[
+            r["strategy_id"], r["n"], r["realized"], _pct(r["win_rate"]),
+            _interval(r.get("win_rate_ci_95")), _pct(r.get("mean_roi_per_trade")),
+            _pct(r.get("median_roi_per_trade")), _pct(r.get("roi_standard_error")),
+            round(r["pnl_usd"], 4), _pct(r["roi"]), r["reliable"],
+        ] for r in historical.get("strategy_ranking", [])],
+    ))
 
     lines.append("\n## Validation-gate record and 1-unit confidence staking\n\n")
     lines.append("The existing implementation describes ten gates per signal, at least 75% passed (>=75%, normally 8/10), with PROVENANCE and RISK_LIMITS hard gates. **Flagged semantics:** the standing request wording is 'up to 75%', which differs from that existing >=75% behavior. This read-only pack preserves the implementation and does not create a new signal, relax a gate, or resolve the policy discrepancy; the integration/safety owners must decide it. Historical gate rows are rendered below for review; they are not re-evaluated or promoted. Historical rows may include frozen v1 strategy IDs and unit ladders; those values are audit history, not authorization for a new trade.\n\n")
@@ -1886,6 +1936,7 @@ def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | No
                 ["Targeted series provenance", "Weather/crypto candidates may be stale or return zero rows", "The snapshot records read-only DB discovery versus explicit CLI input; verify current Kalshi series metadata before interpretation"],
                 ["Official sports provenance", "No official schedule/stats/injury verification is performed by this pack", "PROVENANCE remains false for new signals; no order authorization"],
                 ["Historical DB provenance", "Seed/synthetic rows can contaminate performance interpretation", "SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis"],
+                ["ROI ranking uncertainty", "Small settled samples and multiple event/strategy comparisons can make ROI leaders look better than they are", "Report Wilson win-rate intervals and per-trade ROI dispersion; n>=5 is descriptive only and out-of-sample validation remains required"],
                 ["Short-sample time-price analysis", "A few REST captures cannot establish a reliable causal or lagged relationship", "Retain capture metadata and collect a longer timestamped series plus news evidence before drawing conclusions"],
                 ["Shared-output coordination", "Another agent owns canonical integration and the general audit", "Only branch-local files are written; handoff through Issue #86 and Issue #64/#5"],
             ],
