@@ -1,0 +1,60 @@
+{
+  "artifact_type": "disposable_sqlite_copy_acceptance",
+  "audit": {
+    "counts": {
+      "bet_signals": 12,
+      "bet_signals_without_simulation": 12,
+      "closed_trades": 2,
+      "duplicate_signal_groups": 58,
+      "games": 30,
+      "latest_market_retrieved_at": "2026-12-26T21:21:12.129580Z",
+      "latest_price_tick": "2026-12-26T21:20:02.135200Z",
+      "legacy_stake_signals": 18,
+      "market_age_hours": 27.313,
+      "markets": 26227,
+      "open_order_records": 8,
+      "price_tick_age_hours": 27.333,
+      "realized_non_synthetic_trades": 2,
+      "recorded_unconfirmed_notional_usd": 18.71,
+      "settled_trades": 0,
+      "signal_has_run_id": false,
+      "signals": 193,
+      "signals_without_simulation": 89,
+      "simulations": 52,
+      "traded_signals_without_simulation": 10,
+      "trades": 10,
+      "unconfirmed_open_records": 8,
+      "validation_gates": 1930
+    },
+    "findings": 9,
+    "high_severity_findings": 4,
+    "source_unchanged": true,
+    "status": "flagged_for_review"
+  },
+  "checks": {
+    "complete_result_matches_reference_except_input_path": true,
+    "copy_unchanged_during_audit": true,
+    "counts_match": true,
+    "findings_match": true,
+    "read_only_connection": true,
+    "source_unchanged": true,
+    "temporary_copy_and_artifacts_removed": true,
+    "trade_evidence_match": true
+  },
+  "copy": {
+    "removed_after_acceptance": true,
+    "role": "disposable",
+    "sha256_after": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc",
+    "sha256_before": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc"
+  },
+  "generated_at": "2026-12-28T05:31:21.174437Z",
+  "limitations": "Acceptance verifies reproducibility and read-only behavior, not exchange order/position state or live authentication.",
+  "method": "byte-for-byte temporary copy under arena_60be4fd6; read-only CLI audit; temporary copy and artifacts removed after comparison",
+  "reference_audit": "arena_60be4fd6/reports/INTEGRITY_AUDIT__sh-60be4fd6__bdcfeb66680f6e18.json",
+  "session_id": "arena/60be4fd6-savehumanity",
+  "source": {
+    "path": "data/savehumanity.db",
+    "sha256_after": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc",
+    "sha256_before": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc"
+  }
+}

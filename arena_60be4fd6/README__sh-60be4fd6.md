@@ -53,6 +53,7 @@ No canonical `savehumanity/*.py`, `data/`, `reports/`, `docs/`, workflows, `file
 - [Read-only integrity audit (Markdown)](reports/INTEGRITY_AUDIT__sh-60be4fd6__bdcfeb66680f6e18.md)
 - [Machine-readable audit evidence (JSON)](reports/INTEGRITY_AUDIT__sh-60be4fd6__bdcfeb66680f6e18.json)
 - [Read-only connectivity probe](reports/connection_probe__sh-60be4fd6.json)
+- [Disposable-copy acceptance evidence](reports/DISPOSABLE_COPY_ACCEPTANCE__sh-60be4fd6__09d9eba6b29b696b.json)
 - [Limitations and integration log](LIMITATIONS__sh-60be4fd6.md)
 
 ## Verification

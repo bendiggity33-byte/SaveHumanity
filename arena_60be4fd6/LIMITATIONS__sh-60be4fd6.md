@@ -32,6 +32,7 @@ Generated during the 2026-12-28 UTC session. This file is session-scoped and doe
 
 ## Verification performed
 
-- 12 isolated regression tests pass.
+- 13 isolated regression tests pass, including disposable-copy source/copy hash preservation.
 - The real snapshot audit completed with the source SHA-256 unchanged before and after the run.
-- The full repository suite reached 1,220 passes; the sole failure was the shared registry drift described above. With that one registry test deselected, 1,220 tests passed and one was deselected.
+- A byte-for-byte temporary copy under `arena_60be4fd6/` was audited read-only. Its complete result matched the reference report except for the temporary input path; the source and copy hashes were unchanged, and the copy was removed afterward. Evidence: [disposable-copy acceptance](reports/DISPOSABLE_COPY_ACCEPTANCE__sh-60be4fd6__09d9eba6b29b696b.json).
+- The full repository suite reached 1,221 passes; the sole failure was the shared registry drift described above. The registry comparison lists exactly the six new code/test paths, including the updated copy-preservation test hash. With that one registry test deselected, the suite otherwise passes.

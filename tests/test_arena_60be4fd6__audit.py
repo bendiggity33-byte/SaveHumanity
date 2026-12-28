@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -221,3 +222,28 @@ def test_read_only_connection_rejects_writes(tmp_path):
     with pytest.raises(sqlite3.OperationalError):
         ro.execute("INSERT INTO meta(key,value) VALUES('x','y')")
     ro.close()
+
+
+def test_disposable_copy_audit_preserves_source_and_copy(tmp_path, capsys):
+    source = tmp_path / "source.db"
+    conn = connect(str(source))
+    conn.close()
+    copy = tmp_path / "disposable" / "copy.db"
+    copy.parent.mkdir()
+    shutil.copy2(source, copy)
+    source_before = hashlib.sha256(source.read_bytes()).hexdigest()
+    copy_before = hashlib.sha256(copy.read_bytes()).hexdigest()
+
+    rc = audit_main([
+        "--db", str(copy), "--out", str(tmp_path / "artifacts"), "--now", str(NOW),
+    ])
+
+    assert rc == 0
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == source_before
+    assert hashlib.sha256(copy.read_bytes()).hexdigest() == copy_before
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["source_unchanged"] is True
+    machine = json.loads(Path(payload["json"]).read_text())
+    assert machine["source"]["path"] == str(copy)
+    assert machine["source"]["sha256"] == copy_before
+    assert machine["source"]["read_only_connection"] is True
