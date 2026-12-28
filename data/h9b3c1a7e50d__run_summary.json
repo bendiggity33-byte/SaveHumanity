@@ -1,13 +1,13 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798413833.9245763,
-  "finished_at": 1798413928.353651,
-  "games_evaluated": 18,
+  "started_at": 1798415923.6130538,
+  "finished_at": 1798416022.0189984,
+  "games_evaluated": 17,
   "trades_placed_this_run": 0,
   "trades_total": 21,
   "trades_settled": 12,
   "realized_pnl_usd": 3.46,
-  "gates_passed_avg": 7.28,
+  "gates_passed_avg": 7.24,
   "jumps_detected": 20,
   "parlay_legs": 2,
   "suggestions": 1,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3066345,
+        "balance": 3112012,
         "balance_breakdown": [
           {
-            "balance": "30526.2192",
+            "balance": "30982.8892",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "30663.4585",
-        "portfolio_value": 335836,
-        "portfolio_value_dollars": "3358.3618",
-        "updated_ts": 1798413915
+        "balance_dollars": "31120.1285",
+        "portfolio_value": 295756,
+        "portfolio_value_dollars": "2957.5669",
+        "updated_ts": 1798416004
       }
     },
     "positions": {
@@ -99,14 +99,6 @@
             "fees_paid_dollars": "1.312500",
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "25.000000",
-            "total_cost_shares_fp": "100.00"
-          },
-          {
-            "event_exposure_dollars": "18.000000",
-            "event_ticker": "KXNBASPREAD-26DEC27OKCHOU",
-            "fees_paid_dollars": "1.033200",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "18.000000",
             "total_cost_shares_fp": "100.00"
           },
           {
@@ -316,14 +308,6 @@
             "realized_pnl_dollars": "0.260000",
             "total_cost_dollars": "77.650000",
             "total_cost_shares_fp": "175.00"
-          },
-          {
-            "event_exposure_dollars": "105.101000",
-            "event_ticker": "KXNBAGAME-26DEC27OKCHOU",
-            "fees_paid_dollars": "2.709700",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "105.101000",
-            "total_cost_shares_fp": "356.67"
           },
           {
             "event_exposure_dollars": "7.430000",
@@ -870,17 +854,6 @@
           },
           {
             "exchange_index": 0,
-            "fees_paid_dollars": "1.033200",
-            "last_updated_ts": "2026-12-27T19:28:06.340576Z",
-            "market_exposure_dollars": "18.000000",
-            "netting_enabled": false,
-            "position_fp": "-100.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBASPREAD-26DEC27OKCHOU-HOU7",
-            "total_traded_dollars": "18.000000"
-          },
-          {
-            "exchange_index": 0,
             "fees_paid_dollars": "1.379700",
             "last_updated_ts": "2026-12-27T19:28:06.162952Z",
             "market_exposure_dollars": "27.000000",
@@ -1285,28 +1258,6 @@
             "realized_pnl_dollars": "0.460000",
             "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
             "total_traded_dollars": "53.960000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "2.565500",
-            "last_updated_ts": "2026-12-26T00:45:21.834213Z",
-            "market_exposure_dollars": "102.201000",
-            "netting_enabled": false,
-            "position_fp": "346.67",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
-            "total_traded_dollars": "102.201000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.144200",
-            "last_updated_ts": "2026-12-24T21:17:36.940605Z",
-            "market_exposure_dollars": "2.900000",
-            "netting_enabled": false,
-            "position_fp": "-10.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU",
-            "total_traded_dollars": "2.900000"
           },
           {
             "exchange_index": 0,
@@ -2257,10 +2208,10 @@
         ]
       }
     },
-    "checked_at": 1798413915.369647
+    "checked_at": 1798416004.962339
   },
   "limitations_logged": 10,
-  "time_price_events": 19,
+  "time_price_events": 20,
   "backtest_games": 26,
   "backtest_trades": 12,
   "backtest_pnl_usd": 38.25,
