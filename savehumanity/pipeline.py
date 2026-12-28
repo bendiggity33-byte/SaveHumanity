@@ -35,7 +35,7 @@ from .staking import (client_order_id, confidence_tier_units,
                       contracts_for_units, ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
-from .validation import (align_moneyline, current_injury_rows, decision_from_gates,
+from .validation import (align_moneyline, current_injury_rows, decision_from_gates, canonical_gate_key,
                          evaluate_gates, game_provenance, input_freshness,
                          injury_rows_for_game, market_age_hours, market_provenance, prop_side)
 
@@ -640,8 +640,9 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                         price, ev, units, dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
-        conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) VALUES(?,?,?,?,?)",
-                     (sid, g["gate_name"], 1 if g["passed"] else 0, g["value"], g["detail"]))
+        conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail,gate_key) VALUES(?,?,?,?,?,?)",
+                     (sid, g["gate_name"], 1 if g["passed"] else 0, g["value"], g["detail"],
+                      g.get("gate_key") or canonical_gate_key(g["gate_name"])))
     conn.commit()
     summary["signals"] += 1
     pick = {"signal_id": sid, "ticker": ticker, "game_id": game["game_id"], "strategy_id": strategy_id,

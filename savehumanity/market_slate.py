@@ -56,7 +56,7 @@ from .ledger import append_entry, publish_pick_hash
 from .simulation import blend_with_market
 from .staking import (client_order_id, confidence_tier_units, contracts_for_units, order_plan,
                       ev_per_contract, kelly_fraction)
-from .validation import decision_from_gates, evaluate_market_gates, market_provenance
+from .validation import decision_from_gates, evaluate_market_gates, market_provenance, canonical_gate_key
 
 # Series that represent a single game between exactly two clubs, with one
 # complementary YES market per club. Values are the leagues the slate may use.
@@ -672,9 +672,10 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
          ask, ev, units, dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
-        conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "
-                     "VALUES(?,?,?,?,?)", (sid, g["gate_name"], 1 if g["passed"] else 0,
-                                           g["value"], g["detail"]))
+        conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail,gate_key) "
+                     "VALUES(?,?,?,?,?,?)", (sid, g["gate_name"], 1 if g["passed"] else 0,
+                                             g["value"], g["detail"],
+                                             g.get("gate_key") or canonical_gate_key(g["gate_name"])))
     conn.commit()
     summary["signals"] += 1
     publish_pick_hash(conn, {"signal_id": sid, "ticker": leg["ticker"], "game_id": game["game_id"],

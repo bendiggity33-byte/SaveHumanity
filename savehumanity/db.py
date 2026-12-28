@@ -8,7 +8,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS signals (
   decision TEXT NOT NULL, decision_reason TEXT, created_at REAL);
 CREATE TABLE IF NOT EXISTS validation_gates (
   id INTEGER PRIMARY KEY AUTOINCREMENT, signal_id INTEGER, gate_name TEXT,
-  passed INTEGER NOT NULL, value TEXT, detail TEXT,
+  passed INTEGER NOT NULL, value TEXT, detail TEXT, gate_key TEXT,
   UNIQUE(signal_id, gate_name));
 CREATE TABLE IF NOT EXISTS trades (
   id INTEGER PRIMARY KEY AUTOINCREMENT, signal_id INTEGER, client_order_id TEXT UNIQUE,
@@ -152,6 +152,19 @@ def _migrate(conn) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(markets)")}
     if cols and "price_ranges" not in cols:
         conn.execute("ALTER TABLE markets ADD COLUMN price_ranges TEXT")
+    gcols = {r[1] for r in conn.execute("PRAGMA table_info(validation_gates)")}
+    if gcols and "gate_key" not in gcols:
+        conn.execute("ALTER TABLE validation_gates ADD COLUMN gate_key TEXT")
+    if gcols:
+        # Backfill legacy rows from the display name. Only NULL keys are touched;
+        # gate_name and every ledger entry (which hashes pick payloads, not these
+        # rows) are left unchanged.
+        from .validation import canonical_gate_key  # local import: avoids import cycles
+        names = [r[0] for r in conn.execute(
+            "SELECT DISTINCT gate_name FROM validation_gates WHERE gate_key IS NULL AND gate_name IS NOT NULL")]
+        for name in names:
+            conn.execute("UPDATE validation_gates SET gate_key=? WHERE gate_key IS NULL AND gate_name=?",
+                         (canonical_gate_key(name), name))
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
