@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2037,
+  "count": 2038,
   "files": [
     {
       "bytes": 359,
@@ -10433,11 +10433,11 @@
       "unique_id": "sh-17f861bf46c400fc"
     },
     {
-      "bytes": 9107,
+      "bytes": 16070,
       "logical_name": "sh8c4f2a9e1b7d6c/wsfeed.py",
       "path": "sh8c4f2a9e1b7d6c/wsfeed.py",
-      "sha256": "5d6ca96861246405d0a6e76ca827636e7004f83efd0ecc5485e81a630c755fac",
-      "unique_id": "sh-5d6ca96861246405"
+      "sha256": "2e94c6a748d351af1627c714fe81e7f9de214a5ea71b95d5566e2950c66718a7",
+      "unique_id": "sh-2e94c6a748d351af"
     },
     {
       "bytes": 1849,
@@ -14099,6 +14099,13 @@
       "path": "tests/test_sh8c_ws_handshake_headers__ed3217f3.py",
       "sha256": "0c0d629ea9c899e1981c311b83cfee6b4de3a310a434ada3a8e4e54206e7f097",
       "unique_id": "sh-0c0d629ea9c899e1"
+    },
+    {
+      "bytes": 5005,
+      "logical_name": "tests/test_sh8c_ws_websockets_transport__sh144e4a93.py",
+      "path": "tests/test_sh8c_ws_websockets_transport__sh144e4a93.py",
+      "sha256": "37d6e440292f265a4c8b7aa3436b0f47e3abab9a79d4960f6acb98e76092318e",
+      "unique_id": "sh-37d6e440292f265a"
     },
     {
       "bytes": 2792,
