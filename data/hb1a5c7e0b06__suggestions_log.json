@@ -1,17 +1,31 @@
 {
-  "generated_at": 1798416022.0054297,
+  "generated_at": 1798433953.3943563,
   "suggestions": [
     {
-      "id": "sug-1798416022-gate",
-      "idea": "Tighten or re-threshold gate 'market_liquidity' (fails most often: 35x)",
+      "id": "sug-1798433953-gate",
+      "idea": "Tighten or re-threshold gate 'market_liquidity' (fails most often: 33x)",
       "rationale": "Most-failed gate is the binding constraint on trade flow.",
       "status": "implemented-candidate",
-      "created_at": 1798416022.0053523,
+      "created_at": 1798433953.3942702,
       "test": {
-        "suggestion_id": "sug-1798416022-gate",
-        "evidence_trades": 33,
+        "suggestion_id": "sug-1798433953-gate",
+        "evidence_trades": 34,
         "verdict": "keep",
-        "tested_at": 1798416022.0054169,
+        "tested_at": 1798433953.3943388,
+        "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
+      }
+    },
+    {
+      "id": "sug-1798433953-sports_full_game",
+      "idea": "Remove or down-weight event type 'sports_full_game' (ROI -1.6%)",
+      "rationale": "Negative ROI after fees over >= 3 trades.",
+      "status": "implemented-candidate",
+      "created_at": 1798433953.3943355,
+      "test": {
+        "suggestion_id": "sug-1798433953-sports_full_game",
+        "evidence_trades": 34,
+        "verdict": "keep",
+        "tested_at": 1798433953.3943396,
         "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
       }
     }

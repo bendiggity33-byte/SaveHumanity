@@ -64,7 +64,10 @@ def render_trade_analysis(ctx: dict) -> str:
                  f"tip hash `{ctx['ledger_verify']['tip_hash'][:16]}…` · "
                  f"chain verification: **{'OK' if ctx['ledger_verify']['ok'] else 'FAILED — see problems'}**")
     lines.append(f"- Evaluations: {a['total_evaluations']} · trades (gate-passing): {a['trades_placed']} · "
-                 f"rejections: {a['rejections']} · settled: {a['settled']}")
+                 f"rejections: {a['rejections']} · realized settled: {a['settled']} · "
+                 f"audit-only settled excluded: {a.get('settled_audit_excluded', 0)} · "
+                 f"synthetic fixtures: {a.get('synthetic_fixtures', 0)}")
+    lines.append(f"- Performance basis: {a.get('performance_basis', 'verified settlement only')}")
     lines.append("")
     lines.append("> **How to read this report.** Every evaluated opportunity appears below — "
                  "accepted (gates passed ≥75%) and rejected — with the full gate table as reasoning. "
@@ -144,9 +147,15 @@ def render_trade_analysis(ctx: dict) -> str:
         lines.append(f"- Pass fraction: {_fmt(r.get('gate_pass_fraction'), 2)} "
                      f"({r.get('passed_gates')}/{r.get('applicable_gates')} applicable)")
         pnl = r.get("pnl") or {}
-        if pnl.get("settled"):
-            lines.append(f"- **Settled:** outcome_yes={r.get('outcome_yes')}, PnL ${pnl.get('pnl_dollars')}, "
+        if pnl.get("settled") and r.get("settlement_eligible") is False:
+            lines.append(f"- **Audit only — excluded from realized performance:** outcome_yes={r.get('outcome_yes')}, "
+                         f"historical PnL ${pnl.get('pnl_dollars')}; {r.get('settlement_status', 'invalid settlement')}. "
+                         f"Reason: {(r.get('settlement_audit') or {}).get('reason', 'order/fill evidence missing')}.")
+        elif pnl.get("settled"):
+            lines.append(f"- **Settled (realized):** outcome_yes={r.get('outcome_yes')}, PnL ${pnl.get('pnl_dollars')}, "
                          f"ROI {_fmt(pnl.get('roi'), 3)} (fees estimated ${pnl.get('fees_estimate')}).")
+        elif r.get("settlement_status") == "BLOCKED":
+            lines.append(f"- Settled: **blocked** — {r.get('settlement_block_reason', 'order/fill evidence missing')}.")
         else:
             lines.append("- Settled: **pending** (no verified final/resolution matched yet).")
         if r.get("order_status"):
