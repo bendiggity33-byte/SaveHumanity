@@ -337,7 +337,10 @@ def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
                     continue
                 stats["rows"] += _handle(raw)
 
-    HANDSHAKE_ROUNDS = 3  # transient 401s (observed 05:42Z) self-heal
+    # Transient 401 bursts (observed 05:42Z / 06:01Z, clustering around
+    # rapid re-dispatches, recovering within minutes at 05:55Z): retry
+    # both URLs across 5 rounds with growing backoff before giving up.
+    HANDSHAKE_ROUNDS = 5
 
     async def _run() -> None:
         last_handshake_error = None
@@ -360,7 +363,7 @@ def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
                 # both URLs refused the handshake this round
                 handshake_round += 1
                 if last_handshake_error and handshake_round < HANDSHAKE_ROUNDS:
-                    await asyncio.sleep(2.0 * handshake_round)
+                    await asyncio.sleep(3.0 * handshake_round)
                     continue  # backoff, then retry both URLs
                 if last_handshake_error:
                     raise ConnectionError(last_handshake_error)
