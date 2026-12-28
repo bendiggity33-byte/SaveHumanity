@@ -9,7 +9,7 @@
     ]
   },
   "project": "SaveHumanity research & trading system",
-  "updated_utc": "2026-12-28T00:35:00Z",
+  "updated_utc": "2026-12-28T06:40:00Z",
   "sessions": [
     {
       "session_id": "arena/b6744936-savehumanity",
@@ -19,6 +19,11 @@
     {
       "session_id": "arena/2b67ba44-savehumanity",
       "role": "research/test-repair + session trade analysis (claim #201)",
+      "active": true
+    },
+    {
+      "session_id": "arena/670aea0a-savehumanity",
+      "role": "integrated gated analysis cycle 2026-12-28 (claim #259)",
       "active": true
     }
   ],
@@ -421,6 +426,49 @@
       ],
       "updated_at": "2026-12-28T00:35:00Z",
       "notes": "Claim issue #201. Non-overlapping with #195/#196/#197 (dashboard dedup #188 + #182 reconciliation untouched). Findings: 7 resting trades past game date; all 10 DB trades failed AGREEMENT; DB book realized -$0.59 (n=2 closed) vs ledger book +$3.46 (12 settlements) - reconciliation queued as Q1."
+    },
+    {
+      "id": "T28",
+      "title": "Integrated read-only analysis cycle: trade report+rankings+questions, 1-unit standardization, time-price, weather, 9-of-10 parlays, daily slate USDxs, dashboard (sh670aea0a)",
+      "status": "done",
+      "owner_session_id": "arena/670aea0a-savehumanity",
+      "files_touched": [
+        "sh_670aea0a/sh670aea0a__session_analysis.py",
+        "sh_670aea0a/sh670aea0a__payload.json",
+        "sh_670aea0a/sh670aea0a__TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.md",
+        "sh_670aea0a/sh670aea0a__DAILY_SLATE_PRICE_TIME.md",
+        "sh_670aea0a/sh670aea0a__dashboard.html",
+        "sh_670aea0a/sh670aea0a__preregistration_amendment.md",
+        "docs/sh670aea0a__dashboard.html"
+      ],
+      "dependencies": [
+        "T01",
+        "T02",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ],
+      "last_update_utc": "2026-12-28T06:40:00Z",
+      "notes": "Claim issue #259. Canonical DB read-only; ledger verified 672 entries ok; seed pipeline e2e on disposable copy; auth-check graceful without secrets (sandbox egress blocked, L1/L2)."
+    },
+    {
+      "id": "T29",
+      "title": "Scoped docs + registry repair: session log, limitations supplement, master-links supplement, file_registry rebuild (fixes 1 pre-existing failing test)",
+      "status": "done",
+      "owner_session_id": "arena/670aea0a-savehumanity",
+      "files_touched": [
+        "SESSION_LOG__sh670aea0a.md",
+        "LIMITATIONS_AND_FLAGGED_REVIEW__sh670aea0a.md",
+        "SUPREME_MASTER_RESEARCH_LINKS__sh670aea0a.md",
+        "tests/test_sh670aea0a__session_analysis.py",
+        "file_registry.json"
+      ],
+      "dependencies": [
+        "T28"
+      ],
+      "last_update_utc": "2026-12-28T06:40:00Z",
+      "notes": "Shared master/limitations/DB untouched for parallel-agent safety; integration checklist in scoped master links."
     }
   ],
   "handoffs": [
