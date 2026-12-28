@@ -6,10 +6,10 @@ Demo account only. No real-money trades.
 ## Summary
 
 - Trades recorded: 34 (live demo: 22, replay: 12)
-- Settled trades: 26
-- Total PnL (demo): $37.99
-- ROI (demo): 32.44%
-- Gate evaluations logged: 43
+- Settled trades: 28
+- Total PnL (demo): $37.27
+- ROI (demo): 31.83%
+- Gate evaluations logged: 38
 - Sharp jumps (>= $0.10) detected: 20
 
 ## Best performing trades (ranked)
@@ -32,7 +32,7 @@ Demo account only. No real-money trades.
 | Event type | Trades | PnL | ROI |
 |------------|--------|-----|-----|
 | sports_full_game_backtest | 12 | $38.25 | 67.4% |
-| sports_full_game | 22 | $-0.26 | -0.4% |
+| sports_full_game | 22 | $-0.98 | -1.6% |
 
 ## Every trade: reasoning
 
@@ -187,7 +187,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.088, EV=+0.057, luck_z=-0.44
 - **Price / time:** $0.76 at 2026-12-27T16:33:39Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** yes | PnL: $0.49 | final 113-92
 
 ### ESPN-401910195 — TRADE [LIVE DEMO]
 
@@ -232,7 +232,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.086, EV=+0.099, luck_z=+1.55
 - **Price / time:** $0.60 at 2026-12-28T00:41:21Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-1.21 | final 123-129
 
 ### BT-NBA-1000 — TRADE [REPLAY]
 
@@ -344,9 +344,6 @@ Demo account only. No real-money trades.
 
 ## Rejected opportunities (why we did not trade)
 
-- ESPN-401910200: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.267, EV=-0.058, luck_z=-0.75
-- ESPN-401910199: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.202, EV=-0.095, luck_z=-0.44
-- ESPN-401873153: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.557, EV=-0.303, luck_z=+1.04
 - ESPN-401874320: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.200, EV=-0.040, luck_z=+23.22
 - ESPN-401874342: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.528, luck_z=+24.25
 - ESPN-401874425: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.100, EV=+0.023, luck_z=+2.51
@@ -364,6 +361,9 @@ Demo account only. No real-money trades.
 - BT-NBA-1007: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1008: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1010: failed gates ['data_freshness_provenance', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1011: failed gates ['data_freshness_provenance', 'luck_band', 'market_liquidity', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1012: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'injury_certainty', 'market_liquidity'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1014: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
 
 ## Daily parlay — players clearing the line in 9 of their last 10
 
