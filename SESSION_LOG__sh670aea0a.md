@@ -20,7 +20,10 @@ mechanical registry rebuild; canonical DB opened read-only only).
    → completes, writes all reports + 9 dashboard pages, 0 registry
    collisions. Shared DB untouched.
 4. **Read-only demo auth check** (`--mode auth-check`, DB copy) → graceful
-   `authenticated:false` (no secrets in sandbox), zero orders attempted.
+   `authenticated:false` (no secrets in sandbox), zero orders attempted. **Update after merging main:**
+   parallel session sh9531e0ea's Actions run recorded `status: ok` on
+   `GET /portfolio/balance` at 2026-12-28T06:33Z (`data/sh-arena8804f45e-auth-check-result.json`
+   on main) — demo auth works from Actions egress with the repo secrets; only this sandbox lacks them.
 5. **Network probes:** Kalshi demo / ESPN / weather.gov / cdn.nba.com → HTTP
    000 from this sandbox; api.github.com → 200. (Limitations L1/L2.)
 6. **Kalshi demo API facts verified against official docs** via web search:

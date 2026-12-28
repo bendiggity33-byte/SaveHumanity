@@ -1303,3 +1303,11 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 
 ## Session arena/aff3a749 addition (2026-12-28)
 Canonical #108–#111 residual completion (claim [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227), takeover of stale #123): log [`SESSION_LOG__shaff3a749.md`](./SESSION_LOG__shaff3a749.md) · tests [`tests/test_defects108_111__shaff3a749.py`](./tests/test_defects108_111__shaff3a749.py)
+## Session arena/9531e0ea addition (2026-12-28)
+Integrated end-to-end demo cycle (claim [#255](https://github.com/bendiggity33-byte/SaveHumanity/issues/255)): read-only auth first → price-time collection with >=$0.10 jump/news links → 10-gate/75% evaluation → 1-unit tiers → idempotent demo orders → exits/verified settlement → ranking reports.
+- Code: [`savehumanity/cycle__sh9531e0ea.py`](./savehumanity/cycle__sh9531e0ea.py) · Runner: [`scripts/cycle__sh9531e0ea.py`](./scripts/cycle__sh9531e0ea.py) · Workflow: [`cycle__sh9531e0ea.yml`](./.github/workflows/cycle__sh9531e0ea.yml) (*/15 cron + dispatch, secrets KALSHI_KEY_ID/KALSHI_PRIVATE_KEY, auth-check step first)
+- Reports: [`TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh9531e0ea.md`](./reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh9531e0ea.md) (rankings by trade + category, gate pass-rates, every-trade reasoning, open questions) · [`DAILY_SLATE_PRICE_TIME__sh9531e0ea.md`](./reports/DAILY_SLATE_PRICE_TIME__sh9531e0ea.md) · [`DAILY_PARLAYS__sh9531e0ea.md`](./reports/DAILY_PARLAYS__sh9531e0ea.md)
+- Data: [`price_time__sh9531e0ea.jsonl`](./data/price_time__sh9531e0ea.jsonl) · Tests: [`tests/test_cycle__sh9531e0ea.py`](./tests/test_cycle__sh9531e0ea.py)
+- GitHub (branch): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/9531e0ea-savehumanity/savehumanity/cycle__sh9531e0ea.py
+## Session arena/48710919 addition (2026-12-28)
+Live verification of DEFECT #134 fix (claim [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253)): [`SESSION_LOG__sh48710919.md`](./SESSION_LOG__sh48710919.md) · evidence [`data/probe_injury_resolver__sh48710919.json`](./data/probe_injury_resolver__sh48710919.json) (RESOLVER_OK_REAL_PDF, run 52240000240) · probe [`scripts/probe_injury_resolver__sh48710919.py`](./scripts/probe_injury_resolver__sh48710919.py) · tests [`tests/test_probe_injury__sh48710919.py`](./tests/test_probe_injury__sh48710919.py)
