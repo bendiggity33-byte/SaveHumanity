@@ -1,0 +1,539 @@
+{
+  "session": "sh2622c46a",
+  "generated_at": "2026-12-28T00:37:13.048220+00:00",
+  "db": "/home/user/SaveHumanity/data/savehumanity.db",
+  "db_sha256": "58740ad5eca7995e8145797b0aae393ab3d3fda41161451bc16f225bcba65f0e",
+  "counts": {
+    "games": 30,
+    "team_stats": 42,
+    "injuries": 20,
+    "players": 60,
+    "player_game_stats": 0,
+    "markets": 26227,
+    "price_ticks": 35217,
+    "price_moves": 4231,
+    "simulations": 52,
+    "signals": 193,
+    "validation_gates": 1930,
+    "trades": 10,
+    "ledger": 647,
+    "preregistrations": 11,
+    "settlements": 0,
+    "market_resolutions": 0,
+    "portfolio_snapshots": 13,
+    "limitations_log": 85,
+    "weather_revisions": 18,
+    "weather_actuals": 0
+  },
+  "ledger_verify": {
+    "ok": true,
+    "entries": 647,
+    "first_bad_seq": null,
+    "reason": ""
+  },
+  "compliance_mismatches": [],
+  "thresholds": {
+    "0.75": 12,
+    "0.8": 12,
+    "0.9": 8,
+    "1.0": 1
+  },
+  "gate_stats": {
+    "freshness": {
+      "n": 193,
+      "passes": 170,
+      "blocking": 0,
+      "pass_rate": 0.8808290155440415
+    },
+    "provenance": {
+      "n": 193,
+      "passes": 89,
+      "blocking": 30,
+      "pass_rate": 0.46113989637305697
+    },
+    "edge_ev": {
+      "n": 193,
+      "passes": 59,
+      "blocking": 0,
+      "pass_rate": 0.30569948186528495
+    },
+    "agreement": {
+      "n": 193,
+      "passes": 130,
+      "blocking": 0,
+      "pass_rate": 0.6735751295336787
+    },
+    "luck_band": {
+      "n": 104,
+      "passes": 104,
+      "blocking": 0,
+      "pass_rate": 1.0
+    },
+    "sample_mc": {
+      "n": 193,
+      "passes": 193,
+      "blocking": 0,
+      "pass_rate": 1.0
+    },
+    "injury_risk": {
+      "n": 104,
+      "passes": 104,
+      "blocking": 0,
+      "pass_rate": 1.0
+    },
+    "liquidity": {
+      "n": 193,
+      "passes": 91,
+      "blocking": 0,
+      "pass_rate": 0.47150259067357514
+    },
+    "concentration": {
+      "n": 193,
+      "passes": 193,
+      "blocking": 0,
+      "pass_rate": 1.0
+    },
+    "risk_limits": {
+      "n": 193,
+      "passes": 42,
+      "blocking": 56,
+      "pass_rate": 0.21761658031088082
+    },
+    "edge_vs_market": {
+      "n": 89,
+      "passes": 67,
+      "blocking": 0,
+      "pass_rate": 0.7528089887640449
+    },
+    "event_integrity": {
+      "n": 89,
+      "passes": 89,
+      "blocking": 0,
+      "pass_rate": 1.0
+    }
+  },
+  "corr_gates_ev": 0.5794773722935983,
+  "corr_edge_ev": 0.9936179618508155,
+  "closed_pnl": -0.59,
+  "closed_stake": 4.84,
+  "closed_roi": -0.12190082644628099,
+  "n_placeholder_ticks": 20702,
+  "neg_seconds_to_close_ticks": 24,
+  "stored_moves": 4231,
+  "phantom_moves_from_zero": 3186,
+  "rederived_moves_ge_0_10": 339,
+  "prop_candidates_ge9of10": [
+    {
+      "player": "Sam Synthetic 56",
+      "team": "Pacific Current",
+      "league": "NCAA Men's Basketball",
+      "line_key": "points_12",
+      "line": 12.0,
+      "last10": 10,
+      "season_ppg": 12.9,
+      "career_ppg": 13.0,
+      "sd": 4.1,
+      "z": 0.21951219512195133,
+      "prob_season": 0.5868744594096915,
+      "prob_career": 0.5963468099245732,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Morgan Synthetic 55",
+      "team": "Pacific Current",
+      "league": "NCAA Men's Basketball",
+      "line_key": "points_16",
+      "line": 16.0,
+      "last10": 9,
+      "season_ppg": 16.8,
+      "career_ppg": 17.1,
+      "sd": 5.4,
+      "z": 0.14814814814814828,
+      "prob_season": 0.5588870740382758,
+      "prob_career": 0.5807074761264521,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Drew Example 13",
+      "team": "Capital Comets",
+      "league": "NBA",
+      "line_key": "points_23",
+      "line": 23.0,
+      "last10": 9,
+      "season_ppg": 23.8,
+      "career_ppg": 24.0,
+      "sd": 7.6,
+      "z": 0.10526315789473695,
+      "prob_season": 0.541916501870096,
+      "prob_career": 0.5523413308541092,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Jamie Example 25",
+      "team": "Empire Statesmen",
+      "league": "NBA",
+      "line_key": "points_23",
+      "line": 23.0,
+      "last10": 10,
+      "season_ppg": 23.7,
+      "career_ppg": 23.5,
+      "sd": 7.6,
+      "z": 0.09210526315789465,
+      "prob_season": 0.5366927965824799,
+      "prob_career": 0.5262272815682814,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Alex Demo 37",
+      "team": "Lakeside Otters",
+      "league": "NBA",
+      "line_key": "points_23",
+      "line": 23.0,
+      "last10": 9,
+      "season_ppg": 23.7,
+      "career_ppg": 21.7,
+      "sd": 7.6,
+      "z": 0.09210526315789465,
+      "prob_season": 0.5366927965824799,
+      "prob_career": 0.4320911906814161,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Quinn Example 43",
+      "team": "River City Racers",
+      "league": "NBA",
+      "line_key": "points_23",
+      "line": 23.0,
+      "last10": 10,
+      "season_ppg": 23.7,
+      "career_ppg": 23.3,
+      "sd": 7.6,
+      "z": 0.09210526315789465,
+      "prob_season": 0.5366927965824799,
+      "prob_career": 0.5157436329413232,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Jamie Placeholder 14",
+      "team": "Capital Comets",
+      "league": "NBA",
+      "line_key": "points_20",
+      "line": 20.0,
+      "last10": 9,
+      "season_ppg": 20.6,
+      "career_ppg": 22.6,
+      "sd": 6.6,
+      "z": 0.09090909090909113,
+      "prob_season": 0.5362175866968945,
+      "prob_career": 0.6531871074847919,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Jamie Sample 8",
+      "team": "Bay City Mariners",
+      "league": "NBA",
+      "line_key": "points_21",
+      "line": 21.0,
+      "last10": 10,
+      "season_ppg": 21.6,
+      "career_ppg": 21.8,
+      "sd": 6.9,
+      "z": 0.08695652173913064,
+      "prob_season": 0.5346469641157928,
+      "prob_career": 0.5461507570127715,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Robin Sample 1",
+      "team": "Aurora Aces",
+      "league": "NBA",
+      "line_key": "points_24",
+      "line": 24.0,
+      "last10": 9,
+      "season_ppg": 24.6,
+      "career_ppg": 25.5,
+      "sd": 7.9,
+      "z": 0.07594936708860778,
+      "prob_season": 0.5302703095046923,
+      "prob_career": 0.5752958384459645,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Alex Fiction 2",
+      "team": "Aurora Aces",
+      "league": "NBA",
+      "line_key": "points_22",
+      "line": 22.0,
+      "last10": 9,
+      "season_ppg": 22.5,
+      "career_ppg": 20.7,
+      "sd": 7.2,
+      "z": 0.06944444444444445,
+      "prob_season": 0.5276820736327321,
+      "prob_career": 0.428358221967427,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Jordan Armchair 31",
+      "team": "Harbor City Tides",
+      "league": "NBA",
+      "line_key": "points_26",
+      "line": 26.0,
+      "last10": 9,
+      "season_ppg": 26.4,
+      "career_ppg": 27.8,
+      "sd": 8.4,
+      "z": 0.04761904761904745,
+      "prob_season": 0.5189900742777924,
+      "prob_career": 0.5848378711721024,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Riley Testman 50",
+      "team": "Great Lakes Whitecaps",
+      "league": "NCAA Men's Basketball",
+      "line_key": "points_13",
+      "line": 13.0,
+      "last10": 9,
+      "season_ppg": 13.2,
+      "career_ppg": 14.4,
+      "sd": 4.2,
+      "z": 0.04761904761904745,
+      "prob_season": 0.5189900742777924,
+      "prob_career": 0.6305586598182364,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Jordan Seedling 44",
+      "team": "River City Racers",
+      "league": "NBA",
+      "line_key": "points_21",
+      "line": 21.0,
+      "last10": 9,
+      "season_ppg": 21.3,
+      "career_ppg": 22.6,
+      "sd": 6.8,
+      "z": 0.044117647058823636,
+      "prob_season": 0.5175946869195084,
+      "prob_career": 0.5930097697915411,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Casey Armchair 20",
+      "team": "Desert Vipers",
+      "league": "NBA",
+      "line_key": "points_23",
+      "line": 23.0,
+      "last10": 9,
+      "season_ppg": 23.3,
+      "career_ppg": 23.3,
+      "sd": 7.5,
+      "z": 0.0400000000000001,
+      "prob_season": 0.5159534368528308,
+      "prob_career": 0.5159534368528308,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Jamie Synthetic 19",
+      "team": "Desert Vipers",
+      "league": "NBA",
+      "line_key": "points_26",
+      "line": 26.0,
+      "last10": 9,
+      "season_ppg": 26.2,
+      "career_ppg": 25.7,
+      "sd": 8.4,
+      "z": 0.023809523809523725,
+      "prob_season": 0.5094977283487423,
+      "prob_career": 0.4857550897333227,
+      "source": "SEED_SYNTHETIC"
+    },
+    {
+      "player": "Casey Armchair 26",
+      "team": "Empire Statesmen",
+      "league": "NBA",
+      "line_key": "points_24",
+      "line": 24.0,
+      "last10": 10,
+      "season_ppg": 24.0,
+      "career_ppg": 26.0,
+      "sd": 7.7,
+      "z": 0.0,
+      "prob_season": 0.5,
+      "prob_career": 0.6024679323217026,
+      "source": "SEED_SYNTHETIC"
+    }
+  ],
+  "parlay_prices": {
+    "0.0": {
+      "naive": 0.09160709643546333,
+      "copula": 0.09160709643546333,
+      "rho": 0.0
+    },
+    "0.1": {
+      "naive": 0.09160709643546333,
+      "copula": 0.12025340870341358,
+      "rho": 0.1
+    },
+    "0.2": {
+      "naive": 0.09160709643546333,
+      "copula": 0.14949242450770944,
+      "rho": 0.2
+    },
+    "0.3": {
+      "naive": 0.09160709643546333,
+      "copula": 0.1795434173112912,
+      "rho": 0.3
+    }
+  },
+  "weather_aggregate": {
+    "900": {
+      "n_events_with_price": 2,
+      "mean_dp": 0.08000000000000002,
+      "mean_abs_dp": 0.08000000000000002
+    },
+    "3600": {
+      "n_events_with_price": 2,
+      "mean_dp": 0.08000000000000002,
+      "mean_abs_dp": 0.08000000000000002
+    },
+    "corr_forecast_delta_dp900": null
+  },
+  "mc": {
+    "blend50": {
+      "tiered": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 1066.4,
+        "median_final": 1029.81,
+        "p05_final": 966.51,
+        "p95_final": 1251.29,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": 0.0664
+      },
+      "flat025": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 1066.4,
+        "median_final": 1029.81,
+        "p05_final": 966.51,
+        "p95_final": 1251.29,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": 0.0664
+      },
+      "flat100": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 1267.68,
+        "median_final": 1130.21,
+        "p05_final": 862.97,
+        "p95_final": 2009.7,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": 0.2677
+      }
+    },
+    "market": {
+      "tiered": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 975.53,
+        "median_final": 974.62,
+        "p05_final": 939.92,
+        "p95_final": 1015.38,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": -0.0245
+      },
+      "flat025": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 975.53,
+        "median_final": 974.62,
+        "p05_final": 939.92,
+        "p95_final": 1015.38,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": -0.0245
+      },
+      "flat100": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 899.39,
+        "median_final": 898.18,
+        "p05_final": 751.4,
+        "p95_final": 1065.85,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": -0.1006
+      }
+    },
+    "model": {
+      "tiered": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 1161.82,
+        "median_final": 1150.19,
+        "p05_final": 996.71,
+        "p95_final": 1397.83,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": 0.1618
+      },
+      "flat025": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 1161.82,
+        "median_final": 1150.19,
+        "p05_final": 996.71,
+        "p95_final": 1397.83,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": 0.1618
+      },
+      "flat100": {
+        "paths": 800,
+        "bets_per_path": 50,
+        "mean_final": 1654.15,
+        "median_final": 1609.04,
+        "p05_final": 989.61,
+        "p95_final": 2599.81,
+        "ruin_rate_le_50pct": 0.0,
+        "mean_roi_vs_bankroll": 0.6541
+      }
+    }
+  },
+  "tier_dist": {
+    "None": 115,
+    "Low": 78
+  },
+  "experiments": [
+    {
+      "id": "E1-phantom-move-filter",
+      "rule": "Drop price_moves with from_price==0.0; re-derive >=$0.10 moves from quoted ticks only.",
+      "result": "stored=4231 phantom_from_zero=3186 (75.3%); rederived_from_ticks=339",
+      "verdict": "ADOPT as research filter: stored jump alerts are majority-placeholder artifacts. Do not attach news/trades to unfiltered alerts."
+    },
+    {
+      "id": "E2-price-floor-and-gap-cap",
+      "rule": "BET requires price>=$0.10 and model-market gap<=0.20 (canonical fix after trade #1).",
+      "result": "of 12 stored BETs: below_floor=1 over_gap=1 blocked_signal_ids=[81]",
+      "verdict": "KEEP (already canonical): prevents 2-cent lottery sizing; verify on every future BET."
+    },
+    {
+      "id": "E3-resting-order-ttl",
+      "rule": "Resting demo orders whose game date has passed must be status-synced or cancelled within 24h; never counted as open exposure.",
+      "result": "resting=8 tickers=['KXNBAGAME-26DEC26PHXDAL-PHX', 'KXNBAGAME-26DEC26MEMLAC-LAC', 'KXNBAGAME-26DEC26CHAATL-CHA', 'KXNBAGAME-26DEC27PHILAC-LAC', 'KXNBAGAME-26DEC27CHAMIA-CHA', 'KXNBAGAME-26DEC27MILORL-MIL', 'KXNBAGAME-26DEC27OKCHOU-OKC', 'KXNBAGAME-26DEC28CLEBOS-CLE'] ages_days=[1.99, 1.99, 1.99, 1.99, 1.99, 1.99, 1.99, 1.99]",
+      "verdict": "ADOPT operationally: needs authenticated demo order-status sync (Actions-only here). Until synced, report resting exposure separately from filled exposure."
+    },
+    {
+      "id": "E4-gate-threshold-ablation",
+      "rule": "Compare BET-eligible counts at 75/80/90/100% (hard gates always on).",
+      "result": "{0.75: 12, 0.8: 12, 0.9: 8, 1.0: 1}",
+      "verdict": "75% (8/10) retained per spec; stricter thresholds mainly remove Low-tier signals. Revisit only with verified OOS outcomes."
+    },
+    {
+      "id": "E5-zero-quote-exclusion",
+      "rule": "Exclude bid=ask=last=0 markets/ticks from price statistics.",
+      "result": "placeholder_ticks=20702/35217 (58.8%)",
+      "verdict": "ADOPT in all time-price stats (done in this pack). Canonical move detector fix flagged for integration."
+    }
+  ],
+  "probe_present": false,
+  "probe_fetched_at": null,
+  "probe_errors": []
+}
