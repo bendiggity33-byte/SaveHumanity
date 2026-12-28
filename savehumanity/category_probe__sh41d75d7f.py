@@ -48,6 +48,12 @@ PAGE_LIMIT = 200
 # event->market join was incomplete (5,996 markets had no event in the listing).
 # 150 pages x 200 rows is the new cap; truncation is still recorded, never silent.
 MAX_PAGES = 150
+# Run 2 (run 52196623337): events complete (17,712, not truncated); markets hit the
+# 150 x 200 = 30,000 cap ("markets_truncated": true), so per-category market
+# counts were lower bounds only. Markets use the 1,000-row page size and a
+# 300-page ceiling (300,000 rows) so the listing is normally complete.
+MARKET_PAGE_LIMIT = 1000
+MARKET_MAX_PAGES = 300
 
 # Categories named by the user's universe (free text -> Kalshi category labels
 # are matched case-insensitively; unmatched observed categories are listed as-is).
@@ -118,11 +124,11 @@ def is_two_sided(bid, ask) -> bool:
     return bid is not None and ask is not None and 0 < bid <= ask < 1
 
 
-def paginate(guard: _ReadOnlyGuard, base_path: str, key: str):
-    """Yield items across pages. Returns (items, truncated_flag)."""
+def paginate(guard: _ReadOnlyGuard, base_path: str, key: str, max_pages: int | None = None):
+    """Collect items across pages. Returns (items, truncated_flag)."""
     items: list[dict] = []
     cursor = None
-    for _ in range(MAX_PAGES):
+    for _ in range(max_pages or MAX_PAGES):
         path = base_path + (f"&cursor={quote(cursor, safe='')}" if cursor else "")
         page = guard.get(path)
         items.extend(page.get(key) or [])
@@ -239,7 +245,8 @@ def run_probe(client: KalshiClient, now_s: float | None = None) -> dict:
     # mve_filter=exclude drops multivariate (combo/parlay) markets, per the
     # Kalshi docs; they are reported separately as a limitation, not counted.
     markets, mk_trunc = paginate(
-        guard, f"/markets?status=open&mve_filter=exclude&limit={PAGE_LIMIT}", "markets")
+        guard, f"/markets?status=open&mve_filter=exclude&limit={MARKET_PAGE_LIMIT}",
+        "markets", max_pages=MARKET_MAX_PAGES)
     summary = build_summary(events, markets, now_s, ev_trunc, mk_trunc, exchange)
     summary["status_histogram"] = {
         "events": dict(Counter((e.get("status") or "(none)") for e in events)),
