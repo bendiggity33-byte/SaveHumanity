@@ -502,6 +502,109 @@ def test_pearson_rejects_constant_vectors_despite_float_rounding():
     assert research.pearson([1.0, 2.0], [0.1, 0.2]) is None
 
 
+def test_live_price_jump_review_handles_threshold_duplicates_and_public_allowlist():
+    def tick(ticker, capture, epoch, price, seconds):
+        return {
+            "ticker": ticker, "capture": capture, "captured_at_epoch_s": epoch,
+            "seconds_to_close_s": seconds, "yes_mid_usd": price,
+            "last_price_usd": price, "source": "kalshi_demo",
+        }
+
+    ticks = [
+        tick("A", 1, 1000, 0.40, 500),
+        tick("A", 2, 1001, 0.50, 400),
+        tick("A", 3, 1002, 0.62, 300),
+        tick("A", 3, 1002, 0.99, 300),  # duplicate epoch must not create a jump
+        tick("B", 1, 1000, 0.50, 500),
+        tick("B", 2, 1001, 0.51, 400),
+        tick("C", 1, 1000, 0.0, 500),
+        tick("C", 2, 1001, 0.0, 400),
+    ]
+    review = research.analyze_live_price_jumps(ticks)
+    summary = review["summary"]
+    assert summary["scope"] == "LIVE_DEMO_DESCRIPTIVE_NOT_NEWS_OR_CAUSAL_EVIDENCE"
+    assert summary["tickers_with_rows"] == 3
+    assert summary["series_with_prices"] == 2
+    assert summary["series_without_prices"] == 1
+    assert summary["series_with_price_change"] == 2
+    assert summary["series_with_threshold_jump"] == 1
+    assert summary["threshold_jump_events"] == 2
+    assert summary["max_abs_jump_usd"] == pytest.approx(0.12)
+    assert summary["duplicate_timestamp_rows_excluded"] == 1
+
+    by_ticker = {row["ticker"]: row for row in review["series"]}
+    assert by_ticker["A"]["points"] == 3
+    assert by_ticker["A"]["price_change_count"] == 2
+    assert by_ticker["A"]["threshold_jump_count"] == 2
+    assert by_ticker["A"]["first_price_usd"] == pytest.approx(0.40)
+    assert by_ticker["A"]["last_price_usd"] == pytest.approx(0.62)
+    assert by_ticker["B"]["threshold_jump_count"] == 0
+    assert [event["abs_delta_usd"] for event in review["jump_events"]] == [0.12, 0.10]
+    assert review["jump_events"][0]["from_capture"] == 2
+    assert review["jump_events"][0]["to_capture"] == 3
+    assert review["jump_events"][0]["from_seconds_to_close_s"] == 400
+    assert review["jump_events"][0]["to_seconds_to_close_s"] == 300
+
+    marker = "DO-NOT-PUBLISH-REVIEW-FIELD"
+    review["series"][0]["account_id"] = marker
+    review["unknown"] = marker
+    evidence = research.capture_read_only(
+        research._mock_client(), mode="mock", include_portfolio=False,
+        captured_at=1798241686.0,
+    )
+    evidence["live_price_jump_review"] = review
+    public = research.public_evidence(evidence)
+    assert marker not in json.dumps(public)
+    assert "unknown" not in public["live_price_jump_review"]
+    assert "account_id" not in public["live_price_jump_review"]["series"][0]
+
+
+def test_live_jump_review_survives_artifact_publication(tmp_path):
+    class JumpClient:
+        base_url = "https://external-api.demo.kalshi.co/trade-api/v2"
+        key_id = "offline-test-key"
+        _signer = lambda message: "offline-signature"
+        signing_key_type = "ed25519"
+
+        def __init__(self):
+            self.market_calls = 0
+
+        def get_balance(self):
+            return {"balance": 1}
+
+        def exchange_status(self):
+            return {"trading_active": True}
+
+        def get_positions(self):
+            raise AssertionError("repeated ticks must not read positions")
+
+        def get_orders(self):
+            raise AssertionError("repeated ticks must not read orders")
+
+        def get_markets(self, **kwargs):
+            self.market_calls += 1
+            price = 0.40 if self.market_calls == 1 else 0.60
+            return {"markets": [{
+                "ticker": "KXNBAGAME-OFFLINE", "event_ticker": "KXNBAGAME-EVENT",
+                "series_ticker": "KXNBAGAME", "title": "SYNTHETIC jump review",
+                "status": "open", "yes_bid_dollars": str(price),
+                "yes_ask_dollars": str(price), "last_price_dollars": str(price),
+                "close_time": "2027-01-01T00:00:00Z",
+            }]}
+
+    evidence = research.capture_repeated_ticks(
+        JumpClient(), targeted_series=["KXNBAGAME"], captures=2, delay_s=0
+    )
+    assert evidence["live_price_jump_review"]["summary"]["threshold_jump_events"] == 1
+    assert evidence["live_price_jump_review"]["jump_events"][0]["abs_delta_usd"] == pytest.approx(0.20)
+    paths = research.write_artifacts(evidence, {"available": False}, tmp_path)
+    snapshot = json.loads(Path(paths["snapshot"]).read_text())
+    assert snapshot["live_price_jump_review"]["summary"]["threshold_jump_events"] == 1
+    assert "Timestamped threshold jump events" in Path(paths["trade_analysis"]).read_text()
+    verified = research.verify_artifact_directory(tmp_path)
+    assert verified["ok"] is True
+
+
 def test_artifacts_are_windows_safe_and_report_has_required_sections(tmp_path):
     evidence = research.capture_read_only(
         research._mock_client(),
@@ -737,6 +840,9 @@ def test_repeated_targeted_ticks_are_get_only_partial_and_analyzed(monkeypatch):
     assert all(row["n"] == 3 for row in analysis)
     report = research.render_report(evidence)
     assert "Repeated targeted REST tick sample" in report
+    assert "Live price-jump review" in report
+    assert evidence["live_price_jump_review"]["summary"]["series_with_prices"] == 2
+    assert evidence["live_price_jump_review"]["summary"]["threshold_jump_events"] == 0
     assert "Repeated capture audit" in report
     assert "Capture window first UTC" in report
     assert "not fetched; no position rows claimed" in report

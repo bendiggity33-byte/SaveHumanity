@@ -545,6 +545,24 @@ _PUBLIC_COVERAGE_FIELDS = (
     "duplicate_rows_removed", "listings_truncated", "universe_scope", "complete_universe",
     "capture_count", "tick_rows", "captures_with_rows", "empty_captures", "distinct_capture_epochs",
 )
+_LIVE_JUMP_SERIES_FIELDS = (
+    "ticker", "points", "first_price_usd", "last_price_usd",
+    "first_seconds_to_close_s", "last_seconds_to_close_s", "observation_span_s",
+    "price_change_count", "threshold_jump_count", "max_abs_jump_usd",
+    "max_jump_from_capture", "max_jump_to_capture",
+)
+_LIVE_JUMP_EVENT_FIELDS = (
+    "ticker", "from_price_usd", "to_price_usd", "delta_usd", "abs_delta_usd",
+    "from_capture", "to_capture", "from_captured_at_epoch_s", "to_captured_at_epoch_s",
+    "from_captured_at_utc", "to_captured_at_utc",
+    "from_seconds_to_close_s", "to_seconds_to_close_s",
+)
+_LIVE_JUMP_SUMMARY_FIELDS = (
+    "scope", "threshold_usd", "tickers_with_rows", "series_with_prices",
+    "series_without_prices", "series_with_price_change", "series_with_threshold_jump",
+    "threshold_jump_events", "max_abs_jump_usd", "duplicate_timestamp_rows_excluded",
+    "report_series_limit", "report_series_omitted", "report_event_limit", "report_event_omitted",
+)
 _PUBLIC_SCALAR_FIELDS = (
     "schema_version", "session_id", "issue_url", "mode", "data_class",
     "captured_at_epoch_s", "captured_at_utc", "official_sports_provenance_verified",
@@ -582,6 +600,22 @@ def _public_scalar_rows(
         if all(field in clean for field in required):
             rows.append(clean)
     return rows
+
+
+def _public_live_jump_review(value: Any) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        return {}
+    result = _public_scalar_mapping(value, ("threshold_usd",))
+    result["series"] = _public_scalar_rows(
+        value.get("series"), _LIVE_JUMP_SERIES_FIELDS, required=("ticker",)
+    )
+    result["jump_events"] = _public_scalar_rows(
+        value.get("jump_events"), _LIVE_JUMP_EVENT_FIELDS, required=("ticker",)
+    )
+    result["summary"] = _public_scalar_mapping(
+        value.get("summary"), _LIVE_JUMP_SUMMARY_FIELDS
+    )
+    return result
 
 
 def _public_demo_url(value: Any, *, base: bool = False) -> str | None:
@@ -711,6 +745,10 @@ def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
             else "[REDACTED_WRITE_ATTEMPT]"
             for item in raw_write_methods
         ]
+    if "live_price_jump_review" in evidence:
+        result["live_price_jump_review"] = _public_live_jump_review(
+            evidence.get("live_price_jump_review")
+        )
     if "historical_view" in evidence:
         result["historical_view"] = sanitize_payload(
             evidence.get("historical_view"), truncate_lists=False, truncate_strings=False
@@ -725,7 +763,7 @@ def base_evidence(mode: str, captured_at: float) -> dict[str, Any]:
         "issue_url": ISSUE_URL,
         "mode": mode,
         "data_class": "SYNTHETIC_MOCK" if mode == "mock" else "KALSHI_DEMO_LIVE_ATTEMPT",
-        "captured_at_epoch_s": round(captured_at, 3),
+        "captured_at_epoch_s": round(captured_at, 6),
         "captured_at_utc": utc_iso(captured_at),
         "base_url": KALSHI_DEMO_BASE_URLS[0],
         "source_urls": [
@@ -785,7 +823,7 @@ def normalize_market(
         "open_interest": row.get("open_interest"),
         "volume": row.get("volume"),
         "close_time": close_time,
-        "captured_at_epoch_s": round(captured_at, 3),
+        "captured_at_epoch_s": round(captured_at, 6),
         "seconds_to_close_s": parse_seconds_to_close(close_time, captured_at),
         "source": market_source,
     }
@@ -1155,7 +1193,7 @@ def capture_repeated_ticks(
             base = evidence
         capture_metadata.append({
             "capture": index + 1,
-            "captured_at_epoch_s": round(captured_at, 3),
+            "captured_at_epoch_s": round(captured_at, 6),
             "captured_at_utc": utc_iso(captured_at),
             "market_rows": len(evidence["markets"]),
             "priced_markets": evidence["coverage"].get("priced_markets", 0),
@@ -1193,6 +1231,7 @@ def capture_repeated_ticks(
         latest[str(tick["ticker"])] = tick
     base["markets"] = sorted(latest.values(), key=lambda row: (row["category"], row["ticker"]))
     base["price_ticks"] = ticks
+    base["live_price_jump_review"] = analyze_live_price_jumps(ticks)
     base["market_listings"] = listings
     base["errors"] = errors
     base["coverage"] = dict(base["coverage"])
@@ -1220,6 +1259,7 @@ def capture_repeated_ticks(
     base["notes"] = list(base["notes"]) + [
         "Targeted repeated REST ticks are a small observational sample, not a persistent WebSocket tracker or a complete market universe.",
         "Each tick retains its capture epoch, capture ID, and seconds-to-close; no causal time-price conclusion is implied.",
+        "The live price-jump review flags consecutive changes of at least $0.10 for manual review only; it does not attribute them to news, forecasts, or resolution events.",
         "Empty captures are counted explicitly; zero rows do not prove that a series or market is absent.",
     ]
     base["orders_placed"] = 0
@@ -1294,6 +1334,129 @@ def analyze_price_ticks(ticks: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "reliable": len(points) >= 10 and len({point[2] for point in points}) >= 3,
         })
     return results
+
+
+_LIVE_JUMP_REPORT_SERIES_LIMIT = 25
+_LIVE_JUMP_REPORT_EVENT_LIMIT = 100
+
+
+def analyze_live_price_jumps(
+    ticks: list[dict[str, Any]], threshold_usd: float = 0.10
+) -> dict[str, Any]:
+    """Describe consecutive live-demo price changes without news/causal claims.
+
+    This function is intentionally separate from the historical DB analysis in
+    Issue #64.  It uses only the current repeated REST capture, excludes
+    zero/unpriced rows, and suppresses later rows with a duplicate capture/epoch
+    key so a repeated response cannot manufacture a price jump. Distinct capture
+    IDs are retained even when their rounded timestamps are identical.
+    """
+    if not math.isfinite(threshold_usd) or threshold_usd < 0:
+        raise ValueError("price-jump threshold must be finite and nonnegative")
+    grouped: dict[str, list[tuple[float, Any, float, dict[str, Any]]]] = {}
+    tickers_with_rows: set[str] = set()
+    for row in ticks:
+        ticker = str(row.get("ticker") or "")
+        if ticker:
+            tickers_with_rows.add(ticker)
+        price = _tick_price(row)
+        captured = row.get("captured_at_epoch_s")
+        if (
+            not ticker
+            or price is None
+            or not isinstance(captured, (int, float))
+            or not math.isfinite(float(captured))
+        ):
+            continue
+        grouped.setdefault(ticker, []).append(
+            (float(captured), row.get("capture"), price, row)
+        )
+
+    series_rows: list[dict[str, Any]] = []
+    jump_events: list[dict[str, Any]] = []
+    duplicate_timestamps = 0
+    for ticker, rows in sorted(grouped.items()):
+        rows.sort(key=lambda item: (item[0], str(item[1] or "")))
+        points: list[tuple[float, Any, float, dict[str, Any]]] = []
+        seen_observations: set[tuple[str, float]] = set()
+        for captured, capture, price, raw in rows:
+            epoch = round(captured, 6)
+            observation_key = (str(capture) if capture is not None else "", epoch)
+            if observation_key in seen_observations:
+                duplicate_timestamps += 1
+                continue
+            seen_observations.add(observation_key)
+            points.append((captured, capture, price, raw))
+        if not points:
+            continue
+
+        changes: list[dict[str, Any]] = []
+        for previous, current in zip(points, points[1:]):
+            delta = current[2] - previous[2]
+            if abs(delta) < 1e-12:
+                continue
+            event = {
+                "ticker": ticker,
+                "from_price_usd": round(previous[2], 6),
+                "to_price_usd": round(current[2], 6),
+                "delta_usd": round(delta, 6),
+                "abs_delta_usd": round(abs(delta), 6),
+                "from_capture": previous[1],
+                "to_capture": current[1],
+                "from_captured_at_epoch_s": round(previous[0], 6),
+                "to_captured_at_epoch_s": round(current[0], 6),
+                "from_captured_at_utc": utc_iso(previous[0]),
+                "to_captured_at_utc": utc_iso(current[0]),
+                "from_seconds_to_close_s": previous[3].get("seconds_to_close_s"),
+                "to_seconds_to_close_s": current[3].get("seconds_to_close_s"),
+            }
+            changes.append(event)
+            if event["abs_delta_usd"] >= threshold_usd:
+                jump_events.append(event)
+
+        max_change = max(changes, key=lambda item: item["abs_delta_usd"]) if changes else None
+        series_rows.append({
+            "ticker": ticker,
+            "points": len(points),
+            "first_price_usd": round(points[0][2], 6),
+            "last_price_usd": round(points[-1][2], 6),
+            "first_seconds_to_close_s": points[0][3].get("seconds_to_close_s"),
+            "last_seconds_to_close_s": points[-1][3].get("seconds_to_close_s"),
+            "observation_span_s": round(points[-1][0] - points[0][0], 3),
+            "price_change_count": len(changes),
+            "threshold_jump_count": sum(
+                item["abs_delta_usd"] >= threshold_usd for item in changes
+            ),
+            "max_abs_jump_usd": max_change["abs_delta_usd"] if max_change else 0.0,
+            "max_jump_from_capture": max_change["from_capture"] if max_change else None,
+            "max_jump_to_capture": max_change["to_capture"] if max_change else None,
+        })
+
+    jump_events.sort(key=lambda item: (
+        -item["abs_delta_usd"], item["ticker"], item["to_captured_at_epoch_s"]
+    ))
+    summary = {
+        "scope": "LIVE_DEMO_DESCRIPTIVE_NOT_NEWS_OR_CAUSAL_EVIDENCE",
+        "threshold_usd": round(threshold_usd, 6),
+        "tickers_with_rows": len(tickers_with_rows),
+        "series_with_prices": len(series_rows),
+        "series_without_prices": len(tickers_with_rows - {row["ticker"] for row in series_rows}),
+        "series_with_price_change": sum(row["price_change_count"] > 0 for row in series_rows),
+        "series_with_threshold_jump": sum(row["threshold_jump_count"] > 0 for row in series_rows),
+        "threshold_jump_events": len(jump_events),
+        "max_abs_jump_usd": max((row["max_abs_jump_usd"] for row in series_rows), default=0.0),
+        "duplicate_timestamp_rows_excluded": duplicate_timestamps,
+        "report_series_limit": _LIVE_JUMP_REPORT_SERIES_LIMIT,
+        "report_series_omitted": max(0, len(series_rows) - _LIVE_JUMP_REPORT_SERIES_LIMIT),
+        "report_event_limit": _LIVE_JUMP_REPORT_EVENT_LIMIT,
+        "report_event_omitted": max(0, len(jump_events) - _LIVE_JUMP_REPORT_EVENT_LIMIT),
+    }
+    return {
+        "threshold_usd": round(threshold_usd, 6),
+        "series": series_rows,
+        "jump_events": jump_events,
+        "summary": summary,
+    }
 
 
 def _read_only_connection(path: str | Path) -> sqlite3.Connection:
@@ -1793,6 +1956,7 @@ def _question_list(historical: dict[str, Any] | None) -> list[str]:
         "Does rho-adjusted parlay pricing beat the naive product on held-out settled parlays?",
         "How do NWS forecast revisions and unexpected weather affect contract prices and resolution?",
         "Does price converge toward model probability as seconds-to-close approaches zero?",
+        "Which live demo price jumps of at least $0.10 coincide with verifiable official news, forecast revisions, or resolution events, and which remain unexplained?",
         "How many eligible series have constant prices or undefined correlations, and can additional timestamped quotes resolve them?",
         "Do reliable series with at least 10 unique timestamped points show stable out-of-sample correlation after controlling for settlement and duplicate ticks?",
         "Are 9-of-10 player form screens persistent after multiple-testing correction?",
@@ -2050,6 +2214,59 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
         lines.append("_This is a small targeted REST sample, not a persistent stream or proof of causation. Zero/unpriced rows are excluded from the price series._\n")
     else:
         lines.append("_No repeated targeted tick sample was collected. A single snapshot cannot estimate a time-price slope._\n")
+
+    review = evidence.get("live_price_jump_review")
+    if not review and evidence.get("price_ticks"):
+        review = analyze_live_price_jumps(evidence["price_ticks"])
+    lines.append("\n### Live price-jump review (at least $0.10; descriptive only)\n\n")
+    if review:
+        summary = review.get("summary") or {}
+        lines.append(_table(
+            ["Metric", "Value"],
+            [
+                ["Scope", summary.get("scope", "LIVE_DEMO_DESCRIPTIVE_NOT_NEWS_OR_CAUSAL_EVIDENCE")],
+                ["Tickers with rows / series with prices", [
+                    summary.get("tickers_with_rows", 0), summary.get("series_with_prices", 0),
+                ]],
+                ["Series with any price change", summary.get("series_with_price_change", 0)],
+                ["Series with a threshold jump", summary.get("series_with_threshold_jump", 0)],
+                ["Threshold jump events", summary.get("threshold_jump_events", 0)],
+                ["Maximum absolute consecutive jump $", summary.get("max_abs_jump_usd", 0)],
+                ["Duplicate timestamp rows excluded", summary.get("duplicate_timestamp_rows_excluded", 0)],
+            ],
+        ))
+        series_rows = sorted(
+            review.get("series") or [],
+            key=lambda row: (-float(row.get("max_abs_jump_usd") or 0), str(row.get("ticker"))),
+        )
+        lines.append(_table(
+            ["Ticker", "Points", "Max abs jump $", "Threshold jumps", "First $", "Last $", "Span s"],
+            [[
+                row.get("ticker"), row.get("points"), row.get("max_abs_jump_usd"),
+                row.get("threshold_jump_count"), row.get("first_price_usd"),
+                row.get("last_price_usd"), row.get("observation_span_s"),
+            ] for row in series_rows[:_LIVE_JUMP_REPORT_SERIES_LIMIT]],
+        ))
+        if summary.get("report_series_omitted"):
+            lines.append(f"_Showing {_LIVE_JUMP_REPORT_SERIES_LIMIT} of {len(series_rows)} priced series; {summary['report_series_omitted']} additional series are retained in JSON._\n")
+        events = review.get("jump_events") or []
+        lines.append("\n#### Timestamped threshold jump events\n\n")
+        lines.append(_table(
+            ["Ticker", "From $", "To $", "Delta $", "Abs $", "From capture", "To capture", "From UTC", "To UTC", "From sec", "To sec"],
+            [[
+                event.get("ticker"), event.get("from_price_usd"), event.get("to_price_usd"),
+                event.get("delta_usd"), event.get("abs_delta_usd"), event.get("from_capture"),
+                event.get("to_capture"), event.get("from_captured_at_utc"), event.get("to_captured_at_utc"),
+                event.get("from_seconds_to_close_s"), event.get("to_seconds_to_close_s"),
+            ] for event in events[:_LIVE_JUMP_REPORT_EVENT_LIMIT]],
+        ))
+        if not events:
+            lines.append("_No consecutive priced observation changed by at least $0.10 in this sample; this is not evidence that no market moved outside the captured rows._\n")
+        if summary.get("report_event_omitted"):
+            lines.append(f"_Showing {_LIVE_JUMP_REPORT_EVENT_LIMIT} of {len(events)} threshold events; {summary['report_event_omitted']} additional events are retained in JSON._\n")
+        lines.append("_These are consecutive observations from a finite live DEMO REST sample. No news, forecast revision, actual weather, resolution, or other causal attribution is made; official sources and a larger out-of-sample sample are required._\n")
+    else:
+        lines.append("_No repeated live tick review is available. A single snapshot cannot establish price jumps or their causes._\n")
 
     lines.append("\n## Time-price research (observational)\n\n")
     if evidence.get("price_ticks"):
