@@ -2,6 +2,11 @@ name: ESPN window probe (sh97, read-only)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [arena/ead47092-savehumanity]
+    paths:
+      - scripts/espn_window_probe__sh97.py
+      - .github/workflows/espn-window-probe__sh97.yml
 
 permissions:
   contents: write
