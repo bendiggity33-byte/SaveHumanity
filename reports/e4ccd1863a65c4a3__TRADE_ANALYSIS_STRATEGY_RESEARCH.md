@@ -1,9 +1,9 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: 2026-12-27T23:46:59.205573+00:00
+- Generated: 2026-12-28T00:19:19.048970+00:00
 - Run mode: **LIVE**  (Live demo collection. Orders only if KALSHI_DEMO_LIVE=1 with credentials.)
-- Ledger entries: 14097 · tip hash `727469860d0468c6…` · chain verification: **OK**
-- Evaluations: 2010 · trades (gate-passing): 588 · rejections: 1422 · settled: 86
+- Ledger entries: 14251 · tip hash `5fb96f97393524f0…` · chain verification: **OK**
+- Evaluations: 2025 · trades (gate-passing): 597 · rejections: 1428 · settled: 86
 
 > **How to read this report.** Every evaluated opportunity appears below — accepted (gates passed ≥75%) and rejected — with the full gate table as reasoning. Projections (model probabilities) and Bets (gated decisions) are reported in separate sections and are never mixed. Unrealised rows are labelled; nothing here is presented as settled unless a verified final exists.
 
@@ -11,18 +11,18 @@
 
 | Strategy | Evals | Settled | Win rate | Stake $ | PnL $ | ROI | Mean EV |
 |---|---|---|---|---|---|---|---|
-| SH-FULLGAME-FADE-BLEND-V1 | 743 | 86 | 0.86 | 962.93 | 3589.81 | 3.728 | 0.1476 |
-| SH-PROP-9OF10-V1 | 1267 | 0 | n/a | 0.00 | 0.00 | n/a | 0.2089 |
+| SH-FULLGAME-FADE-BLEND-V1 | 750 | 86 | 0.86 | 962.93 | 3589.81 | 3.728 | 0.1472 |
+| SH-PROP-9OF10-V1 | 1275 | 0 | n/a | 0.00 | 0.00 | n/a | 0.2083 |
 
 ## 2. Event-type ranking (measured performance)
 
 | Event family | Evals | Settled | Win rate | PnL $ | ROI |
 |---|---|---|---|---|---|
-| NBA_FULL_GAME | 452 | 54 | 0.96 | 3123.80 | 4.796 |
-| NCAAF_FULL_GAME | 59 | 28 | 0.71 | 438.65 | 1.581 |
+| NBA_FULL_GAME | 456 | 54 | 0.96 | 3123.80 | 4.796 |
+| NCAAF_FULL_GAME | 61 | 28 | 0.71 | 438.65 | 1.581 |
 | NCAAMB_FULL_GAME | 2 | 1 | 1.00 | 21.58 | 1.458 |
-| NFL_FULL_GAME | 194 | 3 | 0.33 | 5.78 | 0.298 |
-| NBA_PLAYER_PROP | 1267 | 0 | n/a | 0.00 | n/a |
+| NFL_FULL_GAME | 195 | 3 | 0.33 | 5.78 | 0.298 |
+| NBA_PLAYER_PROP | 1275 | 0 | n/a | 0.00 | n/a |
 | NCAWB_FULL_GAME | 36 | 0 | n/a | 0.00 | n/a |
 
 ## 3. Best trades (settled, ranked by ROI)
@@ -40251,8 +40251,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.504 | \|z\|<=2.0 | Worst \|luck z\| = 0.50; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': -1, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 552.17} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 552.17, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (9/9 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `8aa73e67-f742-524f-ab5a-9ce8da4503d2`)
@@ -40272,8 +40272,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.875 | \|z\|<=2.0 | Worst \|luck z\| = 0.88; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 1, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 17598.97} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 17598.97, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (9/9 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `18581854-f0f2-5ee0-800d-34a7183eddfa`)
@@ -40293,8 +40293,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 944.8} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'open_interest': 106.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 106.0, 'spread': 0.020000000000000018} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `96de2300-629a-57f4-8fce-14c8ba4ec688`)
@@ -40314,8 +40314,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 378.85} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 378.85, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.88 (7/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `71ff885c-78d2-5de4-b213-610c151a3ba5`)
@@ -40335,8 +40335,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | FAIL | {'rest_diff_days': -2, 'travel_miles_diff': 0.0} | no extreme deficit | Extreme rest/travel deficit vs opponent. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 1065.11} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 1065.11, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.88 (7/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `87b09d73-1c05-5818-b642-51f899d31ebf`)
@@ -40356,8 +40356,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 2, 'travel_miles_diff': -1601.4} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'open_interest': 1076.43} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 1076.43, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DUPLICATE_PREVENTED (client_order_id `003022bd-07e0-5775-8eb3-a404c8fa5c9f`)
@@ -40377,8 +40377,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.71 (5/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40397,8 +40397,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.71 (5/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40417,8 +40417,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `8f56845a-6292-5242-9d23-0c79bcf6043f`)
@@ -40438,8 +40438,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 30.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 30.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `734d0c28-1f94-5420-aa86-420b84ef9a50`)
@@ -40459,8 +40459,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40479,8 +40479,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40499,8 +40499,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40519,8 +40519,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40539,8 +40539,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40559,8 +40559,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40579,8 +40579,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40599,8 +40599,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 48.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 48.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40619,8 +40619,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40639,8 +40639,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40659,8 +40659,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.71 (5/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40679,8 +40679,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 0.010000000000000009, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40699,8 +40699,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 1.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 1.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40719,8 +40719,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40739,8 +40739,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.71 (5/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40759,8 +40759,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.43 (3/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40779,8 +40779,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40799,8 +40799,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40819,8 +40819,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -40839,39 +40839,348 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.2011 NBA: New Orleans Pelicans @ Toronto Raptors (2026-12-29) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: yes · Ticker: `KXNBAGAME-26DEC28NOPTOR-TOR`
+- Model P: 0.703 · Market P: 0.635 · Edge: 0.068 · EV/contract: $0.0520 · Price: $0.64 · Units: 1.000 · Contracts: 15
+- Estimator disagreement (headline confidence): 0.017 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0682 | >=0.03 | Model edge +6.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.052 | >0.0 | EV/contract $+0.0520 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0172 | <=0.15 | \|P_A - P_B\| = 0.017 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': -1, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 366.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `399d5493-54be-5375-a150-28b7dc3e90a0`)
+
+### 5.2012 NBA: Cleveland Cavaliers @ Boston Celtics (2026-12-29) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC28CLEBOS-CLE`
+- Model P: 0.345 · Market P: 0.180 · Edge: 0.165 · EV/contract: $0.1544 · Price: $0.18 · Units: 1.500 · Contracts: 83
+- Estimator disagreement (headline confidence): 0.003 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1647 | >=0.03 | Model edge +16.5% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1544 | >0.0 | EV/contract $+0.1544 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0026 | <=0.15 | \|P_A - P_B\| = 0.003 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.008 | \|z\|<=2.0 | Worst \|luck z\| = 0.01; refuse to lean on teams outside the noise band. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 2, 'travel_miles_diff': -549.2} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.01999999999999999, 'open_interest': 319.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (9/9 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `d4b64d9f-fc43-5c06-b84f-5c58cc38c6f6`)
+
+### 5.2013 NBA: Golden State Warriors @ Phoenix Suns (2026-12-29) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: no · Ticker: `KXNBAGAME-26DEC28GSWPHX-PHX`
+- Model P: 0.376 · Market P: 0.285 · Edge: 0.091 · EV/contract: $0.0771 · Price: $0.28 · Units: 1.000 · Contracts: 35
+- Estimator disagreement (headline confidence): 0.017 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0914 | >=0.03 | Model edge +9.1% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0771 | >0.0 | EV/contract $+0.0771 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0172 | <=0.15 | \|P_A - P_B\| = 0.017 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 1, 'travel_miles_diff': 232.1} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 28.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `2be1b13f-15e1-547f-a222-8f356177f1a2`)
+
+### 5.2014 NBA: Minnesota Timberwolves @ Denver Nuggets (2026-12-29) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NBA_FULL_GAME · Side: yes · Ticker: `KXNBAGAME-26DEC31DENMIN-MIN`
+- Model P: 0.593 · Market P: 0.475 · Edge: 0.118 · EV/contract: $0.1003 · Price: $0.47 · Units: 1.000 · Contracts: 21
+- Estimator disagreement (headline confidence): 0.072 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1177 | >=0.03 | Model edge +11.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1003 | >0.0 | EV/contract $+0.1003 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0721 | <=0.15 | \|P_A - P_B\| = 0.072 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': -944.8} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.030000000000000027, 'open_interest': 15.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `5affdc74-a103-5fe8-9fce-d6d73f9b4fae`)
+
+### 5.2015 NFL: New York Giants @ Detroit Lions (2026-12-29) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NFL_FULL_GAME · Side: no · Ticker: `KXNFLGAME-26DEC28NYGDET-NYG`
+- Model P: 0.338 · Market P: 0.280 · Edge: 0.058 · EV/contract: $0.0443 · Price: $0.28 · Units: 1.000 · Contracts: 35
+- Estimator disagreement (headline confidence): 0.037 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0584 | >=0.03 | Model edge +5.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0443 | >0.0 | EV/contract $+0.0443 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0368 | <=0.15 | \|P_A - P_B\| = 0.037 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': -1, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.019999999999999962, 'open_interest': 1093.61} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (8/8 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `fb6016a4-499c-5473-80d4-b9a3f6e696cd`)
+
+### 5.2016 NCAAF: Army Black Knights @ Virginia Tech Hokies (2026-12-28) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NCAAF_FULL_GAME · Side: yes · Ticker: `KXNCAAFGAME-26DEC28ARMYVT-VT`
+- Model P: 0.511 · Market P: 0.405 · Edge: 0.106 · EV/contract: $0.0896 · Price: $0.41 · Units: 1.000 · Contracts: 24
+- Estimator disagreement (headline confidence): 0.054 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1065 | >=0.03 | Model edge +10.6% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0896 | >0.0 | EV/contract $+0.0896 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0544 | <=0.15 | \|P_A - P_B\| = 0.054 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'open_interest': 986.85} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (7/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `c2d3fb17-eceb-56c4-a3e7-338eb6c9bb38`)
+
+### 5.2017 NCAAF: Duke Blue Devils @ Arizona Wildcats (2026-12-28) — **TRADE**
+
+- Strategy: `SH-FULLGAME-FADE-BLEND-V1` · Family: NCAAF_FULL_GAME · Side: no · Ticker: `KXNCAAFGAME-26DEC28DUKEARIZ-DUKE`
+- Model P: 0.472 · Market P: 0.245 · Edge: 0.228 · EV/contract: $0.2146 · Price: $0.24 · Units: 1.500 · Contracts: 61
+- Estimator disagreement (headline confidence): 0.022 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.2275 | >=0.03 | Model edge +22.8% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2146 | >0.0 | EV/contract $+0.2146 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0224 | <=0.15 | \|P_A - P_B\| = 0.022 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 585.15} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 1.00 (7/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `238fa9a1-79c4-5b13-8e1c-334dfc332331`)
+
+### 5.2018 NBA PROP: Brandon Williams pts 14.5 (KXNBAPTS-26DEC27MINGSW) — **TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAPTS-26DEC27MINGSW-GSWBWILLIAMS10-15`
+- Model P: 0.817 · Market P: 0.500 · Edge: 0.317 · EV/contract: $0.2995 · Price: $0.50 · Units: 1.500 · Contracts: 30
+- Estimator disagreement (headline confidence): 0.017 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.317 | >=0.03 | Model edge +31.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.2995 | >0.0 | EV/contract $+0.2995 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.017 | <=0.15 | \|P_A - P_B\| = 0.017 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
 | G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `83e3dfa6-1ef6-5d08-9350-df46dcf946a2`)
+
+### 5.2019 NBA PROP: James Harden ast 7.5 (KXNBAAST-26DEC27WASCLE) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAAST-26DEC27WASCLE-CLEJHARDEN1-8`
+- Model P: 0.543 · Market P: 0.500 · Edge: 0.043 · EV/contract: $0.0252 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.043 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0427 | >=0.03 | Model edge +4.3% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0252 | >0.0 | EV/contract $+0.0252 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0427 | <=0.15 | \|P_A - P_B\| = 0.043 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.2020 NBA PROP: Brandon Williams ast 1.5 (KXNBAAST-26DEC27MINGSW) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAAST-26DEC27MINGSW-GSWBWILLIAMS10-2`
+- Model P: 0.524 · Market P: 0.500 · Edge: 0.024 · EV/contract: $0.0062 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.124 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | FAIL | 0.0237 | >=0.03 | Model edge +2.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0062 | >0.0 | EV/contract $+0.0062 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.1237 | <=0.15 | \|P_A - P_B\| = 0.124 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.71 (5/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.2021 NBA PROP: Evan Mobley ast 3.5 (KXNBAAST-26DEC27WASCLE) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAAST-26DEC27WASCLE-CLEEMOBLEY4-4`
+- Model P: 0.670 · Market P: 0.500 · Edge: 0.170 · EV/contract: $0.1528 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.170 · tier: LOW_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1703 | >=0.03 | Model edge +17.0% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1528 | >0.0 | EV/contract $+0.1528 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | FAIL | 0.1703 | <=0.15 | \|P_A - P_B\| = 0.170 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.71 (5/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.2022 NBA PROP: Sam Merrill ast 3.5 (KXNBAAST-26DEC27WASCLE) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAAST-26DEC27WASCLE-CLESMERRILL5-4`
+- Model P: 0.684 · Market P: 0.500 · Edge: 0.184 · EV/contract: $0.1668 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.016 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.1843 | >=0.03 | Model edge +18.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1668 | >0.0 | EV/contract $+0.1668 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0157 | <=0.15 | \|P_A - P_B\| = 0.016 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.2023 NBA PROP: Peyton Watson ast 1.5 (KXNBAAST-26DEC27WASCLE) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAAST-26DEC27WASCLE-CLEPWATSON8-2`
+- Model P: 0.663 · Market P: 0.500 · Edge: 0.163 · EV/contract: $0.1455 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.004 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.163 | >=0.03 | Model edge +16.3% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.1455 | >0.0 | EV/contract $+0.1455 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0037 | <=0.15 | \|P_A - P_B\| = 0.004 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.2024 NBA PROP: Jarrett Allen ast 1.5 (KXNBAAST-26DEC27WASCLE) — **NO_TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: yes · Ticker: `KXNBAAST-26DEC27WASCLE-CLEJALLEN31-2`
+- Model P: 0.594 · Market P: 0.500 · Edge: 0.094 · EV/contract: $0.0762 · Price: $0.50 · Units: 0.000 · Contracts: 0
+- Estimator disagreement (headline confidence): 0.006 · tier: HIGH_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0937 | >=0.03 | Model edge +9.4% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0762 | >0.0 | EV/contract $+0.0762 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0063 | <=0.15 | \|P_A - P_B\| = 0.006 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+
+### 5.2025 NBA PROP: Donovan Mitchell ast 5.5 (KXNBAAST-26DEC27WASCLE) — **TRADE**
+
+- Strategy: `SH-PROP-9OF10-V1` · Family: NBA_PLAYER_PROP · Side: no · Ticker: `KXNBAAST-26DEC27WASCLE-CLEDMITCHELL45-6`
+- Model P: 0.567 · Market P: 0.500 · Edge: 0.067 · EV/contract: $0.0498 · Price: $0.50 · Units: 0.500 · Contracts: 10
+- Estimator disagreement (headline confidence): 0.067 · tier: MODERATE_AGREEMENT
+| Gate | Name | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|---|
+| G01 | DATA_FRESHNESS | PASS | 0.0 | <=48.0h | Inputs retrieved 0.0h ago (limit 48.0h). |
+| G02 | PROVENANCE_VERIFIED | PASS | True | True | Source URL, content hash and retrieval time recorded. |
+| G03 | EDGE_VS_MARKET | PASS | 0.0673 | >=0.03 | Model edge +6.7% vs market (min 3%). |
+| G04 | EXPECTED_VALUE_AFTER_FEES | PASS | 0.0498 | >0.0 | EV/contract $+0.0498 after estimated fees. |
+| G05 | ESTIMATOR_AGREEMENT | PASS | 0.0673 | <=0.15 | \|P_A - P_B\| = 0.067 (headline confidence). |
+| G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
+| G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
+| G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
+| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+- Pass fraction: 0.86 (6/7 applicable)
+- Settled: **pending** (no verified final/resolution matched yet).
+- Order: DRY_RUN (client_order_id `e87084eb-1a14-5e9f-a819-5013016c9072`)
 
 ## 6. Weather markets — forecast vs actual vs price (deep dive)
 
 Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo bracket prices. Settlement follows each contract's rules_primary (quoted below).
 
 ### New York (KXHIGHNY)
-- NWS forecast high: 50°F (retrieved 2026-12-27T23:46:58.470869+00:00, https://api.weather.gov/gridpoints/OKX/33,42/forecast)
-- `KXHIGHNY-26DEC28-T55` Will the maximum temperature be >55° on Dec 28, 2026?: $0.32
-- `KXHIGHNY-26DEC28-T48` Will the maximum temperature be <48° on Dec 28, 2026?: $0.605
+- NWS forecast high: 50°F (retrieved 2026-12-28T00:19:17.410634+00:00, https://api.weather.gov/gridpoints/OKX/33,42/forecast)
+- `KXHIGHNY-26DEC28-T55` Will the maximum temperature be >55° on Dec 28, 2026?: $0.07500000000000001
+- `KXHIGHNY-26DEC28-T48` Will the maximum temperature be <48° on Dec 28, 2026?: $0.5349999999999999
 - `KXHIGHNY-26DEC28-B54.5` Will the maximum temperature be 54-55° on Dec 28, 2026?: $0.055
-- `KXHIGHNY-26DEC28-B52.5` Will the maximum temperature be 52-53° on Dec 28, 2026?: $0.465
-- `KXHIGHNY-26DEC28-B50.5` Will the maximum temperature be 50-51° on Dec 28, 2026?: $0.075
+- `KXHIGHNY-26DEC28-B52.5` Will the maximum temperature be 52-53° on Dec 28, 2026?: $0.06
+- `KXHIGHNY-26DEC28-B50.5` Will the maximum temperature be 50-51° on Dec 28, 2026?: $0.11499999999999999
 - `KXHIGHNY-26DEC28-B48.5` Will the maximum temperature be 48-49° on Dec 28, 2026?: $0.26
 - `KXHIGHNY-26DEC27-T53` Will the maximum temperature be >53° on Dec 27, 2026?: $0.41
 - `KXHIGHNY-26DEC27-T46` Will the maximum temperature be <46° on Dec 27, 2026?: $0.055
 - `KXHIGHNY-26DEC27-B52.5` Will the maximum temperature be 52-53° on Dec 27, 2026?: $0.5
-- `KXHIGHNY-26DEC27-B50.5` Will the maximum temperature be 50-51° on Dec 27, 2026?: $0.5
+- `KXHIGHNY-26DEC27-B50.5` Will the maximum temperature be 50-51° on Dec 27, 2026?: $0.034999999999999996
 - `KXHIGHNY-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.125
-- `KXHIGHNY-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.615
+- `KXHIGHNY-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.595
 - Rules (first bracket): If the maximum temperature recorded at New York City (CLINYC) for Dec 28, 2026, is greater than 55° fahrenheit according to The Weather Company, then the market resolves to Yes.
 
 ### Chicago (KXHIGHCHI)
-- NWS forecast high: 45°F (retrieved 2026-12-27T23:46:58.931962+00:00, https://api.weather.gov/gridpoints/LOT/76,73/forecast)
-- `KXHIGHCHI-26DEC28-T48` Will the maximum temperature be >48° on Dec 28, 2026?: $0.5
-- `KXHIGHCHI-26DEC28-T41` Will the maximum temperature be <41° on Dec 28, 2026?: $0.24
-- `KXHIGHCHI-26DEC28-B47.5` Will the maximum temperature be 47-48° on Dec 28, 2026?: $0.465
-- `KXHIGHCHI-26DEC28-B45.5` Will the maximum temperature be 45-46° on Dec 28, 2026?: $0.045
-- `KXHIGHCHI-26DEC28-B43.5` Will the maximum temperature be 43-44° on Dec 28, 2026?: $0.22999999999999998
-- `KXHIGHCHI-26DEC28-B41.5` Will the maximum temperature be 41-42° on Dec 28, 2026?: $0.62
+- NWS forecast high: 48°F (retrieved 2026-12-28T00:19:17.992480+00:00, https://api.weather.gov/gridpoints/LOT/76,73/forecast)
+- `KXHIGHCHI-26DEC28-T48` Will the maximum temperature be >48° on Dec 28, 2026?: $0.505
+- `KXHIGHCHI-26DEC28-T41` Will the maximum temperature be <41° on Dec 28, 2026?: $0.22999999999999998
+- `KXHIGHCHI-26DEC28-B47.5` Will the maximum temperature be 47-48° on Dec 28, 2026?: $0.065
+- `KXHIGHCHI-26DEC28-B45.5` Will the maximum temperature be 45-46° on Dec 28, 2026?: $0.05
+- `KXHIGHCHI-26DEC28-B43.5` Will the maximum temperature be 43-44° on Dec 28, 2026?: $0.245
+- `KXHIGHCHI-26DEC28-B41.5` Will the maximum temperature be 41-42° on Dec 28, 2026?: $0.625
 - `KXHIGHCHI-26DEC27-T49` Will the maximum temperature be >49° on Dec 27, 2026?: $0.1
 - `KXHIGHCHI-26DEC27-T42` Will the maximum temperature be <42° on Dec 27, 2026?: $0.175
 - `KXHIGHCHI-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.05
@@ -40881,12 +41190,12 @@ Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo bra
 - Rules (first bracket): If the maximum temperature recorded at Chicago (CLIMDW) for Dec 28, 2026, is greater than 48° fahrenheit according to The Weather Company, then the market resolves to Yes.
 
 ### Denver (KXHIGHDEN)
-- NWS forecast high: 59°F (retrieved 2026-12-27T23:46:59.103068+00:00, https://api.weather.gov/gridpoints/BOU/63,62/forecast)
-- `KXHIGHDEN-26DEC28-T52` Will the maximum temperature be >52° on Dec 28, 2026?: $0.45
+- NWS forecast high: 59°F (retrieved 2026-12-28T00:19:18.564779+00:00, https://api.weather.gov/gridpoints/BOU/63,62/forecast)
+- `KXHIGHDEN-26DEC28-T52` Will the maximum temperature be >52° on Dec 28, 2026?: $0.48
 - `KXHIGHDEN-26DEC28-T45` Will the maximum temperature be <45° on Dec 28, 2026?: $0.5
-- `KXHIGHDEN-26DEC28-B51.5` Will the maximum temperature be 51-52° on Dec 28, 2026?: $0.5
-- `KXHIGHDEN-26DEC28-B49.5` Will the maximum temperature be 49-50° on Dec 28, 2026?: $0.47
-- `KXHIGHDEN-26DEC28-B47.5` Will the maximum temperature be 47-48° on Dec 28, 2026?: $0.375
+- `KXHIGHDEN-26DEC28-B51.5` Will the maximum temperature be 51-52° on Dec 28, 2026?: $0.535
+- `KXHIGHDEN-26DEC28-B49.5` Will the maximum temperature be 49-50° on Dec 28, 2026?: $0.35
+- `KXHIGHDEN-26DEC28-B47.5` Will the maximum temperature be 47-48° on Dec 28, 2026?: $0.33499999999999996
 - `KXHIGHDEN-26DEC28-B45.5` Will the maximum temperature be 45-46° on Dec 28, 2026?: $0.5
 - `KXHIGHDEN-26DEC27-T54` Will the maximum temperature be >54° on Dec 27, 2026?: $0.15
 - `KXHIGHDEN-26DEC27-T47` Will the maximum temperature be <47° on Dec 27, 2026?: $0.095
@@ -40898,19 +41207,22 @@ Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo bra
 
 
 Live weather study accumulates: NWS forecasts per issue (api.weather.gov), settlement actuals, and Kalshi demo price ticks in data/processed/.
-Tracked tickers this run: KXNBAGAME-26DEC27ATLSAS-ATL, KXNFLGAME-26DEC27SFKC-KC, KXNFLGAME-26DEC27SFKC-SF, KXNFLGAME-26DEC27JACDAL-DAL, KXNCAAFGAME-27JAN01BYUUGA-BYU, KXNCAAFGAME-27JAN01BYUUGA-UGA, KXNCAAFGAME-27JAN01IOWAND-IOWA, KXHIGHNY-26DEC27-B46.5, KXHIGHNY-26DEC27-T46.
+Tracked tickers this run: KXNBAGAME-26DEC27ATLSAS-ATL, KXNBAGAME-26DEC27ATLSAS-SAS, KXNBAGAME-26DEC27BKNNYK-BKN, KXNFLGAME-26DEC27SFKC-KC, KXNFLGAME-26DEC27JACDAL-DAL, KXNCAAFGAME-27JAN01BYUUGA-BYU, KXNCAAFGAME-27JAN01BYUUGA-UGA, KXNCAAFGAME-27JAN01IOWAND-IOWA, KXHIGHNY-26DEC27-B46.5, KXHIGHNY-26DEC27-T46, KXNBAPTS-26DEC27MILORL-ORLKPORTER7-20, KXNBAPTS-26DEC27WASCLE-WASTJOHNSON12-15.
 
 ## 7. Price-vs-time & live-event tracking
 
-- `KXNBAGAME-26DEC27ATLSAS-ATL`: ticks=10, span=146947s, net change=0.11, mean |tick move|=0.0256, lag-1 autocorr of changes=-0.0767 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27SFKC-KC`: ticks=60, span=181287s, net change=0.43, mean |tick move|=0.0147, lag-1 autocorr of changes=0.3849 (positive=>changes tend to persist (momentum-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27SFKC-SF`: ticks=55, span=165782s, net change=-0.43, mean |tick move|=0.0161, lag-1 autocorr of changes=0.344 (positive=>changes tend to persist (momentum-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27JACDAL-DAL`: ticks=23, span=165782s, net change=0.03, mean |tick move|=0.0023, lag-1 autocorr of changes=-0.0275 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01BYUUGA-BYU`: ticks=60, span=181287s, net change=0.0, mean |tick move|=0.0051, lag-1 autocorr of changes=-0.5294 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01BYUUGA-UGA`: ticks=60, span=181287s, net change=0.0, mean |tick move|=0.0041, lag-1 autocorr of changes=-0.4583 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01IOWAND-IOWA`: ticks=29, span=152432s, net change=-0.01, mean |tick move|=0.0061, lag-1 autocorr of changes=-0.4728 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXHIGHNY-26DEC27-B46.5`: ticks=19, span=65522s, net change=0.25, mean |tick move|=0.0517, lag-1 autocorr of changes=-0.4592 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXHIGHNY-26DEC27-T46`: ticks=20, span=62993s, net change=-0.21, mean |tick move|=0.0226, lag-1 autocorr of changes=-0.3156 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNBAGAME-26DEC27ATLSAS-ATL`: ticks=11, span=148884s, net change=0.06, mean |tick move|=0.028, lag-1 autocorr of changes=-0.0402 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
+- `KXNBAGAME-26DEC27ATLSAS-SAS`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
+- `KXNBAGAME-26DEC27BKNNYK-BKN`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
+- `KXNFLGAME-26DEC27SFKC-KC`: ticks=61, span=183225s, net change=0.59, mean |tick move|=0.0172, lag-1 autocorr of changes=0.4078 (positive=>changes tend to persist (momentum-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNFLGAME-26DEC27JACDAL-DAL`: ticks=24, span=167720s, net change=0.05, mean |tick move|=0.003, lag-1 autocorr of changes=-0.0346 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
+- `KXNCAAFGAME-27JAN01BYUUGA-BYU`: ticks=61, span=183225s, net change=0.01, mean |tick move|=0.0052, lag-1 autocorr of changes=-0.5426 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNCAAFGAME-27JAN01BYUUGA-UGA`: ticks=61, span=183226s, net change=0.01, mean |tick move|=0.0042, lag-1 autocorr of changes=-0.4797 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNCAAFGAME-27JAN01IOWAND-IOWA`: ticks=30, span=154371s, net change=-0.01, mean |tick move|=0.0059, lag-1 autocorr of changes=-0.4746 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXHIGHNY-26DEC27-B46.5`: ticks=20, span=67461s, net change=0.25, mean |tick move|=0.0489, lag-1 autocorr of changes=-0.4582 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXHIGHNY-26DEC27-T46`: ticks=21, span=64932s, net change=-0.21, mean |tick move|=0.0215, lag-1 autocorr of changes=-0.314 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
+- `KXNBAPTS-26DEC27MILORL-ORLKPORTER7-20`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
+- `KXNBAPTS-26DEC27WASCLE-WASTJOHNSON12-15`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
 
 ## 8. Lessons learned (accumulated, evidence-based)
 
