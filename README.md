@@ -9,6 +9,61 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 🔬 Kalshi 4.0 — unified research engine (2026-12-28, `arena/e666cf7e-savehumanity`)
+
+Sessions 1.0–3.0 produced several parallel implementations whose strategies
+could never be compared honestly: each was scored on its own event set, at
+prices it could not have got, and losers were dropped. **Kalshi 4.0** replaces
+that with one self-contained package, `kalshi40/`, which owns the data layer,
+the execution model, the event universe, the gate framework and the permanent
+leaderboard.
+
+```bash
+python3 -m kalshi40 all       # pre-register → score 23 strategies → leaderboard → reports (~2 min, offline)
+python3 -m kalshi40 verify    # re-hash every pre-registration and run record
+```
+
+**What it measures** — 49,476 demo markets, 491,799 executable quotes and
+152,823 trade prints (73.6 h of tape) are normalised into **one** event
+universe of 14,368 horizon decision points plus 721 settlement decision
+points. Every strategy is priced through the same model: cross the spread,
+pay the Kalshi taker fee on both legs, and exit only at a quote that exists.
+
+**Results at this checkpoint** (see the [report](research/kalshi40/TRADE_ANALYSIS_KALSHI40.md)):
+
+| Finding | Number |
+|---|---|
+| Horizon strategies profitable after costs | **0 of 18** |
+| Best horizon strategy | `K40-MAKER-FLOW-H5`, −1.8% ROI over 2,670 trades |
+| Median round-trip cost at a 50¢ contract | ~3¢ spread + 3.5¢ fees |
+| Settlement sample after removing clustering | 35 independent events — too small to claim a bias |
+| Session-3.0 "+0.134/contract reversion edge" | **retracted**: a mirror-pair artefact (its exact opposite lost 0.16/contract on the same events) |
+
+**Method guarantees:** pre-registration hash before scoring · out-of-sample
+ROI is the headline · two null models (random direction on the same trades,
+random event selection from the same pool) · 0–10 gate ladder ablation plus
+leave-one-out on identical priced trials · threshold sweeps · append-only
+leaderboard that never deletes a retired strategy · adjusted p-values for the
+whole configuration count.
+
+Defects this session found and fixed, each caught by measurement rather than
+inspection: cent-rounded single-contract fees (~20× overstated), a "5 quote"
+horizon with a 6,755 s median hold, dead 0/1.00 books counted as tradable,
+settlement sampling that put 144 of 197 calibration points on 12 markets, and
+a leaderboard re-keying bug that would have deleted every previous universe's
+results.
+
+| Resource | What it is |
+|---|---|
+| [research/kalshi40/README.md](research/kalshi40/README.md) | package map + rules |
+| [TRADE_ANALYSIS_KALSHI40.md](research/kalshi40/TRADE_ANALYSIS_KALSHI40.md) | **primary report**: leaderboard, ablations, nulls, lessons |
+| [DATA_AUDIT_KALSHI40.md](research/kalshi40/DATA_AUDIT_KALSHI40.md) | coverage and verification status |
+| [SUGGESTIONS_AND_IMPROVEMENTS_KALSHI40.md](research/kalshi40/SUGGESTIONS_AND_IMPROVEMENTS_KALSHI40.md) | every proposal with its test result |
+| [LIMITATIONS_KALSHI40.md](research/kalshi40/LIMITATIONS_KALSHI40.md) | flagged for review |
+| [CHECKPOINT_KALSHI40.md](research/kalshi40/CHECKPOINT_KALSHI40.md) | resume point for the next session |
+| [research/kalshi40/leaderboard.json](research/kalshi40/leaderboard.json) | permanent strategy leaderboard |
+| [SESSION_LOG__kalshi40_e666cf7e.md](SESSION_LOG__kalshi40_e666cf7e.md) | what this session did, in order |
+
 ## 2026-12-25 integration session (arena/3210d634, Issue #43) — v2
 
 - **Standardized 1-unit confidence staking** (`staking.confidence_tier_units`):
