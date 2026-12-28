@@ -6,6 +6,7 @@ All tables distinguish verified-live data from synthetic seed data."""
 from __future__ import annotations
 
 import json
+import re
 import statistics
 import time
 from pathlib import Path
@@ -62,15 +63,23 @@ def _header(title: str, conn) -> str:
     return f"# {title}\n\n_Generated {stamp} UTC. Source labels in DB: {srcs}._\n{flag}\n"
 
 
+_SYN_TOKEN = re.compile(r"(?<![A-Z0-9])SYN(?![A-Z0-9])")
+
+
 def is_synthetic_trade(t) -> bool:
     """True for fictional-fixture trades that must NEVER enter realized
     performance (#108): seed tickers/labels, synthetic sources, or the
     offline mock transport. Detection is deliberately broad — when in
-    doubt, exclude from PnL and count separately."""
-    ticker = str(t.get("ticker") or "")
+    doubt, exclude from PnL and count separately.
+
+    SYN matching is token-based (bounded by non-alphanumerics), so
+    prefix fixtures like 'SYN-T' are caught while unrelated tickers
+    containing the letters SYN inside a word (e.g. '...SYNTH...',
+    'ASYNC') are not false-flagged (residual fix, shaff3a749)."""
+    ticker = str(t.get("ticker") or "").upper()
     source = str(t.get("source") or "").lower()
-    label = str(t.get("event_label") or "")
-    if "-SYN-" in ticker.upper() or "(SYN" in ticker.upper() or "(SYN" in label.upper():
+    label = str(t.get("event_label") or "").upper()
+    if _SYN_TOKEN.search(ticker) or _SYN_TOKEN.search(label):
         return True
     if "seed" in source or "synthetic" in source or "mock" in source:
         return True
