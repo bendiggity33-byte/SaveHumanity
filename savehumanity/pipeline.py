@@ -1,4 +1,4 @@
-# file-uid: 7932a215111f299b (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: f754fb2238abca26 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -1184,12 +1184,20 @@ def _append_flagged_league(slate: dict, client, *, label: str, scoreboard_url: s
     lg_games = sports_data.parse_espn_scoreboard(score_payload)
     sched = sports_data.espn_games_to_schedule_payload(lg_games)
     standings: dict = {}
-    try:
-        st_payload, _ = sports_data.fetch_json(standings_url,
-                                               "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
-        standings = sports_data.parse_espn_standings(st_payload)
-    except Exception as e:
-        diag["standings_error"] = str(e)[:120]
+    _st_urls = (standings_url,) if isinstance(standings_url, str) else tuple(standings_url)
+    _st_errors: list[str] = []
+    for _u in _st_urls:
+        try:
+            st_payload, _ = sports_data.fetch_json(_u, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+            standings = sports_data.parse_espn_standings(st_payload)
+            if standings:
+                diag["standings_url_used"] = _u
+                break
+            _st_errors.append(f"{_u}: empty standings parse")
+        except Exception as e:
+            _st_errors.append(f"{_u}: {str(e)[:80]}")
+    if not standings:
+        diag["standings_error"] = " | ".join(_st_errors)[:300]
     ratings = sports_data.espn_ratings_from_standings(standings)
     diag["teams_rated"] = len(ratings)
     diag["scoreboard_games"] = len(lg_games)
@@ -1308,9 +1316,9 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
         print(f"NFL flagged appendix unavailable ({e}); continuing NBA-only", file=sys.stderr)
     ncaa_diag: dict = {}
     for _label, _sb, _st, _series, _lg in (
-            ("MBB", sports_data.ESPN_MBB_SCOREBOARD_URL, sports_data.ESPN_MBB_STANDINGS_URL, "KXNCAAMBGAME", "NCAA-MB"),
-            ("WBB", sports_data.ESPN_WBB_SCOREBOARD_URL, sports_data.ESPN_WBB_STANDINGS_URL, "KXNCAAWBGAME", "NCAA-WB"),
-            ("CFB", sports_data.ESPN_CFB_SCOREBOARD_URL, sports_data.ESPN_CFB_STANDINGS_URL, "KXNCAAFGAME", "NCAA-FB")):
+            ("MBB", sports_data.ESPN_MBB_SCOREBOARD_URL, (sports_data.ESPN_MBB_STANDINGS_URL, sports_data.ESPN_MBB_STANDINGS_URL_ALT), "KXNCAAMBGAME", "NCAA-MB"),
+            ("WBB", sports_data.ESPN_WBB_SCOREBOARD_URL, (sports_data.ESPN_WBB_STANDINGS_URL, sports_data.ESPN_WBB_STANDINGS_URL_ALT), "KXNCAAWBGAME", "NCAA-WB"),
+            ("CFB", sports_data.ESPN_CFB_SCOREBOARD_URL, (sports_data.ESPN_CFB_STANDINGS_URL, sports_data.ESPN_CFB_STANDINGS_URL_ALT), "KXNCAAFGAME", "NCAA-FB")):
         try:
             ncaa_diag[_label] = _append_flagged_league(
                 slate, public_client, label=_label, scoreboard_url=_sb, standings_url=_st,
@@ -1474,7 +1482,11 @@ def main(argv=None) -> int:
             client = KalshiDemoClient(signer=None)
             journal = TradeJournal(DB_PATH)
             count = 0
-            for series in ["KXHIGHNY", "KXBTCD", "KXFED", "KXNFLGAME", "KXNBA"]:
+            # Verified series (2026-12-28 recon): weather NY, BTC/ETH hourly,
+            # Fed level+decision, CPI, SPX/Nasdaq-100 intraday, gold daily,
+            # NFL/NBA game markets. Poll fail-soft per series.
+            for series in ["KXHIGHNY", "KXBTCD", "KXETHD", "KXFED", "KXFEDDECISION",
+                           "KXCPI", "KXINXU", "KXNASDAQ100U", "KXGOLDD", "KXNFLGAME", "KXNBAGAME"]:
                 try:
                     resp = client.list_markets(series_ticker=series, limit=20)
                     for m in resp.get("markets", []):

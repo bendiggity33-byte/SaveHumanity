@@ -1,4 +1,4 @@
-# file-uid: b5967b371052ff9d (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: dde0868234c9634e (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -641,3 +641,43 @@ def test_append_ncaa_mbb_flagged(monkeypatch):
     g = slate["games"][0]
     assert g["league"] == "NCAA-MB" and g["event_key"] == "NCAA-MB|2026-12-28|UNC@DUKE"
     assert g["market"]["home_price_usd"] == 0.62
+
+
+def test_append_league_standings_url_fallback(monkeypatch):
+    from savehumanity import pipeline as pl
+
+    def fake_fetch(url, source_class="OFFICIAL", timeout=30, headers=None):
+        if "scoreboard" in url:
+            return {"events": [{
+                "id": "401812002", "date": "2026-12-28T19:00Z",
+                "status": {"type": {"completed": False}},
+                "competitions": [{"competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "UCONN", "displayName": "UConn Huskies"}, "linescores": []},
+                    {"homeAway": "home", "team": {"abbreviation": "SC", "displayName": "South Carolina Gamecocks"}, "linescores": []}]}]}]}, {}
+        if url.endswith("standings-primary"):
+            raise RuntimeError("HTTP Error 404: Not Found")
+        if url.endswith("standings-alt"):
+            def entry(abbr, name, pf, pa):
+                return {"team": {"abbreviation": abbr, "displayName": name},
+                        "stats": [{"name": "wins", "value": 12}, {"name": "losses", "value": 2},
+                                  {"name": "pointsFor", "value": pf}, {"name": "pointsAgainst", "value": pa}]}
+            return {"entries": [entry("UCONN", "UConn Huskies", 1176, 1008),
+                                entry("SC", "South Carolina Gamecocks", 1120, 1050)]}, {}
+        raise AssertionError(url)
+
+    monkeypatch.setattr(sports_data, "fetch_json", fake_fetch)
+
+    class FakeClient:
+        def list_markets(self, series_ticker=None, status="open", limit=100):
+            return {"markets": [{"ticker": "KXNCAAWBGAME-26DEC28UCONNSC-SC",
+                                 "event_ticker": "KXNCAAWBGAME-26DEC28UCONNSC",
+                                 "subtitle": "UConn vs South Carolina", "yes_bid_dollars": "0.4800"}]}
+
+    slate = {"games": []}
+    diag = pl._append_flagged_league(
+        slate, FakeClient(), label="WBB", scoreboard_url="https://x/scoreboard",
+        standings_url=("https://x/standings-primary", "https://x/standings-alt"),
+        kalshi_series="KXNCAAWBGAME", league="NCAA-WB")
+    assert diag["teams_rated"] == 2 and diag["games_built"] == 1
+    assert diag["standings_url_used"].endswith("standings-alt")
+    assert slate["games"][0]["event_key"] == "NCAA-WB|2026-12-28|UCONN@SC"

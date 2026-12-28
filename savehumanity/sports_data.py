@@ -1,4 +1,4 @@
-# file-uid: b0df185d65795b9c (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: d2463a31233150c6 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -432,6 +432,12 @@ ESPN_WBB_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketb
 ESPN_WBB_STANDINGS_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/standings"
 ESPN_CFB_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard"
 ESPN_CFB_STANDINGS_URL = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/standings"
+# Standings path candidates: the v2-shaped paths 404'd live on all three NCAA
+# leagues (2026-12-28 cycle); site/v2 is the documented-stable family for
+# basketball standings (hoopR). The appendix tries primary then ALT.
+ESPN_MBB_STANDINGS_URL_ALT = "https://site.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings"
+ESPN_WBB_STANDINGS_URL_ALT = "https://site.api.espn.com/apis/v2/sports/basketball/womens-college-basketball/standings"
+ESPN_CFB_STANDINGS_URL_ALT = "https://site.api.espn.com/apis/v2/sports/football/college-football/standings"
 ESPN_NBA_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_NBA_INJURIES_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
 
