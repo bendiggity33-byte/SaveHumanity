@@ -69,6 +69,6 @@ STANDING_IDEAS = [
      "test": "Backtest prop sims on games where a teammate was Out; report mean absolute error vs no-adjustment baseline."},
     {"id": "IMP-05", "idea": "Closing-line value (CLV) tracking as primary strategy KPI",
      "test": "Record model prob vs closing devigged prob for every settled pick; strategies with positive mean CLV over n>=20 are promoted."},
-    {"id": "IMP-06", "idea": "Calibrate weather forecast-error sd per city from (forecast, observed) pairs",
-     "test": "Observed highs from NWS station observations vs same-valid-time forecasts in snapshots; fit sd per city. Baseline (turn-8): config sd=3.5F gives OOS log-loss 0.585 vs market 0.231 (n=36) — hypothesis: calibrated sd + decision-time freshness closes >=50% of the gap; if not, weather model stays research-only."},
+    {"id": "IMP-06", "idea": "Weather estimator semantics + sd calibration: daily-extreme first, then per-city sd",
+     "test": "Turn-9 diagnosis (n=168): 'above' diff -0.086 (beats market), 'below' +1.98, interval +0.585 — errors concentrate where hourpoint temp != settlement extreme. Step 1: daymax/daymin variant (aggregates now tracked) must collapse below/interval diffs at n>=20 resolved-with-aggregates. Step 2: fit per-city sd from NWS station observations (KNYC/KMDW/KMIA/KLAX, 7d window) vs snapshot forecasts. If neither closes >=50% of the latest-per-market gap (+0.585), weather stays research-only."},
 ]

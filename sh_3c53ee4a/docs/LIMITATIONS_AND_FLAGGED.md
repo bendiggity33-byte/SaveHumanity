@@ -175,3 +175,24 @@ the demo system; they block *live-verified claims* until resolved.
   rows include repeated tracking of the same market across runs (correlated,
   effective independent n < 36); sd is an uncalibrated config assumption
   → IMP-06 (per-city sd calibration from station observations).
+
+## Turn-9 OOS diagnosis (2026-12-28 live run, n=168 joined rows)
+- Variant scoring: all-rows diff +0.69 log-loss (model 0.967 vs market 0.275);
+  latest-per-market diff +0.585 (n=48). **By direction: 'above' brackets
+  diff −0.086 (model BEATS market, n=40); 'below' diff +1.98 (n=32);
+  interval diff +0.585 (n=96).** By lead: <12h +0.68, 12–36h +0.74.
+- Root-cause hypothesis (falsifiable, testing now): daily-high/low markets
+  settle on the day's EXTREME temperature, but decision probs used the
+  single hourpoint temperature at expiry — afternoon temp for a 5am daily
+  low ('below' brackets) is systematically wrong. Daily-extreme aggregates
+  now recorded per prob row (forecast_day_max_f/min_f); daymax variant
+  scoring begins once post-fix rows resolve. If below/interval diffs do
+  not collapse under day-extreme recomputation, the hypothesis dies and
+  sd calibration (IMP-06) becomes primary.
+- IMP-06 design verified online: `GET api.weather.gov/stations/{id}/observations`
+  (7-day retention, fits rolling accumulation); stations KNYC/KMDW/KMIA/KLAX
+  for our cities; CLI final reports issue ~1–8am LST next day; NCEI
+  daily-summaries (no key) for longer history if needed.
+- Full seal→settle lifecycle verified live: 8 sealed picks settlement-checked
+  in the ledger (hash_ok + sealed_before_tip all true; 4 won). 200 outcomes
+  persisted to data/weather/outcomes.jsonl.

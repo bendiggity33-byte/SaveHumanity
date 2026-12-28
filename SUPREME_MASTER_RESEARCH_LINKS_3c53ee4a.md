@@ -3,7 +3,7 @@
 > Branch-local master index for session **arena-3c53ee4a** (claim: [Issue #9](https://github.com/bendiggity33-byte/SaveHumanity/issues/9)).
 > Integration request: the integration agent ([Issue #5](https://github.com/bendiggity33-byte/SaveHumanity/issues/5)) owns the canonical
 > `SUPREME_MASTER_RESEARCH_LINKS.md`; fold this branch-local index in after verification. All links below were generated
-> from the actual tree on 2026-12-26 and checked with `sh_3c53ee4a/tools/verify_links.py`.
+> from the actual tree on 2026-12-28 and checked with `sh_3c53ee4a/tools/verify_links.py`.
 > DEMO ONLY — Kalshi demo API (`external-api.demo.kalshi.co`), never real money.
 
 ## Coordination (GitHub Issues as board; Projects-v2 unavailable from sandbox — see limitations)
@@ -20,6 +20,7 @@
 - [Verified results feed (official finals only settle)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/official/results_feed.json)
 - [Weather gate candidates ledger (full reasoning per candidate)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/candidates.jsonl)
 - [Model-prob tracking log (gate G5 feeder)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/model_probs.jsonl)
+- [Resolved weather outcomes (persisted)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/outcomes.jsonl)
 - [Material revision events (lag harness)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/revision_events.jsonl)
 - [NWS weather snapshots](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/snapshots/nws-new-york.json)
 - [SQLite store (ticks/findings/orders — accumulates across runs)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/runtime/savehumanity.db)
@@ -82,6 +83,7 @@
 - [test_turn6.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn6.py) — `sh_3c53ee4a/tests/test_turn6.py`
 - [test_turn7.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn7.py) — `sh_3c53ee4a/tests/test_turn7.py`
 - [test_turn8.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn8.py) — `sh_3c53ee4a/tests/test_turn8.py`
+- [test_turn9.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn9.py) — `sh_3c53ee4a/tests/test_turn9.py`
 - [test_weather_portfolio_timeprice.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_weather_portfolio_timeprice.py) — `sh_3c53ee4a/tests/test_weather_portfolio_timeprice.py`
 ## Data (fixtures, preregistrations, runtime evidence)
 - [FILE_UID_MANIFEST.json](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/FILE_UID_MANIFEST.json) — `sh_3c53ee4a/data/FILE_UID_MANIFEST.json`
@@ -105,6 +107,7 @@
 - [savehumanity.db](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/runtime/savehumanity.db) — `sh_3c53ee4a/data/runtime/savehumanity.db`
 - [candidates.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/candidates.jsonl) — `sh_3c53ee4a/data/weather/candidates.jsonl`
 - [model_probs.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/model_probs.jsonl) — `sh_3c53ee4a/data/weather/model_probs.jsonl`
+- [outcomes.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/outcomes.jsonl) — `sh_3c53ee4a/data/weather/outcomes.jsonl`
 - [revision_events.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/revision_events.jsonl) — `sh_3c53ee4a/data/weather/revision_events.jsonl`
 - [revisions.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/revisions.jsonl) — `sh_3c53ee4a/data/weather/revisions.jsonl`
 - [nws-chicago.json](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/snapshots/nws-chicago.json) — `sh_3c53ee4a/data/weather/snapshots/nws-chicago.json`
@@ -118,6 +121,7 @@
 - [daily-slate__sh3c53ee4a-10fc601b11f4ae76.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-10fc601b11f4ae76.md) — `sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-10fc601b11f4ae76.md`
 - [daily-slate__sh3c53ee4a-1805c1e21c365225.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-1805c1e21c365225.md) — `sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-1805c1e21c365225.md`
 - [daily-slate__sh3c53ee4a-27ebc14c1e407435.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-27ebc14c1e407435.md) — `sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-27ebc14c1e407435.md`
+- [daily-slate__sh3c53ee4a-2ed90034502058e7.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-2ed90034502058e7.md) — `sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-2ed90034502058e7.md`
 - [daily-slate__sh3c53ee4a-346db64e7df028fc.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-346db64e7df028fc.md) — `sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-346db64e7df028fc.md`
 - [daily-slate__sh3c53ee4a-375f054631dc4d55.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-375f054631dc4d55.md) — `sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-375f054631dc4d55.md`
 - [daily-slate__sh3c53ee4a-455d319fbbf4a696.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-455d319fbbf4a696.md) — `sh_3c53ee4a/reports/daily-slate__sh3c53ee4a-455d319fbbf4a696.md`
@@ -142,10 +146,12 @@
 - [portfolio__sh3c53ee4a-1eae33a8b0d0f1c4.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/portfolio__sh3c53ee4a-1eae33a8b0d0f1c4.md) — `sh_3c53ee4a/reports/portfolio__sh3c53ee4a-1eae33a8b0d0f1c4.md`
 - [portfolio__sh3c53ee4a-25a7ff33866be064.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/portfolio__sh3c53ee4a-25a7ff33866be064.md) — `sh_3c53ee4a/reports/portfolio__sh3c53ee4a-25a7ff33866be064.md`
 - [portfolio__sh3c53ee4a-3a227638886aa4c6.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/portfolio__sh3c53ee4a-3a227638886aa4c6.md) — `sh_3c53ee4a/reports/portfolio__sh3c53ee4a-3a227638886aa4c6.md`
+- [portfolio__sh3c53ee4a-4846ebdeee148c1c.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/portfolio__sh3c53ee4a-4846ebdeee148c1c.md) — `sh_3c53ee4a/reports/portfolio__sh3c53ee4a-4846ebdeee148c1c.md`
 - [portfolio__sh3c53ee4a-a68a595ea5a25666.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/portfolio__sh3c53ee4a-a68a595ea5a25666.md) — `sh_3c53ee4a/reports/portfolio__sh3c53ee4a-a68a595ea5a25666.md`
 - [portfolio__sh3c53ee4a-ab145d22660b4f28.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/portfolio__sh3c53ee4a-ab145d22660b4f28.md) — `sh_3c53ee4a/reports/portfolio__sh3c53ee4a-ab145d22660b4f28.md`
 - [portfolio__sh3c53ee4a-b0a618cd85153086.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/portfolio__sh3c53ee4a-b0a618cd85153086.md) — `sh_3c53ee4a/reports/portfolio__sh3c53ee4a-b0a618cd85153086.md`
 - [time-price-analysis__sh3c53ee4a-0d4426a71f46048b.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-0d4426a71f46048b.md) — `sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-0d4426a71f46048b.md`
+- [time-price-analysis__sh3c53ee4a-0f1cc5537c602e9e.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-0f1cc5537c602e9e.md) — `sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-0f1cc5537c602e9e.md`
 - [time-price-analysis__sh3c53ee4a-45eb02c87636f37a.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-45eb02c87636f37a.md) — `sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-45eb02c87636f37a.md`
 - [time-price-analysis__sh3c53ee4a-ca266f1a32940025.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-ca266f1a32940025.md) — `sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-ca266f1a32940025.md`
 - [time-price-analysis__sh3c53ee4a-ced5b1f4b9c6d028.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-ced5b1f4b9c6d028.md) — `sh_3c53ee4a/reports/time-price-analysis__sh3c53ee4a-ced5b1f4b9c6d028.md`
@@ -174,9 +180,11 @@
 - [trade-analysis-live-slate__sh3c53ee4a-c0c664c0a7c811fa.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-c0c664c0a7c811fa.md) — `sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-c0c664c0a7c811fa.md`
 - [trade-analysis-live-slate__sh3c53ee4a-c90d137234b03395.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-c90d137234b03395.md) — `sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-c90d137234b03395.md`
 - [trade-analysis-live-slate__sh3c53ee4a-d7dc7170923783e4.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-d7dc7170923783e4.md) — `sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-d7dc7170923783e4.md`
+- [trade-analysis-live-slate__sh3c53ee4a-ed97cb508ce78d13.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-ed97cb508ce78d13.md) — `sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-ed97cb508ce78d13.md`
 - [trade-analysis-live-slate__sh3c53ee4a-edb88f6a3d00e1f6.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-edb88f6a3d00e1f6.md) — `sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-edb88f6a3d00e1f6.md`
 - [trade-analysis-live-slate__sh3c53ee4a-eec1232f22d637ed.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-eec1232f22d637ed.md) — `sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-eec1232f22d637ed.md`
 - [trade-analysis-live-slate__sh3c53ee4a-f51ef282663a7a6d.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-f51ef282663a7a6d.md) — `sh_3c53ee4a/reports/trade-analysis-live-slate__sh3c53ee4a-f51ef282663a7a6d.md`
+- [weather-track__sh3c53ee4a-1a0d505d63495d98.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/weather-track__sh3c53ee4a-1a0d505d63495d98.md) — `sh_3c53ee4a/reports/weather-track__sh3c53ee4a-1a0d505d63495d98.md`
 - [weather-track__sh3c53ee4a-2755b7d229158167.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/weather-track__sh3c53ee4a-2755b7d229158167.md) — `sh_3c53ee4a/reports/weather-track__sh3c53ee4a-2755b7d229158167.md`
 - [weather-track__sh3c53ee4a-2b62faf23874bcae.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/weather-track__sh3c53ee4a-2b62faf23874bcae.md) — `sh_3c53ee4a/reports/weather-track__sh3c53ee4a-2b62faf23874bcae.md`
 - [weather-track__sh3c53ee4a-411ba3e87af4ab9d.md](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/reports/weather-track__sh3c53ee4a-411ba3e87af4ab9d.md) — `sh_3c53ee4a/reports/weather-track__sh3c53ee4a-411ba3e87af4ab9d.md`

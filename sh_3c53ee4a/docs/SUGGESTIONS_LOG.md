@@ -52,6 +52,14 @@ records (ablation + OOS log-loss). Latest sandbox fixture run:
   weather execution stays blocked by G5 (correctly). New IMP-06: per-city
   forecast-error sd calibration from NWS station observations; falsifiable
   criterion recorded in self_improve.STANDING_IDEAS.
+- Turn-9 Diagnosis (n=168): model loss is concentrated, not uniform —
+  'above' brackets diff −0.086 (beats market), 'below' +1.98, interval
+  +0.585. Leading hypothesis: hourpoint-temp vs daily-extreme semantics.
+  Daily-extreme aggregates now tracked per prob row; `diagnose_oos` variant
+  scoring runs every weather-track run. Decision: do NOT change the prereg
+  estimator until daymax variant evidence exists (n>=20 resolved with
+  aggregates); then v3 amendment if collapse confirmed. IMP-06 station
+  design verified (KNYC/KMDW/KMIA/KLAX, 7-day observations window).
 
 ## Reviewer actions requested
 1. Run `sh_3c53ee4a_auth_check.yml` once; confirm demo keys/secrets exist.
