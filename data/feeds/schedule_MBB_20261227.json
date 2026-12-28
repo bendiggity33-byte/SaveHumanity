@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798377420.8411977,
+ "fetched_at": 1798464876.0246904,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261227",
- "sha256": "d99aa40e5d40c5ebe967c723e365a3452eef0b6326b89b2e3af5915122c2245b",
+ "sha256": "b31b6b73395a23db048fac7fabbb0d4a25e1596b6ff35165d031e2194def717e",
  "games": [
   {
    "game_id": "401925784",
@@ -9,18 +9,24 @@
    "home": {
     "team": "Duquesne Dukes",
     "abbrev": "DUQ",
-    "score": 0,
-    "linescores": [],
-    "record": "8-5"
+    "score": 100,
+    "linescores": [
+     47.0,
+     53.0
+    ],
+    "record": "9-5"
    },
    "away": {
     "team": "Cleary University Cougars",
     "abbrev": "CLRY",
-    "score": 0,
-    "linescores": [],
+    "score": 77,
+    "linescores": [
+     43.0,
+     34.0
+    ],
     "record": ""
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Cleary University Cougars at Duquesne Dukes"
   },
   {
@@ -29,18 +35,24 @@
    "home": {
     "team": "Saint Louis Billikens",
     "abbrev": "SLU",
-    "score": 0,
-    "linescores": [],
-    "record": "9-4"
+    "score": 104,
+    "linescores": [
+     46.0,
+     58.0
+    ],
+    "record": "10-4"
    },
    "away": {
     "team": "Missouri Baptist Spartans",
     "abbrev": "MOBU",
-    "score": 0,
-    "linescores": [],
+    "score": 62,
+    "linescores": [
+     31.0,
+     31.0
+    ],
     "record": ""
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Missouri Baptist Spartans at Saint Louis Billikens"
   },
   {
@@ -49,18 +61,24 @@
    "home": {
     "team": "Sam Houston Bearkats",
     "abbrev": "SHSU",
-    "score": 0,
-    "linescores": [],
-    "record": "7-6"
+    "score": 94,
+    "linescores": [
+     51.0,
+     43.0
+    ],
+    "record": "8-6"
    },
    "away": {
     "team": "Our Lady of the Lake Saints",
     "abbrev": "OLLU",
-    "score": 0,
-    "linescores": [],
+    "score": 70,
+    "linescores": [
+     37.0,
+     33.0
+    ],
     "record": ""
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Our Lady of the Lake Saints at Sam Houston Bearkats"
   },
   {
@@ -69,18 +87,24 @@
    "home": {
     "team": "George Mason Patriots",
     "abbrev": "GMU",
-    "score": 0,
-    "linescores": [],
-    "record": "11-2"
+    "score": 93,
+    "linescores": [
+     45.0,
+     48.0
+    ],
+    "record": "12-2"
    },
    "away": {
     "team": "McDaniel Green Terror",
     "abbrev": "MCD",
-    "score": 0,
-    "linescores": [],
+    "score": 33,
+    "linescores": [
+     18.0,
+     15.0
+    ],
     "record": ""
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "McDaniel Green Terror at George Mason Patriots"
   }
  ]

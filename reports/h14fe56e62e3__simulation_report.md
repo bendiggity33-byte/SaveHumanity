@@ -5,23 +5,17 @@ Home-court advantage is pinned to the measured home-win rate, never fitted freel
 
 | Game | Estimator A | Estimator B | Disagreement | Blend | MC SE | Exp. margin | Exp. total | EV |
 |------|-------------|-------------|--------------|-------|-------|-------------|------------|-----|
-| ESPN-401874320 | 0.838 | 0.638 | 0.200 | 0.738 | 0.0038 | +11.7 | 203.4 | -0.040 |
-| ESPN-401874342 | 0.000 | 0.690 | 0.690 | 0.345 | 0.0000 | -66.4 | 141.1 | -0.528 |
-| ESPN-401915453 | 0.587 | 0.638 | 0.050 | 0.613 | 0.0045 | +2.8 | 80.9 | +0.140 |
-| ESPN-401874423 | 0.552 | 0.440 | 0.112 | 0.496 | 0.0045 | +1.5 | 106.1 | +0.095 |
-| ESPN-401874427 | 0.409 | 0.599 | 0.190 | 0.504 | 0.0045 | -2.8 | 88.8 | +0.171 |
-| ESPN-401874425 | 0.390 | 0.505 | 0.116 | 0.447 | 0.0045 | -3.6 | 88.3 | +0.045 |
-| ESPN-401874428 | 0.391 | 0.531 | 0.141 | 0.461 | 0.0045 | -3.2 | 84.9 | -0.116 |
-| ESPN-401874429 | 0.761 | 0.458 | 0.302 | 0.610 | 0.0041 | +8.6 | 85.0 | +0.173 |
-| ESPN-401874430 | 0.681 | 0.500 | 0.181 | 0.590 | 0.0044 | +5.6 | 85.0 | -0.108 |
-| ESPN-401874396 | 0.689 | 0.568 | 0.122 | 0.628 | 0.0044 | +5.9 | 83.5 | -0.018 |
-| ESPN-401923399 | 0.755 | 0.651 | 0.104 | 0.703 | 0.0042 | +8.4 | 72.2 | +0.076 |
-| ESPN-401874433 | 0.597 | 0.391 | 0.206 | 0.494 | 0.0045 | +2.8 | 93.2 | -0.218 |
+| SEED-NBA-0001 | 0.678 | 0.655 | 0.023 | 0.667 | 0.0061 | +6.0 | 227.2 | +0.030 |
+| SEED-NBA-0002 | 0.548 | 0.454 | 0.094 | 0.501 | 0.0064 | +1.3 | 234.8 | -0.026 |
+| SEED-NBA-0003 | 0.765 | 0.728 | 0.037 | 0.746 | 0.0057 | +10.0 | 231.8 | +0.149 |
+| SEED-NBA-0004 | 0.595 | 0.385 | 0.210 | 0.490 | 0.0064 | +2.7 | 226.5 | +0.003 |
+| SEED-NFL-1001 | 0.646 | 0.652 | 0.007 | 0.649 | 0.0063 | +4.2 | 33.0 | +0.082 |
+| SEED-NFL-1002 | 0.644 | 0.539 | 0.105 | 0.592 | 0.0063 | +4.7 | 34.8 | +0.084 |
 
 ## Method
 
 - Estimator A: pace/possession — expected score = pace/100 × (off_rtg + opp_def_rtg)/2, plus pinned home edge.
 - Estimator B: rating + market-anchored prior, weighted by measured out-of-sample log-loss.
-- Monte Carlo: 12000 games simulated with Gaussian scoring noise; SE must clear the convergence gate.
+- Monte Carlo: 6000 games simulated with Gaussian scoring noise; SE must clear the convergence gate.
 - Injury adjustments redistribute minutes/production between teammates before simulating.
 

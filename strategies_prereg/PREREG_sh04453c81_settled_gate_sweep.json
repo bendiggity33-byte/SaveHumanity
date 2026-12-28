@@ -1,0 +1,110 @@
+{
+  "entry": {
+    "candle_granularity": "1-minute candles if market life <= 3.4 days, else 60-minute candles; granularity is recorded per trade",
+    "primary_horizon_minutes": 60,
+    "rule": "entry candle = last candle whose end_period_ts <= close_time - horizon. Executable prices from that candle's CLOSE quotes: buy YES at yes_ask.close; buy NO at 1 - yes_bid.close.",
+    "secondary_horizons_minutes": [
+      15,
+      1440
+    ],
+    "stake": "1 contract per trade (flat 1-unit), gross of fees"
+  },
+  "frozen_at_utc": "2026-12-28T06:59:26Z",
+  "gate_sweep": "k = 0,1,2,3,4 cumulative gates applied in the listed order; k=0 means no gates",
+  "gates_cumulative": [
+    {
+      "id": "G1",
+      "name": "liquid book",
+      "rule": "(yes_ask - yes_bid) <= 0.04 at entry candle"
+    },
+    {
+      "id": "G2",
+      "name": "traded market",
+      "rule": "volume_fp > 0 for the market's lifetime"
+    },
+    {
+      "id": "G3",
+      "name": "price band",
+      "rule": "executable entry price in [0.05, 0.95]"
+    },
+    {
+      "id": "G4",
+      "name": "market life",
+      "rule": "entry candle at or after open_time + 2x horizon"
+    }
+  ],
+  "hypotheses": [
+    "H1 calibration: entry mids at 60m are calibrated within Wilson CIs by bin (no longshot bias in YES prices in [0.03, 0.15])",
+    "H2 longshot bias: S1 (NO on YES-mid 0.03-0.15) has positive test return after G1-G4",
+    "H3 horizon: Brier(entry mid) at 15m < Brier at 60m < Brier at 1440m",
+    "H4 gate count: test mean return does not decrease monotonically with k (gating does not systematically improve OOS return) \u2014 tested, not assumed",
+    "H5 base rate: S0 control mean return is within its bootstrap CI of zero (no market-wide YES drift)"
+  ],
+  "issue": "https://github.com/bendiggity33-byte/SaveHumanity/issues/280",
+  "known_limitations": [
+    "DEMO venue: demo markets may not carry production price formation; results describe the DEMO book, not production Kalshi.",
+    "Fees excluded (Kalshi fee schedule unverified here); break-even fee is reported instead of an assumed fee.",
+    "Candlestick granularity differs by market life (1-min vs 60-min); H3 horizon comparisons are reported with granularity.",
+    "Sample is capped per run (checkpointed) so early runs are not a random sample of all settled markets; the order is deterministic (most recent close first) and is reported as such.",
+    "Settled-outcome sample is a convenience sample of what the public listing returns; survivorship is unknown."
+  ],
+  "metrics": {
+    "calibration": "reliability bins (10) with Wilson CIs; Brier score of entry mid vs naive 0.5; per horizon (15m / 60m / 1440m)",
+    "per_trade_return": "(payout - cost) / cost, payout = 1 if the bought side wins else 0, cost = executable entry price",
+    "reported": [
+      "n",
+      "win_rate + Wilson 95% CI",
+      "mean per-trade return",
+      "bootstrap 95% CI of mean return (2000 resamples, seed 20261228)",
+      "total net PnL per contract",
+      "max drawdown of cumulative PnL in chronological order",
+      "break-even fee per contract (fee that would zero the edge)",
+      "per-category n and mean return"
+    ]
+  },
+  "prereg_id": "PREREG_sh04453c81_settled_gate_sweep",
+  "session": "arena/04453c81-savehumanity",
+  "spec_sha256_of_body_without_this_field": "c824acc0c2163dd126deab41d587b31d68ee0502c9ed3241695ecffef40f9c00",
+  "split": {
+    "method": "chronological by close_time",
+    "test_fraction": 0.4,
+    "train_fraction": 0.6,
+    "use": "train fits calibration bins ONLY; test is the single out-of-sample result. No selection on test."
+  },
+  "status": "FROZEN BEFORE ANY SETTLED-HISTORY DATA PULL. Do not edit thresholds, gates, strategies, or split after the first run; new hypotheses go in a new prereg file.",
+  "strategies": [
+    {
+      "id": "S1_longshot_fade",
+      "rule": "if YES mid at entry in [0.03, 0.15] buy NO at executable NO ask"
+    },
+    {
+      "id": "S2_favorite_follow",
+      "rule": "if YES mid at entry in [0.85, 0.97] buy YES at executable YES ask"
+    },
+    {
+      "id": "S3_calibration_gap",
+      "rule": "bin YES mid into 10 equal-width bins; fit q_bin = empirical YES rate in TRAIN only (bins with n<30 pool to nearest bin with n>=30). Buy YES if q_bin - yes_ask >= 0.05; buy NO if (1 - q_bin) - no_ask >= 0.05; else no trade."
+    },
+    {
+      "id": "S0_always_yes_control",
+      "rule": "control: buy YES at executable YES ask on every gated market (tests base rate, not a strategy)"
+    }
+  ],
+  "success_criteria": {
+    "multiple_comparisons": "Bonferroni over 4 strategies x 5 gate levels = 20 configurations; a 'supported' claim also needs bootstrap CI lower bound > 0 at alpha = 0.05/20 (report the 97.5%-quantile-adjusted bound)",
+    "not_supported": "anything else; reported as NOT SUPPORTED, never upgraded to a strategy recommendation",
+    "supported": "test-set mean return bootstrap 95% CI lower bound > 0 AND test n >= 200 AND positive mean return in BOTH halves of the test period"
+  },
+  "universe": {
+    "category": "from public /events category join; missing -> 'unknown' (reported, not dropped)",
+    "exclusions": [
+      "result not yes/no",
+      "no candlestick quotes at the horizon",
+      "market life < 2x horizon",
+      "no two-sided quote at entry candle"
+    ],
+    "markets": "status=settled (finalized) binary markets returned by public GET /markets",
+    "outcome": "result in {yes, no}; settlement_value_dollars recorded as verified outcome"
+  },
+  "venue": "Kalshi DEMO public market data only (GET, unsigned). No orders, no credentials, no production hosts."
+}

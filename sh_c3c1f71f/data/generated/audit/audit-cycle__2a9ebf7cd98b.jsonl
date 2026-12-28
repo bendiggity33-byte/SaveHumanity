@@ -123,3 +123,29 @@
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-368613", "t_s": 1798430928}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-642f64", "t_s": 1798434796}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-75f4e0", "t_s": 1798438089}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-eb42b6", "t_s": 1798443063}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-28-0f1915", "t_s": 1798443105}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798443105}
+{"duration_s": 0.13, "event": "done", "kind": "cycle", "rejections": 0, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-28-0f1915__6eb4a08afc7c.md", "run_id": "2026-12-28-0f1915", "t_s": 1798443105, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-9186ca", "t_s": 1798447671}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-4fede7", "t_s": 1798451220}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-c66b0f", "t_s": 1798454507}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-0eae5e", "t_s": 1798457281}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-7ab0ae", "t_s": 1798459980}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-28-e36734", "t_s": 1798463053}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798463053}
+{"duration_s": 0.1, "event": "done", "kind": "cycle", "rejections": 0, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-28-e36734__0b322c7dc5e1.md", "run_id": "2026-12-28-e36734", "t_s": 1798463053, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-646256", "t_s": 1798463475}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-c8cd45", "t_s": 1798467289}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-61b502", "t_s": 1798469984}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-de11c3", "t_s": 1798472603}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-1651f4", "t_s": 1798475454}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-ad31b5", "t_s": 1798478812}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-1c41eb", "t_s": 1798481109}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-cda504", "t_s": 1798484082}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-28-73f221", "t_s": 1798484138}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798484138}
+{"duration_s": 0.1, "event": "done", "kind": "cycle", "rejections": 0, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-28-73f221__597e47cc51b5.md", "run_id": "2026-12-28-73f221", "t_s": 1798484138, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-36110c", "t_s": 1798486615}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-18a6bf", "t_s": 1798489073}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-0d5776", "t_s": 1798491815}
