@@ -36,7 +36,12 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/price-series__sh-98fac96a54f6fae7.jsonl state/ws-track-last-run.json || true
+          git add state/price-series__sh-98fac96a54f6fae7.jsonl state/ws-track-last-run.json state/ws-track-runs.jsonl || true
           git diff --cached --quiet || git commit -m "ws-track: streamed price-time rows [skip ci]"
-          git pull --rebase origin main || echo "rebase skipped (diverged) — will retry next run"
-          git push || echo "push skipped (non-fast-forward) — next scheduled run retries"
+          # Push with retries; a silent `|| echo` previously hid rejected pushes.
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:"${GITHUB_REF_NAME}"; then pushed=1; break; fi
+            echo "push attempt $attempt failed; retrying"; sleep $((attempt * 10))
+          done
+          test "$pushed" = 1 || { echo "::warning::ws-track push failed after retries"; exit 1; }

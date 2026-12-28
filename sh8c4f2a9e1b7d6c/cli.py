@@ -235,26 +235,39 @@ def select_active_tickers(n: int = 50, client=None) -> list:
 
 
 def cmd_ws_track(args) -> int:
-    """Stream Kalshi DEMO ticker/trade messages for --seconds, appending
-    price-time rows. Connection failure is logged and exit-neutral
-    (the workflow cron is the supervisor/retry)."""
-    from .wsfeed import run_ws_loop
-    watchlist = [w.strip() for w in args.tickers.split(",") if w.strip()]
-    if not watchlist:
-        # Hard-coded tickers expire (the old default was 2025-12-25 games -> 0 rows).
-        watchlist = select_active_tickers()
-    result = run_ws_loop(watchlist, args.seconds, PRICE_PATH)
-    # Persist the outcome so it is visible in the repo even when Actions logs are unavailable.
+    """Stream Kalshi DEMO ticker messages for --seconds, appending price-time rows.
+
+    Every outcome, including unexpected exceptions raised before streaming
+    starts, is written to state/ws-track-last-run.json and appended to
+    state/ws-track-runs.jsonl, so a failed Actions run is diagnosable from the
+    repo. Exit 0 only when the stream connected (ok=true)."""
+    import traceback
     from datetime import datetime, timezone
-    status = {**result, "ts_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "seconds_requested": args.seconds, "watchlist_size": len(watchlist)}
-    out = PRICE_PATH.parent / "ws-track-last-run.json"
+    started = datetime.now(timezone.utc)
+    watchlist: list = []
     try:
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(status, indent=2, default=str) + "\n")
+        from .wsfeed import run_ws_loop
+        watchlist = [w.strip() for w in args.tickers.split(",") if w.strip()]
+        if not watchlist:
+            # Hard-coded tickers expire (the old default was 2025-12-25 games -> 0 rows).
+            watchlist = select_active_tickers()
+        result = run_ws_loop(watchlist, args.seconds, PRICE_PATH)
+    except Exception as exc:  # never leave the status file stale
+        result = {"ok": False, "rows": 0, "error": f"{type(exc).__name__}: {exc}"[:300],
+                  "traceback_tail": traceback.format_exc()[-900:]}
+    status = {**result, "ts_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "seconds_requested": args.seconds, "watchlist_size": len(watchlist)}
+    try:
+        status_path = PRICE_PATH.parent / "ws-track-last-run.json"
+        status_path.parent.mkdir(parents=True, exist_ok=True)
+        status_path.write_text(json.dumps(status, indent=2, default=str) + "\n")
+        with (PRICE_PATH.parent / "ws-track-runs.jsonl").open("a") as fh:
+            fh.write(json.dumps({k: status.get(k) for k in
+                                 ("ts_utc", "ok", "rows", "error", "ended", "transport",
+                                  "seconds_requested", "watchlist_size")}, default=str) + "\n")
     except OSError:
         pass
-    print(json.dumps(result, default=str))
+    print(json.dumps(status, default=str))
     return 0 if result.get("ok") else 2
 
 
