@@ -1,44 +1,46 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-28T01:23:36.411278+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXMVEONEMISS-S2026CBHILHUS42GMWOIL-ODEKHWFTL'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-28T03:00:17.847612+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXDEMOFUTHOURLY-26DEC28H04-UP'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
 |---|---|
-| live_gate_evals | 17 |
-| sim_results | 17 |
+| live_gate_evals | 12 |
+| sim_results | 12 |
 | backtest_evals | 26 |
-| ledger_records | 58 |
+| ledger_records | 60 |
 | live_trades | 22 |
-| live_settled | 14 |
+| live_settled | 16 |
 | backtest_trades | 12 |
-| finals_rows | 61 |
-| jump_events | 10 |
+| finals_rows | 68 |
+| jump_events | 97 |
 
-Ledger chain audit: {'ok': True, 'records': 58, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 639.45, 'realized_pnl_usd': -0.26, 'open_positions': 8, 'win_rate': 0.2857, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 637.49, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
 |---|---|---|---|---|---|---|
 | 1 | ESPN-401910195 | NBA | KXNBAGAME-26DEC27OKCHOU-OKC | 17.2 | True | 9 |
 | 2 | ESPN-401910188 | NBA | KXNBAGAME-26DEC26CHAATL-CHA | 3.99 | True | 9 |
-| 3 | ESPN-401873148 | NFL | KXNFLGAME-26DEC27ARINO-NO | 0.47 | True | 8 |
-| 4 | ESPN-401873151 | NFL | KXNFLGAME-26DEC27NENYJ-NYJ | 0.24 | True | 8 |
-| 5 | ESPN-401873153 | NFL | KXNFLGAME-26DEC27SFKC-SF | -1.6 | False | 8 |
-| 6 | ESPN-401873152 | NFL | KXNFLGAME-26DEC27TENLV-TEN | -2.12 | False | 9 |
-| 7 | ESPN-401910189 | NBA | KXNBAGAME-26DEC26INDUTA-UTA | -2.17 | False | 8 |
-| 8 | ESPN-401874419 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26ILLUNC-UNC | -2.17 | False | 8 |
-| 9 | ESPN-401873150 | NFL | KXNFLGAME-26DEC27LACMIA-MIA | -2.27 | False | 9 |
-| 10 | ESPN-401874418 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26JMUPITT-PITT | -2.28 | False | 9 |
-| 11 | ESPN-401873145 | NFL | KXNFLGAME-26DEC26CININD-IND | -2.36 | False | 9 |
-| 12 | ESPN-401873149 | NFL | KXNFLGAME-26DEC27CLEBAL-CLE | -2.37 | False | 9 |
-| 13 | ESPN-401873142 | NFL | KXNFLGAME-26DEC25BUFDEN-DEN | -2.39 | False | 9 |
-| 14 | ESPN-401873144 | NFL | KXNFLGAME-26DEC27CARPIT-PIT | -2.43 | False | 9 |
+| 3 | ESPN-401910199 | NBA | KXNBAGAME-26DEC27MILORL-ORL | 0.49 | True | 8 |
+| 4 | ESPN-401873148 | NFL | KXNFLGAME-26DEC27ARINO-NO | 0.47 | True | 8 |
+| 5 | ESPN-401873151 | NFL | KXNFLGAME-26DEC27NENYJ-NYJ | 0.24 | True | 8 |
+| 6 | ESPN-401910197 | NBA | KXNBAGAME-26DEC27CHAMIA-MIA | -1.21 | False | 8 |
+| 7 | ESPN-401873153 | NFL | KXNFLGAME-26DEC27SFKC-SF | -1.6 | False | 8 |
+| 8 | ESPN-401873152 | NFL | KXNFLGAME-26DEC27TENLV-TEN | -2.12 | False | 9 |
+| 9 | ESPN-401910189 | NBA | KXNBAGAME-26DEC26INDUTA-UTA | -2.17 | False | 8 |
+| 10 | ESPN-401874419 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26ILLUNC-UNC | -2.17 | False | 8 |
+| 11 | ESPN-401873150 | NFL | KXNFLGAME-26DEC27LACMIA-MIA | -2.27 | False | 9 |
+| 12 | ESPN-401874418 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26JMUPITT-PITT | -2.28 | False | 9 |
+| 13 | ESPN-401873145 | NFL | KXNFLGAME-26DEC26CININD-IND | -2.36 | False | 9 |
+| 14 | ESPN-401873149 | NFL | KXNFLGAME-26DEC27CLEBAL-CLE | -2.37 | False | 9 |
+| 15 | ESPN-401873142 | NFL | KXNFLGAME-26DEC25BUFDEN-DEN | -2.39 | False | 9 |
+| 16 | ESPN-401873144 | NFL | KXNFLGAME-26DEC27CARPIT-PIT | -2.43 | False | 9 |
 
 ## ROI ranking by league × event type (live settled)
 | league | event_type | n | PnL $ | ROI/1u stake | maxDD $ | win% |
 |---|---|---|---|---|---|---|
-| NBA | sports_full_game | 3 | 19.02 | 0.634 | 2.17 | 0.6667 |
+| NBA | sports_full_game | 5 | 18.3 | 0.366 | 2.17 | 0.6 |
 | NCAA_FOOTBALL | sports_full_game | 2 | -4.45 | -0.2225 | 4.45 | 0.0 |
 | NFL | sports_full_game | 9 | -14.83 | -0.1648 | 14.83 | 0.2222 |
 
@@ -52,52 +54,52 @@ Ledger chain audit: {'ok': True, 'records': 58, 'linkage_breaks': [], 'method': 
 Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
-- disagreement on live slate: {'n': 17, 'mean': 0.2233, 'median': 0.1895, 'frac_over_0.10_gate': 0.8235, 'corr_disagreement_vs_abs_blend_minus_market': 0.3488}
-- estimator means: {'A': 0.5812, 'B': 0.5641, 'mc_se_mean': 0.005819}
+- disagreement on live slate: {'n': 12, 'mean': 0.1989, 'median': 0.1606, 'frac_over_0.10_gate': 0.8333, 'corr_disagreement_vs_abs_blend_minus_market': 0.5411}
+- estimator means: {'A': 0.5541, 'B': 0.5494, 'mc_se_mean': 0.005663}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
 |---|---|---|---|---|---|
-| data_freshness_provenance | 43 | 0.3953 | 0.0 | None | 2 |
-| estimator_agreement | 43 | 0.2791 | None | 0.0 | 2 |
-| expected_value_edge | 43 | 0.4651 | 0.0 | 0.0 | 2 |
-| injury_certainty | 43 | 0.814 | 0.0 | None | 2 |
-| luck_band | 43 | 0.4186 | 0.0 | None | 2 |
-| market_liquidity | 43 | 0.2093 | 0.0 | 0.0 | 2 |
-| preregistration_ledger | 43 | 1.0 | 0.0 | None | 2 |
-| rest_travel_sanity | 43 | 1.0 | 0.0 | None | 2 |
-| risk_reward | 43 | 0.4419 | 0.0 | 0.0 | 2 |
-| simulation_convergence | 43 | 1.0 | 0.0 | None | 2 |
+| data_freshness_provenance | 38 | 0.3158 | None | None | 0 |
+| estimator_agreement | 38 | 0.3158 | None | None | 0 |
+| expected_value_edge | 38 | 0.4737 | None | None | 0 |
+| injury_certainty | 38 | 0.7895 | None | None | 0 |
+| luck_band | 38 | 0.3421 | None | None | 0 |
+| market_liquidity | 38 | 0.1316 | None | None | 0 |
+| preregistration_ledger | 38 | 1.0 | None | None | 0 |
+| rest_travel_sanity | 38 | 1.0 | None | None | 0 |
+| risk_reward | 38 | 0.4737 | None | None | 0 |
+| simulation_convergence | 38 | 1.0 | None | None | 0 |
 
 Live gate evaluations lack joined official outcomes for most events; win-rate columns populate only where a settlement joins. Backtest (replay) evaluations are counted in pass rates and labelled replay in the report.
 
 ## 1-unit confidence staking standardization
 {
-  "n_usable": 26,
+  "n_usable": 28,
   "unit_usd": 10.0,
   "flat_1unit": {
-    "n": 26,
-    "pnl_usd": 81.67,
+    "n": 28,
+    "pnl_usd": 74.92,
     "max_drawdown_usd": 80.0,
     "win_rate": 0.5,
-    "roi_on_flat_stake": 0.3141
+    "roi_on_flat_stake": 0.2676
   },
   "tiered_confidence": {
-    "n": 26,
-    "pnl_usd": 44.41,
+    "n": 28,
+    "pnl_usd": 42.72,
     "max_drawdown_usd": 20.0,
     "win_rate": 0.5,
-    "roi_on_flat_stake": 0.1708
+    "roi_on_flat_stake": 0.1526
   },
   "quarter_kelly_capped_1unit": {
-    "n": 26,
+    "n": 28,
     "pnl_usd": 5.24,
     "max_drawdown_usd": 2.31,
-    "win_rate": 0.2692,
-    "roi_on_flat_stake": 0.0202
+    "win_rate": 0.25,
+    "roi_on_flat_stake": 0.0187
   },
   "best_system": "flat_1unit",
-  "recommendation": "Standardized staking: 1 unit = $10 (1% bankroll), max 1.0 unit/event. On n=26 usable settled/replay trades, 'flat_1unit' has the highest PnL ($81.67, maxDD $80.0); tiered confidence placement (PnL $44.41, maxDD $20.0) halves drawdown. Adopt: flat-to-tiered 1-unit system \u2014 1.0u only when disagreement<=0.03 & EV>=0.05, 0.5u when <=0.08 & EV>=0.02, else 0.25u; Kelly fraction capped at 1 unit. Re-rank once live settled n>=100 (replay n is small; treat as provisional)."
+  "recommendation": "Standardized staking: 1 unit = $10 (1% bankroll), max 1.0 unit/event. On n=28 usable settled/replay trades, 'flat_1unit' has the highest PnL ($74.92, maxDD $80.0); tiered confidence placement (PnL $42.72, maxDD $20.0) halves drawdown. Adopt: flat-to-tiered 1-unit system \u2014 1.0u only when disagreement<=0.03 & EV>=0.05, 0.5u when <=0.08 & EV>=0.02, else 0.25u; Kelly fraction capped at 1 unit. Re-rank once live settled n>=100 (replay n is small; treat as provisional)."
 }
 
 ## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
@@ -115,14 +117,14 @@ Rows scanned 300001 · tickers 5992 · mean corr(t,p) -0.101 · mean |corr| 0.37
 | KXNFLRECYDS-26DEC25LARSEA-SEAABARNER88-15 | 79 | 1.37 | 0.8 | 0.45 | -0.35 | -0.9968 | 0.1515 | 2 |
 | KXT20MATCH-26DEC260700BLUSTRFORT-BLUSTR | 66 | 0.97 | 0.5549999999999999 | 0.015 | -0.54 | -0.9965 | 0.181 | 2 |
 
-Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798420661.1589825}
+Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798425851.4808207}
 
 ## >=$0.10 jumps — news attribution sources
 - [ESPN official scoreboard/news](https://www.espn.com/nba/)
 - [NBA official injury reports](https://official.nba.com/nba-injury-report/)
 - [Kalshi demo market page](https://demo.kalshi.co/markets)
 - [NOAA/NWS weather (events)](https://www.weather.gov/)
-Jump events on file: 10 (see data/hca571eda900__jump_events.json)
+Jump events on file: 97 (see data/hca571eda900__jump_events.json)
 
 ## Every live trade — entry/exit reasoning (audit trail)
 
@@ -206,10 +208,10 @@ Jump events on file: 10 (see data/hca571eda900__jump_events.json)
 - Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.250, EV=+0.139, luck_z=+2.24
 - Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-26T23:58:24Z via espn · demo_simulated=False
 
-### ESPN-401910199 · NBA · KXNBAGAME-26DEC27MILORL-ORL · price $0.755 · model None · gates 8/10 · Low · contracts 2 · outcome open · PnL None
+### ESPN-401910199 · NBA · KXNBAGAME-26DEC27MILORL-ORL · price $0.755 · model None · gates 8/10 · Low · contracts 2 · outcome yes · PnL 0.49
 - Entry: Buy YES on ORL at $0.76: model 0.825 (home 0.825) vs market 0.768 after fees (EV +0.057); estimators A=0.781 B=0.869, disagreement 0.088; luck_z -0.44; 0.25 unit (Low confidence); pick hash 0b0b475c8cca06ff published before tip.
 - Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.088, EV=+0.057, luck_z=-0.44
-- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-28T02:00:09Z via espn · demo_simulated=False
 
 ### ESPN-401910195 · NBA · KXNBAGAME-26DEC27OKCHOU-OKC · price $0.095 · model None · gates 9/10 · Low · contracts 19 · outcome yes · PnL 17.2
 - Entry: Buy YES on OKC at $0.10: model 0.190 (home 0.810) vs market 0.101 after fees (EV +0.089); estimators A=0.719 B=0.902, disagreement 0.183; luck_z -0.59; 0.25 unit (Low confidence); pick hash 39dc1539e1bd4e6c published before tip.
@@ -231,21 +233,22 @@ Jump events on file: 10 (see data/hca571eda900__jump_events.json)
 - Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.299, EV=+0.035, luck_z=+1.32
 - Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-28T00:41:11Z via espn · demo_simulated=False
 
-### ESPN-401910197 · NBA · KXNBAGAME-26DEC27CHAMIA-MIA · price $0.605 · model None · gates 8/10 · Low · contracts 2 · outcome open · PnL None
+### ESPN-401910197 · NBA · KXNBAGAME-26DEC27CHAMIA-MIA · price $0.605 · model None · gates 8/10 · Low · contracts 2 · outcome no · PnL -1.21
 - Entry: Buy YES on MIA at $0.60: model 0.720 (home 0.720) vs market 0.622 after fees (EV +0.099); estimators A=0.677 B=0.764, disagreement 0.086; luck_z +1.55; 0.25 unit (Low confidence); pick hash 08993b7c93b19a20 published before tip.
 - Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.086, EV=+0.099, luck_z=+1.55
-- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-28T02:00:09Z via espn · demo_simulated=False
 
 ## Questions that would significantly increase performance
 1. Only 12 settled trades have model probabilities — how many official-finals settlements are needed before calibration (Brier/log-loss) can rank Estimator A vs B vs market? (target >=100)
-2. Does estimator disagreement predict realized error out-of-sample (quintile test on settled trades), or is the 0.10 agreement gate threshold miscalibrated?
-3. In the real tick stream, is corr(time, price) driven by approach-to-resolution information flow or by stale-quote artifacts? Split by hours-to-close and re-test.
-4. For >=$0.10 jumps, what fraction have an attributable sourced news event within +/-15 min vs unexplained (liquidity gap)? Link each jump to ESPN/NWS/Kalshi news before trading through it.
-5. Does the market-anchored prior (weight by OOS log-loss) beat the raw blend on settled trades once n>=100?
-6. Weather markets: do forecast revisions (NWS) lead price moves, or lag them? Measure lead-lag on KXHIGH/KXLOW tick series.
-7. Player props: do 9-of-10 hit-rate legs beat their rho-adjusted parlay price out-of-sample after fees?
-8. Staking: does tiered confidence sizing beat flat 1-unit net of fees and drawdown at equal turnover?
-9. Are backtest (replay) waivers inflating pass fractions vs live gating? Require live-equivalent gate evidence in replay before trusting ablation.
+2. 10 gates have zero outcome-joined evaluations — does the settlement joiner cover every gate evaluation, or are pass/fail win rates unknowable? Which gates: data_freshness_provenance, estimator_agreement, expected_value_edge, injury_certainty, luck_band
+3. Does estimator disagreement predict realized error out-of-sample (quintile test on settled trades), or is the 0.10 agreement gate threshold miscalibrated?
+4. In the real tick stream, is corr(time, price) driven by approach-to-resolution information flow or by stale-quote artifacts? Split by hours-to-close and re-test.
+5. For >=$0.10 jumps, what fraction have an attributable sourced news event within +/-15 min vs unexplained (liquidity gap)? Link each jump to ESPN/NWS/Kalshi news before trading through it.
+6. Does the market-anchored prior (weight by OOS log-loss) beat the raw blend on settled trades once n>=100?
+7. Weather markets: do forecast revisions (NWS) lead price moves, or lag them? Measure lead-lag on KXHIGH/KXLOW tick series.
+8. Player props: do 9-of-10 hit-rate legs beat their rho-adjusted parlay price out-of-sample after fees?
+9. Staking: does tiered confidence sizing beat flat 1-unit net of fees and drawdown at equal turnover?
+10. Are backtest (replay) waivers inflating pass fractions vs live gating? Require live-equivalent gate evidence in replay before trusting ablation.
 
 ## Limitations (manual review)
 - Sandbox egress to Kalshi/ESPN is blocked (probes logged in live_refresh_attempt); GitHub Actions is the canonical live collector and demo executor.
