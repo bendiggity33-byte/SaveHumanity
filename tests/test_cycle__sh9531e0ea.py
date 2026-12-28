@@ -101,3 +101,11 @@ def test_cycle_without_credentials_still_reports(tmp_path):
     assert s["auth"]["verdict"] == "NO_CREDENTIALS"
     assert s["orders_placed"] == 0
     assert (root / "reports" / "DAILY_PARLAYS__sh9531e0ea.md").exists()
+
+
+def test_categorize_glued_prefixes():
+    from savehumanity.cycle__sh9531e0ea import categorize
+    cfg = Config()
+    assert categorize("KXTEMPMIAH-26DEC2802-T62.99", cfg) == "Weather"
+    assert categorize("KXNBAGAME-26DEC28CLEBOS-CLE", cfg) == "NBA"
+    assert categorize("KXNCAAM-26DEC28-X", cfg) == "NCAA Basketball (Men)"
