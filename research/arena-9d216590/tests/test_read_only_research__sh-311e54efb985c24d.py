@@ -1076,6 +1076,31 @@ def test_close_time_quality_distinguishes_future_at_close_past_missing_and_inval
     }
 
 
+def test_close_time_labels_use_unrounded_delta_when_stored_value_rounds_to_zero():
+    captured_at = 1_800_000_000.0
+    rows = []
+    for delta in (0.0004, -0.0004):
+        seconds, status = research.classify_close_time(captured_at + delta, captured_at)
+        rows.append({
+            "close_time": captured_at + delta,
+            "seconds_to_close_s": seconds,
+            "close_time_status": status,
+        })
+    assert [row["close_time_status"] for row in rows] == ["future", "past"]
+    assert research.summarize_close_times(rows) == {
+        "with_parseable_close_time": 2,
+        "with_nonnegative_seconds_to_close": 1,
+        "negative_seconds_to_close": 1,
+        "missing_close_time": 0,
+        "invalid_close_time": 0,
+    }
+
+
+def test_nonfinite_close_times_are_invalid_not_at_close():
+    assert research.classify_close_time(float("nan"), 1_800_000_000.0) == (None, "invalid")
+    assert research.classify_close_time(float("inf"), 1_800_000_000.0) == (None, "invalid")
+
+
 def test_normalized_market_retains_negative_seconds_and_quality_status():
     captured_at = 1_800_000_000.0
     row = research.normalize_market(

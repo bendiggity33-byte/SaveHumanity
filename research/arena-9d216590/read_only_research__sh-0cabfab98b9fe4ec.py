@@ -380,8 +380,8 @@ def utc_iso(epoch: float) -> str:
     return dt.datetime.fromtimestamp(epoch, tz=dt.timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def parse_seconds_to_close(close_time: Any, captured_at: float) -> float | None:
-    """Return seconds from capture to close, or None for an unverifiable value."""
+def _close_time_delta(close_time: Any, captured_at: float) -> float | None:
+    """Return the unrounded capture-to-close delta for quality classification."""
     if close_time in (None, ""):
         return None
     try:
@@ -396,23 +396,31 @@ def parse_seconds_to_close(close_time: Any, captured_at: float) -> float | None:
                 if parsed.tzinfo is None:
                     parsed = parsed.replace(tzinfo=dt.timezone.utc)
                 close_epoch = parsed.timestamp()
-        return round(close_epoch - captured_at, 3)
+        delta = close_epoch - captured_at
+        return delta if math.isfinite(delta) else None
     except (TypeError, ValueError, OverflowError):
         return None
 
 
+def parse_seconds_to_close(close_time: Any, captured_at: float) -> float | None:
+    """Return seconds from capture to close, rounded for compact evidence."""
+    delta = _close_time_delta(close_time, captured_at)
+    return round(delta, 3) if delta is not None else None
+
+
 def classify_close_time(close_time: Any, captured_at: float) -> tuple[float | None, str]:
-    """Return seconds-to-close plus an explicit live-capture quality label."""
+    """Return rounded seconds-to-close plus an unrounded-delta quality label."""
     if close_time in (None, ""):
         return None, "missing"
-    seconds = parse_seconds_to_close(close_time, captured_at)
-    if seconds is None:
+    delta = _close_time_delta(close_time, captured_at)
+    if delta is None:
         return None, "invalid"
-    if seconds < 0:
+    seconds = round(delta, 3)
+    if delta < 0:
         return seconds, "past"
-    if seconds == 0:
-        return seconds, "at_close"
-    return seconds, "future"
+    if delta > 0:
+        return seconds, "future"
+    return seconds, "at_close"
 
 
 def sanitize_payload(
@@ -1020,8 +1028,14 @@ def summarize_close_times(rows: list[dict[str, Any]]) -> dict[str, int]:
     statuses = [_row_close_time_status(row) for row in rows]
     return {
         "with_parseable_close_time": len(parseable),
-        "with_nonnegative_seconds_to_close": sum(value >= 0 for value in parseable),
-        "negative_seconds_to_close": sum(value < 0 for value in parseable),
+        "with_nonnegative_seconds_to_close": sum(
+            status in {"future", "at_close"} and seconds is not None
+            for status, seconds in zip(statuses, seconds_values)
+        ),
+        "negative_seconds_to_close": sum(
+            status == "past" and seconds is not None
+            for status, seconds in zip(statuses, seconds_values)
+        ),
         "missing_close_time": sum(status == "missing" for status in statuses),
         "invalid_close_time": sum(status == "invalid" for status in statuses),
     }
