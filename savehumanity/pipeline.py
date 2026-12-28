@@ -1,4 +1,4 @@
-# file-uid: a49feb4427a190b1 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 7932a215111f299b (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -1167,45 +1167,58 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
     return diag
 
 
-def _append_nfl_games(slate: dict, client) -> dict:
-    """Append flagged-ESPN NFL games (KXNFLGAME markets) to the NBA slate.
+def _append_flagged_league(slate: dict, client, *, label: str, scoreboard_url: str,
+                           standings_url: str, kalshi_series: str, league: str,
+                           max_games: int = 15, market_limit: int = 100) -> dict:
+    """Append flagged-ESPN games for one league to the slate (fail-soft).
 
-    Same evidence grade (UNOFFICIAL_FLAGGED_ESPN) and same gates; ratings are
-    standings-ppg approximations at pace=100 exactly like the NBA fallback.
-    Fully fail-soft: any failure leaves the NBA slate untouched. NFL player
-    props are NOT modeled yet (needs league gamelog columns — flagged)."""
+    Same evidence grade (UNOFFICIAL_FLAGGED_ESPN) and same gates as the NBA
+    fallback; ratings are standings-ppg approximations at pace=100 exactly
+    like the NBA/NFL fallback paths. Any failure leaves the existing slate
+    untouched (the caller also guards). Player props are attached separately
+    by _attach_live_props for series the parser knows (NBA/NFL today)."""
     from . import live_slate
     diag: dict = {"games_built": 0, "teams_rated": 0, "markets_seen": 0}
-    score_payload, _ = sports_data.fetch_json(sports_data.ESPN_NFL_SCOREBOARD_URL,
+    score_payload, _ = sports_data.fetch_json(scoreboard_url,
                                               "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
-    nfl_games = sports_data.parse_espn_scoreboard(score_payload)
-    sched = sports_data.espn_games_to_schedule_payload(nfl_games)
+    lg_games = sports_data.parse_espn_scoreboard(score_payload)
+    sched = sports_data.espn_games_to_schedule_payload(lg_games)
     standings: dict = {}
     try:
-        st_payload, _ = sports_data.fetch_json(sports_data.ESPN_NFL_STANDINGS_URL,
+        st_payload, _ = sports_data.fetch_json(standings_url,
                                                "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
         standings = sports_data.parse_espn_standings(st_payload)
     except Exception as e:
         diag["standings_error"] = str(e)[:120]
     ratings = sports_data.espn_ratings_from_standings(standings)
     diag["teams_rated"] = len(ratings)
+    diag["scoreboard_games"] = len(lg_games)
     if not ratings:
         return diag
     pub = client or KalshiDemoClient(signer=None)
     markets: list[dict] = []
     try:
-        markets = pub.list_markets(series_ticker="KXNFLGAME", status="open", limit=100).get("markets", [])
+        markets = pub.list_markets(series_ticker=kalshi_series, status="open",
+                                   limit=market_limit).get("markets", [])
     except Exception as e:
         diag["markets_error"] = str(e)[:120]
     diag["markets_seen"] = len(markets)
-    nfl_slate, meta = live_slate.build_live_slate(
+    lg_slate, meta = live_slate.build_live_slate(
         schedule_payload=sched, ratings=ratings, standings=standings,
-        injury_rows=[], kalshi_markets=markets, historical_rows=[], league="NFL")
-    slate["games"].extend(nfl_slate["games"])
-    diag["games_built"] = len(nfl_slate["games"])
+        injury_rows=[], kalshi_markets=markets, historical_rows=[], league=league,
+        max_games=max_games)
+    slate["games"].extend(lg_slate["games"])
+    diag["games_built"] = len(lg_slate["games"])
     diag["skipped"] = meta.get("skipped", [])[:5]
     return diag
 
+
+def _append_nfl_games(slate: dict, client) -> dict:
+    """Append flagged-ESPN NFL games (KXNFLGAME markets) to the NBA slate."""
+    return _append_flagged_league(
+        slate, client, label="NFL", scoreboard_url=sports_data.ESPN_NFL_SCOREBOARD_URL,
+        standings_url=sports_data.ESPN_NFL_STANDINGS_URL, kalshi_series="KXNFLGAME",
+        league="NFL")
 
 def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> dict:
     """UNOFFICIAL_FLAGGED ESPN fallback enrichment (stats.nba.com blackholes
@@ -1293,6 +1306,18 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
     except Exception as e:
         nfl_diag = {"error": str(e)[:200]}
         print(f"NFL flagged appendix unavailable ({e}); continuing NBA-only", file=sys.stderr)
+    ncaa_diag: dict = {}
+    for _label, _sb, _st, _series, _lg in (
+            ("MBB", sports_data.ESPN_MBB_SCOREBOARD_URL, sports_data.ESPN_MBB_STANDINGS_URL, "KXNCAAMBGAME", "NCAA-MB"),
+            ("WBB", sports_data.ESPN_WBB_SCOREBOARD_URL, sports_data.ESPN_WBB_STANDINGS_URL, "KXNCAAWBGAME", "NCAA-WB"),
+            ("CFB", sports_data.ESPN_CFB_SCOREBOARD_URL, sports_data.ESPN_CFB_STANDINGS_URL, "KXNCAAFGAME", "NCAA-FB")):
+        try:
+            ncaa_diag[_label] = _append_flagged_league(
+                slate, public_client, label=_label, scoreboard_url=_sb, standings_url=_st,
+                kalshi_series=_series, league=_lg, max_games=25, market_limit=500)
+        except Exception as e:
+            ncaa_diag[_label] = {"error": str(e)[:200]}
+            print(f"NCAA {_label} flagged appendix unavailable ({e}); continuing", file=sys.stderr)
     prop_diag: dict = {}
     try:
         prop_diag = _attach_live_props(slate, public_client)
@@ -1309,7 +1334,7 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
             "retrieved_at": now_iso(), "http_status": 200,
             "sha256": _sha(json.dumps({"provs": provs, "meta": meta}, sort_keys=True, default=str)),
             "enrichment": {"mode": "espn_fallback", "teams_rated": len(ratings),
-                           "injury_rows": len(injury_rows), "historical_finals": len(historical), "weather_markets": len(weather_markets), "weather_diag": weather_diag, "prop_diag": prop_diag, "nfl_diag": nfl_diag,
+                           "injury_rows": len(injury_rows), "historical_finals": len(historical), "weather_markets": len(weather_markets), "weather_diag": weather_diag, "prop_diag": prop_diag, "nfl_diag": nfl_diag, "ncaa_diag": ncaa_diag,
                            "markets_seen": len(markets), "slate_meta": meta,
                            "note": "ESPN unofficial (stats.nba.com unreachable from runners). "
                                    "Demo execution stays blocked by G04; projections/paper only."}}

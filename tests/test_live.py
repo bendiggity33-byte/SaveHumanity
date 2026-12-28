@@ -1,4 +1,4 @@
-# file-uid: c8b7cb69bd0396fb (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: b5967b371052ff9d (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -599,3 +599,45 @@ def test_parse_nfl_two_letter_team_codes():
     assert p["player_code"] == "BMAYFIELD" and p["jersey"] == 6 and p["stat"] == "passing yards"
     q = sports_data.parse_prop_ticker("KXNFLRSHYDS-26DEC27KCDAL-KCISIAHPP-10")
     assert q["away_code"] == "KC" and q["home_code"] == "DAL" and q["team"] == "KC" and q["jersey"] is None
+
+
+def test_append_ncaa_mbb_flagged(monkeypatch):
+    from savehumanity import pipeline as pl
+
+    def fake_fetch(url, source_class="OFFICIAL", timeout=30, headers=None):
+        if "mens-college-basketball/scoreboard" in url:
+            payload = {"events": [{
+                "id": "401812001", "date": "2026-12-28T19:00Z",
+                "status": {"type": {"completed": False}},
+                "competitions": [{"competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "UNC", "displayName": "North Carolina Tar Heels"}, "linescores": []},
+                    {"homeAway": "home", "team": {"abbreviation": "DUKE", "displayName": "Duke Blue Devils"}, "linescores": []}]}]}]}
+        elif "mens-college-basketball/standings" in url:
+            def entry(abbr, name, pf, pa):
+                return {"team": {"abbreviation": abbr, "displayName": name},
+                        "stats": [{"name": "wins", "value": 12}, {"name": "losses", "value": 2},
+                                  {"name": "pointsFor", "value": pf}, {"name": "pointsAgainst", "value": pa}]}
+            payload = {"entries": [entry("UNC", "North Carolina Tar Heels", 1176, 1008),
+                                   entry("DUKE", "Duke Blue Devils", 1260, 980)]}
+        else:
+            raise AssertionError(url)
+        return payload, {}
+
+    monkeypatch.setattr(sports_data, "fetch_json", fake_fetch)
+
+    class FakeClient:
+        def list_markets(self, series_ticker=None, status="open", limit=100):
+            assert series_ticker == "KXNCAAMBGAME"
+            return {"markets": [{"ticker": "KXNCAAMBGAME-26DEC28UNCDUKE-DUKE",
+                                 "event_ticker": "KXNCAAMBGAME-26DEC28UNCDUKE",
+                                 "subtitle": "North Carolina vs Duke", "yes_bid_dollars": "0.6200"}]}
+
+    slate = {"games": []}
+    diag = pl._append_flagged_league(
+        slate, FakeClient(), label="MBB", scoreboard_url=sports_data.ESPN_MBB_SCOREBOARD_URL,
+        standings_url=sports_data.ESPN_MBB_STANDINGS_URL, kalshi_series="KXNCAAMBGAME",
+        league="NCAA-MB", max_games=25, market_limit=500)
+    assert diag["teams_rated"] == 2 and diag["games_built"] == 1 and diag["scoreboard_games"] == 1
+    g = slate["games"][0]
+    assert g["league"] == "NCAA-MB" and g["event_key"] == "NCAA-MB|2026-12-28|UNC@DUKE"
+    assert g["market"]["home_price_usd"] == 0.62

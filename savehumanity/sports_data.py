@@ -1,4 +1,4 @@
-# file-uid: cdd095dd942fd227 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: b0df185d65795b9c (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -422,6 +422,16 @@ ESPN_NFL_TEAMS_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl
 ESPN_NFL_ROSTER_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/roster"
 ESPN_NFL_GAMELOG_URL = "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}/gamelog"
 ESPN_NFL_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+# NCAA appendices (UNOFFICIAL_FLAGGED_ESPN, same pattern as NFL). Kalshi game
+# series verified 2026-12-28: KXNCAAMBGAME (men), KXNCAAWBGAME (women),
+# KXNCAAFGAME (football). ESPN standings paths mirror the NFL v2 shape and are
+# fail-soft if the payload shape differs (diag records it).
+ESPN_MBB_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
+ESPN_MBB_STANDINGS_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/standings"
+ESPN_WBB_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard"
+ESPN_WBB_STANDINGS_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/standings"
+ESPN_CFB_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard"
+ESPN_CFB_STANDINGS_URL = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/standings"
 ESPN_NBA_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_NBA_INJURIES_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
 
