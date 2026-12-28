@@ -13,6 +13,7 @@ from savehumanity.simulation_dedup__sh_e7cf33b9 import (
     MIGRATION_ID,
     TRIGGER_NAME,
     MigrationError,
+    impact_report,
     inspect_database,
     migrate_connection,
     migrate_database,
@@ -83,6 +84,13 @@ def test_copy_migration_archives_all_rows_and_preserves_source(tmp_path):
 
     verification = verify_migration(source, output)
     assert verification["ok"] is True, verification["errors"]
+    impact = impact_report(source, output)
+    assert impact["ok"] is True
+    assert impact["source_rows"] == 4
+    assert impact["current_rows"] == 2
+    assert impact["duplicate_rows_removed"] == 2
+    assert impact["numeric_payloads_preserved"] is True
+    assert all(row["numeric_payload_preserved"] for row in impact["per_game"])
 
     # A second call on the migrated connection is a no-op, not another delete or
     # archive pass.
@@ -180,4 +188,8 @@ def test_cli_inspect_and_verify_are_read_only(tmp_path, capsys):
     assert main(["verify", "--source", str(source), "--migrated", str(output)]) == 0
     verified = json.loads(capsys.readouterr().out)
     assert verified["ok"] is True
+    assert main(["impact", "--source", str(source), "--migrated", str(output)]) == 0
+    impact = json.loads(capsys.readouterr().out)
+    assert impact["ok"] is True
+    assert impact["duplicate_rows_removed"] == 2
     assert sha256_file(source) == before

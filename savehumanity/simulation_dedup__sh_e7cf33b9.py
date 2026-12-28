@@ -26,7 +26,8 @@ Migration policy
 
 The migration is idempotent when ``migrate_connection`` is called again on an
 already migrated connection.  ``verify_migration`` independently compares the
-source and migrated copies read-only.
+source and migrated copies read-only.  ``impact_report`` additionally quantifies
+row-count reduction and numeric-payload preservation without an ROI claim.
 
 No network, credentials, Kalshi orders, or canonical DB writes are involved.
 Session: arena/e7cf33b9-savehumanity; GitHub claim #293.
@@ -513,6 +514,75 @@ def verify_migration(source: str | Path, migrated: str | Path) -> dict:
         migrated_conn.close()
 
 
+def impact_report(source: str | Path, migrated: str | Path) -> dict:
+    """Compare source/current row counts and numeric payload preservation read-only."""
+    source_conn = _readonly_connection(source)
+    migrated_conn = _readonly_connection(migrated)
+    try:
+        analysis = _analysis(source_conn)
+        columns = analysis["columns"]
+        model_columns = analysis["model_columns"]
+        current = [dict(r) for r in migrated_conn.execute(
+            "SELECT * FROM simulations ORDER BY game_id, id")]
+        current_by_game: dict[str, list[dict]] = {}
+        for row in current:
+            current_by_game.setdefault(row.get("game_id"), []).append(row)
+        source_by_game: dict[str, list[dict]] = {}
+        for row in analysis["_rows"]:
+            source_by_game.setdefault(row.get("game_id"), []).append(row)
+        per_game = []
+        numeric_ok = True
+        for group in analysis["groups"]:
+            game_id = group["game_id"]
+            current_rows = current_by_game.get(game_id, [])
+            source_rows = source_by_game.get(game_id, [])
+            source_signatures = {_row_signature(r, model_columns) for r in source_rows}
+            preserved = len(current_rows) == 1 and _row_signature(
+                current_rows[0], model_columns) in source_signatures
+            numeric_ok = numeric_ok and preserved
+            per_game.append({
+                "game_id": game_id,
+                "source_rows": len(source_rows),
+                "current_rows": len(current_rows),
+                "keep_id": group["keep_id"],
+                "numeric_variants": group["numeric_variants"],
+                "notes_variants": group["notes_variants"],
+                "numeric_payload_preserved": preserved,
+            })
+        initial_archive_count = migrated_conn.execute(
+            f"SELECT COUNT(*) FROM {ARCHIVE_TABLE} WHERE archive_reason='initial_migration'"
+        ).fetchone()[0]
+        archive_count = migrated_conn.execute(
+            f"SELECT COUNT(*) FROM {ARCHIVE_TABLE}").fetchone()[0]
+        invalid = bool(analysis["invalid_game_ids"])
+        ok = bool(
+            not invalid
+            and len(current) == analysis["games"]
+            and len(per_game) == analysis["games"]
+            and all(row["current_rows"] == 1 for row in per_game)
+            and initial_archive_count == analysis["rows"]
+            and numeric_ok
+        )
+        return {
+            "ok": ok,
+            "source": str(source),
+            "migrated": str(migrated),
+            "source_rows": analysis["rows"],
+            "source_games": analysis["games"],
+            "current_rows": len(current),
+            "duplicate_rows_removed": analysis["rows"] - len(current),
+            "initial_archive_rows": initial_archive_count,
+            "archive_events": archive_count,
+            "numeric_payloads_preserved": numeric_ok,
+            "invalid_game_ids": analysis["invalid_game_ids"],
+            "per_game": per_game,
+            "interpretation": "row-count and payload-preservation audit only; not an ROI or outcome-quality claim",
+        }
+    finally:
+        source_conn.close()
+        migrated_conn.close()
+
+
 def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -527,16 +597,21 @@ def main(argv: Iterable[str] | None = None) -> int:
     verify_parser = sub.add_parser("verify", help="read-only source/migrated-copy verification")
     verify_parser.add_argument("--source", required=True)
     verify_parser.add_argument("--migrated", required=True)
+    impact_parser = sub.add_parser("impact", help="read-only row-count/payload impact report")
+    impact_parser.add_argument("--source", required=True)
+    impact_parser.add_argument("--migrated", required=True)
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.command == "inspect":
         result = inspect_database(args.db)
     elif args.command == "migrate":
         result = migrate_database(args.source, args.output, manifest_path=args.manifest,
                                   allow_conflicting=args.allow_conflicting)
+    elif args.command == "impact":
+        result = impact_report(args.source, args.migrated)
     else:
         result = verify_migration(args.source, args.migrated)
     print(json.dumps(result, indent=2, sort_keys=True, default=str))
-    if args.command == "verify" and not result.get("ok"):
+    if args.command in {"verify", "impact"} and not result.get("ok"):
         return 2
     return 0
 

@@ -17,7 +17,11 @@ A read-only inspection of `data/savehumanity.db` found:
 The migration was run only against a new SQLite backup copy. It retained the
 latest `(ts, id)` row per game and archived every original row before deletion.
 The resulting copy has **4 current rows and 52 initial archive events**.
-Independent read-only verification returned `ok: true`.
+Independent read-only verification returned `ok: true`. The impact report also
+returned `ok: true`: 52 source rows became 4 current rows (48 duplicate rows
+removed from the current view), all 52 initial archive events remain, and every
+retained numeric model payload matches a source payload. See
+`simulation_dedup_impact.json`.
 
 - Source SHA-256 before/after:
   `e98d3e7b5874d07911b81fe5ed01423148b0f5233d45c801573f9666fcbfea92`.

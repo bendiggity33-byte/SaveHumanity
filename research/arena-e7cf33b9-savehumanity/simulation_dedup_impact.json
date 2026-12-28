@@ -1,0 +1,52 @@
+{
+  "archive_events": 52,
+  "current_rows": 4,
+  "duplicate_rows_removed": 48,
+  "initial_archive_rows": 52,
+  "interpretation": "row-count and payload-preservation audit only; not an ROI or outcome-quality claim",
+  "invalid_game_ids": [],
+  "migrated": "/tmp/savehumanity-e7cf33b9-sim-migrated.db",
+  "numeric_payloads_preserved": true,
+  "ok": true,
+  "per_game": [
+    {
+      "current_rows": 1,
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "keep_id": 49,
+      "notes_variants": 3,
+      "numeric_payload_preserved": true,
+      "numeric_variants": 1,
+      "source_rows": 13
+    },
+    {
+      "current_rows": 1,
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "keep_id": 51,
+      "notes_variants": 3,
+      "numeric_payload_preserved": true,
+      "numeric_variants": 1,
+      "source_rows": 13
+    },
+    {
+      "current_rows": 1,
+      "game_id": "SEED-NCAA-20261228-GLK-PAC",
+      "keep_id": 52,
+      "notes_variants": 3,
+      "numeric_payload_preserved": true,
+      "numeric_variants": 1,
+      "source_rows": 13
+    },
+    {
+      "current_rows": 1,
+      "game_id": "SEED-NFL-20261227-MTN-SUM",
+      "keep_id": 50,
+      "notes_variants": 3,
+      "numeric_payload_preserved": true,
+      "numeric_variants": 1,
+      "source_rows": 13
+    }
+  ],
+  "source": "data/savehumanity.db",
+  "source_games": 4,
+  "source_rows": 52
+}
