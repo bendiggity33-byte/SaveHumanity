@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Time-Price Dynamics &amp; Calibration — SaveHumanity Research (#266)</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SaveHumanity Deep Research <small>arena/05e83428 · Issue #266</small></div>
+    <nav><a href="index.html" class="">Overview</a>
+<a href="markets.html" class="">Markets &amp; Liquidity</a>
+<a href="weather.html" class="">Weather &amp; NWS</a>
+<a href="time_price.html" class="active">Time-Price &amp; Calibration</a>
+<a href="signals_trades.html" class="">Signals, Trades &amp; #182</a>
+<a href="injuries_news.html" class="">Injuries, ESPN &amp; News</a></nav>
+  </header>
+  <div class="banner">
+    <div><strong>SAFETY BOUNDARY:</strong> Kalshi DEMO Only (<code>external-api.demo.kalshi.co</code>) · Zero Production Orders · Synthetic Seed Excluded From Analytics</div>
+    <div><span class="badge b-warn">OFFLINE MODE (no 2026-12-28 live snapshot loaded)</span></div>
+  </div>
+  <main class="container">
+    <h1>Time-Price Dynamics &amp; Calibration</h1>
+    <p class="subtitle">Empirical probability calibration, favourite-longshot tails, UTC-hour microstructure, and expiry convergence.</p>
+    
+    
+    <div class="grid-2">
+      <div class="card"><svg viewBox="0 0 520 300" role="img" aria-label="Market calibration curve">
+<rect x="0" y="0" width="520" height="300" rx="8" fill="#0d1628"/>
+<line x1="44" y1="256" x2="476" y2="44" stroke="#475569" stroke-dasharray="4 4" stroke-width="1.5"/>
+<line x1="44" y1="256" x2="476" y2="256" stroke="#334155"/>
+<line x1="44" y1="44" x2="44" y2="256" stroke="#334155"/>
+<text x="44.0" y="272" fill="#93a4c3" font-size="10" text-anchor="middle">0.0</text>
+<text x="36" y="259.0" fill="#93a4c3" font-size="10" text-anchor="end">0.0</text>
+<text x="130.4" y="272" fill="#93a4c3" font-size="10" text-anchor="middle">0.2</text>
+<text x="36" y="216.6" fill="#93a4c3" font-size="10" text-anchor="end">0.2</text>
+<text x="216.8" y="272" fill="#93a4c3" font-size="10" text-anchor="middle">0.4</text>
+<text x="36" y="174.2" fill="#93a4c3" font-size="10" text-anchor="end">0.4</text>
+<text x="303.2" y="272" fill="#93a4c3" font-size="10" text-anchor="middle">0.6</text>
+<text x="36" y="131.8" fill="#93a4c3" font-size="10" text-anchor="end">0.6</text>
+<text x="389.6" y="272" fill="#93a4c3" font-size="10" text-anchor="middle">0.8</text>
+<text x="36" y="89.4" fill="#93a4c3" font-size="10" text-anchor="end">0.8</text>
+<text x="476.0" y="272" fill="#93a4c3" font-size="10" text-anchor="middle">1.0</text>
+<text x="36" y="47.0" fill="#93a4c3" font-size="10" text-anchor="end">1.0</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="58.0,256.0 126.1,256.0 151.5,203.0 195.8,165.1 228.1,232.4 293.6,67.6 319.7,114.7 367.3,114.7 391.8,44.0 463.0,44.0"/>
+<circle cx="58.0" cy="256.0" r="4.3" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.0-0.1: n=2, pred=0.0325, actual=0.0</title></circle>
+<circle cx="126.1" cy="256.0" r="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.1-0.2: n=1, pred=0.19, actual=0.0</title></circle>
+<circle cx="151.5" cy="203.0" r="5.1" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.2-0.3: n=8, pred=0.2488, actual=0.25</title></circle>
+<circle cx="195.8" cy="165.1" r="5.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.3-0.4: n=7, pred=0.3514, actual=0.4286</title></circle>
+<circle cx="228.1" cy="232.4" r="5.2" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.4-0.5: n=9, pred=0.4261, actual=0.1111</title></circle>
+<circle cx="293.6" cy="67.6" r="5.2" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.5-0.6: n=9, pred=0.5778, actual=0.8889</title></circle>
+<circle cx="319.7" cy="114.7" r="4.9" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.6-0.7: n=6, pred=0.6383, actual=0.6667</title></circle>
+<circle cx="367.3" cy="114.7" r="5.2" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.7-0.8: n=9, pred=0.7483, actual=0.6667</title></circle>
+<circle cx="391.8" cy="44.0" r="4.0" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.8-0.9: n=1, pred=0.805, actual=1.0</title></circle>
+<circle cx="463.0" cy="44.0" r="4.3" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"><title>0.9-1.0: n=2, pred=0.97, actual=1.0</title></circle>
+<text x="260.0" y="20" fill="#e6edf7" font-size="12" font-weight="600" text-anchor="middle">Resolved Market Probability Calibration (Deciles vs Perfect 45°)</text>
+</svg></div>
+      <div class="card"><svg viewBox="0 0 540 260" role="img" aria-label="Time-to-Close Theta Volatility (Mean |Δmid| / hour)">
+<rect x="0" y="0" width="540" height="260" rx="8" fill="#0d1628"/>
+<text x="270.0" y="20" fill="#e6edf7" font-size="12" font-weight="600" text-anchor="middle">Time-to-Close Theta Volatility (Mean |Δmid| / hour)</text>
+<rect x="59.0" y="34.0" width="86.8" height="178.0" rx="3" fill="#38bdf8"><title>Bucket 1: -3.9..60.7h, n=809, mean=0.1374/h</title></rect>
+<text x="102.4" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">-3.9–60.7h</text>
+<rect x="151.8" y="196.1" width="86.8" height="15.9" rx="3" fill="#38bdf8"><title>Bucket 2: 60.7..65.2h, n=809, mean=0.0123/h</title></rect>
+<text x="195.2" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">60.7–65.2h</text>
+<rect x="244.6" y="192.4" width="86.8" height="19.6" rx="3" fill="#38bdf8"><title>Bucket 3: 65.2..70.2h, n=809, mean=0.0151/h</title></rect>
+<text x="288.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">65.2–70.2h</text>
+<rect x="337.4" y="193.2" width="86.8" height="18.8" rx="3" fill="#38bdf8"><title>Bucket 4: 70.2..141.7h, n=809, mean=0.0145/h</title></rect>
+<text x="380.8" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">70.2–141.7h</text>
+<rect x="430.2" y="196.6" width="86.8" height="15.4" rx="3" fill="#38bdf8"><title>Bucket 5: 141.7..404.8h, n=812, mean=0.0119/h</title></rect>
+<text x="473.6" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">141.7–404.8h</text>
+</svg></div>
+    </div>
+    <div class="card" style="margin-bottom:20px;"><svg viewBox="0 0 540 260" role="img" aria-label="24-Hour UTC Live-Book Tick Activity">
+<rect x="0" y="0" width="540" height="260" rx="8" fill="#0d1628"/>
+<text x="270.0" y="20" fill="#e6edf7" font-size="12" font-weight="600" text-anchor="middle">24-Hour UTC Live-Book Tick Activity</text>
+<rect x="59.0" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 00:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="65.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">00</text>
+<rect x="78.3" y="116.0" width="13.3" height="96.0" rx="3" fill="#38bdf8"><title>UTC 01:00 — live_ticks=808, mean_|Δ|/h=0.0363</title></rect>
+<text x="85.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">01</text>
+<rect x="97.7" y="158.3" width="13.3" height="53.7" rx="3" fill="#38bdf8"><title>UTC 02:00 — live_ticks=452, mean_|Δ|/h=0.0796</title></rect>
+<text x="104.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">02</text>
+<rect x="117.0" y="135.7" width="13.3" height="76.3" rx="3" fill="#38bdf8"><title>UTC 03:00 — live_ticks=642, mean_|Δ|/h=0.0826</title></rect>
+<text x="123.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">03</text>
+<rect x="136.3" y="141.1" width="13.3" height="70.9" rx="3" fill="#38bdf8"><title>UTC 04:00 — live_ticks=597, mean_|Δ|/h=0.021</title></rect>
+<text x="143.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">04</text>
+<rect x="155.7" y="34.0" width="13.3" height="178.0" rx="3" fill="#38bdf8"><title>UTC 05:00 — live_ticks=1498, mean_|Δ|/h=0.0401</title></rect>
+<text x="162.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">05</text>
+<rect x="175.0" y="155.2" width="13.3" height="56.8" rx="3" fill="#38bdf8"><title>UTC 06:00 — live_ticks=478, mean_|Δ|/h=0.011</title></rect>
+<text x="181.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">06</text>
+<rect x="194.3" y="155.7" width="13.3" height="56.3" rx="3" fill="#38bdf8"><title>UTC 07:00 — live_ticks=474, mean_|Δ|/h=0.0141</title></rect>
+<text x="201.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">07</text>
+<rect x="213.7" y="178.6" width="13.3" height="33.4" rx="3" fill="#38bdf8"><title>UTC 08:00 — live_ticks=281, mean_|Δ|/h=0.0564</title></rect>
+<text x="220.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">08</text>
+<rect x="233.0" y="180.2" width="13.3" height="31.8" rx="3" fill="#38bdf8"><title>UTC 09:00 — live_ticks=268, mean_|Δ|/h=0.0382</title></rect>
+<text x="239.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">09</text>
+<rect x="252.3" y="178.8" width="13.3" height="33.2" rx="3" fill="#38bdf8"><title>UTC 10:00 — live_ticks=279, mean_|Δ|/h=0.0308</title></rect>
+<text x="259.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">10</text>
+<rect x="271.7" y="196.9" width="13.3" height="15.1" rx="3" fill="#38bdf8"><title>UTC 11:00 — live_ticks=127, mean_|Δ|/h=0.0753</title></rect>
+<text x="278.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">11</text>
+<rect x="291.0" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 12:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="297.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">12</text>
+<rect x="310.3" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 13:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="317.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">13</text>
+<rect x="329.7" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 14:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="336.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">14</text>
+<rect x="349.0" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 15:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="355.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">15</text>
+<rect x="368.3" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 16:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="375.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">16</text>
+<rect x="387.7" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 17:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="394.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">17</text>
+<rect x="407.0" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 18:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="413.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">18</text>
+<rect x="426.3" y="211.8" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 19:00 — live_ticks=2, mean_|Δ|/h=0.0</title></rect>
+<text x="433.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">19</text>
+<rect x="445.7" y="211.8" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 20:00 — live_ticks=2, mean_|Δ|/h=0.0421</title></rect>
+<text x="452.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">20</text>
+<rect x="465.0" y="211.8" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 21:00 — live_ticks=2, mean_|Δ|/h=0.0422</title></rect>
+<text x="471.7" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">21</text>
+<rect x="484.3" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 22:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="491.0" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">22</text>
+<rect x="503.7" y="212.0" width="13.3" height="1.0" rx="3" fill="#38bdf8"><title>UTC 23:00 — live_ticks=0, mean_|Δ|/h=None</title></rect>
+<text x="510.3" y="226" fill="#93a4c3" font-size="9" text-anchor="middle">23</text>
+</svg></div>
+    <div class="grid-2">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Price Decile</th><th class="num">n</th><th class="num">Mean Pred</th><th class="num">Actual YES</th><th class="num">Brier</th><th class="num">Log-Loss</th></tr></thead>
+        <tbody><tr><td>0.0-0.1</td><td class='num'>2</td><td class='num'>0.0325</td><td class='num'>0.0000</td><td class='num'>0.0012</td><td class='num'>0.0331</td></tr><tr><td>0.1-0.2</td><td class='num'>1</td><td class='num'>0.1900</td><td class='num'>0.0000</td><td class='num'>0.0361</td><td class='num'>0.2107</td></tr><tr><td>0.2-0.3</td><td class='num'>8</td><td class='num'>0.2488</td><td class='num'>0.2500</td><td class='num'>0.1788</td><td class='num'>0.5392</td></tr><tr><td>0.3-0.4</td><td class='num'>7</td><td class='num'>0.3514</td><td class='num'>0.4286</td><td class='num'>0.2776</td><td class='num'>0.7544</td></tr><tr><td>0.4-0.5</td><td class='num'>9</td><td class='num'>0.4261</td><td class='num'>0.1111</td><td class='num'>0.2030</td><td class='num'>0.5985</td></tr><tr><td>0.5-0.6</td><td class='num'>9</td><td class='num'>0.5778</td><td class='num'>0.8889</td><td class='num'>0.1997</td><td class='num'>0.5918</td></tr><tr><td>0.6-0.7</td><td class='num'>6</td><td class='num'>0.6383</td><td class='num'>0.6667</td><td class='num'>0.2468</td><td class='num'>0.6901</td></tr><tr><td>0.7-0.8</td><td class='num'>9</td><td class='num'>0.7483</td><td class='num'>0.6667</td><td class='num'>0.2163</td><td class='num'>0.6201</td></tr><tr><td>0.8-0.9</td><td class='num'>1</td><td class='num'>0.8050</td><td class='num'>1.0000</td><td class='num'>0.0380</td><td class='num'>0.2169</td></tr><tr><td>0.9-1.0</td><td class='num'>2</td><td class='num'>0.9700</td><td class='num'>1.0000</td><td class='num'>0.0011</td><td class='num'>0.0306</td></tr></tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Seconds-to-Close Horizon</th><th class="num">n</th><th class="num">Brier</th><th class="num">Log-Loss</th><th class="num">Mean Pred</th><th class="num">Actual YES</th></tr></thead>
+        <tbody><tr><td><strong>&lt;1h</strong></td><td class='num'>0</td><td class='num'>—</td><td class='num'>—</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td><strong>1-6h</strong></td><td class='num'>0</td><td class='num'>—</td><td class='num'>—</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td><strong>6-24h</strong></td><td class='num'>0</td><td class='num'>—</td><td class='num'>—</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td><strong>24-72h</strong></td><td class='num'>26</td><td class='num'>0.1937</td><td class='num'>0.5530</td><td class='num'>0.5004</td><td class='num'>0.5000</td></tr><tr><td><strong>&gt;72h</strong></td><td class='num'>30</td><td class='num'>0.1866</td><td class='num'>0.5599</td><td class='num'>0.5013</td><td class='num'>0.5000</td></tr></tbody>
+      </table></div>
+    </div>
+    <h2>Live Multi-Series Tightness (<code>sh8b3f2a9c</code> Time-Price Log)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Series</th><th class="num">Ticks</th><th class="num">Live Books</th><th class="num">Live Share</th><th class="num">Mean Spread</th><th class="num">Mean OI</th></tr></thead>
+      <tbody><tr><td><code>KXNFLRECYDS</code></td><td class='num'>20383</td><td class='num'>8922</td><td class='num'>0.438</td><td class='num'>$0.0344</td><td class='num'>—</td></tr><tr><td><code>KXMAXSHARDINGTEST</code></td><td class='num'>6366</td><td class='num'>5855</td><td class='num'>0.920</td><td class='num'>$0.0379</td><td class='num'>—</td></tr><tr><td><code>KXRAINSHARD2</code></td><td class='num'>5199</td><td class='num'>4761</td><td class='num'>0.916</td><td class='num'>$0.0400</td><td class='num'>—</td></tr><tr><td><code>KXNFLTD</code></td><td class='num'>6795</td><td class='num'>2677</td><td class='num'>0.394</td><td class='num'>$0.0136</td><td class='num'>—</td></tr><tr><td><code>KXNFLSPREAD</code></td><td class='num'>5422</td><td class='num'>2422</td><td class='num'>0.447</td><td class='num'>$0.0138</td><td class='num'>—</td></tr><tr><td><code>KXNFLREC</code></td><td class='num'>4953</td><td class='num'>2190</td><td class='num'>0.442</td><td class='num'>$0.0408</td><td class='num'>—</td></tr><tr><td><code>KXNFLRSHYDS</code></td><td class='num'>5037</td><td class='num'>2073</td><td class='num'>0.412</td><td class='num'>$0.0235</td><td class='num'>—</td></tr><tr><td><code>KXNBASPREAD</code></td><td class='num'>4561</td><td class='num'>1738</td><td class='num'>0.381</td><td class='num'>$0.0139</td><td class='num'>—</td></tr><tr><td><code>KXNFLTOTAL</code></td><td class='num'>3862</td><td class='num'>1699</td><td class='num'>0.440</td><td class='num'>$0.0147</td><td class='num'>—</td></tr><tr><td><code>KXPRESNOMD</code></td><td class='num'>3696</td><td class='num'>1355</td><td class='num'>0.367</td><td class='num'>$0.0033</td><td class='num'>—</td></tr><tr><td><code>KXPRESNOMR</code></td><td class='num'>3240</td><td class='num'>1294</td><td class='num'>0.399</td><td class='num'>$0.0027</td><td class='num'>—</td></tr><tr><td><code>KXMARMAD</code></td><td class='num'>2572</td><td class='num'>1197</td><td class='num'>0.465</td><td class='num'>$0.0030</td><td class='num'>—</td></tr><tr><td><code>KXPRESPERSON</code></td><td class='num'>2608</td><td class='num'>1170</td><td class='num'>0.449</td><td class='num'>$0.0026</td><td class='num'>—</td></tr><tr><td><code>KXNFLTDPROT</code></td><td class='num'>1802</td><td class='num'>944</td><td class='num'>0.524</td><td class='num'>$0.3568</td><td class='num'>—</td></tr><tr><td><code>KXBTCD</code></td><td class='num'>2198</td><td class='num'>856</td><td class='num'>0.389</td><td class='num'>$0.0119</td><td class='num'>—</td></tr><tr><td><code>KXNBAGAME</code></td><td class='num'>1674</td><td class='num'>711</td><td class='num'>0.425</td><td class='num'>$0.0141</td><td class='num'>—</td></tr><tr><td><code>KXNBATOTAL</code></td><td class='num'>1657</td><td class='num'>711</td><td class='num'>0.429</td><td class='num'>$0.0201</td><td class='num'>—</td></tr><tr><td><code>KXNFLFIRSTTD</code></td><td class='num'>1717</td><td class='num'>632</td><td class='num'>0.368</td><td class='num'>$0.0148</td><td class='num'>—</td></tr><tr><td><code>KXNFLMATCHUP</code></td><td class='num'>1437</td><td class='num'>616</td><td class='num'>0.429</td><td class='num'>$0.0113</td><td class='num'>—</td></tr><tr><td><code>KXSB</code></td><td class='num'>1284</td><td class='num'>548</td><td class='num'>0.427</td><td class='num'>$0.0123</td><td class='num'>—</td></tr><tr><td><code>KXNBAPTS</code></td><td class='num'>973</td><td class='num'>539</td><td class='num'>0.554</td><td class='num'>$0.0431</td><td class='num'>—</td></tr><tr><td><code>KXNFLPASSYDS</code></td><td class='num'>1046</td><td class='num'>470</td><td class='num'>0.449</td><td class='num'>$0.0171</td><td class='num'>—</td></tr><tr><td><code>KXRAIN</code></td><td class='num'>2342</td><td class='num'>443</td><td class='num'>0.189</td><td class='num'>$0.0183</td><td class='num'>—</td></tr><tr><td><code>KXNFL1HSPREAD</code></td><td class='num'>1057</td><td class='num'>381</td><td class='num'>0.360</td><td class='num'>$0.0127</td><td class='num'>—</td></tr><tr><td><code>KXNFLGAME</code></td><td class='num'>1014</td><td class='num'>365</td><td class='num'>0.360</td><td class='num'>$0.0111</td><td class='num'>—</td></tr></tbody>
+    </table></div>
+    
+    <footer class="footer">
+      Generated at 2026-12-28T06:45:57.274885+00:00 · Canonical DB rows: 33472 markets,
+      36181 ticks (5910 live-book),
+      372 combined resolutions.
+      Return to <a href="../index.html">Main Canonical Dashboard</a>.
+    </footer>
+  </main>
+  <script>
+function filterTable(inputId, selectId, tableId, colIdx) {
+  const q = (document.getElementById(inputId)?.value || '').toLowerCase();
+  const cat = (document.getElementById(selectId)?.value || '');
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  for (const row of tbl.tBodies[0].rows) {
+    const txt = row.innerText.toLowerCase();
+    const cVal = colIdx >= 0 ? (row.cells[colIdx]?.innerText || '') : '';
+    const okQ = !q || txt.includes(q);
+    const okC = !cat || cVal === cat;
+    row.style.display = (okQ && okC) ? '' : 'none';
+  }
+}
+function sortTable(tableId, col, isNum) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  const dir = tbl.dataset.sortDir === 'asc' ? 'desc' : 'asc';
+  tbl.dataset.sortDir = dir;
+  const rows = Array.from(tbl.tBodies[0].rows);
+  rows.sort((a, b) => {
+    let av = a.cells[col]?.innerText.trim() || '';
+    let bv = b.cells[col]?.innerText.trim() || '';
+    if (isNum) {
+      av = parseFloat(av.replace(/[$,%+]/g, '')) || -1e12;
+      bv = parseFloat(bv.replace(/[$,%+]/g, '')) || -1e12;
+      return dir === 'asc' ? av - bv : bv - av;
+    }
+    return dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
+  for (const r of rows) tbl.tBodies[0].appendChild(r);
+}
+</script>
+
+</body>
+</html>

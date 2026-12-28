@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Injuries, Multi-League ESPN &amp; News Backfill — SaveHumanity Research (#266)</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SaveHumanity Deep Research <small>arena/05e83428 · Issue #266</small></div>
+    <nav><a href="index.html" class="">Overview</a>
+<a href="markets.html" class="">Markets &amp; Liquidity</a>
+<a href="weather.html" class="">Weather &amp; NWS</a>
+<a href="time_price.html" class="">Time-Price &amp; Calibration</a>
+<a href="signals_trades.html" class="">Signals, Trades &amp; #182</a>
+<a href="injuries_news.html" class="active">Injuries, ESPN &amp; News</a></nav>
+  </header>
+  <div class="banner">
+    <div><strong>SAFETY BOUNDARY:</strong> Kalshi DEMO Only (<code>external-api.demo.kalshi.co</code>) · Zero Production Orders · Synthetic Seed Excluded From Analytics</div>
+    <div><span class="badge b-warn">OFFLINE MODE (no 2026-12-28 live snapshot loaded)</span></div>
+  </div>
+  <main class="container">
+    <h1>Injuries, Multi-League ESPN &amp; News Backfill</h1>
+    <p class="subtitle">Pure-stdlib official NBA PDF parser, consecutive diffing, 5-league ESPN boxscores, and human-readable news RSS.</p>
+    
+    
+    <div class="grid">
+      <div class="card"><div class="kpi-label">Official Injury PDF Rows</div><div class="kpi-val">0</div><div class="kpi-sub">Title time: —</div></div>
+      <div class="card"><div class="kpi-label">Consecutive PDF Diffs</div><div class="kpi-val">0</div><div class="kpi-sub">Latest vs previous timestamped PDF</div></div>
+      <div class="card"><div class="kpi-label">Estimator A/B Injury Swing</div><div class="kpi-val">0.1365</div><div class="kpi-sub">Star OUT &Delta;pts=-4.12 · Disagreement=0.1025</div></div>
+      <div class="card"><div class="kpi-label">RSS Backfill Linked</div><div class="kpi-val">0 / 0</div><div class="kpi-sub">Human-readable queries replace raw tickers</div></div>
+    </div>
+    <h2>ESPN 5-League Scoreboards &amp; Quarter-Sum Verification (Tier B)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>League</th><th class="num">Games Fetched</th><th class="num">Finals</th><th class="num">Quarter-Consistent</th></tr></thead>
+      <tbody><tr><td colspan="4">Run live snapshot workflow to fetch 5-league ESPN scoreboards.</td></tr></tbody>
+    </table></div>
+    <h2>Google News RSS Query Upgrade (Top REAL_MOVEs)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ticker</th><th class="num">&Delta;Price</th><th>Old Broken Query</th><th>Old Status</th><th>Upgraded Human-Readable Query</th></tr></thead>
+      <tbody><tr><td><code>KXNBAGAME-26DEC28GSWPHX-GSW</code></td><td class='num'>+$0.12</td><td><code>KXNBAGAME-26DEC28GSWPHX-GSW</code></td><td>NO_NEWS_FOUND</td><td><strong>Golden State wins NBA</strong></td></tr><tr><td><code>KXNBAGAME-26DEC30WASTOR-WAS</code></td><td class='num'>+$0.10</td><td><code>KXNBAGAME-26DEC30WASTOR-WAS</code></td><td>NO_NEWS_FOUND</td><td><strong>Washington wins NBA</strong></td></tr><tr><td><code>KXNFLGAME-26DEC25LARSEA-LAR</code></td><td class='num'>+$0.16</td><td><code>KXNFLGAME-26DEC25LARSEA-LAR</code></td><td>LINKED</td><td><strong>Los Angeles R wins NFL</strong></td></tr><tr><td><code>KXNFLGAME-26DEC25LARSEA-SEA</code></td><td class='num'>-$0.16</td><td><code>KXNFLGAME-26DEC25LARSEA-SEA</code></td><td>LINKED</td><td><strong>Seattle wins NFL</strong></td></tr><tr><td><code>KXNFLRECPROT-26DEC25LARSEA-SEAJMIXON28-2</code></td><td class='num'>+$0.10</td><td><code>KXNFLRECPROT-26DEC25LARSEA-SEAJMIXON28-2</code></td><td>NO_NEWS_FOUND</td><td><strong>Joe Mixon 2+ receptions (Protected) NFL</strong></td></tr><tr><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-10</code></td><td class='num'>-$0.15</td><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-10</code></td><td>NO_NEWS_FOUND</td><td><strong>Joe Mixon 10+ receiving yards (Protected) NFL</strong></td></tr><tr><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-15</code></td><td class='num'>-$0.20</td><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-15</code></td><td>NO_NEWS_FOUND</td><td><strong>Joe Mixon 15+ receiving yards (Protected) NFL</strong></td></tr><tr><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-20</code></td><td class='num'>-$0.21</td><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-20</code></td><td>NO_NEWS_FOUND</td><td><strong>Joe Mixon 20+ receiving yards (Protected) NFL</strong></td></tr><tr><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-25</code></td><td class='num'>-$0.17</td><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-25</code></td><td>NO_NEWS_FOUND</td><td><strong>Joe Mixon 25+ receiving yards (Protected) NFL</strong></td></tr><tr><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-30</code></td><td class='num'>-$0.21</td><td><code>KXNFLRECYDSPROT-26DEC25LARSEA-SEAJMIXON28-30</code></td><td>NO_NEWS_FOUND</td><td><strong>Joe Mixon 30+ receiving yards (Protected) NFL</strong></td></tr></tbody>
+    </table></div>
+    <h2>Official NBA Injury Report Structured Extract (Tier A PDF)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Matchup</th><th>Team</th><th>Player</th><th>Status</th><th>Reason</th></tr></thead>
+      <tbody><tr><td colspan="6">Run live snapshot workflow to parse latest official ak-static NBA injury PDF.</td></tr></tbody>
+    </table></div>
+    
+    <footer class="footer">
+      Generated at 2026-12-28T06:45:57.274885+00:00 · Canonical DB rows: 33472 markets,
+      36181 ticks (5910 live-book),
+      372 combined resolutions.
+      Return to <a href="../index.html">Main Canonical Dashboard</a>.
+    </footer>
+  </main>
+  <script>
+function filterTable(inputId, selectId, tableId, colIdx) {
+  const q = (document.getElementById(inputId)?.value || '').toLowerCase();
+  const cat = (document.getElementById(selectId)?.value || '');
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  for (const row of tbl.tBodies[0].rows) {
+    const txt = row.innerText.toLowerCase();
+    const cVal = colIdx >= 0 ? (row.cells[colIdx]?.innerText || '') : '';
+    const okQ = !q || txt.includes(q);
+    const okC = !cat || cVal === cat;
+    row.style.display = (okQ && okC) ? '' : 'none';
+  }
+}
+function sortTable(tableId, col, isNum) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  const dir = tbl.dataset.sortDir === 'asc' ? 'desc' : 'asc';
+  tbl.dataset.sortDir = dir;
+  const rows = Array.from(tbl.tBodies[0].rows);
+  rows.sort((a, b) => {
+    let av = a.cells[col]?.innerText.trim() || '';
+    let bv = b.cells[col]?.innerText.trim() || '';
+    if (isNum) {
+      av = parseFloat(av.replace(/[$,%+]/g, '')) || -1e12;
+      bv = parseFloat(bv.replace(/[$,%+]/g, '')) || -1e12;
+      return dir === 'asc' ? av - bv : bv - av;
+    }
+    return dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
+  for (const r of rows) tbl.tBodies[0].appendChild(r);
+}
+</script>
+
+</body>
+</html>

@@ -174,41 +174,154 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
 
 
 def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> list[dict]:
-    """Promote resting orders the demo exchange reports as executed.
+    """Synchronize DB 'resting' orders with the Kalshi DEMO exchange.
 
-    Defensive by design: ``get_orders`` shapes/status names are taken from
-    the client already in repo use; any failure leaves DB status untouched
-    and is logged once per call. Returns the trades whose status changed.
-    A resting buy that never fills is resolved by expiry/settlement handling,
-    never by a blind SELL (see apply_exit v3 guard).
-    """
+    Promotes resting orders reported as ``executed`` / ``filled`` to
+    ``status='executed'``, and transitions resting orders reported as
+    ``canceled`` / ``cancelled`` / ``expired`` to ``status='canceled'``
+    with ``pnl_usd=0.0`` and ``outcome='unfilled_canceled'``.
+
+    Explicitly inspects each returned order's ``status`` field so minimal test
+    doubles that ignore the ``status=`` kwarg never misclassify executed
+    orders as canceled. Failures leave DB state untouched and are logged once."""
     if client is None or mode != "live" or not hasattr(client, "get_orders"):
         return []
-    changed = []
+    changed: list[dict] = []
+    exec_by_id: dict[str, dict] = {}
+    canc_by_id: dict[str, dict] = {}
     try:
         payload = client.get_orders(status="executed") or {}
+        for o in (payload.get("orders") if isinstance(payload, dict) else []) or []:
+            if not isinstance(o, dict) or not o.get("order_id"):
+                continue
+            st = str(o.get("status") or "executed").strip().lower()
+            if st in ("executed", "filled"):
+                exec_by_id[o["order_id"]] = o
+            elif st in ("canceled", "cancelled", "expired"):
+                canc_by_id[o["order_id"]] = o
     except Exception as e:  # noqa: BLE001 - refresh must never break the cycle
         log_limitation(conn, "exits", f"order-status refresh failed: {e}",
                        "resting trades keep their DB status this cycle; sells stay deferred",
                        "check demo get_orders status names in Actions logs", status="open")
         return []
-    orders = payload.get("orders") if isinstance(payload, dict) else []
-    by_id = {}
-    for o in orders or []:
-        oid = o.get("order_id") if isinstance(o, dict) else None
-        if oid:
-            by_id[oid] = o
-    if not by_id:
+
+    try:
+        cpayload = client.get_orders(status="canceled") or {}
+        for o in (cpayload.get("orders") if isinstance(cpayload, dict) else []) or []:
+            if not isinstance(o, dict) or not o.get("order_id"):
+                continue
+            st = str(o.get("status") or "").strip().lower()
+            if st in ("canceled", "cancelled", "expired") and o["order_id"] not in exec_by_id:
+                canc_by_id[o["order_id"]] = o
+    except Exception:
+        pass  # best-effort; executed-promotion above still stands
+
+    if not exec_by_id and not canc_by_id:
         return []
+
+    now = time.time()
     for t in conn.execute("SELECT * FROM trades WHERE status='resting' AND kalshi_order_id IS NOT NULL").fetchall():
-        if t["kalshi_order_id"] in by_id:
+        oid = t["kalshi_order_id"]
+        if oid in exec_by_id:
             conn.execute("UPDATE trades SET status='executed' WHERE id=?", (t["id"],))
             changed.append({"trade_id": t["id"], "ticker": t["ticker"],
                             "from": "resting", "to": "executed"})
+        elif oid in canc_by_id:
+            ex_st = str(canc_by_id[oid].get("status") or "canceled").lower()
+            conn.execute(
+                "UPDATE trades SET status='canceled', outcome='unfilled_canceled', "
+                "pnl_usd=0.0, settled_at=?, exit_reason=? WHERE id=?",
+                (now, f"exchange reported {ex_st} while resting/unfilled", t["id"]))
+            changed.append({"trade_id": t["id"], "ticker": t["ticker"],
+                            "from": "resting", "to": "canceled", "exchange_status": ex_st})
     if changed:
         conn.commit()
-        append_entry(conn, "order_status_refresh", {"promoted": changed})
+        append_entry(conn, "order_status_refresh", {
+            "promoted": [c for c in changed if c["to"] == "executed"],
+            "canceled": [c for c in changed if c["to"] == "canceled"],
+        }, ts=now)
     return changed
+
+
+def reconcile_demo_orders(conn, client) -> dict:
+    """Strictly READ-ONLY reconciliation between Kalshi DEMO account
+    (balance, positions, resting/executed/canceled orders, fills) and local DB
+    ``trades``. Never places or cancels an order."""
+    out: dict = {
+        "balance": None,
+        "positions": [],
+        "orders_by_status": {"resting": [], "executed": [], "canceled": []},
+        "fills": [],
+        "unrecorded_sh_orders": [],
+        "db_status_mismatches": [],
+        "db_open_trades": [],
+        "errors": [],
+    }
+    try:
+        out["balance"] = client.get_balance()
+    except Exception as e:
+        out["errors"].append(f"get_balance: {e}")
+    try:
+        pos_resp = client.get_positions() or {}
+        out["positions"] = (pos_resp.get("market_positions")
+                            or pos_resp.get("positions")
+                            or [])
+    except Exception as e:
+        out["errors"].append(f"get_positions: {e}")
+    exchange_by_oid: dict[str, dict] = {}
+    exchange_by_coid: dict[str, dict] = {}
+    for st in ("resting", "executed", "canceled"):
+        try:
+            resp = client.get_orders(status=st) or {}
+            orders = (resp.get("orders") if isinstance(resp, dict) else []) or []
+            out["orders_by_status"][st] = orders
+            for o in orders:
+                if isinstance(o, dict):
+                    if o.get("order_id"):
+                        exchange_by_oid[o["order_id"]] = o
+                    if o.get("client_order_id"):
+                        exchange_by_coid[o["client_order_id"]] = o
+        except Exception as e:
+            out["errors"].append(f"get_orders({st}): {e}")
+    if hasattr(client, "request"):
+        try:
+            fills_resp = client.request("GET", "/portfolio/fills?limit=200") or {}
+            out["fills"] = fills_resp.get("fills") or []
+        except Exception as e:
+            out["errors"].append(f"get_fills: {e}")
+
+    db_trades = [dict(r) for r in conn.execute("SELECT * FROM trades ORDER BY id").fetchall()]
+    db_oids = {t["kalshi_order_id"]: t for t in db_trades if t.get("kalshi_order_id")}
+    db_coids = {t["client_order_id"]: t for t in db_trades if t.get("client_order_id")}
+
+    for oid, o in exchange_by_oid.items():
+        coid = str(o.get("client_order_id") or "")
+        if oid not in db_oids and coid not in db_coids and coid.startswith("sh-"):
+            out["unrecorded_sh_orders"].append({
+                "order_id": oid, "client_order_id": coid,
+                "ticker": o.get("ticker"), "side": o.get("side"),
+                "action": o.get("action"), "status": o.get("status"),
+                "fill_count": o.get("fill_count"), "yes_price_dollars": o.get("yes_price_dollars"),
+                "created_time": o.get("created_time"),
+            })
+
+    for t in db_trades:
+        if t.get("status") in OPEN_TRADE_STATUSES:
+            out["db_open_trades"].append({
+                "id": t["id"], "ticker": t["ticker"], "status": t["status"],
+                "side": t["side"], "contracts": t["contracts"],
+                "price_usd": t["price_usd"], "kalshi_order_id": t.get("kalshi_order_id"),
+            })
+        oid = t.get("kalshi_order_id")
+        if oid and oid in exchange_by_oid:
+            ex_st = str(exchange_by_oid[oid].get("status") or "").lower()
+            if ex_st and ex_st != str(t.get("status") or "").lower() and t.get("status") == "resting":
+                out["db_status_mismatches"].append({
+                    "trade_id": t["id"], "ticker": t["ticker"],
+                    "db_status": t["status"], "exchange_status": ex_st,
+                    "kalshi_order_id": oid,
+                })
+    return out
 
 
 def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -> list[dict]:

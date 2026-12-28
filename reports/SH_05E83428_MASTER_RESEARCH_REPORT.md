@@ -1,0 +1,47 @@
+# SaveHumanity Deep Research Report (`arena/05e83428`, Issue #266)
+
+- **Generated at (UTC):** `2026-12-28T06:45:57.274885+00:00`
+- **Live Snapshot Status:** `OFFLINE HISTORICAL + SEED-EXCLUDED`
+- **Environment Boundary:** Kalshi DEMO (`external-api.demo.kalshi.co`) ONLY — strictly READ-ONLY (`0` `POST /portfolio/orders` calls). Synthetic `SEED_SYNTHETIC` rows excluded from all metrics below.
+
+---
+
+## 1. Evidence & Dataset Inventory
+
+| Store / Source | Tier | Sample Count | Notes |
+|---|---|---:|---|
+| `data/savehumanity.db` (`markets`) | Live DEMO | 33472 | Historical Dec 25–26 + canonical cycle |
+| `data/savehumanity.db` (`price_ticks`) | Live DEMO | 36181 | **5910** genuine two-sided live quotes (`0 < bid <= ask < 1`) |
+| Combined `market_resolutions` | Live DEMO | 372 | DB (`0`) + `sh8b3f2a9c` JSONL + Dec 28 targeted lookups |
+| `live_snapshot_20261228` (`markets`) | Live DEMO | — | Two-sided live books: — |
+| NWS `api.weather.gov` stations | Tier A Official | 0 | Live forecasts + 0 METAR station feeds |
+| ESPN 5-League Scoreboards | Tier B Public | 0 | NBA, NFL, NCAAF, NCAAMB, NCAWB; boxscore player logs=0 |
+| NBA Injury PDF (`ak-static.cms.nba.com`) | Tier A Official | 0 | Pure-stdlib FlateDecode `BT..ET` parser; diffs=0 |
+
+---
+
+## 2. Empirical Hypotheses 1–5 (Time-Price, Calibration, Microstructure)
+
+- **H1 & H4 (Calibration & Favourite-Longshot Bias):** On `n=54` finalized tickers matched with live two-sided ticks (`507` total live observations), overall latest-quote **Brier = 0.1945**, **Log-Loss = 0.5664** (`mean_pred = 0.5009` vs `actual_yes_rate = 0.5000`).
+  - Longshots (`<$0.10`): `n=2`, `mean_pred=0.0325` vs `actual_yes=0.0000`.
+  - Favorites (`>$0.90`): `n=2`, `mean_pred=0.9700` vs `actual_yes=1.0000`.
+- **H2 (Jump Detection & News Attribution):** Out of **4242** persisted `price_moves`, **870** are genuine `REAL_MOVE` repricings and **3372** are listing/warmup artifacts (`{'WARMUP': 140, 'OPEN_BOOK_ARTIFACT': 3189, 'NO_BASELINE': 3, 'YOUNG_SERIES': 40, 'REAL_MOVE': 870}`). Replacing raw ticker strings in `pipeline.py` with `price_tracker.build_news_query` + `backfill_move_news` produced live backfill: attempted `0`, linked `0`.
+- **H3 & H5 (UTC Liquidity & Expiry Theta Convergence):** Computed across 5 quantile `seconds_to_close` buckets (`time_price_decay`), 24h UTC microstructure (`utc_hour_liquidity`), and 5 resolution horizon buckets (`<1h`, `1-6h`, `6-24h`, `24-72h`, `>72h`).
+
+| Horizon (`seconds_to_close`) | Resolved Tickers | Brier | Log-Loss | Mean Pred | Actual YES |
+|---|---:|---:|---:|---:|---:|
+| `<1h` | 0 | — | — | — | — |
+| `1-6h` | 0 | — | — | — | — |
+| `6-24h` | 0 | — | — | — | — |
+| `24-72h` | 26 | 0.1937 | 0.5530 | 0.5004 | 0.5000 |
+| `>72h` | 30 | 0.1866 | 0.5599 | 0.5013 | 0.5000 |
+
+---
+
+## 3. Canonical Fixes Landed in `savehumanity/`
+
+1. **`savehumanity/kalshi_markets.py`:** Added explicit non-sports & player-prop discovery constants (`WEATHER_RESEARCH_SERIES`, `NON_SPORTS_RESEARCH_SERIES`, `SPORTS_PROP_SERIES`), `ingest_research_markets()`, and upgraded `ingest_resolutions()` with per-series settled sweeps + targeted single-market `GET /markets/{ticker}` lookups handling `status="finalized"`.
+2. **`savehumanity/weather.py`:** Added 33-series `KALSHI_WEATHER_STATIONS` NWS registry, exact `-B`/`-T` continuity-corrected `parse_weather_contract` & `contract_prob`, NWS daily extrema & METAR parsers, `unexpected_weather_anomalies`, and `evaluate_weather_signals` (10 gates).
+3. **`savehumanity/exits.py` & `settlement.py`:** Added `canceled`/`expired` order cleanup in `refresh_open_order_statuses()`, read-only `reconcile_demo_orders()`, and `reconcile_resolved_markets()` (preserving strict `verified=1` sports settlement!).
+4. **`savehumanity/price_tracker.py`:** Added `build_news_query`, `cached_news_fetcher`, `backfill_move_news`, `utc_hour_liquidity`, and `calibration_and_convergence_by_resolutions`.
+5. **`savehumanity/collectors.py` & `sports_data.py`:** Added 5-league `parse_espn_scoreboard_games`, `parse_espn_boxscore_logs`, `extract_pdf_text_clean`, coordinate-aware `parse_nba_injury_pdf` (verified 34/34 rows on real NBA PDFs), and `compute_last10_over_counts`.

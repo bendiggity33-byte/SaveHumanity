@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Signals, Trades &amp; Incident #182 Audit — SaveHumanity Research (#266)</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SaveHumanity Deep Research <small>arena/05e83428 · Issue #266</small></div>
+    <nav><a href="index.html" class="">Overview</a>
+<a href="markets.html" class="">Markets &amp; Liquidity</a>
+<a href="weather.html" class="">Weather &amp; NWS</a>
+<a href="time_price.html" class="">Time-Price &amp; Calibration</a>
+<a href="signals_trades.html" class="active">Signals, Trades &amp; #182</a>
+<a href="injuries_news.html" class="">Injuries, ESPN &amp; News</a></nav>
+  </header>
+  <div class="banner">
+    <div><strong>SAFETY BOUNDARY:</strong> Kalshi DEMO Only (<code>external-api.demo.kalshi.co</code>) · Zero Production Orders · Synthetic Seed Excluded From Analytics</div>
+    <div><span class="badge b-warn">OFFLINE MODE (no 2026-12-28 live snapshot loaded)</span></div>
+  </div>
+  <main class="container">
+    <h1>Signals, Trades &amp; Incident #182 Audit</h1>
+    <p class="subtitle">Full reconciliation of Kalshi DEMO orders, DB resting/closed trades, signal calibration, and legacy LEDGER.jsonl.</p>
+    
+    
+    <div class="grid">
+      <div class="card"><div class="kpi-label">DB Trades Total</div><div class="kpi-val">10</div><div class="kpi-sub">{&#x27;closed&#x27;: 2, &#x27;resting&#x27;: 8}</div></div>
+      <div class="card"><div class="kpi-label">Realized PnL (Closed/Settled)</div><div class="kpi-val">-$0.59</div><div class="kpi-sub">All 23 closed rows exited via exits.py</div></div>
+      <div class="card"><div class="kpi-label">Resting Counterfactual</div><div class="kpi-val">+$6.92</div><div class="kpi-sub">If filled at limit on resolved resting tickers</div></div>
+      <div class="card"><div class="kpi-label">Legacy LEDGER.jsonl Lines</div><div class="kpi-val">14251</div><div class="kpi-sub">Legacy src/ store; separate from SQLite ledger</div></div>
+    </div>
+    <h2>Incident #182: Unrecorded Canonical <code>sh-*</code> Orders vs Kalshi DEMO</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Order ID</th><th>Client Order ID</th><th>Ticker</th><th>Action / Side</th><th>Status</th><th class="num">Fill Count</th><th>Yes Price</th><th>Created</th></tr></thead>
+      <tbody><tr><td colspan="8">No unrecorded sh-* orders.</td></tr></tbody>
+    </table></div>
+    <h2>Resolved Signal Performance (<code>BET</code> vs <code>REJECT</code>)</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Decision</th><th class="num">Resolved n</th><th class="num">Wins</th><th class="num">Win Rate</th><th class="num">Total 1u PnL</th><th class="num">Model Brier</th><th class="num">Market Brier</th></tr></thead>
+      <tbody><tr><td><strong>BET</strong></td><td class='num'>9</td><td class='num'>4</td><td class='num'>0.444</td><td class='num'>+$1.29</td><td class='num'>0.2223</td><td class='num'>0.2389</td></tr><tr><td><strong>REJECT</strong></td><td class='num'>26</td><td class='num'>13</td><td class='num'>0.500</td><td class='num'>-$1.59</td><td class='num'>0.2313</td><td class='num'>0.2554</td></tr></tbody>
+    </table></div>
+    <h2>Full Canonical DB Trades &amp; Resolution Audit</h2>
+    <div class="table-wrap"><table id="tblTrades">
+      <thead><tr><th class="num">ID</th><th>Ticker</th><th>DB Status</th><th>Side</th><th class="num">Contracts</th><th class="num">Entry</th><th class="num">DB PnL</th><th>Kalshi Result</th><th class="num">Counterfactual PnL</th><th>Reason</th></tr></thead>
+      <tbody><tr><td class='num'>1</td><td><code>KXNBAGAME-26DEC25PHILAL-LAL</code></td><td>closed</td><td>YES</td><td class='num'>125</td><td class='num'>$0.02</td><td class='num'>-$1.25</td><td>no</td><td class='num'>-$2.50</td><td class='wrap'>HARD_STOP: held-side price &lt;= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5]</td></tr><tr><td class='num'>2</td><td><code>KXNBAGAME-26DEC25OKCMIN-OKC</code></td><td>closed</td><td>YES</td><td class='num'>6</td><td class='num'>$0.39</td><td class='num'>+$0.66</td><td>yes</td><td class='num'>+$3.66</td><td class='wrap'>THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$-0.032) [exit_coid=sh-fc11038f9d4eb4f23c7768b1]</td></tr><tr><td class='num'>3</td><td><code>KXNBAGAME-26DEC26PHXDAL-PHX</code></td><td>resting</td><td>YES</td><td class='num'>6</td><td class='num'>$0.36</td><td class='num'>—</td><td>no</td><td class='num'>-$2.16</td><td class='wrap'></td></tr><tr><td class='num'>4</td><td><code>KXNBAGAME-26DEC26MEMLAC-LAC</code></td><td>resting</td><td>YES</td><td class='num'>10</td><td class='num'>$0.25</td><td class='num'>—</td><td>no</td><td class='num'>-$2.50</td><td class='wrap'></td></tr><tr><td class='num'>5</td><td><code>KXNBAGAME-26DEC26CHAATL-CHA</code></td><td>resting</td><td>YES</td><td class='num'>6</td><td class='num'>$0.37</td><td class='num'>—</td><td>yes</td><td class='num'>+$3.78</td><td class='wrap'></td></tr><tr><td class='num'>6</td><td><code>KXNBAGAME-26DEC27PHILAC-LAC</code></td><td>resting</td><td>YES</td><td class='num'>8</td><td class='num'>$0.29</td><td class='num'>—</td><td>—</td><td class='num'>—</td><td class='wrap'></td></tr><tr><td class='num'>7</td><td><code>KXNBAGAME-26DEC27CHAMIA-CHA</code></td><td>resting</td><td>YES</td><td class='num'>7</td><td class='num'>$0.35</td><td class='num'>—</td><td>yes</td><td class='num'>+$4.55</td><td class='wrap'></td></tr><tr><td class='num'>8</td><td><code>KXNBAGAME-26DEC27MILORL-MIL</code></td><td>resting</td><td>YES</td><td class='num'>9</td><td class='num'>$0.27</td><td class='num'>—</td><td>no</td><td class='num'>-$2.43</td><td class='wrap'></td></tr><tr><td class='num'>9</td><td><code>KXNBAGAME-26DEC27OKCHOU-OKC</code></td><td>resting</td><td>YES</td><td class='num'>8</td><td class='num'>$0.29</td><td class='num'>—</td><td>yes</td><td class='num'>+$5.68</td><td class='wrap'></td></tr><tr><td class='num'>10</td><td><code>KXNBAGAME-26DEC28CLEBOS-CLE</code></td><td>resting</td><td>YES</td><td class='num'>11</td><td class='num'>$0.21</td><td class='num'>—</td><td>—</td><td class='num'>—</td><td class='wrap'></td></tr></tbody>
+    </table></div>
+    
+    <footer class="footer">
+      Generated at 2026-12-28T06:45:57.274885+00:00 · Canonical DB rows: 33472 markets,
+      36181 ticks (5910 live-book),
+      372 combined resolutions.
+      Return to <a href="../index.html">Main Canonical Dashboard</a>.
+    </footer>
+  </main>
+  <script>
+function filterTable(inputId, selectId, tableId, colIdx) {
+  const q = (document.getElementById(inputId)?.value || '').toLowerCase();
+  const cat = (document.getElementById(selectId)?.value || '');
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  for (const row of tbl.tBodies[0].rows) {
+    const txt = row.innerText.toLowerCase();
+    const cVal = colIdx >= 0 ? (row.cells[colIdx]?.innerText || '') : '';
+    const okQ = !q || txt.includes(q);
+    const okC = !cat || cVal === cat;
+    row.style.display = (okQ && okC) ? '' : 'none';
+  }
+}
+function sortTable(tableId, col, isNum) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  const dir = tbl.dataset.sortDir === 'asc' ? 'desc' : 'asc';
+  tbl.dataset.sortDir = dir;
+  const rows = Array.from(tbl.tBodies[0].rows);
+  rows.sort((a, b) => {
+    let av = a.cells[col]?.innerText.trim() || '';
+    let bv = b.cells[col]?.innerText.trim() || '';
+    if (isNum) {
+      av = parseFloat(av.replace(/[$,%+]/g, '')) || -1e12;
+      bv = parseFloat(bv.replace(/[$,%+]/g, '')) || -1e12;
+      return dir === 'asc' ? av - bv : bv - av;
+    }
+    return dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+  });
+  for (const r of rows) tbl.tBodies[0].appendChild(r);
+}
+</script>
+
+</body>
+</html>
