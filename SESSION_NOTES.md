@@ -2,6 +2,19 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
+
+- Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`
+- **No demo order placed in this session, on purpose.** Eligibility for a category cannot be verified without an order. The only evidence available is the documented sports 403 (#110). Placing an untested order would trade outside the pre-registered gates while incident #182 is open. Owner decision requested (see the analysis report, D1–D3).
+- Built a **read-only, public-GET-only** probe: [`savehumanity/category_probe__sh41d75d7f.py`](./savehumanity/category_probe__sh41d75d7f.py). It guards its paths (order and portfolio paths are refused before the transport is reached), sends no credentials, and never signs a request. 18 offline tests: [`tests/test_category_probe__sh41d75d7f.py`](./tests/test_category_probe__sh41d75d7f.py).
+- Manual workflow: [`.github/workflows/category-probe__sh41d75d7f.yml`](./.github/workflows/category-probe__sh41d75d7f.yml). It needs no secrets, and it commits its results to the branch with `[skip ci]`.
+- **Verified live (six Actions runs, all `success`).** The final snapshot is run `52198597542`: 17,503 open events and 161,836 listed markets, with no truncation. Results: [`data/category_probe/category_probe__sh41d75d7f.json`](./data/category_probe/category_probe__sh41d75d7f.json) · history [`history__sh41d75d7f.jsonl`](./data/category_probe/history__sh41d75d7f.jsonl) · auto table [`CATEGORY_REACHABILITY__sh41d75d7f.md`](./reports/CATEGORY_REACHABILITY__sh41d75d7f.md).
+- **Analysis and limitations:** [`reports/CATEGORY_REACHABILITY_ANALYSIS__sh41d75d7f.md`](./reports/CATEGORY_REACHABILITY_ANALYSIS__sh41d75d7f.md). Ranking tables, rejected candidates R1–R6, ten performance questions, decisions D1–D3, flagged items L1–L12.
+- Findings: sports and the other documented-block categories hold 66.1% of open markets, but only 3.6% of all open markets have a two-sided book. `KXHIGH*` weather has 119 two-sided books out of 366 (32.5%), the highest share outside sports. Crypto has a median time to close of about 17 h. Mentions has no live books.
+- Defects found and fixed during the live runs: pagination truncation (events and markets were silently cut off, now flagged and then removed by 1,000-row pages), and a block-list label mismatch ("Tech and Science" vs "Science and Technology"), which had understated the block total.
+- **Files for the integration agent** (new, not yet in `file_registry.json`; not regenerated here): `savehumanity/category_probe__sh41d75d7f.py`, `tests/test_category_probe__sh41d75d7f.py`, `.github/workflows/category-probe__sh41d75d7f.yml`, `data/category_probe/*`, `reports/CATEGORY_REACHABILITY*__sh41d75d7f.md`.
+- Pre-existing `main` failures seen (not caused here): `file_registry` freshness test, `sh_5d218550` staking tests, `sh_e7bad6cb` deep-analysis artifact test.
+
 ## Integration — branch `arena/38396c98-savehumanity` (2026-12-26) — PR #154 landed + registered
 
 - Task: issue [#148](https://github.com/bendiggity33-byte/SaveHumanity/issues/148) (integration handoff from session arena/a257281c, claim #125) · Claim: [#167](https://github.com/bendiggity33-byte/SaveHumanity/issues/167)
