@@ -88,3 +88,14 @@ def test_load_private_key_handles_base64_der_and_raw_forms():
     assert load_private_key(base64.b64encode(seed).decode()) == seed
     assert load_private_key(base64.b64encode(seed + k.public_key().public_bytes(
         serialization.Encoding.Raw, serialization.PublicFormat.Raw)).decode()) == seed
+
+
+def test_select_active_tickers_ranks_open_markets_by_volume():
+    from sh8c4f2a9e1b7d6c import cli
+
+    class _C:
+        def _request(self, method, path, signed=True, **kw):
+            assert "status=open" in path and "mve_filter=exclude" in path and signed is False
+            return {"markets": [{"ticker": "A", "volume_24h": "5"},
+                                {"ticker": "B", "volume_24h_fp": "90"}, {"ticker": "C"}]}
+    assert cli.select_active_tickers(2, client=_C()) == ["B", "A"]
