@@ -2,11 +2,11 @@
  "city": "miami",
  "lat": 25.7617,
  "lon": -80.1918,
- "retrieved_iso": "2026-12-28T05:33:45Z",
+ "retrieved_iso": "2026-12-28T05:38:28Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/MFL/110,50/forecast/hourly",
-  "retrieved_at": "2026-12-28T05:33:45Z",
-  "sha256": "79fa1b56c715f17d139c75d7c0825a19bed2b5b924bfa9faedb18542f0c77a94",
+  "retrieved_at": "2026-12-28T05:38:28Z",
+  "sha256": "3aeb7a9522b2277f9cfaf56ab5bf7df3652895dec21971d89f51b0971f4294c1",
   "http_status": 200,
   "official": true
  },

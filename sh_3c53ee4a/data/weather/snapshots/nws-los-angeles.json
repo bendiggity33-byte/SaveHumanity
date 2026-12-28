@@ -2,11 +2,11 @@
  "city": "los angeles",
  "lat": 34.0522,
  "lon": -118.2437,
- "retrieved_iso": "2026-12-28T05:33:43Z",
+ "retrieved_iso": "2026-12-28T05:38:26Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/LOX/155,45/forecast/hourly",
-  "retrieved_at": "2026-12-28T05:33:43Z",
-  "sha256": "951ac19018bf134ce006e05ccb5924b912a4ff2618c9483273f349665c40459b",
+  "retrieved_at": "2026-12-28T05:38:26Z",
+  "sha256": "940d76b8ab27cf53c18e3ca1f050ab264b58fc39ccb2659510e344e56ddc3d01",
   "http_status": 200,
   "official": true
  },
