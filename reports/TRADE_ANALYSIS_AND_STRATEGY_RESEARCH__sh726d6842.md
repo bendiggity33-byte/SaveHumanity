@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 (session arena/726d6842)
 
-_Generated 2026-12-28T07:15:41.757250+00:00 · Preregistration frozen before analysis: `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json` (sha256 in sidecar). Canonical frozen strategies/gates unchanged by this session. Kalshi DEMO only._
+_Generated 2026-12-28T21:03:24.223504+00:00 · Preregistration frozen before analysis: `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json` (sha256 in sidecar). Canonical frozen strategies/gates unchanged by this session. Kalshi DEMO only._
 
 ## 0. Provenance & honesty box
-- Kalshi resolutions loaded: **972** finalized tickers; ESPN finals loaded: **80**.
+- Kalshi resolutions loaded: **1126** finalized tickers; ESPN finals loaded: **75**.
 - Kalshi DEMO auth in this environment: `{"authenticated": false, "reason": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in this environment (secrets live in GitHub Actions; see workflow). No order attempted."}`
-- DB counts: `{"markets": 37472, "price_ticks": 36774, "price_moves": 4244, "signals": 243, "validation_gates": 2430, "trades": 17, "settlements": 0, "market_resolutions": 600, "games": 41}`
+- DB counts: `{"markets": 37472, "price_ticks": 36774, "price_moves": 4244, "signals": 243, "validation_gates": 2430, "trades": 19, "settlements": 0, "market_resolutions": 600, "games": 41}`
 - SEED_SYNTHETIC rows are **never** settled and never count toward ROI. Counterfactual (rejected-signal) results are labelled CF; they measure threshold policy on identical signals, not live performance.
 - Fee model: taker fee `ceil(0.07·C·P·(1−P))` to the cent (VERIFY vs primary schedule; parallel session #274 owns the official fee module). Gross and net ROI are both reported.
 
@@ -17,7 +17,7 @@ _Generated 2026-12-28T07:15:41.757250+00:00 · Preregistration frozen before ana
 | 3 | `KXNBAGAME-26DEC26PHXDAL-PHX` | executed | DUAL_SOURCE | 6 @ $0.36 | LOSE | $-2.16 | $0.10 | $-2.26 | Kalshi=no ESPN=no PHX 109 @ DAL 117 (2026-12-27T01:00Z, ESPN scoreboard (league-official feed)) |
 | 4 | `KXNBAGAME-26DEC26MEMLAC-LAC` | executed | DUAL_SOURCE | 10 @ $0.25 | LOSE | $-2.50 | $0.14 | $-2.64 | Kalshi=no ESPN=no MEM 122 @ LAC 100 (2026-12-27T03:30Z, ESPN scoreboard (league-official feed)) |
 | 5 | `KXNBAGAME-26DEC26CHAATL-CHA` | executed | DUAL_SOURCE | 6 @ $0.37 | WIN | $3.78 | $0.10 | $3.68 | Kalshi=yes ESPN=yes CHA 111 @ ATL 107 (2026-12-26T20:30Z, ESPN scoreboard (league-official feed)) |
-| 6 | `KXNBAGAME-26DEC27PHILAC-LAC` | executed | ESPN_ONLY | 8 @ $0.29 | LOSE | $-2.32 | $0.12 | $-2.44 | Kalshi=None ESPN=no PHI 119 @ LAC 117 (2026-12-28T02:00Z, ESPN scoreboard (league-official feed)) |
+| 6 | `KXNBAGAME-26DEC27PHILAC-LAC` | executed | DUAL_SOURCE | 8 @ $0.29 | LOSE | $-2.32 | $0.12 | $-2.44 | Kalshi=no ESPN=no PHI 119 @ LAC 117 (2026-12-28T02:00Z, ESPN scoreboard (league-official feed)) |
 | 7 | `KXNBAGAME-26DEC27CHAMIA-CHA` | executed | DUAL_SOURCE | 7 @ $0.35 | WIN | $4.55 | $0.12 | $4.43 | Kalshi=yes ESPN=yes CHA 129 @ MIA 123 (2026-12-27T23:00Z, ESPN scoreboard (league-official feed)) |
 | 8 | `KXNBAGAME-26DEC27MILORL-MIL` | executed | DUAL_SOURCE | 9 @ $0.27 | LOSE | $-2.43 | $0.13 | $-2.56 | Kalshi=no ESPN=no MIL 92 @ ORL 113 (2026-12-27T23:00Z, ESPN scoreboard (league-official feed)) |
 | 9 | `KXNBAGAME-26DEC27OKCHOU-OKC` | executed | DUAL_SOURCE | 8 @ $0.29 | WIN | $5.68 | $0.12 | $5.56 | Kalshi=yes ESPN=yes OKC 119 @ HOU 102 (2026-12-27T20:30Z, ESPN scoreboard (league-official feed)) |
@@ -29,6 +29,8 @@ _Generated 2026-12-28T07:15:41.757250+00:00 · Preregistration frozen before ana
 | 15 | `KXNBAGAME-26DEC31MILATL-MIL` | executed | UNSETTLED_NO_SOURCE | 17 @ $0.28 | — | — | — | — | Kalshi=None ESPN=None |
 | 16 | `KXNBAGAME-26DEC31ORLIND-ORL` | executed | UNSETTLED_NO_SOURCE | 10 @ $0.50 | — | — | — | — | Kalshi=None ESPN=None |
 | 17 | `KXNBAGAME-26DEC31LACCLE-LAC` | executed | UNSETTLED_NO_SOURCE | 40 @ $0.25 | — | — | — | — | Kalshi=None ESPN=None |
+| 18 | `KXNBAGAME-26DEC29MIADAL-DAL` | resting | UNSETTLED_NO_SOURCE | 5 @ $0.45 | — | — | — | — | Kalshi=None ESPN=None |
+| 19 | `KXNBAGAME-26DEC29MIADAL-MIA` | resting | UNSETTLED_NO_SOURCE | 5 @ $0.47 | — | — | — | — | Kalshi=None ESPN=None |
 
 **Settled this bridge: n=7, wins=3 (42.86%), gross $4.60, net $3.77, ROI net 22.99%, max drawdown $4.90. Contract-weighted breakeven 0.3191, mean-trade breakeven 0.327, Wilson95 [0.1582, 0.7495], Poisson-binomial test {'expected_wins_at_breakeven': 2.289, 'z': 0.576, 'p_one_sided': 0.28244}. Two canonically CLOSED (exited) trades are excluded from this settlement summary — their realized exit PnL is in the canonical report; counting both exit and settlement would double-count.
 - **Assumed-held caveat:** canonical pipeline treats open/resting/executed demo orders as held positions. `executed` in the freshest DB implies a fill was recorded by the live pipeline; `resting` fills remain unverified offline. Live Actions reconciliation (order-status read) must confirm fills before this PnL is booked against the demo account. Settlement here is as-if-held.
@@ -38,32 +40,32 @@ Every stored kalshi_demo signal settled at its stored price/units (rejected 0-un
 
 | k (min gates) | n | Wins | Win% | Cost $ | Net PnL $ | ROI net % | ROI gross % | EV/contract net | MaxDD $ | Wilson95 | Beats breakeven? |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 35 | 17 | 48.57% | 80.34 | 1.62 | 2.02% | 5.80% | 0.00535 | 7.53 | [0.33, 0.6443] | False |
-| 1 | 35 | 17 | 48.57% | 80.34 | 1.62 | 2.02% | 5.80% | 0.00535 | 7.53 | [0.33, 0.6443] | False |
-| 2 | 35 | 17 | 48.57% | 80.34 | 1.62 | 2.02% | 5.80% | 0.00535 | 7.53 | [0.33, 0.6443] | False |
-| 3 | 35 | 17 | 48.57% | 80.34 | 1.62 | 2.02% | 5.80% | 0.00535 | 7.53 | [0.33, 0.6443] | False |
-| 4 | 35 | 17 | 48.57% | 80.34 | 1.62 | 2.02% | 5.80% | 0.00535 | 7.53 | [0.33, 0.6443] | False |
-| 5 | 35 | 17 | 48.57% | 80.34 | 1.62 | 2.02% | 5.80% | 0.00535 | 7.53 | [0.33, 0.6443] | False |
-| 6 | 35 | 17 | 48.57% | 80.34 | 1.62 | 2.02% | 5.80% | 0.00535 | 7.53 | [0.33, 0.6443] | False |
-| 7 | 28 | 12 | 42.86% | 64.82 | 0.51 | 0.79% | 4.91% | 0.00182 | 10.14 | [0.2651, 0.6093] | False |
-| 8 | 14 | 7 | 50.00% | 33.59 | 10.75 | 32.00% | 36.95% | 0.04931 | 4.9 | [0.268, 0.732] | False |
-| 9 | 6 | 3 | 50.00% | 14.47 | 3.78 | 26.12% | 31.31% | 0.02363 | 2.68 | [0.1876, 0.8124] | False |
+| 0 | 51 | 25 | 49.02% | 116.03 | -8.34 | -7.19% | -3.47% | -0.02195 | 16.12 | [0.3586, 0.6232] | False |
+| 1 | 51 | 25 | 49.02% | 116.03 | -8.34 | -7.19% | -3.47% | -0.02195 | 16.12 | [0.3586, 0.6232] | False |
+| 2 | 51 | 25 | 49.02% | 116.03 | -8.34 | -7.19% | -3.47% | -0.02195 | 16.12 | [0.3586, 0.6232] | False |
+| 3 | 51 | 25 | 49.02% | 116.03 | -8.34 | -7.19% | -3.47% | -0.02195 | 16.12 | [0.3586, 0.6232] | False |
+| 4 | 51 | 25 | 49.02% | 116.03 | -8.34 | -7.19% | -3.47% | -0.02195 | 16.12 | [0.3586, 0.6232] | False |
+| 5 | 51 | 25 | 49.02% | 116.03 | -8.34 | -7.19% | -3.47% | -0.02195 | 16.12 | [0.3586, 0.6232] | False |
+| 6 | 51 | 25 | 49.02% | 116.03 | -8.34 | -7.19% | -3.47% | -0.02195 | 16.12 | [0.3586, 0.6232] | False |
+| 7 | 41 | 18 | 43.90% | 93.63 | -10.34 | -11.04% | -7.08% | -0.03006 | 19.62 | [0.2989, 0.5896] | False |
+| 8 | 19 | 9 | 47.37% | 44.75 | 6.14 | 13.72% | 18.44% | 0.02496 | 4.99 | [0.2733, 0.6829] | False |
+| 9 | 7 | 3 | 42.86% | 16.79 | 1.34 | 7.98% | 13.16% | 0.00798 | 2.68 | [0.1582, 0.7495] | False |
 | 10 | 1 | 0 | 0.00% | 2.46 | -2.57 | -104.47% | -100.00% | -0.42833 | 2.57 | [0.0, 0.7934] | False |
 
 Hard-gate variant:
 
 | k | n (hard ok) | Win% | Net PnL $ | ROI net % |
 |---|---|---|---|---|
-| 0 | 9 | 44.44% | 4.52 | 21.14% |
-| 1 | 9 | 44.44% | 4.52 | 21.14% |
-| 2 | 9 | 44.44% | 4.52 | 21.14% |
-| 3 | 9 | 44.44% | 4.52 | 21.14% |
-| 4 | 9 | 44.44% | 4.52 | 21.14% |
-| 5 | 9 | 44.44% | 4.52 | 21.14% |
-| 6 | 9 | 44.44% | 4.52 | 21.14% |
-| 7 | 9 | 44.44% | 4.52 | 21.14% |
-| 8 | 9 | 44.44% | 4.52 | 21.14% |
-| 9 | 6 | 50.00% | 3.78 | 26.12% |
+| 0 | 10 | 40.00% | 2.08 | 8.78% |
+| 1 | 10 | 40.00% | 2.08 | 8.78% |
+| 2 | 10 | 40.00% | 2.08 | 8.78% |
+| 3 | 10 | 40.00% | 2.08 | 8.78% |
+| 4 | 10 | 40.00% | 2.08 | 8.78% |
+| 5 | 10 | 40.00% | 2.08 | 8.78% |
+| 6 | 10 | 40.00% | 2.08 | 8.78% |
+| 7 | 10 | 40.00% | 2.08 | 8.78% |
+| 8 | 10 | 40.00% | 2.08 | 8.78% |
+| 9 | 7 | 42.86% | 1.34 | 7.98% |
 | 10 | 1 | 0.00% | -2.57 | -104.47% |
 
 **Promotion rule check (preregistered):** a k-variant needs n≥30 settled CF, net ROI>0, Wilson lower bound > breakeven. See table; canonical live threshold (≥8/10 + hard gates) is **not** changed by this session regardless of CF outcome.
@@ -72,40 +74,40 @@ Hard-gate variant:
 ### Counterfactual by strategy
 | Strategy | n | Win% | ROI net % | EV/contract | MaxDD $ |
 |---|---|---|---|---|---|
-| `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 35 | 48.57% | 2.02% | 0.00535 | 7.53 |
+| `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 51 | 49.02% | -7.19% | -0.02195 | 16.12 |
 
 ### Counterfactual by category / by original decision
-- By category: `{"NBA": {"n": 35, "wins": 17, "win_rate": 0.4857, "wilson95": [0.33, 0.6443], "cost_usd": 80.34, "fees_usd": 3.04, "contracts": 303, "pnl_gross_usd": 4.66, "pnl_net_usd": 1.62, "roi_gross_pct": 5.8, "roi_net_pct": 2.02, "ev_per_contract_net": 0.00535, "breakeven_win_rate_net_contract_weighted": 0.2752, "breakeven_mean_trade_prob": 0.5101, "poisson_binomial_test": {"expected_wins_at_breakeven": 17.853, "z": -0.313, "p_one_sided": 0.62269}, "wilson_beats_mean_breakeven": false, "p_value_vs_breakeven": 0.00643, "max_drawdown_usd": 7.53}}`
-- By decision: `{"BET": {"n": 9, "wins": 4, "win_rate": 0.4444, "wilson95": [0.1888, 0.7333], "cost_usd": 21.38, "fees_usd": 1.1, "contracts": 183, "pnl_gross_usd": 5.62, "pnl_net_usd": 4.52, "roi_gross_pct": 26.29, "roi_net_pct": 21.14, "ev_per_contract_net": 0.0247, "breakeven_win_rate_net_contract_weighted": 0.1228, "breakeven_mean_trade_prob": 0.3156, "poisson_binomial_test": {"expected_wins_at_breakeven": 2.84, "z": 0.859, "p_one_sided": 0.19509}, "wilson_beats_mean_breakeven": false, "p_value_vs_breakeven": 0.01719, "max_drawdown_usd": 4.9}, "REJECT": {"n": 26, "wins": 13, "win_rate": 0.5, "wilson95": [0.3206, 0.6794], "cost_usd": 58.96, "fees_usd": 1.94, "contracts": 120, "pnl_gross_usd": -0.96, "pnl_net_usd": -2.9, "roi_gross_pct": -1.63, "roi_net_pct": -4.92, "ev_per_contract_net": -0.02417, "breakeven_win_rate_net_contract_weighted": 0.5075, "breakeven_mean_trade_prob": 0.5774, "poisson_binomial_test": {"expected_wins_at_breakeven": 15.013, "z": -0.848, "p_one_sided": 0.80185}, "wilson_beats_mean_breakeven": false, "p_value_vs_breakeven": 0.60746, "max_drawdown_usd": 10.51}}`
+- By category: `{"NBA": {"n": 51, "wins": 25, "win_rate": 0.4902, "wilson95": [0.3586, 0.6232], "cost_usd": 116.03, "fees_usd": 4.31, "contracts": 380, "pnl_gross_usd": -4.03, "pnl_net_usd": -8.34, "roi_gross_pct": -3.47, "roi_net_pct": -7.19, "ev_per_contract_net": -0.02195, "breakeven_win_rate_net_contract_weighted": 0.3167, "breakeven_mean_trade_prob": 0.517, "poisson_binomial_test": {"expected_wins_at_breakeven": 26.367, "z": -0.411, "p_one_sided": 0.65952}, "wilson_beats_mean_breakeven": false, "p_value_vs_breakeven": 0.00727, "max_drawdown_usd": 16.12}}`
+- By decision: `{"BET": {"n": 10, "wins": 4, "win_rate": 0.4, "wilson95": [0.1682, 0.6873], "cost_usd": 23.7, "fees_usd": 1.22, "contracts": 191, "pnl_gross_usd": 3.3, "pnl_net_usd": 2.08, "roi_gross_pct": 13.92, "roi_net_pct": 8.78, "ev_per_contract_net": 0.01089, "breakeven_win_rate_net_contract_weighted": 0.1305, "breakeven_mean_trade_prob": 0.3145, "poisson_binomial_test": {"expected_wins_at_breakeven": 3.145, "z": 0.599, "p_one_sided": 0.27446}, "wilson_beats_mean_breakeven": false, "p_value_vs_breakeven": 0.03168, "max_drawdown_usd": 4.9}, "REJECT": {"n": 41, "wins": 21, "win_rate": 0.5122, "wilson95": [0.3649, 0.6574], "cost_usd": 92.33, "fees_usd": 3.09, "contracts": 189, "pnl_gross_usd": -7.33, "pnl_net_usd": -10.42, "roi_gross_pct": -7.94, "roi_net_pct": -11.29, "ev_per_contract_net": -0.05513, "breakeven_win_rate_net_contract_weighted": 0.5049, "breakeven_mean_trade_prob": 0.5664, "poisson_binomial_test": {"expected_wins_at_breakeven": 23.222, "z": -0.74, "p_one_sided": 0.77024}, "wilson_beats_mean_breakeven": false, "p_value_vs_breakeven": 0.52501, "max_drawdown_usd": 17.32}}`
 
 ### Calibration (settled counterfactual signals)
-- model_prob: Brier 0.22902, logloss 0.64913, n=35
-- market_prob: Brier 0.25116, logloss 0.69065, n=35
-- By gates-passed bucket: `{"0-5": {"model": {"n": 0, "brier": null, "logloss": null}, "market": {"n": 0, "brier": null, "logloss": null}}, "6-7": {"model": {"n": 21, "brier": 0.22937, "logloss": 0.65036}, "market": {"n": 21, "brier": 0.25311, "logloss": 0.70038}}, "8": {"model": {"n": 8, "brier": 0.23192, "logloss": 0.65545}, "market": {"n": 8, "brier": 0.25299, "logloss": 0.70097}}, "9-10": {"model": {"n": 6, "brier": 0.22393, "logloss": 0.63637}, "market": {"n": 6, "brier": 0.24188, "logloss": 0.64286}}}`
+- model_prob: Brier 0.20479, logloss 0.60015, n=51
+- market_prob: Brier 0.21383, logloss 0.61455, n=51
+- By gates-passed bucket: `{"0-5": {"model": {"n": 0, "brier": null, "logloss": null}, "market": {"n": 0, "brier": null, "logloss": null}}, "6-7": {"model": {"n": 32, "brier": 0.20179, "logloss": 0.59428}, "market": {"n": 32, "brier": 0.213, "logloss": 0.61721}}, "8": {"model": {"n": 12, "brier": 0.20812, "logloss": 0.60757}, "market": {"n": 12, "brier": 0.21464, "logloss": 0.62054}}, "9-10": {"model": {"n": 7, "brier": 0.21279, "logloss": 0.61422}, "market": {"n": 7, "brier": 0.21626, "logloss": 0.59212}}}`
 - Actual settled demo trades (this bridge): n=7, ROI net 22.99%.
 
 ### Per-gate slices (counterfactual pass vs fail ROI)
 | Gate | Pass n / ROI net % | Fail n / ROI net % | Reading |
 |---|---|---|---|
-| agreement | 8 / -18.29% | 27 / 8.20% | |
-| edge_ev | 15 / 34.92% | 20 / -24.31% | |
-| edge_vs_market | 33 / -2.01% | 2 / 66.53% | |
-| liquidity | 19 / 4.64% | 16 / -1.19% | |
-| risk_limits | 9 / 21.14% | 26 / -4.92% | |
+| agreement | 20 / -21.92% | 31 / 2.25% | |
+| edge_ev | 17 / 18.81% | 34 / -21.05% | |
+| edge_vs_market | 41 / -7.49% | 10 / -5.94% | |
+| liquidity | 31 / -9.19% | 20 / -4.05% | |
+| risk_limits | 10 / 8.78% | 41 / -11.29% | |
 
 ## 4. Price × time study
 - Moves total 4244; series-init artifacts (from_price=$0) excluded: **3186**; usable ≥$0.10 from positive price: 1058.
-- Jump→resolution alignment: 28/50 = 56.00% (p vs 0.5: 0.23994). Alignment >50% = jumps tend to move toward the eventual winner (continuation); <50% = fade signal.
-- By time-to-close: `{"1-6h": {"aligned": 18, "n": 35, "rate": 0.5143, "p_vs_0.5": 0.5}, "6-24h": {"aligned": 8, "n": 11, "rate": 0.7273, "p_vs_0.5": 0.11328}, "<1h to close": {"aligned": 2, "n": 4, "rate": 0.5, "p_vs_0.5": 0.6875}}`
-- By category: `{"NBA": {"aligned": 20, "n": 27, "rate": 0.7407, "p_vs_0.5": 0.00958}, "NFL": {"aligned": 8, "n": 23, "rate": 0.3478, "p_vs_0.5": 0.95343}}`
-- By series family: `{"KXNBAGAME": {"aligned": 20, "n": 27, "rate": 0.7407, "p_vs_0.5": 0.00958}, "KXNFLGAME": {"aligned": 8, "n": 23, "rate": 0.3478, "p_vs_0.5": 0.95343}}`
-- Tick spread by hours-to-close: `{"1-6h": {"n": 31, "mean": 0.01452, "median": 0.01}, "6-24h": {"n": 24, "mean": 0.01167, "median": 0.01}, "<1h": {"n": 47, "mean": 0.39489, "median": 0.4}, ">24h": {"n": 5863, "mean": 0.04515, "median": 0.02}}` (NOTE: Kalshi close_time can be days after the sporting event; the <1h bucket for unresolved tickers therefore contains post-event illiquid books — read with the by-hours-to-outcome jump buckets, which use resolution time.)
-- Tick activity (|Δmid|/hour) by hours-to-close: `{"1-6h": {"n": 25, "mean": 0.47108, "median": 0.28267}, "6-24h": {"n": 25, "mean": 0.18177, "median": 0.04916}, "<1h": {"n": 14, "mean": 0.30733, "median": 0.18147}, ">24h": {"n": 8016, "mean": 0.12, "median": 0.0069}}`
-- Last-tick calibration: `{"overall": {"n": 60, "brier": 0.22776, "logloss": 0.69336}, "by_family": {"KXNBAGAME": {"n": 34, "brier": 0.24183, "logloss": 0.75658}, "KXNFLGAME": {"n": 24, "brier": 0.20599, "logloss": 0.60381}, "KXQUICKSETTLE": {"n": 2, "brier": 0.25, "logloss": 0.69315}}}`
-- Tick-derived jumps (consecutive valid-quote |Δmid|≥$0.10 on resolved tickers): 11/14 aligned = 0.7857 (p vs 0.5: 0.02869); by hours-to-outcome `{"1-6h": {"aligned": 7, "n": 8, "rate": 0.875, "p_vs_0.5": 0.03516}, "6-24h": {"aligned": 4, "n": 6, "rate": 0.6667, "p_vs_0.5": 0.34375}}`; by family `{"KXNBAGAME": {"aligned": 8, "n": 10, "rate": 0.8, "p_vs_0.5": 0.05469}, "KXNFLGAME": {"aligned": 3, "n": 4, "rate": 0.75, "p_vs_0.5": 0.3125}}`
+- Jump→resolution alignment: 35/57 = 61.40% (p vs 0.5: 0.05558). Alignment >50% = jumps tend to move toward the eventual winner (continuation); <50% = fade signal.
+- By time-to-close: `{"1-6h": {"aligned": 18, "n": 35, "rate": 0.5143, "p_vs_0.5": 0.5}, "6-24h": {"aligned": 12, "n": 15, "rate": 0.8, "p_vs_0.5": 0.01758}, "<1h to close": {"aligned": 2, "n": 4, "rate": 0.5, "p_vs_0.5": 0.6875}, ">24h": {"aligned": 3, "n": 3, "rate": 1.0, "p_vs_0.5": 0.125}}`
+- By category: `{"NBA": {"aligned": 27, "n": 34, "rate": 0.7941, "p_vs_0.5": 0.00041}, "NFL": {"aligned": 8, "n": 23, "rate": 0.3478, "p_vs_0.5": 0.95343}}`
+- By series family: `{"KXNBAGAME": {"aligned": 27, "n": 34, "rate": 0.7941, "p_vs_0.5": 0.00041}, "KXNFLGAME": {"aligned": 8, "n": 23, "rate": 0.3478, "p_vs_0.5": 0.95343}}`
+- Tick spread by hours-to-close: `{"1-6h": {"n": 31, "mean": 0.01452, "median": 0.01}, "6-24h": {"n": 36, "mean": 0.01111, "median": 0.01}, "<1h": {"n": 47, "mean": 0.39489, "median": 0.4}, ">24h": {"n": 5851, "mean": 0.04522, "median": 0.02}}` (NOTE: Kalshi close_time can be days after the sporting event; the <1h bucket for unresolved tickers therefore contains post-event illiquid books — read with the by-hours-to-outcome jump buckets, which use resolution time.)
+- Tick activity (|Δmid|/hour) by hours-to-close: `{"1-6h": {"n": 25, "mean": 0.47108, "median": 0.28267}, "6-24h": {"n": 37, "mean": 0.12399, "median": 0.01052}, "<1h": {"n": 14, "mean": 0.30733, "median": 0.18147}, ">24h": {"n": 8004, "mean": 0.12017, "median": 0.0069}}`
+- Last-tick calibration: `{"overall": {"n": 74, "brier": 0.20183, "logloss": 0.62271}, "by_family": {"KXNBAGAME": {"n": 46, "brier": 0.20305, "logloss": 0.64261}, "KXNFLGAME": {"n": 26, "brier": 0.19596, "logloss": 0.5821}, "KXQUICKSETTLE": {"n": 2, "brier": 0.25, "logloss": 0.69315}}}`
+- Tick-derived jumps (consecutive valid-quote |Δmid|≥$0.10 on resolved tickers): 17/20 aligned = 0.85 (p vs 0.5: 0.00129); by hours-to-outcome `{"1-6h": {"aligned": 7, "n": 8, "rate": 0.875, "p_vs_0.5": 0.03516}, "6-24h": {"aligned": 8, "n": 10, "rate": 0.8, "p_vs_0.5": 0.05469}, ">24h": {"aligned": 2, "n": 2, "rate": 1.0, "p_vs_0.5": 0.25}}`; by family `{"KXNBAGAME": {"aligned": 14, "n": 16, "rate": 0.875, "p_vs_0.5": 0.00209}, "KXNFLGAME": {"aligned": 3, "n": 4, "rate": 0.75, "p_vs_0.5": 0.3125}}`
 
 ## 5. Weather study
-- Resolved weather markets: 96; by family: `{"KXHIGHNY": {"n": 12, "yes_rate": 0.1667}, "KXRAIN": {"n": 84, "yes_rate": 0.1905}}`
+- Resolved weather markets: 144; by family: `{"KXHIGHNY": {"n": 18, "yes_rate": 0.1667}, "KXRAIN": {"n": 126, "yes_rate": 0.2302}}`
 - Last-tick Brier by family: `{}`
 - Stored forecast file ok/errors: 24/8; canonical non-seed revisions: 0; canonical actuals: 0.
 - Note: In-repo forecast snapshots are largely fetch errors (blocked-egress sandbox); canonical weather_revisions are seed-only. Live NWS collection is wired in collect_live() for Actions.

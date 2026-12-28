@@ -38,3 +38,10 @@ Tests: `tests/test_kalshi4_726d6842.py` (11 tests: fees, ticker parsing, dual-so
 - Fresh-DB tick coverage for its 600 resolutions: only 3 tick rows / 2 tickers → tick-jump study cannot yet expand to the settled-history universe (collector stores outcomes without ticks). Flagged here; canonical collector owner should persist ticks for settled tickers.
 - Main's weather snapshot files (Actions-appended) are healthier than this branch's copies: forecasts 24 ok-with-periods / 32 rows, observations 25 ok / 33 rows (first real forecasts retrieved 2026-12-26T06:38Z). Canonical DB weather_revisions/actuals remain seed-only — file-to-DB ingestion is the gap, not collection.
 - v4 workflow YAML validated locally (dispatch still requires landing on main).
+
+## Addendum 2 — merge rerun on main@382f1ed0 (2026-12-28 evening)
+- Branch merged current main (only file_registry.json conflicted; resolved via main registry + surgical code-entry upsert). Fresh DB adopted (markets 37,472; signals 243/131 live; trades 19; resolutions poll+DB = 1,126, 0 conflicts).
+- Counterfactual settled n grew 35 → **51** as the poll-file resolutions expanded. Refreshed ablation: k≤6 −7.2% (n=51), k=7 −11.0% (n=41), **k=8 +13.7% (n=19, PB p=0.18, Wilson [0.273,0.683] vs mean breakeven 0.378 → preregistered promotion rule still NOT met on both n≥30 and Wilson criteria)**, k=9 +8.0% (n=7), k=10 n=1. By original decision: BET CF +8.8% (n=10) vs REJECT CF −11.3% (n=41) — the canonical ≥8/10+hard filter is doing real selection work, but no variant is promotable yet.
+- Per-gate (refreshed): EDGE_EV pass +18.8% (n=17) vs fail −21.1% (n=34) — still the discriminator. AGREEMENT pass −21.9% (n=20) persists (confounded; S24 owns any change, needs preregistration).
+- Calibration (n=51): model Brier 0.205 / logloss 0.600 vs market 0.214 / 0.615.
+- Settlement bridge unchanged: 7 settled (3W/4L, net +$3.77, p=0.28); trades 10–19 correctly unsettled (games not yet played at collection).
