@@ -1,4 +1,4 @@
-# file-uid: e90a04a87f8360f3 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 701d14eb75349cf2 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -782,3 +782,12 @@ def test_append_flagged_league_injuries_attach(monkeypatch):
     assert [i["player"] for i in g["away"]["injuries"]] == ["Isiah Pacheco"]
     assert [i["player"] for i in g["home"]["injuries"]] == ["Trevon Diggs"]
     assert g["away"]["injuries"][0]["status"] == "Questionable"
+
+
+def test_summary_url_for_league_guard():
+    from savehumanity import pipeline as pl
+    assert pl._summary_url_for("NBA", "401909097").endswith("basketball/nba/summary?event=401909097")
+    assert pl._summary_url_for("NFL", "401871002").endswith("football/nfl/summary?event=401871002")
+    assert pl._summary_url_for("NCAA-MB", "401812001") is None
+    assert sports_data.ESPN_MBB_INJURIES_URL.endswith("mens-college-basketball/injuries")
+    assert sports_data.ESPN_CFB_INJURIES_URL.endswith("college-football/injuries")

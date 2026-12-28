@@ -1,4 +1,4 @@
-# file-uid: e008934fa7b49195 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 6b07509c602aee28 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -747,6 +747,19 @@ def _record_weather_outcomes(journal, client, max_fetch: int = 40) -> list[dict]
     return existing + new
 
 
+def _summary_url_for(league: str, event_id: str) -> str | None:
+    """ESPN summary/boxscore URL per league for flagged prop settlement.
+
+    NBA path is the verified one; NFL summary shape differs (parser may yield
+    no rows → every prop skips as DNP/void, never a false settlement). Other
+    leagues have no modeled props, so they return None (skip)."""
+    if league == "NBA":
+        return sports_data.ESPN_SUMMARY_URL.format(event_id=event_id)
+    if league == "NFL":
+        return sports_data.ESPN_NFL_SUMMARY_URL.format(event_id=event_id)
+    return None
+
+
 def _settle_props_espn() -> dict:
     """Settle PLACED player-prop decisions from ESPN-flagged box scores.
 
@@ -782,7 +795,10 @@ def _settle_props_espn() -> dict:
     for base, decs in targets.items():
         gid = str(by_key[base].get("game_id") or "")
         event_id = gid[len("ESPN-"):] if gid.startswith("ESPN-") else gid
-        src_url = sports_data.ESPN_SUMMARY_URL.format(event_id=event_id)
+        src_url = _summary_url_for(str(base).split("|")[0], event_id)
+        if src_url is None:
+            skipped.append(f"{base}: no flagged boxscore path for this league")
+            continue
         if not event_id.isdigit():
             skipped.append(f"{base}: no ESPN event id")
             continue
@@ -1358,15 +1374,15 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
         nfl_diag = {"error": str(e)[:200]}
         print(f"NFL flagged appendix unavailable ({e}); continuing NBA-only", file=sys.stderr)
     ncaa_diag: dict = {}
-    for _label, _sb, _st, _series, _lg in (
-            ("MBB", sports_data.ESPN_MBB_SCOREBOARD_URL, (sports_data.ESPN_MBB_STANDINGS_URL, sports_data.ESPN_MBB_STANDINGS_URL_ALT), "KXNCAAMBGAME", "NCAA-MB"),
-            ("WBB", sports_data.ESPN_WBB_SCOREBOARD_URL, (sports_data.ESPN_WBB_STANDINGS_URL, sports_data.ESPN_WBB_STANDINGS_URL_ALT), "KXNCAAWBGAME", "NCAA-WB"),
-            ("CFB", sports_data.ESPN_CFB_SCOREBOARD_URL, (sports_data.ESPN_CFB_STANDINGS_URL, sports_data.ESPN_CFB_STANDINGS_URL_ALT), "KXNCAAFGAME", "NCAA-FB")):
+    for _label, _sb, _st, _series, _lg, _inj in (
+            ("MBB", sports_data.ESPN_MBB_SCOREBOARD_URL, (sports_data.ESPN_MBB_STANDINGS_URL, sports_data.ESPN_MBB_STANDINGS_URL_ALT), "KXNCAAMBGAME", "NCAA-MB", sports_data.ESPN_MBB_INJURIES_URL),
+            ("WBB", sports_data.ESPN_WBB_SCOREBOARD_URL, (sports_data.ESPN_WBB_STANDINGS_URL, sports_data.ESPN_WBB_STANDINGS_URL_ALT), "KXNCAAWBGAME", "NCAA-WB", sports_data.ESPN_WBB_INJURIES_URL),
+            ("CFB", sports_data.ESPN_CFB_SCOREBOARD_URL, (sports_data.ESPN_CFB_STANDINGS_URL, sports_data.ESPN_CFB_STANDINGS_URL_ALT), "KXNCAAFGAME", "NCAA-FB", sports_data.ESPN_CFB_INJURIES_URL)):
         try:
             ncaa_diag[_label] = _append_flagged_league(
                 slate, public_client, label=_label, scoreboard_url=_sb, standings_url=_st,
                 kalshi_series=_series, league=_lg, max_games=25, market_limit=500,
-                dates_ahead=1)
+                dates_ahead=1, injury_url=_inj)
         except Exception as e:
             ncaa_diag[_label] = {"error": str(e)[:200]}
             print(f"NCAA {_label} flagged appendix unavailable ({e}); continuing", file=sys.stderr)
