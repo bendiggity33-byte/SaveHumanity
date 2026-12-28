@@ -2,7 +2,9 @@
   "ok": false,
   "error": "handshake refused: HTTP/1.1 401 Unauthorized",
   "rows": 0,
-  "ts_utc": "2026-12-28T05:42:12Z",
+  "transport": "raw-socket (fallback after websockets failure)",
+  "websockets_error": "ConnectionError: InvalidStatus: server rejected WebSocket connection: HTTP 401",
+  "ts_utc": "2026-12-28T06:01:18Z",
   "seconds_requested": 120,
-  "watchlist_size": 3
+  "watchlist_size": 50
 }

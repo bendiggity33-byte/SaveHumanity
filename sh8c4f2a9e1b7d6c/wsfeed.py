@@ -212,6 +212,30 @@ def _ws_signature(client: KalshiDemoClient, path: str, ts: int) -> str:
         return client._sign("GET", path, ts)
 
 
+def select_watchlist(client: KalshiDemoClient, limit: int = 50) -> list[str]:
+    """Top open non-combo markets by trailing-24h volume (unsigned REST).
+
+    Quiet/settled markets send no ticker frames — a static watchlist of
+    already-settled games collected 0 rows per run forever. Mirrors the
+    proven selection in scripts/hc2c89f791f0__live_ws_tracker.py:
+    status=open (settled markets subscribe silently), mve_filter=exclude,
+    rank by volume_24h (fixed-point string or numeric). Raises on REST
+    failure; the caller falls back to the static default."""
+    markets = client.list_markets(limit=1000, status="open",
+                                  mve_filter="exclude").get("markets", [])
+    def _vol(m: dict) -> float:
+        for key in ("volume_24h_fp", "volume_24h"):
+            try:
+                if m.get(key) not in (None, ""):
+                    return float(m[key])
+            except (TypeError, ValueError):
+                continue
+        return 0.0
+    ranked = sorted((m for m in markets if m.get("ticker")),
+                    key=_vol, reverse=True)
+    return [m["ticker"] for m in ranked[:limit]]
+
+
 def _ws_auth_headers(client: KalshiDemoClient, path: str) -> dict:
     """Signed handshake headers for the websockets-library transport.
 
@@ -252,7 +276,16 @@ def run_ws_loop(watchlist: list[str], seconds: int, out_path,
         return result
     result = run_ws_loop_websockets(watchlist, seconds, out_path, client)
     result.setdefault("transport", "websockets")
-    return result
+    if result.get("ok"):
+        return result
+    # The library path failed (e.g. a transient handshake 401 — observed
+    # 2026-12-28 05:42Z) — fall through to the raw-socket transport, which
+    # streamed 4,060 live rows from the runner on the same day. Only red
+    # if BOTH transports fail.
+    fallback = _run_raw_socket_loop(watchlist, seconds, out_path, client)
+    fallback["transport"] = "raw-socket (fallback after websockets failure)"
+    fallback["websockets_error"] = result.get("error", "")
+    return fallback
 
 
 def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
@@ -276,7 +309,7 @@ def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
     urls = [KALSHI_DEMO_WS, KALSHI_DEMO_WS_ALT]
     deadline = time.time() + max(1, int(seconds))
     stats = {"rows": 0, "connects": 0, "reconnects": 0, "last_error": "",
-             "url_used": ""}
+             "url_used": "", "connected": False}
 
     def _handle(raw) -> int:
         written = 0
@@ -294,6 +327,7 @@ def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
         path = urllib.parse.urlparse(url).path or "/trade-api/ws/v2"
         async with websockets.connect(
                 url, additional_headers=_ws_auth_headers(client, path)) as ws:
+            stats["connected"] = True  # handshake accepted
             await ws.send(subscribe_message(watchlist))
             while time.time() < deadline:
                 try:
@@ -303,8 +337,11 @@ def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
                     continue
                 stats["rows"] += _handle(raw)
 
+    HANDSHAKE_ROUNDS = 3  # transient 401s (observed 05:42Z) self-heal
+
     async def _run() -> None:
         last_handshake_error = None
+        handshake_round = 0
         while time.time() < deadline:
             for url in urls:
                 try:
@@ -320,15 +357,23 @@ def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
                     stats["last_error"] = last_handshake_error
                     continue  # try the alternate URL
             else:
-                # both URLs refused the handshake — stop (honest failure)
+                # both URLs refused the handshake this round
+                handshake_round += 1
+                if last_handshake_error and handshake_round < HANDSHAKE_ROUNDS:
+                    await asyncio.sleep(2.0 * handshake_round)
+                    continue  # backoff, then retry both URLs
                 if last_handshake_error:
                     raise ConnectionError(last_handshake_error)
                 return
 
     try:
         asyncio.run(_run())
-        return {"ok": True, "rows": stats["rows"], "ended": "time_budget",
-                **stats}
+        ended = "time_budget" if stats.get("connected") else "never_connected"
+        ok = bool(stats.get("connected"))
+        out = {"ok": ok, "rows": stats["rows"], "ended": ended, **stats}
+        if not ok and stats["last_error"]:
+            out["error"] = stats["last_error"]
+        return out
     except Exception as exc:
         return {"ok": False,
                 "error": f"{type(exc).__name__}: {exc}"[:300],
