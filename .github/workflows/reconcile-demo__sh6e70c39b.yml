@@ -5,9 +5,16 @@ name: "Reconcile demo orders #182 (sh6e70c39b, read-only)"
 # orders/positions/balance via scripts/reconcile_demo_orders__sh6e70c39b.py)
 # and exists because the sandbox cannot reach Kalshi DEMO (TLS EOF) while
 # Actions egress + KALSHI_* secrets can. It writes only the evidence JSON
-# back to the dispatching branch. Dispatch manually; never place orders.
+# back to the target branch. Dispatch manually; never place orders.
+# (Workflow files must exist on the default branch to be dispatchable, so
+# dispatch from main with target_branch=<session branch> for the evidence.)
 on:
   workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Branch containing the script; evidence JSON is committed back here"
+        required: true
+        default: "main"
 
 permissions:
   contents: write
@@ -22,6 +29,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,7 +40,7 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python3 scripts/reconcile_demo_orders__sh6e70c39b.py
-      - name: Commit evidence JSON back to branch
+      - name: Commit evidence JSON back to target branch
         run: |
           git config user.name "reconcile-sh6e70c39b"
           git config user.email "reconcile-sh6e70c39b@users.noreply.github.com"
@@ -39,10 +48,10 @@ jobs:
           if git diff --cached --quiet; then echo "no report change"; exit 0; fi
           git commit -m "reconcile: #182 in-window demo order evidence (read-only) [skip ci]"
           for i in 1 2 3; do
-            if git push origin "HEAD:${{ github.ref_name }}"; then exit 0; fi
+            if git push origin "HEAD:${{ inputs.target_branch }}"; then exit 0; fi
             echo "push attempt $i raced; rebasing"
-            git fetch origin "${{ github.ref_name }}"
-            git rebase "origin/${{ github.ref_name }}"
+            git fetch origin "${{ inputs.target_branch }}"
+            git rebase "origin/${{ inputs.target_branch }}"
           done
           echo "::error::evidence push failed after 3 attempts"
           exit 1
