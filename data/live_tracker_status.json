@@ -1,18 +1,17 @@
 {
   "status": "ok",
-  "snapshots": 7662,
-  "connects": 2,
-  "last_error": "ConnectionClosed: received 1000 (OK); then sent 1000 (OK)",
+  "snapshots": 10431,
+  "connects": 8,
+  "last_error": "ConnectionClosed: sent 1011 (internal error) keepalive ping timeout; no close frame received",
   "msg_types": {
-    "subscribed": 2,
-    "ticker": 7662,
-    "unsubscribed": 1
+    "subscribed": 8,
+    "ticker": 10431
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2ba2a-eb7f-7714-b8dc-d4521992166b\", \"market_ticker\": \"KXUSDTHB15M-26DEC272015-30\", \"price_dollars\": \"0.0000\", \"yes_bid_dollars\": \"0.0100\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"0.00\", \"open_interest_fp\": \"0.00\", \"dollar_volume\": 0, \"dollar_open_interest\": 0, \"yes_bid_size_fp\": \"10.00\", \"yes_ask_size_fp\": \"0.00\", \"last_trade_size_fp\": \"0.00",
-  "markets": 96,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2ba31-2faa-7ab7-b17e-50d64ed995b1\", \"market_ticker\": \"KXETHMINH-ETH-26DEC2721-156300\", \"price_dollars\": \"0.0000\", \"yes_bid_dollars\": \"0.0100\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"0.00\", \"open_interest_fp\": \"0.00\", \"dollar_volume\": 0, \"dollar_open_interest\": 0, \"yes_bid_size_fp\": \"30.00\", \"yes_ask_size_fp\": \"0.00\", \"last_trade_size_fp\": \"",
+  "markets": 146,
   "jumps": 10,
-  "ts_utc": "2026-12-28T01:17:51Z"
+  "ts_utc": "2026-12-28T01:54:55Z"
 }
