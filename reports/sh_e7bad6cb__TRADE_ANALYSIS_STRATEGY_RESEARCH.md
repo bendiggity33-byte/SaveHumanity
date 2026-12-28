@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-28T20:54:40.773635+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-28T22:53:52.635436+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -12,10 +12,10 @@ Generated 2026-12-28T20:54:40.773635+00:00 · demo only · live-refresh probe: K
 | live_trades | 22 |
 | live_settled | 16 |
 | backtest_trades | 12 |
-| finals_rows | 74 |
+| finals_rows | 77 |
 | jump_events | 468 |
 
-Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 619.85, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 617.89, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -55,7 +55,7 @@ Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
 - disagreement on live slate: {'n': 6, 'mean': 0.0793, 'median': 0.0657, 'frac_over_0.10_gate': 0.3333, 'corr_disagreement_vs_abs_blend_minus_market': -0.8311}
-- estimator means: {'A': 0.6461, 'B': 0.5689, 'mc_se_mean': 0.006203}
+- estimator means: {'A': 0.6461, 'B': 0.5689, 'mc_se_mean': 0.006186}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
@@ -103,19 +103,19 @@ Live gate evaluations lack joined official outcomes for most events; win-rate co
 }
 
 ## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
-Rows scanned 300001 · tickers 6173 · mean corr(t,p) -0.1282 · mean |corr| 0.4219
+Rows scanned 222246 · tickers 3791 · mean corr(t,p) -0.0123 · mean |corr| 0.29
 | ticker | ticks | span_h | first | last | drift | corr(t,p) | stdev | jumps>=.10 |
 |---|---|---|---|---|---|---|---|---|
-| KXNFLRECYDS-26DEC27JACDAL-DALCLAMB88-85 | 50 | 0.81 | 0.625 | 0.81 | 0.185 | 0.9992 | 0.0901 | 1 |
-| KXNFLTD-26DEC27SFKC-KCTKELCE87-1 | 62 | 1.61 | 0.35 | 0.1 | -0.25 | -0.9979 | 0.0781 | 1 |
-| KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-20 | 54 | 1.61 | 0.345 | 0.09 | -0.255 | -0.9963 | 0.106 | 1 |
-| KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-30 | 61 | 1.61 | 0.88 | 0.435 | -0.445 | -0.9959 | 0.1539 | 3 |
-| KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-40 | 68 | 1.61 | 0.765 | 0.32 | -0.445 | -0.9952 | 0.1662 | 3 |
-| KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-25 | 68 | 1.61 | 0.265 | 0.060000000000000005 | -0.205 | -0.9949 | 0.0691 | 0 |
-| KXNFLTDPROT-26DEC27JACDAL-JACJDOBBINS27-1 | 52 | 0.81 | 0.26 | 0.195 | -0.065 | -0.9946 | 0.034 | 0 |
-| KXNBASPREAD-26DEC27OKCHOU-HOU13 | 51 | 1.06 | 0.5 | 0.01 | -0.49 | -0.9937 | 0.182 | 2 |
-| KXNFLSPREAD-26DEC27SFKC-SF10 | 71 | 1.61 | 0.25 | 0.03 | -0.22 | -0.9937 | 0.0738 | 1 |
-| KXNFLSPREAD-26DEC27SFKC-SF11 | 63 | 1.61 | 0.23 | 0.02 | -0.21 | -0.9935 | 0.0703 | 0 |
+| KXLIGAPORTUGALGAME-26DEC28CSMBRA-TIE | 55 | 0.98 | 0.28500000000000003 | 0.025 | -0.26 | -0.9991 | 0.1279 | 1 |
+| KXNCAAFTEAMTOTAL-26DEC28ARMYVT-ARMY46 | 73 | 1.3 | 0.505 | 0.02 | -0.485 | -0.9802 | 0.2153 | 2 |
+| KXSIXKINGSMATCH-26DEC28ZVEDJO-DJO | 76 | 2.29 | 0.315 | 0.9 | 0.585 | 0.9757 | 0.2058 | 2 |
+| KXBTCD-26DEC2817-T47999.99 | 154 | 7.81 | 0.78 | 0.995 | 0.215 | 0.955 | 0.0996 | 2 |
+| KXSIXKINGSMATCH-26DEC28ZVEDJO-ZVE | 82 | 2.28 | 0.68 | 0.09 | -0.59 | -0.9534 | 0.1964 | 4 |
+| KXNCAAFSPREAD-26DEC28ARMYVT-VT18 | 164 | 8.42 | 0.065 | 0.01 | -0.055 | -0.9412 | 0.0219 | 0 |
+| KXNCAAFTEAMTOTAL-26DEC28ARMYVT-VT20 | 81 | 2.59 | 0.5 | 0.030000000000000002 | -0.47 | -0.9377 | 0.2319 | 3 |
+| KXNCAAFTEAMTOTAL-26DEC28ARMYVT-VT21 | 74 | 2.59 | 0.5 | 0.05 | -0.45 | -0.9372 | 0.2098 | 1 |
+| KXBTCD-26DEC2817-T49249.99 | 202 | 7.81 | 0.31 | 0.02 | -0.29 | -0.9359 | 0.0783 | 1 |
+| KXNCAAFTEAMTOTAL-26DEC28ARMYVT-ARMY42 | 58 | 1.3 | 0.505 | 0.03 | -0.475 | -0.9357 | 0.1763 | 4 |
 
 Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798468004.2963488}
 
