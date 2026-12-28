@@ -113,36 +113,120 @@ jobs:
           except Exception as e:
               print("run summary unavailable:", e)
           PYEOF
-      - name: Verify tamper-evident ledger chain
+      - name: "Verify tamper-evident ledger chain + export TEXT ledger mirror (#182)"
         run: |
           python3 - << 'PYEOF'
           from savehumanity.db import connect
-          from savehumanity.ledger import verify_chain
-          v = verify_chain(connect("data/savehumanity.db"))
+          from savehumanity.ledger import verify_chain, export_ledger_jsonl
+          conn = connect("data/savehumanity.db")
+          v = verify_chain(conn)
           print("ledger:", v)
           assert v["ok"], "LEDGER CHAIN BROKEN — investigate before publishing"
+          # Text mirror survives even if the binary-DB push below fails:
+          # the audit trail is never again dependent on one rebase succeeding.
+          exp = export_ledger_jsonl(conn, "data/ledger_export.jsonl")
+          print("ledger text export:", exp)
           PYEOF
-      - name: Commit regenerated research outputs [skip ci]
+      - name: "Read-only demo-order reconcile (#182)"
+        continue-on-error: true
+        run: |
+          python3 - << 'PYEOF'
+          # Compare Kalshi DEMO resting orders/positions with DB open trades.
+          # Read-only (GET orders/positions). Mismatches are written to
+          # data/auth_checks/reconcile_latest.json for manual review and
+          # printed as annotations — never silently ignored, never traded on.
+          import json, datetime, os
+          rec = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                 "demo_orders": None, "demo_positions": None, "db_open_trades": None,
+                 "mismatch": None, "errors": []}
+          try:
+              from savehumanity.kalshi_client import KalshiClient
+              key_id, pem = os.environ.get("KALSHI_KEY_ID"), os.environ.get("KALSHI_PRIVATE_KEY")
+              if not key_id or not pem:
+                  raise RuntimeError("no Kalshi DEMO credentials in env (secrets unset)")
+              c = KalshiClient(key_id=key_id, private_key_pem=pem)
+              orders = c.get_orders(status="resting")
+              rec["demo_orders"] = len((orders or {}).get("orders") or [])
+              try:
+                  pos = c.get_positions()
+                  mp = (pos or {}).get("market_positions") or []
+                  rec["demo_positions"] = len(mp)
+              except Exception as e:
+                  rec["errors"].append(f"positions: {e}")
+              from savehumanity.db import connect, OPEN_TRADE_STATUSES, open_status_sql
+              conn = connect("data/savehumanity.db")
+              n = conn.execute("SELECT COUNT(*) n FROM trades WHERE " + open_status_sql(),
+                               OPEN_TRADE_STATUSES).fetchone()["n"]
+              rec["db_open_trades"] = n
+              rec["mismatch"] = (rec["demo_orders"] != n)
+              print("reconcile:", rec)
+              if rec["mismatch"]:
+                  print("::warning::DB open-trade count != Kalshi DEMO resting-order count — manual reconcile required before trusting dedup (see issue #182)")
+          except Exception as e:
+              rec["errors"].append(str(e)[:300])
+              print("reconcile unavailable (logged, continuing):", e)
+          os.makedirs("data/auth_checks", exist_ok=True)
+          json.dump(rec, open("data/auth_checks/reconcile_latest.json", "w"), indent=2)
+          PYEOF
+      - name: "Commit regenerated research outputs [skip ci] (#182 fix: fresh commit on latest origin)"
         if: always()
         run: |
           git config user.name "savehumanity-canonical[bot]"
           git config user.email "savehumanity-canonical[bot]@users.noreply.github.com"
-          git add reports docs file_registry.json data/savehumanity.db data/injury_reports data/auth_checks || true
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: canonical cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh76c8e7e5] [skip ci]"
           BR="${GITHUB_REF_NAME}"
-          for attempt in 1 2 3 4; do
-            if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then
-              echo "pushed"; exit 0
-            fi
-            git rebase --abort || true
+          # Root cause of incident #182 (run 52013461482): the old step committed
+          # locally then `git pull --rebase`d over a main moving every minute;
+          # the tracked binary data/savehumanity.db conflicted on every retry
+          # and the whole cycle (incl. any demo orders) was lost.
+          # Fix: never rebase. Each attempt fetches latest origin, parks the
+          # generated artifacts in /tmp, resets to origin, overlays them as a
+          # NEW whole-file commit on top. A whole-file replace cannot binary-
+          # conflict. If even that cannot land in 6 tries, a final TEXT-ONLY
+          # commit (reports/docs/ledger_export/auth_checks/registry — no DB)
+          # guarantees the audit trail + reports survive; the DB itself is
+          # uploaded as a workflow artifact below.
+          mkdir -p /tmp/artifacts/data/auth_checks /tmp/artifacts/data/injury_reports
+          cp -r reports /tmp/artifacts/ 2>/dev/null || true
+          cp -r docs /tmp/artifacts/ 2>/dev/null || true
+          cp -f file_registry.json /tmp/artifacts/ 2>/dev/null || true
+          cp -f data/savehumanity.db /tmp/artifacts/data/ 2>/dev/null || true
+          cp -f data/ledger_export.jsonl /tmp/artifacts/data/ 2>/dev/null || true
+          cp -rf data/auth_checks/. /tmp/artifacts/data/auth_checks/ 2>/dev/null || true
+          cp -rf data/injury_reports/. /tmp/artifacts/data/injury_reports/ 2>/dev/null || true
+          overlay() {
+            rm -rf reports docs && cp -r /tmp/artifacts/reports . 2>/dev/null || true
+            cp -r /tmp/artifacts/docs . 2>/dev/null || true
+            cp -f /tmp/artifacts/file_registry.json . 2>/dev/null || true
+            mkdir -p data/auth_checks data/injury_reports
+            cp -f /tmp/artifacts/data/ledger_export.jsonl data/ 2>/dev/null || true
+            cp -rf /tmp/artifacts/data/auth_checks/. data/auth_checks/ 2>/dev/null || true
+            cp -rf /tmp/artifacts/data/injury_reports/. data/injury_reports/ 2>/dev/null || true
+            if [ "$1" = "with-db" ]; then cp -f /tmp/artifacts/data/savehumanity.db data/ 2>/dev/null || true; fi
+          }
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
+            git reset --hard "origin/$BR" >/dev/null 2>&1 || true
+            overlay with-db
+            git add -A reports docs file_registry.json data/savehumanity.db data/ledger_export.jsonl data/injury_reports data/auth_checks || true
+            if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
+            git commit -q -m "chore: canonical cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh76c8e7e5] [skip ci]" || true
+            if git push origin "HEAD:$BR"; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push raced on attempt $attempt; re-overlaying on latest origin"
             sleep $((attempt * 5))
           done
-          echo "::warning::artifact push failed after retries; run summary artifact retained"
-      - name: Upload run summary
+          echo "::warning::full push (incl. binary DB) failed after 6 fresh-overlay attempts (#182 pattern); falling back to TEXT-ONLY commit so the cycle is never lost"
+          for attempt in 1 2 3; do
+            git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
+            git reset --hard "origin/$BR" >/dev/null 2>&1 || true
+            overlay text-only
+            git add -A reports docs file_registry.json data/ledger_export.jsonl data/injury_reports data/auth_checks || true
+            if git diff --cached --quiet; then echo "No text changes to commit."; exit 0; fi
+            git commit -q -m "chore: canonical cycle TEXT-ONLY fallback $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, #182] [skip ci]" || true
+            if git push origin "HEAD:$BR"; then echo "text-only fallback pushed"; exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo "::warning::ALL pushes failed; DB + text artifacts retained as workflow artifacts (see Upload step)"
+      - name: "Upload run summary + DB snapshot (#182)"
         uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -150,5 +234,8 @@ jobs:
           path: |
             /tmp/run-summary.json
             /tmp/auth.json
+            /tmp/artifacts/data/savehumanity.db
             data/auth_checks/latest_auth_check.json
+            data/auth_checks/reconcile_latest.json
+            data/ledger_export.jsonl
           if-no-files-found: ignore
