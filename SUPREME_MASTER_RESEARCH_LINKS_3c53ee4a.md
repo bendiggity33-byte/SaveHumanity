@@ -21,6 +21,8 @@
 - [Weather gate candidates ledger (full reasoning per candidate)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/candidates.jsonl)
 - [Model-prob tracking log (gate G5 feeder)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/model_probs.jsonl)
 - [Resolved weather outcomes (persisted)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/outcomes.jsonl)
+- [Forecast-vs-observed calibration joins (IMP-06; legacy partial-coverage rows excluded from stats)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/calibration.jsonl)
+- [Full-day forecast-extremes ledger recorded at issue time (IMP-06 joins source)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/forecast_extremes.jsonl)
 - [Material revision events (lag harness)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/revision_events.jsonl)
 - [NWS weather snapshots](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/weather/snapshots/nws-new-york.json)
 - [SQLite store (ticks/findings/orders — accumulates across runs)](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/runtime/savehumanity.db)
