@@ -1,186 +1,186 @@
 [
   {
-    "ts": "2026-12-28T19:24:14.984925+00:00",
+    "ts": "2026-12-28T20:10:23.810453+00:00",
     "source": "preregistrations",
     "ok": true,
     "detail": "{'FULLGAME_V1': {'ok': True, 'spec_hash': '6c953d5f32563e6c584ac076b8c1d8e0e9b41adf1f18c3d55adce467b9eccc36', 'frozen_at': '2026-12-25T21:10:14.382819+00:00'}, 'PROPS_9OF10_V1': {'ok': True, 'spec_hash': 'ccc296aa94fc96862b46e19fc5caee40aac11ddbc72aac7ffaa373e847772ea1', 'frozen_at': '2026-12-25T21:10:14.383109+00:00'}, 'WEATHER_V1': {'ok': True, 'spec_hash': 'a146c306591dd3210583d3d1fc3d3a068c5d541b4c5ef8db3796bf2e1874125b', 'frozen_at': '2026-12-25T21:10:14.383276+00:00'}}"
   },
   {
-    "ts": "2026-12-28T19:24:15.246644+00:00",
+    "ts": "2026-12-28T20:10:24.046469+00:00",
     "source": "kalshi:KXNBAGAME",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:15.448461+00:00",
+    "ts": "2026-12-28T20:10:24.255123+00:00",
     "source": "kalshi:KXNFLGAME",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:15.652140+00:00",
+    "ts": "2026-12-28T20:10:24.453213+00:00",
     "source": "kalshi:KXNCAAMBGAME",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:15.853499+00:00",
+    "ts": "2026-12-28T20:10:24.639737+00:00",
     "source": "kalshi:KXNCAAWBGAME",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:16.033577+00:00",
+    "ts": "2026-12-28T20:10:24.846810+00:00",
     "source": "kalshi:KXNCAAFGAME",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:16.218457+00:00",
+    "ts": "2026-12-28T20:10:25.036924+00:00",
     "source": "kalshi:KXHIGH",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:16.386114+00:00",
+    "ts": "2026-12-28T20:10:25.227905+00:00",
     "source": "kalshi:KXBTC",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:16.593523+00:00",
+    "ts": "2026-12-28T20:10:25.413958+00:00",
     "source": "kalshi:KXPRES",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:16.791245+00:00",
+    "ts": "2026-12-28T20:10:25.590181+00:00",
     "source": "kalshi:KXFED",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:16.960088+00:00",
+    "ts": "2026-12-28T20:10:25.759627+00:00",
     "source": "kalshi:KXINX",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:17.120432+00:00",
+    "ts": "2026-12-28T20:10:25.939526+00:00",
     "source": "kalshi:KXWTI",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:17.304078+00:00",
+    "ts": "2026-12-28T20:10:26.118386+00:00",
     "source": "kalshi:KXAI",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:17.501445+00:00",
+    "ts": "2026-12-28T20:10:26.324203+00:00",
     "source": "kalshi:KXOSCARS",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:17.668437+00:00",
+    "ts": "2026-12-28T20:10:26.498745+00:00",
     "source": "kalshi:KXMENTION",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:17.836574+00:00",
+    "ts": "2026-12-28T20:10:26.683857+00:00",
     "source": "kalshi:KXEPS",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:18.013403+00:00",
+    "ts": "2026-12-28T20:10:26.895170+00:00",
     "source": "kalshi:KXSP500",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:18.177953+00:00",
+    "ts": "2026-12-28T20:10:27.082981+00:00",
     "source": "kalshi:KXBTCPERP",
     "ok": false,
     "detail": "Kalshi demo API GET /markets -> HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
   },
   {
-    "ts": "2026-12-28T19:24:18.392275+00:00",
+    "ts": "2026-12-28T20:10:27.317950+00:00",
     "source": "espn:NBA",
     "ok": true,
     "detail": "finals=0 upcoming=4"
   },
   {
-    "ts": "2026-12-28T19:24:18.509895+00:00",
+    "ts": "2026-12-28T20:10:27.605120+00:00",
     "source": "espn:NFL",
     "ok": true,
     "detail": "finals=15 upcoming=1"
   },
   {
-    "ts": "2026-12-28T19:24:18.671526+00:00",
+    "ts": "2026-12-28T20:10:27.755456+00:00",
     "source": "espn:NCAAF",
     "ok": true,
     "detail": "finals=28 upcoming=23"
   },
   {
-    "ts": "2026-12-28T19:24:18.778046+00:00",
+    "ts": "2026-12-28T20:10:27.944655+00:00",
     "source": "espn:NCAAM",
     "ok": true,
     "detail": "finals=0 upcoming=5"
   },
   {
-    "ts": "2026-12-28T19:24:18.968885+00:00",
+    "ts": "2026-12-28T20:10:28.095751+00:00",
     "source": "espn:NCAAW",
     "ok": true,
     "detail": "finals=0 upcoming=7"
   },
   {
-    "ts": "2026-12-28T19:24:18.969776+00:00",
+    "ts": "2026-12-28T20:10:28.096637+00:00",
     "source": "finals_feed",
     "ok": true,
     "detail": "74 rows total (one per game)"
   },
   {
-    "ts": "2026-12-28T19:24:19.187488+00:00",
+    "ts": "2026-12-28T20:10:28.258373+00:00",
     "source": "injuries:NBA",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-28T19:24:19.972386+00:00",
+    "ts": "2026-12-28T20:10:28.759164+00:00",
     "source": "injuries:NFL",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-28T19:24:20.288511+00:00",
+    "ts": "2026-12-28T20:10:28.872470+00:00",
     "source": "injuries:NCAAF",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-28T19:24:20.428076+00:00",
+    "ts": "2026-12-28T20:10:28.982258+00:00",
     "source": "injuries:NCAAM",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-28T19:24:20.532720+00:00",
+    "ts": "2026-12-28T20:10:29.109462+00:00",
     "source": "injuries:NCAAW",
     "ok": true,
     "detail": "0 rows, 0 changes"
   },
   {
-    "ts": "2026-12-28T19:24:20.533618+00:00",
+    "ts": "2026-12-28T20:10:29.110302+00:00",
     "source": "hca_pinned",
     "ok": true,
     "detail": "home_win_rate=0.5945945945945946 n=74 HCA=2.87 pts source=measured_home_win_rate (never fitted)"
   },
   {
-    "ts": "2026-12-28T19:24:20.533940+00:00",
+    "ts": "2026-12-28T20:10:29.110624+00:00",
     "source": "ledger_chain",
     "ok": true,
     "detail": "{'ok': True, 'entries': 5, 'head_hash': '6e798b0030d13b99645cb48b18c4b95bda3d9bf9aaadd3e119b7e04fc89792c6'}"
