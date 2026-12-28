@@ -17,6 +17,7 @@ on:
       - "sh_3c53ee4a/tools/probe_nba_endpoints.py"
 permissions:
   contents: write
+  issues: write   # turn-13: probe evidence reported to issue #9 (independent of commit-back)
 concurrency:
   group: sh-3c53ee4a-refresh
   cancel-in-progress: false
@@ -35,9 +36,30 @@ jobs:
         run: pip install -r sh_3c53ee4a/requirements.txt
       - name: Refresh official NBA sources
         working-directory: sh_3c53ee4a
-        run: python -m savehumanity nba-refresh || echo "refresh verdict FAIL (see data/official/refresh_verdict.json)"
+        # nba-refresh exits 5 on FAIL verdict by design; keep the step green
+        # but print diagnostics (turn-13: commit-back lost two runs silently).
+        run: |
+          python -m savehumanity nba-refresh; echo "nba-refresh exit=$?"
+          ls -la data/official/ 2>/dev/null | head -20
+          head -c 800 data/official/refresh_verdict.json 2>/dev/null; echo
       - name: Probe NBA/other-league endpoints (F4 evidence, turn-13)
-        run: python sh_3c53ee4a/tools/probe_nba_endpoints.py || echo "endpoint probe failed (see log)"
+        # No failure mask: crash-guarded script always writes JSON; a real
+        # crash must fail the step visibly instead of vanishing (turn-13).
+        run: python sh_3c53ee4a/tools/probe_nba_endpoints.py
+      - name: Report probe + workspace state to issue #9 (evidence channel)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "Automated F4 probe report — run $GITHUB_RUN_ID (independent of git commit-back)"
+            echo "=== git status (pre-commit) ==="; git status --porcelain | head -30
+            echo "=== ls data/official ==="; ls -la sh_3c53ee4a/data/official/ | head -20
+            echo "=== endpoint_probe.json (first 15000 chars) ==="
+            head -c 15000 sh_3c53ee4a/data/official/endpoint_probe.json 2>/dev/null || echo "PROBE FILE MISSING"
+            echo; echo "=== refresh_verdict.json (first 800 chars) ==="
+            head -c 800 sh_3c53ee4a/data/official/refresh_verdict.json 2>/dev/null || echo "VERDICT FILE MISSING"
+          } > /tmp/probe_comment.md
+          gh issue comment 9 --repo bendiggity33-byte/SaveHumanity --body-file /tmp/probe_comment.md || echo "issue comment failed"
       - name: Settle sealed picks from VERIFIED official finals
         working-directory: sh_3c53ee4a
         run: python -m savehumanity settle
@@ -65,3 +87,11 @@ jobs:
           git diff --cached --quiet || git commit -m "official refresh $(date -u +%FT%TZ) [skip ci]"
           git pull --rebase origin arena/3c53ee4a-savehumanity || true
           git push || { git pull --rebase origin arena/3c53ee4a-savehumanity || true; git push || echo "push skipped (see commitback_status.txt)"; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refresh-diagnostics-${{ github.run_id }}
+          path: |
+            sh_3c53ee4a/data/official/
+            sh_3c53ee4a/data/runtime/commitback_status.txt
+          retention-days: 14
