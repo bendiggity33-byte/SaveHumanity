@@ -50,7 +50,10 @@ class RiskConfig:
 
     bankroll_default_demo_units: float = 1000.0  # used only when unauthenticated
     unit_is_bankroll_fraction: float = 0.01       # 1 unit risks 1% of bankroll
-    max_units_per_event: float = 2.0              # hard cap, confidence tiers below
+    # Hard safety cap: one unit = 1% of the demo bankroll.  Callers cannot
+    # override this with a larger value; legacy 1.5/2.0-unit records remain
+    # only as immutable history and are ineligible for new execution.
+    max_units_per_event: float = 1.0
     kelly_fraction: float = 0.25                  # quarter-Kelly ceiling
     max_daily_risk_units: float = 10.0
     min_ev_per_contract: float = 0.0              # after estimated fees

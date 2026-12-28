@@ -47,7 +47,7 @@ def test_category_extension_from_ingested_titles():
         "KXSHLGAME-X": "Intl Hockey",
         "KXTRUMPAPPROVE-X": "Politics",
         "KXOPENSOURCESHARE-X": "Tech/Science",
-        "KXDCSNOWM-X": "Other",                        # city-suffix snow: no prefix match (documented long tail)
+        "KXDCSNOWM-X": "Weather",                      # city-suffix SNOWM: upgraded from Other in session sh_6cc22927 after verifying all 232 demo titles are "Snow in <city> ... inches"
     }
     for ticker, expected in cases.items():
         assert categorize_series(ticker, cfg) == expected, ticker

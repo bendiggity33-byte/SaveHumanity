@@ -100,17 +100,27 @@ def _table(headers, data):
 def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     written = {}
-    # Deduplicate by game_id so repeated cycle runs show only the latest simulation per game (issue #188).
-    sims = rows(
-        conn,
-        "SELECT s.* FROM simulations s "
-        "INNER JOIN (SELECT game_id, MAX(id) AS max_id FROM simulations GROUP BY game_id) latest "
-        "ON s.id = latest.max_id "
-        "ORDER BY s.id DESC LIMIT 30",
-    )
-    signals = rows(conn, "SELECT * FROM signals ORDER BY id DESC LIMIT 100")
-    bets = [s for s in signals if s["decision"] == "BET"]
-    projs = [s for s in signals if s["decision"] != "BET"]
+    # DEFECT #188: the pipeline appends one simulations row per cycle per
+    # game (audit trail), so a naive latest-30 render repeats the same
+    # seed games 7x on the public headline. Display = LATEST row per game;
+    # the full append history stays in the DB untouched.
+    sims = rows(conn,
+                "SELECT s.* FROM simulations s "
+                "JOIN (SELECT game_id, MAX(id) AS mid FROM simulations "
+                "      GROUP BY game_id) m ON s.id = m.mid "
+                "ORDER BY s.id DESC LIMIT 30")
+    # Same accumulation exists for signals (one per cycle per
+    # game/ticker/strategy): display lists show the latest evaluation per
+    # key; the headline counts below still report raw totals.
+    signals_evaluated = conn.execute(
+        "SELECT COUNT(*) FROM signals").fetchone()[0]
+    latest_signals = rows(conn,
+                          "SELECT s.* FROM signals s "
+                          "JOIN (SELECT game_id, ticker, strategy_id, MAX(id) AS mid "
+                          "      FROM signals GROUP BY game_id, ticker, strategy_id) m "
+                          "ON s.id = m.mid ORDER BY s.id DESC LIMIT 100")
+    bets = [s for s in latest_signals if s["decision"] == "BET"]
+    projs = [s for s in latest_signals if s["decision"] != "BET"]
     trades = rows(conn, "SELECT * FROM trades ORDER BY id DESC LIMIT 100")
 
     # index: disagreement headline FIRST, blend underneath (never the reverse)
@@ -123,7 +133,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
                      round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
                      round(s["market_home_win"], 3) if s["market_home_win"] is not None else "—",
                      round(s["final_home_win"], 3)] for s in sims])
-    body += (f"<p>Signals evaluated: {len(signals)} · gated bets: {len(bets)} · demo trades placed: {len(trades)}. "
+    body += (f"<p>Signals evaluated (raw, all cycles): {signals_evaluated} · gated bets shown (latest per game/market): {len(bets)} · demo trades placed: {len(trades)}. "
              "Real-money trading is disabled; Kalshi DEMO only.</p>")
     written["index.html"] = _page("SaveHumanity — Headline", body)
     written["projections.html"] = _page("Projections", "<h1>Projections</h1>" + _table(
@@ -238,7 +248,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         (out_dir / fname).write_text(text, encoding="utf-8")
     (out_dir / "dashboard_data.json").write_text(json.dumps(
         {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-         "signals": len(signals), "bets": len(bets), "trades": len(trades),
+         "signals": signals_evaluated, "bets": len(bets), "trades": len(trades),
          "latest_sims": [{k: s[k] for k in ("game_id", "estimator_a_home_win", "estimator_b_home_win", "disagreement", "final_home_win")} for s in sims[:10]]},
         indent=2), encoding="utf-8")
     return {k: (out_dir / k).as_posix() for k in written}
