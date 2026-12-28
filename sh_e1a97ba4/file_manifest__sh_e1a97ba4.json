@@ -1,0 +1,68 @@
+{
+  "session": "arena/e1a97ba4-savehumanity",
+  "files": [
+    {
+      "path": "sh_e1a97ba4/DEEP_RESEARCH_REPORT__sh_e1a97ba4.md",
+      "bytes": 1732,
+      "sha256": "db17ab99d7383a5c79ecd12b9374937fc14b90e7c958ce33e5c885f69f4b2f6f",
+      "uid_windows_safe": "hdb17ab99d738__DEEP_RESEARCH_REPORT__sh_e1a97ba4.md",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh_e1a97ba4.md",
+      "bytes": 8925,
+      "sha256": "c3ad34fb552024a5962cbd44c63a1e98742a81cae4059940b1ab5f43429c43de",
+      "uid_windows_safe": "hc3ad34fb5520__TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh_e1a97ba4.md",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/analysis_engine__sh_e1a97ba4.py",
+      "bytes": 31819,
+      "sha256": "c88acbee902933afa7403e5d43cfaca2b72d51fce86396479c087f3e45c9f382",
+      "uid_windows_safe": "hc88acbee9029__analysis_engine__sh_e1a97ba4.py",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/analysis_output__sh_e1a97ba4.json",
+      "bytes": 49450,
+      "sha256": "0f2567a340d5c43d3439412f82b774b10bd2fbb6b16f0e5e675857787a079688",
+      "uid_windows_safe": "h0f2567a340d5__analysis_output__sh_e1a97ba4.json",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/dashboard__sh_e1a97ba4.html",
+      "bytes": 7332,
+      "sha256": "7521db104ee67b8bec8b4cb32aa8666977cdc62bfd1961f5b58f1f17304527b1",
+      "uid_windows_safe": "h7521db104ee6__dashboard__sh_e1a97ba4.html",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/deep_research__sh_e1a97ba4.json",
+      "bytes": 3861,
+      "sha256": "dbb2a62bdef871250ba8f5e4de7189af0969185f4fc29db63c5d190f4cf4b4f8",
+      "uid_windows_safe": "hdbb2a62bdef8__deep_research__sh_e1a97ba4.json",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/deep_research__sh_e1a97ba4.py",
+      "bytes": 7208,
+      "sha256": "58d9cc4e1d88e5b470bdabe0b2a9747684b045ff0995028cd373d8703d3c5a78",
+      "uid_windows_safe": "h58d9cc4e1d88__deep_research__sh_e1a97ba4.py",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/prereg_SH_STRAT_e1a97ba4_001.json",
+      "bytes": 1639,
+      "sha256": "8cc52fb60199080b617417490a11bfd1efce0d032e83312a260149d8e583d457",
+      "uid_windows_safe": "h8cc52fb60199__prereg_SH_STRAT_e1a97ba4_001.json",
+      "windows_safe": true
+    },
+    {
+      "path": "sh_e1a97ba4/verify__sh_e1a97ba4.py",
+      "bytes": 2025,
+      "sha256": "056fa6190a193908b04e8d7c61d9c745c3c80f86875a548f3e080ed4d9dbf731",
+      "uid_windows_safe": "h056fa6190a19__verify__sh_e1a97ba4.py",
+      "windows_safe": true
+    }
+  ]
+}
