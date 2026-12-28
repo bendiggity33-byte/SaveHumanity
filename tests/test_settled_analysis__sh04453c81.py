@@ -185,7 +185,8 @@ def test_report_renders_all_sections(tmp_path, monkeypatch):
     res = _run(tmp_path, monkeypatch)
     md = an.render_report(res)
     for needle in ["Data coverage", "Calibration of entry mids", "Verdicts", "Sweep detail",
-                   "H4 gate monotonicity", "Limitations", "break-even"]:
+                   "H4 gate monotonicity", "Limitations", "break-even", "H1 calibration",
+                   "H5 base rate", "Universe by sampler version"]:
         assert needle in md
     jpath, rpath = an.write_outputs(res, str(tmp_path))
     assert json.load(open(jpath))["verdicts"]

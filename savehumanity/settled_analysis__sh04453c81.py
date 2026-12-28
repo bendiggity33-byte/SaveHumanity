@@ -321,6 +321,47 @@ def base_rates(root: str = ".", top_series: int = 20) -> dict:
             "by_series_top": table("series_ticker", top_series)}
 
 
+def hypothesis_status(result: dict) -> list[str]:
+    """Plain-language status of H1-H5, computed from the frozen tests (no free-text judgement)."""
+    p = result["horizons"][str(PRIMARY_HORIZON)]
+    out = []
+    cal = p["calibration_all"]
+    flagged = [b["bin"] for b in cal["bins"] if b["flag"]]
+    out.append("- **H1 calibration (entry mids inside Wilson CIs):** "
+               + ("REJECTED in " + str(len(flagged)) + " bin(s): " + ", ".join(flagged) if flagged
+                  else "not rejected (every bin contains its mean mid)")
+               + ". Bins with a flag are listed in §2.")
+    lb = cal["longshot_band"]
+    if lb["yes_rate_ci95"][0] is None:
+        out.append("- **H2 longshot overpricing:** no data.")
+    else:
+        inside = lb["yes_rate_ci95"][0] <= lb["mean_mid"] <= lb["yes_rate_ci95"][1]
+        out.append("- **H2 longshot overpricing (YES resolves less often than priced in [0.03, 0.15]):** "
+                   + ("NOT established" if inside else "ESTABLISHED")
+                   + f" — YES rate {_fmt(lb['yes_rate'])} vs mean mid {_fmt(lb['mean_mid'])}, "
+                   + f"CI [{_fmt(lb['yes_rate_ci95'][0])}, {_fmt(lb['yes_rate_ci95'][1])}], n={lb['n']}.")
+    briers = {h: result["horizons"][str(h)]["calibration_all"]["brier_entry_mid"] for h in (15, 60, 1440)}
+    ordered = all(v is not None for v in briers.values()) and briers[15] < briers[60] < briers[1440]
+    out.append("- **H3 horizon (Brier 15m < 60m < 1440m):** "
+               + ("consistent with the ordering" if ordered else "NOT consistent with the predicted ordering")
+               + " (descriptive: universes differ) — "
+               + ", ".join(f"{h}m {_fmt(briers[h])}" for h in (15, 60, 1440)) + ".")
+    mono = result["h4_gate_monotonicity"]
+    nd = [k for k, v in mono.items() if v["non_decreasing"]]
+    out.append("- **H4 gate count (test mean non-decreasing in k):** non-decreasing for "
+               + (", ".join(nd) if nd else "no strategy") + "; the other strategies are not monotone in k.")
+    s0 = p["sweep"]["S0_always_yes_control"]["0"]["test"]
+    ci = s0.get("mean_return_ci95") or [None, None]
+    if ci[0] is None:
+        out.append("- **H5 base rate (control at zero EV):** no data.")
+    else:
+        verdict = ("REJECTED — the control's 95% CI excludes zero"
+                   if (ci[1] < 0 or ci[0] > 0) else "not rejected")
+        out.append(f"- **H5 base rate (always-YES control has zero mean return):** {verdict}; "
+                   f"mean {_fmt(s0.get('mean_return'))}, CI [{_fmt(ci[0])}, {_fmt(ci[1])}], n={s0.get('n')}.")
+    return out
+
+
 def run_analysis(root: str = ".") -> dict:
     result = {"generated_at": utc_now_iso(), "prereg": PREREG_PATH,
               "base_rates_traded": base_rates(root),
@@ -496,20 +537,20 @@ def render_report(result: dict) -> str:
         seq = ", ".join(_fmt(x) for x in m["test_mean_by_k"])
         add(f"- {s}: [{seq}] · non-decreasing: **{m['non_decreasing']}**")
     add("")
-    add("## 6. Hypotheses status")
+    add("## 6. Hypotheses status (computed from the tests above)")
     add("")
-    add("- H1 calibration: see bins flags in §2.")
-    add("- H2 longshot bias: see the longshot band in §2 and S1 rows in §3.")
-    add("- H3 horizon: see §2 horizon table (descriptive).")
-    add("- H4 gate count: see §5.")
-    add("- H5 base rate: see S0 rows in §3 (control).")
+    for line in hypothesis_status(result):
+        add(line)
     add("")
     add("## 7. Limitations (pre-registered, plus data-run notes)")
     add("")
     add("- DEMO venue only; results describe the DEMO book, not production Kalshi.")
-    add("- Fees excluded. Read `break_even_fee_per_contract`, not an assumed fee.")
+    add("- Fees excluded. Read `break_even_fee_per_contract` and `mean_net_per_contract`, not an assumed fee.")
+    add("- `mean_return` is (payout − cost)/cost, which is unbounded for cheap contracts. Cells with a very low entry cost (no price floor below k=3) can show very large ratios (e.g. the S3 TRAIN cell). Compare cells on net per contract and drawdown too.")
     add("- Candle granularity differs by market life (1-minute vs 60-minute); see `candle_period_min` in the entries file.")
-    add("- The sample is checkpointed and capped per run, ordered most recent close first. Early results are not a random sample of all settled markets.")
+    add("- Sampling: v1 (recent-first, archived as run 52245687336) then v2 (volume-first, addendum). The universe pools both; §1 reports the split by sampler version. A v2 result describes the high-volume segment, not thin markets.")
+    add("- The snapshot keeps traded rows only; untraded markets are counted in the run log (`run_listed_*`), not in these tables.")
+    add("- Listing caps (1,000 market pages and 1,000 event pages) may still truncate the listing. The flags are in the run log.")
     add("- Zero-volume markets are not candle-sampled (they have no quotes and would be excluded at the entry rule anyway).")
     add("- No strategy in this file is a recommendation. Results are research evidence only.")
     add("")
