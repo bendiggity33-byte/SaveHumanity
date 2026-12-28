@@ -56,6 +56,7 @@ No canonical `savehumanity/*.py`, `data/`, `reports/`, `docs/`, workflows, `file
 - [Disposable-copy acceptance evidence](reports/DISPOSABLE_COPY_ACCEPTANCE__sh-60be4fd6__c17d190b5fda4a4b.json)
 - [Proposed registry entries (not applied)](reports/REGISTRY_INTEGRATION_PROPOSAL__sh-60be4fd6__7fed137c80689de5.json)
 - [Independent read-only verification (28 checks)](reports/INDEPENDENT_VERIFICATION__sh-60be4fd6__78a3171bce863f0c.json)
+- [REJECT-signal review (37 rows; no confirmed defect)](reports/REJECT_REVIEW__sh-60be4fd6__2af54e8789c3017d.md)
 - [Limitations and integration log](LIMITATIONS__sh-60be4fd6.md)
 
 ## Verification

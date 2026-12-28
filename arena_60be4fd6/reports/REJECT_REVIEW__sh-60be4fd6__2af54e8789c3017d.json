@@ -1,0 +1,1566 @@
+{
+  "artifact_type": "reject_signal_review_no_defect_confirmed",
+  "defects": [],
+  "generated_at": "2026-12-28T05:41:15.767235Z",
+  "limitations": [
+    "This is an offline review of a historical snapshot, not an exchange or official-source verification.",
+    "No rows were changed, no orders were placed, and no live state was accessed."
+  ],
+  "method": "Independent read-only SQLite review of signals, validation_gates, markets, and games; canonical gate-key/profile definitions read without invoking the audit analyzer. No writes or API calls.",
+  "open_questions": [
+    "Which RISK_LIMITS subcondition failed for the 12 demo market-slate rows? Preserve explicit authentication, execution-readiness, cap, and duplicate-order evidence before interpreting them as strategy-quality rejections.",
+    "Can the synthetic rows be excluded from live execution/performance aggregates while retaining them as labeled training/rejection history?"
+  ],
+  "reason_mismatches": [],
+  "review_conclusion": "All 37 selected rows have a complete canonical ten-gate profile, 8 passing gates, and a failed hard gate. Their stored decision reasons match the stored gate counts, hard-gate result, and failed-gate sets. No gate-decision inconsistency is confirmed.",
+  "review_notes": [
+    "A REJECT with 8/10 passing gates is not automatically inconsistent: every selected row also fails a hard gate, so it does not satisfy the canonical BET execution policy.",
+    "The 25 synthetic sports rows are seeded fixtures and fail PROVENANCE by design; they are not evidence of live demo execution or profitability.",
+    "The 12 kalshi_demo market-slate rows fail RISK_LIMITS. The stored gate detail is the generic risk-rule description and does not identify the failing subcondition (authentication, execution readiness, daily cap, or duplicate order)."
+  ],
+  "review_status": "completed_no_gate_decision_defect_confirmed",
+  "rows": [
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 3,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 5,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "|pA-pB| <= 0.15",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1633"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 7,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEED-HARLAK-HAR"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 11,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 13,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "|pA-pB| <= 0.15",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1633"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 15,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEED-HARLAK-HAR"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 19,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 21,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "|pA-pB| <= 0.15",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1633"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 23,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEED-HARLAK-HAR"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 27,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 29,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "|pA-pB| <= 0.15",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1633"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 31,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEED-HARLAK-HAR"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 35,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 37,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "|pA-pB| <= 0.15",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1633"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 39,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEED-HARLAK-HAR"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; 1 + floor(0.237*20) - floor(0.108*10) = 4, clamped [0,5]; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 43,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; 1 + floor(0.519*20) - floor(0.108*10) = 10, clamped [0,5]; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 45,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; 1 + floor(0.145*20) - floor(0.163*10) = 2, clamped [0,5]; kelly=0.129. ",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "|pA-pB| <= 0.15",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1633"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 47,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEED-HARLAK-HAR"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.1036/contract edge_pct=0.237 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.247; kelly=0.247. prop Alex Fiction 2 edge_z=0.32 sim_mean=24.3 line=22.0",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 51,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.2473/contract edge_pct=0.519 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.540; kelly=0.540. prop Casey Armchair 26 edge_z=0.77 sim_mean=29.9 line=24.0 Kelly cross-check 0.540 > 0.35 would size up, but the standardized 1-unit cap binds by design (Kelly never sizes).",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 53,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); hard_ok=False; failed: PROVENANCE, AGREEMENT; EV=$0.051/contract; tier=Low Low tier: disagreement=0.1633 EV=$0.0508/contract edge_pct=0.145 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.129; kelly=0.129. ",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "|pA-pB| <= 0.15",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1633"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 55,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEED-HARLAK-HAR"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.1036/contract edge_pct=0.237 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.247; kelly=0.247. prop Alex Fiction 2 side=over edge_z=0.32 sim_mean=24.3 line=22.0; market source is 'SEED_SYNTHETIC', not kalshi_demo; market has no matching hashed Kalshi demo batch ingestion",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 59,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.2473/contract edge_pct=0.519 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.540; kelly=0.540. prop Casey Armchair 26 side=over edge_z=0.77 sim_mean=29.9 line=24.0; market source is 'SEED_SYNTHETIC', not kalshi_demo; market has no matching hashed Kalshi demo batch ingestion Kelly cross-check 0.540 > 0.35 would size up, but the standardized 1-unit cap binds by design (Kelly never sizes).",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 61,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.104/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.1036/contract edge_pct=0.237 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.247; kelly=0.247. prop Alex Fiction 2 side=over edge_z=0.32 sim_mean=24.3 line=22.0; market source is 'SEED_SYNTHETIC', not kalshi_demo; market has no matching hashed Kalshi demo batch ingestion",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 75,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP002-PROP"
+    },
+    {
+      "classification": "synthetic provenance hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: PROVENANCE, LIQUIDITY; EV=$0.247/contract; tier=Low Low tier: disagreement=0.1082 EV=$0.2473/contract edge_pct=0.519 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.540; kelly=0.540. prop Casey Armchair 26 side=over edge_z=0.77 sim_mean=29.9 line=24.0; market source is 'SEED_SYNTHETIC', not kalshi_demo; market has no matching hashed Kalshi demo batch ingestion Kelly cross-check 0.540 > 0.35 would size up, but the standardized 1-unit cap binds by design (Kelly never sizes).",
+      "failed_gate_details": [
+        {
+          "detail": "official source_url + payload sha256 on file; synthetic seed fails bets by design",
+          "gate_key": "provenance",
+          "gate_name": "PROVENANCE",
+          "passed": 0,
+          "value": "False"
+        },
+        {
+          "detail": "spread<=$0.06 and OI>=50",
+          "gate_key": "liquidity",
+          "gate_name": "LIQUIDITY",
+          "passed": 0,
+          "value": "spread=0.06000000000000005 OI=120"
+        }
+      ],
+      "failed_gates": [
+        "liquidity",
+        "provenance"
+      ],
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "game_source": "SEED_SYNTHETIC",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "provenance"
+      ],
+      "market_source": "SEED_SYNTHETIC",
+      "profile": "sports",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 77,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "structure_complete": true,
+      "ticker": "KXNRA-SEEDP026-PROP"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: EDGE_EV, RISK_LIMITS; EV=$-0.053/contract at ask $0.43; tier=None EV=$-0.0526 <= 0 after fees; no stake; kelly=0.000; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 350078s",
+      "failed_gate_details": [
+        {
+          "detail": "EV/contract must be >= $0.03 after fees",
+          "gate_key": "edge_ev",
+          "gate_name": "EDGE_EV",
+          "passed": 0,
+          "value": "-0.0526"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.0 used_today=1.25 dup=False execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "edge_ev",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 98,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: EDGE_EV, RISK_LIMITS; EV=$-0.057/contract at ask $0.62; tier=None EV=$-0.0565 <= 0 after fees; no stake; kelly=0.000; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 350078s",
+      "failed_gate_details": [
+        {
+          "detail": "EV/contract must be >= $0.03 after fees",
+          "gate_key": "edge_ev",
+          "gate_name": "EDGE_EV",
+          "passed": 0,
+          "value": "-0.0565"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.0 used_today=1.25 dup=False execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "edge_ev",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 99,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: EDGE_EV, RISK_LIMITS; EV=$-0.072/contract at ask $0.58; tier=None EV=$-0.0720 <= 0 after fees; no stake; kelly=0.000; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 441878s",
+      "failed_gate_details": [
+        {
+          "detail": "EV/contract must be >= $0.03 after fees",
+          "gate_key": "edge_ev",
+          "gate_name": "EDGE_EV",
+          "passed": 0,
+          "value": "-0.072"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.0 used_today=2.25 dup=False execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "edge_ev",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 109,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: AGREEMENT, RISK_LIMITS; EV=$0.148/contract at ask $0.25; tier=Low Low tier: disagreement=0.3426 EV=$0.1482/contract edge_pct=0.645 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.215; kelly=0.215; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 242523s",
+      "failed_gate_details": [
+        {
+          "detail": "|p_MC - p_market_complement| <= 0.15 (headline confidence)",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.3426"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.25 used_today=2.5 dup=True execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 137,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: AGREEMENT, RISK_LIMITS; EV=$0.068/contract at ask $0.35; tier=Low Low tier: disagreement=0.1871 EV=$0.0676/contract edge_pct=0.239 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.128; kelly=0.128; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 217323s",
+      "failed_gate_details": [
+        {
+          "detail": "|p_MC - p_market_complement| <= 0.15 (headline confidence)",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.1871"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.25 used_today=2.5 dup=True execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 138,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: EDGE_EV, RISK_LIMITS; EV=$-0.085/contract at ask $0.60; tier=None EV=$-0.0850 <= 0 after fees; no stake; kelly=0.000; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 229923s",
+      "failed_gate_details": [
+        {
+          "detail": "EV/contract must be >= $0.03 after fees",
+          "gate_key": "edge_ev",
+          "gate_name": "EDGE_EV",
+          "passed": 0,
+          "value": "-0.085"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.0 used_today=2.5 dup=False execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "edge_ev",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 141,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC26TORORL-ORL"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: EDGE_EV, RISK_LIMITS; EV=$-0.053/contract at ask $0.41; tier=None EV=$-0.0535 <= 0 after fees; no stake; kelly=0.000; MC n=20000 stderr=0.0034; neutral-venue slate (HCA=0); ratings verified; closes in 233523s",
+      "failed_gate_details": [
+        {
+          "detail": "EV/contract must be >= $0.03 after fees",
+          "gate_key": "edge_ev",
+          "gate_name": "EDGE_EV",
+          "passed": 0,
+          "value": "-0.0535"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.0 used_today=2.5 dup=False execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "edge_ev",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 143,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC26DETCHI-CHI"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: EDGE_EV, RISK_LIMITS; EV=$-0.051/contract at ask $0.63; tier=None EV=$-0.0513 <= 0 after fees; no stake; kelly=0.000; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 323522s",
+      "failed_gate_details": [
+        {
+          "detail": "EV/contract must be >= $0.03 after fees",
+          "gate_key": "edge_ev",
+          "gate_name": "EDGE_EV",
+          "passed": 0,
+          "value": "-0.0513"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.0 used_today=2.5 dup=False execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "edge_ev",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 149,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: AGREEMENT, RISK_LIMITS; EV=$0.078/contract at ask $0.29; tier=Low Low tier: disagreement=0.2641 EV=$0.0776/contract edge_pct=0.317 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.130; kelly=0.130; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 323522s",
+      "failed_gate_details": [
+        {
+          "detail": "|p_MC - p_market_complement| <= 0.15 (headline confidence)",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.2641"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.25 used_today=2.5 dup=True execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 151,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: AGREEMENT, RISK_LIMITS; EV=$0.094/contract at ask $0.30; tier=Low Low tier: disagreement=0.2380 EV=$0.0943/contract edge_pct=0.363 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.156; kelly=0.156; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 312722s",
+      "failed_gate_details": [
+        {
+          "detail": "|p_MC - p_market_complement| <= 0.15 (headline confidence)",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.238"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.25 used_today=2.5 dup=True execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 153,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: EDGE_EV, RISK_LIMITS; EV=$-0.077/contract at ask $0.60; tier=None EV=$-0.0767 <= 0 after fees; no stake; kelly=0.000; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 415322s",
+      "failed_gate_details": [
+        {
+          "detail": "EV/contract must be >= $0.03 after fees",
+          "gate_key": "edge_ev",
+          "gate_name": "EDGE_EV",
+          "passed": 0,
+          "value": "-0.0767"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.0 used_today=2.5 dup=False execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "edge_ev",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 159,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
+    },
+    {
+      "classification": "demo market-slate risk-limit hard-gate rejection",
+      "decision_reason": "8/10 gates (80%); complete; hard_ok=False; failed: AGREEMENT, RISK_LIMITS; EV=$0.080/contract at ask $0.25; tier=Low Low tier: disagreement=0.2272 EV=$0.0804/contract edge_pct=0.374 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.125; kelly=0.125; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 406322s",
+      "failed_gate_details": [
+        {
+          "detail": "|p_MC - p_market_complement| <= 0.15 (headline confidence)",
+          "gate_key": "agreement",
+          "gate_name": "AGREEMENT",
+          "passed": 0,
+          "value": "0.2272"
+        },
+        {
+          "detail": "authenticated demo-only execution; 1-unit ladder; daily cap; idempotent client_order_id",
+          "gate_key": "risk_limits",
+          "gate_name": "RISK_LIMITS",
+          "passed": 0,
+          "value": "units=0.25 used_today=2.5 dup=True execution_ready=True"
+        }
+      ],
+      "failed_gates": [
+        "agreement",
+        "risk_limits"
+      ],
+      "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+      "game_source": "kalshi_demo_event_ticker",
+      "game_status": "scheduled",
+      "game_verified": 0,
+      "gate_rows": 10,
+      "gates_passed": 8,
+      "hard_failed_gates": [
+        "risk_limits"
+      ],
+      "market_source": "kalshi_demo",
+      "profile": "market_slate",
+      "reason_matches_stored_gates": true,
+      "side": "yes",
+      "signal_id": 160,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "structure_complete": true,
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE"
+    }
+  ],
+  "selection": "Stored decision=REJECT and at least 8 of the stored validation_gates rows have passed=1.",
+  "session_id": "arena/60be4fd6-savehumanity",
+  "source": {
+    "path": "data/savehumanity.db",
+    "read_only": true,
+    "sha256_after": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc",
+    "sha256_before": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc"
+  },
+  "summary": {
+    "complete_ten_gate_profiles": 37,
+    "confirmed_gate_decision_defects": 0,
+    "demo_market_slate_risk_limit_rejections": 12,
+    "hard_failure_counts": {
+      "provenance": 25,
+      "risk_limits": 12
+    },
+    "profile_counts": {
+      "market_slate": 12,
+      "sports": 25
+    },
+    "reason_matches_stored_gates": 37,
+    "reviewed_reject_signals_with_at_least_8_passes": 37,
+    "synthetic_provenance_rejections": 25,
+    "with_failed_hard_gate": 37
+  }
+}
