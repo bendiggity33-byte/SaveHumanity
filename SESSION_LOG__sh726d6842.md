@@ -33,3 +33,8 @@ Tests: `tests/test_kalshi4_726d6842.py` (11 tests: fees, ticker parsing, dual-so
 1. `gh run view <v4-run-id>` — confirm auth + collect records; pull branch (bot commit) for fresh `data/kalshi4_726d6842__live.jsonl`.
 2. Merge canonical bot data files from main if run 52244239988 lands (latest_state/resolutions/finals), rerun `python -m savehumanity.kalshi4_726d6842 --analyze`.
 3. Next research increments: CF ablation rerun as resolutions accrue toward n≥30/k; tick-jump study on BTC 15m resolutions (200 stored) once ticks for those tickers exist; weather tick-format alignment (KXRAIN-…-BOS vs KXRAINPHILM-…); per-row team_stats provenance (L26); canonical integration of dual-source settler (proposed, needs owner review + #88 persistence).
+
+## Addendum (post-push checks, fresh main artifacts)
+- Fresh-DB tick coverage for its 600 resolutions: only 3 tick rows / 2 tickers → tick-jump study cannot yet expand to the settled-history universe (collector stores outcomes without ticks). Flagged here; canonical collector owner should persist ticks for settled tickers.
+- Main's weather snapshot files (Actions-appended) are healthier than this branch's copies: forecasts 24 ok-with-periods / 32 rows, observations 25 ok / 33 rows (first real forecasts retrieved 2026-12-26T06:38Z). Canonical DB weather_revisions/actuals remain seed-only — file-to-DB ingestion is the gap, not collection.
+- v4 workflow YAML validated locally (dispatch still requires landing on main).
