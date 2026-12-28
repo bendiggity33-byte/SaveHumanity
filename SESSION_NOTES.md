@@ -1,5 +1,16 @@
 # SESSION NOTES (manual, append-only)
 
+## Session arena/ead47092-savehumanity — ESPN window fix for #97 (2026-12-28)
+
+- Claim: comment on [#97](https://github.com/bendiggity33-byte/SaveHumanity/issues/97) (sub-scope only; the Tier-A/Tier-B provenance decision stays with the owner).
+- **Finding (verified on a GitHub Actions runner, run 52243701518):** ESPN `scoreboard?dates=YYYYMMDD-YYYYMMDD` returns HTTP 400 for NBA and NFL at every limit tested (none, 50, 100, 300, 500, and a week-long range). The single-day form `dates=YYYYMMDD` returns 200. Matrix: [`data/espn_window_probe__sh97.json`](./data/espn_window_probe__sh97.json).
+- **Fix:** `savehumanity/collectors.py::espn_scoreboard_window()` builds multi-day windows from single-day requests. It fails soft per day, keeps per-day provenance, dedupes events by id, and caps at 31 days with a `truncated` flag. The source probe no longer uses the range form.
+- **Live verification of the production helper:** [`data/espn_window_live__sh97.json`](./data/espn_window_live__sh97.json). NBA 4/4 days OK (36 unique events), NFL 4/4 days OK (15 unique events), with no errors.
+- Tests: `tests/test_espn_window_collector__sh97.py` (6, offline) and `tests/test_espn_window_probe__sh97.py` (guards: allow-listed ESPN scoreboard hosts only, no credentials or order endpoints in the probe). Full suite green.
+- Workflow: [`.github/workflows/espn-window-probe__sh97.yml`](./.github/workflows/espn-window-probe__sh97.yml). It needs no secrets, runs on push to this branch (path-filtered) and on manual dispatch, and commits results with `[skip ci]`.
+- **Not done here (by design):** no Kalshi calls, no orders, no strategy changes, no change to `PROVENANCE`. The Tier-B provenance policy stays an owner decision on #97. Sandbox egress blocks ESPN and Kalshi, so all live checks ran on Actions.
+- Open limitation: the `nba_official_injury` 403 and the `stats.nba.com` ReadTimeout from the source probe are unchanged; they belong to other claims (#105, #134, #165).
+
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
