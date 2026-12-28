@@ -1,5 +1,5 @@
 {
-  "file_count": 101,
+  "file_count": 103,
   "files": {
     ".github/workflows/kalshi-demo-auth-check.yml": {
       "bytes": 3300,
@@ -137,6 +137,14 @@
       "bytes": 85708,
       "uid": "b000fa4bd17ded69"
     },
+    "data/injuries/injury-report.2026-12-28_01_45AM.2725dff259dfd973.meta.json": {
+      "bytes": 426,
+      "uid": "c3787db4ad2fe701"
+    },
+    "data/injuries/injury-report.2026-12-28_01_45AM.2725dff259dfd973.pdf": {
+      "bytes": 85811,
+      "uid": "2725dff259dfd973"
+    },
     "data/injuries/injury-report.2026-12-28_12_15AM.35cec87a0128ee17.meta.json": {
       "bytes": 426,
       "uid": "271c1e509ce8befa"
@@ -146,16 +154,16 @@
       "uid": "35cec87a0128ee17"
     },
     "data/journal_export.jsonl": {
-      "bytes": 13782193,
-      "uid": "3521d5eebacf7e38"
+      "bytes": 14212416,
+      "uid": "8514be1f6e8cbc56"
     },
     "data/kalshi_watchlist.json": {
       "bytes": 2090,
       "uid": "0dd90894cfe0f3dc"
     },
     "data/ledger/sealed_ledger.jsonl": {
-      "bytes": 1824232,
-      "uid": "453511d6e6afb38d"
+      "bytes": 1869074,
+      "uid": "00ef25f29f081486"
     },
     "data/live/espn_finals.jsonl": {
       "bytes": 11636,
@@ -171,7 +179,7 @@
     },
     "data/live/refresh_result.json": {
       "bytes": 709,
-      "uid": "481209ae8d29864c"
+      "uid": "201a24c5005332a5"
     },
     "data/live/scheduleLeagueV2.02b71a008b8b1363.json": {
       "bytes": 4572041,
@@ -190,12 +198,12 @@
       "uid": "1d2777ac57850444"
     },
     "data/live/weather_revisions.jsonl": {
-      "bytes": 23800,
-      "uid": "5d11caad55d88eb8"
+      "bytes": 24752,
+      "uid": "934df5ae2f84b4c2"
     },
     "data/live_enrichment_result.json": {
       "bytes": 290,
-      "uid": "4cf871e3e25574dc"
+      "uid": "8911976976af2f35"
     },
     "data/preregistrations/STRAT-FULLGAME-SIM.v1.2c55772e85ac01ac.json": {
       "bytes": 1570,
@@ -218,8 +226,8 @@
       "uid": "078c1e81e9e2f2e2"
     },
     "data/price_ticks.jsonl": {
-      "bytes": 303154,
-      "uid": "deefd14937433c47"
+      "bytes": 334855,
+      "uid": "bb2fbfb32cfc5d68"
     },
     "docs/FILE_IDENTIFIERS.md": {
       "bytes": 2056,
@@ -238,16 +246,16 @@
       "uid": "412300ca6c2c6a0a"
     },
     "docs/SUGGESTIONS_AND_CHANGES.md": {
-      "bytes": 9646,
-      "uid": "783dbcbd5b738939"
+      "bytes": 9892,
+      "uid": "67cad6265d464877"
     },
     "reports/LATEST.txt": {
       "bytes": 57,
-      "uid": "0b70d97d01ab9aa3"
+      "uid": "a12a978000b96b7c"
     },
-    "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.49fb80125a89b1f8.md": {
-      "bytes": 5864107,
-      "uid": "49fb80125a89b1f8"
+    "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH.b47b932b42008301.md": {
+      "bytes": 6017186,
+      "uid": "b47b932b42008301"
     },
     "requirements.txt": {
       "bytes": 308,
@@ -347,11 +355,11 @@
     },
     "site/bet.html": {
       "bytes": 1903,
-      "uid": "d6419a666e36add7"
+      "uid": "da9e1a36f70ff4e3"
     },
     "site/index.html": {
       "bytes": 85066,
-      "uid": "e62642416628dc83"
+      "uid": "7f0aa698c4b25b5b"
     },
     "site/injuries.html": {
       "bytes": 1981,
@@ -359,27 +367,27 @@
     },
     "site/ledger.html": {
       "bytes": 10884,
-      "uid": "2ed1cf17edc90547"
+      "uid": "348de88555ccc371"
     },
     "site/limitations.html": {
       "bytes": 2947,
-      "uid": "ee933e95d4435538"
+      "uid": "2467bcc6cb0c63a2"
     },
     "site/markets.html": {
-      "bytes": 203221,
-      "uid": "2933713897944349"
+      "bytes": 223061,
+      "uid": "8a370a3b4e0b876c"
     },
-    "site/site-state.f9122a8e4da2f6e9.json": {
-      "bytes": 888613,
-      "uid": "f9122a8e4da2f6e9"
+    "site/site-state.0fa552428ef57b6d.json": {
+      "bytes": 963445,
+      "uid": "0fa552428ef57b6d"
     },
     "site/trades.html": {
-      "bytes": 16184,
-      "uid": "90978640a357ff98"
+      "bytes": 16183,
+      "uid": "a33435f19f364eed"
     },
     "site/weather.html": {
-      "bytes": 5924,
-      "uid": "ed1d13f60f201672"
+      "bytes": 5926,
+      "uid": "3b019ff48c269b3b"
     },
     "tests/test_core.py": {
       "bytes": 15390,
