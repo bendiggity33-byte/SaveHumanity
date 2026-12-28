@@ -218,3 +218,55 @@ def test_cli_render_only_is_offline(tmp_path):
 def test_probe_uses_demo_base_url_only():
     with pytest.raises(Exception):
         KalshiClient(base_url="https://api.elections.kalshi.com/trade-api/v2")
+
+
+def test_top_series_counts_open_and_two_sided_per_series():
+    events = [_event("E1", "Climate and Weather", "KXHIGHNY"),
+              _event("E2", "Climate and Weather", "KXRAINNYC")]
+    markets = [
+        _market("A1", "E1", "0.40", "0.45", NOW + 60),
+        _market("A2", "E1", "0.00", "0.00", NOW + 60),   # dead book, same series
+        _market("A3", "E2", "0.30", "0.35", NOW + 60),
+    ]
+    s = probe.build_summary(events, markets, NOW, False, False, {})
+    weather = next(c for c in s["categories"] if c["category"] == "Climate and Weather")
+    top = {t["series"]: t for t in weather["top_series"]}
+    assert top["KXHIGHNY"] == {"series": "KXHIGHNY", "open_markets": 2, "two_sided_markets": 1}
+    assert top["KXRAINNYC"]["two_sided_markets"] == 1
+
+
+def test_totals_split_documented_block_from_rest():
+    events = [_event("E1", "Sports", "KXNBA"), _event("E2", "Crypto", "KXBTCD")]
+    markets = [_market("S1", "E1", "0.40", "0.45", NOW + 60),
+               _market("C1", "E2", "0.30", "0.35", NOW + 60),
+               _market("C2", "E2", "0.00", "0.00", NOW + 60)]
+    t = probe.build_summary(events, markets, NOW, False, False, {})["totals"]
+    assert t["open_markets_all"] == 3 and t["two_sided_all"] == 2
+    assert t["open_markets_documented_block"] == 1 and t["two_sided_documented_block"] == 1
+    assert t["open_markets_not_documented_block"] == 2 and t["two_sided_not_documented_block"] == 1
+
+
+def test_weather_category_keeps_full_series_list():
+    events = [_event("E1", "Climate and Weather", "KXHIGHNY"), _event("E2", "Climate and Weather", "KXRAINNYC"),
+              _event("E3", "Crypto", "KXBTCD")]
+    markets = [_market("A1", "E1", "0.4", "0.5", NOW + 60), _market("A2", "E2", "0.0", "0.0", NOW + 60),
+               _market("C1", "E3", "0.3", "0.4", NOW + 60)]
+    s = probe.build_summary(events, markets, NOW, False, False, {})
+    weather = next(c for c in s["categories"] if c["category"] == "Climate and Weather")
+    crypto = next(c for c in s["categories"] if c["category"] == "Crypto")
+    assert {x["series"] for x in weather["all_series"]} == {"KXHIGHNY", "KXRAINNYC"}
+    assert "all_series" not in crypto
+
+
+def test_science_and_technology_is_inside_the_documented_block():
+    # Kalshi labels the category "Science and Technology"; the 403 text says
+    # "Tech and Science". Both must be treated as the same restricted class.
+    assert probe.is_documented_block("Science and Technology")
+    assert probe.is_documented_block("Tech and Science")
+    assert probe.is_documented_block("Sports")
+    assert not probe.is_documented_block("Crypto")
+    assert not probe.is_documented_block("Climate and Weather")
+    events = [_event("E1", "Science and Technology", "KXAI")]
+    markets = [_market("T1", "E1", "0.3", "0.4", NOW + 60)]
+    t = probe.build_summary(events, markets, NOW, False, False, {})["totals"]
+    assert t["open_markets_documented_block"] == 1
