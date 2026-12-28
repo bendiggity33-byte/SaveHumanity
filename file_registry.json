@@ -544,9 +544,9 @@
   {
    "path": ".github/workflows/strategy_lab_read_only_verification.yml",
    "logical_name": ".github/workflows/strategy_lab_read_only_verification.yml",
-   "sha256": "54d2a787816e5ff5632c4fca1c17972350776f7c022f3194a6461b0047a690e1",
-   "unique_id": "sh-54d2a787816e5ff5",
-   "bytes": 2610
+   "sha256": "9003d39c1d7bc9e21c0a17498ac75f8724e3c2bc477b46d1a3212b4a4a416293",
+   "unique_id": "sh-9003d39c1d7bc9e2",
+   "bytes": 3178
   },
   {
    "bytes": 739,
@@ -563,11 +563,11 @@
    "unique_id": "sh-ffde92cd755c9d59"
   },
   {
-   "bytes": 609,
-   "logical_name": ".gitignore",
    "path": ".gitignore",
-   "sha256": "ef36f8f7d411599a74d741f1866f5707f959208a5c7da1501eb53de95b6f2619",
-   "unique_id": "sh-ef36f8f7d411599a"
+   "logical_name": ".gitignore",
+   "sha256": "67e124e3498ae721ab26764a6c7326c1c90a345bb92d35c301bbbba506e10d04",
+   "unique_id": "sh-67e124e3498ae721",
+   "bytes": 938
   },
   {
    "bytes": 2413,
@@ -10141,9 +10141,9 @@
   {
    "path": "savehumanity/strategy_lab/data.py",
    "logical_name": "savehumanity/strategy_lab/data.py",
-   "sha256": "b3aa82da95439b66b74953d697da259a960a4df89d7d7d8e5e3396d44350600d",
-   "unique_id": "sh-b3aa82da95439b66",
-   "bytes": 19394
+   "sha256": "6088a59ecc5eadaf6f65fe6a060f53df017e4778c190b9fa2999d8a0328a1fce",
+   "unique_id": "sh-6088a59ecc5eadaf",
+   "bytes": 19754
   },
   {
    "path": "savehumanity/strategy_lab/report.py",
@@ -10169,9 +10169,9 @@
   {
    "path": "savehumanity/strategy_lab/verification.py",
    "logical_name": "savehumanity/strategy_lab/verification.py",
-   "sha256": "aa34a30da63b0308b7d8461e7d60c525b687e449e7a815fd57f99d2983dc3589",
-   "unique_id": "sh-aa34a30da63b0308",
-   "bytes": 19361
+   "sha256": "574428d229031ad6658626008ef7f8f96c41f264e766839a31b58b488c03b20b",
+   "unique_id": "sh-574428d229031ad6",
+   "bytes": 27644
   },
   {
    "bytes": 6301,
@@ -14488,9 +14488,9 @@
   {
    "path": "tests/test_strategy_lab.py",
    "logical_name": "tests/test_strategy_lab.py",
-   "sha256": "4f2614c39cdbf3cc7b61ba867190717056d1e020050a828813a8cbc101f37499",
-   "unique_id": "sh-4f2614c39cdbf3cc",
-   "bytes": 15421
+   "sha256": "3e1979036171c63a539cf7acfd2c8f8b733fc2c4c0d937006ff3a17af70bc187",
+   "unique_id": "sh-3e1979036171c63a",
+   "bytes": 19141
   },
   {
    "bytes": 6171,

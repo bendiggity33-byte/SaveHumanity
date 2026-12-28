@@ -1,0 +1,79 @@
+{
+  "counts": {
+    "near_misses": 160506,
+    "positions": 414,
+    "specs": 15
+  },
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+  "generated_at": "2026-12-28T07:13:06.656485Z",
+  "inputs": {
+    "archive": {
+      "counters": {
+        "ambiguous_same_timestamp": 0,
+        "bad_json": 0,
+        "duplicate_rows": 1,
+        "invalid_or_empty_book": 2494,
+        "rows": 478565,
+        "selected_rows": 5290
+      },
+      "path": "data/sh8b3f2a9c_8753329b_time_price__full_archive__50f58bf3d28d.jsonl.gz",
+      "sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce"
+    },
+    "resolutions": {
+      "counters": {
+        "bad_json": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "rows": 58,
+        "unverified": 0
+      },
+      "path": "data/strategy_lab/verified_resolutions.jsonl",
+      "sha256": "f43b58a343e07deb94fe3de6a48e289324d571356f27afaf79e1ed9fbc02cf99"
+    }
+  },
+  "outputs": {
+    "checkpoint": "data/strategy_lab/checkpoint.json",
+    "near_misses": "data/strategy_lab/strategy_lab_near_misses__sh-b8098e45275d31fe.jsonl",
+    "positions": "data/strategy_lab/strategy_lab_positions__sh-3f5f705ae54cf151.jsonl",
+    "report": "reports/STRATEGY_LAB_LEADERBOARD.md",
+    "report_snapshot": "reports/snapshots/STRATEGY_LAB_LEADERBOARD__sh-e523895f6aa5cb5c.md",
+    "run": "data/strategy_lab/strategy_lab_run__sh-05f0c9b5de11de09.json"
+  },
+  "run_id": "514837f7ccb86c4c",
+  "spec_sha256": {
+    "SL-JUMP-MOMENTUM-CORE8-V1": "88e1baea9eeda67aa3c18edfea605d44d62c69b7bf31a66158aac2950005f09c",
+    "SL-JUMP-MOMENTUM-FULL10-V1": "0eed8f2826120beab8a5ed6831e7a4a1c932ac23f743ed11af6e4add6fc0be77",
+    "SL-MARKET-FULL10-V1": "8eb4a625b22b06ef22d2658e9a37f477a583e912f25c7b512725e793f831edfa",
+    "SL-MARKET-HARD4-V1": "c535e4dc347f82f95bad964f63e51e8ef300fb71b82b549bee356be5a6eaa686",
+    "SL-MOMENTUM-BLEND-CORE6-V1": "eb8bac3cd2be1f41672dfbdaac3c1f71f0c8cbbcb6280d9c03b1ebeddb7c491d",
+    "SL-MOMENTUM-BLEND-CORE8-V1": "69601d0cc3d0514ee0090dbd5d79c520d4011d5b7c0a4165da187a2916da816d",
+    "SL-MOMENTUM-BLEND-FULL10-V1": "58161431a4a1e61c3b14d8bfc791e202b1479b5aec24533e961eabec9aae16a8",
+    "SL-MOMENTUM-BLEND-HARD4-V1": "180416d7ea566e57661b88c0168cfcc44c5b360597bf2c214e7ec896c60c5a48",
+    "SL-MOMENTUM-BLEND-NOAGR9-V1": "e2ad32f1ee7f9e572c9530153b3ca58be42144de9d99673dc0734704692727ce",
+    "SL-MOMENTUM-SHORT-CORE8-V1": "51b68a26b36f8ea19e380ee63ac1ef2073591ed0354560318e65cd313feac0f8",
+    "SL-MOMENTUM-SHORT-FULL10-V1": "9d13ca284ef5b0aae7f2b9ad64d61ddd0a71165f517422daf7bd3d7d4f3f510f",
+    "SL-MOMENTUM-SHORT-STRICT10-V1": "a463d13e97ad03d05021c1c320ac373439c7e196a67202b7ad94a3193897085c",
+    "SL-REVERSION-BLEND-CORE8-V1": "d6e3bab1cb663a46004ba6b704859ba3ce979f6251422371356b5ed7b4026c12",
+    "SL-REVERSION-BLEND-FULL10-V1": "3671d74ba9465f78a1d73b11f94f67cbab169db0b9cc8e3dc79fba3b458456a1",
+    "SL-REVERSION-SHORT-FULL10-V1": "759ea3e33bac03403ef9f9f83ef58a80d219279ec19a9dbbc355e39cdd1b5615"
+  },
+  "split": {
+    "development_first_ts": 1798250393.166676,
+    "development_last_ts": 1798407771.654536,
+    "development_markets": 40,
+    "holdout_first_ts": 1798413559.929177,
+    "holdout_last_ts": 1798425153.52797,
+    "holdout_markets": 18,
+    "resolution_counters": {
+      "bad_json": 0,
+      "duplicates": 0,
+      "invalid": 0,
+      "rows": 58,
+      "unverified": 0
+    },
+    "resolved_markets": 58,
+    "rule": "sort by resolution detected_at; first 70% development, remaining chronological holdout",
+    "split_index": 40
+  },
+  "status": "complete_read_only_paper"
+}

@@ -235,7 +235,14 @@ def load_resolutions(path: str | Path) -> tuple[dict[str, Resolution], dict[str,
                     or not source.startswith("kalshi_demo")):
                 counters["invalid"] += 1
                 continue
-            if verification_status not in {"verified", "verified_exchange"} and not exchange_verified:
+            verification = raw.get("verification")
+            verified_with_evidence = (
+                verification_status in {"verified", "verified_exchange"}
+                and isinstance(verification, dict)
+                and str(verification.get("source_url") or "").startswith("https://")
+                and parse_timestamp(verification.get("verified_at")) is not None
+            )
+            if not verified_with_evidence and not exchange_verified:
                 counters["unverified"] += 1
                 continue
             if exchange_verified and not verification_status:

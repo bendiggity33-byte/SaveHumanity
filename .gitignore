@@ -29,3 +29,9 @@ track-summary.json
 ledger-verify.json
 .arena-venv/
 venv/
+# Strategy Lab raw feeds and large replay ledgers are retained outside Git;
+# compact verification summaries and the paper report remain reviewable.
+data/strategy_lab/collected_feeds/
+data/strategy_lab/collection_manifest.json
+data/strategy_lab/strategy_lab_near_misses__*.jsonl
+data/strategy_lab/strategy_lab_positions__*.jsonl

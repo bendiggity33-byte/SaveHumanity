@@ -1,0 +1,20 @@
+{
+  "audit": "data/strategy_lab/resolution_audit.jsonl",
+  "finals": {
+    "feed_crosschecked": 37,
+    "feed_only": 0,
+    "feed_records": 23,
+    "independent_web_crosschecked": 14,
+    "independent_web_records": 14,
+    "invalid": 0,
+    "missing_feed": 51,
+    "rows": 74
+  },
+  "input_rows": 372,
+  "policy": "price_usd is never used as a settlement outcome; unverified rows are excluded from replay",
+  "unverified": 314,
+  "verified": 58,
+  "verified_artifact": "data/strategy_lab/verified_resolutions.jsonl",
+  "verified_rows": 58,
+  "verified_sha256": "f43b58a343e07deb94fe3de6a48e289324d571356f27afaf79e1ed9fbc02cf99"
+}

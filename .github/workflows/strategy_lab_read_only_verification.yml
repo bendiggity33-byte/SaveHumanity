@@ -46,17 +46,27 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: strategy-lab-read-only-evidence
-          path: data/strategy_lab
+          path: |
+            data/strategy_lab/**
+            !data/strategy_lab/strategy_lab_near_misses__*.jsonl
+            data/finals/independent_web_finals.json
           if-no-files-found: error
-      # Raw payloads stay in the Actions artifact; Git receives compact,
-      # reviewable verification and replay outputs, never credentials or DBs.
-      - name: Commit compact Strategy Lab outputs
+      # Raw payloads and compact evidence go to Actions; the large near-miss
+      # ledger stays local to avoid an oversized artifact. Git receives only
+      # compact, reviewable verification and replay summaries;
+      # no credentials, database files, or order outputs are committed.
+      - name: Commit compact Strategy Lab outputs (isolated branches only)
+        if: startsWith(github.ref, 'refs/heads/arena/')
         run: |
           git config user.name "strategy-lab-bot[bot]"
           git config user.email "strategy-lab-bot@users.noreply.github.com"
-          git add data/strategy_lab/*.json data/strategy_lab/*.jsonl \
+          git add data/strategy_lab/resolution_audit.jsonl \
+            data/strategy_lab/verified_resolutions.jsonl \
+            data/strategy_lab/resolution_verification_summary.json \
+            data/strategy_lab/checkpoint.json \
+            data/strategy_lab/strategy_lab_run__*.json \
             reports/STRATEGY_LAB_LEADERBOARD.md \
-            reports/snapshots/STRATEGY_LAB_LEADERBOARD__*.md || true
+            reports/snapshots/STRATEGY_LAB_LEADERBOARD__*.md
           if git diff --cached --quiet; then
             echo "No compact Strategy Lab changes"
             exit 0

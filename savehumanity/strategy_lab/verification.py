@@ -135,6 +135,7 @@ def _feed_index(root: Path) -> dict[str, list[dict[str, Any]]]:
                 continue
             record = {
                 "game_id": str(game["game_id"]), "source_url": source_url,
+                "source_kind": "retrieved_schedule_payload",
                 "retrieved_at": payload.get("fetched_at"), "path": path.as_posix(),
                 "date": str(game.get("date") or payload.get("date") or ""),
                 "away_score": scores[0], "home_score": scores[1],
@@ -168,8 +169,11 @@ def _same_abbr(league: str, left: str, right: str) -> bool:
 
 def _load_finals(root: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
     path = root / "data" / "finals" / "official_finals_feed.csv"
-    counters = {"rows": 0, "invalid": 0, "feed_crosschecked": 0, "missing_feed": 0, "feed_only": 0}
+    counters = {"rows": 0, "invalid": 0, "feed_crosschecked": 0, "missing_feed": 0,
+                "feed_only": 0, "feed_records": 0, "independent_web_records": 0,
+                "independent_web_crosschecked": 0}
     feeds = _feed_index(root)
+    counters["feed_records"] = sum(len(matches) for matches in feeds.values())
     by_id: dict[str, dict[str, Any]] = {}
     invalid_ids: set[str] = set()
     if path.exists():
@@ -189,6 +193,8 @@ def _load_finals(root: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
                 matching_feeds = feeds.get(game_id, [])
                 if matching_feeds and any(
                     f["away_score"] != scores[0] or f["home_score"] != scores[1]
+                    or f["away_periods"] != (_periods(row.get("away_period_scores")) or [])
+                    or f["home_periods"] != (_periods(row.get("home_period_scores")) or [])
                     or not _same_abbr(league, f["away_abbr"], row.get("away_abbr") or "")
                     or not _same_abbr(league, f["home_abbr"], row.get("home_abbr") or "")
                     for f in matching_feeds
@@ -214,12 +220,136 @@ def _load_finals(root: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
                     "source": row.get("source") or "stored public final feed",
                     "feed_crosschecked": bool(feed),
                 }
+    # An externally cross-checked public final can supplement the CSV.  These
+    # records contain no claim of raw API retrieval; their exact source URLs,
+    # timestamps, and period scores are reviewed separately.  Conflicting
+    # stored final observations are rejected, never silently selected.
+    independent_path = root / "data" / "finals" / "independent_web_finals.json"
+    independent: dict[str, list[dict[str, Any]]] = {}
+    if independent_path.exists():
+        try:
+            payload = json.loads(independent_path.read_text(encoding="utf-8"))
+            records = payload.get("records", []) if isinstance(payload, dict) else payload
+            if not isinstance(records, list):
+                raise ValueError("records must be a list")
+            for record in records:
+                if not isinstance(record, dict) or not record.get("game_id"):
+                    counters["invalid"] += 1
+                    continue
+                game_id = str(record["game_id"])
+                league = str(record.get("league") or "")
+                away_abbr = str(record.get("away_abbr") or "")
+                home_abbr = str(record.get("home_abbr") or "")
+                source_url = str(record.get("source_url") or "")
+                retrieved_at = record.get("retrieved_at")
+                completed = record.get("completed")
+                scores = _valid_scores(record.get("away_score"), record.get("home_score"),
+                                       record.get("away_period_scores"),
+                                       record.get("home_period_scores"))
+                if (scores is None or _league_from_source(source_url) not in {None, league}
+                        or not source_url.startswith("https://") or not retrieved_at
+                        or completed is not True or not record.get("date")):
+                    counters["invalid"] += 1
+                    invalid_ids.add(game_id)
+                    continue
+                independent.setdefault(game_id, []).append({
+                    "game_id": game_id, "league": league, "date": str(record["date"]),
+                    "away_abbr": away_abbr, "home_abbr": home_abbr,
+                    "away_score": scores[0], "home_score": scores[1],
+                    "away_periods": _periods(record.get("away_period_scores")) or [],
+                    "home_periods": _periods(record.get("home_period_scores")) or [],
+                    "source_url": source_url, "retrieved_at": retrieved_at,
+                    "source_kind": "independent_public_web_final",
+                    "verification_method": record.get("verification_method") or "public final score table",
+                })
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            counters["invalid"] += 1
+            counters["independent_web_error"] = str(exc)
+    counters["independent_web_records"] = sum(len(records) for records in independent.values())
+    for game_id in set(feeds) | set(independent):
+        candidates = feeds.get(game_id, []) + independent.get(game_id, [])
+        if game_id in by_id:
+            # Cross-check an existing CSV observation against every available
+            # independent final, including period scores and team aliases.
+            existing = by_id[game_id]
+            conflicts = [c for c in candidates
+                         if c["away_score"] != existing["away_score"]
+                         or c["home_score"] != existing["home_score"]
+                         or c["away_periods"] != existing["away_periods"]
+                         or c["home_periods"] != existing["home_periods"]
+                         or not _same_abbr(existing["league"], c["away_abbr"], existing["away_abbr"])
+                         or not _same_abbr(existing["league"], c["home_abbr"], existing["home_abbr"])]
+            if conflicts:
+                invalid_ids.add(game_id)
+                by_id.pop(game_id, None)
+                counters["invalid"] += len(conflicts)
+                continue
+            existing["source_kind"] = (
+                "stored_public_final_with_feed_crosscheck" if existing.get("feed_crosschecked")
+                else "stored_public_final"
+            )
+            if independent.get(game_id):
+                web = independent[game_id][-1]
+                existing["source_kind"] = "stored_public_final_with_independent_web_crosscheck"
+                existing["independent_crosschecked"] = True
+                existing["independent_source_url"] = web["source_url"]
+                existing["independent_retrieved_at"] = web["retrieved_at"]
+                # Supply provenance from the independently observed public
+                # final; never infer it from the exchange row or polling price.
+                existing["source_url"] = existing["source_url"] or web["source_url"]
+                existing["retrieved_at"] = existing["retrieved_at"] or web["retrieved_at"]
+                existing["verified_at"] = existing["verified_at"] or web["retrieved_at"]
+                existing["verification_method"] = web.get("verification_method", "public final score table")
+                counters["feed_crosschecked"] += 1
+                counters["independent_web_crosschecked"] += 1
+            continue
+        if game_id in invalid_ids or not candidates:
+            continue
+        first = candidates[0]
+        if any(c["away_score"] != first["away_score"] or c["home_score"] != first["home_score"]
+               or c["away_periods"] != first["away_periods"] or c["home_periods"] != first["home_periods"]
+               or not _same_abbr(first["league"], c["away_abbr"], first["away_abbr"])
+               or not _same_abbr(first["league"], c["home_abbr"], first["home_abbr"])
+               for c in candidates[1:]):
+            counters["invalid"] += len(candidates)
+            invalid_ids.add(game_id)
+            continue
+        league = first.get("league") or _league_from_source(first["source_url"])
+        if league not in LEAGUE_PREFIXES.values() or not first.get("date") or not first.get("retrieved_at"):
+            continue
+        feed = next((f for f in feeds.get(game_id, []) if f["retrieved_at"]), None)
+        source = next((r for r in independent.get(game_id, []) if r["retrieved_at"]), first)
+        by_id[game_id] = {
+            "game_id": game_id, "league": league, "date": first["date"],
+            "away_abbr": first["away_abbr"], "home_abbr": first["home_abbr"],
+            "away_score": first["away_score"], "home_score": first["home_score"],
+            "away_periods": first["away_periods"], "home_periods": first["home_periods"],
+            "source_url": first["source_url"], "retrieved_at": first["retrieved_at"],
+            "verified_at": first["retrieved_at"],
+            "source": "independent public final web record",
+            "source_kind": ("independent_public_web_final" if independent.get(game_id)
+                            else first.get("source_kind", "retrieved_schedule_payload")),
+            "verification_method": source.get("verification_method", "public final score table"),
+            "feed_crosschecked": bool(feed),
+            "independent_crosschecked": bool(independent.get(game_id)),
+            "independent_source_url": source["source_url"],
+            "independent_retrieved_at": source["retrieved_at"],
+        }
+        counters["feed_only"] += 1
+        if independent.get(game_id):
+            counters["independent_web_crosschecked"] += 1
+
     # A freshly retrieved feed can verify a final even when the old CSV does
     # not contain that game.  Conflicting feed versions are fail-closed.
     for game_id, matching in feeds.items():
         if game_id in by_id or game_id in invalid_ids:
             continue
-        if any(f["away_score"] != matching[0]["away_score"] or f["home_score"] != matching[0]["home_score"]
+        if any(f["away_score"] != matching[0]["away_score"]
+               or f["home_score"] != matching[0]["home_score"]
+               or f["away_periods"] != matching[0]["away_periods"]
+               or f["home_periods"] != matching[0]["home_periods"]
+               or not _same_abbr(_league_from_source(f["source_url"]) or "", f["away_abbr"], matching[0]["away_abbr"])
+               or not _same_abbr(_league_from_source(f["source_url"]) or "", f["home_abbr"], matching[0]["home_abbr"])
                for f in matching[1:]):
             counters["invalid"] += 1
             invalid_ids.add(game_id)
@@ -317,7 +447,6 @@ def verify_resolutions(root: str | Path, rows: Iterable[dict[str, Any]]) -> tupl
     counts: dict[str, int] = {}
     for original in rows:
         row = dict(original)
-        original_verification_status = str(row.get("verification_status") or "").lower()
         ticker = str(row.get("ticker") or "")
         status = str(row.get("status") or "").lower()
         result = str(row.get("result") or row.get("resolved_yes_no") or "").lower()
@@ -329,16 +458,6 @@ def verify_resolutions(root: str | Path, rows: Iterable[dict[str, Any]]) -> tupl
             row["verification_reason"] = "invalid_exchange_resolution"
         elif status not in {"finalized", "determined"}:
             row["verification_reason"] = "exchange_status_not_final"
-        elif original_verification_status in VERIFIED_STATUSES and row.get("verification"):
-            # A previously verified artifact can be carried forward only with
-            # its evidence intact; it is not re-verified from the quote.
-            evidence = row["verification"]
-            if not evidence.get("source_url") or not evidence.get("verified_at"):
-                row["verification_status"] = "unverified"
-                row["verification_reason"] = "incomplete_existing_verification"
-            else:
-                row["verification_status"] = str(row["verification_status"]).lower()
-                row["verification_reason"] = "carried_forward_verified"
         elif row.get("settlement_ts") and str(row.get("source_url") or "").startswith("https://"):
             row["verification_status"] = "verified_exchange"
             row["verification"] = {
@@ -360,15 +479,22 @@ def verify_resolutions(root: str | Path, rows: Iterable[dict[str, Any]]) -> tupl
                     "home_score": final["home_score"],
                     "away_period_scores": final["away_periods"], "home_period_scores": final["home_periods"],
                     "period_scores_sum_verified": True, "feed_crosschecked": final["feed_crosschecked"],
+                    "source_kind": final.get("source_kind", "stored_public_final"),
+                    "verification_method": final.get("verification_method", "stored public final crosscheck"),
+                    "independent_crosschecked": final.get("independent_crosschecked", False),
+                    "independent_source_url": final.get("independent_source_url"),
+                    "independent_retrieved_at": final.get("independent_retrieved_at"),
                     "backed_side": final["backed"], "expected_result": result,
                     "note": "ESPN/public final is an independent cross-check, not a league-official feed claim",
                 }
                 row["verification_reason"] = "verified_by_unique_public_final"
         counts[row["verification_status"]] = counts.get(row["verification_status"], 0) + 1
         output.append(row)
+    verified_rows = sum(1 for row in output if row["verification_status"] in VERIFIED_STATUSES)
     summary = {
         "input_rows": len(output), **counts,
-        "verified_rows": sum(1 for row in output if row["verification_status"] in VERIFIED_STATUSES),
+        "verified": verified_rows,
+        "verified_rows": verified_rows,
         "finals": final_counters,
         "policy": "price_usd is never used as a settlement outcome; unverified rows are excluded from replay",
     }
@@ -389,7 +515,12 @@ def prepare_verified_resolutions(root: str | Path, input_path: str | Path,
     write_jsonl(audit_path, audited)
     verified = [row for row in audited if row["verification_status"] in VERIFIED_STATUSES]
     write_jsonl(verified_path, verified)
-    summary.update({"audit": str(audit_path), "verified": str(verified_path),
+    def artifact_name(path: Path) -> str:
+        try:
+            return path.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            return str(path)
+    summary.update({"audit": artifact_name(audit_path), "verified_artifact": artifact_name(verified_path),
                     "verified_sha256": hashlib.sha256(verified_path.read_bytes()).hexdigest()})
     write_json(directory / "resolution_verification_summary.json", summary)
     return summary

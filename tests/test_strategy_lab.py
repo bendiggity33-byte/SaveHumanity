@@ -20,7 +20,7 @@ from savehumanity.strategy_lab.data import (
     make_signals, signals_for_resolution,
 )
 from savehumanity.strategy_lab.runner import run_experiment
-from savehumanity.strategy_lab.verification import verify_resolutions
+from savehumanity.strategy_lab.verification import prepare_verified_resolutions, verify_resolutions
 from savehumanity.strategy_lab.specs import (
     HARD_GATES, StrategySpec, common_thresholds, spec_sha256, v1_specs,
     write_frozen_specs,
@@ -106,6 +106,19 @@ def test_ingest_excludes_empty_books_and_resolution_cutoff(tmp_path):
     signals = signals_for_resolution(_spec(), quotes[ticker], resolution, "NBA")
     assert all(signal.ts < resolution.detected_at for signal in signals)
     assert all(signal.ts != 400 for signal in signals)
+
+
+def test_verified_label_without_evidence_is_not_loaded(tmp_path):
+    ticker = "KXNBAGAME-TEST-NOEVIDENCE"
+    path = tmp_path / "resolutions.jsonl"
+    path.write_text(json.dumps({
+        "ticker": ticker, "detected_at": "1970-01-01T00:06:40Z", "result": "yes",
+        "status": "finalized", "source": "kalshi_demo_poll",
+        "verification_status": "verified",
+    }) + "\n")
+    resolutions, counters = load_resolutions(path)
+    assert resolutions == {}
+    assert counters["unverified"] == 1
 
 
 def test_ambiguous_same_timestamp_quotes_are_not_used(tmp_path):
@@ -222,6 +235,16 @@ def test_unverified_resolution_is_excluded_and_negative_candidates_are_audited(t
     assert len(result["near_misses"]) == 2
 
 
+def test_verifier_rejects_stale_verified_label_without_current_public_final(tmp_path):
+    row = {"ticker": "KXNFLGAME-26DEC27TBATL-TB", "detected_at": "2026-12-28T00:00:00Z",
+           "result": "yes", "status": "finalized", "source": "kalshi_demo_poll",
+           "verification_status": "verified",
+           "verification": {"source_url": "https://example.invalid/stale", "verified_at": "2026-12-28T00:00:00Z"}}
+    audited, _ = verify_resolutions(tmp_path, [row])
+    assert audited[0]["verification_status"] == "unverified"
+    assert audited[0]["verification_reason"] == "no_unique_public_final_match"
+
+
 def test_verifier_requires_unique_consistent_final_and_supports_feed_only(tmp_path):
     root = tmp_path
     finals_dir = root / "data" / "finals"
@@ -257,6 +280,47 @@ def test_verifier_requires_unique_consistent_final_and_supports_feed_only(tmp_pa
     feed_path.write_text(json.dumps(feed))
     audited, _ = verify_resolutions(root, [row])
     assert audited[0]["verification_status"] == "unverified"
+
+
+def test_independent_web_final_supplies_provenance_but_cannot_override_conflict(tmp_path):
+    finals_dir = tmp_path / "data" / "finals"
+    finals_dir.mkdir(parents=True)
+    header = ("game_id,league,date,home_team,home_abbr,away_team,away_abbr,home_score,away_score,"
+              "home_period_scores,away_period_scores,venue,verified_official_final,source,settled_stamp,source_url\n")
+    csv_row = ("g1,NFL,2026-12-27T18:00Z,Atlanta Falcons,ATL,Tampa Bay Buccaneers,TB,9,26,"
+               "3|3|3|0,7|13|3|3,Test Stadium,true,public final,2026-12-28T00:00:00Z,\n")
+    (finals_dir / "official_finals_feed.csv").write_text(header + csv_row)
+    web_record = {"game_id": "g1", "league": "NFL", "date": "2026-12-27",
+                  "away_abbr": "TB", "home_abbr": "ATL", "away_score": 26, "home_score": 9,
+                  "away_period_scores": [7, 13, 3, 3], "home_period_scores": [3, 3, 3, 0],
+                  "completed": True, "source_url": "https://example.invalid/football/nfl/final",
+                  "retrieved_at": "2026-12-28T00:00:00Z", "verification_method": "public final table"}
+    web_path = finals_dir / "independent_web_finals.json"
+    web_path.write_text(json.dumps({"records": [web_record]}))
+    row = {"ticker": "KXNFLGAME-26DEC27TBATL-TB", "detected_at": "2026-12-28T00:00:00Z",
+           "result": "yes", "status": "finalized", "source": "kalshi_demo_poll"}
+    audited, summary = verify_resolutions(tmp_path, [row])
+    assert audited[0]["verification_status"] == "verified"
+    assert audited[0]["verification"]["independent_crosschecked"] is True
+    assert audited[0]["verification"]["source_url"] == web_record["source_url"]
+    assert summary["finals"]["independent_web_records"] == 1
+
+    web_record["away_period_scores"] = [7, 12, 3, 3]
+    web_path.write_text(json.dumps({"records": [web_record]}))
+    audited, _ = verify_resolutions(tmp_path, [row])
+    assert audited[0]["verification_status"] == "unverified"
+
+
+def test_prepare_summary_keeps_counts_and_relative_artifact_paths(tmp_path):
+    source = tmp_path / "input.jsonl"
+    source.write_text(json.dumps({
+        "ticker": "KXRAIN-TEST", "detected_at": "2026-12-28T00:00:00Z", "result": "yes",
+        "status": "finalized", "source": "kalshi_demo_poll",
+    }) + "\n")
+    summary = prepare_verified_resolutions(tmp_path, source)
+    assert summary["verified"] == 0 and summary["verified_rows"] == 0
+    assert summary["audit"] == "data/strategy_lab/resolution_audit.jsonl"
+    assert summary["verified_artifact"] == "data/strategy_lab/verified_resolutions.jsonl"
 
 
 def test_collector_preserves_raw_payload_and_retrieval_envelope(tmp_path, monkeypatch):
