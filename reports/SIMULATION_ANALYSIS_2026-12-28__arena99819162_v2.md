@@ -177,7 +177,12 @@ Injected 12 NCAA Football team stats from web research (2026 season). Ran simula
 
 ---
 
+
+---
+
 ## 8b. NFL Games — Dec 27-28, 2026 (additional findings)
+
+
 
 Injected 19 NFL team stats from web research (2026 season, Week 16). Ran simulations on games with active Kalshi demo markets.
 
@@ -198,6 +203,7 @@ Injected 19 NFL team stats from web research (2026 season, Week 16). Ran simulat
 **Recommendation:** BET DALLAS COWBOYS (HOME) @ $0.28. Despite JAX's superior record (11-4 vs 5-9) and point differential (+9.5 vs -0.6), the market has overpriced JAX as a heavy favorite at $0.73. The model sees value on DAL at home — their poor defense (417 PA) is matched by Jacksonville's strong defense (233 PA), and DAL's high-scoring offense (408 PF) has a chance to exploit JAX's secondary. At $0.28, DAL offers strong value with EV $0.141/contract. Note: this game was played Dec27; market closes Dec30 — check if still tradeable.
 
 ---
+
 
 ## 9. Summary of ALL opportunities (NBA + NFL + NCAAF, Dec 27-29, 2026)
 
