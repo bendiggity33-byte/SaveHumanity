@@ -1,17 +1,17 @@
 {
   "status": "ok",
-  "snapshots": 3573,
-  "connects": 11,
+  "snapshots": 4201,
+  "connects": 9,
   "last_error": "ConnectionClosed: sent 1011 (internal error) keepalive ping timeout; no close frame received",
   "msg_types": {
-    "subscribed": 11,
-    "ticker": 3573
+    "subscribed": 9,
+    "ticker": 4201
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2bbe0-cf61-7d0c-865b-998572bf4bb1\", \"market_ticker\": \"KXDEMOFUTHOURLY-26DEC28H10-UP\", \"price_dollars\": \"0.6200\", \"yes_bid_dollars\": \"0.8900\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"12.00\", \"open_interest_fp\": \"12.00\", \"dollar_volume\": 6, \"dollar_open_interest\": 6, \"yes_bid_size_fp\": \"2.00\", \"yes_ask_size_fp\": \"0.00\", \"last_trade_size_fp\": \"",
-  "markets": 394,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2bc18-45bd-7839-b4c1-5d119ae48d6e\", \"market_ticker\": \"KXRAINSHARD2-26DEC29-WPB\", \"price_dollars\": \"0.4800\", \"yes_bid_dollars\": \"0.4800\", \"yes_ask_dollars\": \"0.5200\", \"volume_fp\": \"296.00\", \"open_interest_fp\": \"104.00\", \"dollar_volume\": 148, \"dollar_open_interest\": 52, \"yes_bid_size_fp\": \"300.00\", \"yes_ask_size_fp\": \"300.00\", \"last_trade_size_fp",
+  "markets": 435,
   "jumps": 234,
-  "ts_utc": "2026-12-28T09:44:03Z"
+  "ts_utc": "2026-12-28T10:42:05Z"
 }
