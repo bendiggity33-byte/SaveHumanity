@@ -1311,3 +1311,46 @@ Integrated end-to-end demo cycle (claim [#255](https://github.com/bendiggity33-b
 - GitHub (branch): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/9531e0ea-savehumanity/savehumanity/cycle__sh9531e0ea.py
 ## Session arena/48710919 addition (2026-12-28)
 Live verification of DEFECT #134 fix (claim [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253)): [`SESSION_LOG__sh48710919.md`](./SESSION_LOG__sh48710919.md) · evidence [`data/probe_injury_resolver__sh48710919.json`](./data/probe_injury_resolver__sh48710919.json) (RESOLVER_OK_REAL_PDF, run 52240000240) · probe [`scripts/probe_injury_resolver__sh48710919.py`](./scripts/probe_injury_resolver__sh48710919.py) · tests [`tests/test_probe_injury__sh48710919.py`](./tests/test_probe_injury__sh48710919.py)
+
+---
+
+## Kalshi 4.0 — unified research engine (session `arena/e666cf7e-savehumanity`, 2026-12-28)
+
+One package (`kalshi40/`) that owns data, execution, events, gates and the
+leaderboard, so every strategy is scored on identical events at executable
+prices. Demo only; no real-money path exists.
+
+| Resource | Link |
+|---|---|
+| Package map & rules | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/README.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/README.md) |
+| **Trade Analysis & Strategy Research (primary)** | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/TRADE_ANALYSIS_KALSHI40.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/TRADE_ANALYSIS_KALSHI40.md) |
+| Data audit | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/DATA_AUDIT_KALSHI40.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/DATA_AUDIT_KALSHI40.md) |
+| Suggestions & improvements | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/SUGGESTIONS_AND_IMPROVEMENTS_KALSHI40.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/SUGGESTIONS_AND_IMPROVEMENTS_KALSHI40.md) |
+| Limitations / flagged for review | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/LIMITATIONS_KALSHI40.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/LIMITATIONS_KALSHI40.md) |
+| Checkpoint (resume here) | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/CHECKPOINT_KALSHI40.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/CHECKPOINT_KALSHI40.md) |
+| Session log | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/SESSION_LOG__kalshi40_e666cf7e.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/SESSION_LOG__kalshi40_e666cf7e.md) |
+| Leaderboard (permanent) | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/leaderboard.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/leaderboard.json) |
+| Leaderboard history (append-only) | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/leaderboard_history.jsonl](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/research/kalshi40/leaderboard_history.jsonl) |
+| Archive loader | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/archive.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/archive.py) |
+| Event universe | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/events.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/events.py) |
+| Execution & fee model | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/execution.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/execution.py) |
+| Ten gates + ladders | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/gates.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/gates.py) |
+| Strategy roster | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/strategies.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/strategies.py) |
+| Backtester / tournament | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/backtest.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/backtest.py) |
+| Calibration study | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/calibration.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/calibration.py) |
+| Pre-registration | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/prereg.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/prereg.py) |
+| Leaderboard engine | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/leaderboard.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/leaderboard.py) |
+| Report generator | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/report.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/kalshi40/report.py) |
+| Tests (core) | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/tests/test_kalshi40_core.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/tests/test_kalshi40_core.py) |
+| Tests (pipeline) | [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/tests/test_kalshi40_pipeline.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e666cf7e-savehumanity/tests/test_kalshi40_pipeline.py) |
+
+
+**Session 3 addendum (2026-12-28):** deflated Sharpe (§4e, `kalshi40/deflated.py`, `tests/test_kalshi40_deflated.py`) — 0 of 26 survive at N=366 under the primary estimator, with the null-theory sensitivity bound reported alongside; queue-position fill scenarios (§4d, execution x4) — queue-100 alone leaves the maker trio marginally positive on 8–16% of base trades, queue+adverse and the fee dimension kill it; S-40-02 diagnosis — 99 of 390 labelled markets have zero archive quotes, so the settlement sample can only grow via live Actions archiving. Full narrative: `SESSION_LOG__kalshi40_e666cf7e.md` Session 3.
+
+Reproduce:
+
+```bash
+python3 -m kalshi40 all     # ~2 min, offline, demo-only
+python3 -m kalshi40 verify  # re-hash every pre-registration and run
+python3 -m pytest -q tests/test_kalshi40_core.py tests/test_kalshi40_pipeline.py
+```
