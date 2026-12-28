@@ -350,7 +350,7 @@ Demo account only. No real-money trades.
 - ESPN-401874428: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.185, EV=-0.178, luck_z=+2.49
 - ESPN-401874430: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.181, EV=-0.108, luck_z=+1.55
 - ESPN-401874396: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.122, EV=-0.018, luck_z=+1.63
-- ESPN-401874433: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.232, EV=-0.254, luck_z=+1.32
+- ESPN-401874433: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.230, EV=-0.250, luck_z=+1.32
 - BT-NBA-1000: failed gates ['data_freshness_provenance', 'estimator_agreement', 'injury_certainty', 'market_liquidity'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1001: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1002: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'market_liquidity'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
