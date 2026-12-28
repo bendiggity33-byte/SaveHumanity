@@ -1,0 +1,47 @@
+{
+ "fetched_at": 1798464876.7156806,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261228",
+ "sha256": "bea8c2411328a16eaa3d587b67cf66d4b8fe385434a67c04ea088805c6f19f08",
+ "games": [
+  {
+   "game_id": "401874423",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Virginia Tech Hokies",
+    "abbrev": "VT",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "away": {
+    "team": "Army Black Knights",
+    "abbrev": "ARMY",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Army Black Knights at Virginia Tech Hokies"
+  },
+  {
+   "game_id": "401915453",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Arizona Wildcats",
+    "abbrev": "ARIZ",
+    "score": 0,
+    "linescores": [],
+    "record": "9-3"
+   },
+   "away": {
+    "team": "Duke Blue Devils",
+    "abbrev": "DUKE",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Duke Blue Devils at Arizona Wildcats"
+  }
+ ]
+}
