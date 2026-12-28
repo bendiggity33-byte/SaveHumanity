@@ -150,8 +150,13 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         surface="bet")
 
     # trades page = main focus: reuse report logic in miniature
-    settled = [t for t in trades if t["status"] == "settled"]
-    exited = [t for t in trades if t["status"] == "closed"]
+    # #108 residual (shaff3a749): synthetic fixtures stay LISTED below
+    # (marked †) but never enter settled/realized aggregates or counts.
+    from .reports import is_synthetic_trade
+    real_trades = [t for t in trades if not is_synthetic_trade(t)]
+    synth_excluded = len(trades) - len(real_trades)
+    settled = [t for t in real_trades if t["status"] == "settled"]
+    exited = [t for t in real_trades if t["status"] == "closed"]
     realized = settled + exited  # both are realized cash (fix sh20e0bddf)
     pnl = sum(t["pnl_usd"] or 0 for t in settled)
     r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
@@ -160,9 +165,11 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     body = "<h1>Trade Analysis (main focus)</h1>"
     body += (f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · Exited: {len(exited)} · "
              f"Realized (settled+exited): ${r_pnl:.2f} · Realized ROI {(r_pnl/r_cost*100 if r_cost else 0):.1f}% · "
-             f"Open/resting: {len(trades)-len(realized)}</p>")
+             f"Open/resting: {len(real_trades)-len(realized)} · "
+             f"Synthetic fixtures excluded from aggregates: {synth_excluded} "
+             f"(marked † in the table; counted in reports, never in PnL — #108)</p>")
     body += _table(["ID", "Ticker", "Price vs time", "Entry reasoning", "Exit reasoning", "Status", "Outcome", "PnL $", "Settled stamp (UTC)"],
-                   [[t["id"], t["ticker"], _sparkline_svg(conn, t["ticker"]),
+                   [[t["id"], t["ticker"] + (" †" if is_synthetic_trade(t) else ""), _sparkline_svg(conn, t["ticker"]),
                      (t["entry_reason"] or "")[:160], (t["exit_reason"] or "open")[:160],
                      t["status"], t["outcome"] or "—", t["pnl_usd"] if t["pnl_usd"] is not None else "—",
                      time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t["settled_at"])) if t.get("settled_at") else "awaiting verified final"]

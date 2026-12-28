@@ -13,6 +13,7 @@ This is the self-improving loop's brain:
 from __future__ import annotations
 
 import math
+import re
 import statistics
 from collections import defaultdict
 from typing import Any
@@ -49,17 +50,22 @@ def pearson(xs: list[float], ys: list[float]) -> float | None:
     return round(num / den, 4) if den else None
 
 
+_SYN_TOKEN = re.compile(r"(?<![A-Z0-9])SYN(?![A-Z0-9])")
+
+
 def is_synthetic_record(r: dict) -> bool:
     """Fictional-fixture record (#108): seed tickers/labels or an explicit
     synthetic flag. Such records are counted separately and excluded from
-    every performance aggregate (ROI, win rate, calibration, rankings)."""
+    every performance aggregate (ROI, win rate, calibration, rankings).
+    SYN matching is token-based so prefix fixtures ('SYN-T') are caught
+    without flagging words containing SYN (mirrors reports.py, shaff3a749)."""
     if r.get("synthetic"):
         return True
     ticker = str(r.get("ticker") or "").upper()
     label = str(r.get("event_label") or "").upper()
     source = str(r.get("source") or "").lower()
-    return ("-SYN-" in ticker or "(SYN" in ticker or "(SYN" in label
-            or "seed" in source or "synthetic" in source)
+    return bool(_SYN_TOKEN.search(ticker) or _SYN_TOKEN.search(label)
+                or "seed" in source or "synthetic" in source)
 
 
 def analyse_trades(records: list[dict]) -> dict:

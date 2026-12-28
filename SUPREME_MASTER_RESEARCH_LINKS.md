@@ -1274,3 +1274,6 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - Link: [`reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md`](./reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md) — 4 confirmed unrecorded canonical demo orders from lost run 52013461482; remediation handed to #88/integration.
 - Link: [`data/reconcile_demo__sh6e70c39b.json`](./data/reconcile_demo__sh6e70c39b.json) — v2 evidence (1,143 executed paginated, complete).
 - Link: [`scripts/reconcile_demo_orders__sh6e70c39b.py`](./scripts/reconcile_demo_orders__sh6e70c39b.py) · Dispatch workflow: [`reconcile-demo__sh6e70c39b.yml`](./.github/workflows/reconcile-demo__sh6e70c39b.yml) (read-only) · Tests: [`tests/test_reconcile_demo__sh6e70c39b.py`](./tests/test_reconcile_demo__sh6e70c39b.py), [`tests/test_dashboard_dedupe__sh6e70c39b.py`](./tests/test_dashboard_dedupe__sh6e70c39b.py)
+
+## Session arena/aff3a749 addition (2026-12-28)
+Canonical #108–#111 residual completion (claim [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227), takeover of stale #123): log [`SESSION_LOG__shaff3a749.md`](./SESSION_LOG__shaff3a749.md) · tests [`tests/test_defects108_111__shaff3a749.py`](./tests/test_defects108_111__shaff3a749.py)
