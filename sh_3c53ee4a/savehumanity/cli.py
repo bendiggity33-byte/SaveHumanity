@@ -1043,6 +1043,41 @@ def cmd_weather_track(_args) -> int:
     except Exception as e:
         store.log_finding(now_iso(), "weather_pick_settlements_failure", str(e))
     store.log_finding(now_iso(), "weather_track", json.dumps(summary, default=str)[:400])
+    # OOS diagnosis over persisted tracks (turn-9): variant scoring showing
+    # where the weather model loses vs market. Diagnosis only — the G5
+    # scoring definition is unchanged until a preregistration amendment.
+    diag_lines: list[str] = []
+    try:
+        from .engine.weather_strategy import diagnose_oos as _diagnose_oos
+        _probs_path = DATA / "weather" / "model_probs.jsonl"
+        _outs_path = DATA / "weather" / "outcomes.jsonl"
+        if _probs_path.exists() and _outs_path.exists():
+            _probs = [json.loads(x) for x in _probs_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+            _outs = {}
+            for _x in _outs_path.read_text(encoding="utf-8").splitlines():
+                if _x.strip():
+                    _r = json.loads(_x)
+                    _outs[_r["ticker"]] = _r["result"]
+            _d = _diagnose_oos(_probs, _outs)
+            store.log_finding(now_iso(), "weather_oos_diagnosis", json.dumps(_d, default=str)[:400])
+            def _fmt(v):
+                return "n/a" if v is None else str(v)
+            diag_lines = ["", "## OOS diagnosis (variant scoring over persisted tracks)", "",
+                          f"- all_rows (current G5 definition): n={_d['all_rows']['n']}, "
+                          f"model log-loss {_fmt(_d['all_rows']['model_logloss'])} vs market "
+                          f"{_fmt(_d['all_rows']['market_logloss'])} (diff {_fmt(_d['all_rows']['diff'])})",
+                          f"- latest_per_market (deduped): n={_d['latest_per_market']['n']}, "
+                          f"model {_fmt(_d['latest_per_market']['model_logloss'])} vs market "
+                          f"{_fmt(_d['latest_per_market']['market_logloss'])} (diff {_fmt(_d['latest_per_market']['diff'])})",
+                          f"- daymax_latest (daily-extreme recomputation): n={_d['daymax_latest']['n']}, "
+                          f"model {_fmt(_d['daymax_latest']['model_logloss'])} vs market "
+                          f"{_fmt(_d['daymax_latest']['market_logloss'])} (diff {_fmt(_d['daymax_latest']['diff'])}; "
+                          f"excluded {_d['daymax_latest'].get('excluded_no_aggregate', 0)} without day aggregate)",
+                          f"- by direction (mean model-market log-loss diff): {_d['by_direction']}",
+                          f"- by lead time: {_d['by_lead']}",
+                          "- Diagnosis only; G5 definition unchanged until preregistration amendment."]
+    except Exception as e:
+        store.log_finding(now_iso(), "weather_oos_diagnosis_failure", str(e))
     lines = ["# WEATHER TRACKING (NWS revisions × Kalshi demo weather markets)", "",
              f"_Generated {now_iso()} UTC · event-time approximation flagged in lag rows_",
              f"- Weather markets seen: {summary['weather_markets']}",
@@ -1076,6 +1111,7 @@ def cmd_weather_track(_args) -> int:
             lines.append(f"| `{e['ticker']}` | {e['city']} | {e['revisions']} | {e.get('measured', 0)} | {e['median_half_reaction_minutes']} |")
         lines.append("")
     lines += wx_lines
+    lines += diag_lines
     for n in summary["notes"]:
         lines.append(f"- Note: {n}")
     md = "\n".join(lines) + "\n"

@@ -131,6 +131,26 @@ def _forecast_at(hourly: list[dict], expires_iso: str | None):
     return best[1], best[2]
 
 
+def _day_aggregates(hourly: list[dict], valid_iso: str | None):
+    """(forecast_day_max_f, forecast_day_min_f) over the LOCAL date of
+    valid_iso. Daily-high/low markets settle on the day's extreme, not the
+    temperature at one hourpoint — aggregates let OOS diagnosis test that
+    modelling choice without refetching forecasts."""
+    target = _parse_iso(valid_iso)
+    if target is None:
+        return None, None
+    day = target.date()
+    temps = []
+    for r in hourly:
+        st = _parse_iso(r.get("start_iso"))
+        temp = r.get("temperature_f")
+        if st is not None and temp is not None and st.date() == day:
+            temps.append(float(temp))
+    if not temps:
+        return None, None
+    return max(temps), min(temps)
+
+
 def _append_jsonl(path: Path, row: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as fh:
@@ -257,9 +277,11 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
             prob = (prob_threshold_cross(temp_f, thr_info[0], above=thr_info[1])
                     if thr_info else
                     prob_interval_cross(temp_f, interval[0], interval[1]))
+            day_max_f, day_min_f = _day_aggregates(hourly, valid_iso)
             _append_jsonl(probs_path, {
                 "ts_iso": issued, "ticker": q.ticker, "city": city, "kind": kind, **spec,
                 "valid_iso": valid_iso, "forecast_f": temp_f,
+                "forecast_day_max_f": day_max_f, "forecast_day_min_f": day_min_f,
                 "prob_model": round(prob, 4), "price_mid": q.mid,
                 "prob_source_url": source_url})
             summary["model_probs_tracked"] += 1
@@ -281,11 +303,20 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
             "median_half_reaction_minutes": res.get("median_half_reaction_minutes"),
             "note": "event time approximated by snapshot retrieval (flagged)"})
     # OOS scoring: tracked probs joined to outcomes visible in this scan.
+    # Outcomes are ALSO persisted (first-seen) so offline diagnosis never
+    # depends on ephemeral in-run joins.
     prob_rows = _load_jsonl(probs_path)
     summary["model_probs_total"] = len(prob_rows)
     outcomes = {q.ticker: str(getattr(q, "result", "") or "").lower()
                 for q in list(markets) + list(outcome_markets or [])
                 if getattr(q, "result", None)}
+    outcomes_path = weather_dir / "outcomes.jsonl"
+    known_outcomes = {r.get("ticker") for r in _load_jsonl(outcomes_path)}
+    for tk, res in sorted(outcomes.items()):
+        if tk not in known_outcomes:
+            _append_jsonl(outcomes_path, {"ticker": tk, "result": res,
+                                          "first_seen_iso": now_iso()})
+    summary["outcomes_total"] = len(_load_jsonl(outcomes_path))
     pairs = []
     for r in prob_rows:
         out = outcomes.get(r.get("ticker", ""))

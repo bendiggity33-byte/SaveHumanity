@@ -167,3 +167,121 @@ def score_weather_probs(pairs) -> dict:
         "market_brier": round(sum(brier(pk, o) for _, pk, o in rows) / n, 4),
         "note": "tracked model probs vs contemporaneous market mid, resolved outcomes only",
     }
+
+
+def _row_prob_variant(row: dict, *, source: str, sd: float = DEFAULT_FORECAST_SD_F):
+    """Recompute a tracked row's probability under a variant forecast source:
+    'hourpoint' (as tracked), 'daymax' (daily max for above/interval,
+    daily min for below). Returns None when the needed aggregate is absent."""
+    if source == "daymax":
+        if row.get("kind") == "threshold" and row.get("threshold_above") is False:
+            f = row.get("forecast_day_min_f")
+        else:
+            f = row.get("forecast_day_max_f")
+        if f is None:
+            return None
+    else:
+        f = row.get("forecast_f")
+        if f is None:
+            return None
+    f = float(f)
+    if row.get("kind") == "threshold":
+        return prob_threshold_cross(f, float(row["threshold_f"]),
+                                    above=bool(row.get("threshold_above", True)), sd=sd)
+    if row.get("kind") == "interval":
+        return prob_interval_cross(f, float(row["lo_f"]), float(row["hi_f"]), sd=sd)
+    return None
+
+
+def diagnose_oos(prob_rows: list[dict], outcomes: dict) -> dict:
+    """Variant OOS diagnosis over persisted tracks (turn-9).
+
+    outcomes: {ticker: 'yes'|'no'}. Variants:
+      all_rows        — every joined row (current G5 definition)
+      latest_per_market — last tracked row per ticker only (dedupes repeat
+                          tracking of the same market across runs)
+      daymax          — prob recomputed from forecast daily max/min
+                          (settlement-extreme semantics) instead of the
+                          single-hourpoint temperature; all rows, deduped
+                          to latest-per-market for comparability
+    Also breaks all_rows log-loss difference (model-market) down by kind,
+    threshold direction, and lead-time bucket. Pure function over dicts.
+    """
+    from datetime import datetime, timezone
+
+    def _lead_h(row):
+        try:
+            t0 = datetime.fromisoformat(str(row.get("ts_iso", "")).replace("Z", "+00:00"))
+            t1 = datetime.fromisoformat(str(row.get("valid_iso", "")).replace("Z", "+00:00"))
+            if t0.tzinfo is None:
+                t0 = t0.replace(tzinfo=timezone.utc)
+            if t1.tzinfo is None:
+                t1 = t1.replace(tzinfo=timezone.utc)
+            return (t1 - t0).total_seconds() / 3600.0
+        except Exception:
+            return None
+
+    joined = []
+    for r in prob_rows:
+        out = outcomes.get(r.get("ticker", ""))
+        if out not in ("yes", "no") or r.get("price_mid") is None or r.get("prob_model") is None:
+            continue
+        joined.append((r, out == "yes"))
+    def _score(pairs):
+        if not pairs:
+            return {"n": 0, "model_logloss": None, "market_logloss": None, "diff": None}
+        s = score_weather_probs(pairs)
+        return {"n": s["n"], "model_logloss": s["model_logloss"],
+                "market_logloss": s["market_logloss"],
+                "diff": round(s["model_logloss"] - s["market_logloss"], 4)
+                        if s["model_logloss"] is not None else None}
+    all_rows = _score([(float(r["prob_model"]), float(r["price_mid"]), y) for r, y in joined])
+    # latest row per ticker (rows are append-ordered by run; later wins)
+    latest: dict[str, tuple] = {}
+    for r, y in joined:
+        latest[r["ticker"]] = (r, y)
+    latest_rows = list(latest.values())
+    latest_score = _score([(float(r["prob_model"]), float(r["price_mid"]), y) for r, y in latest_rows])
+    daymax_pairs = []
+    daymax_excluded = 0
+    for r, y in latest_rows:
+        p = _row_prob_variant(r, source="daymax")
+        if p is None:
+            daymax_excluded += 1
+            continue
+        daymax_pairs.append((p, float(r["price_mid"]), y))
+    daymax_score = _score(daymax_pairs)
+    daymax_score["excluded_no_aggregate"] = daymax_excluded
+    # Breakdowns on all_rows: mean per-row (model_ll - market_ll) by group.
+    def _by(keyfn):
+        groups: dict[str, list[float]] = {}
+        for r, y in joined:
+            k = keyfn(r)
+            if k is None:
+                continue
+            d = log_loss(clamp(float(r["prob_model"]), 0.001, 0.999), y) \
+                - log_loss(clamp(float(r["price_mid"]), 0.001, 0.999), y)
+            groups.setdefault(k, []).append(d)
+        return {k: {"n": len(v), "mean_diff": round(sum(v) / len(v), 4)}
+                for k, v in sorted(groups.items())}
+    def _kind(r):
+        return r.get("kind") or "?"
+    def _direction(r):
+        if r.get("kind") == "interval":
+            return "interval"
+        return "above" if r.get("threshold_above", True) else "below"
+    def _lead_bucket(r):
+        h = _lead_h(r)
+        if h is None:
+            return None
+        return "<12h" if h < 12 else ("12-36h" if h <= 36 else ">36h")
+    return {
+        "all_rows": all_rows,
+        "latest_per_market": latest_score,
+        "daymax_latest": daymax_score,
+        "by_kind": _by(_kind),
+        "by_direction": _by(_direction),
+        "by_lead": _by(_lead_bucket),
+        "note": "diagnosis only — G5 scoring definition unchanged (all_rows) until a "
+                "preregistration amendment; variants show where the model loses.",
+    }
