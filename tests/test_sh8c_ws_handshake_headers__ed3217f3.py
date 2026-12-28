@@ -41,3 +41,50 @@ def test_rows_from_message_reads_current_string_dollar_schema():
     assert len(rows) == 1
     assert rows[0]["ticker"] == "KX-TEST"
     assert abs(rows[0]["price_usd"] - 0.48) < 1e-9
+
+
+def _pem_and_seed():
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+    from cryptography.hazmat.primitives import serialization
+    k = ed25519.Ed25519PrivateKey.generate()
+    pem = k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+                          serialization.NoEncryption()).decode()
+    seed = k.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw,
+                           serialization.NoEncryption())
+    return k, pem, seed
+
+
+def test_load_private_key_handles_escaped_single_line_pem():
+    from sh8c4f2a9e1b7d6c.kalshi import load_private_key
+    _, pem, seed = _pem_and_seed()
+    escaped = pem.replace("\n", "\\n")  # what a pasted GitHub secret often looks like
+    assert load_private_key(pem) == seed
+    assert load_private_key(escaped) == seed
+    assert load_private_key(pem.replace("\n", "\r\n")) == seed
+
+
+def test_signature_verifies_with_reference_implementation():
+    from cryptography.exceptions import InvalidSignature
+    from sh8c4f2a9e1b7d6c.kalshi import ed25519_sign, load_private_key
+    k, pem, _ = _pem_and_seed()
+    msg = b"1700000000000GET/trade-api/ws/v2"
+    sig = ed25519_sign(msg, load_private_key(pem.replace("\n", "\\n")))
+    k.public_key().verify(sig, msg)  # raises InvalidSignature on mismatch
+
+
+def test_load_private_key_handles_base64_der_and_raw_forms():
+    """Second 401 root cause: a base64 PKCS#8 DER secret (no PEM headers) was
+    read as raw bytes, so its seed was the DER header. Forms below are all
+    accepted by the working savehumanity loader (load_signer)."""
+    import base64
+    from cryptography.hazmat.primitives import serialization
+    from sh8c4f2a9e1b7d6c.kalshi import load_private_key
+    k, pem, seed = _pem_and_seed()
+    der = k.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8,
+                          serialization.NoEncryption())
+    b64_der = base64.b64encode(der).decode()
+    assert load_private_key(b64_der) == seed
+    assert load_private_key(f'"{b64_der}"') == seed           # quoted secret
+    assert load_private_key(base64.b64encode(seed).decode()) == seed
+    assert load_private_key(base64.b64encode(seed + k.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw)).decode()) == seed

@@ -37,16 +37,22 @@ def _demo_headers() -> dict | None:
     key_id = os.environ.get("KALSHI_KEY_ID", "")
     pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
     if key_id and pem:
-        headers = ws_client.build_headers(key_id, pem)
+        try:
+            headers = ws_client.build_headers(key_id, pem, strict=True)
+        except Exception as exc:
+            # Never turn a bad supplied credential into an unauthenticated
+            # request.  Do not include the exception text: PEM parsers can
+            # include fragments of the supplied secret in some versions.
+            raise RuntimeError(
+                f"demo credential signing failed ({type(exc).__name__}); "
+                "unauthenticated fallback disabled") from exc
         if headers:
             return headers
-        print(json.dumps({"warning": "signing failed — attempting "
-                                     "unauthenticated WS handshake"}))
-    else:
-        print(json.dumps({"warning": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY "
-                                     "absent — attempting unauthenticated "
-                                     "WS handshake (may be rejected; "
-                                     "failures will be recorded)"}))
+        raise RuntimeError("demo credential signing returned no headers")
+    print(json.dumps({"warning": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY "
+                                 "absent — attempting unauthenticated "
+                                 "WS handshake (may be rejected; "
+                                 "failures will be recorded)"}))
     return None
 
 
@@ -54,8 +60,12 @@ def _cmd_run(args) -> int:
     from . import daemon, state_store, ws_client
     tickers = _resolve_tickers(args)
     headers = None
-    if args.url is None or "kalshi" in (args.url or ""):
-        headers = _demo_headers()
+    try:
+        if args.url is None or "kalshi" in (args.url or ""):
+            headers = _demo_headers()
+    except RuntimeError as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}), file=sys.stderr)
+        return 2
     store = state_store.TickStore(args.state_dir,
                                   keep_days=args.keep_days)
     budget = args.budget_minutes * 60
