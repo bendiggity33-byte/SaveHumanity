@@ -109,6 +109,50 @@ def espn_scoreboard(sport: str, date_yyyymmdd: str) -> tuple[Any | None, dict]:
     return data, prov
 
 
+# Issue #97 (sh97 probe, data/espn_window_probe__sh97.json): ESPN's scoreboard
+# rejects the range form `dates=YYYYMMDD-YYYYMMDD` with HTTP 400 for every
+# league and limit tested, while the single-day form `dates=YYYYMMDD` returns
+# 200. Multi-day windows are therefore built from single-day requests.
+MAX_WINDOW_DAYS = 31
+
+
+def espn_scoreboard_window(sport: str, start_yyyymmdd: str, end_yyyymmdd: str,
+                           max_days: int = MAX_WINDOW_DAYS) -> dict:
+    """Fetch a multi-day ESPN scoreboard window one day at a time.
+
+    Returns {"days": [{"date", "ok", "event_count", "data", "provenance"}],
+    "events": [deduplicated event dicts by event id], "errors": [...],
+    "requested_days": int, "truncated": bool}. Fails soft per day: one bad
+    day never discards the others, and every day keeps its own provenance.
+    """
+    start = datetime.strptime(start_yyyymmdd, "%Y%m%d").date()
+    end = datetime.strptime(end_yyyymmdd, "%Y%m%d").date()
+    if end < start:
+        raise ValueError(f"window end {end_yyyymmdd} precedes start {start_yyyymmdd}")
+    span = (end - start).days + 1
+    truncated = span > max_days
+    if truncated:
+        span = max_days
+    days: list[dict] = []
+    events: dict[str, dict] = {}
+    errors: list[str] = []
+    for offset in range(span):
+        day = (start + timedelta(days=offset)).strftime("%Y%m%d")
+        data, prov = espn_scoreboard(sport, day)
+        ok = data is not None and isinstance(data, dict)
+        day_events = (data or {}).get("events") or [] if ok else []
+        for ev in day_events:
+            eid = str(ev.get("id") or "")
+            if eid and eid not in events:
+                events[eid] = ev
+        if not ok:
+            errors.append(f"{day}: {prov.get('error') or 'no payload'}")
+        days.append({"date": day, "ok": ok, "event_count": len(day_events),
+                     "data": data if ok else None, "provenance": prov})
+    return {"days": days, "events": list(events.values()), "errors": errors,
+            "requested_days": span, "truncated": truncated}
+
+
 def espn_teams(sport: str) -> tuple[Any | None, dict]:
     segment = SPORT_MAP.get(sport.upper())
     if not segment:
