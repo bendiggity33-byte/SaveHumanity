@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-28T09:16:24.278661+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXUSDZAR15M-26DEC280430-30'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-28T11:03:29.385698+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXMVECROSSCATEGORY-S2026KETCPNGSG7ZYVU6W-SPEKVTSLZ'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -15,7 +15,7 @@ Generated 2026-12-28T09:16:24.278661+00:00 · demo only · live-refresh probe: K
 | finals_rows | 74 |
 | jump_events | 468 |
 
-Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 631.61, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 629.65, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -54,8 +54,8 @@ Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 
 Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
-- disagreement on live slate: {'n': 12, 'mean': 0.2054, 'median': 0.184, 'frac_over_0.10_gate': 0.9167, 'corr_disagreement_vs_abs_blend_minus_market': 0.5239}
-- estimator means: {'A': 0.5541, 'B': 0.5542, 'mc_se_mean': 0.005651}
+- disagreement on live slate: {'n': 12, 'mean': 0.208, 'median': 0.1827, 'frac_over_0.10_gate': 0.9167, 'corr_disagreement_vs_abs_blend_minus_market': 0.5306}
+- estimator means: {'A': 0.5541, 'B': 0.552, 'mc_se_mean': 0.005657}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
@@ -65,7 +65,7 @@ Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 | expected_value_edge | 38 | 0.5 | None | None | 0 |
 | injury_certainty | 38 | 0.7895 | None | None | 0 |
 | luck_band | 38 | 0.3421 | None | None | 0 |
-| market_liquidity | 38 | 0.1316 | None | None | 0 |
+| market_liquidity | 38 | 0.1579 | None | None | 0 |
 | preregistration_ledger | 38 | 1.0 | None | None | 0 |
 | rest_travel_sanity | 38 | 1.0 | None | None | 0 |
 | risk_reward | 38 | 0.5 | None | None | 0 |
@@ -117,7 +117,7 @@ Rows scanned 181736 · tickers 4216 · mean corr(t,p) -0.1471 · mean |corr| 0.4
 | KXNFLSPREAD-26DEC27SFKC-SF10 | 71 | 1.61 | 0.25 | 0.03 | -0.22 | -0.9937 | 0.0738 | 1 |
 | KXNFLSPREAD-26DEC27SFKC-SF11 | 63 | 1.61 | 0.23 | 0.02 | -0.21 | -0.9935 | 0.0703 | 0 |
 
-Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798446865.9098608}
+Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798454515.7624955}
 
 ## >=$0.10 jumps — news attribution sources
 - [ESPN official scoreboard/news](https://www.espn.com/nba/)

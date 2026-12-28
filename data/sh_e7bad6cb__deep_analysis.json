@@ -1,13 +1,13 @@
 {
  "session": "sh_e7bad6cb",
- "generated_at": "2026-12-28T09:16:24.278661+00:00",
+ "generated_at": "2026-12-28T11:03:29.385698+00:00",
  "demo_only": true,
  "live_refresh_attempt": {
-  "attempted_at": "2026-12-28T09:16:23.126761+00:00",
+  "attempted_at": "2026-12-28T11:03:28.266376+00:00",
   "kalshi_demo_public": {
    "ok": true,
    "http": 200,
-   "sample_ticker": "KXUSDZAR15M-26DEC280430-30"
+   "sample_ticker": "KXMVECROSSCATEGORY-S2026KETCPNGSG7ZYVU6W-SPEKVTSLZ"
   },
   "espn_nba_scoreboard": {
    "ok": true,
@@ -33,7 +33,7 @@
   "method": "prev_hash continuity in file order (full re-hash in savehumanity.ledger)"
  },
  "portfolio_snapshot": {
-  "bankroll": 631.61,
+  "bankroll": 629.65,
   "realized_pnl_usd": -0.98,
   "open_positions": 6,
   "win_rate": 0.3125,
@@ -57,15 +57,15 @@
   },
   "disagreement_live_slate": {
    "n": 12,
-   "mean": 0.2054,
-   "median": 0.184,
+   "mean": 0.208,
+   "median": 0.1827,
    "frac_over_0.10_gate": 0.9167,
-   "corr_disagreement_vs_abs_blend_minus_market": 0.5239
+   "corr_disagreement_vs_abs_blend_minus_market": 0.5306
   },
   "estimator_ab_means": {
    "A": 0.5541,
-   "B": 0.5542,
-   "mc_se_mean": 0.005651
+   "B": 0.552,
+   "mc_se_mean": 0.005657
   }
  },
  "gate_ablation": {
@@ -113,7 +113,7 @@
    {
     "gate": "market_liquidity",
     "n": 38,
-    "pass_rate": 0.1316,
+    "pass_rate": 0.1579,
     "win_rate_when_pass": null,
     "win_rate_when_fail": null,
     "n_with_outcome": 0
@@ -46730,9 +46730,9 @@
   "provenance": {
    "source": "kalshi_demo_ws",
    "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
-   "retrieved_at": 1798446865.9098608
+   "retrieved_at": 1798454515.7624955
   },
-  "series": 349,
+  "series": 435,
   "rows": [
    {
     "ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
@@ -48490,6 +48490,492 @@
     "ticker": "KXDEMOFUTHOURLY-26DEC28H09-UP",
     "n": 51,
     "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXDEMOFUTHOURLY-26DEC28H10-UP",
+    "n": 22,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3006",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3030",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3032",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.2400",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDMYRAH-26DEC281000-4.1750",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.1000",
+    "n": 79,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.2600",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3004",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDMYRAH-26DEC281000-4.1780",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3016",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3012",
+    "n": 75,
+    "corr_time_price": 0.0357,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3000",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.2998",
+    "n": 82,
+    "corr_time_price": 0.241,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.2000",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDMYRAH-26DEC281000-4.1770",
+    "n": 75,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.2200",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.3400",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3018",
+    "n": 76,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.4200",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3002",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.4000",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.4400",
+    "n": 79,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.3600",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3014",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.1600",
+    "n": 79,
+    "corr_time_price": 0.1707,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.1400",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.1200",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.4600",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.3000",
+    "n": 72,
+    "corr_time_price": -0.182,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.3200",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.1800",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3028",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3008",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.3800",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3020",
+    "n": 77,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.2800",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3026",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDPHPAH-26DEC281000-64.0800",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3010",
+    "n": 81,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3034",
+    "n": 82,
+    "corr_time_price": -0.1173,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3024",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3036",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDMYRAH-26DEC281000-4.1760",
+    "n": 82,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXUSDSGDAH-26DEC281000-1.3022",
+    "n": 77,
+    "corr_time_price": -0.0436,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-WPB",
+    "n": 121,
+    "corr_time_price": 0.2855,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-TTN",
+    "n": 121,
+    "corr_time_price": 0.2374,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-TPA",
+    "n": 120,
+    "corr_time_price": -0.081,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-STL",
+    "n": 123,
+    "corr_time_price": 0.217,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-SFO",
+    "n": 117,
+    "corr_time_price": -0.1265,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-SATX",
+    "n": 119,
+    "corr_time_price": 0.3201,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-PVD",
+    "n": 122,
+    "corr_time_price": -0.267,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-PIT",
+    "n": 118,
+    "corr_time_price": 0.1552,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-PHX",
+    "n": 122,
+    "corr_time_price": 0.3229,
+    "drift": 0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-PHIL",
+    "n": 120,
+    "corr_time_price": 0.0436,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-OKC",
+    "n": 123,
+    "corr_time_price": -0.659,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-NYC",
+    "n": 118,
+    "corr_time_price": -0.0465,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-NOLA",
+    "n": 117,
+    "corr_time_price": 0.1469,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-MKE",
+    "n": 123,
+    "corr_time_price": 0.596,
+    "drift": 0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-MIN",
+    "n": 119,
+    "corr_time_price": -0.1202,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-MIA",
+    "n": 120,
+    "corr_time_price": 0.225,
+    "drift": 0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-LV",
+    "n": 119,
+    "corr_time_price": -0.2103,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-LEX",
+    "n": 115,
+    "corr_time_price": 0.7547,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-LAX",
+    "n": 117,
+    "corr_time_price": -0.4567,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-IND",
+    "n": 119,
+    "corr_time_price": 0.0322,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-HOU",
+    "n": 123,
+    "corr_time_price": 0.3763,
+    "drift": 0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-EWR",
+    "n": 116,
+    "corr_time_price": 0.1762,
+    "drift": 0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-DTW",
+    "n": 116,
+    "corr_time_price": 0.0969,
+    "drift": 0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-DEN",
+    "n": 119,
+    "corr_time_price": -0.3734,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-DC",
+    "n": 118,
+    "corr_time_price": -0.0159,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-DAL",
+    "n": 119,
+    "corr_time_price": -0.0177,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-CMH",
+    "n": 120,
+    "corr_time_price": 0.5457,
+    "drift": 0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-CLL",
+    "n": 115,
+    "corr_time_price": -0.1377,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-CHI",
+    "n": 120,
+    "corr_time_price": 0.1031,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-BOS",
+    "n": 119,
+    "corr_time_price": -0.31,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-AUS",
+    "n": 117,
+    "corr_time_price": -0.4227,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-ATL",
+    "n": 114,
+    "corr_time_price": 0.1695,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-ABQ",
+    "n": 117,
+    "corr_time_price": 0.3542,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-SEA",
+    "n": 123,
+    "corr_time_price": -0.1631,
+    "drift": -0.04
+   },
+   {
+    "ticker": "KXDEMOFUTHOURLY-26DEC28H11-UP",
+    "n": 30,
+    "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "KXRAINSHARD2-26DEC29-SGF",
+    "n": 117,
+    "corr_time_price": 0.0599,
     "drift": 0.0
    }
   ]
