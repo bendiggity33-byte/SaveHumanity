@@ -196,3 +196,21 @@ the demo system; they block *live-verified claims* until resolved.
 - Full seal→settle lifecycle verified live: 8 sealed picks settlement-checked
   in the ledger (hash_ok + sealed_before_tip all true; 4 won). 200 outcomes
   persisted to data/weather/outcomes.jsonl.
+
+## Turn-11 calibration coverage flaw caught live + fixed (2026-12-28)
+- Turn-10's first live calibration rows (4, for local date 2026-12-27) were
+  computed from snapshots issued AFTER most of that day had passed, so the
+  "forecast day max" covered evening hours only (LA: fc max 56°F vs observed
+  71.6°F, err −15.6°F — an artifact of coverage, not forecast skill).
+  Pattern across cities (fc_day_max ≈ fc_day_min on partial coverage) made
+  the flaw identifiable from the rows themselves.
+- Fix: `forecast_extremes.jsonl` ledger records FULL-DAY forecast extremes
+  (≥20 hourly points) at issue time; calibration joins completed observed
+  days only against PRIOR-issue ledger rows. Legacy partial-coverage rows
+  stay in calibration.jsonl for provenance but are excluded from
+  calibration_stats and do not block correct rows. First valid joins are
+  expected from runs after 2026-12-28 (ledger starts accumulating then).
+- daymax_latest OOS variant still n=0 at turn-10 wrap: 84 post-fix prob
+  rows carry day aggregates but none had resolved yet (Dec-28 markets
+  settle end of local day). Evidence gate unchanged: prereg v3 only after
+  n≥20 resolved-with-aggregates.

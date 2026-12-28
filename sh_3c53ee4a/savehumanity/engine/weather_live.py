@@ -17,7 +17,8 @@ from pathlib import Path
 from ..collectors.weather_nws import (diff_revisions, fetch_hourly_forecast,
                                       fetch_station_observations)
 from ..timeutil import epoch_s, now_iso, now_utc
-from .weather_strategy import (DEFAULT_REVISION_THRESHOLD, measure_lags,
+from .weather_strategy import (DEFAULT_REVISION_THRESHOLD, FULL_DAY_MIN_HOURS,
+                               measure_lags,
                                prob_interval_cross, prob_threshold_cross,
                                revision_events, revision_events_interval,
                                score_weather_probs)
@@ -139,8 +140,8 @@ CITY_STATIONS = {
 }
 
 
-def _daily_extremes(hourly: list[dict]) -> dict:
-    """{local_date_iso: (max_f, min_f)} over hourly forecast rows."""
+def _daily_extremes_full(hourly: list[dict]) -> dict:
+    """{local_date_iso: (max_f, min_f, n_hours)} over hourly forecast rows."""
     by_date: dict[str, list[float]] = {}
     for r in hourly:
         st = _parse_iso(r.get("start_iso"))
@@ -148,7 +149,21 @@ def _daily_extremes(hourly: list[dict]) -> dict:
         if st is None or temp is None:
             continue
         by_date.setdefault(st.date().isoformat(), []).append(float(temp))
-    return {d: (max(v), min(v)) for d, v in by_date.items()}
+    return {d: (max(v), min(v), len(v)) for d, v in by_date.items()}
+
+
+def _daily_extremes(hourly: list[dict]) -> dict:
+    """{local_date_iso: (max_f, min_f)} over hourly forecast rows."""
+    return {d: (mx, mn) for d, (mx, mn, _n) in _daily_extremes_full(hourly).items()}
+
+
+# A forecast day counts as FULL-DAY coverage only at >=20 hourly points.
+# (Turn-11 fix: turn-10 joined completed observed days against extremes
+# from snapshots issued after most of that day had passed, so fc_day_max
+# covered evening hours only — e.g. LA 2026-12-27 fc max 56°F vs observed
+# 71.6°F. Calibration now joins against extremes recorded in
+# forecast_extremes.jsonl at ISSUE time, full-coverage days only.)
+FORECAST_FULL_DAY_MIN_HOURS = FULL_DAY_MIN_HOURS
 
 
 def _day_aggregates(hourly: list[dict], valid_iso: str | None):
@@ -204,13 +219,32 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
     rev_events_path = weather_dir / "revision_events.jsonl"
     probs_path = weather_dir / "model_probs.jsonl"
     calib_path = weather_dir / "calibration.jsonl"
-    calib_keys = {(r.get("city"), r.get("local_date")) for r in _load_jsonl(calib_path)}
+    _cal_all = _load_jsonl(calib_path)
+    # Only valid (full-coverage) rows block re-joins; legacy turn-10 rows
+    # without fc_hours were computed from partial-day forecasts and must
+    # neither block a correct row nor enter calibration_stats.
+    calib_keys = {(r.get("city"), r.get("local_date")) for r in _cal_all
+                  if (r.get("fc_hours") or 0) >= FORECAST_FULL_DAY_MIN_HOURS}
+    calib_excluded_incomplete = len(_cal_all) - len(calib_keys)
+    # Forecast-extremes ledger (recorded at issue time, this run's appends
+    # deliberately excluded from this run's joins: candidate forecasts for
+    # a completed date must have been issued before that date completed).
+    fc_ext_path = weather_dir / "forecast_extremes.jsonl"
+    fc_ledger = _load_jsonl(fc_ext_path)
+    fc_ledger_keys = {(r.get("city"), r.get("target_date"),
+                       str(r.get("issued_iso", ""))[:10]) for r in fc_ledger}
+    fc_candidates: dict[tuple, list[dict]] = {}
+    for r in fc_ledger:
+        if (r.get("fc_hours") or 0) >= FORECAST_FULL_DAY_MIN_HOURS:
+            fc_candidates.setdefault((r.get("city"), r.get("target_date")), []).append(r)
     cat_counts = Counter((getattr(q, "category", "") or "(empty)") for q in markets)
     series_counts = Counter((getattr(q, "series_ticker", "") or "(empty)") for q in markets)
     summary = {"weather_markets": 0, "snapshots": 0, "revision_events": 0,
                "revisions_logged": 0, "material_revision_events": 0,
                "model_probs_tracked": 0, "model_probs_total": 0,
                "calibration_rows_added": 0, "obs_cities_failed": 0,
+              "calibration_excluded_incomplete": calib_excluded_incomplete,
+              "forecast_extremes_recorded": 0,
                "probs_skipped_no_threshold": 0, "probs_skipped_no_valid": 0,
                "lag_events": [], "oos_weather": {"n": 0, "note": "no resolved tracked markets yet"},
                "subtitle_samples": [], "_forecasts": {}, "notes": [],
@@ -259,10 +293,26 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
         source_url = getattr(prov, "source_url", "") or ""
         summary["_forecasts"][city] = {"current": hourly, "prev": prev,
                                        "source_url": source_url, "retrieved_iso": issued}
-        # IMP-06 calibration: observed day extremes (completed local dates
-        # only) vs same-issue forecast day extremes.
+        # IMP-06 step 2 (turn-11 design): record this issue's FULL-DAY
+        # forecast extremes in a ledger at issue time. Calibration joins
+        # (below, and in later runs) use ONLY ledger rows issued in prior
+        # runs — a completed observed date can then never be scored
+        # against a forecast that only saw part of that day.
         station = CITY_STATIONS.get(city)
         if station:
+            for _dstr, (_mx, _mn, _nh) in sorted(_daily_extremes_full(hourly).items()):
+                if _nh < FORECAST_FULL_DAY_MIN_HOURS:
+                    continue
+                _fkey = (city, _dstr, issued[:10])
+                if _fkey in fc_ledger_keys:
+                    continue
+                _append_jsonl(fc_ext_path, {
+                    "city": city, "target_date": _dstr,
+                    "fc_day_max_f": _mx, "fc_day_min_f": _mn, "fc_hours": _nh,
+                    "issued_iso": issued,
+                    "forecast_source_url": source_url})
+                fc_ledger_keys.add(_fkey)
+                summary["forecast_extremes_recorded"] += 1
             try:
                 obs_rows, obs_prov = obs_fn(station)
                 obs_by_date: dict[str, list[float]] = {}
@@ -270,27 +320,28 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
                     st = _parse_iso(o.get("timestamp_iso"))
                     if st is not None and o.get("temperature_f") is not None:
                         obs_by_date.setdefault(st.date().isoformat(), []).append(float(o["temperature_f"]))
-                # Current hourly covers only future dates; the PREVIOUS issue
-                # covers yesterday (completed obs dates). Merge both
-                # (current wins same-date) so joins actually happen.
-                fc_extremes = _daily_extremes(prev) if prev else {}
-                fc_extremes.update(_daily_extremes(hourly))
                 if obs_by_date:
                     latest_date = max(obs_by_date)  # today: incomplete day, excluded
                     for dstr in sorted(obs_by_date):
                         if dstr == latest_date or len(obs_by_date[dstr]) < 12:
                             continue
-                        if dstr not in fc_extremes:
-                            continue
+                        cands = fc_candidates.get((city, dstr))
+                        if not cands:
+                            continue  # no prior full-day forecast recorded: no join, no guess
                         key = (city, dstr)
                         if key in calib_keys:
                             continue
-                        fc_max, fc_min = fc_extremes[dstr]
+                        # Latest prior issue (shortest lead) among full-day forecasts.
+                        fc = max(cands, key=lambda r: (str(r.get("issued_iso", "")),
+                                                       r.get("fc_hours") or 0))
+                        fc_max, fc_min = fc["fc_day_max_f"], fc["fc_day_min_f"]
                         ob_max = max(obs_by_date[dstr])
                         ob_min = min(obs_by_date[dstr])
                         _append_jsonl(calib_path, {
                             "city": city, "station_id": station, "local_date": dstr,
                             "fc_day_max_f": fc_max, "fc_day_min_f": fc_min,
+                            "fc_hours": fc.get("fc_hours"),
+                            "fc_issued_iso": fc.get("issued_iso"),
                             "obs_day_max_f": ob_max, "obs_day_min_f": ob_min,
                             "err_max_f": round(fc_max - ob_max, 1),
                             "err_min_f": round(fc_min - ob_min, 1),

@@ -24,6 +24,9 @@ from ..stats_math import brier, clamp, log_loss, norm_cdf
 
 DEFAULT_FORECAST_SD_F = 3.5   # °F forecast error sd — CONFIG ASSUMPTION, refine w/ verification data
 DEFAULT_REVISION_THRESHOLD = 0.08  # probability shift (preregistered)
+# A forecast day needs >=20 hourly points to count as full-day coverage in
+# IMP-06 calibration joins (partial-day extremes are biased by construction).
+FULL_DAY_MIN_HOURS = 20
 
 
 @dataclass
@@ -172,10 +175,15 @@ def score_weather_probs(pairs) -> dict:
 def calibration_stats(rows: list[dict]) -> dict:
     """Per-city forecast-error statistics from calibration rows
     (forecast day extremes minus observed day extremes, °F).
-    Population sd; sd is None below n=3 (too thin to quote)."""
+    Population sd; sd is None below n=3 (too thin to quote).
+    Rows without full-day forecast coverage (fc_hours < FULL_DAY_MIN_HOURS,
+    incl. legacy turn-10 rows lacking the field) are excluded: their
+    forecast extremes covered only part of the day."""
     by_city: dict[str, dict[str, list[float]]] = {}
     for r in rows or []:
         if r.get("err_max_f") is None or r.get("err_min_f") is None:
+            continue
+        if (r.get("fc_hours") or 0) < FULL_DAY_MIN_HOURS:
             continue
         g = by_city.setdefault(r.get("city", "?"), {"max": [], "min": []})
         g["max"].append(float(r["err_max_f"]))

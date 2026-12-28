@@ -60,6 +60,13 @@ records (ablation + OOS log-loss). Latest sandbox fixture run:
   estimator until daymax variant evidence exists (n>=20 resolved with
   aggregates); then v3 amendment if collapse confirmed. IMP-06 station
   design verified (KNYC/KMDW/KMIA/KLAX, 7-day observations window).
+- Turn-10/11 IMP-06 machinery live: station-observation joins produced
+  calibration.jsonl, but live verification caught a coverage flaw — the
+  first 4 rows used forecasts issued after the observed day was mostly
+  over (partial-day extremes). Fixed turn-11: full-day (≥20h) forecast
+  extremes are now ledgered at issue time (`forecast_extremes.jsonl`) and
+  calibration joins ONLY against prior-issue full-coverage rows; legacy
+  partial rows are excluded from stats. Tests 83/83.
 
 ## Reviewer actions requested
 1. Run `sh_3c53ee4a_auth_check.yml` once; confirm demo keys/secrets exist.

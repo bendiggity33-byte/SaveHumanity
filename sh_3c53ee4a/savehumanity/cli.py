@@ -1083,6 +1083,7 @@ def cmd_weather_track(_args) -> int:
                 _cs = _cal_stats(_cal_rows)
                 diag_lines.append("")
                 diag_lines.append("## Forecast calibration (IMP-06: forecast − observed day extremes)")
+                _cal_excl = len(_cal_rows) - sum(_s["n"] for _s in _cs.values())
                 if _cs:
                     for _city, _s in _cs.items():
                         diag_lines.append(f"- {_city}: n={_s['n']} days, bias_max {_s['bias_max_f']}°F "
@@ -1090,6 +1091,9 @@ def cmd_weather_track(_args) -> int:
                                           f"sd_min {_s['sd_min_f']}°F (config sd={3.5}°F)")
                 else:
                     diag_lines.append("- No completed-date calibration joins yet.")
+                if _cal_excl:
+                    diag_lines.append(f"- Excluded {_cal_excl} row(s) without full-day forecast "
+                                      "coverage (partial-day extremes; legacy turn-10 joins).")
                 store.log_finding(now_iso(), "weather_calibration",
                                   json.dumps(_cs, default=str)[:400])
     except Exception as e:

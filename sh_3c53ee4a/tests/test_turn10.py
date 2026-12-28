@@ -1,6 +1,7 @@
-"""Turn 10 (IMP-06): NWS station observations parsing, same-run forecast-vs-
-observed daily-extreme calibration joins (completed dates only, deduped),
-and per-city calibration statistics."""
+"""Turn 10/11 (IMP-06): NWS station observations parsing, forecast-vs-
+observed daily-extreme calibration joins against the prior-issue
+full-coverage forecast-extremes ledger (completed dates only, deduped;
+partial-day forecasts excluded), and per-city calibration statistics."""
 import json
 import sys
 import tempfile
@@ -50,27 +51,38 @@ class TestObservationsParsing(unittest.TestCase):
 class TestCalibrationStats(unittest.TestCase):
     def test_math(self):
         rows = [
-            {"city": "chicago", "err_max_f": 2.0, "err_min_f": 1.0},
-            {"city": "chicago", "err_max_f": -2.0, "err_min_f": 1.0},
-            {"city": "chicago", "err_max_f": 0.0, "err_min_f": 1.0},
-            {"city": "miami", "err_max_f": 5.0, "err_min_f": -1.0},
+            {"city": "chicago", "err_max_f": 2.0, "err_min_f": 1.0, "fc_hours": 24},
+            {"city": "chicago", "err_max_f": -2.0, "err_min_f": 1.0, "fc_hours": 24},
+            {"city": "chicago", "err_max_f": 0.0, "err_min_f": 1.0, "fc_hours": 21},
+            {"city": "miami", "err_max_f": 5.0, "err_min_f": -1.0, "fc_hours": 24},
+            # Legacy turn-10 rows: partial-day forecasts, excluded from stats.
+            {"city": "miami", "err_max_f": 99.0, "err_min_f": 99.0},
+            {"city": "miami", "err_max_f": 99.0, "err_min_f": 99.0, "fc_hours": 6},
         ]
         s = calibration_stats(rows)
         self.assertEqual(s["chicago"]["n"], 3)
         self.assertEqual(s["chicago"]["bias_max_f"], 0.0)
         self.assertAlmostEqual(s["chicago"]["sd_max_f"], 1.63, places=2)  # sqrt(8/3)
         self.assertEqual(s["chicago"]["sd_min_f"], 0.0)
+        self.assertEqual(s["miami"]["n"], 1)  # both partial-coverage rows excluded
         self.assertIsNone(s["miami"]["sd_max_f"])  # n=1: too thin to quote sd
 
 
 def _hourly():
-    return [
-        {"start_iso": "2026-12-24T00:00:00-06:00", "temperature_f": 20, "pop_pct": 0},
-        {"start_iso": "2026-12-24T12:00:00-06:00", "temperature_f": 35, "pop_pct": 0},
-        {"start_iso": "2026-12-25T00:00:00-06:00", "temperature_f": 22, "pop_pct": 0},
-        {"start_iso": "2026-12-25T12:00:00-06:00", "temperature_f": 40, "pop_pct": 0},
-        {"start_iso": "2026-12-26T12:00:00-06:00", "temperature_f": 33, "pop_pct": 0},
-    ]
+    # Full 24h coverage Dec 24 (max35/min20) and Dec 25 (max40/min22);
+    # Dec 26 only 3 points (partial day -> must never enter the ledger).
+    rows = []
+    for h in range(24):
+        rows.append({"start_iso": f"2026-12-24T{h:02d}:00:00-06:00",
+                     "temperature_f": 35 if h == 12 else (20 if h == 0 else 28),
+                     "pop_pct": 0})
+        rows.append({"start_iso": f"2026-12-25T{h:02d}:00:00-06:00",
+                     "temperature_f": 40 if h == 12 else (22 if h == 0 else 30),
+                     "pop_pct": 0})
+    for h in (12, 13, 14):
+        rows.append({"start_iso": f"2026-12-26T{h:02d}:00:00-06:00",
+                     "temperature_f": 33, "pop_pct": 0})
+    return rows
 
 
 def _obs_rows():
@@ -101,9 +113,19 @@ class TestCalibrationJoin(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             base = Path(d) / "weather"
             snap = base / "snapshots"
+            # Run 1: records full-day forecast extremes in the ledger; no
+            # PRIOR-issue forecast exists yet, so no calibration join.
             s1 = track_weather([q], {}, snap, fetch_fn=fetch, obs_fn=fake_obs)
             self.assertEqual(seen_stations, ["KMDW"])
-            self.assertEqual(s1["calibration_rows_added"], 2)  # Dec24 + Dec25; Dec26 excluded
+            self.assertEqual(s1["calibration_rows_added"], 0)
+            self.assertEqual(s1["forecast_extremes_recorded"], 2)  # Dec24 + Dec25 only
+            ledger = [json.loads(x) for x in
+                      (base / "forecast_extremes.jsonl").read_text(encoding="utf-8").strip().splitlines()]
+            self.assertEqual({r["target_date"] for r in ledger},
+                             {"2026-12-24", "2026-12-25"})  # partial Dec26 absent
+            # Run 2: joins completed observed dates against run-1 forecasts.
+            s2 = track_weather([q], {}, snap, fetch_fn=fetch, obs_fn=fake_obs)
+            self.assertEqual(s2["calibration_rows_added"], 2)  # Dec24 + Dec25; Dec26 excluded
             rows = [json.loads(x) for x in
                     (base / "calibration.jsonl").read_text(encoding="utf-8").strip().splitlines()]
             by_date = {r["local_date"]: r for r in rows}
@@ -112,8 +134,37 @@ class TestCalibrationJoin(unittest.TestCase):
             self.assertEqual(by_date["2026-12-24"]["err_min_f"], 2.0)   # fc20 - obs18
             self.assertEqual(by_date["2026-12-25"]["err_max_f"], 2.0)   # fc40 - obs38
             self.assertEqual(by_date["2026-12-25"]["err_min_f"], 1.0)   # fc22 - obs21
-            s2 = track_weather([q], {}, snap, fetch_fn=fetch, obs_fn=fake_obs)
-            self.assertEqual(s2["calibration_rows_added"], 0)  # deduped by (city, date)
+            for r in rows:
+                self.assertGreaterEqual(r["fc_hours"], 20)
+                self.assertTrue(r["fc_issued_iso"])
+            s3 = track_weather([q], {}, snap, fetch_fn=fetch, obs_fn=fake_obs)
+            self.assertEqual(s3["calibration_rows_added"], 0)  # deduped by (city, date)
+
+    def test_legacy_partial_row_does_not_block_valid_join(self):
+        # Turn-10 rows lacked fc_hours (partial-day forecasts). They must
+        # not block a later valid full-coverage row for the same date,
+        # and calibration_stats must ignore them.
+        q = MarketQuote(ticker="HIGHCHI-26DEC26-T32",
+                        title="Will Chicago high temperature be above 32° on Dec 26?",
+                        category="Weather", series_ticker="HIGHCHI",
+                        yes_bid=0.40, yes_ask=0.44)
+        fake_obs = lambda station: (_obs_rows(), _prov())
+        fetch = lambda lat, lon: (_hourly(), _prov())
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / "weather"
+            snap = base / "snapshots"
+            track_weather([q], {}, snap, fetch_fn=fetch, obs_fn=fake_obs)  # ledger only
+            base.mkdir(parents=True, exist_ok=True)
+            legacy = {"city": "chicago", "local_date": "2026-12-24",
+                      "err_max_f": -8.0, "err_min_f": -0.4}  # no fc_hours (turn-10 style)
+            (base / "calibration.jsonl").write_text(json.dumps(legacy) + "\n", encoding="utf-8")
+            s = track_weather([q], {}, snap, fetch_fn=fetch, obs_fn=fake_obs)
+            self.assertEqual(s["calibration_rows_added"], 2)  # Dec24 not blocked by legacy row
+            self.assertEqual(s["calibration_excluded_incomplete"], 1)
+            rows = [json.loads(x) for x in
+                    (base / "calibration.jsonl").read_text(encoding="utf-8").strip().splitlines()]
+            stats = calibration_stats(rows)
+            self.assertEqual(stats["chicago"]["n"], 2)  # legacy excluded from stats
 
 
 if __name__ == "__main__":
