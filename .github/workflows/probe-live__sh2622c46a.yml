@@ -1,0 +1,52 @@
+name: "sh2622c46a live probe (read-only ESPN/Kalshi-demo/NWS)"
+# UID: probe-live__sh2622c46a — session sh2622c46a (claim #213)
+# Read-only: ESPN public scoreboards + Kalshi DEMO *public* markets (no auth,
+# no orders) + NWS alerts count. Writes one JSON under sh_2622c46a/ and
+# commits it back to the dispatching branch. Manual dispatch only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sh2622-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run read-only live probe (no secrets, no orders)
+        run: python3 sh_2622c46a/probe_live__sh2622c46a.py
+      - name: Commit probe JSON to branch
+        run: |
+          git config user.name "sh2622c46a-probe[bot]"
+          git config user.email "sh2622c46a-probe[bot]@users.noreply.github.com"
+          git add sh_2622c46a/data__sh2622c46a/live_probe__sh2622c46a.json || true
+          if git diff --cached --quiet; then echo "no probe changes"; exit 0; fi
+          git commit -m "probe: live ESPN/Kalshi-demo/NWS snapshot [sh2622c46a] [skip ci]"
+          BR="${GITHUB_REF_NAME}"
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then
+              echo pushed; exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 5))
+          done
+          echo "::warning::probe push failed after retries"
+      - name: Upload probe summary
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-probe-sh2622c46a
+          path: sh_2622c46a/data__sh2622c46a/live_probe__sh2622c46a.json
+          if-no-files-found: ignore

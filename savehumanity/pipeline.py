@@ -251,7 +251,13 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     # 6) suggestions from OOS performance
     suggest_strategy_changes(conn, eval_state)
 
-    snap = conn.execute("SELECT COALESCE(SUM(pnl_usd),0) s FROM trades WHERE status='settled'").fetchone()
+    # Bankroll carries REALIZED demo PnL only: synthetic fixtures excluded
+    # (#108 residual, shaff3a749) — same rule as reports/dashboard.
+    from .reports import is_synthetic_trade as _is_synth_trade
+    _snap_rows = conn.execute(
+        "SELECT ticker, source, pnl_usd FROM trades WHERE status='settled'").fetchall()
+    snap = {"s": sum((r["pnl_usd"] or 0.0) for r in _snap_rows
+                     if not _is_synth_trade(dict(r)))}
     conn.execute("INSERT INTO portfolio_snapshots(ts,bankroll_usd,open_exposure_usd,note) VALUES(?,?,?,?)",
                  (time.time(), cfg.bankroll_usd + (snap["s"] or 0),
                   _open_exposure(conn, cfg) * cfg.bankroll_usd, f"mode={mode}"))
