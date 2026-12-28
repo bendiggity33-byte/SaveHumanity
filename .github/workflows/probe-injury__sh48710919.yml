@@ -1,0 +1,52 @@
+name: "Probe injury resolver #134 (sh48710919, read-only)"
+
+# Live verification of the merged #134 fix (PR #166): runs the canonical
+# fetch_latest_injury_pdf resolver against the real NBA landing page from
+# Actions egress. READ-ONLY: no secrets, no orders, no DB writes — only
+# the evidence JSON is committed back to the target branch. Dispatch
+# from main (workflow must exist on the default branch) with
+# target_branch=<session branch>.
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Branch containing the probe script; evidence JSON is committed back here"
+        required: true
+        default: "main"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probe-injury-sh48710919
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography requests pypdf
+      - name: Resolve latest official injury PDF (read-only)
+        run: python3 scripts/probe_injury_resolver__sh48710919.py
+      - name: Commit evidence JSON back to target branch
+        run: |
+          git config user.name "probe-sh48710919"
+          git config user.email "probe-sh48710919@users.noreply.github.com"
+          git add data/probe_injury_resolver__sh48710919.json
+          if git diff --cached --quiet; then echo "no report change"; exit 0; fi
+          git commit -m "probe: #134 injury resolver live evidence (read-only) [skip ci]"
+          for i in 1 2 3; do
+            if git push origin "HEAD:${{ inputs.target_branch }}"; then exit 0; fi
+            echo "push attempt $i raced; rebasing"
+            git fetch origin "${{ inputs.target_branch }}"
+            git rebase "origin/${{ inputs.target_branch }}"
+          done
+          echo "::error::evidence push failed after 3 attempts"
+          exit 1
