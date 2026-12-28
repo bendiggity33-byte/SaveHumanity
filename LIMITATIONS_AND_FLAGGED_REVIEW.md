@@ -175,3 +175,22 @@ to releases/LFS) before the next crossing, or main pushes will start failing the
 PR #153 conflicted with main's SH-STRAT-006 merge (session 0a49a1c5): two independent v2 fixes for the same estimator-B bug. Resolution: emitting strategy = SH-STRAT-005-v2 (independent estimator B + sigma fix), amended pre-first-bet to carry 006's decided-market/past-date refusal, event-level dedup, and AGREEMENT-hard (union in `market_slate.slate_hard_gates`); SH-STRAT-006 kept frozen-not-emitting (`emitting: False` in spec). Neither v2 had been frozen in the canonical DB at merge time. Canonical DB taken from main (193 signals, 10 trades preserved), compacted 89MB→12.9MB, both v2 specs then frozen (hashes in preregistrations). Reports/dashboard regenerated from the merged DB.
 | L19 | DEFECT #134 fixed in canonical path (sh909f6a0c, claim #165): injury landing page HTML was archived as .pdf (40/40 files, 0% %PDF). Now: %PDF magic validation, __NEXT_DATA__ extraction of ak-static PDF URLs + lastUpdated revision, latest-PDF resolution, HTML landings stored honestly as .html. Archived mislabeled files left in place as #132 evidence; forward path verified by tests/test_injury_pdf__sh909f6a0c.py. Live confirmation on next canonical Actions cycle (expect injury_report_pdf ingestion from ak-static URL or explicit landing_html limitation). Residual: ESPN injuries snapshots had rows=0 in #134 audit (item 3) — parser diagnosis belongs to collectors owners (#132/#107 trees), not this fix. | SESSION_LOG__sh909f6a0c.md | Fixed (pending live-cycle confirmation). |
 | L20 | GitHub REST API rate limit (shared integration user, fleet-wide burn) blocked workflow dispatch/read verification for the #134 fix live run; dispatch 52013781841 also cancelled in queue contention. Code is merged + unit-verified; live confirmation deferred to next landed canonical live cycle (checkable via git only: ingestions.kind/source_url in data/savehumanity.db). | gh HTTP 403 rate-limit 2026-12-26T22:05Z; SESSION_LOG__sh909f6a0c.md addendum | Open — verify on next landed live cycle; do not claim live-verified until DB shows it. |
+
+---
+
+## Session arena/7496ffe1 (2026-12-28) — additions for manual review
+
+- **Stale test assertions fixed (not data changes):** two tests asserted frozen counts
+  (27 staking records; exactly 1 settled trade) that no longer match committed data. They now
+  assert invariants against the input files. See `SESSION_LOG__7496ffe1.md`.
+- **Registry regenerated** (`file_registry.json`, 0 collisions). Any future file change
+  requires regenerating it, or `test_registry_current_except_volatile_run_outputs` fails.
+- **Sandbox egress limit:** Kalshi, ESPN, and NBA endpoints are unreachable from agent
+  sandboxes. Live checks have to run in Actions. Source:
+  `.github/workflows/kalshi-demo-auth-check.yml`.
+- **Workflow sprawl:** about 73 workflow files, including many identical auth-check and
+  pipeline variants. Consolidation is an owner decision and is not done here.
+- **Duplicate master-link documents:** about 40 `SUPREME_MASTER_RESEARCH_LINKS*` files.
+  The canonical document is `SUPREME_MASTER_RESEARCH_LINKS.md`, but it is 335 KB and was not
+  audited link by link this session.
+- **Not renamed:** a blanket hash rename of all files would break every existing link.
