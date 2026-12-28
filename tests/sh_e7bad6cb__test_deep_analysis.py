@@ -78,7 +78,10 @@ def test_artifacts_load_real_repo_data():
     live, bt = da.settled_trades(a)
     assert len(live) >= 15
     settled = [t for t in live if t.get("pnl_usd") is not None]
-    assert len(settled) == 1 and settled[0]["pnl_usd"] == -2.39  # joined via trade hash
+    # Ledger grows with every settlement cycle; assert the known -2.39 settlement
+    # is joined to its trade via pick_hash, rather than an exact settled count.
+    assert len(settled) >= 1
+    assert any(t["pnl_usd"] == -2.39 for t in settled)
     assert da.verify_chain(a["ledger"])["ok"] is True
 
 
