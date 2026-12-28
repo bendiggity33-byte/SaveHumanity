@@ -14,18 +14,33 @@ Branch-scoped log. Integration-owned files (`SESSION_NOTES.md`, `SUGGESTIONS_AND
 6. **Registry churn resolved.** The full `write_registry` rebuild (1-space → 2-space, plus 29 volatile run-output entries) is discarded. `file_registry.json` is restored to `main`, then given a **scoped** insertion of only this branch's code-path entries (the freshness test covers `savehumanity/`, `scripts/`, `tests/`, `.github/`, `config/`), keeping `main`'s format. The integration agent does the full rebuild.
 7. **Reconciliation conflict: unresolved, now labelled.** The audit report §3 now says "UNRECONCILED" and does not quote the $0.92 exposure as a Kalshi position. See F-RESTING-1 in the flagged file.
 
-## S31 — real demo fill fees: built, NOT yet run
+## Overlap reconciliation (stop-and-reconcile, 2026-12-28)
 
-- Module: `savehumanity/fills_fee_check__sh22b68fa5.py`. Only `GET /portfolio/fills` (paginated, cursor). A single `_get` choke point. It never calls an order endpoint. Output is sanitized (drops `subaccount_number`, balances).
-- Tests: `tests/test_fills_fee_check__sh22b68fa5.py` (14 offline tests, including a fake-client test that every request is `GET`).
-- Host: the client uses the **demo** REST base `https://external-api.demo.kalshi.co/trade-api/v2` (from `savehumanity/config.py`, as documented in `docs/08_kalshi_demo_api.md`). The docs example host `external-api-read.kalshi.com` is not a demo host and was NOT used.
-- Workflow: `.github/workflows/fills-fee-check__sh22b68fa5.yml`. Secrets (`KALSHI_KEY_ID`, `KALSHI_PRIVATE_KEY`) are passed only to the run step. Result commit carries `[skip ci]`.
-- **Blocker found:** GitHub registers a workflow only from the default branch. After the push, the workflow did not appear in `gh workflow list` and `gh workflow run ... --ref <branch>` returned HTTP 404. The S31 run therefore **cannot start until the workflow file is on `main`** (after the PR merges, or a separate integration step). See F-S31-REG.
-- The same run also resolves the reconciliation conflict (F-RESTING-1): the output includes `db_linkage`, which counts DB demo orders with and without fills.
+The open-issue check found claims that overlap this session. Per the standing rule, this session stopped work in the overlapping scopes:
+
+| Overlapping claim | What it covers | What this session did about it |
+|---|---|---|
+| [#81](https://github.com/bendiggity33-byte/SaveHumanity/issues/81) / [#23](https://github.com/bendiggity33-byte/SaveHumanity/issues/23) (arena/2a16c81d, handoff 2025-12-25, PR #85) | Taker formula verified against the schedule; **live demo series catalogue** (`GET /series/{ticker}`, `fee_multiplier`, `fee_type`); H3 per-series multiplier + rounding | **Cited, not re-claimed.** Their report is on `main`: `reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md`. Formula verification (S26) is theirs. Our module adds accounting and tests only. |
+| [#102](https://github.com/bendiggity33-byte/SaveHumanity/issues/102) (arena/25d88863, in-progress) | Isolated trade-integrity audit + read-only demo reconciliation | **S31 (live fills fetch) handed to #102.** The live workflow was removed from this branch (it would duplicate #102's read-only fetch). The offline comparator module stays. |
+| [#196](https://github.com/bendiggity33-byte/SaveHumanity/issues/196) (arena/6e70c39b), [#229](https://github.com/bendiggity33-byte/SaveHumanity/issues/229) (arena/8d9ce0e1), [#282](https://github.com/bendiggity33-byte/SaveHumanity/issues/282) (arena/726d6842, in-progress, updated 06:59Z) | #182 reconciliation; dual-source settlement bridge for the **8 resting** demo trades | **Not worked here.** The 8-vs-4 resting conflict (F-RESTING-1) is theirs. #102 has already reconciled the incident window: 4 executed Kalshi orders are missing from the DB (TORORL, INDDEN, CHAATL, CHAMIA). |
+| [#122](https://github.com/bendiggity33-byte/SaveHumanity/issues/122) (arena/e877d7ec, needs-review), [#123](https://github.com/bendiggity33-byte/SaveHumanity/issues/123) | Ledger integrity; synthetic P&L isolation | **Flagged, not fixed.** F-LEDGER-3 (duplicate settled rows) is sent to them as input. |
+
+## Corrections from the overlap read
+
+- **Maker fees are zero on demo for the game series.** The #81 catalogue shows `KXNBAGAME` as `fee_type=quadratic` (×1) on demo, so the maker formula does not apply there. Our audit's "maker-m1" column was a production-only hypothetical. It is now labelled "NOT applicable on demo" in the report (F-FEE-2 updated).
+- **Series multiplier.** The game series `KXNBAGAME` is ×1 on demo (verified by #81's live catalogue, 2026-12-25). Only `KXINX` is ×0.5 among the checked series. Game-series multipliers are therefore no longer "unverified" for NBA; NFL, NCAAF and NCAAMB game multipliers are still not checked in this session.
+
+## S31 — real demo fill fees: built, NOT run, handed to #102
+
+- Module: `savehumanity/fills_fee_check__sh22b68fa5.py`. Offline comparator plus a read-only `GET /portfolio/fills` path. The single `_get` choke point refuses anything except GET. Output is sanitized (drops `subaccount_number` and balances).
+- Tests: `tests/test_fills_fee_check__sh22b68fa5.py` (14 offline tests, including a fake-client test that every request is GET).
+- Demo host: the client uses `https://external-api.demo.kalshi.co/trade-api/v2` (from `config.py`, as documented in `docs/08_kalshi_demo_api.md`). The docs example host `external-api-read.kalshi.com` is not a demo host and was not used.
+- The workflow `fills-fee-check__sh22b68fa5.yml` was added in `a8a83c6` and **removed** in the follow-up commit, to avoid a second live run on the same account as #102. GitHub also does not register a workflow from a non-default branch (dispatch returned HTTP 404), so it could not have run anyway.
+- **No S31 live run happened in this session.**
 
 ## Verification performed this session
 
-- Offline tests: `test_kalshi_fees__sh22b68fa5` (46 incl. 6 new), `test_fee_audit__sh22b68fa5` (14), `test_fills_fee_check__sh22b68fa5` (14): all pass.
+- Offline tests: `test_kalshi_fees__sh22b68fa5` (44), `test_fee_audit__sh22b68fa5` (14), `test_fills_fee_check__sh22b68fa5` (14): all pass.
 - Mutation: ROUND_HALF_UP injected in memory → 2 PHILAL regression tests fail (as intended).
 - CLI re-run: `research/arena-22b68fa5/FEE_PNL_AUDIT__sh22b68fa5.{md,json}` regenerated. Realized n=2, gross −0.5900, net taker −1.0532, 0 fee and 0 P&L mismatches on the 86 legacy paper rows.
 - Reads only (no network, no credentials used): ledger, `savehumanity.db` (`mode=ro`), `data/auth_checks/*`, `data/reconcile_demo__sh6e70c39b.json`.
@@ -33,4 +48,4 @@ Branch-scoped log. Integration-owned files (`SESSION_NOTES.md`, `SUGGESTIONS_AND
 
 ## Resume from here
 
-(a) Once the workflow is on `main`: dispatch the S31 fills check (read-only). Compare `fee_cost` vs the official rule for every fill; check whether DB demo orders filled. (b) Ratify or reject S30 (`SETTLEMENT-FEE-AWARE-v2`) as a pre-registration before anything touches settlement. (c) Resolve the 8-vs-4 resting conflict with the S31 order-ID linkage. (d) Collapse duplicate settled paper rows (F-LEDGER-3) before any ROI is quoted.
+(a) S31 fill-level fee check: handed to #102 (trade-integrity audit). Offer `savehumanity/fills_fee_check__sh22b68fa5.py` as the offline comparator; do not dispatch a second live pull from this branch. (b) Ratify or reject S30 (`SETTLEMENT-FEE-AWARE-v2`) as a pre-registration before anything touches settlement. (c) 8-vs-4 resting conflict: owned by #196 / #282 / #229. Not worked here. (d) Collapse duplicate settled paper rows (F-LEDGER-3) before any ROI is quoted.

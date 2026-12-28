@@ -10,6 +10,8 @@
 
 ## 2. Real realized demo trades (n = 2)
 
+> **Maker-m1 column is NOT applicable on demo.** Live demo catalogue (sh2a16c81d, `reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md` on main, 2026-12-25): `KXNBAGAME` is `fee_type=quadratic` (x1), so makers pay **no** fee on demo. The maker-m1 column is a production-only hypothetical kept for comparison. Taker is the only applicable demo scenario.
+
 | Trade | Ticker | Contracts | Entry $ | Exit $ (held side) | Gross $ | Fees taker $ | Net taker $ | ROI gross | ROI net (taker) | Net if maker-m1 $ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | KXNBAGAME-26DEC25PHILAL-LAL | 125 | 0.02 | 0.0100 | -1.2500 | 0.2582 | -1.5082 | -50.00% | -60.33% | -1.3146 |

@@ -141,6 +141,11 @@ def render_md(doc: dict) -> str:
              "unless a series lists a multiplier. Fees only on fills. No settlement fee.\n")
     L.append("## 2. Real realized demo trades (n = %d)\n" % s["n"])
     if s["n"]:
+        L.append("> **Maker-m1 column is NOT applicable on demo.** Live demo catalogue (sh2a16c81d, "
+                 "`reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md` on main, 2026-12-25): "
+                 "`KXNBAGAME` is `fee_type=quadratic` (x1), so makers pay **no** fee on demo. The "
+                 "maker-m1 column is a production-only hypothetical kept for comparison. Taker is the "
+                 "only applicable demo scenario.\n")
         L.append("| Trade | Ticker | Contracts | Entry $ | Exit $ (held side) | Gross $ | Fees taker $ | Net taker $ | ROI gross | ROI net (taker) | Net if maker-m1 $ |")
         L.append("|---|---|---|---|---|---|---|---|---|---|---|")
         for r in doc["real_realized"]["rows"]:
