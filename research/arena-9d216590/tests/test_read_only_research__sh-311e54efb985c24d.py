@@ -59,9 +59,98 @@ def test_only_exact_https_demo_hosts_are_accepted():
         "https://external-api.demo.kalshi.co/trade-api/v2.evil",
         "http://demo-api.kalshi.co/trade-api/v2",
         "https://demo-api.kalshi.co/other",
+        "https://demo-api.kalshi.co/trade-api/v2;unexpected",
+        "https://demo-api.kalshi.co/trade-api/v2\\@evil.example",
     ):
         with pytest.raises(KalshiError):
             research.ReadOnlyDemoClient(base_url=bad)
+
+
+def test_read_only_client_rejects_unsafe_paths_before_transport():
+    transport = MockKalshiTransport()
+    client = research.ReadOnlyDemoClient(transport=transport)
+    for path in (
+        "//evil.example/trade-api/v2/markets",
+        "https://evil.example/trade-api/v2/markets",
+        "/../portfolio/balance",
+        "/markets#fragment",
+    ):
+        with pytest.raises(KalshiError):
+            client._request_once("GET", path, signed=False)
+    assert transport.calls == []
+
+
+def test_signed_get_redirect_is_rejected_before_second_request(monkeypatch):
+    class RedirectOpener:
+        def __init__(self, handler):
+            self.handler = handler
+            self.requests = []
+
+        def open(self, request, timeout):
+            self.requests.append(request)
+            self.handler.redirect_request(
+                request, None, 302, "Found", {},
+                "https://evil.example/trade-api/v2/portfolio/balance",
+            )
+            raise AssertionError("redirect handler must reject before a second request")
+
+    opener = None
+
+    def build_opener(handler):
+        nonlocal opener
+        opener = RedirectOpener(handler)
+        return opener
+
+    monkeypatch.setattr(research.urllib.request, "build_opener", build_opener)
+    client = research.ReadOnlyDemoClient()
+    client.key_id = "offline-test-key"
+    client._signer = lambda message: "offline-signature"
+    with pytest.raises(KalshiError, match="redirect"):
+        client._request_once("GET", "/portfolio/balance")
+    assert opener is not None
+    assert len(opener.requests) == 1
+    assert "evil.example" not in opener.requests[0].full_url
+
+
+def test_network_transport_rechecks_response_host_and_allows_exact_demo_url(monkeypatch):
+    class Response:
+        status = 200
+
+        def __init__(self, url):
+            self.url = url
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def geturl(self):
+            return self.url
+
+        def read(self, limit):
+            return b'{"markets": []}'
+
+    class Opener:
+        def __init__(self, response_url):
+            self.response_url = response_url
+
+        def open(self, request, timeout):
+            url = self.response_url or request.full_url
+            return Response(url)
+
+    monkeypatch.setattr(
+        research.urllib.request, "build_opener", lambda handler: Opener(None)
+    )
+    client = research.ReadOnlyDemoClient()
+    assert client._request_once("GET", "/markets", signed=False) == {"markets": []}
+
+    monkeypatch.setattr(
+        research.urllib.request, "build_opener",
+        lambda handler: Opener("https://evil.example/trade-api/v2/markets"),
+    )
+    with pytest.raises(KalshiError):
+        client._request_once("GET", "/markets", signed=False)
 
 
 def test_mock_capture_is_get_only_and_labels_every_market_synthetic():
@@ -443,7 +532,7 @@ def test_artifact_verifier_accepts_clean_set_and_fails_closed_on_tampering(tmp_p
     tampered = research.verify_artifact_directory(tmp_path)
     assert tampered["ok"] is False
     kinds = {item["kind"] for item in tampered["findings"]}
-    assert {"forbidden_key", "raw_marker", "nonzero_orders", "write_attempts", "hash_mismatch"} <= kinds
+    assert {"forbidden_key", "raw_marker", "nonzero_orders", "write_attempts", "hash_mismatch", "content_address_mismatch"} <= kinds
     assert research.main(["--verify-artifacts", "--output-dir", str(tmp_path)]) == 2
     assert "do-not-publish-this-value" not in capsys.readouterr().out
 
@@ -755,3 +844,78 @@ def test_repeated_capture_preserves_setup_errors_once(monkeypatch):
     assert sum(error["area"] == "setup" for error in evidence["errors"]) == 1
     capture_errors = [error for error in evidence["errors"] if error["area"] != "setup"]
     assert {error["area"].split(":", 1)[0] for error in capture_errors} == {"capture-1", "capture-2"}
+
+
+def _clean_artifact_paths(tmp_path):
+    evidence = research.capture_read_only(
+        research._mock_client(), mode="mock", include_portfolio=False,
+        captured_at=1798241686.0,
+    )
+    return research.write_artifacts(evidence, {"available": False}, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "contents",
+    [
+        '{"orders_placed": 0, "orders_placed": 1}',
+        '{"orders_placed": NaN}',
+    ],
+)
+def test_artifact_verifier_rejects_duplicate_and_nonfinite_json(tmp_path, contents):
+    paths = _clean_artifact_paths(tmp_path)
+    Path(paths["snapshot"]).write_text(contents, encoding="utf-8")
+    result = research.verify_artifact_directory(tmp_path)
+    assert result["ok"] is False
+    assert "invalid_json" in {item["kind"] for item in result["findings"]}
+
+
+def test_artifact_verifier_rejects_broken_manifest_linkage(tmp_path):
+    paths = _clean_artifact_paths(tmp_path)
+    manifest_path = Path(paths["manifest"])
+    manifest = json.loads(manifest_path.read_text())
+    manifest["artifacts"]["snapshot"] = manifest["artifacts"]["trade_analysis"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    result = research.verify_artifact_directory(tmp_path)
+    kinds = {item["kind"] for item in result["findings"]}
+    assert result["ok"] is False
+    assert {"invalid_manifest_link", "duplicate_manifest_link", "unreferenced_snapshot"} <= kinds
+
+
+def test_artifact_verifier_rejects_unexpected_nested_and_symlink_files(tmp_path):
+    paths = _clean_artifact_paths(tmp_path)
+    (tmp_path / "notes.txt").write_text("unexpected", encoding="utf-8")
+    nested = tmp_path / "nested"
+    nested.mkdir()
+    (nested / "payload.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "linked.json").symlink_to(Path(paths["snapshot"]))
+    result = research.verify_artifact_directory(tmp_path)
+    kinds = {item["kind"] for item in result["findings"]}
+    assert result["ok"] is False
+    assert {"unexpected_artifact_file", "nested_artifact", "symlink"} <= kinds
+
+
+def test_publication_redacts_write_attempts_and_verifier_still_fails(tmp_path):
+    marker = "DO-NOT-PUBLISH-WRITE-DETAIL"
+    evidence = research.capture_read_only(
+        research._mock_client(), mode="mock", include_portfolio=False,
+        captured_at=1798241686.0,
+    )
+    evidence["write_methods_attempted"] = [
+        "POST", "POST account_id=" + marker, {"detail": marker},
+    ]
+    public = research.public_evidence(evidence)
+    assert marker not in json.dumps(public)
+    assert public["write_methods_attempted"] == [
+        "POST", "[REDACTED_WRITE_ATTEMPT]", "[REDACTED_WRITE_ATTEMPT]",
+    ]
+    paths = research.write_artifacts(evidence, {"available": False}, tmp_path)
+    for path in paths.values():
+        assert marker not in Path(path).read_text(encoding="utf-8")
+    result = research.verify_artifact_directory(tmp_path)
+    assert result["ok"] is False
+    assert "write_attempts" in {item["kind"] for item in result["findings"]}
+
+    evidence["write_methods_attempted"] = "POST " + marker
+    public = research.public_evidence(evidence)
+    assert public["write_methods_attempted"] == ["[REDACTED_WRITE_ATTEMPT]"]
+    assert marker not in json.dumps(public)

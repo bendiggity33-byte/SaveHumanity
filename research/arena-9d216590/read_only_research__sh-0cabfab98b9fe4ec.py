@@ -24,6 +24,8 @@ import sqlite3
 import statistics
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -35,7 +37,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from savehumanity.config import Config, KALSHI_DEMO_BASE_URLS  # noqa: E402
-from savehumanity.ids import unique_filename  # noqa: E402
+from savehumanity.ids import unique_filename, validate_windows_safe  # noqa: E402
 from savehumanity.kalshi_client import (  # noqa: E402
     KalshiClient,
     KalshiError,
@@ -52,6 +54,7 @@ ISSUE_URL = "https://github.com/bendiggity33-byte/SaveHumanity/issues/86"
 AUDIT_ISSUE_URL = "https://github.com/bendiggity33-byte/SaveHumanity/issues/64"
 DEMO_HOSTS = frozenset({"external-api.demo.kalshi.co", "demo-api.kalshi.co"})
 API_PREFIX = "/trade-api/v2"
+_MAX_API_RESPONSE_BYTES = 16 * 1024 * 1024
 # Observed demo series whose names are more specific than the canonical
 # prefix map.  This remains a heuristic label, not official league metadata.
 CATEGORY_PREFIX_OVERRIDES = {"KXCRYPTOLEAD15M": "Crypto"}
@@ -133,6 +136,16 @@ def signing_key_type(private_key_pem: Any) -> str | None:
     return "unknown"
 
 
+class _RejectRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject every HTTP redirect without copying its destination or headers."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise KalshiError(
+            "redirect rejected; read-only demo requests must stay on the exact API host",
+            status=code,
+        )
+
+
 class ReadOnlyDemoClient(KalshiClient):
     """Kalshi client with an exact demo-host allowlist and GET-only transport.
 
@@ -152,6 +165,43 @@ class ReadOnlyDemoClient(KalshiClient):
                 "only bodyless GET requests are allowed"
             )
 
+    @staticmethod
+    def _validate_demo_url(url: str) -> None:
+        """Allow only credential-free HTTPS URLs on the exact demo API prefix."""
+        if not isinstance(url, str) or any(char in url for char in "\r\n\t\\"):
+            raise KalshiError("read-only client rejected an unsafe request URL")
+        try:
+            parsed = urlparse(url)
+            port = parsed.port
+        except (TypeError, ValueError):
+            raise KalshiError("read-only client rejected an unsafe request URL") from None
+        path = parsed.path
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname not in DEMO_HOSTS
+            or (path != API_PREFIX and not path.startswith(API_PREFIX + "/"))
+            or "//" in path[len(API_PREFIX):]
+            or any(segment in {".", ".."} for segment in path.split("/"))
+            or parsed.params
+            or parsed.fragment
+            or parsed.username is not None
+            or parsed.password is not None
+            or port not in (None, 443)
+        ):
+            raise KalshiError("read-only client rejected a non-exact demo API URL")
+
+    def _validate_request_path(self, path: str) -> None:
+        if (
+            not isinstance(path, str)
+            or not path.startswith("/")
+            or path.startswith("//")
+        ):
+            raise KalshiError("read-only client rejected an unsafe request path")
+        parsed = urlparse(path)
+        if parsed.scheme or parsed.netloc or parsed.params or parsed.fragment:
+            raise KalshiError("read-only client rejected an unsafe request path")
+        self._validate_demo_url(self.base_url + path)
+
     def __init__(self, *, base_url: str | None = None, **kwargs: Any):
         base = (base_url or KALSHI_DEMO_BASE_URLS[0]).rstrip("/")
         parsed = urlparse(base)
@@ -168,19 +218,72 @@ class ReadOnlyDemoClient(KalshiClient):
             raise KalshiError(
                 "refusing non-exact Kalshi DEMO base URL; real-money and lookalike hosts are disabled"
             )
+        # Apply the same validation to the configured base URL as to every
+        # request, including parameters/control characters not covered by the
+        # legacy constructor check above.
+        self._validate_demo_url(base)
         if kwargs.get("allow_live_trading") is True:
             raise KalshiError("live trading is disabled in the read-only research client")
         kwargs.pop("allow_live_trading", None)
         super().__init__(base_url=base, **kwargs)
-        if self.transport is not None:
-            transport = self.transport
-
+        transport = self.transport
+        if transport is None:
+            # Route real network reads through the same guarded transport as
+            # injected mocks.  The parent client then retains its GET retry
+            # policy without ever using urllib's default redirect handling.
+            self.transport = self._network_transport
+        else:
             def read_only_transport(method, url, headers, body):
                 self._check_read_only(method, body)
+                self._validate_demo_url(url)
                 return transport(method, url, headers, body)
 
             self.transport = read_only_transport
         self.signing_key_type = signing_key_type(kwargs.get("private_key_pem"))
+
+    def _network_transport(self, method, url, headers, body):
+        """Perform a bounded GET without redirects or credential forwarding."""
+        self._check_read_only(method, body)
+        self._validate_demo_url(url)
+        try:
+            request = urllib.request.Request(
+                url, data=None, headers=headers, method="GET"
+            )
+            opener = urllib.request.build_opener(_RejectRedirectHandler())
+            with opener.open(request, timeout=self.timeout_s) as response:
+                final_url = response.geturl()
+                self._validate_demo_url(final_url)
+                if final_url != url:
+                    raise KalshiError(
+                        "redirect rejected; response URL changed during a demo request"
+                    )
+                raw = response.read(_MAX_API_RESPONSE_BYTES + 1)
+                if len(raw) > _MAX_API_RESPONSE_BYTES:
+                    raise KalshiError("demo API response exceeded the safe size limit")
+                text = raw.decode("utf-8")
+                payload = json.loads(text) if text else {}
+                if not isinstance(payload, dict):
+                    raise KalshiError("demo API response was not a JSON object")
+                status = int(getattr(response, "status", 200) or 200)
+                return status, payload
+        except urllib.error.HTTPError as exc:
+            # Do not copy an HTTP error body: it can contain account or request
+            # details.  The parent client turns this status into its retryable
+            # KalshiError with the endpoint-relative path only.
+            status = exc.code
+            exc.close()
+            return status, {}
+        except KalshiError:
+            raise
+        except (TypeError, ValueError, UnicodeDecodeError) as exc:
+            raise KalshiError("invalid JSON response from the demo API") from exc
+        except Exception as exc:
+            # Keep diagnostics useful without serializing URLs with query
+            # cursors, response bodies, or authentication headers.
+            path = urlparse(url).path
+            raise KalshiError(
+                f"network failure GET {path} ({type(exc).__name__})"
+            ) from exc
 
     def _request_once(
         self,
@@ -190,6 +293,7 @@ class ReadOnlyDemoClient(KalshiClient):
         signed: bool = True,
     ) -> dict:
         self._check_read_only(method, body)
+        self._validate_request_path(path)
         return super()._request_once(method, path, body=None, signed=signed)
 
     def request(
@@ -382,11 +486,18 @@ _PUBLIC_SCALAR_FIELDS = (
 def _public_scalar_mapping(value: Any, fields: tuple[str, ...]) -> dict[str, Any]:
     if not isinstance(value, dict):
         return {}
-    return {
-        key: value[key]
-        for key in fields
-        if key in value and (value[key] is None or isinstance(value[key], (str, int, float, bool)))
-    }
+    result: dict[str, Any] = {}
+    for key in fields:
+        if key not in value:
+            continue
+        item = value[key]
+        if item is None or isinstance(item, (int, float, bool)):
+            result[key] = item
+        elif isinstance(item, str):
+            # Allowlists restrict field names, not the trustworthiness of a
+            # legacy value.  Redact text before it reaches a public artifact.
+            result[key] = _redact_sensitive_text(item)[:300]
+    return result
 
 
 def _public_scalar_rows(
@@ -443,12 +554,9 @@ def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
     raw balance/position fields are discarded.  This is applied at artifact
     write time as a second boundary for legacy evidence dictionaries.
     """
-    result: dict[str, Any] = {}
-    for key in _PUBLIC_SCALAR_FIELDS:
-        if key in evidence and (
-            evidence[key] is None or isinstance(evidence[key], (str, int, float, bool))
-        ):
-            result[key] = evidence[key]
+    result: dict[str, Any] = _public_scalar_mapping(
+        evidence, _PUBLIC_SCALAR_FIELDS
+    )
 
     base_url = _public_demo_url(evidence.get("base_url"), base=True)
     if base_url is not None:
@@ -466,13 +574,9 @@ def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
     authentication = evidence.get("authentication") or {}
     if not isinstance(authentication, dict):
         authentication = {}
-    safe_authentication: dict[str, Any] = {}
-    for key in ("attempted", "authenticated", "key_type"):
-        if key not in authentication:
-            continue
-        value = authentication[key]
-        if value is None or isinstance(value, (str, int, float, bool)):
-            safe_authentication[key] = value
+    safe_authentication = _public_scalar_mapping(
+        authentication, ("attempted", "authenticated", "key_type")
+    )
     if "error" in authentication:
         safe_authentication["error"] = sanitize_payload(authentication["error"])
     if authentication.get("balance") is not None:
@@ -520,13 +624,24 @@ def public_evidence(evidence: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(raw_candidates, list):
         raw_candidates = []
     result["targeted_series_candidates"] = [
-        item for item in raw_candidates
+        _redact_sensitive_text(item)[:120]
+        for item in raw_candidates
         if isinstance(item, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", item)
     ]
     raw_write_methods = evidence.get("write_methods_attempted")
-    if not isinstance(raw_write_methods, list):
+    if raw_write_methods is None:
         raw_write_methods = []
-    result["write_methods_attempted"] = [item for item in raw_write_methods if isinstance(item, str)]
+    if not isinstance(raw_write_methods, list):
+        # A malformed non-list is still an attempted/unknown write state; do
+        # not turn it into an empty list and accidentally pass the invariant.
+        result["write_methods_attempted"] = ["[REDACTED_WRITE_ATTEMPT]"]
+    else:
+        result["write_methods_attempted"] = [
+            item
+            if isinstance(item, str) and re.fullmatch(r"[A-Z]{3,10}", item)
+            else "[REDACTED_WRITE_ATTEMPT]"
+            for item in raw_write_methods
+        ]
     if "historical_view" in evidence:
         result["historical_view"] = sanitize_payload(
             evidence.get("historical_view"), truncate_lists=False, truncate_strings=False
@@ -2016,7 +2131,9 @@ def write_artifacts(
 
 _ARTIFACT_RAW_MARKERS = (
     "-----BEGIN PRIVATE KEY-----",
+    "KALSHI-ACCESS-KEY",
     "KALSHI-ACCESS-SIGNATURE",
+    "KALSHI-ACCESS-TIMESTAMP",
     "subaccount_number",
     "account_id",
     "order_id",
@@ -2026,6 +2143,42 @@ _ARTIFACT_RAW_MARKERS = (
     "event_positions",
     "market_positions",
 )
+
+# Publication accepts only the flat, content-addressed layout emitted by
+# write_artifacts.  This prevents an unrelated or nested file from being
+# smuggled into an evidence upload while the verifier is checking hashes.
+_GENERATED_ARTIFACT_NAME = re.compile(
+    r"^(?:(?:read_only_demo_snapshot|research_manifest)__sh-[0-9a-f]{16}\.json|"
+    r"(?:TRADE_ANALYSIS_AND_STRATEGY_RESEARCH|RESEARCH_LIMITATIONS)"
+    r"__sh-[0-9a-f]{16}\.md)$"
+)
+_CONTENT_ADDRESS = re.compile(r"__sh-([0-9a-f]{16})\.[^.]+$")
+_MAX_ARTIFACT_BYTES = 16 * 1024 * 1024
+
+
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Build a JSON object without silently accepting duplicate keys."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite_json(value: str) -> None:
+    raise ValueError(f"non-finite JSON number: {value}")
+
+
+def _safe_artifact_name(name: Any) -> bool:
+    """Return whether a manifest reference is one safe, flat filename."""
+    if not isinstance(name, str) or name in {"", ".", ".."} or Path(name).name != name:
+        return False
+    try:
+        validate_windows_safe(name)
+    except (TypeError, ValueError):
+        return False
+    return True
 
 
 def _scan_artifact_json(value: Any, file_name: str, findings: list[dict[str, str]]) -> None:
@@ -2059,33 +2212,111 @@ def _scan_artifact_json(value: Any, file_name: str, findings: list[dict[str, str
 
 
 def verify_artifact_directory(output_dir: str | Path) -> dict[str, Any]:
-    """Fail-closed, read-only publication audit for a generated artifact set."""
+    """Fail-closed, read-only publication audit for a generated artifact set.
+
+    The verifier deliberately accepts only the flat, content-addressed layout
+    produced by :func:`write_artifacts`.  It checks privacy markers, write
+    invariants, JSON structure, manifest linkage, and every SHA-256 reference.
+    Findings contain no artifact values; malformed or unknown files are not
+    silently ignored.
+    """
     out = Path(output_dir)
     findings: list[dict[str, str]] = []
-    if not out.is_dir():
+    if out.is_symlink() or not out.is_dir():
+        kind = "unsafe_output_directory" if out.is_symlink() else "missing_directory"
         return {
             "ok": False, "files_scanned": 0, "json_files_scanned": 0,
             "manifests_checked": 0, "snapshots_checked": 0,
             "finding_count": 1,
-            "findings": [{"file": str(out), "kind": "missing_directory"}],
+            "findings": [{"file": "<artifact-directory>", "kind": kind}],
         }
-    files = sorted(path for path in out.rglob("*") if path.is_file())
+
+    files: list[Path] = []
+
+    def walk_error(exc: OSError) -> None:
+        findings.append({"file": "<artifact-directory>", "kind": "unreadable_directory"})
+
+    for root, dir_names, file_names in os.walk(
+        out, topdown=True, followlinks=False, onerror=walk_error
+    ):
+        root_path = Path(root)
+        for dirname in list(dir_names):
+            candidate = root_path / dirname
+            if candidate.is_symlink():
+                findings.append({"file": "<nested-directory>", "kind": "symlink"})
+                dir_names.remove(dirname)
+        for filename in file_names:
+            candidate = root_path / filename
+            if candidate.is_symlink():
+                findings.append({"file": "<artifact-file>", "kind": "symlink"})
+                continue
+            if not candidate.is_file():
+                findings.append({"file": "<artifact-file>", "kind": "not_regular_file"})
+                continue
+            files.append(candidate)
+    # Parse manifests after all referenced artifacts have been hashed; do not
+    # rely on lexicographic ordering between different artifact prefixes.
+    files.sort(key=lambda path: (
+        path.name.startswith("research_manifest__"),
+        path.relative_to(out).as_posix(),
+    ))
     if not files:
-        findings.append({"file": str(out), "kind": "empty_directory"})
+        findings.append({"file": "<artifact-directory>", "kind": "empty_directory"})
+
     file_hashes: dict[str, str] = {}
-    payloads: dict[str, Any] = {}
     json_count = 0
     manifest_count = 0
     snapshot_count = 0
+    snapshot_names: set[str] = set()
+    artifact_names: set[str] = set()
+    referenced_artifacts: set[str] = set()
+    manifest_snapshots: set[str] = set()
+    casefolded_names: dict[str, str] = {}
+
     for path in files:
         relative = path.relative_to(out).as_posix()
+        # Generated evidence is intentionally flat.  Do not read an unknown
+        # path whose name itself could contain sensitive information.
+        if relative != path.name:
+            findings.append({"file": "<nested-artifact>", "kind": "nested_artifact"})
+            continue
+        if not _safe_artifact_name(path.name):
+            findings.append({"file": "<unsafe-artifact>", "kind": "unsafe_artifact_path"})
+            continue
+        if not _GENERATED_ARTIFACT_NAME.fullmatch(path.name):
+            findings.append({"file": "<unexpected-artifact>", "kind": "unexpected_artifact_file"})
+            continue
+        folded = relative.casefold()
+        if folded in casefolded_names:
+            findings.append({"file": relative, "kind": "windows_case_collision"})
+        else:
+            casefolded_names[folded] = relative
+
+        is_snapshot = path.name.startswith("read_only_demo_snapshot__")
+        is_manifest = path.name.startswith("research_manifest__")
+        if is_snapshot:
+            snapshot_count += 1
+            snapshot_names.add(relative)
+            artifact_names.add(relative)
+        elif is_manifest:
+            manifest_count += 1
+        else:
+            artifact_names.add(relative)
+
         try:
+            if path.stat().st_size > _MAX_ARTIFACT_BYTES:
+                findings.append({"file": relative, "kind": "artifact_too_large"})
+                continue
             data = path.read_bytes()
             text = data.decode("utf-8")
         except (OSError, UnicodeDecodeError):
             findings.append({"file": relative, "kind": "unreadable_or_non_utf8"})
             continue
-        file_hashes[relative] = hashlib.sha256(data).hexdigest()
+        digest = hashlib.sha256(data).hexdigest()
+        file_hashes[relative] = digest
+        address = _CONTENT_ADDRESS.search(path.name)
+        if address is None or digest[:16] != address.group(1):
+            findings.append({"file": relative, "kind": "content_address_mismatch"})
         for marker in _ARTIFACT_RAW_MARKERS:
             if marker in text:
                 findings.append({"file": relative, "kind": "raw_marker", "marker": marker})
@@ -2094,46 +2325,115 @@ def verify_artifact_directory(output_dir: str | Path) -> dict[str, Any]:
             continue
         json_count += 1
         try:
-            payload = json.loads(text)
-        except (TypeError, ValueError):
+            payload = json.loads(
+                text,
+                object_pairs_hook=_reject_duplicate_json_keys,
+                parse_constant=_reject_nonfinite_json,
+            )
+        except (TypeError, ValueError, RecursionError):
             findings.append({"file": relative, "kind": "invalid_json"})
             continue
-        payloads[relative] = payload
-        _scan_artifact_json(payload, relative, findings)
-        if relative.startswith("read_only_demo_snapshot__"):
-            snapshot_count += 1
+        try:
+            _scan_artifact_json(payload, relative, findings)
+        except RecursionError:
+            findings.append({"file": relative, "kind": "invalid_json_nesting"})
+            continue
+
+        if is_snapshot:
             if not isinstance(payload, dict):
                 findings.append({"file": relative, "kind": "invalid_snapshot"})
-            else:
-                if payload.get("orders_placed") != 0:
-                    findings.append({"file": relative, "kind": "nonzero_orders"})
-                if payload.get("write_methods_attempted") != []:
-                    findings.append({"file": relative, "kind": "write_attempts"})
-        if relative.startswith("research_manifest__"):
-            manifest_count += 1
-            if not isinstance(payload, dict):
-                findings.append({"file": relative, "kind": "invalid_manifest"})
                 continue
-            if payload.get("orders_placed") != 0:
+            orders = payload.get("orders_placed")
+            if isinstance(orders, bool) or orders != 0:
                 findings.append({"file": relative, "kind": "nonzero_orders"})
-            if payload.get("shared_outputs_modified") is not False:
-                findings.append({"file": relative, "kind": "shared_output_claim"})
-            expected_hashes = payload.get("sha256")
-            if not isinstance(expected_hashes, dict) or not expected_hashes:
-                findings.append({"file": relative, "kind": "missing_manifest_hashes"})
+            if payload.get("write_methods_attempted") != []:
+                findings.append({"file": relative, "kind": "write_attempts"})
+            portfolio = payload.get("portfolio")
+            if not isinstance(portfolio, dict):
+                findings.append({"file": relative, "kind": "invalid_portfolio_summary"})
+            else:
+                session_orders = portfolio.get("session_orders_placed")
+                if isinstance(session_orders, bool) or session_orders != 0:
+                    findings.append({"file": relative, "kind": "nonzero_orders"})
+                if portfolio.get("raw_account_state_published") is not False:
+                    findings.append({"file": relative, "kind": "account_state_claim"})
+                if portfolio.get("session_trade_attribution") is not False:
+                    findings.append({"file": relative, "kind": "trade_attribution_claim"})
+            continue
+
+        if not is_manifest:
+            continue
+        if not isinstance(payload, dict):
+            findings.append({"file": relative, "kind": "invalid_manifest"})
+            continue
+        orders = payload.get("orders_placed")
+        if isinstance(orders, bool) or orders != 0:
+            findings.append({"file": relative, "kind": "nonzero_orders"})
+        if payload.get("shared_outputs_modified") is not False:
+            findings.append({"file": relative, "kind": "shared_output_claim"})
+        if payload.get("schema_version") != 1:
+            findings.append({"file": relative, "kind": "invalid_manifest_schema"})
+        if payload.get("session_id") != SESSION_ID or payload.get("issue_url") != ISSUE_URL:
+            findings.append({"file": relative, "kind": "wrong_manifest_owner"})
+        if payload.get("mode") not in {"mock", "live_demo"}:
+            findings.append({"file": relative, "kind": "invalid_manifest_mode"})
+
+        artifacts = payload.get("artifacts")
+        expected_hashes = payload.get("sha256")
+        if not isinstance(artifacts, dict) or set(artifacts) != {
+            "snapshot", "trade_analysis", "limitations"
+        }:
+            findings.append({"file": relative, "kind": "invalid_manifest_links"})
+            artifacts = artifacts if isinstance(artifacts, dict) else {}
+        if not isinstance(expected_hashes, dict) or not expected_hashes:
+            findings.append({"file": relative, "kind": "missing_manifest_hashes"})
+            expected_hashes = {}
+
+        manifest_names: list[str] = []
+        role_prefixes = {
+            "snapshot": "read_only_demo_snapshot__",
+            "trade_analysis": "TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__",
+            "limitations": "RESEARCH_LIMITATIONS__",
+        }
+        for role, name in artifacts.items():
+            if role not in role_prefixes or not _safe_artifact_name(name):
+                findings.append({"file": relative, "kind": "unsafe_manifest_path"})
                 continue
-            for name, expected in expected_hashes.items():
-                if not isinstance(name, str) or Path(name).name != name or name in {"", ".", ".."}:
-                    findings.append({"file": relative, "kind": "unsafe_manifest_path"})
-                    continue
-                if name not in file_hashes:
-                    findings.append({"file": relative, "kind": "missing_hashed_file"})
-                elif file_hashes[name] != expected:
-                    findings.append({"file": relative, "kind": "hash_mismatch"})
+            manifest_names.append(name)
+            referenced_artifacts.add(name)
+            if not name.startswith(role_prefixes[role]):
+                findings.append({"file": relative, "kind": "invalid_manifest_link"})
+            if role == "snapshot":
+                manifest_snapshots.add(name)
+        if len(manifest_names) != len(set(manifest_names)):
+            findings.append({"file": relative, "kind": "duplicate_manifest_link"})
+        if set(expected_hashes) != set(manifest_names):
+            findings.append({"file": relative, "kind": "manifest_hash_linkage"})
+
+        for name, expected in expected_hashes.items():
+            if not _safe_artifact_name(name):
+                findings.append({"file": relative, "kind": "unsafe_manifest_path"})
+                continue
+            if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+                findings.append({"file": relative, "kind": "invalid_manifest_hash"})
+                continue
+            if name not in file_hashes:
+                findings.append({"file": relative, "kind": "missing_hashed_file"})
+            elif file_hashes[name] != expected:
+                findings.append({"file": relative, "kind": "hash_mismatch"})
+        for name in manifest_names:
+            if name not in expected_hashes:
+                findings.append({"file": relative, "kind": "missing_manifest_hash"})
+
     if snapshot_count == 0:
-        findings.append({"file": str(out), "kind": "no_snapshots"})
+        findings.append({"file": "<artifact-directory>", "kind": "no_snapshots"})
     if manifest_count == 0:
-        findings.append({"file": str(out), "kind": "no_manifests"})
+        findings.append({"file": "<artifact-directory>", "kind": "no_manifests"})
+    for name in sorted(snapshot_names - manifest_snapshots):
+        findings.append({"file": name, "kind": "unreferenced_snapshot"})
+    for name in sorted((artifact_names - snapshot_names) - referenced_artifacts):
+        findings.append({"file": name, "kind": "unreferenced_artifact"})
+
     # Keep output bounded even if a malicious artifact contains many findings.
     finding_count = len(findings)
     return {
