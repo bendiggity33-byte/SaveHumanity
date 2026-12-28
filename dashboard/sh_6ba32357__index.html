@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SaveHumanity — Isolated Dual-Surface Dashboard (sh_6ba32357)</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; line-height: 1.5; }
+  header { padding: 1.25rem 2rem; background: #1e293b; border-bottom: 1px solid #334155; }
+  header h1 { margin: 0 0 0.35rem 0; font-size: 1.35rem; }
+  .stamp { font-size: 0.85rem; color: #94a3b8; }
+  .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .ok { background: #065f46; color: #d1fae5; }
+  .proj { background: #1d4ed8; color: #dbeafe; }
+  .bet { background: #9a3412; color: #ffedd5; }
+  main { max-width: 1180px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+  .surface { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  .surface h2 { margin-top: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .kpi { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem 0.9rem; }
+  .kpi .label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 1.2rem; font-weight: 700; margin-top: 0.2rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.86rem; }
+  th, td { padding: 0.45rem 0.6rem; border-bottom: 1px solid #334155; text-align: left; }
+  th { color: #cbd5e1; background: #0f172a; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: #93c5fd; }
+  .note { font-size: 0.85rem; color: #cbd5e1; background: #0f172a; border-left: 3px solid #f59e0b; padding: 0.65rem 0.9rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SaveHumanity — Dual-Surface Research Dashboard (<code>sh_6ba32357</code>)</h1>
+  <div class="stamp">
+    Ledger Seal: <span class="badge ok">640 entries · 0 broken links</span>
+    &nbsp;|&nbsp; Generated UTC: <code>2026-12-28T00:32:59.823755+00:00</code>
+    &nbsp;|&nbsp; Issue #208 · Read-only DB audit
+  </div>
+</header>
+<main>
+  <section class="surface" id="projection-surface">
+    <h2><span class="badge proj">PROJECTION</span> Safe-to-Publish Market &amp; Estimator Diagnostics</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Headline |A−B| Disagreement</div><div class="val">0.1838</div></div>
+      <div class="kpi"><div class="label">Disagreement SD / Max</div><div class="val">0.1217 / 0.3857</div></div>
+      <div class="kpi"><div class="label">Markets Audited</div><div class="val">26,227</div></div>
+      <div class="kpi"><div class="label">Price Moves ≥ $0.10</div><div class="val">4,231</div></div>
+      <div class="kpi"><div class="label">Resolved Archive</div><div class="val">314</div></div>
+    </div>
+    <h3>Markets by Category</h3>
+    <table>
+      <thead><tr><th>Category</th><th class="num">Markets</th><th class="num">Avg Spread (USD)</th><th class="num">Total Volume</th><th class="num">Open Interest</th></tr></thead>
+      <tbody><tr><td>Other</td><td class='num'>10,686</td><td class='num'>0.3556</td><td class='num'>211,436</td><td class='num'>192,265</td></tr>
+<tr><td>NBA</td><td class='num'>9,796</td><td class='num'>0.2131</td><td class='num'>4,670,756</td><td class='num'>581,036</td></tr>
+<tr><td>NFL</td><td class='num'>4,569</td><td class='num'>0.0883</td><td class='num'>23,085,463</td><td class='num'>1,419,469</td></tr>
+<tr><td>NCAA Football</td><td class='num'>368</td><td class='num'>0.1648</td><td class='num'>10,155,138</td><td class='num'>159,450</td></tr>
+<tr><td>NCAA Men&#x27;s Basketball</td><td class='num'>333</td><td class='num'>0.0811</td><td class='num'>1,297,331</td><td class='num'>88,893</td></tr>
+<tr><td>Crypto</td><td class='num'>255</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>Weather</td><td class='num'>120</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>NCAA Women&#x27;s Basketball</td><td class='num'>100</td><td class='num'>0.04</td><td class='num'>46</td><td class='num'>0</td></tr></tbody>
+    </table>
+    <h3>Price-USD vs Seconds-to-Close Curve</h3>
+    <table>
+      <thead><tr><th>Bucket</th><th class="num">Ticks</th><th class="num">Avg Price (USD)</th><th class="num">Avg Spread (USD)</th></tr></thead>
+      <tbody><tr><td>&lt;=1h (0-3600s)</td><td class='num'>75</td><td class='num'>0.5163</td><td class='num'>0.4008</td></tr>
+<tr><td>1h-6h</td><td class='num'>383</td><td class='num'>0.0923</td><td class='num'>0.1572</td></tr>
+<tr><td>6h-24h</td><td class='num'>1,327</td><td class='num'>0.0077</td><td class='num'>0.0147</td></tr>
+<tr><td>1d-7d</td><td class='num'>28,894</td><td class='num'>0.1847</td><td class='num'>0.2454</td></tr>
+<tr><td>&gt;7d</td><td class='num'>4,510</td><td class='num'>0.3101</td><td class='num'>0.5328</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="surface" id="bet-surface">
+    <h2><span class="badge bet">BET</span> Gated Validation Funnel &amp; Demo Trade Reasoning</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Signals Evaluated</div><div class="val">193</div></div>
+      <div class="kpi"><div class="label">Eligible ≥ 75%</div><div class="val">49</div></div>
+      <div class="kpi"><div class="label">Strict 10/10</div><div class="val">1</div></div>
+      <div class="kpi"><div class="label">Demo Trades Recorded</div><div class="val">10</div></div>
+      <div class="kpi"><div class="label">Mean Signal EV</div><div class="val">-0.0538</div></div>
+    </div>
+    <h3>Single-Gate Ablation (Bottleneck Ranking)</h3>
+    <table>
+      <thead><tr><th>Dropped Gate</th><th class="num">Times Failed</th><th class="num">Eligible ≥75% Without</th><th class="num">Delta</th></tr></thead>
+      <tbody><tr><td><code>RISK_LIMITS</code></td><td class='num'>151</td><td class='num'>118</td><td class='num'>+69</td></tr>
+<tr><td><code>EDGE_EV</code></td><td class='num'>134</td><td class='num'>109</td><td class='num'>+60</td></tr>
+<tr><td><code>LIQUIDITY</code></td><td class='num'>102</td><td class='num'>82</td><td class='num'>+33</td></tr>
+<tr><td><code>PROVENANCE</code></td><td class='num'>104</td><td class='num'>79</td><td class='num'>+30</td></tr>
+<tr><td><code>AGREEMENT</code></td><td class='num'>63</td><td class='num'>66</td><td class='num'>+17</td></tr>
+<tr><td><code>EDGE_VS_MARKET</code></td><td class='num'>22</td><td class='num'>57</td><td class='num'>+8</td></tr>
+<tr><td><code>FRESHNESS</code></td><td class='num'>23</td><td class='num'>54</td><td class='num'>+5</td></tr>
+<tr><td><code>CONCENTRATION</code></td><td class='num'>0</td><td class='num'>49</td><td class='num'>+0</td></tr>
+<tr><td><code>EVENT_INTEGRITY</code></td><td class='num'>0</td><td class='num'>49</td><td class='num'>+0</td></tr>
+<tr><td><code>INJURY_RISK</code></td><td class='num'>0</td><td class='num'>49</td><td class='num'>+0</td></tr>
+<tr><td><code>LUCK_BAND</code></td><td class='num'>0</td><td class='num'>49</td><td class='num'>+0</td></tr>
+<tr><td><code>SAMPLE_MC</code></td><td class='num'>0</td><td class='num'>49</td><td class='num'>+0</td></tr></tbody>
+    </table>
+    <h3>Every Demo Trade Reasoning Table</h3>
+    <table>
+      <thead><tr><th class="num">ID</th><th>Ticker</th><th>Side</th><th>Status</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Units</th><th class="num">EV</th><th>Gates</th><th>Failed Gates</th></tr></thead>
+      <tbody><tr><td class='num'>1</td><td><code>KXNBAGAME-26DEC25PHILAL-LAL</code></td><td>yes</td><td>closed</td><td class='num'>125</td><td class='num'>0.02</td><td class='num'>0.25</td><td class='num'>0.2394</td><td>9/10</td><td>AGREEMENT</td></tr>
+<tr><td class='num'>2</td><td><code>KXNBAGAME-26DEC25OKCMIN-OKC</code></td><td>yes</td><td>closed</td><td class='num'>6</td><td class='num'>0.39</td><td class='num'>0.25</td><td class='num'>0.0784</td><td>9/10</td><td>AGREEMENT</td></tr>
+<tr><td class='num'>3</td><td><code>KXNBAGAME-26DEC26PHXDAL-PHX</code></td><td>yes</td><td>resting</td><td class='num'>6</td><td class='num'>0.36</td><td class='num'>0.25</td><td class='num'>0.0893</td><td>8/10</td><td>AGREEMENT, LIQUIDITY</td></tr>
+<tr><td class='num'>4</td><td><code>KXNBAGAME-26DEC26MEMLAC-LAC</code></td><td>yes</td><td>resting</td><td class='num'>10</td><td class='num'>0.25</td><td class='num'>0.25</td><td class='num'>0.1382</td><td>9/10</td><td>AGREEMENT</td></tr>
+<tr><td class='num'>5</td><td><code>KXNBAGAME-26DEC26CHAATL-CHA</code></td><td>yes</td><td>resting</td><td class='num'>6</td><td class='num'>0.37</td><td class='num'>0.25</td><td class='num'>0.0572</td><td>9/10</td><td>AGREEMENT</td></tr>
+<tr><td class='num'>6</td><td><code>KXNBAGAME-26DEC27PHILAC-LAC</code></td><td>yes</td><td>resting</td><td class='num'>8</td><td class='num'>0.29</td><td class='num'>0.25</td><td class='num'>0.0776</td><td>9/10</td><td>AGREEMENT</td></tr>
+<tr><td class='num'>7</td><td><code>KXNBAGAME-26DEC27CHAMIA-CHA</code></td><td>yes</td><td>resting</td><td class='num'>7</td><td class='num'>0.35</td><td class='num'>0.25</td><td class='num'>0.0631</td><td>9/10</td><td>AGREEMENT</td></tr>
+<tr><td class='num'>8</td><td><code>KXNBAGAME-26DEC27MILORL-MIL</code></td><td>yes</td><td>resting</td><td class='num'>9</td><td class='num'>0.27</td><td class='num'>0.25</td><td class='num'>0.0465</td><td>8/10</td><td>AGREEMENT, LIQUIDITY</td></tr>
+<tr><td class='num'>9</td><td><code>KXNBAGAME-26DEC27OKCHOU-OKC</code></td><td>yes</td><td>resting</td><td class='num'>8</td><td class='num'>0.29</td><td class='num'>0.25</td><td class='num'>0.1197</td><td>8/10</td><td>AGREEMENT, LIQUIDITY</td></tr>
+<tr><td class='num'>10</td><td><code>KXNBAGAME-26DEC28CLEBOS-CLE</code></td><td>yes</td><td>resting</td><td class='num'>11</td><td class='num'>0.21</td><td class='num'>0.25</td><td class='num'>0.102</td><td>9/10</td><td>AGREEMENT</td></tr></tbody>
+    </table>
+    <div class="note">
+      <strong>Flagged for Review:</strong> Demo trades have not yet been settled (<code>settlements=0</code> in this DB snapshot).
+      Weather <code>actuals=0</code> in DB; sandbox TLS EOF limits affect direct NWS fetches. Zero new POST orders were placed.
+    </div>
+  </section>
+</main>
+</body>
+</html>

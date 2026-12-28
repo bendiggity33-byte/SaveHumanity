@@ -25,3 +25,9 @@
 - `tests/test_sh_6ba32357__gate_ablation.py` — 3 invariant checks (6/6 total `sh_6ba32357` tests PASS).
 - Key findings: 49/193 signals pass ≥75% (vs 1/193 strict 100%); top bottlenecks are `RISK_LIMITS` (+69), `EDGE_EV` (+60), `LIQUIDITY` (+33), `PROVENANCE` (+30), `AGREEMENT` (+17). All 10 placed demo trades are `SH-STRAT-005-market-slate-neutral-fullgame-v1` at `0.25` units (8/10 or 9/10 gates passed; all 10 failed `AGREEMENT`).
 
+## Pass 3 — Isolated Dual-Surface Dashboard
+- `scripts/sh_6ba32357__build_dashboard.py` — generates static dual-surface dashboard from Pass 1 & Pass 2 JSON outputs.
+- `dashboard/sh_6ba32357__index.html` — strictly split `PROJECTION` and `BET` surfaces with visible ledger seal (`640 entries · 0 broken links`).
+- `tests/test_sh_6ba32357__dashboard.py` — surface-split invariant test (7/7 total `sh_6ba32357` tests PASS).
+
+
