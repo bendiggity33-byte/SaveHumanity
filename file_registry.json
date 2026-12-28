@@ -9959,9 +9959,9 @@
   {
    "path": "savehumanity/fills_fee_check__sh22b68fa5.py",
    "logical_name": "savehumanity/fills_fee_check__sh22b68fa5.py",
-   "sha256": "349028544d3296721ec0a8f54fca5a12f30f7926819ed036cc8c65c659ac5450",
-   "unique_id": "sh-349028544d329672",
-   "bytes": 8050
+   "sha256": "40bd1a72d9617be711d05648b33e4e4f63a60c6790b75d0becda0bbcbcd72648",
+   "unique_id": "sh-40bd1a72d9617be7",
+   "bytes": 8718
   },
   {
    "bytes": 8178,
@@ -10365,9 +10365,9 @@
   {
    "path": "scripts/fee_pnl_audit__sh22b68fa5.py",
    "logical_name": "scripts/fee_pnl_audit__sh22b68fa5.py",
-   "sha256": "733e2dcbc74ee43f6bcdc6b64a9831df7f1249d6e41aad5d5145a0f7bea5c12d",
-   "unique_id": "sh-733e2dcbc74ee43f",
-   "bytes": 12095
+   "sha256": "eaacfecd9ab39d8f9851e5f4d8f320e590983cce58b3f32b47cdabb37bcaef63",
+   "unique_id": "sh-eaacfecd9ab39d8f",
+   "bytes": 12519
   },
   {
    "bytes": 3373,
@@ -14096,9 +14096,9 @@
   {
    "path": "tests/test_fills_fee_check__sh22b68fa5.py",
    "logical_name": "tests/test_fills_fee_check__sh22b68fa5.py",
-   "sha256": "b2e328f20300a4bace9c88cf4096eceb2421fef4321ba4dedb974d08a1674606",
-   "unique_id": "sh-b2e328f20300a4ba",
-   "bytes": 5027
+   "sha256": "dec270eec45e032ee7b17dd9ea5a3b0ad7e740d5ead1da1a3bc34c9526ed1940",
+   "unique_id": "sh-dec270eec45e032e",
+   "bytes": 5686
   },
   {
    "bytes": 8073,
