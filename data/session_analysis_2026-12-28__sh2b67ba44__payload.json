@@ -1,7 +1,7 @@
 {
   "session": "sh2b67ba44",
-  "generated_utc": "2026-12-28T00:32:15Z",
-  "now_epoch": 1798417935.949078,
+  "generated_utc": "2026-12-28T06:59:25Z",
+  "now_epoch": 1798441165.297754,
   "trades": [
     {
       "id": 1,
@@ -171,24 +171,24 @@
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
       "category": "NBA",
       "league": "NBA",
-      "status": "resting",
+      "status": "closed",
       "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.29; tier=Low Low tier: disagreement=0.2641 EV=$0.0776/contract edge_pct=0.317 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.130; kelly=0.130; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 350078s",
-      "exit_reason": null,
+      "exit_reason": "STOP_LOSS: adverse move >= $0.10 sharp-move threshold (entry=$0.29 now=$0.18 adverse=$0.10 gain=$-0.10 EV_now=$0.186) [exit_coid=sh-d9ce6c65912021bf01e3dbb1]",
       "placed_at": 1798245921.7392037,
-      "settled_at": null,
+      "settled_at": 1798441156.2855432,
       "outcome": null,
-      "pnl_usd": null,
+      "pnl_usd": -0.84,
       "kalshi_order_id": "01a2afcf-30e8-7cef-b25c-723c5dc9e442",
       "source": "kalshi_demo",
       "cost_usd": 2.32,
-      "roi_pct": null,
+      "roi_pct": -36.2,
       "gates_passed": 9,
       "gates_total": 10,
       "failed_gates": [
         "AGREEMENT"
       ],
-      "stale_resting": true,
-      "held_seconds": null
+      "stale_resting": false,
+      "held_seconds": 195235
     },
     {
       "id": 7,
@@ -202,24 +202,24 @@
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
       "category": "NBA",
       "league": "NBA",
-      "status": "resting",
+      "status": "closed",
       "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.063/contract at ask $0.35; tier=Low Low tier: disagreement=0.1981 EV=$0.0631/contract edge_pct=0.226 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.122; kelly=0.122; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 339278s",
-      "exit_reason": null,
+      "exit_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.35 now=$0.50 adverse=$-0.15 gain=$0.15 EV_now=$-0.108) [exit_coid=sh-0c8d3a19922adc76afda8497]",
       "placed_at": 1798245921.7709184,
-      "settled_at": null,
+      "settled_at": 1798441156.288738,
       "outcome": null,
-      "pnl_usd": null,
+      "pnl_usd": 1.05,
       "kalshi_order_id": "01a2afcf-30e8-7e94-8007-39a9caa6a790",
       "source": "kalshi_demo",
       "cost_usd": 2.45,
-      "roi_pct": null,
+      "roi_pct": 42.9,
       "gates_passed": 9,
       "gates_total": 10,
       "failed_gates": [
         "AGREEMENT"
       ],
-      "stale_resting": true,
-      "held_seconds": null
+      "stale_resting": false,
+      "held_seconds": 195235
     },
     {
       "id": 8,
@@ -233,25 +233,25 @@
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
       "category": "NBA",
       "league": "NBA",
-      "status": "resting",
+      "status": "closed",
       "entry_reason": "gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.046/contract at ask $0.27; tier=Low Low tier: disagreement=0.1805 EV=$0.0465/contract edge_pct=0.223 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.083; kelly=0.083; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 339278s",
-      "exit_reason": null,
+      "exit_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.27 now=$0.50 adverse=$-0.23 gain=$0.23 EV_now=$-0.182) [exit_coid=sh-b8f41d264b300d3da01a35ef]",
       "placed_at": 1798245921.7992241,
-      "settled_at": null,
+      "settled_at": 1798441156.2910988,
       "outcome": null,
-      "pnl_usd": null,
+      "pnl_usd": 2.07,
       "kalshi_order_id": "01a2afcf-30e8-791f-957d-695e76ff02b6",
       "source": "kalshi_demo",
       "cost_usd": 2.43,
-      "roi_pct": null,
+      "roi_pct": 85.2,
       "gates_passed": 8,
       "gates_total": 10,
       "failed_gates": [
         "AGREEMENT",
         "LIQUIDITY"
       ],
-      "stale_resting": true,
-      "held_seconds": null
+      "stale_resting": false,
+      "held_seconds": 195234
     },
     {
       "id": 9,
@@ -317,30 +317,30 @@
       "held_seconds": null
     }
   ],
-  "realized_pnl_usd": -0.59,
-  "roi_closed_pct": -12.2,
-  "open_exposure_usd": 18.71,
+  "realized_pnl_usd": 1.69,
+  "roi_closed_pct": 14.0,
+  "open_exposure_usd": 11.51,
   "by_category": {
     "NBA": {
-      "closed": 2,
-      "pnl": -0.59,
-      "cost": 4.84,
-      "open": 8
+      "closed": 5,
+      "pnl": 1.69,
+      "cost": 12.04,
+      "open": 5
     }
   },
-  "signals_n": 193,
+  "signals_n": 201,
   "bets_n": 12,
   "funnel": {
-    "5": 8,
-    "6": 62,
-    "7": 74,
-    "8": 41,
+    "5": 9,
+    "6": 64,
+    "7": 77,
+    "8": 43,
     "9": 7,
     "10": 1
   },
   "hard_block": {
-    "PROVENANCE": 104,
-    "RISK_LIMITS": 151
+    "PROVENANCE": 112,
+    "RISK_LIMITS": 159
   },
   "repair": [
     {
@@ -406,107 +406,107 @@
   ],
   "correlations": {
     "EV vs gates passed": {
-      "r": 0.579,
-      "n": 193
+      "r": 0.558,
+      "n": 201
     },
     "EV vs price": {
-      "r": -0.246,
-      "n": 193
+      "r": -0.236,
+      "n": 201
     },
     "EV vs estimator disagreement": {
-      "r": 0.265,
-      "n": 54
+      "r": 0.242,
+      "n": 58
     },
     "EV vs seconds to close at signal": {
       "r": -0.187,
       "n": 89
     },
     "abs(model-market) vs disagreement": {
-      "r": 0.33,
-      "n": 54
+      "r": 0.307,
+      "n": 58
     }
   },
   "ticks": {
-    "n": 35217,
-    "tickers": 26228,
+    "n": 36622,
+    "tickers": 26733,
     "range": [
       "2026-12-26T01:15:13Z",
-      "2026-12-26T21:20:02Z"
+      "2026-12-28T07:09:04Z"
     ]
   },
   "deciles": [
     {
       "bin": 1,
-      "n": 3521,
-      "stc_lo": -14674,
-      "mean_mid": 0.029,
-      "mean_abs_tick_change": 0.1394
+      "n": 3662,
+      "stc_lo": -17956,
+      "mean_mid": 0.0307,
+      "mean_abs_tick_change": 0.094
     },
     {
       "bin": 2,
-      "n": 3522,
+      "n": 3662,
       "stc_lo": 125051,
-      "mean_mid": 0.1813,
-      "mean_abs_tick_change": 0.1268
+      "mean_mid": 0.1758,
+      "mean_abs_tick_change": 0.1273
     },
     {
       "bin": 3,
-      "n": 3522,
-      "stc_lo": 172779,
-      "mean_mid": 0.2385,
-      "mean_abs_tick_change": 0.1571
+      "n": 3662,
+      "stc_lo": 172780,
+      "mean_mid": 0.2796,
+      "mean_abs_tick_change": 0.1622
     },
     {
       "bin": 4,
-      "n": 3521,
-      "stc_lo": 206054,
-      "mean_mid": 0.3215,
-      "mean_abs_tick_change": 0.2071
+      "n": 3662,
+      "stc_lo": 207880,
+      "mean_mid": 0.284,
+      "mean_abs_tick_change": 0.1975
     },
     {
       "bin": 5,
-      "n": 3522,
-      "stc_lo": 220165,
-      "mean_mid": 0.14,
-      "mean_abs_tick_change": 0.1641
+      "n": 3663,
+      "stc_lo": 221575,
+      "mean_mid": 0.1345,
+      "mean_abs_tick_change": 0.1463
     },
     {
       "bin": 6,
-      "n": 3522,
-      "stc_lo": 228775,
-      "mean_mid": 0.2,
-      "mean_abs_tick_change": 0.0825
+      "n": 3662,
+      "stc_lo": 231253,
+      "mean_mid": 0.2063,
+      "mean_abs_tick_change": 0.0953
     },
     {
       "bin": 7,
-      "n": 3521,
-      "stc_lo": 244948,
-      "mean_mid": 0.1759,
-      "mean_abs_tick_change": 0.0849
+      "n": 3662,
+      "stc_lo": 247437,
+      "mean_mid": 0.1593,
+      "mean_abs_tick_change": 0.0679
     },
     {
       "bin": 8,
-      "n": 3522,
-      "stc_lo": 337477,
-      "mean_mid": 0.0818,
-      "mean_abs_tick_change": 0.2542
+      "n": 3662,
+      "stc_lo": 337478,
+      "mean_mid": 0.1136,
+      "mean_abs_tick_change": 0.2085
     },
     {
       "bin": 9,
-      "n": 3522,
-      "stc_lo": 420278,
-      "mean_mid": 0.2485,
-      "mean_abs_tick_change": 0.0276
+      "n": 3662,
+      "stc_lo": 428723,
+      "mean_mid": 0.2971,
+      "mean_abs_tick_change": 0.015
     },
     {
       "bin": 10,
-      "n": 3522,
-      "stc_lo": 910679,
-      "mean_mid": 0.3233,
-      "mean_abs_tick_change": 0.1223
+      "n": 3663,
+      "stc_lo": 849326,
+      "mean_mid": 0.3282,
+      "mean_abs_tick_change": 0.1151
     }
   ],
-  "jump_n_ge_10c": 4231,
+  "jump_n_ge_10c": 4242,
   "jumps_top10": [
     {
       "ticker": "KXNFLRRYDS-26DEC25BUFDEN-DENJCOLEMAN20-45",
@@ -601,43 +601,17 @@
   ],
   "slate_today": [
     {
-      "ticker": "KXNCAAFGAME-27JAN01BYUUGA-UGA",
-      "title": "Georgia wins",
-      "yes_bid": 0.86,
-      "yes_ask": 0.87,
-      "yes_mid": 0.865,
-      "last_price": 0.87,
-      "open_interest": 47902.63,
-      "close_time": "2027-01-03T21:00:00Z",
-      "series_ticker": "KXNCAAFGAME",
-      "market_kind": null,
-      "seconds_to_close": 592064
-    },
-    {
-      "ticker": "KXNCAAFGAME-27JAN01BYUUGA-BYU",
-      "title": "BYU wins",
-      "yes_bid": 0.13,
-      "yes_ask": 0.14,
-      "yes_mid": 0.135,
-      "last_price": 0.14,
-      "open_interest": 46285.8,
-      "close_time": "2027-01-03T21:00:00Z",
-      "series_ticker": "KXNCAAFGAME",
-      "market_kind": null,
-      "seconds_to_close": 592064
-    },
-    {
       "ticker": "KXNCAAMBGAME-26DEC28FITFGCU-FGCU",
       "title": "Florida Gulf Coast wins",
-      "yes_bid": 0.97,
+      "yes_bid": 0.98,
       "yes_ask": 0.99,
-      "yes_mid": 0.98,
+      "yes_mid": 0.985,
       "last_price": 0.98,
-      "open_interest": 44411.4,
+      "open_interest": 66240.8,
       "close_time": "2026-12-30T19:00:00Z",
       "series_ticker": "KXNCAAMBGAME",
       "market_kind": null,
-      "seconds_to_close": 239264
+      "seconds_to_close": 216035
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC28FITFGCU-FIT",
@@ -646,11 +620,115 @@
       "yes_ask": 0.02,
       "yes_mid": 0.015,
       "last_price": 0.01,
-      "open_interest": 43981.97,
+      "open_interest": 60781.46,
       "close_time": "2026-12-30T19:00:00Z",
       "series_ticker": "KXNCAAMBGAME",
       "market_kind": null,
-      "seconds_to_close": 239264
+      "seconds_to_close": 216035
+    },
+    {
+      "ticker": "KXNCAAFGAME-27JAN01BYUUGA-UGA",
+      "title": "Georgia wins",
+      "yes_bid": 0.86,
+      "yes_ask": 0.87,
+      "yes_mid": 0.865,
+      "last_price": 0.86,
+      "open_interest": 48734.52,
+      "close_time": "2027-01-03T21:00:00Z",
+      "series_ticker": "KXNCAAFGAME",
+      "market_kind": null,
+      "seconds_to_close": 568835
+    },
+    {
+      "ticker": "KXNCAAFGAME-27JAN01BYUUGA-BYU",
+      "title": "BYU wins",
+      "yes_bid": 0.13,
+      "yes_ask": 0.14,
+      "yes_mid": 0.135,
+      "last_price": 0.13,
+      "open_interest": 47006.54,
+      "close_time": "2027-01-03T21:00:00Z",
+      "series_ticker": "KXNCAAFGAME",
+      "market_kind": null,
+      "seconds_to_close": 568835
+    },
+    {
+      "ticker": "KXNFLGAME-26DEC28NYGDET-NYG",
+      "title": "New York G wins",
+      "yes_bid": 0.26,
+      "yes_ask": 0.27,
+      "yes_mid": 0.265,
+      "last_price": 0.27,
+      "open_interest": 16018.83,
+      "close_time": "2026-12-31T01:15:00Z",
+      "series_ticker": "KXNFLGAME",
+      "market_kind": null,
+      "seconds_to_close": 238535
+    },
+    {
+      "ticker": "KXNFLGAME-26DEC28NYGDET-DET",
+      "title": "Detroit wins",
+      "yes_bid": 0.73,
+      "yes_ask": 0.74,
+      "yes_mid": 0.735,
+      "last_price": 0.73,
+      "open_interest": 14956.83,
+      "close_time": "2026-12-31T01:15:00Z",
+      "series_ticker": "KXNFLGAME",
+      "market_kind": null,
+      "seconds_to_close": 238535
+    },
+    {
+      "ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
+      "title": "Virginia Tech wins",
+      "yes_bid": 0.38,
+      "yes_ask": 0.39,
+      "yes_mid": 0.385,
+      "last_price": 0.38,
+      "open_interest": 7224.8,
+      "close_time": "2026-12-30T19:00:00Z",
+      "series_ticker": "KXNCAAFGAME",
+      "market_kind": null,
+      "seconds_to_close": 216035
+    },
+    {
+      "ticker": "KXNCAAFGAME-26DEC28ARMYVT-ARMY",
+      "title": "Army wins",
+      "yes_bid": 0.61,
+      "yes_ask": 0.62,
+      "yes_mid": 0.615,
+      "last_price": 0.61,
+      "open_interest": 6878.67,
+      "close_time": "2026-12-30T19:00:00Z",
+      "series_ticker": "KXNCAAFGAME",
+      "market_kind": null,
+      "seconds_to_close": 216035
+    },
+    {
+      "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ",
+      "title": "Arizona wins",
+      "yes_bid": 0.75,
+      "yes_ask": 0.76,
+      "yes_mid": 0.755,
+      "last_price": 0.75,
+      "open_interest": 5831.03,
+      "close_time": "2026-12-30T22:00:00Z",
+      "series_ticker": "KXNCAAFGAME",
+      "market_kind": null,
+      "seconds_to_close": 226835
+    },
+    {
+      "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
+      "title": "Duke wins",
+      "yes_bid": 0.23,
+      "yes_ask": 0.24,
+      "yes_mid": 0.235,
+      "last_price": 0.24,
+      "open_interest": 5619.86,
+      "close_time": "2026-12-30T22:00:00Z",
+      "series_ticker": "KXNCAAFGAME",
+      "market_kind": null,
+      "seconds_to_close": 226835
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01IOWAND-ND",
@@ -658,12 +736,25 @@
       "yes_bid": 0.76,
       "yes_ask": 0.77,
       "yes_mid": 0.765,
-      "last_price": 0.76,
-      "open_interest": 6803.41,
+      "last_price": 0.77,
+      "open_interest": 5449.69,
       "close_time": "2027-01-03T17:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 577664
+      "seconds_to_close": 554435
+    },
+    {
+      "ticker": "KXNFLGAME-27JAN03BUFMIA-MIA",
+      "title": "Miami wins",
+      "yes_bid": 0.09,
+      "yes_ask": 0.1,
+      "yes_mid": 0.095,
+      "last_price": 0.1,
+      "open_interest": 5402.05,
+      "close_time": "2027-01-05T18:00:00Z",
+      "series_ticker": "KXNFLGAME",
+      "market_kind": null,
+      "seconds_to_close": 730835
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-WAKE",
@@ -676,59 +767,33 @@
       "close_time": "2027-01-04T01:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 606464
+      "seconds_to_close": 583235
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01IOWAND-IOWA",
       "title": "Iowa wins",
-      "yes_bid": 0.24,
-      "yes_ask": 0.25,
-      "yes_mid": 0.245,
-      "last_price": 0.25,
-      "open_interest": 2748.8,
+      "yes_bid": 0.23,
+      "yes_ask": 0.24,
+      "yes_mid": 0.235,
+      "last_price": 0.24,
+      "open_interest": 3549.33,
       "close_time": "2027-01-03T17:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 577664
+      "seconds_to_close": 554435
     },
     {
-      "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-TEX",
-      "title": "Texas wins",
-      "yes_bid": 0.0,
-      "yes_ask": 0.63,
-      "yes_mid": 0.315,
-      "last_price": 0.61,
-      "open_interest": 2285.61,
-      "close_time": "2027-01-04T01:00:00Z",
-      "series_ticker": "KXNCAAFGAME",
+      "ticker": "KXNCAAMBGAME-26DEC30CVSTWIU-CVST",
+      "title": "Culver-Stockton wins",
+      "yes_bid": 0.01,
+      "yes_ask": 0.02,
+      "yes_mid": 0.015,
+      "last_price": 0.01,
+      "open_interest": 3047.38,
+      "close_time": "2027-01-01T19:00:00Z",
+      "series_ticker": "KXNCAAMBGAME",
       "market_kind": null,
-      "seconds_to_close": 606464
-    },
-    {
-      "ticker": "KXNFLGAME-27JAN03PHISF-SF",
-      "title": "San Francisco wins",
-      "yes_bid": 0.91,
-      "yes_ask": 0.92,
-      "yes_mid": 0.915,
-      "last_price": 0.91,
-      "open_interest": 1940.93,
-      "close_time": "2027-01-06T01:20:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 780464
-    },
-    {
-      "ticker": "KXNFLGAME-27JAN03PHISF-PHI",
-      "title": "Philadelphia wins",
-      "yes_bid": 0.08,
-      "yes_ask": 0.09,
-      "yes_mid": 0.085,
-      "last_price": 0.09,
-      "open_interest": 1802.32,
-      "close_time": "2027-01-06T01:20:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 780464
+      "seconds_to_close": 388835
     },
     {
       "ticker": "KXNFLGAME-27JAN03BUFMIA-BUF",
@@ -736,25 +801,90 @@
       "yes_bid": 0.9,
       "yes_ask": 0.91,
       "yes_mid": 0.905,
-      "last_price": 0.9,
-      "open_interest": 1761.89,
+      "last_price": 0.91,
+      "open_interest": 3041.2,
       "close_time": "2027-01-05T18:00:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 754064
+      "seconds_to_close": 730835
     },
     {
-      "ticker": "KXNFLGAME-27JAN03BUFMIA-MIA",
-      "title": "Miami wins",
+      "ticker": "KXNFLGAME-27JAN03PHISF-SF",
+      "title": "San Francisco wins",
+      "yes_bid": 0.91,
+      "yes_ask": 0.92,
+      "yes_mid": 0.915,
+      "last_price": 0.92,
+      "open_interest": 2353.22,
+      "close_time": "2027-01-06T01:20:00Z",
+      "series_ticker": "KXNFLGAME",
+      "market_kind": null,
+      "seconds_to_close": 757235
+    },
+    {
+      "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-TEX",
+      "title": "Texas wins",
+      "yes_bid": 0.6,
+      "yes_ask": 0.63,
+      "yes_mid": 0.615,
+      "last_price": 0.61,
+      "open_interest": 2285.61,
+      "close_time": "2027-01-04T01:00:00Z",
+      "series_ticker": "KXNCAAFGAME",
+      "market_kind": null,
+      "seconds_to_close": 583235
+    },
+    {
+      "ticker": "KXNFLGAME-27JAN03PHISF-PHI",
+      "title": "Philadelphia wins",
       "yes_bid": 0.09,
       "yes_ask": 0.1,
       "yes_mid": 0.095,
       "last_price": 0.1,
-      "open_interest": 1727.81,
-      "close_time": "2027-01-05T18:00:00Z",
+      "open_interest": 1938.05,
+      "close_time": "2027-01-06T01:20:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 754064
+      "seconds_to_close": 757235
+    },
+    {
+      "ticker": "KXNCAAMBGAME-26DEC30CVSTWIU-WIU",
+      "title": "Western Illinois wins",
+      "yes_bid": 0.98,
+      "yes_ask": 0.99,
+      "yes_mid": 0.985,
+      "last_price": 0.98,
+      "open_interest": 1917.65,
+      "close_time": "2027-01-01T19:00:00Z",
+      "series_ticker": "KXNCAAMBGAME",
+      "market_kind": null,
+      "seconds_to_close": 388835
+    },
+    {
+      "ticker": "KXNFLGAME-26DEC31BALCIN-BAL",
+      "title": "Baltimore wins",
+      "yes_bid": 0.22,
+      "yes_ask": 0.23,
+      "yes_mid": 0.225,
+      "last_price": 0.23,
+      "open_interest": 1648.3,
+      "close_time": "2027-01-03T01:15:00Z",
+      "series_ticker": "KXNFLGAME",
+      "market_kind": null,
+      "seconds_to_close": 497735
+    },
+    {
+      "ticker": "KXNFLGAME-26DEC31BALCIN-CIN",
+      "title": "Cincinnati wins",
+      "yes_bid": 0.77,
+      "yes_ask": 0.78,
+      "yes_mid": 0.775,
+      "last_price": 0.78,
+      "open_interest": 1558.97,
+      "close_time": "2027-01-03T01:15:00Z",
+      "series_ticker": "KXNFLGAME",
+      "market_kind": null,
+      "seconds_to_close": 497735
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
@@ -763,232 +893,102 @@
       "yes_ask": 0.51,
       "yes_mid": 0.505,
       "last_price": 0.51,
-      "open_interest": 1600.61,
+      "open_interest": 1551.76,
       "close_time": "2027-01-02T00:30:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 431864
+      "seconds_to_close": 408635
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
       "title": "Utah wins",
-      "yes_bid": 0.48,
+      "yes_bid": 0.49,
       "yes_ask": 0.5,
-      "yes_mid": 0.49,
-      "last_price": 0.48,
-      "open_interest": 1112.67,
+      "yes_mid": 0.495,
+      "last_price": 0.49,
+      "open_interest": 1447.16,
       "close_time": "2027-01-02T00:30:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 431864
-    },
-    {
-      "ticker": "KXNFLGAME-27JAN03MINNYJ-MIN",
-      "title": "Minnesota wins",
-      "yes_bid": 0.62,
-      "yes_ask": 0.66,
-      "yes_mid": 0.64,
-      "last_price": 0.65,
-      "open_interest": 716.26,
-      "close_time": "2027-01-05T18:00:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 754064
+      "seconds_to_close": 408635
     },
     {
       "ticker": "KXNFLGAME-27JAN03DENNE-DEN",
       "title": "Denver wins",
-      "yes_bid": 0.6,
-      "yes_ask": 0.62,
-      "yes_mid": 0.61,
-      "last_price": 0.62,
-      "open_interest": 585.2,
+      "yes_bid": 0.61,
+      "yes_ask": 0.63,
+      "yes_mid": 0.62,
+      "last_price": 0.67,
+      "open_interest": 1323.26,
       "close_time": "2027-01-06T01:20:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 780464
-    },
-    {
-      "ticker": "KXNCAAM-SEED-GLKPA",
-      "title": "Great Lakes Whitecaps win (SEED synthetic)",
-      "yes_bid": 0.64,
-      "yes_ask": 0.68,
-      "yes_mid": 0.66,
-      "last_price": 0.66,
-      "open_interest": 500,
-      "close_time": "2026-12-29T00:00:00Z",
-      "series_ticker": "KXNCAAM",
-      "market_kind": "moneyline",
-      "seconds_to_close": 84464
-    },
-    {
-      "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
-      "title": "Chicago wins",
-      "yes_bid": 0.33,
-      "yes_ask": 0.35,
-      "yes_mid": 0.34,
-      "last_price": 0.36,
-      "open_interest": 420,
-      "close_time": "2027-01-01T00:00:00Z",
-      "series_ticker": "KXNBAGAME",
-      "market_kind": "moneyline",
-      "seconds_to_close": 343664
-    },
-    {
-      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
-      "title": "Denver wins",
-      "yes_bid": 0.56,
-      "yes_ask": 0.58,
-      "yes_mid": 0.57,
-      "last_price": 0.53,
-      "open_interest": 419,
-      "close_time": "2026-12-31T03:30:00Z",
-      "series_ticker": "KXNBAGAME",
-      "market_kind": "moneyline",
-      "seconds_to_close": 269864
-    },
-    {
-      "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
-      "title": "Dallas wins",
-      "yes_bid": 0.48,
-      "yes_ask": 0.52,
-      "yes_mid": 0.5,
-      "last_price": 0.5,
-      "open_interest": 401,
-      "close_time": "2027-01-01T01:00:00Z",
-      "series_ticker": "KXNBAGAME",
-      "market_kind": "moneyline",
-      "seconds_to_close": 347264
-    },
-    {
-      "ticker": "KXNBAGAME-26DEC28NOPTOR-TOR",
-      "title": "Toronto wins",
-      "yes_bid": 0.6,
-      "yes_ask": 0.63,
-      "yes_mid": 0.615,
-      "last_price": 0.64,
-      "open_interest": 395,
-      "close_time": "2026-12-31T00:30:00Z",
-      "series_ticker": "KXNBAGAME",
-      "market_kind": null,
-      "seconds_to_close": 259064
-    },
-    {
-      "ticker": "KXNFLGAME-27JAN02KCLAC-LAC",
-      "title": "Los Angeles C wins",
-      "yes_bid": 0.2,
-      "yes_ask": 0.21,
-      "yes_mid": 0.205,
-      "last_price": 0.2,
-      "open_interest": 391.48,
-      "close_time": "2027-01-05T01:00:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 692864
-    },
-    {
-      "ticker": "KXNFLGAME-26DEC28NYGDET-NYG",
-      "title": "New York G wins",
-      "yes_bid": 0.28,
-      "yes_ask": 0.29,
-      "yes_mid": 0.285,
-      "last_price": 0.28,
-      "open_interest": 388.36,
-      "close_time": "2026-12-31T01:15:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 261764
-    },
-    {
-      "ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
-      "title": "Jacksonville wins",
-      "yes_bid": 0.76,
-      "yes_ask": 0.78,
-      "yes_mid": 0.77,
-      "last_price": 0.77,
-      "open_interest": 373.6,
-      "close_time": "2027-01-04T21:30:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 680264
-    },
-    {
-      "ticker": "KXNFLGAME-26DEC31BALCIN-CIN",
-      "title": "Cincinnati wins",
-      "yes_bid": 0.73,
-      "yes_ask": 0.74,
-      "yes_mid": 0.735,
-      "last_price": 0.72,
-      "open_interest": 361.1,
-      "close_time": "2027-01-03T01:15:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 520964
+      "seconds_to_close": 757235
     },
     {
       "ticker": "KXNFLGAME-27JAN03PITTEN-TEN",
       "title": "Tennessee wins",
-      "yes_bid": 0.44,
-      "yes_ask": 0.48,
-      "yes_mid": 0.46,
-      "last_price": 0.44,
-      "open_interest": 346.09,
+      "yes_bid": 0.45,
+      "yes_ask": 0.46,
+      "yes_mid": 0.455,
+      "last_price": 0.46,
+      "open_interest": 1262.22,
       "close_time": "2027-01-05T18:00:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 754064
+      "seconds_to_close": 730835
     },
     {
       "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
       "title": "Cleveland wins",
       "yes_bid": 0.22,
-      "yes_ask": 0.25,
-      "yes_mid": 0.235,
-      "last_price": 0.16,
-      "open_interest": 321,
+      "yes_ask": 0.23,
+      "yes_mid": 0.225,
+      "last_price": 0.23,
+      "open_interest": 1164.94,
       "close_time": "2026-12-31T01:00:00Z",
       "series_ticker": "KXNBAGAME",
       "market_kind": "moneyline",
-      "seconds_to_close": 260864
+      "seconds_to_close": 237635
     },
     {
-      "ticker": "KXNFLGAME-26DEC31BALCIN-BAL",
-      "title": "Baltimore wins",
-      "yes_bid": 0.26,
-      "yes_ask": 0.28,
-      "yes_mid": 0.27,
-      "last_price": 0.27,
-      "open_interest": 254.57,
-      "close_time": "2027-01-03T01:15:00Z",
-      "series_ticker": "KXNFLGAME",
+      "ticker": "KXNBAGAME-26DEC28GSWPHX-GSW",
+      "title": "Golden State wins",
+      "yes_bid": 0.22,
+      "yes_ask": 0.24,
+      "yes_mid": 0.23,
+      "last_price": 0.23,
+      "open_interest": 1056.69,
+      "close_time": "2026-12-31T02:00:00Z",
+      "series_ticker": "KXNBAGAME",
       "market_kind": null,
-      "seconds_to_close": 520964
+      "seconds_to_close": 241235
     },
     {
-      "ticker": "KXNFLGAME-27JAN04HOUGB-HOU",
-      "title": "Houston wins",
-      "yes_bid": 0.33,
-      "yes_ask": 0.35,
-      "yes_mid": 0.34,
-      "last_price": 0.32,
-      "open_interest": 248.74,
-      "close_time": "2027-01-07T01:15:00Z",
-      "series_ticker": "KXNFLGAME",
-      "market_kind": null,
-      "seconds_to_close": 866564
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
+      "title": "Boston wins",
+      "yes_bid": 0.77,
+      "yes_ask": 0.78,
+      "yes_mid": 0.775,
+      "last_price": 0.78,
+      "open_interest": 978.02,
+      "close_time": "2026-12-31T01:00:00Z",
+      "series_ticker": "KXNBAGAME",
+      "market_kind": "moneyline",
+      "seconds_to_close": 237635
     },
     {
-      "ticker": "KXNFLGAME-27JAN03DETCHI-DET",
-      "title": "Detroit wins",
-      "yes_bid": 0.37,
-      "yes_ask": 0.38,
-      "yes_mid": 0.375,
-      "last_price": 0.38,
-      "open_interest": 202,
-      "close_time": "2027-01-05T21:25:00Z",
+      "ticker": "KXNFLGAME-27JAN03PITTEN-PIT",
+      "title": "Pittsburgh wins",
+      "yes_bid": 0.55,
+      "yes_ask": 0.56,
+      "yes_mid": 0.555,
+      "last_price": 0.56,
+      "open_interest": 706.65,
+      "close_time": "2027-01-05T18:00:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 766364
+      "seconds_to_close": 730835
     }
   ],
   "player_prop_markets": [
@@ -1029,7 +1029,7 @@
       "close_time": "2026-12-29T00:00:00Z"
     }
   ],
-  "prop_series_markets_n": 3513,
+  "prop_series_markets_n": 3586,
   "parlay_legs_9of10": [
     {
       "player": "Robin Sample 1",
@@ -1194,7 +1194,7 @@
   ],
   "weather": {
     "distinct_event_tickers": 1,
-    "revisions": 18,
+    "revisions": 21,
     "actuals": 0,
     "weather_category_markets": 120,
     "seed_forecast_first50": [
@@ -1287,6 +1287,21 @@
         "forecast_value": 60.2,
         "ts": 1798320062.1352,
         "source": "SEED_SYNTHETIC"
+      },
+      {
+        "forecast_value": 58.5,
+        "ts": 1798433954.6622705,
+        "source": "SEED_SYNTHETIC"
+      },
+      {
+        "forecast_value": 61.0,
+        "ts": 1798437554.6622705,
+        "source": "SEED_SYNTHETIC"
+      },
+      {
+        "forecast_value": 60.2,
+        "ts": 1798441144.6622705,
+        "source": "SEED_SYNTHETIC"
       }
     ]
   },
@@ -1298,6 +1313,24 @@
         "player": "Robin Sample 1",
         "status": "QUESTIONABLE",
         "report_time": "SYNTHETIC_SEED",
+        "retrieved_at": 1798441154.6571,
+        "source_url": "seed://synthetic"
+      },
+      {
+        "league": "NBA",
+        "team": "Empire Statesmen",
+        "player": "Jamie Example 25",
+        "status": "OUT",
+        "report_time": "SYNTHETIC_SEED",
+        "retrieved_at": 1798441154.6571,
+        "source_url": "seed://synthetic"
+      },
+      {
+        "league": "NBA",
+        "team": "Aurora Aces",
+        "player": "Robin Sample 1",
+        "status": "QUESTIONABLE",
+        "report_time": "SYNTHETIC_SEED",
         "retrieved_at": 1798320072.1295803,
         "source_url": "seed://synthetic"
       },
@@ -1326,30 +1359,30 @@
         "status": "OUT",
         "report_time": "SYNTHETIC_SEED",
         "retrieved_at": 1798319890.9650996,
-        "source_url": "seed://synthetic"
-      },
-      {
-        "league": "NBA",
-        "team": "Aurora Aces",
-        "player": "Robin Sample 1",
-        "status": "QUESTIONABLE",
-        "report_time": "SYNTHETIC_SEED",
-        "retrieved_at": 1798245144.4811766,
-        "source_url": "seed://synthetic"
-      },
-      {
-        "league": "NBA",
-        "team": "Empire Statesmen",
-        "player": "Jamie Example 25",
-        "status": "OUT",
-        "report_time": "SYNTHETIC_SEED",
-        "retrieved_at": 1798245144.4811766,
         "source_url": "seed://synthetic"
       }
     ],
     "diffs": 0
   },
   "ingestions_recent": [
+    {
+      "kind": "seed_slate",
+      "source": "SEED_SYNTHETIC",
+      "record_count": 6,
+      "retrieved_at": 1798441154.6571
+    },
+    {
+      "kind": "kalshi_demo_markets",
+      "source": "kalshi_demo",
+      "record_count": 4806,
+      "retrieved_at": 1798437223.8021443
+    },
+    {
+      "kind": "kalshi_demo_markets",
+      "source": "kalshi_demo",
+      "record_count": 4798,
+      "retrieved_at": 1798422309.2185078
+    },
     {
       "kind": "seed_slate",
       "source": "SEED_SYNTHETIC",
@@ -1361,30 +1394,12 @@
       "source": "SEED_SYNTHETIC",
       "record_count": 6,
       "retrieved_at": 1798319890.9650996
-    },
-    {
-      "kind": "kalshi_demo_markets",
-      "source": "kalshi_demo",
-      "record_count": 4466,
-      "retrieved_at": 1798283706.265131
-    },
-    {
-      "kind": "kalshi_demo_markets",
-      "source": "kalshi_demo",
-      "record_count": 4466,
-      "retrieved_at": 1798283021.3218741
-    },
-    {
-      "kind": "kalshi_demo_markets",
-      "source": "kalshi_demo",
-      "record_count": 4466,
-      "retrieved_at": 1798281902.5183253
     }
   ],
   "limitations_open_by_area": {
-    "pipeline": 30,
+    "pipeline": 35,
     "sports_data": 7,
-    "kalshi": 42,
+    "kalshi": 44,
     "market_slate": 4,
     "exits": 1
   },
@@ -1395,10 +1410,10 @@
     }
   ],
   "ledger_book": {
-    "entries": 54,
-    "settlements": 12,
-    "pnl_usd": 3.46,
-    "wins": 4,
+    "entries": 60,
+    "settlements": 16,
+    "pnl_usd": -0.98,
+    "wins": 5,
     "detail": [
       {
         "ticker": "KXNFLGAME-26DEC25BUFDEN-DEN",
@@ -1507,6 +1522,42 @@
         "outcome": "yes",
         "final_score": "102-119",
         "stamp": "2026-12-27T23:25:20Z via espn"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC27TENLV-TEN",
+        "price": 0.425,
+        "pnl": -2.12,
+        "won": false,
+        "outcome": "no",
+        "final_score": "16-10",
+        "stamp": "2026-12-28T00:41:11Z via espn"
+      },
+      {
+        "ticker": "KXNFLGAME-26DEC27SFKC-SF",
+        "price": 0.535,
+        "pnl": -1.6,
+        "won": false,
+        "outcome": "no",
+        "final_score": "20-9",
+        "stamp": "2026-12-28T00:41:11Z via espn"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
+        "price": 0.755,
+        "pnl": 0.49,
+        "won": true,
+        "outcome": "yes",
+        "final_score": "113-92",
+        "stamp": "2026-12-28T02:00:09Z via espn"
+      },
+      {
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
+        "price": 0.605,
+        "pnl": -1.21,
+        "won": false,
+        "outcome": "no",
+        "final_score": "123-129",
+        "stamp": "2026-12-28T02:00:09Z via espn"
       }
     ]
   },
@@ -1514,41 +1565,41 @@
     {
       "ticker": "KXNBAGAME-26DEC27BKNNYK-BKN",
       "snapshot_bid_ask": "0.39/0.40",
-      "db_bid_ask": "0.25/0.27",
-      "db_retrieved": "2026-12-26T11:15:06Z"
+      "db_bid_ask": "0.0/1.0",
+      "db_retrieved": "2026-12-28T01:45:09Z"
     },
     {
       "ticker": "KXNBAGAME-26DEC27BKNNYK-NYK",
       "snapshot_bid_ask": "0.60/0.61",
-      "db_bid_ask": "0.74/0.76",
-      "db_retrieved": "2026-12-26T11:15:06Z"
+      "db_bid_ask": "0.0/1.0",
+      "db_retrieved": "2026-12-28T01:45:09Z"
     },
     {
       "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
       "snapshot_bid_ask": "0.19/0.20",
-      "db_bid_ask": "0.28/0.3",
-      "db_retrieved": "2026-12-26T11:15:06Z"
+      "db_bid_ask": "0.0/1.0",
+      "db_retrieved": "2026-12-28T01:45:09Z"
     },
     {
       "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
       "snapshot_bid_ask": "0.80/0.81",
-      "db_bid_ask": "0.72/0.73",
-      "db_retrieved": "2026-12-26T11:15:06Z"
+      "db_bid_ask": "0.0/0.35",
+      "db_retrieved": "2026-12-28T01:45:09Z"
     }
   ],
   "sig_by_league": {
     "NBA": {
-      "n": 167,
+      "n": 173,
       "bets": 12,
-      "mean_ev": -0.0567
+      "mean_ev": -0.0575
     },
     "NFL": {
-      "n": 13,
+      "n": 14,
       "bets": 0,
       "mean_ev": -0.0747
     },
     "NCAA Men's Basketball": {
-      "n": 13,
+      "n": 14,
       "bets": 0,
       "mean_ev": 0.0037
     }
