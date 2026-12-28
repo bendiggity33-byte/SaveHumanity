@@ -2,6 +2,12 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## 2026-12-28 — arena/04453c81-savehumanity (#280) — settled gate sweep
+
+- Built a checkpointed settled-market collector and analysis (prereg v1 `d4adb80`, v2 addendum `4822726`). v2 run `52248914346` gave primary n=1,307. Result: 0 of 20 configs SUPPORTED. S1 longshot fade is the only candidate and is underpowered (TEST n 105–181 < 200).
+- Disclosed: 4 gates (not 10), no exit rules, listing caps truncate 1M markets, v1 truncation, high-volume selection bias, v1 read before freeze (see `SESSION_LOG__sh04453c81.md`).
+- Next: complete listing coverage, fresh out-of-sample window for S1 (new prereg), net/drawdown columns.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

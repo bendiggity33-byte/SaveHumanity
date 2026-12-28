@@ -180,3 +180,17 @@ PR #153 conflicted with main's SH-STRAT-006 merge (session 0a49a1c5): two indepe
 | L23 | sh9531e0ea cycle: sandbox egress blocks Kalshi demo hosts (curl HTTP 000) and no KALSHI_* env in sandbox; live collection/orders run only in GitHub Actions with secrets. Local run correctly produced NO_CREDENTIALS verdict + DB-state reports with 0 orders; seed candidates all REJECT (stale + synthetic provenance + execution-not-ready hard gates fail). Secret presence cannot be listed with sandbox token (403) — verified by the workflow's read-only auth step instead. | reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh9531e0ea.md; .github/workflows/cycle__sh9531e0ea.yml | Open — verify AUTHENTICATED verdict + ticks on first Actions run of cycle__sh9531e0ea. |
 | L24 | sh9531e0ea: player props DB rows are 100% synthetic seed (60/60 sample provenance, player_game_stats empty) — 9-of-10 parlays are reported but never bet (PROVENANCE hard gate). Verified official player-log ingestion is the blocker, owned by sports-data collectors. | reports/DAILY_PARLAYS__sh9531e0ea.md | Open — flagged for review. |
 | L23 | #134 fix LIVE-VERIFIED at resolver level (sh48710919, claim #253): dispatch-only probe run 52240000240 from Actions egress resolved the real NBA landing page (207,060B HTML) → 6 ak-static URLs → latest PDF 2026-12-28_01_15AM (85,708B, %PDF magic, pypdf 3 pages, revision 2026-12-28T06:15:00Z). Closes L20's external-dependency gap. Still pending: DB-side ingestion confirmation on next landed consolidated live cycle (unit-tested; cycle owned by #88 — old canonical-cycle superseded by 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml, recent schedule runs mostly failure at probe time). No canonical code changed this session. | data/probe_injury_resolver__sh48710919.json; SESSION_LOG__sh48710919.md | Resolver live-verified; DB-ingestion confirmation awaits landed cycle. |
+
+## Session arena/04453c81 (#280) — settled gate sweep
+
+| ID | Flag | Evidence / status |
+|---|---|---|
+| L-S280-1 | Listing caps: 1,000 market pages and 1,000 event pages, both truncated. Covers 1,000,000 of an unknown larger settled set | run 52248914346 run log (`listing_truncated`). Not fixed. Next: cursor-window pagination |
+| L-S280-2 | v2 sampling is volume-first within the capped listing, so it is a high-volume segment, not a random sample of settled markets | Addendum v2 §1. Stated in report §7 |
+| L-S280-3 | Time-budget stop: 1,285 candle markets in 2,100 s. Entry-rule exclusions: 1,936 not two-sided, 152 no candle before horizon | run 52248914346 |
+| L-S280-4 | The primary universe pools v1 (604, one day) and v2 (703). Split is reported; a pooled result is not a clean out-of-sample claim | report §1 |
+| L-S280-5 | ROI is `(payout−cost)/cost`, unbounded for cheap contracts. Cells with no price floor (k<3) can show very large ratios | report §7 |
+| L-S280-6 | Preregistration deviations, disclosed: (a) 4 gates, not the directive's "up to 10"; (b) no exit rules, so exits and thresholds are not varied; (c) the three-market demo listing and the docs were read before the v1 freeze | prereg `d4adb80`; report §7 |
+| L-S280-7 | Fees excluded (DEMO book, gross). Break-even fee reported, not an assumed fee | report §7 |
+| L-S280-8 | `break_even_fee_per_contract` equals `mean_net_per_contract` in the analysis module. Known issue, see report §7 | open, low severity |
+| L-S280-9 | The Actions sandbox cannot reach Kalshi demo hosts, so all live collection runs in Actions with secrets | same pattern as L23/L24 above |
