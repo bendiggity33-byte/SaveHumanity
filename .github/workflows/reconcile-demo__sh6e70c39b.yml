@@ -1,0 +1,48 @@
+name: "Reconcile demo orders #182 (sh6e70c39b, read-only)"
+
+# INCIDENT #182: live run 52013461482 artifacts were lost; demo orders it
+# placed may be unrecorded. This workflow is READ-ONLY (GET portfolio
+# orders/positions/balance via scripts/reconcile_demo_orders__sh6e70c39b.py)
+# and exists because the sandbox cannot reach Kalshi DEMO (TLS EOF) while
+# Actions egress + KALSHI_* secrets can. It writes only the evidence JSON
+# back to the dispatching branch. Dispatch manually; never place orders.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reconcile-demo-sh6e70c39b
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography requests
+      - name: Read-only DEMO order reconciliation (incident window)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 scripts/reconcile_demo_orders__sh6e70c39b.py
+      - name: Commit evidence JSON back to branch
+        run: |
+          git config user.name "reconcile-sh6e70c39b"
+          git config user.email "reconcile-sh6e70c39b@users.noreply.github.com"
+          git add data/reconcile_demo__sh6e70c39b.json
+          if git diff --cached --quiet; then echo "no report change"; exit 0; fi
+          git commit -m "reconcile: #182 in-window demo order evidence (read-only) [skip ci]"
+          for i in 1 2 3; do
+            if git push origin "HEAD:${{ github.ref_name }}"; then exit 0; fi
+            echo "push attempt $i raced; rebasing"
+            git fetch origin "${{ github.ref_name }}"
+            git rebase "origin/${{ github.ref_name }}"
+          done
+          echo "::error::evidence push failed after 3 attempts"
+          exit 1
