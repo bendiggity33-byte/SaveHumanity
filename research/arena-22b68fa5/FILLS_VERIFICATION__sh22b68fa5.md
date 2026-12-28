@@ -48,7 +48,7 @@ Every one of the 10 `trades.source='kalshi_demo'` order IDs has at least one fil
 ## 4. Account-level scope (the bigger gap)
 
 - Kalshi has **1,176** order IDs and **1,302** fills on this demo account in the window. Notional is about **$7,671**. Fees are about **$231**.
-- **1,166** of those order IDs appear nowhere in this branch's DB (`savehumanity.db`) or ledger (`LEDGER.jsonl`). They cover 929 tickers, 811 buys and 481 sells, and about $231 of fees.
+- **1,166** of those order IDs are not in this branch's DB (`savehumanity.db`). One of them (`01a2af1a-fc18-735a-b8c9-a9b260cfa41e`) appears in `LEDGER.jsonl` as a submission response with `fill_count 0.00`. So **1,165 appear in neither**. Across all 1,166, there are 929 tickers, 811 buy fills and 481 sell fills, and the fees come to about $231.
 - The demo account is probably shared across sessions and branches, and each branch has its own DB snapshot. So "not in this DB" does not mean "bad". It does mean that **any figure built from this branch's DB covers 10 of 1,176 account orders.** Stated as account-level P&L, it would be wrong.
 
 ## 5. Not established by this data
