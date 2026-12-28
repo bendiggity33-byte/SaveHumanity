@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-28T21:35:25.485525+00:00",
+  "generated_at": "2026-12-28T22:24:08.626771+00:00",
   "mode": "live",
   "demo_only": true,
-  "hca_points_pinned": 3.04,
-  "home_win_rate": 0.6,
+  "hca_points_pinned": 2.96,
+  "home_win_rate": 0.5974025974025974,
   "hca_source": "measured",
   "headline": "Estimator disagreement (confidence) \u2014 see Projections",
   "projections": [],
@@ -19,24 +19,24 @@
   "parlays": [],
   "injury_banner": {
     "NBA": {
-      "revision_time": "2026-12-28T21:35:16Z",
-      "retrieved_at": "2026-12-28T21:35:24.349171+00:00"
+      "revision_time": "2026-12-28T22:24:04Z",
+      "retrieved_at": "2026-12-28T22:24:08.107121+00:00"
     },
     "NFL": {
-      "revision_time": "2026-12-28T21:35:21Z",
-      "retrieved_at": "2026-12-28T21:35:25.183462+00:00"
+      "revision_time": "2026-12-28T22:24:04Z",
+      "retrieved_at": "2026-12-28T22:24:08.335478+00:00"
     },
     "NCAAF": {
-      "revision_time": "2026-12-28T21:35:24Z",
-      "retrieved_at": "2026-12-28T21:35:25.285767+00:00"
+      "revision_time": "2026-12-28T22:24:00Z",
+      "retrieved_at": "2026-12-28T22:24:08.418529+00:00"
     },
     "NCAAM": {
-      "revision_time": "2026-12-28T21:35:24Z",
-      "retrieved_at": "2026-12-28T21:35:25.356388+00:00"
+      "revision_time": "2026-12-28T22:24:00Z",
+      "retrieved_at": "2026-12-28T22:24:08.524316+00:00"
     },
     "NCAAW": {
-      "revision_time": "2026-12-28T21:35:12Z",
-      "retrieved_at": "2026-12-28T21:35:25.482194+00:00"
+      "revision_time": "2026-12-28T22:24:04Z",
+      "retrieved_at": "2026-12-28T22:24:08.624714+00:00"
     }
   },
   "rankings": {},
