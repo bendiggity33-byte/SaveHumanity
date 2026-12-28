@@ -91,21 +91,42 @@ def ed25519_sign(message: bytes, seed32: bytes) -> bytes:
     return r_enc + s.to_bytes(32, "little")
 
 
+def _seed_from_raw(raw: bytes) -> bytes:
+    """Extract the 32-byte Ed25519 seed from raw key bytes.
+
+    Accepts: 32-byte seed; 64-byte seed||public; PKCS#8 Ed25519 DER (RFC 8410:
+    48 bytes = 16-byte header + 32-byte seed, or longer when the public key is
+    included, where the seed is the OCTET STRING 04 20 <seed>).
+    """
+    if len(raw) == 32:
+        return raw
+    if len(raw) == 64:
+        return raw[:32]
+    header = bytes.fromhex("302e020100300506032b657004220420")
+    if len(raw) == 48 and raw.startswith(header):
+        return raw[16:48]
+    i = raw.find(b"\x04\x20")
+    if i >= 0 and len(raw) >= i + 2 + 32:
+        return raw[i + 2:i + 34]
+    raise ValueError(f"unrecognised Ed25519 key material ({len(raw)} bytes)")
+
+
 def load_private_key(pem_or_b64: str) -> bytes:
-    """Accept: raw 32-byte seed (base64), 64-byte expanded, or PEM text
-    (extracts the base64 body). Returns the 32-byte seed."""
-    # GitHub secrets often hold a PEM with literal backslash-n escapes or CRLF.
-    # Without this normalisation the body is mis-extracted -> wrong seed -> 401.
-    text = pem_or_b64.strip().replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r", "")
+    """Return the 32-byte Ed25519 seed from a GitHub-secret style value.
+
+    Handles PEM (including literal backslash-n escapes, CRLF and surrounding
+    quotes), base64 DER (PKCS#8, no headers), raw base64 seeds. Parsing the
+    wrong layout yields a wrong seed and a Kalshi 401, so each form is tested.
+    """
+    text = (pem_or_b64 or "").strip().strip('"').strip("'")
+    text = text.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r", "")
     if "BEGIN" in text:
         body = "".join(l.strip() for l in text.splitlines() if l.strip() and "-----" not in l)
         raw = base64.b64decode(body)
-        # PKCS8 Ed25519: 16-byte header + 34-byte OCTET STRING wrapping seed
-        if len(raw) >= 50 and raw[16:18] == b"\x04\x22":
-            return raw[18:18 + 32]
-        return raw[-32:]
-    raw = base64.b64decode(text)
-    return raw[:32] if len(raw) >= 32 else raw
+    else:
+        compact = "".join(text.split())
+        raw = base64.b64decode(compact + "=" * (-len(compact) % 4))
+    return _seed_from_raw(raw)
 
 
 @dataclass
