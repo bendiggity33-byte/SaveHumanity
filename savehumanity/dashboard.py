@@ -100,7 +100,14 @@ def _table(headers, data):
 def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     written = {}
-    sims = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 30")
+    # Deduplicate by game_id so repeated cycle runs show only the latest simulation per game (issue #188).
+    sims = rows(
+        conn,
+        "SELECT s.* FROM simulations s "
+        "INNER JOIN (SELECT game_id, MAX(id) AS max_id FROM simulations GROUP BY game_id) latest "
+        "ON s.id = latest.max_id "
+        "ORDER BY s.id DESC LIMIT 30",
+    )
     signals = rows(conn, "SELECT * FROM signals ORDER BY id DESC LIMIT 100")
     bets = [s for s in signals if s["decision"] == "BET"]
     projs = [s for s in signals if s["decision"] != "BET"]
