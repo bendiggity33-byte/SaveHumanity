@@ -5,18 +5,22 @@ but its artifacts were LOST on push failure, so demo orders it placed may
 exist on Kalshi DEMO without being recorded in data/savehumanity.db.
 
 This script (GET-only; there is deliberately no code path here that can
-place an order) lists DEMO orders created in the incident window,
-diffs them against trades.kalshi_order_id / client_order_id in the
-repo DB, and writes an evidence JSON. Run it via the dispatch-only
-workflow reconcile-demo__sh6e70c39b.yml (Actions egress + secrets);
-the sandbox cannot reach Kalshi demo (TLS EOF).
+place an order) paginates DEMO orders, classifies those created inside
+the narrow incident window [WINDOW_START, WINDOW_END] (dispatch + 1h;
+the live step places orders minutes after dispatch), diffs them against
+trades.kalshi_order_id / client_order_id in the repo DB, and writes an
+evidence JSON. Run via dispatch-only workflow
+reconcile-demo__sh6e70c39b.yml (Actions egress + secrets); the sandbox
+cannot reach Kalshi demo (TLS EOF).
 
-Verdicts:
-- NO_UNRECORDED_ORDERS_IN_WINDOW: auth + all listings OK, every
-  in-window order is recorded in the DB.
-- UNRECORDED_DEMO_ORDERS_POSSIBLE: >=1 in-window order not in the DB.
-- INCONCLUSIVE: auth/listing failures — see errors[]; do not treat as
-  evidence of no orders.
+Canonical pipeline client_order_ids match ``sh-<20 hex>`` (see
+data/savehumanity.db trades). Other fleet systems share the same demo
+account with other prefixes (T115-, MAX27-, S65-, ARENA-, ...), so the
+primary verdict keys on narrow-window ``sh-`` orders not in the DB:
+- CONFIRMED_UNRECORDED_CANONICAL_ORDERS
+- UNRECORDED_OTHER_SYSTEM_ORDERS_IN_WINDOW (no canonical loss evidenced)
+- NO_UNRECORDED_ORDERS_IN_WINDOW (all narrow orders recorded, complete)
+- INCONCLUSIVE (auth/listing/pagination failure — never read as clean)
 """
 from __future__ import annotations
 
@@ -24,14 +28,15 @@ import json
 import os
 import sqlite3
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 WINDOW_START_ISO = "2026-12-26T21:47:00Z"  # incident dispatch 21:47:29Z, padded
+WINDOW_END_ISO = "2026-12-26T22:47:00Z"    # dispatch + 1h (live-step duration bound)
 DEFAULT_DB = Path("data/savehumanity.db")
 DEFAULT_OUT = Path("data/reconcile_demo__sh6e70c39b.json")
 LIST_STATUSES = ("resting", "executed", "canceled")
+MAX_PAGES = 25
 
 
 def parse_epoch(value) -> float | None:
@@ -74,6 +79,11 @@ def order_view(order: dict) -> dict:
     }
 
 
+def is_canonical_client_id(client_order_id) -> bool:
+    """Canonical pipeline ids are ``sh-<hex>`` (trades.client_order_id)."""
+    return isinstance(client_order_id, str) and client_order_id.startswith("sh-")
+
+
 def diff_orders(views, db_order_ids, db_client_ids, window_start_epoch):
     """Partition normalized orders into recorded / unrecorded / unknown-time."""
     recorded, unrecorded, unknown_time = [], [], []
@@ -93,7 +103,7 @@ def diff_orders(views, db_order_ids, db_client_ids, window_start_epoch):
 
 
 def load_db_ids(db_path: Path):
-    """Read (kalshi_order_id set, client_order_id set, in-window trades)."""
+    """Read (kalshi_order_id set, client_order_id set) from trades, read-only."""
     uri = f"file:{db_path.resolve()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True)
     try:
@@ -119,6 +129,32 @@ def _extract_orders(resp) -> list:
     return []
 
 
+def fetch_all_orders(client, status: str, max_pages: int = MAX_PAGES):
+    """Paginate GET /portfolio/orders?status=<status> until cursor ends.
+
+    Returns (orders, pages_fetched, complete). Raises only if the FIRST
+    page fails; later-page failures return complete=False with evidence.
+    """
+    orders, cursor, pages = [], "", 0
+    while pages < max_pages:
+        path = f"/portfolio/orders?status={status}"
+        if cursor:
+            path += f"&cursor={cursor}"
+        try:
+            resp = client.request("GET", path)
+        except Exception:
+            if pages == 0:
+                raise
+            return orders, pages, False
+        pages += 1
+        batch = [o for o in _extract_orders(resp) if isinstance(o, dict)]
+        orders.extend(batch)
+        cursor = resp.get("cursor") if isinstance(resp, dict) else None
+        if not cursor or not batch:
+            return orders, pages, True
+    return orders, pages, False
+
+
 def _position_tickers(resp) -> list:
     tickers = []
     if isinstance(resp, dict):
@@ -130,22 +166,28 @@ def _position_tickers(resp) -> list:
     return tickers
 
 
-def build_report(client, db_path: Path, window_start_epoch: float) -> dict:
+def build_report(client, db_path: Path, window_start_epoch: float,
+                 window_end_epoch: float) -> dict:
+    def iso(ep):
+        return datetime.fromtimestamp(ep, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     report = {
         "incident": "#182 lost live run 52013461482",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "window_start_utc": datetime.fromtimestamp(
-            window_start_epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "incident_window": {"start_utc": iso(window_start_epoch),
+                            "end_utc": iso(window_end_epoch)},
         "read_only": True,
         "auth_check": None,
         "fetch": {},
+        "pagination_complete": True,
         "positions_tickers": [],
         "orders_in_window_recorded": [],
-        "unrecorded_candidates": [],
+        "canonical_unrecorded_in_incident_window": [],
+        "other_system_unrecorded_in_incident_window": [],
+        "unrecorded_candidates_after_window_start": [],
         "unknown_time_orders": [],
         "errors": [],
     }
-    views: list[dict] = []
 
     try:
         client.get_balance()
@@ -154,30 +196,20 @@ def build_report(client, db_path: Path, window_start_epoch: float) -> dict:
         report["auth_check"] = f"failed: {type(e).__name__}: {e}"
         report["errors"].append(f"get_balance: {e}")
 
+    views: list[dict] = []
     for status in LIST_STATUSES:
         try:
-            resp = client.get_orders(status=status)
-            orders = _extract_orders(resp)
-            report["fetch"][status] = {
-                "count": len(orders),
-                "cursor_present": bool(isinstance(resp, dict) and resp.get("cursor")),
-            }
-            views.extend(order_view(o) for o in orders if isinstance(o, dict))
+            orders, pages, complete = fetch_all_orders(client, status)
+            report["fetch"][status] = {"count": len(orders), "pages": pages,
+                                       "complete": complete}
+            if not complete:
+                report["pagination_complete"] = False
+                report["errors"].append(f"get_orders({status}): pagination incomplete")
+            views.extend(order_view(o) for o in orders)
         except Exception as e:  # noqa: BLE001
             report["fetch"][status] = {"error": f"{type(e).__name__}: {e}"}
+            report["pagination_complete"] = False
             report["errors"].append(f"get_orders({status}): {e}")
-
-    try:
-        resp = client.request("GET", "/portfolio/orders")
-        orders = _extract_orders(resp)
-        report["fetch"]["bare_portfolio_orders"] = {
-            "count": len(orders),
-            "cursor_present": bool(isinstance(resp, dict) and resp.get("cursor")),
-        }
-        views.extend(order_view(o) for o in orders if isinstance(o, dict))
-    except Exception as e:  # noqa: BLE001
-        report["fetch"]["bare_portfolio_orders"] = {"error": f"{type(e).__name__}: {e}"}
-        report["errors"].append(f"bare /portfolio/orders: {e}")
 
     try:
         report["positions_tickers"] = _position_tickers(client.get_positions())
@@ -200,14 +232,24 @@ def build_report(client, db_path: Path, window_start_epoch: float) -> dict:
         report["errors"].append(f"db read: {e}")
         recorded, unrecorded, unknown = [], [], unique
 
-    report["orders_in_window_recorded"] = recorded
-    report["unrecorded_candidates"] = unrecorded
+    def in_narrow(v):
+        return v["created_epoch"] is not None and \
+            window_start_epoch <= v["created_epoch"] <= window_end_epoch
+
+    report["orders_in_window_recorded"] = [v for v in recorded if in_narrow(v)]
+    report["canonical_unrecorded_in_incident_window"] = [
+        v for v in unrecorded if in_narrow(v) and is_canonical_client_id(v["client_order_id"])]
+    report["other_system_unrecorded_in_incident_window"] = [
+        v for v in unrecorded if in_narrow(v) and not is_canonical_client_id(v["client_order_id"])]
+    report["unrecorded_candidates_after_window_start"] = unrecorded
     report["unknown_time_orders"] = unknown
 
-    fetch_errors = [k for k, v in report["fetch"].items() if "error" in v]
-    if unrecorded:
-        report["verdict"] = "UNRECORDED_DEMO_ORDERS_POSSIBLE"
-    elif report["auth_check"] == "ok" and not fetch_errors and not report["errors"]:
+    if report["canonical_unrecorded_in_incident_window"]:
+        report["verdict"] = "CONFIRMED_UNRECORDED_CANONICAL_ORDERS"
+    elif report["other_system_unrecorded_in_incident_window"]:
+        report["verdict"] = "UNRECORDED_OTHER_SYSTEM_ORDERS_IN_WINDOW"
+    elif report["auth_check"] == "ok" and report["pagination_complete"] \
+            and not report["errors"]:
         report["verdict"] = "NO_UNRECORDED_ORDERS_IN_WINDOW"
     else:
         report["verdict"] = "INCONCLUSIVE"
@@ -219,6 +261,7 @@ def main(argv=None) -> int:
     db_path = Path(argv[0]) if len(argv) > 0 else DEFAULT_DB
     out_path = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT
     window_start = parse_epoch(WINDOW_START_ISO) or 0.0
+    window_end = parse_epoch(WINDOW_END_ISO) or window_start
 
     key_id = os.environ.get("KALSHI_KEY_ID")
     pem = os.environ.get("KALSHI_PRIVATE_KEY")
@@ -239,13 +282,14 @@ def main(argv=None) -> int:
     from savehumanity.kalshi_client import KalshiClient
 
     client = KalshiClient(key_id=key_id, private_key_pem=pem)
-    report = build_report(client, db_path, window_start)
+    report = build_report(client, db_path, window_start, window_end)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"wrote {out_path} verdict={report['verdict']} "
-          f"recorded={len(report['orders_in_window_recorded'])} "
-          f"unrecorded={len(report['unrecorded_candidates'])} "
-          f"unknown_time={len(report['unknown_time_orders'])} errors={len(report['errors'])}")
+          f"canonical_unrecorded={len(report['canonical_unrecorded_in_incident_window'])} "
+          f"other_system={len(report['other_system_unrecorded_in_incident_window'])} "
+          f"after_window_unrecorded={len(report['unrecorded_candidates_after_window_start'])} "
+          f"errors={len(report['errors'])}")
     return 0
 
 

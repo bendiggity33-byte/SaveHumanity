@@ -9719,11 +9719,11 @@
       "unique_id": "sh-9c4aa12ee3114d6f"
     },
     {
-      "bytes": 9568,
+      "bytes": 11898,
       "logical_name": "scripts/reconcile_demo_orders__sh6e70c39b.py",
       "path": "scripts/reconcile_demo_orders__sh6e70c39b.py",
-      "sha256": "abb0529cedc56372de5bd5aa9f17c7b0145f21ec6b2181f793132bbdc41f970a",
-      "unique_id": "sh-abb0529cedc56372"
+      "sha256": "3da10f10bb01ca6cd4e4188b1dfe9777b7b4c3fec6c9d8fb77fa21eefdfd2d6c",
+      "unique_id": "sh-3da10f10bb01ca6c"
     },
     {
       "bytes": 1402,
@@ -13282,11 +13282,11 @@
       "unique_id": "sh-c40e1e311679a639"
     },
     {
-      "bytes": 3964,
+      "bytes": 5886,
       "logical_name": "tests/test_reconcile_demo__sh6e70c39b.py",
       "path": "tests/test_reconcile_demo__sh6e70c39b.py",
-      "sha256": "299cc3ff80b6e2cf125498478fcd86407b9e1a6976d457ccd29bb3bb5d8217a6",
-      "unique_id": "sh-299cc3ff80b6e2cf"
+      "sha256": "84778d9640200c0499cba813499f2baec5110a2e325aeca4e0b6b36d41c26555",
+      "unique_id": "sh-84778d9640200c04"
     },
     {
       "bytes": 16876,
