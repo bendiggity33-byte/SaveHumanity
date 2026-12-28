@@ -1,7 +1,7 @@
 # WEATHER MARKET STUDY — sh2622c46a
 
-- Session: `sh2622c46a` (claim #213, branch `arena/2622c46a-savehumanity`) | Generated (UTC): 2026-12-28T00:37:13.048220+00:00 | Today (user tz): 2026-12-28
-- Source DB (read-only): `data/savehumanity.db` sha256 `58740ad5eca7995e8145797b…` | Ledger verify: `{'ok': True, 'entries': 647, 'first_bad_seq': None, 'reason': ''}`
+- Session: `sh2622c46a` (claim #213, branch `arena/2622c46a-savehumanity`) | Generated (UTC): 2026-12-28T00:41:47.240001+00:00 | Today (user tz): 2026-12-28
+- Source DB (read-only): `data/savehumanity.db` sha256 `6e8c9d49f3d083dcdaa3e026…` | Ledger verify: `{'ok': True, 'entries': 656, 'first_bad_seq': None, 'reason': ''}`
 - Kalshi: DEMO only. Live probe present: False (sandbox egress blocked; see Limitations)
 - Labels: SEED = synthetic fixture (never performance) · DEMO = Kalshi demo account · PROBE = Actions-fetched live snapshot
 

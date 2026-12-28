@@ -1,22 +1,22 @@
 {
   "session": "sh2622c46a",
-  "generated_at": "2026-12-28T00:37:13.048220+00:00",
+  "generated_at": "2026-12-28T00:41:47.240001+00:00",
   "db": "/home/user/SaveHumanity/data/savehumanity.db",
-  "db_sha256": "58740ad5eca7995e8145797b0aae393ab3d3fda41161451bc16f225bcba65f0e",
+  "db_sha256": "6e8c9d49f3d083dcdaa3e0260d15b8cda3d9d7bf84fdf5e9c2ad8979f640bc75",
   "counts": {
     "games": 30,
     "team_stats": 42,
     "injuries": 20,
     "players": 60,
     "player_game_stats": 0,
-    "markets": 26227,
-    "price_ticks": 35217,
-    "price_moves": 4231,
+    "markets": 30537,
+    "price_ticks": 35381,
+    "price_moves": 4246,
     "simulations": 52,
     "signals": 193,
     "validation_gates": 1930,
     "trades": 10,
-    "ledger": 647,
+    "ledger": 656,
     "preregistrations": 11,
     "settlements": 0,
     "market_resolutions": 0,
@@ -27,7 +27,7 @@
   },
   "ledger_verify": {
     "ok": true,
-    "entries": 647,
+    "entries": 656,
     "first_bad_seq": null,
     "reason": ""
   },
@@ -119,9 +119,9 @@
   "closed_roi": -0.12190082644628099,
   "n_placeholder_ticks": 20702,
   "neg_seconds_to_close_ticks": 24,
-  "stored_moves": 4231,
+  "stored_moves": 4246,
   "phantom_moves_from_zero": 3186,
-  "rederived_moves_ge_0_10": 339,
+  "rederived_moves_ge_0_10": 356,
   "prop_candidates_ge9of10": [
     {
       "player": "Sam Synthetic 56",
@@ -505,7 +505,7 @@
     {
       "id": "E1-phantom-move-filter",
       "rule": "Drop price_moves with from_price==0.0; re-derive >=$0.10 moves from quoted ticks only.",
-      "result": "stored=4231 phantom_from_zero=3186 (75.3%); rederived_from_ticks=339",
+      "result": "stored=4246 phantom_from_zero=3186 (75.0%); rederived_from_ticks=356",
       "verdict": "ADOPT as research filter: stored jump alerts are majority-placeholder artifacts. Do not attach news/trades to unfiltered alerts."
     },
     {
@@ -517,7 +517,7 @@
     {
       "id": "E3-resting-order-ttl",
       "rule": "Resting demo orders whose game date has passed must be status-synced or cancelled within 24h; never counted as open exposure.",
-      "result": "resting=8 tickers=['KXNBAGAME-26DEC26PHXDAL-PHX', 'KXNBAGAME-26DEC26MEMLAC-LAC', 'KXNBAGAME-26DEC26CHAATL-CHA', 'KXNBAGAME-26DEC27PHILAC-LAC', 'KXNBAGAME-26DEC27CHAMIA-CHA', 'KXNBAGAME-26DEC27MILORL-MIL', 'KXNBAGAME-26DEC27OKCHOU-OKC', 'KXNBAGAME-26DEC28CLEBOS-CLE'] ages_days=[1.99, 1.99, 1.99, 1.99, 1.99, 1.99, 1.99, 1.99]",
+      "result": "resting=8 tickers=['KXNBAGAME-26DEC26PHXDAL-PHX', 'KXNBAGAME-26DEC26MEMLAC-LAC', 'KXNBAGAME-26DEC26CHAATL-CHA', 'KXNBAGAME-26DEC27PHILAC-LAC', 'KXNBAGAME-26DEC27CHAMIA-CHA', 'KXNBAGAME-26DEC27MILORL-MIL', 'KXNBAGAME-26DEC27OKCHOU-OKC', 'KXNBAGAME-26DEC28CLEBOS-CLE'] ages_days=[2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]",
       "verdict": "ADOPT operationally: needs authenticated demo order-status sync (Actions-only here). Until synced, report resting exposure separately from filled exposure."
     },
     {
@@ -529,7 +529,7 @@
     {
       "id": "E5-zero-quote-exclusion",
       "rule": "Exclude bid=ask=last=0 markets/ticks from price statistics.",
-      "result": "placeholder_ticks=20702/35217 (58.8%)",
+      "result": "placeholder_ticks=20702/35381 (58.5%)",
       "verdict": "ADOPT in all time-price stats (done in this pack). Canonical move detector fix flagged for integration."
     }
   ],

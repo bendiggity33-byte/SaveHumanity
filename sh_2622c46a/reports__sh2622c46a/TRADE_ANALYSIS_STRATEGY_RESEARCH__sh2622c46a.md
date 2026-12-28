@@ -1,7 +1,7 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh2622c46a
 
-- Session: `sh2622c46a` (claim #213, branch `arena/2622c46a-savehumanity`) | Generated (UTC): 2026-12-28T00:37:13.048220+00:00 | Today (user tz): 2026-12-28
-- Source DB (read-only): `data/savehumanity.db` sha256 `58740ad5eca7995e8145797b…` | Ledger verify: `{'ok': True, 'entries': 647, 'first_bad_seq': None, 'reason': ''}`
+- Session: `sh2622c46a` (claim #213, branch `arena/2622c46a-savehumanity`) | Generated (UTC): 2026-12-28T00:41:47.240001+00:00 | Today (user tz): 2026-12-28
+- Source DB (read-only): `data/savehumanity.db` sha256 `6e8c9d49f3d083dcdaa3e026…` | Ledger verify: `{'ok': True, 'entries': 656, 'first_bad_seq': None, 'reason': ''}`
 - Kalshi: DEMO only. Live probe present: False (sandbox egress blocked; see Limitations)
 - Labels: SEED = synthetic fixture (never performance) · DEMO = Kalshi demo account · PROBE = Actions-fetched live snapshot
 
@@ -11,7 +11,7 @@
 - Verified OOS outcomes in DB: settlements=0, market_resolutions=0. **No strategy ROI claim is possible yet.**
 - Real DEMO trades: 10 placed, 2 closed (PnL $-0.59 on $4.84 stake, ROI -0.122), 8 still resting/unfilled.
 - Gate compliance recomputation: 0 mismatches / 193 signals.
-- Stored >=$0.10 jump alerts: 4231 total, of which 3186 start at $0.00 (phantom). Clean re-derived jumps: 339.
+- Stored >=$0.10 jump alerts: 4246 total, of which 3186 start at $0.00 (phantom). Clean re-derived jumps: 356.
 
 ## Every DEMO trade (entry + exit reasoning verbatim)
 
@@ -33,52 +33,52 @@
 #### Trade #1 — KXNBAGAME-26DEC25PHILAL-LAL (closed)
 - Entry: gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/contract edge_pct=12.037 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.246; kelly=0.246; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 162878s
 - Exit: HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5]
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-789f-b2f1-be0806be0863
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-789f-b2f1-be0806be0863
 
 #### Trade #2 — KXNBAGAME-26DEC25OKCMIN-OKC (closed)
 - Entry: gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/contract edge_pct=0.244 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.156; kelly=0.156; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 173678s
 - Exit: THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$-0.032) [exit_coid=sh-fc11038f9d4eb4f23c7768b1]
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-7d64-9403-a2857c637592
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-7d64-9403-a2857c637592
 
 #### Trade #3 — KXNBAGAME-26DEC26PHXDAL-PHX (resting)
 - Entry: gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.089/contract at ask $0.36; tier=Low Low tier: disagreement=0.2308 EV=$0.0893/contract edge_pct=0.293 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.165; kelly=0.165; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 260078s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-7550-a24e-027982ff1c8e
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-7550-a24e-027982ff1c8e
 
 #### Trade #4 — KXNBAGAME-26DEC26MEMLAC-LAC (resting)
 - Entry: gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.138/contract at ask $0.25; tier=Low Low tier: disagreement=0.3626 EV=$0.1382/contract edge_pct=0.605 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.202; kelly=0.202; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 269078s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-76ab-90c1-b37d380d7f03
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-76ab-90c1-b37d380d7f03
 
 #### Trade #5 — KXNBAGAME-26DEC26CHAATL-CHA (resting)
 - Entry: gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.057/contract at ask $0.37; tier=Low Low tier: disagreement=0.1671 EV=$0.0572/contract edge_pct=0.199 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.117; kelly=0.117; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 243878s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-7bfc-8b08-1c29b31fa0c2
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-7bfc-8b08-1c29b31fa0c2
 
 #### Trade #6 — KXNBAGAME-26DEC27PHILAC-LAC (resting)
 - Entry: gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.29; tier=Low Low tier: disagreement=0.2641 EV=$0.0776/contract edge_pct=0.317 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.130; kelly=0.130; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 350078s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-7cef-b25c-723c5dc9e442
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-7cef-b25c-723c5dc9e442
 
 #### Trade #7 — KXNBAGAME-26DEC27CHAMIA-CHA (resting)
 - Entry: gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.063/contract at ask $0.35; tier=Low Low tier: disagreement=0.1981 EV=$0.0631/contract edge_pct=0.226 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.122; kelly=0.122; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 339278s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-7e94-8007-39a9caa6a790
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-7e94-8007-39a9caa6a790
 
 #### Trade #8 — KXNBAGAME-26DEC27MILORL-MIL (resting)
 - Entry: gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.046/contract at ask $0.27; tier=Low Low tier: disagreement=0.1805 EV=$0.0465/contract edge_pct=0.223 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.083; kelly=0.083; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 339278s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-791f-957d-695e76ff02b6
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-791f-957d-695e76ff02b6
 
 #### Trade #9 — KXNBAGAME-26DEC27OKCHOU-OKC (resting)
 - Entry: gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.120/contract at ask $0.29; tier=Low Low tier: disagreement=0.2883 EV=$0.1197/contract edge_pct=0.463 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.189; kelly=0.189; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 330278s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-73d9-bade-be3ef2181605
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-73d9-bade-be3ef2181605
 
 #### Trade #10 — KXNBAGAME-26DEC28CLEBOS-CLE (resting)
 - Entry: gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.102/contract at ask $0.21; tier=Low Low tier: disagreement=0.2672 EV=$0.1020/contract edge_pct=0.541 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.144; kelly=0.144; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 432878s
 - Exit: still open / resting — no exit reason recorded
-- Outcome recorded: None · age_days=1.99 · kalshi_order_id=01a2afcf-30e8-73b0-8d33-0147394c8039
+- Outcome recorded: None · age_days=2.0 · kalshi_order_id=01a2afcf-30e8-73b0-8d33-0147394c8039
 
 ## Ranking — strategies (signals)
 
@@ -101,7 +101,7 @@
 
 - gates_passed vs EV/contract: r=0.579 (n=193)
 - (model−market) edge vs EV/contract: r=0.994 — mechanically near 1 by construction (EV = edge − fees); do not cite as skill.
-- Median per-ticker price-vs-seconds-to-close r (tickers with ≥5 quoted ticks): 0.116 (n_tickers=434). Full table in TIME_PRICE report.
+- Median per-ticker price-vs-seconds-to-close r (tickers with ≥5 quoted ticks): 0.103 (n_tickers=439). Full table in TIME_PRICE report.
 
 ## Estimator disagreement headline (latest sim per game; blend underneath)
 
