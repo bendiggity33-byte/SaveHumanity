@@ -1,15 +1,15 @@
 {
-  "recorded_at_utc": "2026-12-28T00:54:32.760245+00:00",
+  "recorded_at_utc": "2026-12-28T05:31:35.931206+00:00",
   "stages": {
     "schedule": {
       "ok": false,
       "error": "HTTP Error 403: Forbidden"
     },
     "kalshi_markets": {
-      "KXNBAGAME": 72,
+      "KXNBAGAME": 62,
       "KXN_MESSAGESAMPLE": 0,
       "KXNBA": 30,
-      "KXNFLGAME": 48
+      "KXNFLGAME": 42
     }
   }
 }
