@@ -4,19 +4,22 @@ do the reachable ones carry?
 
 Writes data/official/endpoint_probe.json (committed by the refresh
 workflow). Stdlib only. Never fabricates: failures record the exact
-error; structure findings are derived from actual payloads.
+error; structure findings are derived from actual payloads. Analysis is
+crash-guarded per call (turn-13 run 52239711327 produced no file at all —
+the JSON must be written even if one payload shape surprises us).
 
 Probes:
   * NBA official: CDN schedule/scoreboard, stats.nba.com team stats,
     official.nba.com injury report page.
-  * ESPN NBA scoreboard (today + yesterday) incl. competitor keys and
-    linescores presence; ESPN summary for one completed event (does it
-    carry per-period linescores? -> fills home_periods/away_periods).
+  * ESPN NBA scoreboard (today + yesterday + day before) incl. competitor
+    keys and linescores presence; ESPN summary for one completed event
+    (does it carry per-period linescores? -> fills home_periods).
   * ESPN scoreboards for NFL / NCAAF / NCAAM / NCAAW (status + counts).
 """
 from __future__ import annotations
 
 import json
+import traceback
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -80,6 +83,16 @@ def try_json(body: bytes):
         return None
 
 
+def _safe(fn, rec: dict, payload):
+    """Crash-guarded analysis call: a surprising payload records the error
+    instead of killing the whole probe run."""
+    try:
+        return fn(rec, payload)
+    except Exception as e:
+        rec["analysis_error"] = repr(e)[:300]
+        return None
+
+
 def analyse_scoreboard(rec: dict, payload) -> dict | None:
     """Structure findings from an ESPN scoreboard payload."""
     if not isinstance(payload, dict):
@@ -90,15 +103,17 @@ def analyse_scoreboard(rec: dict, payload) -> dict | None:
     linescore_example = None
     first_completed_id = None
     for ev in events:
+        if not isinstance(ev, dict):
+            continue
         stype = ((ev.get("status") or {}).get("type") or {})
         comps = ev.get("competitions") or [{}]
         competitors = comps[0].get("competitors", []) if comps else []
-        if comp_keys is None and competitors:
+        if comp_keys is None and competitors and isinstance(competitors[0], dict):
             comp_keys = sorted(competitors[0].keys())
         for c in competitors:
-            if isinstance(c.get("linescores"), list) and c["linescores"]:
-                linescore_example = [ls.get("value") for ls in c["linescores"]
-                                     if isinstance(ls, dict)]
+            if isinstance(c, dict) and isinstance(c.get("linescores"), list) and c["linescores"]:
+                linescore_example = [ls.get("value") if isinstance(ls, dict) else ls
+                                     for ls in c["linescores"]]
                 break
         if stype.get("completed"):
             completed += 1
@@ -119,12 +134,12 @@ def analyse_summary(rec: dict, payload) -> None:
     header = payload.get("header") or {}
     comps = header.get("competitions") or [{}]
     competitors = comps[0].get("competitors", []) if comps else []
-    rec["summary_competitor_keys"] = sorted(competitors[0].keys()) if competitors else None
+    rec["summary_competitor_keys"] = (sorted(competitors[0].keys())
+                                      if competitors and isinstance(competitors[0], dict) else None)
     ls_example = None
     for c in competitors:
-        ls = c.get("linescores")
-        if isinstance(ls, list) and ls:
-            ls_example = [x.get("value") if isinstance(x, dict) else x for x in ls]
+        if isinstance(c, dict) and isinstance(c.get("linescores"), list) and c["linescores"]:
+            ls_example = [x.get("value") if isinstance(x, dict) else x for x in c["linescores"]]
             break
     rec["linescores_in_summary"] = ls_example
     box = payload.get("boxscore") or {}
@@ -135,44 +150,45 @@ def main() -> int:
     today = datetime.now(timezone.utc)
     out = {"generated_at": now_iso(), "nba_official": [], "espn_nba": [],
            "espn_summary": None, "espn_other_leagues": {}}
+    try:
+        for url in NBA_OFFICIAL_URLS:
+            rec, _body = probe(url)
+            rec["probe_iso"] = now_iso()
+            out["nba_official"].append(rec)
+            print(rec)
 
-    for url in NBA_OFFICIAL_URLS:
-        rec, _body = probe(url)
-        rec["probe_iso"] = now_iso()
-        out["nba_official"].append(rec)
-        print(rec)
+        completed_id = None
+        for delta in (0, 1, 2):
+            day = today - timedelta(days=delta)
+            url = f"{ESPN}/basketball/nba/scoreboard?dates={day.strftime('%Y%m%d')}"
+            rec, body = probe(url)
+            extra = _safe(analyse_scoreboard, rec, try_json(body))
+            if extra and completed_id is None:
+                completed_id = extra["first_completed_id"]
+            rec["probe_iso"] = now_iso()
+            out["espn_nba"].append(rec)
+            print(rec)
 
-    completed_id = None
-    for delta in (0, 1, 2):
-        day = today - timedelta(days=delta)
-        url = f"{ESPN}/basketball/nba/scoreboard?dates={day.strftime('%Y%m%d')}"
-        rec, body = probe(url)
-        extra = analyse_scoreboard(rec, try_json(body))
-        if extra and completed_id is None:
-            completed_id = extra["first_completed_id"]
-        rec["probe_iso"] = now_iso()
-        out["espn_nba"].append(rec)
-        print(rec)
+        if completed_id:
+            url = f"{ESPN}/basketball/nba/summary?event={completed_id}"
+            rec, body = probe(url)
+            _safe(analyse_summary, rec, try_json(body))
+            rec["event_id"] = completed_id
+            rec["probe_iso"] = now_iso()
+            out["espn_summary"] = rec
+            print(rec)
+        else:
+            out["espn_summary"] = {"note": "no completed NBA event found in probed scoreboards"}
 
-    if completed_id:
-        url = f"{ESPN}/basketball/nba/summary?event={completed_id}"
-        rec, body = probe(url)
-        analyse_summary(rec, try_json(body))
-        rec["event_id"] = completed_id
-        rec["probe_iso"] = now_iso()
-        out["espn_summary"] = rec
-        print(rec)
-    else:
-        out["espn_summary"] = {"note": "no completed NBA event found in probed scoreboards"}
-
-    for league, path in OTHER_LEAGUES.items():
-        url = f"{ESPN}/{path}/scoreboard?dates={today.strftime('%Y%m%d')}"
-        rec, body = probe(url)
-        analyse_scoreboard(rec, try_json(body))
-        rec["probe_iso"] = now_iso()
-        out["espn_other_leagues"][league] = rec
-        print(league, rec)
-
+        for league, path in OTHER_LEAGUES.items():
+            url = f"{ESPN}/{path}/scoreboard?dates={today.strftime('%Y%m%d')}"
+            rec, body = probe(url)
+            _safe(analyse_scoreboard, rec, try_json(body))
+            rec["probe_iso"] = now_iso()
+            out["espn_other_leagues"][league] = rec
+            print(league, rec)
+    except Exception:
+        out["probe_crash"] = traceback.format_exc()[-2000:]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(f"wrote {OUT}")
