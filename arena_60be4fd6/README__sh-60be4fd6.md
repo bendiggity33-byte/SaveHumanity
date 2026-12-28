@@ -50,10 +50,10 @@ No canonical `savehumanity/*.py`, `data/`, `reports/`, `docs/`, workflows, `file
 
 ## Final session artifacts
 
-- [Read-only integrity audit (Markdown)](reports/INTEGRITY_AUDIT__sh-60be4fd6__bdcfeb66680f6e18.md)
-- [Machine-readable audit evidence (JSON)](reports/INTEGRITY_AUDIT__sh-60be4fd6__bdcfeb66680f6e18.json)
+- [Read-only integrity audit (Markdown)](reports/INTEGRITY_AUDIT__sh-60be4fd6__9d0a5d3ebae610f7.md)
+- [Machine-readable audit evidence (JSON)](reports/INTEGRITY_AUDIT__sh-60be4fd6__9d0a5d3ebae610f7.json)
 - [Read-only connectivity probe](reports/connection_probe__sh-60be4fd6.json)
-- [Disposable-copy acceptance evidence](reports/DISPOSABLE_COPY_ACCEPTANCE__sh-60be4fd6__09d9eba6b29b696b.json)
+- [Disposable-copy acceptance evidence](reports/DISPOSABLE_COPY_ACCEPTANCE__sh-60be4fd6__c17d190b5fda4a4b.json)
 - [Limitations and integration log](LIMITATIONS__sh-60be4fd6.md)
 
 ## Verification
@@ -62,7 +62,7 @@ No canonical `savehumanity/*.py`, `data/`, `reports/`, `docs/`, workflows, `file
 python -m pytest -o addopts='' -q tests/test_arena_60be4fd6__audit.py
 ```
 
-The isolated tests use in-memory or temporary databases and cover unconfirmed fills, past events, stale closes, gate floors, v2 staking, legacy staking segmentation, settlement verification/PnL, pre-registration timestamp semantics, report content, source-hash preservation, and read-only write rejection.
+The isolated tests use in-memory or temporary databases and cover unconfirmed fills, past events, stale closes, gate floors, v2 staking, legacy staking segmentation, settlement verification/PnL and missing evidence, pre-registration timestamp semantics, side-aware duplicate/run attribution, dead-book and time-field coverage, report content, disposable-copy/source-hash preservation, and read-only write rejection.
 
 ## Connectivity and integration
 

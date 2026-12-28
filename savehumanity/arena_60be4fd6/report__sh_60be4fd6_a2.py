@@ -116,8 +116,8 @@ def render_markdown(result: dict) -> str:
     lines.append("\nRepeated evaluations are retained as history. They are **not** automatically duplicate orders; the missing run identifier is the actual ambiguity. Simulation coverage is especially important for the traded market-slate strategy because its signal-strength report must show estimator disagreement rather than only a blended probability.\n\n")
     if result["duplicate_signal_groups"]:
         lines.append("### Repeated evaluation groups (first 25)\n\n")
-        lines.append(_table(["Game", "Ticker", "Strategy", "Evaluations", "Signal IDs", "First", "Last"], [[
-            g["game_id"], g["ticker"], g["strategy_id"], g["evaluations"],
+        lines.append(_table(["Game", "Ticker", "Strategy", "Side", "Evaluations", "Signal IDs", "First", "Last"], [[
+            g["game_id"], g["ticker"], g["strategy_id"], g.get("side"), g["evaluations"],
             ", ".join(str(x) for x in g["signal_ids"][:12]), g["first_ts"], g["last_ts"]
         ] for g in result["duplicate_signal_groups"][:25]]))
         lines.append("\n")
@@ -167,8 +167,15 @@ def render_markdown(result: dict) -> str:
         ["Market age (hours)", counts["market_age_hours"]],
         ["Latest stored price tick", counts["latest_price_tick"]],
         ["Price tick age (hours)", counts["price_tick_age_hours"]],
-        ["Traded tickers with <2 ticks", next((c["count"] for c in checks if c["code"] == "TRADED_TICK_COVERAGE"), 0)],
+        ["Traded tickers with <2 usable time-price observations", next((c["count"] for c in checks if c["code"] == "TRADED_TICK_COVERAGE"), 0)],
     ]))
+    tick_coverage = next((c for c in checks if c["code"] == "TRADED_TICK_COVERAGE"), None)
+    if tick_coverage and tick_coverage["items"]:
+        lines.append("\n### Traded-ticker observation coverage\n\n")
+        lines.append(_table(["Ticker", "Raw rows", "Two-sided rows", "Usable time-price rows", "Latest raw tick", "Latest usable tick"], [[
+            item["ticker"], item.get("tick_count"), item.get("two_sided_tick_count"),
+            item.get("usable_time_price_tick_count"), item.get("latest_tick"), item.get("latest_usable_tick")
+        ] for item in tick_coverage["items"]]))
     lines.append("\nA stale snapshot cannot support a current price, exit, or live performance claim. Time-price research requires usable two-sided observations with timestamps and seconds-to-close; pseudo/dead-book prices must be excluded from that analysis.\n\n")
 
     lines.append("\n## Questions to answer to significantly improve performance\n\n")

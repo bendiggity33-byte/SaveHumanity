@@ -288,6 +288,7 @@ def audit_database(conn: sqlite3.Connection, *, now_ts: float | None = None,
     now_ts = time.time() if now_ts is None else float(now_ts)
     now_dt = datetime.fromtimestamp(now_ts, timezone.utc)
     tables = _tables(conn)
+    signal_columns = {r[1] for r in conn.execute("PRAGMA table_info(signals)")} if "signals" in tables else set()
     trades = _rows(conn, "SELECT * FROM trades ORDER BY id") if "trades" in tables else []
     signals = _rows(conn, "SELECT * FROM signals ORDER BY id") if "signals" in tables else []
     gates = _rows(conn, "SELECT * FROM validation_gates ORDER BY id") if "validation_gates" in tables else []
@@ -369,7 +370,10 @@ def audit_database(conn: sqlite3.Connection, *, now_ts: float | None = None,
             "category": market_by_ticker.get(signal.get("ticker"), {}).get("category") or "Other",
         })
         signal_views.append(view)
-        duplicate_groups.setdefault((signal.get("game_id"), signal.get("ticker"), signal.get("strategy_id")), []).append(view)
+        # Side is part of the business key: YES and NO evaluations of the same
+        # market are distinct decisions and must not be reported as duplicates.
+        duplicate_groups.setdefault((signal.get("game_id"), signal.get("ticker"),
+                                     signal.get("strategy_id"), signal.get("side")), []).append(view)
 
     # Enrich trades and join them to their signal, market, game, and simulation.
     trade_views: list[dict] = []
@@ -381,6 +385,8 @@ def audit_database(conn: sqlite3.Connection, *, now_ts: float | None = None,
     trade_signal_items = []
     settled_without_final_items = []
     settled_pnl_items = []
+    settled_without_pnl_items = []
+    settled_without_order_items = []
     closed_without_pnl_items = []
     duplicate_order_items = []
     traded_tick_items = []
@@ -438,6 +444,18 @@ def audit_database(conn: sqlite3.Connection, *, now_ts: float | None = None,
             flags.append("TRADE_SIGNAL_MISMATCH")
         if status == "settled":
             verified_final = bool(game and game.get("status") == "final" and game.get("verified") == 1)
+            if trade.get("pnl_usd") is None:
+                settled_without_pnl_items.append({
+                    "trade_id": trade.get("id"), "ticker": trade.get("ticker"),
+                    "outcome": trade.get("outcome"),
+                })
+                flags.append("SETTLED_PNL_MISSING")
+            if str(trade.get("source") or "") == "kalshi_demo" and not trade.get("kalshi_order_id"):
+                settled_without_order_items.append({
+                    "trade_id": trade.get("id"), "ticker": trade.get("ticker"),
+                    "source": trade.get("source"), "placed_at": trade.get("placed_at"),
+                })
+                flags.append("SETTLED_WITHOUT_EXCHANGE_ORDER_ID")
             if trade.get("outcome") in ("win", "loss") and not verified_final:
                 settled_without_final_items.append({"trade_id": trade.get("id"), "ticker": trade.get("ticker"),
                                                     "game_id": game.get("game_id") if game else None})
@@ -479,15 +497,30 @@ def audit_database(conn: sqlite3.Connection, *, now_ts: float | None = None,
     for key, group in duplicate_groups.items():
         if len(group) > 1:
             duplicate_group_items.append({
-                "game_id": key[0], "ticker": key[1], "strategy_id": key[2],
+                "game_id": key[0], "ticker": key[1], "strategy_id": key[2], "side": key[3],
                 "evaluations": len(group), "signal_ids": [s.get("id") for s in group],
                 "first_ts": _iso(min(_float(s.get("ts"), float("inf")) for s in group)),
                 "last_ts": _iso(max(_float(s.get("ts"), float("-inf")) for s in group)),
                 "decisions": sorted({s.get("decision") for s in group}),
             })
     duplicate_group_items.sort(key=lambda x: (-x["evaluations"], str(x["ticker"])))
-    signal_columns = {r[1] for r in conn.execute("PRAGMA table_info(signals)")} if "signals" in tables else set()
-    run_attribution_items = duplicate_group_items if "run_id" not in signal_columns else []
+    # A run_id column alone is not evidence of attribution.  Historical schemas
+    # may have added the column but left every value NULL/blank; those groups
+    # remain review findings just like schemas without the column.
+    run_attribution_items = []
+    for group in duplicate_group_items:
+        if "run_id" not in signal_columns:
+            run_attribution_items.append(group)
+            continue
+        missing_run_ids = []
+        for signal_id in group["signal_ids"]:
+            run_id = (signal_by_id.get(signal_id) or {}).get("run_id")
+            if run_id is None or not str(run_id).strip():
+                missing_run_ids.append(signal_id)
+        if missing_run_ids:
+            item = dict(group)
+            item["missing_run_signal_ids"] = missing_run_ids
+            run_attribution_items.append(item)
 
     simulation_coverage_items = [{
         "signal_id": s.get("id"), "game_id": s.get("game_id"), "ticker": s.get("ticker"),
@@ -579,16 +612,38 @@ def audit_database(conn: sqlite3.Connection, *, now_ts: float | None = None,
         })
     traded_tickers = sorted({t.get("ticker") for t in trades if t.get("ticker")})
     if traded_tickers and "price_ticks" in tables:
+        # Match the canonical price_tracker convention: an empty/dead book is
+        # not a price observation.  Time-price coverage additionally requires
+        # a timestamp and seconds-to-close when that column exists.
+        tick_columns = {r[1] for r in conn.execute("PRAGMA table_info(price_ticks)")}
+        bid = "yes_bid" if "yes_bid" in tick_columns else "NULL"
+        ask = "yes_ask" if "yes_ask" in tick_columns else "NULL"
+        stc = "seconds_to_close" if "seconds_to_close" in tick_columns else "NULL"
+        live_book = f"({bid} > 0 AND {ask} > 0 AND {bid} <= {ask} AND {ask} < 1)"
+        usable_time = f"({live_book} AND ts IS NOT NULL AND {stc} IS NOT NULL)"
         placeholders = ",".join("?" for _ in traded_tickers)
-        tick_rows = _rows(conn, f"SELECT ticker,COUNT(*) n,MAX(ts) latest FROM price_ticks "
-                                f"WHERE ticker IN ({placeholders}) GROUP BY ticker", traded_tickers)
+        tick_rows = _rows(conn, f"""
+            SELECT ticker, COUNT(*) AS raw_count,
+                   COALESCE(SUM(CASE WHEN {live_book} THEN 1 ELSE 0 END), 0) AS two_sided_count,
+                   COALESCE(SUM(CASE WHEN {usable_time} THEN 1 ELSE 0 END), 0) AS usable_time_price_count,
+                   MAX(ts) AS latest,
+                   MAX(CASE WHEN {usable_time} THEN ts END) AS latest_usable
+            FROM price_ticks WHERE ticker IN ({placeholders}) GROUP BY ticker
+        """, traded_tickers)
         tick_by_ticker = {r["ticker"]: r for r in tick_rows}
         for ticker in traded_tickers:
             stat = tick_by_ticker.get(ticker)
-            count = int(stat["n"]) if stat else 0
-            if count < 2:
-                traded_tick_items.append({"ticker": ticker, "tick_count": count,
-                                          "latest_tick": _iso(stat["latest"]) if stat else None})
+            raw_count = int(stat["raw_count"]) if stat else 0
+            two_sided_count = int(stat["two_sided_count"]) if stat else 0
+            usable_count = int(stat["usable_time_price_count"]) if stat else 0
+            if usable_count < 2:
+                traded_tick_items.append({
+                    "ticker": ticker, "tick_count": raw_count,
+                    "two_sided_tick_count": two_sided_count,
+                    "usable_time_price_tick_count": usable_count,
+                    "latest_tick": _iso(stat["latest"]) if stat else None,
+                    "latest_usable_tick": _iso(stat["latest_usable"]) if stat else None,
+                })
 
     # Realized rankings exclude all identifiable synthetic fixtures.
     rankings = _rankings(trade_views)
@@ -727,12 +782,18 @@ def audit_database(conn: sqlite3.Connection, *, now_ts: float | None = None,
         _finding("STALE_MARKET_SNAPSHOT", "Stored market/price snapshot exceeds the one-hour freshness SLA", "high", freshness_items,
                  "The database is not a live market feed; current prices and exits cannot be inferred from it.",
                  "Run the read-only Actions collector and verify freshness before any new demo decision."),
-        _finding("TRADED_TICK_COVERAGE", "Traded tickers with fewer than two stored price ticks", "medium", traded_tick_items,
-                 "Time-price and exit analysis is under-observed for these tickers.",
+        _finding("TRADED_TICK_COVERAGE", "Traded tickers with fewer than two usable time-price observations", "medium", traded_tick_items,
+                 "Raw or dead-book rows can masquerade as time-price evidence; usable observations require a two-sided book, timestamp, and seconds-to-close.",
                  "Collect a two-sided tick series and retain timestamps in seconds-to-close before drawing time-price conclusions."),
         _finding("SETTLED_WITHOUT_VERIFIED_FINAL", "Settled outcomes without a verified official final", "high", settled_without_final_items,
                  "Settlement PnL would be based on an unverified or guessed outcome.",
                  "Reverse only through a reviewed audit process; require official final and quarter-score verification."),
+        _finding("SETTLED_PNL_MISSING", "Settled trades without realized PnL", "high", settled_without_pnl_items,
+                 "Settled rows with no PnL disappear from realized-performance aggregates.",
+                 "Recover the verified settlement and exit evidence; do not infer PnL from an unverified final."),
+        _finding("SETTLED_WITHOUT_EXCHANGE_ORDER_ID", "Live-demo settled rows without exchange order evidence", "high", settled_without_order_items,
+                 "A settled live-demo row without an exchange order ID can represent a fictitious or unreconciled position.",
+                 "Reconcile the exchange order and settlement ledger before including the row in performance totals."),
         _finding("SETTLED_PNL_MISMATCH", "Settled PnL does not match contracts, entry price, and outcome", "high", settled_pnl_items,
                  "Realized ROI and rankings are mathematically inconsistent.",
                  "Reconcile the settlement row and ledger before publishing performance."),

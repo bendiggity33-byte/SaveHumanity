@@ -34,6 +34,8 @@
 | PREREGISTRATION_FIRST_FREEZE | high | pass | 0 | A traded strategy lacks proof that its signal, thresholds, universe, and settlement rule were frozen first. |
 | PREREGISTRATION_HASH_MISMATCH | high | pass | 0 | The frozen strategy specification cannot be proven unchanged. |
 | SETTLED_PNL_MISMATCH | high | pass | 0 | Realized ROI and rankings are mathematically inconsistent. |
+| SETTLED_PNL_MISSING | high | pass | 0 | Settled rows with no PnL disappear from realized-performance aggregates. |
+| SETTLED_WITHOUT_EXCHANGE_ORDER_ID | high | pass | 0 | A settled live-demo row without an exchange order ID can represent a fictitious or unreconciled position. |
 | SETTLED_WITHOUT_VERIFIED_FINAL | high | pass | 0 | Settlement PnL would be based on an unverified or guessed outcome. |
 | SIMULATION_ARITHMETIC | high | pass | 0 | The headline confidence signal is invalid if disagreement is not the absolute estimator difference. |
 | SIMULATION_COVERAGE | high | flagged_for_review | 89 | 12 BET signal(s) and 10 traded signal(s) lack direct simulation evidence. |
@@ -45,7 +47,7 @@
 | OPEN_ORDER_CLOSE_MISSING | medium | pass | 0 | Expiry and stale-order analysis cannot be performed reliably. |
 | PREREGISTRATION_ROW_TIMESTAMP | medium | flagged_for_review | 1 | The visible frozen_at timestamp is not reliable proof of pre-bet freezing because identical rows are overwritten. |
 | SIGNAL_RUN_ATTRIBUTION | medium | flagged_for_review | 58 | Repeated rows cannot be reliably attributed to pipeline runs, so deduplication and out-of-sample analysis are ambiguous. |
-| TRADED_TICK_COVERAGE | medium | flagged_for_review | 1 | Time-price and exit analysis is under-observed for these tickers. |
+| TRADED_TICK_COVERAGE | medium | flagged_for_review | 1 | Raw or dead-book rows can masquerade as time-price evidence; usable observations require a two-sided book, timestamp, and seconds-to-close. |
 | SMALL_SAMPLE_NO_STRATEGY_CLAIM | info | review | 1 | A handful of closed trades is not evidence of a profitable or reliable strategy. |
 
 ## Priority findings and recommended actions
@@ -126,33 +128,33 @@ Repeated evaluations are retained as history. They are **not** automatically dup
 
 ### Repeated evaluation groups (first 25)
 
-| Game | Ticker | Strategy | Evaluations | Signal IDs | First | Last |
-|---|---|---|---|---|---|---|
-| SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | 7 | 56, 64, 72, 80, 133, 185, 193 | 2026-12-25T23:07:52.858522Z | 2026-12-26T21:21:12.940811Z |
-| SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | 7 | 54, 62, 70, 78, 131, 183, 191 | 2026-12-25T23:07:52.614297Z | 2026-12-26T21:21:12.451452Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | 7 | 49, 57, 65, 73, 126, 178, 186 | 2026-12-25T23:07:52.591060Z | 2026-12-26T21:21:12.393610Z |
-| SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | 7 | 55, 63, 71, 79, 132, 184, 192 | 2026-12-25T23:07:52.735047Z | 2026-12-26T21:21:12.697084Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 7 | 50, 58, 66, 74, 127, 179, 187 | 2026-12-25T23:07:52.592693Z | 2026-12-26T21:21:12.396513Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 7 | 51, 59, 67, 75, 128, 180, 188 | 2026-12-25T23:07:52.594616Z | 2026-12-26T21:21:12.399431Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 7 | 52, 60, 68, 76, 129, 181, 189 | 2026-12-25T23:07:52.596223Z | 2026-12-26T21:21:12.402618Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 7 | 53, 61, 69, 77, 130, 182, 190 | 2026-12-25T23:07:52.598059Z | 2026-12-26T21:21:12.405169Z |
-| SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator | 6 | 8, 16, 24, 32, 40, 48 | 2026-12-25T21:11:19.336373Z | 2026-12-25T21:41:31.942057Z |
-| SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator | 6 | 6, 14, 22, 30, 38, 46 | 2026-12-25T21:11:18.850949Z | 2026-12-25T21:41:31.481253Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator | 6 | 1, 9, 17, 25, 33, 41 | 2026-12-25T21:11:18.810804Z | 2026-12-25T21:41:31.443529Z |
-| SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | 6 | 7, 15, 23, 31, 39, 47 | 2026-12-25T21:11:19.119096Z | 2026-12-25T21:41:31.711527Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z | 6 | 2, 10, 18, 26, 34, 42 | 2026-12-25T21:11:18.813966Z | 2026-12-25T21:41:31.446092Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 6 | 3, 11, 19, 27, 35, 43 | 2026-12-25T21:11:18.816600Z | 2026-12-25T21:41:31.448188Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z | 6 | 4, 12, 20, 28, 36, 44 | 2026-12-25T21:11:18.818870Z | 2026-12-25T21:41:31.450670Z |
-| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | 6 | 5, 13, 21, 29, 37, 45 | 2026-12-25T21:11:18.821441Z | 2026-12-25T21:41:31.452697Z |
-| MK-KXNBAGAME-26DEC26CHAATL | KXNBAGAME-26DEC26CHAATL-ATL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 89, 139 | 2026-12-26T00:45:21.637865Z | 2026-12-26T08:07:56.360408Z |
-| MK-KXNBAGAME-26DEC26CHAATL | KXNBAGAME-26DEC26CHAATL-CHA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 88, 138 | 2026-12-26T00:45:21.613326Z | 2026-12-26T08:07:56.351827Z |
-| MK-KXNBAGAME-26DEC26DETCHI | KXNBAGAME-26DEC26DETCHI-CHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 93, 143 | 2026-12-26T00:45:21.671060Z | 2026-12-26T08:07:56.550541Z |
-| MK-KXNBAGAME-26DEC26DETCHI | KXNBAGAME-26DEC26DETCHI-DET | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 92, 142 | 2026-12-26T00:45:21.663043Z | 2026-12-26T08:07:56.541752Z |
-| MK-KXNBAGAME-26DEC26MEMLAC | KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 87, 137 | 2026-12-26T00:45:21.590680Z | 2026-12-26T08:07:56.340739Z |
-| MK-KXNBAGAME-26DEC26MEMLAC | KXNBAGAME-26DEC26MEMLAC-MEM | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 86, 136 | 2026-12-26T00:45:21.583120Z | 2026-12-26T08:07:56.331658Z |
-| MK-KXNBAGAME-26DEC26PHXDAL | KXNBAGAME-26DEC26PHXDAL-DAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 85, 135 | 2026-12-26T00:45:21.574625Z | 2026-12-26T08:07:56.320248Z |
-| MK-KXNBAGAME-26DEC26PHXDAL | KXNBAGAME-26DEC26PHXDAL-PHX | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 84, 134 | 2026-12-26T00:45:21.551374Z | 2026-12-26T08:07:56.310737Z |
-| MK-KXNBAGAME-26DEC26TORORL | KXNBAGAME-26DEC26TORORL-ORL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 2 | 91, 141 | 2026-12-26T00:45:21.654212Z | 2026-12-26T08:07:56.530212Z |
+| Game | Ticker | Strategy | Side | Evaluations | Signal IDs | First | Last |
+|---|---|---|---|---|---|---|---|
+| SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator-v2 | yes | 7 | 56, 64, 72, 80, 133, 185, 193 | 2026-12-25T23:07:52.858522Z | 2026-12-26T21:21:12.940811Z |
+| SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator-v2 | yes | 7 | 54, 62, 70, 78, 131, 183, 191 | 2026-12-25T23:07:52.614297Z | 2026-12-26T21:21:12.451452Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator-v2 | yes | 7 | 49, 57, 65, 73, 126, 178, 186 | 2026-12-25T23:07:52.591060Z | 2026-12-26T21:21:12.393610Z |
+| SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator-v2 | yes | 7 | 55, 63, 71, 79, 132, 184, 192 | 2026-12-25T23:07:52.735047Z | 2026-12-26T21:21:12.697084Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z-v2 | yes | 7 | 50, 58, 66, 74, 127, 179, 187 | 2026-12-25T23:07:52.592693Z | 2026-12-26T21:21:12.396513Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | yes | 7 | 51, 59, 67, 75, 128, 180, 188 | 2026-12-25T23:07:52.594616Z | 2026-12-26T21:21:12.399431Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z-v2 | yes | 7 | 52, 60, 68, 76, 129, 181, 189 | 2026-12-25T23:07:52.596223Z | 2026-12-26T21:21:12.402618Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | yes | 7 | 53, 61, 69, 77, 130, 182, 190 | 2026-12-25T23:07:52.598059Z | 2026-12-26T21:21:12.405169Z |
+| SEED-NCAA-20261228-GLK-PAC | KXNCAAM-SEED-GLKPA | SH-STRAT-001-fullgame-dual-estimator | yes | 6 | 8, 16, 24, 32, 40, 48 | 2026-12-25T21:11:19.336373Z | 2026-12-25T21:41:31.942057Z |
+| SEED-NFL-20261227-MTN-SUM | KXNFL-SEED-MTNSUM-MTN | SH-STRAT-001-fullgame-dual-estimator | yes | 6 | 6, 14, 22, 30, 38, 46 | 2026-12-25T21:11:18.850949Z | 2026-12-25T21:41:31.481253Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEED-AUREMP-AUR | SH-STRAT-001-fullgame-dual-estimator | yes | 6 | 1, 9, 17, 25, 33, 41 | 2026-12-25T21:11:18.810804Z | 2026-12-25T21:41:31.443529Z |
+| SEED-NBA-20261227-HAR-LAK | KXNRA-SEED-HARLAK-HAR | SH-STRAT-001-fullgame-dual-estimator | yes | 6 | 7, 15, 23, 31, 39, 47 | 2026-12-25T21:11:19.119096Z | 2026-12-25T21:41:31.711527Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP001-PROP | SH-STRAT-002-player-prop-edge-z | yes | 6 | 2, 10, 18, 26, 34, 42 | 2026-12-25T21:11:18.813966Z | 2026-12-25T21:41:31.446092Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | yes | 6 | 3, 11, 19, 27, 35, 43 | 2026-12-25T21:11:18.816600Z | 2026-12-25T21:41:31.448188Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP025-PROP | SH-STRAT-002-player-prop-edge-z | yes | 6 | 4, 12, 20, 28, 36, 44 | 2026-12-25T21:11:18.818870Z | 2026-12-25T21:41:31.450670Z |
+| SEED-NBA-20261226-AUR-EMP | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z | yes | 6 | 5, 13, 21, 29, 37, 45 | 2026-12-25T21:11:18.821441Z | 2026-12-25T21:41:31.452697Z |
+| MK-KXNBAGAME-26DEC26CHAATL | KXNBAGAME-26DEC26CHAATL-ATL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 89, 139 | 2026-12-26T00:45:21.637865Z | 2026-12-26T08:07:56.360408Z |
+| MK-KXNBAGAME-26DEC26CHAATL | KXNBAGAME-26DEC26CHAATL-CHA | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 88, 138 | 2026-12-26T00:45:21.613326Z | 2026-12-26T08:07:56.351827Z |
+| MK-KXNBAGAME-26DEC26DETCHI | KXNBAGAME-26DEC26DETCHI-CHI | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 93, 143 | 2026-12-26T00:45:21.671060Z | 2026-12-26T08:07:56.550541Z |
+| MK-KXNBAGAME-26DEC26DETCHI | KXNBAGAME-26DEC26DETCHI-DET | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 92, 142 | 2026-12-26T00:45:21.663043Z | 2026-12-26T08:07:56.541752Z |
+| MK-KXNBAGAME-26DEC26MEMLAC | KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 87, 137 | 2026-12-26T00:45:21.590680Z | 2026-12-26T08:07:56.340739Z |
+| MK-KXNBAGAME-26DEC26MEMLAC | KXNBAGAME-26DEC26MEMLAC-MEM | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 86, 136 | 2026-12-26T00:45:21.583120Z | 2026-12-26T08:07:56.331658Z |
+| MK-KXNBAGAME-26DEC26PHXDAL | KXNBAGAME-26DEC26PHXDAL-DAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 85, 135 | 2026-12-26T00:45:21.574625Z | 2026-12-26T08:07:56.320248Z |
+| MK-KXNBAGAME-26DEC26PHXDAL | KXNBAGAME-26DEC26PHXDAL-PHX | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 84, 134 | 2026-12-26T00:45:21.551374Z | 2026-12-26T08:07:56.310737Z |
+| MK-KXNBAGAME-26DEC26TORORL | KXNBAGAME-26DEC26TORORL-ORL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | yes | 2 | 91, 141 | 2026-12-26T00:45:21.654212Z | 2026-12-26T08:07:56.530212Z |
 
 
 ## Rankings — descriptive, not proof of profitability
@@ -237,7 +239,13 @@ Failures identify data or strategy weaknesses to investigate; they are not a rea
 | Market age (hours) | 27.313 |
 | Latest stored price tick | 2026-12-26T21:20:02.135200Z |
 | Price tick age (hours) | 27.333 |
-| Traded tickers with <2 ticks | 1 |
+| Traded tickers with <2 usable time-price observations | 1 |
+
+### Traded-ticker observation coverage
+
+| Ticker | Raw rows | Two-sided rows | Usable time-price rows | Latest raw tick | Latest usable tick |
+|---|---|---|---|---|---|
+| KXNBAGAME-26DEC25PHILAL-LAL | 1 | 0 | 0 | 2026-12-26T01:15:21.678419Z | — |
 
 A stale snapshot cannot support a current price, exit, or live performance claim. Time-price research requires usable two-sided observations with timestamps and seconds-to-close; pseudo/dead-book prices must be excluded from that analysis.
 

@@ -1123,6 +1123,7 @@
           "first_ts": "2026-12-25T23:07:52.858522Z",
           "game_id": "SEED-NCAA-20261228-GLK-PAC",
           "last_ts": "2026-12-26T21:21:12.940811Z",
+          "side": "yes",
           "signal_ids": [
             56,
             64,
@@ -1143,6 +1144,7 @@
           "first_ts": "2026-12-25T23:07:52.614297Z",
           "game_id": "SEED-NFL-20261227-MTN-SUM",
           "last_ts": "2026-12-26T21:21:12.451452Z",
+          "side": "yes",
           "signal_ids": [
             54,
             62,
@@ -1163,6 +1165,7 @@
           "first_ts": "2026-12-25T23:07:52.591060Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.393610Z",
+          "side": "yes",
           "signal_ids": [
             49,
             57,
@@ -1183,6 +1186,7 @@
           "first_ts": "2026-12-25T23:07:52.735047Z",
           "game_id": "SEED-NBA-20261227-HAR-LAK",
           "last_ts": "2026-12-26T21:21:12.697084Z",
+          "side": "yes",
           "signal_ids": [
             55,
             63,
@@ -1203,6 +1207,7 @@
           "first_ts": "2026-12-25T23:07:52.592693Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.396513Z",
+          "side": "yes",
           "signal_ids": [
             50,
             58,
@@ -1223,6 +1228,7 @@
           "first_ts": "2026-12-25T23:07:52.594616Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.399431Z",
+          "side": "yes",
           "signal_ids": [
             51,
             59,
@@ -1243,6 +1249,7 @@
           "first_ts": "2026-12-25T23:07:52.596223Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.402618Z",
+          "side": "yes",
           "signal_ids": [
             52,
             60,
@@ -1263,6 +1270,7 @@
           "first_ts": "2026-12-25T23:07:52.598059Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.405169Z",
+          "side": "yes",
           "signal_ids": [
             53,
             61,
@@ -1283,6 +1291,7 @@
           "first_ts": "2026-12-25T21:11:19.336373Z",
           "game_id": "SEED-NCAA-20261228-GLK-PAC",
           "last_ts": "2026-12-25T21:41:31.942057Z",
+          "side": "yes",
           "signal_ids": [
             8,
             16,
@@ -1302,6 +1311,7 @@
           "first_ts": "2026-12-25T21:11:18.850949Z",
           "game_id": "SEED-NFL-20261227-MTN-SUM",
           "last_ts": "2026-12-25T21:41:31.481253Z",
+          "side": "yes",
           "signal_ids": [
             6,
             14,
@@ -1321,6 +1331,7 @@
           "first_ts": "2026-12-25T21:11:18.810804Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.443529Z",
+          "side": "yes",
           "signal_ids": [
             1,
             9,
@@ -1340,6 +1351,7 @@
           "first_ts": "2026-12-25T21:11:19.119096Z",
           "game_id": "SEED-NBA-20261227-HAR-LAK",
           "last_ts": "2026-12-25T21:41:31.711527Z",
+          "side": "yes",
           "signal_ids": [
             7,
             15,
@@ -1359,6 +1371,7 @@
           "first_ts": "2026-12-25T21:11:18.813966Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.446092Z",
+          "side": "yes",
           "signal_ids": [
             2,
             10,
@@ -1378,6 +1391,7 @@
           "first_ts": "2026-12-25T21:11:18.816600Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.448188Z",
+          "side": "yes",
           "signal_ids": [
             3,
             11,
@@ -1397,6 +1411,7 @@
           "first_ts": "2026-12-25T21:11:18.818870Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.450670Z",
+          "side": "yes",
           "signal_ids": [
             4,
             12,
@@ -1416,6 +1431,7 @@
           "first_ts": "2026-12-25T21:11:18.821441Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.452697Z",
+          "side": "yes",
           "signal_ids": [
             5,
             13,
@@ -1435,6 +1451,7 @@
           "first_ts": "2026-12-26T00:45:21.637865Z",
           "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
           "last_ts": "2026-12-26T08:07:56.360408Z",
+          "side": "yes",
           "signal_ids": [
             89,
             139
@@ -1451,6 +1468,7 @@
           "first_ts": "2026-12-26T00:45:21.613326Z",
           "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
           "last_ts": "2026-12-26T08:07:56.351827Z",
+          "side": "yes",
           "signal_ids": [
             88,
             138
@@ -1466,6 +1484,7 @@
           "first_ts": "2026-12-26T00:45:21.671060Z",
           "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
           "last_ts": "2026-12-26T08:07:56.550541Z",
+          "side": "yes",
           "signal_ids": [
             93,
             143
@@ -1481,6 +1500,7 @@
           "first_ts": "2026-12-26T00:45:21.663043Z",
           "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
           "last_ts": "2026-12-26T08:07:56.541752Z",
+          "side": "yes",
           "signal_ids": [
             92,
             142
@@ -1497,6 +1517,7 @@
           "first_ts": "2026-12-26T00:45:21.590680Z",
           "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
           "last_ts": "2026-12-26T08:07:56.340739Z",
+          "side": "yes",
           "signal_ids": [
             87,
             137
@@ -1512,6 +1533,7 @@
           "first_ts": "2026-12-26T00:45:21.583120Z",
           "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
           "last_ts": "2026-12-26T08:07:56.331658Z",
+          "side": "yes",
           "signal_ids": [
             86,
             136
@@ -1527,6 +1549,7 @@
           "first_ts": "2026-12-26T00:45:21.574625Z",
           "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
           "last_ts": "2026-12-26T08:07:56.320248Z",
+          "side": "yes",
           "signal_ids": [
             85,
             135
@@ -1543,6 +1566,7 @@
           "first_ts": "2026-12-26T00:45:21.551374Z",
           "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
           "last_ts": "2026-12-26T08:07:56.310737Z",
+          "side": "yes",
           "signal_ids": [
             84,
             134
@@ -1558,6 +1582,7 @@
           "first_ts": "2026-12-26T00:45:21.654212Z",
           "game_id": "MK-KXNBAGAME-26DEC26TORORL",
           "last_ts": "2026-12-26T08:07:56.530212Z",
+          "side": "yes",
           "signal_ids": [
             91,
             141
@@ -1574,6 +1599,7 @@
           "first_ts": "2026-12-26T00:45:21.646935Z",
           "game_id": "MK-KXNBAGAME-26DEC26TORORL",
           "last_ts": "2026-12-26T08:07:56.371556Z",
+          "side": "yes",
           "signal_ids": [
             90,
             140
@@ -1590,6 +1616,7 @@
           "first_ts": "2026-12-26T00:45:21.769162Z",
           "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
           "last_ts": "2026-12-26T08:07:57.111313Z",
+          "side": "yes",
           "signal_ids": [
             103,
             153
@@ -1605,6 +1632,7 @@
           "first_ts": "2026-12-26T00:45:21.760954Z",
           "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
           "last_ts": "2026-12-26T08:07:57.099211Z",
+          "side": "yes",
           "signal_ids": [
             102,
             152
@@ -1620,6 +1648,7 @@
           "first_ts": "2026-12-26T00:45:21.687816Z",
           "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
           "last_ts": "2026-12-26T08:07:56.766556Z",
+          "side": "yes",
           "signal_ids": [
             95,
             145
@@ -1635,6 +1664,7 @@
           "first_ts": "2026-12-26T00:45:21.680129Z",
           "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
           "last_ts": "2026-12-26T08:07:56.562169Z",
+          "side": "yes",
           "signal_ids": [
             94,
             144
@@ -1650,6 +1680,7 @@
           "first_ts": "2026-12-26T00:45:21.720687Z",
           "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
           "last_ts": "2026-12-26T08:07:57.053211Z",
+          "side": "yes",
           "signal_ids": [
             99,
             149
@@ -1665,6 +1696,7 @@
           "first_ts": "2026-12-26T00:45:21.713164Z",
           "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
           "last_ts": "2026-12-26T08:07:57.044382Z",
+          "side": "yes",
           "signal_ids": [
             98,
             148
@@ -1681,6 +1713,7 @@
           "first_ts": "2026-12-26T00:45:21.797966Z",
           "game_id": "MK-KXNBAGAME-26DEC27MILORL",
           "last_ts": "2026-12-26T08:07:57.134656Z",
+          "side": "yes",
           "signal_ids": [
             105,
             155
@@ -1696,6 +1729,7 @@
           "first_ts": "2026-12-26T00:45:21.790752Z",
           "game_id": "MK-KXNBAGAME-26DEC27MILORL",
           "last_ts": "2026-12-26T08:07:57.125588Z",
+          "side": "yes",
           "signal_ids": [
             104,
             154
@@ -1711,6 +1745,7 @@
           "first_ts": "2026-12-26T00:45:21.843229Z",
           "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
           "last_ts": "2026-12-26T08:07:57.155725Z",
+          "side": "yes",
           "signal_ids": [
             107,
             157
@@ -1727,6 +1762,7 @@
           "first_ts": "2026-12-26T00:45:21.820189Z",
           "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
           "last_ts": "2026-12-26T08:07:57.146780Z",
+          "side": "yes",
           "signal_ids": [
             106,
             156
@@ -1743,6 +1779,7 @@
           "first_ts": "2026-12-26T00:45:21.737512Z",
           "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
           "last_ts": "2026-12-26T08:07:57.087641Z",
+          "side": "yes",
           "signal_ids": [
             101,
             151
@@ -1758,6 +1795,7 @@
           "first_ts": "2026-12-26T00:45:21.729789Z",
           "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
           "last_ts": "2026-12-26T08:07:57.078642Z",
+          "side": "yes",
           "signal_ids": [
             100,
             150
@@ -1773,6 +1811,7 @@
           "first_ts": "2026-12-26T00:45:21.705013Z",
           "game_id": "MK-KXNBAGAME-26DEC27PORDET",
           "last_ts": "2026-12-26T08:07:57.033251Z",
+          "side": "yes",
           "signal_ids": [
             97,
             147
@@ -1788,6 +1827,7 @@
           "first_ts": "2026-12-26T00:45:21.696950Z",
           "game_id": "MK-KXNBAGAME-26DEC27PORDET",
           "last_ts": "2026-12-26T08:07:57.024382Z",
+          "side": "yes",
           "signal_ids": [
             96,
             146
@@ -1803,6 +1843,7 @@
           "first_ts": "2026-12-26T00:45:21.891980Z",
           "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
           "last_ts": "2026-12-26T08:07:57.197016Z",
+          "side": "yes",
           "signal_ids": [
             111,
             161
@@ -1819,6 +1860,7 @@
           "first_ts": "2026-12-26T00:45:21.869183Z",
           "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
           "last_ts": "2026-12-26T08:07:57.188204Z",
+          "side": "yes",
           "signal_ids": [
             110,
             160
@@ -1834,6 +1876,7 @@
           "first_ts": "2026-12-26T00:45:21.859818Z",
           "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
           "last_ts": "2026-12-26T08:07:57.176542Z",
+          "side": "yes",
           "signal_ids": [
             109,
             159
@@ -1849,6 +1892,7 @@
           "first_ts": "2026-12-26T00:45:21.851503Z",
           "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
           "last_ts": "2026-12-26T08:07:57.166812Z",
+          "side": "yes",
           "signal_ids": [
             108,
             158
@@ -1864,6 +1908,7 @@
           "first_ts": "2026-12-26T00:45:21.991249Z",
           "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
           "last_ts": "2026-12-26T08:07:57.321735Z",
+          "side": "yes",
           "signal_ids": [
             123,
             173
@@ -1879,6 +1924,7 @@
           "first_ts": "2026-12-26T00:45:21.983530Z",
           "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
           "last_ts": "2026-12-26T08:07:57.310579Z",
+          "side": "yes",
           "signal_ids": [
             122,
             172
@@ -1894,6 +1940,7 @@
           "first_ts": "2026-12-26T00:45:21.942142Z",
           "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
           "last_ts": "2026-12-26T08:07:57.258275Z",
+          "side": "yes",
           "signal_ids": [
             117,
             167
@@ -1909,6 +1956,7 @@
           "first_ts": "2026-12-26T00:45:21.934587Z",
           "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
           "last_ts": "2026-12-26T08:07:57.249207Z",
+          "side": "yes",
           "signal_ids": [
             116,
             166
@@ -1924,6 +1972,7 @@
           "first_ts": "2026-12-26T00:45:21.926099Z",
           "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
           "last_ts": "2026-12-26T08:07:57.237809Z",
+          "side": "yes",
           "signal_ids": [
             115,
             165
@@ -1939,6 +1988,7 @@
           "first_ts": "2026-12-26T00:45:21.918371Z",
           "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
           "last_ts": "2026-12-26T08:07:57.228963Z",
+          "side": "yes",
           "signal_ids": [
             114,
             164
@@ -1954,6 +2004,7 @@
           "first_ts": "2026-12-26T00:45:21.959022Z",
           "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
           "last_ts": "2026-12-26T08:07:57.279362Z",
+          "side": "yes",
           "signal_ids": [
             119,
             169
@@ -1969,6 +2020,7 @@
           "first_ts": "2026-12-26T00:45:21.951467Z",
           "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
           "last_ts": "2026-12-26T08:07:57.269820Z",
+          "side": "yes",
           "signal_ids": [
             118,
             168
@@ -1984,6 +2036,7 @@
           "first_ts": "2026-12-26T00:45:21.909055Z",
           "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
           "last_ts": "2026-12-26T08:07:57.217908Z",
+          "side": "yes",
           "signal_ids": [
             113,
             163
@@ -1999,6 +2052,7 @@
           "first_ts": "2026-12-26T00:45:21.901341Z",
           "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
           "last_ts": "2026-12-26T08:07:57.208305Z",
+          "side": "yes",
           "signal_ids": [
             112,
             162
@@ -2014,6 +2068,7 @@
           "first_ts": "2026-12-26T00:45:21.975154Z",
           "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
           "last_ts": "2026-12-26T08:07:57.299514Z",
+          "side": "yes",
           "signal_ids": [
             121,
             171
@@ -2029,6 +2084,7 @@
           "first_ts": "2026-12-26T00:45:21.967203Z",
           "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
           "last_ts": "2026-12-26T08:07:57.290658Z",
+          "side": "yes",
           "signal_ids": [
             120,
             170
@@ -2044,6 +2100,7 @@
           "first_ts": "2026-12-26T00:45:22.007893Z",
           "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
           "last_ts": "2026-12-26T08:07:57.341526Z",
+          "side": "yes",
           "signal_ids": [
             125,
             175
@@ -2059,6 +2116,7 @@
           "first_ts": "2026-12-26T00:45:21.999832Z",
           "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
           "last_ts": "2026-12-26T08:07:57.332879Z",
+          "side": "yes",
           "signal_ids": [
             124,
             174
@@ -2132,18 +2190,21 @@
     {
       "code": "TRADED_TICK_COVERAGE",
       "count": 1,
-      "impact": "Time-price and exit analysis is under-observed for these tickers.",
+      "impact": "Raw or dead-book rows can masquerade as time-price evidence; usable observations require a two-sided book, timestamp, and seconds-to-close.",
       "items": [
         {
           "latest_tick": "2026-12-26T01:15:21.678419Z",
+          "latest_usable_tick": null,
           "tick_count": 1,
-          "ticker": "KXNBAGAME-26DEC25PHILAL-LAL"
+          "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+          "two_sided_tick_count": 0,
+          "usable_time_price_tick_count": 0
         }
       ],
       "recommended_action": "Collect a two-sided tick series and retain timestamps in seconds-to-close before drawing time-price conclusions.",
       "severity": "medium",
       "status": "flagged_for_review",
-      "title": "Traded tickers with fewer than two stored price ticks"
+      "title": "Traded tickers with fewer than two usable time-price observations"
     },
     {
       "code": "SETTLED_WITHOUT_VERIFIED_FINAL",
@@ -2154,6 +2215,26 @@
       "severity": "high",
       "status": "pass",
       "title": "Settled outcomes without a verified official final"
+    },
+    {
+      "code": "SETTLED_PNL_MISSING",
+      "count": 0,
+      "impact": "Settled rows with no PnL disappear from realized-performance aggregates.",
+      "items": [],
+      "recommended_action": "Recover the verified settlement and exit evidence; do not infer PnL from an unverified final.",
+      "severity": "high",
+      "status": "pass",
+      "title": "Settled trades without realized PnL"
+    },
+    {
+      "code": "SETTLED_WITHOUT_EXCHANGE_ORDER_ID",
+      "count": 0,
+      "impact": "A settled live-demo row without an exchange order ID can represent a fictitious or unreconciled position.",
+      "items": [],
+      "recommended_action": "Reconcile the exchange order and settlement ledger before including the row in performance totals.",
+      "severity": "high",
+      "status": "pass",
+      "title": "Live-demo settled rows without exchange order evidence"
     },
     {
       "code": "SETTLED_PNL_MISMATCH",
@@ -2230,6 +2311,7 @@
       "first_ts": "2026-12-25T23:07:52.858522Z",
       "game_id": "SEED-NCAA-20261228-GLK-PAC",
       "last_ts": "2026-12-26T21:21:12.940811Z",
+      "side": "yes",
       "signal_ids": [
         56,
         64,
@@ -2250,6 +2332,7 @@
       "first_ts": "2026-12-25T23:07:52.614297Z",
       "game_id": "SEED-NFL-20261227-MTN-SUM",
       "last_ts": "2026-12-26T21:21:12.451452Z",
+      "side": "yes",
       "signal_ids": [
         54,
         62,
@@ -2270,6 +2353,7 @@
       "first_ts": "2026-12-25T23:07:52.591060Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-26T21:21:12.393610Z",
+      "side": "yes",
       "signal_ids": [
         49,
         57,
@@ -2290,6 +2374,7 @@
       "first_ts": "2026-12-25T23:07:52.735047Z",
       "game_id": "SEED-NBA-20261227-HAR-LAK",
       "last_ts": "2026-12-26T21:21:12.697084Z",
+      "side": "yes",
       "signal_ids": [
         55,
         63,
@@ -2310,6 +2395,7 @@
       "first_ts": "2026-12-25T23:07:52.592693Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-26T21:21:12.396513Z",
+      "side": "yes",
       "signal_ids": [
         50,
         58,
@@ -2330,6 +2416,7 @@
       "first_ts": "2026-12-25T23:07:52.594616Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-26T21:21:12.399431Z",
+      "side": "yes",
       "signal_ids": [
         51,
         59,
@@ -2350,6 +2437,7 @@
       "first_ts": "2026-12-25T23:07:52.596223Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-26T21:21:12.402618Z",
+      "side": "yes",
       "signal_ids": [
         52,
         60,
@@ -2370,6 +2458,7 @@
       "first_ts": "2026-12-25T23:07:52.598059Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-26T21:21:12.405169Z",
+      "side": "yes",
       "signal_ids": [
         53,
         61,
@@ -2390,6 +2479,7 @@
       "first_ts": "2026-12-25T21:11:19.336373Z",
       "game_id": "SEED-NCAA-20261228-GLK-PAC",
       "last_ts": "2026-12-25T21:41:31.942057Z",
+      "side": "yes",
       "signal_ids": [
         8,
         16,
@@ -2409,6 +2499,7 @@
       "first_ts": "2026-12-25T21:11:18.850949Z",
       "game_id": "SEED-NFL-20261227-MTN-SUM",
       "last_ts": "2026-12-25T21:41:31.481253Z",
+      "side": "yes",
       "signal_ids": [
         6,
         14,
@@ -2428,6 +2519,7 @@
       "first_ts": "2026-12-25T21:11:18.810804Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-25T21:41:31.443529Z",
+      "side": "yes",
       "signal_ids": [
         1,
         9,
@@ -2447,6 +2539,7 @@
       "first_ts": "2026-12-25T21:11:19.119096Z",
       "game_id": "SEED-NBA-20261227-HAR-LAK",
       "last_ts": "2026-12-25T21:41:31.711527Z",
+      "side": "yes",
       "signal_ids": [
         7,
         15,
@@ -2466,6 +2559,7 @@
       "first_ts": "2026-12-25T21:11:18.813966Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-25T21:41:31.446092Z",
+      "side": "yes",
       "signal_ids": [
         2,
         10,
@@ -2485,6 +2579,7 @@
       "first_ts": "2026-12-25T21:11:18.816600Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-25T21:41:31.448188Z",
+      "side": "yes",
       "signal_ids": [
         3,
         11,
@@ -2504,6 +2599,7 @@
       "first_ts": "2026-12-25T21:11:18.818870Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-25T21:41:31.450670Z",
+      "side": "yes",
       "signal_ids": [
         4,
         12,
@@ -2523,6 +2619,7 @@
       "first_ts": "2026-12-25T21:11:18.821441Z",
       "game_id": "SEED-NBA-20261226-AUR-EMP",
       "last_ts": "2026-12-25T21:41:31.452697Z",
+      "side": "yes",
       "signal_ids": [
         5,
         13,
@@ -2542,6 +2639,7 @@
       "first_ts": "2026-12-26T00:45:21.637865Z",
       "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
       "last_ts": "2026-12-26T08:07:56.360408Z",
+      "side": "yes",
       "signal_ids": [
         89,
         139
@@ -2558,6 +2656,7 @@
       "first_ts": "2026-12-26T00:45:21.613326Z",
       "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
       "last_ts": "2026-12-26T08:07:56.351827Z",
+      "side": "yes",
       "signal_ids": [
         88,
         138
@@ -2573,6 +2672,7 @@
       "first_ts": "2026-12-26T00:45:21.671060Z",
       "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
       "last_ts": "2026-12-26T08:07:56.550541Z",
+      "side": "yes",
       "signal_ids": [
         93,
         143
@@ -2588,6 +2688,7 @@
       "first_ts": "2026-12-26T00:45:21.663043Z",
       "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
       "last_ts": "2026-12-26T08:07:56.541752Z",
+      "side": "yes",
       "signal_ids": [
         92,
         142
@@ -2604,6 +2705,7 @@
       "first_ts": "2026-12-26T00:45:21.590680Z",
       "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
       "last_ts": "2026-12-26T08:07:56.340739Z",
+      "side": "yes",
       "signal_ids": [
         87,
         137
@@ -2619,6 +2721,7 @@
       "first_ts": "2026-12-26T00:45:21.583120Z",
       "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
       "last_ts": "2026-12-26T08:07:56.331658Z",
+      "side": "yes",
       "signal_ids": [
         86,
         136
@@ -2634,6 +2737,7 @@
       "first_ts": "2026-12-26T00:45:21.574625Z",
       "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
       "last_ts": "2026-12-26T08:07:56.320248Z",
+      "side": "yes",
       "signal_ids": [
         85,
         135
@@ -2650,6 +2754,7 @@
       "first_ts": "2026-12-26T00:45:21.551374Z",
       "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
       "last_ts": "2026-12-26T08:07:56.310737Z",
+      "side": "yes",
       "signal_ids": [
         84,
         134
@@ -2665,6 +2770,7 @@
       "first_ts": "2026-12-26T00:45:21.654212Z",
       "game_id": "MK-KXNBAGAME-26DEC26TORORL",
       "last_ts": "2026-12-26T08:07:56.530212Z",
+      "side": "yes",
       "signal_ids": [
         91,
         141
@@ -2681,6 +2787,7 @@
       "first_ts": "2026-12-26T00:45:21.646935Z",
       "game_id": "MK-KXNBAGAME-26DEC26TORORL",
       "last_ts": "2026-12-26T08:07:56.371556Z",
+      "side": "yes",
       "signal_ids": [
         90,
         140
@@ -2697,6 +2804,7 @@
       "first_ts": "2026-12-26T00:45:21.769162Z",
       "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
       "last_ts": "2026-12-26T08:07:57.111313Z",
+      "side": "yes",
       "signal_ids": [
         103,
         153
@@ -2712,6 +2820,7 @@
       "first_ts": "2026-12-26T00:45:21.760954Z",
       "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
       "last_ts": "2026-12-26T08:07:57.099211Z",
+      "side": "yes",
       "signal_ids": [
         102,
         152
@@ -2727,6 +2836,7 @@
       "first_ts": "2026-12-26T00:45:21.687816Z",
       "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
       "last_ts": "2026-12-26T08:07:56.766556Z",
+      "side": "yes",
       "signal_ids": [
         95,
         145
@@ -2742,6 +2852,7 @@
       "first_ts": "2026-12-26T00:45:21.680129Z",
       "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
       "last_ts": "2026-12-26T08:07:56.562169Z",
+      "side": "yes",
       "signal_ids": [
         94,
         144
@@ -2757,6 +2868,7 @@
       "first_ts": "2026-12-26T00:45:21.720687Z",
       "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
       "last_ts": "2026-12-26T08:07:57.053211Z",
+      "side": "yes",
       "signal_ids": [
         99,
         149
@@ -2772,6 +2884,7 @@
       "first_ts": "2026-12-26T00:45:21.713164Z",
       "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
       "last_ts": "2026-12-26T08:07:57.044382Z",
+      "side": "yes",
       "signal_ids": [
         98,
         148
@@ -2788,6 +2901,7 @@
       "first_ts": "2026-12-26T00:45:21.797966Z",
       "game_id": "MK-KXNBAGAME-26DEC27MILORL",
       "last_ts": "2026-12-26T08:07:57.134656Z",
+      "side": "yes",
       "signal_ids": [
         105,
         155
@@ -2803,6 +2917,7 @@
       "first_ts": "2026-12-26T00:45:21.790752Z",
       "game_id": "MK-KXNBAGAME-26DEC27MILORL",
       "last_ts": "2026-12-26T08:07:57.125588Z",
+      "side": "yes",
       "signal_ids": [
         104,
         154
@@ -2818,6 +2933,7 @@
       "first_ts": "2026-12-26T00:45:21.843229Z",
       "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
       "last_ts": "2026-12-26T08:07:57.155725Z",
+      "side": "yes",
       "signal_ids": [
         107,
         157
@@ -2834,6 +2950,7 @@
       "first_ts": "2026-12-26T00:45:21.820189Z",
       "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
       "last_ts": "2026-12-26T08:07:57.146780Z",
+      "side": "yes",
       "signal_ids": [
         106,
         156
@@ -2850,6 +2967,7 @@
       "first_ts": "2026-12-26T00:45:21.737512Z",
       "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
       "last_ts": "2026-12-26T08:07:57.087641Z",
+      "side": "yes",
       "signal_ids": [
         101,
         151
@@ -2865,6 +2983,7 @@
       "first_ts": "2026-12-26T00:45:21.729789Z",
       "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
       "last_ts": "2026-12-26T08:07:57.078642Z",
+      "side": "yes",
       "signal_ids": [
         100,
         150
@@ -2880,6 +2999,7 @@
       "first_ts": "2026-12-26T00:45:21.705013Z",
       "game_id": "MK-KXNBAGAME-26DEC27PORDET",
       "last_ts": "2026-12-26T08:07:57.033251Z",
+      "side": "yes",
       "signal_ids": [
         97,
         147
@@ -2895,6 +3015,7 @@
       "first_ts": "2026-12-26T00:45:21.696950Z",
       "game_id": "MK-KXNBAGAME-26DEC27PORDET",
       "last_ts": "2026-12-26T08:07:57.024382Z",
+      "side": "yes",
       "signal_ids": [
         96,
         146
@@ -2910,6 +3031,7 @@
       "first_ts": "2026-12-26T00:45:21.891980Z",
       "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
       "last_ts": "2026-12-26T08:07:57.197016Z",
+      "side": "yes",
       "signal_ids": [
         111,
         161
@@ -2926,6 +3048,7 @@
       "first_ts": "2026-12-26T00:45:21.869183Z",
       "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
       "last_ts": "2026-12-26T08:07:57.188204Z",
+      "side": "yes",
       "signal_ids": [
         110,
         160
@@ -2941,6 +3064,7 @@
       "first_ts": "2026-12-26T00:45:21.859818Z",
       "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
       "last_ts": "2026-12-26T08:07:57.176542Z",
+      "side": "yes",
       "signal_ids": [
         109,
         159
@@ -2956,6 +3080,7 @@
       "first_ts": "2026-12-26T00:45:21.851503Z",
       "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
       "last_ts": "2026-12-26T08:07:57.166812Z",
+      "side": "yes",
       "signal_ids": [
         108,
         158
@@ -2971,6 +3096,7 @@
       "first_ts": "2026-12-26T00:45:21.991249Z",
       "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
       "last_ts": "2026-12-26T08:07:57.321735Z",
+      "side": "yes",
       "signal_ids": [
         123,
         173
@@ -2986,6 +3112,7 @@
       "first_ts": "2026-12-26T00:45:21.983530Z",
       "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
       "last_ts": "2026-12-26T08:07:57.310579Z",
+      "side": "yes",
       "signal_ids": [
         122,
         172
@@ -3001,6 +3128,7 @@
       "first_ts": "2026-12-26T00:45:21.942142Z",
       "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
       "last_ts": "2026-12-26T08:07:57.258275Z",
+      "side": "yes",
       "signal_ids": [
         117,
         167
@@ -3016,6 +3144,7 @@
       "first_ts": "2026-12-26T00:45:21.934587Z",
       "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
       "last_ts": "2026-12-26T08:07:57.249207Z",
+      "side": "yes",
       "signal_ids": [
         116,
         166
@@ -3031,6 +3160,7 @@
       "first_ts": "2026-12-26T00:45:21.926099Z",
       "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
       "last_ts": "2026-12-26T08:07:57.237809Z",
+      "side": "yes",
       "signal_ids": [
         115,
         165
@@ -3046,6 +3176,7 @@
       "first_ts": "2026-12-26T00:45:21.918371Z",
       "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
       "last_ts": "2026-12-26T08:07:57.228963Z",
+      "side": "yes",
       "signal_ids": [
         114,
         164
@@ -3061,6 +3192,7 @@
       "first_ts": "2026-12-26T00:45:21.959022Z",
       "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
       "last_ts": "2026-12-26T08:07:57.279362Z",
+      "side": "yes",
       "signal_ids": [
         119,
         169
@@ -3076,6 +3208,7 @@
       "first_ts": "2026-12-26T00:45:21.951467Z",
       "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
       "last_ts": "2026-12-26T08:07:57.269820Z",
+      "side": "yes",
       "signal_ids": [
         118,
         168
@@ -3091,6 +3224,7 @@
       "first_ts": "2026-12-26T00:45:21.909055Z",
       "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
       "last_ts": "2026-12-26T08:07:57.217908Z",
+      "side": "yes",
       "signal_ids": [
         113,
         163
@@ -3106,6 +3240,7 @@
       "first_ts": "2026-12-26T00:45:21.901341Z",
       "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
       "last_ts": "2026-12-26T08:07:57.208305Z",
+      "side": "yes",
       "signal_ids": [
         112,
         162
@@ -3121,6 +3256,7 @@
       "first_ts": "2026-12-26T00:45:21.975154Z",
       "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
       "last_ts": "2026-12-26T08:07:57.299514Z",
+      "side": "yes",
       "signal_ids": [
         121,
         171
@@ -3136,6 +3272,7 @@
       "first_ts": "2026-12-26T00:45:21.967203Z",
       "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
       "last_ts": "2026-12-26T08:07:57.290658Z",
+      "side": "yes",
       "signal_ids": [
         120,
         170
@@ -3151,6 +3288,7 @@
       "first_ts": "2026-12-26T00:45:22.007893Z",
       "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
       "last_ts": "2026-12-26T08:07:57.341526Z",
+      "side": "yes",
       "signal_ids": [
         125,
         175
@@ -3166,6 +3304,7 @@
       "first_ts": "2026-12-26T00:45:21.999832Z",
       "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
       "last_ts": "2026-12-26T08:07:57.332879Z",
+      "side": "yes",
       "signal_ids": [
         124,
         174
@@ -4258,6 +4397,7 @@
           "first_ts": "2026-12-25T23:07:52.858522Z",
           "game_id": "SEED-NCAA-20261228-GLK-PAC",
           "last_ts": "2026-12-26T21:21:12.940811Z",
+          "side": "yes",
           "signal_ids": [
             56,
             64,
@@ -4278,6 +4418,7 @@
           "first_ts": "2026-12-25T23:07:52.614297Z",
           "game_id": "SEED-NFL-20261227-MTN-SUM",
           "last_ts": "2026-12-26T21:21:12.451452Z",
+          "side": "yes",
           "signal_ids": [
             54,
             62,
@@ -4298,6 +4439,7 @@
           "first_ts": "2026-12-25T23:07:52.591060Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.393610Z",
+          "side": "yes",
           "signal_ids": [
             49,
             57,
@@ -4318,6 +4460,7 @@
           "first_ts": "2026-12-25T23:07:52.735047Z",
           "game_id": "SEED-NBA-20261227-HAR-LAK",
           "last_ts": "2026-12-26T21:21:12.697084Z",
+          "side": "yes",
           "signal_ids": [
             55,
             63,
@@ -4338,6 +4481,7 @@
           "first_ts": "2026-12-25T23:07:52.592693Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.396513Z",
+          "side": "yes",
           "signal_ids": [
             50,
             58,
@@ -4358,6 +4502,7 @@
           "first_ts": "2026-12-25T23:07:52.594616Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.399431Z",
+          "side": "yes",
           "signal_ids": [
             51,
             59,
@@ -4378,6 +4523,7 @@
           "first_ts": "2026-12-25T23:07:52.596223Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.402618Z",
+          "side": "yes",
           "signal_ids": [
             52,
             60,
@@ -4398,6 +4544,7 @@
           "first_ts": "2026-12-25T23:07:52.598059Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-26T21:21:12.405169Z",
+          "side": "yes",
           "signal_ids": [
             53,
             61,
@@ -4418,6 +4565,7 @@
           "first_ts": "2026-12-25T21:11:19.336373Z",
           "game_id": "SEED-NCAA-20261228-GLK-PAC",
           "last_ts": "2026-12-25T21:41:31.942057Z",
+          "side": "yes",
           "signal_ids": [
             8,
             16,
@@ -4437,6 +4585,7 @@
           "first_ts": "2026-12-25T21:11:18.850949Z",
           "game_id": "SEED-NFL-20261227-MTN-SUM",
           "last_ts": "2026-12-25T21:41:31.481253Z",
+          "side": "yes",
           "signal_ids": [
             6,
             14,
@@ -4456,6 +4605,7 @@
           "first_ts": "2026-12-25T21:11:18.810804Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.443529Z",
+          "side": "yes",
           "signal_ids": [
             1,
             9,
@@ -4475,6 +4625,7 @@
           "first_ts": "2026-12-25T21:11:19.119096Z",
           "game_id": "SEED-NBA-20261227-HAR-LAK",
           "last_ts": "2026-12-25T21:41:31.711527Z",
+          "side": "yes",
           "signal_ids": [
             7,
             15,
@@ -4494,6 +4645,7 @@
           "first_ts": "2026-12-25T21:11:18.813966Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.446092Z",
+          "side": "yes",
           "signal_ids": [
             2,
             10,
@@ -4513,6 +4665,7 @@
           "first_ts": "2026-12-25T21:11:18.816600Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.448188Z",
+          "side": "yes",
           "signal_ids": [
             3,
             11,
@@ -4532,6 +4685,7 @@
           "first_ts": "2026-12-25T21:11:18.818870Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.450670Z",
+          "side": "yes",
           "signal_ids": [
             4,
             12,
@@ -4551,6 +4705,7 @@
           "first_ts": "2026-12-25T21:11:18.821441Z",
           "game_id": "SEED-NBA-20261226-AUR-EMP",
           "last_ts": "2026-12-25T21:41:31.452697Z",
+          "side": "yes",
           "signal_ids": [
             5,
             13,
@@ -4570,6 +4725,7 @@
           "first_ts": "2026-12-26T00:45:21.637865Z",
           "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
           "last_ts": "2026-12-26T08:07:56.360408Z",
+          "side": "yes",
           "signal_ids": [
             89,
             139
@@ -4586,6 +4742,7 @@
           "first_ts": "2026-12-26T00:45:21.613326Z",
           "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
           "last_ts": "2026-12-26T08:07:56.351827Z",
+          "side": "yes",
           "signal_ids": [
             88,
             138
@@ -4601,6 +4758,7 @@
           "first_ts": "2026-12-26T00:45:21.671060Z",
           "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
           "last_ts": "2026-12-26T08:07:56.550541Z",
+          "side": "yes",
           "signal_ids": [
             93,
             143
@@ -4616,6 +4774,7 @@
           "first_ts": "2026-12-26T00:45:21.663043Z",
           "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
           "last_ts": "2026-12-26T08:07:56.541752Z",
+          "side": "yes",
           "signal_ids": [
             92,
             142
@@ -4632,6 +4791,7 @@
           "first_ts": "2026-12-26T00:45:21.590680Z",
           "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
           "last_ts": "2026-12-26T08:07:56.340739Z",
+          "side": "yes",
           "signal_ids": [
             87,
             137
@@ -4647,6 +4807,7 @@
           "first_ts": "2026-12-26T00:45:21.583120Z",
           "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
           "last_ts": "2026-12-26T08:07:56.331658Z",
+          "side": "yes",
           "signal_ids": [
             86,
             136
@@ -4662,6 +4823,7 @@
           "first_ts": "2026-12-26T00:45:21.574625Z",
           "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
           "last_ts": "2026-12-26T08:07:56.320248Z",
+          "side": "yes",
           "signal_ids": [
             85,
             135
@@ -4678,6 +4840,7 @@
           "first_ts": "2026-12-26T00:45:21.551374Z",
           "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
           "last_ts": "2026-12-26T08:07:56.310737Z",
+          "side": "yes",
           "signal_ids": [
             84,
             134
@@ -4693,6 +4856,7 @@
           "first_ts": "2026-12-26T00:45:21.654212Z",
           "game_id": "MK-KXNBAGAME-26DEC26TORORL",
           "last_ts": "2026-12-26T08:07:56.530212Z",
+          "side": "yes",
           "signal_ids": [
             91,
             141
@@ -4709,6 +4873,7 @@
           "first_ts": "2026-12-26T00:45:21.646935Z",
           "game_id": "MK-KXNBAGAME-26DEC26TORORL",
           "last_ts": "2026-12-26T08:07:56.371556Z",
+          "side": "yes",
           "signal_ids": [
             90,
             140
@@ -4725,6 +4890,7 @@
           "first_ts": "2026-12-26T00:45:21.769162Z",
           "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
           "last_ts": "2026-12-26T08:07:57.111313Z",
+          "side": "yes",
           "signal_ids": [
             103,
             153
@@ -4740,6 +4906,7 @@
           "first_ts": "2026-12-26T00:45:21.760954Z",
           "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
           "last_ts": "2026-12-26T08:07:57.099211Z",
+          "side": "yes",
           "signal_ids": [
             102,
             152
@@ -4755,6 +4922,7 @@
           "first_ts": "2026-12-26T00:45:21.687816Z",
           "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
           "last_ts": "2026-12-26T08:07:56.766556Z",
+          "side": "yes",
           "signal_ids": [
             95,
             145
@@ -4770,6 +4938,7 @@
           "first_ts": "2026-12-26T00:45:21.680129Z",
           "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
           "last_ts": "2026-12-26T08:07:56.562169Z",
+          "side": "yes",
           "signal_ids": [
             94,
             144
@@ -4785,6 +4954,7 @@
           "first_ts": "2026-12-26T00:45:21.720687Z",
           "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
           "last_ts": "2026-12-26T08:07:57.053211Z",
+          "side": "yes",
           "signal_ids": [
             99,
             149
@@ -4800,6 +4970,7 @@
           "first_ts": "2026-12-26T00:45:21.713164Z",
           "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
           "last_ts": "2026-12-26T08:07:57.044382Z",
+          "side": "yes",
           "signal_ids": [
             98,
             148
@@ -4816,6 +4987,7 @@
           "first_ts": "2026-12-26T00:45:21.797966Z",
           "game_id": "MK-KXNBAGAME-26DEC27MILORL",
           "last_ts": "2026-12-26T08:07:57.134656Z",
+          "side": "yes",
           "signal_ids": [
             105,
             155
@@ -4831,6 +5003,7 @@
           "first_ts": "2026-12-26T00:45:21.790752Z",
           "game_id": "MK-KXNBAGAME-26DEC27MILORL",
           "last_ts": "2026-12-26T08:07:57.125588Z",
+          "side": "yes",
           "signal_ids": [
             104,
             154
@@ -4846,6 +5019,7 @@
           "first_ts": "2026-12-26T00:45:21.843229Z",
           "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
           "last_ts": "2026-12-26T08:07:57.155725Z",
+          "side": "yes",
           "signal_ids": [
             107,
             157
@@ -4862,6 +5036,7 @@
           "first_ts": "2026-12-26T00:45:21.820189Z",
           "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
           "last_ts": "2026-12-26T08:07:57.146780Z",
+          "side": "yes",
           "signal_ids": [
             106,
             156
@@ -4878,6 +5053,7 @@
           "first_ts": "2026-12-26T00:45:21.737512Z",
           "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
           "last_ts": "2026-12-26T08:07:57.087641Z",
+          "side": "yes",
           "signal_ids": [
             101,
             151
@@ -4893,6 +5069,7 @@
           "first_ts": "2026-12-26T00:45:21.729789Z",
           "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
           "last_ts": "2026-12-26T08:07:57.078642Z",
+          "side": "yes",
           "signal_ids": [
             100,
             150
@@ -4908,6 +5085,7 @@
           "first_ts": "2026-12-26T00:45:21.705013Z",
           "game_id": "MK-KXNBAGAME-26DEC27PORDET",
           "last_ts": "2026-12-26T08:07:57.033251Z",
+          "side": "yes",
           "signal_ids": [
             97,
             147
@@ -4923,6 +5101,7 @@
           "first_ts": "2026-12-26T00:45:21.696950Z",
           "game_id": "MK-KXNBAGAME-26DEC27PORDET",
           "last_ts": "2026-12-26T08:07:57.024382Z",
+          "side": "yes",
           "signal_ids": [
             96,
             146
@@ -4938,6 +5117,7 @@
           "first_ts": "2026-12-26T00:45:21.891980Z",
           "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
           "last_ts": "2026-12-26T08:07:57.197016Z",
+          "side": "yes",
           "signal_ids": [
             111,
             161
@@ -4954,6 +5134,7 @@
           "first_ts": "2026-12-26T00:45:21.869183Z",
           "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
           "last_ts": "2026-12-26T08:07:57.188204Z",
+          "side": "yes",
           "signal_ids": [
             110,
             160
@@ -4969,6 +5150,7 @@
           "first_ts": "2026-12-26T00:45:21.859818Z",
           "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
           "last_ts": "2026-12-26T08:07:57.176542Z",
+          "side": "yes",
           "signal_ids": [
             109,
             159
@@ -4984,6 +5166,7 @@
           "first_ts": "2026-12-26T00:45:21.851503Z",
           "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
           "last_ts": "2026-12-26T08:07:57.166812Z",
+          "side": "yes",
           "signal_ids": [
             108,
             158
@@ -4999,6 +5182,7 @@
           "first_ts": "2026-12-26T00:45:21.991249Z",
           "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
           "last_ts": "2026-12-26T08:07:57.321735Z",
+          "side": "yes",
           "signal_ids": [
             123,
             173
@@ -5014,6 +5198,7 @@
           "first_ts": "2026-12-26T00:45:21.983530Z",
           "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
           "last_ts": "2026-12-26T08:07:57.310579Z",
+          "side": "yes",
           "signal_ids": [
             122,
             172
@@ -5029,6 +5214,7 @@
           "first_ts": "2026-12-26T00:45:21.942142Z",
           "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
           "last_ts": "2026-12-26T08:07:57.258275Z",
+          "side": "yes",
           "signal_ids": [
             117,
             167
@@ -5044,6 +5230,7 @@
           "first_ts": "2026-12-26T00:45:21.934587Z",
           "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
           "last_ts": "2026-12-26T08:07:57.249207Z",
+          "side": "yes",
           "signal_ids": [
             116,
             166
@@ -5059,6 +5246,7 @@
           "first_ts": "2026-12-26T00:45:21.926099Z",
           "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
           "last_ts": "2026-12-26T08:07:57.237809Z",
+          "side": "yes",
           "signal_ids": [
             115,
             165
@@ -5074,6 +5262,7 @@
           "first_ts": "2026-12-26T00:45:21.918371Z",
           "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
           "last_ts": "2026-12-26T08:07:57.228963Z",
+          "side": "yes",
           "signal_ids": [
             114,
             164
@@ -5089,6 +5278,7 @@
           "first_ts": "2026-12-26T00:45:21.959022Z",
           "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
           "last_ts": "2026-12-26T08:07:57.279362Z",
+          "side": "yes",
           "signal_ids": [
             119,
             169
@@ -5104,6 +5294,7 @@
           "first_ts": "2026-12-26T00:45:21.951467Z",
           "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
           "last_ts": "2026-12-26T08:07:57.269820Z",
+          "side": "yes",
           "signal_ids": [
             118,
             168
@@ -5119,6 +5310,7 @@
           "first_ts": "2026-12-26T00:45:21.909055Z",
           "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
           "last_ts": "2026-12-26T08:07:57.217908Z",
+          "side": "yes",
           "signal_ids": [
             113,
             163
@@ -5134,6 +5326,7 @@
           "first_ts": "2026-12-26T00:45:21.901341Z",
           "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
           "last_ts": "2026-12-26T08:07:57.208305Z",
+          "side": "yes",
           "signal_ids": [
             112,
             162
@@ -5149,6 +5342,7 @@
           "first_ts": "2026-12-26T00:45:21.975154Z",
           "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
           "last_ts": "2026-12-26T08:07:57.299514Z",
+          "side": "yes",
           "signal_ids": [
             121,
             171
@@ -5164,6 +5358,7 @@
           "first_ts": "2026-12-26T00:45:21.967203Z",
           "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
           "last_ts": "2026-12-26T08:07:57.290658Z",
+          "side": "yes",
           "signal_ids": [
             120,
             170
@@ -5179,6 +5374,7 @@
           "first_ts": "2026-12-26T00:45:22.007893Z",
           "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
           "last_ts": "2026-12-26T08:07:57.341526Z",
+          "side": "yes",
           "signal_ids": [
             125,
             175
@@ -5194,6 +5390,7 @@
           "first_ts": "2026-12-26T00:45:21.999832Z",
           "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
           "last_ts": "2026-12-26T08:07:57.332879Z",
+          "side": "yes",
           "signal_ids": [
             124,
             174
@@ -5247,18 +5444,21 @@
     {
       "code": "TRADED_TICK_COVERAGE",
       "count": 1,
-      "impact": "Time-price and exit analysis is under-observed for these tickers.",
+      "impact": "Raw or dead-book rows can masquerade as time-price evidence; usable observations require a two-sided book, timestamp, and seconds-to-close.",
       "items": [
         {
           "latest_tick": "2026-12-26T01:15:21.678419Z",
+          "latest_usable_tick": null,
           "tick_count": 1,
-          "ticker": "KXNBAGAME-26DEC25PHILAL-LAL"
+          "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+          "two_sided_tick_count": 0,
+          "usable_time_price_tick_count": 0
         }
       ],
       "recommended_action": "Collect a two-sided tick series and retain timestamps in seconds-to-close before drawing time-price conclusions.",
       "severity": "medium",
       "status": "flagged_for_review",
-      "title": "Traded tickers with fewer than two stored price ticks"
+      "title": "Traded tickers with fewer than two usable time-price observations"
     },
     {
       "code": "SMALL_SAMPLE_NO_STRATEGY_CLAIM",

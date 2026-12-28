@@ -47,10 +47,10 @@
     "sha256_after": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc",
     "sha256_before": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc"
   },
-  "generated_at": "2026-12-28T05:31:21.174437Z",
+  "generated_at": "2026-12-28T05:34:32.057944Z",
   "limitations": "Acceptance verifies reproducibility and read-only behavior, not exchange order/position state or live authentication.",
   "method": "byte-for-byte temporary copy under arena_60be4fd6; read-only CLI audit; temporary copy and artifacts removed after comparison",
-  "reference_audit": "arena_60be4fd6/reports/INTEGRITY_AUDIT__sh-60be4fd6__bdcfeb66680f6e18.json",
+  "reference_audit": "arena_60be4fd6/reports/INTEGRITY_AUDIT__sh-60be4fd6__9d0a5d3ebae610f7.json",
   "session_id": "arena/60be4fd6-savehumanity",
   "source": {
     "path": "data/savehumanity.db",

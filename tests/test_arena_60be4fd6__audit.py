@@ -148,6 +148,24 @@ def test_settlement_requires_verified_final_and_consistent_pnl():
     conn.close()
 
 
+def test_settled_missing_pnl_and_exchange_order_evidence_are_flagged():
+    conn, _ = _fixture()
+    conn.execute(
+        "UPDATE games SET status='final',verified=1,home_score=100,away_score=90,"
+        "q1_home=25,q2_home=25,q3_home=25,q4_home=25,q1_away=20,q2_away=25,q3_away=20,q4_away=25"
+    )
+    conn.execute(
+        "UPDATE trades SET status='settled',outcome='win',pnl_usd=NULL,kalshi_order_id=NULL,placed_at=NULL,source='kalshi_demo'"
+    )
+    conn.commit()
+    result = audit_database(conn, now_ts=NOW)
+    assert _check(result, "SETTLED_PNL_MISSING")["count"] == 1
+    assert _check(result, "SETTLED_WITHOUT_EXCHANGE_ORDER_ID")["count"] == 1
+    assert _check(result, "SETTLED_WITHOUT_VERIFIED_FINAL")["count"] == 0
+    assert conn.execute("SELECT status FROM trades").fetchone()[0] == "settled"
+    conn.close()
+
+
 def test_preregistration_row_overwrite_is_distinct_from_first_freeze_evidence():
     conn, _ = _fixture()
     payload = "{}"
@@ -222,6 +240,68 @@ def test_read_only_connection_rejects_writes(tmp_path):
     with pytest.raises(sqlite3.OperationalError):
         ro.execute("INSERT INTO meta(key,value) VALUES('x','y')")
     ro.close()
+
+
+def test_tick_coverage_excludes_dead_books_and_missing_time_fields():
+    conn, _ = _fixture()
+    conn.execute("UPDATE price_ticks SET yes_bid=0, yes_ask=1, seconds_to_close=NULL")
+    conn.commit()
+    result = audit_database(conn, now_ts=NOW)
+    finding = _check(result, "TRADED_TICK_COVERAGE")
+    assert finding["count"] == 1
+    item = finding["items"][0]
+    assert item["tick_count"] == 2
+    assert item["two_sided_tick_count"] == 0
+    assert item["usable_time_price_tick_count"] == 0
+
+    conn.execute("UPDATE price_ticks SET yes_bid=0.35, yes_ask=0.37, seconds_to_close=NULL")
+    conn.execute("UPDATE price_ticks SET seconds_to_close=100 WHERE id=(SELECT MIN(id) FROM price_ticks)")
+    conn.commit()
+    result = audit_database(conn, now_ts=NOW)
+    item = _check(result, "TRADED_TICK_COVERAGE")["items"][0]
+    assert item["two_sided_tick_count"] == 2
+    assert item["usable_time_price_tick_count"] == 1
+
+    conn.execute("UPDATE price_ticks SET seconds_to_close=NULL")
+    conn.commit()
+    item = _check(audit_database(conn, now_ts=NOW), "TRADED_TICK_COVERAGE")["items"][0]
+    assert item["usable_time_price_tick_count"] == 0
+    conn.close()
+
+
+def test_duplicate_groups_include_side_and_blank_run_ids_are_flagged():
+    conn, sid = _fixture()
+    conn.execute("ALTER TABLE signals ADD COLUMN run_id TEXT")
+    conn.execute(
+        """INSERT INTO signals
+        (ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,ev_per_contract,units,decision,decision_reason,created_at,run_id)
+        SELECT ts,game_id,ticker,strategy_id,'yes',model_prob,market_prob,price_usd,ev_per_contract,units,decision,decision_reason,created_at,NULL
+        FROM signals WHERE id=?""",
+        (sid,),
+    )
+    clone_id = conn.execute("SELECT MAX(id) FROM signals").fetchone()[0]
+    conn.commit()
+    result = audit_database(conn, now_ts=NOW)
+    assert result["counts"]["duplicate_signal_groups"] == 1
+    attribution = _check(result, "SIGNAL_RUN_ATTRIBUTION")
+    assert attribution["count"] == 1
+    assert set(attribution["items"][0]["missing_run_signal_ids"]) == {sid, clone_id}
+
+    conn.execute("UPDATE signals SET run_id='run-a' WHERE id=?", (sid,))
+    conn.execute("UPDATE signals SET run_id='run-b' WHERE id=?", (clone_id,))
+    conn.commit()
+    assert _check(audit_database(conn, now_ts=NOW), "SIGNAL_RUN_ATTRIBUTION")["count"] == 0
+
+    conn.execute("UPDATE signals SET run_id='' WHERE id=?", (clone_id,))
+    conn.commit()
+    attribution = _check(audit_database(conn, now_ts=NOW), "SIGNAL_RUN_ATTRIBUTION")
+    assert attribution["items"][0]["missing_run_signal_ids"] == [clone_id]
+
+    conn.execute("UPDATE signals SET side='no' WHERE id=?", (clone_id,))
+    conn.commit()
+    result = audit_database(conn, now_ts=NOW)
+    assert result["counts"]["duplicate_signal_groups"] == 0
+    conn.close()
 
 
 def test_disposable_copy_audit_preserves_source_and_copy(tmp_path, capsys):
