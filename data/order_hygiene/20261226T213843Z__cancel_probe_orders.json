@@ -1,0 +1,123 @@
+{
+  "run_utc": "20261226T213843Z",
+  "execute": true,
+  "resting_orders": [
+    {
+      "order_id": "01a2b445-b930-7c6e-b456-542c5c6a15d4",
+      "client_order_id": "",
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "buy",
+      "status": "resting",
+      "yes_price_dollars": "0.0100",
+      "remaining_count_fp": "1.00",
+      "matches_probe_signature": true
+    },
+    {
+      "order_id": "01a2af72-a198-7b25-a82b-6ebb8748b3a4",
+      "client_order_id": "5cb57f74b0fa7b8b",
+      "ticker": "KXNCAAFGAME-27JAN02OHIONDSU-OHIO",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "buy",
+      "status": "resting",
+      "yes_price_dollars": "0.2100",
+      "remaining_count_fp": "11.00",
+      "matches_probe_signature": false
+    },
+    {
+      "order_id": "01a2af72-9db0-77b7-b4cc-a46bab1bb7a2",
+      "client_order_id": "b2d2815174271240",
+      "ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "buy",
+      "status": "resting",
+      "yes_price_dollars": "0.5800",
+      "remaining_count_fp": "4.00",
+      "matches_probe_signature": false
+    },
+    {
+      "order_id": "01a2af72-9db0-77aa-ab37-5097eec2b7fd",
+      "client_order_id": "56b4d0658e238e62",
+      "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "buy",
+      "status": "resting",
+      "yes_price_dollars": "0.3300",
+      "remaining_count_fp": "29.00",
+      "matches_probe_signature": false
+    },
+    {
+      "order_id": "01a2af4c-0e98-733e-8fb7-86cef15434b4",
+      "client_order_id": "7381574b1e533cd1",
+      "ticker": "KXNCAAFGAME-26DEC31FLANEB-NEB",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "buy",
+      "status": "resting",
+      "yes_price_dollars": "0.4200",
+      "remaining_count_fp": "5.00",
+      "matches_probe_signature": false
+    },
+    {
+      "order_id": "01a2af4c-0e98-72a4-a221-fdd51813f29b",
+      "client_order_id": "9a62876dfceb9965",
+      "ticker": "KXNCAAFGAME-26DEC30LOUAUB-LOU",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "buy",
+      "status": "resting",
+      "yes_price_dollars": "0.3100",
+      "remaining_count_fp": "7.00",
+      "matches_probe_signature": false
+    },
+    {
+      "order_id": "01a2af3f-7020-791f-bbd6-2263b774894d",
+      "client_order_id": "",
+      "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "buy",
+      "status": "resting",
+      "yes_price_dollars": "0.0100",
+      "remaining_count_fp": "1.00",
+      "matches_probe_signature": true
+    },
+    {
+      "order_id": "01a2ab0f-5b00-7356-9206-582004a80506",
+      "client_order_id": "probe-v2-no-1",
+      "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+      "market_ticker": null,
+      "side": "yes",
+      "action": "sell",
+      "status": "resting",
+      "yes_price_dollars": "0.5400",
+      "remaining_count_fp": "1.00",
+      "matches_probe_signature": false
+    }
+  ],
+  "cancelled": [
+    {
+      "order_id": "01a2b445-b930-7c6e-b456-542c5c6a15d4",
+      "action": "CANCELLED",
+      "response": {
+        "order_id": "01a2b445-b930-7c6e-b456-542c5c6a15d4",
+        "reduced_by": "1.00",
+        "ts_ms": 1798321123794
+      }
+    },
+    {
+      "order_id": "01a2af3f-7020-791f-bbd6-2263b774894d",
+      "action": "CANCELLED",
+      "response": {
+        "order_id": "01a2af3f-7020-791f-bbd6-2263b774894d",
+        "reduced_by": "1.00",
+        "ts_ms": 1798321124040
+      }
+    }
+  ],
+  "errors": []
+}

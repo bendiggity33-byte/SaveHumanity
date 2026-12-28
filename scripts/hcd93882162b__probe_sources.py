@@ -36,6 +36,10 @@ TARGETS = {
     "espn_cfb_injuries": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries",
     "espn_nba_window": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=500",
     "espn_nfl_window": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=500",
+    # NBA official public CDN (cdn.nba.com) — static JSON, separate host from stats.nba.com
+    "nba_cdn_schedule": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+    "nba_cdn_todays_scoreboard": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+    "nba_stats_standings": "https://stats.nba.com/stats/leaguestandingsv3?Season=2025-26&SeasonType=Regular%20Season&LeagueID=00",
     "nws_points": "https://api.weather.gov/points/39.7491,-105.0017",
     "nws_denver_forecast": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
     "nflverse_schedule": "https://github.com/nflverse/nfldata/raw/master/data/games.csv",
@@ -105,14 +109,11 @@ def _probe_kalshi() -> dict:
             "count_str_price_str": {**base, "count": "1", "price": "0.01"},
             "count_str_price_cents_int": {**base, "count": "1", "price": 1},
         }
-        info["order_schema_probe"] = {}
-        for label, payload in payloads.items():
-            resp = client._request_safe("POST", "/portfolio/events/orders", payload)
-            info["order_schema_probe"][label] = {
-                "ok": resp.get("ok"),
-                "http_status": resp.get("http_status"),
-                "body": (resp.get("response_body") or "")[:3000] or (resp.get("error") or "")[:300],
-            }
+        # DISABLED 2026-12-25: this probe previously POSTed live demo orders
+        # (count_str_price_str placed a 1-contract 1-cent bid that was never
+        # recorded). Order schemas are now documented from official docs only.
+        # Read-only probes must never call POST; see scripts/cancel_probe_orders.py.
+        info["order_schema_probe"] = {"disabled": "POST probes removed; no orders placed by probe"}
 
     ev = client._request_safe("GET", "/events?status=open&limit=200&with_nested_markets=true")
     info["events_ok"] = ev.get("ok")
