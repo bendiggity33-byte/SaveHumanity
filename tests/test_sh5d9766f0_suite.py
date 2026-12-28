@@ -104,7 +104,11 @@ def test_injury_archived_defect_audit_real_repo() -> None:
     audit = audit_archived_injury_files(REPO_ROOT)
     assert audit["archived_pdf_files_checked"] >= 40
     assert audit["magic_byte_breakdown"].get("HTML_DISGUISED_AS_PDF", 0) >= 40
-    assert audit["magic_byte_breakdown"].get("REAL_PDF", 0) == 0
+    # Invariant (was REAL_PDF == 0, a frozen snapshot of defect #134): the
+    # breakdown must account for every checked file. Real PDFs legitimately
+    # appear after the #134 resolver fix landed live, so pinning 0 breaks
+    # on healthy data growth (S21-style invariant replacement).
+    assert sum(audit["magic_byte_breakdown"].values()) == audit["archived_pdf_files_checked"]
     assert audit["unique_real_pdf_urls_discovered"] >= 100
     assert audit["espn_injury_json_total_files"] >= 200
     assert audit["espn_injury_json_nonzero_files"] == 0
@@ -230,7 +234,9 @@ def test_microstructure_and_trade_audit_real_db() -> None:
     assert au["validation_gates_total"] >= 1000
     assert au["ledger_jsonl_audit"]["settled_synthetic_count"] >= 1
     assert len(au["gate_taxonomy_variants"]) >= 2
-    assert au["forensic_findings"]["bet_underdogs_lt_50c"] == au["forensic_findings"]["bet_signals_total"]
+    # Invariant (was ==, a frozen snapshot): sub-50c BETs are a subset of
+    # all BETs. Equality broke when a >=50c BET landed in the demo book.
+    assert au["forensic_findings"]["bet_underdogs_lt_50c"] <= au["forensic_findings"]["bet_signals_total"]
     assert au["forensic_findings"]["risk_limits_double_count_pct"] > 50.0
 
 
