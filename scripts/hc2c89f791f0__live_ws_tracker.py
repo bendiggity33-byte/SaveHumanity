@@ -59,6 +59,25 @@ def _save_snapshot(event_id: str, price: float, ts: float | None = None) -> None
     data_path("market_snapshots").write_text(json.dumps(store, indent=2))
 
 
+def _vol24(m: dict) -> float:
+    """Trailing 24h volume (docs.kalshi.com market data: volume_24h). Accepts the
+    fixed-point string or numeric form; missing -> 0."""
+    for key in ("volume_24h_fp", "volume_24h"):
+        try:
+            if m.get(key) not in (None, ""):
+                return float(m[key])
+        except (TypeError, ValueError):
+            continue
+    return 0.0
+
+
+def select_tickers(markets: list, limit: int = 50) -> list:
+    """Top open, non-combo markets by 24h volume. Quiet markets send no ticker
+    frames, so an arbitrary first-50 subscription collected ~1 tick per 12 min."""
+    ranked = sorted((m for m in markets if m.get("ticker")), key=_vol24, reverse=True)
+    return [m["ticker"] for m in ranked[:limit]]
+
+
 def ticker_price_dollars(data: dict):
     """Extract a YES-side price in dollars from a ticker frame.
 
@@ -129,7 +148,7 @@ def main() -> int:
     try:
         # status=open: unfiltered /markets returns markets of any status (incl. settled),
         # which subscribe silently with no ticker frames. Source: docs.kalshi.com/api-reference/market/get-markets
-        tickers = args.tickers or [m.get("ticker") for m in client._request("GET", "/markets?limit=50&status=open").get("markets", []) if m.get("ticker")]
+        tickers = args.tickers or select_tickers(client._request("GET", "/markets?limit=1000&status=open&mve_filter=exclude").get("markets", []))
     except Exception as exc:  # record the limitation; never fail the cycle
         _emit({"status": "skipped", "reason": f"demo REST market list failed: {type(exc).__name__}: {exc}"[:500]})
         return 0
