@@ -2,62 +2,22 @@
  "city": "chicago",
  "lat": 41.8781,
  "lon": -87.6298,
- "retrieved_iso": "2026-12-28T00:30:32Z",
+ "retrieved_iso": "2026-12-28T05:33:42Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast/hourly",
-  "retrieved_at": "2026-12-28T00:30:32Z",
-  "sha256": "87b61b0bed4b110df8c50125fde395969b94d1e17b46144f5eec60a5b6524c74",
+  "retrieved_at": "2026-12-28T05:33:42Z",
+  "sha256": "e9e6dc9b1688e4bb28056f09b6bef3c534d7f6bc17dd5904c32f933444c4f82d",
   "http_status": 200,
   "official": true
  },
  "hourly": [
   {
-   "start_iso": "2026-12-27T18:00:00-06:00",
-   "temperature_f": 41,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Clear"
-  },
-  {
-   "start_iso": "2026-12-27T19:00:00-06:00",
-   "temperature_f": 41,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Clear"
-  },
-  {
-   "start_iso": "2026-12-27T20:00:00-06:00",
-   "temperature_f": 39,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Mostly Clear"
-  },
-  {
-   "start_iso": "2026-12-27T21:00:00-06:00",
-   "temperature_f": 38,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Mostly Clear"
-  },
-  {
-   "start_iso": "2026-12-27T22:00:00-06:00",
-   "temperature_f": 36,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Mostly Clear"
-  },
-  {
    "start_iso": "2026-12-27T23:00:00-06:00",
-   "temperature_f": 36,
+   "temperature_f": 37,
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "5 mph",
-   "short_forecast": "Mostly Clear"
+   "short_forecast": "Partly Cloudy"
   },
   {
    "start_iso": "2026-12-28T00:00:00-06:00",
@@ -81,7 +41,7 @@
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "5 mph",
-   "short_forecast": "Mostly Clear"
+   "short_forecast": "Partly Cloudy"
   },
   {
    "start_iso": "2026-12-28T03:00:00-06:00",
@@ -89,7 +49,7 @@
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "0 mph",
-   "short_forecast": "Mostly Clear"
+   "short_forecast": "Patchy Fog"
   },
   {
    "start_iso": "2026-12-28T04:00:00-06:00",
@@ -97,7 +57,7 @@
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "0 mph",
-   "short_forecast": "Mostly Clear"
+   "short_forecast": "Patchy Fog"
   },
   {
    "start_iso": "2026-12-28T05:00:00-06:00",
@@ -105,7 +65,7 @@
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "0 mph",
-   "short_forecast": "Partly Cloudy"
+   "short_forecast": "Patchy Fog"
   },
   {
    "start_iso": "2026-12-28T06:00:00-06:00",
@@ -113,7 +73,7 @@
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "0 mph",
-   "short_forecast": "Mostly Sunny"
+   "short_forecast": "Patchy Fog"
   },
   {
    "start_iso": "2026-12-28T07:00:00-06:00",
@@ -121,7 +81,7 @@
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "0 mph",
-   "short_forecast": "Mostly Sunny"
+   "short_forecast": "Patchy Fog"
   },
   {
    "start_iso": "2026-12-28T08:00:00-06:00",
@@ -129,7 +89,7 @@
    "temp_unit": "F",
    "pop_pct": 0,
    "wind_mph": "0 mph",
-   "short_forecast": "Partly Sunny"
+   "short_forecast": "Patchy Fog"
   },
   {
    "start_iso": "2026-12-28T09:00:00-06:00",
@@ -1258,6 +1218,46 @@
    "pop_pct": 10,
    "wind_mph": "10 mph",
    "short_forecast": "Mostly Cloudy"
+  },
+  {
+   "start_iso": "2027-01-03T06:00:00-06:00",
+   "temperature_f": 40,
+   "temp_unit": "F",
+   "pop_pct": 17,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain"
+  },
+  {
+   "start_iso": "2027-01-03T07:00:00-06:00",
+   "temperature_f": 40,
+   "temp_unit": "F",
+   "pop_pct": 17,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain"
+  },
+  {
+   "start_iso": "2027-01-03T08:00:00-06:00",
+   "temperature_f": 40,
+   "temp_unit": "F",
+   "pop_pct": 17,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain"
+  },
+  {
+   "start_iso": "2027-01-03T09:00:00-06:00",
+   "temperature_f": 41,
+   "temp_unit": "F",
+   "pop_pct": 17,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain"
+  },
+  {
+   "start_iso": "2027-01-03T10:00:00-06:00",
+   "temperature_f": 42,
+   "temp_unit": "F",
+   "pop_pct": 17,
+   "wind_mph": "10 mph",
+   "short_forecast": "Slight Chance Rain"
   }
  ]
 }

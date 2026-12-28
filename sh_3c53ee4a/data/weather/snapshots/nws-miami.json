@@ -2,55 +2,15 @@
  "city": "miami",
  "lat": 25.7617,
  "lon": -80.1918,
- "retrieved_iso": "2026-12-28T00:30:34Z",
+ "retrieved_iso": "2026-12-28T05:33:45Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/MFL/110,50/forecast/hourly",
-  "retrieved_at": "2026-12-28T00:30:34Z",
-  "sha256": "1b125e4fbf597398aa4431bd7c7100b0aa24f7a522d920278674bac386aae5fa",
+  "retrieved_at": "2026-12-28T05:33:45Z",
+  "sha256": "79fa1b56c715f17d139c75d7c0825a19bed2b5b924bfa9faedb18542f0c77a94",
   "http_status": 200,
   "official": true
  },
  "hourly": [
-  {
-   "start_iso": "2026-12-27T19:00:00-05:00",
-   "temperature_f": 75,
-   "temp_unit": "F",
-   "pop_pct": 8,
-   "wind_mph": "7 mph",
-   "short_forecast": "Mostly Cloudy"
-  },
-  {
-   "start_iso": "2026-12-27T20:00:00-05:00",
-   "temperature_f": 75,
-   "temp_unit": "F",
-   "pop_pct": 4,
-   "wind_mph": "8 mph",
-   "short_forecast": "Mostly Cloudy"
-  },
-  {
-   "start_iso": "2026-12-27T21:00:00-05:00",
-   "temperature_f": 74,
-   "temp_unit": "F",
-   "pop_pct": 3,
-   "wind_mph": "8 mph",
-   "short_forecast": "Mostly Cloudy"
-  },
-  {
-   "start_iso": "2026-12-27T22:00:00-05:00",
-   "temperature_f": 73,
-   "temp_unit": "F",
-   "pop_pct": 13,
-   "wind_mph": "8 mph",
-   "short_forecast": "Partly Cloudy"
-  },
-  {
-   "start_iso": "2026-12-27T23:00:00-05:00",
-   "temperature_f": 72,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "9 mph",
-   "short_forecast": "Partly Cloudy"
-  },
   {
    "start_iso": "2026-12-28T00:00:00-05:00",
    "temperature_f": 70,
@@ -1258,6 +1218,46 @@
    "pop_pct": 1,
    "wind_mph": "12 mph",
    "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T07:00:00-05:00",
+   "temperature_f": 65,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "12 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T08:00:00-05:00",
+   "temperature_f": 66,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T09:00:00-05:00",
+   "temperature_f": 67,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "13 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T10:00:00-05:00",
+   "temperature_f": 69,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "14 mph",
+   "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T11:00:00-05:00",
+   "temperature_f": 70,
+   "temp_unit": "F",
+   "pop_pct": 3,
+   "wind_mph": "15 mph",
+   "short_forecast": "Mostly Sunny"
   }
  ]
 }

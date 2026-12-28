@@ -2,55 +2,15 @@
  "city": "new york",
  "lat": 40.7128,
  "lon": -74.006,
- "retrieved_iso": "2026-12-28T00:30:35Z",
+ "retrieved_iso": "2026-12-28T05:33:47Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast/hourly",
-  "retrieved_at": "2026-12-28T00:30:35Z",
-  "sha256": "7512d9c6f0db9d23d633dde6a0bf9443d25095df78297f3bac9fa2b3d87c26a6",
+  "retrieved_at": "2026-12-28T05:33:47Z",
+  "sha256": "eeb62794f91acc16ffbc2a6350b3927e0b0a192037492b87e4f62025b0382848",
   "http_status": 200,
   "official": true
  },
  "hourly": [
-  {
-   "start_iso": "2026-12-27T19:00:00-05:00",
-   "temperature_f": 49,
-   "temp_unit": "F",
-   "pop_pct": 5,
-   "wind_mph": "8 mph",
-   "short_forecast": "Cloudy"
-  },
-  {
-   "start_iso": "2026-12-27T20:00:00-05:00",
-   "temperature_f": 49,
-   "temp_unit": "F",
-   "pop_pct": 5,
-   "wind_mph": "8 mph",
-   "short_forecast": "Mostly Cloudy"
-  },
-  {
-   "start_iso": "2026-12-27T21:00:00-05:00",
-   "temperature_f": 49,
-   "temp_unit": "F",
-   "pop_pct": 5,
-   "wind_mph": "9 mph",
-   "short_forecast": "Mostly Cloudy"
-  },
-  {
-   "start_iso": "2026-12-27T22:00:00-05:00",
-   "temperature_f": 49,
-   "temp_unit": "F",
-   "pop_pct": 23,
-   "wind_mph": "9 mph",
-   "short_forecast": "Slight Chance Light Rain"
-  },
-  {
-   "start_iso": "2026-12-27T23:00:00-05:00",
-   "temperature_f": 49,
-   "temp_unit": "F",
-   "pop_pct": 23,
-   "wind_mph": "10 mph",
-   "short_forecast": "Slight Chance Light Rain"
-  },
   {
    "start_iso": "2026-12-28T00:00:00-05:00",
    "temperature_f": 48,
@@ -1258,6 +1218,46 @@
    "pop_pct": 4,
    "wind_mph": "9 mph",
    "short_forecast": "Mostly Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T07:00:00-05:00",
+   "temperature_f": 36,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T08:00:00-05:00",
+   "temperature_f": 36,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T09:00:00-05:00",
+   "temperature_f": 36,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T10:00:00-05:00",
+   "temperature_f": 37,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T11:00:00-05:00",
+   "temperature_f": 39,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Sunny"
   }
  ]
 }

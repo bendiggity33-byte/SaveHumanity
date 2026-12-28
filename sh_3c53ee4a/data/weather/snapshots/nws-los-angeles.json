@@ -2,55 +2,15 @@
  "city": "los angeles",
  "lat": 34.0522,
  "lon": -118.2437,
- "retrieved_iso": "2026-12-28T00:30:33Z",
+ "retrieved_iso": "2026-12-28T05:33:43Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/LOX/155,45/forecast/hourly",
-  "retrieved_at": "2026-12-28T00:30:33Z",
-  "sha256": "558b8ab0b96cc52ef9a696f4c942ef1ea99a981876f6de1349332448c4e353a6",
+  "retrieved_at": "2026-12-28T05:33:43Z",
+  "sha256": "951ac19018bf134ce006e05ccb5924b912a4ff2618c9483273f349665c40459b",
   "http_status": 200,
   "official": true
  },
  "hourly": [
-  {
-   "start_iso": "2026-12-27T16:00:00-08:00",
-   "temperature_f": 73,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Sunny"
-  },
-  {
-   "start_iso": "2026-12-27T17:00:00-08:00",
-   "temperature_f": 67,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Sunny"
-  },
-  {
-   "start_iso": "2026-12-27T18:00:00-08:00",
-   "temperature_f": 63,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Clear"
-  },
-  {
-   "start_iso": "2026-12-27T19:00:00-08:00",
-   "temperature_f": 59,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Clear"
-  },
-  {
-   "start_iso": "2026-12-27T20:00:00-08:00",
-   "temperature_f": 58,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Clear"
-  },
   {
    "start_iso": "2026-12-27T21:00:00-08:00",
    "temperature_f": 56,
@@ -1258,6 +1218,46 @@
    "pop_pct": 0,
    "wind_mph": "5 mph",
    "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2027-01-03T04:00:00-08:00",
+   "temperature_f": 46,
+   "temp_unit": "F",
+   "pop_pct": 1,
+   "wind_mph": "5 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2027-01-03T05:00:00-08:00",
+   "temperature_f": 45,
+   "temp_unit": "F",
+   "pop_pct": 1,
+   "wind_mph": "5 mph",
+   "short_forecast": "Mostly Clear"
+  },
+  {
+   "start_iso": "2027-01-03T06:00:00-08:00",
+   "temperature_f": 44,
+   "temp_unit": "F",
+   "pop_pct": 1,
+   "wind_mph": "5 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T07:00:00-08:00",
+   "temperature_f": 45,
+   "temp_unit": "F",
+   "pop_pct": 1,
+   "wind_mph": "5 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T08:00:00-08:00",
+   "temperature_f": 49,
+   "temp_unit": "F",
+   "pop_pct": 1,
+   "wind_mph": "5 mph",
+   "short_forecast": "Sunny"
   }
  ]
 }

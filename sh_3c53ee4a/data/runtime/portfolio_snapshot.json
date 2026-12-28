@@ -1,6 +1,6 @@
 {
  "store_summary": {
-  "generated_at": "2026-12-28T00:30:36Z",
+  "generated_at": "2026-12-28T05:33:48Z",
   "recorded_orders": 0,
   "exposure_by_ticker": [],
   "total_notional_usd": 0,
@@ -10,10 +10,10 @@
  },
  "demo_account": {
   "balance": {
-   "balance": 3112180,
+   "balance": 3190768,
    "balance_breakdown": [
     {
-     "balance": "30984.5692",
+     "balance": "31770.4427",
      "exchange_index": 0
     },
     {
@@ -33,37 +33,53 @@
      "exchange_index": 4
     }
    ],
-   "balance_dollars": "31121.8085",
-   "portfolio_value": 282252,
-   "portfolio_value_dollars": "2822.5250",
-   "updated_ts": 1798417838
+   "balance_dollars": "31907.6820",
+   "portfolio_value": 203397,
+   "portfolio_value_dollars": "2033.9728",
+   "updated_ts": 1798436030
   },
   "positions": {
    "cursor": "",
    "event_positions": [
     {
-     "event_exposure_dollars": "119.820654",
-     "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
-     "fees_paid_dollars": "3.499500",
-     "realized_pnl_dollars": "-0.799245",
-     "total_cost_dollars": "134.619900",
-     "total_cost_shares_fp": "423.29"
+     "event_exposure_dollars": "2.500000",
+     "event_ticker": "KXNBAGAME-26DEC31LACCLE",
+     "fees_paid_dollars": "0.131300",
+     "realized_pnl_dollars": "0.000000",
+     "total_cost_dollars": "2.500000",
+     "total_cost_shares_fp": "10.00"
     },
     {
-     "event_exposure_dollars": "9.570000",
+     "event_exposure_dollars": "9.820000",
      "event_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ",
-     "fees_paid_dollars": "0.000000",
+     "fees_paid_dollars": "0.013200",
      "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "9.570000",
-     "total_cost_shares_fp": "29.00"
+     "total_cost_dollars": "9.820000",
+     "total_cost_shares_fp": "30.00"
     },
     {
-     "event_exposure_dollars": "23.420000",
-     "event_ticker": "KXNFLGAME-26DEC27SFKC",
-     "fees_paid_dollars": "0.851700",
+     "event_exposure_dollars": "9.000000",
+     "event_ticker": "KXNCAAFSPREAD-26DEC28ARMYVT",
+     "fees_paid_dollars": "0.573300",
      "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "23.420000",
-     "total_cost_shares_fp": "51.00"
+     "total_cost_dollars": "9.000000",
+     "total_cost_shares_fp": "100.00"
+    },
+    {
+     "event_exposure_dollars": "24.000000",
+     "event_ticker": "KXNCAAFGAME-27JAN01IOWAND",
+     "fees_paid_dollars": "1.276800",
+     "realized_pnl_dollars": "0.000000",
+     "total_cost_dollars": "24.000000",
+     "total_cost_shares_fp": "100.00"
+    },
+    {
+     "event_exposure_dollars": "44.590000",
+     "event_ticker": "KXNFLTOTAL-27JAN03LVARI",
+     "fees_paid_dollars": "1.591900",
+     "realized_pnl_dollars": "0.000000",
+     "total_cost_dollars": "44.590000",
+     "total_cost_shares_fp": "91.00"
     },
     {
      "event_exposure_dollars": "2.320000",
@@ -72,38 +88,6 @@
      "realized_pnl_dollars": "0.000000",
      "total_cost_dollars": "2.320000",
      "total_cost_shares_fp": "4.00"
-    },
-    {
-     "event_exposure_dollars": "27.000000",
-     "event_ticker": "KXNBASPREAD-26DEC27WASCLE",
-     "fees_paid_dollars": "1.379700",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "27.000000",
-     "total_cost_shares_fp": "100.00"
-    },
-    {
-     "event_exposure_dollars": "23.000000",
-     "event_ticker": "KXNBASPREAD-26DEC27BKNNYK",
-     "fees_paid_dollars": "1.239700",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "23.000000",
-     "total_cost_shares_fp": "100.00"
-    },
-    {
-     "event_exposure_dollars": "25.000000",
-     "event_ticker": "KXNBASPREAD-26DEC27INDDEN",
-     "fees_paid_dollars": "1.312500",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "25.000000",
-     "total_cost_shares_fp": "100.00"
-    },
-    {
-     "event_exposure_dollars": "27.000000",
-     "event_ticker": "KXNFLTD-26DEC27TENLV",
-     "fees_paid_dollars": "1.379700",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "27.000000",
-     "total_cost_shares_fp": "100.00"
     },
     {
      "event_exposure_dollars": "8.500000",
@@ -162,28 +146,12 @@
      "total_cost_shares_fp": "12.00"
     },
     {
-     "event_exposure_dollars": "60.260000",
-     "event_ticker": "KXNBAGAME-26DEC27INDDEN",
-     "fees_paid_dollars": "2.404000",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "60.260000",
-     "total_cost_shares_fp": "142.00"
-    },
-    {
      "event_exposure_dollars": "2.320000",
      "event_ticker": "KXNBAGAME-26DEC30NOPDET",
      "fees_paid_dollars": "0.115400",
      "realized_pnl_dollars": "0.000000",
      "total_cost_dollars": "2.320000",
      "total_cost_shares_fp": "8.00"
-    },
-    {
-     "event_exposure_dollars": "12.000000",
-     "event_ticker": "KXNFLTD-26DEC27SFKC",
-     "fees_paid_dollars": "0.739200",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "12.000000",
-     "total_cost_shares_fp": "100.00"
     },
     {
      "event_exposure_dollars": "19.450000",
@@ -242,22 +210,6 @@
      "total_cost_shares_fp": "11.00"
     },
     {
-     "event_exposure_dollars": "37.000000",
-     "event_ticker": "KXNFLSPREAD-26DEC27JACDAL",
-     "fees_paid_dollars": "1.631700",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "37.000000",
-     "total_cost_shares_fp": "100.00"
-    },
-    {
-     "event_exposure_dollars": "25.720000",
-     "event_ticker": "KXNBAGAME-26DEC27MEMLAL",
-     "fees_paid_dollars": "1.115000",
-     "realized_pnl_dollars": "0.010000",
-     "total_cost_dollars": "26.710000",
-     "total_cost_shares_fp": "68.00"
-    },
-    {
      "event_exposure_dollars": "2.400000",
      "event_ticker": "KXNBAGAME-26DEC29LACIND",
      "fees_paid_dollars": "0.117600",
@@ -272,14 +224,6 @@
      "realized_pnl_dollars": "0.000000",
      "total_cost_dollars": "2.430000",
      "total_cost_shares_fp": "9.00"
-    },
-    {
-     "event_exposure_dollars": "117.039100",
-     "event_ticker": "KXNFLGAME-26DEC27TENLV",
-     "fees_paid_dollars": "6.129000",
-     "realized_pnl_dollars": "-0.420000",
-     "total_cost_dollars": "159.459100",
-     "total_cost_shares_fp": "366.51"
     },
     {
      "event_exposure_dollars": "26.750000",
@@ -298,22 +242,6 @@
      "total_cost_shares_fp": "175.00"
     },
     {
-     "event_exposure_dollars": "7.430000",
-     "event_ticker": "KXNBAGAME-26DEC27MILORL",
-     "fees_paid_dollars": "0.386700",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "7.430000",
-     "total_cost_shares_fp": "29.00"
-    },
-    {
-     "event_exposure_dollars": "99.590000",
-     "event_ticker": "KXNBAGAME-26DEC27PHILAC",
-     "fees_paid_dollars": "2.314800",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "99.590000",
-     "total_cost_shares_fp": "324.00"
-    },
-    {
      "event_exposure_dollars": "249.804000",
      "event_ticker": "KXNFLGAME-27JAN02WASJAC",
      "fees_paid_dollars": "6.339900",
@@ -328,22 +256,6 @@
      "realized_pnl_dollars": "0.000000",
      "total_cost_dollars": "2.250000",
      "total_cost_shares_fp": "3.00"
-    },
-    {
-     "event_exposure_dollars": "150.429500",
-     "event_ticker": "KXNFLGAME-26DEC27JACDAL",
-     "fees_paid_dollars": "9.581600",
-     "realized_pnl_dollars": "-1.870000",
-     "total_cost_dollars": "339.299500",
-     "total_cost_shares_fp": "605.43"
-    },
-    {
-     "event_exposure_dollars": "129.651767",
-     "event_ticker": "KXNBAGAME-26DEC27WASCLE",
-     "fees_paid_dollars": "5.784600",
-     "realized_pnl_dollars": "-1.018232",
-     "total_cost_dollars": "190.670000",
-     "total_cost_shares_fp": "654.00"
     },
     {
      "event_exposure_dollars": "10.220000",
@@ -370,14 +282,6 @@
      "total_cost_shares_fp": "251.00"
     },
     {
-     "event_exposure_dollars": "56.593611",
-     "event_ticker": "KXNBAGAME-26DEC27ATLSAS",
-     "fees_paid_dollars": "1.283200",
-     "realized_pnl_dollars": "0.503611",
-     "total_cost_dollars": "130.090000",
-     "total_cost_shares_fp": "363.00"
-    },
-    {
      "event_exposure_dollars": "10.080000",
      "event_ticker": "KXNFLSPREAD-26DEC31BALCIN",
      "fees_paid_dollars": "0.642100",
@@ -402,36 +306,12 @@
      "total_cost_shares_fp": "386.00"
     },
     {
-     "event_exposure_dollars": "71.750400",
-     "event_ticker": "KXNBAGAME-26DEC27MINGSW",
-     "fees_paid_dollars": "2.046900",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "71.750400",
-     "total_cost_shares_fp": "167.28"
-    },
-    {
-     "event_exposure_dollars": "77.980000",
-     "event_ticker": "KXNBAGAME-26DEC27BKNNYK",
-     "fees_paid_dollars": "0.451100",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "77.980000",
-     "total_cost_shares_fp": "292.00"
-    },
-    {
      "event_exposure_dollars": "5.000000",
      "event_ticker": "KXNCAAFGAME-26DEC30MIAUTAH",
      "fees_paid_dollars": "0.175000",
      "realized_pnl_dollars": "0.000000",
      "total_cost_dollars": "5.000000",
      "total_cost_shares_fp": "10.00"
-    },
-    {
-     "event_exposure_dollars": "0.980000",
-     "event_ticker": "KXNBAGAME-26DEC27PORDET",
-     "fees_paid_dollars": "0.000000",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "0.980000",
-     "total_cost_shares_fp": "2.00"
     },
     {
      "event_exposure_dollars": "24.840000",
@@ -464,14 +344,6 @@
      "realized_pnl_dollars": "0.000000",
      "total_cost_dollars": "0.270000",
      "total_cost_shares_fp": "1.00"
-    },
-    {
-     "event_exposure_dollars": "24.600000",
-     "event_ticker": "KXNBAGAME-26DEC27UTASAC",
-     "fees_paid_dollars": "0.688800",
-     "realized_pnl_dollars": "0.000000",
-     "total_cost_dollars": "24.600000",
-     "total_cost_shares_fp": "41.00"
     },
     {
      "event_exposure_dollars": "57.600000",
@@ -765,58 +637,58 @@
    "market_positions": [
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "3.499500",
-     "last_updated_ts": "2026-12-28T00:07:38.053154Z",
-     "market_exposure_dollars": "119.110654",
+     "fees_paid_dollars": "0.131300",
+     "last_updated_ts": "2026-12-28T04:02:25.151386Z",
+     "market_exposure_dollars": "2.500000",
      "netting_enabled": false,
-     "position_fp": "394.29",
-     "realized_pnl_dollars": "-0.799245",
-     "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
-     "total_traded_dollars": "133.909900"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.000000",
-     "last_updated_ts": "2026-12-25T00:28:49.03123Z",
-     "market_exposure_dollars": "0.710000",
-     "netting_enabled": false,
-     "position_fp": "1.00",
+     "position_fp": "10.00",
      "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
-     "total_traded_dollars": "0.710000"
+     "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+     "total_traded_dollars": "2.500000"
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "0.000000",
-     "last_updated_ts": "2026-12-27T21:57:57.16958Z",
-     "market_exposure_dollars": "9.570000",
+     "fees_paid_dollars": "0.013200",
+     "last_updated_ts": "2026-12-28T01:35:52.414158Z",
+     "market_exposure_dollars": "9.820000",
      "netting_enabled": false,
-     "position_fp": "29.00",
+     "position_fp": "30.00",
      "realized_pnl_dollars": "0.000000",
      "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
-     "total_traded_dollars": "9.570000"
+     "total_traded_dollars": "9.820000"
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "0.566300",
-     "last_updated_ts": "2026-12-25T18:28:35.703309Z",
-     "market_exposure_dollars": "13.260000",
+     "fees_paid_dollars": "0.573300",
+     "last_updated_ts": "2026-12-28T01:35:47.324264Z",
+     "market_exposure_dollars": "9.000000",
      "netting_enabled": false,
-     "position_fp": "34.00",
+     "position_fp": "100.00",
      "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNFLGAME-26DEC27SFKC-KC",
-     "total_traded_dollars": "13.260000"
+     "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-VT15",
+     "total_traded_dollars": "9.000000"
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "0.285400",
-     "last_updated_ts": "2026-12-27T21:02:29.501833Z",
-     "market_exposure_dollars": "10.160000",
+     "fees_paid_dollars": "1.276800",
+     "last_updated_ts": "2026-12-28T01:35:47.128286Z",
+     "market_exposure_dollars": "24.000000",
      "netting_enabled": false,
-     "position_fp": "17.00",
+     "position_fp": "-100.00",
      "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNFLGAME-26DEC27SFKC-SF",
-     "total_traded_dollars": "10.160000"
+     "ticker": "KXNCAAFGAME-27JAN01IOWAND-ND",
+     "total_traded_dollars": "24.000000"
+    },
+    {
+     "exchange_index": 0,
+     "fees_paid_dollars": "1.591900",
+     "last_updated_ts": "2026-12-28T01:35:46.936404Z",
+     "market_exposure_dollars": "44.590000",
+     "netting_enabled": false,
+     "position_fp": "91.00",
+     "realized_pnl_dollars": "0.000000",
+     "ticker": "KXNFLTOTAL-27JAN03LVARI-48",
+     "total_traded_dollars": "44.590000"
     },
     {
      "exchange_index": 0,
@@ -828,50 +700,6 @@
      "realized_pnl_dollars": "0.000000",
      "ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
      "total_traded_dollars": "2.320000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "1.379700",
-     "last_updated_ts": "2026-12-27T19:28:15.511773Z",
-     "market_exposure_dollars": "27.000000",
-     "netting_enabled": false,
-     "position_fp": "-100.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBASPREAD-26DEC27WASCLE-CLE3",
-     "total_traded_dollars": "27.000000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "1.239700",
-     "last_updated_ts": "2026-12-27T19:28:15.349158Z",
-     "market_exposure_dollars": "23.000000",
-     "netting_enabled": false,
-     "position_fp": "-100.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBASPREAD-26DEC27BKNNYK-NYK2",
-     "total_traded_dollars": "23.000000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "1.312500",
-     "last_updated_ts": "2026-12-27T19:28:06.50103Z",
-     "market_exposure_dollars": "25.000000",
-     "netting_enabled": false,
-     "position_fp": "-100.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBASPREAD-26DEC27INDDEN-DEN3",
-     "total_traded_dollars": "25.000000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "1.379700",
-     "last_updated_ts": "2026-12-27T19:28:06.162952Z",
-     "market_exposure_dollars": "27.000000",
-     "netting_enabled": false,
-     "position_fp": "100.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNFLTD-26DEC27TENLV-LVTTUCKER1-1",
-     "total_traded_dollars": "27.000000"
     },
     {
      "exchange_index": 0,
@@ -974,17 +802,6 @@
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "2.404000",
-     "last_updated_ts": "2026-12-26T21:57:43.334232Z",
-     "market_exposure_dollars": "60.260000",
-     "netting_enabled": false,
-     "position_fp": "142.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
-     "total_traded_dollars": "60.260000"
-    },
-    {
-     "exchange_index": 0,
      "fees_paid_dollars": "0.115400",
      "last_updated_ts": "2026-12-26T21:42:41.522252Z",
      "market_exposure_dollars": "2.320000",
@@ -993,17 +810,6 @@
      "realized_pnl_dollars": "0.000000",
      "ticker": "KXNBAGAME-26DEC30NOPDET-NOP",
      "total_traded_dollars": "2.320000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.739200",
-     "last_updated_ts": "2026-12-26T21:40:12.958078Z",
-     "market_exposure_dollars": "12.000000",
-     "netting_enabled": false,
-     "position_fp": "100.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNFLTD-26DEC27SFKC-KCEJOHNSON10-1",
-     "total_traded_dollars": "12.000000"
     },
     {
      "exchange_index": 0,
@@ -1128,39 +934,6 @@
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "1.631700",
-     "last_updated_ts": "2026-12-26T17:52:14.738368Z",
-     "market_exposure_dollars": "37.000000",
-     "netting_enabled": false,
-     "position_fp": "100.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNFLSPREAD-26DEC27JACDAL-JAC8",
-     "total_traded_dollars": "37.000000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "1.098800",
-     "last_updated_ts": "2026-12-26T17:50:59.964162Z",
-     "market_exposure_dollars": "25.720000",
-     "netting_enabled": false,
-     "position_fp": "66.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM",
-     "total_traded_dollars": "25.720000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.016200",
-     "last_updated_ts": "2026-12-25T03:02:28.990322Z",
-     "market_exposure_dollars": "0.000000",
-     "netting_enabled": false,
-     "position_fp": "0.00",
-     "realized_pnl_dollars": "0.010000",
-     "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL",
-     "total_traded_dollars": "0.990000"
-    },
-    {
-     "exchange_index": 0,
      "fees_paid_dollars": "0.117600",
      "last_updated_ts": "2026-12-26T14:13:01.00696Z",
      "market_exposure_dollars": "2.400000",
@@ -1180,28 +953,6 @@
      "realized_pnl_dollars": "0.000000",
      "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
      "total_traded_dollars": "2.430000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "5.133800",
-     "last_updated_ts": "2026-12-25T22:04:49.241031Z",
-     "market_exposure_dollars": "89.999100",
-     "netting_enabled": false,
-     "position_fp": "-219.51",
-     "realized_pnl_dollars": "-0.420000",
-     "ticker": "KXNFLGAME-26DEC27TENLV-LV",
-     "total_traded_dollars": "132.419100"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.995200",
-     "last_updated_ts": "2026-12-26T14:07:10.559449Z",
-     "market_exposure_dollars": "27.040000",
-     "netting_enabled": false,
-     "position_fp": "63.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNFLGAME-26DEC27TENLV-TEN",
-     "total_traded_dollars": "27.040000"
     },
     {
      "exchange_index": 0,
@@ -1249,50 +1000,6 @@
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "0.124200",
-     "last_updated_ts": "2026-12-26T00:45:21.810311Z",
-     "market_exposure_dollars": "2.430000",
-     "netting_enabled": false,
-     "position_fp": "9.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
-     "total_traded_dollars": "2.430000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.262500",
-     "last_updated_ts": "2026-12-24T21:57:28.465496Z",
-     "market_exposure_dollars": "5.000000",
-     "netting_enabled": false,
-     "position_fp": "-20.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
-     "total_traded_dollars": "5.000000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.065700",
-     "last_updated_ts": "2026-12-25T17:54:47.580215Z",
-     "market_exposure_dollars": "3.750000",
-     "netting_enabled": false,
-     "position_fp": "5.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27PHILAC-PHI",
-     "total_traded_dollars": "3.750000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "2.249100",
-     "last_updated_ts": "2026-12-26T00:45:21.750542Z",
-     "market_exposure_dollars": "95.840000",
-     "netting_enabled": false,
-     "position_fp": "319.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
-     "total_traded_dollars": "95.840000"
-    },
-    {
-     "exchange_index": 0,
      "fees_paid_dollars": "4.855100",
      "last_updated_ts": "2026-12-25T22:13:53.176215Z",
      "market_exposure_dollars": "222.464000",
@@ -1326,50 +1033,6 @@
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "8.016000",
-     "last_updated_ts": "2026-12-25T22:03:44.556142Z",
-     "market_exposure_dollars": "117.929500",
-     "netting_enabled": false,
-     "position_fp": "-181.43",
-     "realized_pnl_dollars": "-1.630000",
-     "ticker": "KXNFLGAME-26DEC27JACDAL-DAL",
-     "total_traded_dollars": "282.559500"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "1.565600",
-     "last_updated_ts": "2026-12-25T02:42:12.42113Z",
-     "market_exposure_dollars": "32.500000",
-     "netting_enabled": false,
-     "position_fp": "50.00",
-     "realized_pnl_dollars": "-0.240000",
-     "ticker": "KXNFLGAME-26DEC27JACDAL-JAC",
-     "total_traded_dollars": "56.740000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "5.362400",
-     "last_updated_ts": "2026-12-25T21:41:47.382703Z",
-     "market_exposure_dollars": "126.401767",
-     "netting_enabled": false,
-     "position_fp": "521.00",
-     "realized_pnl_dollars": "-0.718232",
-     "ticker": "KXNBAGAME-26DEC27WASCLE-WAS",
-     "total_traded_dollars": "177.120000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.422200",
-     "last_updated_ts": "2026-12-25T22:03:40.350396Z",
-     "market_exposure_dollars": "3.250000",
-     "netting_enabled": false,
-     "position_fp": "-13.00",
-     "realized_pnl_dollars": "-0.300000",
-     "ticker": "KXNBAGAME-26DEC27WASCLE-CLE",
-     "total_traded_dollars": "13.550000"
-    },
-    {
-     "exchange_index": 0,
      "fees_paid_dollars": "0.615400",
      "last_updated_ts": "2026-12-25T21:44:37.350696Z",
      "market_exposure_dollars": "10.220000",
@@ -1400,28 +1063,6 @@
      "realized_pnl_dollars": "0.000000",
      "ticker": "KXNFLGAME-26DEC28NYGDET-NYG",
      "total_traded_dollars": "72.790000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "1.269400",
-     "last_updated_ts": "2026-12-25T19:08:31.377742Z",
-     "market_exposure_dollars": "56.323611",
-     "netting_enabled": false,
-     "position_fp": "214.00",
-     "realized_pnl_dollars": "0.503611",
-     "ticker": "KXNBAGAME-26DEC27ATLSAS-ATL",
-     "total_traded_dollars": "129.820000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.013800",
-     "last_updated_ts": "2026-12-24T21:17:37.109257Z",
-     "market_exposure_dollars": "0.270000",
-     "netting_enabled": false,
-     "position_fp": "-1.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27ATLSAS-SAS",
-     "total_traded_dollars": "0.270000"
     },
     {
      "exchange_index": 0,
@@ -1469,50 +1110,6 @@
     },
     {
      "exchange_index": 0,
-     "fees_paid_dollars": "0.034400",
-     "last_updated_ts": "2026-12-25T17:56:55.368275Z",
-     "market_exposure_dollars": "1.550000",
-     "netting_enabled": false,
-     "position_fp": "3.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27MINGSW-MIN",
-     "total_traded_dollars": "1.550000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "2.012500",
-     "last_updated_ts": "2026-12-25T12:55:13.097895Z",
-     "market_exposure_dollars": "70.200400",
-     "netting_enabled": false,
-     "position_fp": "164.28",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27MINGSW-GSW",
-     "total_traded_dollars": "70.200400"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.352300",
-     "last_updated_ts": "2026-12-25T17:56:55.308116Z",
-     "market_exposure_dollars": "76.020000",
-     "netting_enabled": false,
-     "position_fp": "285.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27BKNNYK-BKN",
-     "total_traded_dollars": "76.020000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.098800",
-     "last_updated_ts": "2026-12-25T03:02:14.54727Z",
-     "market_exposure_dollars": "1.960000",
-     "netting_enabled": false,
-     "position_fp": "-7.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27BKNNYK-NYK",
-     "total_traded_dollars": "1.960000"
-    },
-    {
-     "exchange_index": 0,
      "fees_paid_dollars": "0.175000",
      "last_updated_ts": "2026-12-25T17:54:45.011574Z",
      "market_exposure_dollars": "5.000000",
@@ -1521,28 +1118,6 @@
      "realized_pnl_dollars": "0.000000",
      "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
      "total_traded_dollars": "5.000000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.000000",
-     "last_updated_ts": "2026-12-25T07:48:45.113094Z",
-     "market_exposure_dollars": "0.420000",
-     "netting_enabled": false,
-     "position_fp": "1.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27PORDET-POR",
-     "total_traded_dollars": "0.420000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.000000",
-     "last_updated_ts": "2026-12-25T04:58:24.121108Z",
-     "market_exposure_dollars": "0.560000",
-     "netting_enabled": false,
-     "position_fp": "1.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27PORDET-DET",
-     "total_traded_dollars": "0.560000"
     },
     {
      "exchange_index": 0,
@@ -1598,17 +1173,6 @@
      "realized_pnl_dollars": "0.000000",
      "ticker": "KXMARMAD-27-ILL",
      "total_traded_dollars": "0.270000"
-    },
-    {
-     "exchange_index": 0,
-     "fees_paid_dollars": "0.688800",
-     "last_updated_ts": "2026-12-25T02:43:23.827209Z",
-     "market_exposure_dollars": "24.600000",
-     "netting_enabled": false,
-     "position_fp": "41.00",
-     "realized_pnl_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27UTASAC-UTA",
-     "total_traded_dollars": "24.600000"
     },
     {
      "exchange_index": 0,
@@ -2196,8 +1760,190 @@
    ]
   },
   "recent_orders": {
-   "cursor": "EhIKEAGitFwfkHMQkccisyM8jwkaDAja8MDZBhCo6ozyAQ",
+   "cursor": "EhIKEAGiuKf2KHsKlIcY2RbJ5XkaDAjpo8XZBhCAtIu2Ag",
    "orders": [
+    {
+     "action": "buy",
+     "book_side": "bid",
+     "client_order_id": "9a2aa1d2-5da8-5f79-a1e3-cda1bb19f383",
+     "created_time": "2026-12-28T04:02:25.151386Z",
+     "exchange_index": 0,
+     "fill_count_fp": "10.00",
+     "initial_count_fp": "10.00",
+     "last_update_time": "2026-12-28T04:02:25.151386Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "0.000000",
+     "no_price_dollars": "0.7500",
+     "order_id": "01a2bad0-5468-7aa7-be4a-d852021ac9be",
+     "outcome_side": "yes",
+     "remaining_count_fp": "0.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "executed",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "0.131300",
+     "taker_fill_cost_dollars": "2.500000",
+     "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.2500"
+    },
+    {
+     "action": "buy",
+     "book_side": "bid",
+     "client_order_id": "c5-kxncaafgame-26dec28dukeariz-duke",
+     "created_time": "2026-12-28T01:35:52.414158Z",
+     "exchange_index": 0,
+     "fill_count_fp": "1.00",
+     "initial_count_fp": "1.00",
+     "last_update_time": "2026-12-28T01:35:52.414158Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "0.000000",
+     "no_price_dollars": "0.7500",
+     "order_id": "01a2ba4a-28c0-7e6d-90b4-eca45c8aa0d5",
+     "outcome_side": "yes",
+     "remaining_count_fp": "0.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "executed",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "0.013200",
+     "taker_fill_cost_dollars": "0.250000",
+     "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.2500"
+    },
+    {
+     "action": "buy",
+     "book_side": "bid",
+     "client_order_id": "T115-G10-20261228-04",
+     "created_time": "2026-12-28T01:35:47.324264Z",
+     "exchange_index": 0,
+     "fill_count_fp": "100.00",
+     "initial_count_fp": "100.00",
+     "last_update_time": "2026-12-28T01:35:47.324264Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "0.000000",
+     "no_price_dollars": "0.9100",
+     "order_id": "01a2ba4a-1538-779c-9e65-4b900c0fd04c",
+     "outcome_side": "yes",
+     "remaining_count_fp": "0.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "executed",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "0.573300",
+     "taker_fill_cost_dollars": "9.000000",
+     "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-VT15",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.0900"
+    },
+    {
+     "action": "sell",
+     "book_side": "ask",
+     "client_order_id": "T115-G10-20261228-02",
+     "created_time": "2026-12-28T01:35:47.128286Z",
+     "exchange_index": 0,
+     "fill_count_fp": "100.00",
+     "initial_count_fp": "100.00",
+     "last_update_time": "2026-12-28T01:35:47.128286Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "0.000000",
+     "no_price_dollars": "0.2400",
+     "order_id": "01a2ba4a-1538-73d3-a8ed-e270bf7c31f8",
+     "outcome_side": "no",
+     "remaining_count_fp": "0.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "executed",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "1.276800",
+     "taker_fill_cost_dollars": "24.000000",
+     "ticker": "KXNCAAFGAME-27JAN01IOWAND-ND",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.7600"
+    },
+    {
+     "action": "buy",
+     "book_side": "bid",
+     "client_order_id": "T115-G10-20261228-01",
+     "created_time": "2026-12-28T01:35:46.936404Z",
+     "exchange_index": 0,
+     "fill_count_fp": "91.00",
+     "initial_count_fp": "91.00",
+     "last_update_time": "2026-12-28T01:35:46.936404Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "0.000000",
+     "no_price_dollars": "0.5100",
+     "order_id": "01a2ba4a-1150-7377-8914-3ae224b77545",
+     "outcome_side": "yes",
+     "remaining_count_fp": "0.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "executed",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "1.591900",
+     "taker_fill_cost_dollars": "44.590000",
+     "ticker": "KXNFLTOTAL-27JAN03LVARI-48",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.4900"
+    },
+    {
+     "action": "buy",
+     "book_side": "bid",
+     "client_order_id": "f734267b-7ced-4a0f-a4cd-fdd017c6f77a",
+     "created_time": "2026-12-28T01:26:48.64611Z",
+     "exchange_index": 0,
+     "fill_count_fp": "0.00",
+     "initial_count_fp": "1.00",
+     "last_update_time": "2026-12-28T01:26:51.14435Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "0.000000",
+     "no_price_dollars": "0.9900",
+     "order_id": "01a2ba41-dbc0-7582-ba8f-dca934ac00be",
+     "outcome_side": "yes",
+     "remaining_count_fp": "0.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "canceled",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "0.000000",
+     "taker_fill_cost_dollars": "0.000000",
+     "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.0100"
+    },
+    {
+     "action": "buy",
+     "book_side": "bid",
+     "client_order_id": "62b8453772391aff",
+     "created_time": "2026-12-28T00:41:21.207063Z",
+     "exchange_index": 0,
+     "fill_count_fp": "2.00",
+     "initial_count_fp": "2.00",
+     "last_update_time": "2026-12-28T00:41:41.355373Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "1.200000",
+     "no_price_dollars": "0.4000",
+     "order_id": "01a2ba18-3f68-73ec-aa69-a068cdc1199f",
+     "outcome_side": "yes",
+     "remaining_count_fp": "0.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "executed",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "0.000000",
+     "taker_fill_cost_dollars": "0.000000",
+     "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.6000"
+    },
     {
      "action": "buy",
      "book_side": "bid",
@@ -2535,192 +2281,10 @@
      "type": "limit",
      "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
      "yes_price_dollars": "0.7700"
-    },
-    {
-     "action": "buy",
-     "book_side": "bid",
-     "client_order_id": "",
-     "created_time": "2026-12-27T05:41:46.998693Z",
-     "exchange_index": 0,
-     "fill_count_fp": "0.00",
-     "initial_count_fp": "1.00",
-     "last_update_time": "2026-12-27T05:41:46.998693Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "0.000000",
-     "no_price_dollars": "0.9900",
-     "order_id": "01a2b604-ed90-7329-8b4c-45966a0fa008",
-     "outcome_side": "yes",
-     "remaining_count_fp": "1.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "resting",
-     "subaccount_number": 0,
-     "taker_fees_dollars": "0.000000",
-     "taker_fill_cost_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC31DENMIN-MIN",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.0100"
-    },
-    {
-     "action": "buy",
-     "book_side": "bid",
-     "client_order_id": "S18-941067a5a68f4ccfbd727c38",
-     "created_time": "2026-12-27T00:40:29.356887Z",
-     "exchange_index": 0,
-     "fill_count_fp": "12.00",
-     "initial_count_fp": "12.00",
-     "last_update_time": "2026-12-27T00:40:29.356887Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "0.000000",
-     "no_price_dollars": "0.6000",
-     "order_id": "01a2b4f1-1848-7648-bbbc-97a66bb10390",
-     "outcome_side": "yes",
-     "remaining_count_fp": "0.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "executed",
-     "subaccount_number": 0,
-     "taker_fees_dollars": "0.201600",
-     "taker_fill_cost_dollars": "4.800000",
-     "ticker": "KXNBAGAME-26DEC29SASMEM-MEM",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.4000"
-    },
-    {
-     "action": "buy",
-     "book_side": "bid",
-     "client_order_id": "KL24V3-CLEBAL-20261227-0042Z",
-     "created_time": "2026-12-27T00:39:22.967871Z",
-     "exchange_index": 0,
-     "fill_count_fp": "1.00",
-     "initial_count_fp": "1.00",
-     "last_update_time": "2026-12-27T00:39:22.967871Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "0.000000",
-     "no_price_dollars": "0.6000",
-     "order_id": "01a2b4f0-1290-7fad-a5d6-9f332257d282",
-     "outcome_side": "yes",
-     "remaining_count_fp": "0.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "executed",
-     "subaccount_number": 0,
-     "taker_fees_dollars": "0.016800",
-     "taker_fill_cost_dollars": "0.400000",
-     "ticker": "KXNFLGAME-26DEC27CLEBAL-CLE",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.4000"
-    },
-    {
-     "action": "sell",
-     "book_side": "ask",
-     "client_order_id": "ARENA-SMDB-20261226-MINNUCF-001",
-     "created_time": "2026-12-26T23:49:21.3802Z",
-     "exchange_index": 0,
-     "fill_count_fp": "1.00",
-     "initial_count_fp": "1.00",
-     "last_update_time": "2026-12-26T23:53:34.294741Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "0.610000",
-     "no_price_dollars": "0.6100",
-     "order_id": "01a2b4c2-47e8-7df0-a724-937c717c87c4",
-     "outcome_side": "no",
-     "remaining_count_fp": "0.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "executed",
-     "subaccount_number": 0,
-     "taker_fees_dollars": "0.000000",
-     "taker_fill_cost_dollars": "0.000000",
-     "ticker": "KXNCAAFGAME-26DEC26MINNUCF-MINN",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.3900"
-    },
-    {
-     "action": "buy",
-     "book_side": "bid",
-     "client_order_id": "S65-8aa3263eb7e1-N2-e6d2743f-H18",
-     "created_time": "2026-12-26T23:00:38.244775Z",
-     "exchange_index": 0,
-     "fill_count_fp": "1.00",
-     "initial_count_fp": "1.00",
-     "last_update_time": "2026-12-26T23:00:38.244775Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "0.000000",
-     "no_price_dollars": "0.3200",
-     "order_id": "01a2b495-adf0-70ed-9099-bfe80d9bcc79",
-     "outcome_side": "yes",
-     "remaining_count_fp": "0.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "executed",
-     "subaccount_number": 1,
-     "taker_fees_dollars": "0.015300",
-     "taker_fill_cost_dollars": "0.680000",
-     "ticker": "KXHIGHNY-26DEC26-B46.5",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.6800"
-    },
-    {
-     "action": "sell",
-     "book_side": "ask",
-     "client_order_id": "S65-8aa3263eb7e1-N2-574a787f-H16",
-     "created_time": "2026-12-26T22:00:46.872015Z",
-     "exchange_index": 0,
-     "fill_count_fp": "1.00",
-     "initial_count_fp": "1.00",
-     "last_update_time": "2026-12-26T22:00:46.872015Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "0.000000",
-     "no_price_dollars": "0.8100",
-     "order_id": "01a2b45e-deb0-7d80-9c3e-e4ff9c2775e5",
-     "outcome_side": "no",
-     "remaining_count_fp": "0.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "executed",
-     "subaccount_number": 1,
-     "taker_fees_dollars": "0.010800",
-     "taker_fill_cost_dollars": "0.810000",
-     "ticker": "KXHIGHAUS-26DEC26-T71",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.1900"
-    },
-    {
-     "action": "sell",
-     "book_side": "ask",
-     "client_order_id": "sh-0c8d3a19922adc76afda8497",
-     "created_time": "2026-12-26T21:57:46.507721Z",
-     "exchange_index": 0,
-     "fill_count_fp": "7.00",
-     "initial_count_fp": "7.00",
-     "last_update_time": "2026-12-28T00:07:38.053154Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "5.320000",
-     "no_price_dollars": "0.7600",
-     "order_id": "01a2b45c-1f90-7310-91c7-22b3233c8f09",
-     "outcome_side": "no",
-     "remaining_count_fp": "0.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "executed",
-     "subaccount_number": 0,
-     "taker_fees_dollars": "0.000000",
-     "taker_fill_cost_dollars": "0.000000",
-     "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.2400"
     }
    ]
   },
-  "fetched_at": "2026-12-28T00:30:38Z",
+  "fetched_at": "2026-12-28T05:33:50Z",
   "note": "demo account, read-only GETs only"
  }
 }
