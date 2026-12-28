@@ -49,3 +49,15 @@ def test_ticker_price_uses_current_dollar_schema():
         {"price_dollars": None, "yes_bid_dollars": "0.45", "yes_ask_dollars": "0.53"}) == 0.49
     assert mod.ticker_price_dollars({"price": 42}) == 0.42
     assert mod.ticker_price_dollars({}) is None
+
+
+def test_select_tickers_ranks_by_24h_volume_and_skips_missing():
+    mod = _load_tracker()
+    markets = [
+        {"ticker": "LOW", "volume_24h": "1.00"},
+        {"ticker": "HIGH", "volume_24h_fp": "900.00"},
+        {"ticker": "MID", "volume_24h": 50},
+        {"volume_24h": "999"},  # no ticker -> skipped
+    ]
+    assert mod.select_tickers(markets, limit=2) == ["HIGH", "MID"]
+    assert mod.select_tickers([{"ticker": "X"}]) == ["X"]
