@@ -218,3 +218,18 @@ def test_cli_render_only_is_offline(tmp_path):
 def test_probe_uses_demo_base_url_only():
     with pytest.raises(Exception):
         KalshiClient(base_url="https://api.elections.kalshi.com/trade-api/v2")
+
+
+def test_top_series_counts_open_and_two_sided_per_series():
+    events = [_event("E1", "Climate and Weather", "KXHIGHNY"),
+              _event("E2", "Climate and Weather", "KXRAINNYC")]
+    markets = [
+        _market("A1", "E1", "0.40", "0.45", NOW + 60),
+        _market("A2", "E1", "0.00", "0.00", NOW + 60),   # dead book, same series
+        _market("A3", "E2", "0.30", "0.35", NOW + 60),
+    ]
+    s = probe.build_summary(events, markets, NOW, False, False, {})
+    weather = next(c for c in s["categories"] if c["category"] == "Climate and Weather")
+    top = {t["series"]: t for t in weather["top_series"]}
+    assert top["KXHIGHNY"] == {"series": "KXHIGHNY", "open_markets": 2, "two_sided_markets": 1}
+    assert top["KXRAINNYC"]["two_sided_markets"] == 1

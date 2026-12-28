@@ -155,6 +155,7 @@ def build_summary(events: list[dict], markets: list[dict], now_s: float,
     per_cat = defaultdict(lambda: {
         "open_events": 0, "series": set(), "open_markets": 0, "two_sided_markets": 0,
         "close_offsets_s": [], "sample_tickers": [], "raw_labels": Counter(),
+        "series_open": Counter(), "series_two_sided": Counter(),
     })
     for ev in events:
         cat = (ev.get("category") or "").strip() or "(blank)"
@@ -180,8 +181,11 @@ def build_summary(events: list[dict], markets: list[dict], now_s: float,
         bucket = per_cat[cat]
         bucket["open_markets"] += 1
         bid, ask = _price(m.get("yes_bid_dollars")), _price(m.get("yes_ask_dollars"))
+        series = event_series.get(t) or "(unknown)"
+        bucket["series_open"][series] += 1
         if is_two_sided(bid, ask):
             bucket["two_sided_markets"] += 1
+            bucket["series_two_sided"][series] += 1
         close_s = _iso_to_epoch(m.get("close_time"))
         if close_s is not None:
             bucket["close_offsets_s"].append(round(close_s - now_s, 1))
@@ -205,6 +209,10 @@ def build_summary(events: list[dict], markets: list[dict], now_s: float,
             "seconds_to_close_median": round(statistics.median(offs), 1) if offs else None,
             "seconds_to_close_max": offs[-1] if offs else None,
             "documented_geo_block": cat in DOCUMENTED_GEO_BLOCK_CATEGORIES,
+            "top_series": [
+                {"series": ser, "open_markets": n, "two_sided_markets": b["series_two_sided"][ser]}
+                for ser, n in b["series_open"].most_common(10)
+            ],
             "sample_tickers": b["sample_tickers"],
         })
 
@@ -281,6 +289,13 @@ def _render_markdown(result: dict) -> str:
             f"{c['open_markets']} | {c['two_sided_markets']} | {c['seconds_to_close_median']} | "
             f"{'yes' if c['documented_geo_block'] else 'no'} |"
         )
+    lines += ["", "## Top series per category (open markets / two-sided books)", ""]
+    for c in result["categories"]:
+        if c["open_markets"] < 50 or not c.get("top_series"):
+            continue
+        tops = ", ".join(f"`{t['series']}` {t['open_markets']}/{t['two_sided_markets']}"
+                         for t in c["top_series"][:8])
+        lines.append(f"- **{c['category']}** ({c['open_markets']} open): {tops}")
     lines += ["", "## Universe coverage", "", "| Universe label | Observed Kalshi categories |", "|---|---|"]
     for label, cats in result["universe_cover"].items():
         lines.append(f"| {label} | {', '.join(cats) if cats else '**none observed**'} |")
