@@ -1,4 +1,4 @@
-# file-uid: 6b427d791710e012 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: e008934fa7b49195 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -1181,7 +1181,7 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
 def _append_flagged_league(slate: dict, client, *, label: str, scoreboard_url: str,
                            standings_url: str, kalshi_series: str, league: str,
                            max_games: int = 15, market_limit: int = 100,
-                           dates_ahead: int = 0) -> dict:
+                           dates_ahead: int = 0, injury_url: str | None = None) -> dict:
     """Append flagged-ESPN games for one league to the slate (fail-soft).
 
     Same evidence grade (UNOFFICIAL_FLAGGED_ESPN) and same gates as the NBA
@@ -1243,9 +1243,20 @@ def _append_flagged_league(slate: dict, client, *, label: str, scoreboard_url: s
     except Exception as e:
         diag["markets_error"] = str(e)[:120]
     diag["markets_seen"] = len(markets)
+    injury_rows: list[dict] = []
+    if injury_url:
+        # Flagged injuries make G06 honest (Questionable/Doubtful uncertainty
+        # priced in instead of a blanket 0.00); minutes shares unknown -> 0.
+        try:
+            inj_payload, _ = sports_data.fetch_json(injury_url, "UNOFFICIAL_FLAGGED_ESPN",
+                                                    timeout=60)
+            injury_rows = sports_data.parse_espn_injuries(inj_payload)
+        except Exception as e:
+            diag["injuries_error"] = str(e)[:120]
+    diag["injury_rows"] = len(injury_rows)
     lg_slate, meta = live_slate.build_live_slate(
         schedule_payload=sched, ratings=ratings, standings=standings,
-        injury_rows=[], kalshi_markets=markets, historical_rows=[], league=league,
+        injury_rows=injury_rows, kalshi_markets=markets, historical_rows=[], league=league,
         max_games=max_games)
     slate["games"].extend(lg_slate["games"])
     diag["games_built"] = len(lg_slate["games"])
@@ -1258,7 +1269,7 @@ def _append_nfl_games(slate: dict, client) -> dict:
     return _append_flagged_league(
         slate, client, label="NFL", scoreboard_url=sports_data.ESPN_NFL_SCOREBOARD_URL,
         standings_url=sports_data.ESPN_NFL_STANDINGS_URL, kalshi_series="KXNFLGAME",
-        league="NFL")
+        league="NFL", injury_url=sports_data.ESPN_NFL_INJURIES_URL)
 
 def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> dict:
     """UNOFFICIAL_FLAGGED ESPN fallback enrichment (stats.nba.com blackholes
@@ -1517,9 +1528,11 @@ def main(argv=None) -> int:
             count = 0
             # Verified series (2026-12-28 recon): weather NY, BTC/ETH hourly,
             # Fed level+decision, CPI, SPX/Nasdaq-100 intraday, gold daily,
-            # NFL/NBA game markets. Poll fail-soft per series.
+            # NFL/NBA game markets, 2028 election nominee/party (KXPRESNOMD/R,
+            # KXPRESPARTY). Poll fail-soft per series.
             for series in ["KXHIGHNY", "KXBTCD", "KXETHD", "KXFED", "KXFEDDECISION",
-                           "KXCPI", "KXINXU", "KXNASDAQ100U", "KXGOLDD", "KXNFLGAME", "KXNBAGAME"]:
+                           "KXCPI", "KXINXU", "KXNASDAQ100U", "KXGOLDD", "KXNFLGAME", "KXNBAGAME",
+                           "KXPRESNOMD", "KXPRESNOMR", "KXPRESPARTY"]:
                 try:
                     resp = client.list_markets(series_ticker=series, limit=20)
                     for m in resp.get("markets", []):

@@ -1,4 +1,4 @@
-# file-uid: 1c6ffc76b9f30da2 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: e90a04a87f8360f3 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -735,3 +735,50 @@ def test_espn_finals_rows_league_param():
     assert nba[0]["league"] == "NBA" and nba[0]["event_key"] == "NBA|2026-12-27|DEN@KC"
     ok, problems = sports_data.validate_official_final(nfl[0])
     assert ok, problems
+
+
+def test_append_flagged_league_injuries_attach(monkeypatch):
+    from savehumanity import pipeline as pl
+
+    def fake_fetch(url, source_class="OFFICIAL", timeout=30, headers=None):
+        if "injuries" in url:
+            return {"injuries": [
+                {"team": {"displayName": "Kansas City Chiefs", "abbreviation": "KC"},
+                 "injuries": [{"status": "Questionable",
+                               "athlete": {"displayName": "Isiah Pacheco"}, "type": "Ankle"}]},
+                {"team": {"displayName": "Dallas Cowboys", "abbreviation": "DAL"},
+                 "injuries": [{"status": "Out",
+                               "athlete": {"displayName": "Trevon Diggs"}, "type": "Knee"}]}]}, {}
+        if "scoreboard" in url:
+            return {"events": [{
+                "id": "401871002", "date": "2026-12-27T18:00Z",
+                "status": {"type": {"completed": False}},
+                "competitions": [{"competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "KC", "displayName": "Kansas City Chiefs"}, "linescores": []},
+                    {"homeAway": "home", "team": {"abbreviation": "DAL", "displayName": "Dallas Cowboys"}, "linescores": []}]}]}]}, {}
+        if "standings" in url:
+            def entry(abbr, name, pf, pa):
+                return {"team": {"abbreviation": abbr, "displayName": name},
+                        "stats": [{"name": "wins", "value": 11}, {"name": "losses", "value": 4},
+                                  {"name": "pointsFor", "value": pf}, {"name": "pointsAgainst", "value": pa}]}
+            return {"entries": [entry("KC", "Kansas City Chiefs", 390, 300),
+                               entry("DAL", "Dallas Cowboys", 360, 330)]}, {}
+        raise AssertionError(url)
+
+    monkeypatch.setattr(sports_data, "fetch_json", fake_fetch)
+
+    class FakeClient:
+        def list_markets(self, series_ticker=None, status="open", limit=100):
+            return {"markets": [{"ticker": "KXNFLGAME-26DEC27KCDAL", "event_ticker": "KXNFLGAME-26DEC27KCDAL",
+                                 "subtitle": "Chiefs vs Cowboys", "yes_bid_dollars": "0.5500"}]}
+
+    slate = {"games": []}
+    diag = pl._append_flagged_league(
+        slate, FakeClient(), label="NFL", scoreboard_url="https://x/scoreboard",
+        standings_url="https://x/standings", kalshi_series="KXNFLGAME", league="NFL",
+        injury_url="https://x/injuries")
+    assert diag["injury_rows"] == 2 and diag["games_built"] == 1
+    g = slate["games"][0]
+    assert [i["player"] for i in g["away"]["injuries"]] == ["Isiah Pacheco"]
+    assert [i["player"] for i in g["home"]["injuries"]] == ["Trevon Diggs"]
+    assert g["away"]["injuries"][0]["status"] == "Questionable"

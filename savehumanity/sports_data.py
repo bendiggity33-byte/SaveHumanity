@@ -1,4 +1,4 @@
-# file-uid: 7198b1aee71a88f6 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: e3ed5a28085d078d (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -422,6 +422,7 @@ ESPN_NFL_TEAMS_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl
 ESPN_NFL_ROSTER_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/roster"
 ESPN_NFL_GAMELOG_URL = "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}/gamelog"
 ESPN_NFL_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+ESPN_NFL_INJURIES_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"  # ~8.7MB payload; fail-soft
 # NCAA appendices (UNOFFICIAL_FLAGGED_ESPN, same pattern as NFL). Kalshi game
 # series verified 2026-12-28: KXNCAAMBGAME (men), KXNCAAWBGAME (women),
 # KXNCAAFGAME (football). ESPN standings paths mirror the NFL v2 shape and are
