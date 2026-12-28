@@ -86,6 +86,8 @@
 - [test_turn7.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn7.py) — `sh_3c53ee4a/tests/test_turn7.py`
 - [test_turn8.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn8.py) — `sh_3c53ee4a/tests/test_turn8.py`
 - [test_turn9.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn9.py) — `sh_3c53ee4a/tests/test_turn9.py`
+- [test_turn10.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn10.py) — `sh_3c53ee4a/tests/test_turn10.py` (IMP-06 calibration; turn-11 in same file)
+- [test_turn12.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_turn12.py) — `sh_3c53ee4a/tests/test_turn12.py` (size-aware staking guard)
 - [test_weather_portfolio_timeprice.py](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/tests/test_weather_portfolio_timeprice.py) — `sh_3c53ee4a/tests/test_weather_portfolio_timeprice.py`
 ## Data (fixtures, preregistrations, runtime evidence)
 - [FILE_UID_MANIFEST.json](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/3c53ee4a-savehumanity/sh_3c53ee4a/data/FILE_UID_MANIFEST.json) — `sh_3c53ee4a/data/FILE_UID_MANIFEST.json`
