@@ -1,0 +1,35 @@
+# Limitations and connected-tool review — session 60be4fd6
+
+Generated during the 2026-12-28 UTC session. This file is session-scoped and does not replace the canonical limitations report.
+
+## Read-only Kalshi connectivity probe
+
+- **Probe:** unsigned `GET https://external-api.demo.kalshi.co/trade-api/v2/exchange/status`
+- **Result:** `SSLError` / TLS EOF; the sandbox could not establish a connection to the demo host.
+- **Credentials:** `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY` were both absent from the local environment. Their values were not read or printed.
+- **Actions not taken:** no authenticated balance request, no WebSocket connection, no order, no real-money operation, and no attempt to retrieve GitHub Actions secrets.
+- **Impact:** exchange order/position state, current prices, account authentication, fills, fees, and live portfolio performance remain unverified here.
+- **Evidence:** [connection_probe__sh-60be4fd6.json](reports/connection_probe__sh-60be4fd6.json)
+- **Next safe step:** run the repository's existing read-only authentication-check workflow in GitHub Actions with the repository's demo secrets, then perform a separate read-only orders/positions reconciliation. Do not rerun a trading cycle until the lost-order incident is reconciled.
+
+## Offline audit limits
+
+- The source database is a historical snapshot, not a live market feed. The audit verifies internal consistency only.
+- `resting` is not proof of either a fill or no fill. The audit reports unconfirmed evidence and does not auto-close, settle, or reprice anything.
+- Past event dates and close times are flagged for official schedule/exchange review; the audit does not infer a final score or outcome.
+- Repeated signal rows may be legitimate evaluations. Missing `run_id` is the finding; rows are not deleted as “duplicates.”
+- Historical v1 strategy rules are not retrospectively rewritten with v2 rules.
+- Realized rankings exclude identifiable synthetic fixtures, but fee treatment and exchange-fill verification remain incomplete. Small samples are not evidence of profitability.
+- No cross-category correlation is claimed from the current small, non-independent sample.
+
+## Shared ownership / integration requests
+
+- **Registry:** the full suite has one failure because the shared `file_registry.json` does not yet include the six new isolated code/test files. An integration request was posted to existing registry claim [#207](https://github.com/bendiggity33-byte/SaveHumanity/issues/207). This session did not edit the shared registry.
+- **Canonical execution:** suggestions for fill reconciliation, simulation/run persistence, first-freeze timestamps, report segmentation, freshness, and fee-aware PnL are in the generated audit report. They require the designated canonical owners; no shared output was changed here.
+- **Live verification:** Issue #209 records the checkpoint and the exact read-only next step. No live claim is marked verified without an official source and a successful check.
+
+## Verification performed
+
+- 12 isolated regression tests pass.
+- The real snapshot audit completed with the source SHA-256 unchanged before and after the run.
+- The full repository suite reached 1,220 passes; the sole failure was the shared registry drift described above. With that one registry test deselected, 1,220 tests passed and one was deselected.
