@@ -1,0 +1,69 @@
+{
+  "session": "arena/ad912669-savehumanity",
+  "claim_issue": 204,
+  "pull_request": 216,
+  "pull_request_url": "https://github.com/bendiggity33-byte/SaveHumanity/pull/216",
+  "branch": "arena/ad912669-savehumanity",
+  "base_commit": "e0d5fcd0eb279ba9516afd3ee3b5718b588b1fcd",
+  "generated_at": "2026-12-28T00:35:51Z",
+  "mode": "offline_tests_and_read_only_demo_auth",
+  "orders_placed": 0,
+  "realized_pnl_usd": null,
+  "code_checkpoint": "dbb29a3",
+  "auth_checkpoint": "cefb9c23b2ef3292bec0446182db9c45a69f7e8b",
+  "authentication": {
+    "workflow_run_id": 52195816752,
+    "url": "https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52195816752",
+    "conclusion": "success",
+    "secrets_present": true,
+    "authenticated": true,
+    "exchange_status_ok": true,
+    "order_endpoint_called": false,
+    "sanitized_result": "data/auth_checks/latest_auth_check.json"
+  },
+  "tests": {
+    "focused": {
+      "command": "/tmp/savehumanity-ad912669-venv/bin/python -m pytest -o addopts='' tests/test_ws_tracker_ad912669__1afeb983e02f.py sh_dcdc714b/tests -q",
+      "result": "36 passed in 6.13s",
+      "new_regressions": 11,
+      "existing_pack_tests": 25
+    },
+    "mock_self_test": {
+      "normal": "PASS; 117 rows; 50 raw samples",
+      "reconnect": "PASS; 115 rows; 50 raw samples; 1 disconnect"
+    },
+    "broader_offline": {
+      "result": "1205 passed, 1 skipped, 5 deselected, 3 xfailed, 4 xpassed",
+      "deselected": [
+        "tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_relative_and_current",
+        "tests/sh_5d218550__test_staking_standardization.py::test_analyze_produces_matches_gate_evaluations",
+        "tests/sh_5d218550__test_staking_standardization.py::test_json_summary_has_summary_and_records",
+        "tests/sh_e7bad6cb__test_deep_analysis.py::test_artifacts_load_real_repo_data",
+        "tests/test_integration_verification__sh4590afe6.py::test_registry_current_except_volatile_run_outputs"
+      ],
+      "note": "The five deselected tests were failing before this patch and are covered by active claims; no shared registry or brittle-test files were edited."
+    },
+    "full_unfiltered": "Same five baseline failures; no additional failure observed"
+  },
+  "source_verification": {
+    "official_starter_client": "https://github.com/Kalshi/kalshi-starter-code-python/blob/main/clients.py",
+    "source_access": "GitHub API contents fetch on 2026-12-28",
+    "verified_signing_path": "/trade-api/ws/v2",
+    "live_payload_schema_verified": false
+  },
+  "file_sha256": {
+    "sh_dcdc714b/ws_client__884d813446e0.py": "bd10962d82252fd981fa88025f23423c49c1abd22a254a6597822259cb0aca66",
+    "sh_dcdc714b/state_store__18aa6e58c0a8.py": "0bb16cd42b3e8888d93594543c600a710fe2368412ad829758e31605739b3099",
+    "sh_dcdc714b/daemon__5555970603bc.py": "134050457492727c3a2337faed811a49c1b92cbef9e9d67376feb2ce13422975",
+    "sh_dcdc714b/cli__f33c98075a8c.py": "9233b811ef86b426644461ba20e96e6a17bcf172f89ac8a8cbe7bfde3130d336",
+    "tests/test_ws_tracker_ad912669__1afeb983e02f.py": "b74fc1e0e4deedbf190265961ea1c1665d74bfec5a1c2fccfef4e9a5879e2d17",
+    "data/auth_checks/latest_auth_check.json": "4022176f2e5ba936f8664a1e6d3b415814678d72e2c4d0a42c4857d52a6556c1"
+  },
+  "limitations": [
+    "No live WebSocket connection or live payload schema verification was performed from the sandbox.",
+    "Actions log archive download returned EOF; run API and sanitized committed result were verified instead.",
+    "No demo orders or fills were placed; incident #182 remains unresolved for live execution.",
+    "Shared registry, master links, dashboard, database, and active-claim scopes were not modified.",
+    "Raw sample capture is capped at 50 frames per day and is not an unlimited raw archive."
+  ]
+}
