@@ -744,12 +744,17 @@ def collect_markets(
 PRICE_FIELDS = ("yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd")
 
 
-def _positive_number(value: Any) -> bool:
+def _finite_float(value: Any) -> float | None:
     try:
         number = float(value)
-    except (TypeError, ValueError):
-        return False
-    return math.isfinite(number) and number > 0
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _positive_number(value: Any) -> bool:
+    number = _finite_float(value)
+    return number is not None and number > 0
 
 
 def has_observed_price(row: dict[str, Any]) -> bool:
@@ -1031,14 +1036,24 @@ def capture_repeated_ticks(
 def pearson(xs: list[float], ys: list[float]) -> float | None:
     if len(xs) != len(ys) or len(xs) < 3:
         return None
+    if not all(math.isfinite(value) for value in (*xs, *ys)):
+        return None
+    # Exact constant vectors must be undefined.  Checking only the computed
+    # variance is insufficient: fmean rounding can leave a tiny nonzero
+    # variance for repeated decimal prices and produce a spurious -0.0.
+    if len(set(xs)) < 2 or len(set(ys)) < 2:
+        return None
     mx, my = statistics.fmean(xs), statistics.fmean(ys)
     numerator = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
-    denominator = (
-        sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys)
-    ) ** 0.5
-    if denominator == 0:
+    variance_x = sum((x - mx) ** 2 for x in xs)
+    variance_y = sum((y - my) ** 2 for y in ys)
+    if variance_x <= 0 or variance_y <= 0:
         return None
-    return round(numerator / denominator, 6)
+    denominator = (variance_x * variance_y) ** 0.5
+    if denominator == 0 or not math.isfinite(denominator):
+        return None
+    correlation = numerator / denominator
+    return round(correlation, 6) if math.isfinite(correlation) else None
 
 
 def _tick_price(row: dict[str, Any]) -> float | None:
@@ -1263,6 +1278,24 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
         "strategy_ranking": [],
         "correlations": {},
         "price_time": [],
+        "price_time_summary": {
+            "source": "kalshi_demo", "tick_rows": 0, "eligible_series": 0,
+            "reliable_series": 0, "displayed_series": 0, "omitted_series": 0,
+            "display_limit": 25, "point_count_distribution": {},
+            "duplicate_timestamps_excluded": 0, "excluded_negative_seconds": 0,
+            "excluded_invalid_rows": 0, "selection": "reliable series first, then absolute Pearson correlation; bounded display",
+            "median_seconds_to_close_correlation": None,
+            "median_observation_time_correlation": None,
+            "defined_correlation_series": 0,
+            "undefined_correlation_series": 0,
+            "constant_price_series": 0,
+            "positive_seconds_correlation_series": 0,
+            "negative_seconds_correlation_series": 0,
+            "zero_seconds_correlation_series": 0,
+            "series_with_first_last_price_change": 0,
+            "median_observation_span_s": None,
+            "reliability_rule": "n>=10 and positive observation span; descriptive only",
+        },
         "gate_audit": summarize_gate_audit([]),
         "source_counts": {},
     }
@@ -1360,22 +1393,45 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
                 )
             ]
             result["source_counts"]["price_ticks_demo"] = len(tick_rows)
-            by_ticker: dict[str, list[tuple[float, float]]] = {}
+            by_ticker: dict[str, list[tuple[float, float, float]]] = {}
+            excluded_invalid = 0
+            excluded_negative = 0
             for tick in tick_rows:
-                seconds = tick.get("seconds_to_close")
-                price = tick.get("yes_mid")
+                timestamp = _finite_float(tick.get("ts"))
+                seconds = _finite_float(tick.get("seconds_to_close"))
+                price = _finite_float(tick.get("yes_mid"))
                 if price is None:
-                    price = tick.get("last_price")
-                if seconds is None or price is None or float(seconds) < 0:
+                    price = _finite_float(tick.get("last_price"))
+                ticker = str(tick.get("ticker") or "")
+                if not ticker or timestamp is None or seconds is None or price is None:
+                    excluded_invalid += 1
                     continue
-                by_ticker.setdefault(str(tick["ticker"]), []).append((float(seconds), float(price)))
+                if seconds < 0:
+                    excluded_negative += 1
+                    continue
+                by_ticker.setdefault(ticker, []).append((timestamp, seconds, price))
             price_time = []
-            for ticker, points in by_ticker.items():
-                if len(points) < 3 or len({p[0] for p in points}) < 2:
+            point_counts: dict[int, int] = {}
+            duplicate_timestamps_excluded = 0
+            for ticker, raw_points in by_ticker.items():
+                raw_points.sort(key=lambda point: point[0])
+                points: list[tuple[float, float, float]] = []
+                seen_timestamps: set[float] = set()
+                duplicates = 0
+                for point in raw_points:
+                    if point[0] in seen_timestamps:
+                        duplicates += 1
+                        continue
+                    seen_timestamps.add(point[0])
+                    points.append(point)
+                duplicate_timestamps_excluded += duplicates
+                if len(points) < 3 or len({point[1] for point in points}) < 2:
                     continue
-                xs = [p[0] for p in points]
-                ys = [p[1] for p in points]
+                timestamps = [point[0] for point in points]
+                xs = [point[1] for point in points]
+                ys = [point[2] for point in points]
                 corr = pearson(xs, ys)
+                timestamp_corr = pearson(timestamps, ys)
                 mx, my = statistics.fmean(xs), statistics.fmean(ys)
                 variance = sum((x - mx) ** 2 for x in xs)
                 slope_per_second = (
@@ -1383,24 +1439,76 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
                     if variance
                     else None
                 )
+                observation_span = timestamps[-1] - timestamps[0]
+                point_counts[len(points)] = point_counts.get(len(points), 0) + 1
                 price_time.append(
                     {
                         "ticker": ticker,
                         "n": len(points),
                         "correlation_seconds_to_close_vs_price": corr,
+                        "correlation_observation_time_vs_price": timestamp_corr,
                         "slope_usd_per_hour": slope_per_second * 3600 if slope_per_second is not None else None,
                         "first_price_usd": ys[0],
                         "last_price_usd": ys[-1],
+                        "price_range_usd": max(ys) - min(ys),
                         "first_seconds_to_close_s": xs[0],
                         "last_seconds_to_close_s": xs[-1],
-                        "reliable": len(points) >= 10,
+                        "first_ts": timestamps[0],
+                        "last_ts": timestamps[-1],
+                        "observation_span_s": observation_span,
+                        "distinct_timestamps": len(seen_timestamps),
+                        "duplicate_timestamps_excluded": duplicates,
+                        "reliable": len(points) >= 10 and observation_span > 0,
                     }
                 )
-            result["price_time"] = sorted(
+            display_limit = 25
+            ordered = sorted(
                 price_time,
-                key=lambda r: abs(r["correlation_seconds_to_close_vs_price"] or 0),
-                reverse=True,
-            )[:25]
+                key=lambda row: (
+                    not row["reliable"],
+                    -abs(row["correlation_seconds_to_close_vs_price"] or 0),
+                    row["ticker"],
+                ),
+            )
+            result["price_time"] = ordered[:display_limit]
+            seconds_correlations = [
+                float(row["correlation_seconds_to_close_vs_price"])
+                for row in price_time
+                if row.get("correlation_seconds_to_close_vs_price") is not None
+            ]
+            timestamp_correlations = [
+                float(row["correlation_observation_time_vs_price"])
+                for row in price_time
+                if row.get("correlation_observation_time_vs_price") is not None
+            ]
+            observation_spans = [float(row["observation_span_s"]) for row in price_time]
+            result["price_time_summary"].update({
+                "tick_rows": len(tick_rows),
+                "eligible_series": len(price_time),
+                "reliable_series": sum(bool(row["reliable"]) for row in price_time),
+                "displayed_series": len(result["price_time"]),
+                "omitted_series": len(price_time) - len(result["price_time"]),
+                "display_limit": display_limit,
+                "point_count_distribution": {
+                    str(count): point_counts[count] for count in sorted(point_counts)
+                },
+                "duplicate_timestamps_excluded": duplicate_timestamps_excluded,
+                "excluded_negative_seconds": excluded_negative,
+                "excluded_invalid_rows": excluded_invalid,
+                "selection": "reliable series first, then absolute Pearson correlation; bounded display",
+                "median_seconds_to_close_correlation": statistics.median(seconds_correlations) if seconds_correlations else None,
+                "median_observation_time_correlation": statistics.median(timestamp_correlations) if timestamp_correlations else None,
+                "defined_correlation_series": len(seconds_correlations),
+                "undefined_correlation_series": len(price_time) - len(seconds_correlations),
+                "constant_price_series": sum(row["price_range_usd"] == 0 for row in price_time),
+                "positive_seconds_correlation_series": sum(value > 0 for value in seconds_correlations),
+                "negative_seconds_correlation_series": sum(value < 0 for value in seconds_correlations),
+                "zero_seconds_correlation_series": sum(value == 0 for value in seconds_correlations),
+                "series_with_first_last_price_change": sum(
+                    row["first_price_usd"] != row["last_price_usd"] for row in price_time
+                ),
+                "median_observation_span_s": statistics.median(observation_spans) if observation_spans else None,
+            })
         result["available"] = True
     except Exception as exc:
         result["available"] = False
@@ -1448,6 +1556,8 @@ def _question_list(historical: dict[str, Any] | None) -> list[str]:
         "Does rho-adjusted parlay pricing beat the naive product on held-out settled parlays?",
         "How do NWS forecast revisions and unexpected weather affect contract prices and resolution?",
         "Does price converge toward model probability as seconds-to-close approaches zero?",
+        "How many eligible series have constant prices or undefined correlations, and can additional timestamped quotes resolve them?",
+        "Do reliable series with at least 10 unique timestamped points show stable out-of-sample correlation after controlling for settlement and duplicate ticks?",
         "Are 9-of-10 player form screens persistent after multiple-testing correction?",
         "Do actual Kalshi fees and spread at fills match the assumed EV formula?",
         "What settled sample size is needed before ROI rankings are distinguishable from luck?",
@@ -1688,11 +1798,51 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
 
     lines.append("\n## Time-price research (observational)\n\n")
     if evidence.get("price_ticks"):
-        lines.append("The repeated targeted sample above supplements the historical DB view. The table below uses only `source='kalshi_demo'` database ticks, requires at least three points and two distinct times per ticker, and reports Pearson correlation plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
+        lines.append("The repeated targeted sample above supplements the historical DB view. The table below uses only `source='kalshi_demo'` database ticks, requires at least three unique timestamps and two distinct seconds-to-close values per ticker, and reports Pearson correlations plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
     else:
-        lines.append("The current capture supplies seconds-to-close for each market but only one timestamp per market. It therefore cannot estimate a time-price slope or claim causation. If a read-only historical DB was supplied, the table below uses only `source='kalshi_demo'` ticks, requires at least three points and two distinct times per ticker, and reports Pearson correlation plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
-    lines.append(_table(["Ticker", "n", "r(seconds,price)", "Slope USD/hour", "First price $", "Last price $", "First sec", "Last sec", "Reliable (n>=10)"], [[p["ticker"], p["n"], p["correlation_seconds_to_close_vs_price"], p["slope_usd_per_hour"], p["first_price_usd"], p["last_price_usd"], p["first_seconds_to_close_s"], p["last_seconds_to_close_s"], p.get("reliable", False)] for p in historical.get("price_time", [])]))
-    lines.append("_Three-point correlations are displayed only to expose data-quality questions; they are not reliable trading evidence. Require at least 10 points and out-of-sample validation before strategy use._\n")
+        lines.append("The current capture supplies seconds-to-close for each market but only one timestamp per market. It therefore cannot estimate a time-price slope or claim causation. If a read-only historical DB was supplied, the table below uses only `source='kalshi_demo'` ticks, requires at least three unique timestamps and two distinct seconds-to-close values per ticker, and reports Pearson correlations plus slope in USD/hour. Synthetic ticks are excluded.\n\n")
+    price_time_summary = historical.get("price_time_summary") or {}
+    if historical.get("available") and price_time_summary:
+        lines.append("### Time-price coverage and quality\n\n")
+        lines.append(_table(
+            ["Metric", "Value"],
+            [
+                ["Demo tick rows", price_time_summary.get("tick_rows", 0)],
+                ["Eligible series", price_time_summary.get("eligible_series", 0)],
+                ["Reliable series (n>=10 and positive span)", price_time_summary.get("reliable_series", 0)],
+                ["Displayed series", price_time_summary.get("displayed_series", 0)],
+                ["Eligible series omitted by display cap", price_time_summary.get("omitted_series", 0)],
+                ["Point-count distribution", price_time_summary.get("point_count_distribution", {})],
+                ["Median r(seconds-to-close, price)", price_time_summary.get("median_seconds_to_close_correlation")],
+                ["Median r(observation time, price)", price_time_summary.get("median_observation_time_correlation")],
+                ["Defined / undefined correlation series", [
+                    price_time_summary.get("defined_correlation_series", 0),
+                    price_time_summary.get("undefined_correlation_series", 0),
+                ]],
+                ["Constant-price series", price_time_summary.get("constant_price_series", 0)],
+                ["Positive / negative / zero r(seconds, price)", [
+                    price_time_summary.get("positive_seconds_correlation_series", 0),
+                    price_time_summary.get("negative_seconds_correlation_series", 0),
+                    price_time_summary.get("zero_seconds_correlation_series", 0),
+                ]],
+                ["Series with first/last price change", price_time_summary.get("series_with_first_last_price_change", 0)],
+                ["Median observation span (s)", price_time_summary.get("median_observation_span_s")],
+                ["Duplicate timestamps excluded", price_time_summary.get("duplicate_timestamps_excluded", 0)],
+                ["Negative seconds-to-close rows excluded", price_time_summary.get("excluded_negative_seconds", 0)],
+                ["Invalid rows excluded", price_time_summary.get("excluded_invalid_rows", 0)],
+            ],
+        ))
+        lines.append("_Display is reliable-first, then absolute seconds-to-close correlation, capped at 25. Omissions are counted; the displayed rows are not a representative sample or an out-of-sample test._\n")
+    lines.append(_table(
+        ["Ticker", "n", "r(seconds,price)", "r(timestamp,price)", "Span s", "Slope USD/hour", "First price $", "Last price $", "Range $", "First sec", "Last sec", "Reliable"],
+        [[
+            p["ticker"], p["n"], p.get("correlation_seconds_to_close_vs_price"),
+            p.get("correlation_observation_time_vs_price"), p.get("observation_span_s"),
+            p.get("slope_usd_per_hour"), p.get("first_price_usd"), p.get("last_price_usd"),
+            p.get("price_range_usd"), p.get("first_seconds_to_close_s"), p.get("last_seconds_to_close_s"), p.get("reliable", False),
+        ] for p in historical.get("price_time", [])],
+    ))
+    lines.append("_Three-point correlations are displayed only to expose data-quality questions; they are not reliable trading evidence. Require at least 10 unique timestamped points, a positive observation span, and out-of-sample validation before strategy use._\n")
     correlations = historical.get("correlations", {})
     lines.append("\n### Aligned trade correlations\n\n")
     lines.append(_table(["Analysis", "n", "Pearson r", "Alignment"], [["Predicted EV vs realized PnL/contract", correlations.get("predicted_ev_vs_realized_pnl_per_contract", {}).get("n", 0), correlations.get("predicted_ev_vs_realized_pnl_per_contract", {}).get("pearson"), "signal_id"]]))
@@ -1732,6 +1882,7 @@ def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | No
                 ["Gate threshold semantics", "Request wording 'up to 75%' differs from the existing >=75% (8/10) implementation", "Preserved and flagged for integration/safety review; no gate policy was changed by this pack"],
                 ["WebSocket / 24/7 tracking", "This pack is a finite REST capture, not a persistent stream", "Persistent tracker ownership remains with Issue #83/#39; the finite repeated REST sample is observational only"],
                 ["Pagination and rate limits", "The captured universe can be incomplete", "Record pages, truncation, repeated cursors, and errors; narrow by verified series rather than guessing"],
+                ["Time-price sample coverage", "Eligible series can have constant prices, undefined correlations, or be omitted by the bounded display", "Report eligible/defined/undefined/reliable/omitted counts; require at least 10 unique timestamped points and out-of-sample validation before strategy use"],
                 ["Targeted series provenance", "Weather/crypto candidates may be stale or return zero rows", "The snapshot records read-only DB discovery versus explicit CLI input; verify current Kalshi series metadata before interpretation"],
                 ["Official sports provenance", "No official schedule/stats/injury verification is performed by this pack", "PROVENANCE remains false for new signals; no order authorization"],
                 ["Historical DB provenance", "Seed/synthetic rows can contaminate performance interpretation", "SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis"],

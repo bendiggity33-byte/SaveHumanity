@@ -235,6 +235,16 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
             "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
             ("DEMO-TICK", seconds, seconds, price, "kalshi_demo"),
         )
+    # Duplicate timestamps and negative time-to-close values must not distort
+    # the regression or be silently counted as additional observations.
+    conn.execute(
+        "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
+        ("DEMO-TICK", 1800, 1800, 0.99, "kalshi_demo"),
+    )
+    conn.execute(
+        "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
+        ("DEMO-TICK", 4000, -1, 0.99, "kalshi_demo"),
+    )
     conn.execute(
         "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
         ("SEED-TICK", 1, 1, 0.99, "SEED_SYNTHETIC"),
@@ -269,8 +279,54 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     assert result["price_time"][0]["ticker"] == "DEMO-TICK"
     assert result["price_time"][0]["n"] == 3
     assert result["price_time"][0]["correlation_seconds_to_close_vs_price"] == pytest.approx(-1.0)
+    assert result["price_time"][0]["correlation_observation_time_vs_price"] == pytest.approx(-1.0)
+    assert result["price_time"][0]["observation_span_s"] == pytest.approx(3600.0)
+    assert result["price_time_summary"]["eligible_series"] == 1
+    assert result["price_time_summary"]["reliable_series"] == 0
+    assert result["price_time_summary"]["displayed_series"] == 1
+    assert result["price_time_summary"]["omitted_series"] == 0
+    assert result["price_time_summary"]["point_count_distribution"] == {"3": 1}
+    assert result["price_time_summary"]["median_seconds_to_close_correlation"] == pytest.approx(-1.0)
+    assert result["price_time_summary"]["median_observation_time_correlation"] == pytest.approx(-1.0)
+    assert result["price_time_summary"]["defined_correlation_series"] == 1
+    assert result["price_time_summary"]["undefined_correlation_series"] == 0
+    assert result["price_time_summary"]["constant_price_series"] == 0
+    assert result["price_time"][0]["price_range_usd"] == pytest.approx(0.2)
+    assert result["price_time_summary"]["negative_seconds_correlation_series"] == 1
+    assert result["price_time_summary"]["series_with_first_last_price_change"] == 1
+    assert result["price_time_summary"]["median_observation_span_s"] == pytest.approx(3600.0)
+    assert result["price_time_summary"]["duplicate_timestamps_excluded"] == 1
+    assert result["price_time_summary"]["excluded_negative_seconds"] == 1
     assert research.discover_targeted_series(db_path) == ["KXCRYPTOLEAD15M", "KXHIGHCEHAM"]
     assert hashlib.sha256(db_path.read_bytes()).hexdigest() == before
+
+
+def test_price_time_summary_counts_omissions_and_prioritizes_reliable(tmp_path):
+    db_path = tmp_path / "price-time.sqlite3"
+    conn = connect(db_path)
+    for index in range(27):
+        for ts, seconds, price in ((0, 300, 0.4), (1, 200, 0.5), (2, 100, 0.6)):
+            conn.execute(
+                "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
+                (f"T{index}", ts, seconds, price, "kalshi_demo"),
+            )
+    for index in range(10):
+        conn.execute(
+            "INSERT INTO price_ticks(ticker,ts,seconds_to_close,yes_mid,source) VALUES(?,?,?,?,?)",
+            ("RELIABLE", index, 900 - index * 100, 0.4 + index * 0.01, "kalshi_demo"),
+        )
+    conn.commit()
+    conn.close()
+
+    result = research.historical_summary(db_path)
+    summary = result["price_time_summary"]
+    assert summary["eligible_series"] == 28
+    assert summary["reliable_series"] == 1
+    assert summary["displayed_series"] == 25
+    assert summary["omitted_series"] == 3
+    assert summary["point_count_distribution"] == {"3": 27, "10": 1}
+    assert result["price_time"][0]["ticker"] == "RELIABLE"
+    assert result["price_time"][0]["reliable"] is True
 
 
 def test_gate_audit_separates_numeric_threshold_from_hard_gates():
@@ -298,6 +354,13 @@ def test_gate_audit_separates_numeric_threshold_from_hard_gates():
     assert audit["signals_with_hard_gate_failure"] == 2
     assert audit["hard_gate_failure_counts"] == {"PROVENANCE": 2, "RISK_LIMITS": 1}
     assert audit["gate_failure_counts"]["LIQUIDITY"] == 1
+
+
+def test_pearson_rejects_constant_vectors_despite_float_rounding():
+    assert research.pearson([1.0, 2.0, 3.0], [0.5, 0.5, 0.5]) is None
+    assert research.pearson([1.0, 1.0, 1.0], [0.2, 0.3, 0.4]) is None
+    assert research.pearson([1.0, 2.0, 3.0], [0.1, 0.2, 0.3]) == pytest.approx(1.0)
+    assert research.pearson([1.0, 2.0], [0.1, 0.2]) is None
 
 
 def test_artifacts_are_windows_safe_and_report_has_required_sections(tmp_path):
