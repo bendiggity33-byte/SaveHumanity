@@ -34,8 +34,8 @@ TARGETS = {
     "espn_mcb_injuries": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/injuries",
     "espn_wcb_injuries": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/injuries",
     "espn_cfb_injuries": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries",
-    "espn_nba_window": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=500",
-    "espn_nfl_window": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=500",
+    "espn_nba_window": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218",  # sh97: range form returns 400; single-day form is used per day (see savehumanity/collectors.py espn_scoreboard_window)
+    "espn_nfl_window": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218",  # sh97: single-day form
     "nws_points": "https://api.weather.gov/points/39.7491,-105.0017",
     "nws_denver_forecast": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
     "nflverse_schedule": "https://github.com/nflverse/nfldata/raw/master/data/games.csv",

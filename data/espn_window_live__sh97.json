@@ -1,0 +1,85 @@
+{
+  "checked_at_unix": 1798441310.213,
+  "windows": {
+    "NBA:20261218-20261221": {
+      "days": [
+        {
+          "date": "20261218",
+          "event_count": 12,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "3d6808a65a7076f011c4f55c324f103b015c1c7698b16dff148ce311ba14eb48",
+          "tier": "B"
+        },
+        {
+          "date": "20261219",
+          "event_count": 4,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "17bec0938b2203471f30f2c3ad493f1e04c361b9cebb7d52b9c6c6ab653fc889",
+          "tier": "B"
+        },
+        {
+          "date": "20261220",
+          "event_count": 10,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "18716832d8e8e1255bb9e403abbaf266ce5179ec61809a95d104187b7995313a",
+          "tier": "B"
+        },
+        {
+          "date": "20261221",
+          "event_count": 10,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "1476292c4d823ff22efb8461335a56f573be31944184d288541f55b4f1016617",
+          "tier": "B"
+        }
+      ],
+      "days_ok": 4,
+      "errors": [],
+      "requested_days": 4,
+      "unique_events": 36
+    },
+    "NFL:20261218-20261221": {
+      "days": [
+        {
+          "date": "20261218",
+          "event_count": 0,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "50b9c3dd9a55bf543ce5d94f0c58250eaefe529e3de9280c6664ad88d1768e05",
+          "tier": "B"
+        },
+        {
+          "date": "20261219",
+          "event_count": 2,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "49babe661a0f4332e30c718029d29d7301c8bd2448357e7678300c7a4ac8955c",
+          "tier": "B"
+        },
+        {
+          "date": "20261220",
+          "event_count": 12,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "8907565c88e12f44958b4e9ae8be75a2d066c511f328daf052f4efbc2591b04e",
+          "tier": "B"
+        },
+        {
+          "date": "20261221",
+          "event_count": 1,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "bfacadd9fea7de7b49d06cda67c06129a172e7928f1f9a41e3f1e539634921fd",
+          "tier": "B"
+        }
+      ],
+      "days_ok": 4,
+      "errors": [],
+      "requested_days": 4,
+      "unique_events": 15
+    }
+  }
+}
