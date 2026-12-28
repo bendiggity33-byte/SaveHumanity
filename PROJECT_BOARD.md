@@ -95,6 +95,14 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `scripts/daily_slate_snapshot__sh4590afe6.py`, `reports/{DAILY_SLATE_2026-12-26,INTEGRATION_VERIFICATION_2026-12-26}__sh4590afe6.md`, `tests/test_integration_verification__sh4590afe6.py`, `SESSION_LOG__sh4590afe6.md`, `PROJECT_BOARD.md`, regenerated `file_registry.json` + `SUPREME_MASTER_RESEARCH_LINKS.md`.
 - Status: needs-review on PR (#145). Canonical shared code untouched by this session.
 
+
+## Session arena/2b67ba44-savehumanity (2026-12-28, claim #201)
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T27 | Stale-test invariant repair (staking 27→artifact invariant, deep-analysis settled-set invariant, registry volatile paths) + read-only session trade-analysis generator/report + Kalshi-demo/ESPN fetch snapshot | needs review (PR) | arena/2b67ba44-savehumanity | `savehumanity/session_analysis__sh2b67ba44.py`, `reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md`, `tests/test_session_analysis__sh2b67ba44.py` + 3 repaired test files |
+- Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/201 (checked #195/#196/#197 first — dashboard dedup #188 and #182 reconciliation scopes untouched).
+- Key findings: DB/demo book realized -$0.59 on 2 closed trades (ROI -12.2%); ledger book +$3.46 on 12 settlements (separate book, never blended); **7 resting trades are past their game dates** (settlement sweep overdue — Q1/P0); **all 10 DB trades failed AGREEMENT** (disagreement 0.167–0.522) yet passed 8–9/10; RISK_LIMITS repair counterfactual = 56 signals, PROVENANCE = 30.
+- Live verification: Kalshi demo + ESPN read-only snapshots via fetch_page (bash egress TLS-blocked in sandbox, logged); demo book `updated_time` lags retrieval by ~5 days — flagged.
 ## Session arena/6e70c39b (claims #196/#197)
 - [#197](https://github.com/bendiggity33-byte/SaveHumanity/issues/197) DEFECT #188: canonical dashboard dedupe (latest sim per game / latest signal per key) in `savehumanity/dashboard.py` + tests. PR #200 merged; docs regenerate next landed cycle. **Done.**
 - [#196](https://github.com/bendiggity33-byte/SaveHumanity/issues/196) INCIDENT #182: read-only reconciliation script+workflow (`scripts/reconcile_demo_orders__sh6e70c39b.py`), runs 52195565724 (v1) + 52195745299 (v2 complete). Verdict CONFIRMED_UNRECORDED_CANONICAL_ORDERS (4 executed sh- orders 2026-12-26T21:57Z absent from main DB). Report: `reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md`. Ledger append → integration owner; persistence/cron → #88. **Evidence done; remediation handed off.**

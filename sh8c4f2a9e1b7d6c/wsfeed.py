@@ -113,7 +113,7 @@ def build_handshake(client: KalshiDemoClient, host: str, path: str) -> bytes:
     ]
     if client.configured:
         lines += [
-            f"KALSHI-ACCESS-KEY-ID: {client.key_id}",
+            f"KALSHI-ACCESS-KEY: {client.key_id}",
             f"KALSHI-ACCESS-TIMESTAMP: {ts}",
             f"KALSHI-ACCESS-SIGNATURE: {sig}",
         ]
@@ -124,6 +124,20 @@ def subscribe_message(tickers: list[str]) -> bytes:
     msg = {"id": 1, "cmd": "subscribe",
            "params": {"channels": ["ticker", "trade"], "market_tickers": tickers}}
     return json.dumps(msg).encode()
+
+
+def _as_number(v):
+    """float for numbers and numeric strings; None otherwise (bools excluded)."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        try:
+            return float(v)
+        except ValueError:
+            return None
+    return None
 
 
 def rows_from_message(payload: bytes, ts: datetime | None = None) -> list[dict]:
@@ -145,9 +159,12 @@ def rows_from_message(payload: bytes, ts: datetime | None = None) -> list[dict]:
         if not ticker:
             continue
         cents = None
-        for field in ("yes_ask_dollars", "yes_bid_dollars", "last_price_dollars"):
-            if isinstance(m.get(field), (int, float)):
-                cents = m[field] * 100
+        # Kalshi sends dollar fields as fixed-point STRINGS (e.g. "0.4800"); the
+        # old isinstance(int, float) check silently dropped every such frame.
+        for field in ("price_dollars", "yes_bid_dollars", "yes_ask_dollars", "last_price_dollars"):
+            v = _as_number(m.get(field))
+            if v is not None:
+                cents = v * 100
                 break
         if cents is None:
             for field in ("yes_ask", "yes_bid", "last_price", "yes_price"):
