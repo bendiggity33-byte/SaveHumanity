@@ -1,0 +1,70 @@
+name: Kalshi DEMO eligibility canary - DRY RUN ONLY (no orders)
+
+# Session arena/8d9ce0e1, decision D1. Pre-registered: strategies_prereg/
+# 8d9ce0e1a7c3f512__SH-CANARY-ELIG-KXINXU-001_v1.0.0.json (sealed).
+# This workflow runs ONLY --mode dry-run. It reads the exchange status, the
+# resting-order list, and KXINXU markets (signed GETs), then stops before any
+# order. The live (one-order) mode is deliberately NOT wired into any workflow
+# here. It stays blocked until the #182 hold clears (see the claim issue).
+
+on:
+  workflow_dispatch:
+  # Branch-scoped push trigger so this can start from the session branch before
+  # the workflow is on the default branch. Limited to this workflow's own file.
+  push:
+    branches: ["arena/8d9ce0e1-savehumanity"]
+    paths:
+      - ".github/workflows/category-canary-dry-run__sh8d9ce0e1.yml"
+
+permissions:
+  contents: write  # commits only data/canary/ evidence and ledger
+
+concurrency:
+  group: category-canary-sh8d9ce0e1
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Offline self-tests (no network)
+        run: python -m pytest tests/test_category_canary__sh8d9ce0e1.py -q
+
+      - name: Read-only preflight (dry-run; no order can be sent)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m savehumanity.category_canary__sh8d9ce0e1 --mode dry-run
+
+      - name: Commit evidence to this branch (always)
+        if: always()
+        run: |
+          git config user.name "arena-canary-8d9ce0e1"
+          git config user.email "arena-canary-8d9ce0e1@users.noreply.github.com"
+          git add data/canary
+          if git diff --cached --quiet; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git commit -m "chore(canary#8d9ce0e1): dry-run preflight ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            sleep $((i * 3))
+          done
+          echo "::error::push failed after retries"
+          exit 1
