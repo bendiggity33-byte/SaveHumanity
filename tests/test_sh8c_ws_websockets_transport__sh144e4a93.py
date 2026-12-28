@@ -153,3 +153,42 @@ def test_run_ws_loop_falls_back_to_raw_socket_without_library(tmp_path, monkeypa
     res = wsfeed.run_ws_loop(["KX-TEST"], 1, out, client=_FakeClient())
     assert res["transport"].startswith("raw-socket")
     assert res["ok"] is False  # offline sandbox: connection refused, honest
+
+
+def test_select_watchlist_ranks_open_markets_by_volume():
+    class _FakeRestClient:
+        def list_markets(self, **kw):
+            assert kw.get("status") == "open" and kw.get("mve_filter") == "exclude"
+            return {"markets": [
+                {"ticker": "LOW", "volume_24h": "1.00"},
+                {"ticker": "HIGH", "volume_24h_fp": "900.00"},
+                {"ticker": "MID", "volume_24h": 50},
+                {"volume_24h": "999"},  # no ticker -> skipped
+            ]}
+    assert wsfeed.select_watchlist(_FakeRestClient(), limit=2) == ["HIGH", "MID"]
+
+
+def test_select_watchlist_raises_for_caller_fallback():
+    class _Broken:
+        def list_markets(self, **kw):
+            raise RuntimeError("REST down")
+    with pytest.raises(RuntimeError):
+        wsfeed.select_watchlist(_Broken())
+
+
+def test_rest_sign_prefers_cryptography_and_verifies():
+    import base64
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey, Ed25519PublicKey)
+    from cryptography.hazmat.primitives import serialization
+    from sh8c4f2a9e1b7d6c.kalshi import KalshiDemoClient
+    kp = Ed25519PrivateKey.generate()
+    pem = kp.private_bytes(serialization.Encoding.PEM,
+                           serialization.PrivateFormat.PKCS8,
+                           serialization.NoEncryption()).decode()
+    pub = kp.public_key().public_bytes(serialization.Encoding.Raw,
+                                       serialization.PublicFormat.Raw)
+    client = KalshiDemoClient(key_id="k", private_key_b64=pem)
+    sig = client._sign("GET", "/trade-api/v2/portfolio/balance", 1234567890123)
+    Ed25519PublicKey.from_public_bytes(pub).verify(
+        base64.b64decode(sig), b"1234567890123GET/trade-api/v2/portfolio/balance")
