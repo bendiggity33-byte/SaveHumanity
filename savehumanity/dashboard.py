@@ -134,6 +134,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         lambda s: (s["ticker"], s["side"], s["strategy_id"]) if s["ticker"] else f"__sig-{s['id']}",
         100)
     total_signals = conn.execute("SELECT COUNT(*) n FROM signals").fetchone()["n"]
+    signals_evaluated = total_signals  # name used by dashboard_data.json below (merge of #188 fix variants)
     total_sims = conn.execute("SELECT COUNT(*) n FROM simulations").fetchone()["n"]
     bets = [s for s in signals if s["decision"] == "BET"]
     projs = [s for s in signals if s["decision"] != "BET"]
@@ -149,7 +150,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
                      round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
                      round(s["market_home_win"], 3) if s["market_home_win"] is not None else "—",
                      round(s["final_home_win"], 3)] for s in sims])
-    body += (f"<p>Signals evaluated (all history): {total_signals} · latest per signal shown: {len(signals)} · "
+    body += (f"<p>Signals evaluated (raw, all cycles): {total_signals} · latest per signal shown: {len(signals)} · "
              f"gated bets (latest): {len(bets)} · demo trades placed: {len(trades)} · "
              f"simulations (all history): {total_sims} · latest per game shown: {len(sims)}. "
              "Real-money trading is disabled; Kalshi DEMO only.</p>")
@@ -266,7 +267,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         (out_dir / fname).write_text(text, encoding="utf-8")
     (out_dir / "dashboard_data.json").write_text(json.dumps(
         {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-         "signals": len(signals), "bets": len(bets), "trades": len(trades),
+         "signals": signals_evaluated, "bets": len(bets), "trades": len(trades),
          "latest_sims": [{k: s[k] for k in ("game_id", "estimator_a_home_win", "estimator_b_home_win", "disagreement", "final_home_win")} for s in sims[:10]]},
         indent=2), encoding="utf-8")
     return {k: (out_dir / k).as_posix() for k in written}

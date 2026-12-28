@@ -1,0 +1,175 @@
+{
+  "external_references": [
+    {
+      "title": "Kalshi Get Order",
+      "url": "https://docs.kalshi.com/api-reference/orders/get-order",
+      "use": "documented nested order response and _fp fill/remaining fields; not a live API test"
+    },
+    {
+      "title": "Kalshi Get Orders",
+      "url": "https://docs.kalshi.com/api-reference/orders/get-orders",
+      "use": "documented order list fields"
+    },
+    {
+      "title": "Kalshi Get Fills",
+      "url": "https://docs.kalshi.com/api-reference/portfolio/get-fills",
+      "use": "documented fill_id/order_id/count_fp response shape; not a live API test"
+    }
+  ],
+  "generated_at": "2026-12-26T21:52:27.151223+00:00",
+  "github_issue": 122,
+  "historical_settlement_audit": [
+    {
+      "event_label": "New York (SYN) @ Boston (SYN) (2026-12-24, SYNTHETIC settled history)",
+      "order_status": "DRY_RUN",
+      "pick_id": "5cdcea2f1bbbdf72fc87c41a",
+      "pnl_dollars": 6.8501,
+      "reason": "synthetic/fixture records are audit-only, not realized trades",
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "synthetic": true
+    },
+    {
+      "event_label": "Boston (SYN) @ New York (SYN) (2026-12-23, SYNTHETIC settled history)",
+      "order_status": "DRY_RUN",
+      "pick_id": "cf477445e3718b4959dd255f",
+      "pnl_dollars": -15.4217,
+      "reason": "event units are invalid or exceed the hard 1.0 cap",
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "synthetic": true
+    },
+    {
+      "event_label": "Chicago (SYN) @ Los Angeles (SYN) (2026-12-22, SYNTHETIC settled history)",
+      "order_status": "DRY_RUN",
+      "pick_id": "450496baaf804fde338de4a3",
+      "pnl_dollars": 15.6912,
+      "reason": "synthetic/fixture records are audit-only, not realized trades",
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "synthetic": true
+    },
+    {
+      "event_label": "Los Angeles (SYN) @ Chicago (SYN) (2026-12-21, SYNTHETIC settled history)",
+      "order_status": "DRY_RUN",
+      "pick_id": "c5ef97352e262f9d62ad48e5",
+      "pnl_dollars": 21.5784,
+      "reason": "event units are invalid or exceed the hard 1.0 cap",
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "synthetic": true
+    },
+    {
+      "event_label": "Miami (SYN) @ Denver (SYN) (2026-12-20, SYNTHETIC settled history)",
+      "order_status": "DRY_RUN",
+      "pick_id": "64af9c1b53ee611af67a6ba3",
+      "pnl_dollars": 7.7881,
+      "reason": "synthetic/fixture records are audit-only, not realized trades",
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "synthetic": true
+    },
+    {
+      "event_label": "Denver (SYN) @ Miami (SYN) (2026-12-19, SYNTHETIC settled history)",
+      "order_status": "DRY_RUN",
+      "pick_id": "e442e45cff46b86561432518",
+      "pnl_dollars": 18.4536,
+      "reason": "event units are invalid or exceed the hard 1.0 cap",
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "synthetic": true
+    },
+    {
+      "event_label": "NBA: Miami Heat @ Boston Celtics (2026-12-25)",
+      "order_status": "DRY_RUN",
+      "pick_id": "97abc402d258cd79c3c0a06f",
+      "pnl_dollars": -16.0448,
+      "reason": "event units are invalid or exceed the hard 1.0 cap",
+      "strategy_id": "SH-FULLGAME-FADE-BLEND-V1",
+      "synthetic": false
+    }
+  ],
+  "implementation": {
+    "cap_enforced_at": [
+      "confidence_units",
+      "contracts_for_units",
+      "evaluation/order boundary",
+      "settlement boundary"
+    ],
+    "hard_unit_cap": 1.0,
+    "historical_rewrite": "none; hash chain and shared ledger left unchanged",
+    "order_price_validation": [
+      "original quote before rounding",
+      "market price_ranges/start+step grid",
+      "final YES-book price after YES/NO conversion",
+      "direct place_order final-body revalidation before transport",
+      "no POST on pre-validation failure or retry"
+    ],
+    "partial_fills": "blocked for manual review; no full-position PnL guess; canceled/unknown/unsuccessful statuses fail closed even with complete-looking quantities",
+    "settlement_evidence": [
+      "matching SENT ORDER_ATTEMPT",
+      "non-dry-run response",
+      "verified order id",
+      "full fill quantity",
+      "verified final outcome with provenance",
+      "matching stored EVALUATION and ledger-level settlement re-audit",
+      "optional authenticated GET order/fills readback persisted in ORDER_VERIFICATION",
+      "conflicting duplicate SENT responses fail closed absent authenticated current readback",
+      "realized/fixture PnL labels must be consistent"
+    ],
+    "synthetic_performance": "fixture PnL retained only in audit views and excluded from realized ROI/rankings/calibration",
+    "realized_analysis": "direct and merged settled rows require boolean final outcome plus non-synthetic verified provenance; missing proof is audit-only"
+  },
+  "ledger": {
+    "audit_excluded_settled": 7,
+    "bytes": 8632511,
+    "entries": 7120,
+    "evaluations": 970,
+    "event_counts": {
+      "AUTH_CHECK": 37,
+      "DATA_FETCH": 4754,
+      "EVALUATION": 970,
+      "FINDING": 34,
+      "ORDER_ATTEMPT": 344,
+      "PICK_PUBLISHED": 970,
+      "PICK_SETTLED": 7,
+      "STRATEGY_PREREGISTERED": 4
+    },
+    "historical_settlements": 7,
+    "order_attempts": 344,
+    "path": "data/LEDGER.jsonl",
+    "realized_settled_after_audit": 0,
+    "sha256": "6f430f35e8f37b6359ce307711f24e607ab172aa686c48b8905d05d34aec7851",
+    "shared_ledger_git_diff": "none (read-only audit)",
+    "synthetic_fixture_evaluations": 10,
+    "tip_hash": "1556ecd155a0d77ee1f02278cdb81058af44127b5dca0fd98aaee72e2e852b28",
+    "verify_ok": true,
+    "verify_problems": []
+  },
+  "limitations": [
+    "Root file_registry.json freshness requires integration-agent regeneration after the new test is committed; it was not edited because it is outside this session scope.",
+    "Partial fills remain unsettled pending manual reconciliation because existing PnL assumes a full position.",
+    "Live Kalshi readback/fill endpoints and market grids were not exercised against the demo API in this environment.",
+    "Canonical savehumanity/**, legacy trees, shared data/, existing reports/docs/workflows, and root master links were not changed.",
+    "This patch completes the issue #122 integrity scope; it does not claim completion of every broader research-market acceptance criterion."
+  ],
+  "live_verification": {
+    "credentials_present": false,
+    "demo_live_enabled": false,
+    "kalshi_api_calls_attempted": false,
+    "note": "Offline tests and read-only ledger inspection only. No live Kalshi authentication, order, fill, or final-resolution response was independently verified.",
+    "orders_placed": false
+  },
+  "scope": [
+    "savehumanity_534a81c9/**",
+    "tests/test_integrity_e877d7ec__sh-e877d7ec.py",
+    "research/arena-e877d7ec/**"
+  ],
+  "session": "arena/e877d7ec-savehumanity",
+  "tests": {
+    "focused_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest tests/test_system_534a81c9.py tests/test_integrity_e877d7ec__sh-e877d7ec.py --tb=short",
+    "focused_result": "63 passed in 0.41s",
+    "full_suite_collected": 575,
+    "full_suite_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m pytest -q tests --tb=short",
+    "full_suite_failure": "tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_relative_and_current",
+    "full_suite_failure_reason": "root file_registry.json does not yet include the new session test/evidence files; registry is outside issue #122 scope",
+    "full_suite_result": "1 failure (pytest exit 1); all other tests passed",
+    "isolated_sample_smoke": "10 new records; 0 realized settled; 6 audit-excluded fixture settlements; 0 ranked trades; ledger verify OK",
+    "stdlib_command": "KALSHI_DEMO_LIVE=0 /tmp/savehumanity-e877d7ec-venv/bin/python -m unittest tests.test_integrity_e877d7ec__sh-e877d7ec -v",
+    "stdlib_result": "24 passed"
+  }
+}

@@ -44,3 +44,12 @@ recorded here. Nothing enters the gate policy on vibes.
 - IMPLEMENTED: Canonical cycle persistence rewritten (#182): never rebase the binary DB; fresh whole-file commit on latest origin + TEXT-ONLY fallback + DB workflow-artifact upload + `data/ledger_export.jsonl` text mirror + read-only demo-order reconcile step.
 - TESTED: Seed E2E (8 signals, 0 bets by PROVENANCE design, ledger verified); dashboard dedup regression tests; YAML + embedded bash syntax validated.
 - OPEN (needs owner/Actions): reconcile run 52013461482 demo orders vs DB before next live dispatch (#182); RISK_LIMITS 0-unit-plan pass semantics (deep_analysis Q1, pre-register -v3 if adopted); persist live NWS revisions (canonical weather table is seed-only to date).
+
+## Session arena/2b67ba44-savehumanity (2026-12-28) — suggestions implemented / queued
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S21 | Replace frozen-count tests with artifact invariants (records == gate-evaluations artifact rows; settled set grows with finals; registry volatile = run-output paths) | 3 previously-failing tests now assert invariants and pass as data grows (17 records, 12 settlements on 2026-12-28) | **Implemented & tested** |
+| S22 | Standing read-only session report: two-book separation, stale-resting detector, gate repair counterfactual, seconds-to-close deciles, decided-market guard (ticker game-date, not Kalshi expiration deadline) | `savehumanity/session_analysis__sh2b67ba44.py` + `reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md`; generator unit tests pin DB read-only | **Implemented & tested** |
+| S23 | Reconcile DB/demo book vs ledger book and settle/exit the 7 past-date resting trades from verified finals (P0) | Report Q1; resting statuses persist in DB snapshot while games Dec 26–27 are decided | **Queued — needs demo order-status read + ESPN/NBA finals join (Actions egress)** |
+| S24 | Decide AGREEMENT-as-hard-gate vs Low-tier mitigation in a pre-registered v3 (all 10 current DB trades failed AGREEMENT) | Entry disagreement 0.167–0.522 on every BET | **Queued — pre-registration required, do not edit frozen specs** |
+| S25 | Exclude series-initialization ticks (from_price=$0.00) from ≥$0.10 jump detection/news attribution | Top jumps in price_moves are 0.00→0.995 artifacts with NO_NEWS_FOUND | **Queued — price_tracker owner** |
