@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-26T22:23:20.031115+00:00",
+  "recorded_at_utc": "2026-12-28T00:30:16.029382+00:00",
   "stages": {
     "schedule": {
       "ok": false,
@@ -9,7 +9,7 @@
       "KXNBAGAME": 70,
       "KXN_MESSAGESAMPLE": 0,
       "KXNBA": 30,
-      "KXNFLGAME": 64
+      "KXNFLGAME": 48
     }
   }
 }

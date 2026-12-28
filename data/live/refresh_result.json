@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-26T22:23:19.983502+00:00",
+  "recorded_at_utc": "2026-12-28T00:30:15.976806+00:00",
   "schedule_error": "HTTP Error 403: Forbidden",
   "injuries_file": "injury-report.2026-12-26_05_15PM.fe66fdb941803b37.pdf",
   "revision_label": "2026-12-26_05_15PM",
@@ -9,8 +9,9 @@
   "official_finals_rows": 0,
   "finals_added": 0,
   "cdn_ok": false,
-  "espn_finals_rows": 6,
-  "espn_finals_added": 0,
+  "espn_finals_rows": 7,
+  "espn_finals_added": 1,
   "weather_revisions_added": 7,
-  "cdn_error": "HTTP Error 403: Forbidden"
+  "cdn_error": "HTTP Error 403: Forbidden",
+  "injuries": "none_found_today_logged"
 }

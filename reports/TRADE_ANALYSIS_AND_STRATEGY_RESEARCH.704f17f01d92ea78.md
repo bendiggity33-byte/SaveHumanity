@@ -1,12 +1,12 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: `2026-12-26T22:25:00Z`
-- Provenance: `{"enrichment": {"historical_finals": 1, "injury_rows": 107, "markets_seen": 100, "mode": "espn_fallback", "nfl_diag": {"games_built": 10, "markets_seen": 64, "skipped": [{"game": "WSH@MIN", "reason": "no Kalshi demo market matched both teams"}, {"game": "JAX@DAL", "reason": "no Kalshi demo market matched both teams"}], "teams_rated": 32}, "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "prop_diag": {"attached": 3702, "markets_seen": 4806, "modeling": {"errors": [], "gamelogs_fetched": 140, "per_league": {"NBA": {"gamelogs_fetched": 66, "players_matched": 66, "props_modeled": 86, "roster_sizes": [18, 19, 17, 18, 18, 18, 18, 18, 17, 18], "rosters_fetched": 10, "team_ids_missing": [], "teams_requested": 10}, "NFL": {"gamelogs_fetched": 74, "players_matched": 136, "props_modeled": 86, "roster_sizes": [80, 74, 86, 78, 75, 88, 84, 82, 80, 81, 83, 91, 82, 82, 91, 82, 82, 80, 80, 84], "rosters_fetched": 20, "team_ids_missing": [], "teams_requested": 20}}, "players_matched": 202, "prior_season_fetched": 130, "props_modeled": 172, "rosters_fetched": 30, "skipped_injured": 0, "skipped_no_price": 2841, "skipped_protected": 0, "usage_bumped": 0}, "parsed": 4806, "series_counts": {"KXNBA3PT": 374, "KXNBAAST": 285, "KXNBABLK": 65, "KXNBAPRA": 244, "KXNBAPTS": 335, "KXNBAREB": 367, "KXNBASTL": 173, "KXNFLPASSCOMP": 66, "KXNFLPASSTDS": 102, "KXNFLPASSYDS": 213, "KXNFLREC": 902, "KXNFLRECYDS": 1000, "KXNFLRSHATT": 99, "KXNFLRSHYDS": 581}, "unmatched": 1104, "unparsed_sample": []}, "slate_meta": {"games_built": 15, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": [{"game": "WSH@CLE", "reason": "no Kalshi demo market matched both teams"}]}, "teams_rated": 30, "weather_diag": {"built": 28, "forecasts_ok": 7, "markets_seen": 84}, "weather_markets": 28}, "http_status": 200, "retrieved_at": "2026-12-26T22:24:48Z", "sha256": "45da5788e490d146c4c8c3951da4367f68efeab3da0952d4b02c614bc4f4ca82", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
-- Ledger: `{"entries": 2322, "message": "chain intact: 2322 entries", "valid": true}`
+- Generated: `2026-12-28T00:30:47Z`
+- Provenance: `{"enrichment": {"historical_finals": 0, "injury_rows": 117, "markets_seen": 100, "mode": "espn_fallback", "ncaa_diag": {"CFB": {"games_built": 0, "markets_seen": 0, "scoreboard_games": 51, "standings_error": "HTTP Error 404: Not Found", "teams_rated": 0}, "MBB": {"games_built": 0, "markets_seen": 0, "scoreboard_games": 4, "standings_error": "HTTP Error 404: Not Found", "teams_rated": 0}, "WBB": {"games_built": 0, "markets_seen": 0, "scoreboard_games": 2, "standings_error": "HTTP Error 404: Not Found", "teams_rated": 0}}, "nfl_diag": {"games_built": 1, "markets_seen": 48, "scoreboard_games": 16, "skipped": [{"game": "JAX@DAL", "reason": "no Kalshi demo market matched both teams"}], "teams_rated": 32}, "note": "ESPN unofficial (stats.nba.com unreachable from runners). Demo execution stays blocked by G04; projections/paper only.", "prop_diag": {"attached": 200, "markets_seen": 3859, "modeling": {"errors": [], "gamelogs_fetched": 8, "per_league": {"NFL": {"gamelogs_fetched": 8, "players_matched": 8, "props_modeled": 4, "roster_sizes": [91, 86], "rosters_fetched": 2, "team_ids_missing": [], "teams_requested": 2}}, "players_matched": 8, "prior_season_fetched": 8, "props_modeled": 4, "rosters_fetched": 2, "skipped_injured": 0, "skipped_no_price": 196, "skipped_protected": 0, "usage_bumped": 0}, "parsed": 3859, "series_counts": {"KXNBA3PT": 522, "KXNBAAST": 393, "KXNBABLK": 82, "KXNBAPRA": 358, "KXNBAPTS": 522, "KXNBAREB": 557, "KXNBASTL": 263, "KXNFLPASSCOMP": 19, "KXNFLPASSTDS": 39, "KXNFLPASSYDS": 78, "KXNFLREC": 282, "KXNFLRECYDS": 494, "KXNFLRSHATT": 33, "KXNFLRSHYDS": 217}, "unmatched": 3659, "unparsed_sample": []}, "slate_meta": {"games_built": 13, "note": "schedule_dates left empty in live slate (rest computed downstream only when schedule history supplied); player props require per-market parsing and are added only via matched Kalshi prop markets (not invented).", "skipped": []}, "teams_rated": 30, "weather_diag": {"built": 28, "forecasts_ok": 7, "markets_seen": 84}, "weather_markets": 28}, "http_status": 200, "retrieved_at": "2026-12-28T00:30:38Z", "sha256": "9b14211232b7ebf408af1b38c4b848ec5f4e01798a13666c389157d965d483f3", "source_class": "UNOFFICIAL_FLAGGED_ESPN", "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"}`
+- Ledger: `{"entries": 2368, "message": "chain intact: 2368 entries", "valid": true}`
 - Mode note: trades are labelled PAPER / DEMO_API / MOCK in every row. Paper fills assume the quoted price; they are not evidence of executable edge.
 
 ## 1. Executive summary
-- Decisions recorded: 2267 (0 placed, 2267 rejected/considered).
+- Decisions recorded: 2313 (0 placed, 2313 rejected/considered).
 - Settled trades: 0; total realised PnL (gross of fees): $0.00.
 - Walk-forward backtest: n=None, model log-loss None, market log-loss None, beats market: None, gross ROI None.
 
@@ -14,7 +14,7 @@
 _No rows._
 
 ### Suggestions generated this cycle (see docs/SUGGESTIONS_AND_CHANGES.md)
-- **SUG-2026-12-26-NONE** [NO_CHANGE] ALL: No thresholds crossed this cycle. Expected: Keep collecting settlements. Test: Next cycle after new settlements arrive.
+- **SUG-2026-12-28-NONE** [NO_CHANGE] ALL: No thresholds crossed this cycle. Expected: Keep collecting settlements. Test: Next cycle after new settlements arrive.
 
 ## 3. Ranking — best performing event types
 _No rows._
@@ -47630,3517 +47630,979 @@ _No rows._
 | G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
 | G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
 
+### Decision #2268 — NBA|2026-12-29|NO@TOR [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28NOPTOR-TOR`
+- Selection: Toronto Raptors (YES) | Model prob: 0.6551 | Market price (USD): 0.63 | Edge: 0.0251 | EV/contract: 0.0251
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.713 B=0.650 disagreement=0.063 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.641; market-anchored blended=0.655; side price $0.63; edge +0.025. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 6.8% -> half-Kelly x confidence x0.56 (MEDIUM_HIGH) = 1.90 raw units -> capped/rounded 1.75 units = 27 contracts at $0.63 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.0251 | 0.04 | edge +0.025 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.063205 | 0.12 | estimator disagreement 0.063 vs max 0.120 |
+| G03_SAMPLE | PASS | 31 | 15 | sample 31 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 533.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=533.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2269 — NBA|2026-12-29|CLE@BOS [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28CLEBOS-CLE`
+- Selection: Cleveland Cavaliers (NO) | Model prob: 0.5217 | Market price (USD): 0.83 | Edge: -0.3083 | EV/contract: -0.3083
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.860 B=0.743 disagreement=0.118 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.726; market-anchored blended=0.478; side price $0.83; edge -0.308. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.308316 | 0.04 | edge -0.308 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.117746 | 0.12 | estimator disagreement 0.118 vs max 0.120 |
+| G03_SAMPLE | PASS | 31 | 15 | sample 31 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.01999999999999999, 'volume': 869.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.01999999999999999 volume=869.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2270 — NBA|2026-12-29|GS@PHX [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC28GSWPHX-PHX`
+- Selection: Phoenix Suns (YES) | Model prob: 0.6316 | Market price (USD): 0.7 | Edge: -0.0684 | EV/contract: -0.0684
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.552 B=0.567 disagreement=0.015 (HIGH_AGREEMENT); MonteCarlo home WP=0.561; market-anchored blended=0.632; side price $0.70; edge -0.068. no positive edge / invalid inputs — zero size Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.068396 | 0.04 | edge -0.068 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.0149 | 0.12 | estimator disagreement 0.015 vs max 0.120 |
+| G03_SAMPLE | PASS | 31 | 15 | sample 31 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 52.01} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=52.01 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.092 | |z| <= 2.0 | max |luck z| 1.09 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2271 — NBA|2026-12-29|MIN@DEN [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC31DENMIN-MIN`
+- Selection: Minnesota Timberwolves (NO) | Model prob: 0.5096 | Market price (USD): 0.49 | Edge: 0.0196 | EV/contract: 0.0196
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.430 B=0.510 disagreement=0.080 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.501; market-anchored blended=0.490; side price $0.49; edge +0.020. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 3.8% -> half-Kelly x confidence x0.56 (MEDIUM_HIGH) = 1.08 raw units -> capped/rounded 1.00 units = 20 contracts at $0.49 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.019607 | 0.04 | edge +0.020 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.079614 | 0.12 | estimator disagreement 0.080 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | FAIL | {'spread': 0.030000000000000027, 'volume': 34.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.030000000000000027 volume=34.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.462 | |z| <= 2.0 | max |luck z| 1.46 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2272 — NBA|2026-12-30|CHI@ATL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29CHIATL-CHI`
+- Selection: Atlanta Hawks (YES) | Model prob: 0.5062 | Market price (USD): 0.32 | Edge: 0.1862 | EV/contract: 0.1862
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.737 B=0.666 disagreement=0.071 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.651; market-anchored blended=0.506; side price $0.32; edge +0.186. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 27.4% -> half-Kelly x confidence x0.56 (MEDIUM_HIGH) = 7.67 raw units -> capped/rounded 3.00 units = 93 contracts at $0.32 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.186162 | 0.04 | edge +0.186 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.071305 | 0.12 | estimator disagreement 0.071 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 890.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=890.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2273 — NBA|2026-12-30|ORL@CHA [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29ORLCHA-ORL`
+- Selection: Orlando Magic (NO) | Model prob: 0.5155 | Market price (USD): 0.52 | Edge: -0.0045 | EV/contract: -0.0045
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.457 B=0.522 disagreement=0.065 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.520; market-anchored blended=0.485; side price $0.52; edge -0.005. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.004532 | 0.04 | edge -0.005 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.065276 | 0.12 | estimator disagreement 0.065 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 186.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=186.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2274 — NBA|2026-12-30|LAC@IND [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29LACIND-LAC`
+- Selection: Indiana Pacers (YES) | Model prob: 0.5005 | Market price (USD): 0.25 | Edge: 0.2505 | EV/contract: 0.2505
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.811 B=0.715 disagreement=0.097 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.675; market-anchored blended=0.500; side price $0.25; edge +0.250. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 33.4% -> half-Kelly x confidence x0.42 (MEDIUM) = 7.01 raw units -> capped/rounded 3.00 units = 120 contracts at $0.25 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.250493 | 0.04 | edge +0.250 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.096532 | 0.12 | estimator disagreement 0.097 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 104.94} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=104.94 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2275 — NBA|2026-12-30|MIA@DAL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29MIADAL-MIA`
+- Selection: Dallas Mavericks (YES) | Model prob: 0.5466 | Market price (USD): 0.46 | Edge: 0.0866 | EV/contract: 0.0866
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.652 B=0.623 disagreement=0.029 (HIGH_AGREEMENT); MonteCarlo home WP=0.617; market-anchored blended=0.547; side price $0.46; edge +0.087. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 16.0% -> half-Kelly x confidence x0.7 (HIGH) = 5.61 raw units -> capped/rounded 3.00 units = 65 contracts at $0.46 Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.086551 | 0.04 | edge +0.087 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.029158 | 0.12 | estimator disagreement 0.029 vs max 0.120 |
+| G03_SAMPLE | PASS | 30 | 15 | sample 30 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.019999999999999962, 'volume': 80.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.019999999999999962 volume=80.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2276 — NBA|2026-12-30|SA@MEM [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29SASMEM-SAS`
+- Selection: Memphis Grizzlies (YES) | Model prob: 0.5446 | Market price (USD): 0.56 | Edge: -0.0154 | EV/contract: -0.0154
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.510 B=0.546 disagreement=0.036 (HIGH_AGREEMENT); MonteCarlo home WP=0.543; market-anchored blended=0.545; side price $0.56; edge -0.015. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.015432 | 0.04 | edge -0.015 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.036096 | 0.12 | estimator disagreement 0.036 vs max 0.120 |
+| G03_SAMPLE | PASS | 33 | 15 | sample 33 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.019999999999999907, 'volume': 77.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.019999999999999907 volume=77.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2277 — NBA|2026-12-30|MIL@OKC [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29MILOKC-OKC`
+- Selection: Oklahoma City Thunder (YES) | Model prob: 0.7979 | Market price (USD): 0.77 | Edge: 0.0279 | EV/contract: 0.0279
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.889 B=0.765 disagreement=0.124 (LOW_AGREEMENT_CONTESTED); MonteCarlo home WP=0.730; market-anchored blended=0.798; side price $0.77; edge +0.028. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 12.1% -> half-Kelly x confidence x0.245 (LOW) = 1.49 raw units -> capped/rounded 1.25 units = 16 contracts at $0.77 Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.027914 | 0.04 | edge +0.028 vs floor +0.040 |
+| G02_AGREEMENT | FAIL | 0.123738 | 0.12 | estimator disagreement 0.124 vs max 0.120 |
+| G03_SAMPLE | PASS | 32 | 15 | sample 32 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.020000000000000018, 'volume': 79.94} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.020000000000000018 volume=79.94 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | FAIL | 2.158 | |z| <= 2.0 | max |luck z| 2.16 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2278 — NBA|2026-12-30|BKN@POR [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29BKNPOR-POR`
+- Selection: Portland Trail Blazers (YES) | Model prob: 0.6963 | Market price (USD): 0.68 | Edge: 0.0163 | EV/contract: 0.0163
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.747 B=0.680 disagreement=0.068 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.672; market-anchored blended=0.696; side price $0.68; edge +0.016. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 5.1% -> half-Kelly x confidence x0.56 (MEDIUM_HIGH) = 1.43 raw units -> capped/rounded 1.25 units = 18 contracts at $0.68 Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.016342 | 0.04 | edge +0.016 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.067592 | 0.12 | estimator disagreement 0.068 vs max 0.120 |
+| G03_SAMPLE | PASS | 31 | 15 | sample 31 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.039999999999999925, 'volume': 149.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.039999999999999925 volume=149.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2279 — NBA|2026-12-30|PHI@SAC [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29PHISAC-SAC`
+- Selection: Philadelphia 76ers (NO) | Model prob: 0.6963 | Market price (USD): 0.75 | Edge: -0.0537 | EV/contract: -0.0537
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.282 B=0.438 disagreement=0.157 (LOW_AGREEMENT_CONTESTED); MonteCarlo home WP=0.451; market-anchored blended=0.304; side price $0.75; edge -0.054. no positive edge / invalid inputs — zero size Gate verdict: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.053739 | 0.04 | edge -0.054 vs floor +0.040 |
+| G02_AGREEMENT | FAIL | 0.156741 | 0.12 | estimator disagreement 0.157 vs max 0.120 |
+| G03_SAMPLE | PASS | 29 | 15 | sample 29 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'volume': 101.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.010000000000000009 volume=101.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.624 | |z| <= 2.0 | max |luck z| 1.62 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2280 — NBA|2026-12-30|HOU@LAL [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NBA/sports | Ticker: `KXNBAGAME-26DEC29HOULAL-LAL`
+- Selection: Houston Rockets (NO) | Model prob: 0.573 | Market price (USD): 0.63 | Edge: -0.057 | EV/contract: -0.057
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.450 B=0.523 disagreement=0.073 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.525; market-anchored blended=0.427; side price $0.63; edge -0.057. no positive edge / invalid inputs — zero size Gate verdict: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.8 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.056957 | 0.04 | edge -0.057 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.072961 | 0.12 | estimator disagreement 0.073 vs max 0.120 |
+| G03_SAMPLE | PASS | 31 | 15 | sample 31 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.030000000000000027, 'volume': 124.0} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.030000000000000027 volume=124.0 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | PASS | 1.624 | |z| <= 2.0 | max |luck z| 1.62 (refuse to lean on a team outside the noise band) |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2281 — NFL|2026-12-29|NYG@DET [CONSIDERED_NO_TRADE]
+- Strategy `STRAT-FULLGAME-SIM` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC28NYGDET-NYG`
+- Selection: New York Giants (NO) | Model prob: 0.5207 | Market price (USD): 0.73 | Edge: -0.2093 | EV/contract: -0.2093
+- Gates: 5/10 passed (0.5); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Estimators: A=0.742 B=0.656 disagreement=0.086 (MEDIUM_AGREEMENT); MonteCarlo home WP=0.622; market-anchored blended=0.479; side price $0.73; edge -0.209. no positive edge / invalid inputs — zero size Gate verdict: 5/10 gates passed (50%); required >=75% with no hard fail — NOT ALLOWED. Home edge 2.1 pts PINNED to measured home-win rate 0.5 (n=0). NOT PLACED: G04_FRESHNESS/provenance not PASS
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.209333 | 0.04 | edge -0.209 vs floor +0.040 |
+| G02_AGREEMENT | PASS | 0.086483 | 0.12 | estimator disagreement 0.086 vs max 0.120 |
+| G03_SAMPLE | FAIL | 13 | 15 | sample 13 vs floor 15 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.019999999999999962, 'volume': 88198.74} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.019999999999999962 volume=88198.74 |
+| G06_INJURY | PASS | 0.0 | 0.35 | injury uncertainty 0.00 vs max 0.35 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2282 — NFL|2026-12-29|NYG@DET|Jahmyr Gibbs|rushing yards>89.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC28NYGDET-NYG`
+- Selection: Jahmyr Gibbs OVER 89.5 rushing yards | Model prob: 0.6699 | Market price (USD): 0.12 | Edge: 0.5499 | EV/contract: 0.5499
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=113.1 sd=53.6 P(over)=0.670 (MC 0.675); empirical 9/10 flag=False (hit rate 70%); market $0.12; edge +0.550. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 62.5% -> half-Kelly x confidence x1.0 (HIGH) = 31.24 raw units -> capped/rounded 3.00 units = 250 contracts at $0.12 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.5499 | 0.05 | edge +0.550 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.0051 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 88198.74} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=88198.74 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2283 — NFL|2026-12-29|NYG@DET|Malik Nabers|receiving yards>24.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC28NYGDET-NYG`
+- Selection: Malik Nabers OVER 24.5 receiving yards | Model prob: 0.8684 | Market price (USD): 0.23 | Edge: 0.6384 | EV/contract: 0.6384
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=72.2 sd=42.6 P(over)=0.868 (MC 0.868); empirical 9/10 flag=True (hit rate 100%); market $0.23; edge +0.638. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 82.9% -> half-Kelly x confidence x1.0 (HIGH) = 41.46 raw units -> capped/rounded 3.00 units = 130 contracts at $0.23 Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.63841 | 0.05 | edge +0.638 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.00091 | 0.15 | estimator disagreement 0.001 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 88198.74} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=88198.74 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2284 — NFL|2026-12-29|NYG@DET|Jared Goff|passing yards>374.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC28NYGDET-NYG`
+- Selection: Jared Goff OVER 374.5 passing yards | Model prob: 0.0335 | Market price (USD): 0.11 | Edge: -0.0765 | EV/contract: -0.0765
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=267.1 sd=58.6 P(over)=0.034 (MC 0.029); empirical 9/10 flag=False (hit rate 0%); market $0.11; edge -0.076. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.076481 | 0.05 | edge -0.076 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.005019 | 0.15 | estimator disagreement 0.005 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 88198.74} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=88198.74 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2285 — NFL|2026-12-29|NYG@DET|Isaiah Likely|receiving yards>129.5 [REJECTED]
+- Strategy `STRAT-PROP-9OF10` | League/category: NFL/sports | Ticker: `KXNFLGAME-26DEC28NYGDET-NYG`
+- Selection: Isaiah Likely OVER 129.5 receiving yards | Model prob: 0.025 | Market price (USD): 0.07 | Edge: -0.045 | EV/contract: -0.045
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Prop projection mean=55.9 sd=37.5 P(over)=0.025 (MC 0.022); empirical 9/10 flag=False (hit rate 0%); market $0.07; edge -0.045. no positive edge / invalid inputs — zero size Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED.
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.044987 | 0.05 | edge -0.045 vs floor +0.050 |
+| G02_AGREEMENT | PASS | 0.003263 | 0.15 | estimator disagreement 0.003 vs max 0.150 |
+| G03_SAMPLE | PASS | 40 | 10 | sample 40 vs floor 10 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 88198.74} | {'max_spread': 0.08, 'min_volume': 20} | spread=0.04 volume=88198.74 |
+| G06_INJURY | PASS | 0.0 | 0.25 | injury uncertainty 0.00 vs max 0.25 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 2.0 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 2.5 | unadjusted rest/travel disadvantage +0.00 pts vs max 2.50 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2286 — KXHIGHNY-26DEC28-T55 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC28-T55`
+- Selection: YES above 55.0F (KXHIGHNY) | Model prob: 0.0098 | Market price (USD): 0.01 | Edge: -0.0002 | EV/contract: -0.0002
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 55.0F (sd 3.0F) -> P(YES)=0.010; market $0.01; edge -0.000. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no edge
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.000185 | 0.06 | edge -0.000 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2287 — KXHIGHNY-26DEC28-T48 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC28-T48`
+- Selection: YES above 48.0F (KXHIGHNY) | Model prob: 0.5 | Market price (USD): 0.5 | Edge: 0.0 | EV/contract: 0.0
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 48.0F (sd 3.0F) -> P(YES)=0.500; market $0.50; edge +0.000. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no edge
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.0 | 0.06 | edge +0.000 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2288 — KXHIGHNY-26DEC27-T53 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC27-T53`
+- Selection: YES above 53.0F (KXHIGHNY) | Model prob: 0.0478 | Market price (USD): 0.0 | Edge: 0.0478 | EV/contract: 0.0478
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 53.0F (sd 3.0F) -> P(YES)=0.048; market $0.00; edge +0.048. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.04779 | 0.06 | edge +0.048 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2289 — KXHIGHNY-26DEC27-T46 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHNY-26DEC27-T46`
+- Selection: YES above 46.0F (KXHIGHNY) | Model prob: 0.7475 | Market price (USD): 0.05 | Edge: 0.6975 | EV/contract: 0.6975
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 46.0F (sd 3.0F) -> P(YES)=0.748; market $0.05; edge +0.698. Station/source must be confirmed in live market rules (New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 73.4% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 13.22 raw units -> capped/rounded 3.00 units = 600 contracts at $0.05
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.697507 | 0.06 | edge +0.698 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2290 — KXHIGHCHI-26DEC28-T48 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC28-T48`
+- Selection: YES above 48.0F (KXHIGHCHI) | Model prob: 0.0228 | Market price (USD): 0.01 | Edge: 0.0128 | EV/contract: 0.0128
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 42.0F vs strike 48.0F (sd 3.0F) -> P(YES)=0.023; market $0.01; edge +0.013. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 1.3% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 0.23 raw units -> capped/rounded 0.00 units = 0 contracts at $0.01
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.01275 | 0.06 | edge +0.013 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2291 — KXHIGHCHI-26DEC28-T41 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC28-T41`
+- Selection: YES above 41.0F (KXHIGHCHI) | Model prob: 0.6306 | Market price (USD): 0.22 | Edge: 0.4106 | EV/contract: 0.4106
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 42.0F vs strike 41.0F (sd 3.0F) -> P(YES)=0.631; market $0.22; edge +0.411. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 52.6% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 9.47 raw units -> capped/rounded 3.00 units = 136 contracts at $0.22
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.410559 | 0.06 | edge +0.411 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2292 — KXHIGHCHI-26DEC27-T49 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC27-T49`
+- Selection: YES above 49.0F (KXHIGHCHI) | Model prob: 0.0098 | Market price (USD): 0.0 | Edge: 0.0098 | EV/contract: 0.0098
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 42.0F vs strike 49.0F (sd 3.0F) -> P(YES)=0.010; market $0.00; edge +0.010. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.009815 | 0.06 | edge +0.010 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2293 — KXHIGHCHI-26DEC27-T42 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHCHI-26DEC27-T42`
+- Selection: YES above 42.0F (KXHIGHCHI) | Model prob: 0.5 | Market price (USD): 0.17 | Edge: 0.33 | EV/contract: 0.33
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 42.0F vs strike 42.0F (sd 3.0F) -> P(YES)=0.500; market $0.17; edge +0.330. Station/source must be confirmed in live market rules (Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 39.8% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 7.16 raw units -> capped/rounded 3.00 units = 176 contracts at $0.17
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.33 | 0.06 | edge +0.330 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2294 — KXHIGHLAX-26DEC28-T75 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC28-T75`
+- Selection: YES above 75.0F (KXHIGHLAX) | Model prob: 0.3694 | Market price (USD): 0.0 | Edge: 0.3694 | EV/contract: 0.3694
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 74.0F vs strike 75.0F (sd 3.0F) -> P(YES)=0.369; market $0.00; edge +0.369. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.369441 | 0.06 | edge +0.369 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2295 — KXHIGHLAX-26DEC28-T68 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC28-T68`
+- Selection: YES above 68.0F (KXHIGHLAX) | Model prob: 0.9772 | Market price (USD): 0.1 | Edge: 0.8772 | EV/contract: 0.8772
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 74.0F vs strike 68.0F (sd 3.0F) -> P(YES)=0.977; market $0.10; edge +0.877. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 97.5% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 17.54 raw units -> capped/rounded 3.00 units = 300 contracts at $0.10
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.87725 | 0.06 | edge +0.877 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2296 — KXHIGHLAX-26DEC27-T78 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC27-T78`
+- Selection: YES above 78.0F (KXHIGHLAX) | Model prob: 0.0912 | Market price (USD): 0.0 | Edge: 0.0912 | EV/contract: 0.0912
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 74.0F vs strike 78.0F (sd 3.0F) -> P(YES)=0.091; market $0.00; edge +0.091. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.091211 | 0.06 | edge +0.091 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2297 — KXHIGHLAX-26DEC27-T71 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHLAX-26DEC27-T71`
+- Selection: YES above 71.0F (KXHIGHLAX) | Model prob: 0.8413 | Market price (USD): 0.0 | Edge: 0.8413 | EV/contract: 0.8413
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 74.0F vs strike 71.0F (sd 3.0F) -> P(YES)=0.841; market $0.00; edge +0.841. Station/source must be confirmed in live market rules (Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.841345 | 0.06 | edge +0.841 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2298 — KXHIGHAUS-26DEC28-T69 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC28-T69`
+- Selection: YES above 69.0F (KXHIGHAUS) | Model prob: 0.0478 | Market price (USD): 0.02 | Edge: 0.0278 | EV/contract: 0.0278
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 64.0F vs strike 69.0F (sd 3.0F) -> P(YES)=0.048; market $0.02; edge +0.028. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 2.8% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 0.51 raw units -> capped/rounded 0.50 units = 250 contracts at $0.02
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.02779 | 0.06 | edge +0.028 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2299 — KXHIGHAUS-26DEC28-T62 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC28-T62`
+- Selection: YES above 62.0F (KXHIGHAUS) | Model prob: 0.7475 | Market price (USD): 0.0 | Edge: 0.7475 | EV/contract: 0.7475
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 64.0F vs strike 62.0F (sd 3.0F) -> P(YES)=0.748; market $0.00; edge +0.748. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.747507 | 0.06 | edge +0.748 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2300 — KXHIGHAUS-26DEC27-T68 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC27-T68`
+- Selection: YES above 68.0F (KXHIGHAUS) | Model prob: 0.0912 | Market price (USD): 0.0 | Edge: 0.0912 | EV/contract: 0.0912
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 64.0F vs strike 68.0F (sd 3.0F) -> P(YES)=0.091; market $0.00; edge +0.091. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.091211 | 0.06 | edge +0.091 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2301 — KXHIGHAUS-26DEC27-T61 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHAUS-26DEC27-T61`
+- Selection: YES above 61.0F (KXHIGHAUS) | Model prob: 0.8413 | Market price (USD): 0.0 | Edge: 0.8413 | EV/contract: 0.8413
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 64.0F vs strike 61.0F (sd 3.0F) -> P(YES)=0.841; market $0.00; edge +0.841. Station/source must be confirmed in live market rules (Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.841345 | 0.06 | edge +0.841 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2302 — KXHIGHDEN-26DEC28-T52 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC28-T52`
+- Selection: YES above 52.0F (KXHIGHDEN) | Model prob: 0.0912 | Market price (USD): 0.07 | Edge: 0.0212 | EV/contract: 0.0212
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 52.0F (sd 3.0F) -> P(YES)=0.091; market $0.07; edge +0.021. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 2.3% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 0.41 raw units -> capped/rounded 0.25 units = 35 contracts at $0.07
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.021211 | 0.06 | edge +0.021 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2303 — KXHIGHDEN-26DEC28-T45 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC28-T45`
+- Selection: YES above 45.0F (KXHIGHDEN) | Model prob: 0.8413 | Market price (USD): 0.0 | Edge: 0.8413 | EV/contract: 0.8413
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 45.0F (sd 3.0F) -> P(YES)=0.841; market $0.00; edge +0.841. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.841345 | 0.06 | edge +0.841 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2304 — KXHIGHDEN-26DEC27-T54 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC27-T54`
+- Selection: YES above 54.0F (KXHIGHDEN) | Model prob: 0.0228 | Market price (USD): 0.11 | Edge: -0.0872 | EV/contract: -0.0872
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 54.0F (sd 3.0F) -> P(YES)=0.023; market $0.11; edge -0.087. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no edge
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.08725 | 0.06 | edge -0.087 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2305 — KXHIGHDEN-26DEC27-T47 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHDEN-26DEC27-T47`
+- Selection: YES above 47.0F (KXHIGHDEN) | Model prob: 0.6306 | Market price (USD): 0.0 | Edge: 0.6306 | EV/contract: 0.6306
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 48.0F vs strike 47.0F (sd 3.0F) -> P(YES)=0.631; market $0.00; edge +0.631. Station/source must be confirmed in live market rules (Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.630559 | 0.06 | edge +0.631 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2306 — KXHIGHPHIL-26DEC28-T54 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC28-T54`
+- Selection: YES above 54.0F (KXHIGHPHIL) | Model prob: 0.0098 | Market price (USD): 0.4 | Edge: -0.3902 | EV/contract: -0.3902
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 47.0F vs strike 54.0F (sd 3.0F) -> P(YES)=0.010; market $0.40; edge -0.390. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no edge
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | -0.390185 | 0.06 | edge -0.390 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2307 — KXHIGHPHIL-26DEC28-T47 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC28-T47`
+- Selection: YES above 47.0F (KXHIGHPHIL) | Model prob: 0.5 | Market price (USD): 0.1 | Edge: 0.4 | EV/contract: 0.4
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 47.0F vs strike 47.0F (sd 3.0F) -> P(YES)=0.500; market $0.10; edge +0.400. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 44.4% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 8.00 raw units -> capped/rounded 3.00 units = 300 contracts at $0.10
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.4 | 0.06 | edge +0.400 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2308 — KXHIGHPHIL-26DEC27-T53 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC27-T53`
+- Selection: YES above 53.0F (KXHIGHPHIL) | Model prob: 0.0228 | Market price (USD): 0.0 | Edge: 0.0228 | EV/contract: 0.0228
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 47.0F vs strike 53.0F (sd 3.0F) -> P(YES)=0.023; market $0.00; edge +0.023. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.02275 | 0.06 | edge +0.023 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2309 — KXHIGHPHIL-26DEC27-T46 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHPHIL-26DEC27-T46`
+- Selection: YES above 46.0F (KXHIGHPHIL) | Model prob: 0.6306 | Market price (USD): 0.0 | Edge: 0.6306 | EV/contract: 0.6306
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 47.0F vs strike 46.0F (sd 3.0F) -> P(YES)=0.631; market $0.00; edge +0.631. Station/source must be confirmed in live market rules (Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.630559 | 0.06 | edge +0.631 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2310 — KXHIGHMIA-26DEC28-T76 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC28-T76`
+- Selection: YES above 76.0F (KXHIGHMIA) | Model prob: 0.1587 | Market price (USD): 0.01 | Edge: 0.1487 | EV/contract: 0.1487
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 76.0F (sd 3.0F) -> P(YES)=0.159; market $0.01; edge +0.149. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 15.0% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 2.70 raw units -> capped/rounded 2.50 units = 2500 contracts at $0.01
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.148655 | 0.06 | edge +0.149 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2311 — KXHIGHMIA-26DEC28-T69 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC28-T69`
+- Selection: YES above 69.0F (KXHIGHMIA) | Model prob: 0.9088 | Market price (USD): 0.03 | Edge: 0.8788 | EV/contract: 0.8788
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 69.0F (sd 3.0F) -> P(YES)=0.909; market $0.03; edge +0.879. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. 1-unit system: unit=$10.00 (1% of bankroll); full Kelly 90.6% -> half-Kelly x confidence x0.36 (MEDIUM_HIGH) = 16.31 raw units -> capped/rounded 3.00 units = 1000 contracts at $0.03
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.878789 | 0.06 | edge +0.879 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2312 — KXHIGHMIA-26DEC27-T83 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC27-T83`
+- Selection: YES above 83.0F (KXHIGHMIA) | Model prob: 0.0004 | Market price (USD): 0.0 | Edge: 0.0004 | EV/contract: 0.0004
+- Gates: 6/10 passed (0.6); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 83.0F (sd 3.0F) -> P(YES)=0.000; market $0.00; edge +0.000. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 6/10: 6/10 gates passed (60%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | FAIL | 0.000429 | 0.06 | edge +0.000 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
+### Decision #2313 — KXHIGHMIA-26DEC27-T76 [REJECTED]
+- Strategy `STRAT-WEATHER-REV` | League/category: None/weather | Ticker: `KXHIGHMIA-26DEC27-T76`
+- Selection: YES above 76.0F (KXHIGHMIA) | Model prob: 0.1587 | Market price (USD): 0.0 | Edge: 0.1587 | EV/contract: 0.1587
+- Gates: 7/10 passed (0.7); required >=75% with no hard fail. Hard failures: G04_FRESHNESS/provenance not PASS
+- Sizing (1-unit system): 0.0 units, 0.0 contracts, unit $10.0
+- Reasoning: Forecast high 73.0F vs strike 76.0F (sd 3.0F) -> P(YES)=0.159; market $0.00; edge +0.159. Station/source must be confirmed in live market rules (Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules). Gates 7/10: 7/10 gates passed (70%); required >=75% with no hard fail — NOT ALLOWED. no positive edge / invalid inputs — zero size
+- Exit/settlement rule: settle only from the official/exchange-named source (see strategy pre-registration); exit before settlement only via a new gated decision recorded here.
+
+| Gate | Status | Value | Threshold | Reasoning |
+|---|---|---|---|---|
+| G01_EDGE | PASS | 0.158655 | 0.06 | edge +0.159 vs floor +0.060 |
+| G02_AGREEMENT | PASS | 0.08 | 0.15 | estimator disagreement 0.080 vs max 0.150 |
+| G03_SAMPLE | PASS | 12 | 8 | sample 12 vs floor 8 |
+| G04_FRESHNESS | FAIL | {'fresh': True, 'provenance_ok': False} | {'fresh': True, 'provenance_ok': True} | STALE or UNVERIFIED inputs — hard block |
+| G05_LIQUIDITY | PASS | {'spread': 0.04, 'volume': 800} | {'max_spread': 0.06, 'min_volume': 50} | spread=0.04 volume=800 |
+| G06_INJURY | PASS | 0.0 | 0.0 | injury uncertainty 0.00 vs max 0.00 (0=priced in) |
+| G07_OOS_SKILL | UNKNOWN | None | strategy < market | no out-of-sample history yet (pre-first-bet); treated as UNKNOWN |
+| G08_LUCK_BAND | UNKNOWN | None | |z| <= 99 | no luck z available |
+| G09_REST_TRAVEL | PASS | 0.0 | 99 | unadjusted rest/travel disadvantage +0.00 pts vs max 99.00 |
+| G10_RISK_STALE | PASS | {'exposure': 0.0} | within caps | exposure within cap and no unmodelled stale line |
+
 ## 6. Daily parlays (9-of-10 legs; measured-rho price vs naive product)
-- Event `NBA|2026-12-26|CHA@ATL`: legs=4, naive fair 0.6201 vs measured-rho copula fair 0.6269 (rho=0.0, uplift x1.011). Legs: Corey Kispert > 0.5, Nickeil Alexander-Walker > 14.5, Nickeil Alexander-Walker > 1.5, Kingston Flemings > 1.5
-- Event `NFL|2026-12-26|CIN@IND`: legs=1, naive fair 0.9192 vs measured-rho copula fair 0.9197 (rho=0.0, uplift x1.001). Legs: Jonathan Taylor > 1.5
 - Event `NFL|2026-12-29|NYG@DET`: legs=1, naive fair 0.8684 vs measured-rho copula fair 0.8724 (rho=0.0, uplift x1.005). Legs: Malik Nabers > 24.5
 
 ## 7. Today's player props — every listed market (price USD + retrieval time)
-- 3702 Kalshi NBA prop listings matched to today's slate games, retrieved 2026-12-26T22:25:00Z. UNPRICED: per-player season/career stat inputs are not yet wired into the live slate (limitation L17), so no model probability is shown — prices below are the market's own YES price at retrieval.
+- 200 Kalshi NBA prop listings matched to today's slate games, retrieved 2026-12-28T00:30:47Z. UNPRICED: per-player season/career stat inputs are not yet wired into the live slate (limitation L17), so no model probability is shown — prices below are the market's own YES price at retrieval.
 | Game | Ticker | Player (jersey, team) | Stat | Line (YES if >=) | YES price USD |
 |---|---|---|---|---|---|
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-1 | BMILLER (#24, CHA) | threes | 1+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | threes | 2+ | $0.52 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-3 | BMILLER (#24, CHA) | threes | 3+ | $0.17 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | threes | 4+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-5 | BMILLER (#24, CHA) | threes | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | threes | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-1 | CANDERSON (#5, CHA) | threes | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | threes | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-3 | CANDERSON (#5, CHA) | threes | 3+ | $0.22 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | threes | 4+ | $0.04 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-5 | CANDERSON (#5, CHA) | threes | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHACANDERSON5-6 | CANDERSON (#5, CHA) | threes | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-1 | CKISPERT (#24, ATL) | threes | 1+ | $0.31 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | threes | 2+ | $0.07 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-3 | CKISPERT (#24, ATL) | threes | 3+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | threes | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLCKISPERT24-5 | CKISPERT (#24, ATL) | threes | 5+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-1 | DDANIELS (#5, ATL) | threes | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-2 | DDANIELS (#5, ATL) | threes | 2+ | $0.11 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-3 | DDANIELS (#5, ATL) | threes | 3+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | threes | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-2 | DSCHRODERPG (#None, CHA) | threes | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-3 | DSCHRODERPG (#None, CHA) | threes | 3+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | threes | 4+ | $0.22 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHADSCHRODERPG-5 | DSCHRODERPG (#None, CHA) | threes | 5+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-1 | GWILLIAMS (#2, CHA) | threes | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | threes | 2+ | $0.22 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-3 | GWILLIAMS (#2, CHA) | threes | 3+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-4 | GWILLIAMS (#2, CHA) | threes | 4+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHAGWILLIAMS2-5 | GWILLIAMS (#2, CHA) | threes | 5+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-1 | KFLEMINGS (#4, ATL) | threes | 1+ | $0.16 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | threes | 2+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-3 | KFLEMINGS (#4, ATL) | threes | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | threes | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-3 | LDORT (#0, ATL) | threes | 3+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | threes | 4+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLLDORT0-5 | LDORT (#0, ATL) | threes | 5+ | $0.36 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | threes | 2+ | $0.45 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-3 | NALEXANDERWALKER (#7, ATL) | threes | 3+ | $0.17 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | threes | 4+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-5 | NALEXANDERWALKER (#7, ATL) | threes | 5+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | threes | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-1 | NREID (#0, CHA) | threes | 1+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | threes | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-3 | NREID (#0, CHA) | threes | 3+ | $0.24 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | threes | 4+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-CHANREID0-5 | NREID (#0, CHA) | threes | 5+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | threes | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | threes | 3+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | threes | 4+ | $0.38 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLOOKONGWU17-5 | OOKONGWU (#17, ATL) | threes | 5+ | $0.09 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-1 | ZEJIOFOR (#20, ATL) | threes | 1+ | $0.06 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | threes | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-3 | ZEJIOFOR (#20, ATL) | threes | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBA3PT-26DEC26CHAATL-ATLZEJIOFOR20-4 | ZEJIOFOR (#20, ATL) | threes | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | assists | 6+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHABMILLER24-8 | BMILLER (#24, CHA) | assists | 8+ | $0.63 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | assists | 2+ | $0.08 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | assists | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-6 | CANDERSON (#5, CHA) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHACANDERSON5-8 | CANDERSON (#5, CHA) | assists | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | assists | 4+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLCKISPERT24-6 | CKISPERT (#24, ATL) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | assists | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-6 | DDANIELS (#5, ATL) | assists | 6+ | $0.38 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-8 | DDANIELS (#5, ATL) | assists | 8+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | assists | 10+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLDDANIELS5-12 | DDANIELS (#5, ATL) | assists | 12+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | assists | 4+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-6 | DSCHRODERPG (#None, CHA) | assists | 6+ | $0.27 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHADSCHRODERPG-8 | DSCHRODERPG (#None, CHA) | assists | 8+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-8 | KFLEMINGS (#4, ATL) | assists | 8+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | assists | 10+ | $0.37 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLKFLEMINGS4-12 | KFLEMINGS (#4, ATL) | assists | 12+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | assists | 2+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | assists | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLLDORT0-6 | LDORT (#0, ATL) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | assists | 4+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | assists | 6+ | $0.14 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-4 | NREID (#0, CHA) | assists | 4+ | $0.24 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHANREID0-6 | NREID (#0, CHA) | assists | 6+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-4 | OOKONGWU (#17, ATL) | assists | 4+ | $0.12 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | assists | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-2 | RKALKBRENNER (#11, CHA) | assists | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | assists | 4+ | $0.38 |
-| CHA@ATL 2026-12-26 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | assists | 6+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-1 | OOKONGWU (#17, ATL) | blocks | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | blocks | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | blocks | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-CHARKALKBRENNER11-1 | RKALKBRENNER (#11, CHA) | blocks | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-CHARKALKBRENNER11-2 | RKALKBRENNER (#11, CHA) | blocks | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBABLK-26DEC26CHAATL-CHARKALKBRENNER11-3 | RKALKBRENNER (#11, CHA) | blocks | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHABMILLER24-25 | BMILLER (#24, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHABMILLER24-30 | BMILLER (#24, CHA) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHABMILLER24-35 | BMILLER (#24, CHA) | points+rebounds+assists | 35+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHACANDERSON5-15 | CANDERSON (#5, CHA) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHACANDERSON5-20 | CANDERSON (#5, CHA) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHACANDERSON5-25 | CANDERSON (#5, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLCKISPERT24-15 | CKISPERT (#24, ATL) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLCKISPERT24-20 | CKISPERT (#24, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLCKISPERT24-25 | CKISPERT (#24, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLDDANIELS5-30 | DDANIELS (#5, ATL) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHADSCHRODERPG-25 | DSCHRODERPG (#None, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLKFLEMINGS4-15 | KFLEMINGS (#4, ATL) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLKFLEMINGS4-20 | KFLEMINGS (#4, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLKFLEMINGS4-25 | KFLEMINGS (#4, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLLDORT0-15 | LDORT (#0, ATL) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLLDORT0-20 | LDORT (#0, ATL) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLLDORT0-25 | LDORT (#0, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLNALEXANDERWALKER7-25 | NALEXANDERWALKER (#7, ATL) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLNALEXANDERWALKER7-30 | NALEXANDERWALKER (#7, ATL) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLNALEXANDERWALKER7-35 | NALEXANDERWALKER (#7, ATL) | points+rebounds+assists | 35+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHANREID0-30 | NREID (#0, CHA) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHANREID0-35 | NREID (#0, CHA) | points+rebounds+assists | 35+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-ATLOOKONGWU17-30 | OOKONGWU (#17, ATL) | points+rebounds+assists | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-15 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-20 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPRA-26DEC26CHAATL-CHARKALKBRENNER11-25 | RKALKBRENNER (#11, CHA) | points+rebounds+assists | 25+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-15 | BMILLER (#24, CHA) | points | 15+ | $0.90 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-20 | BMILLER (#24, CHA) | points | 20+ | $0.53 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-25 | BMILLER (#24, CHA) | points | 25+ | $0.14 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-30 | BMILLER (#24, CHA) | points | 30+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHABMILLER24-35 | BMILLER (#24, CHA) | points | 35+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-10 | CANDERSON (#5, CHA) | points | 10+ | $0.16 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-15 | CANDERSON (#5, CHA) | points | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHACANDERSON5-20 | CANDERSON (#5, CHA) | points | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-10 | CKISPERT (#24, ATL) | points | 10+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-15 | CKISPERT (#24, ATL) | points | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLCKISPERT24-20 | CKISPERT (#24, ATL) | points | 20+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-15 | DDANIELS (#5, ATL) | points | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-20 | DDANIELS (#5, ATL) | points | 20+ | $0.72 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLDDANIELS5-25 | DDANIELS (#5, ATL) | points | 25+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-20 | DSCHRODERPG (#None, CHA) | points | 20+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHADSCHRODERPG-25 | DSCHRODERPG (#None, CHA) | points | 25+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-5 | GWILLIAMS (#2, CHA) | points | 5+ | $0.31 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-10 | GWILLIAMS (#2, CHA) | points | 10+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHAGWILLIAMS2-15 | GWILLIAMS (#2, CHA) | points | 15+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-10 | KFLEMINGS (#4, ATL) | points | 10+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-15 | KFLEMINGS (#4, ATL) | points | 15+ | $0.20 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLKFLEMINGS4-20 | KFLEMINGS (#4, ATL) | points | 20+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-15 | LDORT (#0, ATL) | points | 15+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-20 | LDORT (#0, ATL) | points | 20+ | $0.49 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLLDORT0-25 | LDORT (#0, ATL) | points | 25+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-15 | NALEXANDERWALKER (#7, ATL) | points | 15+ | $0.62 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-20 | NALEXANDERWALKER (#7, ATL) | points | 20+ | $0.20 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-25 | NALEXANDERWALKER (#7, ATL) | points | 25+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-30 | NALEXANDERWALKER (#7, ATL) | points | 30+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLNALEXANDERWALKER7-35 | NALEXANDERWALKER (#7, ATL) | points | 35+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-20 | NREID (#0, CHA) | points | 20+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-25 | NREID (#0, CHA) | points | 25+ | $0.20 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHANREID0-30 | NREID (#0, CHA) | points | 30+ | $0.06 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-20 | OOKONGWU (#17, ATL) | points | 20+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLOOKONGWU17-25 | OOKONGWU (#17, ATL) | points | 25+ | $0.77 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-5 | RKALKBRENNER (#11, CHA) | points | 5+ | $0.50 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-10 | RKALKBRENNER (#11, CHA) | points | 10+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-CHARKALKBRENNER11-15 | RKALKBRENNER (#11, CHA) | points | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-5 | ZEJIOFOR (#20, ATL) | points | 5+ | $0.24 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-10 | ZEJIOFOR (#20, ATL) | points | 10+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAPTS-26DEC26CHAATL-ATLZEJIOFOR20-15 | ZEJIOFOR (#20, ATL) | points | 15+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | rebounds | 2+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-4 | BMILLER (#24, CHA) | rebounds | 4+ | $0.67 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-6 | BMILLER (#24, CHA) | rebounds | 6+ | $0.37 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-8 | BMILLER (#24, CHA) | rebounds | 8+ | $0.04 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHABMILLER24-10 | BMILLER (#24, CHA) | rebounds | 10+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-2 | CANDERSON (#5, CHA) | rebounds | 2+ | $0.10 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-4 | CANDERSON (#5, CHA) | rebounds | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-6 | CANDERSON (#5, CHA) | rebounds | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHACANDERSON5-8 | CANDERSON (#5, CHA) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-2 | CKISPERT (#24, ATL) | rebounds | 2+ | $0.98 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-4 | CKISPERT (#24, ATL) | rebounds | 4+ | $0.11 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-6 | CKISPERT (#24, ATL) | rebounds | 6+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLCKISPERT24-8 | CKISPERT (#24, ATL) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-8 | DDANIELS (#5, ATL) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-10 | DDANIELS (#5, ATL) | rebounds | 10+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-12 | DDANIELS (#5, ATL) | rebounds | 12+ | $0.80 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-14 | DDANIELS (#5, ATL) | rebounds | 14+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-2 | DSCHRODERPG (#None, CHA) | rebounds | 2+ | $0.96 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-4 | DSCHRODERPG (#None, CHA) | rebounds | 4+ | $0.14 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-6 | DSCHRODERPG (#None, CHA) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHADSCHRODERPG-8 | DSCHRODERPG (#None, CHA) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-2 | GWILLIAMS (#2, CHA) | rebounds | 2+ | $0.40 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-4 | GWILLIAMS (#2, CHA) | rebounds | 4+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-6 | GWILLIAMS (#2, CHA) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHAGWILLIAMS2-8 | GWILLIAMS (#2, CHA) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | rebounds | 2+ | $0.49 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-4 | KFLEMINGS (#4, ATL) | rebounds | 4+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-6 | KFLEMINGS (#4, ATL) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLKFLEMINGS4-8 | KFLEMINGS (#4, ATL) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | rebounds | 2+ | $0.55 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-4 | LDORT (#0, ATL) | rebounds | 4+ | $0.06 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-6 | LDORT (#0, ATL) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLLDORT0-8 | LDORT (#0, ATL) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | rebounds | 2+ | $0.96 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-4 | NALEXANDERWALKER (#7, ATL) | rebounds | 4+ | $0.16 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-6 | NALEXANDERWALKER (#7, ATL) | rebounds | 6+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLNALEXANDERWALKER7-8 | NALEXANDERWALKER (#7, ATL) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-6 | NREID (#0, CHA) | rebounds | 6+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-8 | NREID (#0, CHA) | rebounds | 8+ | $0.26 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-10 | NREID (#0, CHA) | rebounds | 10+ | $0.14 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-12 | NREID (#0, CHA) | rebounds | 12+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHANREID0-14 | NREID (#0, CHA) | rebounds | 14+ | $0.01 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-6 | OOKONGWU (#17, ATL) | rebounds | 6+ | $0.99 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-8 | OOKONGWU (#17, ATL) | rebounds | 8+ | $0.79 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-10 | OOKONGWU (#17, ATL) | rebounds | 10+ | $0.28 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLOOKONGWU17-12 | OOKONGWU (#17, ATL) | rebounds | 12+ | $0.05 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-4 | RKALKBRENNER (#11, CHA) | rebounds | 4+ | $0.68 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-6 | RKALKBRENNER (#11, CHA) | rebounds | 6+ | $0.49 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-8 | RKALKBRENNER (#11, CHA) | rebounds | 8+ | $0.16 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-10 | RKALKBRENNER (#11, CHA) | rebounds | 10+ | $0.02 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-CHARKALKBRENNER11-12 | RKALKBRENNER (#11, CHA) | rebounds | 12+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-2 | ZEJIOFOR (#20, ATL) | rebounds | 2+ | $0.25 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-4 | ZEJIOFOR (#20, ATL) | rebounds | 4+ | $0.03 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-6 | ZEJIOFOR (#20, ATL) | rebounds | 6+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBAREB-26DEC26CHAATL-ATLZEJIOFOR20-8 | ZEJIOFOR (#20, ATL) | rebounds | 8+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-1 | BMILLER (#24, CHA) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-2 | BMILLER (#24, CHA) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHABMILLER24-3 | BMILLER (#24, CHA) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLDDANIELS5-2 | DDANIELS (#5, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLDDANIELS5-3 | DDANIELS (#5, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLDDANIELS5-4 | DDANIELS (#5, ATL) | steals | 4+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHADSCHRODERPG-1 | DSCHRODERPG (#None, CHA) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHADSCHRODERPG-2 | DSCHRODERPG (#None, CHA) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHADSCHRODERPG-3 | DSCHRODERPG (#None, CHA) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLKFLEMINGS4-1 | KFLEMINGS (#4, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLKFLEMINGS4-2 | KFLEMINGS (#4, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLKFLEMINGS4-3 | KFLEMINGS (#4, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLLDORT0-1 | LDORT (#0, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLLDORT0-2 | LDORT (#0, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLLDORT0-3 | LDORT (#0, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLNALEXANDERWALKER7-1 | NALEXANDERWALKER (#7, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLNALEXANDERWALKER7-2 | NALEXANDERWALKER (#7, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLNALEXANDERWALKER7-3 | NALEXANDERWALKER (#7, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHANREID0-1 | NREID (#0, CHA) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHANREID0-2 | NREID (#0, CHA) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHANREID0-3 | NREID (#0, CHA) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLOOKONGWU17-1 | OOKONGWU (#17, ATL) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLOOKONGWU17-2 | OOKONGWU (#17, ATL) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-ATLOOKONGWU17-3 | OOKONGWU (#17, ATL) | steals | 3+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHARKALKBRENNER11-1 | RKALKBRENNER (#11, CHA) | steals | 1+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHARKALKBRENNER11-2 | RKALKBRENNER (#11, CHA) | steals | 2+ | $0.00 |
-| CHA@ATL 2026-12-26 | KXNBASTL-26DEC26CHAATL-CHARKALKBRENNER11-3 | RKALKBRENNER (#11, CHA) | steals | 3+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-13 | ARICHARDSON (#5, IND) | completions | 13+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-18 | ARICHARDSON (#5, IND) | completions | 18+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSCOMP-26DEC26CININD-INDARICHARDSON5-23 | ARICHARDSON (#5, IND) | completions | 23+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-22 | JBURROW (#9, CIN) | completions | 22+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-27 | JBURROW (#9, CIN) | completions | 27+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSCOMP-26DEC26CININD-CINJBURROW9-32 | JBURROW (#9, CIN) | completions | 32+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-1 | ARICHARDSON (#5, IND) | passing touchdowns | 1+ | $0.50 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-2 | ARICHARDSON (#5, IND) | passing touchdowns | 2+ | $0.13 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-3 | ARICHARDSON (#5, IND) | passing touchdowns | 3+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-INDARICHARDSON5-4 | ARICHARDSON (#5, IND) | passing touchdowns | 4+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-2 | JBURROW (#9, CIN) | passing touchdowns | 2+ | $0.85 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-3 | JBURROW (#9, CIN) | passing touchdowns | 3+ | $0.50 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-4 | JBURROW (#9, CIN) | passing touchdowns | 4+ | $0.19 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-5 | JBURROW (#9, CIN) | passing touchdowns | 5+ | $0.05 |
-| CIN@IND 2026-12-26 | KXNFLPASSTDS-26DEC26CININD-CINJBURROW9-6 | JBURROW (#9, CIN) | passing touchdowns | 6+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-125 | ARICHARDSON (#5, IND) | passing yards | 125+ | $0.88 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-150 | ARICHARDSON (#5, IND) | passing yards | 150+ | $0.74 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-175 | ARICHARDSON (#5, IND) | passing yards | 175+ | $0.52 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-200 | ARICHARDSON (#5, IND) | passing yards | 200+ | $0.33 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-225 | ARICHARDSON (#5, IND) | passing yards | 225+ | $0.19 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-250 | ARICHARDSON (#5, IND) | passing yards | 250+ | $0.12 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-275 | ARICHARDSON (#5, IND) | passing yards | 275+ | $0.06 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-300 | ARICHARDSON (#5, IND) | passing yards | 300+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-INDARICHARDSON5-325 | ARICHARDSON (#5, IND) | passing yards | 325+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-200 | JBURROW (#9, CIN) | passing yards | 200+ | $0.76 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-225 | JBURROW (#9, CIN) | passing yards | 225+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-250 | JBURROW (#9, CIN) | passing yards | 250+ | $0.39 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-275 | JBURROW (#9, CIN) | passing yards | 275+ | $0.27 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-300 | JBURROW (#9, CIN) | passing yards | 300+ | $0.14 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-325 | JBURROW (#9, CIN) | passing yards | 325+ | $0.08 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-350 | JBURROW (#9, CIN) | passing yards | 350+ | $0.05 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-375 | JBURROW (#9, CIN) | passing yards | 375+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-400 | JBURROW (#9, CIN) | passing yards | 400+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLPASSYDS-26DEC26CININD-CINJBURROW9-425 | JBURROW (#9, CIN) | passing yards | 425+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-1 | ADULIN (#16, IND) | receptions | 1+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-2 | ADULIN (#16, IND) | receptions | 2+ | $0.22 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-3 | ADULIN (#16, IND) | receptions | 3+ | $0.07 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-4 | ADULIN (#16, IND) | receptions | 4+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDADULIN16-5 | ADULIN (#16, IND) | receptions | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-2 | AGOULD (#6, IND) | receptions | 2+ | $0.79 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-3 | AGOULD (#6, IND) | receptions | 3+ | $0.49 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-4 | AGOULD (#6, IND) | receptions | 4+ | $0.25 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-5 | AGOULD (#6, IND) | receptions | 5+ | $0.11 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-6 | AGOULD (#6, IND) | receptions | 6+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDAGOULD6-7 | AGOULD (#6, IND) | receptions | 7+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-1 | AIOSIVAS (#80, CIN) | receptions | 1+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-2 | AIOSIVAS (#80, CIN) | receptions | 2+ | $0.18 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-3 | AIOSIVAS (#80, CIN) | receptions | 3+ | $0.06 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-4 | AIOSIVAS (#80, CIN) | receptions | 4+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINAIOSIVAS80-5 | AIOSIVAS (#80, CIN) | receptions | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-1 | DBURKS (#80, IND) | receptions | 1+ | $0.43 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-2 | DBURKS (#80, IND) | receptions | 2+ | $0.14 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-3 | DBURKS (#80, IND) | receptions | 3+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDDBURKS80-4 | DBURKS (#80, IND) | receptions | 4+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-1 | DMEYERS (#81, CIN) | receptions | 1+ | $0.43 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-2 | DMEYERS (#81, CIN) | receptions | 2+ | $0.14 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-3 | DMEYERS (#81, CIN) | receptions | 3+ | $0.04 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINDMEYERS81-4 | DMEYERS (#81, CIN) | receptions | 4+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-4 | JCHASE (#1, CIN) | receptions | 4+ | $0.84 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-5 | JCHASE (#1, CIN) | receptions | 5+ | $0.70 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-6 | JCHASE (#1, CIN) | receptions | 6+ | $0.54 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-7 | JCHASE (#1, CIN) | receptions | 7+ | $0.40 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-8 | JCHASE (#1, CIN) | receptions | 8+ | $0.25 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-9 | JCHASE (#1, CIN) | receptions | 9+ | $0.13 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-10 | JCHASE (#1, CIN) | receptions | 10+ | $0.08 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-11 | JCHASE (#1, CIN) | receptions | 11+ | $0.05 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-12 | JCHASE (#1, CIN) | receptions | 12+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-13 | JCHASE (#1, CIN) | receptions | 13+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJCHASE1-14 | JCHASE (#1, CIN) | receptions | 14+ | $0.00 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-1 | JENDRIES (#84, CIN) | receptions | 1+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-2 | JENDRIES (#84, CIN) | receptions | 2+ | $0.61 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-3 | JENDRIES (#84, CIN) | receptions | 3+ | $0.28 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-4 | JENDRIES (#84, CIN) | receptions | 4+ | $0.10 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINJENDRIES84-5 | JENDRIES (#84, CIN) | receptions | 5+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-2 | JTAYLOR (#28, IND) | receptions | 2+ | $0.62 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-3 | JTAYLOR (#28, IND) | receptions | 3+ | $0.34 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-4 | JTAYLOR (#28, IND) | receptions | 4+ | $0.18 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-5 | JTAYLOR (#28, IND) | receptions | 5+ | $0.10 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-6 | JTAYLOR (#28, IND) | receptions | 6+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-7 | JTAYLOR (#28, IND) | receptions | 7+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-8 | JTAYLOR (#28, IND) | receptions | 8+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDJTAYLOR28-9 | JTAYLOR (#28, IND) | receptions | 9+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-2 | LTREADWELL (#13, IND) | receptions | 2+ | $0.79 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-3 | LTREADWELL (#13, IND) | receptions | 3+ | $0.48 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-4 | LTREADWELL (#13, IND) | receptions | 4+ | $0.23 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-5 | LTREADWELL (#13, IND) | receptions | 5+ | $0.10 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-6 | LTREADWELL (#13, IND) | receptions | 6+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-7 | LTREADWELL (#13, IND) | receptions | 7+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDLTREADWELL13-8 | LTREADWELL (#13, IND) | receptions | 8+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-1 | MGESICKI (#88, CIN) | receptions | 1+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-2 | MGESICKI (#88, CIN) | receptions | 2+ | $0.70 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-3 | MGESICKI (#88, CIN) | receptions | 3+ | $0.35 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-4 | MGESICKI (#88, CIN) | receptions | 4+ | $0.15 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-5 | MGESICKI (#88, CIN) | receptions | 5+ | $0.06 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINMGESICKI88-6 | MGESICKI (#88, CIN) | receptions | 6+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-2 | SPERINE (#34, CIN) | receptions | 2+ | $0.84 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-3 | SPERINE (#34, CIN) | receptions | 3+ | $0.66 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-4 | SPERINE (#34, CIN) | receptions | 4+ | $0.43 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-5 | SPERINE (#34, CIN) | receptions | 5+ | $0.24 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-6 | SPERINE (#34, CIN) | receptions | 6+ | $0.12 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-7 | SPERINE (#34, CIN) | receptions | 7+ | $0.05 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINSPERINE34-8 | SPERINE (#34, CIN) | receptions | 8+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-3 | THIGGINS (#5, CIN) | receptions | 3+ | $0.57 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-4 | THIGGINS (#5, CIN) | receptions | 4+ | $0.36 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-5 | THIGGINS (#5, CIN) | receptions | 5+ | $0.20 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-6 | THIGGINS (#5, CIN) | receptions | 6+ | $0.12 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-7 | THIGGINS (#5, CIN) | receptions | 7+ | $0.06 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-8 | THIGGINS (#5, CIN) | receptions | 8+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-9 | THIGGINS (#5, CIN) | receptions | 9+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-10 | THIGGINS (#5, CIN) | receptions | 10+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-CINTHIGGINS5-11 | THIGGINS (#5, CIN) | receptions | 11+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-3 | TWARREN (#84, IND) | receptions | 3+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-4 | TWARREN (#84, IND) | receptions | 4+ | $0.94 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-5 | TWARREN (#84, IND) | receptions | 5+ | $0.81 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-6 | TWARREN (#84, IND) | receptions | 6+ | $0.62 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-7 | TWARREN (#84, IND) | receptions | 7+ | $0.41 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-8 | TWARREN (#84, IND) | receptions | 8+ | $0.23 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-9 | TWARREN (#84, IND) | receptions | 9+ | $0.13 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-10 | TWARREN (#84, IND) | receptions | 10+ | $0.07 |
-| CIN@IND 2026-12-26 | KXNFLREC-26DEC26CININD-INDTWARREN84-11 | TWARREN (#84, IND) | receptions | 11+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINAIOSIVAS80-5 | AIOSIVAS (#80, CIN) | receiving yards | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-5 | DBURKS (#80, IND) | receiving yards | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-10 | DBURKS (#80, IND) | receiving yards | 10+ | $0.26 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-15 | DBURKS (#80, IND) | receiving yards | 15+ | $0.18 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-20 | DBURKS (#80, IND) | receiving yards | 20+ | $0.13 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-25 | DBURKS (#80, IND) | receiving yards | 25+ | $0.08 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-30 | DBURKS (#80, IND) | receiving yards | 30+ | $0.05 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-40 | DBURKS (#80, IND) | receiving yards | 40+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDDBURKS80-50 | DBURKS (#80, IND) | receiving yards | 50+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINDMEYERS81-5 | DMEYERS (#81, CIN) | receiving yards | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINJENDRIES84-5 | JENDRIES (#84, CIN) | receiving yards | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-5 | SPERINE (#34, CIN) | receiving yards | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | receiving yards | 10+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-15 | SPERINE (#34, CIN) | receiving yards | 15+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-20 | SPERINE (#34, CIN) | receiving yards | 20+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-25 | SPERINE (#34, CIN) | receiving yards | 25+ | $0.96 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-30 | SPERINE (#34, CIN) | receiving yards | 30+ | $0.79 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-40 | SPERINE (#34, CIN) | receiving yards | 40+ | $0.55 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-CINSPERINE34-50 | SPERINE (#34, CIN) | receiving yards | 50+ | $0.34 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-15 | TWARREN (#84, IND) | receiving yards | 15+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-20 | TWARREN (#84, IND) | receiving yards | 20+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-25 | TWARREN (#84, IND) | receiving yards | 25+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-30 | TWARREN (#84, IND) | receiving yards | 30+ | $0.88 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-40 | TWARREN (#84, IND) | receiving yards | 40+ | $0.78 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-50 | TWARREN (#84, IND) | receiving yards | 50+ | $0.61 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-60 | TWARREN (#84, IND) | receiving yards | 60+ | $0.44 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-70 | TWARREN (#84, IND) | receiving yards | 70+ | $0.30 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-80 | TWARREN (#84, IND) | receiving yards | 80+ | $0.19 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-90 | TWARREN (#84, IND) | receiving yards | 90+ | $0.12 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-100 | TWARREN (#84, IND) | receiving yards | 100+ | $0.08 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-110 | TWARREN (#84, IND) | receiving yards | 110+ | $0.04 |
-| CIN@IND 2026-12-26 | KXNFLRECYDS-26DEC26CININD-INDTWARREN84-120 | TWARREN (#84, IND) | receiving yards | 120+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-6 | ARICHARDSON (#5, IND) | carries | 6+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-9 | ARICHARDSON (#5, IND) | carries | 9+ | $0.85 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDARICHARDSON5-12 | ARICHARDSON (#5, IND) | carries | 12+ | $0.46 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-12 | JTAYLOR (#28, IND) | carries | 12+ | $0.83 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-15 | JTAYLOR (#28, IND) | carries | 15+ | $0.54 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDJTAYLOR28-18 | JTAYLOR (#28, IND) | carries | 18+ | $0.21 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-3 | SMCGOWAN (#20, IND) | carries | 3+ | $0.93 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-6 | SMCGOWAN (#20, IND) | carries | 6+ | $0.49 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-INDSMCGOWAN20-9 | SMCGOWAN (#20, IND) | carries | 9+ | $0.12 |
-| CIN@IND 2026-12-26 | KXNFLRSHATT-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | carries | 10+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-20 | ARICHARDSON (#5, IND) | rushing yards | 20+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-25 | ARICHARDSON (#5, IND) | rushing yards | 25+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-30 | ARICHARDSON (#5, IND) | rushing yards | 30+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-40 | ARICHARDSON (#5, IND) | rushing yards | 40+ | $0.96 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-50 | ARICHARDSON (#5, IND) | rushing yards | 50+ | $0.83 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-60 | ARICHARDSON (#5, IND) | rushing yards | 60+ | $0.66 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-70 | ARICHARDSON (#5, IND) | rushing yards | 70+ | $0.49 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-80 | ARICHARDSON (#5, IND) | rushing yards | 80+ | $0.31 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-90 | ARICHARDSON (#5, IND) | rushing yards | 90+ | $0.20 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDARICHARDSON5-100 | ARICHARDSON (#5, IND) | rushing yards | 100+ | $0.14 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-5 | JBURROW (#9, CIN) | rushing yards | 5+ | $0.01 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-10 | JBURROW (#9, CIN) | rushing yards | 10+ | $0.28 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-15 | JBURROW (#9, CIN) | rushing yards | 15+ | $0.18 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-20 | JBURROW (#9, CIN) | rushing yards | 20+ | $0.11 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-25 | JBURROW (#9, CIN) | rushing yards | 25+ | $0.07 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-30 | JBURROW (#9, CIN) | rushing yards | 30+ | $0.04 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINJBURROW9-40 | JBURROW (#9, CIN) | rushing yards | 40+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-40 | JTAYLOR (#28, IND) | rushing yards | 40+ | $0.97 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-50 | JTAYLOR (#28, IND) | rushing yards | 50+ | $0.87 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-60 | JTAYLOR (#28, IND) | rushing yards | 60+ | $0.72 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-70 | JTAYLOR (#28, IND) | rushing yards | 70+ | $0.55 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-80 | JTAYLOR (#28, IND) | rushing yards | 80+ | $0.38 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-90 | JTAYLOR (#28, IND) | rushing yards | 90+ | $0.27 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-100 | JTAYLOR (#28, IND) | rushing yards | 100+ | $0.20 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-110 | JTAYLOR (#28, IND) | rushing yards | 110+ | $0.13 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-120 | JTAYLOR (#28, IND) | rushing yards | 120+ | $0.08 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-130 | JTAYLOR (#28, IND) | rushing yards | 130+ | $0.06 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-140 | JTAYLOR (#28, IND) | rushing yards | 140+ | $0.04 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDJTAYLOR28-150 | JTAYLOR (#28, IND) | rushing yards | 150+ | $0.02 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-10 | SMCGOWAN (#20, IND) | rushing yards | 10+ | $0.84 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-15 | SMCGOWAN (#20, IND) | rushing yards | 15+ | $0.67 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-20 | SMCGOWAN (#20, IND) | rushing yards | 20+ | $0.55 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-25 | SMCGOWAN (#20, IND) | rushing yards | 25+ | $0.42 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-30 | SMCGOWAN (#20, IND) | rushing yards | 30+ | $0.31 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-40 | SMCGOWAN (#20, IND) | rushing yards | 40+ | $0.17 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-50 | SMCGOWAN (#20, IND) | rushing yards | 50+ | $0.10 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-60 | SMCGOWAN (#20, IND) | rushing yards | 60+ | $0.05 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-INDSMCGOWAN20-70 | SMCGOWAN (#20, IND) | rushing yards | 70+ | $0.03 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-10 | SPERINE (#34, CIN) | rushing yards | 10+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-15 | SPERINE (#34, CIN) | rushing yards | 15+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-20 | SPERINE (#34, CIN) | rushing yards | 20+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-25 | SPERINE (#34, CIN) | rushing yards | 25+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-30 | SPERINE (#34, CIN) | rushing yards | 30+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-40 | SPERINE (#34, CIN) | rushing yards | 40+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-50 | SPERINE (#34, CIN) | rushing yards | 50+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-60 | SPERINE (#34, CIN) | rushing yards | 60+ | $0.99 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-70 | SPERINE (#34, CIN) | rushing yards | 70+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-80 | SPERINE (#34, CIN) | rushing yards | 80+ | $0.98 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-90 | SPERINE (#34, CIN) | rushing yards | 90+ | $0.96 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-100 | SPERINE (#34, CIN) | rushing yards | 100+ | $0.89 |
-| CIN@IND 2026-12-26 | KXNFLRSHYDS-26DEC26CININD-CINSPERINE34-110 | SPERINE (#34, CIN) | rushing yards | 110+ | $0.75 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-1 | CWILSON (#8, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-2 | CWILSON (#8, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-3 | CWILSON (#8, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-4 | CWILSON (#8, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHICWILSON8-5 | CWILSON (#8, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-1 | DJENKINS (#24, DET) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-3 | DJENKINS (#24, DET) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-4 | DJENKINS (#24, DET) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDJENKINS24-5 | DJENKINS (#24, DET) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-1 | DROBINSON (#55, DET) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-3 | DROBINSON (#55, DET) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-4 | DROBINSON (#55, DET) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-5 | DROBINSON (#55, DET) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETDROBINSON55-6 | DROBINSON (#55, DET) | threes | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETIJOESF-1 | IJOESF (#None, DET) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETIJOESF-2 | IJOESF (#None, DET) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETIJOESF-3 | IJOESF (#None, DET) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETIJOESF-4 | IJOESF (#None, DET) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETIJOESF-5 | IJOESF (#None, DET) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-1 | IOKORO (#35, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-2 | IOKORO (#35, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-3 | IOKORO (#35, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-4 | IOKORO (#35, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIIOKORO35-5 | IOKORO (#35, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-1 | JCOLLINS (#20, DET) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-3 | JCOLLINS (#20, DET) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-4 | JCOLLINS (#20, DET) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-DETJCOLLINS20-5 | JCOLLINS (#20, DET) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-1 | JGIDDEY (#3, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-2 | JGIDDEY (#3, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-3 | JGIDDEY (#3, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-4 | JGIDDEY (#3, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIJGIDDEY3-5 | JGIDDEY (#3, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-1 | MBUZELIS (#14, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-3 | MBUZELIS (#14, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-4 | MBUZELIS (#14, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHIMBUZELIS14-5 | MBUZELIS (#14, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-1 | NPOWELL (#24, CHI) | threes | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | threes | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-3 | NPOWELL (#24, CHI) | threes | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-4 | NPOWELL (#24, CHI) | threes | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBA3PT-26DEC26DETCHI-CHINPOWELL24-5 | NPOWELL (#24, CHI) | threes | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-2 | ATHOMPSON (#9, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-4 | ATHOMPSON (#9, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-6 | ATHOMPSON (#9, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETATHOMPSON9-8 | ATHOMPSON (#9, DET) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-4 | DJENKINS (#24, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-6 | DJENKINS (#24, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDJENKINS24-8 | DJENKINS (#24, DET) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDROBINSON55-4 | DROBINSON (#55, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETDROBINSON55-6 | DROBINSON (#55, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETIJOESF-2 | IJOESF (#None, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETIJOESF-4 | IJOESF (#None, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETIJOESF-6 | IJOESF (#None, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETIJOESF-8 | IJOESF (#None, DET) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIIOKORO35-2 | IOKORO (#35, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIIOKORO35-4 | IOKORO (#35, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIIOKORO35-6 | IOKORO (#35, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | assists | 2+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETJCOLLINS20-4 | JCOLLINS (#20, DET) | assists | 4+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETJCOLLINS20-6 | JCOLLINS (#20, DET) | assists | 6+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-4 | JGIDDEY (#3, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-6 | JGIDDEY (#3, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-8 | JGIDDEY (#3, CHI) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-10 | JGIDDEY (#3, CHI) | assists | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIJGIDDEY3-12 | JGIDDEY (#3, CHI) | assists | 12+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETKHUERTERSF-2 | KHUERTERSF (#None, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETKHUERTERSF-4 | KHUERTERSF (#None, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETKHUERTERSF-6 | KHUERTERSF (#None, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETKHUERTERSF-8 | KHUERTERSF (#None, DET) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIMBUZELIS14-4 | MBUZELIS (#14, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHIMBUZELIS14-6 | MBUZELIS (#14, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINCLAXTON9-2 | NCLAXTON (#9, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINCLAXTON9-4 | NCLAXTON (#9, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINCLAXTON9-6 | NCLAXTON (#9, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINPOWELL24-4 | NPOWELL (#24, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHINPOWELL24-6 | NPOWELL (#24, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-4 | PREED (#7, DET) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-DETPREED7-6 | PREED (#7, DET) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-2 | TJONES (#30, CHI) | assists | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-4 | TJONES (#30, CHI) | assists | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-6 | TJONES (#30, CHI) | assists | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAAST-26DEC26DETCHI-CHITJONES30-8 | TJONES (#30, CHI) | assists | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETATHOMPSON9-1 | ATHOMPSON (#9, DET) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETATHOMPSON9-2 | ATHOMPSON (#9, DET) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETATHOMPSON9-3 | ATHOMPSON (#9, DET) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-1 | JCOLLINS (#20, DET) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETJCOLLINS20-3 | JCOLLINS (#20, DET) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-1 | MBUZELIS (#14, CHI) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHIMBUZELIS14-3 | MBUZELIS (#14, CHI) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-1 | NCLAXTON (#9, CHI) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-2 | NCLAXTON (#9, CHI) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-CHINCLAXTON9-3 | NCLAXTON (#9, CHI) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETPREED7-1 | PREED (#7, DET) | blocks | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | blocks | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBABLK-26DEC26DETCHI-DETPREED7-3 | PREED (#7, DET) | blocks | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETATHOMPSON9-20 | ATHOMPSON (#9, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETATHOMPSON9-25 | ATHOMPSON (#9, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETATHOMPSON9-30 | ATHOMPSON (#9, DET) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDJENKINS24-20 | DJENKINS (#24, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDJENKINS24-25 | DJENKINS (#24, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDJENKINS24-30 | DJENKINS (#24, DET) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDROBINSON55-15 | DROBINSON (#55, DET) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDROBINSON55-20 | DROBINSON (#55, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETDROBINSON55-25 | DROBINSON (#55, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETIJOESF-15 | IJOESF (#None, DET) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETIJOESF-20 | IJOESF (#None, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETIJOESF-25 | IJOESF (#None, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-10 | IOKORO (#35, CHI) | points+rebounds+assists | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-15 | IOKORO (#35, CHI) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIIOKORO35-20 | IOKORO (#35, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETJCOLLINS20-20 | JCOLLINS (#20, DET) | points+rebounds+assists | 20+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETJCOLLINS20-25 | JCOLLINS (#20, DET) | points+rebounds+assists | 25+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETJCOLLINS20-30 | JCOLLINS (#20, DET) | points+rebounds+assists | 30+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-20 | JGIDDEY (#3, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-25 | JGIDDEY (#3, CHI) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-30 | JGIDDEY (#3, CHI) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIJGIDDEY3-35 | JGIDDEY (#3, CHI) | points+rebounds+assists | 35+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETKHUERTERSF-10 | KHUERTERSF (#None, DET) | points+rebounds+assists | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETKHUERTERSF-15 | KHUERTERSF (#None, DET) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETKHUERTERSF-20 | KHUERTERSF (#None, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-15 | MBUZELIS (#14, CHI) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-20 | MBUZELIS (#14, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-25 | MBUZELIS (#14, CHI) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHIMBUZELIS14-30 | MBUZELIS (#14, CHI) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINCLAXTON9-10 | NCLAXTON (#9, CHI) | points+rebounds+assists | 10+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINCLAXTON9-15 | NCLAXTON (#9, CHI) | points+rebounds+assists | 15+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINCLAXTON9-20 | NCLAXTON (#9, CHI) | points+rebounds+assists | 20+ | $0.01 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-20 | NPOWELL (#24, CHI) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-25 | NPOWELL (#24, CHI) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-30 | NPOWELL (#24, CHI) | points+rebounds+assists | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-CHINPOWELL24-35 | NPOWELL (#24, CHI) | points+rebounds+assists | 35+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETPREED7-15 | PREED (#7, DET) | points+rebounds+assists | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETPREED7-20 | PREED (#7, DET) | points+rebounds+assists | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPRA-26DEC26DETCHI-DETPREED7-25 | PREED (#7, DET) | points+rebounds+assists | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETATHOMPSON9-10 | ATHOMPSON (#9, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETATHOMPSON9-15 | ATHOMPSON (#9, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETATHOMPSON9-20 | ATHOMPSON (#9, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHICWILSON8-10 | CWILSON (#8, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHICWILSON8-15 | CWILSON (#8, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHICWILSON8-20 | CWILSON (#8, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-10 | DJENKINS (#24, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-15 | DJENKINS (#24, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-20 | DJENKINS (#24, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDJENKINS24-25 | DJENKINS (#24, DET) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-10 | DROBINSON (#55, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-15 | DROBINSON (#55, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-20 | DROBINSON (#55, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETDROBINSON55-25 | DROBINSON (#55, DET) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETIJOESF-10 | IJOESF (#None, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETIJOESF-15 | IJOESF (#None, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETIJOESF-20 | IJOESF (#None, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETIJOESF-25 | IJOESF (#None, DET) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIIOKORO35-5 | IOKORO (#35, CHI) | points | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIIOKORO35-10 | IOKORO (#35, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIIOKORO35-15 | IOKORO (#35, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-10 | JCOLLINS (#20, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-15 | JCOLLINS (#20, DET) | points | 15+ | $0.59 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-20 | JCOLLINS (#20, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETJCOLLINS20-25 | JCOLLINS (#20, DET) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIJGIDDEY3-10 | JGIDDEY (#3, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIJGIDDEY3-15 | JGIDDEY (#3, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIJGIDDEY3-20 | JGIDDEY (#3, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-5 | KHUERTERSF (#None, DET) | points | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-10 | KHUERTERSF (#None, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-15 | KHUERTERSF (#None, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETKHUERTERSF-20 | KHUERTERSF (#None, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-10 | MBUZELIS (#14, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-15 | MBUZELIS (#14, CHI) | points | 15+ | $0.07 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-20 | MBUZELIS (#14, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHIMBUZELIS14-25 | MBUZELIS (#14, CHI) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-5 | NCLAXTON (#9, CHI) | points | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-10 | NCLAXTON (#9, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-15 | NCLAXTON (#9, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINCLAXTON9-20 | NCLAXTON (#9, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-15 | NPOWELL (#24, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-20 | NPOWELL (#24, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-25 | NPOWELL (#24, CHI) | points | 25+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHINPOWELL24-30 | NPOWELL (#24, CHI) | points | 30+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-5 | PREED (#7, DET) | points | 5+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-10 | PREED (#7, DET) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-15 | PREED (#7, DET) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-DETPREED7-20 | PREED (#7, DET) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHITJONES30-10 | TJONES (#30, CHI) | points | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHITJONES30-15 | TJONES (#30, CHI) | points | 15+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAPTS-26DEC26DETCHI-CHITJONES30-20 | TJONES (#30, CHI) | points | 20+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-4 | ATHOMPSON (#9, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-6 | ATHOMPSON (#9, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-8 | ATHOMPSON (#9, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-10 | ATHOMPSON (#9, DET) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETATHOMPSON9-12 | ATHOMPSON (#9, DET) | rebounds | 12+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-2 | CWILSON (#8, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-4 | CWILSON (#8, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-6 | CWILSON (#8, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHICWILSON8-8 | CWILSON (#8, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-4 | DJENKINS (#24, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-6 | DJENKINS (#24, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDJENKINS24-8 | DJENKINS (#24, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDROBINSON55-4 | DROBINSON (#55, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETDROBINSON55-6 | DROBINSON (#55, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETIJOESF-2 | IJOESF (#None, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETIJOESF-4 | IJOESF (#None, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETIJOESF-6 | IJOESF (#None, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIIOKORO35-2 | IOKORO (#35, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIIOKORO35-4 | IOKORO (#35, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIIOKORO35-6 | IOKORO (#35, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-2 | JCOLLINS (#20, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-4 | JCOLLINS (#20, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-6 | JCOLLINS (#20, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-8 | JCOLLINS (#20, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETJCOLLINS20-10 | JCOLLINS (#20, DET) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-4 | JGIDDEY (#3, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-6 | JGIDDEY (#3, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-8 | JGIDDEY (#3, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-10 | JGIDDEY (#3, CHI) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIJGIDDEY3-12 | JGIDDEY (#3, CHI) | rebounds | 12+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETKHUERTERSF-2 | KHUERTERSF (#None, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETKHUERTERSF-4 | KHUERTERSF (#None, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETKHUERTERSF-6 | KHUERTERSF (#None, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETKHUERTERSF-8 | KHUERTERSF (#None, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-4 | MBUZELIS (#14, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-6 | MBUZELIS (#14, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHIMBUZELIS14-8 | MBUZELIS (#14, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-2 | NCLAXTON (#9, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-4 | NCLAXTON (#9, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-6 | NCLAXTON (#9, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-8 | NCLAXTON (#9, CHI) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINCLAXTON9-10 | NCLAXTON (#9, CHI) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINPOWELL24-4 | NPOWELL (#24, CHI) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-CHINPOWELL24-6 | NPOWELL (#24, CHI) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | rebounds | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-4 | PREED (#7, DET) | rebounds | 4+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-6 | PREED (#7, DET) | rebounds | 6+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-8 | PREED (#7, DET) | rebounds | 8+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBAREB-26DEC26DETCHI-DETPREED7-10 | PREED (#7, DET) | rebounds | 10+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETATHOMPSON9-1 | ATHOMPSON (#9, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETATHOMPSON9-2 | ATHOMPSON (#9, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETATHOMPSON9-3 | ATHOMPSON (#9, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDJENKINS24-1 | DJENKINS (#24, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDJENKINS24-2 | DJENKINS (#24, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDJENKINS24-3 | DJENKINS (#24, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDROBINSON55-1 | DROBINSON (#55, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDROBINSON55-2 | DROBINSON (#55, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETDROBINSON55-3 | DROBINSON (#55, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETIJOESF-1 | IJOESF (#None, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETIJOESF-2 | IJOESF (#None, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETIJOESF-3 | IJOESF (#None, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIJGIDDEY3-1 | JGIDDEY (#3, CHI) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIJGIDDEY3-2 | JGIDDEY (#3, CHI) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETKHUERTERSF-1 | KHUERTERSF (#None, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETKHUERTERSF-2 | KHUERTERSF (#None, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETKHUERTERSF-3 | KHUERTERSF (#None, DET) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIMBUZELIS14-1 | MBUZELIS (#14, CHI) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHIMBUZELIS14-2 | MBUZELIS (#14, CHI) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHINPOWELL24-1 | NPOWELL (#24, CHI) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHINPOWELL24-2 | NPOWELL (#24, CHI) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-CHINPOWELL24-3 | NPOWELL (#24, CHI) | steals | 3+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETPREED7-1 | PREED (#7, DET) | steals | 1+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETPREED7-2 | PREED (#7, DET) | steals | 2+ | $0.00 |
-| DET@CHI 2026-12-26 | KXNBASTL-26DEC26DETCHI-DETPREED7-3 | PREED (#7, DET) | steals | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-1 | AGORDON (#32, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-3 | AGORDON (#32, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-4 | AGORDON (#32, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACAGORDON32-5 | AGORDON (#32, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-1 | BINGRAM (#7, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-3 | BINGRAM (#7, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-4 | BINGRAM (#7, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBINGRAM7-5 | BINGRAM (#7, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-1 | BLOPEZ (#11, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-3 | BLOPEZ (#11, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-4 | BLOPEZ (#11, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACBLOPEZ11-5 | BLOPEZ (#11, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-1 | CBOOZER (#27, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-2 | CBOOZER (#27, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-3 | CBOOZER (#27, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-4 | CBOOZER (#27, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCBOOZER27-5 | CBOOZER (#27, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-1 | CCOWARD (#23, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-2 | CCOWARD (#23, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-3 | CCOWARD (#23, MEM) | threes | 3+ | $0.06 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCCOWARD23-5 | CCOWARD (#23, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-1 | CSPENCER (#24, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-2 | CSPENCER (#24, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-3 | CSPENCER (#24, MEM) | threes | 3+ | $0.04 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-4 | CSPENCER (#24, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMCSPENCER24-5 | CSPENCER (#24, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-1 | JGRANT (#9, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-2 | JGRANT (#9, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-3 | JGRANT (#9, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-4 | JGRANT (#9, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJGRANT9-5 | JGRANT (#9, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-1 | JWELLS (#0, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-2 | JWELLS (#0, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-3 | JWELLS (#0, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-4 | JWELLS (#0, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMJWELLS0-5 | JWELLS (#0, MEM) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-1 | KMURRAY (#24, MEM) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-3 | KMURRAY (#24, MEM) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-MEMKMURRAY24-4 | KMURRAY (#24, MEM) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-1 | KSANDERS (#4, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-3 | KSANDERS (#4, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-4 | KSANDERS (#4, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKSANDERS4-5 | KSANDERS (#4, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-1 | KWAGLER (#1, LAC) | threes | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | threes | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-3 | KWAGLER (#1, LAC) | threes | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-4 | KWAGLER (#1, LAC) | threes | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBA3PT-26DEC26MEMLAC-LACKWAGLER1-5 | KWAGLER (#1, LAC) | threes | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACAGORDON32-4 | AGORDON (#32, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACAGORDON32-6 | AGORDON (#32, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-4 | BINGRAM (#7, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-6 | BINGRAM (#7, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBINGRAM7-8 | BINGRAM (#7, LAC) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBLOPEZ11-4 | BLOPEZ (#11, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBLOPEZ11-6 | BLOPEZ (#11, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBMILLER18-2 | BMILLER (#18, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBMILLER18-4 | BMILLER (#18, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACBMILLER18-6 | BMILLER (#18, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-2 | CBOOZER (#27, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-4 | CBOOZER (#27, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-6 | CBOOZER (#27, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCBOOZER27-8 | CBOOZER (#27, MEM) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-2 | CCOWARD (#23, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-6 | CCOWARD (#23, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCCOWARD23-8 | CCOWARD (#23, MEM) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-4 | CSPENCER (#24, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-6 | CSPENCER (#24, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-8 | CSPENCER (#24, MEM) | assists | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMCSPENCER24-10 | CSPENCER (#24, MEM) | assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMJWELLS0-2 | JWELLS (#0, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMJWELLS0-4 | JWELLS (#0, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMJWELLS0-6 | JWELLS (#0, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMKMURRAY24-4 | KMURRAY (#24, MEM) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-MEMKMURRAY24-6 | KMURRAY (#24, MEM) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKSANDERS4-4 | KSANDERS (#4, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKSANDERS4-6 | KSANDERS (#4, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | assists | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKWAGLER1-4 | KWAGLER (#1, LAC) | assists | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAAST-26DEC26MEMLAC-LACKWAGLER1-6 | KWAGLER (#1, LAC) | assists | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-LACBLOPEZ11-1 | BLOPEZ (#11, LAC) | blocks | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | blocks | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-MEMZEDEY14-1 | ZEDEY (#14, MEM) | blocks | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-MEMZEDEY14-2 | ZEDEY (#14, MEM) | blocks | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBABLK-26DEC26MEMLAC-MEMZEDEY14-3 | ZEDEY (#14, MEM) | blocks | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-15 | AGORDON (#32, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-20 | AGORDON (#32, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-25 | AGORDON (#32, LAC) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACAGORDON32-30 | AGORDON (#32, LAC) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBINGRAM7-25 | BINGRAM (#7, LAC) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBINGRAM7-30 | BINGRAM (#7, LAC) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBINGRAM7-35 | BINGRAM (#7, LAC) | points+rebounds+assists | 35+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBLOPEZ11-10 | BLOPEZ (#11, LAC) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBLOPEZ11-15 | BLOPEZ (#11, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBLOPEZ11-20 | BLOPEZ (#11, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-10 | BMILLER (#18, LAC) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-15 | BMILLER (#18, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACBMILLER18-20 | BMILLER (#18, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-15 | CBOOZER (#27, MEM) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-20 | CBOOZER (#27, MEM) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-25 | CBOOZER (#27, MEM) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCBOOZER27-30 | CBOOZER (#27, MEM) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCCOWARD23-25 | CCOWARD (#23, MEM) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCCOWARD23-30 | CCOWARD (#23, MEM) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCCOWARD23-35 | CCOWARD (#23, MEM) | points+rebounds+assists | 35+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCSPENCER24-20 | CSPENCER (#24, MEM) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCSPENCER24-25 | CSPENCER (#24, MEM) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMCSPENCER24-30 | CSPENCER (#24, MEM) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMJWELLS0-10 | JWELLS (#0, MEM) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMJWELLS0-15 | JWELLS (#0, MEM) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMJWELLS0-20 | JWELLS (#0, MEM) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMKMURRAY24-10 | KMURRAY (#24, MEM) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-MEMKMURRAY24-15 | KMURRAY (#24, MEM) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKSANDERS4-10 | KSANDERS (#4, LAC) | points+rebounds+assists | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKSANDERS4-15 | KSANDERS (#4, LAC) | points+rebounds+assists | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKSANDERS4-20 | KSANDERS (#4, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKWAGLER1-20 | KWAGLER (#1, LAC) | points+rebounds+assists | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKWAGLER1-25 | KWAGLER (#1, LAC) | points+rebounds+assists | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPRA-26DEC26MEMLAC-LACKWAGLER1-30 | KWAGLER (#1, LAC) | points+rebounds+assists | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACAGORDON32-10 | AGORDON (#32, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACAGORDON32-15 | AGORDON (#32, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACAGORDON32-20 | AGORDON (#32, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-10 | BINGRAM (#7, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-15 | BINGRAM (#7, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-20 | BINGRAM (#7, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-25 | BINGRAM (#7, LAC) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBINGRAM7-30 | BINGRAM (#7, LAC) | points | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-5 | BLOPEZ (#11, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-10 | BLOPEZ (#11, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-15 | BLOPEZ (#11, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-20 | BLOPEZ (#11, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-5 | BMILLER (#18, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-10 | BMILLER (#18, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-15 | BMILLER (#18, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACBMILLER18-20 | BMILLER (#18, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-10 | CBOOZER (#27, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-15 | CBOOZER (#27, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-20 | CBOOZER (#27, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-10 | CCOWARD (#23, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-15 | CCOWARD (#23, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-20 | CCOWARD (#23, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-25 | CCOWARD (#23, MEM) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCCOWARD23-30 | CCOWARD (#23, MEM) | points | 30+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-10 | CSPENCER (#24, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-15 | CSPENCER (#24, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-20 | CSPENCER (#24, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMCSPENCER24-25 | CSPENCER (#24, MEM) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJGRANT9-10 | JGRANT (#9, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJGRANT9-15 | JGRANT (#9, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJGRANT9-20 | JGRANT (#9, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-5 | JWELLS (#0, MEM) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-10 | JWELLS (#0, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-15 | JWELLS (#0, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-20 | JWELLS (#0, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMKMURRAY24-5 | KMURRAY (#24, MEM) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMKMURRAY24-10 | KMURRAY (#24, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMKMURRAY24-15 | KMURRAY (#24, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKSANDERS4-5 | KSANDERS (#4, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKSANDERS4-10 | KSANDERS (#4, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKSANDERS4-15 | KSANDERS (#4, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-10 | KWAGLER (#1, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-15 | KWAGLER (#1, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-20 | KWAGLER (#1, LAC) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACKWAGLER1-25 | KWAGLER (#1, LAC) | points | 25+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACYNIEDERHAUSER14-5 | YNIEDERHAUSER (#14, LAC) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACYNIEDERHAUSER14-10 | YNIEDERHAUSER (#14, LAC) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-LACYNIEDERHAUSER14-15 | YNIEDERHAUSER (#14, LAC) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-5 | ZEDEY (#14, MEM) | points | 5+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-10 | ZEDEY (#14, MEM) | points | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-15 | ZEDEY (#14, MEM) | points | 15+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAPTS-26DEC26MEMLAC-MEMZEDEY14-20 | ZEDEY (#14, MEM) | points | 20+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-4 | AGORDON (#32, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-6 | AGORDON (#32, LAC) | rebounds | 6+ | $0.43 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACAGORDON32-8 | AGORDON (#32, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-4 | BINGRAM (#7, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-6 | BINGRAM (#7, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBINGRAM7-8 | BINGRAM (#7, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-2 | BLOPEZ (#11, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-4 | BLOPEZ (#11, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-6 | BLOPEZ (#11, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBLOPEZ11-8 | BLOPEZ (#11, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-2 | BMILLER (#18, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-4 | BMILLER (#18, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-6 | BMILLER (#18, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACBMILLER18-8 | BMILLER (#18, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-4 | CBOOZER (#27, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-6 | CBOOZER (#27, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-8 | CBOOZER (#27, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCBOOZER27-10 | CBOOZER (#27, MEM) | rebounds | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-4 | CCOWARD (#23, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-6 | CCOWARD (#23, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-8 | CCOWARD (#23, MEM) | rebounds | 8+ | $0.04 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-10 | CCOWARD (#23, MEM) | rebounds | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCCOWARD23-12 | CCOWARD (#23, MEM) | rebounds | 12+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-2 | CSPENCER (#24, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-4 | CSPENCER (#24, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-6 | CSPENCER (#24, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMCSPENCER24-8 | CSPENCER (#24, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJGRANT9-2 | JGRANT (#9, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJGRANT9-4 | JGRANT (#9, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJGRANT9-6 | JGRANT (#9, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJWELLS0-2 | JWELLS (#0, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJWELLS0-4 | JWELLS (#0, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMJWELLS0-6 | JWELLS (#0, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-4 | KMURRAY (#24, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-6 | KMURRAY (#24, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMKMURRAY24-8 | KMURRAY (#24, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKSANDERS4-4 | KSANDERS (#4, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKSANDERS4-6 | KSANDERS (#4, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-4 | KWAGLER (#1, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-6 | KWAGLER (#1, LAC) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACKWAGLER1-8 | KWAGLER (#1, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-2 | YNIEDERHAUSER (#14, LAC) | rebounds | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-4 | YNIEDERHAUSER (#14, LAC) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-6 | YNIEDERHAUSER (#14, LAC) | rebounds | 6+ | $0.06 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-LACYNIEDERHAUSER14-8 | YNIEDERHAUSER (#14, LAC) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-4 | ZEDEY (#14, MEM) | rebounds | 4+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-6 | ZEDEY (#14, MEM) | rebounds | 6+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-8 | ZEDEY (#14, MEM) | rebounds | 8+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-10 | ZEDEY (#14, MEM) | rebounds | 10+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBAREB-26DEC26MEMLAC-MEMZEDEY14-12 | ZEDEY (#14, MEM) | rebounds | 12+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACAGORDON32-1 | AGORDON (#32, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACAGORDON32-2 | AGORDON (#32, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACBINGRAM7-1 | BINGRAM (#7, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACBINGRAM7-2 | BINGRAM (#7, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCCOWARD23-1 | CCOWARD (#23, MEM) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCCOWARD23-2 | CCOWARD (#23, MEM) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCCOWARD23-3 | CCOWARD (#23, MEM) | steals | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCSPENCER24-1 | CSPENCER (#24, MEM) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCSPENCER24-2 | CSPENCER (#24, MEM) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMCSPENCER24-3 | CSPENCER (#24, MEM) | steals | 3+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMKMURRAY24-1 | KMURRAY (#24, MEM) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-MEMKMURRAY24-2 | KMURRAY (#24, MEM) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKSANDERS4-1 | KSANDERS (#4, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKSANDERS4-2 | KSANDERS (#4, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKWAGLER1-1 | KWAGLER (#1, LAC) | steals | 1+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKWAGLER1-2 | KWAGLER (#1, LAC) | steals | 2+ | $0.00 |
-| MEM@LAC 2026-12-26 | KXNBASTL-26DEC26MEMLAC-LACKWAGLER1-3 | KWAGLER (#1, LAC) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-1 | CFLAGG (#32, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-2 | CFLAGG (#32, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-3 | CFLAGG (#32, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-4 | CFLAGG (#32, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCFLAGG32-5 | CFLAGG (#32, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-1 | CMARTIN (#16, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-3 | CMARTIN (#16, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-4 | CMARTIN (#16, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALCMARTIN16-5 | CMARTIN (#16, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-1 | DBOOKER (#15, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-3 | DBOOKER (#15, PHX) | threes | 3+ | $0.42 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-4 | DBOOKER (#15, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDBOOKER15-5 | DBOOKER (#15, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-1 | DMURRAY (#5, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-3 | DMURRAY (#5, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-4 | DMURRAY (#5, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXDMURRAY5-5 | DMURRAY (#5, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-1 | JGOODWIN (#23, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-2 | JGOODWIN (#23, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-3 | JGOODWIN (#23, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-4 | JGOODWIN (#23, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXJGOODWIN23-5 | JGOODWIN (#23, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-1 | MBRIDGES (#22, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-3 | MBRIDGES (#22, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-4 | MBRIDGES (#22, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXMBRIDGES22-5 | MBRIDGES (#22, PHX) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-1 | MJOHNSON (#14, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-2 | MJOHNSON (#14, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-3 | MJOHNSON (#14, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALMJOHNSON14-4 | MJOHNSON (#14, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-1 | RDUNN (#0, PHX) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-3 | RDUNN (#0, PHX) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-PHXRDUNN0-4 | RDUNN (#0, PHX) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-1 | SALDAMA (#34, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-2 | SALDAMA (#34, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-3 | SALDAMA (#34, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-4 | SALDAMA (#34, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALSALDAMA34-5 | SALDAMA (#34, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-1 | ZRISACHER (#10, DAL) | threes | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | threes | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-3 | ZRISACHER (#10, DAL) | threes | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-4 | ZRISACHER (#10, DAL) | threes | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBA3PT-26DEC26PHXDAL-DALZRISACHER10-5 | ZRISACHER (#10, DAL) | threes | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-4 | CFLAGG (#32, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-6 | CFLAGG (#32, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-8 | CFLAGG (#32, DAL) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-10 | CFLAGG (#32, DAL) | assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCFLAGG32-12 | CFLAGG (#32, DAL) | assists | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-4 | CMARTIN (#16, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-6 | CMARTIN (#16, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALCMARTIN16-8 | CMARTIN (#16, DAL) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-4 | DBOOKER (#15, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-6 | DBOOKER (#15, PHX) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDBOOKER15-8 | DBOOKER (#15, PHX) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALDGAFFORD21-2 | DGAFFORD (#21, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALDGAFFORD21-4 | DGAFFORD (#21, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALDGAFFORD21-6 | DGAFFORD (#21, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-4 | DMURRAY (#5, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-6 | DMURRAY (#5, PHX) | assists | 6+ | $0.19 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXDMURRAY5-8 | DMURRAY (#5, PHX) | assists | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXMBRIDGES22-4 | MBRIDGES (#22, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXMBRIDGES22-6 | MBRIDGES (#22, PHX) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALMJOHNSON14-2 | MJOHNSON (#14, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALMJOHNSON14-4 | MJOHNSON (#14, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALMJOHNSON14-6 | MJOHNSON (#14, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXRDUNN0-4 | RDUNN (#0, PHX) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-PHXRDUNN0-6 | RDUNN (#0, PHX) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALSALDAMA34-2 | SALDAMA (#34, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALSALDAMA34-4 | SALDAMA (#34, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALSALDAMA34-6 | SALDAMA (#34, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | assists | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALZRISACHER10-4 | ZRISACHER (#10, DAL) | assists | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAAST-26DEC26PHXDAL-DALZRISACHER10-6 | ZRISACHER (#10, DAL) | assists | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALCFLAGG32-1 | CFLAGG (#32, DAL) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALCFLAGG32-2 | CFLAGG (#32, DAL) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALDGAFFORD21-1 | DGAFFORD (#21, DAL) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALDGAFFORD21-2 | DGAFFORD (#21, DAL) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALDGAFFORD21-3 | DGAFFORD (#21, DAL) | blocks | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-PHXKMALUACH10-1 | KMALUACH (#10, PHX) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-PHXKMALUACH10-2 | KMALUACH (#10, PHX) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-PHXKMALUACH10-3 | KMALUACH (#10, PHX) | blocks | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALZRISACHER10-1 | ZRISACHER (#10, DAL) | blocks | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | blocks | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBABLK-26DEC26PHXDAL-DALZRISACHER10-3 | ZRISACHER (#10, DAL) | blocks | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCFLAGG32-40 | CFLAGG (#32, DAL) | points+rebounds+assists | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCFLAGG32-45 | CFLAGG (#32, DAL) | points+rebounds+assists | 45+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCFLAGG32-50 | CFLAGG (#32, DAL) | points+rebounds+assists | 50+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCMARTIN16-10 | CMARTIN (#16, DAL) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCMARTIN16-15 | CMARTIN (#16, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALCMARTIN16-20 | CMARTIN (#16, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDBOOKER15-35 | DBOOKER (#15, PHX) | points+rebounds+assists | 35+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDBOOKER15-40 | DBOOKER (#15, PHX) | points+rebounds+assists | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDBOOKER15-45 | DBOOKER (#15, PHX) | points+rebounds+assists | 45+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALDGAFFORD21-20 | DGAFFORD (#21, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALDGAFFORD21-25 | DGAFFORD (#21, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALDGAFFORD21-30 | DGAFFORD (#21, DAL) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDMURRAY5-20 | DMURRAY (#5, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDMURRAY5-25 | DMURRAY (#5, PHX) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXDMURRAY5-30 | DMURRAY (#5, PHX) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXJGOODWIN23-10 | JGOODWIN (#23, PHX) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXJGOODWIN23-15 | JGOODWIN (#23, PHX) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXJGOODWIN23-20 | JGOODWIN (#23, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXKMALUACH10-10 | KMALUACH (#10, PHX) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXKMALUACH10-15 | KMALUACH (#10, PHX) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXKMALUACH10-20 | KMALUACH (#10, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXMBRIDGES22-20 | MBRIDGES (#22, PHX) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXMBRIDGES22-25 | MBRIDGES (#22, PHX) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXMBRIDGES22-30 | MBRIDGES (#22, PHX) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-15 | MJOHNSON (#14, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-20 | MJOHNSON (#14, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-25 | MJOHNSON (#14, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALMJOHNSON14-30 | MJOHNSON (#14, DAL) | points+rebounds+assists | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXRDUNN0-10 | RDUNN (#0, PHX) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-PHXRDUNN0-15 | RDUNN (#0, PHX) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-10 | SALDAMA (#34, DAL) | points+rebounds+assists | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-15 | SALDAMA (#34, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-20 | SALDAMA (#34, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALSALDAMA34-25 | SALDAMA (#34, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALZRISACHER10-15 | ZRISACHER (#10, DAL) | points+rebounds+assists | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALZRISACHER10-20 | ZRISACHER (#10, DAL) | points+rebounds+assists | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPRA-26DEC26PHXDAL-DALZRISACHER10-25 | ZRISACHER (#10, DAL) | points+rebounds+assists | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-20 | CFLAGG (#32, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-25 | CFLAGG (#32, DAL) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-30 | CFLAGG (#32, DAL) | points | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-35 | CFLAGG (#32, DAL) | points | 35+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCFLAGG32-40 | CFLAGG (#32, DAL) | points | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-5 | CMARTIN (#16, DAL) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-10 | CMARTIN (#16, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-15 | CMARTIN (#16, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALCMARTIN16-20 | CMARTIN (#16, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-20 | DBOOKER (#15, PHX) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-25 | DBOOKER (#15, PHX) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-30 | DBOOKER (#15, PHX) | points | 30+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-35 | DBOOKER (#15, PHX) | points | 35+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDBOOKER15-40 | DBOOKER (#15, PHX) | points | 40+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALDGAFFORD21-10 | DGAFFORD (#21, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALDGAFFORD21-15 | DGAFFORD (#21, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALDGAFFORD21-20 | DGAFFORD (#21, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-10 | DMURRAY (#5, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-15 | DMURRAY (#5, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-20 | DMURRAY (#5, PHX) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXDMURRAY5-25 | DMURRAY (#5, PHX) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXJGOODWIN23-5 | JGOODWIN (#23, PHX) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXJGOODWIN23-10 | JGOODWIN (#23, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXJGOODWIN23-15 | JGOODWIN (#23, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXKMALUACH10-5 | KMALUACH (#10, PHX) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXKMALUACH10-10 | KMALUACH (#10, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXKMALUACH10-15 | KMALUACH (#10, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-10 | MBRIDGES (#22, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-15 | MBRIDGES (#22, PHX) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-20 | MBRIDGES (#22, PHX) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXMBRIDGES22-25 | MBRIDGES (#22, PHX) | points | 25+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALMJOHNSON14-10 | MJOHNSON (#14, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALMJOHNSON14-15 | MJOHNSON (#14, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALMJOHNSON14-20 | MJOHNSON (#14, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXRDUNN0-5 | RDUNN (#0, PHX) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-PHXRDUNN0-10 | RDUNN (#0, PHX) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-5 | SALDAMA (#34, DAL) | points | 5+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-10 | SALDAMA (#34, DAL) | points | 10+ | $0.62 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-15 | SALDAMA (#34, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALSALDAMA34-20 | SALDAMA (#34, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALZRISACHER10-10 | ZRISACHER (#10, DAL) | points | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALZRISACHER10-15 | ZRISACHER (#10, DAL) | points | 15+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAPTS-26DEC26PHXDAL-DALZRISACHER10-20 | ZRISACHER (#10, DAL) | points | 20+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-4 | CFLAGG (#32, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-6 | CFLAGG (#32, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-8 | CFLAGG (#32, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-10 | CFLAGG (#32, DAL) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCFLAGG32-12 | CFLAGG (#32, DAL) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-4 | CMARTIN (#16, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-6 | CMARTIN (#16, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALCMARTIN16-8 | CMARTIN (#16, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-4 | DBOOKER (#15, PHX) | rebounds | 4+ | $0.01 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-6 | DBOOKER (#15, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDBOOKER15-8 | DBOOKER (#15, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-4 | DGAFFORD (#21, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-6 | DGAFFORD (#21, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-8 | DGAFFORD (#21, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-10 | DGAFFORD (#21, DAL) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALDGAFFORD21-12 | DGAFFORD (#21, DAL) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-4 | DMURRAY (#5, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-6 | DMURRAY (#5, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXDMURRAY5-8 | DMURRAY (#5, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-2 | JGOODWIN (#23, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-4 | JGOODWIN (#23, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-6 | JGOODWIN (#23, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXJGOODWIN23-8 | JGOODWIN (#23, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-4 | KMALUACH (#10, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-6 | KMALUACH (#10, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-8 | KMALUACH (#10, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-10 | KMALUACH (#10, PHX) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXKMALUACH10-12 | KMALUACH (#10, PHX) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-4 | MBRIDGES (#22, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-6 | MBRIDGES (#22, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXMBRIDGES22-8 | MBRIDGES (#22, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-4 | MJOHNSON (#14, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-6 | MJOHNSON (#14, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-8 | MJOHNSON (#14, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-10 | MJOHNSON (#14, DAL) | rebounds | 10+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALMJOHNSON14-12 | MJOHNSON (#14, DAL) | rebounds | 12+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-4 | RDUNN (#0, PHX) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-6 | RDUNN (#0, PHX) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-PHXRDUNN0-8 | RDUNN (#0, PHX) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-2 | SALDAMA (#34, DAL) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-4 | SALDAMA (#34, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-6 | SALDAMA (#34, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALSALDAMA34-8 | SALDAMA (#34, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | rebounds | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-4 | ZRISACHER (#10, DAL) | rebounds | 4+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-6 | ZRISACHER (#10, DAL) | rebounds | 6+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBAREB-26DEC26PHXDAL-DALZRISACHER10-8 | ZRISACHER (#10, DAL) | rebounds | 8+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCFLAGG32-1 | CFLAGG (#32, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCFLAGG32-2 | CFLAGG (#32, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCFLAGG32-3 | CFLAGG (#32, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCMARTIN16-1 | CMARTIN (#16, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCMARTIN16-2 | CMARTIN (#16, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALCMARTIN16-3 | CMARTIN (#16, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDBOOKER15-1 | DBOOKER (#15, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDBOOKER15-2 | DBOOKER (#15, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALDGAFFORD21-1 | DGAFFORD (#21, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALDGAFFORD21-2 | DGAFFORD (#21, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALDGAFFORD21-3 | DGAFFORD (#21, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDMURRAY5-1 | DMURRAY (#5, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDMURRAY5-2 | DMURRAY (#5, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXDMURRAY5-3 | DMURRAY (#5, PHX) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXJGOODWIN23-1 | JGOODWIN (#23, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXJGOODWIN23-2 | JGOODWIN (#23, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXJGOODWIN23-3 | JGOODWIN (#23, PHX) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXMBRIDGES22-1 | MBRIDGES (#22, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXMBRIDGES22-2 | MBRIDGES (#22, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXMBRIDGES22-3 | MBRIDGES (#22, PHX) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALMJOHNSON14-1 | MJOHNSON (#14, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALMJOHNSON14-2 | MJOHNSON (#14, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALMJOHNSON14-3 | MJOHNSON (#14, DAL) | steals | 3+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXRDUNN0-1 | RDUNN (#0, PHX) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-PHXRDUNN0-2 | RDUNN (#0, PHX) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALZRISACHER10-1 | ZRISACHER (#10, DAL) | steals | 1+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALZRISACHER10-2 | ZRISACHER (#10, DAL) | steals | 2+ | $0.00 |
-| PHX@DAL 2026-12-26 | KXNBASTL-26DEC26PHXDAL-DALZRISACHER10-3 | ZRISACHER (#10, DAL) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-1 | ABLACK (#0, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-3 | ABLACK (#0, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-4 | ABLACK (#0, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLABLACK0-5 | ABLACK (#0, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-1 | AGRAVES (#22, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-3 | AGRAVES (#22, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-4 | AGRAVES (#22, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORAGRAVES22-5 | AGRAVES (#22, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-1 | CMURRAYBOYLES (#30, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-3 | CMURRAYBOYLES (#30, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORCMURRAYBOYLES30-4 | CMURRAYBOYLES (#30, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-3 | DBANE (#3, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-4 | DBANE (#3, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-5 | DBANE (#3, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLDBANE3-6 | DBANE (#3, ORL) | threes | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-1 | IQUICKLEY (#5, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-3 | IQUICKLEY (#5, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-4 | IQUICKLEY (#5, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-5 | IQUICKLEY (#5, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORIQUICKLEY5-6 | IQUICKLEY (#5, TOR) | threes | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-1 | JSHEAD (#1, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-3 | JSHEAD (#1, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-4 | JSHEAD (#1, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJSHEAD1-5 | JSHEAD (#1, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-1 | JSUGGS (#4, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-3 | JSUGGS (#4, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-4 | JSUGGS (#4, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLJSUGGS4-5 | JSUGGS (#4, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-1 | JWALTER (#14, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-3 | JWALTER (#14, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-4 | JWALTER (#14, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORJWALTER14-5 | JWALTER (#14, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-1 | KPORTER (#7, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-3 | KPORTER (#7, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLKPORTER7-4 | KPORTER (#7, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-1 | RBARRETT (#9, TOR) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-3 | RBARRETT (#9, TOR) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-4 | RBARRETT (#9, TOR) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-TORRBARRETT9-5 | RBARRETT (#9, TOR) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-1 | TDASILVA (#23, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-3 | TDASILVA (#23, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLTDASILVA23-5 | TDASILVA (#23, ORL) | threes | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-1 | WCARTER (#34, ORL) | threes | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-2 | WCARTER (#34, ORL) | threes | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-3 | WCARTER (#34, ORL) | threes | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBA3PT-26DEC26TORORL-ORLWCARTER34-4 | WCARTER (#34, ORL) | threes | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-4 | ABLACK (#0, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-6 | ABLACK (#0, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLABLACK0-8 | ABLACK (#0, ORL) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORAGRAVES22-4 | AGRAVES (#22, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORAGRAVES22-6 | AGRAVES (#22, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-4 | CMURRAYBOYLES (#30, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-6 | CMURRAYBOYLES (#30, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLDBANE3-4 | DBANE (#3, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLDBANE3-6 | DBANE (#3, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-4 | IQUICKLEY (#5, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-6 | IQUICKLEY (#5, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-8 | IQUICKLEY (#5, TOR) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORIQUICKLEY5-10 | IQUICKLEY (#5, TOR) | assists | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-4 | JSHEAD (#1, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-6 | JSHEAD (#1, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJSHEAD1-8 | JSHEAD (#1, TOR) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-4 | JSUGGS (#4, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-6 | JSUGGS (#4, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLJSUGGS4-8 | JSUGGS (#4, ORL) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJWALTER14-4 | JWALTER (#14, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORJWALTER14-6 | JWALTER (#14, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLKPORTER7-4 | KPORTER (#7, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLKPORTER7-6 | KPORTER (#7, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLNVUCEVIC9-2 | NVUCEVIC (#9, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLNVUCEVIC9-4 | NVUCEVIC (#9, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLNVUCEVIC9-6 | NVUCEVIC (#9, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-4 | RBARRETT (#9, TOR) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-6 | RBARRETT (#9, TOR) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-TORRBARRETT9-8 | RBARRETT (#9, TOR) | assists | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLTDASILVA23-6 | TDASILVA (#23, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLWCARTER34-2 | WCARTER (#34, ORL) | assists | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLWCARTER34-4 | WCARTER (#34, ORL) | assists | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAAST-26DEC26TORORL-ORLWCARTER34-6 | WCARTER (#34, ORL) | assists | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLABLACK0-1 | ABLACK (#0, ORL) | blocks | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | blocks | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-TORCMURRAYBOYLES30-1 | CMURRAYBOYLES (#30, TOR) | blocks | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | blocks | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-TORCMURRAYBOYLES30-3 | CMURRAYBOYLES (#30, TOR) | blocks | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLWCARTER34-1 | WCARTER (#34, ORL) | blocks | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBABLK-26DEC26TORORL-ORLWCARTER34-2 | WCARTER (#34, ORL) | blocks | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLABLACK0-15 | ABLACK (#0, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLABLACK0-20 | ABLACK (#0, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLABLACK0-25 | ABLACK (#0, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORCMURRAYBOYLES30-20 | CMURRAYBOYLES (#30, TOR) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORCMURRAYBOYLES30-25 | CMURRAYBOYLES (#30, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORCMURRAYBOYLES30-30 | CMURRAYBOYLES (#30, TOR) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-20 | DBANE (#3, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-25 | DBANE (#3, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-30 | DBANE (#3, ORL) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLDBANE3-35 | DBANE (#3, ORL) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORIQUICKLEY5-25 | IQUICKLEY (#5, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORIQUICKLEY5-30 | IQUICKLEY (#5, TOR) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORIQUICKLEY5-35 | IQUICKLEY (#5, TOR) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORJSHEAD1-15 | JSHEAD (#1, TOR) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORJSHEAD1-20 | JSHEAD (#1, TOR) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORJSHEAD1-25 | JSHEAD (#1, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLJSUGGS4-25 | JSUGGS (#4, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLJSUGGS4-30 | JSUGGS (#4, ORL) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLJSUGGS4-35 | JSUGGS (#4, ORL) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLKPORTER7-10 | KPORTER (#7, ORL) | points+rebounds+assists | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLKPORTER7-15 | KPORTER (#7, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLKPORTER7-20 | KPORTER (#7, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLNVUCEVIC9-15 | NVUCEVIC (#9, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLNVUCEVIC9-20 | NVUCEVIC (#9, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLNVUCEVIC9-25 | NVUCEVIC (#9, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORRBARRETT9-25 | RBARRETT (#9, TOR) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORRBARRETT9-30 | RBARRETT (#9, TOR) | points+rebounds+assists | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-TORRBARRETT9-35 | RBARRETT (#9, TOR) | points+rebounds+assists | 35+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLTDASILVA23-15 | TDASILVA (#23, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLTDASILVA23-20 | TDASILVA (#23, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLTDASILVA23-25 | TDASILVA (#23, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLWCARTER34-15 | WCARTER (#34, ORL) | points+rebounds+assists | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLWCARTER34-20 | WCARTER (#34, ORL) | points+rebounds+assists | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPRA-26DEC26TORORL-ORLWCARTER34-25 | WCARTER (#34, ORL) | points+rebounds+assists | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-10 | ABLACK (#0, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-15 | ABLACK (#0, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-20 | ABLACK (#0, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLABLACK0-25 | ABLACK (#0, ORL) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORAGRAVES22-5 | AGRAVES (#22, TOR) | points | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORAGRAVES22-10 | AGRAVES (#22, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORAGRAVES22-15 | AGRAVES (#22, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORCMURRAYBOYLES30-10 | CMURRAYBOYLES (#30, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORCMURRAYBOYLES30-15 | CMURRAYBOYLES (#30, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORCMURRAYBOYLES30-20 | CMURRAYBOYLES (#30, TOR) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORCMURRAYBOYLES30-25 | CMURRAYBOYLES (#30, TOR) | points | 25+ | $0.01 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-10 | DBANE (#3, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-15 | DBANE (#3, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-20 | DBANE (#3, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-25 | DBANE (#3, ORL) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLDBANE3-30 | DBANE (#3, ORL) | points | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-10 | IQUICKLEY (#5, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-15 | IQUICKLEY (#5, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-20 | IQUICKLEY (#5, TOR) | points | 20+ | $0.60 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-25 | IQUICKLEY (#5, TOR) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORIQUICKLEY5-30 | IQUICKLEY (#5, TOR) | points | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-5 | JSHEAD (#1, TOR) | points | 5+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-10 | JSHEAD (#1, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-15 | JSHEAD (#1, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJSHEAD1-20 | JSHEAD (#1, TOR) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-10 | JSUGGS (#4, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-15 | JSUGGS (#4, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-20 | JSUGGS (#4, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLJSUGGS4-25 | JSUGGS (#4, ORL) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJWALTER14-10 | JWALTER (#14, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJWALTER14-15 | JWALTER (#14, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORJWALTER14-20 | JWALTER (#14, TOR) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLKPORTER7-10 | KPORTER (#7, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLKPORTER7-15 | KPORTER (#7, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLKPORTER7-20 | KPORTER (#7, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLNVUCEVIC9-10 | NVUCEVIC (#9, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLNVUCEVIC9-15 | NVUCEVIC (#9, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLNVUCEVIC9-20 | NVUCEVIC (#9, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-10 | RBARRETT (#9, TOR) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-15 | RBARRETT (#9, TOR) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-20 | RBARRETT (#9, TOR) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-25 | RBARRETT (#9, TOR) | points | 25+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-TORRBARRETT9-30 | RBARRETT (#9, TOR) | points | 30+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLTDASILVA23-10 | TDASILVA (#23, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLTDASILVA23-15 | TDASILVA (#23, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLTDASILVA23-20 | TDASILVA (#23, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLWCARTER34-10 | WCARTER (#34, ORL) | points | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLWCARTER34-15 | WCARTER (#34, ORL) | points | 15+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAPTS-26DEC26TORORL-ORLWCARTER34-20 | WCARTER (#34, ORL) | points | 20+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-4 | ABLACK (#0, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-6 | ABLACK (#0, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLABLACK0-8 | ABLACK (#0, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-4 | AGRAVES (#22, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-6 | AGRAVES (#22, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORAGRAVES22-8 | AGRAVES (#22, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-4 | CMURRAYBOYLES (#30, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-6 | CMURRAYBOYLES (#30, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-8 | CMURRAYBOYLES (#30, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORCMURRAYBOYLES30-10 | CMURRAYBOYLES (#30, TOR) | rebounds | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-4 | DBANE (#3, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-6 | DBANE (#3, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLDBANE3-8 | DBANE (#3, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-4 | IQUICKLEY (#5, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-6 | IQUICKLEY (#5, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORIQUICKLEY5-8 | IQUICKLEY (#5, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJSHEAD1-4 | JSHEAD (#1, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJSHEAD1-6 | JSHEAD (#1, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-4 | JSUGGS (#4, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-6 | JSUGGS (#4, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLJSUGGS4-8 | JSUGGS (#4, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-4 | JWALTER (#14, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-6 | JWALTER (#14, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORJWALTER14-8 | JWALTER (#14, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-4 | KPORTER (#7, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-6 | KPORTER (#7, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLKPORTER7-8 | KPORTER (#7, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-4 | NVUCEVIC (#9, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-6 | NVUCEVIC (#9, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-8 | NVUCEVIC (#9, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-10 | NVUCEVIC (#9, ORL) | rebounds | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLNVUCEVIC9-12 | NVUCEVIC (#9, ORL) | rebounds | 12+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-4 | RBARRETT (#9, TOR) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-6 | RBARRETT (#9, TOR) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-TORRBARRETT9-8 | RBARRETT (#9, TOR) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | rebounds | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-4 | TDASILVA (#23, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-6 | TDASILVA (#23, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLTDASILVA23-8 | TDASILVA (#23, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-4 | WCARTER (#34, ORL) | rebounds | 4+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-6 | WCARTER (#34, ORL) | rebounds | 6+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-8 | WCARTER (#34, ORL) | rebounds | 8+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-10 | WCARTER (#34, ORL) | rebounds | 10+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBAREB-26DEC26TORORL-ORLWCARTER34-12 | WCARTER (#34, ORL) | rebounds | 12+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLABLACK0-1 | ABLACK (#0, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLABLACK0-2 | ABLACK (#0, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLABLACK0-3 | ABLACK (#0, ORL) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORAGRAVES22-1 | AGRAVES (#22, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORAGRAVES22-2 | AGRAVES (#22, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORCMURRAYBOYLES30-1 | CMURRAYBOYLES (#30, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORCMURRAYBOYLES30-2 | CMURRAYBOYLES (#30, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORCMURRAYBOYLES30-3 | CMURRAYBOYLES (#30, TOR) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLDBANE3-1 | DBANE (#3, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLDBANE3-2 | DBANE (#3, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORIQUICKLEY5-1 | IQUICKLEY (#5, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORIQUICKLEY5-2 | IQUICKLEY (#5, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJSHEAD1-1 | JSHEAD (#1, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJSHEAD1-2 | JSHEAD (#1, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJSHEAD1-3 | JSHEAD (#1, TOR) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLJSUGGS4-1 | JSUGGS (#4, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLJSUGGS4-2 | JSUGGS (#4, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLJSUGGS4-3 | JSUGGS (#4, ORL) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJWALTER14-1 | JWALTER (#14, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJWALTER14-2 | JWALTER (#14, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORJWALTER14-3 | JWALTER (#14, TOR) | steals | 3+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLKPORTER7-1 | KPORTER (#7, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLKPORTER7-2 | KPORTER (#7, ORL) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORRBARRETT9-1 | RBARRETT (#9, TOR) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-TORRBARRETT9-2 | RBARRETT (#9, TOR) | steals | 2+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLTDASILVA23-1 | TDASILVA (#23, ORL) | steals | 1+ | $0.00 |
-| TOR@ORL 2026-12-26 | KXNBASTL-26DEC26TORORL-ORLTDASILVA23-2 | TDASILVA (#23, ORL) | steals | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-ARICBECK19-16 | CBECK (#19, ARI) | completions | 16+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-ARICBECK19-21 | CBECK (#19, ARI) | completions | 21+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-ARICBECK19-26 | CBECK (#19, ARI) | completions | 26+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-NOSRATTLER2-18 | SRATTLER (#2, NO) | completions | 18+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-NOSRATTLER2-23 | SRATTLER (#2, NO) | completions | 23+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSCOMP-26DEC27ARINO-NOSRATTLER2-28 | SRATTLER (#2, NO) | completions | 28+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-1 | CBECK (#19, ARI) | passing touchdowns | 1+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-2 | CBECK (#19, ARI) | passing touchdowns | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-3 | CBECK (#19, ARI) | passing touchdowns | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-ARICBECK19-4 | CBECK (#19, ARI) | passing touchdowns | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-1 | SRATTLER (#2, NO) | passing touchdowns | 1+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-2 | SRATTLER (#2, NO) | passing touchdowns | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-3 | SRATTLER (#2, NO) | passing touchdowns | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-4 | SRATTLER (#2, NO) | passing touchdowns | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSTDS-26DEC27ARINO-NOSRATTLER2-5 | SRATTLER (#2, NO) | passing touchdowns | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-125 | CBECK (#19, ARI) | passing yards | 125+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-150 | CBECK (#19, ARI) | passing yards | 150+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-175 | CBECK (#19, ARI) | passing yards | 175+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-200 | CBECK (#19, ARI) | passing yards | 200+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-225 | CBECK (#19, ARI) | passing yards | 225+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-250 | CBECK (#19, ARI) | passing yards | 250+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-275 | CBECK (#19, ARI) | passing yards | 275+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-300 | CBECK (#19, ARI) | passing yards | 300+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-325 | CBECK (#19, ARI) | passing yards | 325+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-ARICBECK19-350 | CBECK (#19, ARI) | passing yards | 350+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-175 | SRATTLER (#2, NO) | passing yards | 175+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-200 | SRATTLER (#2, NO) | passing yards | 200+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-225 | SRATTLER (#2, NO) | passing yards | 225+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-250 | SRATTLER (#2, NO) | passing yards | 250+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-275 | SRATTLER (#2, NO) | passing yards | 275+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-300 | SRATTLER (#2, NO) | passing yards | 300+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-325 | SRATTLER (#2, NO) | passing yards | 325+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-350 | SRATTLER (#2, NO) | passing yards | 350+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLPASSYDS-26DEC27ARINO-NOSRATTLER2-375 | SRATTLER (#2, NO) | passing yards | 375+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-3 | COLAVE (#12, NO) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-4 | COLAVE (#12, NO) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-5 | COLAVE (#12, NO) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-6 | COLAVE (#12, NO) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-7 | COLAVE (#12, NO) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-8 | COLAVE (#12, NO) | receptions | 8+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-9 | COLAVE (#12, NO) | receptions | 9+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-10 | COLAVE (#12, NO) | receptions | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOCOLAVE12-11 | COLAVE (#12, NO) | receptions | 11+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-2 | DVELE (#14, NO) | receptions | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-3 | DVELE (#14, NO) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-4 | DVELE (#14, NO) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-5 | DVELE (#14, NO) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-6 | DVELE (#14, NO) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NODVELE14-7 | DVELE (#14, NO) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-3 | HWALLACE (#30, ARI) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-4 | HWALLACE (#30, ARI) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-5 | HWALLACE (#30, ARI) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-6 | HWALLACE (#30, ARI) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-7 | HWALLACE (#30, ARI) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-8 | HWALLACE (#30, ARI) | receptions | 8+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-9 | HWALLACE (#30, ARI) | receptions | 9+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-10 | HWALLACE (#30, ARI) | receptions | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-11 | HWALLACE (#30, ARI) | receptions | 11+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIHWALLACE30-12 | HWALLACE (#30, ARI) | receptions | 12+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-2 | JJOHNSON (#83, NO) | receptions | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-3 | JJOHNSON (#83, NO) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-4 | JJOHNSON (#83, NO) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-5 | JJOHNSON (#83, NO) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-6 | JJOHNSON (#83, NO) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-7 | JJOHNSON (#83, NO) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-8 | JJOHNSON (#83, NO) | receptions | 8+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJJOHNSON83-9 | JJOHNSON (#83, NO) | receptions | 9+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-2 | JTYSON (#0, NO) | receptions | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-3 | JTYSON (#0, NO) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-4 | JTYSON (#0, NO) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-5 | JTYSON (#0, NO) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-6 | JTYSON (#0, NO) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-7 | JTYSON (#0, NO) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-8 | JTYSON (#0, NO) | receptions | 8+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOJTYSON0-9 | JTYSON (#0, NO) | receptions | 9+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-2 | RVIRGIL (#82, ARI) | receptions | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-3 | RVIRGIL (#82, ARI) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-4 | RVIRGIL (#82, ARI) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-5 | RVIRGIL (#82, ARI) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-6 | RVIRGIL (#82, ARI) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARIRVIRGIL82-7 | RVIRGIL (#82, ARI) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-2 | SFEHOKO (#80, ARI) | receptions | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-3 | SFEHOKO (#80, ARI) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-4 | SFEHOKO (#80, ARI) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-5 | SFEHOKO (#80, ARI) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARISFEHOKO80-6 | SFEHOKO (#80, ARI) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-2 | TETIENNE (#3, NO) | receptions | 2+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-3 | TETIENNE (#3, NO) | receptions | 3+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-4 | TETIENNE (#3, NO) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-5 | TETIENNE (#3, NO) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-6 | TETIENNE (#3, NO) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-NOTETIENNE3-7 | TETIENNE (#3, NO) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-4 | TMCBRIDE (#85, ARI) | receptions | 4+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-5 | TMCBRIDE (#85, ARI) | receptions | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-6 | TMCBRIDE (#85, ARI) | receptions | 6+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-7 | TMCBRIDE (#85, ARI) | receptions | 7+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-8 | TMCBRIDE (#85, ARI) | receptions | 8+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-9 | TMCBRIDE (#85, ARI) | receptions | 9+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-10 | TMCBRIDE (#85, ARI) | receptions | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-11 | TMCBRIDE (#85, ARI) | receptions | 11+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-12 | TMCBRIDE (#85, ARI) | receptions | 12+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-13 | TMCBRIDE (#85, ARI) | receptions | 13+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLREC-26DEC27ARINO-ARITMCBRIDE85-14 | TMCBRIDE (#85, ARI) | receptions | 14+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-30 | COLAVE (#12, NO) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-40 | COLAVE (#12, NO) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-50 | COLAVE (#12, NO) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-60 | COLAVE (#12, NO) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-70 | COLAVE (#12, NO) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-80 | COLAVE (#12, NO) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-90 | COLAVE (#12, NO) | receiving yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-100 | COLAVE (#12, NO) | receiving yards | 100+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-110 | COLAVE (#12, NO) | receiving yards | 110+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-120 | COLAVE (#12, NO) | receiving yards | 120+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-130 | COLAVE (#12, NO) | receiving yards | 130+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-140 | COLAVE (#12, NO) | receiving yards | 140+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOCOLAVE12-150 | COLAVE (#12, NO) | receiving yards | 150+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-10 | DVELE (#14, NO) | receiving yards | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-15 | DVELE (#14, NO) | receiving yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-20 | DVELE (#14, NO) | receiving yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-25 | DVELE (#14, NO) | receiving yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-30 | DVELE (#14, NO) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-40 | DVELE (#14, NO) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-50 | DVELE (#14, NO) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-60 | DVELE (#14, NO) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-70 | DVELE (#14, NO) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-80 | DVELE (#14, NO) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NODVELE14-90 | DVELE (#14, NO) | receiving yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-20 | HWALLACE (#30, ARI) | receiving yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-25 | HWALLACE (#30, ARI) | receiving yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-30 | HWALLACE (#30, ARI) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-40 | HWALLACE (#30, ARI) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-50 | HWALLACE (#30, ARI) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-60 | HWALLACE (#30, ARI) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-70 | HWALLACE (#30, ARI) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-80 | HWALLACE (#30, ARI) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-90 | HWALLACE (#30, ARI) | receiving yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-100 | HWALLACE (#30, ARI) | receiving yards | 100+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-110 | HWALLACE (#30, ARI) | receiving yards | 110+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIHWALLACE30-120 | HWALLACE (#30, ARI) | receiving yards | 120+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-10 | JJOHNSON (#83, NO) | receiving yards | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-15 | JJOHNSON (#83, NO) | receiving yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-20 | JJOHNSON (#83, NO) | receiving yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-25 | JJOHNSON (#83, NO) | receiving yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-30 | JJOHNSON (#83, NO) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-40 | JJOHNSON (#83, NO) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-50 | JJOHNSON (#83, NO) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-60 | JJOHNSON (#83, NO) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-70 | JJOHNSON (#83, NO) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-80 | JJOHNSON (#83, NO) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJJOHNSON83-90 | JJOHNSON (#83, NO) | receiving yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-15 | JTYSON (#0, NO) | receiving yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-20 | JTYSON (#0, NO) | receiving yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-25 | JTYSON (#0, NO) | receiving yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-30 | JTYSON (#0, NO) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-40 | JTYSON (#0, NO) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-50 | JTYSON (#0, NO) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-60 | JTYSON (#0, NO) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-70 | JTYSON (#0, NO) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-80 | JTYSON (#0, NO) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-90 | JTYSON (#0, NO) | receiving yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOJTYSON0-100 | JTYSON (#0, NO) | receiving yards | 100+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-10 | RVIRGIL (#82, ARI) | receiving yards | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-15 | RVIRGIL (#82, ARI) | receiving yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-20 | RVIRGIL (#82, ARI) | receiving yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-25 | RVIRGIL (#82, ARI) | receiving yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-30 | RVIRGIL (#82, ARI) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-40 | RVIRGIL (#82, ARI) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-50 | RVIRGIL (#82, ARI) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-60 | RVIRGIL (#82, ARI) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-70 | RVIRGIL (#82, ARI) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-80 | RVIRGIL (#82, ARI) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARIRVIRGIL82-90 | RVIRGIL (#82, ARI) | receiving yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-10 | SFEHOKO (#80, ARI) | receiving yards | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-15 | SFEHOKO (#80, ARI) | receiving yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-20 | SFEHOKO (#80, ARI) | receiving yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-25 | SFEHOKO (#80, ARI) | receiving yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-30 | SFEHOKO (#80, ARI) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-40 | SFEHOKO (#80, ARI) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-50 | SFEHOKO (#80, ARI) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-60 | SFEHOKO (#80, ARI) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-70 | SFEHOKO (#80, ARI) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARISFEHOKO80-80 | SFEHOKO (#80, ARI) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-10 | TETIENNE (#3, NO) | receiving yards | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-15 | TETIENNE (#3, NO) | receiving yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-20 | TETIENNE (#3, NO) | receiving yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-25 | TETIENNE (#3, NO) | receiving yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-30 | TETIENNE (#3, NO) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-40 | TETIENNE (#3, NO) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-50 | TETIENNE (#3, NO) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-NOTETIENNE3-60 | TETIENNE (#3, NO) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-30 | TMCBRIDE (#85, ARI) | receiving yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-40 | TMCBRIDE (#85, ARI) | receiving yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-50 | TMCBRIDE (#85, ARI) | receiving yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-60 | TMCBRIDE (#85, ARI) | receiving yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-70 | TMCBRIDE (#85, ARI) | receiving yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-80 | TMCBRIDE (#85, ARI) | receiving yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-90 | TMCBRIDE (#85, ARI) | receiving yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-100 | TMCBRIDE (#85, ARI) | receiving yards | 100+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-110 | TMCBRIDE (#85, ARI) | receiving yards | 110+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-120 | TMCBRIDE (#85, ARI) | receiving yards | 120+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-130 | TMCBRIDE (#85, ARI) | receiving yards | 130+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRECYDS-26DEC27ARINO-ARITMCBRIDE85-140 | TMCBRIDE (#85, ARI) | receiving yards | 140+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOAESTIME30-5 | AESTIME (#30, NO) | carries | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOAESTIME30-8 | AESTIME (#30, NO) | carries | 8+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOAESTIME30-11 | AESTIME (#30, NO) | carries | 11+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOTETIENNE3-10 | TETIENNE (#3, NO) | carries | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOTETIENNE3-13 | TETIENNE (#3, NO) | carries | 13+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHATT-26DEC27ARINO-NOTETIENNE3-16 | TETIENNE (#3, NO) | carries | 16+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-15 | AESTIME (#30, NO) | rushing yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-20 | AESTIME (#30, NO) | rushing yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-25 | AESTIME (#30, NO) | rushing yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-30 | AESTIME (#30, NO) | rushing yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-40 | AESTIME (#30, NO) | rushing yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-50 | AESTIME (#30, NO) | rushing yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-60 | AESTIME (#30, NO) | rushing yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-70 | AESTIME (#30, NO) | rushing yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOAESTIME30-80 | AESTIME (#30, NO) | rushing yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-5 | CBECK (#19, ARI) | rushing yards | 5+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-10 | CBECK (#19, ARI) | rushing yards | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-15 | CBECK (#19, ARI) | rushing yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-20 | CBECK (#19, ARI) | rushing yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-25 | CBECK (#19, ARI) | rushing yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARICBECK19-30 | CBECK (#19, ARI) | rushing yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-15 | JLOVE (#4, ARI) | rushing yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-20 | JLOVE (#4, ARI) | rushing yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-25 | JLOVE (#4, ARI) | rushing yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-30 | JLOVE (#4, ARI) | rushing yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-40 | JLOVE (#4, ARI) | rushing yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-50 | JLOVE (#4, ARI) | rushing yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-60 | JLOVE (#4, ARI) | rushing yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-70 | JLOVE (#4, ARI) | rushing yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-80 | JLOVE (#4, ARI) | rushing yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-ARIJLOVE4-90 | JLOVE (#4, ARI) | rushing yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-10 | SRATTLER (#2, NO) | rushing yards | 10+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-15 | SRATTLER (#2, NO) | rushing yards | 15+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-20 | SRATTLER (#2, NO) | rushing yards | 20+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-25 | SRATTLER (#2, NO) | rushing yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-30 | SRATTLER (#2, NO) | rushing yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-40 | SRATTLER (#2, NO) | rushing yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-50 | SRATTLER (#2, NO) | rushing yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOSRATTLER2-60 | SRATTLER (#2, NO) | rushing yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-25 | TETIENNE (#3, NO) | rushing yards | 25+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-30 | TETIENNE (#3, NO) | rushing yards | 30+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-40 | TETIENNE (#3, NO) | rushing yards | 40+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-50 | TETIENNE (#3, NO) | rushing yards | 50+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-60 | TETIENNE (#3, NO) | rushing yards | 60+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-70 | TETIENNE (#3, NO) | rushing yards | 70+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-80 | TETIENNE (#3, NO) | rushing yards | 80+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-90 | TETIENNE (#3, NO) | rushing yards | 90+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-100 | TETIENNE (#3, NO) | rushing yards | 100+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-110 | TETIENNE (#3, NO) | rushing yards | 110+ | $0.00 |
-| ARI@NO 2026-12-27 | KXNFLRSHYDS-26DEC27ARINO-NOTETIENNE3-120 | TETIENNE (#3, NO) | rushing yards | 120+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-CARBYOUNG9-16 | BYOUNG (#9, CAR) | completions | 16+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-CARBYOUNG9-21 | BYOUNG (#9, CAR) | completions | 21+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-CARBYOUNG9-26 | BYOUNG (#9, CAR) | completions | 26+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-13 | WHOWARD (#18, PIT) | completions | 13+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-18 | WHOWARD (#18, PIT) | completions | 18+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSCOMP-26DEC27CARPIT-PITWHOWARD18-23 | WHOWARD (#18, PIT) | completions | 23+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-1 | BYOUNG (#9, CAR) | passing touchdowns | 1+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-2 | BYOUNG (#9, CAR) | passing touchdowns | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-3 | BYOUNG (#9, CAR) | passing touchdowns | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-CARBYOUNG9-4 | BYOUNG (#9, CAR) | passing touchdowns | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-1 | WHOWARD (#18, PIT) | passing touchdowns | 1+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-2 | WHOWARD (#18, PIT) | passing touchdowns | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-3 | WHOWARD (#18, PIT) | passing touchdowns | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSTDS-26DEC27CARPIT-PITWHOWARD18-4 | WHOWARD (#18, PIT) | passing touchdowns | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-150 | BYOUNG (#9, CAR) | passing yards | 150+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-175 | BYOUNG (#9, CAR) | passing yards | 175+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-200 | BYOUNG (#9, CAR) | passing yards | 200+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-225 | BYOUNG (#9, CAR) | passing yards | 225+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-250 | BYOUNG (#9, CAR) | passing yards | 250+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-275 | BYOUNG (#9, CAR) | passing yards | 275+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-300 | BYOUNG (#9, CAR) | passing yards | 300+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-325 | BYOUNG (#9, CAR) | passing yards | 325+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-CARBYOUNG9-350 | BYOUNG (#9, CAR) | passing yards | 350+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-100 | WHOWARD (#18, PIT) | passing yards | 100+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-125 | WHOWARD (#18, PIT) | passing yards | 125+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-150 | WHOWARD (#18, PIT) | passing yards | 150+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-175 | WHOWARD (#18, PIT) | passing yards | 175+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-200 | WHOWARD (#18, PIT) | passing yards | 200+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-225 | WHOWARD (#18, PIT) | passing yards | 225+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-250 | WHOWARD (#18, PIT) | passing yards | 250+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-275 | WHOWARD (#18, PIT) | passing yards | 275+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLPASSYDS-26DEC27CARPIT-PITWHOWARD18-300 | WHOWARD (#18, PIT) | passing yards | 300+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARCHUBBARD30-2 | CHUBBARD (#30, CAR) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARCHUBBARD30-3 | CHUBBARD (#30, CAR) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARCHUBBARD30-4 | CHUBBARD (#30, CAR) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARCHUBBARD30-5 | CHUBBARD (#30, CAR) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARCHUBBARD30-6 | CHUBBARD (#30, CAR) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARCHUBBARD30-7 | CHUBBARD (#30, CAR) | receptions | 7+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARCHUBBARD30-8 | CHUBBARD (#30, CAR) | receptions | 8+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-2 | DMETCALF (#4, PIT) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-3 | DMETCALF (#4, PIT) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-4 | DMETCALF (#4, PIT) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-5 | DMETCALF (#4, PIT) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-6 | DMETCALF (#4, PIT) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-7 | DMETCALF (#4, PIT) | receptions | 7+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-8 | DMETCALF (#4, PIT) | receptions | 8+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-9 | DMETCALF (#4, PIT) | receptions | 9+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDMETCALF4-10 | DMETCALF (#4, PIT) | receptions | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDWASHINGTON80-2 | DWASHINGTON (#80, PIT) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDWASHINGTON80-3 | DWASHINGTON (#80, PIT) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDWASHINGTON80-4 | DWASHINGTON (#80, PIT) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITDWASHINGTON80-5 | DWASHINGTON (#80, PIT) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-2 | GBERNARD (#17, PIT) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-3 | GBERNARD (#17, PIT) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-4 | GBERNARD (#17, PIT) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-5 | GBERNARD (#17, PIT) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-6 | GBERNARD (#17, PIT) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-7 | GBERNARD (#17, PIT) | receptions | 7+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-8 | GBERNARD (#17, PIT) | receptions | 8+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITGBERNARD17-9 | GBERNARD (#17, PIT) | receptions | 9+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-2 | JCOKER (#18, CAR) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-3 | JCOKER (#18, CAR) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-4 | JCOKER (#18, CAR) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-5 | JCOKER (#18, CAR) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-6 | JCOKER (#18, CAR) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-7 | JCOKER (#18, CAR) | receptions | 7+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-8 | JCOKER (#18, CAR) | receptions | 8+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-9 | JCOKER (#18, CAR) | receptions | 9+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARJCOKER18-10 | JCOKER (#18, CAR) | receptions | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITJWARREN30-2 | JWARREN (#30, PIT) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITJWARREN30-3 | JWARREN (#30, PIT) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITJWARREN30-4 | JWARREN (#30, PIT) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITJWARREN30-5 | JWARREN (#30, PIT) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITJWARREN30-6 | JWARREN (#30, PIT) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITJWARREN30-7 | JWARREN (#30, PIT) | receptions | 7+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITJWARREN30-8 | JWARREN (#30, PIT) | receptions | 8+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARMEVANS84-2 | MEVANS (#84, CAR) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARMEVANS84-3 | MEVANS (#84, CAR) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARMEVANS84-4 | MEVANS (#84, CAR) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARMEVANS84-5 | MEVANS (#84, CAR) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARMEVANS84-6 | MEVANS (#84, CAR) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITMPITTMAN11-2 | MPITTMAN (#11, PIT) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITMPITTMAN11-3 | MPITTMAN (#11, PIT) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITMPITTMAN11-4 | MPITTMAN (#11, PIT) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITMPITTMAN11-5 | MPITTMAN (#11, PIT) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRDOWDLE13-2 | RDOWDLE (#13, PIT) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRDOWDLE13-3 | RDOWDLE (#13, PIT) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRDOWDLE13-4 | RDOWDLE (#13, PIT) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRDOWDLE13-5 | RDOWDLE (#13, PIT) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRDOWDLE13-6 | RDOWDLE (#13, PIT) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRWILSON14-1 | RWILSON (#14, PIT) | receptions | 1+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRWILSON14-2 | RWILSON (#14, PIT) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRWILSON14-3 | RWILSON (#14, PIT) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-PITRWILSON14-4 | RWILSON (#14, PIT) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-3 | TMCMILLAN (#4, CAR) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-4 | TMCMILLAN (#4, CAR) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-5 | TMCMILLAN (#4, CAR) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-6 | TMCMILLAN (#4, CAR) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-7 | TMCMILLAN (#4, CAR) | receptions | 7+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-8 | TMCMILLAN (#4, CAR) | receptions | 8+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-9 | TMCMILLAN (#4, CAR) | receptions | 9+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-10 | TMCMILLAN (#4, CAR) | receptions | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTMCMILLAN4-11 | TMCMILLAN (#4, CAR) | receptions | 11+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-2 | TTREMBLE (#82, CAR) | receptions | 2+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-3 | TTREMBLE (#82, CAR) | receptions | 3+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-4 | TTREMBLE (#82, CAR) | receptions | 4+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-5 | TTREMBLE (#82, CAR) | receptions | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-6 | TTREMBLE (#82, CAR) | receptions | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-7 | TTREMBLE (#82, CAR) | receptions | 7+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-8 | TTREMBLE (#82, CAR) | receptions | 8+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-9 | TTREMBLE (#82, CAR) | receptions | 9+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-10 | TTREMBLE (#82, CAR) | receptions | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-10 | MEVANS (#84, CAR) | receiving yards | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-15 | MEVANS (#84, CAR) | receiving yards | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-20 | MEVANS (#84, CAR) | receiving yards | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-25 | MEVANS (#84, CAR) | receiving yards | 25+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-30 | MEVANS (#84, CAR) | receiving yards | 30+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-40 | MEVANS (#84, CAR) | receiving yards | 40+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-50 | MEVANS (#84, CAR) | receiving yards | 50+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARMEVANS84-60 | MEVANS (#84, CAR) | receiving yards | 60+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-PITRWILSON14-10 | RWILSON (#14, PIT) | receiving yards | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-PITRWILSON14-15 | RWILSON (#14, PIT) | receiving yards | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-PITRWILSON14-20 | RWILSON (#14, PIT) | receiving yards | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-PITRWILSON14-25 | RWILSON (#14, PIT) | receiving yards | 25+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-PITRWILSON14-30 | RWILSON (#14, PIT) | receiving yards | 30+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-PITRWILSON14-40 | RWILSON (#14, PIT) | receiving yards | 40+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-PITRWILSON14-50 | RWILSON (#14, PIT) | receiving yards | 50+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-10 | TTREMBLE (#82, CAR) | receiving yards | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-15 | TTREMBLE (#82, CAR) | receiving yards | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-20 | TTREMBLE (#82, CAR) | receiving yards | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-25 | TTREMBLE (#82, CAR) | receiving yards | 25+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-30 | TTREMBLE (#82, CAR) | receiving yards | 30+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-40 | TTREMBLE (#82, CAR) | receiving yards | 40+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-50 | TTREMBLE (#82, CAR) | receiving yards | 50+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-60 | TTREMBLE (#82, CAR) | receiving yards | 60+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-70 | TTREMBLE (#82, CAR) | receiving yards | 70+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-80 | TTREMBLE (#82, CAR) | receiving yards | 80+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-90 | TTREMBLE (#82, CAR) | receiving yards | 90+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRECYDS-26DEC27CARPIT-CARTTREMBLE82-100 | TTREMBLE (#82, CAR) | receiving yards | 100+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-CARCHUBBARD30-17 | CHUBBARD (#30, CAR) | carries | 17+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-CARCHUBBARD30-20 | CHUBBARD (#30, CAR) | carries | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-CARCHUBBARD30-23 | CHUBBARD (#30, CAR) | carries | 23+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-PITJWARREN30-12 | JWARREN (#30, PIT) | carries | 12+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-PITJWARREN30-15 | JWARREN (#30, PIT) | carries | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-PITJWARREN30-18 | JWARREN (#30, PIT) | carries | 18+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-PITRDOWDLE13-6 | RDOWDLE (#13, PIT) | carries | 6+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-PITRDOWDLE13-9 | RDOWDLE (#13, PIT) | carries | 9+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHATT-26DEC27CARPIT-PITRDOWDLE13-12 | RDOWDLE (#13, PIT) | carries | 12+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARBYOUNG9-5 | BYOUNG (#9, CAR) | rushing yards | 5+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARBYOUNG9-10 | BYOUNG (#9, CAR) | rushing yards | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARBYOUNG9-15 | BYOUNG (#9, CAR) | rushing yards | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARBYOUNG9-20 | BYOUNG (#9, CAR) | rushing yards | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARBYOUNG9-25 | BYOUNG (#9, CAR) | rushing yards | 25+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARBYOUNG9-30 | BYOUNG (#9, CAR) | rushing yards | 30+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-50 | CHUBBARD (#30, CAR) | rushing yards | 50+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-60 | CHUBBARD (#30, CAR) | rushing yards | 60+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-70 | CHUBBARD (#30, CAR) | rushing yards | 70+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-80 | CHUBBARD (#30, CAR) | rushing yards | 80+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-90 | CHUBBARD (#30, CAR) | rushing yards | 90+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-100 | CHUBBARD (#30, CAR) | rushing yards | 100+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-110 | CHUBBARD (#30, CAR) | rushing yards | 110+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-120 | CHUBBARD (#30, CAR) | rushing yards | 120+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-130 | CHUBBARD (#30, CAR) | rushing yards | 130+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-140 | CHUBBARD (#30, CAR) | rushing yards | 140+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-150 | CHUBBARD (#30, CAR) | rushing yards | 150+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-160 | CHUBBARD (#30, CAR) | rushing yards | 160+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARCHUBBARD30-170 | CHUBBARD (#30, CAR) | rushing yards | 170+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-10 | JBROOKS (#25, CAR) | rushing yards | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-15 | JBROOKS (#25, CAR) | rushing yards | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-20 | JBROOKS (#25, CAR) | rushing yards | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-25 | JBROOKS (#25, CAR) | rushing yards | 25+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-30 | JBROOKS (#25, CAR) | rushing yards | 30+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-40 | JBROOKS (#25, CAR) | rushing yards | 40+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-50 | JBROOKS (#25, CAR) | rushing yards | 50+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-CARJBROOKS25-60 | JBROOKS (#25, CAR) | rushing yards | 60+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-40 | JWARREN (#30, PIT) | rushing yards | 40+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-50 | JWARREN (#30, PIT) | rushing yards | 50+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-60 | JWARREN (#30, PIT) | rushing yards | 60+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-70 | JWARREN (#30, PIT) | rushing yards | 70+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-80 | JWARREN (#30, PIT) | rushing yards | 80+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-90 | JWARREN (#30, PIT) | rushing yards | 90+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-100 | JWARREN (#30, PIT) | rushing yards | 100+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-110 | JWARREN (#30, PIT) | rushing yards | 110+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-120 | JWARREN (#30, PIT) | rushing yards | 120+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-130 | JWARREN (#30, PIT) | rushing yards | 130+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITJWARREN30-140 | JWARREN (#30, PIT) | rushing yards | 140+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-15 | RDOWDLE (#13, PIT) | rushing yards | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-20 | RDOWDLE (#13, PIT) | rushing yards | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-25 | RDOWDLE (#13, PIT) | rushing yards | 25+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-30 | RDOWDLE (#13, PIT) | rushing yards | 30+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-40 | RDOWDLE (#13, PIT) | rushing yards | 40+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-50 | RDOWDLE (#13, PIT) | rushing yards | 50+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-60 | RDOWDLE (#13, PIT) | rushing yards | 60+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-70 | RDOWDLE (#13, PIT) | rushing yards | 70+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-80 | RDOWDLE (#13, PIT) | rushing yards | 80+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITRDOWDLE13-90 | RDOWDLE (#13, PIT) | rushing yards | 90+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITWHOWARD18-10 | WHOWARD (#18, PIT) | rushing yards | 10+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITWHOWARD18-15 | WHOWARD (#18, PIT) | rushing yards | 15+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITWHOWARD18-20 | WHOWARD (#18, PIT) | rushing yards | 20+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITWHOWARD18-25 | WHOWARD (#18, PIT) | rushing yards | 25+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITWHOWARD18-30 | WHOWARD (#18, PIT) | rushing yards | 30+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITWHOWARD18-40 | WHOWARD (#18, PIT) | rushing yards | 40+ | $0.00 |
-| CAR@PIT 2026-12-27 | KXNFLRSHYDS-26DEC27CARPIT-PITWHOWARD18-50 | WHOWARD (#18, PIT) | rushing yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSCOMP-26DEC27CLEBAL-BALJBRISSETT7-15 | JBRISSETT (#7, BAL) | completions | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSCOMP-26DEC27CLEBAL-BALJBRISSETT7-20 | JBRISSETT (#7, BAL) | completions | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSCOMP-26DEC27CLEBAL-BALJBRISSETT7-25 | JBRISSETT (#7, BAL) | completions | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-15 | SSANDERS (#2, CLE) | completions | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-20 | SSANDERS (#2, CLE) | completions | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSCOMP-26DEC27CLEBAL-CLESSANDERS2-25 | SSANDERS (#2, CLE) | completions | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-1 | JBRISSETT (#7, BAL) | passing touchdowns | 1+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-2 | JBRISSETT (#7, BAL) | passing touchdowns | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-3 | JBRISSETT (#7, BAL) | passing touchdowns | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-BALJBRISSETT7-4 | JBRISSETT (#7, BAL) | passing touchdowns | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-1 | SSANDERS (#2, CLE) | passing touchdowns | 1+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-2 | SSANDERS (#2, CLE) | passing touchdowns | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-3 | SSANDERS (#2, CLE) | passing touchdowns | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSTDS-26DEC27CLEBAL-CLESSANDERS2-4 | SSANDERS (#2, CLE) | passing touchdowns | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-150 | JBRISSETT (#7, BAL) | passing yards | 150+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-175 | JBRISSETT (#7, BAL) | passing yards | 175+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-200 | JBRISSETT (#7, BAL) | passing yards | 200+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-225 | JBRISSETT (#7, BAL) | passing yards | 225+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-250 | JBRISSETT (#7, BAL) | passing yards | 250+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-275 | JBRISSETT (#7, BAL) | passing yards | 275+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-300 | JBRISSETT (#7, BAL) | passing yards | 300+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-325 | JBRISSETT (#7, BAL) | passing yards | 325+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-BALJBRISSETT7-350 | JBRISSETT (#7, BAL) | passing yards | 350+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-125 | SSANDERS (#2, CLE) | passing yards | 125+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-150 | SSANDERS (#2, CLE) | passing yards | 150+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-175 | SSANDERS (#2, CLE) | passing yards | 175+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-200 | SSANDERS (#2, CLE) | passing yards | 200+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-225 | SSANDERS (#2, CLE) | passing yards | 225+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-250 | SSANDERS (#2, CLE) | passing yards | 250+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-275 | SSANDERS (#2, CLE) | passing yards | 275+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-300 | SSANDERS (#2, CLE) | passing yards | 300+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLPASSYDS-26DEC27CLEBAL-CLESSANDERS2-325 | SSANDERS (#2, CLE) | passing yards | 325+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDBOSTON12-2 | DBOSTON (#12, CLE) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDBOSTON12-3 | DBOSTON (#12, CLE) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDBOSTON12-4 | DBOSTON (#12, CLE) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDBOSTON12-5 | DBOSTON (#12, CLE) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDBOSTON12-6 | DBOSTON (#12, CLE) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDBOSTON12-7 | DBOSTON (#12, CLE) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDBOSTON12-8 | DBOSTON (#12, CLE) | receptions | 8+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALDHENRY22-2 | DHENRY (#22, BAL) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALDHENRY22-3 | DHENRY (#22, BAL) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALDHENRY22-4 | DHENRY (#22, BAL) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALDHENRY22-5 | DHENRY (#22, BAL) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDSAMPSON22-2 | DSAMPSON (#22, CLE) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDSAMPSON22-3 | DSAMPSON (#22, CLE) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDSAMPSON22-4 | DSAMPSON (#22, CLE) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDSAMPSON22-5 | DSAMPSON (#22, CLE) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDSAMPSON22-6 | DSAMPSON (#22, CLE) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEDSAMPSON22-7 | DSAMPSON (#22, CLE) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALESARRATT13-2 | ESARRATT (#13, BAL) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALESARRATT13-3 | ESARRATT (#13, BAL) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALESARRATT13-4 | ESARRATT (#13, BAL) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALESARRATT13-5 | ESARRATT (#13, BAL) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-3 | HFANNIN (#44, CLE) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-4 | HFANNIN (#44, CLE) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-5 | HFANNIN (#44, CLE) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-6 | HFANNIN (#44, CLE) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-7 | HFANNIN (#44, CLE) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-8 | HFANNIN (#44, CLE) | receptions | 8+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-9 | HFANNIN (#44, CLE) | receptions | 9+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-10 | HFANNIN (#44, CLE) | receptions | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEHFANNIN44-11 | HFANNIN (#44, CLE) | receptions | 11+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJHILL43-2 | JHILL (#43, BAL) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJHILL43-3 | JHILL (#43, BAL) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJHILL43-4 | JHILL (#43, BAL) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJHILL43-5 | JHILL (#43, BAL) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJHILL43-6 | JHILL (#43, BAL) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJHILL43-7 | JHILL (#43, BAL) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJHILL43-8 | JHILL (#43, BAL) | receptions | 8+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEJJEUDY3-2 | JJEUDY (#3, CLE) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEJJEUDY3-3 | JJEUDY (#3, CLE) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEJJEUDY3-4 | JJEUDY (#3, CLE) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEJJEUDY3-5 | JJEUDY (#3, CLE) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEJJEUDY3-6 | JJEUDY (#3, CLE) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJLANE6-2 | JLANE (#6, BAL) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJLANE6-3 | JLANE (#6, BAL) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJLANE6-4 | JLANE (#6, BAL) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJLANE6-5 | JLANE (#6, BAL) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJLANE6-6 | JLANE (#6, BAL) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALJLANE6-7 | JLANE (#6, BAL) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-2 | KCONCEPCION (#1, CLE) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-3 | KCONCEPCION (#1, CLE) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-4 | KCONCEPCION (#1, CLE) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-5 | KCONCEPCION (#1, CLE) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-6 | KCONCEPCION (#1, CLE) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-7 | KCONCEPCION (#1, CLE) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-8 | KCONCEPCION (#1, CLE) | receptions | 8+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-9 | KCONCEPCION (#1, CLE) | receptions | 9+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEKCONCEPCION1-10 | KCONCEPCION (#1, CLE) | receptions | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMANDREWS89-2 | MANDREWS (#89, BAL) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMANDREWS89-3 | MANDREWS (#89, BAL) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMANDREWS89-4 | MANDREWS (#89, BAL) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMANDREWS89-5 | MANDREWS (#89, BAL) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMANDREWS89-6 | MANDREWS (#89, BAL) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMANDREWS89-7 | MANDREWS (#89, BAL) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMANDREWS89-8 | MANDREWS (#89, BAL) | receptions | 8+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMHIBNER88-2 | MHIBNER (#88, BAL) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMHIBNER88-3 | MHIBNER (#88, BAL) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMHIBNER88-4 | MHIBNER (#88, BAL) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALMHIBNER88-5 | MHIBNER (#88, BAL) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEQJUDKINS10-2 | QJUDKINS (#10, CLE) | receptions | 2+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEQJUDKINS10-3 | QJUDKINS (#10, CLE) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEQJUDKINS10-4 | QJUDKINS (#10, CLE) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-CLEQJUDKINS10-5 | QJUDKINS (#10, CLE) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-3 | ZFLOWERS (#4, BAL) | receptions | 3+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-4 | ZFLOWERS (#4, BAL) | receptions | 4+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-5 | ZFLOWERS (#4, BAL) | receptions | 5+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-6 | ZFLOWERS (#4, BAL) | receptions | 6+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-7 | ZFLOWERS (#4, BAL) | receptions | 7+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-8 | ZFLOWERS (#4, BAL) | receptions | 8+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-9 | ZFLOWERS (#4, BAL) | receptions | 9+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-10 | ZFLOWERS (#4, BAL) | receptions | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-11 | ZFLOWERS (#4, BAL) | receptions | 11+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-12 | ZFLOWERS (#4, BAL) | receptions | 12+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLREC-26DEC27CLEBAL-BALZFLOWERS4-13 | ZFLOWERS (#4, BAL) | receptions | 13+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALDHENRY22-10 | DHENRY (#22, BAL) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALDHENRY22-15 | DHENRY (#22, BAL) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALDHENRY22-20 | DHENRY (#22, BAL) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALDHENRY22-25 | DHENRY (#22, BAL) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALDHENRY22-30 | DHENRY (#22, BAL) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALDHENRY22-40 | DHENRY (#22, BAL) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALDHENRY22-50 | DHENRY (#22, BAL) | receiving yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-10 | DSAMPSON (#22, CLE) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-15 | DSAMPSON (#22, CLE) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-20 | DSAMPSON (#22, CLE) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-25 | DSAMPSON (#22, CLE) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-30 | DSAMPSON (#22, CLE) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-40 | DSAMPSON (#22, CLE) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-50 | DSAMPSON (#22, CLE) | receiving yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEDSAMPSON22-60 | DSAMPSON (#22, CLE) | receiving yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALESARRATT13-10 | ESARRATT (#13, BAL) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALESARRATT13-15 | ESARRATT (#13, BAL) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALESARRATT13-20 | ESARRATT (#13, BAL) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALESARRATT13-25 | ESARRATT (#13, BAL) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALESARRATT13-30 | ESARRATT (#13, BAL) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALESARRATT13-40 | ESARRATT (#13, BAL) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALESARRATT13-50 | ESARRATT (#13, BAL) | receiving yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-10 | JHILL (#43, BAL) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-15 | JHILL (#43, BAL) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-20 | JHILL (#43, BAL) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-25 | JHILL (#43, BAL) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-30 | JHILL (#43, BAL) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-40 | JHILL (#43, BAL) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-50 | JHILL (#43, BAL) | receiving yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-60 | JHILL (#43, BAL) | receiving yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJHILL43-70 | JHILL (#43, BAL) | receiving yards | 70+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-10 | JJEUDY (#3, CLE) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-15 | JJEUDY (#3, CLE) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-20 | JJEUDY (#3, CLE) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-25 | JJEUDY (#3, CLE) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-30 | JJEUDY (#3, CLE) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-40 | JJEUDY (#3, CLE) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-50 | JJEUDY (#3, CLE) | receiving yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-60 | JJEUDY (#3, CLE) | receiving yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEJJEUDY3-70 | JJEUDY (#3, CLE) | receiving yards | 70+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-10 | JLANE (#6, BAL) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-15 | JLANE (#6, BAL) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-20 | JLANE (#6, BAL) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-25 | JLANE (#6, BAL) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-30 | JLANE (#6, BAL) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-40 | JLANE (#6, BAL) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-50 | JLANE (#6, BAL) | receiving yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-60 | JLANE (#6, BAL) | receiving yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-70 | JLANE (#6, BAL) | receiving yards | 70+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-80 | JLANE (#6, BAL) | receiving yards | 80+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-90 | JLANE (#6, BAL) | receiving yards | 90+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALJLANE6-100 | JLANE (#6, BAL) | receiving yards | 100+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALMHIBNER88-10 | MHIBNER (#88, BAL) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALMHIBNER88-15 | MHIBNER (#88, BAL) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALMHIBNER88-20 | MHIBNER (#88, BAL) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALMHIBNER88-25 | MHIBNER (#88, BAL) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALMHIBNER88-30 | MHIBNER (#88, BAL) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALMHIBNER88-40 | MHIBNER (#88, BAL) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-BALMHIBNER88-50 | MHIBNER (#88, BAL) | receiving yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEQJUDKINS10-10 | QJUDKINS (#10, CLE) | receiving yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEQJUDKINS10-15 | QJUDKINS (#10, CLE) | receiving yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEQJUDKINS10-20 | QJUDKINS (#10, CLE) | receiving yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEQJUDKINS10-25 | QJUDKINS (#10, CLE) | receiving yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEQJUDKINS10-30 | QJUDKINS (#10, CLE) | receiving yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRECYDS-26DEC27CLEBAL-CLEQJUDKINS10-40 | QJUDKINS (#10, CLE) | receiving yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHATT-26DEC27CLEBAL-BALDHENRY22-13 | DHENRY (#22, BAL) | carries | 13+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHATT-26DEC27CLEBAL-BALDHENRY22-16 | DHENRY (#22, BAL) | carries | 16+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHATT-26DEC27CLEBAL-BALDHENRY22-19 | DHENRY (#22, BAL) | carries | 19+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHATT-26DEC27CLEBAL-CLEQJUDKINS10-10 | QJUDKINS (#10, CLE) | carries | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHATT-26DEC27CLEBAL-CLEQJUDKINS10-13 | QJUDKINS (#10, CLE) | carries | 13+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHATT-26DEC27CLEBAL-CLEQJUDKINS10-16 | QJUDKINS (#10, CLE) | carries | 16+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-30 | DHENRY (#22, BAL) | rushing yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-40 | DHENRY (#22, BAL) | rushing yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-50 | DHENRY (#22, BAL) | rushing yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-60 | DHENRY (#22, BAL) | rushing yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-70 | DHENRY (#22, BAL) | rushing yards | 70+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-80 | DHENRY (#22, BAL) | rushing yards | 80+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-90 | DHENRY (#22, BAL) | rushing yards | 90+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-100 | DHENRY (#22, BAL) | rushing yards | 100+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-110 | DHENRY (#22, BAL) | rushing yards | 110+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-120 | DHENRY (#22, BAL) | rushing yards | 120+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALDHENRY22-130 | DHENRY (#22, BAL) | rushing yards | 130+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEDSAMPSON22-10 | DSAMPSON (#22, CLE) | rushing yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEDSAMPSON22-15 | DSAMPSON (#22, CLE) | rushing yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEDSAMPSON22-20 | DSAMPSON (#22, CLE) | rushing yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEDSAMPSON22-25 | DSAMPSON (#22, CLE) | rushing yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEDSAMPSON22-30 | DSAMPSON (#22, CLE) | rushing yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEDSAMPSON22-40 | DSAMPSON (#22, CLE) | rushing yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJBRISSETT7-10 | JBRISSETT (#7, BAL) | rushing yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJBRISSETT7-15 | JBRISSETT (#7, BAL) | rushing yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJBRISSETT7-20 | JBRISSETT (#7, BAL) | rushing yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJBRISSETT7-25 | JBRISSETT (#7, BAL) | rushing yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJBRISSETT7-30 | JBRISSETT (#7, BAL) | rushing yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-10 | JHILL (#43, BAL) | rushing yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-15 | JHILL (#43, BAL) | rushing yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-20 | JHILL (#43, BAL) | rushing yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-25 | JHILL (#43, BAL) | rushing yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-30 | JHILL (#43, BAL) | rushing yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-40 | JHILL (#43, BAL) | rushing yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-50 | JHILL (#43, BAL) | rushing yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-60 | JHILL (#43, BAL) | rushing yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-BALJHILL43-70 | JHILL (#43, BAL) | rushing yards | 70+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-20 | QJUDKINS (#10, CLE) | rushing yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-25 | QJUDKINS (#10, CLE) | rushing yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-30 | QJUDKINS (#10, CLE) | rushing yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-40 | QJUDKINS (#10, CLE) | rushing yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-50 | QJUDKINS (#10, CLE) | rushing yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-60 | QJUDKINS (#10, CLE) | rushing yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-70 | QJUDKINS (#10, CLE) | rushing yards | 70+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-80 | QJUDKINS (#10, CLE) | rushing yards | 80+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-90 | QJUDKINS (#10, CLE) | rushing yards | 90+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLEQJUDKINS10-100 | QJUDKINS (#10, CLE) | rushing yards | 100+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLERSANDERS23-10 | RSANDERS (#23, CLE) | rushing yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLERSANDERS23-15 | RSANDERS (#23, CLE) | rushing yards | 15+ | $0.42 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLERSANDERS23-20 | RSANDERS (#23, CLE) | rushing yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLERSANDERS23-25 | RSANDERS (#23, CLE) | rushing yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLERSANDERS23-30 | RSANDERS (#23, CLE) | rushing yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLERSANDERS23-40 | RSANDERS (#23, CLE) | rushing yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLERSANDERS23-50 | RSANDERS (#23, CLE) | rushing yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-10 | SSANDERS (#2, CLE) | rushing yards | 10+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-15 | SSANDERS (#2, CLE) | rushing yards | 15+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-20 | SSANDERS (#2, CLE) | rushing yards | 20+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-25 | SSANDERS (#2, CLE) | rushing yards | 25+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-30 | SSANDERS (#2, CLE) | rushing yards | 30+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-40 | SSANDERS (#2, CLE) | rushing yards | 40+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-50 | SSANDERS (#2, CLE) | rushing yards | 50+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-60 | SSANDERS (#2, CLE) | rushing yards | 60+ | $0.00 |
-| CLE@BAL 2026-12-27 | KXNFLRSHYDS-26DEC27CLEBAL-CLESSANDERS2-70 | SSANDERS (#2, CLE) | rushing yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSCOMP-26DEC27LACMIA-LACJHERBERT10-17 | JHERBERT (#10, LAC) | completions | 17+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSCOMP-26DEC27LACMIA-LACJHERBERT10-22 | JHERBERT (#10, LAC) | completions | 22+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSCOMP-26DEC27LACMIA-LACJHERBERT10-27 | JHERBERT (#10, LAC) | completions | 27+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSCOMP-26DEC27LACMIA-MIAMWILLIS2-13 | MWILLIS (#2, MIA) | completions | 13+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSCOMP-26DEC27LACMIA-MIAMWILLIS2-18 | MWILLIS (#2, MIA) | completions | 18+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSCOMP-26DEC27LACMIA-MIAMWILLIS2-23 | MWILLIS (#2, MIA) | completions | 23+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-1 | JHERBERT (#10, LAC) | passing touchdowns | 1+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-2 | JHERBERT (#10, LAC) | passing touchdowns | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-3 | JHERBERT (#10, LAC) | passing touchdowns | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-LACJHERBERT10-4 | JHERBERT (#10, LAC) | passing touchdowns | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-1 | MWILLIS (#2, MIA) | passing touchdowns | 1+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-2 | MWILLIS (#2, MIA) | passing touchdowns | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-3 | MWILLIS (#2, MIA) | passing touchdowns | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSTDS-26DEC27LACMIA-MIAMWILLIS2-4 | MWILLIS (#2, MIA) | passing touchdowns | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-150 | JHERBERT (#10, LAC) | passing yards | 150+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-175 | JHERBERT (#10, LAC) | passing yards | 175+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-200 | JHERBERT (#10, LAC) | passing yards | 200+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-225 | JHERBERT (#10, LAC) | passing yards | 225+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-250 | JHERBERT (#10, LAC) | passing yards | 250+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-275 | JHERBERT (#10, LAC) | passing yards | 275+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-300 | JHERBERT (#10, LAC) | passing yards | 300+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-325 | JHERBERT (#10, LAC) | passing yards | 325+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-LACJHERBERT10-350 | JHERBERT (#10, LAC) | passing yards | 350+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-125 | MWILLIS (#2, MIA) | passing yards | 125+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-150 | MWILLIS (#2, MIA) | passing yards | 150+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-175 | MWILLIS (#2, MIA) | passing yards | 175+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-200 | MWILLIS (#2, MIA) | passing yards | 200+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-225 | MWILLIS (#2, MIA) | passing yards | 225+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-250 | MWILLIS (#2, MIA) | passing yards | 250+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-275 | MWILLIS (#2, MIA) | passing yards | 275+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-300 | MWILLIS (#2, MIA) | passing yards | 300+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLPASSYDS-26DEC27LACMIA-MIAMWILLIS2-325 | MWILLIS (#2, MIA) | passing yards | 325+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACBELL18-2 | CBELL (#18, MIA) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACBELL18-3 | CBELL (#18, MIA) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACBELL18-4 | CBELL (#18, MIA) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACBELL18-5 | CBELL (#18, MIA) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACBELL18-6 | CBELL (#18, MIA) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACBELL18-7 | CBELL (#18, MIA) | receptions | 7+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACBELL18-8 | CBELL (#18, MIA) | receptions | 8+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-2 | CDOUGLAS (#7, MIA) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-3 | CDOUGLAS (#7, MIA) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-4 | CDOUGLAS (#7, MIA) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-5 | CDOUGLAS (#7, MIA) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-6 | CDOUGLAS (#7, MIA) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-7 | CDOUGLAS (#7, MIA) | receptions | 7+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-8 | CDOUGLAS (#7, MIA) | receptions | 8+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIACDOUGLAS7-9 | CDOUGLAS (#7, MIA) | receptions | 9+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACCKOLAR88-2 | CKOLAR (#88, LAC) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACCKOLAR88-3 | CKOLAR (#88, LAC) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACCKOLAR88-4 | CKOLAR (#88, LAC) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACCKOLAR88-5 | CKOLAR (#88, LAC) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACCKOLAR88-6 | CKOLAR (#88, LAC) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAGDULCICH85-2 | GDULCICH (#85, MIA) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAGDULCICH85-3 | GDULCICH (#85, MIA) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAGDULCICH85-4 | GDULCICH (#85, MIA) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAGDULCICH85-5 | GDULCICH (#85, MIA) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAGDULCICH85-6 | GDULCICH (#85, MIA) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAGDULCICH85-7 | GDULCICH (#85, MIA) | receptions | 7+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAGDULCICH85-8 | GDULCICH (#85, MIA) | receptions | 8+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAKCOLEMAN21-2 | KCOLEMAN (#21, MIA) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAKCOLEMAN21-3 | KCOLEMAN (#21, MIA) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAKCOLEMAN21-4 | KCOLEMAN (#21, MIA) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAKCOLEMAN21-5 | KCOLEMAN (#21, MIA) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-3 | LMCCONKEY (#15, LAC) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-4 | LMCCONKEY (#15, LAC) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-5 | LMCCONKEY (#15, LAC) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-6 | LMCCONKEY (#15, LAC) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-7 | LMCCONKEY (#15, LAC) | receptions | 7+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-8 | LMCCONKEY (#15, LAC) | receptions | 8+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-9 | LMCCONKEY (#15, LAC) | receptions | 9+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-10 | LMCCONKEY (#15, LAC) | receptions | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-11 | LMCCONKEY (#15, LAC) | receptions | 11+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACLMCCONKEY15-12 | LMCCONKEY (#15, LAC) | receptions | 12+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAOGORDON0-2 | OGORDON (#0, MIA) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAOGORDON0-3 | OGORDON (#0, MIA) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAOGORDON0-4 | OGORDON (#0, MIA) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAOGORDON0-5 | OGORDON (#0, MIA) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAOGORDON0-6 | OGORDON (#0, MIA) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-MIAOGORDON0-7 | OGORDON (#0, MIA) | receptions | 7+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACOHAMPTON8-2 | OHAMPTON (#8, LAC) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACOHAMPTON8-3 | OHAMPTON (#8, LAC) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACOHAMPTON8-4 | OHAMPTON (#8, LAC) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACOHAMPTON8-5 | OHAMPTON (#8, LAC) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACOHAMPTON8-6 | OHAMPTON (#8, LAC) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACOHAMPTON8-7 | OHAMPTON (#8, LAC) | receptions | 7+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACQJOHNSTON1-2 | QJOHNSTON (#1, LAC) | receptions | 2+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACQJOHNSTON1-3 | QJOHNSTON (#1, LAC) | receptions | 3+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACQJOHNSTON1-4 | QJOHNSTON (#1, LAC) | receptions | 4+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACQJOHNSTON1-5 | QJOHNSTON (#1, LAC) | receptions | 5+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACQJOHNSTON1-6 | QJOHNSTON (#1, LAC) | receptions | 6+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACQJOHNSTON1-7 | QJOHNSTON (#1, LAC) | receptions | 7+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLREC-26DEC27LACMIA-LACQJOHNSTON1-8 | QJOHNSTON (#1, LAC) | receptions | 8+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-10 | CBELL (#18, MIA) | receiving yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-15 | CBELL (#18, MIA) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-20 | CBELL (#18, MIA) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-25 | CBELL (#18, MIA) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-30 | CBELL (#18, MIA) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-40 | CBELL (#18, MIA) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-50 | CBELL (#18, MIA) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-60 | CBELL (#18, MIA) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-70 | CBELL (#18, MIA) | receiving yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-80 | CBELL (#18, MIA) | receiving yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACBELL18-90 | CBELL (#18, MIA) | receiving yards | 90+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-15 | CDOUGLAS (#7, MIA) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-20 | CDOUGLAS (#7, MIA) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-25 | CDOUGLAS (#7, MIA) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-30 | CDOUGLAS (#7, MIA) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-40 | CDOUGLAS (#7, MIA) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-50 | CDOUGLAS (#7, MIA) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-60 | CDOUGLAS (#7, MIA) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-70 | CDOUGLAS (#7, MIA) | receiving yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-80 | CDOUGLAS (#7, MIA) | receiving yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-90 | CDOUGLAS (#7, MIA) | receiving yards | 90+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-100 | CDOUGLAS (#7, MIA) | receiving yards | 100+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIACDOUGLAS7-110 | CDOUGLAS (#7, MIA) | receiving yards | 110+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-10 | CKOLAR (#88, LAC) | receiving yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-15 | CKOLAR (#88, LAC) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-20 | CKOLAR (#88, LAC) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-25 | CKOLAR (#88, LAC) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-30 | CKOLAR (#88, LAC) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-40 | CKOLAR (#88, LAC) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-50 | CKOLAR (#88, LAC) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACCKOLAR88-60 | CKOLAR (#88, LAC) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-10 | GDULCICH (#85, MIA) | receiving yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-15 | GDULCICH (#85, MIA) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-20 | GDULCICH (#85, MIA) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-25 | GDULCICH (#85, MIA) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-30 | GDULCICH (#85, MIA) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-40 | GDULCICH (#85, MIA) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-50 | GDULCICH (#85, MIA) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-60 | GDULCICH (#85, MIA) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-70 | GDULCICH (#85, MIA) | receiving yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-80 | GDULCICH (#85, MIA) | receiving yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAGDULCICH85-90 | GDULCICH (#85, MIA) | receiving yards | 90+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-10 | KCOLEMAN (#21, MIA) | receiving yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-15 | KCOLEMAN (#21, MIA) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-20 | KCOLEMAN (#21, MIA) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-25 | KCOLEMAN (#21, MIA) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-30 | KCOLEMAN (#21, MIA) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-40 | KCOLEMAN (#21, MIA) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-50 | KCOLEMAN (#21, MIA) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAKCOLEMAN21-60 | KCOLEMAN (#21, MIA) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-25 | LMCCONKEY (#15, LAC) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-30 | LMCCONKEY (#15, LAC) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-40 | LMCCONKEY (#15, LAC) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-50 | LMCCONKEY (#15, LAC) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-60 | LMCCONKEY (#15, LAC) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-70 | LMCCONKEY (#15, LAC) | receiving yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-80 | LMCCONKEY (#15, LAC) | receiving yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-90 | LMCCONKEY (#15, LAC) | receiving yards | 90+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-100 | LMCCONKEY (#15, LAC) | receiving yards | 100+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-110 | LMCCONKEY (#15, LAC) | receiving yards | 110+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-120 | LMCCONKEY (#15, LAC) | receiving yards | 120+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-130 | LMCCONKEY (#15, LAC) | receiving yards | 130+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACLMCCONKEY15-140 | LMCCONKEY (#15, LAC) | receiving yards | 140+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-10 | OGORDON (#0, MIA) | receiving yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-15 | OGORDON (#0, MIA) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-20 | OGORDON (#0, MIA) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-25 | OGORDON (#0, MIA) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-30 | OGORDON (#0, MIA) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-40 | OGORDON (#0, MIA) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-50 | OGORDON (#0, MIA) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-MIAOGORDON0-60 | OGORDON (#0, MIA) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACOHAMPTON8-10 | OHAMPTON (#8, LAC) | receiving yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACOHAMPTON8-15 | OHAMPTON (#8, LAC) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACOHAMPTON8-20 | OHAMPTON (#8, LAC) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACOHAMPTON8-25 | OHAMPTON (#8, LAC) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACOHAMPTON8-30 | OHAMPTON (#8, LAC) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACOHAMPTON8-40 | OHAMPTON (#8, LAC) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-10 | QJOHNSTON (#1, LAC) | receiving yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-15 | QJOHNSTON (#1, LAC) | receiving yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-20 | QJOHNSTON (#1, LAC) | receiving yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-25 | QJOHNSTON (#1, LAC) | receiving yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-30 | QJOHNSTON (#1, LAC) | receiving yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-40 | QJOHNSTON (#1, LAC) | receiving yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-50 | QJOHNSTON (#1, LAC) | receiving yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-60 | QJOHNSTON (#1, LAC) | receiving yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-70 | QJOHNSTON (#1, LAC) | receiving yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-80 | QJOHNSTON (#1, LAC) | receiving yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-90 | QJOHNSTON (#1, LAC) | receiving yards | 90+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-100 | QJOHNSTON (#1, LAC) | receiving yards | 100+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-110 | QJOHNSTON (#1, LAC) | receiving yards | 110+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRECYDS-26DEC27LACMIA-LACQJOHNSTON1-120 | QJOHNSTON (#1, LAC) | receiving yards | 120+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHATT-26DEC27LACMIA-MIAOGORDON0-12 | OGORDON (#0, MIA) | carries | 12+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHATT-26DEC27LACMIA-MIAOGORDON0-15 | OGORDON (#0, MIA) | carries | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHATT-26DEC27LACMIA-MIAOGORDON0-18 | OGORDON (#0, MIA) | carries | 18+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHATT-26DEC27LACMIA-LACOHAMPTON8-15 | OHAMPTON (#8, LAC) | carries | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHATT-26DEC27LACMIA-LACOHAMPTON8-18 | OHAMPTON (#8, LAC) | carries | 18+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHATT-26DEC27LACMIA-LACOHAMPTON8-21 | OHAMPTON (#8, LAC) | carries | 21+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-10 | JHERBERT (#10, LAC) | rushing yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-15 | JHERBERT (#10, LAC) | rushing yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-20 | JHERBERT (#10, LAC) | rushing yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-25 | JHERBERT (#10, LAC) | rushing yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-30 | JHERBERT (#10, LAC) | rushing yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-40 | JHERBERT (#10, LAC) | rushing yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-50 | JHERBERT (#10, LAC) | rushing yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-60 | JHERBERT (#10, LAC) | rushing yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACJHERBERT10-70 | JHERBERT (#10, LAC) | rushing yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-10 | MWILLIS (#2, MIA) | rushing yards | 10+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-15 | MWILLIS (#2, MIA) | rushing yards | 15+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-20 | MWILLIS (#2, MIA) | rushing yards | 20+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-25 | MWILLIS (#2, MIA) | rushing yards | 25+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-30 | MWILLIS (#2, MIA) | rushing yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-40 | MWILLIS (#2, MIA) | rushing yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-50 | MWILLIS (#2, MIA) | rushing yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-60 | MWILLIS (#2, MIA) | rushing yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-70 | MWILLIS (#2, MIA) | rushing yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAMWILLIS2-80 | MWILLIS (#2, MIA) | rushing yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-30 | OGORDON (#0, MIA) | rushing yards | 30+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-40 | OGORDON (#0, MIA) | rushing yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-50 | OGORDON (#0, MIA) | rushing yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-60 | OGORDON (#0, MIA) | rushing yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-70 | OGORDON (#0, MIA) | rushing yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-80 | OGORDON (#0, MIA) | rushing yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-90 | OGORDON (#0, MIA) | rushing yards | 90+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-100 | OGORDON (#0, MIA) | rushing yards | 100+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-110 | OGORDON (#0, MIA) | rushing yards | 110+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-120 | OGORDON (#0, MIA) | rushing yards | 120+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-MIAOGORDON0-130 | OGORDON (#0, MIA) | rushing yards | 130+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-40 | OHAMPTON (#8, LAC) | rushing yards | 40+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-50 | OHAMPTON (#8, LAC) | rushing yards | 50+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-60 | OHAMPTON (#8, LAC) | rushing yards | 60+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-65 | OHAMPTON (#8, LAC) | rushing yards | 65+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-70 | OHAMPTON (#8, LAC) | rushing yards | 70+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-80 | OHAMPTON (#8, LAC) | rushing yards | 80+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-90 | OHAMPTON (#8, LAC) | rushing yards | 90+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-100 | OHAMPTON (#8, LAC) | rushing yards | 100+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-110 | OHAMPTON (#8, LAC) | rushing yards | 110+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-120 | OHAMPTON (#8, LAC) | rushing yards | 120+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-130 | OHAMPTON (#8, LAC) | rushing yards | 130+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-140 | OHAMPTON (#8, LAC) | rushing yards | 140+ | $0.00 |
-| LAC@MIA 2026-12-27 | KXNFLRSHYDS-26DEC27LACMIA-LACOHAMPTON8-150 | OHAMPTON (#8, LAC) | rushing yards | 150+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSCOMP-26DEC27NENYJ-NYJGSMITH7-15 | GSMITH (#7, NYJ) | completions | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSCOMP-26DEC27NENYJ-NYJGSMITH7-20 | GSMITH (#7, NYJ) | completions | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSCOMP-26DEC27NENYJ-NYJGSMITH7-25 | GSMITH (#7, NYJ) | completions | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-1 | GSMITH (#7, NYJ) | passing touchdowns | 1+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-2 | GSMITH (#7, NYJ) | passing touchdowns | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-3 | GSMITH (#7, NYJ) | passing touchdowns | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NYJGSMITH7-4 | GSMITH (#7, NYJ) | passing touchdowns | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-1 | TDEVITO (#16, NE) | passing touchdowns | 1+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-2 | TDEVITO (#16, NE) | passing touchdowns | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-3 | TDEVITO (#16, NE) | passing touchdowns | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSTDS-26DEC27NENYJ-NETDEVITO16-4 | TDEVITO (#16, NE) | passing touchdowns | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-150 | GSMITH (#7, NYJ) | passing yards | 150+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-175 | GSMITH (#7, NYJ) | passing yards | 175+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-200 | GSMITH (#7, NYJ) | passing yards | 200+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-225 | GSMITH (#7, NYJ) | passing yards | 225+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-250 | GSMITH (#7, NYJ) | passing yards | 250+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-275 | GSMITH (#7, NYJ) | passing yards | 275+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-300 | GSMITH (#7, NYJ) | passing yards | 300+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-325 | GSMITH (#7, NYJ) | passing yards | 325+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NYJGSMITH7-350 | GSMITH (#7, NYJ) | passing yards | 350+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-125 | TDEVITO (#16, NE) | passing yards | 125+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-150 | TDEVITO (#16, NE) | passing yards | 150+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-175 | TDEVITO (#16, NE) | passing yards | 175+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-200 | TDEVITO (#16, NE) | passing yards | 200+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-225 | TDEVITO (#16, NE) | passing yards | 225+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-250 | TDEVITO (#16, NE) | passing yards | 250+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-275 | TDEVITO (#16, NE) | passing yards | 275+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLPASSYDS-26DEC27NENYJ-NETDEVITO16-300 | TDEVITO (#16, NE) | passing yards | 300+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-2 | AMITCHELL (#15, NYJ) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-3 | AMITCHELL (#15, NYJ) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-4 | AMITCHELL (#15, NYJ) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-5 | AMITCHELL (#15, NYJ) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-6 | AMITCHELL (#15, NYJ) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJAMITCHELL15-7 | AMITCHELL (#15, NYJ) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-2 | BALLEN (#0, NYJ) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-3 | BALLEN (#0, NYJ) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-4 | BALLEN (#0, NYJ) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBALLEN0-5 | BALLEN (#0, NYJ) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-2 | BHALL (#20, NYJ) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-3 | BHALL (#20, NYJ) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-4 | BHALL (#20, NYJ) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-5 | BHALL (#20, NYJ) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-6 | BHALL (#20, NYJ) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJBHALL20-7 | BHALL (#20, NYJ) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-2 | DDOUGLAS (#3, NE) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-3 | DDOUGLAS (#3, NE) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-4 | DDOUGLAS (#3, NE) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-5 | DDOUGLAS (#3, NE) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-6 | DDOUGLAS (#3, NE) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEDDOUGLAS3-7 | DDOUGLAS (#3, NE) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-2 | ERARIDON (#82, NE) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-3 | ERARIDON (#82, NE) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-4 | ERARIDON (#82, NE) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-5 | ERARIDON (#82, NE) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-6 | ERARIDON (#82, NE) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEERARIDON82-7 | ERARIDON (#82, NE) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-2 | GWILSON (#5, NYJ) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-3 | GWILSON (#5, NYJ) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-4 | GWILSON (#5, NYJ) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-5 | GWILSON (#5, NYJ) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-6 | GWILSON (#5, NYJ) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-7 | GWILSON (#5, NYJ) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-8 | GWILSON (#5, NYJ) | receptions | 8+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-9 | GWILSON (#5, NYJ) | receptions | 9+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-10 | GWILSON (#5, NYJ) | receptions | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJGWILSON5-11 | GWILSON (#5, NYJ) | receptions | 11+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-2 | HHENRY (#85, NE) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-3 | HHENRY (#85, NE) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-4 | HHENRY (#85, NE) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-5 | HHENRY (#85, NE) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-6 | HHENRY (#85, NE) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-7 | HHENRY (#85, NE) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEHHENRY85-8 | HHENRY (#85, NE) | receptions | 8+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-2 | KSADIQ (#16, NYJ) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-3 | KSADIQ (#16, NYJ) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-4 | KSADIQ (#16, NYJ) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-5 | KSADIQ (#16, NYJ) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-6 | KSADIQ (#16, NYJ) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJKSADIQ16-7 | KSADIQ (#16, NYJ) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-2 | MHOLLINS (#13, NE) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-3 | MHOLLINS (#13, NE) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-4 | MHOLLINS (#13, NE) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-5 | MHOLLINS (#13, NE) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-6 | MHOLLINS (#13, NE) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-7 | MHOLLINS (#13, NE) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-8 | MHOLLINS (#13, NE) | receptions | 8+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NEMHOLLINS13-9 | MHOLLINS (#13, NE) | receptions | 9+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-2 | MTAYLOR (#85, NYJ) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-3 | MTAYLOR (#85, NYJ) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-4 | MTAYLOR (#85, NYJ) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-5 | MTAYLOR (#85, NYJ) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-6 | MTAYLOR (#85, NYJ) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-7 | MTAYLOR (#85, NYJ) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJMTAYLOR85-8 | MTAYLOR (#85, NYJ) | receptions | 8+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-2 | OCOOPER (#11, NYJ) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-3 | OCOOPER (#11, NYJ) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-4 | OCOOPER (#11, NYJ) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-5 | OCOOPER (#11, NYJ) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-6 | OCOOPER (#11, NYJ) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NYJOCOOPER11-7 | OCOOPER (#11, NYJ) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-2 | RDOUBS (#87, NE) | receptions | 2+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-3 | RDOUBS (#87, NE) | receptions | 3+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-4 | RDOUBS (#87, NE) | receptions | 4+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-5 | RDOUBS (#87, NE) | receptions | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-6 | RDOUBS (#87, NE) | receptions | 6+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLREC-26DEC27NENYJ-NERDOUBS87-7 | RDOUBS (#87, NE) | receptions | 7+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-10 | AMITCHELL (#15, NYJ) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-15 | AMITCHELL (#15, NYJ) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-20 | AMITCHELL (#15, NYJ) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-25 | AMITCHELL (#15, NYJ) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-30 | AMITCHELL (#15, NYJ) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-40 | AMITCHELL (#15, NYJ) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-50 | AMITCHELL (#15, NYJ) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-60 | AMITCHELL (#15, NYJ) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-70 | AMITCHELL (#15, NYJ) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-80 | AMITCHELL (#15, NYJ) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-90 | AMITCHELL (#15, NYJ) | receiving yards | 90+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJAMITCHELL15-100 | AMITCHELL (#15, NYJ) | receiving yards | 100+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-10 | BALLEN (#0, NYJ) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-15 | BALLEN (#0, NYJ) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-20 | BALLEN (#0, NYJ) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-25 | BALLEN (#0, NYJ) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-30 | BALLEN (#0, NYJ) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBALLEN0-40 | BALLEN (#0, NYJ) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-10 | BHALL (#20, NYJ) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-15 | BHALL (#20, NYJ) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-20 | BHALL (#20, NYJ) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-25 | BHALL (#20, NYJ) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-30 | BHALL (#20, NYJ) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-40 | BHALL (#20, NYJ) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-50 | BHALL (#20, NYJ) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-60 | BHALL (#20, NYJ) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJBHALL20-70 | BHALL (#20, NYJ) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-10 | DDOUGLAS (#3, NE) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-15 | DDOUGLAS (#3, NE) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-20 | DDOUGLAS (#3, NE) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-25 | DDOUGLAS (#3, NE) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-30 | DDOUGLAS (#3, NE) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-40 | DDOUGLAS (#3, NE) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-50 | DDOUGLAS (#3, NE) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-60 | DDOUGLAS (#3, NE) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-70 | DDOUGLAS (#3, NE) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEDDOUGLAS3-80 | DDOUGLAS (#3, NE) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-10 | ERARIDON (#82, NE) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-15 | ERARIDON (#82, NE) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-20 | ERARIDON (#82, NE) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-25 | ERARIDON (#82, NE) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-30 | ERARIDON (#82, NE) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-40 | ERARIDON (#82, NE) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-50 | ERARIDON (#82, NE) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-60 | ERARIDON (#82, NE) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-70 | ERARIDON (#82, NE) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEERARIDON82-80 | ERARIDON (#82, NE) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-25 | GWILSON (#5, NYJ) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-30 | GWILSON (#5, NYJ) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-40 | GWILSON (#5, NYJ) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-50 | GWILSON (#5, NYJ) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-60 | GWILSON (#5, NYJ) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-70 | GWILSON (#5, NYJ) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-80 | GWILSON (#5, NYJ) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-90 | GWILSON (#5, NYJ) | receiving yards | 90+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-100 | GWILSON (#5, NYJ) | receiving yards | 100+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-110 | GWILSON (#5, NYJ) | receiving yards | 110+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-120 | GWILSON (#5, NYJ) | receiving yards | 120+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJGWILSON5-130 | GWILSON (#5, NYJ) | receiving yards | 130+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-10 | HHENRY (#85, NE) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-15 | HHENRY (#85, NE) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-20 | HHENRY (#85, NE) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-25 | HHENRY (#85, NE) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-30 | HHENRY (#85, NE) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-40 | HHENRY (#85, NE) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-50 | HHENRY (#85, NE) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-60 | HHENRY (#85, NE) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-70 | HHENRY (#85, NE) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-80 | HHENRY (#85, NE) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEHHENRY85-90 | HHENRY (#85, NE) | receiving yards | 90+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-10 | KSADIQ (#16, NYJ) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-15 | KSADIQ (#16, NYJ) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-20 | KSADIQ (#16, NYJ) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-25 | KSADIQ (#16, NYJ) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-30 | KSADIQ (#16, NYJ) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-40 | KSADIQ (#16, NYJ) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-50 | KSADIQ (#16, NYJ) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-60 | KSADIQ (#16, NYJ) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJKSADIQ16-70 | KSADIQ (#16, NYJ) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-10 | MHOLLINS (#13, NE) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-15 | MHOLLINS (#13, NE) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-20 | MHOLLINS (#13, NE) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-25 | MHOLLINS (#13, NE) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-30 | MHOLLINS (#13, NE) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-40 | MHOLLINS (#13, NE) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-50 | MHOLLINS (#13, NE) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-60 | MHOLLINS (#13, NE) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-70 | MHOLLINS (#13, NE) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-80 | MHOLLINS (#13, NE) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NEMHOLLINS13-90 | MHOLLINS (#13, NE) | receiving yards | 90+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-10 | MTAYLOR (#85, NYJ) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-15 | MTAYLOR (#85, NYJ) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-20 | MTAYLOR (#85, NYJ) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-25 | MTAYLOR (#85, NYJ) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-30 | MTAYLOR (#85, NYJ) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-40 | MTAYLOR (#85, NYJ) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-50 | MTAYLOR (#85, NYJ) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-60 | MTAYLOR (#85, NYJ) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJMTAYLOR85-70 | MTAYLOR (#85, NYJ) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-10 | OCOOPER (#11, NYJ) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-15 | OCOOPER (#11, NYJ) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-20 | OCOOPER (#11, NYJ) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-25 | OCOOPER (#11, NYJ) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-30 | OCOOPER (#11, NYJ) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-40 | OCOOPER (#11, NYJ) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-50 | OCOOPER (#11, NYJ) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-60 | OCOOPER (#11, NYJ) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-70 | OCOOPER (#11, NYJ) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-80 | OCOOPER (#11, NYJ) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NYJOCOOPER11-90 | OCOOPER (#11, NYJ) | receiving yards | 90+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-10 | RDOUBS (#87, NE) | receiving yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-15 | RDOUBS (#87, NE) | receiving yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-20 | RDOUBS (#87, NE) | receiving yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-25 | RDOUBS (#87, NE) | receiving yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-30 | RDOUBS (#87, NE) | receiving yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-40 | RDOUBS (#87, NE) | receiving yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-50 | RDOUBS (#87, NE) | receiving yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-60 | RDOUBS (#87, NE) | receiving yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-70 | RDOUBS (#87, NE) | receiving yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRECYDS-26DEC27NENYJ-NERDOUBS87-80 | RDOUBS (#87, NE) | receiving yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBALLEN0-12 | BALLEN (#0, NYJ) | carries | 12+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBALLEN0-15 | BALLEN (#0, NYJ) | carries | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBALLEN0-18 | BALLEN (#0, NYJ) | carries | 18+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBHALL20-9 | BHALL (#20, NYJ) | carries | 9+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBHALL20-12 | BHALL (#20, NYJ) | carries | 12+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHATT-26DEC27NENYJ-NYJBHALL20-15 | BHALL (#20, NYJ) | carries | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-30 | BALLEN (#0, NYJ) | rushing yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-40 | BALLEN (#0, NYJ) | rushing yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-50 | BALLEN (#0, NYJ) | rushing yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-60 | BALLEN (#0, NYJ) | rushing yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-70 | BALLEN (#0, NYJ) | rushing yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-80 | BALLEN (#0, NYJ) | rushing yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-90 | BALLEN (#0, NYJ) | rushing yards | 90+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-100 | BALLEN (#0, NYJ) | rushing yards | 100+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-110 | BALLEN (#0, NYJ) | rushing yards | 110+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-120 | BALLEN (#0, NYJ) | rushing yards | 120+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBALLEN0-130 | BALLEN (#0, NYJ) | rushing yards | 130+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-20 | BHALL (#20, NYJ) | rushing yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-25 | BHALL (#20, NYJ) | rushing yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-30 | BHALL (#20, NYJ) | rushing yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-40 | BHALL (#20, NYJ) | rushing yards | 40+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-50 | BHALL (#20, NYJ) | rushing yards | 50+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-60 | BHALL (#20, NYJ) | rushing yards | 60+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-70 | BHALL (#20, NYJ) | rushing yards | 70+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-80 | BHALL (#20, NYJ) | rushing yards | 80+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-90 | BHALL (#20, NYJ) | rushing yards | 90+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJBHALL20-100 | BHALL (#20, NYJ) | rushing yards | 100+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-5 | GSMITH (#7, NYJ) | rushing yards | 5+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-10 | GSMITH (#7, NYJ) | rushing yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-15 | GSMITH (#7, NYJ) | rushing yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-20 | GSMITH (#7, NYJ) | rushing yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-25 | GSMITH (#7, NYJ) | rushing yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NYJGSMITH7-30 | GSMITH (#7, NYJ) | rushing yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-10 | TDEVITO (#16, NE) | rushing yards | 10+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-15 | TDEVITO (#16, NE) | rushing yards | 15+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-20 | TDEVITO (#16, NE) | rushing yards | 20+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-25 | TDEVITO (#16, NE) | rushing yards | 25+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-30 | TDEVITO (#16, NE) | rushing yards | 30+ | $0.00 |
-| NE@NYJ 2026-12-27 | KXNFLRSHYDS-26DEC27NENYJ-NETDEVITO16-40 | TDEVITO (#16, NE) | rushing yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-SFBPURDY13-18 | BPURDY (#13, SF) | completions | 18+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-SFBPURDY13-23 | BPURDY (#13, SF) | completions | 23+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-SFBPURDY13-28 | BPURDY (#13, SF) | completions | 28+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-KCPMAHOMES15-18 | PMAHOMES (#15, KC) | completions | 18+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-KCPMAHOMES15-23 | PMAHOMES (#15, KC) | completions | 23+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSCOMP-26DEC27SFKC-KCPMAHOMES15-28 | PMAHOMES (#15, KC) | completions | 28+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-1 | BPURDY (#13, SF) | passing touchdowns | 1+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-2 | BPURDY (#13, SF) | passing touchdowns | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-3 | BPURDY (#13, SF) | passing touchdowns | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-4 | BPURDY (#13, SF) | passing touchdowns | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-SFBPURDY13-5 | BPURDY (#13, SF) | passing touchdowns | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-1 | PMAHOMES (#15, KC) | passing touchdowns | 1+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-2 | PMAHOMES (#15, KC) | passing touchdowns | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-3 | PMAHOMES (#15, KC) | passing touchdowns | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSTDS-26DEC27SFKC-KCPMAHOMES15-4 | PMAHOMES (#15, KC) | passing touchdowns | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-175 | BPURDY (#13, SF) | passing yards | 175+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-200 | BPURDY (#13, SF) | passing yards | 200+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-225 | BPURDY (#13, SF) | passing yards | 225+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-250 | BPURDY (#13, SF) | passing yards | 250+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-275 | BPURDY (#13, SF) | passing yards | 275+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-300 | BPURDY (#13, SF) | passing yards | 300+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-325 | BPURDY (#13, SF) | passing yards | 325+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-350 | BPURDY (#13, SF) | passing yards | 350+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-375 | BPURDY (#13, SF) | passing yards | 375+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-SFBPURDY13-400 | BPURDY (#13, SF) | passing yards | 400+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-175 | PMAHOMES (#15, KC) | passing yards | 175+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-200 | PMAHOMES (#15, KC) | passing yards | 200+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-225 | PMAHOMES (#15, KC) | passing yards | 225+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-250 | PMAHOMES (#15, KC) | passing yards | 250+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-275 | PMAHOMES (#15, KC) | passing yards | 275+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-300 | PMAHOMES (#15, KC) | passing yards | 300+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-325 | PMAHOMES (#15, KC) | passing yards | 325+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-350 | PMAHOMES (#15, KC) | passing yards | 350+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLPASSYDS-26DEC27SFKC-KCPMAHOMES15-375 | PMAHOMES (#15, KC) | passing yards | 375+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-2 | BCOOKS (#84, SF) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-3 | BCOOKS (#84, SF) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-4 | BCOOKS (#84, SF) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFBCOOKS84-5 | BCOOKS (#84, SF) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-2 | CALLEN (#13, KC) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-3 | CALLEN (#13, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-4 | CALLEN (#13, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCCALLEN13-5 | CALLEN (#13, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-2 | CMCCAFFREY (#23, SF) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-3 | CMCCAFFREY (#23, SF) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-4 | CMCCAFFREY (#23, SF) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-5 | CMCCAFFREY (#23, SF) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-6 | CMCCAFFREY (#23, SF) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-7 | CMCCAFFREY (#23, SF) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-8 | CMCCAFFREY (#23, SF) | receptions | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-9 | CMCCAFFREY (#23, SF) | receptions | 9+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFCMCCAFFREY23-10 | CMCCAFFREY (#23, SF) | receptions | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-2 | DROBINSON (#11, SF) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-3 | DROBINSON (#11, SF) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-4 | DROBINSON (#11, SF) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFDROBINSON11-5 | DROBINSON (#11, SF) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-2 | EJOHNSON (#10, KC) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-3 | EJOHNSON (#10, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-4 | EJOHNSON (#10, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCEJOHNSON10-5 | EJOHNSON (#10, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-3 | GKITTLE (#85, SF) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-4 | GKITTLE (#85, SF) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-5 | GKITTLE (#85, SF) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-6 | GKITTLE (#85, SF) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-7 | GKITTLE (#85, SF) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-8 | GKITTLE (#85, SF) | receptions | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-9 | GKITTLE (#85, SF) | receptions | 9+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-10 | GKITTLE (#85, SF) | receptions | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-11 | GKITTLE (#85, SF) | receptions | 11+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFGKITTLE85-12 | GKITTLE (#85, SF) | receptions | 12+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-2 | JDOWNS (#2, KC) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-3 | JDOWNS (#2, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-4 | JDOWNS (#2, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-5 | JDOWNS (#2, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-6 | JDOWNS (#2, KC) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-7 | JDOWNS (#2, KC) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCJDOWNS2-8 | JDOWNS (#2, KC) | receptions | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-2 | JWATKINS (#17, SF) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-3 | JWATKINS (#17, SF) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-4 | JWATKINS (#17, SF) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-5 | JWATKINS (#17, SF) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-6 | JWATKINS (#17, SF) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFJWATKINS17-7 | JWATKINS (#17, SF) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-2 | KALLEN (#10, SF) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-3 | KALLEN (#10, SF) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-4 | KALLEN (#10, SF) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-5 | KALLEN (#10, SF) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-6 | KALLEN (#10, SF) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-7 | KALLEN (#10, SF) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-8 | KALLEN (#10, SF) | receptions | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-9 | KALLEN (#10, SF) | receptions | 9+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-SFKALLEN10-10 | KALLEN (#10, SF) | receptions | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-2 | KWALKER (#9, KC) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-3 | KWALKER (#9, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-4 | KWALKER (#9, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-5 | KWALKER (#9, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-6 | KWALKER (#9, KC) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-7 | KWALKER (#9, KC) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCKWALKER9-8 | KWALKER (#9, KC) | receptions | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-2 | NGRAY (#83, KC) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-3 | NGRAY (#83, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-4 | NGRAY (#83, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-5 | NGRAY (#83, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCNGRAY83-6 | NGRAY (#83, KC) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-2 | RRICE (#4, KC) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-3 | RRICE (#4, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-4 | RRICE (#4, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-5 | RRICE (#4, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-6 | RRICE (#4, KC) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-7 | RRICE (#4, KC) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-8 | RRICE (#4, KC) | receptions | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCRRICE4-9 | RRICE (#4, KC) | receptions | 9+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-3 | TKELCE (#87, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-4 | TKELCE (#87, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-5 | TKELCE (#87, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-6 | TKELCE (#87, KC) | receptions | 6+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-7 | TKELCE (#87, KC) | receptions | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-8 | TKELCE (#87, KC) | receptions | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-9 | TKELCE (#87, KC) | receptions | 9+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-10 | TKELCE (#87, KC) | receptions | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCTKELCE87-11 | TKELCE (#87, KC) | receptions | 11+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-2 | XWORTHY (#1, KC) | receptions | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-3 | XWORTHY (#1, KC) | receptions | 3+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-4 | XWORTHY (#1, KC) | receptions | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLREC-26DEC27SFKC-KCXWORTHY1-5 | XWORTHY (#1, KC) | receptions | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-10 | BCOOKS (#84, SF) | receiving yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-15 | BCOOKS (#84, SF) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-20 | BCOOKS (#84, SF) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-25 | BCOOKS (#84, SF) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-30 | BCOOKS (#84, SF) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-40 | BCOOKS (#84, SF) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFBCOOKS84-50 | BCOOKS (#84, SF) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-15 | CMCCAFFREY (#23, SF) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-20 | CMCCAFFREY (#23, SF) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-25 | CMCCAFFREY (#23, SF) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-30 | CMCCAFFREY (#23, SF) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-40 | CMCCAFFREY (#23, SF) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-50 | CMCCAFFREY (#23, SF) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-60 | CMCCAFFREY (#23, SF) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-70 | CMCCAFFREY (#23, SF) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-80 | CMCCAFFREY (#23, SF) | receiving yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-90 | CMCCAFFREY (#23, SF) | receiving yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFCMCCAFFREY23-100 | CMCCAFFREY (#23, SF) | receiving yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-10 | DROBINSON (#11, SF) | receiving yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-15 | DROBINSON (#11, SF) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-20 | DROBINSON (#11, SF) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-25 | DROBINSON (#11, SF) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-30 | DROBINSON (#11, SF) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-40 | DROBINSON (#11, SF) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-50 | DROBINSON (#11, SF) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-60 | DROBINSON (#11, SF) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFDROBINSON11-70 | DROBINSON (#11, SF) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-10 | EJOHNSON (#10, KC) | receiving yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-15 | EJOHNSON (#10, KC) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-20 | EJOHNSON (#10, KC) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-25 | EJOHNSON (#10, KC) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-30 | EJOHNSON (#10, KC) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-40 | EJOHNSON (#10, KC) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCEJOHNSON10-50 | EJOHNSON (#10, KC) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-20 | GKITTLE (#85, SF) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-25 | GKITTLE (#85, SF) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-30 | GKITTLE (#85, SF) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-40 | GKITTLE (#85, SF) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-50 | GKITTLE (#85, SF) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-60 | GKITTLE (#85, SF) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-70 | GKITTLE (#85, SF) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-80 | GKITTLE (#85, SF) | receiving yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-90 | GKITTLE (#85, SF) | receiving yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-100 | GKITTLE (#85, SF) | receiving yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-110 | GKITTLE (#85, SF) | receiving yards | 110+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-120 | GKITTLE (#85, SF) | receiving yards | 120+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-130 | GKITTLE (#85, SF) | receiving yards | 130+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-10 | JWATKINS (#17, SF) | receiving yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-15 | JWATKINS (#17, SF) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-20 | JWATKINS (#17, SF) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-25 | JWATKINS (#17, SF) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-30 | JWATKINS (#17, SF) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-40 | JWATKINS (#17, SF) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-50 | JWATKINS (#17, SF) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-60 | JWATKINS (#17, SF) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-70 | JWATKINS (#17, SF) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-80 | JWATKINS (#17, SF) | receiving yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-90 | JWATKINS (#17, SF) | receiving yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFJWATKINS17-100 | JWATKINS (#17, SF) | receiving yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-15 | KALLEN (#10, SF) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-20 | KALLEN (#10, SF) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-25 | KALLEN (#10, SF) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-30 | KALLEN (#10, SF) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-40 | KALLEN (#10, SF) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-50 | KALLEN (#10, SF) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-60 | KALLEN (#10, SF) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-70 | KALLEN (#10, SF) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-80 | KALLEN (#10, SF) | receiving yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-90 | KALLEN (#10, SF) | receiving yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-SFKALLEN10-100 | KALLEN (#10, SF) | receiving yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCKWALKER9-60 | KWALKER (#9, KC) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-10 | NGRAY (#83, KC) | receiving yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-15 | NGRAY (#83, KC) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-20 | NGRAY (#83, KC) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-25 | NGRAY (#83, KC) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-30 | NGRAY (#83, KC) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-40 | NGRAY (#83, KC) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-50 | NGRAY (#83, KC) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-60 | NGRAY (#83, KC) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCNGRAY83-70 | NGRAY (#83, KC) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-15 | RRICE (#4, KC) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-20 | RRICE (#4, KC) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-25 | RRICE (#4, KC) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-30 | RRICE (#4, KC) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-40 | RRICE (#4, KC) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-50 | RRICE (#4, KC) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-60 | RRICE (#4, KC) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-70 | RRICE (#4, KC) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-80 | RRICE (#4, KC) | receiving yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-90 | RRICE (#4, KC) | receiving yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCRRICE4-100 | RRICE (#4, KC) | receiving yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-25 | TKELCE (#87, KC) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-30 | TKELCE (#87, KC) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-40 | TKELCE (#87, KC) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-50 | TKELCE (#87, KC) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-60 | TKELCE (#87, KC) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-70 | TKELCE (#87, KC) | receiving yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-80 | TKELCE (#87, KC) | receiving yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-90 | TKELCE (#87, KC) | receiving yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-100 | TKELCE (#87, KC) | receiving yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-110 | TKELCE (#87, KC) | receiving yards | 110+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-120 | TKELCE (#87, KC) | receiving yards | 120+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-130 | TKELCE (#87, KC) | receiving yards | 130+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCTKELCE87-140 | TKELCE (#87, KC) | receiving yards | 140+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-10 | XWORTHY (#1, KC) | receiving yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-15 | XWORTHY (#1, KC) | receiving yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-20 | XWORTHY (#1, KC) | receiving yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-25 | XWORTHY (#1, KC) | receiving yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-30 | XWORTHY (#1, KC) | receiving yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-40 | XWORTHY (#1, KC) | receiving yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-50 | XWORTHY (#1, KC) | receiving yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-60 | XWORTHY (#1, KC) | receiving yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFBPURDY13-2 | BPURDY (#13, SF) | carries | 2+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFBPURDY13-5 | BPURDY (#13, SF) | carries | 5+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFBPURDY13-8 | BPURDY (#13, SF) | carries | 8+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFCMCCAFFREY23-11 | CMCCAFFREY (#23, SF) | carries | 11+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFCMCCAFFREY23-14 | CMCCAFFREY (#23, SF) | carries | 14+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFCMCCAFFREY23-17 | CMCCAFFREY (#23, SF) | carries | 17+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFKBLACK26-4 | KBLACK (#26, SF) | carries | 4+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFKBLACK26-7 | KBLACK (#26, SF) | carries | 7+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-SFKBLACK26-10 | KBLACK (#26, SF) | carries | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-KCKWALKER9-17 | KWALKER (#9, KC) | carries | 17+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-KCKWALKER9-20 | KWALKER (#9, KC) | carries | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHATT-26DEC27SFKC-KCKWALKER9-23 | KWALKER (#9, KC) | carries | 23+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-10 | BPURDY (#13, SF) | rushing yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-15 | BPURDY (#13, SF) | rushing yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-20 | BPURDY (#13, SF) | rushing yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-25 | BPURDY (#13, SF) | rushing yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-30 | BPURDY (#13, SF) | rushing yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-40 | BPURDY (#13, SF) | rushing yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFBPURDY13-50 | BPURDY (#13, SF) | rushing yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-30 | CMCCAFFREY (#23, SF) | rushing yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-40 | CMCCAFFREY (#23, SF) | rushing yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-50 | CMCCAFFREY (#23, SF) | rushing yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-60 | CMCCAFFREY (#23, SF) | rushing yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-70 | CMCCAFFREY (#23, SF) | rushing yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-80 | CMCCAFFREY (#23, SF) | rushing yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-90 | CMCCAFFREY (#23, SF) | rushing yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-100 | CMCCAFFREY (#23, SF) | rushing yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-110 | CMCCAFFREY (#23, SF) | rushing yards | 110+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFCMCCAFFREY23-120 | CMCCAFFREY (#23, SF) | rushing yards | 120+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-10 | EJOHNSON (#10, KC) | rushing yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-15 | EJOHNSON (#10, KC) | rushing yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-20 | EJOHNSON (#10, KC) | rushing yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-25 | EJOHNSON (#10, KC) | rushing yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-30 | EJOHNSON (#10, KC) | rushing yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCEJOHNSON10-40 | EJOHNSON (#10, KC) | rushing yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-10 | KBLACK (#26, SF) | rushing yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-15 | KBLACK (#26, SF) | rushing yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-20 | KBLACK (#26, SF) | rushing yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-25 | KBLACK (#26, SF) | rushing yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-30 | KBLACK (#26, SF) | rushing yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-40 | KBLACK (#26, SF) | rushing yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-50 | KBLACK (#26, SF) | rushing yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-60 | KBLACK (#26, SF) | rushing yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-70 | KBLACK (#26, SF) | rushing yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-SFKBLACK26-80 | KBLACK (#26, SF) | rushing yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-50 | KWALKER (#9, KC) | rushing yards | 50+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-60 | KWALKER (#9, KC) | rushing yards | 60+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-70 | KWALKER (#9, KC) | rushing yards | 70+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-80 | KWALKER (#9, KC) | rushing yards | 80+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-90 | KWALKER (#9, KC) | rushing yards | 90+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-100 | KWALKER (#9, KC) | rushing yards | 100+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-110 | KWALKER (#9, KC) | rushing yards | 110+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-120 | KWALKER (#9, KC) | rushing yards | 120+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-130 | KWALKER (#9, KC) | rushing yards | 130+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-140 | KWALKER (#9, KC) | rushing yards | 140+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-150 | KWALKER (#9, KC) | rushing yards | 150+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-160 | KWALKER (#9, KC) | rushing yards | 160+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCKWALKER9-170 | KWALKER (#9, KC) | rushing yards | 170+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-10 | PMAHOMES (#15, KC) | rushing yards | 10+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-15 | PMAHOMES (#15, KC) | rushing yards | 15+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-20 | PMAHOMES (#15, KC) | rushing yards | 20+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-25 | PMAHOMES (#15, KC) | rushing yards | 25+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-30 | PMAHOMES (#15, KC) | rushing yards | 30+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-40 | PMAHOMES (#15, KC) | rushing yards | 40+ | $0.00 |
-| SF@KC 2026-12-27 | KXNFLRSHYDS-26DEC27SFKC-KCPMAHOMES15-50 | PMAHOMES (#15, KC) | rushing yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSCOMP-26DEC27TBATL-TBBMAYFIELD6-15 | BMAYFIELD (#6, TB) | completions | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSCOMP-26DEC27TBATL-TBBMAYFIELD6-20 | BMAYFIELD (#6, TB) | completions | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSCOMP-26DEC27TBATL-TBBMAYFIELD6-25 | BMAYFIELD (#6, TB) | completions | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-1 | BMAYFIELD (#6, TB) | passing touchdowns | 1+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-2 | BMAYFIELD (#6, TB) | passing touchdowns | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-3 | BMAYFIELD (#6, TB) | passing touchdowns | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSTDS-26DEC27TBATL-TBBMAYFIELD6-4 | BMAYFIELD (#6, TB) | passing touchdowns | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-150 | BMAYFIELD (#6, TB) | passing yards | 150+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-175 | BMAYFIELD (#6, TB) | passing yards | 175+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-200 | BMAYFIELD (#6, TB) | passing yards | 200+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-225 | BMAYFIELD (#6, TB) | passing yards | 225+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-250 | BMAYFIELD (#6, TB) | passing yards | 250+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-275 | BMAYFIELD (#6, TB) | passing yards | 275+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-300 | BMAYFIELD (#6, TB) | passing yards | 300+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-325 | BMAYFIELD (#6, TB) | passing yards | 325+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLPASSYDS-26DEC27TBATL-TBBMAYFIELD6-350 | BMAYFIELD (#6, TB) | passing yards | 350+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-2 | CGODWIN (#14, TB) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-3 | CGODWIN (#14, TB) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-4 | CGODWIN (#14, TB) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-5 | CGODWIN (#14, TB) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-6 | CGODWIN (#14, TB) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCGODWIN14-7 | CGODWIN (#14, TB) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-2 | COTTON (#88, TB) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-3 | COTTON (#88, TB) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-4 | COTTON (#88, TB) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-5 | COTTON (#88, TB) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-6 | COTTON (#88, TB) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-7 | COTTON (#88, TB) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBCOTTON88-8 | COTTON (#88, TB) | receptions | 8+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-2 | EEGBUKA (#2, TB) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-3 | EEGBUKA (#2, TB) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-4 | EEGBUKA (#2, TB) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-5 | EEGBUKA (#2, TB) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-6 | EEGBUKA (#2, TB) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-7 | EEGBUKA (#2, TB) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-8 | EEGBUKA (#2, TB) | receptions | 8+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBEEGBUKA2-9 | EEGBUKA (#2, TB) | receptions | 9+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-2 | JDOTSON (#4, ATL) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-3 | JDOTSON (#4, ATL) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-4 | JDOTSON (#4, ATL) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-5 | JDOTSON (#4, ATL) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-6 | JDOTSON (#4, ATL) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-7 | JDOTSON (#4, ATL) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLJDOTSON4-8 | JDOTSON (#4, ATL) | receptions | 8+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-2 | JMCMILLAN (#11, TB) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-3 | JMCMILLAN (#11, TB) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-4 | JMCMILLAN (#11, TB) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-5 | JMCMILLAN (#11, TB) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-6 | JMCMILLAN (#11, TB) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJMCMILLAN11-7 | JMCMILLAN (#11, TB) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-2 | JWILLIAMS (#18, TB) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-3 | JWILLIAMS (#18, TB) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-4 | JWILLIAMS (#18, TB) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-5 | JWILLIAMS (#18, TB) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-6 | JWILLIAMS (#18, TB) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-7 | JWILLIAMS (#18, TB) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBJWILLIAMS18-8 | JWILLIAMS (#18, TB) | receptions | 8+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-2 | KPITTS (#8, ATL) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-3 | KPITTS (#8, ATL) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-4 | KPITTS (#8, ATL) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-5 | KPITTS (#8, ATL) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-6 | KPITTS (#8, ATL) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-7 | KPITTS (#8, ATL) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-8 | KPITTS (#8, ATL) | receptions | 8+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-9 | KPITTS (#8, ATL) | receptions | 9+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLKPITTS8-10 | KPITTS (#8, ATL) | receptions | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-2 | THURST (#17, TB) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-3 | THURST (#17, TB) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-4 | THURST (#17, TB) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-5 | THURST (#17, TB) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-6 | THURST (#17, TB) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-7 | THURST (#17, TB) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTHURST17-8 | THURST (#17, TB) | receptions | 8+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-1 | TJOHNSON (#15, TB) | receptions | 1+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-2 | TJOHNSON (#15, TB) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-3 | TJOHNSON (#15, TB) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-TBTJOHNSON15-4 | TJOHNSON (#15, TB) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-2 | ZBRANCH (#17, ATL) | receptions | 2+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-3 | ZBRANCH (#17, ATL) | receptions | 3+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-4 | ZBRANCH (#17, ATL) | receptions | 4+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-5 | ZBRANCH (#17, ATL) | receptions | 5+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-6 | ZBRANCH (#17, ATL) | receptions | 6+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-7 | ZBRANCH (#17, ATL) | receptions | 7+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-8 | ZBRANCH (#17, ATL) | receptions | 8+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-9 | ZBRANCH (#17, ATL) | receptions | 9+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLREC-26DEC27TBATL-ATLZBRANCH17-10 | ZBRANCH (#17, ATL) | receptions | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-10 | CGODWIN (#14, TB) | receiving yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-15 | CGODWIN (#14, TB) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-20 | CGODWIN (#14, TB) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-25 | CGODWIN (#14, TB) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-30 | CGODWIN (#14, TB) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-40 | CGODWIN (#14, TB) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-50 | CGODWIN (#14, TB) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCGODWIN14-60 | CGODWIN (#14, TB) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-10 | COTTON (#88, TB) | receiving yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-15 | COTTON (#88, TB) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-20 | COTTON (#88, TB) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-25 | COTTON (#88, TB) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-30 | COTTON (#88, TB) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-40 | COTTON (#88, TB) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-50 | COTTON (#88, TB) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-60 | COTTON (#88, TB) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-70 | COTTON (#88, TB) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBCOTTON88-80 | COTTON (#88, TB) | receiving yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-15 | EEGBUKA (#2, TB) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-20 | EEGBUKA (#2, TB) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-25 | EEGBUKA (#2, TB) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-30 | EEGBUKA (#2, TB) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-40 | EEGBUKA (#2, TB) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-50 | EEGBUKA (#2, TB) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-60 | EEGBUKA (#2, TB) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-70 | EEGBUKA (#2, TB) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-80 | EEGBUKA (#2, TB) | receiving yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-90 | EEGBUKA (#2, TB) | receiving yards | 90+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBEEGBUKA2-100 | EEGBUKA (#2, TB) | receiving yards | 100+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-15 | JDOTSON (#4, ATL) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-20 | JDOTSON (#4, ATL) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-25 | JDOTSON (#4, ATL) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-30 | JDOTSON (#4, ATL) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-40 | JDOTSON (#4, ATL) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-50 | JDOTSON (#4, ATL) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-60 | JDOTSON (#4, ATL) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-70 | JDOTSON (#4, ATL) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-80 | JDOTSON (#4, ATL) | receiving yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-90 | JDOTSON (#4, ATL) | receiving yards | 90+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-100 | JDOTSON (#4, ATL) | receiving yards | 100+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-110 | JDOTSON (#4, ATL) | receiving yards | 110+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLJDOTSON4-120 | JDOTSON (#4, ATL) | receiving yards | 120+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-10 | JMCMILLAN (#11, TB) | receiving yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-15 | JMCMILLAN (#11, TB) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-20 | JMCMILLAN (#11, TB) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-25 | JMCMILLAN (#11, TB) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-30 | JMCMILLAN (#11, TB) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-40 | JMCMILLAN (#11, TB) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-50 | JMCMILLAN (#11, TB) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-60 | JMCMILLAN (#11, TB) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-70 | JMCMILLAN (#11, TB) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJMCMILLAN11-80 | JMCMILLAN (#11, TB) | receiving yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-10 | JWILLIAMS (#18, TB) | receiving yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-15 | JWILLIAMS (#18, TB) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-20 | JWILLIAMS (#18, TB) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-25 | JWILLIAMS (#18, TB) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-30 | JWILLIAMS (#18, TB) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-40 | JWILLIAMS (#18, TB) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-50 | JWILLIAMS (#18, TB) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-60 | JWILLIAMS (#18, TB) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBJWILLIAMS18-70 | JWILLIAMS (#18, TB) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-15 | KPITTS (#8, ATL) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-20 | KPITTS (#8, ATL) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-25 | KPITTS (#8, ATL) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-30 | KPITTS (#8, ATL) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-40 | KPITTS (#8, ATL) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-45 | KPITTS (#8, ATL) | receiving yards | 45+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-50 | KPITTS (#8, ATL) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-60 | KPITTS (#8, ATL) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-70 | KPITTS (#8, ATL) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-80 | KPITTS (#8, ATL) | receiving yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-90 | KPITTS (#8, ATL) | receiving yards | 90+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-100 | KPITTS (#8, ATL) | receiving yards | 100+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-110 | KPITTS (#8, ATL) | receiving yards | 110+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLKPITTS8-120 | KPITTS (#8, ATL) | receiving yards | 120+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-10 | THURST (#17, TB) | receiving yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-15 | THURST (#17, TB) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-20 | THURST (#17, TB) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-25 | THURST (#17, TB) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-30 | THURST (#17, TB) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-40 | THURST (#17, TB) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-50 | THURST (#17, TB) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-60 | THURST (#17, TB) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-70 | THURST (#17, TB) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-80 | THURST (#17, TB) | receiving yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-90 | THURST (#17, TB) | receiving yards | 90+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTHURST17-100 | THURST (#17, TB) | receiving yards | 100+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-10 | TJOHNSON (#15, TB) | receiving yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-15 | TJOHNSON (#15, TB) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-20 | TJOHNSON (#15, TB) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-25 | TJOHNSON (#15, TB) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-30 | TJOHNSON (#15, TB) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-40 | TJOHNSON (#15, TB) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-50 | TJOHNSON (#15, TB) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-TBTJOHNSON15-60 | TJOHNSON (#15, TB) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-10 | ZBRANCH (#17, ATL) | receiving yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-15 | ZBRANCH (#17, ATL) | receiving yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-20 | ZBRANCH (#17, ATL) | receiving yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-25 | ZBRANCH (#17, ATL) | receiving yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-30 | ZBRANCH (#17, ATL) | receiving yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-40 | ZBRANCH (#17, ATL) | receiving yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-50 | ZBRANCH (#17, ATL) | receiving yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-60 | ZBRANCH (#17, ATL) | receiving yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-70 | ZBRANCH (#17, ATL) | receiving yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-80 | ZBRANCH (#17, ATL) | receiving yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-90 | ZBRANCH (#17, ATL) | receiving yards | 90+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRECYDS-26DEC27TBATL-ATLZBRANCH17-100 | ZBRANCH (#17, ATL) | receiving yards | 100+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-ATLBROBINSON15-13 | BROBINSON (#15, ATL) | carries | 13+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-ATLBROBINSON15-16 | BROBINSON (#15, ATL) | carries | 16+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-ATLBROBINSON15-19 | BROBINSON (#15, ATL) | carries | 19+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-TBSTUCKER44-16 | STUCKER (#44, TB) | carries | 16+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-TBSTUCKER44-19 | STUCKER (#44, TB) | carries | 19+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHATT-26DEC27TBATL-TBSTUCKER44-22 | STUCKER (#44, TB) | carries | 22+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-10 | BMAYFIELD (#6, TB) | rushing yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-15 | BMAYFIELD (#6, TB) | rushing yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-20 | BMAYFIELD (#6, TB) | rushing yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-25 | BMAYFIELD (#6, TB) | rushing yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-30 | BMAYFIELD (#6, TB) | rushing yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-40 | BMAYFIELD (#6, TB) | rushing yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-50 | BMAYFIELD (#6, TB) | rushing yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBBMAYFIELD6-60 | BMAYFIELD (#6, TB) | rushing yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-30 | BROBINSON (#15, ATL) | rushing yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-40 | BROBINSON (#15, ATL) | rushing yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-50 | BROBINSON (#15, ATL) | rushing yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-60 | BROBINSON (#15, ATL) | rushing yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-70 | BROBINSON (#15, ATL) | rushing yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-80 | BROBINSON (#15, ATL) | rushing yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-90 | BROBINSON (#15, ATL) | rushing yards | 90+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-100 | BROBINSON (#15, ATL) | rushing yards | 100+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-110 | BROBINSON (#15, ATL) | rushing yards | 110+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-120 | BROBINSON (#15, ATL) | rushing yards | 120+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLBROBINSON15-130 | BROBINSON (#15, ATL) | rushing yards | 130+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-10 | JWILLIAMS (#18, TB) | rushing yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-15 | JWILLIAMS (#18, TB) | rushing yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-20 | JWILLIAMS (#18, TB) | rushing yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-25 | JWILLIAMS (#18, TB) | rushing yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-30 | JWILLIAMS (#18, TB) | rushing yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-40 | JWILLIAMS (#18, TB) | rushing yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBJWILLIAMS18-50 | JWILLIAMS (#18, TB) | rushing yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-10 | KHERBERT (#25, ATL) | rushing yards | 10+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-15 | KHERBERT (#25, ATL) | rushing yards | 15+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-20 | KHERBERT (#25, ATL) | rushing yards | 20+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-25 | KHERBERT (#25, ATL) | rushing yards | 25+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-30 | KHERBERT (#25, ATL) | rushing yards | 30+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-ATLKHERBERT25-40 | KHERBERT (#25, ATL) | rushing yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-40 | STUCKER (#44, TB) | rushing yards | 40+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-50 | STUCKER (#44, TB) | rushing yards | 50+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-60 | STUCKER (#44, TB) | rushing yards | 60+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-70 | STUCKER (#44, TB) | rushing yards | 70+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-80 | STUCKER (#44, TB) | rushing yards | 80+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-90 | STUCKER (#44, TB) | rushing yards | 90+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-100 | STUCKER (#44, TB) | rushing yards | 100+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-110 | STUCKER (#44, TB) | rushing yards | 110+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-120 | STUCKER (#44, TB) | rushing yards | 120+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-130 | STUCKER (#44, TB) | rushing yards | 130+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-140 | STUCKER (#44, TB) | rushing yards | 140+ | $0.00 |
-| TB@ATL 2026-12-27 | KXNFLRSHYDS-26DEC27TBATL-TBSTUCKER44-150 | STUCKER (#44, TB) | rushing yards | 150+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-TENCWARD1-18 | CWARD (#1, TEN) | completions | 18+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-TENCWARD1-23 | CWARD (#1, TEN) | completions | 23+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-TENCWARD1-28 | CWARD (#1, TEN) | completions | 28+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-LVFMENDOZA15-16 | FMENDOZA (#15, LV) | completions | 16+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-LVFMENDOZA15-21 | FMENDOZA (#15, LV) | completions | 21+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSCOMP-26DEC27TENLV-LVFMENDOZA15-26 | FMENDOZA (#15, LV) | completions | 26+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-1 | CWARD (#1, TEN) | passing touchdowns | 1+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-2 | CWARD (#1, TEN) | passing touchdowns | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-3 | CWARD (#1, TEN) | passing touchdowns | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-TENCWARD1-4 | CWARD (#1, TEN) | passing touchdowns | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-1 | FMENDOZA (#15, LV) | passing touchdowns | 1+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-2 | FMENDOZA (#15, LV) | passing touchdowns | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-3 | FMENDOZA (#15, LV) | passing touchdowns | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-4 | FMENDOZA (#15, LV) | passing touchdowns | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSTDS-26DEC27TENLV-LVFMENDOZA15-5 | FMENDOZA (#15, LV) | passing touchdowns | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-150 | CWARD (#1, TEN) | passing yards | 150+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-175 | CWARD (#1, TEN) | passing yards | 175+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-200 | CWARD (#1, TEN) | passing yards | 200+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-225 | CWARD (#1, TEN) | passing yards | 225+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-250 | CWARD (#1, TEN) | passing yards | 250+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-275 | CWARD (#1, TEN) | passing yards | 275+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-300 | CWARD (#1, TEN) | passing yards | 300+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-325 | CWARD (#1, TEN) | passing yards | 325+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-TENCWARD1-350 | CWARD (#1, TEN) | passing yards | 350+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-125 | FMENDOZA (#15, LV) | passing yards | 125+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-150 | FMENDOZA (#15, LV) | passing yards | 150+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-175 | FMENDOZA (#15, LV) | passing yards | 175+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-200 | FMENDOZA (#15, LV) | passing yards | 200+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-225 | FMENDOZA (#15, LV) | passing yards | 225+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-250 | FMENDOZA (#15, LV) | passing yards | 250+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-275 | FMENDOZA (#15, LV) | passing yards | 275+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-300 | FMENDOZA (#15, LV) | passing yards | 300+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-325 | FMENDOZA (#15, LV) | passing yards | 325+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLPASSYDS-26DEC27TENLV-LVFMENDOZA15-350 | FMENDOZA (#15, LV) | passing yards | 350+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-2 | AJEANTY (#2, LV) | receptions | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-3 | AJEANTY (#2, LV) | receptions | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-4 | AJEANTY (#2, LV) | receptions | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-5 | AJEANTY (#2, LV) | receptions | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-6 | AJEANTY (#2, LV) | receptions | 6+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-7 | AJEANTY (#2, LV) | receptions | 7+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-8 | AJEANTY (#2, LV) | receptions | 8+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-9 | AJEANTY (#2, LV) | receptions | 9+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVAJEANTY2-10 | AJEANTY (#2, LV) | receptions | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-3 | BBOWERS (#89, LV) | receptions | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-4 | BBOWERS (#89, LV) | receptions | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-5 | BBOWERS (#89, LV) | receptions | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-6 | BBOWERS (#89, LV) | receptions | 6+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-7 | BBOWERS (#89, LV) | receptions | 7+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-8 | BBOWERS (#89, LV) | receptions | 8+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-9 | BBOWERS (#89, LV) | receptions | 9+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-10 | BBOWERS (#89, LV) | receptions | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-11 | BBOWERS (#89, LV) | receptions | 11+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-12 | BBOWERS (#89, LV) | receptions | 12+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVBBOWERS89-13 | BBOWERS (#89, LV) | receptions | 13+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-2 | EAYOMANOR (#5, TEN) | receptions | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-3 | EAYOMANOR (#5, TEN) | receptions | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-4 | EAYOMANOR (#5, TEN) | receptions | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-5 | EAYOMANOR (#5, TEN) | receptions | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-6 | EAYOMANOR (#5, TEN) | receptions | 6+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-7 | EAYOMANOR (#5, TEN) | receptions | 7+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-8 | EAYOMANOR (#5, TEN) | receptions | 8+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-9 | EAYOMANOR (#5, TEN) | receptions | 9+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENEAYOMANOR5-10 | EAYOMANOR (#5, TEN) | receptions | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVJBECH18-2 | JBECH (#18, LV) | receptions | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVJBECH18-3 | JBECH (#18, LV) | receptions | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVJBECH18-4 | JBECH (#18, LV) | receptions | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVJBECH18-5 | JBECH (#18, LV) | receptions | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVJBECH18-6 | JBECH (#18, LV) | receptions | 6+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVJBECH18-7 | JBECH (#18, LV) | receptions | 7+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVJNAILOR9-2 | JNAILOR (#9, LV) | receptions | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-2 | TPOLLARD (#20, TEN) | receptions | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-3 | TPOLLARD (#20, TEN) | receptions | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-4 | TPOLLARD (#20, TEN) | receptions | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-5 | TPOLLARD (#20, TEN) | receptions | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-6 | TPOLLARD (#20, TEN) | receptions | 6+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-7 | TPOLLARD (#20, TEN) | receptions | 7+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENTPOLLARD20-8 | TPOLLARD (#20, TEN) | receptions | 8+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-2 | TTUCKER (#1, LV) | receptions | 2+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-3 | TTUCKER (#1, LV) | receptions | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-4 | TTUCKER (#1, LV) | receptions | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-5 | TTUCKER (#1, LV) | receptions | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-6 | TTUCKER (#1, LV) | receptions | 6+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-LVTTUCKER1-7 | TTUCKER (#1, LV) | receptions | 7+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-3 | XRESTREPO (#87, TEN) | receptions | 3+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-4 | XRESTREPO (#87, TEN) | receptions | 4+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-5 | XRESTREPO (#87, TEN) | receptions | 5+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-6 | XRESTREPO (#87, TEN) | receptions | 6+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-7 | XRESTREPO (#87, TEN) | receptions | 7+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-8 | XRESTREPO (#87, TEN) | receptions | 8+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-9 | XRESTREPO (#87, TEN) | receptions | 9+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-10 | XRESTREPO (#87, TEN) | receptions | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-11 | XRESTREPO (#87, TEN) | receptions | 11+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLREC-26DEC27TENLV-TENXRESTREPO87-12 | XRESTREPO (#87, TEN) | receptions | 12+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-10 | AJEANTY (#2, LV) | receiving yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-15 | AJEANTY (#2, LV) | receiving yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-20 | AJEANTY (#2, LV) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-25 | AJEANTY (#2, LV) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-30 | AJEANTY (#2, LV) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-40 | AJEANTY (#2, LV) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-50 | AJEANTY (#2, LV) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-60 | AJEANTY (#2, LV) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-70 | AJEANTY (#2, LV) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-80 | AJEANTY (#2, LV) | receiving yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-40 | BBOWERS (#89, LV) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-50 | BBOWERS (#89, LV) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-60 | BBOWERS (#89, LV) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-70 | BBOWERS (#89, LV) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-80 | BBOWERS (#89, LV) | receiving yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-90 | BBOWERS (#89, LV) | receiving yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-100 | BBOWERS (#89, LV) | receiving yards | 100+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-110 | BBOWERS (#89, LV) | receiving yards | 110+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-120 | BBOWERS (#89, LV) | receiving yards | 120+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-130 | BBOWERS (#89, LV) | receiving yards | 130+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-140 | BBOWERS (#89, LV) | receiving yards | 140+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-150 | BBOWERS (#89, LV) | receiving yards | 150+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVBBOWERS89-160 | BBOWERS (#89, LV) | receiving yards | 160+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-20 | EAYOMANOR (#5, TEN) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-25 | EAYOMANOR (#5, TEN) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-30 | EAYOMANOR (#5, TEN) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-40 | EAYOMANOR (#5, TEN) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-50 | EAYOMANOR (#5, TEN) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-60 | EAYOMANOR (#5, TEN) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-70 | EAYOMANOR (#5, TEN) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-80 | EAYOMANOR (#5, TEN) | receiving yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-90 | EAYOMANOR (#5, TEN) | receiving yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-100 | EAYOMANOR (#5, TEN) | receiving yards | 100+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-110 | EAYOMANOR (#5, TEN) | receiving yards | 110+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-120 | EAYOMANOR (#5, TEN) | receiving yards | 120+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENEAYOMANOR5-130 | EAYOMANOR (#5, TEN) | receiving yards | 130+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-10 | JBECH (#18, LV) | receiving yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-15 | JBECH (#18, LV) | receiving yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-20 | JBECH (#18, LV) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-25 | JBECH (#18, LV) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-30 | JBECH (#18, LV) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-40 | JBECH (#18, LV) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-50 | JBECH (#18, LV) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-60 | JBECH (#18, LV) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-70 | JBECH (#18, LV) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-80 | JBECH (#18, LV) | receiving yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJBECH18-90 | JBECH (#18, LV) | receiving yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-10 | JNAILOR (#9, LV) | receiving yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-15 | JNAILOR (#9, LV) | receiving yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-20 | JNAILOR (#9, LV) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-25 | JNAILOR (#9, LV) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-30 | JNAILOR (#9, LV) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-40 | JNAILOR (#9, LV) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-50 | JNAILOR (#9, LV) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-60 | JNAILOR (#9, LV) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-70 | JNAILOR (#9, LV) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-10 | MMAYER (#87, LV) | receiving yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-15 | MMAYER (#87, LV) | receiving yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-20 | MMAYER (#87, LV) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-25 | MMAYER (#87, LV) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-30 | MMAYER (#87, LV) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-40 | MMAYER (#87, LV) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-50 | MMAYER (#87, LV) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-60 | MMAYER (#87, LV) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-70 | MMAYER (#87, LV) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-80 | MMAYER (#87, LV) | receiving yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVMMAYER87-90 | MMAYER (#87, LV) | receiving yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-10 | TPOLLARD (#20, TEN) | receiving yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-15 | TPOLLARD (#20, TEN) | receiving yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-20 | TPOLLARD (#20, TEN) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-25 | TPOLLARD (#20, TEN) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-30 | TPOLLARD (#20, TEN) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-40 | TPOLLARD (#20, TEN) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-50 | TPOLLARD (#20, TEN) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENTPOLLARD20-60 | TPOLLARD (#20, TEN) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-10 | TTUCKER (#1, LV) | receiving yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-15 | TTUCKER (#1, LV) | receiving yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-20 | TTUCKER (#1, LV) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-25 | TTUCKER (#1, LV) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-30 | TTUCKER (#1, LV) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-40 | TTUCKER (#1, LV) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-50 | TTUCKER (#1, LV) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-60 | TTUCKER (#1, LV) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-70 | TTUCKER (#1, LV) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-80 | TTUCKER (#1, LV) | receiving yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-LVTTUCKER1-90 | TTUCKER (#1, LV) | receiving yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-20 | XRESTREPO (#87, TEN) | receiving yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-25 | XRESTREPO (#87, TEN) | receiving yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-30 | XRESTREPO (#87, TEN) | receiving yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-40 | XRESTREPO (#87, TEN) | receiving yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-50 | XRESTREPO (#87, TEN) | receiving yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-60 | XRESTREPO (#87, TEN) | receiving yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-70 | XRESTREPO (#87, TEN) | receiving yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-80 | XRESTREPO (#87, TEN) | receiving yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-90 | XRESTREPO (#87, TEN) | receiving yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-100 | XRESTREPO (#87, TEN) | receiving yards | 100+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-110 | XRESTREPO (#87, TEN) | receiving yards | 110+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-120 | XRESTREPO (#87, TEN) | receiving yards | 120+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-LVAJEANTY2-10 | AJEANTY (#2, LV) | carries | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-LVAJEANTY2-13 | AJEANTY (#2, LV) | carries | 13+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-LVAJEANTY2-16 | AJEANTY (#2, LV) | carries | 16+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-TENTPOLLARD20-18 | TPOLLARD (#20, TEN) | carries | 18+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-TENTPOLLARD20-21 | TPOLLARD (#20, TEN) | carries | 21+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHATT-26DEC27TENLV-TENTPOLLARD20-24 | TPOLLARD (#20, TEN) | carries | 24+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-20 | AJEANTY (#2, LV) | rushing yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-25 | AJEANTY (#2, LV) | rushing yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-30 | AJEANTY (#2, LV) | rushing yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-40 | AJEANTY (#2, LV) | rushing yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-45 | AJEANTY (#2, LV) | rushing yards | 45+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-50 | AJEANTY (#2, LV) | rushing yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-60 | AJEANTY (#2, LV) | rushing yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-70 | AJEANTY (#2, LV) | rushing yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-80 | AJEANTY (#2, LV) | rushing yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-90 | AJEANTY (#2, LV) | rushing yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-100 | AJEANTY (#2, LV) | rushing yards | 100+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-110 | AJEANTY (#2, LV) | rushing yards | 110+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVAJEANTY2-120 | AJEANTY (#2, LV) | rushing yards | 120+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-10 | CWARD (#1, TEN) | rushing yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-15 | CWARD (#1, TEN) | rushing yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-20 | CWARD (#1, TEN) | rushing yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-25 | CWARD (#1, TEN) | rushing yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-30 | CWARD (#1, TEN) | rushing yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-40 | CWARD (#1, TEN) | rushing yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-50 | CWARD (#1, TEN) | rushing yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENCWARD1-60 | CWARD (#1, TEN) | rushing yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-10 | FMENDOZA (#15, LV) | rushing yards | 10+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-15 | FMENDOZA (#15, LV) | rushing yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-20 | FMENDOZA (#15, LV) | rushing yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-25 | FMENDOZA (#15, LV) | rushing yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-30 | FMENDOZA (#15, LV) | rushing yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-40 | FMENDOZA (#15, LV) | rushing yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-50 | FMENDOZA (#15, LV) | rushing yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-15 | MWASHINGTON (#4, LV) | rushing yards | 15+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-20 | MWASHINGTON (#4, LV) | rushing yards | 20+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-25 | MWASHINGTON (#4, LV) | rushing yards | 25+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-30 | MWASHINGTON (#4, LV) | rushing yards | 30+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-40 | MWASHINGTON (#4, LV) | rushing yards | 40+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-50 | MWASHINGTON (#4, LV) | rushing yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-60 | MWASHINGTON (#4, LV) | rushing yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-70 | MWASHINGTON (#4, LV) | rushing yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-80 | MWASHINGTON (#4, LV) | rushing yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-90 | MWASHINGTON (#4, LV) | rushing yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-LVMWASHINGTON4-100 | MWASHINGTON (#4, LV) | rushing yards | 100+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-50 | TPOLLARD (#20, TEN) | rushing yards | 50+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-60 | TPOLLARD (#20, TEN) | rushing yards | 60+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-70 | TPOLLARD (#20, TEN) | rushing yards | 70+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-80 | TPOLLARD (#20, TEN) | rushing yards | 80+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-90 | TPOLLARD (#20, TEN) | rushing yards | 90+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-100 | TPOLLARD (#20, TEN) | rushing yards | 100+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-110 | TPOLLARD (#20, TEN) | rushing yards | 110+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-120 | TPOLLARD (#20, TEN) | rushing yards | 120+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-130 | TPOLLARD (#20, TEN) | rushing yards | 130+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-140 | TPOLLARD (#20, TEN) | rushing yards | 140+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-150 | TPOLLARD (#20, TEN) | rushing yards | 150+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-160 | TPOLLARD (#20, TEN) | rushing yards | 160+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-170 | TPOLLARD (#20, TEN) | rushing yards | 170+ | $0.00 |
-| TEN@LV 2026-12-27 | KXNFLRSHYDS-26DEC27TENLV-TENTPOLLARD20-180 | TPOLLARD (#20, TEN) | rushing yards | 180+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-18 | JGOFF (#16, DET) | completions | 18+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-23 | JGOFF (#16, DET) | completions | 23+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSCOMP-26DEC28NYGDET-DETJGOFF16-28 | JGOFF (#16, DET) | completions | 28+ | $0.00 |
@@ -51164,7 +48626,7 @@ _No rows._
 | NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-DETJGOFF16-300 | JGOFF (#16, DET) | passing yards | 300+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-DETJGOFF16-325 | JGOFF (#16, DET) | passing yards | 325+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-DETJGOFF16-350 | JGOFF (#16, DET) | passing yards | 350+ | $0.00 |
-| NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-DETJGOFF16-375 | JGOFF (#16, DET) | passing yards | 375+ | $0.00 |
+| NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-DETJGOFF16-375 | JGOFF (#16, DET) | passing yards | 375+ | $0.11 |
 | NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-DETJGOFF16-400 | JGOFF (#16, DET) | passing yards | 400+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-NYGJMCCARTHY9-150 | JMCCARTHY (#9, NYG) | passing yards | 150+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLPASSYDS-26DEC28NYGDET-NYGJMCCARTHY9-175 | JMCCARTHY (#9, NYG) | passing yards | 175+ | $0.00 |
@@ -51238,7 +48700,7 @@ _No rows._
 | NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-NYGILIKELY9-100 | ILIKELY (#9, NYG) | receiving yards | 100+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-NYGILIKELY9-110 | ILIKELY (#9, NYG) | receiving yards | 110+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-NYGILIKELY9-120 | ILIKELY (#9, NYG) | receiving yards | 120+ | $0.00 |
-| NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-NYGILIKELY9-130 | ILIKELY (#9, NYG) | receiving yards | 130+ | $0.00 |
+| NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-NYGILIKELY9-130 | ILIKELY (#9, NYG) | receiving yards | 130+ | $0.07 |
 | NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-DETJGIBBS0-15 | JGIBBS (#0, DET) | receiving yards | 15+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-DETJGIBBS0-20 | JGIBBS (#0, DET) | receiving yards | 20+ | $0.00 |
 | NYG@DET 2026-12-28 | KXNFLRECYDS-26DEC28NYGDET-DETJGIBBS0-25 | JGIBBS (#0, DET) | receiving yards | 25+ | $0.00 |
@@ -51343,139 +48805,143 @@ _No rows._
 | NYG@DET 2026-12-28 | KXNFLRSHYDS-26DEC28NYGDET-NYGTTRACY29-70 | TTRACY (#29, NYG) | rushing yards | 70+ | $0.00 |
 
 ## 8. Weather markets — forecasts, revisions, actuals
-- `KXHIGHNY-26DEC27-T53` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 9, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHNY-26DEC27-T46` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.17, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 9, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.07}, {"forecast_change_F": 0.0, "price_change_usd": -0.07}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.01}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHNY-26DEC26-T51` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 9, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHNY-26DEC26-T44` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.1, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 9, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
-- `KXHIGHCHI-26DEC27-T49` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC27-T42` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.02, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC26-T48` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHCHI-26DEC26-T41` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC27-T78` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC27-T71` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.07, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC26-T74` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHLAX-26DEC26-T67` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.15, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC27-T68` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9522, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC27-T61` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 1.0, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC26-T78` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHAUS-26DEC26-T71` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.19, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC27-T54` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.1, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC27-T47` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC26-T51` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.5, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHDEN-26DEC26-T44` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9902, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC27-T53` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC27-T46` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.04, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC26-T51` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.2525, market 0.01, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHPHIL-26DEC26-T44` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9522, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC27-T83` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC27-T76` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC26-T80` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
-- `KXHIGHMIA-26DEC26-T73` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 18, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC28-T55` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0098, market 0.01, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC28-T48` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.5, market 0.5, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHNY-26DEC27-T53` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.0, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 10, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
+- `KXHIGHNY-26DEC27-T46` (KXHIGHNY, New York City (CLINYC Central Park) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.05, decision REJECTED. Revision analysis: {"aligned_revision_pairs": 10, "correlation_forecast_change_vs_price_change": 0.0, "interpretation": "Weak/no transmission detected in this window \u2014 check tick alignment/staleness.", "pairs": [{"forecast_change_F": 0.0, "price_change_usd": 0.07}, {"forecast_change_F": 0.0, "price_change_usd": -0.07}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.01}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": 0.0}, {"forecast_change_F": 0.0, "price_change_usd": -0.01}], "price_change_usd_per_1F_revision": 0.0, "status": "OK"}
+- `KXHIGHCHI-26DEC28-T48` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0228, market 0.01, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC28-T41` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.6306, market 0.22, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC27-T49` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0098, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHCHI-26DEC27-T42` (KXHIGHCHI, Chicago (CLIMDW Midway) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.5, market 0.17, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC28-T75` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.3694, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC28-T68` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9772, market 0.1, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC27-T78` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHLAX-26DEC27-T71` (KXHIGHLAX, Los Angeles (CLILAX) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC28-T69` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0478, market 0.02, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC28-T62` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.7475, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC27-T68` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHAUS-26DEC27-T61` (KXHIGHAUS, Austin (CLIAUS Bergstrom) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC28-T52` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0912, market 0.07, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC28-T45` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.8413, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC27-T54` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0228, market 0.11, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHDEN-26DEC27-T47` (KXHIGHDEN, Denver (CLIDEN) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.6306, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC28-T54` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0098, market 0.4, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC28-T47` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.5, market 0.1, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC27-T53` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0228, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHPHIL-26DEC27-T46` (KXHIGHPHIL, Philadelphia (CLIPHL) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.6306, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC28-T76` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.01, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC28-T69` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.9088, market 0.03, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC27-T83` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.0004, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
+- `KXHIGHMIA-26DEC27-T76` (KXHIGHMIA, Miami (verify station in rules) — coordinates APPROXIMATE_VERIFY; confirm settlement source in live rules): model YES prob 0.1587, market 0.0, decision REJECTED. Revision analysis: {"n_revisions": 19, "n_ticks": 0, "note": "Need >=3 forecast revisions and >=3 price ticks to estimate revision->price transmission.", "status": "INSUFFICIENT_DATA"}
 - Settlement caution: settle only from the source named in live market rules (currently The Weather Company); NWS CLI station values are cross-checks.
-- Settled weather outcomes recorded: 14 (model log-loss 1.285 vs market log-loss 0.392; public Kalshi results).
+- Settled weather outcomes recorded: 28 (model log-loss 1.1295 vs market log-loss 0.2221; public Kalshi results).
   - SURPRISE `KXHIGHCHI-26DEC25-T35` settled NO vs model prob 0.9987 (market $0.23) — forecast bust or price miss to investigate.
   - SURPRISE `KXHIGHAUS-26DEC25-T68` settled NO vs model prob 0.9902 (market $0.0) — forecast bust or price miss to investigate.
   - SURPRISE `KXHIGHAUS-26DEC25-T61` settled NO vs model prob 1.0 (market $0.01) — forecast bust or price miss to investigate.
+  - SURPRISE `KXHIGHCHI-26DEC26-T41` settled NO vs model prob 0.8413 (market $0.0) — forecast bust or price miss to investigate.
+  - SURPRISE `KXHIGHAUS-26DEC26-T71` settled NO vs model prob 0.9088 (market $0.0) — forecast bust or price miss to investigate.
+  - SURPRISE `KXHIGHDEN-26DEC26-T44` settled NO vs model prob 0.9772 (market $0.39) — forecast bust or price miss to investigate.
 
 ## 9. Price as a function of time — jumps >= $0.10 and news attribution
 - `KXFED-27JAN-T4.50` 2026-12-26T21:31:03Z -> 2026-12-26T21:34:17Z: $0.48 -> $0.0 (-0.48 USD in 194.0s). News: https://news.google.com/search?q=KXFED-27JAN-T4.50&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXFED-27JAN-T4.50&mode=artlist&maxrecords=10&format=json&timespan=48h
 - `KXFED-27JAN-T4.75` 2026-12-26T21:31:03Z -> 2026-12-26T21:34:17Z: $0.48 -> $0.0 (-0.48 USD in 194.0s). News: https://news.google.com/search?q=KXFED-27JAN-T4.75&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXFED-27JAN-T4.75&mode=artlist&maxrecords=10&format=json&timespan=48h
 - `KXFED-27JAN-T5.00` 2026-12-26T21:31:03Z -> 2026-12-26T21:34:17Z: $0.48 -> $0.0 (-0.48 USD in 194.0s). News: https://news.google.com/search?q=KXFED-27JAN-T5.00&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXFED-27JAN-T5.00&mode=artlist&maxrecords=10&format=json&timespan=48h
 - `KXHIGHNY-26DEC26-B46.5` 2026-12-26T21:40:27Z -> 2026-12-26T21:45:30Z: $0.6 -> $0.92 (+0.32 USD in 303.0s). News: https://news.google.com/search?q=KXHIGHNY-26DEC26-B46.5&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXHIGHNY-26DEC26-B46.5&mode=artlist&maxrecords=10&format=json&timespan=48h
+- `KXHIGHNY-26DEC26-B46.5` 2026-12-26T22:19:59Z -> 2026-12-26T22:25:01Z: $0.92 -> $0.61 (-0.31 USD in 302.0s). News: https://news.google.com/search?q=KXHIGHNY-26DEC26-B46.5&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXHIGHNY-26DEC26-B46.5&mode=artlist&maxrecords=10&format=json&timespan=48h
 - `KXHIGHNY-26DEC26-B48.5` 2026-12-26T21:45:30Z -> 2026-12-26T21:58:10Z: $0.0 -> $0.23 (+0.23 USD in 760.0s). News: https://news.google.com/search?q=KXHIGHNY-26DEC26-B48.5&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXHIGHNY-26DEC26-B48.5&mode=artlist&maxrecords=10&format=json&timespan=48h
 - `KXHIGHNY-26DEC26-B48.5` 2026-12-26T22:05:55Z -> 2026-12-26T22:11:28Z: $0.23 -> $0.0 (-0.23 USD in 333.0s). News: https://news.google.com/search?q=KXHIGHNY-26DEC26-B48.5&hl=en-US&gl=US&ceid=US:en | GDELT: https://api.gdeltproject.org/api/v2/doc/doc?query=KXHIGHNY-26DEC26-B48.5&mode=artlist&maxrecords=10&format=json&timespan=48h
-- `KXBTCD-26DEC2717-T53499.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T53749.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T53999.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54249.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54499.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54749.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T54999.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55249.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55499.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55749.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T55999.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56249.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56499.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56749.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T56999.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57249.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57499.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57749.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T57999.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXBTCD-26DEC2717-T58249.99` ticks=9 span=2938.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T4.75` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.00` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.25` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.50` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T5.75` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27APR-T6.00` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T4.50` ticks=9 span=2937.0s corr(price,time)=-0.5059 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
-- `KXFED-27JAN-T4.75` ticks=9 span=2937.0s corr(price,time)=-0.5059 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
-- `KXFED-27JAN-T5.00` ticks=9 span=2937.0s corr(price,time)=-0.5059 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
-- `KXFED-27JAN-T5.25` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T5.50` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T5.75` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27JAN-T6.00` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T4.50` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T4.75` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.00` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.25` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.50` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T5.75` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXFED-27MAR-T6.00` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC26-B44.5` ticks=10 span=2937.0s corr(price,time)=-0.6129 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0035/min.
-- `KXHIGHNY-26DEC26-B46.5` ticks=10 span=2937.0s corr(price,time)=0.8467 range=$0.326 maxDD=$0.006 velocity median=$0.0/min p95=$0.0634/min.
-- `KXHIGHNY-26DEC26-B48.5` ticks=10 span=2937.0s corr(price,time)=0.3734 range=$0.26 maxDD=$0.26 velocity median=$0.0/min p95=$0.0414/min.
-- `KXHIGHNY-26DEC26-B50.5` ticks=10 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC26-T44` ticks=10 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC26-T51` ticks=10 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC27-B46.5` ticks=10 span=2937.0s corr(price,time)=-0.3475 range=$0.06 maxDD=$0.06 velocity median=$0.0/min p95=$0.0155/min.
-- `KXHIGHNY-26DEC27-B48.5` ticks=10 span=2937.0s corr(price,time)=-0.1504 range=$0.06 maxDD=$0.06 velocity median=$0.0/min p95=$0.0182/min.
-- `KXHIGHNY-26DEC27-B50.5` ticks=10 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC27-B52.5` ticks=10 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXHIGHNY-26DEC27-T46` ticks=10 span=2937.0s corr(price,time)=-0.1803 range=$0.07 maxDD=$0.07 velocity median=$0.0/min p95=$0.0244/min.
-- `KXHIGHNY-26DEC27-T53` ticks=10 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-HOU` ticks=9 span=2936.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-IND` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-LAC` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-LAL` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MEM` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MIA` ticks=9 span=2936.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MIL` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-MIN` ticks=9 span=2936.0s corr(price,time)=-0.7082 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0018/min.
-- `KXNBA-27-NOP` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-NYK` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-OKC` ticks=9 span=2936.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-ORL` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-PHI` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-PHX` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-POR` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-SAC` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-SAS` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-TOR` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-UTA` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNBA-27-WAS` ticks=9 span=2936.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-26DEC31BALCIN-BAL` ticks=9 span=2937.0s corr(price,time)=0.9063 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-26DEC31BALCIN-CIN` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN02KCLAC-KC` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN02KCLAC-LAC` ticks=9 span=2937.0s corr(price,time)=0.9063 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN02WASJAC-JAC` ticks=9 span=2937.0s corr(price,time)=0.7115 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0016/min.
-- `KXNFLGAME-27JAN02WASJAC-WAS` ticks=9 span=2937.0s corr(price,time)=0.9063 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN03BUFMIA-BUF` ticks=9 span=2937.0s corr(price,time)=-0.9063 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN03BUFMIA-MIA` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03DENNE-DEN` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03DENNE-NE` ticks=9 span=2937.0s corr(price,time)=-0.4335 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0031/min.
-- `KXNFLGAME-27JAN03DETCHI-CHI` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03DETCHI-DET` ticks=9 span=2937.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03LARTB-LAR` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03LARTB-TB` ticks=9 span=2937.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03NOATL-ATL` ticks=9 span=2937.0s corr(price,time)=0.8521 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0031/min.
-- `KXNFLGAME-27JAN03NOATL-NO` ticks=9 span=2937.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN03PHISF-PHI` ticks=9 span=2937.0s corr(price,time)=-0.5615 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0012/min.
-- `KXNFLGAME-27JAN03PHISF-SF` ticks=9 span=2937.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
-- `KXNFLGAME-27JAN04HOUGB-GB` ticks=9 span=2937.0s corr(price,time)=-0.9063 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
-- `KXNFLGAME-27JAN04HOUGB-HOU` ticks=9 span=2937.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T53499.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T53749.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T53999.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54249.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54499.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54749.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T54999.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55249.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55499.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55749.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T55999.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56249.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56499.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56749.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T56999.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57249.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57499.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57749.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T57999.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXBTCD-26DEC2717-T58249.99` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T4.75` ticks=10 span=3238.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.00` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.25` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.50` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T5.75` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27APR-T6.00` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T4.50` ticks=10 span=3238.0s corr(price,time)=-0.4883 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
+- `KXFED-27JAN-T4.75` ticks=10 span=3238.0s corr(price,time)=-0.4883 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
+- `KXFED-27JAN-T5.00` ticks=10 span=3238.0s corr(price,time)=-0.4883 range=$0.48 maxDD=$0.48 velocity median=$0.0/min p95=$0.1485/min.
+- `KXFED-27JAN-T5.25` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T5.50` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T5.75` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27JAN-T6.00` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T4.50` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T4.75` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.00` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.25` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.50` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T5.75` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXFED-27MAR-T6.00` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC26-B44.5` ticks=11 span=3239.0s corr(price,time)=-0.6307 range=$0.06 maxDD=$0.06 velocity median=$0.0/min p95=$0.0099/min.
+- `KXHIGHNY-26DEC26-B46.5` ticks=11 span=3239.0s corr(price,time)=0.5132 range=$0.326 maxDD=$0.316 velocity median=$0.0/min p95=$0.0634/min.
+- `KXHIGHNY-26DEC26-B48.5` ticks=11 span=3239.0s corr(price,time)=0.2137 range=$0.26 maxDD=$0.26 velocity median=$0.0/min p95=$0.0414/min.
+- `KXHIGHNY-26DEC26-B50.5` ticks=11 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC26-T44` ticks=11 span=3239.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC26-T51` ticks=11 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC27-B46.5` ticks=11 span=3239.0s corr(price,time)=-0.4136 range=$0.06 maxDD=$0.06 velocity median=$0.0/min p95=$0.0155/min.
+- `KXHIGHNY-26DEC27-B48.5` ticks=11 span=3239.0s corr(price,time)=-0.1287 range=$0.06 maxDD=$0.06 velocity median=$0.002/min p95=$0.0182/min.
+- `KXHIGHNY-26DEC27-B50.5` ticks=11 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC27-B52.5` ticks=11 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXHIGHNY-26DEC27-T46` ticks=11 span=3239.0s corr(price,time)=-0.236 range=$0.07 maxDD=$0.07 velocity median=$0.0/min p95=$0.0244/min.
+- `KXHIGHNY-26DEC27-T53` ticks=11 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-HOU` ticks=10 span=3238.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-IND` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-LAC` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-LAL` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MEM` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MIA` ticks=10 span=3238.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MIL` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-MIN` ticks=10 span=3238.0s corr(price,time)=-0.7847 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0018/min.
+- `KXNBA-27-NOP` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-NYK` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-OKC` ticks=10 span=3238.0s corr(price,time)=-0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-ORL` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-PHI` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-PHX` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-POR` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-SAC` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-SAS` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-TOR` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-UTA` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNBA-27-WAS` ticks=10 span=3238.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-26DEC31BALCIN-BAL` ticks=10 span=3239.0s corr(price,time)=0.8878 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-26DEC31BALCIN-CIN` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN02KCLAC-KC` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN02KCLAC-LAC` ticks=10 span=3239.0s corr(price,time)=0.8878 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN02WASJAC-JAC` ticks=10 span=3239.0s corr(price,time)=0.6873 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0016/min.
+- `KXNFLGAME-27JAN02WASJAC-WAS` ticks=10 span=3239.0s corr(price,time)=0.8878 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN03BUFMIA-BUF` ticks=10 span=3239.0s corr(price,time)=-0.8878 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN03BUFMIA-MIA` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03DENNE-DEN` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03DENNE-NE` ticks=10 span=3239.0s corr(price,time)=-0.522 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0031/min.
+- `KXNFLGAME-27JAN03DETCHI-CHI` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03DETCHI-DET` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03LARTB-LAR` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03LARTB-TB` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN03NOATL-ATL` ticks=10 span=3239.0s corr(price,time)=0.8603 range=$0.01 maxDD=$0.0 velocity median=$0.0/min p95=$0.0031/min.
+- `KXNFLGAME-27JAN03NOATL-NO` ticks=10 span=3239.0s corr(price,time)=-0.5147 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.002/min.
+- `KXNFLGAME-27JAN03PHISF-PHI` ticks=10 span=3239.0s corr(price,time)=-0.7019 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0012/min.
+- `KXNFLGAME-27JAN03PHISF-SF` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
+- `KXNFLGAME-27JAN04HOUGB-GB` ticks=10 span=3239.0s corr(price,time)=-0.8878 range=$0.01 maxDD=$0.01 velocity median=$0.0/min p95=$0.0008/min.
+- `KXNFLGAME-27JAN04HOUGB-HOU` ticks=10 span=3239.0s corr(price,time)=0.0 range=$0.0 maxDD=$0.0 velocity median=$0.0/min p95=$0.0/min.
 
 ## 10. Lessons learned
 - Paper/mock fills do not validate executable liquidity (G05) or fees; promote paper-positive strategies only after demo-API fills confirm prices.
@@ -51503,4 +48969,4 @@ _No rows._
 14. Demo-vs-live behaviour: do Kalshi demo books have enough volume for G05 liquidity to pass honestly, or is paper trading inflating fill assumptions?
 15. No settled trades yet in this journal: which upcoming events will provide the first settlement-grade evidence, and are their pre-tip ledger hashes published?
 
-_Report content hash (sha256-16): f92ceb18de068b09_
+_Report content hash (sha256-16): 27ea263711b80e93_
