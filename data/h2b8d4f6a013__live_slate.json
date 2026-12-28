@@ -1,5 +1,5 @@
 {
-  "generated_at": 1798429775.5004292,
+  "generated_at": 1798433950.9108362,
   "provenance": {
     "sources": [
       {
@@ -7,7 +7,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
-        "retrieved_at": 1798429773.6510136,
+        "retrieved_at": 1798433947.446677,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -17,7 +17,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
-        "retrieved_at": 1798429773.7237873,
+        "retrieved_at": 1798433947.6125488,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -27,7 +27,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
-        "retrieved_at": 1798429773.9389818,
+        "retrieved_at": 1798433947.95083,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -37,7 +37,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
-        "retrieved_at": 1798429773.9886487,
+        "retrieved_at": 1798433948.1446908,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -47,7 +47,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-        "retrieved_at": 1798429774.154996,
+        "retrieved_at": 1798433948.5465589,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -57,7 +57,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/football/college-football/standings",
-        "retrieved_at": 1798429774.2434802,
+        "retrieved_at": 1798433948.8739088,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -67,7 +67,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard",
-        "retrieved_at": 1798429774.560588,
+        "retrieved_at": 1798433949.4061005,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -77,7 +77,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/womens-college-basketball/standings",
-        "retrieved_at": 1798429774.8046596,
+        "retrieved_at": 1798433949.7732022,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -87,7 +87,7 @@
         "kind": "schedule",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
-        "retrieved_at": 1798429775.0284438,
+        "retrieved_at": 1798433950.149095,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -97,7 +97,7 @@
         "kind": "team_stats",
         "source": "espn",
         "source_url": "https://site.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings",
-        "retrieved_at": 1798429775.19494,
+        "retrieved_at": 1798433950.4074092,
         "official": true,
         "seed_fallback": false,
         "reachable": true
@@ -106,12 +106,12 @@
     "series_checked": {
       "KXNBAGAME": {
         "ok": true,
-        "count": 70,
+        "count": 62,
         "error": null
       },
       "KXNFLGAME": {
         "ok": true,
-        "count": 44,
+        "count": 42,
         "error": null
       },
       "KXNCAAFGAME": {
@@ -135,9 +135,9 @@
         "error": null
       }
     },
-    "unmatched_markets": 582,
-    "generated_at": 1798429773.5870078,
-    "retrieved_at": 1798429775.5002577,
+    "unmatched_markets": 572,
+    "generated_at": 1798433947.3028698,
+    "retrieved_at": 1798433950.9106967,
     "source": "kalshi_demo+espn",
     "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/markets",
     "kind": "market_slate",
@@ -159,7 +159,7 @@
       "yes_team": "ND",
       "no_team": "IOWA",
       "market_yes_price": 0.765,
-      "market_liquidity_contracts": 1054948,
+      "market_liquidity_contracts": 1071133,
       "market_close_time": "2027-01-03T17:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -176,7 +176,7 @@
       "yes_team": "UGA",
       "no_team": "BYU",
       "market_yes_price": 0.865,
-      "market_liquidity_contracts": 3348992,
+      "market_liquidity_contracts": 3366796,
       "market_close_time": "2027-01-03T21:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -192,8 +192,8 @@
       "market_event_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ",
       "yes_team": "DUKE",
       "no_team": "ARIZ",
-      "market_yes_price": 0.245,
-      "market_liquidity_contracts": 66580,
+      "market_yes_price": 0.235,
+      "market_liquidity_contracts": 80688,
       "market_close_time": "2026-12-30T22:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -210,7 +210,7 @@
       "yes_team": "VT",
       "no_team": "ARMY",
       "market_yes_price": 0.385,
-      "market_liquidity_contracts": 70467,
+      "market_liquidity_contracts": 81476,
       "market_close_time": "2026-12-30T19:00:00Z",
       "market_source": "kalshi_demo"
     },
@@ -243,8 +243,8 @@
       "market_event_ticker": "KXNCAAFGAME-26DEC29OKSTCLEM",
       "yes_team": "OKST",
       "no_team": "CLEM",
-      "market_yes_price": 0.52,
-      "market_liquidity_contracts": 5,
+      "market_yes_price": 0.49,
+      "market_liquidity_contracts": 7,
       "market_close_time": "2026-12-31T22:30:00Z",
       "market_source": "kalshi_demo"
     },
