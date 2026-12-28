@@ -126,3 +126,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Files | `savehumanity/kalshi4_726d6842.py`, `tests/test_kalshi4_726d6842.py`, `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json(+sha256)`, `.github/workflows/kalshi4-live-cycle__sh726d6842.yml`, `data/kalshi4_726d6842__payload.json`, `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md`, `SESSION_LOG__sh726d6842.md`, `SUPREME_MASTER_RESEARCH_LINKS__sh726d6842.md` |
 | Headline | 7 executed trades settle dual-source ESPN×Kalshi (3W/4L, net +$3.77, ROI +23.0%, PB p=0.28 n.s.) on refreshed main DB (243 signals/131 live, 17 trades); CF ablation refreshed on merged main (n=51 settled): k≥8 +13.7% (n=19, PB p=0.18) vs k≤7 −7…−11% — promotion rule (n≥30 + Wilson>breakeven) still NOT met, canonical threshold unchanged; EDGE_EV discriminating (+18.8% vs −21.1%); BET-decision CF +8.8% vs REJECT −11.3%. Live canonical run 52244239988 success (auth ✓); PR CI auth ✓. |
 | Status | needs-review on PR; live evidence = Actions runs (canonical 52244239988 main dispatch + v4 branch workflow) |
+
+## Session arena/c90b98dd-savehumanity (2026-12-28, claim #276)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#276](https://github.com/bendiggity33-byte/SaveHumanity/issues/276) | arena/c90b98dd-savehumanity | Isolated sim-coverage + live-slate opportunity audit (isolated sh_c90b98dd), read-only DB, no canonical edits, no orders | needs-review on PR |
+
+- Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
+- Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
+- Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
