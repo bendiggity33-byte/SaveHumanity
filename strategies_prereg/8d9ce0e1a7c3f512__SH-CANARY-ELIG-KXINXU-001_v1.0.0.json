@@ -1,0 +1,40 @@
+{
+  "decision_ref": "D1 (reports/CATEGORY_REACHABILITY_ANALYSIS__sh41d75d7f.md section 6); owner instruction 'make all decisions recommended'",
+  "evidence": "data/canary/canary_evidence__sh8d9ce0e1.json",
+  "fail_criteria": "Geo/restriction 403 = ineligible from this runner. Any other failure = inconclusive; do not infer eligibility.",
+  "freeze_note": "Frozen before any order. Seal in data/canary/prereg_seal__sh8d9ce0e1.json. Git commit time of the seal is the freeze evidence.",
+  "frozen_at": "2026-12-28T05:30:19.667431+00:00",
+  "ledger": "data/canary/canary_ledger__sh8d9ce0e1.jsonl (hash-chained; each line carries prev_hash)",
+  "limits": {
+    "orders_ever": 1,
+    "orders_per_run": 1,
+    "resting_canary_orders_allowed": 0
+  },
+  "order": {
+    "action": "buy",
+    "client_order_id": "sh8d9ce0e1-canary-<sha256(strategy_id|ticker|UTC date)[:12]>",
+    "count": 1,
+    "price": "yes_bid (passive: joins the bid, never crosses the ask)",
+    "side": "yes",
+    "time_in_force": "good_till_canceled"
+  },
+  "pass_criteria": "Create accepted (2xx) for a KXINXU market = eligibility observed for that series from this runner.",
+  "purpose": "ELIGIBILITY CANARY ONLY. Tests whether this Kalshi DEMO account can create and cancel one 1-contract order in a category not on the documented geo-block list, from the GitHub Actions runner. It is NOT a strategy: no edge is claimed and it is never counted in performance.",
+  "selection_rule": "Open markets in the listed series; two-sided book with 0 < yes_bid < yes_ask < 1; spread (ask-bid) <= 0.05; close_time at least 2 hours after run start. Choose the narrowest spread; tie-break by earliest close_time, then ticker.",
+  "settlement_rule": "Cancel immediately after the create is acknowledged. PASS = create returns 2xx AND cancel returns reduced_by 1.00. A 403 geo/restriction response = recorded as rejected_geo, no retry, no cancel needed. Any other 4xx/5xx = recorded as error, no retry in this run.",
+  "stop_rules": [
+    "A ledger attempt without a matching result blocks every later run (unknown order state; reconcile first). This addresses incident #182.",
+    "Any host other than the Kalshi demo API stops the run (KalshiClient refuses it).",
+    "Any resting order on the chosen ticker, or any earlier canary placement recorded in the ledger, stops the run."
+  ],
+  "strategy_id": "SH-CANARY-ELIG-KXINXU-001",
+  "universe": {
+    "basis": "data/category_probe/category_probe__sh41d75d7f.json (run 52198597542)",
+    "category": "Financials",
+    "documented_block": false,
+    "series": [
+      "KXINXU"
+    ]
+  },
+  "version": "1.0.0"
+}

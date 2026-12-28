@@ -1,0 +1,10 @@
+{
+  "file": "strategies_prereg/8d9ce0e1a7c3f512__SH-CANARY-ELIG-KXINXU-001_v1.0.0.json",
+  "sealed_utc": "2026-12-28T05:30:19.667431+00:00",
+  "sha256": "23fdec774cd381345f6099819ec5670d98617c0548f69a66bd0f11f25c8d92a8",
+  "strategy_id": "SH-CANARY-ELIG-KXINXU-001",
+  "weather_registration": {
+    "file": "strategies_prereg/8d9ce0e1b04e9a26__SH-WX-KXHIGH-NWS-COLLECT-001_v1.0.0.json",
+    "sha256": "0da64b6a894dcf620c46728328034d899305b8b1c1e9886f9fcf8195115f47eb"
+  }
+}
