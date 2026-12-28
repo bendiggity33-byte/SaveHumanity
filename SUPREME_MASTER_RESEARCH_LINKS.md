@@ -4,6 +4,13 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 
 > Naming: content artifacts carry `<sha256-16>__<name>` Windows-safe unique names; code/entry-points keep tool-required stable names (see `savehumanity/unique_names.py`). Demo-only trading: no real-money orders are ever placed by this system.
 
+## Session arena/bd51306d (2026-12-28) — test repair + tracker coverage
+- **PRs merged to `main`:** #198 (canonical-cycle unit tests: invariants instead of brittle counts; registry check scoped to code/config), #203 (tracker subscribes to the top open non-combo markets by 24h volume).
+- **Verified:** manual tracker dispatch 2026-12-28 01:17 UTC recorded 7,662 ticker snapshots, status `ok` (`data/live_tracker_status.json` on `main`). Full suite passes locally.
+- **Flagged:** scheduled-run gaps (GitHub best-effort cron) and the O(n) JSON rewrite per tick. See `reports/LIMITATIONS.md`, section "Session arena/bd51306d-savehumanity".
+- **Sources:** Kalshi Get Markets https://docs.kalshi.com/api-reference/market/get-markets ; market data fields https://kalshiengineeringdesk.com/posts/kalshi-market-data-endpoints-and-response-structure
+
+
 ## Master documents & guides
 
 - [x] [README.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/README.md) · uid `7e688851bb4ca293` · unique name `7e688851bb4ca293__README.md`
