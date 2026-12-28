@@ -98,6 +98,16 @@ class Config:
     # without a positive, sane, non-noise edge can never be executed even if
     # 8 of 10 gates pass. The main pipeline keeps hard_gates unchanged.
     market_hard_gates: tuple = ("PROVENANCE", "RISK_LIMITS", "EDGE_VS_MARKET", "EDGE_EV")
+    # Exchange-resolution settlement (session sh_4b843912): settle open
+    # demo trades from Kalshi's OWN settled-market `result` (stored in
+    # market_resolutions by kalshi_markets.ingest_resolutions) instead of
+    # waiting for a verified official final that market-slate events never
+    # produce. Default OFF: frozen strategy specs promise official-final
+    # settlement, and enabling this for emitting strategies is an owner
+    # policy decision (Issues #97 family). The dry-run planner
+    # (resolution_settlement.settle_from_resolutions) always reports what
+    # WOULD settle; live writes require this flag.
+    settle_from_kalshi_resolutions: bool = False
     # simulation
     n_simulations: int = 20_000
     rng_seed: int = 20261225
@@ -191,6 +201,32 @@ class Config:
         # series in the demo DB verified: V.League 1 titles are goals/BTTS
         # soccer markets; artist-streams titles are Luminate music streams):
         "KXVLEAGUE1": "Soccer", "KXARTISTSTREAMSY": "Culture",
+        # Fourth wave (session sh_4b843912, 2026-12-28; every title of these
+        # series in the demo DB verified):
+        # FX hourly pairs ("Will USD/ZAR be above 17.8300 at 9:00 PM ET...",
+        # 13 series x 40 rows = 520 markets in Other before this mapping):
+        "KXUSD": "Economics",
+        # KXQUICKSETTLE deliberately NOT mapped (session sh_4b843912
+        # considered "Culture" for its "1+1 = 2/3" novelty titles, then
+        # reverted): a prior session froze it as the canonical "mystery/
+        # joke series stays Other" case (test_snowm_series_categorize_as_
+        # weather). Respecting frozen categorization beats relitigating.
+        # Hourly temperature reads ("Will the temp in Miami be above
+        # 71.99° on Dec 27...", 80 rows) and music-chart series ("Will Tus
+        # Mentiras be #1 on the Billboard Mexico Songs chart...", 50 rows)
+        # plus the Truflation commodity index ("Will the Truflation EV
+        # Commodity Index ... be above 9...", 15 rows) — all titles verified
+        # in the demo DB 2026-12-28 (session sh_4b843912). Eight tiny
+        # *_GAME series (4-15 rows each, team-name-only evidence) stay
+        # "Other" by design.
+        "KXTEMP": "Weather",
+        "KX1SONGMEXICO": "Culture", "KX2SONGMEXICO": "Culture",
+        "KXTRUEV": "Commodities",
+        # Merge-resolution wave (session sh_4b843912, 2026-12-28): hourly
+        # Nasdaq-100 level contracts ingested by post-branch refresh cycles
+        # on main ("Will the Nasdaq-100 be above 29989.99 at the end of
+        # Dec 29, 2026...", 2,612 rows in the merged DB — all titles verified):
+        "KXNASDAQ": "Finance",
     })
 
     @classmethod

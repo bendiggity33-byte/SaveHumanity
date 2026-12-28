@@ -127,9 +127,13 @@ def espn_teams_map(payload) -> dict[str, str]:
 
 
 #: league on the slate -> sport segment for the code feed
+# Values MUST be keys of collectors.SPORT_MAP (session sh_4b843912): the
+# previous "NCAAB"/"NCAAW" values matched no SPORT_MAP entry, so NCAA club
+# codes could never be fetched ("No ESPN mapping") and the NCAA slates
+# stayed empty by construction.
 CODE_FEED_SPORT = {"NBA": "NBA", "NFL": "NFL",
-                   "NCAA Men's Basketball": "NCAAB",
-                   "NCAA Women's Basketball": "NCAAW",
+                   "NCAA Men's Basketball": "NCAAMB",
+                   "NCAA Women's Basketball": "NCAWB",
                    "NCAA Football": "NCAAF"}
 #: a half-populated map makes ticker-code splits ambiguous (see split_codes)
 MIN_CODES_FOR_SLATE = 8

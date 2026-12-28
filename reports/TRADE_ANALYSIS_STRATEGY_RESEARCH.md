@@ -1,15 +1,15 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
-_Generated 2026-12-28 07:12:18Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-28 21:08:22Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
-> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **17 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **19 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 ## Portfolio summary (Kalshi DEMO)
 | Metric | Value |
 |---|---|
 | Settled trades | 0 |
 | Exited early (closed) | 2 |
-| Open trades | 15 |
+| Open trades | 17 |
 | Cost basis settled ($) | 0 |
 | Realized PnL — settled only ($) | 0 |
 | Realized PnL — settled + exited ($) | -0.59 |
@@ -41,6 +41,8 @@ _Generated 2026-12-28 07:12:18Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 | 15 | KXNBAGAME-26DEC31MILATL-MIL | yes | 17 | 0.28 | 0.5 | SH-STRAT-005-market-slate-neutral-fullgame-v2 | executed | — | — | — | gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.035/contract at ask $0.28; tier=Medium Medium tier: disagreement=0.0588 | — |
 | 16 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 10 | 0.5 | 0.5 | SH-STRAT-005-market-slate-neutral-fullgame-v2 | executed | — | — | — | gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.045/contract at ask $0.50; tier=Medium Medium tier: disagreement=0.0112 | — |
 | 17 | KXNBAGAME-26DEC31LACCLE-LAC | yes | 40 | 0.25 | 1 | SH-STRAT-005-market-slate-neutral-fullgame-v2 | executed | — | — | — | gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.080/contract at ask $0.25; tier=High High tier: disagreement=0.0075 EV= | — |
+| 18 | KXNBAGAME-26DEC29MIADAL-DAL | no | 5 | 0.45 | 0.25 | SH-9531E0EA-integrated-cycle-v1 | resting | — | — | — | gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.0740/contract; Low tier: disagreement=0.1500 EV=$0.0740/contract edge_p | — |
+| 19 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 5 | 0.47 | 0.25 | SH-9531E0EA-integrated-cycle-v1 | resting | — | — | — | gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.0390/contract; Low tier: disagreement=0.1500 EV=$0.0390/contract edge_p | — |
 
 ## Signals considered — accepted vs rejected (with gate reasons)
 | Signal | Game | Ticker | Strategy | Model p | Price $ | EV $/ctr | Units | Decision | Gates | Failed gates |
