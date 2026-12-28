@@ -211,7 +211,7 @@ def build_summary(events: list[dict], markets: list[dict], now_s: float,
             "documented_geo_block": cat in DOCUMENTED_GEO_BLOCK_CATEGORIES,
             "top_series": [
                 {"series": ser, "open_markets": n, "two_sided_markets": b["series_two_sided"][ser]}
-                for ser, n in b["series_open"].most_common(10)
+                for ser, n in b["series_open"].most_common(25)
             ],
             "sample_tickers": b["sample_tickers"],
         })
@@ -222,8 +222,20 @@ def build_summary(events: list[dict], markets: list[dict], now_s: float,
             universe_cover[c["universe_label"]].append(c["category"])
     missing_universe = sorted(k for k, v in universe_cover.items() if not v)
 
+    blocked = [c for c in categories if c["documented_geo_block"]]
+    unblocked = [c for c in categories if not c["documented_geo_block"]]
+    totals = {
+        "open_markets_all": sum(c["open_markets"] for c in categories),
+        "two_sided_all": sum(c["two_sided_markets"] for c in categories),
+        "open_markets_documented_block": sum(c["open_markets"] for c in blocked),
+        "two_sided_documented_block": sum(c["two_sided_markets"] for c in blocked),
+        "open_markets_not_documented_block": sum(c["open_markets"] for c in unblocked),
+        "two_sided_not_documented_block": sum(c["two_sided_markets"] for c in unblocked),
+    }
     return {
+        "schema": "category_probe.v2",
         "ts_utc": datetime.fromtimestamp(now_s, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "totals": totals,
         "exchange_status": exchange or {},
         "events_seen": len(events),
         "markets_seen": len(markets),
@@ -299,8 +311,21 @@ def _render_markdown(result: dict) -> str:
     lines += ["", "## Universe coverage", "", "| Universe label | Observed Kalshi categories |", "|---|---|"]
     for label, cats in result["universe_cover"].items():
         lines.append(f"| {label} | {', '.join(cats) if cats else '**none observed**'} |")
+    t = result.get("totals", {})
+    if t:
+        lines += [
+            "",
+            "## Totals",
+            "",
+            f"- Open markets (all categories): **{t['open_markets_all']}**, two-sided books: **{t['two_sided_all']}** "
+            f"({100 * t['two_sided_all'] / max(t['open_markets_all'], 1):.1f}%).",
+            f"- In the documented-block categories: {t['open_markets_documented_block']} open, "
+            f"{t['two_sided_documented_block']} two-sided.",
+            f"- Not in the documented-block list: {t['open_markets_not_documented_block']} open, "
+            f"{t['two_sided_not_documented_block']} two-sided. **Tradability of these is untested.**",
+            "",
+        ]
     lines += [
-        "",
         "## Documented geo-block (not re-tested)",
         "",
         f"Categories named in the observed 403: {', '.join(result['documented_geo_block']['categories'])}.",

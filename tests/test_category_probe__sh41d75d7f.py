@@ -233,3 +233,14 @@ def test_top_series_counts_open_and_two_sided_per_series():
     top = {t["series"]: t for t in weather["top_series"]}
     assert top["KXHIGHNY"] == {"series": "KXHIGHNY", "open_markets": 2, "two_sided_markets": 1}
     assert top["KXRAINNYC"]["two_sided_markets"] == 1
+
+
+def test_totals_split_documented_block_from_rest():
+    events = [_event("E1", "Sports", "KXNBA"), _event("E2", "Crypto", "KXBTCD")]
+    markets = [_market("S1", "E1", "0.40", "0.45", NOW + 60),
+               _market("C1", "E2", "0.30", "0.35", NOW + 60),
+               _market("C2", "E2", "0.00", "0.00", NOW + 60)]
+    t = probe.build_summary(events, markets, NOW, False, False, {})["totals"]
+    assert t["open_markets_all"] == 3 and t["two_sided_all"] == 2
+    assert t["open_markets_documented_block"] == 1 and t["two_sided_documented_block"] == 1
+    assert t["open_markets_not_documented_block"] == 2 and t["two_sided_not_documented_block"] == 1
