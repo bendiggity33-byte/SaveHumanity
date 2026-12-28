@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "rows": 61873,
+  "rows": 62087,
   "ended": "time_budget",
   "connects": 1,
   "reconnects": 0,
@@ -8,7 +8,7 @@
   "url_used": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
   "connected": true,
   "transport": "websockets",
-  "ts_utc": "2026-12-28T09:13:45Z",
+  "ts_utc": "2026-12-28T11:01:52Z",
   "seconds_requested": 3000,
   "watchlist_size": 50
 }
