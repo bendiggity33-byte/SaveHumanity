@@ -1,0 +1,15 @@
+{
+  "test": "real-schema archive-on-replace trigger smoke test on a temporary migrated copy",
+  "game_id": "SEED-NBA-20261226-AUR-EMP",
+  "old_current_id": 49,
+  "current_rows_before": 4,
+  "current_rows_after": 4,
+  "archive_rows_before": 52,
+  "archive_rows_after": 53,
+  "latest_archive_original_id": 49,
+  "latest_archive_reason": "automatic_replace",
+  "latest_archive_source_row_sha256": null,
+  "canonical_source_sha256_after": "e98d3e7b5874d07911b81fe5ed01423148b0f5233d45c801573f9666fcbfea92",
+  "canonical_source_modified": false,
+  "orders_placed": 0
+}

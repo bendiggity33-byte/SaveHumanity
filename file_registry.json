@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2079,
+ "count": 2081,
  "files": [
   {
    "bytes": 359,
@@ -10090,6 +10090,13 @@
    "unique_id": "sh-4aa79799ab2ae558"
   },
   {
+   "bytes": 23835,
+   "logical_name": "savehumanity/simulation_dedup__sh_e7cf33b9.py",
+   "path": "savehumanity/simulation_dedup__sh_e7cf33b9.py",
+   "sha256": "79df62b21e1340200f741d4ce2f3e3d7c804a44c4f62eeb6370ca7a2fea57562",
+   "unique_id": "sh-79df62b21e134020"
+  },
+  {
    "bytes": 4734,
    "logical_name": "savehumanity/simulator.py",
    "path": "savehumanity/simulator.py",
@@ -14414,6 +14421,13 @@
    "path": "tests/test_simulation.py",
    "sha256": "e445a65c6e148217530903374f6e25a285aa4a0a5724579536fcb62cc209bf51",
    "unique_id": "sh-e445a65c6e148217"
+  },
+  {
+   "bytes": 6734,
+   "logical_name": "tests/test_simulation_dedup__sh_e7cf33b9.py",
+   "path": "tests/test_simulation_dedup__sh_e7cf33b9.py",
+   "sha256": "b45c35f9bceb2e74a041f5d019d6027f8700d84b5ab6e14c167a9ac09799be93",
+   "unique_id": "sh-b45c35f9bceb2e74"
   },
   {
    "bytes": 1805,
