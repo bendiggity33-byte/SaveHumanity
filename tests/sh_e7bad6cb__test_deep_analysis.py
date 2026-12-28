@@ -78,16 +78,8 @@ def test_artifacts_load_real_repo_data():
     live, bt = da.settled_trades(a)
     assert len(live) >= 15
     settled = [t for t in live if t.get("pnl_usd") is not None]
-<<<<<<< HEAD
-    # Settled-trade count grows as the canonical pipeline settles picks
-    # (1 at authoring, 12+ since) — assert the known settlement is present
-    # and hash-joined instead of a frozen count (defect fix, claim #207: the
-    # frozen count blocked the consolidated canonical cycle's unit-test step).
-    assert len(settled) >= 1
-    assert any(t["pnl_usd"] == -2.39 for t in settled)  # joined via trade hash
-=======
     assert any(t["pnl_usd"] == -2.39 for t in settled)  # known trade joined via trade hash; count grows with settlements
->>>>>>> origin/main
+    assert len(settled) >= 1  # (concurrent robustification, claim #207)
     assert da.verify_chain(a["ledger"])["ok"] is True
 
 

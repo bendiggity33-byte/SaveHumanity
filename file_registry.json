@@ -12967,18 +12967,18 @@
       "unique_id": "sh-791b8dd098ceef41"
     },
     {
-      "bytes": 5498,
+      "bytes": 4736,
       "logical_name": "tests/sh_5d218550__test_staking_standardization.py",
       "path": "tests/sh_5d218550__test_staking_standardization.py",
-      "sha256": "ee3f5c31841d7652682d2b90e301f3abec01942b84c7f6b9a9bd50b515340e00",
-      "unique_id": "sh-ee3f5c31841d7652"
+      "sha256": "60bafa0a25164c3b8a86c80466344fbdf53ce9c23f0af3c964896e4d0e4406a4",
+      "unique_id": "sh-60bafa0a25164c3b"
     },
     {
-      "bytes": 3819,
+      "bytes": 3437,
       "logical_name": "tests/sh_e7bad6cb__test_deep_analysis.py",
       "path": "tests/sh_e7bad6cb__test_deep_analysis.py",
-      "sha256": "357b1d22c751ea914e487e9c186c46aaf778e308012b77ac303d8c3d45ea8d48",
-      "unique_id": "sh-357b1d22c751ea91"
+      "sha256": "27a5c9574c277f381744994eddfd3c1334f44b6681348fecf82f914e8ef0ea7b",
+      "unique_id": "sh-27a5c9574c277f38"
     },
     {
       "bytes": 14694,
