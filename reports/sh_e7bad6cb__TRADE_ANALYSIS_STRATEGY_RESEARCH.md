@@ -1,12 +1,12 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-28T13:16:02.624489+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXMVECROSSCATEGORY-S2026ZG3BCO7FVNHJJFPO-WUSXH3XNO'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-28T17:01:51.972151+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
 |---|---|
-| live_gate_evals | 12 |
-| sim_results | 12 |
+| live_gate_evals | 6 |
+| sim_results | 6 |
 | backtest_evals | 26 |
 | ledger_records | 60 |
 | live_trades | 22 |
@@ -15,7 +15,7 @@ Generated 2026-12-28T13:16:02.624489+00:00 · demo only · live-refresh probe: K
 | finals_rows | 74 |
 | jump_events | 468 |
 
-Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 627.69, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 623.77, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -54,22 +54,22 @@ Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 
 Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
-- disagreement on live slate: {'n': 12, 'mean': 0.2034, 'median': 0.1827, 'frac_over_0.10_gate': 0.8333, 'corr_disagreement_vs_abs_blend_minus_market': 0.4889}
-- estimator means: {'A': 0.5541, 'B': 0.5565, 'mc_se_mean': 0.005664}
+- disagreement on live slate: {'n': 6, 'mean': 0.0793, 'median': 0.0657, 'frac_over_0.10_gate': 0.3333, 'corr_disagreement_vs_abs_blend_minus_market': -0.8311}
+- estimator means: {'A': 0.6461, 'B': 0.5689, 'mc_se_mean': 0.006202}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
 |---|---|---|---|---|---|
-| data_freshness_provenance | 38 | 0.3158 | None | None | 0 |
-| estimator_agreement | 38 | 0.3421 | None | None | 0 |
-| expected_value_edge | 38 | 0.5 | None | None | 0 |
-| injury_certainty | 38 | 0.7895 | None | None | 0 |
-| luck_band | 38 | 0.3421 | None | None | 0 |
-| market_liquidity | 38 | 0.1579 | None | None | 0 |
-| preregistration_ledger | 38 | 1.0 | None | None | 0 |
-| rest_travel_sanity | 38 | 1.0 | None | None | 0 |
-| risk_reward | 38 | 0.5 | None | None | 0 |
-| simulation_convergence | 38 | 1.0 | None | None | 0 |
+| data_freshness_provenance | 32 | 0.0 | None | None | 0 |
+| estimator_agreement | 32 | 0.4375 | None | None | 0 |
+| expected_value_edge | 32 | 0.5312 | None | None | 0 |
+| injury_certainty | 32 | 0.6875 | None | None | 0 |
+| luck_band | 32 | 0.25 | None | None | 0 |
+| market_liquidity | 32 | 0.1562 | None | None | 0 |
+| preregistration_ledger | 32 | 1.0 | None | None | 0 |
+| rest_travel_sanity | 32 | 1.0 | None | None | 0 |
+| risk_reward | 32 | 0.4375 | None | None | 0 |
+| simulation_convergence | 32 | 1.0 | None | None | 0 |
 
 Live gate evaluations lack joined official outcomes for most events; win-rate columns populate only where a settlement joins. Backtest (replay) evaluations are counted in pass rates and labelled replay in the report.
 
@@ -103,7 +103,7 @@ Live gate evaluations lack joined official outcomes for most events; win-rate co
 }
 
 ## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
-Rows scanned 200382 · tickers 4513 · mean corr(t,p) -0.1498 · mean |corr| 0.4456
+Rows scanned 280512 · tickers 5884 · mean corr(t,p) -0.1235 · mean |corr| 0.4183
 | ticker | ticks | span_h | first | last | drift | corr(t,p) | stdev | jumps>=.10 |
 |---|---|---|---|---|---|---|---|---|
 | KXNFLRECYDS-26DEC27JACDAL-DALCLAMB88-85 | 50 | 0.81 | 0.625 | 0.81 | 0.185 | 0.9992 | 0.0901 | 1 |
@@ -117,7 +117,7 @@ Rows scanned 200382 · tickers 4513 · mean corr(t,p) -0.1498 · mean |corr| 0.4
 | KXNFLSPREAD-26DEC27SFKC-SF10 | 71 | 1.61 | 0.25 | 0.03 | -0.22 | -0.9937 | 0.0738 | 1 |
 | KXNFLSPREAD-26DEC27SFKC-SF11 | 63 | 1.61 | 0.23 | 0.02 | -0.21 | -0.9935 | 0.0703 | 0 |
 
-Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798460606.341281}
+Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798468004.2963488}
 
 ## >=$0.10 jumps — news attribution sources
 - [ESPN official scoreboard/news](https://www.espn.com/nba/)
