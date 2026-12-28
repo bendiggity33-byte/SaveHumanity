@@ -1157,6 +1157,63 @@ def _trade_view(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+_HISTORICAL_HARD_GATES = ("PROVENANCE", "RISK_LIMITS")
+_OBSERVED_GATE_THRESHOLD = 0.75
+
+
+def summarize_gate_audit(signals: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate historical gate outcomes without changing their decisions.
+
+    ``hard_ok`` is computed by ``historical_summary`` from the actual gate rows
+    using the canonical validator's hard-gate names.  The 0.75 value here is an
+    observation of the existing records, not a newly authorized threshold.
+    """
+    decision_counts: dict[str, int] = {}
+    failure_counts: dict[str, int] = {}
+    hard_failure_counts = {name: 0 for name in _HISTORICAL_HARD_GATES}
+    threshold_met = 0
+    threshold_met_but_rejected = 0
+    threshold_met_with_hard_failure = 0
+    hard_failure = 0
+    ten_gate_rows = 0
+    for signal in signals:
+        decision = str(signal.get("decision") or "UNKNOWN")
+        decision_counts[decision] = decision_counts.get(decision, 0) + 1
+        gate_count = int(signal.get("gate_count") or 0)
+        passed = int(signal.get("passed_gates") or 0)
+        fraction = passed / gate_count if gate_count else 0.0
+        failed = {str(name) for name in signal.get("failed_gates") or []}
+        for name in failed:
+            failure_counts[name] = failure_counts.get(name, 0) + 1
+        for name in _HISTORICAL_HARD_GATES:
+            if name in failed:
+                hard_failure_counts[name] += 1
+        is_hard_ok = signal.get("hard_ok") is True
+        if not is_hard_ok:
+            hard_failure += 1
+        if gate_count == 10:
+            ten_gate_rows += 1
+        if gate_count and fraction >= _OBSERVED_GATE_THRESHOLD:
+            threshold_met += 1
+            if decision == "REJECT":
+                threshold_met_but_rejected += 1
+            if not is_hard_ok:
+                threshold_met_with_hard_failure += 1
+    return {
+        "signal_rows": len(signals),
+        "ten_gate_rows": ten_gate_rows,
+        "decision_counts": decision_counts,
+        "gate_failure_counts": failure_counts,
+        "hard_gate_failure_counts": hard_failure_counts,
+        "signals_with_hard_gate_failure": hard_failure,
+        "observed_threshold_met": threshold_met,
+        "observed_threshold_met_but_rejected": threshold_met_but_rejected,
+        "observed_threshold_met_with_hard_failure": threshold_met_with_hard_failure,
+        "hard_gate_interpretation": "PROVENANCE+RISK_LIMITS (canonical historical validator)",
+        "observed_threshold": _OBSERVED_GATE_THRESHOLD,
+    }
+
+
 def _rank_bucket(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
     grouped: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
@@ -1206,6 +1263,7 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
         "strategy_ranking": [],
         "correlations": {},
         "price_time": [],
+        "gate_audit": summarize_gate_audit([]),
         "source_counts": {},
     }
     try:
@@ -1246,6 +1304,11 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
             for row in conn.execute("SELECT * FROM signals ORDER BY id DESC"):
                 signal = dict(row)
                 gates = by_signal.get(signal["id"], [])
+                gate_count = len(gates)
+                passed_gates = sum(bool(g["passed"]) for g in gates)
+                failed_gates = [g["gate_name"] for g in gates if not g["passed"]]
+                gate_by_name = {str(g.get("gate_name")): bool(g.get("passed")) for g in gates}
+                hard_ok = all(gate_by_name.get(name, False) for name in _HISTORICAL_HARD_GATES)
                 signals.append(
                     {
                         "id": signal["id"],
@@ -1257,12 +1320,15 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
                         "model_prob": signal.get("model_prob"),
                         "price_usd": signal.get("price_usd"),
                         "units": signal.get("units"),
-                        "gate_count": len(gates),
-                        "passed_gates": sum(bool(g["passed"]) for g in gates),
-                        "failed_gates": [g["gate_name"] for g in gates if not g["passed"]],
+                        "gate_count": gate_count,
+                        "passed_gates": passed_gates,
+                        "pass_fraction": passed_gates / gate_count if gate_count else 0.0,
+                        "hard_ok": hard_ok,
+                        "failed_gates": failed_gates,
                     }
                 )
             result["signals"] = signals
+            result["gate_audit"] = summarize_gate_audit(signals)
         if _table_exists(conn, "trades") and _table_exists(conn, "signals"):
             joined = [
                 dict(r)
@@ -1580,11 +1646,34 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
 
     lines.append("\n## Validation-gate record and 1-unit confidence staking\n\n")
     lines.append("The existing implementation describes ten gates per signal, at least 75% passed (>=75%, normally 8/10), with PROVENANCE and RISK_LIMITS hard gates. **Flagged semantics:** the standing request wording is 'up to 75%', which differs from that existing >=75% behavior. This read-only pack preserves the implementation and does not create a new signal, relax a gate, or resolve the policy discrepancy; the integration/safety owners must decide it. Historical gate rows are rendered below for review; they are not re-evaluated or promoted. Historical rows may include frozen v1 strategy IDs and unit ladders; those values are audit history, not authorization for a new trade.\n\n")
+    gate_audit = historical.get("gate_audit") or {}
+    if historical.get("available") and gate_audit:
+        lines.append("\n### Historical gate audit (aggregate; decisions preserved)\n\n")
+        lines.append(_table(
+            ["Audit metric", "Value"],
+            [
+                ["Signal rows", gate_audit.get("signal_rows", 0)],
+                ["Rows with exactly 10 gates", gate_audit.get("ten_gate_rows", 0)],
+                ["Signals with a hard-gate failure", gate_audit.get("signals_with_hard_gate_failure", 0)],
+                ["Observed pass fraction >=75%", gate_audit.get("observed_threshold_met", 0)],
+                ["Observed >=75% but decision=REJECT", gate_audit.get("observed_threshold_met_but_rejected", 0)],
+                ["Observed >=75% with hard-gate failure", gate_audit.get("observed_threshold_met_with_hard_failure", 0)],
+                ["PROVENANCE failures", gate_audit.get("hard_gate_failure_counts", {}).get("PROVENANCE", 0)],
+                ["RISK_LIMITS failures", gate_audit.get("hard_gate_failure_counts", {}).get("RISK_LIMITS", 0)],
+                ["Decision counts", gate_audit.get("decision_counts", {})],
+                ["All gate failure counts", gate_audit.get("gate_failure_counts", {})],
+            ],
+        ))
+        lines.append("_The 75% column is an observation of existing rows, not a new trade threshold or authorization. Hard-gate status is evaluated from PROVENANCE and RISK_LIMITS in the canonical historical validator; verify strategy-specific provenance before reuse._\n")
     signal_rows = [
-        [s["id"], s["ticker"], s["strategy_id"], s["decision"], f"{s['passed_gates']}/{s['gate_count']}", ", ".join(s["failed_gates"]) or "none", s["decision_reason"]]
+        [
+            s["id"], s["ticker"], s["strategy_id"], s["decision"],
+            f"{s['passed_gates']}/{s['gate_count']}", s.get("pass_fraction"), s.get("hard_ok"),
+            ", ".join(s["failed_gates"]) or "none", s["decision_reason"],
+        ]
         for s in historical.get("signals", [])[:100]
     ]
-    lines.append(_table(["Signal", "Ticker", "Strategy", "Decision", "Gates passed", "Failed gates", "Reason"], signal_rows))
+    lines.append(_table(["Signal", "Ticker", "Strategy", "Decision", "Gates passed", "Pass fraction", "Hard gates OK", "Failed gates", "Reason"], signal_rows))
     if not historical.get("signals"):
         lines.append("_No historical signals supplied. No new gate evaluation was performed in read-only mode._\n")
     lines.append("\n**1 unit = 1% of demo bankroll.** Existing canonical tiers are High 1.0u, Medium 0.5u, Low 0.25u, and 0u when EV is non-positive; disagreement and after-fee EV determine the tier. This capture places **0 contracts and 0 units** because it has no model probabilities, verified official sports provenance, or order authorization. Fractional Kelly is never allowed to exceed the one-unit cap.\n")

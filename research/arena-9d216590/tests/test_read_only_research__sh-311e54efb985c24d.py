@@ -263,11 +263,41 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     assert result["ranked_trades"][0]["roi"] == pytest.approx(0.6)
     assert result["event_type_ranking"][0]["category"] == "NBA"
     assert result["signals"][0]["gate_count"] == 1
+    assert result["signals"][0]["hard_ok"] is False
+    assert result["gate_audit"]["signal_rows"] == 3
+    assert result["gate_audit"]["signals_with_hard_gate_failure"] == 3
     assert result["price_time"][0]["ticker"] == "DEMO-TICK"
     assert result["price_time"][0]["n"] == 3
     assert result["price_time"][0]["correlation_seconds_to_close_vs_price"] == pytest.approx(-1.0)
     assert research.discover_targeted_series(db_path) == ["KXCRYPTOLEAD15M", "KXHIGHCEHAM"]
     assert hashlib.sha256(db_path.read_bytes()).hexdigest() == before
+
+
+def test_gate_audit_separates_numeric_threshold_from_hard_gates():
+    signals = [
+        {
+            "decision": "REJECT", "gate_count": 10, "passed_gates": 8,
+            "failed_gates": ["PROVENANCE", "EDGE_EV"], "hard_ok": False,
+        },
+        {
+            "decision": "BET", "gate_count": 10, "passed_gates": 9,
+            "failed_gates": ["LIQUIDITY"], "hard_ok": True,
+        },
+        {
+            "decision": "REJECT", "gate_count": 10, "passed_gates": 7,
+            "failed_gates": ["PROVENANCE", "RISK_LIMITS", "EDGE_EV"], "hard_ok": False,
+        },
+    ]
+    audit = research.summarize_gate_audit(signals)
+    assert audit["signal_rows"] == 3
+    assert audit["ten_gate_rows"] == 3
+    assert audit["decision_counts"] == {"REJECT": 2, "BET": 1}
+    assert audit["observed_threshold_met"] == 2
+    assert audit["observed_threshold_met_but_rejected"] == 1
+    assert audit["observed_threshold_met_with_hard_failure"] == 1
+    assert audit["signals_with_hard_gate_failure"] == 2
+    assert audit["hard_gate_failure_counts"] == {"PROVENANCE": 2, "RISK_LIMITS": 1}
+    assert audit["gate_failure_counts"]["LIQUIDITY"] == 1
 
 
 def test_artifacts_are_windows_safe_and_report_has_required_sections(tmp_path):
