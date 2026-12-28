@@ -1,6 +1,6 @@
 # SaveHumanity Deep Research Report (`arena/05e83428`, Issue #266)
 
-- **Generated at (UTC):** `2026-12-28T06:54:12.251344+00:00`
+- **Generated at (UTC):** `2026-12-28T06:55:27.605070+00:00`
 - **Live Snapshot Status:** `LIVE 2026-12-28 (2026-12-28T06:52:40.190229+00:00)`
 - **Environment Boundary:** Kalshi DEMO (`external-api.demo.kalshi.co`) ONLY — strictly READ-ONLY (`0` `POST /portfolio/orders` calls). Synthetic `SEED_SYNTHETIC` rows excluded from all metrics below.
 

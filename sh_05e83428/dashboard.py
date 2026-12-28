@@ -31,6 +31,16 @@ def _fmt_usd(v: Any) -> str:
         return _esc(v)
 
 
+def _pick_nws_display_day(ext: dict[str, Any]) -> tuple[str | None, dict[str, Any]]:
+    if not ext:
+        return None, {}
+    for d in sorted(ext.keys()):
+        if ext[d].get("high_f") is not None:
+            return d, ext[d]
+    first_d = sorted(ext.keys())[0]
+    return first_d, ext[first_d]
+
+
 STYLE_CSS = """\
 :root {
   --bg: #0b1220;
@@ -449,9 +459,7 @@ def generate_split_dashboard(bundle: dict[str, Any], out_dir: Path) -> list[Path
     for sid, fobj in sorted((wx.get("live_forecasts") or {}).items()):
         obs = (wx.get("live_observations") or {}).get(sid) or {}
         latest = obs.get("latest_reading") or {}
-        ext = fobj.get("daily_extrema") or {}
-        first_day = sorted(ext.keys())[0] if ext else None
-        fd = ext.get(first_day) or {}
+        first_day, fd = _pick_nws_display_day(fobj.get("daily_extrema") or {})
         fc_rows.append(
             f"<tr><td><strong>{_esc(sid)}</strong></td><td>{_esc(fobj.get('city'))}</td>"
             f"<td>{_esc(first_day)}</td><td class='num'>{_fmt(fd.get('high_f'), 1, '', '°F')}</td>"
@@ -594,7 +602,7 @@ def generate_split_dashboard(bundle: dict[str, Any], out_dir: Path) -> list[Path
     st_body = f"""
     <div class="grid">
       <div class="card"><div class="kpi-label">DB Trades Total</div><div class="kpi-val">{_esc(ts["total_trades"])}</div><div class="kpi-sub">{_esc(ts["by_status"])}</div></div>
-      <div class="card"><div class="kpi-label">Realized PnL (Closed/Settled)</div><div class="kpi-val">{_fmt_usd(ts["realized_pnl_usd"])}</div><div class="kpi-sub">All 23 closed rows exited via exits.py</div></div>
+      <div class="card"><div class="kpi-label">Realized PnL (Closed/Settled)</div><div class="kpi-val">{_fmt_usd(ts["realized_pnl_usd"])}</div><div class="kpi-sub">All {_esc(ts["by_status"].get("closed", 0))} closed rows exited via exits.py</div></div>
       <div class="card"><div class="kpi-label">Resting Counterfactual</div><div class="kpi-val">{_fmt_usd(ts["resting_counterfactual_pnl_usd"])}</div><div class="kpi-sub">If filled at limit on resolved resting tickers</div></div>
       <div class="card"><div class="kpi-label">Legacy LEDGER.jsonl Lines</div><div class="kpi-val">{_esc(bundle["legacy_ledger_audit"].get("lines", 0))}</div><div class="kpi-sub">Legacy src/ store; separate from SQLite ledger</div></div>
     </div>
@@ -758,19 +766,29 @@ Continuity-corrected Normal(mu, sigma) integrals across sibling `-B` and `-T` co
 | Station | City | Date | NWS High | NWS Low | Latest METAR | Condition |
 |---|---|---|---:|---:|---:|---|
 """ + "\n".join(
-        (lambda ext, obs: (lambda fd, latest: f"| `{sid}` | {fobj.get('city')} | {fd[0] or '—'} | {_fmt(fd[1].get('high_f'), 1, '', '°F')} | {_fmt(fd[1].get('low_f'), 1, '', '°F')} | {_fmt(latest.get('temp_f'), 1, '', '°F')} | {fd[1].get('short_forecast') or '—'} |")(
-            (sorted(ext.keys())[0], ext[sorted(ext.keys())[0]]) if ext else (None, {}),
+        (lambda fd, obs: (lambda latest: f"| `{sid}` | {fobj.get('city')} | {fd[0] or '—'} | {_fmt(fd[1].get('high_f'), 1, '', '°F')} | {_fmt(fd[1].get('low_f'), 1, '', '°F')} | {_fmt(latest.get('temp_f'), 1, '', '°F')} | {fd[1].get('short_forecast') or '—'} |")(
             (obs or {}).get("latest_reading") or {},
-        ))(fobj.get("daily_extrema") or {}, (wx.get("live_observations") or {}).get(sid))
+        ))(_pick_nws_display_day(fobj.get("daily_extrema") or {}), (wx.get("live_observations") or {}).get(sid))
         for sid, fobj in sorted((wx.get("live_forecasts") or {}).items())
     ) + f"""
 
 ## 3. SH-STRAT-004 Live 10-Gate Weather Signal Summary
 
 - **Total US Weather Contracts Evaluated:** `{len(wx.get('live_signals') or [])}`
-- **10/10 Gates Passed (`BET`):** `{sum(1 for s in (wx.get('live_signals') or []) if s['decision'] == 'BET')}`
+- **10/10 Gates Passed (`BET`):** `{sum(1 for s in (wx.get('live_signals') or []) if s['decision'] == 'BET' and s['gates_passed'] == s['gates_total'])}`
+- **Market-Slate `BET` (`>=75%` + Hard Gates; 9/10 failing `LIQUIDITY` spread >`$0.06`):** `{sum(1 for s in (wx.get('live_signals') or []) if s['decision'] == 'BET')}`
+
+| Ticker | Station | Date | Kind | Forecast | Model P(YES) | Mkt Mid | Side | EV/Contract | Gates | Failed | Decision |
+|---|---|---|---|---:|---:|---:|---|---:|---:|---|---|
+""" + "\n".join(
+        f"| `{s['ticker']}` | `{s['station_id']}` | {s['event_date']} | {s['contract_kind']} | {_fmt(s['forecast_f'], 1, '', '°F')} | {_fmt(s['model_prob_yes'], 3)} | {_fmt(s['market_prob_yes'], 3)} | {s['side'].upper()} | {_fmt(s['ev_per_contract'], 4, '$')} | {s['gates_passed']}/{s['gates_total']} | `{','.join(s.get('failed_gates') or []) or '—'}` | `{s['decision']}` |"
+        for s in sorted(wx.get("live_signals") or [], key=lambda x: (x["decision"] != "BET", -x["gates_passed"], -(x["ev_per_contract"] or 0)))[:15]
+    ) + f"""
 """
 
+    rec = live_k.get("reconcile") or {}
+    bal = rec.get("balance") or {}
+    mismatches = rec.get("db_status_mismatches") or []
     inc_report = f"""# Incident #182, Order Status & Settlement Reconciliation Audit (`arena/05e83428`, #266)
 
 - **Generated at (UTC):** `{bundle['generated_at']}`
@@ -778,7 +796,7 @@ Continuity-corrected Normal(mu, sigma) integrals across sibling `-B` and `-T` co
 ## 1. DB Trade Status & Realized vs Counterfactual PnL
 
 - **Total DB Trades (`savehumanity.db`):** `{ts['total_trades']}` (`{ts['by_status']}`)
-- **Realized PnL (23 Closed/Exited Trades):** `{_fmt_usd(ts['realized_pnl_usd'])}`
+- **Realized PnL ({ts['by_status'].get('closed', 0)} Closed/Exited Trades):** `{_fmt_usd(ts['realized_pnl_usd'])}`
 - **8 Still-Resting DB Trades Counterfactual (Matched to Kalshi Finalized Outcomes):** `{_fmt_usd(ts['resting_counterfactual_pnl_usd'])}`
 
 | ID | Ticker | DB Status | Side | Contracts | Entry | DB PnL | Kalshi Result | Counterfactual PnL |
@@ -788,7 +806,21 @@ Continuity-corrected Normal(mu, sigma) integrals across sibling `-B` and `-T` co
         for t in ts["trades"] if t["status"] == "resting" or t["market_result"]
     ) + f"""
 
-## 2. Resolved Signal Audit (`BET` vs `REJECT`)
+## 2. Live Kalshi DEMO Exchange Reconciliation (`reconcile_demo_orders`)
+
+- **DEMO Account Balance:** `{_fmt_usd(bal.get('balance_dollars'))}` · **Portfolio Value:** `{_fmt_usd(bal.get('portfolio_value_dollars'))}` · **Open Positions:** `{len(rec.get('positions') or [])}`
+- **Exchange Orders:** `resting={len((rec.get('orders_by_status') or {}).get('resting') or [])}`, `executed={len((rec.get('orders_by_status') or {}).get('executed') or [])}`, `canceled={len((rec.get('orders_by_status') or {}).get('canceled') or [])}`, `fills={len(rec.get('fills') or [])}`
+- **Unrecorded `sh-*` Orders on Exchange:** `{len(rec.get('unrecorded_sh_orders') or [])}` (`data/reconcile_demo__sh6e70c39b.json` + live Dec 28)
+- **DB-vs-Exchange Status Mismatches Found:** `{len(mismatches)}` (all {len(mismatches)}/8 DB `resting` orders are `executed` on Kalshi DEMO!)
+
+| DB Trade ID | Ticker | DB Status | Kalshi Exchange Status | Order ID |
+|---:|---|---|---|---|
+""" + "\n".join(
+        f"| {m['trade_id']} | `{m['ticker']}` | `{m['db_status']}` | `{m['exchange_status']}` | `{m['kalshi_order_id']}` |"
+        for m in mismatches
+    ) + f"""
+
+## 3. Resolved Signal Audit (`BET` vs `REJECT`)
 
 | Decision | Resolved n | Wins | Win Rate | Total 1u PnL | Model Brier | Market Brier |
 |---|---:|---:|---:|---:|---:|---:|
@@ -797,7 +829,7 @@ Continuity-corrected Normal(mu, sigma) integrals across sibling `-B` and `-T` co
         for dec, v in sorted((ts.get("resolved_signals_summary") or {}).items())
     ) + f"""
 
-## 3. Legacy `data/LEDGER.jsonl` Divergence
+## 4. Legacy `data/LEDGER.jsonl` Divergence
 
 - `data/LEDGER.jsonl` holds `{bundle['legacy_ledger_audit'].get('lines', 0)}` lines (`{bundle['legacy_ledger_audit'].get('bytes', 0)}` bytes) from legacy `src/` runs and is structurally separate from SQLite `ledger` (`{dc['ledger']}` rows) written by `savehumanity/`.
 """
