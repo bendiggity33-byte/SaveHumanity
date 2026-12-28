@@ -4,7 +4,7 @@
  "db_read_only": true,
  "ledger_verification": {
   "ok": true,
-  "entries": 688,
+  "entries": 696,
   "first_bad_seq": null,
   "reason": ""
  },
@@ -23,7 +23,7 @@
   "weather_events": 6,
   "weather_revisions": 18,
   "preregistrations": 11,
-  "ledger": 688,
+  "ledger": 696,
   "suggestions": 13,
   "settlements": 0,
   "market_resolutions": 0,
