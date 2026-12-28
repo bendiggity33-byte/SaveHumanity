@@ -1,6 +1,6 @@
 # SUGGESTIONS & CHANGE LOG
 
-_Generated 2026-12-26 21:49:28Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-28 07:10:39Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
@@ -20,6 +20,8 @@ Implemented improvements are pre-registered per strategy; rejected ideas stay he
 | 11 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
 | 12 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
 | 13 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
+| 14 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
+| 15 | Collect more out-of-sample games before tuning thresholds | only n=0 OOS predictions; tuning now would overfit | proposed | — |
 
 ## Implemented in v1
 - 10 validation gates/signal, >=75% + hard-gate rule, every rejection logged with failing gates.
