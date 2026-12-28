@@ -1,0 +1,3893 @@
+{
+  "generated_at": "2026-12-28T07:31:13Z",
+  "h4_gate_monotonicity": {
+    "S0_always_yes_control": {
+      "non_decreasing": false,
+      "test_mean_by_k": [
+        -0.2294815835567634,
+        -0.19494770432823746,
+        -0.19494770432823746,
+        -0.35883812880554133,
+        -0.402071262037167
+      ]
+    },
+    "S1_longshot_fade": {
+      "non_decreasing": true,
+      "test_mean_by_k": [
+        0.019345638285058527,
+        0.01962356982620543,
+        0.01962356982620543,
+        0.03422901858193301,
+        0.03422901858193301
+      ]
+    },
+    "S2_favorite_follow": {
+      "non_decreasing": false,
+      "test_mean_by_k": [
+        -0.002318664392733784,
+        -0.003274023969175622,
+        -0.003274023969175622,
+        -0.018499201292705422,
+        -0.018499201292705422
+      ]
+    },
+    "S3_calibration_gap": {
+      "non_decreasing": false,
+      "test_mean_by_k": [
+        -0.04362567444785741,
+        -0.011746530262785989,
+        -0.011746530262785989,
+        0.11877751291005366,
+        0.093107385413241
+      ]
+    }
+  },
+  "horizons": {
+    "1440": {
+      "calibration_all": {
+        "bins": [
+          {
+            "bin": "[0.0,0.1)",
+            "flag": null,
+            "mean_mid": null,
+            "n": 0,
+            "yes_rate": null,
+            "yes_rate_ci95": [
+              null,
+              null
+            ]
+          },
+          {
+            "bin": "[0.1,0.2)",
+            "flag": null,
+            "mean_mid": null,
+            "n": 0,
+            "yes_rate": null,
+            "yes_rate_ci95": [
+              null,
+              null
+            ]
+          },
+          {
+            "bin": "[0.2,0.3)",
+            "flag": null,
+            "mean_mid": 0.235,
+            "n": 2,
+            "yes_rate": 0.0,
+            "yes_rate_ci95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          {
+            "bin": "[0.3,0.4)",
+            "flag": null,
+            "mean_mid": 0.325,
+            "n": 1,
+            "yes_rate": 0.0,
+            "yes_rate_ci95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "bin": "[0.4,0.5)",
+            "flag": null,
+            "mean_mid": 0.4466666666666666,
+            "n": 3,
+            "yes_rate": 0.3333333333333333,
+            "yes_rate_ci95": [
+              0.06149194472039621,
+              0.7923403991979522
+            ]
+          },
+          {
+            "bin": "[0.5,0.6)",
+            "flag": null,
+            "mean_mid": 0.5566666666666666,
+            "n": 3,
+            "yes_rate": 0.6666666666666666,
+            "yes_rate_ci95": [
+              0.2076596008020477,
+              0.9385080552796037
+            ]
+          },
+          {
+            "bin": "[0.6,0.7)",
+            "flag": null,
+            "mean_mid": 0.675,
+            "n": 1,
+            "yes_rate": 1.0,
+            "yes_rate_ci95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          {
+            "bin": "[0.7,0.8)",
+            "flag": null,
+            "mean_mid": 0.765,
+            "n": 2,
+            "yes_rate": 1.0,
+            "yes_rate_ci95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          {
+            "bin": "[0.8,0.9)",
+            "flag": null,
+            "mean_mid": null,
+            "n": 0,
+            "yes_rate": null,
+            "yes_rate_ci95": [
+              null,
+              null
+            ]
+          },
+          {
+            "bin": "[0.9,1.0)",
+            "flag": null,
+            "mean_mid": null,
+            "n": 0,
+            "yes_rate": null,
+            "yes_rate_ci95": [
+              null,
+              null
+            ]
+          }
+        ],
+        "brier_entry_mid": 0.14690416666666667,
+        "brier_naive_0p5": 0.25,
+        "longshot_band": {
+          "hi": 0.15,
+          "lo": 0.03,
+          "mean_mid": null,
+          "n": 0,
+          "yes_rate": null,
+          "yes_rate_ci95": [
+            null,
+            null
+          ]
+        },
+        "n": 12
+      },
+      "calibration_train_bins": {
+        "counts": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "q": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "exclusions": {
+        "entry:no_candle_before_horizon": 180,
+        "entry:not_two_sided_at_entry": 1351,
+        "market_life_under_2x_horizon": 1457
+      },
+      "sweep": {
+        "S0_always_yes_control": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": -0.096,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.3113101903695409,
+                  "n": 5
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.79,
+              "mean_cost": 0.496,
+              "mean_net_per_contract": -0.096,
+              "mean_return": -0.3113101903695409,
+              "mean_return_ci95": [
+                -1.0,
+                0.5397536394176934
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 5,
+              "net_pnl_per_contract_total": -0.48,
+              "win_rate": 0.4,
+              "win_rate_ci95": [
+                0.11762077423264783,
+                0.769275718723987
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              0.06382978723404265,
+              -0.5614035087719298
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.05714285714285713,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.1095329918147181,
+                  "n": 7
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.44000000000000006,
+              "mean_cost": 0.5142857142857143,
+              "mean_net_per_contract": 0.05714285714285713,
+              "mean_return": -0.1095329918147181,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 7,
+              "net_pnl_per_contract_total": 0.3999999999999999,
+              "win_rate": 0.5714285714285714,
+              "win_rate_ci95": [
+                0.2504583645276572,
+                0.8417801447485302
+              ],
+              "wins": 4
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": -0.096,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.3113101903695409,
+                  "n": 5
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.79,
+              "mean_cost": 0.496,
+              "mean_net_per_contract": -0.096,
+              "mean_return": -0.3113101903695409,
+              "mean_return_ci95": [
+                -1.0,
+                0.5397536394176934
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 5,
+              "net_pnl_per_contract_total": -0.48,
+              "win_rate": 0.4,
+              "win_rate_ci95": [
+                0.11762077423264783,
+                0.769275718723987
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              0.06382978723404265,
+              -0.5614035087719298
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.05714285714285713,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.1095329918147181,
+                  "n": 7
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.44000000000000006,
+              "mean_cost": 0.5142857142857143,
+              "mean_net_per_contract": 0.05714285714285713,
+              "mean_return": -0.1095329918147181,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 7,
+              "net_pnl_per_contract_total": 0.3999999999999999,
+              "win_rate": 0.5714285714285714,
+              "win_rate_ci95": [
+                0.2504583645276572,
+                0.8417801447485302
+              ],
+              "wins": 4
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": -0.096,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.3113101903695409,
+                  "n": 5
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.79,
+              "mean_cost": 0.496,
+              "mean_net_per_contract": -0.096,
+              "mean_return": -0.3113101903695409,
+              "mean_return_ci95": [
+                -1.0,
+                0.5397536394176934
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 5,
+              "net_pnl_per_contract_total": -0.48,
+              "win_rate": 0.4,
+              "win_rate_ci95": [
+                0.11762077423264783,
+                0.769275718723987
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              0.06382978723404265,
+              -0.5614035087719298
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.05714285714285713,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.1095329918147181,
+                  "n": 7
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.44000000000000006,
+              "mean_cost": 0.5142857142857143,
+              "mean_net_per_contract": 0.05714285714285713,
+              "mean_return": -0.1095329918147181,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 7,
+              "net_pnl_per_contract_total": 0.3999999999999999,
+              "win_rate": 0.5714285714285714,
+              "win_rate_ci95": [
+                0.2504583645276572,
+                0.8417801447485302
+              ],
+              "wins": 4
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": -0.096,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.3113101903695409,
+                  "n": 5
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.79,
+              "mean_cost": 0.496,
+              "mean_net_per_contract": -0.096,
+              "mean_return": -0.3113101903695409,
+              "mean_return_ci95": [
+                -1.0,
+                0.5397536394176934
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 5,
+              "net_pnl_per_contract_total": -0.48,
+              "win_rate": 0.4,
+              "win_rate_ci95": [
+                0.11762077423264783,
+                0.769275718723987
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              0.06382978723404265,
+              -0.5614035087719298
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.05714285714285713,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.1095329918147181,
+                  "n": 7
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.44000000000000006,
+              "mean_cost": 0.5142857142857143,
+              "mean_net_per_contract": 0.05714285714285713,
+              "mean_return": -0.1095329918147181,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 7,
+              "net_pnl_per_contract_total": 0.3999999999999999,
+              "win_rate": 0.5714285714285714,
+              "win_rate_ci95": [
+                0.2504583645276572,
+                0.8417801447485302
+              ],
+              "wins": 4
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": -0.096,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.3113101903695409,
+                  "n": 5
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.79,
+              "mean_cost": 0.496,
+              "mean_net_per_contract": -0.096,
+              "mean_return": -0.3113101903695409,
+              "mean_return_ci95": [
+                -1.0,
+                0.5397536394176934
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 5,
+              "net_pnl_per_contract_total": -0.48,
+              "win_rate": 0.4,
+              "win_rate_ci95": [
+                0.11762077423264783,
+                0.769275718723987
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              0.06382978723404265,
+              -0.5614035087719298
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.05714285714285713,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.1095329918147181,
+                  "n": 7
+                }
+              },
+              "horizon_min": 1440,
+              "max_drawdown_per_contract": -0.44000000000000006,
+              "mean_cost": 0.5142857142857143,
+              "mean_net_per_contract": 0.05714285714285713,
+              "mean_return": -0.1095329918147181,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 7,
+              "net_pnl_per_contract_total": 0.3999999999999999,
+              "win_rate": 0.5714285714285714,
+              "win_rate_ci95": [
+                0.2504583645276572,
+                0.8417801447485302
+              ],
+              "wins": 4
+            }
+          }
+        },
+        "S1_longshot_fade": {
+          "0": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "1": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "2": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "3": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "4": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          }
+        },
+        "S2_favorite_follow": {
+          "0": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "1": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "2": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "3": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "4": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          }
+        },
+        "S3_calibration_gap": {
+          "0": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "1": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "2": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "3": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          },
+          "4": {
+            "test": {
+              "n": 0
+            },
+            "test_half_means": [
+              null,
+              null
+            ],
+            "train": {
+              "n": 0
+            }
+          }
+        }
+      },
+      "test_n": 5,
+      "test_period": [
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      "train_n": 7,
+      "train_period": [
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      "universe_n": 12
+    },
+    "15": {
+      "calibration_all": {
+        "bins": [
+          {
+            "bin": "[0.0,0.1)",
+            "flag": null,
+            "mean_mid": 0.04161764705882352,
+            "n": 34,
+            "yes_rate": 0.0,
+            "yes_rate_ci95": [
+              0.0,
+              0.10151455415332376
+            ]
+          },
+          {
+            "bin": "[0.1,0.2)",
+            "flag": null,
+            "mean_mid": 0.14699999999999996,
+            "n": 25,
+            "yes_rate": 0.08,
+            "yes_rate_ci95": [
+              0.022220401284847563,
+              0.24966108950395313
+            ]
+          },
+          {
+            "bin": "[0.2,0.3)",
+            "flag": "yes_rate_below_CI",
+            "mean_mid": 0.24625000000000005,
+            "n": 12,
+            "yes_rate": 0.0,
+            "yes_rate_ci95": [
+              2.7755575615628914e-17,
+              0.24249400665524085
+            ]
+          },
+          {
+            "bin": "[0.3,0.4)",
+            "flag": null,
+            "mean_mid": 0.34272727272727277,
+            "n": 11,
+            "yes_rate": 0.09090909090909091,
+            "yes_rate_ci95": [
+              0.016232172885884855,
+              0.37735843645159567
+            ]
+          },
+          {
+            "bin": "[0.4,0.5)",
+            "flag": null,
+            "mean_mid": 0.43625,
+            "n": 4,
+            "yes_rate": 0.0,
+            "yes_rate_ci95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          {
+            "bin": "[0.5,0.6)",
+            "flag": null,
+            "mean_mid": 0.554375,
+            "n": 8,
+            "yes_rate": 0.375,
+            "yes_rate_ci95": [
+              0.13684428582359742,
+              0.6942576053973727
+            ]
+          },
+          {
+            "bin": "[0.6,0.7)",
+            "flag": null,
+            "mean_mid": 0.645,
+            "n": 1,
+            "yes_rate": 0.0,
+            "yes_rate_ci95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          {
+            "bin": "[0.7,0.8)",
+            "flag": null,
+            "mean_mid": 0.775,
+            "n": 3,
+            "yes_rate": 0.6666666666666666,
+            "yes_rate_ci95": [
+              0.2076596008020477,
+              0.9385080552796037
+            ]
+          },
+          {
+            "bin": "[0.8,0.9)",
+            "flag": "yes_rate_below_CI",
+            "mean_mid": 0.8574999999999999,
+            "n": 4,
+            "yes_rate": 0.25,
+            "yes_rate_ci95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          {
+            "bin": "[0.9,1.0)",
+            "flag": "yes_rate_below_CI",
+            "mean_mid": 0.9658333333333332,
+            "n": 12,
+            "yes_rate": 0.16666666666666666,
+            "yes_rate_ci95": [
+              0.04696514218385378,
+              0.4480308622529734
+            ]
+          }
+        ],
+        "brier_entry_mid": 0.17460548245614027,
+        "brier_naive_0p5": 0.25,
+        "longshot_band": {
+          "hi": 0.15,
+          "lo": 0.03,
+          "mean_mid": 0.08,
+          "n": 35,
+          "yes_rate": 0.0,
+          "yes_rate_ci95": [
+            6.938893903907228e-18,
+            0.09890099232440402
+          ]
+        },
+        "n": 114
+      },
+      "calibration_train_bins": {
+        "counts": [
+          19,
+          15,
+          8,
+          5,
+          3,
+          4,
+          1,
+          1,
+          4,
+          8
+        ],
+        "q": [
+          0.029411764705882353,
+          0.029411764705882353,
+          0.0425531914893617,
+          0.06451612903225806,
+          0.08333333333333333,
+          0.12195121951219512,
+          0.17647058823529413,
+          0.17647058823529413,
+          0.17647058823529413,
+          0.17647058823529413
+        ]
+      },
+      "exclusions": {
+        "entry:no_candle_before_horizon": 1,
+        "entry:not_two_sided_at_entry": 2679,
+        "market_life_under_2x_horizon": 206
+      },
+      "sweep": {
+        "S0_always_yes_control": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": -0.2743478260869565,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 11
+                },
+                "Politics": {
+                  "mean_return": -1.0,
+                  "n": 2
+                },
+                "Sports": {
+                  "mean_return": -0.67603668261563,
+                  "n": 33
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -12.809999999999999,
+              "mean_cost": 0.361304347826087,
+              "mean_net_per_contract": -0.2743478260869565,
+              "mean_return": -0.7675915331807781,
+              "mean_return_ci95": [
+                -0.9713958810068649,
+                -0.4332808924485126
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 46,
+              "net_pnl_per_contract_total": -12.62,
+              "win_rate": 0.08695652173913043,
+              "win_rate_ci95": [
+                0.03433586789472588,
+                0.2032466407411883
+              ],
+              "wins": 4
+            },
+            "test_half_means": [
+              -0.6603260869565217,
+              -0.8748569794050343
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.2979411764705883,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 21
+                },
+                "Sports": {
+                  "mean_return": -0.7073641455815931,
+                  "n": 47
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -20.260000000000005,
+              "mean_cost": 0.4008823529411764,
+              "mean_net_per_contract": -0.2979411764705883,
+              "mean_return": -0.797736982975513,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 68,
+              "net_pnl_per_contract_total": -20.260000000000005,
+              "win_rate": 0.10294117647058823,
+              "win_rate_ci95": [
+                0.05076577178992908,
+                0.19757911309365633
+              ],
+              "wins": 7
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": -0.21413793103448275,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 11
+                },
+                "Politics": {
+                  "mean_return": -1.0,
+                  "n": 1
+                },
+                "Sports": {
+                  "mean_return": -0.554953560371517,
+                  "n": 17
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -7.05,
+              "mean_cost": 0.28310344827586204,
+              "mean_net_per_contract": -0.21413793103448275,
+              "mean_return": -0.7391107078039927,
+              "mean_return_ci95": [
+                -1.0,
+                -0.26270417422867515
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 29,
+              "net_pnl_per_contract_total": -6.21,
+              "win_rate": 0.06896551724137931,
+              "win_rate_ci95": [
+                0.019121266169433354,
+                0.21964580150275695
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              -0.5535714285714286,
+              -0.9122807017543859
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.24042553191489355,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 21
+                },
+                "Sports": {
+                  "mean_return": -0.5102508848307762,
+                  "n": 26
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -11.599999999999998,
+              "mean_cost": 0.36808510638297876,
+              "mean_net_per_contract": -0.24042553191489355,
+              "mean_return": -0.7290749575659612,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 47,
+              "net_pnl_per_contract_total": -11.299999999999997,
+              "win_rate": 0.1276595744680851,
+              "win_rate_ci95": [
+                0.05984604198143388,
+                0.25173940792792504
+              ],
+              "wins": 6
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": -0.21413793103448275,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 11
+                },
+                "Politics": {
+                  "mean_return": -1.0,
+                  "n": 1
+                },
+                "Sports": {
+                  "mean_return": -0.554953560371517,
+                  "n": 17
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -7.05,
+              "mean_cost": 0.28310344827586204,
+              "mean_net_per_contract": -0.21413793103448275,
+              "mean_return": -0.7391107078039927,
+              "mean_return_ci95": [
+                -1.0,
+                -0.26270417422867515
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 29,
+              "net_pnl_per_contract_total": -6.21,
+              "win_rate": 0.06896551724137931,
+              "win_rate_ci95": [
+                0.019121266169433354,
+                0.21964580150275695
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              -0.5535714285714286,
+              -0.9122807017543859
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.24042553191489355,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 21
+                },
+                "Sports": {
+                  "mean_return": -0.5102508848307762,
+                  "n": 26
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -11.599999999999998,
+              "mean_cost": 0.36808510638297876,
+              "mean_net_per_contract": -0.24042553191489355,
+              "mean_return": -0.7290749575659612,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 47,
+              "net_pnl_per_contract_total": -11.299999999999997,
+              "win_rate": 0.1276595744680851,
+              "win_rate_ci95": [
+                0.05984604198143388,
+                0.25173940792792504
+              ],
+              "wins": 6
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": -0.1723529411764706,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 6
+                },
+                "Politics": {
+                  "mean_return": -1.0,
+                  "n": 1
+                },
+                "Sports": {
+                  "mean_return": -0.24342105263157893,
+                  "n": 10
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -3.77,
+              "mean_cost": 0.29000000000000004,
+              "mean_net_per_contract": -0.1723529411764706,
+              "mean_return": -0.554953560371517,
+              "mean_return_ci95": [
+                -1.0,
+                0.2577399380804954
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 17,
+              "net_pnl_per_contract_total": -2.93,
+              "win_rate": 0.11764705882352941,
+              "win_rate_ci95": [
+                0.03287977376379267,
+                0.3433635059488588
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              -0.21875,
+              -0.8538011695906432
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.1921874999999999,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 12
+                },
+                "Sports": {
+                  "mean_return": -0.4138312007850596,
+                  "n": 20
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -6.5699999999999985,
+              "mean_cost": 0.34843750000000007,
+              "mean_net_per_contract": -0.1921874999999999,
+              "mean_return": -0.6336445004906621,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 32,
+              "net_pnl_per_contract_total": -6.149999999999997,
+              "win_rate": 0.15625,
+              "win_rate_ci95": [
+                0.0686442028250571,
+                0.3175414959753039
+              ],
+              "wins": 5
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": -0.1723529411764706,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 6
+                },
+                "Politics": {
+                  "mean_return": -1.0,
+                  "n": 1
+                },
+                "Sports": {
+                  "mean_return": -0.24342105263157893,
+                  "n": 10
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -3.77,
+              "mean_cost": 0.29000000000000004,
+              "mean_net_per_contract": -0.1723529411764706,
+              "mean_return": -0.554953560371517,
+              "mean_return_ci95": [
+                -1.0,
+                0.2577399380804954
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 17,
+              "net_pnl_per_contract_total": -2.93,
+              "win_rate": 0.11764705882352941,
+              "win_rate_ci95": [
+                0.03287977376379267,
+                0.3433635059488588
+              ],
+              "wins": 2
+            },
+            "test_half_means": [
+              -0.21875,
+              -0.8538011695906432
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.1921874999999999,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 12
+                },
+                "Sports": {
+                  "mean_return": -0.4138312007850596,
+                  "n": 20
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -6.5699999999999985,
+              "mean_cost": 0.34843750000000007,
+              "mean_net_per_contract": -0.1921874999999999,
+              "mean_return": -0.6336445004906621,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 32,
+              "net_pnl_per_contract_total": -6.149999999999997,
+              "win_rate": 0.15625,
+              "win_rate_ci95": [
+                0.0686442028250571,
+                0.3175414959753039
+              ],
+              "wins": 5
+            }
+          }
+        },
+        "S1_longshot_fade": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": 0.056470588235294134,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.08966244997675539,
+                  "n": 3
+                },
+                "Politics": {
+                  "mean_return": 0.01010101010101011,
+                  "n": 1
+                },
+                "Sports": {
+                  "mean_return": 0.05894529643553466,
+                  "n": 13
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9435294117647061,
+              "mean_net_per_contract": 0.056470588235294134,
+              "mean_return": 0.06149277727607217,
+              "mean_return_ci95": [
+                0.04272036484846192,
+                0.0822357073366673
+              ],
+              "mean_return_ci_bonferroni_lower": 0.03420662233238253,
+              "n": 17,
+              "net_pnl_per_contract_total": 0.9600000000000003,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.8156818649911483,
+                1.0
+              ],
+              "wins": 17
+            },
+            "test_half_means": [
+              0.07903216794073434,
+              0.045902207796372455
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.05722222222222225,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.0678059626401805,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.06100700845728679,
+                  "n": 15
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9427777777777777,
+              "mean_net_per_contract": 0.05722222222222225,
+              "mean_return": 0.06214016748776907,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 18,
+              "net_pnl_per_contract_total": 1.0300000000000005,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.8241207763533425,
+                1.0
+              ],
+              "wins": 18
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": 0.05538461538461541,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.08966244997675539,
+                  "n": 3
+                },
+                "Politics": {
+                  "mean_return": 0.01010101010101011,
+                  "n": 1
+                },
+                "Sports": {
+                  "mean_return": 0.0559965721707962,
+                  "n": 9
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9446153846153845,
+              "mean_net_per_contract": 0.05538461538461541,
+              "mean_return": 0.06023519304372631,
+              "mean_return_ci95": [
+                0.03975776271554988,
+                0.08324568079001324
+              ],
+              "mean_return_ci_bonferroni_lower": 0.032253779137191026,
+              "n": 13,
+              "net_pnl_per_contract_total": 0.7200000000000003,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.7719046276458016,
+                0.9999999999999999
+              ],
+              "wins": 13
+            },
+            "test_half_means": [
+              0.07028421936146113,
+              0.05162174191423933
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.06571428571428574,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.0678059626401805,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.07265692056251584,
+                  "n": 11
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9342857142857142,
+              "mean_net_per_contract": 0.06571428571428574,
+              "mean_return": 0.07161742957915827,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 14,
+              "net_pnl_per_contract_total": 0.9200000000000004,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.7846891972623643,
+                1.0
+              ],
+              "wins": 14
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": 0.05538461538461541,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.08966244997675539,
+                  "n": 3
+                },
+                "Politics": {
+                  "mean_return": 0.01010101010101011,
+                  "n": 1
+                },
+                "Sports": {
+                  "mean_return": 0.0559965721707962,
+                  "n": 9
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9446153846153845,
+              "mean_net_per_contract": 0.05538461538461541,
+              "mean_return": 0.06023519304372631,
+              "mean_return_ci95": [
+                0.03975776271554988,
+                0.08324568079001324
+              ],
+              "mean_return_ci_bonferroni_lower": 0.032253779137191026,
+              "n": 13,
+              "net_pnl_per_contract_total": 0.7200000000000003,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.7719046276458016,
+                0.9999999999999999
+              ],
+              "wins": 13
+            },
+            "test_half_means": [
+              0.07028421936146113,
+              0.05162174191423933
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.06571428571428574,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.0678059626401805,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.07265692056251584,
+                  "n": 11
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9342857142857142,
+              "mean_net_per_contract": 0.06571428571428574,
+              "mean_return": 0.07161742957915827,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 14,
+              "net_pnl_per_contract_total": 0.9200000000000004,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.7846891972623643,
+                1.0
+              ],
+              "wins": 14
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": 0.08833333333333336,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.11902975743935988,
+                  "n": 2
+                },
+                "Sports": {
+                  "mean_return": 0.08727770361263842,
+                  "n": 4
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9116666666666666,
+              "mean_net_per_contract": 0.08833333333333336,
+              "mean_return": 0.09786172155487892,
+              "mean_return_ci95": [
+                0.07539452083034792,
+                0.1250034730904949
+              ],
+              "mean_return_ci_bonferroni_lower": 0.0676427972241288,
+              "n": 6,
+              "net_pnl_per_contract_total": 0.5300000000000001,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.6096657120978346,
+                1.0
+              ],
+              "wins": 6
+            },
+            "test_half_means": [
+              0.09509367573883704,
+              0.10062976737092079
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.0763636363636364,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.0678059626401805,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.08956632679605639,
+                  "n": 8
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9236363636363635,
+              "mean_net_per_contract": 0.0763636363636364,
+              "mean_return": 0.08363168202627205,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 11,
+              "net_pnl_per_contract_total": 0.8400000000000003,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.7411670330319684,
+                1.0
+              ],
+              "wins": 11
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": 0.08833333333333336,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.11902975743935988,
+                  "n": 2
+                },
+                "Sports": {
+                  "mean_return": 0.08727770361263842,
+                  "n": 4
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9116666666666666,
+              "mean_net_per_contract": 0.08833333333333336,
+              "mean_return": 0.09786172155487892,
+              "mean_return_ci95": [
+                0.07539452083034792,
+                0.1250034730904949
+              ],
+              "mean_return_ci_bonferroni_lower": 0.0676427972241288,
+              "n": 6,
+              "net_pnl_per_contract_total": 0.5300000000000001,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.6096657120978346,
+                1.0
+              ],
+              "wins": 6
+            },
+            "test_half_means": [
+              0.09509367573883704,
+              0.10062976737092079
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.0763636363636364,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 0.0678059626401805,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.08956632679605639,
+                  "n": 8
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": 0.0,
+              "mean_cost": 0.9236363636363635,
+              "mean_net_per_contract": 0.0763636363636364,
+              "mean_return": 0.08363168202627205,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 11,
+              "net_pnl_per_contract_total": 0.8400000000000003,
+              "win_rate": 1.0,
+              "win_rate_ci95": [
+                0.7411670330319684,
+                1.0
+              ],
+              "wins": 11
+            }
+          }
+        },
+        "S2_favorite_follow": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": -0.92,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.92,
+              "mean_cost": 0.92,
+              "mean_net_per_contract": -0.92,
+              "mean_return": -1.0,
+              "mean_return_ci95": [
+                -1.0,
+                -1.0
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 1,
+              "net_pnl_per_contract_total": -0.92,
+              "win_rate": 0.0,
+              "win_rate_ci95": [
+                0.0,
+                0.7934506856227626
+              ],
+              "wins": 0
+            },
+            "test_half_means": [
+              null,
+              -1.0
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.538,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.047838490234803584,
+                  "n": 2
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -2.78,
+              "mean_cost": 0.938,
+              "mean_net_per_contract": -0.538,
+              "mean_return": -0.5808646039060786,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 5,
+              "net_pnl_per_contract_total": -2.69,
+              "win_rate": 0.4,
+              "win_rate_ci95": [
+                0.11762077423264783,
+                0.769275718723987
+              ],
+              "wins": 2
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": -0.92,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.92,
+              "mean_cost": 0.92,
+              "mean_net_per_contract": -0.92,
+              "mean_return": -1.0,
+              "mean_return_ci95": [
+                -1.0,
+                -1.0
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 1,
+              "net_pnl_per_contract_total": -0.92,
+              "win_rate": 0.0,
+              "win_rate_ci95": [
+                0.0,
+                0.7934506856227626
+              ],
+              "wins": 0
+            },
+            "test_half_means": [
+              null,
+              -1.0
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.6775,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.07526881720430102,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -2.78,
+              "mean_cost": 0.9275,
+              "mean_net_per_contract": -0.6775,
+              "mean_return": -0.7311827956989247,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 4,
+              "net_pnl_per_contract_total": -2.71,
+              "win_rate": 0.25,
+              "win_rate_ci95": [
+                0.04558726080970055,
+                0.6993581574175981
+              ],
+              "wins": 1
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": -0.92,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.92,
+              "mean_cost": 0.92,
+              "mean_net_per_contract": -0.92,
+              "mean_return": -1.0,
+              "mean_return_ci95": [
+                -1.0,
+                -1.0
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 1,
+              "net_pnl_per_contract_total": -0.92,
+              "win_rate": 0.0,
+              "win_rate_ci95": [
+                0.0,
+                0.7934506856227626
+              ],
+              "wins": 0
+            },
+            "test_half_means": [
+              null,
+              -1.0
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.6775,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 3
+                },
+                "Sports": {
+                  "mean_return": 0.07526881720430102,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -2.78,
+              "mean_cost": 0.9275,
+              "mean_net_per_contract": -0.6775,
+              "mean_return": -0.7311827956989247,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 4,
+              "net_pnl_per_contract_total": -2.71,
+              "win_rate": 0.25,
+              "win_rate_ci95": [
+                0.04558726080970055,
+                0.6993581574175981
+              ],
+              "wins": 1
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": -0.92,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.92,
+              "mean_cost": 0.92,
+              "mean_net_per_contract": -0.92,
+              "mean_return": -1.0,
+              "mean_return_ci95": [
+                -1.0,
+                -1.0
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 1,
+              "net_pnl_per_contract_total": -0.92,
+              "win_rate": 0.0,
+              "win_rate_ci95": [
+                0.0,
+                0.7934506856227626
+              ],
+              "wins": 0
+            },
+            "test_half_means": [
+              null,
+              -1.0
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.5833333333333334,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 2
+                },
+                "Sports": {
+                  "mean_return": 0.07526881720430102,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -1.8199999999999998,
+              "mean_cost": 0.9166666666666666,
+              "mean_net_per_contract": -0.5833333333333334,
+              "mean_return": -0.6415770609318997,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 3,
+              "net_pnl_per_contract_total": -1.75,
+              "win_rate": 0.3333333333333333,
+              "win_rate_ci95": [
+                0.06149194472039621,
+                0.7923403991979522
+              ],
+              "wins": 1
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": -0.92,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.92,
+              "mean_cost": 0.92,
+              "mean_net_per_contract": -0.92,
+              "mean_return": -1.0,
+              "mean_return_ci95": [
+                -1.0,
+                -1.0
+              ],
+              "mean_return_ci_bonferroni_lower": -1.0,
+              "n": 1,
+              "net_pnl_per_contract_total": -0.92,
+              "win_rate": 0.0,
+              "win_rate_ci95": [
+                0.0,
+                0.7934506856227626
+              ],
+              "wins": 0
+            },
+            "test_half_means": [
+              null,
+              -1.0
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.5833333333333334,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": -1.0,
+                  "n": 2
+                },
+                "Sports": {
+                  "mean_return": 0.07526881720430102,
+                  "n": 1
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -1.8199999999999998,
+              "mean_cost": 0.9166666666666666,
+              "mean_net_per_contract": -0.5833333333333334,
+              "mean_return": -0.6415770609318997,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 3,
+              "net_pnl_per_contract_total": -1.75,
+              "win_rate": 0.3333333333333333,
+              "win_rate_ci95": [
+                0.06149194472039621,
+                0.7923403991979522
+              ],
+              "wins": 1
+            }
+          }
+        },
+        "S3_calibration_gap": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": 0.23700000000000002,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 18.26927675972715,
+                  "n": 8
+                },
+                "Sports": {
+                  "mean_return": -0.20785857736055105,
+                  "n": 12
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.9600000000000001,
+              "mean_cost": 0.563,
+              "mean_net_per_contract": 0.23700000000000002,
+              "mean_return": 7.182995557474529,
+              "mean_return_ci95": [
+                0.7612454767734746,
+                14.494746802436145
+              ],
+              "mean_return_ci_bonferroni_lower": -0.06790340810350355,
+              "n": 20,
+              "net_pnl_per_contract_total": 4.74,
+              "win_rate": 0.8,
+              "win_rate_ci95": [
+                0.5839825677481064,
+                0.919342337420202
+              ],
+              "wins": 16
+            },
+            "test_half_means": [
+              -0.18100924020108233,
+              14.547000355150141
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.3120588235294118,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 15.69902150541319,
+                  "n": 15
+                },
+                "Sports": {
+                  "mean_return": -0.19049653834673086,
+                  "n": 19
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -1.4299999999999997,
+              "mean_cost": 0.48205882352941165,
+              "mean_net_per_contract": 0.3120588235294118,
+              "mean_return": 6.819584951547349,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 34,
+              "net_pnl_per_contract_total": 10.610000000000001,
+              "win_rate": 0.7941176470588235,
+              "win_rate_ci95": [
+                0.632016119488364,
+                0.8965047310096808
+              ],
+              "wins": 27
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": 0.37500000000000006,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 18.26927675972715,
+                  "n": 8
+                },
+                "Sports": {
+                  "mean_return": -0.2013959219155755,
+                  "n": 6
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.85,
+              "mean_cost": 0.4821428571428571,
+              "mean_net_per_contract": 0.37500000000000006,
+              "mean_return": 10.353274181880266,
+              "mean_return_ci95": [
+                1.825138507779412,
+                20.706078965229064
+              ],
+              "mean_return_ci_bonferroni_lower": 0.11863135123071296,
+              "n": 14,
+              "net_pnl_per_contract_total": 5.250000000000001,
+              "win_rate": 0.8571428571428571,
+              "win_rate_ci95": [
+                0.6005862050302965,
+                0.9599060787285351
+              ],
+              "wins": 12
+            },
+            "test_half_means": [
+              8.575138642311044,
+              12.13140972144949
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.34931034482758616,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 15.69902150541319,
+                  "n": 15
+                },
+                "Sports": {
+                  "mean_return": -0.2499926472710619,
+                  "n": 14
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -1.8900000000000006,
+              "mean_cost": 0.4437931034482759,
+              "mean_net_per_contract": 0.34931034482758616,
+              "mean_return": 7.999497431703549,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 29,
+              "net_pnl_per_contract_total": 10.129999999999999,
+              "win_rate": 0.7931034482758621,
+              "win_rate_ci95": [
+                0.6160990959613211,
+                0.9015392980215897
+              ],
+              "wins": 23
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": 0.37500000000000006,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 18.26927675972715,
+                  "n": 8
+                },
+                "Sports": {
+                  "mean_return": -0.2013959219155755,
+                  "n": 6
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.85,
+              "mean_cost": 0.4821428571428571,
+              "mean_net_per_contract": 0.37500000000000006,
+              "mean_return": 10.353274181880266,
+              "mean_return_ci95": [
+                1.825138507779412,
+                20.706078965229064
+              ],
+              "mean_return_ci_bonferroni_lower": 0.11863135123071296,
+              "n": 14,
+              "net_pnl_per_contract_total": 5.250000000000001,
+              "win_rate": 0.8571428571428571,
+              "win_rate_ci95": [
+                0.6005862050302965,
+                0.9599060787285351
+              ],
+              "wins": 12
+            },
+            "test_half_means": [
+              8.575138642311044,
+              12.13140972144949
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.34931034482758616,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 15.69902150541319,
+                  "n": 15
+                },
+                "Sports": {
+                  "mean_return": -0.2499926472710619,
+                  "n": 14
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -1.8900000000000006,
+              "mean_cost": 0.4437931034482759,
+              "mean_net_per_contract": 0.34931034482758616,
+              "mean_return": 7.999497431703549,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 29,
+              "net_pnl_per_contract_total": 10.129999999999999,
+              "win_rate": 0.7931034482758621,
+              "win_rate_ci95": [
+                0.6160990959613211,
+                0.9015392980215897
+              ],
+              "wins": 23
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": 0.2109090909090909,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 3.1641761488967965,
+                  "n": 5
+                },
+                "Sports": {
+                  "mean_return": -0.2013959219155755,
+                  "n": 6
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.85,
+              "mean_cost": 0.6072727272727273,
+              "mean_net_per_contract": 0.2109090909090909,
+              "mean_return": 1.3284095648173206,
+              "mean_return_ci95": [
+                -0.04541639279078455,
+                3.4064233130036516
+              ],
+              "mean_return_ci_bonferroni_lower": -0.41780989478357905,
+              "n": 11,
+              "net_pnl_per_contract_total": 2.32,
+              "win_rate": 0.8181818181818182,
+              "win_rate_ci95": [
+                0.523019438039156,
+                0.9486323102539149
+              ],
+              "wins": 9
+            },
+            "test_half_means": [
+              1.9173892211866899,
+              0.8375931845095129
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.2608333333333333,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 5.104726295260426,
+                  "n": 11
+                },
+                "Sports": {
+                  "mean_return": -0.1922997739842206,
+                  "n": 13
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -1.8899999999999997,
+              "mean_cost": 0.5308333333333334,
+              "mean_net_per_contract": 0.2608333333333333,
+              "mean_return": 2.235503841086243,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 24,
+              "net_pnl_per_contract_total": 6.26,
+              "win_rate": 0.7916666666666666,
+              "win_rate_ci95": [
+                0.5952954674681133,
+                0.9075517464714814
+              ],
+              "wins": 19
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": 0.2109090909090909,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 3.1641761488967965,
+                  "n": 5
+                },
+                "Sports": {
+                  "mean_return": -0.2013959219155755,
+                  "n": 6
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -0.85,
+              "mean_cost": 0.6072727272727273,
+              "mean_net_per_contract": 0.2109090909090909,
+              "mean_return": 1.3284095648173206,
+              "mean_return_ci95": [
+                -0.04541639279078455,
+                3.4064233130036516
+              ],
+              "mean_return_ci_bonferroni_lower": -0.41780989478357905,
+              "n": 11,
+              "net_pnl_per_contract_total": 2.32,
+              "win_rate": 0.8181818181818182,
+              "win_rate_ci95": [
+                0.523019438039156,
+                0.9486323102539149
+              ],
+              "wins": 9
+            },
+            "test_half_means": [
+              1.9173892211866899,
+              0.8375931845095129
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.2608333333333333,
+              "by_category": {
+                "Crypto": {
+                  "mean_return": 5.104726295260426,
+                  "n": 11
+                },
+                "Sports": {
+                  "mean_return": -0.1922997739842206,
+                  "n": 13
+                }
+              },
+              "horizon_min": 15,
+              "max_drawdown_per_contract": -1.8899999999999997,
+              "mean_cost": 0.5308333333333334,
+              "mean_net_per_contract": 0.2608333333333333,
+              "mean_return": 2.235503841086243,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 24,
+              "net_pnl_per_contract_total": 6.26,
+              "win_rate": 0.7916666666666666,
+              "win_rate_ci95": [
+                0.5952954674681133,
+                0.9075517464714814
+              ],
+              "wins": 19
+            }
+          }
+        }
+      },
+      "test_n": 46,
+      "test_period": [
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      "train_n": 68,
+      "train_period": [
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      "universe_n": 114
+    },
+    "60": {
+      "calibration_all": {
+        "bins": [
+          {
+            "bin": "[0.0,0.1)",
+            "flag": null,
+            "mean_mid": 0.04366834170854272,
+            "n": 199,
+            "yes_rate": 0.03015075376884422,
+            "yes_rate_ci95": [
+              0.013890126214792575,
+              0.06420761037611564
+            ]
+          },
+          {
+            "bin": "[0.1,0.2)",
+            "flag": null,
+            "mean_mid": 0.1433673469387755,
+            "n": 98,
+            "yes_rate": 0.1326530612244898,
+            "yes_rate_ci95": [
+              0.07918986679217618,
+              0.21382890146048714
+            ]
+          },
+          {
+            "bin": "[0.2,0.3)",
+            "flag": null,
+            "mean_mid": 0.24675925925925923,
+            "n": 54,
+            "yes_rate": 0.2962962962962963,
+            "yes_rate_ci95": [
+              0.19137425132179783,
+              0.4282757290115303
+            ]
+          },
+          {
+            "bin": "[0.3,0.4)",
+            "flag": null,
+            "mean_mid": 0.34927083333333336,
+            "n": 48,
+            "yes_rate": 0.2916666666666667,
+            "yes_rate_ci95": [
+              0.18241578926516536,
+              0.431792598095717
+            ]
+          },
+          {
+            "bin": "[0.4,0.5)",
+            "flag": null,
+            "mean_mid": 0.4485714285714285,
+            "n": 28,
+            "yes_rate": 0.35714285714285715,
+            "yes_rate_ci95": [
+              0.2070582950773768,
+              0.5416969348557219
+            ]
+          },
+          {
+            "bin": "[0.5,0.6)",
+            "flag": null,
+            "mean_mid": 0.5458333333333333,
+            "n": 42,
+            "yes_rate": 0.5,
+            "yes_rate_ci95": [
+              0.3552598959637448,
+              0.6447401040362553
+            ]
+          },
+          {
+            "bin": "[0.6,0.7)",
+            "flag": null,
+            "mean_mid": 0.6498148148148148,
+            "n": 27,
+            "yes_rate": 0.48148148148148145,
+            "yes_rate_ci95": [
+              0.3074322697621846,
+              0.6601438424504771
+            ]
+          },
+          {
+            "bin": "[0.7,0.8)",
+            "flag": null,
+            "mean_mid": 0.7548275862068966,
+            "n": 29,
+            "yes_rate": 0.7241379310344828,
+            "yes_rate_ci95": [
+              0.5428286758313405,
+              0.8530124489791204
+            ]
+          },
+          {
+            "bin": "[0.8,0.9)",
+            "flag": null,
+            "mean_mid": 0.8520967741935483,
+            "n": 31,
+            "yes_rate": 0.8064516129032258,
+            "yes_rate_ci95": [
+              0.6371974218820453,
+              0.908129916384139
+            ]
+          },
+          {
+            "bin": "[0.9,1.0)",
+            "flag": null,
+            "mean_mid": 0.9502083333333334,
+            "n": 48,
+            "yes_rate": 0.8958333333333334,
+            "yes_rate_ci95": [
+              0.7783257830561368,
+              0.9546782809581869
+            ]
+          }
+        ],
+        "brier_entry_mid": 0.1285220612582783,
+        "brier_naive_0p5": 0.25,
+        "longshot_band": {
+          "hi": 0.15,
+          "lo": 0.03,
+          "mean_mid": 0.07555276381909544,
+          "n": 199,
+          "yes_rate": 0.05025125628140704,
+          "yes_rate_ci95": [
+            0.027521394363559718,
+            0.09001601125019734
+          ]
+        },
+        "n": 604
+      },
+      "calibration_train_bins": {
+        "counts": [
+          107,
+          61,
+          31,
+          28,
+          14,
+          26,
+          17,
+          21,
+          23,
+          34
+        ],
+        "q": [
+          0.028037383177570093,
+          0.11475409836065574,
+          0.3225806451612903,
+          0.3220338983050847,
+          0.38095238095238093,
+          0.575,
+          0.6046511627906976,
+          0.7631578947368421,
+          0.8863636363636364,
+          0.8823529411764706
+        ]
+      },
+      "exclusions": {
+        "entry:no_candle_before_horizon": 3,
+        "entry:not_two_sided_at_entry": 2062,
+        "market_life_under_2x_horizon": 331
+      },
+      "sweep": {
+        "S0_always_yes_control": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": -0.09520661157024794,
+              "by_category": {
+                "Politics": {
+                  "mean_return": -1.0,
+                  "n": 2
+                },
+                "Sports": {
+                  "mean_return": -0.22306059675306977,
+                  "n": 240
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -23.840000000000003,
+              "mean_cost": 0.3059504132231404,
+              "mean_net_per_contract": -0.09520661157024794,
+              "mean_return": -0.2294815835567634,
+              "mean_return_ci95": [
+                -0.5565314825401391,
+                0.18982133164724826
+              ],
+              "mean_return_ci_bonferroni_lower": -0.6378790927398739,
+              "n": 242,
+              "net_pnl_per_contract_total": -23.040000000000003,
+              "win_rate": 0.21074380165289255,
+              "win_rate_ci95": [
+                0.16408284718823982,
+                0.26644445007243167
+              ],
+              "wins": 51
+            },
+            "test_half_means": [
+              -0.47703095837902537,
+              0.018067791265498585
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.011325966850828734,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.19510898863792422,
+                  "n": 362
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -11.580000000000002,
+              "mean_cost": 0.3732044198895029,
+              "mean_net_per_contract": -0.011325966850828734,
+              "mean_return": -0.19510898863792422,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 362,
+              "net_pnl_per_contract_total": -4.100000000000001,
+              "win_rate": 0.36187845303867405,
+              "win_rate_ci95": [
+                0.31406553409117205,
+                0.4125920177282571
+              ],
+              "wins": 131
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": -0.07441441441441443,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.19494770432823746,
+                  "n": 222
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -17.320000000000004,
+              "mean_cost": 0.2906306306306306,
+              "mean_net_per_contract": -0.07441441441441443,
+              "mean_return": -0.19494770432823746,
+              "mean_return_ci95": [
+                -0.5398848798433533,
+                0.2249762518494656
+              ],
+              "mean_return_ci_bonferroni_lower": -0.6853613490311995,
+              "n": 222,
+              "net_pnl_per_contract_total": -16.520000000000003,
+              "win_rate": 0.21621621621621623,
+              "win_rate_ci95": [
+                0.16713729623246,
+                0.27494919816962776
+              ],
+              "wins": 48
+            },
+            "test_half_means": [
+              -0.49968101895490136,
+              0.10978561029842639
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.014380664652567966,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.24340947765470922,
+                  "n": 331
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -11.079999999999998,
+              "mean_cost": 0.36483383685800613,
+              "mean_net_per_contract": -0.014380664652567966,
+              "mean_return": -0.24340947765470922,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 331,
+              "net_pnl_per_contract_total": -4.759999999999997,
+              "win_rate": 0.3504531722054381,
+              "win_rate_ci95": [
+                0.3010367799349949,
+                0.4033009076719213
+              ],
+              "wins": 116
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": -0.07441441441441443,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.19494770432823746,
+                  "n": 222
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -17.320000000000004,
+              "mean_cost": 0.2906306306306306,
+              "mean_net_per_contract": -0.07441441441441443,
+              "mean_return": -0.19494770432823746,
+              "mean_return_ci95": [
+                -0.5398848798433533,
+                0.2249762518494656
+              ],
+              "mean_return_ci_bonferroni_lower": -0.6853613490311995,
+              "n": 222,
+              "net_pnl_per_contract_total": -16.520000000000003,
+              "win_rate": 0.21621621621621623,
+              "win_rate_ci95": [
+                0.16713729623246,
+                0.27494919816962776
+              ],
+              "wins": 48
+            },
+            "test_half_means": [
+              -0.49968101895490136,
+              0.10978561029842639
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.014380664652567966,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.24340947765470922,
+                  "n": 331
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -11.079999999999998,
+              "mean_cost": 0.36483383685800613,
+              "mean_net_per_contract": -0.014380664652567966,
+              "mean_return": -0.24340947765470922,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 331,
+              "net_pnl_per_contract_total": -4.759999999999997,
+              "win_rate": 0.3504531722054381,
+              "win_rate_ci95": [
+                0.3010367799349949,
+                0.4033009076719213
+              ],
+              "wins": 116
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": -0.09982857142857156,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.35883812880554133,
+                  "n": 175
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -18.270000000000024,
+              "mean_cost": 0.3169714285714285,
+              "mean_net_per_contract": -0.09982857142857156,
+              "mean_return": -0.35883812880554133,
+              "mean_return_ci95": [
+                -0.576730540790352,
+                -0.10641198513102325
+              ],
+              "mean_return_ci_bonferroni_lower": -0.6934766683674115,
+              "n": 175,
+              "net_pnl_per_contract_total": -17.470000000000024,
+              "win_rate": 0.21714285714285714,
+              "win_rate_ci95": [
+                0.16248728307291158,
+                0.2839497978320418
+              ],
+              "wins": 38
+            },
+            "test_half_means": [
+              -0.4438921162725309,
+              -0.2747506639234041
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.006283524904214552,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.22693774828425478,
+                  "n": 261
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -8.05,
+              "mean_cost": 0.38942528735632176,
+              "mean_net_per_contract": -0.006283524904214552,
+              "mean_return": -0.22693774828425478,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 261,
+              "net_pnl_per_contract_total": -1.639999999999998,
+              "win_rate": 0.3831417624521073,
+              "win_rate_ci95": [
+                0.32626214640038814,
+                0.44341137725551766
+              ],
+              "wins": 100
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": -0.10234939759036159,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.402071262037167,
+                  "n": 166
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -17.790000000000024,
+              "mean_cost": 0.3071686746987952,
+              "mean_net_per_contract": -0.10234939759036159,
+              "mean_return": -0.402071262037167,
+              "mean_return_ci95": [
+                -0.6297168063631944,
+                -0.14183619105724696
+              ],
+              "mean_return_ci_bonferroni_lower": -0.7124485793388995,
+              "n": 166,
+              "net_pnl_per_contract_total": -16.990000000000023,
+              "win_rate": 0.20481927710843373,
+              "win_rate_ci95": [
+                0.15043571529766897,
+                0.2725555809354784
+              ],
+              "wins": 34
+            },
+            "test_half_means": [
+              -0.41709173633385765,
+              -0.3870507877404764
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.006692607003891053,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.2392247171291459,
+                  "n": 257
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -8.470000000000002,
+              "mean_cost": 0.3919066147859921,
+              "mean_net_per_contract": -0.006692607003891053,
+              "mean_return": -0.2392247171291459,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 257,
+              "net_pnl_per_contract_total": -1.7200000000000006,
+              "win_rate": 0.3852140077821012,
+              "win_rate_ci95": [
+                0.32782309959364,
+                0.44598586364882764
+              ],
+              "wins": 99
+            }
+          }
+        },
+        "S1_longshot_fade": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": 0.017500000000000026,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.019345638285058527,
+                  "n": 92
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -2.79,
+              "mean_cost": 0.9390217391304353,
+              "mean_net_per_contract": 0.017500000000000026,
+              "mean_return": 0.019345638285058527,
+              "mean_return_ci95": [
+                -0.02983879815531718,
+                0.05882353264438825
+              ],
+              "mean_return_ci_bonferroni_lower": -0.0736189265288552,
+              "n": 92,
+              "net_pnl_per_contract_total": 1.6100000000000023,
+              "win_rate": 0.9565217391304348,
+              "win_rate_ci95": [
+                0.8934831434470112,
+                0.9829642837269863
+              ],
+              "wins": 88
+            },
+            "test_half_means": [
+              0.04105803106582006,
+              -0.0023667544957030086
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.012616822429906558,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.014713865731657637,
+                  "n": 107
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.7599999999999993,
+              "mean_cost": 0.9313084112149527,
+              "mean_net_per_contract": 0.012616822429906558,
+              "mean_return": 0.014713865731657637,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 107,
+              "net_pnl_per_contract_total": 1.3500000000000016,
+              "win_rate": 0.9439252336448598,
+              "win_rate_ci95": [
+                0.8830303848234273,
+                0.9740496374963752
+              ],
+              "wins": 101
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": 0.017674418604651177,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.01962356982620543,
+                  "n": 86
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -2.79,
+              "mean_cost": 0.9358139534883723,
+              "mean_net_per_contract": 0.017674418604651177,
+              "mean_return": 0.01962356982620543,
+              "mean_return_ci95": [
+                -0.03361038250115527,
+                0.061141064227876865
+              ],
+              "mean_return_ci_bonferroni_lower": -0.06285647027260015,
+              "n": 86,
+              "net_pnl_per_contract_total": 1.5200000000000011,
+              "win_rate": 0.9534883720930233,
+              "win_rate_ci95": [
+                0.8864300218628802,
+                0.9817660317616792
+              ],
+              "wins": 82
+            },
+            "test_half_means": [
+              0.042483738189745004,
+              -0.00323659853733415
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.040515463917525786,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.04344762490017212,
+                  "n": 97
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.41,
+              "mean_cost": 0.9285567010309271,
+              "mean_net_per_contract": 0.040515463917525786,
+              "mean_return": 0.04344762490017212,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 97,
+              "net_pnl_per_contract_total": 3.9300000000000015,
+              "win_rate": 0.9690721649484536,
+              "win_rate_ci95": [
+                0.9129799648468901,
+                0.9894266550514474
+              ],
+              "wins": 94
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": 0.017674418604651177,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.01962356982620543,
+                  "n": 86
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -2.79,
+              "mean_cost": 0.9358139534883723,
+              "mean_net_per_contract": 0.017674418604651177,
+              "mean_return": 0.01962356982620543,
+              "mean_return_ci95": [
+                -0.03361038250115527,
+                0.061141064227876865
+              ],
+              "mean_return_ci_bonferroni_lower": -0.06285647027260015,
+              "n": 86,
+              "net_pnl_per_contract_total": 1.5200000000000011,
+              "win_rate": 0.9534883720930233,
+              "win_rate_ci95": [
+                0.8864300218628802,
+                0.9817660317616792
+              ],
+              "wins": 82
+            },
+            "test_half_means": [
+              0.042483738189745004,
+              -0.00323659853733415
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.040515463917525786,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.04344762490017212,
+                  "n": 97
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.41,
+              "mean_cost": 0.9285567010309271,
+              "mean_net_per_contract": 0.040515463917525786,
+              "mean_return": 0.04344762490017212,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 97,
+              "net_pnl_per_contract_total": 3.9300000000000015,
+              "win_rate": 0.9690721649484536,
+              "win_rate_ci95": [
+                0.9129799648468901,
+                0.9894266550514474
+              ],
+              "wins": 94
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": 0.030961538461538478,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.03422901858193301,
+                  "n": 52
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.8199999999999998,
+              "mean_cost": 0.911346153846154,
+              "mean_net_per_contract": 0.030961538461538478,
+              "mean_return": 0.03422901858193301,
+              "mean_return_ci95": [
+                -0.048525016365872725,
+                0.09772975323362651
+              ],
+              "mean_return_ci_bonferroni_lower": -0.09355724706025373,
+              "n": 52,
+              "net_pnl_per_contract_total": 1.6100000000000008,
+              "win_rate": 0.9423076923076923,
+              "win_rate_ci95": [
+                0.8435748863103923,
+                0.9801858278877295
+              ],
+              "wins": 49
+            },
+            "test_half_means": [
+              0.053209675598555196,
+              0.015248361565310816
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.04597014925373135,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.049819023954256136,
+                  "n": 67
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.44,
+              "mean_cost": 0.9092537313432834,
+              "mean_net_per_contract": 0.04597014925373135,
+              "mean_return": 0.049819023954256136,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 67,
+              "net_pnl_per_contract_total": 3.0800000000000005,
+              "win_rate": 0.9552238805970149,
+              "win_rate_ci95": [
+                0.8764216691090624,
+                0.9846560248779613
+              ],
+              "wins": 64
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": 0.030961538461538478,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.03422901858193301,
+                  "n": 52
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.8199999999999998,
+              "mean_cost": 0.911346153846154,
+              "mean_net_per_contract": 0.030961538461538478,
+              "mean_return": 0.03422901858193301,
+              "mean_return_ci95": [
+                -0.048525016365872725,
+                0.09772975323362651
+              ],
+              "mean_return_ci_bonferroni_lower": -0.09355724706025373,
+              "n": 52,
+              "net_pnl_per_contract_total": 1.6100000000000008,
+              "win_rate": 0.9423076923076923,
+              "win_rate_ci95": [
+                0.8435748863103923,
+                0.9801858278877295
+              ],
+              "wins": 49
+            },
+            "test_half_means": [
+              0.053209675598555196,
+              0.015248361565310816
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.04597014925373135,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.049819023954256136,
+                  "n": 67
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.44,
+              "mean_cost": 0.9092537313432834,
+              "mean_net_per_contract": 0.04597014925373135,
+              "mean_return": 0.049819023954256136,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 67,
+              "net_pnl_per_contract_total": 3.0800000000000005,
+              "win_rate": 0.9552238805970149,
+              "win_rate_ci95": [
+                0.8764216691090624,
+                0.9846560248779613
+              ],
+              "wins": 64
+            }
+          }
+        },
+        "S2_favorite_follow": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": -0.0021428571428571447,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.002318664392733784,
+                  "n": 14
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -0.91,
+              "mean_cost": 0.9307142857142858,
+              "mean_net_per_contract": -0.0021428571428571447,
+              "mean_return": -0.002318664392733784,
+              "mean_return_ci95": [
+                -0.16658287116164308,
+                0.0918824797030275
+              ],
+              "mean_return_ci_bonferroni_lower": -0.3150667591500228,
+              "n": 14,
+              "net_pnl_per_contract_total": -0.030000000000000027,
+              "win_rate": 0.9285714285714286,
+              "win_rate_ci95": [
+                0.6853129557584889,
+                0.9872777847521093
+              ],
+              "wins": 13
+            },
+            "test_half_means": [
+              -0.08144953640116268,
+              0.0768122076156951
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.03131578947368421,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.03137427858762129,
+                  "n": 38
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -3.7299999999999995,
+              "mean_cost": 0.9260526315789473,
+              "mean_net_per_contract": -0.03131578947368421,
+              "mean_return": -0.03137427858762129,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 38,
+              "net_pnl_per_contract_total": -1.19,
+              "win_rate": 0.8947368421052632,
+              "win_rate_ci95": [
+                0.7586947827711269,
+                0.9582974265244647
+              ],
+              "wins": 34
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": -0.0030769230769230795,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.003274023969175622,
+                  "n": 13
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -0.91,
+              "mean_cost": 0.9261538461538462,
+              "mean_net_per_contract": -0.0030769230769230795,
+              "mean_return": -0.003274023969175622,
+              "mean_return_ci95": [
+                -0.1799912889927999,
+                0.09754812692054025
+              ],
+              "mean_return_ci_bonferroni_lower": -0.3309106144262628,
+              "n": 13,
+              "net_pnl_per_contract_total": -0.040000000000000036,
+              "win_rate": 0.9230769230769231,
+              "win_rate_ci95": [
+                0.6668604907890041,
+                0.9862895787574435
+              ],
+              "wins": 12
+            },
+            "test_half_means": [
+              -0.10196890357913424,
+              0.08132158712507462
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.03911764705882354,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.03940197775196745,
+                  "n": 34
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -3.7300000000000004,
+              "mean_cost": 0.9214705882352942,
+              "mean_net_per_contract": -0.03911764705882354,
+              "mean_return": -0.03940197775196745,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 34,
+              "net_pnl_per_contract_total": -1.3300000000000005,
+              "win_rate": 0.8823529411764706,
+              "win_rate_ci95": [
+                0.7337915722962817,
+                0.9532855333511766
+              ],
+              "wins": 30
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": -0.0030769230769230795,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.003274023969175622,
+                  "n": 13
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -0.91,
+              "mean_cost": 0.9261538461538462,
+              "mean_net_per_contract": -0.0030769230769230795,
+              "mean_return": -0.003274023969175622,
+              "mean_return_ci95": [
+                -0.1799912889927999,
+                0.09754812692054025
+              ],
+              "mean_return_ci_bonferroni_lower": -0.3309106144262628,
+              "n": 13,
+              "net_pnl_per_contract_total": -0.040000000000000036,
+              "win_rate": 0.9230769230769231,
+              "win_rate_ci95": [
+                0.6668604907890041,
+                0.9862895787574435
+              ],
+              "wins": 12
+            },
+            "test_half_means": [
+              -0.10196890357913424,
+              0.08132158712507462
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.03911764705882354,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.03940197775196745,
+                  "n": 34
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -3.7300000000000004,
+              "mean_cost": 0.9214705882352942,
+              "mean_net_per_contract": -0.03911764705882354,
+              "mean_return": -0.03940197775196745,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 34,
+              "net_pnl_per_contract_total": -1.3300000000000005,
+              "win_rate": 0.8823529411764706,
+              "win_rate_ci95": [
+                0.7337915722962817,
+                0.9532855333511766
+              ],
+              "wins": 30
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": -0.017777777777777795,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.018499201292705422,
+                  "n": 9
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -0.91,
+              "mean_cost": 0.9066666666666667,
+              "mean_net_per_contract": -0.017777777777777795,
+              "mean_return": -0.018499201292705422,
+              "mean_return_ci95": [
+                -0.2723280705087674,
+                0.11745432731933264
+              ],
+              "mean_return_ci_bonferroni_lower": -0.514135848188829,
+              "n": 9,
+              "net_pnl_per_contract_total": -0.16000000000000014,
+              "win_rate": 0.8888888888888888,
+              "win_rate_ci95": [
+                0.5650002944233439,
+                0.9801091123614551
+              ],
+              "wins": 8
+            },
+            "test_half_means": [
+              -0.1657873549479145,
+              0.09933132163146183
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.015769230769230754,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.017830330571190354,
+                  "n": 26
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.8,
+              "mean_cost": 0.9073076923076921,
+              "mean_net_per_contract": 0.015769230769230754,
+              "mean_return": 0.017830330571190354,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 26,
+              "net_pnl_per_contract_total": 0.4099999999999996,
+              "win_rate": 0.9230769230769231,
+              "win_rate_ci95": [
+                0.7585844622837095,
+                0.9786449115277238
+              ],
+              "wins": 24
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": -0.017777777777777795,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.018499201292705422,
+                  "n": 9
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -0.91,
+              "mean_cost": 0.9066666666666667,
+              "mean_net_per_contract": -0.017777777777777795,
+              "mean_return": -0.018499201292705422,
+              "mean_return_ci95": [
+                -0.2723280705087674,
+                0.11745432731933264
+              ],
+              "mean_return_ci_bonferroni_lower": -0.514135848188829,
+              "n": 9,
+              "net_pnl_per_contract_total": -0.16000000000000014,
+              "win_rate": 0.8888888888888888,
+              "win_rate_ci95": [
+                0.5650002944233439,
+                0.9801091123614551
+              ],
+              "wins": 8
+            },
+            "test_half_means": [
+              -0.1657873549479145,
+              0.09933132163146183
+            ],
+            "train": {
+              "break_even_fee_per_contract": 0.015769230769230754,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.017830330571190354,
+                  "n": 26
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.8,
+              "mean_cost": 0.9073076923076921,
+              "mean_net_per_contract": 0.015769230769230754,
+              "mean_return": 0.017830330571190354,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 26,
+              "net_pnl_per_contract_total": 0.4099999999999996,
+              "win_rate": 0.9230769230769231,
+              "win_rate_ci95": [
+                0.7585844622837095,
+                0.9786449115277238
+              ],
+              "wins": 24
+            }
+          }
+        },
+        "S3_calibration_gap": {
+          "0": {
+            "test": {
+              "break_even_fee_per_contract": 0.010645161290322568,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.04362567444785741,
+                  "n": 62
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -2.03,
+              "mean_cost": 0.505483870967742,
+              "mean_net_per_contract": 0.010645161290322568,
+              "mean_return": -0.04362567444785741,
+              "mean_return_ci95": [
+                -0.34482138076170366,
+                0.2726558198303985
+              ],
+              "mean_return_ci_bonferroni_lower": -0.4807160053575904,
+              "n": 62,
+              "net_pnl_per_contract_total": 0.6599999999999993,
+              "win_rate": 0.5161290322580645,
+              "win_rate_ci95": [
+                0.39447459605660673,
+                0.6359014016175426
+              ],
+              "wins": 32
+            },
+            "test_half_means": [
+              -0.2622108563064647,
+              0.17495950741074984
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.019529411764705896,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.6078345847520744,
+                  "n": 85
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -5.790000000000001,
+              "mean_cost": 0.4195294117647058,
+              "mean_net_per_contract": -0.019529411764705896,
+              "mean_return": 0.6078345847520744,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 85,
+              "net_pnl_per_contract_total": -1.660000000000001,
+              "win_rate": 0.4,
+              "win_rate_ci95": [
+                0.3023623249882019,
+                0.5062855717746084
+              ],
+              "wins": 34
+            }
+          },
+          "1": {
+            "test": {
+              "break_even_fee_per_contract": 0.016166666666666656,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.011746530262785989,
+                  "n": 60
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.8899999999999997,
+              "mean_cost": 0.5171666666666668,
+              "mean_net_per_contract": 0.016166666666666656,
+              "mean_return": -0.011746530262785989,
+              "mean_return_ci95": [
+                -0.3159982032921233,
+                0.3107971289300236
+              ],
+              "mean_return_ci_bonferroni_lower": -0.4998879239734078,
+              "n": 60,
+              "net_pnl_per_contract_total": 0.9699999999999993,
+              "win_rate": 0.5333333333333333,
+              "win_rate_ci95": [
+                0.4089342702715789,
+                0.6537209395856151
+              ],
+              "wins": 32
+            },
+            "test_half_means": [
+              -0.07888772611985467,
+              0.0553946655942827
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.011097560975609771,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.6666578012673943,
+                  "n": 82
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -5.040000000000001,
+              "mean_cost": 0.4257317073170732,
+              "mean_net_per_contract": -0.011097560975609771,
+              "mean_return": 0.6666578012673943,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 82,
+              "net_pnl_per_contract_total": -0.9100000000000013,
+              "win_rate": 0.4146341463414634,
+              "win_rate_ci95": [
+                0.3141656014131662,
+                0.5227430416558754
+              ],
+              "wins": 34
+            }
+          },
+          "2": {
+            "test": {
+              "break_even_fee_per_contract": 0.016166666666666656,
+              "by_category": {
+                "Sports": {
+                  "mean_return": -0.011746530262785989,
+                  "n": 60
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.8899999999999997,
+              "mean_cost": 0.5171666666666668,
+              "mean_net_per_contract": 0.016166666666666656,
+              "mean_return": -0.011746530262785989,
+              "mean_return_ci95": [
+                -0.3159982032921233,
+                0.3107971289300236
+              ],
+              "mean_return_ci_bonferroni_lower": -0.4998879239734078,
+              "n": 60,
+              "net_pnl_per_contract_total": 0.9699999999999993,
+              "win_rate": 0.5333333333333333,
+              "win_rate_ci95": [
+                0.4089342702715789,
+                0.6537209395856151
+              ],
+              "wins": 32
+            },
+            "test_half_means": [
+              -0.07888772611985467,
+              0.0553946655942827
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.011097560975609771,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.6666578012673943,
+                  "n": 82
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -5.040000000000001,
+              "mean_cost": 0.4257317073170732,
+              "mean_net_per_contract": -0.011097560975609771,
+              "mean_return": 0.6666578012673943,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 82,
+              "net_pnl_per_contract_total": -0.9100000000000013,
+              "win_rate": 0.4146341463414634,
+              "win_rate_ci95": [
+                0.3141656014131662,
+                0.5227430416558754
+              ],
+              "wins": 34
+            }
+          },
+          "3": {
+            "test": {
+              "break_even_fee_per_contract": 0.022452830188679235,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.11877751291005366,
+                  "n": 53
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.7999999999999998,
+              "mean_cost": 0.5813207547169813,
+              "mean_net_per_contract": 0.022452830188679235,
+              "mean_return": 0.11877751291005366,
+              "mean_return_ci95": [
+                -0.19128499411068767,
+                0.4767429828443906
+              ],
+              "mean_return_ci_bonferroni_lower": -0.3584193612990375,
+              "n": 53,
+              "net_pnl_per_contract_total": 1.1899999999999995,
+              "win_rate": 0.6037735849056604,
+              "win_rate_ci95": [
+                0.46941478673205517,
+                0.7241059326199831
+              ],
+              "wins": 32
+            },
+            "test_half_means": [
+              0.11030523529380497,
+              0.12693600246644124
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.03647058823529414,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.15195009368519147,
+                  "n": 68
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -5.620000000000001,
+              "mean_cost": 0.5070588235294118,
+              "mean_net_per_contract": -0.03647058823529414,
+              "mean_return": 0.15195009368519147,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 68,
+              "net_pnl_per_contract_total": -2.4800000000000013,
+              "win_rate": 0.47058823529411764,
+              "win_rate_ci95": [
+                0.35673106421198947,
+                0.5875907791127207
+              ],
+              "wins": 32
+            }
+          },
+          "4": {
+            "test": {
+              "break_even_fee_per_contract": 0.0055102040816326445,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.093107385413241,
+                  "n": 49
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -1.7999999999999998,
+              "mean_cost": 0.586326530612245,
+              "mean_net_per_contract": 0.0055102040816326445,
+              "mean_return": 0.093107385413241,
+              "mean_return_ci95": [
+                -0.23930970115299505,
+                0.45766455455837357
+              ],
+              "mean_return_ci_bonferroni_lower": -0.3685263169987242,
+              "n": 49,
+              "net_pnl_per_contract_total": 0.2699999999999996,
+              "win_rate": 0.5918367346938775,
+              "win_rate_ci95": [
+                0.4524731939184714,
+                0.7178476147961312
+              ],
+              "wins": 29
+            },
+            "test_half_means": [
+              0.1513903423501817,
+              0.03715574675377788
+            ],
+            "train": {
+              "break_even_fee_per_contract": -0.03647058823529414,
+              "by_category": {
+                "Sports": {
+                  "mean_return": 0.15195009368519147,
+                  "n": 68
+                }
+              },
+              "horizon_min": 60,
+              "max_drawdown_per_contract": -5.620000000000001,
+              "mean_cost": 0.5070588235294118,
+              "mean_net_per_contract": -0.03647058823529414,
+              "mean_return": 0.15195009368519147,
+              "mean_return_ci95": [
+                null,
+                null
+              ],
+              "mean_return_ci_bonferroni_lower": null,
+              "n": 68,
+              "net_pnl_per_contract_total": -2.4800000000000013,
+              "win_rate": 0.47058823529411764,
+              "win_rate_ci95": [
+                0.35673106421198947,
+                0.5875907791127207
+              ],
+              "wins": 32
+            }
+          }
+        }
+      },
+      "test_n": 242,
+      "test_period": [
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      "train_n": 362,
+      "train_period": [
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      "universe_n": 604
+    }
+  },
+  "prereg": "strategies_prereg/PREREG_sh04453c81_settled_gate_sweep.json",
+  "prereg_file_sha256": "73809d041cf3f3258dc50683badb5a91da0fb464539ce5a94ad9b656dc864f99",
+  "verdicts": [
+    {
+      "bonferroni_lower": -0.6378790927398739,
+      "gates_k": 0,
+      "half_means": [
+        -0.47703095837902537,
+        0.018067791265498585
+      ],
+      "mean_return_test": -0.2294815835567634,
+      "n_test": 242,
+      "strategy": "S0_always_yes_control",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.6853613490311995,
+      "gates_k": 1,
+      "half_means": [
+        -0.49968101895490136,
+        0.10978561029842639
+      ],
+      "mean_return_test": -0.19494770432823746,
+      "n_test": 222,
+      "strategy": "S0_always_yes_control",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.6853613490311995,
+      "gates_k": 2,
+      "half_means": [
+        -0.49968101895490136,
+        0.10978561029842639
+      ],
+      "mean_return_test": -0.19494770432823746,
+      "n_test": 222,
+      "strategy": "S0_always_yes_control",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.6934766683674115,
+      "gates_k": 3,
+      "half_means": [
+        -0.4438921162725309,
+        -0.2747506639234041
+      ],
+      "mean_return_test": -0.35883812880554133,
+      "n_test": 175,
+      "strategy": "S0_always_yes_control",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.7124485793388995,
+      "gates_k": 4,
+      "half_means": [
+        -0.41709173633385765,
+        -0.3870507877404764
+      ],
+      "mean_return_test": -0.402071262037167,
+      "n_test": 166,
+      "strategy": "S0_always_yes_control",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.0736189265288552,
+      "gates_k": 0,
+      "half_means": [
+        0.04105803106582006,
+        -0.0023667544957030086
+      ],
+      "mean_return_test": 0.019345638285058527,
+      "n_test": 92,
+      "strategy": "S1_longshot_fade",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.06285647027260015,
+      "gates_k": 1,
+      "half_means": [
+        0.042483738189745004,
+        -0.00323659853733415
+      ],
+      "mean_return_test": 0.01962356982620543,
+      "n_test": 86,
+      "strategy": "S1_longshot_fade",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.06285647027260015,
+      "gates_k": 2,
+      "half_means": [
+        0.042483738189745004,
+        -0.00323659853733415
+      ],
+      "mean_return_test": 0.01962356982620543,
+      "n_test": 86,
+      "strategy": "S1_longshot_fade",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.09355724706025373,
+      "gates_k": 3,
+      "half_means": [
+        0.053209675598555196,
+        0.015248361565310816
+      ],
+      "mean_return_test": 0.03422901858193301,
+      "n_test": 52,
+      "strategy": "S1_longshot_fade",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.09355724706025373,
+      "gates_k": 4,
+      "half_means": [
+        0.053209675598555196,
+        0.015248361565310816
+      ],
+      "mean_return_test": 0.03422901858193301,
+      "n_test": 52,
+      "strategy": "S1_longshot_fade",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.3150667591500228,
+      "gates_k": 0,
+      "half_means": [
+        -0.08144953640116268,
+        0.0768122076156951
+      ],
+      "mean_return_test": -0.002318664392733784,
+      "n_test": 14,
+      "strategy": "S2_favorite_follow",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.3309106144262628,
+      "gates_k": 1,
+      "half_means": [
+        -0.10196890357913424,
+        0.08132158712507462
+      ],
+      "mean_return_test": -0.003274023969175622,
+      "n_test": 13,
+      "strategy": "S2_favorite_follow",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.3309106144262628,
+      "gates_k": 2,
+      "half_means": [
+        -0.10196890357913424,
+        0.08132158712507462
+      ],
+      "mean_return_test": -0.003274023969175622,
+      "n_test": 13,
+      "strategy": "S2_favorite_follow",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.514135848188829,
+      "gates_k": 3,
+      "half_means": [
+        -0.1657873549479145,
+        0.09933132163146183
+      ],
+      "mean_return_test": -0.018499201292705422,
+      "n_test": 9,
+      "strategy": "S2_favorite_follow",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.514135848188829,
+      "gates_k": 4,
+      "half_means": [
+        -0.1657873549479145,
+        0.09933132163146183
+      ],
+      "mean_return_test": -0.018499201292705422,
+      "n_test": 9,
+      "strategy": "S2_favorite_follow",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.4807160053575904,
+      "gates_k": 0,
+      "half_means": [
+        -0.2622108563064647,
+        0.17495950741074984
+      ],
+      "mean_return_test": -0.04362567444785741,
+      "n_test": 62,
+      "strategy": "S3_calibration_gap",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.4998879239734078,
+      "gates_k": 1,
+      "half_means": [
+        -0.07888772611985467,
+        0.0553946655942827
+      ],
+      "mean_return_test": -0.011746530262785989,
+      "n_test": 60,
+      "strategy": "S3_calibration_gap",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.4998879239734078,
+      "gates_k": 2,
+      "half_means": [
+        -0.07888772611985467,
+        0.0553946655942827
+      ],
+      "mean_return_test": -0.011746530262785989,
+      "n_test": 60,
+      "strategy": "S3_calibration_gap",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.3584193612990375,
+      "gates_k": 3,
+      "half_means": [
+        0.11030523529380497,
+        0.12693600246644124
+      ],
+      "mean_return_test": 0.11877751291005366,
+      "n_test": 53,
+      "strategy": "S3_calibration_gap",
+      "verdict": "NOT SUPPORTED"
+    },
+    {
+      "bonferroni_lower": -0.3685263169987242,
+      "gates_k": 4,
+      "half_means": [
+        0.1513903423501817,
+        0.03715574675377788
+      ],
+      "mean_return_test": 0.093107385413241,
+      "n_test": 49,
+      "strategy": "S3_calibration_gap",
+      "verdict": "NOT SUPPORTED"
+    }
+  ]
+}

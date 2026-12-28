@@ -1,0 +1,73 @@
+{
+  "amends": "PREREG_sh04453c81_settled_gate_sweep (v1)",
+  "analysis_treatment": {
+    "primary_universe": "ALL entries (v1 and v2 pooled). Universe membership depends only on the frozen universe rules, not on which sampler picked the market.",
+    "required_reporting": "universe n and verdicts per sampler version as a sensitivity table; the high-volume selection bias is stated as a limitation of any v2 conclusion (results describe the high-volume segment)."
+  },
+  "changes": [
+    {
+      "id": "C1_sampler_order",
+      "v1": "most recent close first",
+      "v2": "highest settled volume_fp first (ties: most recent close first, then ticker). Only decided, traded (volume > 0) markets are candidates; the set is deterministic.",
+      "why": "Evidence above: the two-sided-book requirement at the horizon is the binding constraint, and it is driven by liquidity."
+    },
+    {
+      "id": "C2_listing_caps",
+      "v1": "400 pages x 1,000 markets; 400 pages x 200 events (both truncated)",
+      "v2": "1,000 pages x 1,000 markets; 1,000 pages x 200 events. Truncation is still flagged and never silent.",
+      "why": "v1 listing was truncated at 400,000 markets, so the traded subset could be incomplete."
+    },
+    {
+      "id": "C3_storage",
+      "v1": "all listed settled markets stored in the snapshot",
+      "v2": "snapshot keeps traded rows only (volume > 0) plus per-run aggregate counts over ALL listed markets (result, category, volume>0) in the run log.",
+      "why": "Git-size control: about 93% of listed markets are untraded and do not feed any candle sample."
+    },
+    {
+      "id": "C4_provenance",
+      "v1": "entry rows carry no sampler tag",
+      "v2": "every new entry and run-log row carries sampler_version = v2_volume_desc. v1 rows are read as v1_recent_first.",
+      "why": "Lets the analysis report results by sampler version."
+    }
+  ],
+  "frozen_at_utc": "2026-12-28T07:32:47Z",
+  "issue": "https://github.com/bendiggity33-byte/SaveHumanity/issues/280",
+  "limitations_added": [
+    "v2 sample is biased toward high-volume markets; generalisation to thin markets is not tested.",
+    "Candle quotes come from the public candlestick routes on the DEMO host; the historical route is a fallback only."
+  ],
+  "prereg_id": "PREREG_sh04453c81_settled_gate_sweep_v2_sampler_addendum",
+  "session": "arena/04453c81-savehumanity",
+  "spec_sha256_of_body_without_this_field": "11ec1280b6226acfd7743281c981d9a820a34f6d8f153bc25c2eb881fca5c187",
+  "status": "FROZEN before the v2 data pull. v1 run 52245687336 is archived and stays reported.",
+  "trigger_evidence_from_v1_run": {
+    "candle_markets_sampled": 3000,
+    "diagnosis": "Recent-first ordering sampled mostly low-liquidity multivariate combo markets whose books are one-sided at T-60m. Two-sided books are far more likely in high-volume markets, so the primary universe was too small to test anything.",
+    "entry_status": {
+      "no_candle_before_horizon": 1678,
+      "not_two_sided_at_entry": 6343,
+      "ok": 979
+    },
+    "primary_universe_n": 604,
+    "run_id": 52245687336,
+    "sample_composition_top_series": {
+      "KXMVECROSSCATEGORY": 968,
+      "KXMVEONEMISS": 765,
+      "KXNBAPTS": 216,
+      "KXNBASPREAD": 199,
+      "KXNBATOTAL": 174
+    },
+    "sample_order": "most recent close first (v1)",
+    "settled_markets_listed": 400000,
+    "share_with_any_volume": 0.0701,
+    "test_window": "single calendar day (close times within a ~5 h span)"
+  },
+  "unchanged_from_v1": [
+    "universe rules, horizons 60 (primary) / 15 and 1440 (secondary), entry rule and executable quotes",
+    "chronological 60/40 split, train-only calibration bins",
+    "gates G1-G4, cumulative k = 0..4",
+    "strategies S0-S3 and their thresholds",
+    "per-trade return definition, bootstrap seed and size, Bonferroni denominator 20, verdict rule (n_test >= 200, lower bound > 0, both halves positive)",
+    "gross of fees; break-even fee reported instead of an assumed fee"
+  ]
+}
