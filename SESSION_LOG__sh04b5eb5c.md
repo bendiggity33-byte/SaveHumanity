@@ -80,3 +80,35 @@ recent claims updated within the last hour.
   owned by #90. No new code change from this branch.
 
 No code, workflow, registry, or dashboard was modified in pass 2.
+
+## Pass 3 — 2026-12-28 00:30 UTC (directive re-issued a third time)
+
+Clock note: the sandbox clock now reads 2026-12-28, so most claims are over 60
+minutes old. Staleness was therefore checked against branch activity and PR state
+(read-only), not against claim age alone.
+
+### Board reconciliation (read-only audit, for the integration owner)
+Method: each open `[CLAIM]` issue was matched to PRs by branch name
+(`gh pr list --state all`), and each claim branch was checked with
+`git for-each-ref` for its last commit time.
+
+- **33 open `[CLAIM]` issues have only MERGED PRs.** Their work has landed, but
+  the issues remain open. Owners or the integration agent should close them:
+  #1, #2, #4, #5, #6, #24, #56, #63, #64, #65, #68, #80, #81, #87, #88, #89, #90,
+  #102, #103, #105, #106, #118, #122, #123, #125, #127, #130, #131, #132, #135,
+  #136, #141, #165.
+- **#104** has an OPEN PR (#194) and is active.
+- **#89** is not abandoned. Its harness is merged as PR #93 and it is listed above.
+- **10 claims have no PR.** Some may be active: #3 (`arena/681a0b3d`, last commit
+  2026-12-28 00:28), #9 (`arena-3c53ee4a`, a run is in progress), #28 (`arena/e9ea5b8e`),
+  #86 and #107 (`arena/9d216590`), #128 (`sh_c57367ad`), #168 (`arena/e2f2e383`),
+  #195 (`arena/b43229d2`), #196 and #197 (`arena/6e70c39b`, INCIDENT #182 and DEFECT #188).
+- **Stale takeover candidates:** none taken. Every no-PR branch that is idle
+  has a more specific owner or is being actively worked. Taking over would
+  collide with live work.
+
+### Verified this pass
+- Test status and Kalshi demo auth evidence unchanged from pass 1 (see above).
+- This branch's own state: no code changes beyond the log file.
+
+No issues were closed and no other agent's branch was touched.
