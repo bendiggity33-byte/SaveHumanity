@@ -1,4 +1,4 @@
-# file-uid: dde0868234c9634e (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: e512d9ab3849068a (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -681,3 +681,43 @@ def test_append_league_standings_url_fallback(monkeypatch):
     assert diag["teams_rated"] == 2 and diag["games_built"] == 1
     assert diag["standings_url_used"].endswith("standings-alt")
     assert slate["games"][0]["event_key"] == "NCAA-WB|2026-12-28|UCONN@SC"
+
+
+def test_append_league_dates_ahead_merges_tomorrow(monkeypatch):
+    from savehumanity import pipeline as pl
+
+    def game(gid, date, done):
+        return {"id": gid, "date": date, "status": {"type": {"completed": done}},
+                "competitions": [{"competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "KU", "displayName": "Kansas Jayhawks"}, "linescores": []},
+                    {"homeAway": "home", "team": {"abbreviation": "ISU", "displayName": "Iowa State Cyclones"}, "linescores": []}]}]}
+
+    def fake_fetch(url, source_class="OFFICIAL", timeout=30, headers=None):
+        if "dates=" in url:  # tomorrow: scheduled
+            return {"events": [game("401812101", "2026-12-29T01:00Z", False)]}, {}
+        if "scoreboard" in url:  # today: already final
+            return {"events": [game("401812100", "2026-12-28T01:00Z", True)]}, {}
+        if "standings" in url:
+            def entry(abbr, name, pf, pa):
+                return {"team": {"abbreviation": abbr, "displayName": name},
+                        "stats": [{"name": "wins", "value": 11}, {"name": "losses", "value": 3},
+                                  {"name": "pointsFor", "value": pf}, {"name": "pointsAgainst", "value": pa}]}
+            return {"entries": [entry("KU", "Kansas Jayhawks", 1176, 1008),
+                                entry("ISU", "Iowa State Cyclones", 1120, 1050)]}, {}
+        raise AssertionError(url)
+
+    monkeypatch.setattr(sports_data, "fetch_json", fake_fetch)
+
+    class FakeClient:
+        def list_markets(self, series_ticker=None, status="open", limit=100):
+            return {"markets": [{"ticker": "KXNCAAMBGAME-26DEC29KU-ISU-ISU",
+                                 "event_ticker": "KXNCAAMBGAME-26DEC29KU-ISU",
+                                 "subtitle": "Kansas vs Iowa State", "yes_bid_dollars": "0.5100"}]}
+
+    slate = {"games": []}
+    diag = pl._append_flagged_league(
+        slate, FakeClient(), label="MBB", scoreboard_url="https://x/scoreboard",
+        standings_url="https://x/standings", kalshi_series="KXNCAAMBGAME",
+        league="NCAA-MB", dates_ahead=1)
+    assert diag["dates_fetched"] == 2 and diag["scoreboard_games"] == 2
+    assert diag["games_built"] == 1 and slate["games"][0]["event_key"].startswith("NCAA-MB|2026-12-29|")

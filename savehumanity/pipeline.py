@@ -1,4 +1,4 @@
-# file-uid: f754fb2238abca26 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 6b427d791710e012 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -888,15 +888,26 @@ def settle_from_file(finals_path: Path, source_url: str) -> dict:
             ledger.settle_pick(ph, resolution if "(YES)" in sel else ("NO" if resolution == "YES" else "YES"), source_url)
     obs_added = 0
     if new_obs:
-        seen_ids = set()
+        # Dedupe by event_key (evidence semantics): the same settled game must
+        # never accrue multiple observation rows across cycles — G07 counts
+        # UNIQUE games (n>=25), so duplicates would inflate the row count
+        # without adding evidence (observed live 2026-12-28: 26 rows, 4 games).
+        seen_keys = set()
         if OBSERVATIONS_PATH.exists():
             for line in OBSERVATIONS_PATH.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     try:
-                        seen_ids.add(json.loads(line).get("decision_id"))
+                        seen_keys.add(json.loads(line).get("event_key"))
                     except Exception:
                         pass
-        fresh = [o for o in new_obs if o.get("decision_id") not in seen_ids]
+        seen_batch = set()
+        fresh = []
+        for o in new_obs:
+            ek = o.get("event_key")
+            if ek in seen_keys or ek in seen_batch:
+                continue
+            seen_batch.add(ek)
+            fresh.append(o)
         if fresh:
             OBSERVATIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
             with OBSERVATIONS_PATH.open("a", encoding="utf-8") as f:
@@ -1169,7 +1180,8 @@ def _model_attached_props(slate: dict, max_gamelogs: int = 140) -> dict:
 
 def _append_flagged_league(slate: dict, client, *, label: str, scoreboard_url: str,
                            standings_url: str, kalshi_series: str, league: str,
-                           max_games: int = 15, market_limit: int = 100) -> dict:
+                           max_games: int = 15, market_limit: int = 100,
+                           dates_ahead: int = 0) -> dict:
     """Append flagged-ESPN games for one league to the slate (fail-soft).
 
     Same evidence grade (UNOFFICIAL_FLAGGED_ESPN) and same gates as the NBA
@@ -1182,6 +1194,26 @@ def _append_flagged_league(slate: dict, client, *, label: str, scoreboard_url: s
     score_payload, _ = sports_data.fetch_json(scoreboard_url,
                                               "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
     lg_games = sports_data.parse_espn_scoreboard(score_payload)
+    diag["dates_fetched"] = 1
+    if dates_ahead:
+        # Default scoreboard = today only; late-UTC cycles find mostly finals.
+        # Merge upcoming dates (?dates=YYYYMMDD) so scheduled games are seen.
+        from datetime import datetime, timedelta, timezone
+        _seen_gids = {g.get("game_id") for g in lg_games}
+        for _off in range(1, dates_ahead + 1):
+            _d = (datetime.now(timezone.utc) + timedelta(days=_off)).strftime("%Y%m%d")
+            _sep = "&" if "?" in scoreboard_url else "?"
+            try:
+                _p2, _ = sports_data.fetch_json(f"{scoreboard_url}{_sep}dates={_d}",
+                                                "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+            except Exception as e:
+                diag[f"dates_error_{_off}"] = str(e)[:120]
+                continue
+            diag["dates_fetched"] += 1
+            for _g in sports_data.parse_espn_scoreboard(_p2):
+                if _g.get("game_id") not in _seen_gids:
+                    _seen_gids.add(_g.get("game_id"))
+                    lg_games.append(_g)
     sched = sports_data.espn_games_to_schedule_payload(lg_games)
     standings: dict = {}
     _st_urls = (standings_url,) if isinstance(standings_url, str) else tuple(standings_url)
@@ -1322,7 +1354,8 @@ def _run_live_espn(*, execute_demo: bool, client, rebuild: bool, bankroll) -> di
         try:
             ncaa_diag[_label] = _append_flagged_league(
                 slate, public_client, label=_label, scoreboard_url=_sb, standings_url=_st,
-                kalshi_series=_series, league=_lg, max_games=25, market_limit=500)
+                kalshi_series=_series, league=_lg, max_games=25, market_limit=500,
+                dates_ahead=1)
         except Exception as e:
             ncaa_diag[_label] = {"error": str(e)[:200]}
             print(f"NCAA {_label} flagged appendix unavailable ({e}); continuing", file=sys.stderr)
