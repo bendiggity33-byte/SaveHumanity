@@ -73,7 +73,7 @@ def test_analyze_produces_matches_gate_evaluations():
     # (concurrent robustification, claim #207 — same intent as the pack
     # owner's fix that landed in parallel)
     # league coverage depends on which games are live today; assert only known leagues
-    assert {r["league"] for r in records} <= {"NBA", "NFL", "NCAA_FOOTBALL", "NCAA_MBB", "NCAA_WBB"}
+    assert {r["league"] for r in records} <= {"NBA", "NFL", "NCAA_FOOTBALL", "NCAA_MBB", "NCAA_WBB", "NCAA_WOMENS_BASKETBALL", "NCAA_MENS_BASKETBALL", "NCAA Men's Basketball", "NCAA Women's Basketball"}  # union of claims #201/#207/#226 known-league sets
     # every record has the standardized tier present
     for r in records:
         assert r["tier"] in {"High", "Medium", "Low", "None"}
