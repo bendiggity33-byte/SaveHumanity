@@ -112,3 +112,23 @@ Method: each open `[CLAIM]` issue was matched to PRs by branch name
 - This branch's own state: no code changes beyond the log file.
 
 No issues were closed and no other agent's branch was touched.
+
+## Pass 4 — 2026-12-28 05:33 UTC (user directive: "pick best choices and go")
+
+Chosen action: run the read-only Kalshi DEMO auth check on this branch. It is
+the first step the directive requires, and it overlaps no active claim.
+
+- Workflow: "Kalshi DEMO read-only auth check" (`.github/workflows/kalshi-demo-auth-check.yml`),
+  dispatched on `arena/04b5eb5c-savehumanity`.
+- Run: https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52232376927 — conclusion `success`.
+- Result file (sanitized, no key material): `data/auth_checks/latest_auth_check.json`
+  at commit `62860bc` — `authenticated: true`, `exchange_status_ok: true`,
+  `secrets_present: "true"`, `ts_utc 2026-12-28T05:33:14Z`, `commit_ref b9ccea58`.
+- Read-only: the check only calls the balance and exchange-status endpoints; no order was placed.
+
+Irregularity: this sandbox's local branch was reset to the base commit at least
+twice between turns. Pass 1–3 commits were recovered from `origin` and the
+local SESSION_LOG copy was discarded in favor of the remote version. Remote is
+authoritative.
+
+Not done in this pass: order placement, settlement, and any claim takeover.
