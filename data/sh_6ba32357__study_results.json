@@ -1,0 +1,407 @@
+{
+  "generated_at_utc": "2026-12-28T00:32:59.823755+00:00",
+  "table_counts": {
+    "games": 30,
+    "ingestions": 51,
+    "injuries": 20,
+    "injury_diffs": 0,
+    "ledger": 640,
+    "limitations_log": 84,
+    "market_resolutions": 0,
+    "markets": 26227,
+    "meta": 1,
+    "player_game_stats": 0,
+    "players": 60,
+    "portfolio_snapshots": 13,
+    "preregistrations": 11,
+    "price_moves": 4231,
+    "price_ticks": 35217,
+    "research_log": 0,
+    "settlements": 0,
+    "signals": 193,
+    "simulations": 52,
+    "suggestions": 13,
+    "team_abbreviations": 30,
+    "team_stats": 42,
+    "trades": 10,
+    "validation_gates": 1930,
+    "weather_actuals": 0,
+    "weather_events": 6,
+    "weather_revisions": 18
+  },
+  "markets_by_category": [
+    {
+      "category": "Other",
+      "count": 10686,
+      "avg_spread_usd": 0.3556,
+      "total_volume": 211436,
+      "total_open_interest": 192265
+    },
+    {
+      "category": "NBA",
+      "count": 9796,
+      "avg_spread_usd": 0.2131,
+      "total_volume": 4670756,
+      "total_open_interest": 581036
+    },
+    {
+      "category": "NFL",
+      "count": 4569,
+      "avg_spread_usd": 0.0883,
+      "total_volume": 23085463,
+      "total_open_interest": 1419469
+    },
+    {
+      "category": "NCAA Football",
+      "count": 368,
+      "avg_spread_usd": 0.1648,
+      "total_volume": 10155138,
+      "total_open_interest": 159450
+    },
+    {
+      "category": "NCAA Men's Basketball",
+      "count": 333,
+      "avg_spread_usd": 0.0811,
+      "total_volume": 1297331,
+      "total_open_interest": 88893
+    },
+    {
+      "category": "Crypto",
+      "count": 255,
+      "avg_spread_usd": 0.0,
+      "total_volume": 0,
+      "total_open_interest": 0
+    },
+    {
+      "category": "Weather",
+      "count": 120,
+      "avg_spread_usd": 0.0,
+      "total_volume": 0,
+      "total_open_interest": 0
+    },
+    {
+      "category": "NCAA Women's Basketball",
+      "count": 100,
+      "avg_spread_usd": 0.04,
+      "total_volume": 46,
+      "total_open_interest": 0
+    }
+  ],
+  "price_ticks_curve": [
+    {
+      "bucket": "<=1h (0-3600s)",
+      "ticks": 75,
+      "avg_price_usd": 0.5163,
+      "avg_spread_usd": 0.4008
+    },
+    {
+      "bucket": "1h-6h",
+      "ticks": 383,
+      "avg_price_usd": 0.0923,
+      "avg_spread_usd": 0.1572
+    },
+    {
+      "bucket": "6h-24h",
+      "ticks": 1327,
+      "avg_price_usd": 0.0077,
+      "avg_spread_usd": 0.0147
+    },
+    {
+      "bucket": "1d-7d",
+      "ticks": 28894,
+      "avg_price_usd": 0.1847,
+      "avg_spread_usd": 0.2454
+    },
+    {
+      "bucket": ">7d",
+      "ticks": 4510,
+      "avg_price_usd": 0.3101,
+      "avg_spread_usd": 0.5328
+    }
+  ],
+  "price_moves": {
+    "total": 4231,
+    "up_count": 3677,
+    "down_count": 554,
+    "mean_abs_move_usd": 0.4409,
+    "max_abs_move_usd": 0.995,
+    "news_status_counts": {
+      "NO_NEWS_FOUND": 3793,
+      "LINKED": 21,
+      "NEWS_FETCH_FAILED: HTTP Error 429: Too Many Requests": 27,
+      "PENDING_NEWS_LOOKUP": 3,
+      "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable": 387
+    },
+    "top_10_moves": [
+      {
+        "ticker": "KXNFLRRYDS-26DEC25BUFDEN-DENJCOLEMAN20-45",
+        "ts": 1798242271.0185595,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+        "ts": 1798243173.9639394,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNFLREC-26DEC25BUFDEN-BUFKCOLEMAN0-1",
+        "ts": 1798243173.944116,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNFLRRYDS-26DEC25BUFDEN-BUFJCOOK4-75",
+        "ts": 1798243173.9563541,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-1",
+        "ts": 1798248883.814558,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-2",
+        "ts": 1798250974.1344354,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-3",
+        "ts": 1798251821.7883728,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNFLRRYDS-26DEC25LARSEA-SEAEWILSON23-56",
+        "ts": 1798251822.1134374,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable"
+      },
+      {
+        "ticker": "KXNFLRECYDS-26DEC25LARSEA-LARKWILLIAMS23-5",
+        "ts": 1798253815.3927875,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND"
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+        "ts": 1798243352.8154824,
+        "from_price": 0.0,
+        "to_price": 0.99,
+        "move_usd": 0.99,
+        "news_status": "NO_NEWS_FOUND"
+      }
+    ]
+  },
+  "validation_gates": [
+    {
+      "gate_name": "CONCENTRATION",
+      "total": 193,
+      "passed": 193,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "EVENT_INTEGRITY",
+      "total": 89,
+      "passed": 89,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "INJURY_RISK",
+      "total": 104,
+      "passed": 104,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "LUCK_BAND",
+      "total": 104,
+      "passed": 104,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "SAMPLE_MC",
+      "total": 193,
+      "passed": 193,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "FRESHNESS",
+      "total": 193,
+      "passed": 170,
+      "pass_rate": 0.8808
+    },
+    {
+      "gate_name": "EDGE_VS_MARKET",
+      "total": 89,
+      "passed": 67,
+      "pass_rate": 0.7528
+    },
+    {
+      "gate_name": "AGREEMENT",
+      "total": 193,
+      "passed": 130,
+      "pass_rate": 0.6736
+    },
+    {
+      "gate_name": "LIQUIDITY",
+      "total": 193,
+      "passed": 91,
+      "pass_rate": 0.4715
+    },
+    {
+      "gate_name": "PROVENANCE",
+      "total": 193,
+      "passed": 89,
+      "pass_rate": 0.4611
+    },
+    {
+      "gate_name": "EDGE_EV",
+      "total": 193,
+      "passed": 59,
+      "pass_rate": 0.3057
+    },
+    {
+      "gate_name": "RISK_LIMITS",
+      "total": 193,
+      "passed": 42,
+      "pass_rate": 0.2176
+    }
+  ],
+  "signal_decisions": {
+    "BET": 12,
+    "REJECT": 181
+  },
+  "simulations": {
+    "count": 52,
+    "mean_disagreement": 0.1838,
+    "stdev_disagreement": 0.1217,
+    "max_disagreement": 0.3857
+  },
+  "trades_summary": [
+    {
+      "status": "closed",
+      "category": "NBA",
+      "count": 2,
+      "total_units": 0.5
+    },
+    {
+      "status": "resting",
+      "category": "NBA",
+      "count": 8,
+      "total_units": 2.0
+    }
+  ],
+  "ledger_audit": {
+    "total_entries": 640,
+    "chain_links_checked": 639,
+    "chain_links_ok": 639,
+    "chain_links_broken": 0,
+    "first_seq": 1,
+    "last_seq": 640,
+    "last_hash": "6e663843eee8cb257a2bf636ab7a096a762556990b29a66cef6111a9d6c46e4a"
+  },
+  "db_weather": {
+    "weather_events": 6,
+    "weather_revisions": 18,
+    "weather_actuals": 0
+  },
+  "resolutions": {
+    "total_resolutions": 314,
+    "result_counts": {
+      "no": 267,
+      "yes": 47
+    },
+    "top_series": [
+      {
+        "series": "KXBTC",
+        "total": 160,
+        "yes": 0,
+        "no": 160
+      },
+      {
+        "series": "KXRAIN",
+        "total": 84,
+        "yes": 16,
+        "no": 68
+      },
+      {
+        "series": "KXNBAGAME",
+        "total": 22,
+        "yes": 11,
+        "no": 11
+      },
+      {
+        "series": "KXNFLGAME",
+        "total": 20,
+        "yes": 10,
+        "no": 10
+      },
+      {
+        "series": "KXDOGE15M",
+        "total": 16,
+        "yes": 8,
+        "no": 8
+      },
+      {
+        "series": "KXHIGHNY",
+        "total": 12,
+        "yes": 2,
+        "no": 10
+      }
+    ]
+  },
+  "weather_archives": {
+    "observations": {
+      "total": 25,
+      "ok_true": 17,
+      "ok_false": 8,
+      "stations": {
+        "KNYC": 4,
+        "KORD": 3,
+        "KLAX": 3,
+        "KDEN": 3,
+        "KMIA": 3,
+        "KDFW": 3,
+        "KIAH": 3,
+        "KSFO": 3
+      }
+    },
+    "forecasts": {
+      "total": 24,
+      "ok_true": 16,
+      "ok_false": 8,
+      "cities": {
+        "New York": 3,
+        "Chicago": 3,
+        "Los Angeles": 3,
+        "Denver": 3,
+        "Miami": 3,
+        "Dallas": 3,
+        "Houston": 3,
+        "San Francisco": 3
+      }
+    }
+  }
+}
