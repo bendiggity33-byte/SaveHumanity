@@ -269,6 +269,7 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
 
     assert result["available"] is True
     assert result["read_only"] is True
+    assert result["performance_scope"] == "DESCRIPTIVE_HISTORICAL_ROWS_NOT_VERIFIED_DEMO_PERFORMANCE"
     assert len(result["trades"]) == 3
     assert result["ranked_trades"][0]["roi"] == pytest.approx(0.6)
     assert result["event_type_ranking"][0]["category"] == "NBA"
@@ -287,6 +288,8 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     assert result["price_time"][0]["correlation_observation_time_vs_price"] == pytest.approx(-1.0)
     assert result["price_time"][0]["observation_span_s"] == pytest.approx(3600.0)
     assert result["price_time_summary"]["eligible_series"] == 1
+    assert result["price_time_summary"]["provenance_verified"] is False
+    assert result["price_time_summary"]["inference_ready_series"] == 0
     assert result["price_time_summary"]["reliable_series"] == 0
     assert result["price_time_summary"]["displayed_series"] == 1
     assert result["price_time_summary"]["omitted_series"] == 0
@@ -313,6 +316,8 @@ def test_historical_view_is_read_only_and_excludes_synthetic_ticks(tmp_path):
     assert "95% CI" in report
     assert "Mean ROI/trade" in report
     assert "Historical gate audit" in report
+    assert "Provenance boundary" in report
+    assert "issues/64" in report
     assert hashlib.sha256(db_path.read_bytes()).hexdigest() == before
 
 

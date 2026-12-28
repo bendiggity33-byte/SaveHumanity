@@ -49,6 +49,7 @@ from savehumanity.kalshi_markets import (  # noqa: E402
 
 SESSION_ID = "arena/9d216590-savehumanity"
 ISSUE_URL = "https://github.com/bendiggity33-byte/SaveHumanity/issues/86"
+AUDIT_ISSUE_URL = "https://github.com/bendiggity33-byte/SaveHumanity/issues/64"
 DEMO_HOSTS = frozenset({"external-api.demo.kalshi.co", "demo-api.kalshi.co"})
 API_PREFIX = "/trade-api/v2"
 # Observed demo series whose names are more specific than the canonical
@@ -1296,6 +1297,7 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
     result: dict[str, Any] = {
         "available": False,
         "read_only": True,
+        "performance_scope": "DESCRIPTIVE_HISTORICAL_ROWS_NOT_VERIFIED_DEMO_PERFORMANCE",
         "database_label": Path(db_path).name,
         "trades": [],
         "signals": [],
@@ -1306,6 +1308,8 @@ def historical_summary(db_path: str | Path | None) -> dict[str, Any]:
         "price_time": [],
         "price_time_summary": {
             "source": "kalshi_demo", "tick_rows": 0, "eligible_series": 0,
+            "provenance_verified": False, "inference_ready_series": 0,
+            "eligibility_note": "Structural parseability only; not verified provenance or inference-ready trading evidence",
             "reliable_series": 0, "displayed_series": 0, "omitted_series": 0,
             "display_limit": 25, "point_count_distribution": {},
             "duplicate_timestamps_excluded": 0, "excluded_negative_seconds": 0,
@@ -1780,7 +1784,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
             lines.append("_No trades are present. Empty rankings are intentional; no synthetic bet is presented as a verified demo fill._\n")
 
     lines.append("\n## Best performing trades and event types\n\n")
-    lines.append("_Aggregate ROI is PnL divided by realized cost basis. Mean/median per-trade ROI are unweighted and can differ; Wilson intervals describe win-rate uncertainty only. The n>=5 flag is descriptive, not proof of predictive edge or out-of-sample performance._\n\n")
+    lines.append("_Aggregate ROI is PnL divided by realized cost basis. Mean/median per-trade ROI are unweighted and can differ; Wilson intervals describe win-rate uncertainty only. The n>=5 flag is descriptive, not proof of predictive edge or out-of-sample performance. These are descriptive historical rows, not verified demo performance; the separate provenance/backtest audit is [Issue #64](" + AUDIT_ISSUE_URL + ")._\n\n")
     lines.append("### Ranked realized trades (ROI; small samples are provisional)\n\n")
     lines.append(_table(["#", "Ticker", "Strategy", "PnL $", "ROI", "Outcome"], [[t["id"], t["ticker"], t["strategy_id"], t["pnl_usd"], _pct(t["roi"]), t["outcome"]] for t in historical.get("ranked_trades", [])]))
     lines.append("\n### Event-type ranking\n\n")
@@ -1858,7 +1862,8 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
             ["Metric", "Value"],
             [
                 ["Demo tick rows", price_time_summary.get("tick_rows", 0)],
-                ["Eligible series", price_time_summary.get("eligible_series", 0)],
+                ["Structurally eligible series (not inference-ready)", price_time_summary.get("eligible_series", 0)],
+                ["Inference-ready series with verified provenance", price_time_summary.get("inference_ready_series", 0)],
                 ["Reliable series (n>=10 and positive span)", price_time_summary.get("reliable_series", 0)],
                 ["Displayed series", price_time_summary.get("displayed_series", 0)],
                 ["Eligible series omitted by display cap", price_time_summary.get("omitted_series", 0)],
@@ -1883,6 +1888,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
             ],
         ))
         lines.append("_Display is reliable-first, then absolute seconds-to-close correlation, capped at 25. Omissions are counted; the displayed rows are not a representative sample or an out-of-sample test._\n")
+        lines.append("> **Provenance boundary:** structural eligibility and a `kalshi_demo` source label are not verified live provenance. The separate [#64 audit](" + AUDIT_ISSUE_URL + ") reports wide/locked/invalid tick exclusions and zero inference-ready series; these descriptive calculations must not be used as trading evidence until that audit is reconciled.\n\n")
     lines.append(_table(
         ["Ticker", "n", "r(seconds,price)", "r(timestamp,price)", "Span s", "Slope USD/hour", "First price $", "Last price $", "Range $", "First sec", "Last sec", "Reliable"],
         [[
@@ -1935,7 +1941,7 @@ def render_limitations(evidence: dict[str, Any], historical: dict[str, Any] | No
                 ["Time-price sample coverage", "Eligible series can have constant prices, undefined correlations, or be omitted by the bounded display", "Report eligible/defined/undefined/reliable/omitted counts; require at least 10 unique timestamped points and out-of-sample validation before strategy use"],
                 ["Targeted series provenance", "Weather/crypto candidates may be stale or return zero rows", "The snapshot records read-only DB discovery versus explicit CLI input; verify current Kalshi series metadata before interpretation"],
                 ["Official sports provenance", "No official schedule/stats/injury verification is performed by this pack", "PROVENANCE remains false for new signals; no order authorization"],
-                ["Historical DB provenance", "Seed/synthetic rows can contaminate performance interpretation", "SQLite mode=ro plus source labels; synthetic rows are flagged and excluded from demo tick analysis"],
+                ["Historical DB provenance", "Seed/synthetic rows and unverified demo labels can contaminate performance interpretation", f"SQLite mode=ro; descriptive rows are not verified performance; reconcile with [Issue #64]({AUDIT_ISSUE_URL}); inference_ready_series=0 in this pack"],
                 ["ROI ranking uncertainty", "Small settled samples and multiple event/strategy comparisons can make ROI leaders look better than they are", "Report Wilson win-rate intervals and per-trade ROI dispersion; n>=5 is descriptive only and out-of-sample validation remains required"],
                 ["Short-sample time-price analysis", "A few REST captures cannot establish a reliable causal or lagged relationship", "Retain capture metadata and collect a longer timestamped series plus news evidence before drawing conclusions"],
                 ["Shared-output coordination", "Another agent owns canonical integration and the general audit", "Only branch-local files are written; handoff through Issue #86 and Issue #64/#5"],
