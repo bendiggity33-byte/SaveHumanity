@@ -1,100 +1,101 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 (session sh292edc48)
 
-_Branch `arena/292edc48-savehumanity`, Issue #275. Read-only analysis of canonical `data/savehumanity.db` (193 signals). DEMO ONLY — no orders placed by this cycle. Model-implied EV is not realized ROI; with **zero verified settlements**, out-of-sample accuracy is UNAVAILABLE._
+_Branch `arena/292edc48-savehumanity`, Issue #275. Read-only analysis of canonical `data/savehumanity.db` (243 signals). DEMO ONLY — no orders placed by this cycle. Model-implied EV is not realized ROI; with **zero verified settlements**, out-of-sample accuracy is UNAVAILABLE._
 
 ## 1. Headline verdicts
 
-- **Realized demo ROI (closed trades only): n=2, P&L $-0.59, ROI -0.1219 on $4.84 staked.** 8 resting positions are stale (Dec 25–27 events), MTM at latest stored bid = $-5.71 — unreliable where the stored quote is a 0 placeholder.
+- **Realized demo ROI (closed trades only): n=2, P&L $-0.59, ROI -0.1219 on $4.84 staked.** 17 open (non-closed) positions, MTM at latest stored bid = $-7.13 — treat stale/placeholder quotes with care (see below).
 - **Bets without executions:** signals [140, 176] are BET decisions with no trade row (emitted after the last execution pass or blocked downstream — unexplained in stored reasoning).
-- **All executed bets are Low tier (0.25u):** tiers {0.25: 10}. The v1 slate estimator B *was* the market complement, so disagreement mechanically grows with edge — big edges were systematically de-staked. v2 (independent B) fixes the definition; v1 remains frozen history.
-- **Duplicate contamination:** 98 redundant signal emissions across 10 duplicate keys; simulations table holds 48 exact-duplicate rows over 4 unique games. Any pre-2026-12-28 per-signal statistic is inflated until de-duplicated.
-- **Resting MTM quality:** 2 of 8 resting positions' latest stored bid is a 0 placeholder; their −100% MTM is a data artifact, not a loss. Excluding placeholders, resting MTM ≈ $-0.83.
-- **Stored quote quality:** of 33,472 market rows, 24,593 are dead 0/0 and 6,091 are 0/1 placeholders; only 1,508 have a normal spread. Price-time inference must filter placeholders (this cycle does).
+- **Executed-bet tiers:** {0.25: 12, 0.5: 5, 1.0: 2}. Higher tiers appear only on v2-defined signals. On v1 slate signals the estimator B *was* the market complement, so disagreement mechanically grew with edge and big edges were de-staked to Low; v2 (independent B) fixes the definition. v1 remains frozen history.
+- **Duplicate contamination:** 99 redundant signal emissions across 10 duplicate keys; simulations table holds 48 exact-duplicate rows over 4 unique games. Any pre-2026-12-28 per-signal statistic is inflated until de-duplicated.
+- **Resting MTM quality:** 2 of 17 resting positions' latest stored bid is a 0 placeholder; their −100% MTM is a data artifact, not a loss. Excluding placeholders, resting MTM ≈ $-2.25.
+- **Stored quote quality:** of 37,472 market rows, 28,268 are dead 0/0 and 6,107 are 0/1 placeholders; only 1,526 have a normal spread. Price-time inference must filter placeholders (this cycle does).
 - **Real player universe is empty:** players 60/60 synthetic; injuries 20/20 synthetic. Prop/injury hypotheses are untestable on canonical data today.
 
 ## 2. Gate-count ablation (0–10 required passes, canonical hard gates = PROVENANCE+RISK_LIMITS)
 
-EV = model-implied EV per contract (1 contract per accepted signal). Bootstrap 95% CI, seed fixed. **No verified outcomes exist, so this ranks configurations by model belief, not by realized profit.**
+EV = model-implied EV per contract (1 contract per accepted signal). Bootstrap 95% CI, seed fixed. **No settled trades exist yet (settlements table empty), so this ranks configurations by model belief, not by realized profit.**
 
 | min passes | n accepted | sum EV | mean EV | EV 95% CI | % EV>0 |
 |---|---|---|---|---|---|
-| 0 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 1 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 2 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 3 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 4 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 5 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 6 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 7 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 8 | 12 | 1.159 | 0.096586 | [0.070608, 0.130037] | 1.0 |
-| 9 | 8 | 0.7912 | 0.098897 | [0.063012, 0.148412] | 1.0 |
+| 0 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 1 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 2 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 3 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 4 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 5 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 6 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 7 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 8 | 19 | 1.6086 | 0.084665 | [0.062329, 0.108992] | 1.0 |
+| 9 | 10 | 0.8689 | 0.086888 | [0.056486, 0.127243] | 1.0 |
 | 10 | 1 | 0.0353 | 0.035317 | [0.035317, 0.035317] | 1.0 |
 
 Interpretation: the curve is FLAT from 0–8 passes — canonical hard gates (PROVENANCE+RISK_LIMITS) already restrict acceptance to the same 12 signals; the pass-count threshold only binds at 9–10. Tightening beyond that selects on the same model that produced the EV, so the bootstrap CI (which ignores that selection) overstates precision. The frozen candidate (SH-STRAT-007) is chosen by the max-CI-low rule in code (strictest config at the max, eligibility fallback recorded) and must be judged only on post-freeze data.
 
-- Without ANY hard gates, ≥8/10 accepts 49 signals (mean EV 0.095764); the canonical hard pair cuts that to 12.
-- Retroactively applying the v2 slate hard-gate union (PROVENANCE*, RISK_LIMITS*, EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT*) to the 89 market-profile signals leaves only 1 survivor — the v1-disagreement definition (B = market complement) makes AGREEMENT-hard almost unsatisfiable exactly when the model disagrees with the market enough to have edge. This is the quantitative case for the v2 estimator-B redefinition.
+- Without ANY hard gates, ≥8/10 accepts 57 signals (mean EV 0.091825); the canonical hard pair cuts that to 12.
+- Retroactively applying the v2 slate hard-gate union (PROVENANCE*, RISK_LIMITS*, EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT*) to the 89 market-profile signals leaves only 8 survivor — the v1-disagreement definition (B = market complement) makes AGREEMENT-hard almost unsatisfiable exactly when the model disagrees with the market enough to have edge. This is the quantitative case for the v2 estimator-B redefinition.
 
 ### Leave-one-gate-out at the live ≥8/10 rule (which gate, if dropped, admits the most / worst-EV signals)
 
 | dropped gate | n accepted | mean EV | newly admitted | newly mean EV |
 |---|---|---|---|---|
-| AGREEMENT | 12 | 0.0966 | 0 | None |
-| CONCENTRATION | 12 | 0.0966 | 0 | None |
-| EDGE_EV | 12 | 0.0966 | 0 | None |
-| EDGE_VS_MARKET | 12 | 0.0966 | 0 | None |
-| EVENT_INTEGRITY | 12 | 0.0966 | 0 | None |
-| FRESHNESS | 12 | 0.0966 | 0 | None |
-| INJURY_RISK | 12 | 0.0966 | 0 | None |
-| LIQUIDITY | 12 | 0.0966 | 0 | None |
-| LUCK_BAND | 12 | 0.0966 | 0 | None |
-| PROVENANCE | 42 | 0.1232 | 30 | 0.1339 |
-| RISK_LIMITS | 68 | -0.0292 | 56 | -0.0561 |
-| SAMPLE_MC | 12 | 0.0966 | 0 | None |
+| AGREEMENT | 19 | 0.0847 | 0 | None |
+| CONCENTRATION | 19 | 0.0847 | 0 | None |
+| EDGE_EV | 19 | 0.0847 | 0 | None |
+| EDGE_VS_MARKET | 19 | 0.0847 | 0 | None |
+| EVENT_INTEGRITY | 19 | 0.0847 | 0 | None |
+| FRESHNESS | 19 | 0.0847 | 0 | None |
+| INJURY_RISK | 19 | 0.0847 | 0 | None |
+| LIQUIDITY | 19 | 0.0847 | 0 | None |
+| LUCK_BAND | 19 | 0.0847 | 0 | None |
+| PROVENANCE | 51 | 0.1173 | 32 | 0.1367 |
+| RISK_LIMITS | 80 | -0.0229 | 61 | -0.0564 |
+| SAMPLE_MC | 19 | 0.0847 | 0 | None |
 
 - LOGO reading: dropping any *non-hard* gate admits **zero** new signals — on stored data the hard pair already binds, so the other eight gates are redundant as a *set* (they still matter individually as diagnostics). Dropping PROVENANCE admits 30 synthetic-seed signals whose in-model EV looks attractive (+13¢ subset mean) — precisely the fake-data trap the hard gate exists to prevent; never drop it. Dropping RISK_LIMITS admits 56 market-slate signals with mean EV −5.6¢ — the risk gate is doing measurable work today.
-Rejected high-EV opportunities (EV>5¢, decision=REJECT): 46 signals, mean EV 0.1272, sum EV 5.8498. First-failed-gate counts: {'PROVENANCE': 31, 'FRESHNESS': 8, 'AGREEMENT': 7}. These are tomorrow's research data — but note EV>0 rejects often failed PROVENANCE/RISK hard gates by design.
+Rejected high-EV opportunities (EV>5¢, decision=REJECT): 50 signals, mean EV 0.127, sum EV 6.3513. First-failed-gate counts: {'PROVENANCE': 31, 'FRESHNESS': 11, 'AGREEMENT': 7, 'SAMPLE_MC': 1}. These are tomorrow's research data — but note EV>0 rejects often failed PROVENANCE/RISK hard gates by design.
 
 ## 3. Strategy leaderboard
 
 | strategy | n | unique keys | bets | bet rate | mean EV (all) | mean EV (bets) | units |
 |---|---|---|---|---|---|---|---|
 | SH-STRAT-001-fullgame-dual-estimator | 24 | 4 | 0 | 0.0 | -0.0109 | None | 0 |
-| SH-STRAT-001-fullgame-dual-estimator-v2 | 28 | 4 | 0 | 0.0 | -0.0109 | None | 0 |
+| SH-STRAT-001-fullgame-dual-estimator-v2 | 32 | 7 | 0 | 0.0 | -0.0109 | None | 0 |
 | SH-STRAT-002-player-prop-edge-z | 24 | 4 | 0 | 0.0 | -0.1265 | None | 0 |
-| SH-STRAT-002-player-prop-edge-z-v2 | 28 | 4 | 0 | 0.0 | -0.1265 | None | 0 |
+| SH-STRAT-002-player-prop-edge-z-v2 | 32 | 8 | 0 | 0.0 | -0.1262 | None | 0 |
 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 89 | 87 | 12 | 0.1348 | -0.0364 | 0.0966 | 3.0 |
+| SH-STRAT-005-market-slate-neutral-fullgame-v2 | 42 | 42 | 7 | 0.1667 | -0.0366 | 0.0642 | 4.5 |
 
 By family:
 
 | family | n | bets | mean EV (all) | EV 95% CI low |
 |---|---|---|---|---|
-| SH-STRAT-001 | 52 | 0 | -0.0109 | -0.023225 |
-| SH-STRAT-002 | 52 | 0 | -0.1265 | -0.20932 |
-| SH-STRAT-005 | 89 | 12 | -0.0364 | -0.054834 |
+| SH-STRAT-001 | 56 | 0 | -0.0109 | -0.022547 |
+| SH-STRAT-002 | 56 | 0 | -0.1263 | -0.207533 |
+| SH-STRAT-005 | 131 | 19 | -0.0364 | -0.050755 |
 
 Gate pass rates overall:
 
 | gate | n evaluated | pass rate |
 |---|---|---|
-| AGREEMENT | 193 | 0.6736 |
-| CONCENTRATION | 193 | 1.0 |
-| EDGE_EV | 193 | 0.3057 |
-| EDGE_VS_MARKET | 89 | 0.7528 |
-| EVENT_INTEGRITY | 89 | 1.0 |
-| FRESHNESS | 193 | 0.8808 |
-| INJURY_RISK | 104 | 1.0 |
-| LIQUIDITY | 193 | 0.4715 |
-| LUCK_BAND | 104 | 1.0 |
-| PROVENANCE | 193 | 0.4611 |
-| RISK_LIMITS | 193 | 0.2176 |
-| SAMPLE_MC | 193 | 1.0 |
+| AGREEMENT | 243 | 0.7325 |
+| CONCENTRATION | 243 | 1.0 |
+| EDGE_EV | 243 | 0.2881 |
+| EDGE_VS_MARKET | 131 | 0.7481 |
+| EVENT_INTEGRITY | 131 | 1.0 |
+| FRESHNESS | 243 | 0.8724 |
+| INJURY_RISK | 112 | 1.0 |
+| LIQUIDITY | 243 | 0.4403 |
+| LUCK_BAND | 112 | 1.0 |
+| PROVENANCE | 243 | 0.5391 |
+| RISK_LIMITS | 243 | 0.214 |
+| SAMPLE_MC | 243 | 0.7942 |
 
 CONCENTRATION, SAMPLE_MC and EVENT_INTEGRITY pass ~100% (non-discriminating on stored data); RISK_LIMITS (21.8%) and EDGE_EV (30.6%) are the binding constraints. A gate that never fails carries no information — see Suggestions.
 
 ## 4. Full-game MC rerun (stored slate, estimators A/B-v2, neutral venue)
 
-24 games rerun from stored ESPN Tier-B team stats (30 NBA teams; note games_played=82 by late December flags a completed-season snapshot, not in-season form — FLAGGED).
+35 games rerun from stored ESPN Tier-B team stats (30 NBA teams; note games_played=82 by late December flags a completed-season snapshot, not in-season form — FLAGGED).
 
 | game | pA analytic | pA MC | MC stderr | pB v2 | disagreement | pA +HCA | luck z H/A |
 |---|---|---|---|---|---|---|---|
@@ -128,10 +129,10 @@ MC stderr ≈ analytic-normal error, confirming simulation count is not the bott
 
 ## 5. Price × time microstructure
 
-- Usable (non-placeholder) ticks: 9468 over 1577 tickers with ≥2 ticks; 4970 consecutive moves analyzed.
-- Mean |Δmid| $0.04, jump ≥10¢ rate 0.1082, corr(seconds-to-close, |Δ|) = -0.1422.
-- By hours-to-close: <6h: n=15, mean|Δ|=0.0953, jump=0.3333; 6-24h: n=1, mean|Δ|=0.01, jump=0.0; 24-72h: n=3243, mean|Δ|=0.0538, jump=0.1502; >72h: n=1711, mean|Δ|=0.0133, jump=0.0269.
-- Stored ≥$0.10 move alerts: 4242; news linkage: {'LINKED': 21, 'NEWS_FETCH_FAILED': 414, 'NO_NEWS_FOUND': 3804, 'PENDING_NEWS_LOOKUP': 3}. The 503-failure bucket alone (414) shows the news lookup needs retry/backoff — currently ~90% of jumps have no linked news.
+- Usable (non-placeholder) ticks: 10061 over 1725 tickers with ≥2 ticks; 5460 consecutive moves analyzed.
+- Mean |Δmid| $0.0365, jump ≥10¢ rate 0.0989, corr(seconds-to-close, |Δ|) = -0.1644.
+- By hours-to-close: <6h: n=18, mean|Δ|=0.0794, jump=0.2778; 6-24h: n=3, mean|Δ|=0.0033, jump=0.0; 24-72h: n=3346, mean|Δ|=0.0522, jump=0.1455; >72h: n=2093, mean|Δ|=0.0113, jump=0.0229.
+- Stored ≥$0.10 move alerts: 4244; news linkage: {'LINKED': 21, 'NEWS_FETCH_FAILED': 414, 'NO_NEWS_FOUND': 3806, 'PENDING_NEWS_LOOKUP': 3}. The 503-failure bucket alone (414) shows the news lookup needs retry/backoff — currently ~90% of jumps have no linked news.
 
 ## 6. Weather revision study
 
@@ -146,7 +147,7 @@ Forecast path (seed): [58.5, 58.5, 58.5, 61.0, 61.0, 61.0, 60.2, 60.2, 60.2, 58.
 
 ## 8. Calibration status
 
-- Verified outcomes: **0**. UNAVAILABLE — settlements=0, market_resolutions=0, games.verified=0 in canonical DB
+- Verified outcomes: **600**. UNAVAILABLE for trade settlement — settlements=0, market_resolutions=600 (market-level, not linked verified finals), games.verified=0. Resolutions exist but no trade has been settled from a verified final.
 - Consequence: no strategy may be promoted, and no gate threshold may be changed, on ROI/log-loss evidence yet. The ablation above is a *screening* exercise; promotion needs post-freeze verified finals.
 
 ## 9. Frozen candidate for future OOS

@@ -510,6 +510,28 @@ def prop_parlay_demonstration(conn, n_sims=5000):
     }
 
 
+
+def _calibration_block(conn):
+    """Outcome availability measured from the DB (never hard-coded): trade
+    settlement requires settlements rows linked to verified games. Market
+    resolutions alone do not settle trades."""
+    s = _count(conn, "SELECT COUNT(*) FROM settlements")
+    r = _count(conn, "SELECT COUNT(*) FROM market_resolutions")
+    v = _count(conn, "SELECT COUNT(*) FROM games WHERE verified=1")
+    if s == 0 and r == 0 and v == 0:
+        status = "UNAVAILABLE — settlements=0, market_resolutions=0, games.verified=0 in canonical DB"
+    elif s == 0:
+        status = (f"UNAVAILABLE for trade settlement — settlements={s}, market_resolutions={r} "
+                  f"(market-level, not linked verified finals), games.verified={v}. "
+                  "Resolutions exist but no trade has been settled from a verified final.")
+    else:
+        status = f"AVAILABLE — settlements={s}, market_resolutions={r}, games.verified={v} (compute log-loss on post-freeze settled trades only)"
+    return {"verified_outcomes_n": s + r, "settlements_n": s,
+            "market_resolutions_n": r, "games_verified_n": v,
+            "logloss_model_vs_market": status,
+            "note": "Accuracy claims require post-freeze verified finals. Model-vs-market disagreement is reported instead; it is not accuracy."}
+
+
 # --------------------------------------------------------------------------
 # candidate preregistration (frozen for FUTURE out-of-sample use)
 # --------------------------------------------------------------------------
@@ -574,11 +596,7 @@ def run_research(db_path):
             "weather": weather_study(conn),
             "slate_mc_rerun": rerun_slate_simulations(conn),
             "prop_parlay_demo": prop_parlay_demonstration(conn),
-            "calibration": {
-                "verified_outcomes_n": 0,
-                "logloss_model_vs_market": "UNAVAILABLE — settlements=0, market_resolutions=0, games.verified=0 in canonical DB",
-                "note": "Accuracy claims require post-freeze verified finals. Model-vs-market disagreement is reported instead; it is not accuracy.",
-            },
+            "calibration": _calibration_block(conn),
         }
         payload["candidate_preregistration"] = candidate_preregistration(abl_canonical)
         return payload
@@ -605,10 +623,10 @@ def render_report(p):
         "## 1. Headline verdicts",
         "",
         f"- **Realized demo ROI (closed trades only): n={R['closed_n']}, P&L ${R['closed_pnl_usd']}, "
-        f"ROI {R['closed_roi']} on ${R['closed_stake_usd']} staked.** {R['resting_n']} resting positions are stale "
-        f"(Dec 25–27 events), MTM at latest stored bid = ${R['resting_mtm_total_usd']} — unreliable where the stored quote is a 0 placeholder.",
+        f"ROI {R['closed_roi']} on ${R['closed_stake_usd']} staked.** {R['resting_n']} open (non-closed) positions, "
+        f"MTM at latest stored bid = ${R['resting_mtm_total_usd']} — treat stale/placeholder quotes with care (see below).",
         f"- **Bets without executions:** signals {I['bets_without_trade_row']} are BET decisions with no trade row (emitted after the last execution pass or blocked downstream — unexplained in stored reasoning).",
-        f"- **All executed bets are Low tier (0.25u):** tiers {R['tiers']}. The v1 slate estimator B *was* the market complement, so disagreement mechanically grows with edge — big edges were systematically de-staked. v2 (independent B) fixes the definition; v1 remains frozen history.",
+        f"- **Executed-bet tiers:** {R['tiers']}." + (" Every executed bet is Low tier (0.25u)." if set(R['tiers']) == {'0.25'} else " Higher tiers appear only on v2-defined signals.") + " On v1 slate signals the estimator B *was* the market complement, so disagreement mechanically grew with edge and big edges were de-staked to Low; v2 (independent B) fixes the definition. v1 remains frozen history.",
         f"- **Duplicate contamination:** {p['duplicates']['extra_emissions']} redundant signal emissions across {p['duplicates']['n_duplicate_keys']} duplicate keys; simulations table holds {I['simulations_redundant_rows']} exact-duplicate rows over {I['simulations_unique_games']} unique games. Any pre-2026-12-28 per-signal statistic is inflated until de-duplicated.",
         f"- **Resting MTM quality:** {R['resting_placeholder_quotes']} of {R['resting_n']} resting positions' latest stored bid is a 0 placeholder; their −100% MTM is a data artifact, not a loss. Excluding placeholders, resting MTM ≈ ${round(sum(x.get('mtm_usd_at_bid',0) for x in R['resting_mtm'] if not x.get('quote_placeholder')),2)}.",
         f"- **Stored quote quality:** of {I['markets_total']:,} market rows, {I['markets_quote_classes']['both_zero_dead']:,} are dead 0/0 and {I['markets_quote_classes']['placeholder_0_1']:,} are 0/1 placeholders; only {I['markets_quote_classes']['normal_spread_lt_50c']:,} have a normal spread. Price-time inference must filter placeholders (this cycle does).",
@@ -616,7 +634,7 @@ def render_report(p):
         "",
         "## 2. Gate-count ablation (0–10 required passes, canonical hard gates = PROVENANCE+RISK_LIMITS)",
         "",
-        "EV = model-implied EV per contract (1 contract per accepted signal). Bootstrap 95% CI, seed fixed. **No verified outcomes exist, so this ranks configurations by model belief, not by realized profit.**",
+        "EV = model-implied EV per contract (1 contract per accepted signal). Bootstrap 95% CI, seed fixed. **No settled trades exist yet (settlements table empty), so this ranks configurations by model belief, not by realized profit.**",
         "",
         _md_table(["min passes", "n accepted", "sum EV", "mean EV", "EV 95% CI", "% EV>0"],
                   [[r["min_passes"], r["n_accepted"], r["sum_ev_per_contract"], r["mean_ev"],

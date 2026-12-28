@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798377420.3450072,
+ "fetched_at": 1798464875.451293,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261227",
- "sha256": "b432ebf2212dcc9967cb1570712ce9592a15f951267aec106afd97ac81817254",
+ "sha256": "0586a9110dc4f1829ec69cded8a205fcf4d2af43118e53878d5ce4b2a62a471f",
  "games": [
   {
    "game_id": "401910195",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Houston Rockets",
     "abbrev": "HOU",
-    "score": 0,
-    "linescores": [],
-    "record": "22-8"
+    "score": 102,
+    "linescores": [
+     27.0,
+     33.0,
+     19.0,
+     23.0
+    ],
+    "record": "22-9"
    },
    "away": {
     "team": "Oklahoma City Thunder",
     "abbrev": "OKC",
-    "score": 0,
-    "linescores": [],
-    "record": "17-14"
+    "score": 119,
+    "linescores": [
+     31.0,
+     25.0,
+     32.0,
+     31.0
+    ],
+    "record": "18-14"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Oklahoma City Thunder at Houston Rockets"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Cleveland Cavaliers",
     "abbrev": "CLE",
-    "score": 0,
-    "linescores": [],
-    "record": "14-17"
+    "score": 123,
+    "linescores": [
+     30.0,
+     23.0,
+     39.0,
+     31.0
+    ],
+    "record": "15-17"
    },
    "away": {
     "team": "Washington Wizards",
     "abbrev": "WSH",
-    "score": 0,
-    "linescores": [],
-    "record": "12-20"
+    "score": 104,
+    "linescores": [
+     29.0,
+     23.0,
+     20.0,
+     32.0
+    ],
+    "record": "12-21"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Washington Wizards at Cleveland Cavaliers"
   },
   {
@@ -49,18 +69,28 @@
    "home": {
     "team": "Miami Heat",
     "abbrev": "MIA",
-    "score": 0,
-    "linescores": [],
-    "record": "20-11"
+    "score": 123,
+    "linescores": [
+     38.0,
+     30.0,
+     19.0,
+     36.0
+    ],
+    "record": "20-12"
    },
    "away": {
     "team": "Charlotte Hornets",
     "abbrev": "CHA",
-    "score": 0,
-    "linescores": [],
-    "record": "12-18"
+    "score": 129,
+    "linescores": [
+     27.0,
+     37.0,
+     38.0,
+     27.0
+    ],
+    "record": "13-18"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Charlotte Hornets at Miami Heat"
   },
   {
@@ -69,18 +99,28 @@
    "home": {
     "team": "New York Knicks",
     "abbrev": "NY",
-    "score": 0,
-    "linescores": [],
-    "record": "15-16"
+    "score": 115,
+    "linescores": [
+     29.0,
+     27.0,
+     31.0,
+     28.0
+    ],
+    "record": "16-16"
    },
    "away": {
     "team": "Brooklyn Nets",
     "abbrev": "BKN",
-    "score": 0,
-    "linescores": [],
-    "record": "12-19"
+    "score": 106,
+    "linescores": [
+     36.0,
+     24.0,
+     22.0,
+     24.0
+    ],
+    "record": "12-20"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Brooklyn Nets at New York Knicks"
   },
   {
@@ -89,18 +129,28 @@
    "home": {
     "team": "Orlando Magic",
     "abbrev": "ORL",
-    "score": 0,
-    "linescores": [],
-    "record": "16-14"
+    "score": 113,
+    "linescores": [
+     31.0,
+     23.0,
+     34.0,
+     25.0
+    ],
+    "record": "17-14"
    },
    "away": {
     "team": "Milwaukee Bucks",
     "abbrev": "MIL",
-    "score": 0,
-    "linescores": [],
-    "record": "5-27"
+    "score": 92,
+    "linescores": [
+     24.0,
+     23.0,
+     19.0,
+     26.0
+    ],
+    "record": "5-28"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Milwaukee Bucks at Orlando Magic"
   },
   {
@@ -109,18 +159,28 @@
    "home": {
     "team": "Sacramento Kings",
     "abbrev": "SAC",
-    "score": 0,
-    "linescores": [],
-    "record": "4-25"
+    "score": 117,
+    "linescores": [
+     26.0,
+     34.0,
+     33.0,
+     24.0
+    ],
+    "record": "4-26"
    },
    "away": {
     "team": "Utah Jazz",
     "abbrev": "UTAH",
-    "score": 0,
-    "linescores": [],
-    "record": "8-24"
+    "score": 122,
+    "linescores": [
+     39.0,
+     36.0,
+     22.0,
+     25.0
+    ],
+    "record": "9-24"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Utah Jazz at Sacramento Kings"
   },
   {
@@ -129,18 +189,28 @@
    "home": {
     "team": "Detroit Pistons",
     "abbrev": "DET",
-    "score": 0,
-    "linescores": [],
-    "record": "18-13"
+    "score": 104,
+    "linescores": [
+     34.0,
+     31.0,
+     22.0,
+     17.0
+    ],
+    "record": "19-13"
    },
    "away": {
     "team": "Portland Trail Blazers",
     "abbrev": "POR",
-    "score": 0,
-    "linescores": [],
-    "record": "17-14"
+    "score": 97,
+    "linescores": [
+     14.0,
+     26.0,
+     25.0,
+     32.0
+    ],
+    "record": "17-15"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Portland Trail Blazers at Detroit Pistons"
   },
   {
@@ -149,18 +219,28 @@
    "home": {
     "team": "San Antonio Spurs",
     "abbrev": "SA",
-    "score": 0,
-    "linescores": [],
-    "record": "27-6"
+    "score": 132,
+    "linescores": [
+     28.0,
+     37.0,
+     38.0,
+     29.0
+    ],
+    "record": "28-6"
    },
    "away": {
     "team": "Atlanta Hawks",
     "abbrev": "ATL",
-    "score": 0,
-    "linescores": [],
-    "record": "18-12"
+    "score": 96,
+    "linescores": [
+     19.0,
+     22.0,
+     31.0,
+     24.0
+    ],
+    "record": "18-13"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Atlanta Hawks at San Antonio Spurs"
   },
   {
@@ -169,18 +249,28 @@
    "home": {
     "team": "Denver Nuggets",
     "abbrev": "DEN",
-    "score": 0,
-    "linescores": [],
-    "record": "17-12"
+    "score": 125,
+    "linescores": [
+     38.0,
+     20.0,
+     30.0,
+     37.0
+    ],
+    "record": "18-12"
    },
    "away": {
     "team": "Indiana Pacers",
     "abbrev": "IND",
-    "score": 0,
-    "linescores": [],
-    "record": "14-17"
+    "score": 102,
+    "linescores": [
+     23.0,
+     19.0,
+     29.0,
+     31.0
+    ],
+    "record": "14-18"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Indiana Pacers at Denver Nuggets"
   },
   {
@@ -189,18 +279,28 @@
    "home": {
     "team": "Golden State Warriors",
     "abbrev": "GS",
-    "score": 0,
-    "linescores": [],
-    "record": "15-16"
+    "score": 105,
+    "linescores": [
+     33.0,
+     22.0,
+     20.0,
+     30.0
+    ],
+    "record": "16-16"
    },
    "away": {
     "team": "Minnesota Timberwolves",
     "abbrev": "MIN",
-    "score": 0,
-    "linescores": [],
-    "record": "21-11"
+    "score": 104,
+    "linescores": [
+     16.0,
+     32.0,
+     31.0,
+     25.0
+    ],
+    "record": "21-12"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Minnesota Timberwolves at Golden State Warriors"
   },
   {
@@ -209,18 +309,28 @@
    "home": {
     "team": "LA Clippers",
     "abbrev": "LAC",
-    "score": 0,
-    "linescores": [],
-    "record": "6-24"
+    "score": 117,
+    "linescores": [
+     30.0,
+     28.0,
+     27.0,
+     32.0
+    ],
+    "record": "6-25"
    },
    "away": {
     "team": "Philadelphia 76ers",
     "abbrev": "PHI",
-    "score": 0,
-    "linescores": [],
-    "record": "20-11"
+    "score": 119,
+    "linescores": [
+     34.0,
+     27.0,
+     28.0,
+     30.0
+    ],
+    "record": "21-11"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Philadelphia 76ers at LA Clippers"
   },
   {
@@ -229,18 +339,28 @@
    "home": {
     "team": "Los Angeles Lakers",
     "abbrev": "LAL",
-    "score": 0,
-    "linescores": [],
-    "record": "23-8"
+    "score": 110,
+    "linescores": [
+     25.0,
+     24.0,
+     36.0,
+     25.0
+    ],
+    "record": "24-8"
    },
    "away": {
     "team": "Memphis Grizzlies",
     "abbrev": "MEM",
-    "score": 0,
-    "linescores": [],
-    "record": "22-11"
+    "score": 98,
+    "linescores": [
+     30.0,
+     27.0,
+     16.0,
+     25.0
+    ],
+    "record": "22-12"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Memphis Grizzlies at Los Angeles Lakers"
   }
  ]

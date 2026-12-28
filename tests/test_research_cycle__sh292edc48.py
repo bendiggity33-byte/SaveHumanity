@@ -103,7 +103,8 @@ def test_real_db_payload_matches_independent_sql():
     assert p["signals_n"] >= 193
     assert p["integrity"]["settlements_rows"] == 0
     assert p["integrity"]["markets_quote_classes"]["both_zero_dead"] > 0
-    assert "UNAVAILABLE" in p["calibration"]["logloss_model_vs_market"]
+    assert p["calibration"]["settlements_n"] == p["integrity"]["settlements_rows"]
+    assert p["calibration"]["market_resolutions_n"] == p["integrity"]["market_resolutions_rows"]
     # independent closed-trade ROI recomputation
     conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     pnl, stake = conn.execute(
