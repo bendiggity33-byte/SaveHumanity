@@ -23,3 +23,15 @@
 ## Next steps
 - Post claim on #95 for DB gate_key persistence only if owner approves the ledger schema change.
 - Wait for #182 reconciliation before any live dispatch.
+
+## Update: #95 DB gate_key persistence (claimed on #95)
+- `savehumanity/db.py`: `validation_gates.gate_key TEXT` added; SCHEMA_VERSION 1 -> 2; `_migrate()` adds the column to legacy tables and backfills NULL keys with `canonical_gate_key(gate_name)`. gate_name is never changed; existing keys are never overwritten.
+- `savehumanity/pipeline.py`, `savehumanity/market_slate.py`: validation_gates INSERTs now write gate_key explicitly (`g.get("gate_key") or canonical_gate_key(gate_name)`).
+- Ledger: verified it hashes pick payloads only (`ledger.publish_pick_hash`), not validation_gates rows, so the backfill cannot change a ledger hash. A test checks the chain verifies across migration.
+- Tests: `tests/test_gate_key_persistence__db2250fd.py` (7 tests, offline, temp SQLite).
+- `file_registry.json` regenerated with `savehumanity.ids.write_registry` (the project's own writer); updates the three edited source hashes and adds this report. Without this, two registry tests fail on this branch (they pass on origin/main).
+- Full suite on this branch: 1250 passed, 1 skipped, 3 xfailed, 4 xpassed (before the registry regeneration: 2 registry failures, both fixed by it).
+- Not done: report integration (reports.py). Remains open under #95.
+
+## Workspace note
+- The shared checkout held uncommitted changes that were not from this branch (other agents' `savehumanity_534a81c9/` edits, `research/arena-e877d7ec/`, `data/` and `file_registry.json` test side effects). They were stashed, not discarded, as `db2250fd pre-sync` (see `git stash list`). Not committed by this session.
