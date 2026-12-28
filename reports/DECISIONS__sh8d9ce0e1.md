@@ -24,6 +24,9 @@ done, and the evidence checked first.
 - **Phase:** collect-only. No order may be placed under the registration, `SH-WX-KXHIGH-NWS-COLLECT-001` (see `strategies_prereg/8d9ce0e1b04e9a26__SH-WX-KXHIGH-NWS-COLLECT-001_v1.0.0.json`). Phase 2 needs a new strategy id after at least 100 settled city-days and a passing eligibility canary for KXHIGH.
 - **Not changed:** the existing gate code in `savehumanity/` and the Tier-A-only sports policy (#97) are unchanged. The sports-provenance question stays open as a separate owner item.
 
-## D1 result
+## D1 result — preflight PASSED; live order HELD (not placed)
 
-_(Filled from `data/canary/canary_evidence__sh8d9ce0e1.json` after the run.)_
+- **Dry run (read-only, Actions, 2026-12-28T05:34Z):** run `52232530665`, `status: dry_run_ok`. The seal matched (`23fdec77…`). Exchange active and trading active. 200 KXINXU markets listed. One eligible market: `KXINXU-26DEC28H1100-T7414.9999`, bid 0.55 / ask 0.58, close 2026-12-28T16:00Z. Planned order: buy YES, 1 contract, passive at 0.55, good-till-canceled. Evidence: `data/canary/canary_evidence__sh8d9ce0e1.json`.
+- **Live one-order step: NOT RUN.** The #182 hold is still in force. The prereg stop rule says an unreconciled ledger blocks runs, and the sh-0c8d3a19 order is not in `trades`. The live path is also not wired into any workflow. It stays blocked until the owner or the integration agent clears the hold.
+- **Account state seen by preflight:** 4 resting orders on the shared demo account (none on the target). This matches the sh6e70c39b reconciliation (4 resting). Those orders belong to other sessions and are not touched here.
+- **Not yet known:** whether KXINXU is eligible from this runner. The canary has not placed an order, so eligibility is unobserved.
