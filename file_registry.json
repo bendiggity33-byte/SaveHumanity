@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2088,
+ "count": 2123,
  "files": [
   {
    "bytes": 359,
@@ -565,9 +565,9 @@
   {
    "path": ".gitignore",
    "logical_name": ".gitignore",
-   "sha256": "67e124e3498ae721ab26764a6c7326c1c90a345bb92d35c301bbbba506e10d04",
-   "unique_id": "sh-67e124e3498ae721",
-   "bytes": 938
+   "sha256": "5e25cfb02ae334216d620bec46cf96f54348bab0fe8c71d247bde6c04fee2afd",
+   "unique_id": "sh-5e25cfb02ae33421",
+   "bytes": 1052
   },
   {
    "bytes": 2413,
@@ -829,11 +829,11 @@
    "unique_id": "sh-a4d9036c7cb16cd8"
   },
   {
-   "bytes": 343029,
+   "bytes": 343377,
    "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
    "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-   "sha256": "c31430fdb279985b10d65739ae1b97325e48d7b82f684c8cb6dc94655aa4c2ee",
-   "unique_id": "sh-c31430fdb279985b"
+   "sha256": "7496f2f0143c98ae67bc3ed3ed395761090cb74473ea49cedcd43458b4b2dd2d",
+   "unique_id": "sh-7496f2f0143c98ae"
   },
   {
    "bytes": 5332,
@@ -10120,9 +10120,9 @@
   {
    "path": "savehumanity/strategy_lab/__main__.py",
    "logical_name": "savehumanity/strategy_lab/__main__.py",
-   "sha256": "112c73094a843b5ffb5182503345ce12768e1cb3a37acd28c559f015d37317b2",
-   "unique_id": "sh-112c73094a843b5f",
-   "bytes": 4541
+   "sha256": "224f5302ff02b904e525e8322a43a636cb32cf59184d0b92628c7ec63d298964",
+   "unique_id": "sh-224f5302ff02b904",
+   "bytes": 4789
   },
   {
    "path": "savehumanity/strategy_lab/backtest.py",
@@ -10155,23 +10155,23 @@
   {
    "path": "savehumanity/strategy_lab/report.py",
    "logical_name": "savehumanity/strategy_lab/report.py",
-   "sha256": "23006f2be4e41c6ce5b48eca1f6e488b872984504cf59e8f8112f88d610edc09",
-   "unique_id": "sh-23006f2be4e41c6c",
-   "bytes": 11688
+   "sha256": "ec176b867c0db088f1d7ee871657de2ccab4f871f022dface1d07766e0a38c4b",
+   "unique_id": "sh-ec176b867c0db088",
+   "bytes": 17617
   },
   {
    "path": "savehumanity/strategy_lab/runner.py",
    "logical_name": "savehumanity/strategy_lab/runner.py",
-   "sha256": "3589f8b384f277315ce3693091815208c3d79cb488b7f9de2018478744d08ef8",
-   "unique_id": "sh-3589f8b384f27731",
-   "bytes": 11890
+   "sha256": "6f2ec7668eed6317fcc5f309ef7d1fa9d2a17f16ae32dcd7718c94f6c2930a2b",
+   "unique_id": "sh-6f2ec7668eed6317",
+   "bytes": 15727
   },
   {
    "path": "savehumanity/strategy_lab/specs.py",
    "logical_name": "savehumanity/strategy_lab/specs.py",
-   "sha256": "f100475c44c770a5a326a8ed73a1bc6e3609c51aee3871f50cd18012f702accc",
-   "unique_id": "sh-f100475c44c770a5",
-   "bytes": 9637
+   "sha256": "38ed9af2f426d44039da5ddc87fe0acb94aaf812ba36498c6bfaa7a26adef77d",
+   "unique_id": "sh-38ed9af2f426d440",
+   "bytes": 11130
   },
   {
    "path": "savehumanity/strategy_lab/verification.py",
@@ -13779,6 +13779,251 @@
    "unique_id": "sh-3413831abe096d16"
   },
   {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G10-T75-V1__8eb045ca4138b7a5.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G10-T75-V1__8eb045ca4138b7a5.json",
+   "sha256": "520760f0d1fcd65d250a48b274e581af6e8babb2ba2594f5cbec24698adc6a9a",
+   "unique_id": "sh-520760f0d1fcd65d",
+   "bytes": 2762
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G4-T75-V1__2dbd7c1a8dc0162f.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G4-T75-V1__2dbd7c1a8dc0162f.json",
+   "sha256": "28e3254ac6e05c67d2c4e649d7c2c5af509628e54defba19229d1bba8a1163d8",
+   "unique_id": "sh-28e3254ac6e05c67",
+   "bytes": 2643
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G5-T75-V1__51de73f79040fd52.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G5-T75-V1__51de73f79040fd52.json",
+   "sha256": "29e4e6f73589908cdbe9d84664dcf04198d2e161d521a2cd82e7a918cdcbccc2",
+   "unique_id": "sh-29e4e6f73589908c",
+   "bytes": 2664
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G6-T75-V1__b3a37b312592c1ab.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G6-T75-V1__b3a37b312592c1ab.json",
+   "sha256": "db6325f47ce252de6adf9e4e6092ee4a18080b3b4442407f1cf941e9bc100130",
+   "unique_id": "sh-db6325f47ce252de",
+   "bytes": 2683
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G7-T75-V1__49d828b96fd03d5a.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G7-T75-V1__49d828b96fd03d5a.json",
+   "sha256": "3cdd08794c6e19b9bec00d83a82c56095ceabcc3bef5f64b9bd5b828164ade5d",
+   "unique_id": "sh-3cdd08794c6e19b9",
+   "bytes": 2702
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G8-T75-V1__c01c90817fdcbd2d.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G8-T75-V1__c01c90817fdcbd2d.json",
+   "sha256": "f43fac0111975e679c8bd194ff19f5cbe6ee0f2b5955abd0cb491013d8f890f9",
+   "unique_id": "sh-f43fac0111975e67",
+   "bytes": 2718
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G9-T75-V1__634a383cc07b4e5b.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MARKET-G9-T75-V1__634a383cc07b4e5b.json",
+   "sha256": "d0e87d80d8900da9e8a876230ef6744ec25f3616f56cbe463fcc04e4c862859d",
+   "unique_id": "sh-d0e87d80d8900da9",
+   "bytes": 2737
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G10-T75-V1__0349e9df9223b6d1.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G10-T75-V1__0349e9df9223b6d1.json",
+   "sha256": "761508187e180477db469b3daf4e6f67c89475784f1f3bfb94923b9aa0e45b6e",
+   "unique_id": "sh-761508187e180477",
+   "bytes": 2779
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G4-T75-V1__beb93d6a91b058dd.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G4-T75-V1__beb93d6a91b058dd.json",
+   "sha256": "9d808989417a91eba07aa1d16175e41ba35f0c7561ed473538ae28d87d68be15",
+   "unique_id": "sh-9d808989417a91eb",
+   "bytes": 2660
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G5-T75-V1__682279a6f0460e8b.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G5-T75-V1__682279a6f0460e8b.json",
+   "sha256": "c9941d06b7eb792ff67de306b618175d58edd1a942fb8b4a2e75167f9856edb4",
+   "unique_id": "sh-c9941d06b7eb792f",
+   "bytes": 2681
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G6-T75-V1__99e92e794ae4879b.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G6-T75-V1__99e92e794ae4879b.json",
+   "sha256": "a4d84dc2382144c668314fdc2eb1d69ff14ce7f9ad076c30fa6dcd87f9331d3a",
+   "unique_id": "sh-a4d84dc2382144c6",
+   "bytes": 2700
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G7-T75-V1__4cbb5d0d7c1b422b.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G7-T75-V1__4cbb5d0d7c1b422b.json",
+   "sha256": "c42f9bf3a67239c86d62dff20d73ea9d27f7f38c807c7e61ae01151a32aba2be",
+   "unique_id": "sh-c42f9bf3a67239c8",
+   "bytes": 2719
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G8-T75-V1__c2e9b6980ad59d25.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G8-T75-V1__c2e9b6980ad59d25.json",
+   "sha256": "9815287d15c9b67a9b9d93fee5f64422aa1fb17d2432f4826d56b937819f1b29",
+   "unique_id": "sh-9815287d15c9b67a",
+   "bytes": 2735
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G9-T75-V1__2c6c28955da1fefa.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_BLEND-G9-T75-V1__2c6c28955da1fefa.json",
+   "sha256": "f80c95c5a226f9ffa43374156d6f14469392ce8a0c8e67be17fb153aec3a683f",
+   "unique_id": "sh-f80c95c5a226f9ff",
+   "bytes": 2754
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G10-T75-V1__3ec93f24657817ff.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G10-T75-V1__3ec93f24657817ff.json",
+   "sha256": "1fb156e9be7be791237e8bdf265fbabbba72ddbc80a2d07e4afd6a0d804a2622",
+   "unique_id": "sh-1fb156e9be7be791",
+   "bytes": 2779
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G4-T75-V1__8bfacb9db1138b64.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G4-T75-V1__8bfacb9db1138b64.json",
+   "sha256": "1276952dfe9c5ad1677c7a123ad825141cc309f11c0979ea28142fc39bd63a16",
+   "unique_id": "sh-1276952dfe9c5ad1",
+   "bytes": 2660
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G5-T75-V1__e3983a76ceef00f7.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G5-T75-V1__e3983a76ceef00f7.json",
+   "sha256": "df896f18a9ddebe649384ae1a5ae8efb1e3432fc5c32f51ebca7c9bcccb53be9",
+   "unique_id": "sh-df896f18a9ddebe6",
+   "bytes": 2681
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G6-T75-V1__70e316368b67cbcf.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G6-T75-V1__70e316368b67cbcf.json",
+   "sha256": "b210c4d7f94053e17cce3084a4982a287b28613ae77905c1a8db8bee48c54982",
+   "unique_id": "sh-b210c4d7f94053e1",
+   "bytes": 2700
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G7-T75-V1__8e18a2e960e070fd.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G7-T75-V1__8e18a2e960e070fd.json",
+   "sha256": "af57aa172d14fe0302013a56d48fdae43d96bb66617c60682c2da2be4a3e77b2",
+   "unique_id": "sh-af57aa172d14fe03",
+   "bytes": 2719
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G8-T75-V1__5e4f7bab958021cc.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G8-T75-V1__5e4f7bab958021cc.json",
+   "sha256": "b3f8e1e8887c4f851faf3668917414ca7e1366fa0fc590128acff22e9c4b3c2b",
+   "unique_id": "sh-b3f8e1e8887c4f85",
+   "bytes": 2735
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G9-T75-V1__8cce821cbf9906b7.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-MOMENTUM_SHORT-G9-T75-V1__8cce821cbf9906b7.json",
+   "sha256": "0417d27d2bfa8510a092cdc15410618706acfcb5d3515bb5484c3be73474f7df",
+   "unique_id": "sh-0417d27d2bfa8510",
+   "bytes": 2754
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G10-T75-V1__405c7a3f03cbbe69.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G10-T75-V1__405c7a3f03cbbe69.json",
+   "sha256": "b0c9a1c03e1daee95f688c2aa71211f4f8b1224e645e3145b092b4a3e4c44f0a",
+   "unique_id": "sh-b0c9a1c03e1daee9",
+   "bytes": 2781
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G4-T75-V1__b4f84963750cd436.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G4-T75-V1__b4f84963750cd436.json",
+   "sha256": "202d20d7cbee86fccba217e2a00edfb23e13bd3cabd6a3e02e0311babb104e41",
+   "unique_id": "sh-202d20d7cbee86fc",
+   "bytes": 2662
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G5-T75-V1__1ddc1bd7c40a5408.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G5-T75-V1__1ddc1bd7c40a5408.json",
+   "sha256": "23a6c1f0ef5d01815286a6be0244556947895378351599003ce89dda0b468b3d",
+   "unique_id": "sh-23a6c1f0ef5d0181",
+   "bytes": 2683
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G6-T75-V1__9918556d266a9a9e.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G6-T75-V1__9918556d266a9a9e.json",
+   "sha256": "d62b47cc512c608bc29cd314280969d0aca9f1e0a0f22ae0d472ecb64fe2bda2",
+   "unique_id": "sh-d62b47cc512c608b",
+   "bytes": 2702
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G7-T75-V1__22270ebefdcf0a0e.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G7-T75-V1__22270ebefdcf0a0e.json",
+   "sha256": "b11b644c1ac489d90e8f2e2faf691610f6f4634f323862101193da24ff36aec3",
+   "unique_id": "sh-b11b644c1ac489d9",
+   "bytes": 2721
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G8-T75-V1__86ed268c49071391.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G8-T75-V1__86ed268c49071391.json",
+   "sha256": "ce748f58a6de07208d66bc912a5b8a7dec72b4c1ac5df04158347dfe800ee534",
+   "unique_id": "sh-ce748f58a6de0720",
+   "bytes": 2737
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G9-T75-V1__0c500b9628d73d00.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_BLEND-G9-T75-V1__0c500b9628d73d00.json",
+   "sha256": "bdaa68b3b5afd11535e5510ce910c8ead1bda908dfe8c66e3b6e74aa1814d105",
+   "unique_id": "sh-bdaa68b3b5afd115",
+   "bytes": 2756
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G10-T75-V1__bade28821d2dd3b6.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G10-T75-V1__bade28821d2dd3b6.json",
+   "sha256": "cf82ee2506ebe2408558c4f4f35df5652a7dfa0c7bf65d6b86c9ff79385ee9e2",
+   "unique_id": "sh-cf82ee2506ebe240",
+   "bytes": 2781
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G4-T75-V1__91a824d9c4a69079.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G4-T75-V1__91a824d9c4a69079.json",
+   "sha256": "5422392f5b3ba3d50528c7667248913fc3a6bd54605183f96ae4985f7a031c93",
+   "unique_id": "sh-5422392f5b3ba3d5",
+   "bytes": 2662
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G5-T75-V1__9be42d0ec50ef54d.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G5-T75-V1__9be42d0ec50ef54d.json",
+   "sha256": "d35312fa352afc47261bd7ec069cbeab3017726fe0d518925550988406923d8d",
+   "unique_id": "sh-d35312fa352afc47",
+   "bytes": 2683
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G6-T75-V1__4de877fa2e3d8f60.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G6-T75-V1__4de877fa2e3d8f60.json",
+   "sha256": "4fe9ef2151001bad2d7fcb0d1fef8d532dd25cfab2470567cbfa07a9093fbb5c",
+   "unique_id": "sh-4fe9ef2151001bad",
+   "bytes": 2702
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G7-T75-V1__c961f5665f442c1d.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G7-T75-V1__c961f5665f442c1d.json",
+   "sha256": "8e26c230508fe745dce6740a6b7506b0be09bd58e84ed39f4fb59d2d17c8194e",
+   "unique_id": "sh-8e26c230508fe745",
+   "bytes": 2721
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G8-T75-V1__f77b95e0a4b1f61a.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G8-T75-V1__f77b95e0a4b1f61a.json",
+   "sha256": "3e9eb6e567851b6c7eeedd5ad565a3acee9ee4f3a598c2357c2787a57e7514c6",
+   "unique_id": "sh-3e9eb6e567851b6c",
+   "bytes": 2737
+  },
+  {
+   "path": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G9-T75-V1__c8e01e113a66a896.json",
+   "logical_name": "strategies_prereg/strategy_lab_v2/SL2-REVERSION_SHORT-G9-T75-V1__c8e01e113a66a896.json",
+   "sha256": "4b2502df605dc1daa76a54f0a06cca1f7650605fcfb83d00c8f0553451b9deec",
+   "unique_id": "sh-4b2502df605dc1da",
+   "bytes": 2756
+  },
+  {
    "bytes": 1554,
    "logical_name": "suggestions_and_changes_log_sh26f1100d18c2c5ee7.md",
    "path": "suggestions_and_changes_log_sh26f1100d18c2c5ee7.md",
@@ -14495,9 +14740,9 @@
   {
    "path": "tests/test_strategy_lab.py",
    "logical_name": "tests/test_strategy_lab.py",
-   "sha256": "480a165c1ec0d17e88c5be9559be393e0a6c22f312b0c062a13e6fdc73da6d06",
-   "unique_id": "sh-480a165c1ec0d17e",
-   "bytes": 21990
+   "sha256": "7ce62d1260a0c0646425d42e2fa5e4927c329c916313f67c86c8e6d2b578fe28",
+   "unique_id": "sh-7ce62d1260a0c064",
+   "bytes": 24344
   },
   {
    "bytes": 6171,

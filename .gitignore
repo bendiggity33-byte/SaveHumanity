@@ -35,3 +35,5 @@ data/strategy_lab/collected_feeds/
 data/strategy_lab/collection_manifest.json
 data/strategy_lab/strategy_lab_near_misses__*.jsonl
 data/strategy_lab/strategy_lab_positions__*.jsonl
+data/strategy_lab_v2/strategy_lab_v2_near_misses__*.jsonl
+data/strategy_lab_v2/strategy_lab_v2_positions__*.jsonl

@@ -1,4 +1,4 @@
-"""Frozen strategy and validation-gate specifications for Strategy Lab v1.
+"""Frozen strategy and validation-gate specifications for Strategy Lab v1 and v2.
 
 A specification is immutable by convention and content addressed by SHA-256.
 Changing any signal, gate, threshold, universe, sizing, fee, or settlement rule
@@ -34,6 +34,12 @@ CORE8_GATES = tuple(name for name in GATE_NAMES if name not in {"MOVE_Z", "AGREE
 CORE6_GATES = tuple(name for name in GATE_NAMES if name not in {"MOVE_Z", "AGREEMENT", "SAMPLE_SIZE", "LIQUIDITY"})
 HARD4_GATES = HARD_GATES
 NO_AGREEMENT9_GATES = tuple(name for name in GATE_NAMES if name != "AGREEMENT")
+# Nested v2 ladder: every configuration retains the four hard vetoes, then
+# adds one soft gate at a time.  This makes gate-count ablations comparable.
+V2_GATE_LADDER = HARD_GATES + (
+    "SAMPLE_SIZE", "LIQUIDITY", "MOVE_SIZE", "MOVE_Z", "AGREEMENT", "EXPECTED_VALUE",
+)
+V2_MODELS = ("market", "momentum_short", "momentum_blend", "reversion_short", "reversion_blend")
 
 
 def common_thresholds() -> dict[str, Any]:
@@ -159,6 +165,35 @@ def v1_specs() -> list[StrategySpec]:
         _spec("SL-JUMP-MOMENTUM-FULL10-V1", "momentum_blend", min_move_usd=0.10),
         _spec("SL-JUMP-MOMENTUM-CORE8-V1", "momentum_blend", CORE8_GATES, min_move_usd=0.10),
     ]
+
+
+def v2_specs() -> list[StrategySpec]:
+    """Pre-registered nested gate-count ablation; does not alter v1 specs.
+
+    All configurations use the same 75% selected-gate threshold.  Hard gates
+    remain mandatory, so G4 is the hard-veto baseline and G10 uses all ten
+    gates.  A new version is required for any subsequent threshold change.
+    """
+    output: list[StrategySpec] = []
+    for model in V2_MODELS:
+        for gate_count in range(4, 11):
+            thresholds = common_thresholds()
+            thresholds["min_move_usd"] = 0.0 if model == "market" else 0.05
+            strategy_id = f"SL2-{model.upper()}-G{gate_count}-T75-V1"
+            output.append(StrategySpec(
+                strategy_id=strategy_id, model=model,
+                gate_names=V2_GATE_LADDER[:gate_count], min_gate_fraction=0.75,
+                thresholds=thresholds, version="2.0.0",
+            ))
+    return output
+
+
+def specs_for_set(name: str) -> list[StrategySpec]:
+    if name == "v1":
+        return v1_specs()
+    if name == "v2":
+        return v2_specs()
+    raise ValueError(f"unknown strategy spec set {name!r}")
 
 
 def specs_by_id() -> dict[str, StrategySpec]:

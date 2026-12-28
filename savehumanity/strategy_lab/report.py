@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -43,7 +44,7 @@ def render_markdown(payload: dict[str, Any]) -> str:
         f"- Positions ledger: `{payload['outputs']['positions']}`",
         f"- Near-miss ledger: `{payload['outputs']['near_misses']}`",
         "",
-        "Every specification is frozen by content hash in `strategies_prereg/strategy_lab_v1/`. The full input, spec, split, and output hashes are in the run JSON; the latest checkpoint is `data/strategy_lab/checkpoint.json`.",
+        f"Every specification is frozen by content hash in `{payload.get('spec_directory', 'strategies_prereg/strategy_lab_v1')}/`. The full input, spec, split, and output hashes are in the run JSON; the latest checkpoint is `{payload.get('outputs', {}).get('checkpoint', 'data/strategy_lab/checkpoint.json')}`.",
         "",
         "## Data-quality controls applied",
         "",
@@ -62,6 +63,8 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "Ranked by **holdout ROI on settled paper cost**, then holdout sample size. Development and full-period results are shown for audit; small samples are explicitly provisional. `n/a` means no settled observations, not zero ROI.",
         "",
     ]
+    if payload.get("analysis_schema_version"):
+        lines.insert(3, f"_Analysis schema {payload['analysis_schema_version']} · frozen strategy specs remain version 2.0.0_")
     spec_by_id = {s["strategy_id"]: s for s in payload["specs"]}
     # Rank numerically; `n/a` rows sort last and are not treated as zero ROI.
     rows = []
@@ -77,20 +80,76 @@ def render_markdown(payload: dict[str, Any]) -> str:
             _num(hold["mean_pnl_per_contract"], 4), "yes" if hold["settled"] >= 30 else "provisional",
         ]))
     lines += _table(["Strategy", "Model", "Gates @ threshold", "Dev n / ROI", "Holdout n / ROI", "Holdout win rate", "Holdout PnL $", "Max DD", "Mean net $/contract", "Reliable?"], [r[2] for r in sorted(rows, key=lambda r: (r[0], r[1]))])
+    spec_set = payload.get("spec_set", "v1")
+    if spec_set == "v1":
+        configuration_note = "The grid intentionally includes permissive HARD4 and CORE6 policies as baselines. A high ROI in those configurations is not evidence that removing safety gates is safe; compare the same model family and holdout sample first."
+    else:
+        configuration_note = "This v2 ladder nests the selected gate sets, but the frozen 75% fraction does not make eligibility strictly nested: all four hard gates are mandatory, while later configurations can permit more failed soft gates. This is a gate-set ablation, not proof of monotonic safety or performance."
     lines += [
         "",
         "### Gate-count / configuration view",
         "",
-        "The grid intentionally includes permissive HARD4 and CORE6 policies as baselines. A high ROI in those configurations is not evidence that removing safety gates is safe; compare the same model family and holdout sample first.",
+        configuration_note,
         "",
     ]
     config_rows = []
     for spec in payload["specs"]:
         hold = payload["runs"]["holdout"][spec["strategy_id"]]["metrics"]
-        config_rows.append([spec["strategy_id"], len(spec["gate_names"]), spec["min_gate_fraction"],
+        gate_count = len(spec["gate_names"])
+        if spec_set == "v1":
+            config_rows.append([spec["strategy_id"], gate_count, spec["min_gate_fraction"],
+                                hold["settled"], _pct(hold["roi_on_settled_cost"]), _pct(hold["win_rate"]),
+                                hold["positions"], hold["open"]])
+            continue
+        # Hard gates are separately mandatory. The effective required-pass
+        # count therefore cannot be below the four hard gates. Avoid
+        # floating-point ceil ambiguity at exact quarters.
+        required = max(4, math.ceil(gate_count * spec["min_gate_fraction"] - 1e-12))
+        config_rows.append([spec["strategy_id"], gate_count, spec["min_gate_fraction"],
+                            f"{required}/{gate_count}; {gate_count-required} max failed",
                             hold["settled"], _pct(hold["roi_on_settled_cost"]), _pct(hold["win_rate"]),
                             hold["positions"], hold["open"]])
-    lines += _table(["Configuration", "Gate count", "Threshold", "Holdout settled", "Holdout ROI", "Win rate", "Positions", "Open"], config_rows)
+    if spec_set == "v1":
+        lines += _table(["Configuration", "Gate count", "Threshold", "Holdout settled", "Holdout ROI", "Win rate", "Positions", "Open"], config_rows)
+    else:
+        lines += _table(["Configuration", "Gate count", "Fraction", "Effective pass rule", "Holdout settled", "Holdout ROI", "Win rate", "Positions", "Open"], config_rows)
+    sensitivity = payload.get("gate_count_sensitivity", [])
+    if sensitivity:
+        lines += [
+            "",
+            "## Gate-count sensitivity",
+            "",
+            "A metric signature includes settled count, PnL, ROI, win rate, and paper entries. Identical signatures mean this sample does not measurably differentiate gate counts; it does not prove the extra gates are unnecessary.",
+            "",
+        ]
+        def variant_label(row: dict[str, Any]) -> str:
+            groups = []
+            for variant in row.get("metric_variants", []):
+                counts = ",".join(f"G{count}" for count in variant["gate_counts"])
+                groups.append(
+                    f"{counts}: n={variant['settled']}, ROI={_pct(variant['roi'])}, "
+                    f"PnL=${_num(variant['pnl_usd'], 5)}, entries={variant['paper_entries']}"
+                )
+            return "; ".join(groups) if groups else "not available"
+        lines += _table(["Model", "Scope", "Gate counts", "Distinct signatures", "Observed metric variants", "Readout"], [
+            [row["model"], row["scope"], ",".join(map(str, row["gate_counts"])),
+             row["distinct_metric_signatures"], variant_label(row), row["interpretation"]]
+            for row in sensitivity
+        ])
+        holdout_sensitive = [row["model"] for row in sensitivity
+                             if row["scope"] == "holdout" and row["distinct_metric_signatures"] > 1]
+        development_sensitive = [row["model"] for row in sensitivity
+                                 if row["scope"] == "development" and row["distinct_metric_signatures"] > 1]
+        lines += [
+            "",
+            "### Ablation readout",
+            "",
+            f"- Holdout gate-count-sensitive models: {', '.join(holdout_sensitive) if holdout_sensitive else 'none observed'}.",
+            f"- Development gate-count-sensitive models: {', '.join(development_sensitive) if development_sensitive else 'none observed'}.",
+            f"- Configuration coverage: {len(payload['specs'])} frozen specs across {len({s['model'] for s in payload['specs']})} models and gate counts G4–G10.",
+            "- Identical holdout signatures are not evidence that extra gates are unnecessary: the sample is small and can be dominated by risk limits or shared hard vetoes.",
+            "- Do not tune thresholds from this run. Any change to the effective pass rule or thresholds requires a new frozen version and independent out-of-sample data.",
+        ]
     lines += [
         "",
         "## Statistical readout",
@@ -168,27 +227,54 @@ def render_markdown(payload: dict[str, Any]) -> str:
 
 
 def generate_suggestions(payload: dict[str, Any]) -> list[dict[str, str]]:
-    suggestions: list[dict[str, str]] = []
+    spec_set = payload.get("spec_set", "v1")
+    if spec_set == "v1":
+        # Keep the original v1 report text stable for reproducibility.
+        suggestions: list[dict[str, str]] = []
+        hold = payload["runs"]["holdout"]
+        total_settled = sum(row["metrics"]["settled"] for row in hold.values())
+        if total_settled < 100:
+            suggestions.append({
+                "id": "SL-S01",
+                "title": "Prioritize resolved-market coverage over threshold tuning",
+                "evidence": f"Only {total_settled} strategy-level holdout settlements across the grid; rankings are noise-dominated.",
+                "action": "Collect more timestamped quotes and finalized resolutions; keep v1 frozen and rerun the identical grid.",
+            })
+        suggestions.append({
+            "id": "SL-S02",
+            "title": "Verify implied-NO and fee assumptions before any demo execution",
+            "evidence": "NO entries use 1-YES-bid and fees use the approximate price*(1-price) model.",
+            "action": "Run a read-only demo reconciliation and compare actual NO ask/fill/fee fields; retain YES-only sensitivity until verified.",
+        })
+        suggestions.append({
+            "id": "SL-S03",
+            "title": "Preserve unsuccessful configurations",
+            "evidence": "HARD4/CORE6 and strict/full-gate policies are intentionally retained in the leaderboard.",
+            "action": "Do not delete losing rows; use their failure counts to design a new v2 pre-registration.",
+        })
+        return suggestions
+
+    suggestions = []
     hold = payload["runs"]["holdout"]
     total_settled = sum(row["metrics"]["settled"] for row in hold.values())
     if total_settled < 100:
         suggestions.append({
             "id": "SL-S01",
             "title": "Prioritize resolved-market coverage over threshold tuning",
-            "evidence": f"Only {total_settled} strategy-level holdout settlements across the grid; rankings are noise-dominated.",
-            "action": "Collect more timestamped quotes and finalized resolutions; keep v1 frozen and rerun the identical grid.",
+            "evidence": f"Only {total_settled} strategy-level holdout settlement rows across the overlapping grid; rankings are noise-dominated.",
+            "action": f"Collect more timestamped quotes and finalized resolutions; keep {spec_set} frozen and rerun the identical grid on independent data.",
         })
     suggestions.append({
         "id": "SL-S02",
         "title": "Verify implied-NO and fee assumptions before any demo execution",
-        "evidence": "NO entries use 1-YES-bid and fees use the approximate price*(1-price) model.",
-        "action": "Run a read-only demo reconciliation and compare actual NO ask/fill/fee fields; retain YES-only sensitivity until verified.",
+        "evidence": "NO entries use 1-YES-bid and fees use the approximate price*(1-price) model; this run placed no orders.",
+        "action": "Before any separately authorized Kalshi DEMO execution, complete the standing Ed25519 authentication and audit checks, then reconcile actual NO ask/fill/fee fields; retain YES-only sensitivity until verified.",
     })
     suggestions.append({
         "id": "SL-S03",
         "title": "Preserve unsuccessful configurations",
-        "evidence": "HARD4/CORE6 and strict/full-gate policies are intentionally retained in the leaderboard.",
-        "action": "Do not delete losing rows; use their failure counts to design a new v2 pre-registration.",
+        "evidence": "G4–G10 configurations, including losing and zero-settlement rows, are intentionally retained in the leaderboard.",
+        "action": "Do not delete losing rows; use their failure counts to pre-register a new version, not to tune this frozen run.",
     })
     return suggestions
 

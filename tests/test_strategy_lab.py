@@ -25,7 +25,7 @@ from savehumanity.strategy_lab.data import (
 from savehumanity.strategy_lab.runner import run_experiment
 from savehumanity.strategy_lab.verification import prepare_verified_resolutions, verify_resolutions
 from savehumanity.strategy_lab.specs import (
-    HARD_GATES, StrategySpec, common_thresholds, spec_sha256, v1_specs,
+    HARD_GATES, StrategySpec, common_thresholds, spec_sha256, v1_specs, v2_specs,
     write_frozen_specs,
 )
 
@@ -121,6 +121,19 @@ def test_frozen_grid_has_requested_gate_counts_and_hard_vetoes():
     for spec in specs:
         assert set(HARD_GATES) <= set(spec.gate_names)
         assert len(spec.gate_names) == len(set(spec.gate_names))
+        assert spec.payload()["execution_policy"] == "PAPER_RESEARCH_ONLY_NO_ORDERS"
+
+
+def test_v2_gate_ladder_covers_four_through_ten_with_hard_vetoes():
+    specs = v2_specs()
+    assert len(specs) == 35
+    assert {len(spec.gate_names) for spec in specs} == set(range(4, 11))
+    assert len({spec.strategy_id for spec in specs}) == len(specs)
+    for spec in specs:
+        assert set(HARD_GATES) <= set(spec.gate_names)
+        assert len(spec.gate_names) == len(set(spec.gate_names))
+        assert spec.min_gate_fraction == .75
+        assert spec.version == "2.0.0"
         assert spec.payload()["execution_policy"] == "PAPER_RESEARCH_ONLY_NO_ORDERS"
 
 
@@ -391,6 +404,17 @@ def test_collector_preserves_raw_payload_and_retrieval_envelope(tmp_path, monkey
     assert envelope["raw_payload_sha256"] == metadata["sha256"]
 
 
+def test_spec_set_output_namespaces_cannot_overlap(tmp_path):
+    missing_archive = tmp_path / "missing-archive.jsonl"
+    missing_resolutions = tmp_path / "missing-resolutions.jsonl"
+    with pytest.raises(ValueError, match="v2 uses the fixed"):
+        run_experiment(root=tmp_path, archive=missing_archive, resolutions_path=missing_resolutions,
+                       spec_set="v2", namespace="strategy_lab", write=False)
+    with pytest.raises(ValueError, match="v1 uses the fixed"):
+        run_experiment(root=tmp_path, archive=missing_archive, resolutions_path=missing_resolutions,
+                       spec_set="v1", namespace="strategy_lab_v2", write=False)
+
+
 def test_runner_writes_reproducible_read_only_artifacts(tmp_path):
     archive = tmp_path / "archive.jsonl"
     resolutions = tmp_path / "resolutions.jsonl"
@@ -420,4 +444,24 @@ def test_runner_writes_reproducible_read_only_artifacts(tmp_path):
     assert run_json["run_id"] == payload["run_id"]
     checkpoint = json.loads((tmp_path / "data/strategy_lab/checkpoint.json").read_text())
     assert checkpoint["status"] == "complete_read_only_paper"
-    assert "PAPER RESEARCH ONLY" in (tmp_path / "reports/STRATEGY_LAB_LEADERBOARD.md").read_text()
+    v1_report = (tmp_path / "reports/STRATEGY_LAB_LEADERBOARD.md").read_text()
+    assert "PAPER RESEARCH ONLY" in v1_report
+    assert "permissive HARD4 and CORE6" in v1_report
+
+    v2 = run_experiment(root=tmp_path, archive=archive, resolutions_path=resolutions,
+                        write=True, bootstrap_iterations=2, spec_set="v2")
+    assert v2["spec_set"] == "v2" and len(v2["specs"]) == 35
+    assert v2["analysis_schema_version"] == "2.1"
+    assert v2["outputs"]["run"].startswith("data/strategy_lab_v2/")
+    assert v2["outputs"]["checkpoint"] == "data/strategy_lab_v2/checkpoint.json"
+    v2_report = (tmp_path / v2["outputs"]["report"]).read_text()
+    assert "Gate-count sensitivity" in v2_report
+    assert "Analysis schema 2.1" in v2_report
+    assert "does not make eligibility strictly nested" in v2_report
+    assert "4/4; 0 max failed" in v2_report
+    assert "4/5; 1 max failed" in v2_report
+    assert "8/10; 2 max failed" in v2_report
+    assert "permissive HARD4 and CORE6" not in v2_report
+    assert all("metric_variants" in row for row in v2["gate_count_sensitivity"])
+    for relative in v2["outputs"].values():
+        assert (tmp_path / relative).exists(), relative

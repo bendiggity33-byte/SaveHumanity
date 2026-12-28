@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "near_misses": 374476,
+    "positions": 1004,
+    "specs": 35
+  },
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+  "generated_at": "2026-12-28T21:12:24.531780Z",
+  "inputs": {
+    "archive": {
+      "counters": {
+        "ambiguous_same_timestamp": 0,
+        "bad_json": 0,
+        "duplicate_rows": 1,
+        "invalid_or_empty_book": 2494,
+        "rows": 478565,
+        "selected_rows": 5290
+      },
+      "path": "data/sh8b3f2a9c_8753329b_time_price__full_archive__50f58bf3d28d.jsonl.gz",
+      "sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce"
+    },
+    "resolutions": {
+      "counters": {
+        "bad_json": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "rows": 58,
+        "unverified": 0
+      },
+      "path": "data/strategy_lab/verified_resolutions.jsonl",
+      "sha256": "f43b58a343e07deb94fe3de6a48e289324d571356f27afaf79e1ed9fbc02cf99"
+    }
+  },
+  "outputs": {
+    "checkpoint": "data/strategy_lab_v2/checkpoint.json",
+    "near_misses": "data/strategy_lab_v2/strategy_lab_v2_near_misses__sh-cfa63577776a733c.jsonl",
+    "positions": "data/strategy_lab_v2/strategy_lab_v2_positions__sh-7cd39f5e9b4e7580.jsonl",
+    "report": "reports/STRATEGY_LAB_V2_LEADERBOARD.md",
+    "report_snapshot": "reports/snapshots/STRATEGY_LAB_V2_LEADERBOARD__sh-d0c47db8ad371669.md",
+    "run": "data/strategy_lab_v2/strategy_lab_v2_run__sh-406dbd6da4fcf9da.json"
+  },
+  "run_id": "0d7db9a19e44b34d",
+  "spec_sha256": {
+    "SL2-MARKET-G10-T75-V1": "8eb045ca4138b7a56200f44157f599727120a01d90c98a96b2a1acdc0e42466b",
+    "SL2-MARKET-G4-T75-V1": "2dbd7c1a8dc0162f11da998df4225a6d4e3bbc065df517b24cd7a748aaf2490b",
+    "SL2-MARKET-G5-T75-V1": "51de73f79040fd52a1a2aed33cf0467acff33504531e2f7a449ff43ce49b158e",
+    "SL2-MARKET-G6-T75-V1": "b3a37b312592c1ab3de8d35d0dfc75dd77b2ee138aee42d89e9371e80e1747aa",
+    "SL2-MARKET-G7-T75-V1": "49d828b96fd03d5aa9ed327d3f563eff946ff566d2eb56179cc15cd6c7b1a664",
+    "SL2-MARKET-G8-T75-V1": "c01c90817fdcbd2d894f8cc9a300a498111a6f102f86ebf385660d6e2e15741f",
+    "SL2-MARKET-G9-T75-V1": "634a383cc07b4e5baa3c97013ae0b52c701afe3b31ede6ed3acd213e40eaebdf",
+    "SL2-MOMENTUM_BLEND-G10-T75-V1": "0349e9df9223b6d1f17287204f2d69e2e67cfcd2926c672383493d945be7a5c4",
+    "SL2-MOMENTUM_BLEND-G4-T75-V1": "beb93d6a91b058ddba3a2ee3d64b99cc98ec88aff04d43f9882a55e8a9777e1a",
+    "SL2-MOMENTUM_BLEND-G5-T75-V1": "682279a6f0460e8b41d13d62511091f733afdd3ebd78795702364ccd3ceeeaac",
+    "SL2-MOMENTUM_BLEND-G6-T75-V1": "99e92e794ae4879b82f8227ac1c3225432b9a108a10605257ad9d67d2db0c8f4",
+    "SL2-MOMENTUM_BLEND-G7-T75-V1": "4cbb5d0d7c1b422b89bb60a01711b38db596a21e9f33a134be0e070c381a67e0",
+    "SL2-MOMENTUM_BLEND-G8-T75-V1": "c2e9b6980ad59d25f4b46bea39a6d7192e1b761a37a1a63da53cef20eb2277e4",
+    "SL2-MOMENTUM_BLEND-G9-T75-V1": "2c6c28955da1fefaf7554e146cbda12f0bbac61b9e06597626bd800b79bcc5e3",
+    "SL2-MOMENTUM_SHORT-G10-T75-V1": "3ec93f24657817ff7faedc18fec8bdff2655ca83dfaeb0c6d77f63dd21280a7e",
+    "SL2-MOMENTUM_SHORT-G4-T75-V1": "8bfacb9db1138b64a56a398b8a4236593ed2ecd17197cc9e903604eee70e03f8",
+    "SL2-MOMENTUM_SHORT-G5-T75-V1": "e3983a76ceef00f711b45bf768d8d07d79c55b540c37d9b7d22c4731b2407c18",
+    "SL2-MOMENTUM_SHORT-G6-T75-V1": "70e316368b67cbcf6c479a7c8ea5162efca112c87e6d78dbc3acd3b16935f487",
+    "SL2-MOMENTUM_SHORT-G7-T75-V1": "8e18a2e960e070fd082f0be215b158c128f4ac188927d881b3ca90c686484a37",
+    "SL2-MOMENTUM_SHORT-G8-T75-V1": "5e4f7bab958021cc70aa5633a15a32fa1691a2bcdb21d74e430bddc2db3e9a96",
+    "SL2-MOMENTUM_SHORT-G9-T75-V1": "8cce821cbf9906b75bdb91f03a78ad3d5075c177b5cc07019a3988e8c447ab67",
+    "SL2-REVERSION_BLEND-G10-T75-V1": "405c7a3f03cbbe69be2f313e25271506f47a00fef423bcb39e484236c45c0c35",
+    "SL2-REVERSION_BLEND-G4-T75-V1": "b4f84963750cd436d38333c3ba4dd57c97f25f1f95d00aa4ac3f027524d22c80",
+    "SL2-REVERSION_BLEND-G5-T75-V1": "1ddc1bd7c40a54085946fdde394ed4c5022d9cc490dc468f612a89c6be9bbb9b",
+    "SL2-REVERSION_BLEND-G6-T75-V1": "9918556d266a9a9e763fc908107d1d580d79500f6ebbd1027708d2fd746c49b7",
+    "SL2-REVERSION_BLEND-G7-T75-V1": "22270ebefdcf0a0eb2d29873fa8d554352fec7872c40690ee8e252ab47cc76d3",
+    "SL2-REVERSION_BLEND-G8-T75-V1": "86ed268c4907139169d9f16c2343d93f7ed5f008782cae0a8a8d447c7bdca161",
+    "SL2-REVERSION_BLEND-G9-T75-V1": "0c500b9628d73d006fe1b2fade0902b9d4b068ae3559be612fcf27ee5ca1717e",
+    "SL2-REVERSION_SHORT-G10-T75-V1": "bade28821d2dd3b6aa36ecc18d49b6fbcd5511198ec9616b454cb199bdf5d554",
+    "SL2-REVERSION_SHORT-G4-T75-V1": "91a824d9c4a69079398858af8c39aca0f85d96ef827a0253aef26b1c5a2c540a",
+    "SL2-REVERSION_SHORT-G5-T75-V1": "9be42d0ec50ef54d0d28d7ec62ba5d11712814c9e7628ca7390f234dd3719040",
+    "SL2-REVERSION_SHORT-G6-T75-V1": "4de877fa2e3d8f60b690d5bb8e1783ed094ec60ba4cf1813995258554cd1c1ed",
+    "SL2-REVERSION_SHORT-G7-T75-V1": "c961f5665f442c1de16112a61ef8e054660067871674dc2bbbf0e9ccf97b9ae4",
+    "SL2-REVERSION_SHORT-G8-T75-V1": "f77b95e0a4b1f61abfb8288a40a6b0ac5b42a50efb8ab4485f3538b590a0bb12",
+    "SL2-REVERSION_SHORT-G9-T75-V1": "c8e01e113a66a896bac34f20f61d3d7661aef818849288d2314191169ec26bc5"
+  },
+  "split": {
+    "development_first_ts": 1798250393.166676,
+    "development_last_ts": 1798407771.654536,
+    "development_markets": 40,
+    "holdout_first_ts": 1798413559.929177,
+    "holdout_last_ts": 1798425153.52797,
+    "holdout_markets": 18,
+    "resolution_counters": {
+      "bad_json": 0,
+      "duplicates": 0,
+      "invalid": 0,
+      "rows": 58,
+      "unverified": 0
+    },
+    "resolved_markets": 58,
+    "rule": "sort by resolution detected_at; first 70% development, remaining chronological holdout",
+    "split_index": 40
+  },
+  "status": "complete_read_only_paper"
+}

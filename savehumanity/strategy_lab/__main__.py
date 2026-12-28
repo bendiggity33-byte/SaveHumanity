@@ -19,6 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--resolutions", default=str(DEFAULT_RESOLUTIONS), help="finalized YES/NO resolution JSONL")
     parser.add_argument("--no-write", action="store_true", help="run in memory without writing artifacts")
     parser.add_argument("--bootstrap-iterations", type=int, default=1000)
+    parser.add_argument("--spec-set", choices=("v1", "v2"), default="v1",
+                        help="frozen strategy grid; v2 is an isolated nested gate-count ablation")
     parser.add_argument("--calibrate", action="store_true",
                         help="run point-in-time probability calibration on verified resolutions")
     parser.add_argument("--calibration-resolutions",
@@ -62,9 +64,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     payload = run_experiment(root=root, archive=Path(args.archive),
                              resolutions_path=Path(args.resolutions), write=not args.no_write,
-                             bootstrap_iterations=args.bootstrap_iterations)
+                             bootstrap_iterations=args.bootstrap_iterations, spec_set=args.spec_set)
     summary = {
         "run_id": payload["run_id"],
+        "spec_set": payload.get("spec_set", "v1"),
         "execution_policy": payload["execution_policy"],
         "resolved_markets": payload["split"]["resolved_markets"],
         "specs": len(payload["specs"]),
