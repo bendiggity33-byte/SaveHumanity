@@ -97,11 +97,44 @@ def _table(headers, data):
     return f"<table><tr>{th}</tr>{trs}</table>"
 
 
+def _latest_per(rows_desc: list[dict], key_fn, limit: int) -> list[dict]:
+    """First row per key from a newest-first list (defect #188).
+
+    Every pipeline cycle appends a fresh simulation/signal row per game, so
+    a plain ``ORDER BY id DESC LIMIT 30`` repeats the same game once per
+    cycle — the live Pages site showed 4 seed games repeated 7-13x. The
+    dashboard is a *current-state* surface: it shows the latest row per
+    game / per signal key only. Historical rows stay in the DB/report.
+    """
+    seen: set = set()
+    out: list[dict] = []
+    for r in rows_desc:
+        k = key_fn(r)
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(r)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     written = {}
-    sims = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 30")
-    signals = rows(conn, "SELECT * FROM signals ORDER BY id DESC LIMIT 100")
+    # #188 fix: latest simulation per game only (null-game rows keyed by id).
+    sims_all = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 1000")
+    sims = _latest_per(sims_all, lambda s: s["game_id"] or f"__sim-{s['id']}", 30)
+    # #188 fix: latest signal per (ticker, side, strategy) only. A newer
+    # REJECT superseding an older BET is shown honestly on projections;
+    # placed trades remain listed from the trades table on the bet surface.
+    signals_all = rows(conn, "SELECT * FROM signals ORDER BY id DESC LIMIT 1000")
+    signals = _latest_per(
+        signals_all,
+        lambda s: (s["ticker"], s["side"], s["strategy_id"]) if s["ticker"] else f"__sig-{s['id']}",
+        100)
+    total_signals = conn.execute("SELECT COUNT(*) n FROM signals").fetchone()["n"]
+    total_sims = conn.execute("SELECT COUNT(*) n FROM simulations").fetchone()["n"]
     bets = [s for s in signals if s["decision"] == "BET"]
     projs = [s for s in signals if s["decision"] != "BET"]
     trades = rows(conn, "SELECT * FROM trades ORDER BY id DESC LIMIT 100")
@@ -116,7 +149,9 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
                      round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
                      round(s["market_home_win"], 3) if s["market_home_win"] is not None else "—",
                      round(s["final_home_win"], 3)] for s in sims])
-    body += (f"<p>Signals evaluated: {len(signals)} · gated bets: {len(bets)} · demo trades placed: {len(trades)}. "
+    body += (f"<p>Signals evaluated (all history): {total_signals} · latest per signal shown: {len(signals)} · "
+             f"gated bets (latest): {len(bets)} · demo trades placed: {len(trades)} · "
+             f"simulations (all history): {total_sims} · latest per game shown: {len(sims)}. "
              "Real-money trading is disabled; Kalshi DEMO only.</p>")
     written["index.html"] = _page("SaveHumanity — Headline", body)
     written["projections.html"] = _page("Projections", "<h1>Projections</h1>" + _table(

@@ -78,7 +78,15 @@ def test_artifacts_load_real_repo_data():
     live, bt = da.settled_trades(a)
     assert len(live) >= 15
     settled = [t for t in live if t.get("pnl_usd") is not None]
-    assert len(settled) == 1 and settled[0]["pnl_usd"] == -2.39  # joined via trade hash
+    # Invariant, not a frozen row (session b43229d2): the live ledger is
+    # append-only and grew from 1 settled trade (-2.39) to 12+; the exact
+    # hash-join behaviour is pinned by test_settled_join_uses_trade_hash
+    # above on a fixture. Here every real settled trade must carry a
+    # numeric pnl joined via its trade hash, and won must agree with sign.
+    assert len(settled) >= 1
+    for t in settled:
+        assert isinstance(t["pnl_usd"], (int, float))
+        assert t.get("won") is (t["pnl_usd"] > 0) or t["pnl_usd"] == 0
     assert da.verify_chain(a["ledger"])["ok"] is True
 
 

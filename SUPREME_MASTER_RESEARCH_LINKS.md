@@ -1261,3 +1261,18 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - Kalshi demo WebSocket: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
+
+---
+
+## Session arena/b43229d2 (2026-12-28, claim #195) — incremental appendix
+
+> Append-only session section (full regeneration owned by integration agent).
+> Branch `arena/b43229d2-savehumanity`.
+
+- Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/195
+- Session report: `reports/SESSION_2026-12-28__shb43229d2__MAXEXEC.md` — https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/b43229d2-savehumanity/reports/SESSION_2026-12-28__shb43229d2__MAXEXEC.md
+- Session log: `SESSION_LOG__shb43229d2.md`
+- Report builder (read-only): `scripts/maxexec_report__shb43229d2.py`; payload `data/shb43229d2__session_payload.json`
+- Dashboard dedup fix (#188): `savehumanity/dashboard.py` (`_latest_per`)
+- Persistence fix (#182): `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml`, `savehumanity/ledger.py::export_ledger_jsonl`
+- Tests: `tests/test_dashboard_dedup_ledger_export__shb43229d2.py`
