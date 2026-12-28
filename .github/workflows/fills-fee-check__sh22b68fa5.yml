@@ -1,0 +1,90 @@
+name: Kalshi DEMO fills fee check (read-only GET, S31)
+
+# Session arena/22b68fa5, claim #274, suggestion S31. Verifies the fee that
+# Kalshi actually charged on demo fills against the published fee rule
+# (kalshi.com/docs/kalshi-fee-schedule.pdf, effective 2026-07-07).
+#
+# READ-ONLY. The only network call is GET /portfolio/fills (paginated), made
+# through savehumanity.fills_fee_check__sh22b68fa5, which never calls an order
+# endpoint. Credentials come from the KALSHI_KEY_ID / KALSHI_PRIVATE_KEY
+# secrets, are passed only to the one step that needs them, and are never
+# printed or committed. The committed result is sanitized (no subaccount
+# numbers, no balances).
+#
+# Manual dispatch, plus a branch-scoped push trigger limited to this file's
+# own paths, so the run can start from the session branch before the
+# workflow is on the default branch. The result commit carries [skip ci] so
+# it cannot re-trigger itself.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/22b68fa5-savehumanity"]
+    paths:
+      - ".github/workflows/fills-fee-check__sh22b68fa5.yml"
+      - "savehumanity/fills_fee_check__sh22b68fa5.py"
+      - "savehumanity/kalshi_fees__sh22b68fa5.py"
+      - "tests/test_fills_fee_check__sh22b68fa5.py"
+
+permissions:
+  contents: write  # commits only data/fills_fee_check/
+
+concurrency:
+  group: fills-fee-check-sh22b68fa5
+  cancel-in-progress: false
+
+jobs:
+  fills-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Offline self-tests (no network, no secrets)
+        run: python -m pytest tests/test_fills_fee_check__sh22b68fa5.py tests/test_kalshi_fees__sh22b68fa5.py -q
+
+      - name: Read-only fills fee check (GET /portfolio/fills only)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m savehumanity.fills_fee_check__sh22b68fa5
+
+      - name: Commit sanitized result to this branch (always)
+        if: always()
+        run: |
+          git config user.name "arena-fills-fee-check"
+          git config user.email "arena-fills-fee-check@users.noreply.github.com"
+          git add data/fills_fee_check
+          if git diff --cached --quiet; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git commit -m "chore(S31#274): demo fills fee check run ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            sleep $((i * 3))
+          done
+          echo "::error::push failed after retries"
+          exit 1
+
+      - name: Job summary
+        if: always()
+        run: |
+          f=data/fills_fee_check/fills_fee_check__sh22b68fa5.json
+          if [ -f "$f" ]; then
+            python3 -c "import json;d=json.load(open('$f'));print('status:',d.get('status'));s=d.get('summary') or {};print('fills:',s.get('n_fills'),'taker:',s.get('n_taker'),'maker:',s.get('n_maker'));print('by_comparison:',s.get('by_comparison'));print('db_linkage:',d.get('db_linkage'))" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No result file written." >> "$GITHUB_STEP_SUMMARY"
+          fi
