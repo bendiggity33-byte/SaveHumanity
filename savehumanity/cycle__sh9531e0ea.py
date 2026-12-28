@@ -380,7 +380,7 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
             summary["errors"].append(f"auth: {exc}")
         if summary["auth"]["verdict"] == "AUTHENTICATED":
             try:
-                resp = client.get_markets(status="open", limit=market_limit)
+                resp = client.get_markets(status="open", limit=market_limit, mve_filter="exclude")
                 markets = resp.get("markets", []) if isinstance(resp, dict) else []
                 summary["markets_fetched"] = len(markets)
             except Exception as exc:  # noqa: BLE001
