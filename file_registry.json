@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2076,
+ "count": 2083,
  "files": [
   {
    "bytes": 359,
@@ -591,11 +591,11 @@
    "unique_id": "sh-35d3b128cc390a4b"
   },
   {
-   "bytes": 39047,
+   "bytes": 41617,
    "logical_name": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
    "path": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
-   "sha256": "2edaa516dca1041dbbe64fb77e0ffcd04f1e23f884108843c9a74839539a3370",
-   "unique_id": "sh-2edaa516dca1041d"
+   "sha256": "a8e13a00fc3c53cc2b12cc85ebedcde64f2898311e8395a51288687d43471445",
+   "unique_id": "sh-a8e13a00fc3c53cc"
   },
   {
    "bytes": 6684,
@@ -801,6 +801,13 @@
    "unique_id": "sh-e7bc80149b65a6ba"
   },
   {
+   "bytes": 5121,
+   "logical_name": "SESSION_LOG__shf7b3867f.md",
+   "path": "SESSION_LOG__shf7b3867f.md",
+   "sha256": "7d2fa8e791d79692c898c9cd39c0d7cbf6a75a05da643eab68ad51de19ec4a8d",
+   "unique_id": "sh-7d2fa8e791d79692"
+  },
+  {
    "bytes": 15523,
    "logical_name": "SESSION_NOTES.md",
    "path": "SESSION_NOTES.md",
@@ -808,11 +815,11 @@
    "unique_id": "sh-c09c8406551560cc"
   },
   {
-   "bytes": 9284,
+   "bytes": 11361,
    "logical_name": "SUGGESTIONS_AND_CHANGES.md",
    "path": "SUGGESTIONS_AND_CHANGES.md",
-   "sha256": "a14915e355ca3ac37686c4b8e9b58d96e7027895910a8fa8d95f574be61ae680",
-   "unique_id": "sh-a14915e355ca3ac3"
+   "sha256": "c9205ebb48e55f6072e21e007b2d4037f8762e02236fe3419ab2343347cb4406",
+   "unique_id": "sh-c9205ebb48e55f60"
   },
   {
    "bytes": 15375,
@@ -1387,6 +1394,13 @@
    "path": "data/finals/official_finals_feed.csv",
    "sha256": "85822a062a5548079f7c304972f173c36cc9f8f09532e85d274cdba2ce250b82",
    "unique_id": "sh-85822a062a554807"
+  },
+  {
+   "bytes": 28614,
+   "logical_name": "data/gate_sweep__shf7b3867f.json",
+   "path": "data/gate_sweep__shf7b3867f.json",
+   "sha256": "01e7c892051670cde7e8256be903588c05b0cdf3ebf06ba672a2020be5670ca4",
+   "unique_id": "sh-01e7c892051670cd"
   },
   {
    "bytes": 19010,
@@ -7626,6 +7640,13 @@
    "unique_id": "sh-371c1d97ba4f6f89"
   },
   {
+   "bytes": 10115,
+   "logical_name": "reports/GATE_SWEEP_AND_SETTLEMENT_AUDIT__shf7b3867f.md",
+   "path": "reports/GATE_SWEEP_AND_SETTLEMENT_AUDIT__shf7b3867f.md",
+   "sha256": "135b046ce09000a41c066bee78e9a07725b85bd46587fe28c9dec88feeb8806c",
+   "unique_id": "sh-135b046ce09000a4"
+  },
+  {
    "bytes": 5990,
    "logical_name": "reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md",
    "path": "reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md",
@@ -9948,6 +9969,13 @@
    "path": "savehumanity/exits.py",
    "sha256": "46c6850cf31be5facede0580e39d644bd85ae7d2b5c47ab6537d020f1f1335e9",
    "unique_id": "sh-46c6850cf31be5fa"
+  },
+  {
+   "bytes": 38940,
+   "logical_name": "savehumanity/gate_sweep__shf7b3867f.py",
+   "path": "savehumanity/gate_sweep__shf7b3867f.py",
+   "sha256": "3e72053c225069f1e16bf3a33bd3d29386001dba502a7af9662cf85dfa37cb03",
+   "unique_id": "sh-3e72053c225069f1"
   },
   {
    "bytes": 8178,
@@ -13695,6 +13723,20 @@
    "unique_id": "sh-8ba2b6ca55deda05"
   },
   {
+   "bytes": 3898,
+   "logical_name": "strategies_prereg/SWEEP-GATE-CONFIG__shf7b3867f_v1.json",
+   "path": "strategies_prereg/SWEEP-GATE-CONFIG__shf7b3867f_v1.json",
+   "sha256": "e192f2325f8adf8c154fe064a64499a972adbb2a041501ccd12be67824e2a724",
+   "unique_id": "sh-e192f2325f8adf8c"
+  },
+  {
+   "bytes": 122,
+   "logical_name": "strategies_prereg/SWEEP-GATE-CONFIG__shf7b3867f_v1.json.sha256",
+   "path": "strategies_prereg/SWEEP-GATE-CONFIG__shf7b3867f_v1.json.sha256",
+   "sha256": "c75824a8790021ba4c9438510a5140c9421b5018f2ec0a00f11d69f82cf21a22",
+   "unique_id": "sh-c75824a8790021ba"
+  },
+  {
    "bytes": 856,
    "logical_name": "strategies_prereg/cd6f82d97832cce4__SH-PRICE-TIME-JUMP-V1_v1.0.0.json",
    "path": "strategies_prereg/cd6f82d97832cce4__SH-PRICE-TIME-JUMP-V1_v1.0.0.json",
@@ -14064,6 +14106,13 @@
    "path": "tests/test_gate_ablation__sh_b9d60c0abb6ac3558f6b7414.py",
    "sha256": "d35e357dfa5b35e3f1c4c352b2af3319cc248d4204adbcfb908e999a2518633d",
    "unique_id": "sh-d35e357dfa5b35e3"
+  },
+  {
+   "bytes": 9861,
+   "logical_name": "tests/test_gate_sweep__shf7b3867f.py",
+   "path": "tests/test_gate_sweep__shf7b3867f.py",
+   "sha256": "726b4d34d920bf7ba930444740d2cd504c8671c5f8977349fc60ee97b060a047",
+   "unique_id": "sh-726b4d34d920bf7b"
   },
   {
    "bytes": 8975,

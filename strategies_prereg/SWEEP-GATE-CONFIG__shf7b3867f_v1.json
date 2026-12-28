@@ -1,0 +1,33 @@
+{
+  "sweep_id": "SWEEP-GATE-CONFIG__shf7b3867f",
+  "version": "v1",
+  "status": "FROZEN_BEFORE_RUN",
+  "frozen_at_utc": "2026-12-28T00:00:00Z",
+  "session": "arena/f7b3867f-savehumanity",
+  "hypothesis": "On identical stored signals (same universe, same gate evaluations), the number of validation gates required and the hard-gate set materially change which signals are selected; stricter configurations select fewer signals with higher mean EV per contract. Whether that selection edge survives settlement is measured separately on the outcome layer and is NOT claimed from EV alone.",
+  "universe": "data/savehumanity.db signals+validation_gates as committed at session start; deduped to latest signal per (strategy_id, game_id, ticker, side). Profiles are the two stored 10-gate rosters (market-slate vs sports); pass fractions are computed within each signal's own roster.",
+  "selection_rule": {
+    "threshold_sweep": "min_pass in {5,6,7,8,9,10} of 10, crossed with hard sets below (24 configs)",
+    "hard_sets": {
+      "FROZEN_SPORTS": ["PROVENANCE", "RISK_LIMITS"],
+      "SLATE_STRICT": ["PROVENANCE", "RISK_LIMITS", "AGREEMENT"],
+      "MARKET_STRICT": ["PROVENANCE", "RISK_LIMITS", "EDGE_EV", "EDGE_VS_MARKET"],
+      "PROV_ONLY": ["PROVENANCE"],
+      "NONE_DIAGNOSTIC_ONLY": []
+    },
+    "ev_floor_sweep": "ev_per_contract floors {0.00, 0.02, 0.05} at frozen 8/10 + FROZEN_SPORTS (floor 0.00 duplicates the threshold-sweep cell and is reported once)",
+    "leave_one_gate_out": "drop each of the 12 stored gate names from every roster; fraction >= 0.75 of the remaining 9; hard set = FROZEN_SPORTS minus the dropped gate",
+    "hard_gate_absent": "a hard gate not present in a signal profile roster makes that signal ineligible for that config (counted, never silently passed)",
+    "completeness": "exactly the stored roster rows per signal; incomplete gate lists are ineligible"
+  },
+  "sizing": "staking.confidence_tier_units (Config defaults, 1 unit = $10 = 1% of $1000) with disagreement parsed from the stored AGREEMENT gate value (fallback 0.15 when non-numeric/missing) and EV = stored ev_per_contract",
+  "metrics": ["n_selected", "selection_rate", "mean_ev_per_contract", "sum_ev_per_contract", "units_total", "expected_profit_usd_at_stored_prices", "expected_roi_on_stake", "bootstrap_95ci_mean_ev (2000 resamples, seed 20261228)"],
+  "outcome_layer": {
+    "source_priority": "Kalshi demo poll resolutions (data/sh8b3f2a9c_74c494d2_resolutions.jsonl, status=finalized) by exact ticker; ESPN finals feed (data/finals/official_finals_feed.csv) only as cross-check and, for the 10 DB trades, fallback via games-table team/date join",
+    "metrics": ["instrumented Brier/log-loss model vs market on resolved deduped signals", "realized 1-unit PnL (after fee_rate=0.07 fee estimate) per threshold config on resolved subset", "Kalshi-vs-ESPN winner agreement rate"],
+    "honesty_rule": "0 canonical DB settlements exist at freeze time; outcome-layer PnL on resting trades is COUNTERFACTUAL (fill status unverified, demo geo-block logged L18) and is reported in a separate book, never merged into booked ROI"
+  },
+  "time_price_layer": "DB price_ticks consecutive yes_mid moves per ticker; moves from/to mid<=0 excluded as series-init artifacts; |move|>=0.10 jump rate by seconds_to_close bucket [0,60) [60,300) [300,900) [900,3600) [3600,21600) [21600,86400) [86400,inf)",
+  "promotion_rule": "No configuration is promoted to a new strategy version from this sweep alone. Promotion requires >=30 out-of-sample settled trades under a new frozen preregistration (existing kill criteria). This sweep ranks hypotheses for that preregistration.",
+  "first_action_on_resting_trades": "Read-only demo order-status reconciliation in GitHub Actions (sandbox has no egress/credentials); until fills are confirmed, resting trades above their game date are stale-risk flags, not P&L"
+}
