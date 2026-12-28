@@ -1,7 +1,7 @@
 {
   "issue": "https://github.com/bendiggity33-byte/SaveHumanity/issues/97",
   "note": "Read-only GET matrix. Egress: GitHub Actions runner only.",
-  "probed_at_unix": 1798441085.881,
+  "probed_at_unix": 1798441310.124,
   "results": {
     "nba:no_dates_default": {
       "bytes": 285356,
@@ -12,19 +12,19 @@
         "2026-12-28"
       ],
       "event_count": 12,
-      "fetched_at_unix": 1798441078.584,
+      "fetched_at_unix": 1798441303.405,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 162,
+      "latency_ms": 94,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
     },
     "nba:range_limit100": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441073.397,
+      "fetched_at_unix": 1798441298.729,
       "http_status": 400,
-      "latency_ms": 156,
+      "latency_ms": 103,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=100"
@@ -32,9 +32,9 @@
     "nba:range_limit300": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441074.054,
+      "fetched_at_unix": 1798441299.332,
       "http_status": 400,
-      "latency_ms": 175,
+      "latency_ms": 149,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=300"
@@ -42,9 +42,9 @@
     "nba:range_limit50": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441074.729,
+      "fetched_at_unix": 1798441299.981,
       "http_status": 400,
-      "latency_ms": 146,
+      "latency_ms": 107,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=50"
@@ -52,9 +52,9 @@
     "nba:range_limit500_baseline": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441071.87,
+      "fetched_at_unix": 1798441297.402,
       "http_status": 400,
-      "latency_ms": 226,
+      "latency_ms": 224,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225&limit=500"
@@ -62,9 +62,9 @@
     "nba:range_no_limit": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441072.596,
+      "fetched_at_unix": 1798441298.127,
       "http_status": 400,
-      "latency_ms": 301,
+      "latency_ms": 102,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218-20261225"
@@ -77,10 +77,10 @@
         "2026-12-19"
       ],
       "event_count": 12,
-      "fetched_at_unix": 1798441076.966,
+      "fetched_at_unix": 1798441302.079,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 232,
+      "latency_ms": 147,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218&limit=100"
     },
@@ -92,10 +92,10 @@
         "2026-12-19"
       ],
       "event_count": 12,
-      "fetched_at_unix": 1798441075.376,
+      "fetched_at_unix": 1798441300.588,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 247,
+      "latency_ms": 255,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218&limit=500"
     },
@@ -107,19 +107,19 @@
         "2026-12-19"
       ],
       "event_count": 12,
-      "fetched_at_unix": 1798441076.126,
+      "fetched_at_unix": 1798441301.346,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 338,
+      "latency_ms": 231,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218"
     },
     "nba:week_range_no_limit": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441077.699,
+      "fetched_at_unix": 1798441302.729,
       "http_status": 400,
-      "latency_ms": 385,
+      "latency_ms": 176,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261220-20261226"
@@ -136,19 +136,19 @@
         "2026-12-29"
       ],
       "event_count": 16,
-      "fetched_at_unix": 1798441085.202,
+      "fetched_at_unix": 1798441309.502,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 178,
+      "latency_ms": 120,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
     },
     "nfl:range_limit100": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441080.524,
+      "fetched_at_unix": 1798441305.228,
       "http_status": 400,
-      "latency_ms": 136,
+      "latency_ms": 137,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=100"
@@ -156,9 +156,9 @@
     "nfl:range_limit300": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441081.16,
+      "fetched_at_unix": 1798441305.865,
       "http_status": 400,
-      "latency_ms": 302,
+      "latency_ms": 102,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=300"
@@ -166,9 +166,9 @@
     "nfl:range_limit50": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441081.963,
+      "fetched_at_unix": 1798441306.466,
       "http_status": 400,
-      "latency_ms": 141,
+      "latency_ms": 153,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=50"
@@ -176,9 +176,9 @@
     "nfl:range_limit500_baseline": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441079.248,
+      "fetched_at_unix": 1798441304.001,
       "http_status": 400,
-      "latency_ms": 132,
+      "latency_ms": 90,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225&limit=500"
@@ -186,9 +186,9 @@
     "nfl:range_no_limit": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441079.881,
+      "fetched_at_unix": 1798441304.591,
       "http_status": 400,
-      "latency_ms": 143,
+      "latency_ms": 136,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218-20261225"
@@ -199,10 +199,10 @@
       "distinct_event_date_count": 0,
       "distinct_event_dates": [],
       "event_count": 0,
-      "fetched_at_unix": 1798441083.899,
+      "fetched_at_unix": 1798441308.286,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 158,
+      "latency_ms": 109,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218&limit=100"
     },
@@ -212,10 +212,10 @@
       "distinct_event_date_count": 0,
       "distinct_event_dates": [],
       "event_count": 0,
-      "fetched_at_unix": 1798441082.604,
+      "fetched_at_unix": 1798441307.119,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 162,
+      "latency_ms": 93,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218&limit=500"
     },
@@ -225,19 +225,19 @@
       "distinct_event_date_count": 0,
       "distinct_event_dates": [],
       "event_count": 0,
-      "fetched_at_unix": 1798441083.266,
+      "fetched_at_unix": 1798441307.713,
       "has_leagues": true,
       "http_status": 200,
-      "latency_ms": 133,
+      "latency_ms": 74,
       "ok": true,
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261218"
     },
     "nfl:week_range_no_limit": {
       "bytes": 80,
       "content_type": "application/json;charset=UTF-8",
-      "fetched_at_unix": 1798441084.558,
+      "fetched_at_unix": 1798441308.896,
       "http_status": 400,
-      "latency_ms": 144,
+      "latency_ms": 106,
       "ok": false,
       "response_excerpt": "\u001f\ufffd\b\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffdVJ\ufffdOIU\ufffd210\ufffdQ\ufffdM-.NL\u0007\ufffd\ufffd\u00123sRS\u0014J\ufffd\u0015\ufffdSK\u0014R\ufffdR\ufffdJ\ufffd\u0015R\ufffdR\n\ufffd3\ufffdJ\ufffd\ufffdj\u0001\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\ufffd,\u0003\ufffd7\u0000\u0000\u0000",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261220-20261226"
