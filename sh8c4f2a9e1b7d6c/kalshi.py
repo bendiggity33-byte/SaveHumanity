@@ -141,7 +141,7 @@ class KalshiDemoClient:
         req.add_header("Content-Type", "application/json")
         if signed:
             ts = int(time.time() * 1000)
-            req.add_header("KALSHI-ACCESS-KEY-ID", self.key_id or "")
+            req.add_header("KALSHI-ACCESS-KEY", self.key_id or "")
             req.add_header("KALSHI-ACCESS-TIMESTAMP", str(ts))
             req.add_header("KALSHI-ACCESS-SIGNATURE", self._sign(method, path, ts))
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310 (demo host allow-listed)

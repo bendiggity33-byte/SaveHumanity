@@ -1,0 +1,319 @@
+{
+  "incident": "#182 lost live run 52013461482",
+  "generated_at": "2026-12-28T00:33:43Z",
+  "incident_window": {
+    "start_utc": "2026-12-26T21:47:00Z",
+    "end_utc": "2026-12-26T22:47:00Z"
+  },
+  "read_only": true,
+  "auth_check": "ok",
+  "fetch": {
+    "resting": {
+      "count": 4,
+      "pages": 1,
+      "complete": true
+    },
+    "executed": {
+      "count": 1143,
+      "pages": 12,
+      "complete": true
+    },
+    "canceled": {
+      "count": 24,
+      "pages": 1,
+      "complete": true
+    }
+  },
+  "pagination_complete": true,
+  "positions_tickers": [],
+  "orders_in_window_recorded": [],
+  "canonical_unrecorded_in_incident_window": [
+    {
+      "order_id": "01a2b45c-1f90-7310-91c7-22b3233c8f09",
+      "client_order_id": "sh-0c8d3a19922adc76afda8497",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T21:57:46.507721Z",
+      "created_epoch": 1798322266.507721
+    },
+    {
+      "order_id": "01a2b45c-1f90-7a17-8072-4d4552d66403",
+      "client_order_id": "sh-62f0d90753390ae20c7ed7d4",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T21:57:46.326396Z",
+      "created_epoch": 1798322266.326396
+    },
+    {
+      "order_id": "01a2b45c-13d8-710c-a99f-529bead72e09",
+      "client_order_id": "sh-bb07ca9f9a7e8af2aaa54c80",
+      "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-26T21:57:43.334232Z",
+      "created_epoch": 1798322263.334232
+    },
+    {
+      "order_id": "01a2b45c-13d8-742e-b85c-e95cdfecd2d1",
+      "client_order_id": "sh-55f07a68ae2207de7d85685c",
+      "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-26T21:57:43.103924Z",
+      "created_epoch": 1798322263.103924
+    }
+  ],
+  "other_system_unrecorded_in_incident_window": [
+    {
+      "order_id": "01a2b45e-deb0-7d80-9c3e-e4ff9c2775e5",
+      "client_order_id": "S65-8aa3263eb7e1-N2-574a787f-H16",
+      "ticker": "KXHIGHAUS-26DEC26-T71",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T22:00:46.872015Z",
+      "created_epoch": 1798322446.872015
+    }
+  ],
+  "unrecorded_candidates_after_window_start": [
+    {
+      "order_id": "01a2b604-ed90-7329-8b4c-45966a0fa008",
+      "client_order_id": "",
+      "ticker": "KXNBAGAME-26DEC31DENMIN-MIN",
+      "status": "resting",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T05:41:46.998693Z",
+      "created_epoch": 1798350106.998693
+    },
+    {
+      "order_id": "01a2b94f-de88-74ac-8841-8911edabe469",
+      "client_order_id": "98b8661d841c39fb",
+      "ticker": "KXNFLGAME-26DEC27SFKC-SF",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T21:02:29.501833Z",
+      "created_epoch": 1798405349.501833
+    },
+    {
+      "order_id": "01a2b8f9-9898-7ba8-9cc9-8a25b46b388b",
+      "client_order_id": "T115-G10-20261227B-02",
+      "ticker": "KXNBASPREAD-26DEC27WASCLE-CLE3",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-27T19:28:15.511773Z",
+      "created_epoch": 1798399695.511773
+    },
+    {
+      "order_id": "01a2b8f9-9898-77f5-8706-e8314fb4fdca",
+      "client_order_id": "T115-G10-20261227B-01",
+      "ticker": "KXNBASPREAD-26DEC27BKNNYK-NYK2",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-27T19:28:15.349158Z",
+      "created_epoch": 1798399695.349158
+    },
+    {
+      "order_id": "01a2b8f9-7570-7ed4-9773-e614d410e56a",
+      "client_order_id": "T115-G10-20261227-03",
+      "ticker": "KXNBASPREAD-26DEC27INDDEN-DEN3",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-27T19:28:06.50103Z",
+      "created_epoch": 1798399686.50103
+    },
+    {
+      "order_id": "01a2b8f9-7570-79ee-80eb-2d46dbc7d672",
+      "client_order_id": "T115-G10-20261227-02",
+      "ticker": "KXNBASPREAD-26DEC27OKCHOU-HOU7",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-27T19:28:06.340576Z",
+      "created_epoch": 1798399686.340576
+    },
+    {
+      "order_id": "01a2b8f9-7570-778e-a09c-286826432ff4",
+      "client_order_id": "T115-G10-20261227-01",
+      "ticker": "KXNFLTD-26DEC27TENLV-LVTTUCKER1-1",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T19:28:06.162952Z",
+      "created_epoch": 1798399686.162952
+    },
+    {
+      "order_id": "01a2b8ec-13a8-7f06-b97d-38bb700b14e9",
+      "client_order_id": "80e7abc4-8f6e-5b26-8dc1-3d0edff0475f",
+      "ticker": "KXNBAGAME-26DEC28NOPTOR-NOP",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T19:13:29.147865Z",
+      "created_epoch": 1798398809.147865
+    },
+    {
+      "order_id": "01a2b8ae-d7e0-7502-9f39-0da056e24f5a",
+      "client_order_id": "MAX27-4a653c1fe19f",
+      "ticker": "KXNBAGAME-26DEC30PHIPHX-PHX",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T18:06:36.898556Z",
+      "created_epoch": 1798394796.898556
+    },
+    {
+      "order_id": "01a2b8ae-d7e0-71b6-9446-73cf3dba0e5e",
+      "client_order_id": "MAX27-ed157018aa4d",
+      "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T18:06:36.779407Z",
+      "created_epoch": 1798394796.779407
+    },
+    {
+      "order_id": "01a2b8ae-d7e0-7677-a666-c09d7359f91e",
+      "client_order_id": "MAX27-dd54b182e0f4",
+      "ticker": "KXNBAGAME-26DEC30NYKUTA-UTA",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T18:06:36.648979Z",
+      "created_epoch": 1798394796.648979
+    },
+    {
+      "order_id": "01a2b8ae-d7e0-7e29-926e-f6a9d2630c14",
+      "client_order_id": "MAX27-353ec3219a4e",
+      "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T18:06:36.532018Z",
+      "created_epoch": 1798394796.532018
+    },
+    {
+      "order_id": "01a2b8a7-f628-7b0a-9487-18d916c9e579",
+      "client_order_id": "3a973556150205c1",
+      "ticker": "KXNFLGAME-26DEC27ARINO-NO",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T17:59:05.650304Z",
+      "created_epoch": 1798394345.650304
+    },
+    {
+      "order_id": "01a2b4f1-1848-7648-bbbc-97a66bb10390",
+      "client_order_id": "S18-941067a5a68f4ccfbd727c38",
+      "ticker": "KXNBAGAME-26DEC29SASMEM-MEM",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T00:40:29.356887Z",
+      "created_epoch": 1798332029.356887
+    },
+    {
+      "order_id": "01a2b4f0-1290-7fad-a5d6-9f332257d282",
+      "client_order_id": "KL24V3-CLEBAL-20261227-0042Z",
+      "ticker": "KXNFLGAME-26DEC27CLEBAL-CLE",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T00:39:22.967871Z",
+      "created_epoch": 1798331962.967871
+    },
+    {
+      "order_id": "01a2b4c2-47e8-7df0-a724-937c717c87c4",
+      "client_order_id": "ARENA-SMDB-20261226-MINNUCF-001",
+      "ticker": "KXNCAAFGAME-26DEC26MINNUCF-MINN",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T23:49:21.3802Z",
+      "created_epoch": 1798328961.3802
+    },
+    {
+      "order_id": "01a2b495-adf0-70ed-9099-bfe80d9bcc79",
+      "client_order_id": "S65-8aa3263eb7e1-N2-e6d2743f-H18",
+      "ticker": "KXHIGHNY-26DEC26-B46.5",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-26T23:00:38.244775Z",
+      "created_epoch": 1798326038.244775
+    },
+    {
+      "order_id": "01a2b45e-deb0-7d80-9c3e-e4ff9c2775e5",
+      "client_order_id": "S65-8aa3263eb7e1-N2-574a787f-H16",
+      "ticker": "KXHIGHAUS-26DEC26-T71",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T22:00:46.872015Z",
+      "created_epoch": 1798322446.872015
+    },
+    {
+      "order_id": "01a2b45c-1f90-7310-91c7-22b3233c8f09",
+      "client_order_id": "sh-0c8d3a19922adc76afda8497",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T21:57:46.507721Z",
+      "created_epoch": 1798322266.507721
+    },
+    {
+      "order_id": "01a2b45c-1f90-7a17-8072-4d4552d66403",
+      "client_order_id": "sh-62f0d90753390ae20c7ed7d4",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "status": "executed",
+      "side": "yes",
+      "action": "sell",
+      "created_time_raw": "2026-12-26T21:57:46.326396Z",
+      "created_epoch": 1798322266.326396
+    },
+    {
+      "order_id": "01a2b45c-13d8-710c-a99f-529bead72e09",
+      "client_order_id": "sh-bb07ca9f9a7e8af2aaa54c80",
+      "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-26T21:57:43.334232Z",
+      "created_epoch": 1798322263.334232
+    },
+    {
+      "order_id": "01a2b45c-13d8-742e-b85c-e95cdfecd2d1",
+      "client_order_id": "sh-55f07a68ae2207de7d85685c",
+      "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+      "status": "executed",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-26T21:57:43.103924Z",
+      "created_epoch": 1798322263.103924
+    },
+    {
+      "order_id": "01a2b927-c4e8-76df-b70a-d62ab1db6c68",
+      "client_order_id": "de237428-b8c0-4583-8979-68671e513910",
+      "ticker": "KXNBAGAME-26DEC27PORDET-DET",
+      "status": "canceled",
+      "side": "yes",
+      "action": "buy",
+      "created_time_raw": "2026-12-27T20:18:41.893106Z",
+      "created_epoch": 1798402721.893106
+    }
+  ],
+  "unknown_time_orders": [],
+  "errors": [],
+  "verdict": "CONFIRMED_UNRECORDED_CANONICAL_ORDERS"
+}
