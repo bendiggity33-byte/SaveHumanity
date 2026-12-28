@@ -1,9 +1,9 @@
 {
-  "generated_at": 1798440709.8685293,
+  "generated_at": 1798489928.8394594,
   "provenance": {
     "source": "kalshi_demo_ws",
     "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
-    "retrieved_at": 1798437715.1670275
+    "retrieved_at": 1798468004.2963488
   },
   "jumps": [
     {
@@ -3036,6 +3036,19 @@
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
+      "event_id": "KXBTCMINH-BTC-26DEC2802-4810000",
+      "from_price": 0.205,
+      "to_price": 0.505,
+      "move": 0.3,
+      "ts": 1798441203.4711194,
+      "news_links": [
+        "https://www.nba.com",
+        "https://www.nfl.com",
+        "https://www.espn.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
       "event_id": "KXNBAGAME-26DEC25LALGSW-LAL",
       "from_price": 0.41,
       "to_price": 0.51,
@@ -5825,6 +5838,18 @@
       "to_price": 0.13,
       "move": 0.1,
       "ts": 1798428851.7653534,
+      "news_links": [
+        "https://www.weather.gov",
+        "https://www.noaa.gov"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXBTCMINH-BTC-26DEC2802-4810000",
+      "from_price": 0.205,
+      "to_price": 0.505,
+      "move": 0.3,
+      "ts": 1798441203.4711194,
       "news_links": [
         "https://www.weather.gov",
         "https://www.noaa.gov"

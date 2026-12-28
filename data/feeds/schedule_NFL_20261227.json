@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798377420.5290766,
+ "fetched_at": 1798464875.6611807,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261227",
- "sha256": "235d5eb19e5e434e64afe66409e56c97e7ba70eeaf3b795f93a04580d5b32b8f",
+ "sha256": "e8899f95b76e00cc9628ebdd80377ad8a16b49240d621b5b2dc9762ca6b5a024",
  "games": [
   {
    "game_id": "401873146",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Atlanta Falcons",
     "abbrev": "ATL",
-    "score": 0,
-    "linescores": [],
-    "record": "4-10"
+    "score": 9,
+    "linescores": [
+     3.0,
+     3.0,
+     3.0,
+     0.0
+    ],
+    "record": "4-11"
    },
    "away": {
     "team": "Tampa Bay Buccaneers",
     "abbrev": "TB",
-    "score": 0,
-    "linescores": [],
-    "record": "5-9"
+    "score": 26,
+    "linescores": [
+     7.0,
+     13.0,
+     3.0,
+     3.0
+    ],
+    "record": "6-9"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Tampa Bay Buccaneers at Atlanta Falcons"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Miami Dolphins",
     "abbrev": "MIA",
-    "score": 0,
-    "linescores": [],
-    "record": "1-13"
+    "score": 20,
+    "linescores": [
+     0.0,
+     7.0,
+     3.0,
+     10.0
+    ],
+    "record": "1-14"
    },
    "away": {
     "team": "Los Angeles Chargers",
     "abbrev": "LAC",
-    "score": 0,
-    "linescores": [],
-    "record": "2-12"
+    "score": 22,
+    "linescores": [
+     3.0,
+     9.0,
+     7.0,
+     3.0
+    ],
+    "record": "3-12"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Los Angeles Chargers at Miami Dolphins"
   },
   {
@@ -49,18 +69,28 @@
    "home": {
     "team": "New Orleans Saints",
     "abbrev": "NO",
-    "score": 0,
-    "linescores": [],
-    "record": "4-10"
+    "score": 41,
+    "linescores": [
+     7.0,
+     14.0,
+     10.0,
+     10.0
+    ],
+    "record": "5-10"
    },
    "away": {
     "team": "Arizona Cardinals",
     "abbrev": "ARI",
-    "score": 0,
-    "linescores": [],
-    "record": "4-10"
+    "score": 16,
+    "linescores": [
+     3.0,
+     13.0,
+     0.0,
+     0.0
+    ],
+    "record": "4-11"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Arizona Cardinals at New Orleans Saints"
   },
   {
@@ -69,18 +99,28 @@
    "home": {
     "team": "New York Jets",
     "abbrev": "NYJ",
-    "score": 0,
-    "linescores": [],
-    "record": "5-9"
+    "score": 34,
+    "linescores": [
+     7.0,
+     10.0,
+     14.0,
+     3.0
+    ],
+    "record": "6-9"
    },
    "away": {
     "team": "New England Patriots",
     "abbrev": "NE",
     "score": 0,
-    "linescores": [],
-    "record": "8-6"
+    "linescores": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "record": "8-7"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "New England Patriots at New York Jets"
   },
   {
@@ -89,18 +129,28 @@
    "home": {
     "team": "Pittsburgh Steelers",
     "abbrev": "PIT",
-    "score": 0,
-    "linescores": [],
-    "record": "8-5-1"
+    "score": 6,
+    "linescores": [
+     0.0,
+     0.0,
+     0.0,
+     6.0
+    ],
+    "record": "8-6-1"
    },
    "away": {
     "team": "Carolina Panthers",
     "abbrev": "CAR",
-    "score": 0,
-    "linescores": [],
-    "record": "8-6"
+    "score": 16,
+    "linescores": [
+     0.0,
+     7.0,
+     3.0,
+     6.0
+    ],
+    "record": "9-6"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Carolina Panthers at Pittsburgh Steelers"
   },
   {
@@ -109,18 +159,30 @@
    "home": {
     "team": "Baltimore Ravens",
     "abbrev": "BAL",
-    "score": 0,
-    "linescores": [],
-    "record": "4-9-1"
+    "score": 23,
+    "linescores": [
+     7.0,
+     6.0,
+     7.0,
+     0.0,
+     3.0
+    ],
+    "record": "5-9-1"
    },
    "away": {
     "team": "Cleveland Browns",
     "abbrev": "CLE",
-    "score": 0,
-    "linescores": [],
-    "record": "8-6"
+    "score": 20,
+    "linescores": [
+     3.0,
+     3.0,
+     0.0,
+     14.0,
+     0.0
+    ],
+    "record": "8-7"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Cleveland Browns at Baltimore Ravens"
   },
   {
@@ -129,18 +191,28 @@
    "home": {
     "team": "Las Vegas Raiders",
     "abbrev": "LV",
-    "score": 0,
-    "linescores": [],
-    "record": "5-9"
+    "score": 16,
+    "linescores": [
+     3.0,
+     10.0,
+     3.0,
+     0.0
+    ],
+    "record": "6-9"
    },
    "away": {
     "team": "Tennessee Titans",
     "abbrev": "TEN",
-    "score": 0,
-    "linescores": [],
-    "record": "3-11"
+    "score": 10,
+    "linescores": [
+     0.0,
+     0.0,
+     3.0,
+     7.0
+    ],
+    "record": "3-12"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Tennessee Titans at Las Vegas Raiders"
   },
   {
@@ -149,18 +221,28 @@
    "home": {
     "team": "Kansas City Chiefs",
     "abbrev": "KC",
-    "score": 0,
-    "linescores": [],
-    "record": "9-5"
+    "score": 20,
+    "linescores": [
+     0.0,
+     6.0,
+     7.0,
+     7.0
+    ],
+    "record": "10-5"
    },
    "away": {
     "team": "San Francisco 49ers",
     "abbrev": "SF",
-    "score": 0,
-    "linescores": [],
-    "record": "13-1"
+    "score": 9,
+    "linescores": [
+     3.0,
+     3.0,
+     0.0,
+     3.0
+    ],
+    "record": "13-2"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "San Francisco 49ers at Kansas City Chiefs"
   },
   {
@@ -169,18 +251,28 @@
    "home": {
     "team": "Dallas Cowboys",
     "abbrev": "DAL",
-    "score": 0,
-    "linescores": [],
-    "record": "5-9"
+    "score": 24,
+    "linescores": [
+     3.0,
+     14.0,
+     7.0,
+     0.0
+    ],
+    "record": "5-10"
    },
    "away": {
     "team": "Jacksonville Jaguars",
     "abbrev": "JAX",
-    "score": 0,
-    "linescores": [],
-    "record": "10-4"
+    "score": 30,
+    "linescores": [
+     14.0,
+     6.0,
+     0.0,
+     10.0
+    ],
+    "record": "11-4"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Jacksonville Jaguars at Dallas Cowboys"
   }
  ]

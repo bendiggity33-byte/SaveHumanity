@@ -222,6 +222,11 @@ class Config:
         "KXTEMP": "Weather",
         "KX1SONGMEXICO": "Culture", "KX2SONGMEXICO": "Culture",
         "KXTRUEV": "Commodities",
+        # Merge-resolution wave (session sh_4b843912, 2026-12-28): hourly
+        # Nasdaq-100 level contracts ingested by post-branch refresh cycles
+        # on main ("Will the Nasdaq-100 be above 29989.99 at the end of
+        # Dec 29, 2026...", 2,612 rows in the merged DB — all titles verified):
+        "KXNASDAQ": "Finance",
     })
 
     @classmethod
