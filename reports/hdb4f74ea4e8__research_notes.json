@@ -1,0 +1,19 @@
+{
+  "ledger": {
+    "ok": true,
+    "checked": 60,
+    "broken_at": null,
+    "reason": "chain intact"
+  },
+  "live_trades": 22,
+  "replay_trades": 12,
+  "suggestions": [
+    {
+      "id": "sug-1798440710-gate",
+      "idea": "Tighten or re-threshold gate 'estimator_agreement' (fails most often: 11x)",
+      "rationale": "Most-failed gate is the binding constraint on trade flow.",
+      "status": "proposed",
+      "created_at": 1798440710.3028116
+    }
+  ]
+}
