@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS price_moves (
   news_status TEXT, notes TEXT);
 CREATE TABLE IF NOT EXISTS simulations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, ts REAL,
-  estimator_a_home_win REAL, estimator_b_home_win REAL,
+  estimator_a_home_win REAL, estimator_b_home_win REAL, estimator_c_home_win REAL,
   disagreement REAL, blended_home_win REAL, market_home_win REAL,
   final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT);
 CREATE TABLE IF NOT EXISTS signals (
@@ -152,6 +152,9 @@ def _migrate(conn) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(markets)")}
     if cols and "price_ranges" not in cols:
         conn.execute("ALTER TABLE markets ADD COLUMN price_ranges TEXT")
+    sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
+    if sim_cols and "estimator_c_home_win" not in sim_cols:
+        conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
