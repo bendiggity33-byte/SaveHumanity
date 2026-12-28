@@ -94,3 +94,7 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Scope: integration verification pass — full suite baseline, seed E2E, live-source probes, DB price×time slate snapshot for 2026-12-26, read-only defect reproduction for #108–#111 (owner #123), dashboard link check, registry + master-links regeneration.
 - Files: `scripts/daily_slate_snapshot__sh4590afe6.py`, `reports/{DAILY_SLATE_2026-12-26,INTEGRATION_VERIFICATION_2026-12-26}__sh4590afe6.md`, `tests/test_integration_verification__sh4590afe6.py`, `SESSION_LOG__sh4590afe6.md`, `PROJECT_BOARD.md`, regenerated `file_registry.json` + `SUPREME_MASTER_RESEARCH_LINKS.md`.
 - Status: needs-review on PR (#145). Canonical shared code untouched by this session.
+
+## Session arena/6e70c39b (claims #196/#197)
+- [#197](https://github.com/bendiggity33-byte/SaveHumanity/issues/197) DEFECT #188: canonical dashboard dedupe (latest sim per game / latest signal per key) in `savehumanity/dashboard.py` + tests. PR #200 merged; docs regenerate next landed cycle. **Done.**
+- [#196](https://github.com/bendiggity33-byte/SaveHumanity/issues/196) INCIDENT #182: read-only reconciliation script+workflow (`scripts/reconcile_demo_orders__sh6e70c39b.py`), runs 52195565724 (v1) + 52195745299 (v2 complete). Verdict CONFIRMED_UNRECORDED_CANONICAL_ORDERS (4 executed sh- orders 2026-12-26T21:57Z absent from main DB). Report: `reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md`. Ledger append → integration owner; persistence/cron → #88. **Evidence done; remediation handed off.**
