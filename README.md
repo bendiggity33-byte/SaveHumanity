@@ -9,6 +9,32 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)
+
+- **P0 dead-book fix**: markets ingest stored fictitious mids ($0.00/$0.50)
+  for empty books on 91.7% of rows and exits consumed them (two resting
+  trades frozen at a fake $0.50). Single `usable_yes_price` rule now feeds
+  ingest/exits/pricing/weather/dashboard; DB mids repaired (32,001+31,053).
+- **Category backfill**: "Other" 11,500 → 171 (title-evidenced mappings;
+  KXQUICKSETTLE left Other per prior frozen decision).
+- **Gate tournament + permanent leaderboard** (`gate_tournament.py`, 432
+  configs over 193 signals with real 1-unit staking replay, walk-forward
+  STABLE flag): today's emitting guards admit 1/193 historical signals —
+  the incident-era bets are correctly excluded; drop-one ablation unlocks 0.
+  See `reports/STRATEGY_LEADERBOARD__sh4b843912.md` (model-implied ROI,
+  settled_n=0 — hypotheses, not realized profit).
+- **Estimator C** (Pythagorean win%-logit, pinned HCA) logged per sim +
+  calibration harness; emitting A/B unchanged. NCAA club-code key bug fixed.
+- **Multi-league Tier-B ESPN ingest** (NBA/NFL/NCAAF/NCAAMB/NCAWB standings
+  + scoreboards, verified=0) + slate-final linker wired into live pipeline.
+- **Resolution settlement planner** (dry-run; apply behind owner flag) and
+  **live weather** (title parser + Open-Meteo; NWS can't cover the intl
+  universe). Canonical **v4 workflow** consolidates auth/collect/live/
+  tournament/tests/commit-back. Full detail:
+  `reports/SESSION_2026-12-28__sh4b843912__MAXEXEC.md`, log:
+  `SESSION_LOG__sh4b843912.md`. Resting MTM at corrected prices: +$1.59
+  (settled still 0; realized closed −$0.59).
+
 ## 2026-12-25 integration session (arena/3210d634, Issue #43) — v2
 
 - **Standardized 1-unit confidence staking** (`staking.confidence_tier_units`):

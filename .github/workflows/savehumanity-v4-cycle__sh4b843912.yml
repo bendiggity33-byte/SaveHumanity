@@ -1,0 +1,86 @@
+name: SaveHumanity v4 cycle (sh_4b843912)
+# Canonical consolidated cycle (session arena/4b843912-savehumanity):
+# read-only Kalshi DEMO auth check FIRST, then price collection (*/15) or
+# the full live pipeline (daily 12:00 UTC), category/mid durable-store
+# repairs, the gate-configuration tournament leaderboard, reports +
+# dashboard regeneration, and commit-back with rebase-retry. Supersedes
+# the ~78 accumulated per-session workflows flagged in reports/LIMITATIONS.md
+# (consolidation = owner action; this file is the proposed single canonical
+# replacement and does not delete any existing workflow).
+# DEMO ONLY: secrets are the demo keypair; the client hard-refuses non-demo hosts.
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # collect: ticks + >=$0.10 move alerts
+    - cron: "0 12 * * *"     # daily: full live pipeline + tournament + reports
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auth-check | collect | live"
+        required: true
+        default: "auth-check"
+        type: choice
+        options: [auth-check, collect, live]
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Resolve mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 12 * * *" ]; then
+            echo "mode=live" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=collect" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Read-only Kalshi DEMO auth check (never trades)
+        run: python -m savehumanity.pipeline --mode auth-check | tee auth_check_summary.json
+      - name: Durable-store repairs (idempotent)
+        if: steps.mode.outputs.mode == 'live'
+        run: python -m savehumanity.category_audit --apply
+      - name: Pipeline (${{ steps.mode.outputs.mode }})
+        if: steps.mode.outputs.mode != 'auth-check'
+        run: python -m savehumanity.pipeline --mode ${{ steps.mode.outputs.mode }} | tee pipeline_summary.json
+      - name: Gate-configuration tournament + leaderboard
+        if: steps.mode.outputs.mode == 'live'
+        run: |
+          python -m savehumanity.gate_tournament \
+            --out-md reports/STRATEGY_LEADERBOARD__sh4b843912.md \
+            --out-json data/strategy_leaderboard__sh4b843912.json
+      - name: Unit tests (daily gate before commit-back)
+        if: steps.mode.outputs.mode == 'live'
+        run: python -m pytest tests/ -q
+      - name: Commit back (rebase-retry; demo-only artifacts)
+        if: steps.mode.outputs.mode != 'auth-check'
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"; exit 0
+          fi
+          git commit -m "SH v4 cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) (${{ steps.mode.outputs.mode }}) [demo-only]"
+          for i in 1 2 3; do
+            if git push origin HEAD:${{ github.ref_name }}; then exit 0; fi
+            git pull --rebase origin ${{ github.ref_name }}
+          done
+          git push origin HEAD:${{ github.ref_name }}

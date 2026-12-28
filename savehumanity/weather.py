@@ -37,12 +37,20 @@ def fetch_nws_observations(station_id: str, timeout_s: float = 20) -> dict:
 
 
 def price_at(conn, ticker: str, ts: float) -> float | None:
-    row = conn.execute(
-        "SELECT yes_mid, last_price FROM price_ticks WHERE ticker=? AND ts<=? ORDER BY ts DESC LIMIT 1",
-        (ticker, ts)).fetchone()
-    if not row:
-        return None
-    return row["yes_mid"] if row["yes_mid"] is not None else row["last_price"]
+    """Last usable YES price at/before ts (dead-book safe, sh_4b843912):
+    scans recent ticks newest-first and takes the first price whose own
+    book was live (recomputed mid) or, on a dead book, its last trade.
+    Pre-fix ticks carrying a fictitious $0.50 mid are skipped, not traded on."""
+    from .price_tracker import usable_yes_price
+    for row in conn.execute(
+            "SELECT yes_bid, yes_ask, yes_mid, last_price FROM price_ticks "
+            "WHERE ticker=? AND ts<=? ORDER BY ts DESC, id DESC LIMIT 200",
+            (ticker, ts)).fetchall():
+        price, _src = usable_yes_price(row["yes_bid"], row["yes_ask"],
+                                       row["yes_mid"], row["last_price"])
+        if price is not None:
+            return price
+    return None
 
 
 def revision_event_study(conn, ticker: str, window_s: float = 900.0) -> dict:
@@ -142,3 +150,217 @@ def event_study_all(conn, window_s: float = 900.0) -> list[dict]:
     tickers = [r[0] for r in conn.execute(
         "SELECT DISTINCT ticker FROM weather_revisions ORDER BY ticker").fetchall()]
     return [revision_event_study(conn, t, window_s=window_s) for t in tickers]
+
+
+# ---------------------------------------------------------------------------
+# Live weather universe (session sh_4b843912, 2026-12-28)
+#
+# Audit finding: weather_events/revisions contained ONLY seed fakes
+# (KXHIGH-SEED-DEMO ×6). The 120 ingested Kalshi Weather markets are
+# international temperature series (Tokyo, Seoul, Hong Kong, Amsterdam,
+# Berlin, Brussels, London, Geneva, Istanbul, São Paulo + US hourly
+# KXTEMP) — outside NWS coverage. So live revisions use Open-Meteo
+# (api.open-meteo.com, no key, JSON) with the same provenance discipline:
+# every stored revision names its provider; fetches carry source_url +
+# sha256 in the returned envelope (recorded by the caller in ingestions
+# when a conn is supplied via refresh_live_weather's summary).
+# Coordinates below are standard city-centroid reference values (VERIFY
+# station representativeness before any settlement use — forecasts here
+# feed the revision event study, NOT settlement).
+# ---------------------------------------------------------------------------
+import hashlib as _hashlib
+import re as _re
+
+CITY_COORDS = {  # city (as titled) -> (lat, lon, unit)
+    "Tokyo": (35.68, 139.69, "C"), "Seoul": (37.57, 126.98, "C"),
+    "Hong Kong": (22.32, 114.17, "C"), "Amsterdam": (52.37, 4.90, "C"),
+    "Berlin": (52.52, 13.40, "C"), "Brussels": (50.85, 4.35, "C"),
+    "London": (51.51, -0.13, "C"), "Geneva": (46.20, 6.14, "C"),
+    "Istanbul": (41.01, 28.98, "C"), "São Paulo": (-23.55, -46.63, "C"),
+    "New York City": (40.71, -74.01, "F"), "Miami": (25.76, -80.19, "F"),
+    "Coastal Los Angeles": (33.99, -118.45, "F"),
+    "Chicago Metro Area": (41.88, -87.63, "F"),
+    "Philadelphia": (39.95, -75.16, "F"),
+}
+
+_TEMP_RE = _re.compile(
+    r"(maximum|minimum) temperature in (.+?) on ([A-Z][a-z]{2} \d{1,2}, \d{4}) "
+    r"be (-?[\d.]+)° or (above|below)")
+_BETWEEN_RE = _re.compile(
+    r"(maximum|minimum) temperature in (.+?) on ([A-Z][a-z]{2} \d{1,2}, \d{4}) "
+    r"be between (-?[\d.]+)° and (-?[\d.]+)°")
+_HOURLY_RE = _re.compile(
+    r"temp in (.+?) be above (-?[\d.]+)° on ([A-Z][a-z]{2} \d{1,2}, \d{4})")
+_RAIN_RE = _re.compile(r"Rain in (.+?) in ([A-Z][a-z]{2} \d{4})")
+
+
+def parse_weather_title(title: str | None) -> dict | None:
+    """Parse the observed Kalshi weather title shapes (conservative).
+
+    Returns {city, kind: 'high'|'low'|'hourly'|'precip', direction,
+    threshold, threshold_hi, event_date_iso, unit} or None when the title
+    does not match a verified observed shape. Never guesses a city.
+    """
+    t = title or ""
+    m = _BETWEEN_RE.search(t)
+    if m:
+        kind = "high" if m.group(1).lower() == "maximum" else "low"
+        return {"city": m.group(2).strip(), "kind": kind, "direction": "between",
+                "threshold": float(m.group(4)), "threshold_hi": float(m.group(5)),
+                "event_date_iso": _iso_date(m.group(3)), "unit": None}
+    m = _TEMP_RE.search(t)
+    if m:
+        kind = "high" if m.group(1).lower() == "maximum" else "low"
+        return {"city": m.group(2).strip(), "kind": kind,
+                "direction": m.group(5).lower(), "threshold": float(m.group(4)),
+                "threshold_hi": None, "event_date_iso": _iso_date(m.group(3)),
+                "unit": None}
+    m = _HOURLY_RE.search(t)
+    if m:
+        return {"city": m.group(1).strip(), "kind": "hourly", "direction": "above",
+                "threshold": float(m.group(2)), "threshold_hi": None,
+                "event_date_iso": _iso_date(m.group(3)), "unit": None}
+    m = _RAIN_RE.search(t)
+    if m:
+        return {"city": m.group(1).strip(), "kind": "precip", "direction": None,
+                "threshold": None, "threshold_hi": None,
+                "event_date_iso": None, "unit": None}
+    return None
+
+
+def _iso_date(s: str | None) -> str | None:
+    if not s:
+        return None
+    try:
+        from datetime import datetime as _dt
+        return _dt.strptime(s, "%b %d, %Y").date().isoformat()
+    except (ValueError, TypeError):
+        return None
+
+
+def fetch_openmeteo_forecast(lat: float, lon: float, kind: str, unit: str,
+                             timeout_s: float = 20) -> dict:
+    """Open-Meteo hourly temperature forecast (no key) with provenance.
+
+    Returns {"value": float|None, "provider": "Open-Meteo",
+             "source_url": ..., "sha256": ..., "tier": "B"}.
+    value semantics by kind: high -> max of today's hourly temps,
+    low -> min, hourly -> temperature at the current UTC hour slot.
+    """
+    unit_param = "fahrenheit" if unit == "F" else "celsius"
+    url = ("https://api.open-meteo.com/v1/forecast?"
+           f"latitude={lat}&longitude={lon}&hourly=temperature_2m"
+           f"&temperature_unit={unit_param}&forecast_days=2&timezone=UTC")
+    req = urllib.request.Request(url, headers={"User-Agent": "SaveHumanityResearch/1.0 (research)"})
+    with urllib.request.urlopen(req, timeout=timeout_s) as r:
+        raw = r.read()
+    payload = json.loads(raw.decode())
+    temps = ((payload.get("hourly") or {}).get("temperature_2m") or [])
+    times = ((payload.get("hourly") or {}).get("time") or [])
+    value = None
+    if temps:
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        todays = [float(v) for t, v in zip(times, temps)
+                  if str(t).startswith(today) and v is not None]
+        pool = todays or [float(v) for v in temps if v is not None]
+        if kind == "high" and pool:
+            value = max(pool)
+        elif kind == "low" and pool:
+            value = min(pool)
+        elif pool:
+            hour = time.strftime("%Y-%m-%dT%H", time.gmtime())
+            for t, v in zip(times, temps):
+                if str(t).startswith(hour) and v is not None:
+                    value = float(v)
+                    break
+            if value is None:
+                value = pool[len(pool) // 2]
+    return {"value": value, "provider": "Open-Meteo", "source_url": url,
+            "sha256": _hashlib.sha256(raw).hexdigest(), "tier": "B"}
+
+
+def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
+                         now_ts: float | None = None) -> dict:
+    """Create weather_events from ingested Kalshi Weather markets and record
+    current provider forecasts as revisions (best-effort, never raises).
+
+    Only markets whose title parses (parse_weather_title) AND whose city is
+    in CITY_COORDS get forecasts; precip titles without a threshold get an
+    event row only. Between-range contracts store threshold=lo (hi in the
+    summary count) — evaluate_actual's >= rule does not settle ranges;
+    that limitation is deliberate and documented, not hidden.
+    """
+    now_ts = time.time() if now_ts is None else float(now_ts)
+    summary = {"events_created": 0, "revisions_recorded": 0, "tickers_seen": 0,
+               "skipped_unparsed_title": 0, "skipped_unknown_city": 0,
+               "skipped_precip_no_threshold": 0, "errors": []}
+    try:
+        rows = conn.execute(
+            "SELECT ticker, title, close_time FROM markets "
+            "WHERE category='Weather' ORDER BY close_time ASC LIMIT ?",
+            (int(max_tickers) * 4,)).fetchall()
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"market select failed: {e}")
+        return summary
+    from .price_tracker import parse_close_ts
+    fetcher = forecast_fetcher or fetch_openmeteo_forecast
+    forecast_cache: dict = {}
+    seen = 0
+    for r in rows:
+        if seen >= max_tickers:
+            break
+        close_ts = parse_close_ts(r["close_time"]) if "close_time" in r.keys() else None
+        if close_ts is not None and close_ts <= now_ts:
+            continue  # already closed/resolved: no forecast research value
+        parsed = parse_weather_title(r["title"])
+        if parsed is None:
+            summary["skipped_unparsed_title"] += 1
+            continue
+        seen += 1
+        summary["tickers_seen"] += 1
+        ticker, city = r["ticker"], parsed["city"]
+        coords = CITY_COORDS.get(city)
+        exists = conn.execute("SELECT 1 FROM weather_events WHERE ticker=? LIMIT 1",
+                              (ticker,)).fetchone()
+        if not exists:
+            conn.execute(
+                "INSERT INTO weather_events(ticker,station,event_date,threshold_value,threshold_unit,source) "
+                "VALUES(?,?,?,?,?,?)",
+                (ticker, city, parsed["event_date_iso"] or "", parsed["threshold"],
+                 (coords[2] if coords else parsed["unit"]) or "", "kalshi_demo"))
+            summary["events_created"] += 1
+        if parsed["kind"] == "precip" or parsed["threshold"] is None:
+            summary["skipped_precip_no_threshold"] += 1
+            continue
+        if coords is None:
+            summary["skipped_unknown_city"] += 1
+            continue
+        lat, lon, unit = coords
+        cache_key = (city, parsed["kind"], unit)
+        try:
+            if cache_key not in forecast_cache:
+                fkind = {"high": "high", "low": "low"}.get(parsed["kind"], "hourly")
+                forecast_cache[cache_key] = fetcher(lat, lon, fkind, unit)
+            fc = forecast_cache[cache_key]
+            value = fc.get("value") if isinstance(fc, dict) else fc
+        except Exception as e:  # noqa: BLE001
+            summary["errors"].append(f"{ticker}: forecast fetch failed: {e}")
+            continue
+        if value is None:
+            continue
+        last = conn.execute(
+            "SELECT forecast_value FROM weather_revisions WHERE ticker=? ORDER BY ts DESC LIMIT 1",
+            (ticker,)).fetchone()
+        if last is not None and abs(float(last[0]) - float(value)) < 1e-9 \
+                and (now_ts - (conn.execute(
+                    "SELECT ts FROM weather_revisions WHERE ticker=? ORDER BY ts DESC LIMIT 1",
+                    (ticker,)).fetchone()[0] or 0)) < 1800:
+            continue  # unchanged forecast within 30 min: no new revision signal
+        record_revision(conn, ticker, float(value),
+                        f"{(fc.get('provider') if isinstance(fc, dict) else 'Open-Meteo')}", ts=now_ts)
+        summary["revisions_recorded"] += 1
+    try:
+        conn.commit()
+    except Exception:
+        pass
+    return summary
