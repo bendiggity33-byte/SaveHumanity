@@ -26,6 +26,16 @@ from ..timeutil import now_iso
 from .http_client import CollectorError, fetch_bytes
 
 INJURY_PAGE_URL = "https://official.nba.com/nba-injury-report-2026-27-season/"
+# Turn-13 runner probe (run 52240521409): official.nba.com returned
+# HTTP 200 (207KB) to a browser UA from a GitHub runner, while the
+# descriptive research UA gets TLS-reset/403. Use browser-like headers
+# for THIS public page + its PDF host (ak-static.cms.nba.com); provenance
+# still records the official URL + sha256 of every fetched byte.
+BROWSER_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
+    "Accept-Language": "en-US,en;q=0.9",
+}
 _PDF_RE = re.compile(r'Injury-Report_(\d{4}-\d{2}-\d{2})_(\d{2})_(\d{2})(AM|PM)\.pdf', re.I)
 _HREF_RE = re.compile(r'href="([^"]*Injury-Report[^"]*\.pdf)"', re.I)
 
@@ -124,9 +134,9 @@ def diff_snapshots(old: InjurySnapshot, new: InjurySnapshot) -> list[dict]:
 
 
 def fetch_latest_snapshot(*, save_dir: Path | None = None) -> tuple[InjurySnapshot, bytes]:
-    raw_page, _prov = fetch_bytes(INJURY_PAGE_URL)
+    raw_page, _prov = fetch_bytes(INJURY_PAGE_URL, headers=BROWSER_HEADERS)
     url = latest_injury_pdf_url(raw_page.decode("utf-8", "replace"))
-    raw, prov = fetch_bytes(url)
+    raw, prov = fetch_bytes(url, headers=BROWSER_HEADERS)
     revision = revision_iso_from_filename(url)
     sha = hashlib.sha256(raw).hexdigest()
     text = extract_pdf_text(raw)

@@ -11,7 +11,8 @@ with verified=False. This fallback never silently upgrades itself.
 Endpoint (public site API, undocumented — FLAGGED unverified-stable):
   https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD
 Shape: events[].{id, date, status.type.{completed,name}, competitions[].competitors[]
-       [{homeAway, team.abbreviation, score}] }
+       [{homeAway, team.abbreviation, score, linescores[] (completed games only)}] }
+Turn-13 probe verified linescores presence on runner-fetched payloads.
 """
 from __future__ import annotations
 
@@ -42,6 +43,21 @@ def parse_espn_scoreboard(payload: dict, prov: Provenance) -> tuple[list[dict], 
                 return int(c.get("score"))
             except (TypeError, ValueError):
                 return None
+        def periods(c):
+            # Turn-13 runner probe (run 52240521409): completed-game
+            # competitors carry linescores [{"value": 25.0}, ...] in the
+            # scoreboard payload; upcoming games omit the key entirely.
+            ls = c.get("linescores")
+            if not isinstance(ls, list) or not ls:
+                return []
+            out = []
+            for x in ls:
+                v = x.get("value") if isinstance(x, dict) else x
+                try:
+                    out.append(int(float(v)))
+                except (TypeError, ValueError):
+                    return []  # partial periods would mislead; all-or-nothing
+            return out
         stype = ((ev.get("status") or {}).get("type") or {})
         game = {
             "game_id": f"ESPN-{ev.get('id')}",
@@ -58,7 +74,7 @@ def parse_espn_scoreboard(payload: dict, prov: Provenance) -> tuple[list[dict], 
                 "date_iso": ev.get("date", ""),
                 "home_team": game["home_team"], "away_team": game["away_team"],
                 "home_score": hs, "away_score": as_,
-                "home_periods": [], "away_periods": [],
+                "home_periods": periods(home), "away_periods": periods(away),
                 "verified": False,  # ESPN is not the official finals source
                 "provenance": prov_dict,
             })

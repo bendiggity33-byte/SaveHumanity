@@ -72,6 +72,15 @@ records (ablation + OOS log-loss). Latest sandbox fixture run:
   capped — $0.10 sizing-price floor for EV ladder/Kelly + 2,000-contract
   cap with stake recomputation; candidates record true + sizing EV;
   leaderboards rank on sizing EV. Tests 87/87.
+- Turn-13 F4 runner probe + refresh commit-back root cause: probe step in
+  the refresh workflow measured endpoint reachability from a GitHub runner
+  (cdn 403, stats timeout, official.nba.com 200 w/ browser UA, ESPN all
+  leagues 200 + linescores on completed games). Two consecutive silent
+  commit-back losses traced to `git add` aborting entirely when one
+  pathspec (`data/injuries`, absent in fresh checkout) doesn't exist —
+  fixed with mkdir -p (collect workflow already had it). Injuries
+  collector now sends browser headers; ESPN parser extracts period
+  scores. Tests 94/94. Evidence: issue #9 automated probe comments.
 
 ## Reviewer actions requested
 1. Run `sh_3c53ee4a_auth_check.yml` once; confirm demo keys/secrets exist.

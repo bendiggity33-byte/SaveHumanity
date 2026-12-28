@@ -58,6 +58,13 @@ the demo system; they block *live-verified claims* until resolved.
   IPs (publicly documented). Collectors fail closed with provenance of the
   failure; GitHub-hosted runners may hit the same wall — owner may need a
   long-running self-hosted/workstation collector later.
+  **Turn-13 runner probe (run 52240521409, evidence on issue #9)**: cdn.nba.com
+  schedule+scoreboard = HTTP 403 from runners; stats.nba.com = read timeout.
+  BUT official.nba.com injury page = **200 (207KB) with browser UA** (research
+  UA gets TLS-reset) — injuries collector now sends browser headers; next
+  refresh run verifies end-to-end. ESPN scoreboards (NBA/NFL/NCAAF/NCAAM/
+  NCAAW) all 200 from runners; completed-game competitors carry linescores
+  (parser now extracts periods; rows stay verified=False).
 - **F5 Market→fixture mapping**: "yes = home team wins" is a mapping
   assumption that must be verified per Kalshi series (series rules text)
   before demo orders reference generated tickers. G10 requires explicit
