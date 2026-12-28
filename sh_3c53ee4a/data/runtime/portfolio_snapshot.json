@@ -1,6 +1,6 @@
 {
  "store_summary": {
-  "generated_at": "2026-12-28T05:38:30Z",
+  "generated_at": "2026-12-28T06:27:40Z",
   "recorded_orders": 0,
   "exposure_by_ticker": [],
   "total_notional_usd": 0,
@@ -34,9 +34,9 @@
     }
    ],
    "balance_dollars": "31907.6820",
-   "portfolio_value": 204057,
-   "portfolio_value_dollars": "2040.5734",
-   "updated_ts": 1798436312
+   "portfolio_value": 202922,
+   "portfolio_value_dollars": "2029.2282",
+   "updated_ts": 1798439262
   },
   "positions": {
    "cursor": "",
@@ -1760,8 +1760,34 @@
    ]
   },
   "recent_orders": {
-   "cursor": "EhIKEAGiuKf2KHsKlIcY2RbJ5XkaDAjpo8XZBhCAtIu2Ag",
+   "cursor": "EhIKEAGiuK7X4H4pkm72qdJjDBQaDAisp8XZBhDQ5tf9AQ",
    "orders": [
+    {
+     "action": "buy",
+     "book_side": "bid",
+     "client_order_id": "",
+     "created_time": "2026-12-28T05:58:35.76167Z",
+     "exchange_index": 0,
+     "fill_count_fp": "0.00",
+     "initial_count_fp": "1.00",
+     "last_update_time": "2026-12-28T05:58:35.76167Z",
+     "maker_fees_dollars": "0.000000",
+     "maker_fill_cost_dollars": "0.000000",
+     "no_price_dollars": "0.9900",
+     "order_id": "01a2bb3a-aef8-7374-a3a3-cc9676a41036",
+     "outcome_side": "yes",
+     "remaining_count_fp": "1.00",
+     "self_trade_prevention_type": "taker_at_cross",
+     "side": "yes",
+     "status": "resting",
+     "subaccount_number": 0,
+     "taker_fees_dollars": "0.000000",
+     "taker_fill_cost_dollars": "0.000000",
+     "ticker": "KXNBAGAME-27JAN02BOSPOR-POR",
+     "type": "limit",
+     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
+     "yes_price_dollars": "0.0100"
+    },
     {
      "action": "buy",
      "book_side": "bid",
@@ -2255,36 +2281,10 @@
      "type": "limit",
      "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
      "yes_price_dollars": "0.2500"
-    },
-    {
-     "action": "buy",
-     "book_side": "bid",
-     "client_order_id": "3a973556150205c1",
-     "created_time": "2026-12-27T17:59:05.650304Z",
-     "exchange_index": 0,
-     "fill_count_fp": "2.00",
-     "initial_count_fp": "2.00",
-     "last_update_time": "2026-12-27T17:59:05.650304Z",
-     "maker_fees_dollars": "0.000000",
-     "maker_fill_cost_dollars": "0.000000",
-     "no_price_dollars": "0.2300",
-     "order_id": "01a2b8a7-f628-7b0a-9487-18d916c9e579",
-     "outcome_side": "yes",
-     "remaining_count_fp": "0.00",
-     "self_trade_prevention_type": "taker_at_cross",
-     "side": "yes",
-     "status": "executed",
-     "subaccount_number": 0,
-     "taker_fees_dollars": "0.024800",
-     "taker_fill_cost_dollars": "1.540000",
-     "ticker": "KXNFLGAME-26DEC27ARINO-NO",
-     "type": "limit",
-     "user_id": "88780524-471e-45a7-8daa-2d6dff5cab70",
-     "yes_price_dollars": "0.7700"
     }
    ]
   },
-  "fetched_at": "2026-12-28T05:38:33Z",
+  "fetched_at": "2026-12-28T06:27:42Z",
   "note": "demo account, read-only GETs only"
  }
 }

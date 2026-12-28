@@ -2,23 +2,15 @@
  "city": "los angeles",
  "lat": 34.0522,
  "lon": -118.2437,
- "retrieved_iso": "2026-12-28T05:38:26Z",
+ "retrieved_iso": "2026-12-28T06:27:33Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/LOX/155,45/forecast/hourly",
-  "retrieved_at": "2026-12-28T05:38:26Z",
-  "sha256": "940d76b8ab27cf53c18e3ca1f050ab264b58fc39ccb2659510e344e56ddc3d01",
+  "retrieved_at": "2026-12-28T06:27:33Z",
+  "sha256": "71be2669beea72a35be3aaf4406c0e4ed06ee78a85ddf6925cdf95f391c8deec",
   "http_status": 200,
   "official": true
  },
  "hourly": [
-  {
-   "start_iso": "2026-12-27T21:00:00-08:00",
-   "temperature_f": 56,
-   "temp_unit": "F",
-   "pop_pct": 0,
-   "wind_mph": "5 mph",
-   "short_forecast": "Clear"
-  },
   {
    "start_iso": "2026-12-27T22:00:00-08:00",
    "temperature_f": 55,
@@ -1254,6 +1246,14 @@
   {
    "start_iso": "2027-01-03T08:00:00-08:00",
    "temperature_f": 49,
+   "temp_unit": "F",
+   "pop_pct": 1,
+   "wind_mph": "5 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T09:00:00-08:00",
+   "temperature_f": 54,
    "temp_unit": "F",
    "pop_pct": 1,
    "wind_mph": "5 mph",

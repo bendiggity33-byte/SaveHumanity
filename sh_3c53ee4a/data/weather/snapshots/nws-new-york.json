@@ -2,23 +2,15 @@
  "city": "new york",
  "lat": 40.7128,
  "lon": -74.006,
- "retrieved_iso": "2026-12-28T05:38:29Z",
+ "retrieved_iso": "2026-12-28T06:27:38Z",
  "provenance": {
   "source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast/hourly",
-  "retrieved_at": "2026-12-28T05:38:29Z",
-  "sha256": "7debcd9827d16012a2100b50dd3e2ac5fe1522e9d46a0ed3c9032e5df91e5e34",
+  "retrieved_at": "2026-12-28T06:27:38Z",
+  "sha256": "80c4b29721d6490e9dcdf4173e4bae5b0568a326431324310165a51b752bce03",
   "http_status": 200,
   "official": true
  },
  "hourly": [
-  {
-   "start_iso": "2026-12-28T00:00:00-05:00",
-   "temperature_f": 48,
-   "temp_unit": "F",
-   "pop_pct": 23,
-   "wind_mph": "12 mph",
-   "short_forecast": "Slight Chance Light Rain"
-  },
   {
    "start_iso": "2026-12-28T01:00:00-05:00",
    "temperature_f": 48,
@@ -1254,6 +1246,14 @@
   {
    "start_iso": "2027-01-03T11:00:00-05:00",
    "temperature_f": 39,
+   "temp_unit": "F",
+   "pop_pct": 2,
+   "wind_mph": "9 mph",
+   "short_forecast": "Sunny"
+  },
+  {
+   "start_iso": "2027-01-03T12:00:00-05:00",
+   "temperature_f": 41,
    "temp_unit": "F",
    "pop_pct": 2,
    "wind_mph": "9 mph",
