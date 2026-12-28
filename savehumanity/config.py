@@ -187,6 +187,10 @@ class Config:
         "KXTRUTHSOCIAL": "Mentions", "KXTRUMPPHOTO": "Mentions",
         # Tech/Science ("Open-weight share of token volume above ..."):
         "KXOPENSOURCESHARE": "Tech/Science",
+        # Third wave (session sh_6cc22927, 2026-12-28; every title of these
+        # series in the demo DB verified: V.League 1 titles are goals/BTTS
+        # soccer markets; artist-streams titles are Luminate music streams):
+        "KXVLEAGUE1": "Soccer", "KXARTISTSTREAMSY": "Culture",
     })
 
     @classmethod
@@ -234,6 +238,13 @@ def categorize_series(ticker_or_series: str, cfg: Config) -> str:
     for prefix, cat in sorted(cfg.series_categories.items(), key=lambda kv: -len(kv[0])):
         if s.startswith(prefix):
             return cat
+    # Monthly-snow series glue the city code to a SNOWM suffix with no '-'
+    # token (KXDCSNOWM, KXBOSSNOWM, ...). Verified 2026-12-28 against the
+    # titles of all 232 demo rows carrying such series in data/savehumanity.db:
+    # every title is "Snow in <city> ... Above N inches" (session sh_6cc22927).
+    first_token = s.replace("_", "-").split("-")[0] if s else ""
+    if first_token.endswith("SNOWM"):
+        return "Weather"
     tokens = {t for t in s.replace("_", "-").split("-") if t}
     # series tickers glue the asset token to the KX prefix (KXPERP, KXBTC...):
     tokens |= {t[2:] for t in tokens if t.startswith("KX") and len(t) > 2}
