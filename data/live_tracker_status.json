@@ -1,17 +1,17 @@
 {
   "status": "ok",
-  "snapshots": 6202,
-  "connects": 8,
+  "snapshots": 3774,
+  "connects": 3,
   "last_error": "ConnectionClosed: sent 1011 (internal error) keepalive ping timeout; no close frame received",
   "msg_types": {
-    "subscribed": 8,
-    "ticker": 6202
+    "subscribed": 3,
+    "ticker": 3774
   },
   "server_error": "",
   "tickers_subscribed": 50,
   "unpriced_frames": 0,
-  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2bad6-08db-7d1a-abe2-4c64209e6513\", \"market_ticker\": \"KXBTCMAXH-BTC-26DEC2800-4880000\", \"price_dollars\": \"0.0000\", \"yes_bid_dollars\": \"0.0100\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"0.00\", \"open_interest_fp\": \"0.00\", \"dollar_volume\": 0, \"dollar_open_interest\": 0, \"yes_bid_size_fp\": \"400.00\", \"yes_ask_size_fp\": \"0.00\", \"last_trade_size_fp\":",
-  "markets": 231,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"sid\": 1, \"msg\": {\"market_id\": \"01a2bb0c-9e14-7606-9321-b9f06792db06\", \"market_ticker\": \"KXBTCMAXH-BTC-26DEC2801-4890000\", \"price_dollars\": \"0.0000\", \"yes_bid_dollars\": \"0.0100\", \"yes_ask_dollars\": \"1.0000\", \"volume_fp\": \"0.00\", \"open_interest_fp\": \"0.00\", \"dollar_volume\": 0, \"dollar_open_interest\": 0, \"yes_bid_size_fp\": \"440.00\", \"yes_ask_size_fp\": \"0.00\", \"last_trade_size_fp\":",
+  "markets": 266,
   "jumps": 233,
-  "ts_utc": "2026-12-28T04:58:38Z"
+  "ts_utc": "2026-12-28T06:01:55Z"
 }
