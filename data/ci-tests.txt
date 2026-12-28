@@ -1,66 +1,24 @@
-................XXX..................F.................................. [  5%]
-........................................................................ [ 11%]
-........................................................................ [ 17%]
-........................................................................ [ 23%]
-........................................................................ [ 29%]
-.F.xx......................................................xX........... [ 34%]
-........................................................................ [ 40%]
-...............s........................................................ [ 46%]
+................XXX..................................................... [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+.....................................F.xx............................... [ 31%]
+.......................xX............................................... [ 36%]
+...................................................s.................... [ 41%]
+........................................................................ [ 46%]
 ........................................................................ [ 52%]
-........................................................................ [ 58%]
-........................................................................ [ 64%]
-........................................................................ [ 69%]
-........................................................................ [ 75%]
-........................................................................ [ 81%]
-........................................................................ [ 87%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+..................................F.....F............................... [ 83%]
+........................................................................ [ 88%]
 ........................................................................ [ 93%]
 ........................................................................ [ 98%]
-.............                                                            [100%]
+..........FF....                                                         [100%]
 =================================== FAILURES ===================================
-______________ test_file_registry_parses_is_relative_and_current _______________
-
-    def test_file_registry_parses_is_relative_and_current():
-        """Regression (sh3b07645c): the committed registry once held 281 conflict
-        hunks (invalid JSON) with absolute paths from two different machines.
-        It must parse, use repo-relative paths only, carry no collisions, and
-        match a fresh rebuild of the current tree (regenerate with
-        `python -c "from savehumanity.ids import write_registry; write_registry(Path('.'))"`)."""
-        sys.path.insert(0, str(ROOT))
-        from savehumanity.ids import build_registry
-    
-        reg = json.loads((ROOT / "file_registry.json").read_text())
-        assert reg["collisions"] == []
-        assert reg["count"] == len(reg["files"])
-        for rec in reg["files"]:
-            assert not rec["path"].startswith(("/", "\\")), rec["path"]
-            assert rec["unique_id"] == "sh-" + rec["sha256"][:16], rec["path"]
-        fresh = build_registry(ROOT)
-    
-        # Currency scope (aligned with test_integration_verification__sh4590afe6,
-        # claim #207 follow-up): hand-maintained code/config/tests/workflows are
-        # compared exactly — no phantoms, no drift, full coverage. Runtime outputs
-        # under data/, reports/, docs/, dashboard/ etc. are rewritten every ~15
-        # minutes by scheduled bots WITHOUT registry rebuilds (~238 files drifted
-        # in one session), so they are only guaranteed at commit time; a full-scope
-        # drift check made this test fail on every bot commit and blocked the
-        # consolidated canonical cycle's unit-test step for hours at a time.
-        CODE_PREFIXES = ("savehumanity/", "src/", "scripts/", "tests/", ".github/",
-                         "config/", "sh_38396c98/", "sh_9ff923da/")
-        reg_map = {r["path"]: r["sha256"] for r in reg["files"]
-                   if r["path"].startswith(CODE_PREFIXES)}
-        fresh_map = {r["path"]: r["sha256"] for r in fresh["files"]
-                     if r["path"].startswith(CODE_PREFIXES)}
-    
-        # 1) Everything the registry claims about CODE must still be true: no
-        #    phantom entries, no hash drift. This is the part that must fail hard.
-        phantom = sorted(set(reg_map) - set(fresh_map))
-        assert not phantom, f"registry lists files that do not exist: {phantom[:10]}"
-        drifted = sorted(p for p in reg_map if p in fresh_map and reg_map[p] != fresh_map[p])
->       assert not drifted, f"registry hashes are stale for: {drifted[:10]}"
-E       AssertionError: registry hashes are stale for: ['savehumanity/category_probe__sh41d75d7f.py', 'tests/test_category_probe__sh41d75d7f.py']
-E       assert not ['savehumanity/category_probe__sh41d75d7f.py', 'tests/test_category_probe__sh41d75d7f.py']
-
-tests/h9c4e2a7b803__test_data_integrity.py:98: AssertionError
 ______________ test_registry_current_except_volatile_run_outputs _______________
 
     def test_registry_current_except_volatile_run_outputs():
@@ -83,14 +41,17 @@ ______________ test_registry_current_except_volatile_run_outputs _______________
 >       assert committed == rebuilt
 E       AssertionError: assert {'.github/wor...f536199', ...} == {'.github/wor...f536199', ...}
 E         
-E         Omitting 294 identical items, use -vv to show
-E         Differing items:
-E         {'tests/test_category_probe__sh41d75d7f.py': '29ecd0688bc5840107f44173196c41b8e9503015b14129438c01eddccb7bc07f'} != {'tests/test_category_probe__sh41d75d7f.py': '54cfb7417131c7082d5bed7ece08c1011d4c97c15a0255e20c7ddaad0f930579'}
-E         {'savehumanity/category_probe__sh41d75d7f.py': 'a92bad8a8a9db07df25c0da93e3844ea67ca35030cc162ea4dac1c89225be6de'} != {'savehumanity/category_probe__sh41d75d7f.py': '0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2'}
+E         Omitting 322 identical items, use -vv to show
+E         Right contains 5 more items:
+E         {'.github/workflows/settled-history__sh04453c81.yml': '12c555f1dbad08fe4407197eb91e1f404adde4020f9b303c31fc63c16fc534db',
+E          'savehumanity/settled_analysis__sh04453c81.py': 'cd4f5fef710029529d0b3e3a5f9808c701778c1ba074fe9c0f7ec4b266c9de95',
+E          'savehumanity/settled_history__sh04453c81.py': '77511d3f07e9346261c742078fa21a851f308fe4cd30eeb5c0a18994263d36b8',
+E          'tests/test_settled_analysis__sh04453c81.py': '5d89203a3bbd58ba60e74108243efed1cc37726c6261d45372700bc116d83449',
+E          'tests/test_settled_history__sh04453c81.py': '072cb90a5a2bf00c86d662638c12dcbe8f54b6f546b74fb1fe7bb58e500d55b6'}
 E         
 E         Full diff: (-: missing in left side, +: extra in left side)
 E           {
-E               '.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml': 'ee0b809b94a52296e60f338e8ff793fe9381ec41ce315137ade9d828b6649975',
+E               '.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml': 'd01e7728ea1a23a67f283609a2d5553021abbc5603301b2072b933bbbd679135',
 E               '.github/workflows/arena-25d88863-read-only__sh-507ea24ad7bba85d.yml': '73a1bff0d5255cd0c218ada3f62d32fb94111f5d2d6e89e0c83350054861eca5',
 E               '.github/workflows/arena_11840982_read_only_auth__09eadf35c719.yml': '52b2da9fdaa383e2c8c89bb8ea4bfd9b452bd1f825c1797400c79777d3db3f7a',
 E               '.github/workflows/arena_4650fc18_read_only_auth__ad3cdac59a81a834c85e0d98.yml': '0ccee2354cdddcb3e62ff761a65aa6f2374806be9a1355f5cc8837da9f536199',
@@ -101,6 +62,7 @@ E               '.github/workflows/ci.yml': 'ff2c83c48233a11e6ecf7284a9478eeae3e
 E               '.github/workflows/collect-prices.yml': 'f720126c1519d8135818bd72198788d1d53da52305f33b764c62e3fadfed4edb',
 E               '.github/workflows/collect_price_time__shf9888800952450f9.yml': 'a62a0a80a5963926a1cb390e5a1a1e2cd92ead9040d1156d8a4d861fecc246ee',
 E               '.github/workflows/cycle.yml': 'f50e5a54752e08cf73908642a570402ffd9bfdaf8f395219255229db01858831',
+E               '.github/workflows/cycle__sh9531e0ea.yml': '081879c31a92256cc6b7ab8229f212301c1488c29d643f541e232201ce89f524',
 E               '.github/workflows/daily-cycle__sh-0c5b9b16dc22f8a9.yml': 'd6f693ab1f08fe0a17ba9f4fa46daf6335367320960392f1102445ed3eb52a4a',
 E               '.github/workflows/daily-settle-and-pages.yml': 'bf7f4b01b24cf92b07030de93e97d5c6e20ac1b80a1adfb63b88e021a3150e25',
 E               '.github/workflows/daily-slate-refresh.yml': 'de3e2923274de7ab4779655fe916fd6c9e4ff0cc294633340b2dd0860f56e5d1',
@@ -127,6 +89,8 @@ E               '.github/workflows/pipeline.yml': '09e34203816decf12e0c74374951c
 E               '.github/workflows/price-integrity-probe__sh385f96db.yml': 'd096cc2519a46b7dce5a92230cc9542333f61004fc1c66bbb1748bcddc1e0c48',
 E               '.github/workflows/price-tracker__sh-60165116c233c250.yml': 'efbfa396097b19e9729bf90e6794adc59a35768dbe5572d9b8fa5ab0dbc7e3d9',
 E               '.github/workflows/probe-cdn-nba__sh3cd693a6.yml': 'e217639bf6370ad2694b64ad587582915988276b05d492763969690d356ddf00',
+E               '.github/workflows/probe-injury__sh48710919.yml': 'ed1946f484045cc8fd68fb11b68aaa250e4a2d2b728db84fdf88b82c6946419b',
+E               '.github/workflows/probe-live__sh2622c46a.yml': 'c7f46a5311916b3be68c0ff9bfabbbc5fb69c7ae0f16c07ccb043ab4bd8b23b2',
 E               '.github/workflows/reconcile-demo__sh6e70c39b.yml': '6133005d80fd229c537ffd23b24bddc0e0a7fd110f633d91154048ba74740c2e',
 E               '.github/workflows/refresh-official-data.yml': 'd9fb151786558855a90dfb88f799b003cc9c1bdcb869ece285afab5c778311c5',
 E               '.github/workflows/refresh-slate__sh-edce1acb176c7ab6.yml': '43c084978128474ab07897f695ea1bd0c87e30adfe024208e0bad8e92b956b67',
@@ -135,6 +99,7 @@ E               '.github/workflows/self_improve_weekly__shac34367ccdffc2cb.yml':
 E               '.github/workflows/settle-and-report.yml': 'c64d7c18842ad448afe8451c3dd5b0f393686ce3970e205d730c1dbd06fc6a03',
 E               '.github/workflows/settle-ledger__sh-607184c3c507bccb.yml': '30c931f764a43179e8ef6335fa1d128c8d607f9246b04a20c60fbea87c6aae4a',
 E               '.github/workflows/settle_finals__sh903b00adbe80e00c.yml': '897b64213c9bd36330e6324e8ae46e6f7d42b2f489000fa37a84d6747d58eb75',
+E         -     '.github/workflows/settled-history__sh04453c81.yml': '12c555f1dbad08fe4407197eb91e1f404adde4020f9b303c31fc63c16fc534db',
 E               '.github/workflows/sh-14e309be-reverify__840e4c428cb8.yml': 'fdda85e68631da222ce694607d87bdd7607cdce330e5b271edc3a9e904e5e459',
 E               '.github/workflows/sh-38396c98-kalshi-reconcile__a4c1e2f90b7d.yml': '1a71415253ba514b6159e4422d42d1c6f0d8d7d53057beef60cb0982152b6311',
 E               '.github/workflows/sh-38396c98-tierb-monitor__b2dd9b4698d7.yml': 'ab62aa7f79fc0a6061d33ef11806efb6c1b9cc5790be2b7d1e182e4bb1161e32',
@@ -164,13 +129,13 @@ E               '.github/workflows/sh_5d9766f0_ci.yml': '335c60d748dd7fe7b2bdb79
 E               '.github/workflows/sh_c57367ad_daily_cycle.yml': '7fef344f5bc063dfb68b72fda39ea24438fb2d04dd08a9d9f78a5ec0f971f8ca',
 E               '.github/workflows/sh_e7bad6cb__daily_cycle.yml': '51f1573d847c57249e364766079089adaed2ec7bd72adb333999a321896c4955',
 E               '.github/workflows/tests.yml': '2ba0905fe13e92ba31b51c82f9201664f17209565f28da1b6e0644ab8f90a644',
-E               '.github/workflows/ws-tracker__sh-411b692f6e42df65.yml': '4032ff24fff1ea88aef2b9725073e49db6aa72ba16548dcb604bd02af99da0d0',
+E               '.github/workflows/ws-tracker__sh-411b692f6e42df65.yml': 'ffde92cd755c9d597296a3d40ec5b5765a9e6ab5907f2244760b28783b62fd43',
 E               'config/ha7ce56db0e4__staking.json': 'aba315250acb3c03cd83e4622fe7199677528da3139465eaee61002cc05e828e',
 E               'config/hafa91b6a7d6__gates.json': '87a6efbf265a90c180f48f3c5d16bb776d80921f28bca94e4226d201629c2843',
 E               'config/hf44041e6763__universes.json': '92590394c01fe4f4c8d8707296fcccc85b088917b1c6d8260f23b5a335af85b9',
 E               'savehumanity/__init__.py': '46be960ba53877f24766be73cb975de8e51c56fc66fcfd5110c3068dadc83297',
 E               'savehumanity/__main__.py': 'c2713e4e17434a2bc4471383fec8deb76c056cf0c1df016537cc6a81e9877d71',
-E               'savehumanity/analysis.py': '13bfa08c763becdd55d7408a8707080f2109af66b25b7b9c0046b483dbc1eb1c',
+E               'savehumanity/analysis.py': 'ac548be34ecb696035fe8172c61c1665a8d4855cc4af185ad8f5bd25d1a181f3',
 E               'savehumanity/arena_d6aa/__init__.py': 'e4244d3c2662daff6a2ced1a98423f49bc74d0db45951c15716917d2ddfaf205',
 E               'savehumanity/arena_d6aa/__main__.py': '47cb684481296ae9cbbcb4691614ca178c7468152604ba2a1e8d08ac5e30b93c',
 E               'savehumanity/arena_d6aa/analytics.py': '1df1e6a945ebf560f1bce95540b4005da58a7951888d4f04e6736b7c25323a67',
@@ -192,28 +157,32 @@ E               'savehumanity/arena_d6aa/store.py': '057f1701ddde240e12820ed1d7c
 E               'savehumanity/arena_d6aa/tracking.py': '365b5582e9870e2fec27dbda67fc13a7a708ab398a03aaaaba8004bcc370ca59',
 E               'savehumanity/arena_d6aa/weather.py': '62bdb959c4b5ef4c6d49c49f762c8b00a1aec9d3e226650cc5d479aef970911a',
 E               'savehumanity/auth_check.py': '9dfc50d546d84e522029f77a9b9d1c7bed2e5b67b8cc6a7b16f7915af271c992',
-E         -     'savehumanity/category_probe__sh41d75d7f.py': '0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2',
-E         +     'savehumanity/category_probe__sh41d75d7f.py': 'a92bad8a8a9db07df25c0da93e3844ea67ca35030cc162ea4dac1c89225be6de',
+E               'savehumanity/category_probe__sh41d75d7f.py': '0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2',
 E               'savehumanity/collectors.py': 'a765ac7faad78e18e441819304d9b70f267f685c44b74699681975eaf9c0668c',
-E               'savehumanity/config.py': '98c405daed15112c4729b4995c801143731381316dc997d5acc9f31b2aa593da',
-E               'savehumanity/dashboard.py': '4680cf970da9b440b9d6c07912ef6b284e58e1cb4c78c19525d3b9ca5eab44b7',
+E               'savehumanity/config.py': '0ffff09d6cbab10660869b8fd40714b9ed111d6214b59f1c1aa2aaef0c63f91d',
+E               'savehumanity/cycle__sh9531e0ea.py': '4e223f84393ea7f9343b84a8de4026e89717f85343db8687d5f2e70ae4c75e3b',
+E               'savehumanity/dashboard.py': '065fed7947bcc1455989914cdab6fea3de466bb2a9f6fc70ab38bcc4dc722353',
 E               'savehumanity/db.py': '029362ac373d772931da80a8bbfce1f26b548f7f3d4c5cc010ca1ebec4e24f1b',
 E               'savehumanity/deep_analysis.py': 'ea582e55d833aab42dfc3ecaef6c8a5b53b97fbb08a5867452c320cc23a4fee3',
 E               'savehumanity/estimators.py': 'a9262988661b79b1a12f8a1680baf84de198c3995be386befc088e7f21f60d1c',
 E               'savehumanity/exits.py': '46c6850cf31be5facede0580e39d644bd85ae7d2b5c47ab6537d020f1f1335e9',
+E               'savehumanity/gate_taxonomy.py': '9f2d0d8b67c1cb2c124ecfcd44a9114541f4892f2fdade1a8096ac3343ce6a30',
 E               'savehumanity/gates.py': 'cecd4dbd7c6668fc8ac2f6f9b1323f191e8d3fa83211468cb271c3d82a984287',
 E               'savehumanity/ids.py': '78436c79eb0a0932dc21f6f0381f3ba2551d1b1edd2c70ed95066ee197ba1c32',
 E               'savehumanity/kalshi_client.py': 'e85a02436716b59c822931feb336d5e32cdde30aae0b67eb4a89ba2ccb7e9008',
 E               'savehumanity/kalshi_markets.py': '06f6fe67261fd0105cefa66ba165db596fa6e32aa32104566c1756f1b01b0c2c',
 E               'savehumanity/kalshi_ws.py': '7c09af7daafa91ec0e4073f019f23aa287abba4c2d0845c4ac700868d11ac187',
-E               'savehumanity/ledger.py': '41c555ac50526fc3c12a8edee2d802e9d3b0c0834cffe19e1b78215234ffa833',
+E               'savehumanity/ledger.py': '2f7fc37c4dd378124d618b6249a53887dd6a1eedd5aa6ccb751581ddc889fb54',
 E               'savehumanity/market_slate.py': 'ad9647e2825ffff77551f38f55fa86c5c72a45e95f3bf1092cb970d96426db21',
 E               'savehumanity/maxexec_c57367ad.py': 'ae72131ca236f398d8ef2c5eb5a362408d77d3c14a6b191628f5eefb7251165b',
 E               'savehumanity/models.py': '82fb7b32c98711a23eef8445d8dcb7d330234cd0066ce6c0434e1bad09b58117',
-E               'savehumanity/pipeline.py': '7e01ce08d3252e55718b803beb477568269e1f90ae0de3ce6534d6b06afc304e',
+E               'savehumanity/pipeline.py': 'f0169740af784e4bb950ea1d62dd146f4b9684b591e32970f6eddd06279b9c97',
 E               'savehumanity/price_tracker.py': '0e492f83ed8fec9fb687f49c11d174142cd900477600e6cddcc646f6d3d2f503',
-E               'savehumanity/reports.py': 'b64dcb73bfdd6d6f100da94cc88a492d4c4f1831c9b3baba5d3b5f634c1263e4',
+E               'savehumanity/reports.py': '2b66b25bb4f111051a0fd58905c482cfa28dda78bcd88ade110bed4b38a7d012',
 E               'savehumanity/sample_data.py': 'e4606c4837b413a8947e4f172cbd060fabe9e6f9c2fb43ad37cff35f73c9b940',
+E               'savehumanity/session_analysis__sh2b67ba44.py': 'a026cdb9a5735eafaed22d6adfd11ecd8a73eee78f39cb051fe4f77ca02d9744',
+E         -     'savehumanity/settled_analysis__sh04453c81.py': 'cd4f5fef710029529d0b3e3a5f9808c701778c1ba074fe9c0f7ec4b266c9de95',
+E         -     'savehumanity/settled_history__sh04453c81.py': '77511d3f07e9346261c742078fa21a851f308fe4cd30eeb5c0a18994263d36b8',
 E               'savehumanity/settlement.py': '5a9e6f4508aa2dd54a8b28273576a367b7521ec5746f870ad600573adb72f913',
 E               'savehumanity/signing.py': '3b7fb9d4abfa84cfd97e73b81a8dc885795257aaa3eefb13169750019edcc75d',
 E               'savehumanity/simulation.py': '4aa79799ab2ae5588fb5468934606de3724e46cf21738bdca2fd924a4e8996a9',
@@ -227,6 +196,7 @@ E               'savehumanity/validation.py': '8c01e72cc1fdd8b8adf2bcd439c20f000
 E               'savehumanity/weather.py': '7a7a2a49df4c5059b636b699b5d052896cb889479d4f9f5aff3eaf456f01118c',
 E               'scripts/build_master_links.py': '76f125ef82fe61cb7605900fd286cbf9c7827cd5262e0f5eaa098f4f80b786eb',
 E               'scripts/build_nba_arena_coords__sh87ff47d5.py': '0cc42ece505722e6059957ba26f5d6677915c9b414ec602cd866a5d43eca11b0',
+E               'scripts/cycle__sh9531e0ea.py': '6a87953502007740f92ffd88b9b2d369cccfba62886265c5db611b60c4938112',
 E               'scripts/daily_slate_snapshot__sh4590afe6.py': 'a5455cc4d83d19753372bdec934b88b5516d8591204ba4e9a8ddc29485b6d107',
 E               'scripts/h15856c230f3__refresh_official.py': 'd1ccfb983ea998015dad025e1a9d555e3e81b96fd6cc11c2851932f3f5712add',
 E               'scripts/h196ef31f000__execution_canary.py': 'db9b747dbc6b4f73fcbf0ae4ab4ae994a4a0c410206a54493437481442649f5b',
@@ -236,10 +206,14 @@ E               'scripts/ha7435206100__auth_check.py': '1b7abf7432b809ac3d354254
 E               'scripts/hc2c89f791f0__live_ws_tracker.py': 'b8f98fe51bd73f3455004f24fe136827c9eea97f33266e954b4537315373145e',
 E               'scripts/hcd93882162b__probe_sources.py': 'd754725a62bd4b56f3dee652234c9cb0b2d8d5792e6e24fd7042b42d7abb536e',
 E               'scripts/hf35c626a302__serve_dashboard.py': '0c834ac4475fe5ce256c39d5af72eac9f909fc9175e540af8f11d248acf7ad66',
+E               'scripts/maxexec_report__shb43229d2.py': '3d20df9f9f5b78a49afa0ac7a8b518b0fa95df509ab0467a77c11ef871d5b9c5',
 E               'scripts/probe_cdn_nba__sh3cd693a6.py': '9c4aa12ee3114d6fc5ad0f72da156fd611f8e272efb400494d5a4f4290c16bd2',
+E               'scripts/probe_injury_resolver__sh48710919.py': '53c83cd6891b7d0a5d6979450771f3323ab930411482a91958d45559b76f9b57',
 E               'scripts/reconcile_demo_orders__sh6e70c39b.py': '3da10f10bb01ca6cd4e4188b1dfe9777b7b4c3fec6c9d8fb77fa21eefdfd2d6c',
 E               'scripts/rename_with_hash.py': '19598ef4601d2e5c4eb5febe705719771a98cd053f192cdd880f5234c595d80b',
 E               'scripts/sh_cf882b50__jump_slate_weather_analysis.py': '3f63a6961d2ef5c886b4a5cd2159ac6773f7f78b981d110433cd12b996f54b06',
+E               'scripts/sh_f100c565_analyze_db.py': '7ccb5f2e77ed2abd865bcebd0389428f43a39c28ae1d85a1e23150642dbff30b',
+E               'scripts/sh_f100c565_time_price_study.py': '19cb4cacc90c445e340b4991e3eaf206eb333396374e0887c50e605360fc283e',
 E               'src/arena_coordinates_sh2c892a902e460f914.py': 'e650a4546dcc899bc9aef48768c4b3eb3c20ba13b25c03d2480b47ab3a71a4bb',
 E               'src/auth_check__shd62a83eb3c927277.py': 'feaa32b53136121df821c0a98e65f9bda0ddc28102ba8a923bad617472ff5cfc',
 E               'src/build_dashboard_sh25a1e5437c29e97f3.py': '83789e2938b1053a0053a7670006b41320dd2bbc1e9f920e61dd292780d3dcc2',
@@ -317,8 +291,8 @@ E               'tests/h7761a67b293__test_simulator.py': '5b39939331ac7d152c7e2b
 E               'tests/h9c4e2a7b803__test_data_integrity.py': 'acd3214375d7a8a8b4ce6fcd9dd37a7973052ae7a028e7acbceabc90072974cf',
 E               'tests/harness_fake_ws_tracker__sh33305c27.py': 'a14dcf42bd7ff1443426e4aae1ac3becc1c978b23a7505e1e09ab873380fdb3f',
 E               'tests/sh8b3f2a9c_2b541713_test_system.py': '791b8dd098ceef41abaee544d43bc008b40a9d7b9fff543fc28a36ed1c2046f8',
-E               'tests/sh_5d218550__test_staking_standardization.py': '60bafa0a25164c3b8a86c80466344fbdf53ce9c23f0af3c964896e4d0e4406a4',
-E               'tests/sh_e7bad6cb__test_deep_analysis.py': '27a5c9574c277f381744994eddfd3c1334f44b6681348fecf82f914e8ef0ea7b',
+E               'tests/sh_5d218550__test_staking_standardization.py': '04b8cbd2a2cb35b601d7022986083755eb86f1a7346e4d9c62062cbdb4210e10',
+E               'tests/sh_e7bad6cb__test_deep_analysis.py': 'b65f8436dd32471286cbcb83a66ca42bacb627184234ab6f2cc3cd5467a04a43',
 E               'tests/test_4262360a_walkforward.py': 'a4c90d728be3e89be41aa94104ed2933247aaf9a884fbce49f8473634650ea82',
 E               'tests/test_analysis.py': 'e18746b9f213840357f131d4e1bb832774a7e08cb8a9397125d62994db07dd64',
 E               'tests/test_arena_coordinates_nba__sh87ff47d5.py': '39bc5555e503c093023abad856e9078398f5be653d416f06562a7c2823a0c41d',
@@ -326,12 +300,16 @@ E               'tests/test_artifact_integrity_ordering__sh685652bf.py': '33e5cc
 E               'tests/test_canonical__sh98297a21.py': 'ce29ff52ecf345da9b6a9ffbb39765b1dbfe86aa06c85f7f70ba286a9eefc7d4',
 E               'tests/test_canonical_gaps__sh76c8e7e5.py': 'e2d7a7b37a05230649c7aa25195d5318e7fc11dc3e72b44071e4d156fd23c161',
 E               'tests/test_canonical_safety_66858f31.py': 'a8b5633be0bda8809ae65e6df97513744d7fe5eda9b336a5f478824f5b413a2e',
-E         -     'tests/test_category_probe__sh41d75d7f.py': '54cfb7417131c7082d5bed7ece08c1011d4c97c15a0255e20c7ddaad0f930579',
-E         +     'tests/test_category_probe__sh41d75d7f.py': '29ecd0688bc5840107f44173196c41b8e9503015b14129438c01eddccb7bc07f',
+E               'tests/test_category_probe__sh41d75d7f.py': '54cfb7417131c7082d5bed7ece08c1011d4c97c15a0255e20c7ddaad0f930579',
 E               'tests/test_collect_scoreboard.py': '704affbc350566b2527c040e91c045a5b8a4329b537e81a6e46779e8e7b56860',
+E               'tests/test_cycle__sh9531e0ea.py': 'e60d876af4e1c019be01278e393ae5d93244c8a0010a482254be3f110fc1ca79',
 E               'tests/test_dashboard.py': '3a15a222a13dc847ff624d4e54d0ee1aa77720999f6c384be31e337b9705988f',
+E               'tests/test_dashboard_dedup__sha5dba5ff.py': '8463577ae5e3e32e0594492e7150c4720d7d0eddf44ad668c9c2b7d5bd631cb9',
+E               'tests/test_dashboard_dedup_ledger_export__shb43229d2.py': '2da3a452b8649bc28e3ee058d81b3d36eeb70ed066fb0d5f919c97cde3637daa',
 E               'tests/test_dashboard_dedupe__sh6e70c39b.py': '7c2e025a9ee0336b3ff0884c06e596d87f59376287e9eb9b0fa34b373af9e06b',
-E               'tests/test_deep_analysis__sh3907b619.py': '5110d8b8e4ec1ad908aedb3b33ec3ed127ebc76054c00f6202515274f6bc85f1',
+E               'tests/test_deep_analysis__sh3907b619.py': '248a1b1697e6e3182a4220ef778f44426ac82543db87116ebe69dda455862f14',
+E               'tests/test_deep_analysis__sh6cc22927.py': '64628667e5028c1ef0aab5c2a781192ba68566bd59d25d37464e7fe95b420a18',
+E               'tests/test_defects108_111__shaff3a749.py': '41a6c2f16d12f3eab62423c77324e0810a05e915e2a4929f1e82e840c008d976',
 E               'tests/test_defects_108_111__sh0b44cda2.py': '7586eae3b29ee62ec9d30c1933f5c636df5dcdd025714ee2c96c8efdc94ef9ca',
 E               'tests/test_demo_snapshot__sh_f2ee1cb1e2770a4499adb48f.py': '94201a0a01007be2970f6edd518a207f50f2ed0a044f50c35852cda1ed71413d',
 E               'tests/test_ea3c7a92_src_isolated.py': '3af00d87ef97d48f0512f2d962ce25a981701a86292082fbbff3501f7d7f3aae',
@@ -340,6 +318,7 @@ E               'tests/test_estimators_simulation.py': 'd8814856816a743885569ec2
 E               'tests/test_exits_tiers_official_ingest__sh3210d634.py': '2d479678b1855b9fa6d26385178e47595173da234b324934f1a1aef1920c5a36',
 E               'tests/test_gate_ablation__sh_b9d60c0abb6ac3558f6b7414.py': 'd35e357dfa5b35e3f1c4c352b2af3319cc248d4204adbcfb908e999a2518633d',
 E               'tests/test_gate_taxonomy__a386f1d1.py': '7f45e928c1cf8c9a48d7742f8b7e65fc1432d9de24606fd876ab0d6e150ae75c',
+E               'tests/test_gate_taxonomy__sh6cc22927.py': '87fd087da81d89b4f89fef9456073546df3e3dc3a891defb9966e69f65fd43ca',
 E               'tests/test_gates.py': '2b467ad4a4e5b30b2de2370ba05daccfb800dc723b5aa625f592c97699e1dae9',
 E               'tests/test_gates_sh20f6f334f0469c932.py': 'bac703e07d75ee8cdfc55e9194b4cf6321f2980d2d1c95d4feed67dbe72f6c28',
 E               'tests/test_gates_staking_kalshi.py': '714f283903702106413213b4a4fe1887815620720c576bf644eede2c7a23d174',
@@ -366,14 +345,23 @@ E               'tests/test_order_safety_3615704a.py': '4e920f659d865f8050aa87ab
 E               'tests/test_pipeline.py': 'cf152855914a15e30553181bf01da4a60b63fc603a8cde92d887784049783208',
 E               'tests/test_pipeline_seed.py': 'ccc96d27ac93b71a30c0af8db70e3cf20d66b530be3a5e49ae3cb7f8123b428a',
 E               'tests/test_price_move_integrity__sh385f96.py': '45f29fa2aa8fe517445f1e3d49bf70e629edd72b84841250174a5ef234fa0a74',
+E               'tests/test_probe_injury__sh48710919.py': '3e9012c7296cd0a09aa4660cbcf1b99303b7fbb772975c3025f7176e29842fa0',
 E               'tests/test_read_only_auth__sh_2c9067c2a8c0a4bbc7a9cf32.py': 'c40e1e311679a639aee34dc9a4f0f0c46175864de6a126e9135e262098a06c2e',
 E               'tests/test_reconcile_demo__sh6e70c39b.py': '84778d9640200c0499cba813499f2baec5110a2e325aeca4e0b6b36d41c26555',
 E               'tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py': 'c06a77cff86363d675a1377a1fcc43cce221ed50eae46a865513c680f2e0d851',
 E               'tests/test_scope.py': '74493d95a0cf9778f8d077ee9522d61068ce2fba374403a3941aad2b299ea92c',
+E               'tests/test_session_analysis__sh2b67ba44.py': '5246097865050fc90fa471ba7cee7cfd3c7d5a5bb3ccdb854711155c157fb188',
+E         -     'tests/test_settled_analysis__sh04453c81.py': '5d89203a3bbd58ba60e74108243efed1cc37726c6261d45372700bc116d83449',
+E         -     'tests/test_settled_history__sh04453c81.py': '072cb90a5a2bf00c86d662638c12dcbe8f54b6f546b74fb1fe7bb58e500d55b6',
 E               'tests/test_settlement_strategies_weather.py': 'fe6a0fba6bf9aab0d53b8ebd8e9f93c05addc4b7455e355a7fdffabf6b66c33d',
 E               'tests/test_sh00c4a6f4__archive.py': '99c33dec8394f65b3e9b1e2b0b222ac95ae55f3a0a087566d84974cc38a23a64',
+E               'tests/test_sh2622c46a_analysis.py': '1b7c66d445678840887c325b0131eab5ed476ac3ea05630ef31faae6a2c3892e',
 E               'tests/test_sh5d9766f0_suite.py': 'aae180097ee797244ea34b7187407b5add70c23f2d17e97582a4992373604487',
+E               'tests/test_sh670aea0a__session_analysis.py': '3731202c636acc4a54f221527848841b7f75718ad5e85ca1c1037469bb92e4bb',
+E               'tests/test_sh8b3f2a9c_timeseries_bound__sh144e4a93.py': '944382899dd99818457ed673780ca20c46ab731a405fe477fb39ea17efe38259',
 E               'tests/test_sh8b476043_gates_slate_timeprice.py': '934b18142bbba94775216c40d2e87e5ce5164362e93ba9af23be5c62ab82bb00',
+E               'tests/test_sh8c_ws_handshake_headers__ed3217f3.py': '41b4bafafe23f888ed0416b15755f4fadd3c81326765a5dc6f9dc78660d68716',
+E               'tests/test_sh8c_ws_websockets_transport__sh144e4a93.py': '3ff8d408f05144f64223865c2f7b504322243bff638bc087c738bdebc10662c1',
 E               'tests/test_sh_cf882b50__analysis.py': '3814f0f9a7680cd171c9829ee47f8fd5b0a411642d38f1cba5270e7fc42cf467',
 E               'tests/test_shc1e62bc3_injury_flow_ablation.py': '706fda2bd69e6c850e9cf40fd953c1e4d0ce8c5ea5dae8239050cbcc9662300b',
 E               'tests/test_signing.py': '3059da5c00dab93d8afd5277a41526c6f11af6347a9ceee83cbfe458fa7ffb1f',
@@ -388,22 +376,176 @@ E               'tests/test_system__sh_a1b2c3d4e5f6a7b8.py': '2e741cfeba4dba4bd8
 E               'tests/test_tracking.py': '2828ad58a7b03b4207fa5d041bce62a71f026f1dd217bdc3cbf62d468762caec',
 E               'tests/test_weather_metadata_7c39e1c3__sh-7c39e1c3.py': '67bf0cec764f3f973e2ee9fb16c89d718116e5a1a1c96f80f3cf6da1276b3f17',
 E               'tests/test_ws_auth_signing__sh33305c27.py': 'c13f81922e0efa7d9bbc353365f746492f34d0df515241ebfd0a062a39c71977',
+E               'tests/test_ws_track_outcome__77dabd0c.py': '6afe09eb6a59c579c664864452d56acf482f96a59cb53bcbd251bc3c431d0a0c',
+E               'tests/test_ws_tracker_ad912669__1afeb983e02f.py': 'b74fc1e0e4deedbf190265961ea1c1665d74bfec5a1c2fccfef4e9a5879e2d17',
 E           }
 
 tests/test_integration_verification__sh4590afe6.py:86: AssertionError
+_________________ test_injury_archived_defect_audit_real_repo __________________
+
+    def test_injury_archived_defect_audit_real_repo() -> None:
+        audit = audit_archived_injury_files(REPO_ROOT)
+        assert audit["archived_pdf_files_checked"] >= 40
+        assert audit["magic_byte_breakdown"].get("HTML_DISGUISED_AS_PDF", 0) >= 40
+>       assert audit["magic_byte_breakdown"].get("REAL_PDF", 0) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <built-in method get of dict object at 0x7f646e288140>('REAL_PDF', 0)
+E        +    where <built-in method get of dict object at 0x7f646e288140> = {'HTML_DISGUISED_AS_PDF': 91, 'REAL_PDF': 1}.get
+
+tests/test_sh5d9766f0_suite.py:106: AssertionError
+_________________ test_microstructure_and_trade_audit_real_db __________________
+
+    def test_microstructure_and_trade_audit_real_db() -> None:
+        ms = run_microstructure_analysis(REPO_ROOT)
+        # Tick-compaction note (sh20e0bddf merge): consecutive-duplicate ticks were
+        # removed from the canonical DB (573k rows -> 35k change points, DB
+        # 89MB->13MB under GitHub's 100MiB limit). The analysis now runs on the
+        # change-point series; assert a substantial series, not the bloated count.
+        assert ms["book_health"]["total_ticks"] > 10_000
+        assert 0 < ms["book_health"]["live_two_sided_pct"] < 20.0
+        assert ms["true_live_jumps_ge_10_count"] >= 1
+        assert len(ms["spread_stratified_reversion"]) == 12
+        # Confirm sign-flip finding: unconditioned >=0.05 is negative while tight <=0.05 >=0.02 is positive
+        uncond_05 = next(r for r in ms["spread_stratified_reversion"] if r["spread_regime"] == "ALL live 2-sided" and r["move_threshold_usd"] == 0.05)
+        tight_02 = next(r for r in ms["spread_stratified_reversion"] if r["spread_regime"] == "Tight <= $0.05" and r["move_threshold_usd"] == 0.02)
+        assert uncond_05["mean_next_over_move"] < 0
+        assert tight_02["mean_next_over_move"] > 0
+        opp_r = ms["cross_market_correlations"]["KXNBAGAME_opposing_sides_sanity"]["pearson_r"]
+        assert opp_r is None or opp_r < -0.5
+    
+        au = run_trade_and_gate_audit(REPO_ROOT)
+        assert au["signals_total"] >= 100
+        assert au["validation_gates_total"] >= 1000
+        assert au["ledger_jsonl_audit"]["settled_synthetic_count"] >= 1
+        assert len(au["gate_taxonomy_variants"]) >= 2
+>       assert au["forensic_findings"]["bet_underdogs_lt_50c"] == au["forensic_findings"]["bet_signals_total"]
+E       assert 18 == 19
+
+tests/test_sh5d9766f0_suite.py:231: AssertionError
+______________ test_stream_captures_raw_frames_and_persists_them _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_stream_captures_raw_frame0')
+
+    def test_stream_captures_raw_frames_and_persists_them(tmp_path):
+        async def scenario():
+            exchange, url, task, server = await mock_ws_server.serve_mock(
+                ["KXTEST-RAW"], interval=0.03)
+            try:
+                store = state_store.TickStore(str(tmp_path), today="20261228")
+                deadline = asyncio.get_running_loop().time() + 0.45
+                stats = await ws_client.stream(
+                    url, ["KXTEST-RAW"], store.append,
+                    lambda: asyncio.get_running_loop().time() >= deadline,
+                    heartbeat_timeout=1.0, on_raw=store.append_raw)
+                store.flush()
+                return stats, store
+            finally:
+                exchange.stop()
+                task.cancel()
+                server.close()
+    
+>       stats, store = asyncio.run(scenario())
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ws_tracker_ad912669__1afeb983e02f.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py:190: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_ws_tracker_ad912669__1afeb983e02f.py:104: in scenario
+    exchange, url, task, server = await mock_ws_server.serve_mock(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tickers = ['KXTEST-RAW'], host = '127.0.0.1', port = 0
+kwargs = {'interval': 0.03}
+
+    async def serve_mock(tickers: list[str], host: str = "127.0.0.1",
+                         port: int = 0, **kwargs) -> tuple[MockExchange, str,
+                                                            asyncio.Task, object]:
+        """Start a mock exchange; returns (exchange, ws_url, server_task, server).
+    
+        Caller must keep the event loop running and eventually stop the
+        exchange + server.
+        """
+>       from websockets.asyncio.server import serve
+E       ModuleNotFoundError: No module named 'websockets'
+
+sh_dcdc714b/mock_ws_server__04b27879fbd9.py:96: ModuleNotFoundError
+___________ test_sequence_gap_is_flagged_without_dropping_the_frame ____________
+
+    def test_sequence_gap_is_flagged_without_dropping_the_frame():
+        async def scenario():
+            from websockets.asyncio.server import serve
+    
+            async def handler(ws):
+                async for raw in ws:
+                    try:
+                        command = json.loads(raw)
+                    except ValueError:
+                        continue
+                    if command.get("cmd") != "subscribe":
+                        continue
+                    for sequence in (10, 12):
+                        await ws.send(json.dumps({
+                            "type": "ticker", "seq": sequence,
+                            "msg": {"market_ticker": "KXTEST-GAP", "price": 50},
+                        }))
+                    # Let the client consume both frames before closing.
+                    await asyncio.sleep(0.1)
+    
+            server = await serve(handler, "127.0.0.1", 0)
+            port = server.sockets[0].getsockname()[1]
+            events = []
+            try:
+                stats = await ws_client.stream(
+                    f"ws://127.0.0.1:{port}/mock", ["KXTEST-GAP"], events.append,
+                    lambda: False, heartbeat_timeout=0.5)
+                return stats, events
+            finally:
+                server.close()
+                await server.wait_closed()
+    
+>       stats, events = asyncio.run(scenario())
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ws_tracker_ad912669__1afeb983e02f.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py:190: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+>       from websockets.asyncio.server import serve
+E       ModuleNotFoundError: No module named 'websockets'
+
+tests/test_ws_tracker_ad912669__1afeb983e02f.py:130: ModuleNotFoundError
 =========================== short test summary info ============================
-FAILED tests/h9c4e2a7b803__test_data_integrity.py::test_file_registry_parses_is_relative_and_current - AssertionError: registry hashes are stale for: ['savehumanity/category_probe__sh41d75d7f.py', 'tests/test_category_probe__sh41d75d7f.py']
-assert not ['savehumanity/category_probe__sh41d75d7f.py', 'tests/test_category_probe__sh41d75d7f.py']
 FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current_except_volatile_run_outputs - AssertionError: assert {'.github/wor...f536199', ...} == {'.github/wor...f536199', ...}
   
-  Omitting 294 identical items, use -vv to show
-  Differing items:
-  {'tests/test_category_probe__sh41d75d7f.py': '29ecd0688bc5840107f44173196c41b8e9503015b14129438c01eddccb7bc07f'} != {'tests/test_category_probe__sh41d75d7f.py': '54cfb7417131c7082d5bed7ece08c1011d4c97c15a0255e20c7ddaad0f930579'}
-  {'savehumanity/category_probe__sh41d75d7f.py': 'a92bad8a8a9db07df25c0da93e3844ea67ca35030cc162ea4dac1c89225be6de'} != {'savehumanity/category_probe__sh41d75d7f.py': '0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2'}
+  Omitting 322 identical items, use -vv to show
+  Right contains 5 more items:
+  {'.github/workflows/settled-history__sh04453c81.yml': '12c555f1dbad08fe4407197eb91e1f404adde4020f9b303c31fc63c16fc534db',
+   'savehumanity/settled_analysis__sh04453c81.py': 'cd4f5fef710029529d0b3e3a5f9808c701778c1ba074fe9c0f7ec4b266c9de95',
+   'savehumanity/settled_history__sh04453c81.py': '77511d3f07e9346261c742078fa21a851f308fe4cd30eeb5c0a18994263d36b8',
+   'tests/test_settled_analysis__sh04453c81.py': '5d89203a3bbd58ba60e74108243efed1cc37726c6261d45372700bc116d83449',
+   'tests/test_settled_history__sh04453c81.py': '072cb90a5a2bf00c86d662638c12dcbe8f54b6f546b74fb1fe7bb58e500d55b6'}
   
   Full diff: (-: missing in left side, +: extra in left side)
     {
-        '.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml': 'ee0b809b94a52296e60f338e8ff793fe9381ec41ce315137ade9d828b6649975',
+        '.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml': 'd01e7728ea1a23a67f283609a2d5553021abbc5603301b2072b933bbbd679135',
         '.github/workflows/arena-25d88863-read-only__sh-507ea24ad7bba85d.yml': '73a1bff0d5255cd0c218ada3f62d32fb94111f5d2d6e89e0c83350054861eca5',
         '.github/workflows/arena_11840982_read_only_auth__09eadf35c719.yml': '52b2da9fdaa383e2c8c89bb8ea4bfd9b452bd1f825c1797400c79777d3db3f7a',
         '.github/workflows/arena_4650fc18_read_only_auth__ad3cdac59a81a834c85e0d98.yml': '0ccee2354cdddcb3e62ff761a65aa6f2374806be9a1355f5cc8837da9f536199',
@@ -414,6 +556,7 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         '.github/workflows/collect-prices.yml': 'f720126c1519d8135818bd72198788d1d53da52305f33b764c62e3fadfed4edb',
         '.github/workflows/collect_price_time__shf9888800952450f9.yml': 'a62a0a80a5963926a1cb390e5a1a1e2cd92ead9040d1156d8a4d861fecc246ee',
         '.github/workflows/cycle.yml': 'f50e5a54752e08cf73908642a570402ffd9bfdaf8f395219255229db01858831',
+        '.github/workflows/cycle__sh9531e0ea.yml': '081879c31a92256cc6b7ab8229f212301c1488c29d643f541e232201ce89f524',
         '.github/workflows/daily-cycle__sh-0c5b9b16dc22f8a9.yml': 'd6f693ab1f08fe0a17ba9f4fa46daf6335367320960392f1102445ed3eb52a4a',
         '.github/workflows/daily-settle-and-pages.yml': 'bf7f4b01b24cf92b07030de93e97d5c6e20ac1b80a1adfb63b88e021a3150e25',
         '.github/workflows/daily-slate-refresh.yml': 'de3e2923274de7ab4779655fe916fd6c9e4ff0cc294633340b2dd0860f56e5d1',
@@ -440,6 +583,8 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         '.github/workflows/price-integrity-probe__sh385f96db.yml': 'd096cc2519a46b7dce5a92230cc9542333f61004fc1c66bbb1748bcddc1e0c48',
         '.github/workflows/price-tracker__sh-60165116c233c250.yml': 'efbfa396097b19e9729bf90e6794adc59a35768dbe5572d9b8fa5ab0dbc7e3d9',
         '.github/workflows/probe-cdn-nba__sh3cd693a6.yml': 'e217639bf6370ad2694b64ad587582915988276b05d492763969690d356ddf00',
+        '.github/workflows/probe-injury__sh48710919.yml': 'ed1946f484045cc8fd68fb11b68aaa250e4a2d2b728db84fdf88b82c6946419b',
+        '.github/workflows/probe-live__sh2622c46a.yml': 'c7f46a5311916b3be68c0ff9bfabbbc5fb69c7ae0f16c07ccb043ab4bd8b23b2',
         '.github/workflows/reconcile-demo__sh6e70c39b.yml': '6133005d80fd229c537ffd23b24bddc0e0a7fd110f633d91154048ba74740c2e',
         '.github/workflows/refresh-official-data.yml': 'd9fb151786558855a90dfb88f799b003cc9c1bdcb869ece285afab5c778311c5',
         '.github/workflows/refresh-slate__sh-edce1acb176c7ab6.yml': '43c084978128474ab07897f695ea1bd0c87e30adfe024208e0bad8e92b956b67',
@@ -448,6 +593,7 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         '.github/workflows/settle-and-report.yml': 'c64d7c18842ad448afe8451c3dd5b0f393686ce3970e205d730c1dbd06fc6a03',
         '.github/workflows/settle-ledger__sh-607184c3c507bccb.yml': '30c931f764a43179e8ef6335fa1d128c8d607f9246b04a20c60fbea87c6aae4a',
         '.github/workflows/settle_finals__sh903b00adbe80e00c.yml': '897b64213c9bd36330e6324e8ae46e6f7d42b2f489000fa37a84d6747d58eb75',
+  -     '.github/workflows/settled-history__sh04453c81.yml': '12c555f1dbad08fe4407197eb91e1f404adde4020f9b303c31fc63c16fc534db',
         '.github/workflows/sh-14e309be-reverify__840e4c428cb8.yml': 'fdda85e68631da222ce694607d87bdd7607cdce330e5b271edc3a9e904e5e459',
         '.github/workflows/sh-38396c98-kalshi-reconcile__a4c1e2f90b7d.yml': '1a71415253ba514b6159e4422d42d1c6f0d8d7d53057beef60cb0982152b6311',
         '.github/workflows/sh-38396c98-tierb-monitor__b2dd9b4698d7.yml': 'ab62aa7f79fc0a6061d33ef11806efb6c1b9cc5790be2b7d1e182e4bb1161e32',
@@ -477,13 +623,13 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         '.github/workflows/sh_c57367ad_daily_cycle.yml': '7fef344f5bc063dfb68b72fda39ea24438fb2d04dd08a9d9f78a5ec0f971f8ca',
         '.github/workflows/sh_e7bad6cb__daily_cycle.yml': '51f1573d847c57249e364766079089adaed2ec7bd72adb333999a321896c4955',
         '.github/workflows/tests.yml': '2ba0905fe13e92ba31b51c82f9201664f17209565f28da1b6e0644ab8f90a644',
-        '.github/workflows/ws-tracker__sh-411b692f6e42df65.yml': '4032ff24fff1ea88aef2b9725073e49db6aa72ba16548dcb604bd02af99da0d0',
+        '.github/workflows/ws-tracker__sh-411b692f6e42df65.yml': 'ffde92cd755c9d597296a3d40ec5b5765a9e6ab5907f2244760b28783b62fd43',
         'config/ha7ce56db0e4__staking.json': 'aba315250acb3c03cd83e4622fe7199677528da3139465eaee61002cc05e828e',
         'config/hafa91b6a7d6__gates.json': '87a6efbf265a90c180f48f3c5d16bb776d80921f28bca94e4226d201629c2843',
         'config/hf44041e6763__universes.json': '92590394c01fe4f4c8d8707296fcccc85b088917b1c6d8260f23b5a335af85b9',
         'savehumanity/__init__.py': '46be960ba53877f24766be73cb975de8e51c56fc66fcfd5110c3068dadc83297',
         'savehumanity/__main__.py': 'c2713e4e17434a2bc4471383fec8deb76c056cf0c1df016537cc6a81e9877d71',
-        'savehumanity/analysis.py': '13bfa08c763becdd55d7408a8707080f2109af66b25b7b9c0046b483dbc1eb1c',
+        'savehumanity/analysis.py': 'ac548be34ecb696035fe8172c61c1665a8d4855cc4af185ad8f5bd25d1a181f3',
         'savehumanity/arena_d6aa/__init__.py': 'e4244d3c2662daff6a2ced1a98423f49bc74d0db45951c15716917d2ddfaf205',
         'savehumanity/arena_d6aa/__main__.py': '47cb684481296ae9cbbcb4691614ca178c7468152604ba2a1e8d08ac5e30b93c',
         'savehumanity/arena_d6aa/analytics.py': '1df1e6a945ebf560f1bce95540b4005da58a7951888d4f04e6736b7c25323a67',
@@ -505,28 +651,32 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'savehumanity/arena_d6aa/tracking.py': '365b5582e9870e2fec27dbda67fc13a7a708ab398a03aaaaba8004bcc370ca59',
         'savehumanity/arena_d6aa/weather.py': '62bdb959c4b5ef4c6d49c49f762c8b00a1aec9d3e226650cc5d479aef970911a',
         'savehumanity/auth_check.py': '9dfc50d546d84e522029f77a9b9d1c7bed2e5b67b8cc6a7b16f7915af271c992',
-  -     'savehumanity/category_probe__sh41d75d7f.py': '0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2',
-  +     'savehumanity/category_probe__sh41d75d7f.py': 'a92bad8a8a9db07df25c0da93e3844ea67ca35030cc162ea4dac1c89225be6de',
+        'savehumanity/category_probe__sh41d75d7f.py': '0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2',
         'savehumanity/collectors.py': 'a765ac7faad78e18e441819304d9b70f267f685c44b74699681975eaf9c0668c',
-        'savehumanity/config.py': '98c405daed15112c4729b4995c801143731381316dc997d5acc9f31b2aa593da',
-        'savehumanity/dashboard.py': '4680cf970da9b440b9d6c07912ef6b284e58e1cb4c78c19525d3b9ca5eab44b7',
+        'savehumanity/config.py': '0ffff09d6cbab10660869b8fd40714b9ed111d6214b59f1c1aa2aaef0c63f91d',
+        'savehumanity/cycle__sh9531e0ea.py': '4e223f84393ea7f9343b84a8de4026e89717f85343db8687d5f2e70ae4c75e3b',
+        'savehumanity/dashboard.py': '065fed7947bcc1455989914cdab6fea3de466bb2a9f6fc70ab38bcc4dc722353',
         'savehumanity/db.py': '029362ac373d772931da80a8bbfce1f26b548f7f3d4c5cc010ca1ebec4e24f1b',
         'savehumanity/deep_analysis.py': 'ea582e55d833aab42dfc3ecaef6c8a5b53b97fbb08a5867452c320cc23a4fee3',
         'savehumanity/estimators.py': 'a9262988661b79b1a12f8a1680baf84de198c3995be386befc088e7f21f60d1c',
         'savehumanity/exits.py': '46c6850cf31be5facede0580e39d644bd85ae7d2b5c47ab6537d020f1f1335e9',
+        'savehumanity/gate_taxonomy.py': '9f2d0d8b67c1cb2c124ecfcd44a9114541f4892f2fdade1a8096ac3343ce6a30',
         'savehumanity/gates.py': 'cecd4dbd7c6668fc8ac2f6f9b1323f191e8d3fa83211468cb271c3d82a984287',
         'savehumanity/ids.py': '78436c79eb0a0932dc21f6f0381f3ba2551d1b1edd2c70ed95066ee197ba1c32',
         'savehumanity/kalshi_client.py': 'e85a02436716b59c822931feb336d5e32cdde30aae0b67eb4a89ba2ccb7e9008',
         'savehumanity/kalshi_markets.py': '06f6fe67261fd0105cefa66ba165db596fa6e32aa32104566c1756f1b01b0c2c',
         'savehumanity/kalshi_ws.py': '7c09af7daafa91ec0e4073f019f23aa287abba4c2d0845c4ac700868d11ac187',
-        'savehumanity/ledger.py': '41c555ac50526fc3c12a8edee2d802e9d3b0c0834cffe19e1b78215234ffa833',
+        'savehumanity/ledger.py': '2f7fc37c4dd378124d618b6249a53887dd6a1eedd5aa6ccb751581ddc889fb54',
         'savehumanity/market_slate.py': 'ad9647e2825ffff77551f38f55fa86c5c72a45e95f3bf1092cb970d96426db21',
         'savehumanity/maxexec_c57367ad.py': 'ae72131ca236f398d8ef2c5eb5a362408d77d3c14a6b191628f5eefb7251165b',
         'savehumanity/models.py': '82fb7b32c98711a23eef8445d8dcb7d330234cd0066ce6c0434e1bad09b58117',
-        'savehumanity/pipeline.py': '7e01ce08d3252e55718b803beb477568269e1f90ae0de3ce6534d6b06afc304e',
+        'savehumanity/pipeline.py': 'f0169740af784e4bb950ea1d62dd146f4b9684b591e32970f6eddd06279b9c97',
         'savehumanity/price_tracker.py': '0e492f83ed8fec9fb687f49c11d174142cd900477600e6cddcc646f6d3d2f503',
-        'savehumanity/reports.py': 'b64dcb73bfdd6d6f100da94cc88a492d4c4f1831c9b3baba5d3b5f634c1263e4',
+        'savehumanity/reports.py': '2b66b25bb4f111051a0fd58905c482cfa28dda78bcd88ade110bed4b38a7d012',
         'savehumanity/sample_data.py': 'e4606c4837b413a8947e4f172cbd060fabe9e6f9c2fb43ad37cff35f73c9b940',
+        'savehumanity/session_analysis__sh2b67ba44.py': 'a026cdb9a5735eafaed22d6adfd11ecd8a73eee78f39cb051fe4f77ca02d9744',
+  -     'savehumanity/settled_analysis__sh04453c81.py': 'cd4f5fef710029529d0b3e3a5f9808c701778c1ba074fe9c0f7ec4b266c9de95',
+  -     'savehumanity/settled_history__sh04453c81.py': '77511d3f07e9346261c742078fa21a851f308fe4cd30eeb5c0a18994263d36b8',
         'savehumanity/settlement.py': '5a9e6f4508aa2dd54a8b28273576a367b7521ec5746f870ad600573adb72f913',
         'savehumanity/signing.py': '3b7fb9d4abfa84cfd97e73b81a8dc885795257aaa3eefb13169750019edcc75d',
         'savehumanity/simulation.py': '4aa79799ab2ae5588fb5468934606de3724e46cf21738bdca2fd924a4e8996a9',
@@ -540,6 +690,7 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'savehumanity/weather.py': '7a7a2a49df4c5059b636b699b5d052896cb889479d4f9f5aff3eaf456f01118c',
         'scripts/build_master_links.py': '76f125ef82fe61cb7605900fd286cbf9c7827cd5262e0f5eaa098f4f80b786eb',
         'scripts/build_nba_arena_coords__sh87ff47d5.py': '0cc42ece505722e6059957ba26f5d6677915c9b414ec602cd866a5d43eca11b0',
+        'scripts/cycle__sh9531e0ea.py': '6a87953502007740f92ffd88b9b2d369cccfba62886265c5db611b60c4938112',
         'scripts/daily_slate_snapshot__sh4590afe6.py': 'a5455cc4d83d19753372bdec934b88b5516d8591204ba4e9a8ddc29485b6d107',
         'scripts/h15856c230f3__refresh_official.py': 'd1ccfb983ea998015dad025e1a9d555e3e81b96fd6cc11c2851932f3f5712add',
         'scripts/h196ef31f000__execution_canary.py': 'db9b747dbc6b4f73fcbf0ae4ab4ae994a4a0c410206a54493437481442649f5b',
@@ -549,10 +700,14 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'scripts/hc2c89f791f0__live_ws_tracker.py': 'b8f98fe51bd73f3455004f24fe136827c9eea97f33266e954b4537315373145e',
         'scripts/hcd93882162b__probe_sources.py': 'd754725a62bd4b56f3dee652234c9cb0b2d8d5792e6e24fd7042b42d7abb536e',
         'scripts/hf35c626a302__serve_dashboard.py': '0c834ac4475fe5ce256c39d5af72eac9f909fc9175e540af8f11d248acf7ad66',
+        'scripts/maxexec_report__shb43229d2.py': '3d20df9f9f5b78a49afa0ac7a8b518b0fa95df509ab0467a77c11ef871d5b9c5',
         'scripts/probe_cdn_nba__sh3cd693a6.py': '9c4aa12ee3114d6fc5ad0f72da156fd611f8e272efb400494d5a4f4290c16bd2',
+        'scripts/probe_injury_resolver__sh48710919.py': '53c83cd6891b7d0a5d6979450771f3323ab930411482a91958d45559b76f9b57',
         'scripts/reconcile_demo_orders__sh6e70c39b.py': '3da10f10bb01ca6cd4e4188b1dfe9777b7b4c3fec6c9d8fb77fa21eefdfd2d6c',
         'scripts/rename_with_hash.py': '19598ef4601d2e5c4eb5febe705719771a98cd053f192cdd880f5234c595d80b',
         'scripts/sh_cf882b50__jump_slate_weather_analysis.py': '3f63a6961d2ef5c886b4a5cd2159ac6773f7f78b981d110433cd12b996f54b06',
+        'scripts/sh_f100c565_analyze_db.py': '7ccb5f2e77ed2abd865bcebd0389428f43a39c28ae1d85a1e23150642dbff30b',
+        'scripts/sh_f100c565_time_price_study.py': '19cb4cacc90c445e340b4991e3eaf206eb333396374e0887c50e605360fc283e',
         'src/arena_coordinates_sh2c892a902e460f914.py': 'e650a4546dcc899bc9aef48768c4b3eb3c20ba13b25c03d2480b47ab3a71a4bb',
         'src/auth_check__shd62a83eb3c927277.py': 'feaa32b53136121df821c0a98e65f9bda0ddc28102ba8a923bad617472ff5cfc',
         'src/build_dashboard_sh25a1e5437c29e97f3.py': '83789e2938b1053a0053a7670006b41320dd2bbc1e9f920e61dd292780d3dcc2',
@@ -630,8 +785,8 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'tests/h9c4e2a7b803__test_data_integrity.py': 'acd3214375d7a8a8b4ce6fcd9dd37a7973052ae7a028e7acbceabc90072974cf',
         'tests/harness_fake_ws_tracker__sh33305c27.py': 'a14dcf42bd7ff1443426e4aae1ac3becc1c978b23a7505e1e09ab873380fdb3f',
         'tests/sh8b3f2a9c_2b541713_test_system.py': '791b8dd098ceef41abaee544d43bc008b40a9d7b9fff543fc28a36ed1c2046f8',
-        'tests/sh_5d218550__test_staking_standardization.py': '60bafa0a25164c3b8a86c80466344fbdf53ce9c23f0af3c964896e4d0e4406a4',
-        'tests/sh_e7bad6cb__test_deep_analysis.py': '27a5c9574c277f381744994eddfd3c1334f44b6681348fecf82f914e8ef0ea7b',
+        'tests/sh_5d218550__test_staking_standardization.py': '04b8cbd2a2cb35b601d7022986083755eb86f1a7346e4d9c62062cbdb4210e10',
+        'tests/sh_e7bad6cb__test_deep_analysis.py': 'b65f8436dd32471286cbcb83a66ca42bacb627184234ab6f2cc3cd5467a04a43',
         'tests/test_4262360a_walkforward.py': 'a4c90d728be3e89be41aa94104ed2933247aaf9a884fbce49f8473634650ea82',
         'tests/test_analysis.py': 'e18746b9f213840357f131d4e1bb832774a7e08cb8a9397125d62994db07dd64',
         'tests/test_arena_coordinates_nba__sh87ff47d5.py': '39bc5555e503c093023abad856e9078398f5be653d416f06562a7c2823a0c41d',
@@ -639,12 +794,16 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'tests/test_canonical__sh98297a21.py': 'ce29ff52ecf345da9b6a9ffbb39765b1dbfe86aa06c85f7f70ba286a9eefc7d4',
         'tests/test_canonical_gaps__sh76c8e7e5.py': 'e2d7a7b37a05230649c7aa25195d5318e7fc11dc3e72b44071e4d156fd23c161',
         'tests/test_canonical_safety_66858f31.py': 'a8b5633be0bda8809ae65e6df97513744d7fe5eda9b336a5f478824f5b413a2e',
-  -     'tests/test_category_probe__sh41d75d7f.py': '54cfb7417131c7082d5bed7ece08c1011d4c97c15a0255e20c7ddaad0f930579',
-  +     'tests/test_category_probe__sh41d75d7f.py': '29ecd0688bc5840107f44173196c41b8e9503015b14129438c01eddccb7bc07f',
+        'tests/test_category_probe__sh41d75d7f.py': '54cfb7417131c7082d5bed7ece08c1011d4c97c15a0255e20c7ddaad0f930579',
         'tests/test_collect_scoreboard.py': '704affbc350566b2527c040e91c045a5b8a4329b537e81a6e46779e8e7b56860',
+        'tests/test_cycle__sh9531e0ea.py': 'e60d876af4e1c019be01278e393ae5d93244c8a0010a482254be3f110fc1ca79',
         'tests/test_dashboard.py': '3a15a222a13dc847ff624d4e54d0ee1aa77720999f6c384be31e337b9705988f',
+        'tests/test_dashboard_dedup__sha5dba5ff.py': '8463577ae5e3e32e0594492e7150c4720d7d0eddf44ad668c9c2b7d5bd631cb9',
+        'tests/test_dashboard_dedup_ledger_export__shb43229d2.py': '2da3a452b8649bc28e3ee058d81b3d36eeb70ed066fb0d5f919c97cde3637daa',
         'tests/test_dashboard_dedupe__sh6e70c39b.py': '7c2e025a9ee0336b3ff0884c06e596d87f59376287e9eb9b0fa34b373af9e06b',
-        'tests/test_deep_analysis__sh3907b619.py': '5110d8b8e4ec1ad908aedb3b33ec3ed127ebc76054c00f6202515274f6bc85f1',
+        'tests/test_deep_analysis__sh3907b619.py': '248a1b1697e6e3182a4220ef778f44426ac82543db87116ebe69dda455862f14',
+        'tests/test_deep_analysis__sh6cc22927.py': '64628667e5028c1ef0aab5c2a781192ba68566bd59d25d37464e7fe95b420a18',
+        'tests/test_defects108_111__shaff3a749.py': '41a6c2f16d12f3eab62423c77324e0810a05e915e2a4929f1e82e840c008d976',
         'tests/test_defects_108_111__sh0b44cda2.py': '7586eae3b29ee62ec9d30c1933f5c636df5dcdd025714ee2c96c8efdc94ef9ca',
         'tests/test_demo_snapshot__sh_f2ee1cb1e2770a4499adb48f.py': '94201a0a01007be2970f6edd518a207f50f2ed0a044f50c35852cda1ed71413d',
         'tests/test_ea3c7a92_src_isolated.py': '3af00d87ef97d48f0512f2d962ce25a981701a86292082fbbff3501f7d7f3aae',
@@ -653,6 +812,7 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'tests/test_exits_tiers_official_ingest__sh3210d634.py': '2d479678b1855b9fa6d26385178e47595173da234b324934f1a1aef1920c5a36',
         'tests/test_gate_ablation__sh_b9d60c0abb6ac3558f6b7414.py': 'd35e357dfa5b35e3f1c4c352b2af3319cc248d4204adbcfb908e999a2518633d',
         'tests/test_gate_taxonomy__a386f1d1.py': '7f45e928c1cf8c9a48d7742f8b7e65fc1432d9de24606fd876ab0d6e150ae75c',
+        'tests/test_gate_taxonomy__sh6cc22927.py': '87fd087da81d89b4f89fef9456073546df3e3dc3a891defb9966e69f65fd43ca',
         'tests/test_gates.py': '2b467ad4a4e5b30b2de2370ba05daccfb800dc723b5aa625f592c97699e1dae9',
         'tests/test_gates_sh20f6f334f0469c932.py': 'bac703e07d75ee8cdfc55e9194b4cf6321f2980d2d1c95d4feed67dbe72f6c28',
         'tests/test_gates_staking_kalshi.py': '714f283903702106413213b4a4fe1887815620720c576bf644eede2c7a23d174',
@@ -679,14 +839,23 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'tests/test_pipeline.py': 'cf152855914a15e30553181bf01da4a60b63fc603a8cde92d887784049783208',
         'tests/test_pipeline_seed.py': 'ccc96d27ac93b71a30c0af8db70e3cf20d66b530be3a5e49ae3cb7f8123b428a',
         'tests/test_price_move_integrity__sh385f96.py': '45f29fa2aa8fe517445f1e3d49bf70e629edd72b84841250174a5ef234fa0a74',
+        'tests/test_probe_injury__sh48710919.py': '3e9012c7296cd0a09aa4660cbcf1b99303b7fbb772975c3025f7176e29842fa0',
         'tests/test_read_only_auth__sh_2c9067c2a8c0a4bbc7a9cf32.py': 'c40e1e311679a639aee34dc9a4f0f0c46175864de6a126e9135e262098a06c2e',
         'tests/test_reconcile_demo__sh6e70c39b.py': '84778d9640200c0499cba813499f2baec5110a2e325aeca4e0b6b36d41c26555',
         'tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py': 'c06a77cff86363d675a1377a1fcc43cce221ed50eae46a865513c680f2e0d851',
         'tests/test_scope.py': '74493d95a0cf9778f8d077ee9522d61068ce2fba374403a3941aad2b299ea92c',
+        'tests/test_session_analysis__sh2b67ba44.py': '5246097865050fc90fa471ba7cee7cfd3c7d5a5bb3ccdb854711155c157fb188',
+  -     'tests/test_settled_analysis__sh04453c81.py': '5d89203a3bbd58ba60e74108243efed1cc37726c6261d45372700bc116d83449',
+  -     'tests/test_settled_history__sh04453c81.py': '072cb90a5a2bf00c86d662638c12dcbe8f54b6f546b74fb1fe7bb58e500d55b6',
         'tests/test_settlement_strategies_weather.py': 'fe6a0fba6bf9aab0d53b8ebd8e9f93c05addc4b7455e355a7fdffabf6b66c33d',
         'tests/test_sh00c4a6f4__archive.py': '99c33dec8394f65b3e9b1e2b0b222ac95ae55f3a0a087566d84974cc38a23a64',
+        'tests/test_sh2622c46a_analysis.py': '1b7c66d445678840887c325b0131eab5ed476ac3ea05630ef31faae6a2c3892e',
         'tests/test_sh5d9766f0_suite.py': 'aae180097ee797244ea34b7187407b5add70c23f2d17e97582a4992373604487',
+        'tests/test_sh670aea0a__session_analysis.py': '3731202c636acc4a54f221527848841b7f75718ad5e85ca1c1037469bb92e4bb',
+        'tests/test_sh8b3f2a9c_timeseries_bound__sh144e4a93.py': '944382899dd99818457ed673780ca20c46ab731a405fe477fb39ea17efe38259',
         'tests/test_sh8b476043_gates_slate_timeprice.py': '934b18142bbba94775216c40d2e87e5ce5164362e93ba9af23be5c62ab82bb00',
+        'tests/test_sh8c_ws_handshake_headers__ed3217f3.py': '41b4bafafe23f888ed0416b15755f4fadd3c81326765a5dc6f9dc78660d68716',
+        'tests/test_sh8c_ws_websockets_transport__sh144e4a93.py': '3ff8d408f05144f64223865c2f7b504322243bff638bc087c738bdebc10662c1',
         'tests/test_sh_cf882b50__analysis.py': '3814f0f9a7680cd171c9829ee47f8fd5b0a411642d38f1cba5270e7fc42cf467',
         'tests/test_shc1e62bc3_injury_flow_ablation.py': '706fda2bd69e6c850e9cf40fd953c1e4d0ce8c5ea5dae8239050cbcc9662300b',
         'tests/test_signing.py': '3059da5c00dab93d8afd5277a41526c6f11af6347a9ceee83cbfe458fa7ffb1f',
@@ -701,4 +870,12 @@ FAILED tests/test_integration_verification__sh4590afe6.py::test_registry_current
         'tests/test_tracking.py': '2828ad58a7b03b4207fa5d041bce62a71f026f1dd217bdc3cbf62d468762caec',
         'tests/test_weather_metadata_7c39e1c3__sh-7c39e1c3.py': '67bf0cec764f3f973e2ee9fb16c89d718116e5a1a1c96f80f3cf6da1276b3f17',
         'tests/test_ws_auth_signing__sh33305c27.py': 'c13f81922e0efa7d9bbc353365f746492f34d0df515241ebfd0a062a39c71977',
+        'tests/test_ws_track_outcome__77dabd0c.py': '6afe09eb6a59c579c664864452d56acf482f96a59cb53bcbd251bc3c431d0a0c',
+        'tests/test_ws_tracker_ad912669__1afeb983e02f.py': 'b74fc1e0e4deedbf190265961ea1c1665d74bfec5a1c2fccfef4e9a5879e2d17',
     }
+FAILED tests/test_sh5d9766f0_suite.py::test_injury_archived_defect_audit_real_repo - AssertionError: assert 1 == 0
+ +  where 1 = <built-in method get of dict object at 0x7f646e288140>('REAL_PDF', 0)
+ +    where <built-in method get of dict object at 0x7f646e288140> = {'HTML_DISGUISED_AS_PDF': 91, 'REAL_PDF': 1}.get
+FAILED tests/test_sh5d9766f0_suite.py::test_microstructure_and_trade_audit_real_db - assert 18 == 19
+FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_stream_captures_raw_frames_and_persists_them - ModuleNotFoundError: No module named 'websockets'
+FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_sequence_gap_is_flagged_without_dropping_the_frame - ModuleNotFoundError: No module named 'websockets'
