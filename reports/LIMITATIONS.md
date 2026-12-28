@@ -103,3 +103,10 @@ The audit log lists these resting orders. They are not in the `trades` table (0 
 - **Sports orders remain blocked:** issue #110 (updated 2026-12-26 22:33 UTC) records that Kalshi DEMO returns 403 for sports markets from the Actions runner. This is a jurisdiction or account restriction. Sports trading stays off; the code breaker remains in place. Circumventing the restriction (runner-region changes, proxies) was not attempted.
 - **Working-tree recovery again:** the checkout was reset to base `e9af9f1` at session start (shallow clone). Recovered with `git reset --hard origin/arena/e2f2e383-savehumanity` after a backup outside the repo. Backup is not persisted.
 - **Open decisions (unchanged):** provenance Tier-B acceptance (#97), sports jurisdiction (#110), GitHub Projects `project` scope (no response on #168).
+
+## Session arena/e2f2e383 — 2026-12-28 (status pass)
+
+- **Decisions D1–D3 acknowledged** on issues #97 and #110 (comments 2026-12-28 05:32 UTC). The owner delegated the decisions; see `reports/DECISIONS__e2f2e383.md`.
+- **Cross-agent evidence (issue #110, session arena/41d75d7f):** a read-only category probe lists 161,836 open demo markets. The documented-block categories (Sports, Elections, Politics, Mentions, Science and Technology) hold 66.1% of them. Eligibility of the other categories is not tested, because the probe is GET-only.
+- **Still blocked on this branch:** official NBA data from Actions (403 and timeouts; Tier-A only), and the sports breaker, which needs the integration merge of `main` (40 conflicts in shared outputs).
+- **Nothing else unblocked.** The remaining required work (trade analysis, ROI reports, weather study, pre-registrations, master links) needs official data or the integration merge.
