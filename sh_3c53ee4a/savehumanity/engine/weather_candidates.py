@@ -28,7 +28,7 @@ import random
 from datetime import datetime, timezone
 
 from ..gates import evaluate_gates
-from ..staking import size_order
+from ..staking import SIZING_PRICE_FLOOR, size_order
 from .weather_live import _forecast_at, city_of_market, is_weather_market, parse_interval, parse_threshold
 from .weather_strategy import (DEFAULT_FORECAST_SD_F, DEFAULT_REVISION_THRESHOLD,
                                prob_interval_cross, prob_threshold_cross)
@@ -78,13 +78,23 @@ def _mc_se(kind: str, spec: dict, temp_f: float, sd: float, n: int = MC_DRAWS) -
 
 def _ev_per_dollar(p_side: float, price: float | None, spread: float | None) -> float | None:
     """Mirrors staking.size_order EV math exactly (fee 0.07*C*p*(1-p) ->
-    per-dollar 0.07*(1-price); slippage half-spread/price)."""
+    per-dollar 0.07*(1-price); slippage half-spread/price). True-price EV:
+    kept as provenance in candidate records."""
     if price is None or not 0.0 < price < 1.0:
         return None
     gross = p_side * (1.0 - price) / price - (1.0 - p_side)
     fee_pd = 0.07 * (1.0 - price)
     slip = (max(spread or 0.0, 0.0) / 2.0) / price
     return gross - fee_pd - slip
+
+
+def _ev_per_dollar_sizing(p_side: float, price: float | None, spread: float | None) -> float | None:
+    """Size-aware EV (turn-12): same math at the floored sizing price.
+    Used for the gate edge input and leaderboard ranking so penny-bracket
+    quotes cannot manufacture unbounded EV/$1 at untransactable size."""
+    if price is None or not 0.0 < price < 1.0:
+        return None
+    return _ev_per_dollar(p_side, max(price, SIZING_PRICE_FLOOR), spread)
 
 
 def build_weather_candidates(markets, forecasts: dict, cfg, *, oos: dict,
@@ -152,6 +162,7 @@ def build_weather_candidates(markets, forecasts: dict, cfg, *, oos: dict,
             skipped_no_price += 1
             continue
         ev = _ev_per_dollar(p_side, price_exec, spread)
+        ev_sizing = _ev_per_dollar_sizing(p_side, price_exec, spread)
         ret_epoch = _epoch_of(getattr(q, "retrieved_iso", None))
         quote_age_s = (now_epoch_s - ret_epoch) if ret_epoch is not None else None
         fc_epoch = _epoch_of(fc.get("retrieved_iso"))
@@ -167,7 +178,7 @@ def build_weather_candidates(markets, forecasts: dict, cfg, *, oos: dict,
             "data_age_h": data_age_h,
             "data_provenance_ok": bool(fc.get("source_url")),
             "disagreement": disagreement,
-            "edge_after_costs": ev,
+            "edge_after_costs": ev_sizing,
             "sim_se": _mc_se(kind, spec, temp_f, sd),
             "n_sims": MC_DRAWS,
             "oos_n": int((oos or {}).get("n") or 0),
@@ -202,7 +213,9 @@ def build_weather_candidates(markets, forecasts: dict, cfg, *, oos: dict,
                                 disagreement=disagreement, spread=spread, cfg=cfg)
                 sized = {"units": so.units, "contracts": so.contracts,
                          "stake_usd": round(so.stake_usd, 4), "est_fee_usd": round(so.est_fee_usd, 4),
-                         "kelly_fraction": so.kelly_fraction}
+                         "kelly_fraction": so.kelly_fraction,
+                         "ev_per_dollar_sizing": round(so.ev_per_dollar_sizing, 4),
+                         "price_eff_for_sizing": so.price_eff_for_sizing}
             except ValueError:
                 sized = None
         records.append({
@@ -212,6 +225,7 @@ def build_weather_candidates(markets, forecasts: dict, cfg, *, oos: dict,
             "prob_a": round(p_a, 4), "prob_b": round(p_b, 4), "b_source": b_source,
             "disagreement": round(disagreement, 4), "mid": mid,
             "price_exec": price_exec, "spread": spread, "ev_per_dollar": ev,
+            "ev_per_dollar_sizing": ev_sizing,
             "sized": sized, "gate_report": report.to_dict(),
             "allows_trade": report.allows_trade(cfg.gate_pass_threshold)
                             and cand_kind == "revision_signal" and g5_ok,

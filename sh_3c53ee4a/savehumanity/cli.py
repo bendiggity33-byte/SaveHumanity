@@ -652,17 +652,25 @@ def cmd_daily_slate(_args) -> int:
             rows = [json.loads(x) for x in cj.read_text(encoding="utf-8").splitlines() if x.strip()]
             if rows:
                 n_sig = sum(1 for r in rows if r.get("kind") == "revision_signal")
-                top_ev = sorted(rows, key=lambda r: -(r.get("ev_per_dollar") or -9))[:10]
+                # Rank by sizing-capped EV (turn-12 thin-book guard); legacy
+                # persisted rows without the field fall back to true-price EV.
+                top_ev = sorted(rows, key=lambda r: -((r.get("ev_per_dollar_sizing")
+                                                        if r.get("ev_per_dollar_sizing") is not None
+                                                        else r.get("ev_per_dollar")) or -9))[:10]
                 ls = ["", "## Weather gate candidates (persisted ledger, all runs)", "",
                       f"- Persisted candidates: {len(rows)} ({n_sig} revision signals). "
                       f"Full gate reasoning per candidate lives in data/weather/candidates.jsonl; "
                       f"execution requires STRAT-WEATHER-REV gates incl. G5 (n>=20 resolved OOS) — see weather-track report.", "",
-                      "| Ticker | Kind | City | Side | Model p | EV/$1 | Gates |",
+                      "| Ticker | Kind | City | Side | Model p | EV/$1 (sizing-capped) | Gates |",
                       "|---|---|---|---|---:|---:|---:|"]
                 for r in top_ev:
                     gr = r.get("gate_report") or {}
+                    _evd = (r.get("ev_per_dollar_sizing") if r.get("ev_per_dollar_sizing") is not None
+                            else r.get("ev_per_dollar"))
                     ls.append(f"| `{r.get('ticker')}` | {r.get('kind')} | {r.get('city')} | {r.get('side')} | "
-                              f"{r.get('prob_a')} | {r.get('ev_per_dollar')} | {gr.get('passed_count')}/10 |")
+                              f"{r.get('prob_a')} | {_evd} | {gr.get('passed_count')}/10 |")
+                ls.append("- EV/$1 at floored sizing price (turn-12 thin-book guard); "
+                          "legacy rows without the field show true-price EV.")
                 wx_section = "\n".join(ls) + "\n"
     except Exception as e:
         store.log_finding(now_iso(), "wx_leaderboard_failure", str(e))
@@ -981,14 +989,18 @@ def cmd_weather_track(_args) -> int:
                         f"Gate G5 needs n>=20 resolved OOS markets; currently "
                         f"n={(summary.get('oos_weather') or {}).get('n', 0)} — expect 0 until tracked sample resolves.")
         top = sorted(built["records"], key=lambda r: (-r["gate_report"]["pass_fraction"],
-                                                      -(r["ev_per_dollar"] or -9)))[:12]
+                                                      -((r.get("ev_per_dollar_sizing")
+                                                         if r.get("ev_per_dollar_sizing") is not None
+                                                         else r.get("ev_per_dollar")) or -9)))[:12]
         if top:
             wx_lines.append("")
-            wx_lines.append("| Ticker | Kind | Side | Model p | Market mid | EV/$1 | Gates | Mandatory fails |")
+            wx_lines.append("| Ticker | Kind | Side | Model p | Market mid | EV/$1 (sizing-capped) | Gates | Mandatory fails |")
             wx_lines.append("|---|---|---|---:|---:|---:|---:|---|")
             for r in top:
                 gr = r["gate_report"]
-                ev_txt = "None" if r["ev_per_dollar"] is None else f"{r['ev_per_dollar']:.3f}"
+                _evv = (r.get("ev_per_dollar_sizing") if r.get("ev_per_dollar_sizing") is not None
+                        else r.get("ev_per_dollar"))
+                ev_txt = "None" if _evv is None else f"{_evv:.3f}"
                 wx_lines.append(f"| `{r['ticker']}` | {r['kind']} | {r['side']} | {r['prob_a']} | "
                                 f"{r['mid']:.3f} | {ev_txt} | {gr['passed_count']}/10 | "
                                 f"{','.join(gr['mandatory_failures']) or '-'} |")
@@ -999,8 +1011,10 @@ def cmd_weather_track(_args) -> int:
             c["n"] += 1
             c["sig"] += 1 if r["kind"] == "revision_signal" else 0
             c["pf"] += r["gate_report"]["pass_fraction"]
-            if r["ev_per_dollar"] is not None:
-                c["best_ev"] = r["ev_per_dollar"] if c["best_ev"] is None else max(c["best_ev"], r["ev_per_dollar"])
+            _bev = (r.get("ev_per_dollar_sizing") if r.get("ev_per_dollar_sizing") is not None
+                    else r.get("ev_per_dollar"))
+            if _bev is not None:
+                c["best_ev"] = _bev if c["best_ev"] is None else max(c["best_ev"], _bev)
         if city_rank:
             wx_lines.append("")
             wx_lines.append("Rankings by city (event type):")

@@ -153,6 +153,10 @@ the demo system; they block *live-verified claims* until resolved.
 - EV/$1 extremes at penny-priced brackets (e.g. 78.9 at ask~0.01) are
   arithmetically correct per staking formula but not scalable — G6 mid>0.01
   floor is the only guard; flagged for future size-aware edge capping.
+  **Resolved turn-12**: sizing now floors the effective price at $0.10 for
+  the EV ladder/Kelly cap and caps contracts/order at 2,000 (stake
+  recomputed); records carry both true-price and sizing EV; leaderboards
+  rank on sizing EV. Mid-priced sizing unchanged (tests/test_turn12.py).
 
 ## Turn-8 fixes + OOS baseline (2026-12-26, live)
 - **CRITICAL BUG FIXED**: pack `.gitignore` excluded `data/runtime/*.db`,

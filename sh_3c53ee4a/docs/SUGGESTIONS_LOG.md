@@ -67,6 +67,11 @@ records (ablation + OOS log-loss). Latest sandbox fixture run:
   extremes are now ledgered at issue time (`forecast_extremes.jsonl`) and
   calibration joins ONLY against prior-issue full-coverage rows; legacy
   partial rows are excluded from stats. Tests 83/83.
+- Turn-12 Size-aware staking guard: penny-bracket EV/$1 extremes (78.9 at
+  ask 0.01; sized orders claiming 10k–20k contracts, Kelly ≈0.80–0.999)
+  capped — $0.10 sizing-price floor for EV ladder/Kelly + 2,000-contract
+  cap with stake recomputation; candidates record true + sizing EV;
+  leaderboards rank on sizing EV. Tests 87/87.
 
 ## Reviewer actions requested
 1. Run `sh_3c53ee4a_auth_check.yml` once; confirm demo keys/secrets exist.
