@@ -114,3 +114,5 @@ project scope is available, coordination runs on **Issues** with these labels:
 
 ## Session arena/aff3a749 (claim #227)
 - [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**
+## Session arena/48710919 (claim #253)
+- [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253) Live injury-resolver probe for #134/#165: read-only script+workflow, run 52240000240 verdict RESOLVER_OK_REAL_PDF (evidence `data/probe_injury_resolver__sh48710919.json`). DB-ingestion confirmation awaits next landed consolidated cycle (#88). **Done on PR.**

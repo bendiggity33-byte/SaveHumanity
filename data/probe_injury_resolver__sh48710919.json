@@ -1,0 +1,31 @@
+{
+  "probe": "#134 injury resolver live verification (sh48710919, claim #253)",
+  "generated_at": "2026-12-28T06:31:10Z",
+  "landing_url": "https://official.nba.com/nba-injury-report/",
+  "errors": [],
+  "landing": {
+    "bytes": 207060,
+    "sha256": "fcb95de8f35ebff6905127bf4695587ba2b82c204b4de90f66ed90b9fc5728c5",
+    "is_pdf": false,
+    "extracted_pdf_urls": [
+      "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_00AM.pdf",
+      "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_15AM.pdf",
+      "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_30AM.pdf",
+      "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_12_45AM.pdf",
+      "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_01_00AM.pdf",
+      "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_01_15AM.pdf"
+    ],
+    "extracted_url_count": 6,
+    "revision_time_from_page": "2026-12-28T06:15:00.000Z"
+  },
+  "resolved": {
+    "content_kind": "pdf",
+    "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_01_15AM.pdf",
+    "revision_time": "2026-12-28T06:15:00.000Z",
+    "bytes": 85708,
+    "sha256": "b000fa4bd17ded6984f046b6a2ae2d9aae2a913c8ad1969240afefec7a09de1a",
+    "pdf_magic_ok": true,
+    "pdf_pages": 3
+  },
+  "verdict": "RESOLVER_OK_REAL_PDF"
+}
