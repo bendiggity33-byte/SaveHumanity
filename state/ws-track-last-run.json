@@ -4,7 +4,7 @@
   "rows": 0,
   "transport": "raw-socket (fallback after websockets failure)",
   "websockets_error": "ConnectionError: InvalidStatus: server rejected WebSocket connection: HTTP 401",
-  "ts_utc": "2026-12-28T06:01:18Z",
+  "ts_utc": "2026-12-28T06:10:51Z",
   "seconds_requested": 120,
   "watchlist_size": 50
 }
