@@ -9,6 +9,12 @@ on:
   schedule:
     - cron: "15 9 * * *"
   workflow_dispatch:
+  # Turn-13: probe-script/workflow edits re-run the probe immediately so
+  # F4 endpoint evidence lands without waiting for the (post-merge) cron.
+  push:
+    paths:
+      - ".github/workflows/sh_3c53ee4a_refresh_official_sports.yml"
+      - "sh_3c53ee4a/tools/probe_nba_endpoints.py"
 permissions:
   contents: write
 concurrency:
@@ -30,6 +36,8 @@ jobs:
       - name: Refresh official NBA sources
         working-directory: sh_3c53ee4a
         run: python -m savehumanity nba-refresh || echo "refresh verdict FAIL (see data/official/refresh_verdict.json)"
+      - name: Probe NBA/other-league endpoints (F4 evidence, turn-13)
+        run: python sh_3c53ee4a/tools/probe_nba_endpoints.py || echo "endpoint probe failed (see log)"
       - name: Settle sealed picks from VERIFIED official finals
         working-directory: sh_3c53ee4a
         run: python -m savehumanity settle
