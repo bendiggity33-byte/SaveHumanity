@@ -68,6 +68,8 @@ async def run_tracker(url: str | None, tickers: list[str],
         "connects": 0,
         "received": 0,
         "events": 0,
+        "raw_frames": 0,
+        "sequence_gaps": 0,
         "new_rows": 0,
         "failures": 0,
         "segments": [],
@@ -91,6 +93,7 @@ async def run_tracker(url: str | None, tickers: list[str],
             seg = await ws_client.stream(
                 seg_url, tickers,
                 on_event=store.append,
+                on_raw=store.append_raw,
                 should_stop=stop_at,
                 headers=headers,
                 heartbeat_timeout=heartbeat_timeout,
@@ -111,6 +114,8 @@ async def run_tracker(url: str | None, tickers: list[str],
                 f"consecutive): {seg.get('error') or seg.get('close_reason')}")
         totals["received"] += seg.get("received", 0)
         totals["events"] += seg.get("events", 0)
+        totals["raw_frames"] += seg.get("raw_frames", 0)
+        totals["sequence_gaps"] += seg.get("sequence_gaps", 0)
         totals["segments"].append(seg)
         store.flush()
 
@@ -134,7 +139,9 @@ async def run_tracker(url: str | None, tickers: list[str],
 def _finish(totals: dict, store: state_store.TickStore,
             start: float) -> None:
     store.flush()
-    totals["new_rows"] = store.stats["kept"]
+    # ``kept`` includes rows loaded from an earlier process; ``new_kept``
+    # is the actual number of rows added by this segment.
+    totals["new_rows"] = store.stats.get("new_kept", store.stats["kept"])
     totals["deduped"] = store.stats["deduped"]
     totals["elapsed_s"] = round(time.monotonic() - start, 2)
     totals["finished_at"] = round(time.time(), 3)
