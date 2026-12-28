@@ -11,11 +11,11 @@ CITIES = {  # Kalshi weather city series examples -> coords (Central Park etc.);
  "KXHIGHLA": ("Los Angeles", 33.942, -118.408), "KXHIGHDAL": ("Dallas", 32.896, -97.038),
 }
 
-def fetch_nws_forecast(lat: float, lon: float) -> dict:
-    pts, m1 = fetch_json(f"https://api.weather.gov/points/{lat},{lon}", headers={"Accept": "application/geo+json"})
+def fetch_nws_forecast(lat: float, lon: float, retries: int = 1) -> dict:
+    pts, m1 = fetch_json(f"https://api.weather.gov/points/{lat},{lon}", retries=retries, headers={"Accept": "application/geo+json"})
     if not pts: return {"ok": False, "meta": m1, "periods": []}
     furl = (((pts.get("properties") or {}).get("forecast")) or "")
-    fc, m2 = fetch_json(furl)
+    fc, m2 = fetch_json(furl, retries=retries)
     periods = (((fc or {}).get("properties") or {}).get("periods") or []) if fc else []
     return {"ok": bool(periods), "periods": periods, "forecast_url": furl, "meta": m2}
 
@@ -43,3 +43,32 @@ def bucket_probs_normal(forecast_high_f: float, sd_f: float = 3.0, buckets: list
         out[label] = max(0.0, norm_cdf((hi - forecast_high_f)/sd_f) - norm_cdf((lo - forecast_high_f)/sd_f))
     s = sum(out.values()) or 1.0
     return {k: v/s for k, v in out.items()}
+
+import re as _re_weather
+
+def parse_bucket(title: str) -> dict | None:
+    """Parse a temperature-bucket title into a probability spec.
+    Handles: '75-79°F' / '75 to 79 degrees' (range), '80°F or higher' / 'above 80' (>=),
+    'below 70' / 'under 70' (<), single '75°F' treated as point range [n, n+1) ONLY when
+    no comparator is present AND the market family is bucketed (caller verifies series).
+    Returns {kind: range|ge|lt, lo, hi} or None when unparseable (never guesses direction)."""
+    t = (title or "").lower()
+    nums = [float(x) for x in _re_weather.findall(r"-?\d+(?:\.\d+)?", t)]
+    if not nums: return None
+    if len(nums) >= 2:
+        lo, hi = min(nums[:2]), max(nums[:2])
+        if hi - lo >= 1: return {"kind": "range", "lo": lo, "hi": hi + 1.0}  # inclusive upper bucket
+    n = nums[0]
+    if any(w in t for w in ("or higher", "or above", "above", "over", "at least", ">=", "greater")):
+        return {"kind": "ge", "lo": n, "hi": None}
+    if any(w in t for w in ("below", "under", "less than", "<", "at most")):
+        return {"kind": "lt", "lo": None, "hi": n}
+    return {"kind": "range", "lo": n, "hi": n + 1.0}
+
+def bucket_prob(spec: dict, forecast_high_f: float, sd_f: float = 3.0) -> float:
+    from .simulation import norm_cdf
+    if spec["kind"] == "range":
+        return max(0.0, norm_cdf((spec["hi"]-forecast_high_f)/sd_f) - norm_cdf((spec["lo"]-forecast_high_f)/sd_f))
+    if spec["kind"] == "ge":
+        return 1 - norm_cdf((spec["lo"]-forecast_high_f)/sd_f)
+    return norm_cdf((spec["hi"]-forecast_high_f)/sd_f)

@@ -75,6 +75,13 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
         if g["pick_id"] not in seen_picks: seen_picks.append(g["pick_id"])
         if len(seen_picks) > 3: break
         L.append(f"| {g['pick_id']} | {g['gate_id']} | {'✓' if g['passed'] else '✗'} | {g['detail']} |")
+    wxc = summary.get("weather_cycle") or {}
+    if wxc:
+        L.append("\n## Weather cycle (sealed picks this run)\n")
+        for sp in (wxc.get("sealed_picks") or []):
+            L.append(f"- Weather pick {sp.get('pick_id')}: {sp.get('series')} {sp.get('ticker')} edge={sp.get('edge')} gates={sp.get('gates_passed')}/10 allow={sp.get('allow')} ({sp.get('why')})")
+        if not wxc.get("sealed_picks"):
+            L.append("- No weather bucket cleared the 4c fee-net edge threshold this cycle (reasons per series in summary; see WEATHER_DEEP_DIVE.md).")
     L.append("\n## Daily slate — player props (9-of-10) & parlay pricing\n")
     for cand in (props.get("candidates") or [])[:20]:
         L.append(f"- **{cand['player']}**: cleared median line in {cand['cleared_last10']}/10 · mean {cand['mean_last10']} · MC over-prob {cand['mc_over_prob']}")

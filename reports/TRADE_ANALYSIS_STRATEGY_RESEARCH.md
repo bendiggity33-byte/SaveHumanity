@@ -1,8 +1,8 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — SaveHumanity
 
-Generated 2026-12-28T05:34:07.259536+00:00 UTC · Run `run-06dc534ccb` · **DEMO/PAPER ONLY — no real-money trades are ever placed by this system.**
+Generated 2026-12-28T06:30:23.802013+00:00 UTC · Run `run-c6cdd32626` · **DEMO/PAPER ONLY — no real-money trades are ever placed by this system.**
 
-Ledger verification: `ok=True count=9 head=9f6e85269b29af0e… broken=[]`
+Ledger verification: `ok=True count=9 head=6bb886ba3d92d8ac… broken=[]`
 
 ## Portfolio (Kalshi demo / paper-labelled)
 
@@ -36,84 +36,88 @@ Sealed in hash-chain ledger **before** tip; gates evaluated after sealing with h
 
 | Pick (sealed UTC) | Event | Strat | Model p | Market p | Disagree | EV | Units | Secs sealed→tip | Surface |
 |---|---|---|---|---|---|---|---|---|---|
-| pick-6478e28963bd 2026-12-28T05:34:00.996141+00:00 | PROP|Warriors Star2 (synthetic)|27.5 | SH-PROP-9OF10 | 0.782 | 0.782 | 0.05 | -0.010099999999999998 | 0.0 | 21599s | projection |
-| pick-763b29000752 2026-12-28T05:34:00.989121+00:00 | PROP|Suns Star2 (synthetic)|18.5 | SH-PROP-9OF10 | 0.686 | 0.686 | 0.05 | -0.018999999999999892 | 0.0 | 21599s | projection |
-| pick-3b60b1d1eb57 2026-12-28T05:34:00.983886+00:00 | PROP|Suns Star1 (synthetic)|24.0 | SH-PROP-9OF10 | 0.767 | 0.767 | 0.05 | -0.015400000000000002 | 0.0 | 21599s | projection |
-| pick-874ea81874a5 2026-12-28T05:34:00.950184+00:00 | PROP|Hawks Star1 (synthetic)|18.5 | SH-PROP-9OF10 | 0.765 | 0.765 | 0.05 | -0.007799999999999996 | 0.0 | 21599s | projection |
-| pick-c79622662d63 2026-12-28T05:34:00.935992+00:00 | PROP|Bucks Star2 (synthetic)|23.0 | SH-PROP-9OF10 | 0.8005 | 0.8005 | 0.05 | -0.010700000000000055 | 0.0 | 21599s | projection |
-| pick-434a3f288f98 2026-12-28T05:34:00.927364+00:00 | NBA|Boston Celtics@Dallas Mavericks|synth-2026-12-28-3 | SH-FULLGAME-EDGE | 0.7230481694479385 | 0.7085715799601956 | 0.02608041393001681 | -0.0014518305520614828 | 0.0 | 66359s | bet |
-| pick-e42d4307de29 2026-12-28T05:34:00.925023+00:00 | NBA|Los Angeles Lakers@Golden State Warriors|synth-2026-12-28-2 | SH-FULLGAME-EDGE | 0.832603248274236 | 0.8197025974185412 | 0.20305182767655397 | 0.00220324827423609 | 0.0 | 66359s | bet |
-| pick-c6889191914b 2026-12-28T05:34:00.922691+00:00 | NBA|New York Knicks@Atlanta Hawks|synth-2026-12-28-1 | SH-FULLGAME-EDGE | 0.8534721505508011 | 0.8488020640049594 | 0.08898451428383403 | -0.005527849449198921 | 0.0 | 66359s | bet |
-| pick-721ae81b2d61 2026-12-28T05:34:00.920282+00:00 | NBA|Boston Celtics@Milwaukee Bucks|synth-2026-12-28-0 | SH-FULLGAME-EDGE | 0.7509956396153679 | 0.7704457979486502 | 0.05226822213145366 | -0.03140436038463216 | 0.0 | 66359s | bet |
+| pick-73872ce3df75 2026-12-28T06:30:23.405663+00:00 | PROP|Warriors Star2 (synthetic)|27.5 | SH-PROP-9OF10 | 0.7945 | 0.7945 | 0.05 | -0.007200000000000052 | 0.0 | 21599s | projection |
+| pick-616d35617dcd 2026-12-28T06:30:23.399009+00:00 | PROP|Suns Star2 (synthetic)|18.5 | SH-PROP-9OF10 | 0.71 | 0.71 | 0.05 | -0.0145 | 0.0 | 21599s | projection |
+| pick-51cf6dcebe78 2026-12-28T06:30:23.393832+00:00 | PROP|Suns Star1 (synthetic)|24.0 | SH-PROP-9OF10 | 0.7995 | 0.7995 | 0.05 | -0.011700000000000056 | 0.0 | 21599s | projection |
+| pick-c9ddae19dd8b 2026-12-28T06:30:23.340805+00:00 | PROP|Hawks Star1 (synthetic)|18.5 | SH-PROP-9OF10 | 0.773 | 0.773 | 0.05 | -0.009399999999999997 | 0.0 | 21599s | projection |
+| pick-b15fef0aa513 2026-12-28T06:30:23.317676+00:00 | PROP|Bucks Star2 (synthetic)|23.0 | SH-PROP-9OF10 | 0.7955 | 0.7955 | 0.05 | -0.01570000000000006 | 0.0 | 21599s | projection |
+| pick-21cf7315f2b0 2026-12-28T06:30:23.305986+00:00 | NBA|Boston Celtics@Dallas Mavericks|synth-2026-12-28-3 | SH-FULLGAME-EDGE | 0.741026848297349 | 0.7445289376590164 | 0.02608041393001681 | -0.012473151702650996 | 0.0 | 62976s | bet |
+| pick-1fca5315990c 2026-12-28T06:30:23.302970+00:00 | NBA|Los Angeles Lakers@Golden State Warriors|synth-2026-12-28-2 | SH-FULLGAME-EDGE | 0.8343047107569234 | 0.8231055223839158 | 0.20305182767655397 | 0.0039047107569234116 | 0.0 | 62976s | bet |
+| pick-88e93fafbb93 2026-12-28T06:30:23.300359+00:00 | NBA|New York Knicks@Atlanta Hawks|synth-2026-12-28-1 | SH-FULLGAME-EDGE | 0.8605128298062338 | 0.8628834225158248 | 0.08898451428383403 | -0.007987170193766206 | 0.0 | 62976s | bet |
+| pick-8a1116ad08dd 2026-12-28T06:30:23.297657+00:00 | NBA|Boston Celtics@Milwaukee Bucks|synth-2026-12-28-0 | SH-FULLGAME-EDGE | 0.722021762919126 | 0.7124980445561665 | 0.05226822213145366 | -0.0024782370808739563 | 0.0 | 62976s | bet |
 
 ### Gate detail (latest)
 
 | Pick | Gate | Pass | Detail |
 |---|---|---|---|
-| pick-6478e28963bd | G10 | ✓ | sealed=True prereg_ok=True |
-| pick-6478e28963bd | G09 | ✓ | demo=True dup=False open_units=0.0/10.0 |
-| pick-6478e28963bd | G08 | ✗ | liq=False secs_to_tip=21600 |
-| pick-6478e28963bd | G07 | ✗ | injury_fresh=False known=False |
-| pick-6478e28963bd | G06 | ✓ | luck_z_backed=0.0 |
-| pick-6478e28963bd | G05 | ✓ | model_ll=0.5948310732486749 market_ll=0.5948310732486749 |
-| pick-6478e28963bd | G04 | ✓ | disagreement=0.05 |
-| pick-6478e28963bd | G03 | ✗ | ev=-0.010099999999999998 |
-| pick-6478e28963bd | G02 | ✗ | edge=-0.0101 |
-| pick-6478e28963bd | G01 | ✓ | stats_age_h=2.360065778096517e-05 stats_ok=True sched_ok=True |
-| pick-763b29000752 | G10 | ✓ | sealed=True prereg_ok=True |
-| pick-763b29000752 | G09 | ✓ | demo=True dup=False open_units=0.0/10.0 |
-| pick-763b29000752 | G08 | ✗ | liq=False secs_to_tip=21600 |
-| pick-763b29000752 | G07 | ✗ | injury_fresh=False known=False |
-| pick-763b29000752 | G06 | ✓ | luck_z_backed=0.0 |
-| pick-763b29000752 | G05 | ✓ | model_ll=0.5948310732486749 market_ll=0.5948310732486749 |
-| pick-763b29000752 | G04 | ✓ | disagreement=0.05 |
-| pick-763b29000752 | G03 | ✗ | ev=-0.018999999999999892 |
-| pick-763b29000752 | G02 | ✗ | edge=-0.0190 |
-| pick-763b29000752 | G01 | ✓ | stats_age_h=2.1637678146362304e-05 stats_ok=True sched_ok=True |
-| pick-3b60b1d1eb57 | G10 | ✓ | sealed=True prereg_ok=True |
-| pick-3b60b1d1eb57 | G09 | ✓ | demo=True dup=False open_units=0.0/10.0 |
-| pick-3b60b1d1eb57 | G08 | ✗ | liq=False secs_to_tip=21600 |
-| pick-3b60b1d1eb57 | G07 | ✗ | injury_fresh=False known=False |
-| pick-3b60b1d1eb57 | G06 | ✓ | luck_z_backed=0.0 |
-| pick-3b60b1d1eb57 | G05 | ✓ | model_ll=0.5948310732486749 market_ll=0.5948310732486749 |
-| pick-3b60b1d1eb57 | G04 | ✓ | disagreement=0.05 |
-| pick-3b60b1d1eb57 | G03 | ✗ | ev=-0.015400000000000002 |
-| pick-3b60b1d1eb57 | G02 | ✗ | edge=-0.0154 |
-| pick-3b60b1d1eb57 | G01 | ✓ | stats_age_h=2.0325250095791288e-05 stats_ok=True sched_ok=True |
+| pick-73872ce3df75 | G10 | ✓ | sealed=True prereg_ok=True |
+| pick-73872ce3df75 | G09 | ✓ | demo=True dup=False open_units=0.0/10.0 |
+| pick-73872ce3df75 | G08 | ✗ | liq=False secs_to_tip=21600 |
+| pick-73872ce3df75 | G07 | ✗ | injury_fresh=False known=False |
+| pick-73872ce3df75 | G06 | ✓ | luck_z_backed=0.0 |
+| pick-73872ce3df75 | G05 | ✓ | model_ll=0.5948310732486749 market_ll=0.5948310732486749 |
+| pick-73872ce3df75 | G04 | ✓ | disagreement=0.05 |
+| pick-73872ce3df75 | G03 | ✗ | ev=-0.007200000000000052 |
+| pick-73872ce3df75 | G02 | ✗ | edge=-0.0072 |
+| pick-73872ce3df75 | G01 | ✓ | stats_age_h=3.3192899492051864e-05 stats_ok=True sched_ok=True |
+| pick-616d35617dcd | G10 | ✓ | sealed=True prereg_ok=True |
+| pick-616d35617dcd | G09 | ✓ | demo=True dup=False open_units=0.0/10.0 |
+| pick-616d35617dcd | G08 | ✗ | liq=False secs_to_tip=21600 |
+| pick-616d35617dcd | G07 | ✗ | injury_fresh=False known=False |
+| pick-616d35617dcd | G06 | ✓ | luck_z_backed=0.0 |
+| pick-616d35617dcd | G05 | ✓ | model_ll=0.5948310732486749 market_ll=0.5948310732486749 |
+| pick-616d35617dcd | G04 | ✓ | disagreement=0.05 |
+| pick-616d35617dcd | G03 | ✗ | ev=-0.0145 |
+| pick-616d35617dcd | G02 | ✗ | edge=-0.0145 |
+| pick-616d35617dcd | G01 | ✓ | stats_age_h=3.1351380878024634e-05 stats_ok=True sched_ok=True |
+| pick-51cf6dcebe78 | G10 | ✓ | sealed=True prereg_ok=True |
+| pick-51cf6dcebe78 | G09 | ✓ | demo=True dup=False open_units=0.0/10.0 |
+| pick-51cf6dcebe78 | G08 | ✗ | liq=False secs_to_tip=21600 |
+| pick-51cf6dcebe78 | G07 | ✗ | injury_fresh=False known=False |
+| pick-51cf6dcebe78 | G06 | ✓ | luck_z_backed=0.0 |
+| pick-51cf6dcebe78 | G05 | ✓ | model_ll=0.5948310732486749 market_ll=0.5948310732486749 |
+| pick-51cf6dcebe78 | G04 | ✓ | disagreement=0.05 |
+| pick-51cf6dcebe78 | G03 | ✗ | ev=-0.011700000000000056 |
+| pick-51cf6dcebe78 | G02 | ✗ | edge=-0.0117 |
+| pick-51cf6dcebe78 | G01 | ✓ | stats_age_h=3.0038290553622777e-05 stats_ok=True sched_ok=True |
+
+## Weather cycle (sealed picks this run)
+
+- No weather bucket cleared the 4c fee-net edge threshold this cycle (reasons per series in summary; see WEATHER_DEEP_DIVE.md).
 
 ## Daily slate — player props (9-of-10) & parlay pricing
 
-- **Bucks Star1 (synthetic)**: cleared median line in 8/10 · mean 30.4 · MC over-prob 0.748
-- **Bucks Star2 (synthetic)**: cleared median line in 9/10 · mean 27.2 · MC over-prob 0.8
-- **Bulls Star1 (synthetic)**: cleared median line in 7/10 · mean 18.7 · MC over-prob 0.633
-- **Bulls Star2 (synthetic)**: cleared median line in 8/10 · mean 23.5 · MC over-prob 0.742
-- **Celtics Star1 (synthetic)**: cleared median line in 7/10 · mean 23.5 · MC over-prob 0.735
-- **Celtics Star2 (synthetic)**: cleared median line in 7/10 · mean 17.4 · MC over-prob 0.672
-- **Hawks Star1 (synthetic)**: cleared median line in 9/10 · mean 21.7 · MC over-prob 0.765
-- **Hawks Star2 (synthetic)**: cleared median line in 8/10 · mean 19.5 · MC over-prob 0.713
-- **Heat Star1 (synthetic)**: cleared median line in 6/10 · mean 17.6 · MC over-prob 0.66
-- **Heat Star2 (synthetic)**: cleared median line in 8/10 · mean 26.8 · MC over-prob 0.753
-- **Knicks Star1 (synthetic)**: cleared median line in 8/10 · mean 28.9 · MC over-prob 0.726
-- **Knicks Star2 (synthetic)**: cleared median line in 8/10 · mean 29.6 · MC over-prob 0.729
-- **Lakers Star1 (synthetic)**: cleared median line in 7/10 · mean 15.5 · MC over-prob 0.665
-- **Lakers Star2 (synthetic)**: cleared median line in 5/10 · mean 20.3 · MC over-prob 0.656
-- **Mavericks Star1 (synthetic)**: cleared median line in 6/10 · mean 22.1 · MC over-prob 0.698
-- **Mavericks Star2 (synthetic)**: cleared median line in 6/10 · mean 24.2 · MC over-prob 0.712
-- **Nuggets Star1 (synthetic)**: cleared median line in 8/10 · mean 20.1 · MC over-prob 0.687
-- **Nuggets Star2 (synthetic)**: cleared median line in 8/10 · mean 18.4 · MC over-prob 0.78
-- **Rockets Star1 (synthetic)**: cleared median line in 7/10 · mean 27.7 · MC over-prob 0.662
-- **Rockets Star2 (synthetic)**: cleared median line in 8/10 · mean 21.8 · MC over-prob 0.727
-- Sealed prop pick pick-c79622662d63: Bucks Star2 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
-- Sealed prop pick pick-874ea81874a5: Hawks Star1 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
-- Sealed prop pick pick-3b60b1d1eb57: Suns Star1 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
-- Sealed prop pick pick-763b29000752: Suns Star2 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
-- Sealed prop pick pick-6478e28963bd: Warriors Star2 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
+- **Bucks Star1 (synthetic)**: cleared median line in 8/10 · mean 30.4 · MC over-prob 0.755
+- **Bucks Star2 (synthetic)**: cleared median line in 9/10 · mean 27.2 · MC over-prob 0.795
+- **Bulls Star1 (synthetic)**: cleared median line in 7/10 · mean 18.7 · MC over-prob 0.643
+- **Bulls Star2 (synthetic)**: cleared median line in 8/10 · mean 23.5 · MC over-prob 0.745
+- **Celtics Star1 (synthetic)**: cleared median line in 7/10 · mean 23.5 · MC over-prob 0.751
+- **Celtics Star2 (synthetic)**: cleared median line in 7/10 · mean 17.4 · MC over-prob 0.688
+- **Hawks Star1 (synthetic)**: cleared median line in 9/10 · mean 21.7 · MC over-prob 0.773
+- **Hawks Star2 (synthetic)**: cleared median line in 8/10 · mean 19.5 · MC over-prob 0.694
+- **Heat Star1 (synthetic)**: cleared median line in 6/10 · mean 17.6 · MC over-prob 0.641
+- **Heat Star2 (synthetic)**: cleared median line in 8/10 · mean 26.8 · MC over-prob 0.739
+- **Knicks Star1 (synthetic)**: cleared median line in 8/10 · mean 28.9 · MC over-prob 0.718
+- **Knicks Star2 (synthetic)**: cleared median line in 8/10 · mean 29.6 · MC over-prob 0.733
+- **Lakers Star1 (synthetic)**: cleared median line in 7/10 · mean 15.5 · MC over-prob 0.649
+- **Lakers Star2 (synthetic)**: cleared median line in 5/10 · mean 20.3 · MC over-prob 0.65
+- **Mavericks Star1 (synthetic)**: cleared median line in 6/10 · mean 22.1 · MC over-prob 0.669
+- **Mavericks Star2 (synthetic)**: cleared median line in 6/10 · mean 24.2 · MC over-prob 0.703
+- **Nuggets Star1 (synthetic)**: cleared median line in 8/10 · mean 20.1 · MC over-prob 0.703
+- **Nuggets Star2 (synthetic)**: cleared median line in 8/10 · mean 18.4 · MC over-prob 0.76
+- **Rockets Star1 (synthetic)**: cleared median line in 7/10 · mean 27.7 · MC over-prob 0.68
+- **Rockets Star2 (synthetic)**: cleared median line in 8/10 · mean 21.8 · MC over-prob 0.709
+- Sealed prop pick pick-b15fef0aa513: Bucks Star2 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
+- Sealed prop pick pick-c9ddae19dd8b: Hawks Star1 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
+- Sealed prop pick pick-51cf6dcebe78: Suns Star1 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
+- Sealed prop pick pick-616d35617dcd: Suns Star2 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
+- Sealed prop pick pick-73872ce3df75: Warriors Star2 (synthetic) matched=False ticker= gates=6/10 allow=False No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis.
 
-**Daily parlay (copula-priced):** fair P=0.371 vs naive product P=0.3673 · rho used=0.028 measured={'rho': 0.028, 'pairs': 3312}
-- Bucks Star2 (synthetic) over 23.0 (p=0.8, 9/10 last)
-- Warriors Star2 (synthetic) over 27.5 (p=0.782, 10/10 last)
-- Suns Star1 (synthetic) over 24.0 (p=0.767, 9/10 last)
-- Hawks Star1 (synthetic) over 18.5 (p=0.765, 9/10 last)
+**Daily parlay (copula-priced):** fair P=0.3943 vs naive product P=0.3906 · rho used=0.028 measured={'rho': 0.028, 'pairs': 3312}
+- Suns Star1 (synthetic) over 24.0 (p=0.799, 9/10 last)
+- Bucks Star2 (synthetic) over 23.0 (p=0.795, 9/10 last)
+- Warriors Star2 (synthetic) over 27.5 (p=0.794, 10/10 last)
+- Hawks Star1 (synthetic) over 18.5 (p=0.773, 9/10 last)
 
 ## Price × time (cents→USD, epoch seconds)
 
@@ -158,9 +162,9 @@ Latest NYC forecast record: `{'ok': False, 'city': 'New York', 'forecast_high_f'
 
 ## Limitations (manual review)
 
-- `2026-12-28T05:34:07.254423+00:00` **weather-nws**: NWS fetch failed: URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)> Workaround: Actions egress; api.weather.gov requires UA header (set).
-- `2026-12-28T05:33:11.983490+00:00` **nba-stat-pages**: Official stat page fetch incomplete: {'traditional': {'ok': False, 'bytes': 0}, 'opponent': {'ok': False, 'bytes': 0}, 'advanced': {'ok': False, 'bytes': 0}} Workaround: stats.nba.com often blocks bots; G01 freshness gate fails closed on stale inputs (see issue #38 Tier-A ingestion).
-- `2026-12-28T05:33:11.846968+00:00` **injury-pdf**: No injury PDFs saved (URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>) Workaround: Actions egress + official page parse; freshness gate will fail closed for prop/full-game bets until fresh.
-- `2026-12-28T05:33:05.664132+00:00` **kalshi-public-read**: No market ticks ingested. Errors sample: ['Sports: URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>', 'Weather: URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'] Workaround: In GitHub Actions (open egress) this populates; sandbox egress is allow-listed to github/pypi only.
-- `2026-12-28T05:33:05.050785+00:00` **kalshi-auth**: No demo credentials in environment. Workaround: Set GitHub Actions secrets; workflow performs read-only check first.
+- `2026-12-28T06:30:23.796931+00:00` **weather-nws**: NWS fetch failed: URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)> Workaround: Actions egress; api.weather.gov requires UA header (set).
+- `2026-12-28T06:29:34.295567+00:00` **nba-stat-pages**: Official stat page fetch incomplete: {'traditional': {'ok': False, 'bytes': 0}, 'opponent': {'ok': False, 'bytes': 0}, 'advanced': {'ok': False, 'bytes': 0}} Workaround: stats.nba.com often blocks bots; G01 freshness gate fails closed on stale inputs (see issue #38 Tier-A ingestion).
+- `2026-12-28T06:29:34.132762+00:00` **injury-pdf**: No injury PDFs saved (URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>) Workaround: Actions egress + official page parse; freshness gate will fail closed for prop/full-game bets until fresh.
+- `2026-12-28T06:29:27.932551+00:00` **kalshi-public-read**: No market ticks ingested. Errors sample: ['Sports: URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>', 'Weather: URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'] Workaround: In GitHub Actions (open egress) this populates; sandbox egress is allow-listed to github/pypi only.
+- `2026-12-28T06:29:27.307336+00:00` **kalshi-auth**: No demo credentials in environment. Workaround: Set GitHub Actions secrets; workflow performs read-only check first.
 - See `docs/LIMITATIONS.md` for the standing list (sandbox egress, ESPN unofficial API, arena coords, order-path verification).

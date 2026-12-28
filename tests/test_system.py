@@ -340,3 +340,29 @@ def test_prop_matcher_and_settlement():
     assert res["settled"] == 1
     srow = c.execute("SELECT won, pnl_dollars FROM settlements WHERE trade_id='tprop'").fetchone()
     assert srow["won"] == 1 and srow["pnl_dollars"] > 0  # 27 > 20.5 over wins, net of fee
+
+def test_weather_bucket_and_cycle():
+    from savehumanity.weather import parse_bucket, bucket_prob
+    s1 = parse_bucket("Will the high be 75-79°F?")
+    assert s1["kind"] == "range" and abs(bucket_prob(s1, 77.0) - 0.5) < 0.25
+    s2 = parse_bucket("80 degrees or higher")
+    assert s2["kind"] == "ge" and bucket_prob(s2, 85.0) > 0.9
+    s3 = parse_bucket("below 70°F")
+    assert s3["kind"] == "lt" and bucket_prob(s3, 60.0) > 0.99
+    assert parse_bucket("Will it rain?") is None
+    # cycle: forecast 77F + market bucket 75-79 priced 0.20 -> large edge -> sealed pick + gates
+    import time as _t
+    from savehumanity.pipeline import _weather_cycle, ensure_preregistrations
+    from savehumanity.config import Settings as _S
+    d = Path(tempfile.mkdtemp()); c = connect(d/"t.sqlite3")
+    prereg = ensure_preregistrations(c)
+    c.execute("INSERT INTO forecasts(ts_epoch,city,series_ticker,forecast_high_f,source,raw) VALUES(?,?,?,?,?,?)",
+              (_t.time(), "New York", "KXHIGHNY", 77.0, "test", "{}"))
+    c.execute("INSERT INTO price_ticks(ts_epoch,ticker,series_ticker,category,yes_bid,yes_ask,yes_mid,last_price,source,title) VALUES(?,?,?,?,?,?,?,?,?,?)",
+              (_t.time(), "KXHIGHNY-26DEC26-T77", "KXHIGHNY", "Weather", 0.19, 0.21, 0.20, 0.20, "test", "Will the high be 75-79°F?"))
+    c.commit()
+    out = _weather_cycle(c, _S(db_path=d/"t.sqlite3"), "run-test", None, False, prereg)
+    assert out["sealed_picks"], out
+    sp = out["sealed_picks"][0]
+    assert sp["ticker"] == "KXHIGHNY-26DEC26-T77" and sp["edge"] > 0.04
+    assert c.execute("SELECT COUNT(*) n FROM gate_results WHERE pick_id=?", (sp["pick_id"],)).fetchone()["n"] == 10

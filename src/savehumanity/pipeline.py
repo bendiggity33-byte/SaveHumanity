@@ -181,7 +181,7 @@ def backtest(c: sqlite3.Connection, league: str = "NBA", seed: int = 20261225) -
     return res
 
 # ---------- settlement ----------
-def settle_trades(c: sqlite3.Connection) -> dict:
+def settle_trades(c: sqlite3.Connection, client=None) -> dict:
     settled = 0
     rows = c.execute("""SELECT t.*, p.event_key, p.side, p.league, p.market_prob FROM trades t
                         JOIN picks p ON p.pick_id=t.pick_id WHERE t.status IN ('paper','filled','resting')""").fetchall()
@@ -202,6 +202,17 @@ def settle_trades(c: sqlite3.Connection) -> dict:
                     home_won = g["home_score"] > g["away_score"]
                     outcome_yes = 1 if (home_won if r["side"]=="yes" else not home_won) else 0
                 src = f"official-final game {g['game_id']} {g['away_score']}@{g['home_score']} winner={winner}"
+        elif len(parts) == 3 and parts[0] == "WX":
+            # Settle from Kalshi's official market result (named station/rules) when reachable.
+            if client is not None and getattr(client, "configured", False):
+                try:
+                    mdata, _mm = client.get_market(r["ticker"])
+                    result = ((mdata or {}).get("market") or {}).get("result") or (mdata or {}).get("result")
+                    if result in ("yes", "no"):
+                        outcome_yes = 1 if result == "yes" else 0
+                        src = f"kalshi market result={result} ticker={r['ticker']}"
+                except Exception:
+                    outcome_yes = None
         elif len(parts) == 3 and parts[0] == "PROP":
             # Settle from the first official gamelog row AFTER the seal date: pts > line wins (over).
             import json as _json2
@@ -289,6 +300,69 @@ def _injury_adj_for_team(c: sqlite3.Connection, team: str) -> tuple[float, list]
         return float(res["adj_pts"]), [x["name"] for x in out_players]
     except Exception:
         return 0.0, []
+
+
+def _weather_cycle(c: sqlite3.Connection, settings: Settings, run_id: str, client, place_demo, prereg: dict) -> dict:
+    """Weather strategy: NWS forecast -> bucket probs -> matched Kalshi temperature markets ->
+    sealed pick (best fee-net edge bucket per series) -> 10 gates -> gated execution.
+    Settlement is from the Kalshi market result (official named station/rules), never the forecast."""
+    from .weather import CITIES, record_forecasts, parse_bucket, bucket_prob
+    out = {"series": {}, "sealed_picks": []}
+    for series in CITIES:
+        try: record_forecasts(c, series)
+        except Exception: pass
+        fc = c.execute("SELECT forecast_high_f, ts_epoch FROM forecasts WHERE series_ticker=? ORDER BY ts_epoch DESC LIMIT 1", (series,)).fetchone()
+        if not fc: 
+            out["series"][series] = {"forecast": None}; continue
+        fc_age_h = (time.time() - fc["ts_epoch"])/3600
+        rows = c.execute("""SELECT ticker, title, yes_mid FROM price_ticks
+            WHERE series_ticker=? AND yes_mid IS NOT NULL AND (ticker, ts_epoch) IN
+              (SELECT ticker, MAX(ts_epoch) FROM price_ticks WHERE series_ticker=? AND yes_mid IS NOT NULL GROUP BY ticker)""",
+            (series, series)).fetchall()
+        best = None
+        for r in rows:
+            spec = parse_bucket(r["title"] or "")
+            if not spec: continue
+            p_model = bucket_prob(spec, float(fc["forecast_high_f"]))
+            mkt = float(r["yes_mid"]); cents = max(1, min(99, round(mkt*100)))
+            fee = fee_per_contract_usd(cents)
+            edge = p_model - break_even_prob(cents, fee)
+            if best is None or edge > best["edge"]: best = {"ticker": r["ticker"], "title": r["title"], "p_model": p_model, "market_p": mkt, "edge": edge, "spec": spec, "cents": cents, "fee": fee}
+        out["series"][series] = {"forecast_high_f": fc["forecast_high_f"], "forecast_age_h": round(fc_age_h,2), "candidates": len(rows), "best": best}
+        if not best or best["edge"] < 0.04:
+            if best: out["series"][series]["reason_no_trade"] = f"best bucket edge {best['edge']:.3f} < 4c weather threshold"
+            continue
+        ev = best["p_model"] - best["cents"]/100.0 - best["fee"]
+        units = stake_units(0.05, best["edge"], ev, settings.max_units_per_event)
+        pick = {"league": "WEATHER", "event_key": f"WX|{series}|{best['ticker']}", "side": "yes",
+                "model_prob": best["p_model"], "market_prob": best["market_p"], "prob_a": best["p_model"], "prob_b": best["p_model"],
+                "disagreement": 0.05, "ev": ev, "stake_units": units, "strategy_id": "SH-WEATHER-FCST",
+                "tip_epoch": time.time() + 12*3600, "surface": "bet", "market_ticker": best["ticker"],
+                "series_ticker": series, "forecast_high_f": float(fc["forecast_high_f"]), "bucket": best["spec"],
+                "fee_per_contract_usd": round(best["fee"], 6)}
+        sealed = seal_pick(c, pick)
+        ctx = {"stats_source_ok": fc_age_h <= 6, "schedule_source_ok": True, "data_age_hours": fc_age_h,
+               "edge": best["edge"], "ev_per_unit": ev, "disagreement": 0.05,
+               "model_oos_logloss": 0.69, "market_oos_logloss": 0.69,
+               "luck_z_home": 0.0, "luck_z_away": 0.0, "side_is_home": True,
+               "injury_fresh": True, "injury_known": True, "liquidity_usable": True,
+               "seconds_to_tip": 12*3600, "min_seconds_to_tip": 300, "demo_only": True,
+               "duplicate": _is_duplicate(c, sealed["pick_id"]), "open_units": _open_units(c),
+               "max_open_units": settings.max_open_units, "sealed": True,
+               "preregistered_ok": (prereg or {}).get("SH-WEATHER-FCST", {}).get("frozen", False)}
+        gates = evaluate_gates(ctx)
+        for gr in gates:
+            c.execute("INSERT INTO gate_results(pick_id,run_id,ts_epoch,gate_id,passed,detail,value) VALUES(?,?,?,?,?,?,?)",
+                      (sealed["pick_id"], run_id, time.time(), gr.gate_id, 1 if gr.passed else 0, gr.detail, gr.value))
+        c.commit()
+        allow, frac, why = gates_allow_trade(gates, settings.min_gate_pass_fraction)
+        rec = {"pick_id": sealed["pick_id"], "series": series, "ticker": best["ticker"], "edge": round(best["edge"],4), "gates_passed": sum(g.passed for g in gates), "allow": allow, "why": why}
+        if allow and units > 0:
+            tr = _execute(c, client, pick, sealed, settings, place_demo,
+                          f"WX forecast={fc['forecast_high_f']}F bucket={best['spec']} model={best['p_model']:.3f} market={best['market_p']:.3f} edge={best['edge']:.3f} gates {why}")
+            rec["trade"] = tr
+        out["series"][series]["sealed_pick"] = rec; out["sealed_picks"].append(rec)
+    return out
 
 # ---------- main cycle ----------
 def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = None) -> dict:
@@ -466,6 +540,10 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
             rec["reason_no_trade"] = f"Rejected/not placed: {why}. units={units}. This rejection is logged for false-reject analysis."
     # player props 9-of-10 + parlays
     summary["props"] = _props_and_parlays(c, settings, run_id, client, place_demo, bt, prereg=prereg)
+    try:
+        summary["weather_cycle"] = _weather_cycle(c, settings, run_id, client, place_demo, prereg)
+    except Exception as e:
+        summary["errors"].append(f"weather cycle: {e}")
     # weather (best effort)
     try:
         from .weather import record_forecasts
@@ -484,7 +562,7 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
         summary["exit_review"] = review_exits(c)
     except Exception as e:
         summary["errors"].append(f"closing/exit review: {e}")
-    summary["settlement"] = settle_trades(c)
+    summary["settlement"] = settle_trades(c, client)
     summary["ledger_verify"] = verify_chain(c)
     summary["finished_epoch"] = time.time()
     c.execute("UPDATE runs SET meta=? WHERE run_id=?", (jdump({k:v for k,v in summary.items() if k not in ('picks','trades')}), run_id)); c.commit()
