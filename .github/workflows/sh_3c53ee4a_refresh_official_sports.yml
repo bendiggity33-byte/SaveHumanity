@@ -39,7 +39,10 @@ jobs:
         # nba-refresh exits 5 on FAIL verdict by design; keep the step green
         # but print diagnostics (turn-13: commit-back lost two runs silently).
         run: |
-          python -m savehumanity nba-refresh; echo "nba-refresh exit=$?"
+          set +e
+          python -m savehumanity nba-refresh
+          echo "nba-refresh exit=$?"
+          set -e
           ls -la data/official/ 2>/dev/null | head -20
           head -c 800 data/official/refresh_verdict.json 2>/dev/null; echo
       - name: Probe NBA/other-league endpoints (F4 evidence, turn-13)
