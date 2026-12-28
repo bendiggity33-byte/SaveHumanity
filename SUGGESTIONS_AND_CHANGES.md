@@ -53,3 +53,10 @@ recorded here. Nothing enters the gate policy on vibes.
 | S23 | Reconcile DB/demo book vs ledger book and settle/exit the 7 past-date resting trades from verified finals (P0) | Report Q1; resting statuses persist in DB snapshot while games Dec 26–27 are decided | **Queued — needs demo order-status read + ESPN/NBA finals join (Actions egress)** |
 | S24 | Decide AGREEMENT-as-hard-gate vs Low-tier mitigation in a pre-registered v3 (all 10 current DB trades failed AGREEMENT) | Entry disagreement 0.167–0.522 on every BET | **Queued — pre-registration required, do not edit frozen specs** |
 | S25 | Exclude series-initialization ticks (from_price=$0.00) from ≥$0.10 jump detection/news attribution | Top jumps in price_moves are 0.00→0.995 artifacts with NO_NEWS_FOUND | **Queued — price_tracker owner** |
+## Session arena/a2c5714d-savehumanity (2026-12-28) — suggestions implemented / queued
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S26 | Wire finals-feed settlement bridge into canonical cycle (apply step after verified-finals ingest; settles trade 10 CLE@BOS automatically when its final posts) | `savehumanity/settlement_bridge__sh_a2c5714d.py` (dry-run default, `--apply` opt-in); copy-apply settled 7 trades +$4.60, ledger ok | **Implemented as isolated module + tests; canonical wiring queued to integration owner (#88/#182)** |
+| S27 | Refine THESIS_INVALIDATED exit: price rising *through* model prob while backed side wins forfeited $3.00 on trade 2; require adverse-confirmation (price direction + EV) or time-based grace before thesis exit | Report §1a; exit counterfactuals on 9 resolvable trades | **Queued — exits owner; pre-register variant before adopting** |
+| S28 | Resolution-relative tick sampling (seconds-to-tip/final brackets) replacing exchange-close buckets; keep ≥$0.10 jump detection but exclude $0.00-init artifacts (S25) | Report §5 (median \|Δmid\| 0.5¢ >7d → 4¢ <1h; only 79 ticks <1h-to-close) | **Queued — collector owner** |
+| S29 | Empty-book market_prob guard: never store 0.0/1.0 market_prob from missing books (signal 81) | L24 | **Queued — pipeline owner** |

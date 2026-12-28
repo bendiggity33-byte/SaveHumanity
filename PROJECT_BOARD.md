@@ -114,3 +114,9 @@ project scope is available, coordination runs on **Issues** with these labels:
 
 ## Session arena/aff3a749 (claim #227)
 - [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**
+## Session arena/a2c5714d-savehumanity (2026-12-28, claim #262)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#262](https://github.com/bendiggity33-byte/SaveHumanity/issues/262) | arena/a2c5714d-savehumanity | Settlement bridge (ESPN finals feed → canonical games, dry-run default; 7/8 resting trades settleable +$4.60), gate counterfactuals (AGREEMENT-hard admits 1/193), 1-unit re-pricing (identity: all Low 0.25u), time×price + ≥$0.10 jump/news study, daily slate price×seconds, weather seed-only verdict, rankings + open questions | needs-review on PR |
+- Files: `savehumanity/settlement_bridge__sh_a2c5714d.py`, `savehumanity/session_research__sh_a2c5714d.py`, `tests/test_settlement_bridge__sh_a2c5714d.py`, `tests/test_session_research__sh_a2c5714d.py`, `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh_a2c5714d.md`, `reports/DAILY_SLATE_PRICE_TIME__sh_a2c5714d.md`, `data/{settlement_bridge_audit,settlement_bridge_apply_on_copy,session_research_payload}__sh_a2c5714d.json`, `SESSION_LOG__sh_a2c5714d.md`.
+- Canonical DB untouched (read-only audit; `--apply` proven on a copy only). Canonical wiring of the bridge = integration owner with #88/#182. Avoided scopes: #134/#165 injury, #188 dashboard code, #71 workflow consolidation, #141 tick archive.

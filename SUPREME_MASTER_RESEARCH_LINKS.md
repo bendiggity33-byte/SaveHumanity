@@ -1303,3 +1303,11 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 
 ## Session arena/aff3a749 addition (2026-12-28)
 Canonical #108–#111 residual completion (claim [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227), takeover of stale #123): log [`SESSION_LOG__shaff3a749.md`](./SESSION_LOG__shaff3a749.md) · tests [`tests/test_defects108_111__shaff3a749.py`](./tests/test_defects108_111__shaff3a749.py)
+## Session arena/a2c5714d addition (2026-12-28)
+Settlement bridge + session research (claim [#262](https://github.com/bendiggity33-byte/SaveHumanity/issues/262)):
+- Code: [`savehumanity/settlement_bridge__sh_a2c5714d.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/a2c5714d-savehumanity/savehumanity/settlement_bridge__sh_a2c5714d.py) — fail-closed ESPN-finals → canonical-games bridge (dry-run default; `--apply` delegates to canonical settler).
+- Code: [`savehumanity/session_research__sh_a2c5714d.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/a2c5714d-savehumanity/savehumanity/session_research__sh_a2c5714d.py) — read-only gate counterfactuals, 1-unit re-pricing, time×price, slate, weather, calibration.
+- Report: [`reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh_a2c5714d.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/a2c5714d-savehumanity/reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh_a2c5714d.md) — every trade ranked with reasoning, gate tables, rankings, open questions.
+- Slate: [`reports/DAILY_SLATE_PRICE_TIME__sh_a2c5714d.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/a2c5714d-savehumanity/reports/DAILY_SLATE_PRICE_TIME__sh_a2c5714d.md) — full-game + props, price USD × seconds-to-close at 2026-12-28T05:53:56Z snapshot.
+- Data: `data/settlement_bridge_audit__sh_a2c5714d.json`, `data/settlement_bridge_apply_on_copy__sh_a2c5714d.json`, `data/session_research_payload__sh_a2c5714d.json`.
+- Tests: `tests/test_settlement_bridge__sh_a2c5714d.py`, `tests/test_session_research__sh_a2c5714d.py`.

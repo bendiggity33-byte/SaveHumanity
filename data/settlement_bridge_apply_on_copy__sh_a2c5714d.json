@@ -1,0 +1,200 @@
+{
+  "games_updated": [
+    {
+      "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
+      "feed_game_id": "401910203",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC27PORDET",
+      "feed_game_id": "401910201",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+      "feed_game_id": "401910206",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+      "feed_game_id": "401910205",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+      "feed_game_id": "401910197",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+      "feed_game_id": "401910193",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+      "feed_game_id": "401910194",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC27MILORL",
+      "feed_game_id": "401910199",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
+      "feed_game_id": "401910195",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+      "feed_game_id": "401910188",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+      "feed_game_id": "401910191",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+      "feed_game_id": "401910192",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC25PHILAL",
+      "feed_game_id": "401909099",
+      "periods_away": 4,
+      "periods_home": 4
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
+      "feed_game_id": "401909100",
+      "periods_away": 4,
+      "periods_home": 4
+    }
+  ],
+  "games_skipped": [
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "MK-KXNBAGAME-26DEC29LACIND",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "SEED-NBA-20261223-AUR-BAY",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "SEED-NBA-20261224-CAP-DES",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "SEED-NBA-20261226-AUR-EMP",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "SEED-NFL-20261227-MTN-SUM",
+      "reason": "awaiting_final"
+    },
+    {
+      "game_id": "SEED-NCAA-20261228-GLK-PAC",
+      "reason": "awaiting_final"
+    }
+  ],
+  "settled": [
+    {
+      "trade_id": 3,
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "outcome": "loss",
+      "pnl_usd": -2.16
+    },
+    {
+      "trade_id": 4,
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "outcome": "loss",
+      "pnl_usd": -2.5
+    },
+    {
+      "trade_id": 5,
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "outcome": "win",
+      "pnl_usd": 3.78
+    },
+    {
+      "trade_id": 6,
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "outcome": "loss",
+      "pnl_usd": -2.32
+    },
+    {
+      "trade_id": 7,
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "outcome": "win",
+      "pnl_usd": 4.55
+    },
+    {
+      "trade_id": 8,
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "outcome": "loss",
+      "pnl_usd": -2.43
+    },
+    {
+      "trade_id": 9,
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "outcome": "win",
+      "pnl_usd": 5.68
+    }
+  ],
+  "finals_valid": 74,
+  "finals_rejected": []
+}

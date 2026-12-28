@@ -1,0 +1,290 @@
+{
+  "finals_feed": {
+    "path": "data/finals/official_finals_feed.csv",
+    "valid": 74,
+    "rejected": []
+  },
+  "canonical_games": {
+    "total": 30,
+    "final_verified": 0
+  },
+  "open_trade_verdicts": [
+    {
+      "trade_id": 3,
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "status": "resting",
+      "contracts": 6,
+      "price_usd": 0.36,
+      "cost_usd": 2.16,
+      "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+      "game_date": "2026-12-26",
+      "away_team": "Phoenix Suns",
+      "home_team": "Dallas Mavericks",
+      "verdict": "settleable_now",
+      "outcome": "loss",
+      "would_be_pnl_usd": -2.16,
+      "feed_game_id": "401910193",
+      "feed_tip_iso": "2026-12-27T01:00Z",
+      "date_delta_days": 1,
+      "feed_score": "Phoenix Suns 109 @ Dallas Mavericks 117",
+      "feed_periods": {
+        "away": [
+          29,
+          26,
+          34,
+          20
+        ],
+        "home": [
+          29,
+          23,
+          32,
+          33
+        ]
+      }
+    },
+    {
+      "trade_id": 4,
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "status": "resting",
+      "contracts": 10,
+      "price_usd": 0.25,
+      "cost_usd": 2.5,
+      "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+      "game_date": "2026-12-26",
+      "away_team": "Memphis Grizzlies",
+      "home_team": "LA Clippers",
+      "verdict": "settleable_now",
+      "outcome": "loss",
+      "would_be_pnl_usd": -2.5,
+      "feed_game_id": "401910194",
+      "feed_tip_iso": "2026-12-27T03:30Z",
+      "date_delta_days": 1,
+      "feed_score": "Memphis Grizzlies 122 @ LA Clippers 100",
+      "feed_periods": {
+        "away": [
+          32,
+          36,
+          31,
+          23
+        ],
+        "home": [
+          19,
+          28,
+          31,
+          22
+        ]
+      }
+    },
+    {
+      "trade_id": 5,
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "status": "resting",
+      "contracts": 6,
+      "price_usd": 0.37,
+      "cost_usd": 2.22,
+      "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+      "game_date": "2026-12-26",
+      "away_team": "Charlotte Hornets",
+      "home_team": "Atlanta Hawks",
+      "verdict": "settleable_now",
+      "outcome": "win",
+      "would_be_pnl_usd": 3.78,
+      "feed_game_id": "401910188",
+      "feed_tip_iso": "2026-12-26T20:30Z",
+      "date_delta_days": 0,
+      "feed_score": "Charlotte Hornets 111 @ Atlanta Hawks 107",
+      "feed_periods": {
+        "away": [
+          36,
+          26,
+          30,
+          19
+        ],
+        "home": [
+          37,
+          29,
+          23,
+          18
+        ]
+      }
+    },
+    {
+      "trade_id": 6,
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "status": "resting",
+      "contracts": 8,
+      "price_usd": 0.29,
+      "cost_usd": 2.32,
+      "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+      "game_date": "2026-12-27",
+      "away_team": "Philadelphia 76ers",
+      "home_team": "LA Clippers",
+      "verdict": "settleable_now",
+      "outcome": "loss",
+      "would_be_pnl_usd": -2.32,
+      "feed_game_id": "401910205",
+      "feed_tip_iso": "2026-12-28T02:00Z",
+      "date_delta_days": 1,
+      "feed_score": "Philadelphia 76ers 119 @ LA Clippers 117",
+      "feed_periods": {
+        "away": [
+          34,
+          27,
+          28,
+          30
+        ],
+        "home": [
+          30,
+          28,
+          27,
+          32
+        ]
+      }
+    },
+    {
+      "trade_id": 7,
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "status": "resting",
+      "contracts": 7,
+      "price_usd": 0.35,
+      "cost_usd": 2.45,
+      "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+      "game_date": "2026-12-27",
+      "away_team": "Charlotte Hornets",
+      "home_team": "Miami Heat",
+      "verdict": "settleable_now",
+      "outcome": "win",
+      "would_be_pnl_usd": 4.55,
+      "feed_game_id": "401910197",
+      "feed_tip_iso": "2026-12-27T23:00Z",
+      "date_delta_days": 0,
+      "feed_score": "Charlotte Hornets 129 @ Miami Heat 123",
+      "feed_periods": {
+        "away": [
+          27,
+          37,
+          38,
+          27
+        ],
+        "home": [
+          38,
+          30,
+          19,
+          36
+        ]
+      }
+    },
+    {
+      "trade_id": 8,
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "status": "resting",
+      "contracts": 9,
+      "price_usd": 0.27,
+      "cost_usd": 2.43,
+      "game_id": "MK-KXNBAGAME-26DEC27MILORL",
+      "game_date": "2026-12-27",
+      "away_team": "Milwaukee Bucks",
+      "home_team": "Orlando Magic",
+      "verdict": "settleable_now",
+      "outcome": "loss",
+      "would_be_pnl_usd": -2.43,
+      "feed_game_id": "401910199",
+      "feed_tip_iso": "2026-12-27T23:00Z",
+      "date_delta_days": 0,
+      "feed_score": "Milwaukee Bucks 92 @ Orlando Magic 113",
+      "feed_periods": {
+        "away": [
+          24,
+          23,
+          19,
+          26
+        ],
+        "home": [
+          31,
+          23,
+          34,
+          25
+        ]
+      }
+    },
+    {
+      "trade_id": 9,
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "status": "resting",
+      "contracts": 8,
+      "price_usd": 0.29,
+      "cost_usd": 2.32,
+      "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
+      "game_date": "2026-12-27",
+      "away_team": "Oklahoma City Thunder",
+      "home_team": "Houston Rockets",
+      "verdict": "settleable_now",
+      "outcome": "win",
+      "would_be_pnl_usd": 5.68,
+      "feed_game_id": "401910195",
+      "feed_tip_iso": "2026-12-27T20:30Z",
+      "date_delta_days": 0,
+      "feed_score": "Oklahoma City Thunder 119 @ Houston Rockets 102",
+      "feed_periods": {
+        "away": [
+          31,
+          25,
+          32,
+          31
+        ],
+        "home": [
+          27,
+          33,
+          19,
+          23
+        ]
+      }
+    },
+    {
+      "trade_id": 10,
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "status": "resting",
+      "contracts": 11,
+      "price_usd": 0.21,
+      "cost_usd": 2.31,
+      "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+      "game_date": "2026-12-28",
+      "away_team": "Cleveland Cavaliers",
+      "home_team": "Boston Celtics",
+      "verdict": "awaiting_final",
+      "reason": "no verified feed final for this pair within +/-1 day"
+    }
+  ],
+  "closed_trade_crosscheck": [
+    {
+      "trade_id": 1,
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "booked_pnl_usd": -1.25,
+      "exit_reason": "HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5]",
+      "final_check": "matched",
+      "feed_game_id": "401909099",
+      "feed_score": "Philadelphia 76ers 126 @ Los Angeles Lakers 104",
+      "hold_to_final_pnl_usd": -2.5,
+      "note": "hold-to-final counterfactual vs exit-booked PnL"
+    },
+    {
+      "trade_id": 2,
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "booked_pnl_usd": 0.66,
+      "exit_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$-0.032) [exit_coid=sh-fc11038f9d4eb4f23c7768b1]",
+      "final_check": "matched",
+      "feed_game_id": "401909100",
+      "feed_score": "Oklahoma City Thunder 114 @ Minnesota Timberwolves 107",
+      "hold_to_final_pnl_usd": 3.66,
+      "note": "hold-to-final counterfactual vs exit-booked PnL"
+    }
+  ],
+  "summary": {
+    "open_trades": 8,
+    "settleable_now": 7,
+    "would_be_pnl_usd": 4.6,
+    "cost_at_risk_usd": 16.4,
+    "awaiting_final": 1,
+    "ambiguous": 0
+  }
+}
