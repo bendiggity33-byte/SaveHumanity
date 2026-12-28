@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-_Generated 2026-12-28T05:10:28.636108+00:00 by the autonomous cycle (engine.run_cycle). Data provenance: **SAMPLE bundled snapshot — live official feeds + Kalshi demo prices replace this in GitHub Actions; see limitations log.**. Kalshi DEMO only — no real-money orders._
+_Generated 2026-12-28T06:23:02.492151+00:00 by the autonomous cycle (engine.run_cycle). Data provenance: **Live ingest partially succeeded — see §10 ingest log; un-fetched inputs remain sample-labelled.**. Kalshi DEMO only — no real-money orders._
 
 ## 1. Headline result
 
@@ -38,13 +38,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 64.2h (limit 30.0h) |
+| 1_freshness | False | data age 65.4h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=https://stats.nba.com/stats/leaguedashteamstats (SAMPLE — live Actions re-reads traditional/opponent/advanced pages)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.559 vs price=0.440 -> edge +0.119 (min 0.05) |
 | 4_estimator_agreement | False | |pA-pB|=0.157 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.80 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.051 (tol 0.15); blend=0.610 anchored=0.559 |
-| 7_injury_certainty | False | max key-player minutes impact=0.40 (cap 0.25); injury report revised 65.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.40 (cap 0.25); injury report revised 66.9h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | False | 3rd game in 4 days on one side; travel 4176km > 2500km |
 | 10_risk_liquidity | True | spread=2.0c backed-side price=0.44 no duplicate |
@@ -61,13 +61,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 64.2h (limit 30.0h) |
+| 1_freshness | False | data age 65.4h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=https://stats.nba.com/stats/leaguedashteamstats (SAMPLE)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.586 vs price=0.530 -> edge +0.056 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.074 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | away luck z=+0.18 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.024 (tol 0.15); blend=0.390 anchored=0.414 |
-| 7_injury_certainty | False | max key-player minutes impact=1.00 (cap 0.25); injury report revised 65.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=1.00 (cap 0.25); injury report revised 66.9h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=3d away=2d; max travel 1521km |
 | 10_risk_liquidity | False | duplicate open position on KXNBGAME-26DEC25GSWDEN-GSW — order blocked |
@@ -84,13 +84,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 64.2h (limit 30.0h) |
+| 1_freshness | False | data age 65.4h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=https://stats.nba.com/stats/leaguedashteamstats (SAMPLE)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | False | backed-side anchored p=0.557 vs price=0.520 -> edge +0.037 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.020 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=-0.07 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.016 (tol 0.15); blend=0.573 anchored=0.557 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 65.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 66.9h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=3d away=2d; max travel 1760km |
 | 10_risk_liquidity | False | duplicate open position on KXNBGAME-26DEC25NYKMIA-NYK — order blocked |
@@ -106,13 +106,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 64.2h (limit 30.0h) |
+| 1_freshness | False | data age 65.4h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official NFL schedule/stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.447 vs price=0.390 -> edge +0.057 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.035 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.27 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.024 (tol 0.15); blend=0.529 anchored=0.553 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 65.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 66.9h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=3d away=3d; max travel 1380km |
 | 10_risk_liquidity | False | duplicate open position on KXNFLGAME-26DEC25KCBUF-KC — order blocked |
@@ -128,13 +128,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 64.2h (limit 30.0h) |
+| 1_freshness | False | data age 65.4h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official school/conference stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.410 vs price=0.340 -> edge +0.070 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.028 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.48 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.030 (tol 0.15); blend=0.560 anchored=0.590 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 65.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 66.9h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=2d away=1d; max travel 866km |
 | 10_risk_liquidity | False | duplicate open position on KXNCAAMBGAME-DUKEUCONN-DUKE — order blocked |
@@ -150,13 +150,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 64.2h (limit 30.0h) |
+| 1_freshness | False | data age 65.4h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official school/conference stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.335 vs price=0.260 -> edge +0.075 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.031 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.99 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.032 (tol 0.15); blend=0.632 anchored=0.665 |
-| 7_injury_certainty | False | max key-player minutes impact=0.75 (cap 0.25); injury report revised 65.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.75 (cap 0.25); injury report revised 66.9h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=2d away=1d; max travel 1254km |
 | 10_risk_liquidity | False | duplicate open position on KXNCAAWBGAME-SCIOWA-SC — order blocked |
@@ -172,13 +172,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 64.2h (limit 30.0h) |
+| 1_freshness | False | data age 65.4h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official NCAA/conference stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | False | backed-side anchored p=0.451 vs price=0.430 -> edge +0.021 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.047 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.52 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.009 (tol 0.15); blend=0.540 anchored=0.549 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 65.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 66.9h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=5d away=4d; max travel 673km |
 | 10_risk_liquidity | False | duplicate open position on KXNCAAGAME-26DEC25UGAOSU-UGA — order blocked |
@@ -197,26 +197,26 @@ _No open position has moved >=10c for/against since entry in the tracked series.
 
 | player | team | line | status | adj_mean | p_over_analytic | p_over_MC | cleared_last_10 |
 |---|---|---|---|---|---|---|---|
-| L. James (SAMPLE) | Los Angeles Lakers | 24.5 | active | 25.8 | 0.5844 | 0.5327 | 9 |
-| A. Davis (SAMPLE) | Los Angeles Lakers | 23.5 | active | 24.6 | 0.5807 | 0.5293 | 8 |
-| A. Reaves (SAMPLE) | Los Angeles Lakers | 18.5 | questionable | 13.91 | 0.1389 | 0.1759 | 7 |
-| J. Tatum (SAMPLE) | Boston Celtics | 26.5 | active | 27.03 | 0.5355 | 0.4789 | 8 |
-| J. Brown (SAMPLE) | Boston Celtics | 22.5 | active | 23.38 | 0.5681 | 0.5115 | 7 |
-| S. Curry (SAMPLE) | Golden State Warriors | 26.5 | active | 27.65 | 0.5713 | 0.5174 | 8 |
-| A. Wiggins (SAMPLE) | Golden State Warriors | 16.5 | out | 7.0 | 0.0088 | 0.0278 | 8 |
-| N. Jokic (SAMPLE) | Denver Nuggets | 27.5 | active | 28.55 | 0.5535 | 0.5112 | 9 |
-| J. Murray (SAMPLE) | Denver Nuggets | 20.5 | active | 21.3 | 0.5611 | 0.5172 | 8 |
-| J. Brunson (SAMPLE) | New York Knicks | 25.5 | active | 26.0 | 0.5362 | 0.4776 | 8 |
-| K. Towns (SAMPLE) | New York Knicks | 22.5 | active | 23.67 | 0.5776 | 0.5304 | 8 |
-| T. Herro (SAMPLE) | Miami Heat | 21.5 | active | 22.47 | 0.573 | 0.5263 | 8 |
-| B. Adebayo (SAMPLE) | Miami Heat | 18.5 | active | 19.02 | 0.5427 | 0.4937 | 7 |
-| P. Mahomes passing yards (SAMPLE) | Kansas City Chiefs | 249.5 | active | 259.75 | 0.5964 | 0.485 | 9 |
-| J. Allen passing yards (SAMPLE) | Buffalo Bills | 259.5 | active | 271.0 | 0.5947 | 0.4971 | 9 |
-| C. Flagg-style FR (SAMPLE) | Duke Blue Devils | 18.5 | active | 19.35 | 0.5766 | 0.5248 | 9 |
-| Huskies lead G (SAMPLE) | UConn Huskies | 17.5 | active | 18.17 | 0.5654 | 0.523 | 8 |
-| Gamecocks F (SAMPLE) | South Carolina Gamecocks | 16.5 | active | 17.67 | 0.6155 | 0.5731 | 10 |
-| Hawkeyes G (SAMPLE) | Iowa Hawkeyes | 20.5 | doubtful | 10.58 | 0.0065 | 0.0292 | 9 |
-| Bulldogs QB passing yards (SAMPLE) | Georgia Bulldogs | 259.5 | active | 270.75 | 0.5873 | 0.4892 | 9 |
+| L. James (SAMPLE) | Los Angeles Lakers | 24.5 | active | 25.8 | 0.5844 | 0.5323 | 9 |
+| A. Davis (SAMPLE) | Los Angeles Lakers | 23.5 | active | 24.6 | 0.5807 | 0.5289 | 8 |
+| A. Reaves (SAMPLE) | Los Angeles Lakers | 18.5 | questionable | 13.91 | 0.1389 | 0.1777 | 7 |
+| J. Tatum (SAMPLE) | Boston Celtics | 26.5 | active | 27.03 | 0.5355 | 0.4832 | 8 |
+| J. Brown (SAMPLE) | Boston Celtics | 22.5 | active | 23.38 | 0.5681 | 0.5102 | 7 |
+| S. Curry (SAMPLE) | Golden State Warriors | 26.5 | active | 27.65 | 0.5713 | 0.5198 | 8 |
+| A. Wiggins (SAMPLE) | Golden State Warriors | 16.5 | out | 7.0 | 0.0088 | 0.0285 | 8 |
+| N. Jokic (SAMPLE) | Denver Nuggets | 27.5 | active | 28.55 | 0.5535 | 0.506 | 9 |
+| J. Murray (SAMPLE) | Denver Nuggets | 20.5 | active | 21.3 | 0.5611 | 0.5095 | 8 |
+| J. Brunson (SAMPLE) | New York Knicks | 25.5 | active | 26.0 | 0.5362 | 0.4834 | 8 |
+| K. Towns (SAMPLE) | New York Knicks | 22.5 | active | 23.67 | 0.5776 | 0.5292 | 8 |
+| T. Herro (SAMPLE) | Miami Heat | 21.5 | active | 22.47 | 0.573 | 0.523 | 8 |
+| B. Adebayo (SAMPLE) | Miami Heat | 18.5 | active | 19.02 | 0.5427 | 0.4955 | 7 |
+| P. Mahomes passing yards (SAMPLE) | Kansas City Chiefs | 249.5 | active | 259.75 | 0.5964 | 0.4924 | 9 |
+| J. Allen passing yards (SAMPLE) | Buffalo Bills | 259.5 | active | 271.0 | 0.5947 | 0.4911 | 9 |
+| C. Flagg-style FR (SAMPLE) | Duke Blue Devils | 18.5 | active | 19.35 | 0.5766 | 0.5253 | 9 |
+| Huskies lead G (SAMPLE) | UConn Huskies | 17.5 | active | 18.17 | 0.5654 | 0.5133 | 8 |
+| Gamecocks F (SAMPLE) | South Carolina Gamecocks | 16.5 | active | 17.67 | 0.6155 | 0.555 | 10 |
+| Hawkeyes G (SAMPLE) | Iowa Hawkeyes | 20.5 | doubtful | 10.58 | 0.0065 | 0.0304 | 9 |
+| Bulldogs QB passing yards (SAMPLE) | Georgia Bulldogs | 259.5 | active | 270.75 | 0.5873 | 0.4941 | 9 |
 | Buckeyes QB passing yards (SAMPLE) | Ohio State Buckeyes | 251.5 | active | 264.0 | 0.6049 | 0.5048 | 9 |
 
 **Prop signal ranking (model P(over), descending; sample props carry no market prices so no edge column):**
@@ -263,14 +263,148 @@ Revision-lag backtest (mean model-edge still available after the lag):
 | ticker | obs | span_sec | first_c | last_c | min_c | max_c |
 |---|---|---|---|---|---|---|
 | KXBTCD-26DEC25 | 4 | 14400 | 40 | 33 | 29 | 41 |
+| KXBTCMAXH-BTC-26DEC2801-4830000 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2801-4840000 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2801-4850000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2801-4860000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2801-4870000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2801-4880000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2801-4890000 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2801-4900000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4750000 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4760000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4770000 | 112 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4780000 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4790000 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4800000 | 113 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4810000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXBTCMINH-BTC-26DEC2801-4820000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXDEMOFUTHOURLY-26DEC28H06-UP | 29 | 116 | 55.00000000000001 | 55.00000000000001 | 55.00000000000001 | 55.00000000000001 |
+| KXDEMOFUTHOURLY-26DEC28H07-UP | 20 | 115 | 62.0 | 62.0 | 62.0 | 62.0 |
+| KXETHMAXH-ETH-26DEC2801-155700 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMAXH-ETH-26DEC2801-156000 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMAXH-ETH-26DEC2801-156300 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMAXH-ETH-26DEC2801-156600 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMAXH-ETH-26DEC2801-156900 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMAXH-ETH-26DEC2801-157200 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMAXH-ETH-26DEC2801-157500 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMAXH-ETH-26DEC2801-157800 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-153300 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-153600 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-153900 | 111 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-154200 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-154500 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-154800 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-155100 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXETHMINH-ETH-26DEC2801-155400 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXNBASPREAD-26DEC28GSWPHX-PHX16 | 2 | 1 | 31.0 | 31.0 | 31.0 | 31.0 |
 | KXNBGAME-26DEC25LALBOS-LAL | 5 | 14400 | 54 | 71 | 54 | 71 |
+| KXQUICKSETTLE-28DEC26H0120-2 | 12 | 106 | 70.0 | 70.0 | 70.0 | 70.0 |
+| KXSOLMINH-SOL-26DEC2801-5895 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXSOLMINH-SOL-26DEC2801-5910 | 111 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.2600 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.2800 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.3000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.3200 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.3400 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.3600 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.3800 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.4000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDPHPAH-26DEC280700-64.4200 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.2988 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.2990 | 111 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.2992 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.2994 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.2996 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.2998 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3000 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3002 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3004 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3006 | 120 | 119 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3008 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3010 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3012 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3014 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3016 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3018 | 112 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3020 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3022 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3024 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDSGDAH-26DEC280700-1.3026 | 119 | 118 | 0.0 | 0.0 | 0.0 | 0.0 |
+| KXUSDZAR15M-26DEC280130-30 | 1 | 0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
 Time–price relationship by ticker (drift / microstructure / realised vol):
 
 | ticker | group | span_h | corr(price,time) | lag1_autocorr | vol_c/sqrt(h) | structure |
 |---|---|---|---|---|---|---|
 | KXBTCD-26DEC25 | KXBTCD | 4.0 | -0.655 | None | 7.365 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4830000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4840000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4850000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4860000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4870000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4880000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4890000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMAXH-BTC-26DEC2801-4900000 | KXBTCMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4750000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4760000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4770000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4780000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4790000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4800000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4810000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXBTCMINH-BTC-26DEC2801-4820000 | KXBTCMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXDEMOFUTHOURLY-26DEC28H06-UP | KXDEMOFUTHOURLY | 0.032 | None | None | 0.0 | random-walk-like |
+| KXDEMOFUTHOURLY-26DEC28H07-UP | KXDEMOFUTHOURLY | 0.032 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-155700 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-156000 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-156300 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-156600 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-156900 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-157200 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-157500 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMAXH-ETH-26DEC2801-157800 | KXETHMAXH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-153300 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-153600 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-153900 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-154200 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-154500 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-154800 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-155100 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXETHMINH-ETH-26DEC2801-155400 | KXETHMINH | 0.033 | None | None | 0.0 | random-walk-like |
 | KXNBGAME-26DEC25LALBOS-LAL | KXNBGAME | 4.0 | 0.923 | -0.798 | 6.131 | drift |
+| KXQUICKSETTLE-28DEC26H0120-2 | KXQUICKSETTLE | 0.029 | None | None | 0.0 | random-walk-like |
+| KXSOLMINH-SOL-26DEC2801-5895 | KXSOLMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXSOLMINH-SOL-26DEC2801-5910 | KXSOLMINH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.2600 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.2800 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.3000 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.3200 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.3400 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.3600 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.3800 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.4000 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDPHPAH-26DEC280700-64.4200 | KXUSDPHPAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.2988 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.2990 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.2992 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.2994 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.2996 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.2998 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3000 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3002 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3004 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3006 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3008 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3010 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3012 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3014 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3016 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3018 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3020 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3022 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3024 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
+| KXUSDSGDAH-26DEC280700-1.3026 | KXUSDSGDAH | 0.033 | None | None | 0.0 | random-walk-like |
 
 - **KXNBGAME-26DEC25LALBOS-LAL 55c -> 67c (+12c)** between epoch 1766672400 and 1766676000. Candidate-cause search: https://news.google.com/search?q=KXNBGAME-26DEC25LALBOS-LAL%202025-12-25%20news (open, verify timestamp, then cite — currently UNVERIFIED).
 - **KXBTCD-26DEC25 41c -> 29c (-12c)** between epoch 1766672400 and 1766676000. Candidate-cause search: https://news.google.com/search?q=KXBTCD-26DEC25%202025-12-25%20news (open, verify timestamp, then cite — currently UNVERIFIED).
@@ -283,7 +417,12 @@ Time–price relationship by ticker (drift / microstructure / realised vol):
 
 ## 10. Ingest / freshness log
 
-- Live ingest not attempted this run (offline/sample mode).
+- nba_traditional: FAILED — TimeoutError: The read operation timed out (https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Base&PerMode=PerGame)
+- nba_opponent: FAILED — TimeoutError: The read operation timed out (https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Opponent&PerMode=PerGame)
+- nba_advanced: FAILED — TimeoutError: The read operation timed out (https://stats.nba.com/stats/leaguedashteamstats?MeasureType=Advanced&PerMode=PerGame)
+- espn_scoreboard: OK (https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard)
+- nws_alerts: FAILED — HTTPError: HTTP Error 400: Bad Request (https://api.weather.gov/alerts/active?limit=5)
+- Any live source succeeded: True (sandbox restricts egress to github/pypi; GitHub Actions performs live refresh).
 
 ## 11. Questions to answer to significantly increase performance
 

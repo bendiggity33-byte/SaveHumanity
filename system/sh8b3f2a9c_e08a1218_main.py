@@ -50,6 +50,61 @@ def append_jsonl(path: Path, obj: dict):
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(obj, sort_keys=True) + "\n")
 
+
+# --- time-price series bounding (issue #232) -------------------------------
+# GitHub HARD-REJECTS pushes of blobs over 100 MiB, and the ~15-minute
+# collect cycle appends ~3 MB/h to the time-price JSONL. Left unbounded the
+# file breaks every push repo-wide (it reached 95.87 MiB on 2026-12-28,
+# ~4 MiB from the limit; flagged in SUPREME_MASTER_RESEARCH_LINKS_b2def78a).
+# When the file exceeds TIMESERIES_CAP_BYTES it is atomically rewritten
+# keeping the most recent complete lines (up to TIMESERIES_TRIM_TO_BYTES).
+# Older ticks stay recoverable in git history (prior committed versions)
+# and in the one-time gzip archive committed 2026-12-28.
+TIMESERIES_CAP_BYTES = 80 * 1024 * 1024
+TIMESERIES_TRIM_TO_BYTES = 40 * 1024 * 1024
+
+def bound_timeseries(path: Path = None, cap: int = TIMESERIES_CAP_BYTES,
+                     trim_to: int = TIMESERIES_TRIM_TO_BYTES) -> bool:
+    """Keep the time-price JSONL under GitHub's push limit.
+
+    If `path` exceeds `cap` bytes, atomically rewrite it keeping only the
+    most recent complete lines (total <= trim_to bytes; a single oversized
+    line is always kept so the file never becomes empty). Returns True when
+    a trim happened. Never raises on IO problems (the collector must keep
+    running); a failed trim is logged to stdout only.
+    """
+    path = Path(path or TIMESERIES_PATH)
+    try:
+        size = path.stat().st_size
+    except OSError:
+        return False
+    if size <= cap:
+        return False
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as f:
+            lines = f.readlines()
+        keep: list[str] = []
+        total = 0
+        for line in reversed(lines):
+            n = len(line.encode("utf-8", "replace"))
+            if keep and total + n > trim_to:
+                break
+            keep.append(line)
+            total += n
+        keep.reverse()
+        tmp = path.with_name(path.name + ".tmp__bounding")
+        tmp.write_text("".join(keep), encoding="utf-8")
+        tmp.replace(path)
+        print(json.dumps({"bounded_timeseries": str(path),
+                          "before_bytes": size, "after_bytes": total,
+                          "kept_lines": len(keep)}))
+        return True
+    except Exception as e:  # never halt the collector over housekeeping
+        print(json.dumps({"bounded_timeseries": "failed",
+                          "path": str(path),
+                          "error": f"{type(e).__name__}: {e}"}))
+        return False
+
 def load_arenas():
     try:
         d = json.loads(ARENAS.read_text(encoding="utf-8"))
@@ -238,6 +293,7 @@ def run_pipeline(args) -> dict:
         for mv in coll.detect_sharp_moves(tp.get("rows", [])):
             sharp_moves.append({**mv, "ticker": m.get("ticker"),
                                 "news_search_url": coll.news_search_url(f"{m.get('ticker')} {m.get('title','')}")})
+    bound_timeseries()  # issue #232: keep the time-price JSONL under the 100 MiB push limit
     # ---- daily slate report + time-price analytics over stored series ----
     rep.build_daily_slate_report(
         games=data.get("live_games", []) + [u for u in data["upcoming"] if u.get("fixture")],
@@ -349,6 +405,7 @@ def run_live_poll(args) -> dict:
     poll = coll.poll_market_prices(client, limit=100)
     for row in poll["rows"]:
         append_jsonl(TIMESERIES_PATH, row)
+    bound_timeseries()  # issue #232: keep the time-price JSONL under the 100 MiB push limit
     state = coll.load_json_file(TRACKER_STATE_PATH, {})
     state, resolutions = coll.update_tracker_state(state, poll["markets"], coll.now_iso())
     open_tickers = {m.get("ticker") for m in poll["markets"]}
@@ -391,6 +448,7 @@ def run_ws_capture(args) -> dict:
     tickers = [t.strip() for t in (getattr(args, "tickers", "") or "").split(",") if t.strip()]
     res = kws.capture_ws(cfg.kalshi_key_id(), cfg.kalshi_private_key_pem(),
                          seconds=args.seconds, tickers=tickers or None, out_path=TIMESERIES_PATH)
+    bound_timeseries()  # issue #232: keep the time-price JSONL under the 100 MiB push limit
     print(json.dumps(res, indent=2)[:4000])
     return res
 

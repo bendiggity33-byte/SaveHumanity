@@ -50,6 +50,35 @@ def verify_chain(conn) -> dict:
     return {"ok": True, "entries": len(rows), "first_bad_seq": None, "reason": ""}
 
 
+def export_ledger_jsonl(conn, path) -> dict:
+    """Write the hash-chained ledger to an append-only TEXT mirror (#182).
+
+    The canonical GitHub Actions commit step historically rebased a binary
+    SQLite DB over a fast-moving ``main``; binary conflicts made every
+    retry fail and one live cycle's artifacts were lost entirely. The DB
+    stays the working store, but this deterministic text export (one JSON
+    object per ledger seq, in chain order) is committed alongside it: even
+    if the binary DB push fails, the tamper-evident audit trail — every
+    published pick hash before tip and every settlement after — survives
+    in git as diffable text that can be re-imported and re-verified with
+    ``verify_chain`` semantics (hashes recomputed here on export; a broken
+    chain raises instead of exporting a false trail).
+    """
+    from pathlib import Path as _P
+    v = verify_chain(conn)
+    if not v["ok"]:
+        raise ValueError(f"refusing to export broken ledger chain: {v}")
+    rows = conn.execute(
+        "SELECT seq, ts, kind, payload, prev_hash, entry_hash FROM ledger ORDER BY seq ASC"
+    ).fetchall()
+    p = _P(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(dict(r), sort_keys=True) + "\n")
+    return {"path": p.as_posix(), "entries": len(rows), "head_hash": rows[-1]["entry_hash"] if rows else GENESIS}
+
+
 def freeze_preregistration(conn, strategy_id: str, spec: dict) -> dict:
     payload = json.dumps(spec, sort_keys=True, default=str)
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()

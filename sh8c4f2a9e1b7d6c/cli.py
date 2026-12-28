@@ -210,14 +210,64 @@ def cmd_ablate(_args) -> int:
     return 0
 
 
+def _vol24(m: dict) -> float:
+    for key in ("volume_24h_fp", "volume_24h"):
+        try:
+            if m.get(key) not in (None, ""):
+                return float(m[key])
+        except (TypeError, ValueError):
+            continue
+    return 0.0
+
+
+def select_active_tickers(n: int = 50, client=None) -> list:
+    """Top open, non-combo demo markets by 24h volume (public endpoint).
+    Source: https://docs.kalshi.com/api-reference/market/get-markets
+    Falls back to an empty list (caller logs it) if the REST call fails."""
+    try:
+        from .kalshi import KalshiDemoClient
+        client = client or KalshiDemoClient()
+        data = client._request("GET", "/markets?limit=1000&status=open&mve_filter=exclude", signed=False)
+    except Exception:
+        return []
+    ranked = sorted((m for m in data.get("markets", []) if m.get("ticker")), key=_vol24, reverse=True)
+    return [m["ticker"] for m in ranked[:n]]
+
+
 def cmd_ws_track(args) -> int:
-    """Stream Kalshi DEMO ticker/trade messages for --seconds, appending
-    price-time rows. Connection failure is logged and exit-neutral
-    (the workflow cron is the supervisor/retry)."""
-    from .wsfeed import run_ws_loop
-    watchlist = [w.strip() for w in args.tickers.split(",") if w.strip()]
-    result = run_ws_loop(watchlist, args.seconds, PRICE_PATH)
-    print(json.dumps(result, default=str))
+    """Stream Kalshi DEMO ticker messages for --seconds, appending price-time rows.
+
+    Every outcome, including unexpected exceptions raised before streaming
+    starts, is written to state/ws-track-last-run.json and appended to
+    state/ws-track-runs.jsonl, so a failed Actions run is diagnosable from the
+    repo. Exit 0 only when the stream connected (ok=true)."""
+    import traceback
+    from datetime import datetime, timezone
+    started = datetime.now(timezone.utc)
+    watchlist: list = []
+    try:
+        from .wsfeed import run_ws_loop
+        watchlist = [w.strip() for w in args.tickers.split(",") if w.strip()]
+        if not watchlist:
+            # Hard-coded tickers expire (the old default was 2025-12-25 games -> 0 rows).
+            watchlist = select_active_tickers()
+        result = run_ws_loop(watchlist, args.seconds, PRICE_PATH)
+    except Exception as exc:  # never leave the status file stale
+        result = {"ok": False, "rows": 0, "error": f"{type(exc).__name__}: {exc}"[:300],
+                  "traceback_tail": traceback.format_exc()[-900:]}
+    status = {**result, "ts_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "seconds_requested": args.seconds, "watchlist_size": len(watchlist)}
+    try:
+        status_path = PRICE_PATH.parent / "ws-track-last-run.json"
+        status_path.parent.mkdir(parents=True, exist_ok=True)
+        status_path.write_text(json.dumps(status, indent=2, default=str) + "\n")
+        with (PRICE_PATH.parent / "ws-track-runs.jsonl").open("a") as fh:
+            fh.write(json.dumps({k: status.get(k) for k in
+                                 ("ts_utc", "ok", "rows", "error", "ended", "transport",
+                                  "seconds_requested", "watchlist_size")}, default=str) + "\n")
+    except OSError:
+        pass
+    print(json.dumps(status, default=str))
     return 0 if result.get("ok") else 2
 
 
@@ -251,7 +301,7 @@ def main(argv=None) -> int:
     sub.add_parser("ablate").set_defaults(fn=cmd_ablate)
     p = sub.add_parser("ws-track"); p.set_defaults(fn=cmd_ws_track)
     p.add_argument("--seconds", type=int, default=120)
-    p.add_argument("--tickers", default="KXNBGAME-26DEC25LALBOS-LAL,KXNBGAME-26DEC25GSWDEN-GSW,KXNBGAME-26DEC25NYKMIA-NYK")
+    p.add_argument("--tickers", default="")  # empty = auto-select most active open markets
     sub.add_parser("manifest").set_defaults(fn=cmd_manifest)
     args = ap.parse_args(argv)
     return args.fn(args)

@@ -1,12 +1,12 @@
 {
-  "probed_at": 1798350105.28957,
+  "probed_at": 1798437514.2064044,
   "results": {
     "espn_nba_scoreboard": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 182194,
-      "latency_ms": 38,
+      "bytes": 285432,
+      "latency_ms": 361,
       "top_keys": [
         "day",
         "events",
@@ -20,8 +20,8 @@
       "url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 165376,
-      "latency_ms": 49,
+      "bytes": 165310,
+      "latency_ms": 169,
       "top_keys": [
         "abbreviation",
         "children",
@@ -40,8 +40,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 279892,
-      "latency_ms": 40,
+      "bytes": 251125,
+      "latency_ms": 147,
       "top_keys": [
         "events",
         "leagues",
@@ -55,8 +55,8 @@
       "url": "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 165646,
-      "latency_ms": 40,
+      "bytes": 165952,
+      "latency_ms": 220,
       "top_keys": [
         "abbreviation",
         "children",
@@ -76,8 +76,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 46102,
-      "latency_ms": 43,
+      "bytes": 66441,
+      "latency_ms": 146,
       "top_keys": [
         "day",
         "events",
@@ -92,8 +92,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 29592,
-      "latency_ms": 43,
+      "bytes": 49510,
+      "latency_ms": 127,
       "top_keys": [
         "day",
         "events",
@@ -107,8 +107,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 870799,
-      "latency_ms": 92,
+      "bytes": 871260,
+      "latency_ms": 183,
       "top_keys": [
         "events",
         "explainer",
@@ -134,15 +134,15 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 425,
-      "latency_ms": 70,
+      "latency_ms": 117,
       "ok": false
     },
     "espn_nba_injuries": {
       "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 1247498,
-      "latency_ms": 51,
+      "bytes": 1333400,
+      "latency_ms": 191,
       "top_keys": [
         "injuries",
         "season",
@@ -155,8 +155,8 @@
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
-      "bytes": 8785335,
-      "latency_ms": 74,
+      "bytes": 8805000,
+      "latency_ms": 241,
       "top_keys": [
         "injuries",
         "season",
@@ -170,7 +170,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 112,
+      "latency_ms": 176,
       "top_keys": [
         "injuries",
         "season",
@@ -184,7 +184,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 149,
-      "latency_ms": 101,
+      "latency_ms": 243,
       "top_keys": [
         "injuries",
         "season",
@@ -198,7 +198,7 @@
       "status": 200,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 28631,
-      "latency_ms": 68,
+      "latency_ms": 300,
       "top_keys": [
         "injuries",
         "season",
@@ -212,7 +212,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 88,
+      "latency_ms": 295,
       "top_keys": [
         "code",
         "message"
@@ -224,7 +224,7 @@
       "status": 400,
       "content_type": "application/json;charset=UTF-8",
       "bytes": 55,
-      "latency_ms": 79,
+      "latency_ms": 214,
       "top_keys": [
         "code",
         "message"
@@ -236,7 +236,7 @@
       "status": 200,
       "content_type": "application/geo+json",
       "bytes": 3918,
-      "latency_ms": 50,
+      "latency_ms": 349,
       "top_keys": [
         "@context",
         "geometry",
@@ -250,8 +250,8 @@
       "url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast",
       "status": 200,
       "content_type": "application/geo+json",
-      "bytes": 12877,
-      "latency_ms": 192,
+      "bytes": 13077,
+      "latency_ms": 186,
       "top_keys": [
         "@context",
         "geometry",
@@ -264,8 +264,8 @@
       "url": "https://github.com/nflverse/nfldata/raw/master/data/games.csv",
       "status": 200,
       "content_type": "text/plain; charset=utf-8",
-      "bytes": 2197884,
-      "latency_ms": 207,
+      "bytes": 2197934,
+      "latency_ms": 318,
       "ok": true
     },
     "ncaa_stats": {
@@ -273,7 +273,7 @@
       "status": 403,
       "content_type": "text/html",
       "bytes": 400,
-      "latency_ms": 86,
+      "latency_ms": 208,
       "ok": false
     }
   },
@@ -356,7 +356,6 @@
       "KXPGAFUTURE": 2,
       "KXNEWROLEGS": 2,
       "KXBTCD": 2,
-      "KXGOVRACE": 2,
       "KXALSTATELEG": 2,
       "KXMDSTATELEG": 2,
       "KXELONMARS": 1,
@@ -366,6 +365,7 @@
       "KXMARSVRAIL": 1,
       "KXERUPTSUPER": 1,
       "KXCOLONIZEMARS": 1,
+      "KXMILLENNIUMNEXT": 1,
       "KXMLBCAREERK": 1,
       "KXPERSONPRESMAM": 1,
       "KXNEXTDNCCHAIR": 1,
@@ -493,11 +493,11 @@
           {
             "ticker": "KXNCAAFCOACHLEAVE-26BBEL-020127",
             "yes_sub_title": "Before Feb 1, 2027",
-            "yes_bid_dollars": "0.0000",
-            "yes_ask_dollars": "1.0000",
-            "last_price_dollars": "0.0000",
-            "volume_fp": "0.00",
-            "open_interest_fp": "0.00",
+            "yes_bid_dollars": "0.2300",
+            "yes_ask_dollars": "0.5900",
+            "last_price_dollars": "0.2300",
+            "volume_fp": "4.00",
+            "open_interest_fp": "4.00",
             "status": "active"
           },
           {

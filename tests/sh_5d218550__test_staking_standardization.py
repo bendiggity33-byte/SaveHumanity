@@ -69,10 +69,15 @@ def test_tier_never_exceeds_one_unit():
 def test_analyze_produces_matches_gate_evaluations():
     out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
     records = out["records"]
-    assert len(records) >= 1  # count grows with the live gate log; invariant below
-    # (concurrent robustification, claim #207 — same intent as the pack
-    # owner's fix that landed in parallel)
-    assert {r["league"] for r in records} >= {"NBA", "NFL", "NCAA_FOOTBALL"}
+    # Invariant, not a frozen count: the gate-evaluations artifact is a
+    # live archive (27 when written, 17 after regeneration, growing since).
+    # Every archived event must be analyzed exactly once and the summary
+    # total must agree with the record list.
+    assert len(records) >= 1
+    assert out["summary"]["total"]["n"] == len(records)
+    assert len({r["market_ticker"] for r in records}) == len(records)
+    # league coverage depends on which games are live today (claims #195/#207)
+    assert {r["league"] for r in records} <= {"NBA", "NFL", "NCAA_FOOTBALL", "NCAA_MBB", "NCAA_WBB", "NCAA_WOMENS_BASKETBALL", "NCAA_MENS_BASKETBALL", "NCAA Men's Basketball", "NCAA Women's Basketball"}
     # every record has the standardized tier present
     for r in records:
         assert r["tier"] in {"High", "Medium", "Low", "None"}
@@ -99,7 +104,7 @@ def test_markdown_report_contains_required_sections():
 def test_json_summary_has_summary_and_records():
     out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
     summary = out["summary"]
-    assert summary["total"]["n"] == len(out["records"])
+    assert summary["total"]["n"] == len(out["records"]) >= 1
     assert "cross_tab" in summary
     assert summary["cross_tab"]["TRADE_pos"] + summary["cross_tab"]["TRADE_neg"] + \
         summary["cross_tab"]["NO_TRADE_pos"] + summary["cross_tab"]["NO_TRADE_neg"] == len(out["records"])

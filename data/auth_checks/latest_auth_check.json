@@ -1,8 +1,5 @@
 {
-  "ts_utc": "2026-12-28T05:32:22Z",
-  "secrets_present": "true",
+  "checked_at": "2026-12-28T05:53:43.711019+00:00",
   "authenticated": true,
-  "error": "",
-  "exchange_status_ok": true,
-  "commit_ref": "085b6230dbf1ad97c196b3170f60e3e6ae4546ba"
+  "errors": []
 }

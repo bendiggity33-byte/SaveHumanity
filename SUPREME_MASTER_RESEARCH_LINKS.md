@@ -1269,8 +1269,37 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
 
+---
+
+## Session arena/b43229d2 (2026-12-28, claim #195) — incremental appendix
+
+> Append-only session section (full regeneration owned by integration agent).
+> Branch `arena/b43229d2-savehumanity`.
+
+- Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/195
+- Session report: `reports/SESSION_2026-12-28__shb43229d2__MAXEXEC.md` — https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/b43229d2-savehumanity/reports/SESSION_2026-12-28__shb43229d2__MAXEXEC.md
+- Session log: `SESSION_LOG__shb43229d2.md`
+- Report builder (read-only): `scripts/maxexec_report__shb43229d2.py`; payload `data/shb43229d2__session_payload.json`
+- Dashboard dedup fix (#188): `savehumanity/dashboard.py` (`_latest_per`)
+- Persistence fix (#182): `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml`, `savehumanity/ledger.py::export_ledger_jsonl`
+- Tests: `tests/test_dashboard_dedup_ledger_export__shb43229d2.py`
+
+## Session arena/2b67ba44-savehumanity (2026-12-28, claim #201) — branch resources (verify on branch until PR merge)
+
+| Resource | What it is |
+|----------|------------|
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md) | Session TRADE ANALYSIS & STRATEGY RESEARCH report: every DB/demo trade with entry/exit reasoning + gate results, separate ledger-book settlements, best-trade/event-type rankings, gate repair counterfactual, correlations, price-vs-time slate (USD + seconds), 9-of-10 parlays, weather, injuries banner, ranked open questions, limitations. |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/savehumanity/session_analysis__sh2b67ba44.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/savehumanity/session_analysis__sh2b67ba44.py) | Read-only report generator (stdlib; DB opened mode=ro; two-book separation; stale-resting + decided-market guards). |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_snapshot_2026-12-28__sh2b67ba44.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_snapshot_2026-12-28__sh2b67ba44.json) | Live read-only snapshot 2026-12-28T00:31Z: Kalshi DEMO KXNBAGAME quotes (BKN/NYK, CHA/MIA) + ESPN scoreboard observation via fetch_page, with staleness flags. |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_analysis_2026-12-28__sh2b67ba44__payload.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_analysis_2026-12-28__sh2b67ba44__payload.json) | Machine-readable payload behind the session report. |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/tests/test_session_analysis__sh2b67ba44.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/tests/test_session_analysis__sh2b67ba44.py) | Generator invariant tests (read-only DB hash, PnL/Roi math, 1-unit cap, slate decided-guard). |
+| Claim issue #201 | https://github.com/bendiggity33-byte/SaveHumanity/issues/201 — scoped non-overlapping claim (checked #195/#196/#197). Repaired stale tests: `tests/sh_5d218550__test_staking_standardization.py`, `tests/sh_e7bad6cb__test_deep_analysis.py`, `tests/test_integration_verification__sh4590afe6.py`; coordination task T27 in PROJECT_BOARD.md + data/h04781b50083__coordination_board.json. |
 ## Session arena/6e70c39b additions (2026-12-26/28)
 - Link: [`SESSION_LOG__sh6e70c39b.md`](./SESSION_LOG__sh6e70c39b.md) — DEFECT #188 dashboard dedupe fix (PR #200) + INCIDENT #182 reconciliation verdict.
 - Link: [`reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md`](./reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md) — 4 confirmed unrecorded canonical demo orders from lost run 52013461482; remediation handed to #88/integration.
 - Link: [`data/reconcile_demo__sh6e70c39b.json`](./data/reconcile_demo__sh6e70c39b.json) — v2 evidence (1,143 executed paginated, complete).
 - Link: [`scripts/reconcile_demo_orders__sh6e70c39b.py`](./scripts/reconcile_demo_orders__sh6e70c39b.py) · Dispatch workflow: [`reconcile-demo__sh6e70c39b.yml`](./.github/workflows/reconcile-demo__sh6e70c39b.yml) (read-only) · Tests: [`tests/test_reconcile_demo__sh6e70c39b.py`](./tests/test_reconcile_demo__sh6e70c39b.py), [`tests/test_dashboard_dedupe__sh6e70c39b.py`](./tests/test_dashboard_dedupe__sh6e70c39b.py)
+- Link: [`scripts/reconcile_demo_orders__sh6e70c39b.py`](./scripts/reconcile_demo_orders__sh6e70c39b.py) · Dispatch workflow: [`reconcile-demo__sh6e70c39b.yml`](./.github/workflows/reconcile-demo__sh6e70c39b.yml) (read-only) · Tests: [`tests/test_reconcile_demo__sh6e70c39b.py`](./tests/test_reconcile_demo__sh6e70c39b.py), [`tests/test_dashboard_dedupe__sh6e70c39b.py`](./tests/test_dashboard_dedupe__sh6e70c39b.py)
+
+## Session arena/aff3a749 addition (2026-12-28)
+Canonical #108–#111 residual completion (claim [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227), takeover of stale #123): log [`SESSION_LOG__shaff3a749.md`](./SESSION_LOG__shaff3a749.md) · tests [`tests/test_defects108_111__shaff3a749.py`](./tests/test_defects108_111__shaff3a749.py)

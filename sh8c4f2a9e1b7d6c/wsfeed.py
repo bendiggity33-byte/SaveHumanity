@@ -113,7 +113,7 @@ def build_handshake(client: KalshiDemoClient, host: str, path: str) -> bytes:
     ]
     if client.configured:
         lines += [
-            f"KALSHI-ACCESS-KEY-ID: {client.key_id}",
+            f"KALSHI-ACCESS-KEY: {client.key_id}",
             f"KALSHI-ACCESS-TIMESTAMP: {ts}",
             f"KALSHI-ACCESS-SIGNATURE: {sig}",
         ]
@@ -124,6 +124,20 @@ def subscribe_message(tickers: list[str]) -> bytes:
     msg = {"id": 1, "cmd": "subscribe",
            "params": {"channels": ["ticker", "trade"], "market_tickers": tickers}}
     return json.dumps(msg).encode()
+
+
+def _as_number(v):
+    """float for numbers and numeric strings; None otherwise (bools excluded)."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        try:
+            return float(v)
+        except ValueError:
+            return None
+    return None
 
 
 def rows_from_message(payload: bytes, ts: datetime | None = None) -> list[dict]:
@@ -145,9 +159,12 @@ def rows_from_message(payload: bytes, ts: datetime | None = None) -> list[dict]:
         if not ticker:
             continue
         cents = None
-        for field in ("yes_ask_dollars", "yes_bid_dollars", "last_price_dollars"):
-            if isinstance(m.get(field), (int, float)):
-                cents = m[field] * 100
+        # Kalshi sends dollar fields as fixed-point STRINGS (e.g. "0.4800"); the
+        # old isinstance(int, float) check silently dropped every such frame.
+        for field in ("price_dollars", "yes_bid_dollars", "yes_ask_dollars", "last_price_dollars"):
+            v = _as_number(m.get(field))
+            if v is not None:
+                cents = v * 100
                 break
         if cents is None:
             for field in ("yes_ask", "yes_bid", "last_price", "yes_price"):
@@ -164,11 +181,205 @@ def rows_from_message(payload: bytes, ts: datetime | None = None) -> list[dict]:
     return rows
 
 
+def _ws_signature(client: KalshiDemoClient, path: str, ts: int) -> str:
+    """Sign '{ts}GET{path}' with the private key.
+
+    The seed is extracted by kalshi.load_private_key (arena/ed3217f3): the
+    GitHub secret arrives in escaped/CRLF/base64-DER forms, and naive
+    raw[:32] reads the DER header as the seed -> wrong key -> 401 (the bug
+    that re-broke the WS handshake after 2026-12-28T05:55Z). Signing
+    operation prefers the cryptography library on the correctly-extracted
+    seed; the client's pure-python signer is the fallback."""
+    payload = f"{ts}GET{path}".encode()
+    try:
+        from .kalshi import load_private_key
+        seed = load_private_key(getattr(client, "private_key_b64", "") or "")
+        import base64
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+            Ed25519PrivateKey)
+        return base64.b64encode(
+            Ed25519PrivateKey.from_private_bytes(seed).sign(payload)).decode()
+    except Exception:
+        # unextractable key material or missing cryptography — the client's
+        # own signer (same seed-extraction rules) is the fallback
+        return client._sign("GET", path, ts)
+
+
+def select_watchlist(client: KalshiDemoClient, limit: int = 50) -> list[str]:
+    """Top open non-combo markets by trailing-24h volume (unsigned REST).
+
+    Quiet/settled markets send no ticker frames — a static watchlist of
+    already-settled games collected 0 rows per run forever. Mirrors the
+    proven selection in scripts/hc2c89f791f0__live_ws_tracker.py:
+    status=open (settled markets subscribe silently), mve_filter=exclude,
+    rank by volume_24h (fixed-point string or numeric). Raises on REST
+    failure; the caller falls back to the static default."""
+    markets = client.list_markets(limit=1000, status="open",
+                                  mve_filter="exclude").get("markets", [])
+    def _vol(m: dict) -> float:
+        for key in ("volume_24h_fp", "volume_24h"):
+            try:
+                if m.get(key) not in (None, ""):
+                    return float(m[key])
+            except (TypeError, ValueError):
+                continue
+        return 0.0
+    ranked = sorted((m for m in markets if m.get("ticker")),
+                    key=_vol, reverse=True)
+    return [m["ticker"] for m in ranked[:limit]]
+
+
+def _ws_auth_headers(client: KalshiDemoClient, path: str) -> dict:
+    """Signed handshake headers for the websockets-library transport.
+
+    Same scheme as build_handshake: sign the BARE WS path
+    ('/trade-api/ws/v2') — going through the REST helper would prefix the
+    REST base path and sign '/trade-api/v2/trade-api/ws/v2' -> HTTP 401
+    (the 2026-12-26 scheduled-run failures, regression-tested by
+    tests/test_sh8c_ws_handshake_headers__ed3217f3.py)."""
+    ts = int(time.time() * 1000)
+    headers = {}
+    if client.configured:
+        headers = {
+            "KALSHI-ACCESS-KEY": client.key_id,
+            "KALSHI-ACCESS-TIMESTAMP": str(ts),
+            "KALSHI-ACCESS-SIGNATURE": _ws_signature(client, path, ts),
+        }
+    return headers
+
+
 def run_ws_loop(watchlist: list[str], seconds: int, out_path,
                 client: KalshiDemoClient | None = None) -> dict:
     """Connect to the DEMO WS, subscribe, append price-time rows for
     `seconds` seconds. Any failure is returned (logged), never raised
-    into the caller — cron/workflow retries are the supervisor."""
+    into the caller — cron/workflow retries are the supervisor.
+
+    Transport: prefers the `websockets` library (the PROVEN recipe from
+    scripts/hc2c89f791f0__live_ws_tracker.py, which streams live demo data
+    from the GitHub Actions runner every 15 minutes; the hand-rolled
+    raw-socket handshake below has never completed a connection from the
+    runner — workflow ws-tracker__sh-411b692f6e42df65 had 0 successful
+    runs since creation, even after the official-header fix in PR #237).
+    Falls back to the raw-socket path only when the library is missing."""
+    try:
+        import websockets  # noqa: F401
+    except ImportError:
+        result = _run_raw_socket_loop(watchlist, seconds, out_path, client)
+        result["transport"] = "raw-socket (websockets library unavailable)"
+        return result
+    result = run_ws_loop_websockets(watchlist, seconds, out_path, client)
+    result.setdefault("transport", "websockets")
+    if result.get("ok"):
+        return result
+    # The library path failed (e.g. a transient handshake 401 — observed
+    # 2026-12-28 05:42Z) — fall through to the raw-socket transport, which
+    # streamed 4,060 live rows from the runner on the same day. Only red
+    # if BOTH transports fail.
+    fallback = _run_raw_socket_loop(watchlist, seconds, out_path, client)
+    fallback["transport"] = "raw-socket (fallback after websockets failure)"
+    fallback["websockets_error"] = result.get("error", "")
+    return fallback
+
+
+def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
+                           client: KalshiDemoClient | None = None) -> dict:
+    """Stream via the websockets library with reconnect-until-budget.
+
+    Mirrors the proven tracker recipe: connect with signed headers, send
+    the subscribe frame, read until the time budget; on idle server
+    closes, reconnect with a short backoff instead of ending early. A
+    handshake failure (401 etc.) is returned as ok:false — the caller's
+    state file records it and the workflow stays honest (exit 2)."""
+    import asyncio
+    import websockets
+    from pathlib import Path
+    from .tracker import append_price_row
+
+    client = client or KalshiDemoClient()
+    out_path = Path(out_path)
+    # primary host, then the documented alternate (config.KALSHI_DEMO_WS_ALT)
+    from .config import KALSHI_DEMO_WS, KALSHI_DEMO_WS_ALT
+    urls = [KALSHI_DEMO_WS, KALSHI_DEMO_WS_ALT]
+    deadline = time.time() + max(1, int(seconds))
+    stats = {"rows": 0, "connects": 0, "reconnects": 0, "last_error": "",
+             "url_used": "", "connected": False}
+
+    def _handle(raw) -> int:
+        written = 0
+        payload = raw if isinstance(raw, bytes) else str(raw).encode()
+        for row in rows_from_message(payload):
+            if row["ticker"] in watchlist or not watchlist:
+                append_price_row(out_path, row["ticker"],
+                                 row["price_cents"], row["source"])
+                written += 1
+        return written
+
+    async def _stream_one(url: str) -> None:
+        stats["connects"] += 1
+        stats["url_used"] = url
+        path = urllib.parse.urlparse(url).path or "/trade-api/ws/v2"
+        async with websockets.connect(
+                url, additional_headers=_ws_auth_headers(client, path)) as ws:
+            stats["connected"] = True  # handshake accepted
+            await ws.send(subscribe_message(watchlist))
+            while time.time() < deadline:
+                try:
+                    raw = await asyncio.wait_for(
+                        ws.recv(), timeout=min(30.0, max(1.0, deadline - time.time())))
+                except asyncio.TimeoutError:
+                    continue
+                stats["rows"] += _handle(raw)
+
+    # Transient 401 bursts (observed 05:42Z / 06:01Z, clustering around
+    # rapid re-dispatches, recovering within minutes at 05:55Z): retry
+    # both URLs across 5 rounds with growing backoff before giving up.
+    HANDSHAKE_ROUNDS = 5
+
+    async def _run() -> None:
+        last_handshake_error = None
+        handshake_round = 0
+        while time.time() < deadline:
+            for url in urls:
+                try:
+                    await _stream_one(url)
+                    return  # budget exhausted inside the stream
+                except websockets.ConnectionClosed as exc:
+                    stats["last_error"] = f"ConnectionClosed: {exc}"[:300]
+                    stats["reconnects"] += 1
+                    await asyncio.sleep(2.0)
+                    break  # retry from the primary URL
+                except Exception as exc:  # handshake/401/etc.
+                    last_handshake_error = f"{type(exc).__name__}: {exc}"[:300]
+                    stats["last_error"] = last_handshake_error
+                    continue  # try the alternate URL
+            else:
+                # both URLs refused the handshake this round
+                handshake_round += 1
+                if last_handshake_error and handshake_round < HANDSHAKE_ROUNDS:
+                    await asyncio.sleep(3.0 * handshake_round)
+                    continue  # backoff, then retry both URLs
+                if last_handshake_error:
+                    raise ConnectionError(last_handshake_error)
+                return
+
+    try:
+        asyncio.run(_run())
+        ended = "time_budget" if stats.get("connected") else "never_connected"
+        ok = bool(stats.get("connected"))
+        out = {"ok": ok, "rows": stats["rows"], "ended": ended, **stats}
+        if not ok and stats["last_error"]:
+            out["error"] = stats["last_error"]
+        return out
+    except Exception as exc:
+        return {"ok": False,
+                "error": f"{type(exc).__name__}: {exc}"[:300],
+                "rows": stats["rows"], **stats}
+
+
+def _run_raw_socket_loop(watchlist: list[str], seconds: int, out_path,
+                         client: KalshiDemoClient | None = None) -> dict:
+    """Original raw-socket transport (kept as the no-library fallback and
+    for offline unit tests of the frame codec)."""
     client = client or KalshiDemoClient()
     url = urllib.parse.urlparse(client.ws_url)
     host = url.hostname

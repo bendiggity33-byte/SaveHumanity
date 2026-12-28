@@ -143,3 +143,19 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - **Scheduled-run gaps (platform limit, not fixed):** the 24/7 tracker's last cron run before the check was 00:15 UTC, and other schedules were sparse. GitHub scheduled workflows are best-effort and can be delayed or skipped. Coverage claims must cite run timestamps, not cron cadence.
 - **Storage (flagged, not fixed):** `_save_snapshot` rewrites the full JSON store on every tick. At 7,662 ticks per run that is O(n) per tick, and the committed file is 658 KB (96 markets, 8,909 points). Next step: append-only JSONL, plus a compaction job.
 - **Mid-run reconnect message:** an `unsubscribed` frame appeared on reconnect, and the status file records the last `ConnectionClosed`. Both are logged for review, not treated as failures.
+
+## Session arena/ed3217f3-savehumanity (2026-12-28) — ws-tracker and canonical-test repairs
+
+- **Wrong auth header in the `sh8c4f2a9e1b7d6c` package (fixed):** WebSocket handshake and REST helper sent `KALSHI-ACCESS-KEY-ID`. The official header is `KALSHI-ACCESS-KEY` (https://docs.kalshi.com/getting_started/api_keys). The `ws-tracker` workflow ran this package, so its handshake was refused. Regression test: `tests/test_sh8c_ws_handshake_headers__ed3217f3.py`.
+- **Same string-vs-number bug in the package parser (fixed):** `rows_from_message` only accepted JSON numbers, so Kalshi's string dollar fields (`"0.4800"`) produced zero rows. Now reads numeric strings from `price_dollars`, `yes_bid_dollars`, `yes_ask_dollars`, and `last_price_dollars`.
+- **Data-dependent test (fixed):** a staking test asserted the set of leagues present today. It now asserts only known leagues.
+- **Not verified live:** the sandbox cannot reach Kalshi, so the handshake fix is verified by unit tests and the official header name. The next `ws-tracker` run must confirm it.
+- **ws-tracker 401 root cause (fixed, verified by reference check):** the `sh8c4f2a9e1b7d6c` loader did not normalize PEM secrets stored with literal `\n` escapes. It extracted the wrong seed, so the signature was wrong and Kalshi returned `401 Unauthorized` on the handshake. The old loader returned the wrong seed for an escaped PEM (checked against the `cryptography` reference). Fixed; regression tests cover escaped, CRLF, and plain PEM. The runner result is in `state/ws-track-last-run.json`.
+- **Second 401 root cause (fixed):** the loader read a base64 PKCS#8 DER secret (no PEM headers) as raw bytes, so the "seed" was the DER header. The working `savehumanity` loader (`load_signer`) accepts base64 DER, and so does the rewritten loader now. Also handles quoted secrets. Tests cover PEM, escaped PEM, CRLF, base64 DER, raw base64 seed, and seed||pub.
+
+## Session arena/77dabd0c-savehumanity (2026-12-28) — ws-track failure diagnosis
+
+- **Observed:** scheduled `ws-tracker` runs alternated between success (about 2 min, `ok: true`) and failure (1 to 35 s, Stream step red). Failed runs left no visible status file on `main`.
+- **Diagnosis (partial):** a fast failure with no status write means an exception escaped the outcome path. Exceptions raised before streaming starts (client setup, watchlist selection) were not caught. Separately, the commit step ended with `|| echo`, so rejected pushes reported success. Both could hide failures.
+- **Fixed:** `cmd_ws_track` now records every outcome, including the exception and a traceback tail, to `state/ws-track-last-run.json` and appends to `state/ws-track-runs.jsonl`. The commit step pushes with retries and fails loudly after the last attempt. Regression tests: `tests/test_ws_track_outcome__77dabd0c.py`.
+- **Open:** the root exception of the early failures is not yet known. The next scheduled failure should show it in `state/ws-track-runs.jsonl`.

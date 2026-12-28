@@ -91,19 +91,42 @@ def ed25519_sign(message: bytes, seed32: bytes) -> bytes:
     return r_enc + s.to_bytes(32, "little")
 
 
+def _seed_from_raw(raw: bytes) -> bytes:
+    """Extract the 32-byte Ed25519 seed from raw key bytes.
+
+    Accepts: 32-byte seed; 64-byte seed||public; PKCS#8 Ed25519 DER (RFC 8410:
+    48 bytes = 16-byte header + 32-byte seed, or longer when the public key is
+    included, where the seed is the OCTET STRING 04 20 <seed>).
+    """
+    if len(raw) == 32:
+        return raw
+    if len(raw) == 64:
+        return raw[:32]
+    header = bytes.fromhex("302e020100300506032b657004220420")
+    if len(raw) == 48 and raw.startswith(header):
+        return raw[16:48]
+    i = raw.find(b"\x04\x20")
+    if i >= 0 and len(raw) >= i + 2 + 32:
+        return raw[i + 2:i + 34]
+    raise ValueError(f"unrecognised Ed25519 key material ({len(raw)} bytes)")
+
+
 def load_private_key(pem_or_b64: str) -> bytes:
-    """Accept: raw 32-byte seed (base64), 64-byte expanded, or PEM text
-    (extracts the base64 body). Returns the 32-byte seed."""
-    text = pem_or_b64.strip()
+    """Return the 32-byte Ed25519 seed from a GitHub-secret style value.
+
+    Handles PEM (including literal backslash-n escapes, CRLF and surrounding
+    quotes), base64 DER (PKCS#8, no headers), raw base64 seeds. Parsing the
+    wrong layout yields a wrong seed and a Kalshi 401, so each form is tested.
+    """
+    text = (pem_or_b64 or "").strip().strip('"').strip("'")
+    text = text.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r", "")
     if "BEGIN" in text:
-        body = "".join(l for l in text.splitlines() if "-----" not in l)
+        body = "".join(l.strip() for l in text.splitlines() if l.strip() and "-----" not in l)
         raw = base64.b64decode(body)
-        # PKCS8 Ed25519: 16-byte header + 34-byte OCTET STRING wrapping seed
-        if len(raw) >= 50 and raw[16:18] == b"\x04\x22":
-            return raw[18:18 + 32]
-        return raw[-32:]
-    raw = base64.b64decode(text)
-    return raw[:32] if len(raw) >= 32 else raw
+    else:
+        compact = "".join(text.split())
+        raw = base64.b64decode(compact + "=" * (-len(compact) % 4))
+    return _seed_from_raw(raw)
 
 
 @dataclass
@@ -129,9 +152,22 @@ class KalshiDemoClient:
         return bool(self.key_id and self.private_key_b64)
 
     def _sign(self, method: str, path: str, ts_ms: int) -> str:
-        seed = load_private_key(self.private_key_b64 or "")
         msg = f"{ts_ms}{method.upper()}{path}".encode()
-        return base64.b64encode(ed25519_sign(msg, seed)).decode()
+        # The seed MUST come from load_private_key (arena/ed3217f3): the
+        # GitHub secret is not a clean PEM (escaped/CRLF/base64-DER forms),
+        # and naive raw[:32] reads the DER header as the seed -> wrong key
+        # -> Kalshi 401 on every signed call (the bug that re-broke auth
+        # after 2026-12-28T05:55Z). Cryptography is used only for the
+        # signing operation on the correctly-extracted seed; the
+        # pure-python signer is the fallback.
+        seed = load_private_key(self.private_key_b64 or "")
+        try:
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+                Ed25519PrivateKey)
+            return base64.b64encode(
+                Ed25519PrivateKey.from_private_bytes(seed).sign(msg)).decode()
+        except Exception:
+            return base64.b64encode(ed25519_sign(msg, seed)).decode()
 
     def _request(self, method: str, path: str, body: dict | None = None,
                  signed: bool = True) -> dict:
@@ -141,7 +177,7 @@ class KalshiDemoClient:
         req.add_header("Content-Type", "application/json")
         if signed:
             ts = int(time.time() * 1000)
-            req.add_header("KALSHI-ACCESS-KEY-ID", self.key_id or "")
+            req.add_header("KALSHI-ACCESS-KEY", self.key_id or "")
             req.add_header("KALSHI-ACCESS-TIMESTAMP", str(ts))
             req.add_header("KALSHI-ACCESS-SIGNATURE", self._sign(method, path, ts))
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310 (demo host allow-listed)
@@ -158,9 +194,18 @@ class KalshiDemoClient:
         except Exception as exc:  # logged by caller; cycle continues
             return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
-    def list_markets(self, series_ticker: str = "", limit: int = 100) -> dict:
-        """Public (unsigned) demo market listing."""
-        q = f"?limit={limit}" + (f"&series_ticker={series_ticker}" if series_ticker else "")
+    def list_markets(self, series_ticker: str = "", limit: int = 100,
+                     status: str = "open",
+                     mve_filter: str = "exclude") -> dict:
+        """Public (unsigned) demo market listing.
+
+        status=open + mve_filter=exclude mirrors the proven query in
+        scripts/hc2c89f791f0__live_ws_tracker.py: unfiltered listings
+        include settled markets, which subscribe silently and never tick
+        (docs.kalshi.com/api-reference/market/get-markets)."""
+        q = f"?limit={limit}&status={status}&mve_filter={mve_filter}"
+        if series_ticker:
+            q += f"&series_ticker={series_ticker}"
         return self._request("GET", f"/markets{q}", signed=False)
 
     def get_market(self, ticker: str) -> dict:
