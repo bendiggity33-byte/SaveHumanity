@@ -94,9 +94,11 @@ def ed25519_sign(message: bytes, seed32: bytes) -> bytes:
 def load_private_key(pem_or_b64: str) -> bytes:
     """Accept: raw 32-byte seed (base64), 64-byte expanded, or PEM text
     (extracts the base64 body). Returns the 32-byte seed."""
-    text = pem_or_b64.strip()
+    # GitHub secrets often hold a PEM with literal backslash-n escapes or CRLF.
+    # Without this normalisation the body is mis-extracted -> wrong seed -> 401.
+    text = pem_or_b64.strip().replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r", "")
     if "BEGIN" in text:
-        body = "".join(l for l in text.splitlines() if "-----" not in l)
+        body = "".join(l.strip() for l in text.splitlines() if l.strip() and "-----" not in l)
         raw = base64.b64decode(body)
         # PKCS8 Ed25519: 16-byte header + 34-byte OCTET STRING wrapping seed
         if len(raw) >= 50 and raw[16:18] == b"\x04\x22":
