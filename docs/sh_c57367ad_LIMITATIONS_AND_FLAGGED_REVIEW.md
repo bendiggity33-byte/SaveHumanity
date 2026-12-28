@@ -1,6 +1,6 @@
 # Limitations & Flagged-for-Review — sh_c57367ad
 
-Generated 2026-12-28T08:11:50Z. Items here do NOT block research; they need human/tooling review.
+Generated 2026-12-28T13:31:37Z. Items here do NOT block research; they need human/tooling review.
 
 | # | Limitation | Evidence | Workaround / owner |
 |---|-----------|----------|--------------------|
@@ -8,7 +8,7 @@ Generated 2026-12-28T08:11:50Z. Items here do NOT block research; they need huma
 | 2 | No Kalshi demo credentials in this sandbox environment | `credentials_present=True` | Paper accounting only; rows labeled PAPER, never relabeled placed |
 | 3 | Seed slate is SYNTHETIC; provenance gate fails by design | seed warning field; G02 FAIL on all seed sports evals | Official-feed Actions run populates real provenance; seed used for projections/paper research only |
 | 4 | Fee formula is canonical approximation `0.07·C·P·(1−P)` (unrounded) | savehumanity/gates.py `fee_estimate` | Verify against demo-account fee schedule; EV pennies near $0.05 High-tier threshold are provisional |
-| 5 | Archive covers ~35 hours (Dec 25–26) only; calibration join is small (n=37) | `data/sh8b3f2a9c_8753329b_time_price.jsonl` | Accumulate ≥30 days via scheduled Actions collector before trusting bucket calibration |
+| 5 | Archive covers ~35 hours (Dec 25–26) only; calibration join is small (n=38) | `data/sh8b3f2a9c_8753329b_time_price.jsonl` | Accumulate ≥30 days via scheduled Actions collector before trusting bucket calibration |
 | 6 | Travel miles = 0 for fictional seed teams (no sourced arena table applies) | evaluate_seed_slate ctx | Wire `data/arena_coordinates.csv` for real teams in live runs |
 | 7 | Parlay copula rho=0.10 is an assumption | build_parlays | Re-measure rho on official player logs; canonical simulation measures joint directly from shared pace |
 | 8 | Weather real-fetch census failures are sandbox TLS egress, not NWS outages | weather_study() | Poll NWS from Actions runners |
