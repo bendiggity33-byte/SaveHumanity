@@ -11,43 +11,95 @@
           "close_time": "2026-12-29T21:05:00Z",
           "ticker": "KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-15",
           "title": "Xavier Restrepo: 15+ receiving yards",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-29T21:05:00Z",
           "ticker": "KXNFLRECYDS-26DEC27TENLV-TENCRIDLEY0-95",
           "title": "Calvin Ridley: 95+ receiving yards",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-29T21:05:00Z",
           "ticker": "KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-5",
           "title": "Jalen Nailor: 5+ receiving yards",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-29T21:05:00Z",
           "ticker": "KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-85",
           "title": "Ashton Jeanty: 85+ receiving yards",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-29T21:05:00Z",
           "ticker": "KXNFLREC-26DEC27TENLV-TENCRIDLEY0-7",
           "title": "Calvin Ridley: 7+ receptions",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 598198573.9,
-      "seconds_to_close_median": 1865773.9,
-      "seconds_to_close_min": 15313.9,
+      "seconds_to_close_max": 598198372.5,
+      "seconds_to_close_median": 1865572.5,
+      "seconds_to_close_min": 15112.5,
       "series_count": 1033,
-      "two_sided_markets": 3931,
+      "top_series": [
+        {
+          "open_markets": 4816,
+          "series": "KXNFLPASSYDSPRECISE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 4774,
+          "series": "KXNCAAMBTOPAPRANK",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 4716,
+          "series": "KXNBATOTALPRECISE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1505,
+          "series": "KXNCAAMBAPRANK",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1300,
+          "series": "KXNCAAWBTOPAPRANK",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1240,
+          "series": "KXNBANEXTTEAM",
+          "two_sided_markets": 10
+        },
+        {
+          "open_markets": 1021,
+          "series": "KXNCAAMBAWARD",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 1018,
+          "series": "KXNCAAWBAWARD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 992,
+          "series": "KXNFLDRAFTSELECT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 942,
+          "series": "KXMARMADROUND",
+          "two_sided_markets": 35
+        }
+      ],
+      "two_sided_markets": 3920,
       "universe_label": "sports"
     },
     {
@@ -92,59 +144,163 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 2273148973.9,
-      "seconds_to_close_median": 90339373.9,
-      "seconds_to_close_min": 310513.9,
+      "seconds_to_close_max": 2273148772.5,
+      "seconds_to_close_median": 90339172.5,
+      "seconds_to_close_min": 310312.5,
       "series_count": 759,
+      "top_series": [
+        {
+          "open_markets": 872,
+          "series": "KXHOUSERACE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 866,
+          "series": "KXDPRESPRIMARY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 665,
+          "series": "KXSENATENOM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 472,
+          "series": "KXSTATELEGGA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 456,
+          "series": "KXSTATELEGPA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 426,
+          "series": "KXSTATELEGNY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 398,
+          "series": "KXSTATELEGMA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 374,
+          "series": "KXSTATELEGCT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 368,
+          "series": "KXSTATELEGME",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 360,
+          "series": "KXSTATELEGMO",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 263,
       "universe_label": "elections"
     },
     {
       "category": "Financials",
       "documented_geo_block": false,
-      "open_events": 1135,
-      "open_markets": 15088,
+      "open_events": 1121,
+      "open_markets": 15074,
       "sample_tickers": [
         {
-          "close_time": "2026-12-28T00:45:00Z",
-          "ticker": "KXUSDZAR15M-26DEC271945-30",
-          "title": "Will USD/ZAR end at or above its opening rate at 2026-12-28T02:45:00+02:00 (Africa/Johannesburg)?",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXUSDINRAD-26DEC28-92.8770",
+          "title": "Will USDINR be Above 92.877 at 5pm ET on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2026-12-28T00:45:00Z",
-          "ticker": "KXUSDTWD15M-26DEC271945-30",
-          "title": "Will USD/TWD end at or above its opening rate at 2026-12-28T08:45:00+08:00 (Asia/Taipei)?",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXUSDINRAD-26DEC28-92.8750",
+          "title": "Will USDINR be Above 92.875 at 5pm ET on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2026-12-28T00:45:00Z",
-          "ticker": "KXUSDTRY15M-26DEC271945-30",
-          "title": "Will USD/TRY end at or above its opening rate at 2026-12-28T03:45:00+03:00 (Europe/Istanbul)?",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXUSDINRAD-26DEC28-92.8730",
+          "title": "Will USDINR be Above 92.873 at 5pm ET on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2026-12-28T00:45:00Z",
-          "ticker": "KXUSDCNH15M-26DEC271945-30",
-          "title": "Will USD/CNH end at or above its opening rate at 2026-12-28T08:45:00+08:00 (Asia/Hong_Kong)?",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXUSDINRAD-26DEC28-92.8710",
+          "title": "Will USDINR be Above 92.871 at 5pm ET on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2026-12-28T00:45:00Z",
-          "ticker": "KXUSDTHB15M-26DEC271945-30",
-          "title": "Will USD/THB end at or above its opening rate at 2026-12-28T07:45:00+07:00 (Asia/Bangkok)?",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXUSDINRAD-26DEC28-92.8690",
+          "title": "Will USDINR be Above 92.869 at 5pm ET on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 410588113.9,
-      "seconds_to_close_median": 1602013.9,
-      "seconds_to_close_min": 73.9,
-      "series_count": 789,
+      "seconds_to_close_max": 410587912.5,
+      "seconds_to_close_median": 1601812.5,
+      "seconds_to_close_min": 172.5,
+      "series_count": 775,
+      "top_series": [
+        {
+          "open_markets": 2800,
+          "series": "KXNASDAQ100U",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 420,
+          "series": "KXINXU",
+          "two_sided_markets": 135
+        },
+        {
+          "open_markets": 411,
+          "series": "KX10YRRATEEVENT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 398,
+          "series": "KX2YRRATEEVENT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 359,
+          "series": "KX5YRRATEEVENT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 359,
+          "series": "KX30YRRATEEVENT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 252,
+          "series": "KXUSDJPYEVENT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 207,
+          "series": "KXGBPUSDEVENT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 191,
+          "series": "KXEURUSDEVENT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 189,
+          "series": "KXUSDCADEVENT",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 196,
       "universe_label": "finance"
     },
@@ -190,60 +346,164 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 473746513.9,
-      "seconds_to_close_median": 31846573.9,
-      "seconds_to_close_min": 15313.9,
+      "seconds_to_close_max": 473746312.5,
+      "seconds_to_close_median": 31846372.5,
+      "seconds_to_close_min": 15112.5,
       "series_count": 363,
+      "top_series": [
+        {
+          "open_markets": 819,
+          "series": "KXGRAMMY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 684,
+          "series": "KXARTISTVENUE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 644,
+          "series": "KXLINEUP",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 547,
+          "series": "KXBAFTA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 521,
+          "series": "KXBAFTANOM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 475,
+          "series": "KXARTISTSTREAMSY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 412,
+          "series": "KXYTVIEWSHIGH",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 335,
+          "series": "KXGGWINNER",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 328,
+          "series": "KXYTVIEWSW",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 274,
+          "series": "KXSAGAWARD",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 250,
       "universe_label": "other"
     },
     {
       "category": "Crypto",
       "documented_geo_block": false,
-      "open_events": 419,
-      "open_markets": 10776,
+      "open_events": 418,
+      "open_markets": 10771,
       "sample_tickers": [
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXBTCMAXH-BTC-26DEC2720-5000000",
           "title": "Will BTC\u2019s trimmed mean be above $50,000.00 before 8 PM EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXBTCMAXH-BTC-26DEC2720-4990000",
           "title": "Will BTC\u2019s trimmed mean be above $49,900.00 before 8 PM EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXBTCMAXH-BTC-26DEC2720-4980000",
           "title": "Will BTC\u2019s trimmed mean be above $49,800.00 before 8 PM EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXBTCMAXH-BTC-26DEC2720-4970000",
           "title": "Will BTC\u2019s trimmed mean be above $49,700.00 before 8 PM EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXBTCMAXH-BTC-26DEC2720-4960000",
           "title": "Will BTC\u2019s trimmed mean be above $49,600.00 before 8 PM EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 201842173.9,
-      "seconds_to_close_median": 62173.9,
-      "seconds_to_close_min": 73.9,
+      "seconds_to_close_max": 201841972.5,
+      "seconds_to_close_median": 61972.5,
+      "seconds_to_close_min": 172.5,
       "series_count": 117,
-      "two_sided_markets": 171,
+      "top_series": [
+        {
+          "open_markets": 2175,
+          "series": "KXXRP",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2175,
+          "series": "KXXRPD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1224,
+          "series": "KXBTCD",
+          "two_sided_markets": 71
+        },
+        {
+          "open_markets": 565,
+          "series": "KXCRYPTOLEAD15M",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 425,
+          "series": "KXSOLD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 425,
+          "series": "KXSOLE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 390,
+          "series": "KXETH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 390,
+          "series": "KXETHD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 390,
+          "series": "KXHYPE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 390,
+          "series": "KXHYPED",
+          "two_sided_markets": 0
+        }
+      ],
+      "two_sided_markets": 175,
       "universe_label": "crypto"
     },
     {
@@ -288,11 +548,63 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 49580173.9,
-      "seconds_to_close_median": 58573.9,
-      "seconds_to_close_min": 73.9,
+      "seconds_to_close_max": 49579972.5,
+      "seconds_to_close_median": 58372.5,
+      "seconds_to_close_min": 772.5,
       "series_count": 85,
-      "two_sided_markets": 89,
+      "top_series": [
+        {
+          "open_markets": 1120,
+          "series": "KXPALLADIUMH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1120,
+          "series": "KXPLATINUMH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1120,
+          "series": "KXWTIH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1080,
+          "series": "KXGOLDH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1080,
+          "series": "KXSILVERH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 80,
+          "series": "KXGOLDMON",
+          "two_sided_markets": 23
+        },
+        {
+          "open_markets": 60,
+          "series": "KXNATGASD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 60,
+          "series": "KXWTI",
+          "two_sided_markets": 12
+        },
+        {
+          "open_markets": 40,
+          "series": "KXTTFD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 40,
+          "series": "KXCOPPERD",
+          "two_sided_markets": 0
+        }
+      ],
+      "two_sided_markets": 91,
       "universe_label": "commodities"
     },
     {
@@ -337,10 +649,62 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 347460313.9,
-      "seconds_to_close_median": 3933913.9,
-      "seconds_to_close_min": 15313.9,
+      "seconds_to_close_max": 347460112.5,
+      "seconds_to_close_median": 3933712.5,
+      "seconds_to_close_min": 15112.5,
       "series_count": 493,
+      "top_series": [
+        {
+          "open_markets": 225,
+          "series": "KXFED",
+          "two_sided_markets": 41
+        },
+        {
+          "open_markets": 210,
+          "series": "KXFEDFUNDSYEAR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 187,
+          "series": "KXLFPRATEEOY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 186,
+          "series": "KXCPIYOY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 177,
+          "series": "KXECONSTATCPI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 176,
+          "series": "KXCPI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 165,
+          "series": "KXU3EOY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 159,
+          "series": "KXGDPNOM",
+          "two_sided_markets": 6
+        },
+        {
+          "open_markets": 154,
+          "series": "KXGDPYEAR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 143,
+          "series": "KXNOMGDPGROWTH",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 104,
       "universe_label": "economics"
     },
@@ -386,10 +750,62 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 569081773.9,
-      "seconds_to_close_median": 16031773.9,
-      "seconds_to_close_min": 15313.9,
+      "seconds_to_close_max": 569081572.5,
+      "seconds_to_close_median": 16031572.5,
+      "seconds_to_close_min": 15112.5,
       "series_count": 1119,
+      "top_series": [
+        {
+          "open_markets": 88,
+          "series": "KXNEXTPRESSECPERM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 81,
+          "series": "KXFEDERALCHARGE",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 67,
+          "series": "KXTRUMPADMINLEAVE",
+          "two_sided_markets": 7
+        },
+        {
+          "open_markets": 64,
+          "series": "KX2028DRUN",
+          "two_sided_markets": 25
+        },
+        {
+          "open_markets": 63,
+          "series": "KXTRUMPPARDON",
+          "two_sided_markets": 14
+        },
+        {
+          "open_markets": 62,
+          "series": "KXNEXTDNCCHAIR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 58,
+          "series": "KXTRUMPPARDONS",
+          "two_sided_markets": 37
+        },
+        {
+          "open_markets": 54,
+          "series": "KXNYCSTAT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 53,
+          "series": "KX2028RRUN",
+          "two_sided_markets": 29
+        },
+        {
+          "open_markets": 50,
+          "series": "KXTRUMPSTATES",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 555,
       "universe_label": "politics"
     },
@@ -435,10 +851,62 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 16974973.9,
-      "seconds_to_close_median": 11709973.9,
-      "seconds_to_close_min": 310573.9,
+      "seconds_to_close_max": 16974772.5,
+      "seconds_to_close_median": 11709772.5,
+      "seconds_to_close_min": 310372.5,
       "series_count": 206,
+      "top_series": [
+        {
+          "open_markets": 27,
+          "series": "KXEARNINGSMENTIONNVDA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 26,
+          "series": "KXSECPRESSMENTION",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 22,
+          "series": "KXEARNINGSMENTIONAMZN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 22,
+          "series": "KXEARNINGSMENTIONSPCX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 21,
+          "series": "KXEARNINGSMENTIONCOST",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 20,
+          "series": "KXEARNINGSMENTIONBULL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 20,
+          "series": "KXEARNINGSMENTIONMCD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 20,
+          "series": "KXEARNINGSMENTIONTSLA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 19,
+          "series": "KXEARNINGSMENTIONNBIS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 19,
+          "series": "KXEARNINGSMENTIONCAVA",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "mentions"
     },
@@ -452,42 +920,94 @@
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXTEMPCHIHS-26DEC2720-T38.99",
           "title": "Will the temp in Chicago Metro Area be above 38.99\u00b0 on Dec 27, 2026 at 8pm EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXTEMPCHIHS-26DEC2720-T37.99",
           "title": "Will the temp in Chicago Metro Area be above 37.99\u00b0 on Dec 27, 2026 at 8pm EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXTEMPCHIHS-26DEC2720-T36.99",
           "title": "Will the temp in Chicago Metro Area be above 36.99\u00b0 on Dec 27, 2026 at 8pm EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXTEMPCHIHS-26DEC2720-T35.99",
           "title": "Will the temp in Chicago Metro Area be above 35.99\u00b0 on Dec 27, 2026 at 8pm EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXTEMPCHIHS-26DEC2720-T34.99",
           "title": "Will the temp in Chicago Metro Area be above 34.99\u00b0 on Dec 27, 2026 at 8pm EST?",
-          "yes_ask": 0.0,
-          "yes_bid": 0.0
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 726207313.9,
-      "seconds_to_close_median": 360972.9,
-      "seconds_to_close_min": 973.9,
+      "seconds_to_close_max": 726207112.5,
+      "seconds_to_close_median": 360771.5,
+      "seconds_to_close_min": 772.5,
       "series_count": 279,
+      "top_series": [
+        {
+          "open_markets": 85,
+          "series": "KXRAIN",
+          "two_sided_markets": 10
+        },
+        {
+          "open_markets": 70,
+          "series": "KXRAINSHARD2",
+          "two_sided_markets": 70
+        },
+        {
+          "open_markets": 51,
+          "series": "KXRAINNYE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 48,
+          "series": "KXSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 39,
+          "series": "KXCDDCUB",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 37,
+          "series": "KXRAINWKND",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 34,
+          "series": "KXPRECIPNIGHTSWEEKENDS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 33,
+          "series": "KXPRECIPDAYSWEEKDAYS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 26,
+          "series": "KXHDDCUB",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 26,
+          "series": "KXTORNADO",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 209,
       "universe_label": "weather"
     },
@@ -533,10 +1053,62 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 726207313.9,
-      "seconds_to_close_median": 5458513.9,
-      "seconds_to_close_min": 373.9,
+      "seconds_to_close_max": 726207112.5,
+      "seconds_to_close_median": 5458312.5,
+      "seconds_to_close_min": 172.5,
       "series_count": 151,
+      "top_series": [
+        {
+          "open_markets": 86,
+          "series": "KXBESTLLM",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 65,
+          "series": "KXTOPLLMGENERAL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 45,
+          "series": "KXOPENSOURCESHARE",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 43,
+          "series": "KXSTARSHIPSPACE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 42,
+          "series": "KXCYCLOCOUNT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 40,
+          "series": "KXUSADATACENTERS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 37,
+          "series": "KXEBOLACOUNTRY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 36,
+          "series": "KXWAYMOCITY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 29,
+          "series": "KXAZDATACENTERS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 27,
+          "series": "KXPADATACENTERS",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 20,
       "universe_label": "tech and science"
     },
@@ -582,10 +1154,62 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 284332573.9,
-      "seconds_to_close_median": 10674973.9,
-      "seconds_to_close_min": 274513.9,
+      "seconds_to_close_max": 284332372.5,
+      "seconds_to_close_median": 10674772.5,
+      "seconds_to_close_min": 274312.5,
       "series_count": 145,
+      "top_series": [
+        {
+          "open_markets": 47,
+          "series": "KXCMGA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 46,
+          "series": "KXHOODA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 45,
+          "series": "KXSUPERBOWLAD",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 29,
+          "series": "KXACQANNOUNCEANNUAL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 27,
+          "series": "KXSPOTA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 26,
+          "series": "KXIPO",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 24,
+          "series": "KXTSLAA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 23,
+          "series": "KXSBUXA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 21,
+          "series": "KXMETAA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 20,
+          "series": "KXEBAYA",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 15,
       "universe_label": "companies"
     },
@@ -593,48 +1217,55 @@
       "category": "(no event in listing)",
       "documented_geo_block": false,
       "open_events": 0,
-      "open_markets": 150,
+      "open_markets": 164,
       "sample_tickers": [
         {
-          "close_time": "2027-01-02T05:00:00Z",
-          "ticker": "KXWNBATOTAL-27JAN01CONNDAL-167",
-          "title": "Over 166.5 points scored",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXUSDZAR15M-26DEC272000-30",
+          "title": "Will USD/ZAR end at or above its opening rate at 2026-12-28T03:00:00+02:00 (Africa/Johannesburg)?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2027-01-02T05:00:00Z",
-          "ticker": "KXWNBATOTAL-27JAN01CONNDAL-161",
-          "title": "Over 160.5 points scored",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXUSDTWD15M-26DEC272000-30",
+          "title": "Will USD/TWD end at or above its opening rate at 2026-12-28T09:00:00+08:00 (Asia/Taipei)?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2027-01-02T05:00:00Z",
-          "ticker": "KXPGATOP20-THOC26H24975-RFOX",
-          "title": "Ryan Fox finishes top 20",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXUSDTRY15M-26DEC272000-30",
+          "title": "Will USD/TRY end at or above its opening rate at 2026-12-28T04:00:00+03:00 (Europe/Istanbul)?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2027-01-02T05:00:00Z",
-          "ticker": "KXPGATOP10-THOC26H24975-RFOX",
-          "title": "Ryan Fox finishes top 10",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXUSDTHB15M-26DEC272000-30",
+          "title": "Will USD/THB end at or above its opening rate at 2026-12-28T08:00:00+07:00 (Asia/Bangkok)?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         },
         {
-          "close_time": "2027-01-02T05:00:00Z",
-          "ticker": "KXPGATOP5-THOC26H24975-RFOX",
-          "title": "Ryan Fox finishes top 5",
-          "yes_ask": 1.0,
-          "yes_bid": 0.01
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXUSDSGD15M-26DEC272000-30",
+          "title": "Will USD/SGD end at or above its opening rate at 2026-12-28T09:00:00+08:00 (Asia/Singapore)?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 284307373.9,
-      "seconds_to_close_median": 31846573.9,
-      "seconds_to_close_min": 274513.9,
+      "seconds_to_close_max": 284307172.5,
+      "seconds_to_close_median": 26658772.5,
+      "seconds_to_close_min": 772.5,
       "series_count": 0,
+      "top_series": [
+        {
+          "open_markets": 164,
+          "series": "(unknown)",
+          "two_sided_markets": 2
+        }
+      ],
       "two_sided_markets": 2,
       "universe_label": "other"
     },
@@ -680,10 +1311,62 @@
           "yes_bid": 0.06
         }
       ],
-      "seconds_to_close_max": 315843373.9,
-      "seconds_to_close_median": 396913.9,
-      "seconds_to_close_min": 310573.9,
+      "seconds_to_close_max": 315843172.5,
+      "seconds_to_close_median": 396712.5,
+      "seconds_to_close_min": 310372.5,
       "series_count": 11,
+      "top_series": [
+        {
+          "open_markets": 41,
+          "series": "KXTRUMPADMINLEAVE",
+          "two_sided_markets": 3
+        },
+        {
+          "open_markets": 13,
+          "series": "KXTRUMPMEETING",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 11,
+          "series": "KXPUTINZELENSKYYLOCATION",
+          "two_sided_markets": 3
+        },
+        {
+          "open_markets": 9,
+          "series": "KXFOLLOWERCOUNTCLAV",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 8,
+          "series": "KXPOPCHANGENYC",
+          "two_sided_markets": 6
+        },
+        {
+          "open_markets": 5,
+          "series": "KXZELENSKYPUTIN",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 1,
+          "series": "KXBANDANTES",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXDIVORCEAKAASHJASLEEN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXCHILDTAYLORSWIFT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXPOPCHANGESTATE10",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 16,
       "universe_label": "other"
     },
@@ -729,10 +1412,52 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 2290824913.9,
-      "seconds_to_close_median": 396973.9,
-      "seconds_to_close_min": 360913.9,
+      "seconds_to_close_max": 2290824712.5,
+      "seconds_to_close_median": 396772.5,
+      "seconds_to_close_min": 360712.5,
       "series_count": 8,
+      "top_series": [
+        {
+          "open_markets": 22,
+          "series": "KXTRUMPCOUNTRIES",
+          "two_sided_markets": 3
+        },
+        {
+          "open_markets": 19,
+          "series": "KXTRUMPSTATES",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXPOPEVISIT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 7,
+          "series": "KXTESLASEMI",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 1,
+          "series": "KXNYCGROCERY",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 1,
+          "series": "KXELONMARS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXNATIONALIZESPACEX",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 1,
+          "series": "EUEXPANSION",
+          "two_sided_markets": 1
+        }
+      ],
       "two_sided_markets": 10,
       "universe_label": "other"
     },
@@ -778,10 +1503,17 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 47592973.9,
-      "seconds_to_close_median": 47592973.9,
-      "seconds_to_close_min": 47592973.9,
+      "seconds_to_close_max": 47592772.5,
+      "seconds_to_close_median": 47592772.5,
+      "seconds_to_close_min": 47592772.5,
       "series_count": 1,
+      "top_series": [
+        {
+          "open_markets": 40,
+          "series": "KXGOLDMON",
+          "two_sided_markets": 16
+        }
+      ],
       "two_sided_markets": 16,
       "universe_label": "other"
     },
@@ -827,10 +1559,57 @@
           "yes_bid": 0.12
         }
       ],
-      "seconds_to_close_max": 37815373.9,
-      "seconds_to_close_median": 35309773.9,
-      "seconds_to_close_min": 32458573.9,
+      "seconds_to_close_max": 37815172.5,
+      "seconds_to_close_median": 35309572.5,
+      "seconds_to_close_min": 32458372.5,
       "series_count": 9,
+      "top_series": [
+        {
+          "open_markets": 5,
+          "series": "KXH6324EMEC06092243",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 5,
+          "series": "KXH6324EDIR06092243",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 5,
+          "series": "KXH6324MNONE06082347",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 5,
+          "series": "KXH6324MMEC06082347",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 5,
+          "series": "KXH6324MDIR06082347",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 3,
+          "series": "KXH6324ENONE06092243",
+          "two_sided_markets": 3
+        },
+        {
+          "open_markets": 1,
+          "series": "KXH6324N06082333",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXH6324M06082333",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXH6324D06082333",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 17,
       "universe_label": "other"
     },
@@ -876,10 +1655,47 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 63555373.9,
-      "seconds_to_close_median": 63555373.9,
-      "seconds_to_close_min": 310573.9,
+      "seconds_to_close_max": 63555172.5,
+      "seconds_to_close_median": 63555172.5,
+      "seconds_to_close_min": 310372.5,
       "series_count": 7,
+      "top_series": [
+        {
+          "open_markets": 10,
+          "series": "KXAVGMEASLESDJT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXCDCTRAVELRMSF",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXNAMSRUBENSCOMB",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXNAMSRUBENSMONO",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXVACCINEW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXNEWOUTBREAKHANTA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXNEWOUTBREAK-P",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "other"
     },
@@ -925,10 +1741,27 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 8082973.9,
-      "seconds_to_close_median": 8082973.9,
-      "seconds_to_close_min": 8082973.9,
+      "seconds_to_close_max": 8082772.5,
+      "seconds_to_close_median": 8082772.5,
+      "seconds_to_close_min": 8082772.5,
       "series_count": 3,
+      "top_series": [
+        {
+          "open_markets": 5,
+          "series": "KXCAZEV",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXCAZEVRIVNR2",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXCAZEVTSLAY",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "other"
     },
@@ -974,10 +1807,32 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 63483313.9,
-      "seconds_to_close_median": 396973.9,
-      "seconds_to_close_min": 324913.9,
+      "seconds_to_close_max": 63483112.5,
+      "seconds_to_close_median": 396772.5,
+      "seconds_to_close_min": 324712.5,
       "series_count": 4,
+      "top_series": [
+        {
+          "open_markets": 3,
+          "series": "KXRSIANNOUNCE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2,
+          "series": "KXANTHROPICMILLENNIUM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXBUCKMASTERSUE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXBUBECKLEAVE",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "other"
     },
@@ -992,7 +1847,7 @@
           "ticker": "KXDEMOFUTHOURLY-26DEC28H01-UP",
           "title": "Demo BTC at or above 49249.08 USD",
           "yes_ask": 1.0,
-          "yes_bid": 0.11
+          "yes_bid": 0.08
         },
         {
           "close_time": "2030-01-01T05:00:00Z",
@@ -1002,10 +1857,22 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 95055373.9,
-      "seconds_to_close_median": 47528173.9,
-      "seconds_to_close_min": 973.9,
+      "seconds_to_close_max": 95055172.5,
+      "seconds_to_close_median": 47527972.5,
+      "seconds_to_close_min": 772.5,
       "series_count": 2,
+      "top_series": [
+        {
+          "open_markets": 1,
+          "series": "KXDEMOFUTHOURLY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXDEMOFUTBOT",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "other"
     },
@@ -1023,10 +1890,17 @@
           "yes_bid": 0.25
         }
       ],
-      "seconds_to_close_max": 63519313.9,
-      "seconds_to_close_median": 63519313.9,
-      "seconds_to_close_min": 63519313.9,
+      "seconds_to_close_max": 63519112.5,
+      "seconds_to_close_median": 63519112.5,
+      "seconds_to_close_min": 63519112.5,
       "series_count": 1,
+      "top_series": [
+        {
+          "open_markets": 1,
+          "series": "KXAMAZONADS",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "other"
     },
@@ -1044,10 +1918,17 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 31896913.9,
-      "seconds_to_close_median": 31896913.9,
-      "seconds_to_close_min": 31896913.9,
+      "seconds_to_close_max": 31896712.5,
+      "seconds_to_close_median": 31896712.5,
+      "seconds_to_close_min": 31896712.5,
       "series_count": 1,
+      "top_series": [
+        {
+          "open_markets": 1,
+          "series": "NYTOAI",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "other"
     },
@@ -1065,10 +1946,17 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 305173.9,
-      "seconds_to_close_median": 305173.9,
-      "seconds_to_close_min": 305173.9,
+      "seconds_to_close_max": 304972.5,
+      "seconds_to_close_median": 304972.5,
+      "seconds_to_close_min": 304972.5,
       "series_count": 1,
+      "top_series": [
+        {
+          "open_markets": 1,
+          "series": "KXCPICOREA",
+          "two_sided_markets": 0
+        }
+      ],
       "two_sided_markets": 0,
       "universe_label": "other"
     }
@@ -1086,7 +1974,7 @@
     "source": "reports/LIMITATIONS.md rows 62-64; issue #110 (observed, not re-tested here)"
   },
   "eligibility_tested": false,
-  "events_seen": 17712,
+  "events_seen": 17697,
   "events_truncated": false,
   "exchange_status": {
     "exchange_active": true,
@@ -1130,9 +2018,9 @@
     "intra_exchange_transfers_active": true,
     "trading_active": true
   },
-  "markets_seen": 167613,
+  "markets_seen": 167608,
   "markets_truncated": false,
-  "markets_without_event_in_listing": 150,
+  "markets_without_event_in_listing": 164,
   "mve_markets_excluded_by_request": true,
   "request_paths_sample": [
     "/exchange/status",
@@ -1142,14 +2030,14 @@
   "requests_made": 258,
   "status_histogram": {
     "events": {
-      "(none)": 17712
+      "(none)": 17697
     },
     "markets": {
-      "active": 167477,
+      "active": 167472,
       "closed": 136
     }
   },
-  "ts_utc": "2026-12-28T00:43:46Z",
+  "ts_utc": "2026-12-28T00:47:07Z",
   "universe_cover": {
     "commodities": [
       "Commodities"

@@ -1,38 +1,56 @@
 # Kalshi DEMO category reachability & universe map (sh41d75d7f)
 
-- Run (UTC): `2026-12-28T00:43:46Z`  ·  base URL: `https://external-api.demo.kalshi.co/trade-api/v2`
+- Run (UTC): `2026-12-28T00:47:07Z`  ·  base URL: `https://external-api.demo.kalshi.co/trade-api/v2`
 - Requests: 258 (public GET only; no orders, no credentials)
-- Events seen: 17712 (truncated: False)  ·  Markets seen: 167613 (truncated: False)
+- Events seen: 17697 (truncated: False)  ·  Markets seen: 167608 (truncated: False)
 - **Eligibility tested: False** - this probe cannot place orders, so tradability per category is NOT verified here.
 
 ## Category table (open markets, ranked)
 
 | Category | Universe label | Open events | Series | Open markets | Two-sided books | Median sec to close | Documented geo-block |
 |---|---|---:|---:|---:|---:|---:|:---:|
-| Sports | sports | 4989 | 1033 | 82761 | 3931 | 1865773.9 | yes |
-| Elections | elections | 7132 | 759 | 19959 | 263 | 90339373.9 | yes |
-| Financials | finance | 1135 | 789 | 15088 | 196 | 1602013.9 | no |
-| Entertainment | other | 902 | 363 | 12325 | 250 | 31846573.9 | no |
-| Crypto | crypto | 419 | 117 | 10776 | 171 | 62173.9 | no |
-| Commodities | commodities | 222 | 85 | 6707 | 89 | 58573.9 | no |
-| Economics | economics | 650 | 493 | 5420 | 104 | 3933913.9 | no |
-| Politics | politics | 1216 | 1119 | 5325 | 555 | 16031773.9 | yes |
-| Mentions | mentions | 207 | 206 | 3068 | 0 | 11709973.9 | yes |
-| Climate and Weather | weather | 414 | 279 | 2837 | 209 | 360972.9 | no |
-| Science and Technology | tech and science | 216 | 151 | 1565 | 20 | 5458513.9 | no |
-| Companies | companies | 162 | 145 | 1229 | 15 | 10674973.9 | no |
-| (no event in listing) | other | 0 | 0 | 150 | 2 | 31846573.9 | no |
-| Social | other | 11 | 11 | 92 | 16 | 396913.9 | no |
-| World | other | 8 | 8 | 61 | 10 | 396973.9 | no |
-| (blank) | other | 1 | 1 | 40 | 16 | 47592973.9 | no |
-| harrison-test | other | 9 | 9 | 31 | 17 | 35309773.9 | no |
-| Health | other | 7 | 7 | 16 | 0 | 63555373.9 | no |
-| Transportation | other | 3 | 3 | 15 | 0 | 8082973.9 | no |
-| AI | other | 4 | 4 | 7 | 0 | 396973.9 | no |
-| Test | other | 2 | 2 | 2 | 0 | 47528173.9 | no |
-| Business | other | 1 | 1 | 1 | 0 | 63519313.9 | no |
-| Science & Technology | other | 1 | 1 | 1 | 0 | 31896913.9 | no |
-| test_category | other | 1 | 1 | 1 | 0 | 305173.9 | no |
+| Sports | sports | 4989 | 1033 | 82761 | 3920 | 1865572.5 | yes |
+| Elections | elections | 7132 | 759 | 19959 | 263 | 90339172.5 | yes |
+| Financials | finance | 1121 | 775 | 15074 | 196 | 1601812.5 | no |
+| Entertainment | other | 902 | 363 | 12325 | 250 | 31846372.5 | no |
+| Crypto | crypto | 418 | 117 | 10771 | 175 | 61972.5 | no |
+| Commodities | commodities | 222 | 85 | 6707 | 91 | 58372.5 | no |
+| Economics | economics | 650 | 493 | 5420 | 104 | 3933712.5 | no |
+| Politics | politics | 1216 | 1119 | 5325 | 555 | 16031572.5 | yes |
+| Mentions | mentions | 207 | 206 | 3068 | 0 | 11709772.5 | yes |
+| Climate and Weather | weather | 414 | 279 | 2837 | 209 | 360771.5 | no |
+| Science and Technology | tech and science | 216 | 151 | 1565 | 20 | 5458312.5 | no |
+| Companies | companies | 162 | 145 | 1229 | 15 | 10674772.5 | no |
+| (no event in listing) | other | 0 | 0 | 164 | 2 | 26658772.5 | no |
+| Social | other | 11 | 11 | 92 | 16 | 396712.5 | no |
+| World | other | 8 | 8 | 61 | 10 | 396772.5 | no |
+| (blank) | other | 1 | 1 | 40 | 16 | 47592772.5 | no |
+| harrison-test | other | 9 | 9 | 31 | 17 | 35309572.5 | no |
+| Health | other | 7 | 7 | 16 | 0 | 63555172.5 | no |
+| Transportation | other | 3 | 3 | 15 | 0 | 8082772.5 | no |
+| AI | other | 4 | 4 | 7 | 0 | 396772.5 | no |
+| Test | other | 2 | 2 | 2 | 0 | 47527972.5 | no |
+| Business | other | 1 | 1 | 1 | 0 | 63519112.5 | no |
+| Science & Technology | other | 1 | 1 | 1 | 0 | 31896712.5 | no |
+| test_category | other | 1 | 1 | 1 | 0 | 304972.5 | no |
+
+## Top series per category (open markets / two-sided books)
+
+- **Sports** (82761 open): `KXNFLPASSYDSPRECISE` 4816/0, `KXNCAAMBTOPAPRANK` 4774/1, `KXNBATOTALPRECISE` 4716/0, `KXNCAAMBAPRANK` 1505/0, `KXNCAAWBTOPAPRANK` 1300/0, `KXNBANEXTTEAM` 1240/10, `KXNCAAMBAWARD` 1021/1, `KXNCAAWBAWARD` 1018/0
+- **Elections** (19959 open): `KXHOUSERACE` 872/0, `KXDPRESPRIMARY` 866/0, `KXSENATENOM` 665/0, `KXSTATELEGGA` 472/0, `KXSTATELEGPA` 456/0, `KXSTATELEGNY` 426/0, `KXSTATELEGMA` 398/0, `KXSTATELEGCT` 374/0
+- **Financials** (15074 open): `KXNASDAQ100U` 2800/0, `KXINXU` 420/135, `KX10YRRATEEVENT` 411/0, `KX2YRRATEEVENT` 398/0, `KX5YRRATEEVENT` 359/0, `KX30YRRATEEVENT` 359/0, `KXUSDJPYEVENT` 252/0, `KXGBPUSDEVENT` 207/0
+- **Entertainment** (12325 open): `KXGRAMMY` 819/0, `KXARTISTVENUE` 684/0, `KXLINEUP` 644/0, `KXBAFTA` 547/0, `KXBAFTANOM` 521/0, `KXARTISTSTREAMSY` 475/0, `KXYTVIEWSHIGH` 412/2, `KXGGWINNER` 335/0
+- **Crypto** (10771 open): `KXXRP` 2175/0, `KXXRPD` 2175/0, `KXBTCD` 1224/71, `KXCRYPTOLEAD15M` 565/0, `KXSOLD` 425/0, `KXSOLE` 425/0, `KXETH` 390/0, `KXETHD` 390/0
+- **Commodities** (6707 open): `KXPALLADIUMH` 1120/0, `KXPLATINUMH` 1120/0, `KXWTIH` 1120/0, `KXGOLDH` 1080/0, `KXSILVERH` 1080/0, `KXGOLDMON` 80/23, `KXNATGASD` 60/0, `KXWTI` 60/12
+- **Economics** (5420 open): `KXFED` 225/41, `KXFEDFUNDSYEAR` 210/0, `KXLFPRATEEOY` 187/0, `KXCPIYOY` 186/0, `KXECONSTATCPI` 177/0, `KXCPI` 176/0, `KXU3EOY` 165/0, `KXGDPNOM` 159/6
+- **Politics** (5325 open): `KXNEXTPRESSECPERM` 88/0, `KXFEDERALCHARGE` 81/4, `KXTRUMPADMINLEAVE` 67/7, `KX2028DRUN` 64/25, `KXTRUMPPARDON` 63/14, `KXNEXTDNCCHAIR` 62/0, `KXTRUMPPARDONS` 58/37, `KXNYCSTAT` 54/0
+- **Mentions** (3068 open): `KXEARNINGSMENTIONNVDA` 27/0, `KXSECPRESSMENTION` 26/0, `KXEARNINGSMENTIONAMZN` 22/0, `KXEARNINGSMENTIONSPCX` 22/0, `KXEARNINGSMENTIONCOST` 21/0, `KXEARNINGSMENTIONBULL` 20/0, `KXEARNINGSMENTIONMCD` 20/0, `KXEARNINGSMENTIONTSLA` 20/0
+- **Climate and Weather** (2837 open): `KXRAIN` 85/10, `KXRAINSHARD2` 70/70, `KXRAINNYE` 51/0, `KXSNOW` 48/0, `KXCDDCUB` 39/0, `KXRAINWKND` 37/0, `KXPRECIPNIGHTSWEEKENDS` 34/0, `KXPRECIPDAYSWEEKDAYS` 33/0
+- **Science and Technology** (1565 open): `KXBESTLLM` 86/1, `KXTOPLLMGENERAL` 65/0, `KXOPENSOURCESHARE` 45/2, `KXSTARSHIPSPACE` 43/0, `KXCYCLOCOUNT` 42/0, `KXUSADATACENTERS` 40/0, `KXEBOLACOUNTRY` 37/0, `KXWAYMOCITY` 36/0
+- **Companies** (1229 open): `KXCMGA` 47/0, `KXHOODA` 46/0, `KXSUPERBOWLAD` 45/1, `KXACQANNOUNCEANNUAL` 29/0, `KXSPOTA` 27/0, `KXIPO` 26/0, `KXTSLAA` 24/0, `KXSBUXA` 23/0
+- **(no event in listing)** (164 open): `(unknown)` 164/2
+- **Social** (92 open): `KXTRUMPADMINLEAVE` 41/3, `KXTRUMPMEETING` 13/1, `KXPUTINZELENSKYYLOCATION` 11/3, `KXFOLLOWERCOUNTCLAV` 9/0, `KXPOPCHANGENYC` 8/6, `KXZELENSKYPUTIN` 5/2, `KXBANDANTES` 1/0, `KXDIVORCEAKAASHJASLEEN` 1/0
+- **World** (61 open): `KXTRUMPCOUNTRIES` 22/3, `KXTRUMPSTATES` 19/0, `KXPOPEVISIT` 9/0, `KXTESLASEMI` 7/4, `KXNYCGROCERY` 1/1, `KXELONMARS` 1/0, `KXNATIONALIZESPACEX` 1/1, `EUEXPANSION` 1/1
 
 ## Universe coverage
 
