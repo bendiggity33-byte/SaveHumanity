@@ -1,0 +1,321 @@
+{
+  "db_path": "data/savehumanity.db",
+  "generated_at_utc": "2026-12-28T05:29:27Z",
+  "research_questions": [
+    {
+      "area": "Weather",
+      "priority": "P0",
+      "question": "Why are weather_actuals=0 despite 18 weather_revisions? Connecting NWS actuals settlement will unlock forecast-revision alpha."
+    },
+    {
+      "area": "Validation Gates",
+      "priority": "P1",
+      "question": "Gates ['RISK_LIMITS', 'EDGE_EV', 'PROVENANCE'] pass <50% of signals. Are their thresholds miscalibrated or are they filtering genuine negative-EV noise?"
+    },
+    {
+      "area": "Execution Volume",
+      "priority": "P1",
+      "question": "Only 10 demo trades exist across 193 signals. Which specific gate combinations block the remaining >=75% signals?"
+    }
+  ],
+  "session_id": "sh_29c12417",
+  "tamper_evident_ledger": {
+    "hash_coverage": 1.0,
+    "hashed_rows": 656,
+    "total_ledger_rows": 656
+  },
+  "time_price_microstructure": {
+    "sharp_jumps_ge_10c": 0,
+    "total_price_moves": 4240,
+    "total_price_ticks": 35618
+  },
+  "trades_and_rankings": {
+    "event_type_rankings": [
+      {
+        "event_type": "NBA",
+        "market_count": 11806
+      },
+      {
+        "event_type": "Other",
+        "market_count": 11139
+      },
+      {
+        "event_type": "NFL",
+        "market_count": 5392
+      },
+      {
+        "event_type": "NCAA Men's Basketball",
+        "market_count": 569
+      },
+      {
+        "event_type": "NCAA Women's Basketball",
+        "market_count": 528
+      },
+      {
+        "event_type": "NCAA Football",
+        "market_count": 409
+      },
+      {
+        "event_type": "Crypto",
+        "market_count": 301
+      },
+      {
+        "event_type": "Esports",
+        "market_count": 132
+      },
+      {
+        "event_type": "Weather",
+        "market_count": 120
+      },
+      {
+        "event_type": "NHL",
+        "market_count": 52
+      },
+      {
+        "event_type": "Soccer",
+        "market_count": 51
+      },
+      {
+        "event_type": "Intl Hockey",
+        "market_count": 50
+      },
+      {
+        "event_type": "Intl Basketball",
+        "market_count": 18
+      },
+      {
+        "event_type": "Baseball",
+        "market_count": 18
+      },
+      {
+        "event_type": "Cricket",
+        "market_count": 14
+      },
+      {
+        "event_type": "Mentions",
+        "market_count": 8
+      },
+      {
+        "event_type": "Culture",
+        "market_count": 3
+      },
+      {
+        "event_type": "Perps/Futures",
+        "market_count": 1
+      }
+    ],
+    "ranked_trades": [
+      {
+        "contracts": 125,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "closed",
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "trade_id": 1,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 6,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "closed",
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "trade_id": 2,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 6,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "trade_id": 3,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 10,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "trade_id": 4,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 6,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "trade_id": 5,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 8,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+        "trade_id": 6,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 7,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+        "trade_id": 7,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 9,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+        "trade_id": 8,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 8,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+        "trade_id": 9,
+        "unit_confidence_stake": 0.75
+      },
+      {
+        "contracts": 11,
+        "ev": 0.0,
+        "price_usd": 0.0,
+        "side": "yes",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "trade_id": 10,
+        "unit_confidence_stake": 0.75
+      }
+    ],
+    "total_signals": 193,
+    "total_trades": 10
+  },
+  "validation_gates": {
+    "ablation": [
+      {
+        "failed": 151,
+        "gate": "RISK_LIMITS",
+        "pass_rate": 0.2176,
+        "passed": 42,
+        "role": "bottleneck_lt50pct",
+        "total": 193
+      },
+      {
+        "failed": 134,
+        "gate": "EDGE_EV",
+        "pass_rate": 0.3057,
+        "passed": 59,
+        "role": "bottleneck_lt50pct",
+        "total": 193
+      },
+      {
+        "failed": 104,
+        "gate": "PROVENANCE",
+        "pass_rate": 0.4611,
+        "passed": 89,
+        "role": "bottleneck_lt50pct",
+        "total": 193
+      },
+      {
+        "failed": 102,
+        "gate": "LIQUIDITY",
+        "pass_rate": 0.4715,
+        "passed": 91,
+        "role": "bottleneck_lt50pct",
+        "total": 193
+      },
+      {
+        "failed": 63,
+        "gate": "AGREEMENT",
+        "pass_rate": 0.6736,
+        "passed": 130,
+        "role": "discriminating",
+        "total": 193
+      },
+      {
+        "failed": 22,
+        "gate": "EDGE_VS_MARKET",
+        "pass_rate": 0.7528,
+        "passed": 67,
+        "role": "discriminating",
+        "total": 89
+      },
+      {
+        "failed": 23,
+        "gate": "FRESHNESS",
+        "pass_rate": 0.8808,
+        "passed": 170,
+        "role": "discriminating",
+        "total": 193
+      },
+      {
+        "failed": 0,
+        "gate": "CONCENTRATION",
+        "pass_rate": 1.0,
+        "passed": 193,
+        "role": "redundant_100pct",
+        "total": 193
+      },
+      {
+        "failed": 0,
+        "gate": "EVENT_INTEGRITY",
+        "pass_rate": 1.0,
+        "passed": 89,
+        "role": "redundant_100pct",
+        "total": 89
+      },
+      {
+        "failed": 0,
+        "gate": "INJURY_RISK",
+        "pass_rate": 1.0,
+        "passed": 104,
+        "role": "redundant_100pct",
+        "total": 104
+      },
+      {
+        "failed": 0,
+        "gate": "LUCK_BAND",
+        "pass_rate": 1.0,
+        "passed": 104,
+        "role": "redundant_100pct",
+        "total": 104
+      },
+      {
+        "failed": 0,
+        "gate": "SAMPLE_MC",
+        "pass_rate": 1.0,
+        "passed": 193,
+        "role": "redundant_100pct",
+        "total": 193
+      }
+    ],
+    "gate_pass_rate_ge_75pct_share": 0.2539,
+    "signals_passing_ge_75pct": 49,
+    "total_gate_evaluations": 1930,
+    "unique_signals_evaluated": 193
+  },
+  "weather_study": {
+    "weather_actuals": 0,
+    "weather_events": 6,
+    "weather_revisions": 18
+  }
+}
