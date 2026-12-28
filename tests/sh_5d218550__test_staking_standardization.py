@@ -69,7 +69,13 @@ def test_tier_never_exceeds_one_unit():
 def test_analyze_produces_matches_gate_evaluations():
     out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
     records = out["records"]
-    assert len(records) == 27
+    # Invariant (session sh2b67ba44): record count tracks the live
+    # gate-evaluations artifact (27 on 2026-12-26, 17 on 2026-12-28) - pin
+    # the join invariant, not a frozen count. It must match the artifact.
+    gate_rows = json.loads((ROOT / "data/h34ffd845025__gate_evaluations.json").read_text())
+    gate_rows = gate_rows if isinstance(gate_rows, list) else gate_rows.get("evaluations", gate_rows)
+    assert len(records) >= 1
+    assert len(records) == len(gate_rows)
     assert {r["league"] for r in records} >= {"NBA", "NFL", "NCAA_FOOTBALL"}
     # every record has the standardized tier present
     for r in records:
@@ -97,10 +103,11 @@ def test_markdown_report_contains_required_sections():
 def test_json_summary_has_summary_and_records():
     out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
     summary = out["summary"]
-    assert summary["total"]["n"] == 27
+    n = len(out["records"])  # tracks the live artifact; see invariant above
+    assert summary["total"]["n"] == n
     assert "cross_tab" in summary
     assert summary["cross_tab"]["TRADE_pos"] + summary["cross_tab"]["TRADE_neg"] + \
-        summary["cross_tab"]["NO_TRADE_pos"] + summary["cross_tab"]["NO_TRADE_neg"] == 27
+        summary["cross_tab"]["NO_TRADE_pos"] + summary["cross_tab"]["NO_TRADE_neg"] == n
 
 
 def test_v1_integer_ladder_fields_present():

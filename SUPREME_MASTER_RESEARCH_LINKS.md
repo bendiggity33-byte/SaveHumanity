@@ -1261,3 +1261,15 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - Kalshi demo WebSocket: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
+
+
+## Session arena/2b67ba44-savehumanity (2026-12-28, claim #201) — branch resources (verify on branch until PR merge)
+
+| Resource | What it is |
+|----------|------------|
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md) | Session TRADE ANALYSIS & STRATEGY RESEARCH report: every DB/demo trade with entry/exit reasoning + gate results, separate ledger-book settlements, best-trade/event-type rankings, gate repair counterfactual, correlations, price-vs-time slate (USD + seconds), 9-of-10 parlays, weather, injuries banner, ranked open questions, limitations. |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/savehumanity/session_analysis__sh2b67ba44.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/savehumanity/session_analysis__sh2b67ba44.py) | Read-only report generator (stdlib; DB opened mode=ro; two-book separation; stale-resting + decided-market guards). |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_snapshot_2026-12-28__sh2b67ba44.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_snapshot_2026-12-28__sh2b67ba44.json) | Live read-only snapshot 2026-12-28T00:31Z: Kalshi DEMO KXNBAGAME quotes (BKN/NYK, CHA/MIA) + ESPN scoreboard observation via fetch_page, with staleness flags. |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_analysis_2026-12-28__sh2b67ba44__payload.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/data/session_analysis_2026-12-28__sh2b67ba44__payload.json) | Machine-readable payload behind the session report. |
+| [https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/tests/test_session_analysis__sh2b67ba44.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/2b67ba44-savehumanity/tests/test_session_analysis__sh2b67ba44.py) | Generator invariant tests (read-only DB hash, PnL/Roi math, 1-unit cap, slate decided-guard). |
+| Claim issue #201 | https://github.com/bendiggity33-byte/SaveHumanity/issues/201 — scoped non-overlapping claim (checked #195/#196/#197). Repaired stale tests: `tests/sh_5d218550__test_staking_standardization.py`, `tests/sh_e7bad6cb__test_deep_analysis.py`, `tests/test_integration_verification__sh4590afe6.py`; coordination task T27 in PROJECT_BOARD.md + data/h04781b50083__coordination_board.json. |

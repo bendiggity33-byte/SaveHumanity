@@ -9,11 +9,16 @@
     ]
   },
   "project": "SaveHumanity research & trading system",
-  "updated_utc": "2026-12-25T21:10:50Z",
+  "updated_utc": "2026-12-28T00:35:00Z",
   "sessions": [
     {
       "session_id": "arena/b6744936-savehumanity",
       "role": "integration agent (build + verify)",
+      "active": true
+    },
+    {
+      "session_id": "arena/2b67ba44-savehumanity",
+      "role": "research/test-repair + session trade analysis (claim #201)",
       "active": true
     }
   ],
@@ -397,6 +402,25 @@
       ],
       "updated_at": "2026-12-25T22:55:54Z",
       "notes": "Simulated runs auto-route to a throwaway copy; Pages redeploys after every cycle."
+    },
+    {
+      "id": "T27",
+      "title": "Stale-test invariant repair + 2026-12-28 session trade analysis (two-book report, stale-resting detector, live fetch snapshot)",
+      "status": "needs review",
+      "owner": "arena/2b67ba44-savehumanity",
+      "files_touched": [
+        "tests/sh_5d218550__test_staking_standardization.py",
+        "tests/sh_e7bad6cb__test_deep_analysis.py",
+        "tests/test_integration_verification__sh4590afe6.py",
+        "tests/test_session_analysis__sh2b67ba44.py",
+        "savehumanity/session_analysis__sh2b67ba44.py",
+        "reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md",
+        "data/session_snapshot_2026-12-28__sh2b67ba44.json",
+        "data/session_analysis_2026-12-28__sh2b67ba44__payload.json",
+        "file_registry.json (mechanical regen)"
+      ],
+      "updated_at": "2026-12-28T00:35:00Z",
+      "notes": "Claim issue #201. Non-overlapping with #195/#196/#197 (dashboard dedup #188 + #182 reconciliation untouched). Findings: 7 resting trades past game date; all 10 DB trades failed AGREEMENT; DB book realized -$0.59 (n=2 closed) vs ledger book +$3.46 (12 settlements) - reconciliation queued as Q1."
     }
   ],
   "handoffs": [

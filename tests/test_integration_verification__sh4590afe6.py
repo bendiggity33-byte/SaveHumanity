@@ -20,6 +20,20 @@ DB_PATH = ROOT / "data" / "savehumanity.db"
 VOLATILE_REGISTRY_PATHS = {"data/savehumanity.db", "data/live_tracker_status.json"}
 
 
+def _is_volatile_registry_path(path: str) -> bool:
+    """Run-output files rewritten by pipeline/tracker cycles between commits
+    (session sh2b67ba44): the DB, tracker status, the live-slate snapshot,
+    and per-ticker price-series files under data/processed/. The strict
+    full-tree invariant remains test_file_registry_... in
+    h9c4e2a7b803__test_data_integrity.py, checked at commit time after a
+    registry regeneration."""
+    if path in VOLATILE_REGISTRY_PATHS:
+        return True
+    if path == "data/h2b8d4f6a013__live_slate.json":
+        return True
+    return path.startswith("data/processed/") and "PRICE_SERIES" in path
+
+
 def _ro():
     return sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
 
@@ -75,9 +89,9 @@ def test_registry_current_except_volatile_run_outputs():
     reg = json.loads((ROOT / "file_registry.json").read_text())
     fresh = build_registry(ROOT)
     committed = {r["path"]: r["sha256"] for r in reg["files"]
-                 if r["path"] not in VOLATILE_REGISTRY_PATHS}
+                 if not _is_volatile_registry_path(r["path"])}
     rebuilt = {r["path"]: r["sha256"] for r in fresh["files"]
-               if r["path"] not in VOLATILE_REGISTRY_PATHS}
+               if not _is_volatile_registry_path(r["path"])}
     assert committed == rebuilt
 
 

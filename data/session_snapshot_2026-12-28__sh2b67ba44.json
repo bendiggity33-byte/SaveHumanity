@@ -1,0 +1,31 @@
+{
+  "_provenance": {
+    "session": "arena/2b67ba44-savehumanity",
+    "claim_issue": "https://github.com/bendiggity33-byte/SaveHumanity/issues/201",
+    "retrieved_utc": "2026-12-28T00:31:00Z",
+    "method": "fetch_page tool (sandbox bash egress to demo-api.kalshi.co fails TLS: SSL_ERROR_SYSCALL; see LIMITATIONS). Read-only public GET, Kalshi DEMO host only. Values transcribed from the returned JSON chunk 0; only fields visible in chunk 0 are recorded. updated_time on the demo book is 2026-12-23, i.e. the demo quotes are stale relative to retrieval - flagged, never silently treated as live.",
+    "source_urls": [
+      "https://demo-api.kalshi.co/trade-api/v2/events?series_ticker=KXNBAGAME&status=open&limit=10&with_nested_markets=true",
+      "https://demo-api.kalshi.co/trade-api/v2/markets?limit=5",
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+    ],
+    "demo_only": true
+  },
+  "kalshi_demo_markets_visible_in_chunk0": [
+    {"ticker": "KXNBAGAME-26DEC27BKNNYK-BKN", "title": "Brooklyn wins", "yes_bid_usd": 0.39, "yes_ask_usd": 0.40, "last_price_usd": 0.40, "previous_price_usd": 0.26, "occurrence_datetime": "2026-12-28T02:00:00Z", "expected_expiration_time": "2026-12-28T05:00:00Z", "open_interest_fp": 14582.80, "volume_fp": 134814.19, "book_updated_time": "2026-12-23T18:06:32Z", "result": ""},
+    {"ticker": "KXNBAGAME-26DEC27BKNNYK-NYK", "title": "New York wins", "yes_bid_usd": 0.60, "yes_ask_usd": 0.61, "last_price_usd": 0.61, "previous_price_usd": 0.76, "occurrence_datetime": "2026-12-28T02:00:00Z", "expected_expiration_time": "2026-12-28T05:00:00Z", "open_interest_fp": 12368.15, "volume_fp": 130564.02, "book_updated_time": "2026-12-23T18:06:32Z", "result": ""},
+    {"ticker": "KXNBAGAME-26DEC27CHAMIA-CHA", "title": "Charlotte wins", "yes_bid_usd": 0.19, "yes_ask_usd": 0.20, "last_price_usd": 0.19, "previous_price_usd": 0.21, "occurrence_datetime": "2026-12-28T02:00:00Z", "expected_expiration_time": "2026-12-28T05:00:00Z", "open_interest_fp": 9883.76, "volume_fp": 109659.45, "book_updated_time": "2026-12-23T20:06:26Z", "result": ""},
+    {"ticker": "KXNBAGAME-26DEC27CHAMIA-MIA", "title": "Miami wins", "yes_bid_usd": 0.80, "yes_ask_usd": 0.81, "last_price_usd": 0.80, "previous_price_usd": 0.83, "occurrence_datetime": "2026-12-28T02:00:00Z", "expected_expiration_time": "2026-12-28T05:00:00Z", "open_interest_fp": 9789.33, "book_updated_time": "2026-12-23T20:06:26Z", "result": ""}
+  ],
+  "espn_scoreboard_chunk0_observation": {
+    "day_field": "2026-12-27",
+    "first_event": "401910195 Oklahoma City Thunder at Houston Rockets 2026-12-27T20:30Z",
+    "home_team_score_visible": 102,
+    "home_linescores": [27, 33, 19, 23],
+    "note": "Away score and status were beyond chunk 0; NOT recorded and NOT used to settle anything. Settlement requires verified finals through the pipeline path."
+  },
+  "seconds_to_occurrence_at_retrieval": {
+    "BKNNYK_and_CHAMIA_occurrence_2026-12-28T02:00:00Z": 5340,
+    "basis": "retrieval 2026-12-28T00:31:00Z minus occurrence 02:00:00Z = 89 minutes = 5,340 seconds (computed, not transcribed)"
+  }
+}
