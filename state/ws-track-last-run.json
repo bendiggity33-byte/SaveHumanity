@@ -1,10 +1,14 @@
 {
-  "ok": false,
-  "error": "handshake refused: HTTP/1.1 401 Unauthorized",
-  "rows": 0,
-  "transport": "raw-socket (fallback after websockets failure)",
-  "websockets_error": "ConnectionError: InvalidStatus: server rejected WebSocket connection: HTTP 401",
-  "ts_utc": "2026-12-28T06:10:51Z",
+  "ok": true,
+  "rows": 3472,
+  "ended": "time_budget",
+  "connects": 1,
+  "reconnects": 0,
+  "last_error": "",
+  "url_used": "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+  "connected": true,
+  "transport": "websockets",
+  "ts_utc": "2026-12-28T06:18:39Z",
   "seconds_requested": 120,
   "watchlist_size": 50
 }
