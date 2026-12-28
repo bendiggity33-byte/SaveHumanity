@@ -18,6 +18,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 import logging
 import os
 import time
@@ -30,6 +31,7 @@ from typing import Any, Iterable
 LOG = logging.getLogger("kalshi.client")
 
 DEFAULT_BASE_URL = "https://external-api.demo.kalshi.co/trade-api/v2"
+DEFAULT_READ_BASE_URL = "https://external-api-read.demo.kalshi.co/trade-api/v2"  # official: GET on demo
 DEFAULT_WS_URL = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 
 
@@ -86,6 +88,47 @@ def sign_request(method: str, path_no_query: str, timestamp_ms: str, key) -> str
 # --------------------------------------------------------------------------
 # HTTP plumbing
 # --------------------------------------------------------------------------
+class KalshiError(RuntimeError):
+    """Client-side refusal (no request was sent)."""
+
+
+_V2_BOOK_SIDE = {("buy", "yes"): "bid", ("sell", "no"): "bid",
+                 ("buy", "no"): "ask", ("sell", "yes"): "ask"}
+_CLIENT_ORDER_ID = re.compile(r"^[A-Za-z0-9_\-:+=/]{1,64}$")
+
+
+def build_order_body(ticker: str, action: str, side: str, count: int,
+                     yes_price_dollars, client_order_id: str,
+                     time_in_force: str = "good_till_canceled") -> dict:
+    """Pure, offline builder for CreateOrder V2 bodies (no network).
+
+    Book side: buy YES / sell NO -> bid; buy NO / sell YES -> ask.
+    Price is ALWAYS in YES terms, as a 4-decimal dollar string. Count is a string.
+    Raises ValueError before anything is sent.
+    """
+    from decimal import Decimal, InvalidOperation
+    if (action, side) not in _V2_BOOK_SIDE:
+        raise ValueError(f"invalid action/side: {action}/{side}")
+    if not isinstance(count, int) or isinstance(count, bool) or count <= 0:
+        raise ValueError("count must be a positive whole number")
+    try:
+        price = Decimal(str(yes_price_dollars))
+    except (InvalidOperation, ValueError) as exc:
+        raise ValueError(f"invalid price: {yes_price_dollars!r}") from exc
+    if not (Decimal("0") < price < Decimal("1")):
+        raise ValueError("yes price must be strictly between 0 and 1 dollars")
+    if not _CLIENT_ORDER_ID.match(client_order_id or ""):
+        raise ValueError("client_order_id must be 1-64 chars from A-Z a-z 0-9 _ - : + = /")
+    if time_in_force == "good_till_cancelled":
+        time_in_force = "good_till_canceled"
+    return {"ticker": ticker, "side": _V2_BOOK_SIDE[(action, side)],
+            "count": f"{count}.00", "price": f"{price:.4f}",
+            "time_in_force": time_in_force,
+            "self_trade_prevention_type": "taker_at_cross",
+            "client_order_id": client_order_id}
+
+
+
 class KalshiAPIError(RuntimeError):
     def __init__(self, status: int, body: str, path: str):
         self.status = status
@@ -138,7 +181,11 @@ class KalshiClient:
         body: dict | None = None,
         timeout: float = 30.0,
     ) -> dict:
-        url = self.base_url.rstrip("/") + path
+        base = self.base_url.rstrip("/")
+        # Official servers list (docs.kalshi.com/openapi.yaml): GET goes to the read host; POST/PUT/DELETE to the trading host.
+        if method.upper() == "GET" and base == DEFAULT_BASE_URL.rstrip("/"):
+            base = DEFAULT_READ_BASE_URL.rstrip("/")
+        url = base + path
         if params:
             clean = {k: v for k, v in params.items() if v is not None}
             if clean:
@@ -238,41 +285,29 @@ class KalshiClient:
         return self.get(f"/series/{series_ticker}", params=kwargs)
 
     # -- trading (demo account only) ---------------------------------------
-    def place_market_order(
-        self,
-        ticker: str,
-        side: str,
-        count: int,
-        yes_price: int | None = None,
-        no_price: int | None = None,
-        type: str = "MARKET",
-        **kwargs,
-    ) -> dict:
-        body = {
-            "ticker": ticker,
-            "side": side.upper(),
-            "count": count,
-            "type": type.upper(),
-            "client_order_id": kwargs.pop(
-                "client_order_id", f"sh-{int(time.time() * 1000)}"
-            ),
-        }
-        if yes_price is not None:
-            body["yes_price"] = int(yes_price)
-        if no_price is not None:
-            body["no_price"] = int(no_price)
-        body.update(kwargs)
-        return self.post("/portfolio/orders", body)
+    # Verified 2026-12-28 against docs.kalshi.com (quick_start_create_order.md,
+    # order_direction.md, order_errors.md). Legacy POST /portfolio/orders is
+    # not used: the canonical code on main records it as removed.
+    def place_order(self, ticker: str, action: str, side: str, count: int,
+                    yes_price_dollars, client_order_id: str,
+                    time_in_force: str = "good_till_canceled") -> dict:
+        """Create an order via POST /portfolio/events/orders (demo host only)."""
+        return self.post("/portfolio/events/orders",
+                         build_order_body(ticker, action, side, count,
+                                          yes_price_dollars, client_order_id,
+                                          time_in_force))
 
-    def place_limit_order(
-        self, ticker: str, side: str, count: int, price: int, **kwargs
-    ) -> dict:
-        return self.place_market_order(
-            ticker, side, count, yes_price=price, type="LIMIT", **kwargs
-        )
+    def place_market_order(self, *args, **kwargs):
+        """Removed. Kept only so old callers fail loudly instead of sending an unpriced order."""
+        raise KalshiError("place_market_order is removed; use place_order with an explicit price")
+
+    def place_limit_order(self, *args, **kwargs):
+        """Removed. See place_market_order."""
+        raise KalshiError("place_limit_order is removed; use place_order with an explicit price")
 
     def cancel_order(self, order_id: str) -> dict:
-        return self.post(f"/portfolio/orders/cancel", {"order_id": order_id})
+        """Cancel via DELETE /portfolio/events/orders/{order_id} (quick start, step 5)."""
+        return self.delete(f"/portfolio/events/orders/{order_id}")
 
     def positions(self, **kwargs) -> dict:
         return self.get("/portfolio/positions", params=kwargs)

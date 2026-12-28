@@ -160,17 +160,20 @@ class TradeExecutor:
             return res
 
         count = max(1, int(round(decision.units)))
+        # Idempotency: the published pick hash is the client_order_id (<=64 chars, hex).
+        coid = (decision.pick_hash or "")[:64]
         t0 = time.perf_counter()
         try:
-            order = self.client.place_market_order(
-                decision.market_ticker,
-                side=decision.side,
-                count=count,
+            order = self.client.place_order(
+                decision.market_ticker, "buy", decision.side, count,
+                yes_price_dollars=decision.price_yes,  # YES-terms price for both sides (buy NO = ask at yes price)
+                client_order_id=coid,
             )
             res.order = order
-            res.status = "filled" if order.get("status") in ("filled", "executing") else "pending"
-            res.filled_count = order.get("count", count)
-            res.fill_price = float(order.get("fill_price", decision.price_yes) or decision.price_yes)
+            o = order.get("order", order)
+            res.status = "pending" if o.get("remaining_count") not in (None, "0.00", 0) else "filled"
+            res.filled_count = o.get("fill_count", count)
+            res.fill_price = float(decision.price_yes)
             self._placed.add((decision.market_ticker, decision.side))
         except KalshiAPIError as exc:
             res.status = "failed"

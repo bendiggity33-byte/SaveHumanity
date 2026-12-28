@@ -105,10 +105,13 @@ retrieval age on each run. Any STALE/MISSING source locks the bet surface.
 
 ## 8. Kalshi Demo API
 
-- **REST Trade API:** https://external-api.demo.kalshi.co/trade-api/v2
+- **REST trading (POST/PUT/DELETE):** https://external-api.demo.kalshi.co/trade-api/v2
+- **REST reads (GET):** https://external-api-read.demo.kalshi.co/trade-api/v2 (official servers list; the client routes GET here)
 - **WebSocket API:** `wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2`
 - **Key type:** Ed25519
 - **GitHub Actions secrets:** `KALSHI_KEY_ID`, `KALSHI_PRIVATE_KEY`
+- **Order endpoints (verified v8, 2026-12-28):** create `POST /portfolio/events/orders` with `side` = `bid` (buy YES / sell NO) or `ask` (buy NO / sell YES), price in YES terms as a dollar string, count as a string, `time_in_force`, `self_trade_prevention_type`, `client_order_id` (1–64 chars). Cancel `DELETE /portfolio/events/orders/{order_id}`. Sources: https://docs.kalshi.com/getting_started/quick_start_create_order.md , https://docs.kalshi.com/getting_started/order_direction.md , https://docs.kalshi.com/getting_started/order_errors.md , servers list in https://docs.kalshi.com/openapi.yaml
+- **Legacy `POST /portfolio/orders` is not used.** The canonical code on `main` records it as removed.
 
 The workflow runs a **read-only authentication check** first, then the full
 pipeline.
@@ -180,7 +183,7 @@ Irregularities and unverified items. They do not block completion. Each has the 
 **Kalshi auth (v4)**
 - **Signing was corrected to the documented spec (docs.kalshi.com, API keys).** Headers are `KALSHI-ACCESS-KEY`, `KALSHI-ACCESS-SIGNATURE`, `KALSHI-ACCESS-TIMESTAMP`. The signed text is the timestamp in ms plus the method plus the path with no query string. The key loader accepts PEM, base64 PEM, base64 DER, or a raw 32-byte Ed25519 seed. Before this fix, every signed call would have returned 401.
 - **Verified offline only.** `tests/test_kalshi_auth.py` signs real requests and verifies them with the matching public key. No authenticated call to the demo API has succeeded from this sandbox, because egress to Kalshi is blocked. The unauthenticated `GET /exchange/status` reports `trading_active: true` on the demo host.
-- **Order path is unverified.** The create-order docs page did not load, so `POST /portfolio/orders` has not been checked against the official spec.
+- **Order path verified against the quick start, not the reference page.** `POST /portfolio/events/orders` is confirmed by https://docs.kalshi.com/getting_started/quick_start_create_order.md (v8). The create-order-v2 reference page did not load, so the full request schema, the `ask`-side price rule and the `count` format are still unverified against the reference. No order has been sent from this branch.
 - **Auth check** now calls `GET /portfolio/balance` (documented). The earlier `/users/me` and `/portfolio/status` calls have been removed.
 
 **Sports and general**
@@ -252,6 +255,13 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Tests:** 65 passing (`tests/test_weather_nowcast.py` gained 3 settlement tests). `tools/verify_links.py`: 77 GitHub links, 0 failures.
 - **Environment:** `cryptography` and `pyyaml` were reinstalled in this sandbox; the auth tests need `cryptography`.
 - **Hash-suffix rename is incomplete (flagged).** The Dec 26 settled raw file is now `kalshi_kxhighny_26dec26_settled__3ET4G77GK6TTKD8AY12N0GNK72.json`. Nine raw files, the two weather JSONL logs, and the pre-registration files still lack suffixes: `data/raw/kalshi_kxhighny_26dec25.json`, `kalshi_kxhighny_26dec25_settled.json`, `kalshi_kxhighny_26dec26_quotes.json`, `knyc_observations_2026-12-25.json`, `knyc_observations_2026-12-26.json`, `noaa_central_park_dec_max_normals.json`, `nws_cli_clinyc_2026-12-25.json`, `nws_okx_34_45_forecast.json`, `nws_okx_34_45_forecast_2026-12-26.json`; `data/weather/decisions.jsonl` and `observations.jsonl`; and `data/db/prereg_*.json`. Code and hash-chained records reference them by path, so renaming them needs coordinated updates (and, for pre-registrations, a note that the hash changes). Not done in v7.
+
+### v8 (2026-12-28 server time, later still)
+- **Order API corrected to the official path.** `src/kalshi_client.py` placed orders with the legacy `POST /portfolio/orders` (`action`/`side`/`yes_price`/`type`) and cancelled with `POST /portfolio/orders/cancel`. Both are replaced: `build_order_body()` is a pure, offline builder for `POST /portfolio/events/orders` (bid/ask book sides, YES-terms dollar price, validated before any request), and `cancel_order` uses `DELETE /portfolio/events/orders/{order_id}`. `place_market_order` and `place_limit_order` now raise instead of sending an unpriced order.
+- **Executor fixed.** `src/executor.py` called the removed market-order helper. It now uses `place_order` with the published pick hash (first 64 chars) as the `client_order_id`, so retries are idempotent. Order sending is still gated by `allow_trading`, which defaults off. No order was placed.
+- **GET routing.** Per the official servers list, GET requests now go to `external-api-read.demo.kalshi.co`; POST/DELETE stay on the trading host. Not yet exercised from Actions.
+- **Tests:** 70 passing (`tests/test_kalshi_orders.py` adds 6 offline tests for body mapping, validation and host routing).
+- **Coordination:** the canonical order path on `main` (`savehumanity/kalshi_client.py`) already uses the v2 endpoint. The unrecorded resting order from run 52013461482 (issue #182) is not this branch's concern and was not touched. No live dispatch was performed.
 
 ## 12. How to Run
 
