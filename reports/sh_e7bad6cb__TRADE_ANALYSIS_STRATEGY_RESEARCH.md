@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-28T05:21:27.901178+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXMVECROSSCATEGORY-S2026AX25CYYPDPVCMBMC-MT76MM57S'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-28T07:41:35.473371+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXMVEONEMISS-S2026PFEFHL4RWBUTRZ6B-LJS2EX5WI'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -13,9 +13,9 @@ Generated 2026-12-28T05:21:27.901178+00:00 · demo only · live-refresh probe: K
 | live_settled | 16 |
 | backtest_trades | 12 |
 | finals_rows | 74 |
-| jump_events | 233 |
+| jump_events | 234 |
 
-Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 635.53, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 632.59, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -55,7 +55,7 @@ Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
 - disagreement on live slate: {'n': 12, 'mean': 0.201, 'median': 0.1606, 'frac_over_0.10_gate': 0.9167, 'corr_disagreement_vs_abs_blend_minus_market': 0.5341}
-- estimator means: {'A': 0.5541, 'B': 0.5507, 'mc_se_mean': 0.005659}
+- estimator means: {'A': 0.5541, 'B': 0.5507, 'mc_se_mean': 0.00566}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
@@ -103,28 +103,28 @@ Live gate evaluations lack joined official outcomes for most events; win-rate co
 }
 
 ## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
-Rows scanned 300001 · tickers 5992 · mean corr(t,p) -0.101 · mean |corr| 0.3769
+Rows scanned 150000 · tickers 3548 · mean corr(t,p) -0.1639 · mean |corr| 0.4652
 | ticker | ticks | span_h | first | last | drift | corr(t,p) | stdev | jumps>=.10 |
 |---|---|---|---|---|---|---|---|---|
-| KXEPLGOAL-26DEC26TOTBOU-TOTSTONAL16-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
-| KXEPLGOAL-26DEC26EVESUN-EVETDIBLI20-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
-| KXEPLGOAL-26DEC26EVESUN-EVEKDEWSB8-3 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
-| KXEPLGOAL-26DEC26TOTBOU-TOTMFERNA18-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
-| KXEPLGOAL-26DEC26TOTBOU-TOTMVANDE37-2 | 58 | 0.52 | 0.505 | 0.025 | -0.48 | -1.0 | 0.24 | 1 |
-| KXNFLRECYDS-26DEC25LARSEA-SEACKUPP10-10 | 64 | 1.37 | 0.7 | 0.29000000000000004 | -0.41 | -0.9992 | 0.1519 | 2 |
-| KXNFLRECYDS-26DEC25LARSEA-SEAABARNER88-20 | 58 | 1.37 | 0.7 | 0.32 | -0.38 | -0.9984 | 0.1589 | 2 |
-| KXNBASPREAD-26DEC25OKCMIN-MIN4 | 50 | 1.37 | 0.555 | 0.07500000000000001 | -0.48 | -0.9973 | 0.1278 | 2 |
-| KXNFLRECYDS-26DEC25LARSEA-SEAABARNER88-15 | 79 | 1.37 | 0.8 | 0.45 | -0.35 | -0.9968 | 0.1515 | 2 |
-| KXT20MATCH-26DEC260700BLUSTRFORT-BLUSTR | 66 | 0.97 | 0.5549999999999999 | 0.015 | -0.54 | -0.9965 | 0.181 | 2 |
+| KXNFLRECYDS-26DEC27JACDAL-DALCLAMB88-85 | 50 | 0.81 | 0.625 | 0.81 | 0.185 | 0.9992 | 0.0901 | 1 |
+| KXNFLTD-26DEC27SFKC-KCTKELCE87-1 | 62 | 1.61 | 0.35 | 0.1 | -0.25 | -0.9979 | 0.0781 | 1 |
+| KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-20 | 54 | 1.61 | 0.345 | 0.09 | -0.255 | -0.9963 | 0.106 | 1 |
+| KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-30 | 61 | 1.61 | 0.88 | 0.435 | -0.445 | -0.9959 | 0.1539 | 3 |
+| KXNFLRECYDS-26DEC27SFKC-SFGKITTLE85-40 | 68 | 1.61 | 0.765 | 0.32 | -0.445 | -0.9952 | 0.1662 | 3 |
+| KXNFLRECYDS-26DEC27SFKC-KCXWORTHY1-25 | 68 | 1.61 | 0.265 | 0.060000000000000005 | -0.205 | -0.9949 | 0.0691 | 0 |
+| KXNFLTDPROT-26DEC27JACDAL-JACJDOBBINS27-1 | 52 | 0.81 | 0.26 | 0.195 | -0.065 | -0.9946 | 0.034 | 0 |
+| KXNBASPREAD-26DEC27OKCHOU-HOU13 | 51 | 1.06 | 0.5 | 0.01 | -0.49 | -0.9937 | 0.182 | 2 |
+| KXNFLSPREAD-26DEC27SFKC-SF10 | 71 | 1.61 | 0.25 | 0.03 | -0.22 | -0.9937 | 0.0738 | 1 |
+| KXNFLSPREAD-26DEC27SFKC-SF11 | 63 | 1.61 | 0.23 | 0.02 | -0.21 | -0.9935 | 0.0703 | 0 |
 
-Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798433908.6609828}
+Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798441214.3167212}
 
 ## >=$0.10 jumps — news attribution sources
 - [ESPN official scoreboard/news](https://www.espn.com/nba/)
 - [NBA official injury reports](https://official.nba.com/nba-injury-report/)
 - [Kalshi demo market page](https://demo.kalshi.co/markets)
 - [NOAA/NWS weather (events)](https://www.weather.gov/)
-Jump events on file: 233 (see data/hca571eda900__jump_events.json)
+Jump events on file: 234 (see data/hca571eda900__jump_events.json)
 
 ## Every live trade — entry/exit reasoning (audit trail)
 
