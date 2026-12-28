@@ -8,6 +8,16 @@ name: Kalshi DEMO category probe (read-only, no secrets)
 
 on:
   workflow_dispatch:
+  # Branch-scoped push trigger so the run can start from this session branch
+  # before the workflow is on the default branch (GitHub only dispatches by
+  # name from the default branch). Limited to this workflow's own files; the
+  # result commit carries [skip ci] so it cannot re-trigger itself.
+  push:
+    branches: ["arena/41d75d7f-savehumanity"]
+    paths:
+      - ".github/workflows/category-probe__sh41d75d7f.yml"
+      - "savehumanity/category_probe__sh41d75d7f.py"
+      - "tests/test_category_probe__sh41d75d7f.py"
 
 permissions:
   contents: write  # commits only data/category_probe/ and the category report
@@ -48,7 +58,7 @@ jobs:
             echo "No change to commit."
             exit 0
           fi
-          git commit -m "chore(probe#206): category reachability run ${GITHUB_RUN_ID}"
+          git commit -m "chore(probe#206): category reachability run ${GITHUB_RUN_ID} [skip ci]"
           for i in 1 2 3 4 5; do
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0
