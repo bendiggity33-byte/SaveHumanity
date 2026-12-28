@@ -4,55 +4,50 @@
     {
       "category": "Sports",
       "documented_geo_block": true,
-      "open_events": 4989,
-      "open_markets": 82761,
+      "open_events": 4783,
+      "open_markets": 77011,
       "sample_tickers": [
         {
-          "close_time": "2026-12-29T21:05:00Z",
-          "ticker": "KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-15",
-          "title": "Xavier Restrepo: 15+ receiving yards",
+          "close_time": "2026-12-29T23:00:00Z",
+          "ticker": "KXNBAAST-26DEC27BKNNYK-BKNMBROWN0-10",
+          "title": "Mikel Brown Jr.: 10+ assists",
           "yes_ask": 1.0,
           "yes_bid": 0.01
         },
         {
-          "close_time": "2026-12-29T21:05:00Z",
-          "ticker": "KXNFLRECYDS-26DEC27TENLV-TENCRIDLEY0-95",
-          "title": "Calvin Ridley: 95+ receiving yards",
+          "close_time": "2026-12-29T23:00:00Z",
+          "ticker": "KXNBAAST-26DEC27CHAMIA-MIAGANTETOKOUNMPO7-10",
+          "title": "Giannis Antetokounmpo: 10+ assists",
           "yes_ask": 1.0,
           "yes_bid": 0.01
         },
         {
-          "close_time": "2026-12-29T21:05:00Z",
-          "ticker": "KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-5",
-          "title": "Jalen Nailor: 5+ receiving yards",
+          "close_time": "2026-12-29T23:00:00Z",
+          "ticker": "KXNBAAST-26DEC27CHAMIA-MIABADEBAYO13-8",
+          "title": "Bam Adebayo: 8+ assists",
           "yes_ask": 1.0,
           "yes_bid": 0.01
         },
         {
-          "close_time": "2026-12-29T21:05:00Z",
-          "ticker": "KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-85",
-          "title": "Ashton Jeanty: 85+ receiving yards",
+          "close_time": "2026-12-29T23:00:00Z",
+          "ticker": "KXNBAAST-26DEC27MILORL-MILRROLLINS13-10",
+          "title": "Ryan Rollins: 10+ assists",
           "yes_ask": 1.0,
           "yes_bid": 0.01
         },
         {
-          "close_time": "2026-12-29T21:05:00Z",
-          "ticker": "KXNFLREC-26DEC27TENLV-TENCRIDLEY0-7",
-          "title": "Calvin Ridley: 7+ receptions",
+          "close_time": "2026-12-29T23:00:00Z",
+          "ticker": "KXNBAAST-26DEC27UTASAC-UTAKGEORGE3-14",
+          "title": "Keyonte George: 14+ assists",
           "yes_ask": 1.0,
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 598197989.6,
-      "seconds_to_close_median": 1865189.6,
-      "seconds_to_close_min": 14729.6,
-      "series_count": 1033,
+      "seconds_to_close_max": 598197767.0,
+      "seconds_to_close_median": 3074567.0,
+      "seconds_to_close_min": 14507.0,
+      "series_count": 1031,
       "top_series": [
-        {
-          "open_markets": 4816,
-          "series": "KXNFLPASSYDSPRECISE",
-          "two_sided_markets": 0
-        },
         {
           "open_markets": 4774,
           "series": "KXNCAAMBTOPAPRANK",
@@ -61,6 +56,11 @@
         {
           "open_markets": 4716,
           "series": "KXNBATOTALPRECISE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2408,
+          "series": "KXNFLPASSYDSPRECISE",
           "two_sided_markets": 0
         },
         {
@@ -104,11 +104,6 @@
           "two_sided_markets": 8
         },
         {
-          "open_markets": 756,
-          "series": "KXNFLRECYDSPRECISE",
-          "two_sided_markets": 0
-        },
-        {
           "open_markets": 746,
           "series": "KXCHESSTOURNAMENT",
           "two_sided_markets": 1
@@ -129,52 +124,57 @@
           "two_sided_markets": 0
         },
         {
-          "open_markets": 608,
-          "series": "KXNFLTOTALPRECISE",
-          "two_sided_markets": 0
-        },
-        {
-          "open_markets": 569,
-          "series": "KXNBAREB",
-          "two_sided_markets": 145
-        },
-        {
-          "open_markets": 565,
-          "series": "KXNBAREBPROT",
-          "two_sided_markets": 1
-        },
-        {
           "open_markets": 556,
           "series": "KXNCAAFSPREAD",
           "two_sided_markets": 29
         },
         {
-          "open_markets": 533,
-          "series": "KXNBAPTS",
-          "two_sided_markets": 234
+          "open_markets": 553,
+          "series": "KXNBAREB",
+          "two_sided_markets": 142
         },
         {
-          "open_markets": 522,
-          "series": "KXNBA3PT",
-          "two_sided_markets": 57
-        },
-        {
-          "open_markets": 522,
-          "series": "KXNBAPTSPROT",
-          "two_sided_markets": 0
-        },
-        {
-          "open_markets": 521,
-          "series": "KXNBA3PTPROT",
+          "open_markets": 550,
+          "series": "KXNBAREBPROT",
           "two_sided_markets": 0
         },
         {
           "open_markets": 519,
           "series": "KXNCAAMBSTATLEADER",
           "two_sided_markets": 0
+        },
+        {
+          "open_markets": 515,
+          "series": "KXNCAAWBSTATLEADER",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 512,
+          "series": "KXNFLSBOUTCOME",
+          "two_sided_markets": 53
+        },
+        {
+          "open_markets": 509,
+          "series": "KXNBA3PT",
+          "two_sided_markets": 56
+        },
+        {
+          "open_markets": 508,
+          "series": "KXNBA3PTPROT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 504,
+          "series": "KXNFLRECYDSPRECISE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 500,
+          "series": "KXNBAPTS",
+          "two_sided_markets": 220
         }
       ],
-      "two_sided_markets": 3877,
+      "two_sided_markets": 3829,
       "universe_label": "sports"
     },
     {
@@ -219,9 +219,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 2273148389.6,
-      "seconds_to_close_median": 90338789.6,
-      "seconds_to_close_min": 309929.6,
+      "seconds_to_close_max": 2273148167.0,
+      "seconds_to_close_median": 90338567.0,
+      "seconds_to_close_min": 309707.0,
       "series_count": 759,
       "top_series": [
         {
@@ -350,7 +350,7 @@
           "two_sided_markets": 0
         }
       ],
-      "two_sided_markets": 263,
+      "two_sided_markets": 261,
       "universe_label": "elections"
     },
     {
@@ -395,9 +395,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 410587529.6,
-      "seconds_to_close_median": 1601429.6,
-      "seconds_to_close_min": 329.6,
+      "seconds_to_close_max": 410587307.0,
+      "seconds_to_close_median": 1601207.0,
+      "seconds_to_close_min": 107.0,
       "series_count": 789,
       "top_series": [
         {
@@ -408,7 +408,7 @@
         {
           "open_markets": 420,
           "series": "KXINXU",
-          "two_sided_markets": 135
+          "two_sided_markets": 134
         },
         {
           "open_markets": 411,
@@ -571,9 +571,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 473745929.6,
-      "seconds_to_close_median": 31845989.6,
-      "seconds_to_close_min": 14729.6,
+      "seconds_to_close_max": 473745707.0,
+      "seconds_to_close_median": 31845767.0,
+      "seconds_to_close_min": 14507.0,
       "series_count": 363,
       "top_series": [
         {
@@ -747,9 +747,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 201841589.6,
-      "seconds_to_close_median": 61589.6,
-      "seconds_to_close_min": 89.6,
+      "seconds_to_close_max": 201841367.0,
+      "seconds_to_close_median": 61367.0,
+      "seconds_to_close_min": 167.0,
       "series_count": 117,
       "top_series": [
         {
@@ -765,7 +765,7 @@
         {
           "open_markets": 1224,
           "series": "KXBTCD",
-          "two_sided_markets": 68
+          "two_sided_markets": 64
         },
         {
           "open_markets": 565,
@@ -878,7 +878,7 @@
           "two_sided_markets": 6
         }
       ],
-      "two_sided_markets": 172,
+      "two_sided_markets": 169,
       "universe_label": "crypto"
     },
     {
@@ -923,9 +923,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 49579589.6,
-      "seconds_to_close_median": 57989.6,
-      "seconds_to_close_min": 389.6,
+      "seconds_to_close_max": 49579367.0,
+      "seconds_to_close_median": 57767.0,
+      "seconds_to_close_min": 167.0,
       "series_count": 85,
       "top_series": [
         {
@@ -1001,7 +1001,7 @@
         {
           "open_markets": 40,
           "series": "KXGOLDW",
-          "two_sided_markets": 5
+          "two_sided_markets": 6
         },
         {
           "open_markets": 40,
@@ -1054,7 +1054,7 @@
           "two_sided_markets": 6
         }
       ],
-      "two_sided_markets": 92,
+      "two_sided_markets": 93,
       "universe_label": "commodities"
     },
     {
@@ -1099,9 +1099,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 347459729.6,
-      "seconds_to_close_median": 3933329.6,
-      "seconds_to_close_min": 14729.6,
+      "seconds_to_close_max": 347459507.0,
+      "seconds_to_close_median": 3933107.0,
+      "seconds_to_close_min": 14507.0,
       "series_count": 493,
       "top_series": [
         {
@@ -1177,7 +1177,7 @@
         {
           "open_markets": 45,
           "series": "KXFEDDECISION",
-          "two_sided_markets": 7
+          "two_sided_markets": 8
         },
         {
           "open_markets": 38,
@@ -1230,14 +1230,14 @@
           "two_sided_markets": 0
         }
       ],
-      "two_sided_markets": 101,
+      "two_sided_markets": 102,
       "universe_label": "economics"
     },
     {
       "category": "Politics",
       "documented_geo_block": true,
-      "open_events": 1216,
-      "open_markets": 5325,
+      "open_events": 1215,
+      "open_markets": 5324,
       "sample_tickers": [
         {
           "close_time": "2026-12-29T15:00:00Z",
@@ -1275,10 +1275,10 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 569081189.6,
-      "seconds_to_close_median": 16031189.6,
-      "seconds_to_close_min": 14729.6,
-      "series_count": 1119,
+      "seconds_to_close_max": 569080967.0,
+      "seconds_to_close_median": 16030967.0,
+      "seconds_to_close_min": 14507.0,
+      "series_count": 1118,
       "top_series": [
         {
           "open_markets": 88,
@@ -1451,9 +1451,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 16974389.6,
-      "seconds_to_close_median": 11709389.6,
-      "seconds_to_close_min": 309989.6,
+      "seconds_to_close_max": 16974167.0,
+      "seconds_to_close_median": 11709167.0,
+      "seconds_to_close_min": 309767.0,
       "series_count": 206,
       "top_series": [
         {
@@ -2025,7 +2025,7 @@
         {
           "open_markets": 12,
           "series": "KXHIGHTSDF",
-          "two_sided_markets": 4
+          "two_sided_markets": 3
         },
         {
           "open_markets": 12,
@@ -3024,9 +3024,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 726206729.6,
-      "seconds_to_close_median": 360388.6,
-      "seconds_to_close_min": 389.6,
+      "seconds_to_close_max": 726206507.0,
+      "seconds_to_close_median": 360166.0,
+      "seconds_to_close_min": 167.0,
       "series_count": 279,
       "top_series": [
         {
@@ -3155,12 +3155,12 @@
           "two_sided_markets": 0
         }
       ],
-      "two_sided_markets": 209,
+      "two_sided_markets": 208,
       "universe_label": "weather"
     },
     {
       "category": "Science and Technology",
-      "documented_geo_block": false,
+      "documented_geo_block": true,
       "open_events": 216,
       "open_markets": 1565,
       "sample_tickers": [
@@ -3168,15 +3168,15 @@
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXQUICKSETTLE-27DEC26H2000-3",
           "title": "1+1 = 3",
-          "yes_ask": 0.69,
-          "yes_bid": 0.31
+          "yes_ask": 0.7,
+          "yes_bid": 0.3
         },
         {
           "close_time": "2026-12-28T01:00:00Z",
           "ticker": "KXQUICKSETTLE-27DEC26H2000-2",
           "title": "1+1 = 2",
-          "yes_ask": 0.69,
-          "yes_bid": 0.31
+          "yes_ask": 0.7,
+          "yes_bid": 0.3
         },
         {
           "close_time": "2027-01-07T15:00:00Z",
@@ -3200,9 +3200,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 726206729.6,
-      "seconds_to_close_median": 5457929.6,
-      "seconds_to_close_min": 389.6,
+      "seconds_to_close_max": 726206507.0,
+      "seconds_to_close_median": 5457707.0,
+      "seconds_to_close_min": 167.0,
       "series_count": 151,
       "top_series": [
         {
@@ -3376,9 +3376,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 284331989.6,
-      "seconds_to_close_median": 10674389.6,
-      "seconds_to_close_min": 273929.6,
+      "seconds_to_close_max": 284331767.0,
+      "seconds_to_close_median": 10674167.0,
+      "seconds_to_close_min": 273707.0,
       "series_count": 145,
       "top_series": [
         {
@@ -3552,9 +3552,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 284306789.6,
-      "seconds_to_close_median": 31845989.6,
-      "seconds_to_close_min": 273929.6,
+      "seconds_to_close_max": 284306567.0,
+      "seconds_to_close_median": 31845767.0,
+      "seconds_to_close_min": 273707.0,
       "series_count": 0,
       "top_series": [
         {
@@ -3608,9 +3608,9 @@
           "yes_bid": 0.06
         }
       ],
-      "seconds_to_close_max": 315842789.6,
-      "seconds_to_close_median": 396329.6,
-      "seconds_to_close_min": 309989.6,
+      "seconds_to_close_max": 315842567.0,
+      "seconds_to_close_median": 396107.0,
+      "seconds_to_close_min": 309767.0,
       "series_count": 11,
       "top_series": [
         {
@@ -3714,9 +3714,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 2290824329.6,
-      "seconds_to_close_median": 396389.6,
-      "seconds_to_close_min": 360329.6,
+      "seconds_to_close_max": 2290824107.0,
+      "seconds_to_close_median": 396167.0,
+      "seconds_to_close_min": 360107.0,
       "series_count": 8,
       "top_series": [
         {
@@ -3805,9 +3805,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 47592389.6,
-      "seconds_to_close_median": 47592389.6,
-      "seconds_to_close_min": 47592389.6,
+      "seconds_to_close_max": 47592167.0,
+      "seconds_to_close_median": 47592167.0,
+      "seconds_to_close_min": 47592167.0,
       "series_count": 1,
       "top_series": [
         {
@@ -3861,9 +3861,9 @@
           "yes_bid": 0.12
         }
       ],
-      "seconds_to_close_max": 37814789.6,
-      "seconds_to_close_median": 35309189.6,
-      "seconds_to_close_min": 32457989.6,
+      "seconds_to_close_max": 37814567.0,
+      "seconds_to_close_median": 35308967.0,
+      "seconds_to_close_min": 32457767.0,
       "series_count": 9,
       "top_series": [
         {
@@ -3957,9 +3957,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 63554789.6,
-      "seconds_to_close_median": 63554789.6,
-      "seconds_to_close_min": 309989.6,
+      "seconds_to_close_max": 63554567.0,
+      "seconds_to_close_median": 63554567.0,
+      "seconds_to_close_min": 309767.0,
       "series_count": 7,
       "top_series": [
         {
@@ -4043,9 +4043,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 8082389.6,
-      "seconds_to_close_median": 8082389.6,
-      "seconds_to_close_min": 8082389.6,
+      "seconds_to_close_max": 8082167.0,
+      "seconds_to_close_median": 8082167.0,
+      "seconds_to_close_min": 8082167.0,
       "series_count": 3,
       "top_series": [
         {
@@ -4109,9 +4109,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 63482729.6,
-      "seconds_to_close_median": 396389.6,
-      "seconds_to_close_min": 324329.6,
+      "seconds_to_close_max": 63482507.0,
+      "seconds_to_close_median": 396167.0,
+      "seconds_to_close_min": 324107.0,
       "series_count": 4,
       "top_series": [
         {
@@ -4159,9 +4159,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 95054789.6,
-      "seconds_to_close_median": 47527589.6,
-      "seconds_to_close_min": 389.6,
+      "seconds_to_close_max": 95054567.0,
+      "seconds_to_close_median": 47527367.0,
+      "seconds_to_close_min": 167.0,
       "series_count": 2,
       "top_series": [
         {
@@ -4192,9 +4192,9 @@
           "yes_bid": 0.25
         }
       ],
-      "seconds_to_close_max": 63518729.6,
-      "seconds_to_close_median": 63518729.6,
-      "seconds_to_close_min": 63518729.6,
+      "seconds_to_close_max": 63518507.0,
+      "seconds_to_close_median": 63518507.0,
+      "seconds_to_close_min": 63518507.0,
       "series_count": 1,
       "top_series": [
         {
@@ -4220,9 +4220,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 31896329.6,
-      "seconds_to_close_median": 31896329.6,
-      "seconds_to_close_min": 31896329.6,
+      "seconds_to_close_max": 31896107.0,
+      "seconds_to_close_median": 31896107.0,
+      "seconds_to_close_min": 31896107.0,
       "series_count": 1,
       "top_series": [
         {
@@ -4248,9 +4248,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 304589.6,
-      "seconds_to_close_median": 304589.6,
-      "seconds_to_close_min": 304589.6,
+      "seconds_to_close_max": 304367.0,
+      "seconds_to_close_median": 304367.0,
+      "seconds_to_close_min": 304367.0,
       "series_count": 1,
       "top_series": [
         {
@@ -4276,7 +4276,7 @@
     "source": "reports/LIMITATIONS.md rows 62-64; issue #110 (observed, not re-tested here)"
   },
   "eligibility_tested": false,
-  "events_seen": 17710,
+  "events_seen": 17503,
   "events_truncated": false,
   "exchange_status": {
     "exchange_active": true,
@@ -4320,7 +4320,7 @@
     "intra_exchange_transfers_active": true,
     "trading_active": true
   },
-  "markets_seen": 167587,
+  "markets_seen": 161836,
   "markets_truncated": false,
   "markets_without_event_in_listing": 150,
   "mve_markets_excluded_by_request": true,
@@ -4329,26 +4329,26 @@
     "/events?status=open&limit=200",
     "/events?status=open&limit=200&cursor=CgYI4Jq-jQcSFktYRVVQQVJMSUFNRU5ULTI5SlVOMTA"
   ],
-  "requests_made": 258,
+  "requests_made": 251,
   "schema": "category_probe.v2",
   "status_histogram": {
     "events": {
-      "(none)": 17710
+      "(none)": 17503
     },
     "markets": {
-      "active": 167451,
+      "active": 161700,
       "closed": 136
     }
   },
   "totals": {
-    "open_markets_all": 167451,
-    "open_markets_documented_block": 111113,
-    "open_markets_not_documented_block": 56338,
-    "two_sided_all": 5811,
-    "two_sided_documented_block": 4695,
-    "two_sided_not_documented_block": 1116
+    "open_markets_all": 161700,
+    "open_markets_documented_block": 106927,
+    "open_markets_not_documented_block": 54773,
+    "two_sided_all": 5759,
+    "two_sided_documented_block": 4665,
+    "two_sided_not_documented_block": 1094
   },
-  "ts_utc": "2026-12-28T00:53:30Z",
+  "ts_utc": "2026-12-28T00:57:12Z",
   "universe_cover": {
     "commodities": [
       "Commodities"
