@@ -339,3 +339,14 @@ def test_run_honours_time_budget_and_records_reason(tmp_path):
     t = _e2e_transport()
     s = sh.run(5, 5, 50, -1.0, transport=t, data_root=str(tmp_path))  # budget already exhausted
     assert s["stopped_reason"] == "time_budget" and s["candle_markets_attempted_this_run"] == 0
+
+
+def test_compaction_drops_untraded_rows_already_in_snapshot(tmp_path):
+    """Regression: v1 wrote every listed market. The first v2 run must compact those away too."""
+    legacy_untraded = {"ticker": "OLD-UNTRADED", "volume": 0.0, "result": "no", "category": "Sports",
+                       "series_ticker": "KXOLD", "open_epoch": 1, "close_epoch": 2}
+    sh._write_gz_jsonl(str(tmp_path / sh.MARKETS_PATH), [legacy_untraded])
+    t = _e2e_transport()
+    sh.run(5, 5, 50, 600, transport=t, data_root=str(tmp_path))
+    snap = sh._read_gz_jsonl(str(tmp_path / sh.MARKETS_PATH))
+    assert {r["ticker"] for r in snap} == {"KXA-26DEC28-1"}

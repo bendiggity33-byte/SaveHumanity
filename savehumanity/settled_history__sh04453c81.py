@@ -428,9 +428,10 @@ def run(max_market_pages: int, max_event_pages: int, max_candle_requests: int,
     snapshot_path = os.path.join(data_root, MARKETS_PATH)
     merged = {r["ticker"]: r for r in _read_gz_jsonl(snapshot_path)}
     for r in new_rows:
-        if (r.get("volume") or 0) > 0:
-            merged[r["ticker"]] = r
-    all_rows = sorted(merged.values(), key=lambda r: r["ticker"])
+        merged[r["ticker"]] = r
+    # Compact the WHOLE merged set, so rows written before the addendum are dropped too.
+    all_rows = sorted((r for r in merged.values() if (r.get("volume") or 0) > 0),
+                      key=lambda r: r["ticker"])
     _write_gz_jsonl(snapshot_path, all_rows)
     summary["markets_stored_total"] = len(all_rows)
     summary["binary_decided"] = sum(1 for r in all_rows if r["result"] in ("yes", "no"))
