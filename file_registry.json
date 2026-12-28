@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2076,
+ "count": 2079,
  "files": [
   {
    "bytes": 359,
@@ -204,6 +204,13 @@
    "path": ".github/workflows/kalshi-demo-auth-check.yml",
    "sha256": "dc163b0c34f80f8144488e19652317386e123497b0b3632819431c4d385a25ce",
    "unique_id": "sh-dc163b0c34f80f81"
+  },
+  {
+   "bytes": 2875,
+   "logical_name": ".github/workflows/kalshi4-live-cycle__sh726d6842.yml",
+   "path": ".github/workflows/kalshi4-live-cycle__sh726d6842.yml",
+   "sha256": "9d7d287efb463af39fd0625b192c4a04f207c07538c4b45126cc581da1364d80",
+   "unique_id": "sh-9d7d287efb463af3"
   },
   {
    "bytes": 1047,
@@ -9971,6 +9978,13 @@
    "unique_id": "sh-78436c79eb0a0932"
   },
   {
+   "bytes": 63379,
+   "logical_name": "savehumanity/kalshi4_726d6842.py",
+   "path": "savehumanity/kalshi4_726d6842.py",
+   "sha256": "1184dd9c1aafe00d1b1664bc7260f79bdc758526e1bd805408ef50ff86719c13",
+   "unique_id": "sh-1184dd9c1aafe00d"
+  },
+  {
    "bytes": 21160,
    "logical_name": "savehumanity/kalshi_client.py",
    "path": "savehumanity/kalshi_client.py",
@@ -14134,6 +14148,13 @@
    "path": "tests/test_integrity_e877d7ec__sh-e877d7ec.py",
    "sha256": "a872b7ec9327760075787516e0b0a9b783bf97285095cf12ae51c07982da8070",
    "unique_id": "sh-a872b7ec93277600"
+  },
+  {
+   "bytes": 10583,
+   "logical_name": "tests/test_kalshi4_726d6842.py",
+   "path": "tests/test_kalshi4_726d6842.py",
+   "sha256": "1537259bacbc406b21024088322d22e3cd816e5f02a2ac0a1d9f77fc88c00d95",
+   "unique_id": "sh-1537259bacbc406b"
   },
   {
    "bytes": 3901,
