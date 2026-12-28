@@ -1,0 +1,67 @@
+name: Kalshi 4.0 live research cycle (sh726d6842, demo-only, read-only collection)
+# Session arena/726d6842-savehumanity (issue #282). Manual dispatch only.
+# Read-only Kalshi DEMO auth check FIRST, then provenance-stamped live
+# collection (Kalshi demo markets/balance-schema via canonical demo-only
+# client, ESPN scoreboards, NWS forecasts), then offline v4 analysis.
+# This workflow NEVER places orders. Results are committed back to the
+# branch it was dispatched from (data/kalshi4_726d6842__live.jsonl,
+# data/kalshi4_726d6842__payload.json, the v4 trade-analysis report).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalshi4-live-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Kalshi 4.0 + canonical tests
+        run: python -m pytest tests -q
+      - name: Read-only Kalshi DEMO auth check (never trades)
+        run: |
+          python -m savehumanity.kalshi4_726d6842 --auth-check > /tmp/kalshi4-auth.json || true
+          python - << 'PYEOF'
+          import json
+          try:
+              d = json.load(open('/tmp/kalshi4-auth.json'))
+              print("authenticated:", d.get("authenticated"))
+              if not d.get("authenticated"):
+                  print("auth reason (truncated):", str(d.get("reason"))[:200])
+          except Exception as e:
+              print("auth-check output unavailable:", e)
+          PYEOF
+      - name: Collect live data (provenance-stamped JSONL)
+        run: |
+          python -m savehumanity.kalshi4_726d6842 --collect-live > /tmp/kalshi4-collect.json || true
+          cat /tmp/kalshi4-collect.json || true
+      - name: Offline v4 analysis (settlements, gate ablation, leaderboard)
+        run: python -m savehumanity.kalshi4_726d6842 --analyze || echo "analysis reported errors (see payload)"
+      - name: Commit results back to dispatched branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kalshi4_726d6842__live.jsonl data/kalshi4_726d6842__payload.json reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md || true
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "Kalshi4 sh726d6842 live cycle: auth-check + collect + analysis [demo-only, read-only]"
+            git push
+          fi
