@@ -209,6 +209,12 @@ def build_summary(events: list[dict], markets: list[dict], now_s: float,
             "seconds_to_close_median": round(statistics.median(offs), 1) if offs else None,
             "seconds_to_close_max": offs[-1] if offs else None,
             "documented_geo_block": cat in DOCUMENTED_GEO_BLOCK_CATEGORIES,
+            # Full series list only for the weather category (the focus of the
+            # weather research); other categories keep the top-25 view to bound size.
+            **({"all_series": [
+                {"series": ser, "open_markets": n, "two_sided_markets": b["series_two_sided"][ser]}
+                for ser, n in sorted(b["series_open"].items(), key=lambda kv: (-kv[1], kv[0]))
+            ]} if cat == "Climate and Weather" else {}),
             "top_series": [
                 {"series": ser, "open_markets": n, "two_sided_markets": b["series_two_sided"][ser]}
                 for ser, n in b["series_open"].most_common(25)

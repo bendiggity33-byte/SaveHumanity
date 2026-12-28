@@ -244,3 +244,15 @@ def test_totals_split_documented_block_from_rest():
     assert t["open_markets_all"] == 3 and t["two_sided_all"] == 2
     assert t["open_markets_documented_block"] == 1 and t["two_sided_documented_block"] == 1
     assert t["open_markets_not_documented_block"] == 2 and t["two_sided_not_documented_block"] == 1
+
+
+def test_weather_category_keeps_full_series_list():
+    events = [_event("E1", "Climate and Weather", "KXHIGHNY"), _event("E2", "Climate and Weather", "KXRAINNYC"),
+              _event("E3", "Crypto", "KXBTCD")]
+    markets = [_market("A1", "E1", "0.4", "0.5", NOW + 60), _market("A2", "E2", "0.0", "0.0", NOW + 60),
+               _market("C1", "E3", "0.3", "0.4", NOW + 60)]
+    s = probe.build_summary(events, markets, NOW, False, False, {})
+    weather = next(c for c in s["categories"] if c["category"] == "Climate and Weather")
+    crypto = next(c for c in s["categories"] if c["category"] == "Crypto")
+    assert {x["series"] for x in weather["all_series"]} == {"KXHIGHNY", "KXRAINNYC"}
+    assert "all_series" not in crypto
