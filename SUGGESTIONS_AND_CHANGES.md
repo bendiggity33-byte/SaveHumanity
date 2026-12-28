@@ -53,3 +53,13 @@ recorded here. Nothing enters the gate policy on vibes.
 | S23 | Reconcile DB/demo book vs ledger book and settle/exit the 7 past-date resting trades from verified finals (P0) | Report Q1; resting statuses persist in DB snapshot while games Dec 26–27 are decided | **Queued — needs demo order-status read + ESPN/NBA finals join (Actions egress)** |
 | S24 | Decide AGREEMENT-as-hard-gate vs Low-tier mitigation in a pre-registered v3 (all 10 current DB trades failed AGREEMENT) | Entry disagreement 0.167–0.522 on every BET | **Queued — pre-registration required, do not edit frozen specs** |
 | S25 | Exclude series-initialization ticks (from_price=$0.00) from ≥$0.10 jump detection/news attribution | Top jumps in price_moves are 0.00→0.995 artifacts with NO_NEWS_FOUND | **Queued — price_tracker owner** |
+
+## Session arena/4b843912 (2026-12-28, sh_4b843912) — implemented / tested
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S26 | Single dead-book price rule (`usable_yes_price`) for markets ingest, exits, pipeline pricing, weather study, dashboard; repair stored mids | 30,684 poisoned market mids (91.7%) from empty books fed exit decisions (#7/#8 held at fake $0.50); repaired 32,001+31,053; tests incl. #7 TAKE_PROFIT/#8 HARD_STOP reproduction | **Implemented & tested** |
+| S27 | Permanent gate-configuration tournament + strategy leaderboard (432 configs, walk-forward STABLE, eligible n>=10, ablation) | `gate_tournament.py`; emitting counterfactual = 1 bet; drop-one ablation unlocks 0 (joint constraint); `reports/STRATEGY_LEADERBOARD__sh4b843912.md` | **Implemented & tested** |
+| S28 | Third independent estimator (winpct-logit) logged per sim + calibration harness; emitting A/B unchanged | `estimator_c_winpct_logit`, `calibration_report`, simulations.estimator_c_home_win (migration) | **Implemented & tested** (slope VERIFY) |
+| S29 | Wire multi-league Tier-B ESPN (standings+scoreboards, 5 leagues) + slate-final linker; fix CODE_FEED_SPORT NCAA keys | NFL/NCAA team_stats were seed-only; `NCAAB`/`NCAAW` matched no SPORT_MAP key | **Implemented & tested** (live landing awaits Actions cycle) |
+| S30 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
+| S31 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |

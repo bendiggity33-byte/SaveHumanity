@@ -242,3 +242,33 @@ def rho_between_legs(leg_outcomes: list[tuple[int, int]]) -> float:
     num = sum((x - mx) * (y - my) for x, y in leg_outcomes)
     den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
     return num / den if den > 0 else 0.0
+
+
+def calibration_report(pairs: list[tuple[float, int]], bins: int = 10) -> dict:
+    """Reliability diagram data + proper scores for (prob, outcome) pairs.
+
+    Session sh_4b843912: the calibration harness that judges estimators
+    A/B/C/blend/market out-of-sample. Returns n, Brier score, log-loss,
+    expected calibration error (weighted |mean_pred - obs_rate| over
+    populated bins), and per-bin {lo, hi, n, mean_pred, obs_rate}.
+    Empty input returns n=0 with null scores — never fabricates a verdict.
+    """
+    pairs = [(min(max(float(p), 0.0), 1.0), int(y)) for p, y in pairs]
+    if not pairs:
+        return {"n": 0, "brier": None, "logloss": None, "ece": None, "bins": []}
+    brier = sum((p - y) ** 2 for p, y in pairs) / len(pairs)
+    ll = sum(log_loss(p, y) for p, y in pairs) / len(pairs)
+    out_bins, ece_num = [], 0.0
+    for b in range(bins):
+        lo, hi = b / bins, (b + 1) / bins
+        members = [(p, y) for p, y in pairs
+                   if (lo <= p < hi) or (b == bins - 1 and p == 1.0)]
+        if not members:
+            continue
+        mp = sum(p for p, _ in members) / len(members)
+        obs = sum(y for _, y in members) / len(members)
+        ece_num += len(members) * abs(mp - obs)
+        out_bins.append({"lo": round(lo, 2), "hi": round(hi, 2), "n": len(members),
+                         "mean_pred": round(mp, 4), "obs_rate": round(obs, 4)})
+    return {"n": len(pairs), "brier": round(brier, 5), "logloss": round(ll, 5),
+            "ece": round(ece_num / len(pairs), 5), "bins": out_bins}

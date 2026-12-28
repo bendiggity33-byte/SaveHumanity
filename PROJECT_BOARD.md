@@ -116,3 +116,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**
 ## Session arena/48710919 (claim #253)
 - [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253) Live injury-resolver probe for #134/#165: read-only script+workflow, run 52240000240 verdict RESOLVER_OK_REAL_PDF (evidence `data/probe_injury_resolver__sh48710919.json`). DB-ingestion confirmation awaits next landed consolidated cycle (#88). **Done on PR.**
+
+## Session arena/4b843912 (2026-12-28, sh_4b843912)
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T28 | P0 dead-book mid fix + DB repair; category backfill (Other 11,500->171); gate tournament + permanent leaderboard; Estimator C + calibration; multi-league Tier-B ESPN ingest + slate linker; CODE_FEED_SPORT NCAA fix; resolution-settlement planner (dry-run); live weather (Open-Meteo); canonical v4 workflow; reports/dashboard/registry refresh | needs review (PR) | arena/4b843912-savehumanity | `savehumanity/price_tracker.py`, `kalshi_markets.py`, `exits.py`, `category_audit.py`, `gate_tournament.py`, `resolution_settlement.py`, `estimators.py`, `sports_data.py`, `weather.py`, `pipeline.py`, `.github/workflows/savehumanity-v4-cycle__sh4b843912.yml`, `reports/SESSION_2026-12-28__sh4b843912__MAXEXEC.md`, `reports/STRATEGY_LEADERBOARD__sh4b843912.md` |
+- Key findings: emitting guards admit 1/193 historical signals (by design); ablation unlocks 0; resting MTM at corrected prices +$1.59 (settled still 0); move feed 902 genuine / 3,340 artifacts.
+- Owner decisions queued: resolution-settlement flag (after #182 reconciliation), workflow consolidation, VERIFY constants.

@@ -65,7 +65,11 @@ def row_from_market(m: dict, cfg: Config, retrieved_at: float | None = None) -> 
         series = m["event_ticker"].split("-")[0]
     yes_bid = price_usd(m, "yes_bid")
     yes_ask = price_usd(m, "yes_ask")
-    yes_mid = round((yes_bid + yes_ask) / 2, 4) if yes_bid is not None and yes_ask is not None else None
+    # Live-book mid ONLY (session sh_4b843912): averaging a dead book
+    # (0/0 -> $0.00, 0/100 -> $0.50) poisoned 91.7% of stored markets rows
+    # and downstream exit/pricing decisions. Mirrors price_tracker tick rule.
+    from .price_tracker import live_book_mid
+    yes_mid = live_book_mid(yes_bid, yes_ask)
     # Official Get Markets payloads carry no `category` field (verified
     # 2026-12-25 against docs.kalshi.com/api-reference/market/get-markets);
     # if a future revision adds one, prefer it verbatim over our mapping.

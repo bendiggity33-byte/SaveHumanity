@@ -26,8 +26,8 @@ from pathlib import Path
 from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
 from .db import (OPEN_TRADE_STATUSES, connect, log_limitation, rows,
                    open_status_sql)
-from .estimators import (adjusted_player_minutes, estimator_a, luck_zscore,
-                          rest_profile)
+from .estimators import (adjusted_player_minutes, estimator_a, estimator_c_winpct_logit,
+                          luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
@@ -243,10 +243,29 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
                        "open positions held unevaluated this cycle",
                        "see traceback in run summary; exits retry next cycle", status="open")
 
-    # 5) settle ONLY verified finals
+    # 5) settle ONLY verified finals (official-final path, unchanged)
     from .settlement import settle_ready_trades
     settled = settle_ready_trades(conn) if chain["ok"] else []
     summary["settled"] = len(settled)
+
+    # 5b) Exchange-resolution settlement (session sh_4b843912): plan from
+    # Kalshi's own settled-market results; APPLY only when the owner policy
+    # flag Config.settle_from_kalshi_resolutions is on (default OFF) and the
+    # ledger chain verifies. Dry-run plans are always reported in summary.
+    try:
+        from .resolution_settlement import settle_from_resolutions
+        _apply_res = bool(cfg.settle_from_kalshi_resolutions and chain["ok"])
+        _res = settle_from_resolutions(conn, dry_run=not _apply_res)
+        summary["resolution_settlement"] = {
+            "dry_run": _res["dry_run"],
+            "planned": sum(1 for x in _res["planned"] if x["action"] == "SETTLE"),
+            "skipped_unsent": sum(1 for x in _res["planned"] if x["action"] == "SKIP_UNSENT"),
+            "settled": len(_res["settled"])}
+    except Exception as e:
+        summary["errors"].append(f"resolution settlement: {e}")
+        log_limitation(conn, "settlement", f"resolution settlement planner failed: {e}",
+                       "open trades remain open; official-final path unaffected",
+                       "see traceback in run summary", status="open")
 
     # 6) suggestions from OOS performance
     suggest_strategy_changes(conn, eval_state)
@@ -472,7 +491,11 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
     market_p = None
     price = None
     if moneyline and moneyline_team:
-        price = moneyline["yes_mid"] if moneyline["yes_mid"] is not None else moneyline["last_price"]
+        # Dead-book guard (sh_4b843912): a stored $0.50/$0.00 mid from an
+        # empty book must never become the market probability.
+        from .price_tracker import usable_yes_price as _uyp
+        price = _uyp(moneyline["yes_bid"], moneyline["yes_ask"],
+                     moneyline["yes_mid"], moneyline["last_price"])[0]
         if price is not None:
             price = float(price)
             market_p = price
@@ -490,12 +513,20 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
     else:
         final_prob = 1.0 - blend["final_prob"]
 
-    conn.execute("INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,disagreement,"
-                 "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+    # Estimator C (winpct-logit) logged for calibration research only; the
+    # emitting A/B blend above is unchanged (sh_4b843912). three-way
+    # disagreement goes to notes; legacy disagreement column keeps |A-B|.
+    est_c = estimator_c_winpct_logit(home_stats, away_stats, league, hwr)
+    dis3 = three_way_disagreement(sim["estimator_a_home_win"], sim["estimator_b_home_win"],
+                                  est_c["home_win_prob"])
+    conn.execute("INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,estimator_c_home_win,disagreement,"
+                 "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                  (game["game_id"], time.time(), sim["estimator_a_home_win"], sim["estimator_b_home_win"],
+                  est_c["home_win_prob"],
                   sim["disagreement"], blended_model, home_market_p, blend["final_prob"], sim["n_sims"],
                   sim["injury_swing_home_win"], json.dumps({
                       "weights": blend["weights"], "hca_pinned": est_a["hca_points_pinned"],
+                      "estimator_c": est_c, "disagreement_3way": dis3,
                       "game_provenance_ok": game_provenance_ok,
                       "game_provenance_reasons": game_reasons,
                       "moneyline_yes_team": moneyline_team,
@@ -546,7 +577,8 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         pinfo = sim["props"].get(pid)
         if not pinfo:
             continue
-        p_price = pm["yes_mid"] if pm["yes_mid"] is not None else pm["last_price"]
+        from .price_tracker import usable_yes_price as _uyp2
+        p_price = _uyp2(pm["yes_bid"], pm["yes_ask"], pm["yes_mid"], pm["last_price"])[0]
         try:
             p_price = float(p_price) if p_price is not None else None
         except (TypeError, ValueError):
@@ -898,6 +930,51 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
                        "provenance gate will fail; projections only",
                        "retry from Actions; check stats.nba.com blocking/headers", status="open")
         summary["errors"].append(f"official NBA ingest: {e}")
+    # Multi-league Tier-B ESPN ingest (session sh_4b843912): standings
+    # team_stats + scoreboard finals for NBA/NFL/NCAA-FB/NCAA-M/WB. Tier-B
+    # drives projections/calibration only (verified=0; PROVENANCE still
+    # requires the official league source). Also bridges decided finals
+    # onto ticker-derived slate games so exits evaluate at true prices.
+    try:
+        from .sports_data import (ESPN_TIERB_LEAGUES, fetch_espn_league_tierb,
+                                  link_espn_finals_to_slate_games)
+        import datetime as _dt
+        _today = _dt.date.today()
+        _dates = [_today.isoformat(), (_today - _dt.timedelta(days=1)).isoformat()]
+        _espn_summary = {}
+        for _label in ESPN_TIERB_LEAGUES:
+            _espn_summary[_label] = fetch_espn_league_tierb(
+                conn, _label, season_year=_today.year, dates_iso=_dates)
+        summary["espn_tierb"] = _espn_summary
+        summary["slate_finals_linked"] = link_espn_finals_to_slate_games(conn)
+        _any_rows = any(v.get("team_rows") or v.get("games_stored") for v in _espn_summary.values())
+        if not _any_rows:
+            log_limitation(conn, "sports_data",
+                           f"Tier-B ESPN multi-league ingest stored no rows: {_espn_summary}",
+                           "NFL/NCAA projections rely on seed rows only this cycle",
+                           "verify ESPN scoreboard/standings reachability from Actions egress", status="open")
+    except Exception as e:
+        log_limitation(conn, "sports_data", f"Tier-B ESPN multi-league ingest failed: {e}",
+                       "projections fall back to stored rows; provenance unaffected",
+                       "retry next cycle from Actions", status="open")
+        summary["errors"].append(f"espn tierb ingest: {e}")
+    # Live weather revisions (session sh_4b843912): Kalshi Weather-market
+    # events + Open-Meteo forecasts (NWS cannot cover the international
+    # cities in the live universe). Best-effort; feeds the revision event
+    # study (SH-STRAT-004), never settlement.
+    try:
+        from .weather import refresh_live_weather
+        summary["weather_live"] = refresh_live_weather(conn)
+        if summary["weather_live"].get("errors"):
+            log_limitation(conn, "weather",
+                           f"live weather refresh errors: {summary['weather_live']['errors'][:3]}",
+                           "revision event study uses stored revisions this cycle",
+                           "verify Open-Meteo reachability from Actions egress", status="open")
+    except Exception as e:
+        log_limitation(conn, "weather", f"live weather refresh failed: {e}",
+                       "weather event study stalls this cycle; sports/Kalshi paths unaffected",
+                       "retry next cycle from Actions", status="open")
+        summary["errors"].append(f"weather live: {e}")
     # Injury report (best-effort): the official URL is an HTML landing page
     # (DEFECT #134) — resolve the real ak-static PDF behind it, verify %PDF
     # magic, then store content-addressed with revision+retrieval times.

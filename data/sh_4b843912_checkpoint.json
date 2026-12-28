@@ -1,0 +1,37 @@
+{
+  "session": "sh_4b843912",
+  "branch": "arena/4b843912-savehumanity",
+  "base": "ad88931d3cac638f42a5ac24266d3e6c93320fd7",
+  "date_utc": "2026-12-28",
+  "demo_only": true,
+  "done": [
+    "P0 dead-book mid fix (kalshi_markets + usable_yes_price in exits/pipeline/weather/dashboard); DB repaired 32001 market + 31053 tick mids",
+    "Category backfill: Other 11500 -> 171 (KXUSD FX, KXTEMP, song charts, KXTRUEV added; KXQUICKSETTLE left Other per frozen prior decision)",
+    "gate_tournament.py: 432-config sweep, STABLE + eligible(n>=10) tiers, ablation null result, leaderboard artifacts committed",
+    "Estimator C (winpct-logit, pinned HCA) logged in simulations + calibration_report harness",
+    "CODE_FEED_SPORT NCAA key fix (NCAAB/NCAAW -> NCAAMB/NCAWB)",
+    "Multi-league Tier-B ESPN ingest (NBA/NFL/NCAAF/NCAAMB/NCAWB) + link_espn_finals_to_slate_games, wired into _live_ingest",
+    "resolution_settlement.py dry-run planner (apply flag default OFF, owner decision)",
+    "Live weather: title parser (4 shapes) + Open-Meteo revisions (10 intl + 5 US cities), wired into _live_ingest",
+    "Canonical v4 workflow savehumanity-v4-cycle__sh4b843912.yml (auth-first, collect/live, repairs, tournament, tests, commit-back)",
+    "Reports + dashboard regenerated from repaired DB; file_registry rebuilt (2084 files)"
+  ],
+  "key_numbers": {
+    "signals": 193, "emitting_counterfactual_bets": 1,
+    "settled_trades": 0, "closed_trades": 2, "realized_pnl_closed_usd": -0.59,
+    "resting_mtm_usd_at_usable_prices": 1.59,
+    "other_category_rows": 171, "markets": 33472, "price_ticks": 36181,
+    "genuine_price_moves": 902, "artifact_price_moves": 3340
+  },
+  "pending_owner_decisions": [
+    "Config.settle_from_kalshi_resolutions enable? (slate trades settle no other way)",
+    "Workflow consolidation: delete/retire 78 legacy workflows, keep v4?",
+    "VERIFY constants: WINPCT_LOGIT_SLOPE=3.0, CITY_COORDS, fatigue coefficients"
+  ],
+  "next_actions_ordered": [
+    "Dispatch v4 auth-check in Actions (secrets), then one live cycle to land Tier-B + weather + slate finals",
+    "Tier-B player logs via ESPN summary parser (parse_summary_player_lines exists, unwired)",
+    "Re-run gate tournament on realized ROI once settled_n>0; fit estimator-C slope on verified finals"
+  ],
+  "tests": "baseline 1331 passed; +20 new (test_gate_tournament_deadbook__sh4b843912, test_multileague_resolution_weather__sh4b843912); full suite green at session end (see SESSION_LOG)"
+}
