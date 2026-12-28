@@ -143,3 +143,10 @@ Manual-review section: every connector/tool limit encountered, its impact, the w
 - **Scheduled-run gaps (platform limit, not fixed):** the 24/7 tracker's last cron run before the check was 00:15 UTC, and other schedules were sparse. GitHub scheduled workflows are best-effort and can be delayed or skipped. Coverage claims must cite run timestamps, not cron cadence.
 - **Storage (flagged, not fixed):** `_save_snapshot` rewrites the full JSON store on every tick. At 7,662 ticks per run that is O(n) per tick, and the committed file is 658 KB (96 markets, 8,909 points). Next step: append-only JSONL, plus a compaction job.
 - **Mid-run reconnect message:** an `unsubscribed` frame appeared on reconnect, and the status file records the last `ConnectionClosed`. Both are logged for review, not treated as failures.
+
+## Session arena/ed3217f3-savehumanity (2026-12-28) — ws-tracker and canonical-test repairs
+
+- **Wrong auth header in the `sh8c4f2a9e1b7d6c` package (fixed):** WebSocket handshake and REST helper sent `KALSHI-ACCESS-KEY-ID`. The official header is `KALSHI-ACCESS-KEY` (https://docs.kalshi.com/getting_started/api_keys). The `ws-tracker` workflow ran this package, so its handshake was refused. Regression test: `tests/test_sh8c_ws_handshake_headers__ed3217f3.py`.
+- **Same string-vs-number bug in the package parser (fixed):** `rows_from_message` only accepted JSON numbers, so Kalshi's string dollar fields (`"0.4800"`) produced zero rows. Now reads numeric strings from `price_dollars`, `yes_bid_dollars`, `yes_ask_dollars`, and `last_price_dollars`.
+- **Data-dependent test (fixed):** a staking test asserted the set of leagues present today. It now asserts only known leagues.
+- **Not verified live:** the sandbox cannot reach Kalshi, so the handshake fix is verified by unit tests and the official header name. The next `ws-tracker` run must confirm it.
