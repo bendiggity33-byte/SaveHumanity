@@ -1046,3 +1046,79 @@ def test_publication_redacts_write_attempts_and_verifier_still_fails(tmp_path):
     public = research.public_evidence(evidence)
     assert public["write_methods_attempted"] == ["[REDACTED_WRITE_ATTEMPT]"]
     assert marker not in json.dumps(public)
+
+
+def test_close_time_quality_distinguishes_future_at_close_past_missing_and_invalid():
+    captured_at = 1_800_000_000.0
+    rows = []
+    for value in (
+        research.utc_iso(captured_at + 3600),
+        research.utc_iso(captured_at),
+        research.utc_iso(captured_at - 1),
+        None,
+        "not-a-timestamp",
+    ):
+        seconds, status = research.classify_close_time(value, captured_at)
+        rows.append({
+            "close_time": value,
+            "seconds_to_close_s": seconds,
+            "close_time_status": status,
+        })
+    assert [row["close_time_status"] for row in rows] == [
+        "future", "at_close", "past", "missing", "invalid",
+    ]
+    assert research.summarize_close_times(rows) == {
+        "with_parseable_close_time": 3,
+        "with_nonnegative_seconds_to_close": 2,
+        "negative_seconds_to_close": 1,
+        "missing_close_time": 1,
+        "invalid_close_time": 1,
+    }
+
+
+def test_normalized_market_retains_negative_seconds_and_quality_status():
+    captured_at = 1_800_000_000.0
+    row = research.normalize_market(
+        {
+            "ticker": "CLOSE-PAST-TEST",
+            "close_time": research.utc_iso(captured_at - 60),
+            "yes_bid_dollars": "0.4000",
+            "yes_ask_dollars": "0.4200",
+        },
+        captured_at,
+        research.Config(),
+    )
+    assert row["close_time_status"] == "past"
+    assert row["seconds_to_close_s"] == pytest.approx(-60)
+
+
+def test_legacy_artifact_close_time_summary_is_derived_in_report():
+    evidence = research.capture_read_only(
+        research._mock_client(), mode="mock", include_portfolio=False,
+        captured_at=1_798_241_686.0,
+    )
+    for row in evidence["markets"]:
+        row.pop("close_time_status")
+    for key in (
+        "with_nonnegative_seconds_to_close", "negative_seconds_to_close",
+        "missing_close_time", "invalid_close_time",
+    ):
+        evidence["coverage"].pop(key)
+    public = research.public_evidence(evidence)
+    report = research.render_report(public)
+    assert "Nonnegative seconds-to-close" in report
+    assert "Negative seconds-to-close" in report
+    assert "Missing close times" in report
+    assert "Invalid close times" in report
+    assert public["markets"][0]["seconds_to_close_s"] is not None
+
+
+def test_public_evidence_preserves_close_time_quality_fields():
+    evidence = research.capture_read_only(
+        research._mock_client(), mode="mock", include_portfolio=False,
+        captured_at=1_798_241_686.0,
+    )
+    public = research.public_evidence(evidence)
+    assert all("close_time_status" in row for row in public["markets"])
+    assert public["coverage"]["with_nonnegative_seconds_to_close"] == len(public["markets"])
+    assert public["coverage"]["negative_seconds_to_close"] == 0

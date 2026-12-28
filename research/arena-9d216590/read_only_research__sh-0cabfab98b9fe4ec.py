@@ -401,6 +401,20 @@ def parse_seconds_to_close(close_time: Any, captured_at: float) -> float | None:
         return None
 
 
+def classify_close_time(close_time: Any, captured_at: float) -> tuple[float | None, str]:
+    """Return seconds-to-close plus an explicit live-capture quality label."""
+    if close_time in (None, ""):
+        return None, "missing"
+    seconds = parse_seconds_to_close(close_time, captured_at)
+    if seconds is None:
+        return None, "invalid"
+    if seconds < 0:
+        return seconds, "past"
+    if seconds == 0:
+        return seconds, "at_close"
+    return seconds, "future"
+
+
 def sanitize_payload(
     value: Any,
     depth: int = 0,
@@ -523,13 +537,13 @@ def summarize_portfolio(payloads: Any) -> dict[str, Any]:
 _PUBLIC_MARKET_FIELDS = (
     "ticker", "event_ticker", "series_ticker", "title", "category", "league",
     "status", "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
-    "open_interest", "volume", "close_time", "captured_at_epoch_s",
+    "open_interest", "volume", "close_time", "close_time_status", "captured_at_epoch_s",
     "seconds_to_close_s", "source",
 )
 _PUBLIC_TICK_FIELDS = (
     "ticker", "category", "capture", "captured_at_epoch_s", "seconds_to_close_s",
     "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
-    "close_time", "source",
+    "close_time", "close_time_status", "source",
 )
 _PUBLIC_LISTING_FIELDS = ("label", "series_ticker", "pages", "duplicates", "truncated", "capture")
 _PUBLIC_CAPTURE_METADATA_FIELDS = (
@@ -542,6 +556,8 @@ _PUBLIC_CAPTURE_WINDOW_FIELDS = (
 )
 _PUBLIC_COVERAGE_FIELDS = (
     "unique_markets", "priced_markets", "unpriced_markets", "with_parseable_close_time",
+    "with_nonnegative_seconds_to_close", "negative_seconds_to_close",
+    "missing_close_time", "invalid_close_time",
     "duplicate_rows_removed", "listings_truncated", "universe_scope", "complete_universe",
     "capture_count", "tick_rows", "captures_with_rows", "empty_captures", "distinct_capture_epochs",
 )
@@ -802,6 +818,7 @@ def normalize_market(
     if row is None:
         return None
     close_time = raw.get("close_time")
+    seconds_to_close, close_time_status = classify_close_time(close_time, captured_at)
     category = row.get("category") or "Other"
     series = str(row.get("series_ticker") or row.get("ticker") or "").upper()
     for prefix, override in CATEGORY_PREFIX_OVERRIDES.items():
@@ -823,8 +840,9 @@ def normalize_market(
         "open_interest": row.get("open_interest"),
         "volume": row.get("volume"),
         "close_time": close_time,
+        "close_time_status": close_time_status,
         "captured_at_epoch_s": round(captured_at, 6),
-        "seconds_to_close_s": parse_seconds_to_close(close_time, captured_at),
+        "seconds_to_close_s": seconds_to_close,
         "source": market_source,
     }
 
@@ -979,6 +997,36 @@ def _finite_float(value: Any) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def _row_close_time_status(row: dict[str, Any]) -> str:
+    status = row.get("close_time_status")
+    if status in {"future", "at_close", "past", "invalid", "missing"}:
+        return str(status)
+    seconds = _finite_float(row.get("seconds_to_close_s"))
+    if seconds is not None:
+        if seconds < 0:
+            return "past"
+        if seconds == 0:
+            return "at_close"
+        return "future"
+    if row.get("close_time") in (None, ""):
+        return "missing"
+    return "invalid"
+
+
+def summarize_close_times(rows: list[dict[str, Any]]) -> dict[str, int]:
+    """Summarize parseable, usable, past, missing, and invalid close times."""
+    seconds_values = [_finite_float(row.get("seconds_to_close_s")) for row in rows]
+    parseable = [value for value in seconds_values if value is not None]
+    statuses = [_row_close_time_status(row) for row in rows]
+    return {
+        "with_parseable_close_time": len(parseable),
+        "with_nonnegative_seconds_to_close": sum(value >= 0 for value in parseable),
+        "negative_seconds_to_close": sum(value < 0 for value in parseable),
+        "missing_close_time": sum(status == "missing" for status in statuses),
+        "invalid_close_time": sum(status == "invalid" for status in statuses),
+    }
+
+
 def _positive_number(value: Any) -> bool:
     number = _finite_float(value)
     return number is not None and number > 0
@@ -1087,7 +1135,7 @@ def capture_read_only(
         "unique_markets": len(markets),
         "priced_markets": sum(has_observed_price(row) for row in markets),
         "unpriced_markets": sum(not has_observed_price(row) for row in markets),
-        "with_parseable_close_time": sum(row["seconds_to_close_s"] is not None for row in markets),
+        **summarize_close_times(markets),
         "duplicate_rows_removed": duplicates,
         "listings_truncated": sum(bool(item["truncated"]) for item in listings),
         "universe_scope": "global_and_targeted" if include_global else "targeted_series",
@@ -1170,7 +1218,7 @@ def capture_repeated_ticks(
     tick_fields = (
         "ticker", "category", "captured_at_epoch_s", "seconds_to_close_s",
         "yes_bid_usd", "yes_ask_usd", "yes_mid_usd", "last_price_usd",
-        "close_time", "source",
+        "close_time", "close_time_status", "source",
     )
     for index in range(captures):
         if index:
@@ -1239,7 +1287,7 @@ def capture_repeated_ticks(
         "unique_markets": len(latest),
         "priced_markets": sum(has_observed_price(row) for row in latest.values()),
         "unpriced_markets": sum(not has_observed_price(row) for row in latest.values()),
-        "with_parseable_close_time": sum(row["seconds_to_close_s"] is not None for row in latest.values()),
+        **summarize_close_times(list(latest.values())),
         "duplicate_rows_removed": duplicates,
         "listings_truncated": truncated,
         "universe_scope": "targeted_series_repeated_rest",
@@ -1984,6 +2032,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
     historical = sanitize_payload(
         historical or {"available": False}, truncate_lists=False, truncate_strings=False
     )
+    close_quality = summarize_close_times(evidence.get("markets", []))
     lines = [
         "# TRADE ANALYSIS & STRATEGY RESEARCH — arena/9d216590\n\n",
         f"_Captured {evidence['captured_at_utc']} (epoch {evidence['captured_at_epoch_s']} s). Session: `{SESSION_ID}`._\n\n",
@@ -2006,7 +2055,11 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
                 ["Unique markets", evidence["coverage"].get("unique_markets", 0)],
                 ["Nonzero-price markets", evidence["coverage"].get("priced_markets", 0)],
                 ["Zero/unpriced markets", evidence["coverage"].get("unpriced_markets", 0)],
-                ["Parseable close times", evidence["coverage"].get("with_parseable_close_time", 0)],
+                ["Parseable close times (including past)", evidence["coverage"].get("with_parseable_close_time", close_quality["with_parseable_close_time"])],
+                ["Nonnegative seconds-to-close", evidence["coverage"].get("with_nonnegative_seconds_to_close", close_quality["with_nonnegative_seconds_to_close"])],
+                ["Negative seconds-to-close", evidence["coverage"].get("negative_seconds_to_close", close_quality["negative_seconds_to_close"])],
+                ["Missing close times", evidence["coverage"].get("missing_close_time", close_quality["missing_close_time"])],
+                ["Invalid close times", evidence["coverage"].get("invalid_close_time", close_quality["invalid_close_time"])],
                 ["Repeated tick rows", evidence["coverage"].get("tick_rows", 0)],
                 ["Capture count", evidence["coverage"].get("capture_count", 1)],
                 ["Captures with rows", evidence["coverage"].get("captures_with_rows", 1)],
@@ -2021,6 +2074,7 @@ def render_report(evidence: dict[str, Any], historical: dict[str, Any] | None = 
             ],
         ),
     ]
+    lines.append("_Close-time quality: negative seconds-to-close values are retained for audit but are not counted as nonnegative time-to-close observations. Missing and invalid values are counted separately; no close time is inferred._\n")
     if evidence.get("capture_metadata"):
         lines.append("\n### Repeated capture audit\n\n")
         lines.append(_table(
