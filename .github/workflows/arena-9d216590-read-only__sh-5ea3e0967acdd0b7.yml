@@ -64,6 +64,7 @@ jobs:
             echo "Demo secrets are present; values will not be printed."
           fi
       - name: Live read-only authentication and market capture
+        id: capture_full
         if: steps.secrets.outputs.present == 'true' && (github.event_name != 'workflow_dispatch' || inputs.capture_mode == 'full')
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
@@ -77,6 +78,7 @@ jobs:
             --db-path data/savehumanity.db \
             --output-dir research/arena-9d216590/artifacts
       - name: Live repeated targeted GET-only tick sample
+        id: capture_targeted
         if: steps.secrets.outputs.present == 'true' && github.event_name == 'workflow_dispatch' && inputs.capture_mode == 'targeted_ticks'
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
@@ -93,6 +95,7 @@ jobs:
             --page-size 200 \
             --output-dir research/arena-9d216590/artifacts
       - name: Synthetic fallback when demo secrets are absent
+        id: capture_fallback
         if: steps.secrets.outputs.present != 'true'
         run: |
           python3 research/arena-9d216590/read_only_research__sh-0cabfab98b9fe4ec.py \
@@ -101,15 +104,19 @@ jobs:
             --max-pages 2 --series-max-pages 1 --page-size 200 \
             --db-path data/savehumanity.db \
             --output-dir research/arena-9d216590/artifacts
-      - name: Upload sanitized evidence artifact
+      - name: Verify sanitized artifacts before publication
+        id: verify
         if: always()
+        run: python3 research/arena-9d216590/read_only_research__sh-0cabfab98b9fe4ec.py --verify-artifacts --output-dir research/arena-9d216590/artifacts
+      - name: Upload sanitized evidence artifact
+        if: always() && steps.verify.outcome == 'success' && (steps.capture_full.outcome == 'success' || steps.capture_targeted.outcome == 'success' || steps.capture_fallback.outcome == 'success')
         uses: actions/upload-artifact@v4
         with:
           name: arena-9d216590-read-only-evidence
           path: research/arena-9d216590/artifacts
           if-no-files-found: warn
       - name: Commit only branch-local evidence
-        if: always()
+        if: always() && steps.verify.outcome == 'success' && (steps.capture_full.outcome == 'success' || steps.capture_targeted.outcome == 'success' || steps.capture_fallback.outcome == 'success')
         run: |
           git config user.name "arena-9d216590-bot"
           git config user.email "arena-9d216590-bot@users.noreply.github.com"

@@ -422,6 +422,32 @@ def test_artifacts_are_windows_safe_and_report_has_required_sections(tmp_path):
     assert snapshot["data_class"] == "SYNTHETIC_MOCK"
 
 
+def test_artifact_verifier_accepts_clean_set_and_fails_closed_on_tampering(tmp_path, capsys):
+    evidence = research.capture_read_only(
+        research._mock_client(), mode="mock", include_portfolio=False,
+        captured_at=1798241686.0,
+    )
+    paths = research.write_artifacts(evidence, {"available": False}, tmp_path)
+    clean = research.verify_artifact_directory(tmp_path)
+    assert clean["ok"] is True
+    assert clean["snapshots_checked"] == 1
+    assert clean["manifests_checked"] == 1
+
+    snapshot_path = Path(paths["snapshot"])
+    payload = json.loads(snapshot_path.read_text())
+    payload["account_id"] = "do-not-publish-this-value"
+    payload["orders_placed"] = 1
+    payload["write_methods_attempted"] = ["POST"]
+    payload["authentication"]["balance"] = {"received": True, "amount_dollars": 123}
+    snapshot_path.write_text(json.dumps(payload), encoding="utf-8")
+    tampered = research.verify_artifact_directory(tmp_path)
+    assert tampered["ok"] is False
+    kinds = {item["kind"] for item in tampered["findings"]}
+    assert {"forbidden_key", "raw_marker", "nonzero_orders", "write_attempts", "hash_mismatch"} <= kinds
+    assert research.main(["--verify-artifacts", "--output-dir", str(tmp_path)]) == 2
+    assert "do-not-publish-this-value" not in capsys.readouterr().out
+
+
 def test_zero_price_rows_are_not_counted_as_priced():
     zero = dict(research.MOCK_MARKETS[0])
     zero.update(

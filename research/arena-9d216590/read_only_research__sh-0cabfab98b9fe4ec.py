@@ -2014,6 +2014,139 @@ def write_artifacts(
     }
 
 
+_ARTIFACT_RAW_MARKERS = (
+    "-----BEGIN PRIVATE KEY-----",
+    "KALSHI-ACCESS-SIGNATURE",
+    "subaccount_number",
+    "account_id",
+    "order_id",
+    "client_order_id",
+    "balance_dollars",
+    "portfolio_value_dollars",
+    "event_positions",
+    "market_positions",
+)
+
+
+def _scan_artifact_json(value: Any, file_name: str, findings: list[dict[str, str]]) -> None:
+    """Record privacy findings without copying keys or values into output."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            key_text = str(key)
+            safe_received_balance = (
+                key_text == "balance"
+                and isinstance(item, dict)
+                and set(item) == {"received"}
+                and isinstance(item.get("received"), bool)
+            )
+            safe_balance_metadata = (
+                key_text == "balance_payload_received" and isinstance(item, bool)
+            )
+            if key_text != "key_type" and not safe_received_balance and not safe_balance_metadata and (
+                not _SAFE_PAYLOAD_KEY.fullmatch(key_text)
+                or _FORBIDDEN_PAYLOAD_KEY.search(key_text)
+            ):
+                findings.append({"file": file_name, "kind": "forbidden_key"})
+            _scan_artifact_json(item, file_name, findings)
+    elif isinstance(value, list):
+        for item in value:
+            _scan_artifact_json(item, file_name, findings)
+    elif isinstance(value, str):
+        for marker in _ARTIFACT_RAW_MARKERS:
+            if marker in value:
+                findings.append({"file": file_name, "kind": "raw_marker", "marker": marker})
+                break
+
+
+def verify_artifact_directory(output_dir: str | Path) -> dict[str, Any]:
+    """Fail-closed, read-only publication audit for a generated artifact set."""
+    out = Path(output_dir)
+    findings: list[dict[str, str]] = []
+    if not out.is_dir():
+        return {
+            "ok": False, "files_scanned": 0, "json_files_scanned": 0,
+            "manifests_checked": 0, "snapshots_checked": 0,
+            "finding_count": 1,
+            "findings": [{"file": str(out), "kind": "missing_directory"}],
+        }
+    files = sorted(path for path in out.rglob("*") if path.is_file())
+    if not files:
+        findings.append({"file": str(out), "kind": "empty_directory"})
+    file_hashes: dict[str, str] = {}
+    payloads: dict[str, Any] = {}
+    json_count = 0
+    manifest_count = 0
+    snapshot_count = 0
+    for path in files:
+        relative = path.relative_to(out).as_posix()
+        try:
+            data = path.read_bytes()
+            text = data.decode("utf-8")
+        except (OSError, UnicodeDecodeError):
+            findings.append({"file": relative, "kind": "unreadable_or_non_utf8"})
+            continue
+        file_hashes[relative] = hashlib.sha256(data).hexdigest()
+        for marker in _ARTIFACT_RAW_MARKERS:
+            if marker in text:
+                findings.append({"file": relative, "kind": "raw_marker", "marker": marker})
+                break
+        if path.suffix.lower() != ".json":
+            continue
+        json_count += 1
+        try:
+            payload = json.loads(text)
+        except (TypeError, ValueError):
+            findings.append({"file": relative, "kind": "invalid_json"})
+            continue
+        payloads[relative] = payload
+        _scan_artifact_json(payload, relative, findings)
+        if relative.startswith("read_only_demo_snapshot__"):
+            snapshot_count += 1
+            if not isinstance(payload, dict):
+                findings.append({"file": relative, "kind": "invalid_snapshot"})
+            else:
+                if payload.get("orders_placed") != 0:
+                    findings.append({"file": relative, "kind": "nonzero_orders"})
+                if payload.get("write_methods_attempted") != []:
+                    findings.append({"file": relative, "kind": "write_attempts"})
+        if relative.startswith("research_manifest__"):
+            manifest_count += 1
+            if not isinstance(payload, dict):
+                findings.append({"file": relative, "kind": "invalid_manifest"})
+                continue
+            if payload.get("orders_placed") != 0:
+                findings.append({"file": relative, "kind": "nonzero_orders"})
+            if payload.get("shared_outputs_modified") is not False:
+                findings.append({"file": relative, "kind": "shared_output_claim"})
+            expected_hashes = payload.get("sha256")
+            if not isinstance(expected_hashes, dict) or not expected_hashes:
+                findings.append({"file": relative, "kind": "missing_manifest_hashes"})
+                continue
+            for name, expected in expected_hashes.items():
+                if not isinstance(name, str) or Path(name).name != name or name in {"", ".", ".."}:
+                    findings.append({"file": relative, "kind": "unsafe_manifest_path"})
+                    continue
+                if name not in file_hashes:
+                    findings.append({"file": relative, "kind": "missing_hashed_file"})
+                elif file_hashes[name] != expected:
+                    findings.append({"file": relative, "kind": "hash_mismatch"})
+    if snapshot_count == 0:
+        findings.append({"file": str(out), "kind": "no_snapshots"})
+    if manifest_count == 0:
+        findings.append({"file": str(out), "kind": "no_manifests"})
+    # Keep output bounded even if a malicious artifact contains many findings.
+    finding_count = len(findings)
+    return {
+        "ok": finding_count == 0,
+        "files_scanned": len(files),
+        "json_files_scanned": json_count,
+        "manifests_checked": manifest_count,
+        "snapshots_checked": snapshot_count,
+        "finding_count": finding_count,
+        "findings": findings[:100],
+    }
+
+
 def _mock_client() -> ReadOnlyDemoClient:
     markets = {m["ticker"]: m for m in MOCK_MARKETS}
     return ReadOnlyDemoClient(transport=MockKalshiTransport(markets=markets))
@@ -2023,6 +2156,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("live_demo", "mock"), default="mock")
     parser.add_argument("--output-dir", default="research/arena-9d216590/artifacts")
+    parser.add_argument(
+        "--verify-artifacts",
+        action="store_true",
+        help="read-only privacy, manifest, and write-invariant audit; no network or writes",
+    )
     parser.add_argument("--db-path", help="optional existing SQLite DB; opened mode=ro")
     parser.add_argument(
         "--series-from-db",
@@ -2043,6 +2181,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repeat-captures", type=int, default=1, help="number of targeted REST captures; requires --targeted-only when >1")
     parser.add_argument("--repeat-delay-s", type=float, default=2.0, help="delay between repeated targeted captures")
     args = parser.parse_args(argv)
+    if args.verify_artifacts:
+        output_dir = Path(args.output_dir).expanduser()
+        if not output_dir.is_absolute():
+            output_dir = ROOT / output_dir
+        result = verify_artifact_directory(output_dir)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["ok"] else 2
     if min(args.max_pages, args.series_max_pages, args.page_size, args.repeat_captures) < 1:
         parser.error("page counts, capture count, and page size must be positive")
     if args.repeat_captures > 20:
