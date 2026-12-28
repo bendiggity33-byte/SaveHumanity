@@ -2,69 +2,635 @@
   "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
   "categories": [
     {
-      "category": "(no event in listing)",
-      "documented_geo_block": false,
-      "open_events": 0,
-      "open_markets": 5996,
+      "category": "Sports",
+      "documented_geo_block": true,
+      "open_events": 4989,
+      "open_markets": 22514,
       "sample_tickers": [
         {
-          "close_time": "2026-12-30T01:00:00Z",
-          "ticker": "KXMVECROSSCATEGORY-S2026TOT2D4OK6AVP6CP6-TYVQZYS2B",
-          "title": "no Stian Solberg: 1+,no Tristan Luneau: 1+,no Artturi Lehkonen: 1+",
-          "yes_ask": 1.0,
-          "yes_bid": 0.0
-        },
-        {
-          "close_time": "2027-01-02T17:00:00Z",
-          "ticker": "KXMVECROSSCATEGORY-S2026KWRH2M3G6AGBHPUK-ZVES6LSNX",
-          "title": "yes Johns Hopkins,yes Louisville",
+          "close_time": "2026-12-29T21:05:00Z",
+          "ticker": "KXNFLRECYDS-26DEC27TENLV-TENXRESTREPO87-15",
+          "title": "Xavier Restrepo: 15+ receiving yards",
           "yes_ask": 0.0,
           "yes_bid": 0.0
         },
         {
-          "close_time": "2026-12-30T01:00:00Z",
-          "ticker": "KXMVECROSSCATEGORY-S2026T65R3GWEXSPOTMVO-S55JIRAA7",
-          "title": "no Stian Solberg: 1+,no Leo Carlsson: 1+,no Brock Nelson: 1+",
+          "close_time": "2026-12-29T21:05:00Z",
+          "ticker": "KXNFLRECYDS-26DEC27TENLV-TENCRIDLEY0-95",
+          "title": "Calvin Ridley: 95+ receiving yards",
           "yes_ask": 0.0,
           "yes_bid": 0.0
         },
         {
-          "close_time": "2027-01-02T20:00:00Z",
-          "ticker": "KXMVEONEMISS-S2026SQGWMQXTQQNCOEWA-CYVXWEQ5Z",
-          "title": "yes Atlanta,yes Indiana,yes UT Arlington,yes High Point",
-          "yes_ask": 1.0,
+          "close_time": "2026-12-29T21:05:00Z",
+          "ticker": "KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-5",
+          "title": "Jalen Nailor: 5+ receiving yards",
+          "yes_ask": 0.0,
           "yes_bid": 0.0
         },
         {
-          "close_time": "2026-12-30T01:00:00Z",
-          "ticker": "KXMVECROSSCATEGORY-S2026TOT2D4OK6AVP6CP6-LCVKRKDKC",
-          "title": "no Alex Killorn: 1+,no Tristan Luneau: 1+,no Leo Carlsson: 1+",
-          "yes_ask": 1.0,
+          "close_time": "2026-12-29T21:05:00Z",
+          "ticker": "KXNFLRECYDS-26DEC27TENLV-LVAJEANTY2-85",
+          "title": "Ashton Jeanty: 85+ receiving yards",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-29T21:05:00Z",
+          "ticker": "KXNFLREC-26DEC27TENLV-TENCRIDLEY0-7",
+          "title": "Calvin Ridley: 7+ receptions",
+          "yes_ask": 0.0,
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 7022071.5,
-      "seconds_to_close_median": 343231.5,
-      "seconds_to_close_min": 31.5,
-      "series_count": 0,
-      "two_sided_markets": 51,
-      "universe_label": "other"
+      "seconds_to_close_max": 1444734.5,
+      "seconds_to_close_median": 177534.5,
+      "seconds_to_close_min": 15474.5,
+      "series_count": 1033,
+      "two_sided_markets": 1572,
+      "universe_label": "sports"
+    },
+    {
+      "category": "Crypto",
+      "documented_geo_block": false,
+      "open_events": 419,
+      "open_markets": 5380,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXBTCMAXH-BTC-26DEC2720-5000000",
+          "title": "Will BTC\u2019s trimmed mean be above $50,000.00 before 8 PM EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXBTCMAXH-BTC-26DEC2720-4990000",
+          "title": "Will BTC\u2019s trimmed mean be above $49,900.00 before 8 PM EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXBTCMAXH-BTC-26DEC2720-4980000",
+          "title": "Will BTC\u2019s trimmed mean be above $49,800.00 before 8 PM EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXBTCMAXH-BTC-26DEC2720-4970000",
+          "title": "Will BTC\u2019s trimmed mean be above $49,700.00 before 8 PM EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXBTCMAXH-BTC-26DEC2720-4960000",
+          "title": "Will BTC\u2019s trimmed mean be above $49,600.00 before 8 PM EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        }
+      ],
+      "seconds_to_close_max": 101934.5,
+      "seconds_to_close_median": 58734.5,
+      "seconds_to_close_min": 234.5,
+      "series_count": 117,
+      "two_sided_markets": 30,
+      "universe_label": "crypto"
     },
     {
       "category": "Climate and Weather",
       "documented_geo_block": false,
-      "open_events": 9,
+      "open_events": 414,
+      "open_markets": 760,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXTEMPCHIHS-26DEC2720-T38.99",
+          "title": "Will the temp in Chicago Metro Area be above 38.99\u00b0 on Dec 27, 2026 at 8pm EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXTEMPCHIHS-26DEC2720-T37.99",
+          "title": "Will the temp in Chicago Metro Area be above 37.99\u00b0 on Dec 27, 2026 at 8pm EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXTEMPCHIHS-26DEC2720-T36.99",
+          "title": "Will the temp in Chicago Metro Area be above 36.99\u00b0 on Dec 27, 2026 at 8pm EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXTEMPCHIHS-26DEC2720-T35.99",
+          "title": "Will the temp in Chicago Metro Area be above 35.99\u00b0 on Dec 27, 2026 at 8pm EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXTEMPCHIHS-26DEC2720-T34.99",
+          "title": "Will the temp in Chicago Metro Area be above 34.99\u00b0 on Dec 27, 2026 at 8pm EST?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        }
+      ],
+      "seconds_to_close_max": 21356274.5,
+      "seconds_to_close_median": 105474.5,
+      "seconds_to_close_min": 1134.5,
+      "series_count": 279,
+      "two_sided_markets": 131,
+      "universe_label": "weather"
+    },
+    {
+      "category": "Financials",
+      "documented_geo_block": false,
+      "open_events": 1135,
+      "open_markets": 597,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-28T00:45:00Z",
+          "ticker": "KXUSDZAR15M-26DEC271945-30",
+          "title": "Will USD/ZAR end at or above its opening rate at 2026-12-28T02:45:00+02:00 (Africa/Johannesburg)?",
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
+        },
+        {
+          "close_time": "2026-12-28T00:45:00Z",
+          "ticker": "KXUSDTWD15M-26DEC271945-30",
+          "title": "Will USD/TWD end at or above its opening rate at 2026-12-28T08:45:00+08:00 (Asia/Taipei)?",
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
+        },
+        {
+          "close_time": "2026-12-28T00:45:00Z",
+          "ticker": "KXUSDTRY15M-26DEC271945-30",
+          "title": "Will USD/TRY end at or above its opening rate at 2026-12-28T03:45:00+03:00 (Europe/Istanbul)?",
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
+        },
+        {
+          "close_time": "2026-12-28T00:45:00Z",
+          "ticker": "KXUSDCNH15M-26DEC271945-30",
+          "title": "Will USD/CNH end at or above its opening rate at 2026-12-28T08:45:00+08:00 (Asia/Hong_Kong)?",
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
+        },
+        {
+          "close_time": "2026-12-28T00:45:00Z",
+          "ticker": "KXUSDTHB15M-26DEC271945-30",
+          "title": "Will USD/THB end at or above its opening rate at 2026-12-28T07:45:00+07:00 (Asia/Bangkok)?",
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
+        }
+      ],
+      "seconds_to_close_max": 8083134.5,
+      "seconds_to_close_median": 76674.5,
+      "seconds_to_close_min": 234.5,
+      "series_count": 789,
+      "two_sided_markets": 1,
+      "universe_label": "finance"
+    },
+    {
+      "category": "Economics",
+      "documented_geo_block": false,
+      "open_events": 650,
+      "open_markets": 463,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-30T22:59:00Z",
+          "ticker": "KXKRCPIYOY-26DEC30-T3.3",
+          "title": "Will South Korea's year-over-year headline CPI inflation rate for December 2026 be above 3.3%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-30T22:59:00Z",
+          "ticker": "KXKRCPIYOY-26DEC30-T3.2",
+          "title": "Will South Korea's year-over-year headline CPI inflation rate for December 2026 be above 3.2%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-30T22:59:00Z",
+          "ticker": "KXKRCPIYOY-26DEC30-T3.1",
+          "title": "Will South Korea's year-over-year headline CPI inflation rate for December 2026 be above 3.1%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-30T22:59:00Z",
+          "ticker": "KXKRCPIYOY-26DEC30-T3.0",
+          "title": "Will South Korea's year-over-year headline CPI inflation rate for December 2026 be above 3.0%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-30T22:59:00Z",
+          "ticker": "KXKRCPIYOY-26DEC30-T2.9",
+          "title": "Will South Korea's year-over-year headline CPI inflation rate for December 2026 be above 2.9%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        }
+      ],
+      "seconds_to_close_max": 7021974.5,
+      "seconds_to_close_median": 656334.5,
+      "seconds_to_close_min": 15474.5,
+      "series_count": 493,
+      "two_sided_markets": 8,
+      "universe_label": "economics"
+    },
+    {
+      "category": "Science and Technology",
+      "documented_geo_block": false,
+      "open_events": 216,
+      "open_markets": 104,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-28T00:50:00Z",
+          "ticker": "KXQUICKSETTLE-27DEC26H1950-3",
+          "title": "1+1 = 3",
+          "yes_ask": 0.7,
+          "yes_bid": 0.3
+        },
+        {
+          "close_time": "2026-12-28T00:50:00Z",
+          "ticker": "KXQUICKSETTLE-27DEC26H1950-2",
+          "title": "1+1 = 2",
+          "yes_ask": 0.7,
+          "yes_bid": 0.3
+        },
+        {
+          "close_time": "2027-01-07T15:00:00Z",
+          "ticker": "KXOPENSOURCESHARE-31DEC26-T68P9",
+          "title": "Open-weight share of token volume above 68.9%",
+          "yes_ask": 0.84,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2027-01-07T15:00:00Z",
+          "ticker": "KXOPENSOURCESHARE-31DEC26-T65P9",
+          "title": "Open-weight share of token volume above 65.9%",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2027-01-07T15:00:00Z",
+          "ticker": "KXOPENSOURCESHARE-31DEC26-T64P2",
+          "title": "Open-weight share of token volume above 64.2%",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        }
+      ],
+      "seconds_to_close_max": 631513074.5,
+      "seconds_to_close_median": 829134.5,
+      "seconds_to_close_min": 534.5,
+      "series_count": 151,
+      "two_sided_markets": 3,
+      "universe_label": "tech and science"
+    },
+    {
+      "category": "Politics",
+      "documented_geo_block": true,
+      "open_events": 1216,
+      "open_markets": 96,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-29T15:00:00Z",
+          "ticker": "KXTRUMPACTD-26DEC28-YES",
+          "title": "Will Trump issue a presidential action on Dec 28, 2026?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2027-01-20T04:59:00Z",
+          "ticker": "KXCHIPEXPORTLAW-26NOV-27JAN20",
+          "title": "Will chip export restrictions become U.S. law before Jan 20, 2027?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2027-01-10T04:59:00Z",
+          "ticker": "KXCHIPEXPORTLAW-26NOV-27JAN10",
+          "title": "Will chip export restrictions become U.S. law before Jan 10, 2027?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2027-02-01T04:59:00Z",
+          "ticker": "KXCHIPEXPORTLAW-26NOV-27FEB01",
+          "title": "Will chip export restrictions become U.S. law before Feb 1, 2027?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2027-03-01T15:00:00Z",
+          "ticker": "KXVETOOVERRIDE-29JAN01-27MAR01",
+          "title": "Will Congress override another presidential veto before Mar 1, 2027?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        }
+      ],
+      "seconds_to_close_max": 47654334.5,
+      "seconds_to_close_median": 5458674.5,
+      "seconds_to_close_min": 15474.5,
+      "series_count": 1119,
+      "two_sided_markets": 2,
+      "universe_label": "politics"
+    },
+    {
+      "category": "Entertainment",
+      "documented_geo_block": false,
+      "open_events": 902,
+      "open_markets": 56,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-28T04:59:00Z",
+          "ticker": "KXBILLBOARDRUNNERUPALBUM-27JAN02-WRA",
+          "title": "Will Wrapped In Red be #2 on the Billboard 200 during the week of Jan 2, 2027",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T04:59:00Z",
+          "ticker": "KXBILLBOARDRUNNERUPALBUM-27JAN02-UND",
+          "title": "Will Under The Mistletoe be #2 on the Billboard 200 during the week of Jan 2, 2027",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T04:59:00Z",
+          "ticker": "KXBILLBOARDRUNNERUPALBUM-27JAN02-RUD",
+          "title": "Will Rudolph The Red-Nosed Reindeer be #2 on the Billboard 200 during the week of Jan 2, 2027",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T04:59:00Z",
+          "ticker": "KXBILLBOARDRUNNERUPALBUM-27JAN02-GRE",
+          "title": "Will Greatest Christmas Songs be #2 on the Billboard 200 during the week of Jan 2, 2027",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T04:59:00Z",
+          "ticker": "KXBILLBOARDRUNNERUPALBUM-27JAN02-ELL",
+          "title": "Will Ella Wishes You A Swinging Christmas be #2 on the Billboard 200 during the week of Jan 2, 2027",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        }
+      ],
+      "seconds_to_close_max": 3334734.5,
+      "seconds_to_close_median": 620274.5,
+      "seconds_to_close_min": 15474.5,
+      "series_count": 363,
+      "two_sided_markets": 0,
+      "universe_label": "other"
+    },
+    {
+      "category": "Elections",
+      "documented_geo_block": true,
+      "open_events": 7132,
+      "open_markets": 17,
+      "sample_tickers": [
+        {
+          "close_time": "2028-02-02T15:00:00Z",
+          "ticker": "KXSTATELEGSPECIALMOV-27FEB02TXH093UD-D-P9",
+          "title": "Will the margin of victory for the Democratic Party in the first round of the 2027 Texas House District 93 special election be at least 9%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2028-02-02T15:00:00Z",
+          "ticker": "KXSTATELEGSPECIALMOV-27FEB02TXH093UD-D-P7",
+          "title": "Will the margin of victory for the Democratic Party in the first round of the 2027 Texas House District 93 special election be at least 7%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2028-02-02T15:00:00Z",
+          "ticker": "KXSTATELEGSPECIALMOV-27FEB02TXH093UD-D-P5",
+          "title": "Will the margin of victory for the Democratic Party in the first round of the 2027 Texas House District 93 special election be at least 5%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2028-02-02T15:00:00Z",
+          "ticker": "KXSTATELEGSPECIALMOV-27FEB02TXH093UD-D-P3",
+          "title": "Will the margin of victory for the Democratic Party in the first round of the 2027 Texas House District 93 special election be at least 3%?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2028-02-02T15:00:00Z",
+          "ticker": "KXSTATELEGSPECIALMOV-27FEB02TXH093UD-D-P11",
+          "title": "Will the margin of victory for the Democratic Party in the first round of the 2027 Texas House District 93 special election be at least 11%?",
+          "yes_ask": 1.0,
+          "yes_bid": 0.01
+        }
+      ],
+      "seconds_to_close_max": 58767474.5,
+      "seconds_to_close_median": 34697934.5,
+      "seconds_to_close_min": 1779534.5,
+      "series_count": 759,
+      "two_sided_markets": 0,
+      "universe_label": "elections"
+    },
+    {
+      "category": "Commodities",
+      "documented_geo_block": false,
+      "open_events": 222,
+      "open_markets": 12,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXGOLDTHRESHOLD-28DEC26-BETWEEN",
+          "title": "Where will gold end on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXGOLDTHRESHOLD-28DEC26-BELOW",
+          "title": "Where will gold end on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXGOLDTHRESHOLD-28DEC26-ABOVE",
+          "title": "Where will gold end on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXBRENTTHRESHOLD-28DEC26-BETWEEN",
+          "title": "Where will Brent crude oil end on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        },
+        {
+          "close_time": "2026-12-28T22:00:00Z",
+          "ticker": "KXBRENTTHRESHOLD-28DEC26-BELOW",
+          "title": "Where will Brent crude oil end on Dec 28?",
+          "yes_ask": 0.0,
+          "yes_bid": 0.0
+        }
+      ],
+      "seconds_to_close_max": 76734.5,
+      "seconds_to_close_median": 76734.5,
+      "seconds_to_close_min": 76734.5,
+      "series_count": 85,
+      "two_sided_markets": 0,
+      "universe_label": "commodities"
+    },
+    {
+      "category": "Test",
+      "documented_geo_block": false,
+      "open_events": 2,
+      "open_markets": 1,
+      "sample_tickers": [
+        {
+          "close_time": "2026-12-28T01:00:00Z",
+          "ticker": "KXDEMOFUTHOURLY-26DEC28H01-UP",
+          "title": "Demo BTC at or above 49249.08 USD",
+          "yes_ask": 1.0,
+          "yes_bid": 0.13
+        }
+      ],
+      "seconds_to_close_max": 1134.5,
+      "seconds_to_close_median": 1134.5,
+      "seconds_to_close_min": 1134.5,
+      "series_count": 2,
+      "two_sided_markets": 0,
+      "universe_label": "other"
+    },
+    {
+      "category": "(blank)",
+      "documented_geo_block": false,
+      "open_events": 1,
       "open_markets": 0,
       "sample_tickers": [],
       "seconds_to_close_max": null,
       "seconds_to_close_median": null,
       "seconds_to_close_min": null,
-      "series_count": 9,
+      "series_count": 1,
       "two_sided_markets": 0,
-      "universe_label": "weather"
+      "universe_label": "other"
+    },
+    {
+      "category": "AI",
+      "documented_geo_block": false,
+      "open_events": 4,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 4,
+      "two_sided_markets": 0,
+      "universe_label": "other"
+    },
+    {
+      "category": "Business",
+      "documented_geo_block": false,
+      "open_events": 1,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 1,
+      "two_sided_markets": 0,
+      "universe_label": "other"
     },
     {
       "category": "Companies",
+      "documented_geo_block": false,
+      "open_events": 162,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 145,
+      "two_sided_markets": 0,
+      "universe_label": "companies"
+    },
+    {
+      "category": "Health",
+      "documented_geo_block": false,
+      "open_events": 7,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 7,
+      "two_sided_markets": 0,
+      "universe_label": "other"
+    },
+    {
+      "category": "Mentions",
+      "documented_geo_block": true,
+      "open_events": 207,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 206,
+      "two_sided_markets": 0,
+      "universe_label": "mentions"
+    },
+    {
+      "category": "Science & Technology",
+      "documented_geo_block": false,
+      "open_events": 1,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 1,
+      "two_sided_markets": 0,
+      "universe_label": "other"
+    },
+    {
+      "category": "Social",
+      "documented_geo_block": false,
+      "open_events": 11,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 11,
+      "two_sided_markets": 0,
+      "universe_label": "other"
+    },
+    {
+      "category": "Transportation",
+      "documented_geo_block": false,
+      "open_events": 3,
+      "open_markets": 0,
+      "sample_tickers": [],
+      "seconds_to_close_max": null,
+      "seconds_to_close_median": null,
+      "seconds_to_close_min": null,
+      "series_count": 3,
+      "two_sided_markets": 0,
+      "universe_label": "other"
+    },
+    {
+      "category": "World",
       "documented_geo_block": false,
       "open_events": 8,
       "open_markets": 0,
@@ -74,64 +640,12 @@
       "seconds_to_close_min": null,
       "series_count": 8,
       "two_sided_markets": 0,
-      "universe_label": "companies"
-    },
-    {
-      "category": "Crypto",
-      "documented_geo_block": false,
-      "open_events": 2,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 1,
-      "two_sided_markets": 0,
-      "universe_label": "crypto"
-    },
-    {
-      "category": "Economics",
-      "documented_geo_block": false,
-      "open_events": 63,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 18,
-      "two_sided_markets": 0,
-      "universe_label": "economics"
-    },
-    {
-      "category": "Elections",
-      "documented_geo_block": true,
-      "open_events": 5704,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 113,
-      "two_sided_markets": 0,
-      "universe_label": "elections"
-    },
-    {
-      "category": "Entertainment",
-      "documented_geo_block": false,
-      "open_events": 27,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 21,
-      "two_sided_markets": 0,
       "universe_label": "other"
     },
     {
-      "category": "Financials",
+      "category": "harrison-test",
       "documented_geo_block": false,
-      "open_events": 10,
+      "open_events": 9,
       "open_markets": 0,
       "sample_tickers": [],
       "seconds_to_close_max": null,
@@ -139,36 +653,10 @@
       "seconds_to_close_min": null,
       "series_count": 9,
       "two_sided_markets": 0,
-      "universe_label": "finance"
+      "universe_label": "other"
     },
     {
-      "category": "Politics",
-      "documented_geo_block": true,
-      "open_events": 61,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 60,
-      "two_sided_markets": 0,
-      "universe_label": "politics"
-    },
-    {
-      "category": "Science and Technology",
-      "documented_geo_block": false,
-      "open_events": 31,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 30,
-      "two_sided_markets": 0,
-      "universe_label": "tech and science"
-    },
-    {
-      "category": "Social",
+      "category": "test_category",
       "documented_geo_block": false,
       "open_events": 1,
       "open_markets": 0,
@@ -177,45 +665,6 @@
       "seconds_to_close_median": null,
       "seconds_to_close_min": null,
       "series_count": 1,
-      "two_sided_markets": 0,
-      "universe_label": "other"
-    },
-    {
-      "category": "Sports",
-      "documented_geo_block": true,
-      "open_events": 81,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 34,
-      "two_sided_markets": 0,
-      "universe_label": "sports"
-    },
-    {
-      "category": "Test",
-      "documented_geo_block": false,
-      "open_events": 1,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 1,
-      "two_sided_markets": 0,
-      "universe_label": "other"
-    },
-    {
-      "category": "World",
-      "documented_geo_block": false,
-      "open_events": 2,
-      "open_markets": 0,
-      "sample_tickers": [],
-      "seconds_to_close_max": null,
-      "seconds_to_close_median": null,
-      "seconds_to_close_min": null,
-      "series_count": 2,
       "two_sided_markets": 0,
       "universe_label": "other"
     }
@@ -233,8 +682,8 @@
     "source": "reports/LIMITATIONS.md rows 62-64; issue #110 (observed, not re-tested here)"
   },
   "eligibility_tested": false,
-  "events_seen": 6000,
-  "events_truncated": true,
+  "events_seen": 17712,
+  "events_truncated": false,
   "exchange_status": {
     "exchange_active": true,
     "exchange_index_statuses": [
@@ -277,18 +726,29 @@
     "intra_exchange_transfers_active": true,
     "trading_active": true
   },
-  "markets_seen": 6000,
+  "markets_seen": 30000,
   "markets_truncated": true,
-  "markets_without_event_in_listing": 5996,
+  "markets_without_event_in_listing": 0,
+  "mve_markets_excluded_by_request": true,
   "request_paths_sample": [
     "/exchange/status",
     "/events?status=open&limit=200",
     "/events?status=open&limit=200&cursor=CgYI4Jq-jQcSFktYRVVQQVJMSUFNRU5ULTI5SlVOMTA"
   ],
-  "requests_made": 61,
-  "ts_utc": "2026-12-28T00:39:28Z",
+  "requests_made": 240,
+  "status_histogram": {
+    "events": {
+      "(none)": 17712
+    },
+    "markets": {
+      "active": 30000
+    }
+  },
+  "ts_utc": "2026-12-28T00:41:05Z",
   "universe_cover": {
-    "commodities": [],
+    "commodities": [
+      "Commodities"
+    ],
     "companies": [
       "Companies"
     ],
@@ -305,7 +765,9 @@
     "finance": [
       "Financials"
     ],
-    "mentions": [],
+    "mentions": [
+      "Mentions"
+    ],
     "politics": [
       "Politics"
     ],
@@ -320,8 +782,6 @@
     ]
   },
   "universe_labels_with_no_open_market": [
-    "commodities",
-    "culture",
-    "mentions"
+    "culture"
   ]
 }
