@@ -145,3 +145,9 @@
 - Close-time labels now use the unrounded capture-to-close delta, while stored seconds-to-close retains three-decimal precision. This prevents a tiny past value that rounds to `-0.0` from being labelled `at_close` or counted as nonnegative. Nonfinite timestamps are explicitly invalid.
 - Added sub-millisecond future/past and nonfinite regression tests. Focused suite: **50 passed**. Combined focused/broader invocation: **496 passed, 1 deselected, 3 xpassed**. Existing artifact verification remains **84 files, 52 JSON files, 26 manifests/snapshots, zero findings**.
 - This correction remains confined to the #86 read-only collector and its tests/documentation; no new live claim is made by this offline checkpoint.
+
+## Final close-time boundary live verification
+
+- Final full live Actions run **52240033195** succeeded (evidence `cbdb3ee`): https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52240033195. Snapshot `read_only_demo_snapshot__sh-7c3cde3507911a43.json` records **4,558 unique markets**, 1,659 priced / 2,899 unpriced, **4,558 parseable / 4,552 nonnegative / 6 negative** close times, zero missing/invalid values, two truncated listings, and zero errors/orders/write attempts. Ed25519 DEMO authentication succeeded.
+- Independent recomputation using the unrounded capture-to-close deltas confirmed every quality label and coverage counter; the smallest absolute delta in this sample was 82.632 seconds, so no live row depended on a rounding boundary. The offline tests cover that boundary explicitly.
+- Final retained artifact verification: **87 files, 54 JSON files, 27 manifests/snapshots, zero findings**; manifest hashes passed. Final combined test invocation: **496 passed, 1 deselected, 3 xpassed** (50 focused tests included). No canonical/shared output, database, dashboard, registry, master-links document, order, cancellation, or execution was modified or authorized.
