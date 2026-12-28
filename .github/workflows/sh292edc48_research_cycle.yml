@@ -1,0 +1,47 @@
+# Kalshi 4.0 research cycle (sh292edc48, Issue #275).
+# READ-ONLY: runs the gate-ablation / MC-rerun research pack against the
+# canonical DB and performs a read-only demo auth check. Places NO orders,
+# writes NOTHING back to the repo (artifacts only).
+name: sh292edc48-research-cycle
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 6 * * 1"  # Mondays 06:30 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run sh292edc48 tests
+        run: python -m pytest tests/test_research_cycle__sh292edc48.py -q
+      - name: Read-only Kalshi DEMO auth check (secrets; no orders)
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m savehumanity.auth_check
+      - name: Run read-only research pack
+        run: python -m savehumanity.research_cycle__sh292edc48 --db data/savehumanity.db
+      - name: Upload research artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh292edc48-research-${{ github.run_id }}
+          path: |
+            data/sh292edc48_research_payload.json
+            data/sh292edc48_gate_ablation.csv
+            data/sh292edc48_leaderboard.csv
+            data/sh292edc48_slate_mc_rerun.csv
+            reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh292edc48.md
+            reports/dashboard__sh292edc48.html
+          if-no-files-found: error

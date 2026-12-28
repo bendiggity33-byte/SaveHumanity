@@ -1,6 +1,6 @@
 # STRATEGY LEADERBOARD — gate-configuration tournament
 
-_Generated 2026-12-28T21:02:41Z UTC from 243 stored signals (settled demo trades: 0)._
+_Generated 2026-12-28T21:08:22Z UTC from 243 stored signals (settled demo trades: 0)._
 
 > **How to read ROI here:** with settled_n=0, counterfactual ROI is 
 > **model-implied expected ROI** at frozen model probabilities (plus a

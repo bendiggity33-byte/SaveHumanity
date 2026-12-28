@@ -519,7 +519,20 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
     est_c = estimator_c_winpct_logit(home_stats, away_stats, league, hwr)
     dis3 = three_way_disagreement(sim["estimator_a_home_win"], sim["estimator_b_home_win"],
                                   est_c["home_win_prob"])
-    conn.execute("INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,estimator_c_home_win,disagreement,"
+    # Idempotency (sh292edc48, Issue #275; merged round 2 by sh_4b843912):
+    # deterministic reruns used to insert bit-identical simulation rows every
+    # cycle (48 redundant rows / 4 games in the canonical DB). Skip exact
+    # numeric re-insertions only (estimator_c is deterministic given inputs).
+    _sim_dup = conn.execute(
+        "SELECT 1 FROM simulations WHERE game_id=? AND n_sims=? "
+        "AND abs(estimator_a_home_win-?)<1e-12 AND abs(estimator_b_home_win-?)<1e-12 "
+        "AND abs(disagreement-?)<1e-12 AND abs(final_home_win-?)<1e-12 LIMIT 1",
+        (game["game_id"], sim["n_sims"], sim["estimator_a_home_win"],
+         sim["estimator_b_home_win"], sim["disagreement"], blend["final_prob"])).fetchone()
+    if _sim_dup is not None:
+        summary["duplicate_simulations_skipped"] = summary.get("duplicate_simulations_skipped", 0) + 1
+    else:
+        conn.execute("INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,estimator_c_home_win,disagreement,"
                  "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                  (game["game_id"], time.time(), sim["estimator_a_home_win"], sim["estimator_b_home_win"],
                   est_c["home_win_prob"],
@@ -637,6 +650,18 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                  disagreement, luck_z, n_sims, mc_stderr, injury_swing, relied_out,
                  spread, open_interest, freshness, provenance_ok, kalshi_client,
                  summary, mode, sim, extra_reason=""):
+    # Idempotency (sh292edc48, Issue #275; merged round 2 by sh_4b843912):
+    # identical re-emissions inside the market-SLA window (same
+    # ticker/strategy/side/model/price) inflate per-signal statistics.
+    # Skip them; genuine re-evaluations after the window still emit.
+    _dup_sig = conn.execute(
+        "SELECT id FROM signals WHERE ticker=? AND strategy_id=? AND side=? "
+        "AND abs(model_prob-?)<1e-9 AND abs(price_usd-?)<1e-9 AND ts>=? ORDER BY id DESC LIMIT 1",
+        (ticker, strategy_id, side, p_final, price,
+         time.time() - float(getattr(cfg, "sla_market_h", 1.0)) * 3600.0)).fetchone()
+    if _dup_sig is not None:
+        summary["duplicate_signals_skipped"] = summary.get("duplicate_signals_skipped", 0) + 1
+        return
     ev = ev_per_contract(p_final, price, cfg.fee_rate)
     # STANDARDIZED 1-unit confidence tiers (v2 governing rule). Units are
     # fractional (1.0/0.5/0.25/0); below the EDGE_EV gate minimum the stake

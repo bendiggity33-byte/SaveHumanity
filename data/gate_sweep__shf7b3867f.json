@@ -1,0 +1,1224 @@
+{
+ "session": "arena/f7b3867f-savehumanity",
+ "prereg_sha256": "e192f2325f8adf8c154fe064a64499a972adbb2a041501ccd12be67824e2a724",
+ "universe": {
+  "raw_signals": 193,
+  "deduped_signals": 63,
+  "profiles": {
+   "market_slate": 47,
+   "sports": 16
+  }
+ },
+ "sweep": [
+  {
+   "config": "thr5__FROZEN_SPORTS",
+   "kind": "threshold_x_hardset",
+   "min_pass": 5,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr6__FROZEN_SPORTS",
+   "kind": "threshold_x_hardset",
+   "min_pass": 6,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr7__FROZEN_SPORTS",
+   "kind": "threshold_x_hardset",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr8__FROZEN_SPORTS",
+   "kind": "threshold_x_hardset",
+   "min_pass": 8,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr9__FROZEN_SPORTS",
+   "kind": "threshold_x_hardset",
+   "min_pass": 9,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "n_selected": 3,
+   "selection_rate": 0.0476,
+   "mean_ev": 0.1177,
+   "sum_ev": 0.3531,
+   "units_total": 0.75,
+   "expected_profit_usd": 30.64,
+   "expected_roi_on_stake": 4.0854,
+   "bootstrap_ci_mean_ev": [
+    0.0353,
+    0.2394
+   ]
+  },
+  {
+   "config": "thr10__FROZEN_SPORTS",
+   "kind": "threshold_x_hardset",
+   "min_pass": 10,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr5__SLATE_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 5,
+   "hard_set": "SLATE_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr6__SLATE_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 6,
+   "hard_set": "SLATE_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr7__SLATE_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 7,
+   "hard_set": "SLATE_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr8__SLATE_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 8,
+   "hard_set": "SLATE_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr9__SLATE_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 9,
+   "hard_set": "SLATE_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr10__SLATE_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 10,
+   "hard_set": "SLATE_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr5__MARKET_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 5,
+   "hard_set": "MARKET_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr6__MARKET_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 6,
+   "hard_set": "MARKET_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr7__MARKET_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 7,
+   "hard_set": "MARKET_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr8__MARKET_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 8,
+   "hard_set": "MARKET_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr9__MARKET_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 9,
+   "hard_set": "MARKET_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 3,
+   "selection_rate": 0.0476,
+   "mean_ev": 0.1177,
+   "sum_ev": 0.3531,
+   "units_total": 0.75,
+   "expected_profit_usd": 30.64,
+   "expected_roi_on_stake": 4.0854,
+   "bootstrap_ci_mean_ev": [
+    0.0353,
+    0.2394
+   ]
+  },
+  {
+   "config": "thr10__MARKET_STRICT",
+   "kind": "threshold_x_hardset",
+   "min_pass": 10,
+   "hard_set": "MARKET_STRICT",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr5__PROV_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 5,
+   "hard_set": "PROV_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 16,
+   "selection_rate": 0.254,
+   "mean_ev": 0.0736,
+   "sum_ev": 1.1776,
+   "units_total": 4.0,
+   "expected_profit_usd": 37.72,
+   "expected_roi_on_stake": 0.943,
+   "bootstrap_ci_mean_ev": [
+    0.0452,
+    0.1057
+   ]
+  },
+  {
+   "config": "thr6__PROV_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 6,
+   "hard_set": "PROV_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 16,
+   "selection_rate": 0.254,
+   "mean_ev": 0.0736,
+   "sum_ev": 1.1776,
+   "units_total": 4.0,
+   "expected_profit_usd": 37.72,
+   "expected_roi_on_stake": 0.943,
+   "bootstrap_ci_mean_ev": [
+    0.0452,
+    0.1057
+   ]
+  },
+  {
+   "config": "thr7__PROV_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 7,
+   "hard_set": "PROV_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 14,
+   "selection_rate": 0.2222,
+   "mean_ev": 0.0836,
+   "sum_ev": 1.171,
+   "units_total": 3.5,
+   "expected_profit_usd": 37.67,
+   "expected_roi_on_stake": 1.0763,
+   "bootstrap_ci_mean_ev": [
+    0.0571,
+    0.1164
+   ]
+  },
+  {
+   "config": "thr8__PROV_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 8,
+   "hard_set": "PROV_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 9,
+   "selection_rate": 0.1429,
+   "mean_ev": 0.1037,
+   "sum_ev": 0.9337,
+   "units_total": 2.25,
+   "expected_profit_usd": 35.74,
+   "expected_roi_on_stake": 1.5886,
+   "bootstrap_ci_mean_ev": [
+    0.0719,
+    0.1444
+   ]
+  },
+  {
+   "config": "thr9__PROV_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 9,
+   "hard_set": "PROV_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 3,
+   "selection_rate": 0.0476,
+   "mean_ev": 0.1177,
+   "sum_ev": 0.3531,
+   "units_total": 0.75,
+   "expected_profit_usd": 30.64,
+   "expected_roi_on_stake": 4.0854,
+   "bootstrap_ci_mean_ev": [
+    0.0353,
+    0.2394
+   ]
+  },
+  {
+   "config": "thr10__PROV_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 10,
+   "hard_set": "PROV_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr5__NONE_DIAGNOSTIC_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 5,
+   "hard_set": "NONE_DIAGNOSTIC_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 24,
+   "selection_rate": 0.381,
+   "mean_ev": 0.0828,
+   "sum_ev": 1.9882,
+   "units_total": 6.0,
+   "expected_profit_usd": 41.73,
+   "expected_roi_on_stake": 0.6955,
+   "bootstrap_ci_mean_ev": [
+    0.056,
+    0.1138
+   ]
+  },
+  {
+   "config": "thr6__NONE_DIAGNOSTIC_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 6,
+   "hard_set": "NONE_DIAGNOSTIC_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 24,
+   "selection_rate": 0.381,
+   "mean_ev": 0.0828,
+   "sum_ev": 1.9882,
+   "units_total": 6.0,
+   "expected_profit_usd": 41.73,
+   "expected_roi_on_stake": 0.6955,
+   "bootstrap_ci_mean_ev": [
+    0.056,
+    0.1138
+   ]
+  },
+  {
+   "config": "thr7__NONE_DIAGNOSTIC_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 7,
+   "hard_set": "NONE_DIAGNOSTIC_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 20,
+   "selection_rate": 0.3175,
+   "mean_ev": 0.0964,
+   "sum_ev": 1.9272,
+   "units_total": 5.0,
+   "expected_profit_usd": 41.39,
+   "expected_roi_on_stake": 0.8279,
+   "bootstrap_ci_mean_ev": [
+    0.067,
+    0.1307
+   ]
+  },
+  {
+   "config": "thr8__NONE_DIAGNOSTIC_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 8,
+   "hard_set": "NONE_DIAGNOSTIC_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 12,
+   "selection_rate": 0.1905,
+   "mean_ev": 0.1113,
+   "sum_ev": 1.3353,
+   "units_total": 3.0,
+   "expected_profit_usd": 37.73,
+   "expected_roi_on_stake": 1.2577,
+   "bootstrap_ci_mean_ev": [
+    0.0796,
+    0.1529
+   ]
+  },
+  {
+   "config": "thr9__NONE_DIAGNOSTIC_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 9,
+   "hard_set": "NONE_DIAGNOSTIC_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 3,
+   "selection_rate": 0.0476,
+   "mean_ev": 0.1177,
+   "sum_ev": 0.3531,
+   "units_total": 0.75,
+   "expected_profit_usd": 30.64,
+   "expected_roi_on_stake": 4.0854,
+   "bootstrap_ci_mean_ev": [
+    0.0353,
+    0.2394
+   ]
+  },
+  {
+   "config": "thr10__NONE_DIAGNOSTIC_ONLY",
+   "kind": "threshold_x_hardset",
+   "min_pass": 10,
+   "hard_set": "NONE_DIAGNOSTIC_ONLY",
+   "ev_floor": 0.0,
+   "n_selected": 1,
+   "selection_rate": 0.0159,
+   "mean_ev": 0.0353,
+   "sum_ev": 0.0353,
+   "units_total": 0.25,
+   "expected_profit_usd": 0.22,
+   "expected_roi_on_stake": 0.0861,
+   "bootstrap_ci_mean_ev": [
+    0.035317000000000015,
+    0.035317000000000015
+   ]
+  },
+  {
+   "config": "thr8__FROZEN_SPORTS__ev>=0.02",
+   "kind": "ev_floor",
+   "min_pass": 8,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.02,
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "thr8__FROZEN_SPORTS__ev>=0.05",
+   "kind": "ev_floor",
+   "min_pass": 8,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.05,
+   "n_selected": 3,
+   "selection_rate": 0.0476,
+   "mean_ev": 0.1434,
+   "sum_ev": 0.4302,
+   "units_total": 0.75,
+   "expected_profit_usd": 31.3,
+   "expected_roi_on_stake": 4.1737,
+   "bootstrap_ci_mean_ev": [
+    0.0784,
+    0.2394
+   ]
+  },
+  {
+   "config": "loo8of9__drop_AGREEMENT",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "agreement",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_CONCENTRATION",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "concentration",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_EDGE_EV",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "edge_ev",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_EDGE_VS_MARKET",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "edge_vs_market",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_EVENT_INTEGRITY",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "event_integrity",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_FRESHNESS",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "freshness",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_INJURY_RISK",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "injury_risk",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_LIQUIDITY",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "liquidity",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_LUCK_BAND",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "luck_band",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  },
+  {
+   "config": "loo8of9__drop_PROVENANCE",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "provenance",
+   "n_selected": 7,
+   "selection_rate": 0.1111,
+   "mean_ev": 0.1239,
+   "sum_ev": 0.8671,
+   "units_total": 1.75,
+   "expected_profit_usd": 33.51,
+   "expected_roi_on_stake": 1.9147,
+   "bootstrap_ci_mean_ev": [
+    0.0676,
+    0.1871
+   ]
+  },
+  {
+   "config": "loo8of9__drop_RISK_LIMITS",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "risk_limits",
+   "n_selected": 14,
+   "selection_rate": 0.2222,
+   "mean_ev": 0.0836,
+   "sum_ev": 1.171,
+   "units_total": 3.5,
+   "expected_profit_usd": 37.67,
+   "expected_roi_on_stake": 1.0763,
+   "bootstrap_ci_mean_ev": [
+    0.0571,
+    0.1164
+   ]
+  },
+  {
+   "config": "loo8of9__drop_SAMPLE_MC",
+   "kind": "leave_one_gate_out",
+   "min_pass": 7,
+   "hard_set": "FROZEN_SPORTS",
+   "ev_floor": 0.0,
+   "dropped_gate": "sample_mc",
+   "n_selected": 4,
+   "selection_rate": 0.0635,
+   "mean_ev": 0.1164,
+   "sum_ev": 0.4655,
+   "units_total": 1.0,
+   "expected_profit_usd": 31.52,
+   "expected_roi_on_stake": 3.1518,
+   "bootstrap_ci_mean_ev": [
+    0.0546,
+    0.1991
+   ]
+  }
+ ],
+ "outcome_layer": {
+  "resolved_signals": 19,
+  "model_wins": 9,
+  "mean_model_prob_resolved": 0.4837,
+  "brier_model_mean": 0.2293,
+  "brier_market_mean": 0.2601,
+  "logloss_model_mean": 0.6492,
+  "logloss_market_mean": 0.7144,
+  "realized_by_threshold": [
+   {
+    "min_pass": 5,
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "pnl_net_usd": -1.67,
+    "cost_usd": 7.3,
+    "roi_on_cost_pct": -22.9
+   },
+   {
+    "min_pass": 6,
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "pnl_net_usd": -1.67,
+    "cost_usd": 7.3,
+    "roi_on_cost_pct": -22.9
+   },
+   {
+    "min_pass": 7,
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "pnl_net_usd": -1.67,
+    "cost_usd": 7.3,
+    "roi_on_cost_pct": -22.9
+   },
+   {
+    "min_pass": 8,
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "pnl_net_usd": -1.67,
+    "cost_usd": 7.3,
+    "roi_on_cost_pct": -22.9
+   },
+   {
+    "min_pass": 9,
+    "n": 3,
+    "wins": 1,
+    "losses": 2,
+    "pnl_net_usd": -1.67,
+    "cost_usd": 7.3,
+    "roi_on_cost_pct": -22.9
+   },
+   {
+    "min_pass": 10,
+    "n": 1,
+    "wins": 0,
+    "losses": 1,
+    "pnl_net_usd": -2.56,
+    "cost_usd": 2.46,
+    "roi_on_cost_pct": -104.1
+   }
+  ]
+ },
+ "trades": [
+  {
+   "trade_id": 1,
+   "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+   "side": "yes",
+   "contracts": 125,
+   "price_usd": 0.02,
+   "units": 0.25,
+   "status": "closed",
+   "booked_pnl_usd": -1.25,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": false,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=no",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": null
+  },
+  {
+   "trade_id": 2,
+   "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+   "side": "yes",
+   "contracts": 6,
+   "price_usd": 0.39,
+   "units": 0.25,
+   "status": "closed",
+   "booked_pnl_usd": 0.66,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": true,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=yes",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": null
+  },
+  {
+   "trade_id": 3,
+   "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+   "side": "yes",
+   "contracts": 6,
+   "price_usd": 0.36,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": false,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=no",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": {
+    "pnl_gross": -2.16,
+    "fees_est": 0.1,
+    "pnl_net": -2.26
+   }
+  },
+  {
+   "trade_id": 4,
+   "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+   "side": "yes",
+   "contracts": 10,
+   "price_usd": 0.25,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": false,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=no",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": {
+    "pnl_gross": -2.5,
+    "fees_est": 0.13,
+    "pnl_net": -2.63
+   }
+  },
+  {
+   "trade_id": 5,
+   "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+   "side": "yes",
+   "contracts": 6,
+   "price_usd": 0.37,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": true,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=yes",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": {
+    "pnl_gross": 3.78,
+    "fees_est": 0.1,
+    "pnl_net": 3.68
+   }
+  },
+  {
+   "trade_id": 6,
+   "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+   "side": "yes",
+   "contracts": 8,
+   "price_usd": 0.29,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": false,
+   "outcome_source": "espn_finals_feed",
+   "outcome_detail": "via games-table team/date join",
+   "espn_agrees_with_kalshi": null,
+   "counterfactual_if_filled": {
+    "pnl_gross": -2.32,
+    "fees_est": 0.12,
+    "pnl_net": -2.44
+   }
+  },
+  {
+   "trade_id": 7,
+   "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+   "side": "yes",
+   "contracts": 7,
+   "price_usd": 0.35,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": true,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=yes",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": {
+    "pnl_gross": 4.55,
+    "fees_est": 0.11,
+    "pnl_net": 4.44
+   }
+  },
+  {
+   "trade_id": 8,
+   "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+   "side": "yes",
+   "contracts": 9,
+   "price_usd": 0.27,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": false,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=no",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": {
+    "pnl_gross": -2.43,
+    "fees_est": 0.12,
+    "pnl_net": -2.55
+   }
+  },
+  {
+   "trade_id": 9,
+   "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+   "side": "yes",
+   "contracts": 8,
+   "price_usd": 0.29,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": true,
+   "outcome_source": "kalshi_demo_poll_resolution",
+   "outcome_detail": "result=yes",
+   "espn_agrees_with_kalshi": true,
+   "counterfactual_if_filled": {
+    "pnl_gross": 5.68,
+    "fees_est": 0.12,
+    "pnl_net": 5.56
+   }
+  },
+  {
+   "trade_id": 10,
+   "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+   "side": "yes",
+   "contracts": 11,
+   "price_usd": 0.21,
+   "units": 0.25,
+   "status": "resting",
+   "booked_pnl_usd": null,
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "outcome_won": null,
+   "outcome_source": null,
+   "outcome_detail": "",
+   "espn_agrees_with_kalshi": null,
+   "counterfactual_if_filled": null
+  }
+ ],
+ "counterfactual_book": {
+  "wins": 3,
+  "losses": 4,
+  "pnl_net_usd": 3.8,
+  "cost_usd": 16.4,
+  "fees_est_usd": 0.8,
+  "roi_on_cost_pct": 23.2,
+  "unresolved_trade_ids": [
+   10
+  ]
+ },
+ "espn_finals_parsed": 74,
+ "time_price": {
+  "total_moves_counted": 7600,
+  "init_ticks_excluded": 1848,
+  "buckets": [
+   {
+    "bucket": "[0,60)",
+    "moves": 0,
+    "jumps_ge_010": 0,
+    "abs_move_sum": 0.0,
+    "jump_rate": null,
+    "mean_abs_move": null
+   },
+   {
+    "bucket": "[60,300)",
+    "moves": 5,
+    "jumps_ge_010": 1,
+    "abs_move_sum": 0.355,
+    "jump_rate": 0.2,
+    "mean_abs_move": 0.071
+   },
+   {
+    "bucket": "[300,900)",
+    "moves": 3,
+    "jumps_ge_010": 1,
+    "abs_move_sum": 0.51,
+    "jump_rate": 0.33333,
+    "mean_abs_move": 0.17
+   },
+   {
+    "bucket": "[900,3600)",
+    "moves": 6,
+    "jumps_ge_010": 3,
+    "abs_move_sum": 0.56,
+    "jump_rate": 0.5,
+    "mean_abs_move": 0.09333
+   },
+   {
+    "bucket": "[3600,21600)",
+    "moves": 0,
+    "jumps_ge_010": 0,
+    "abs_move_sum": 0.0,
+    "jump_rate": null,
+    "mean_abs_move": null
+   },
+   {
+    "bucket": "[21600,86400)",
+    "moves": 1,
+    "jumps_ge_010": 0,
+    "abs_move_sum": 0.01,
+    "jump_rate": 0.0,
+    "mean_abs_move": 0.01
+   },
+   {
+    "bucket": "[86400,inf)",
+    "moves": 7583,
+    "jumps_ge_010": 1057,
+    "abs_move_sum": 378.2,
+    "jump_rate": 0.13939,
+    "mean_abs_move": 0.04987
+   }
+  ]
+ },
+ "ws_time_price": {
+  "source_file": "data/sh8b3f2a9c_8753329b_time_price.jsonl",
+  "tickers_with_close": 946,
+  "total_moves_counted": 8215,
+  "init_ticks_excluded": 0,
+  "identical_price_excluded": 9880,
+  "after_close_excluded": 0,
+  "buckets": [
+   {
+    "bucket": "[0,60)",
+    "moves": 0,
+    "jumps_ge_010": 0,
+    "jump_rate": null,
+    "mean_abs_move": null
+   },
+   {
+    "bucket": "[60,300)",
+    "moves": 0,
+    "jumps_ge_010": 0,
+    "jump_rate": null,
+    "mean_abs_move": null
+   },
+   {
+    "bucket": "[300,900)",
+    "moves": 19,
+    "jumps_ge_010": 5,
+    "jump_rate": 0.26316,
+    "mean_abs_move": 0.055
+   },
+   {
+    "bucket": "[900,3600)",
+    "moves": 115,
+    "jumps_ge_010": 0,
+    "jump_rate": 0.0,
+    "mean_abs_move": 0.00613
+   },
+   {
+    "bucket": "[3600,21600)",
+    "moves": 165,
+    "jumps_ge_010": 0,
+    "jump_rate": 0.0,
+    "mean_abs_move": 0.02024
+   },
+   {
+    "bucket": "[21600,86400)",
+    "moves": 227,
+    "jumps_ge_010": 0,
+    "jump_rate": 0.0,
+    "mean_abs_move": 0.02018
+   },
+   {
+    "bucket": "[86400,inf)",
+    "moves": 7689,
+    "jumps_ge_010": 1234,
+    "jump_rate": 0.16049,
+    "mean_abs_move": 0.05729
+   }
+  ]
+ },
+ "findings": [
+  "Frozen baseline (8/10 + PROVENANCE/RISK_LIMITS) selects 4 of 63 deduped signals; mean EV $0.1164/contract (bootstrap CI (0.0546, 0.1991)).",
+  "Gate funnel on the deduped universe: >=8/10 pass = 16, PROVENANCE pass = 47, RISK_LIMITS pass = 7, both hard = 4. RISK_LIMITS is the binding constraint on latest-per-key rows (stored detail includes dup/used_today/execution_ready evaluated at each cycle), so thresholds 5-8 select identically \u2014 the fraction is not what binds; the hard gates are. A first-signal-per-key universe is queued as sweep v2 (S27).",
+  "Sub-$0.10 entries among frozen-selected signals: ['KXNBAGAME-26DEC25PHILAL-LAL']. Stored gate evaluations predate the $0.10 entry floor / $0.20 gap cap (a0e84508), so EV-layer ROI on those rows is penny-price inflation, not a tradable edge; the floor itself is queued for sweep v2 (S27).",
+  "1 closed trade(s) were exited early and their tickers later resolved YES for the held side (trade_ids [2]): booked exit PnL stands, and the forfeited hold-to-settlement value is shown only as a counterfactual \u2014 evidence for the queued exit-rule review (S26), not a retroactive rewrite.",
+  "Resting trades past their game date with known outcomes are stale-risk flags until read-only demo order-status sync confirms fills (Actions; this sandbox has no Kalshi egress or credentials).",
+  "No sweep configuration is promoted: outcome-layer n is small and the promotion rule requires \u226530 OOS settled trades under a new preregistration."
+ ],
+ "funnel": {
+  "deduped": 63,
+  "pass_ge_8": 16,
+  "provenance_pass": 47,
+  "risk_limits_pass": 7,
+  "both_hard_pass": 4,
+  "selected_lt_10c": [
+   "KXNBAGAME-26DEC25PHILAL-LAL"
+  ]
+ }
+}
