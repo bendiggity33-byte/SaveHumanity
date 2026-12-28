@@ -44,7 +44,10 @@ ALLOWED_PATH_PREFIXES = ("/exchange/status", "/events?", "/markets?")
 FORBIDDEN_FRAGMENTS = ("/orders", "/portfolio", "/order", "/cancel", "/amend", "/batched")
 
 PAGE_LIMIT = 200
-MAX_PAGES = 30  # events and markets; truncation is recorded, never silent
+# Run 1 (2026-12-28, run 52196440174) hit a 30-page cap on both listings, so the
+# event->market join was incomplete (5,996 markets had no event in the listing).
+# 150 pages x 200 rows is the new cap; truncation is still recorded, never silent.
+MAX_PAGES = 150
 
 # Categories named by the user's universe (free text -> Kalshi category labels
 # are matched case-insensitively; unmatched observed categories are listed as-is).
@@ -233,8 +236,16 @@ def run_probe(client: KalshiClient, now_s: float | None = None) -> dict:
     except KalshiError as e:
         exchange = {"error": str(e)[:200]}
     events, ev_trunc = paginate(guard, f"/events?status=open&limit={PAGE_LIMIT}", "events")
-    markets, mk_trunc = paginate(guard, f"/markets?status=open&limit={PAGE_LIMIT}", "markets")
+    # mve_filter=exclude drops multivariate (combo/parlay) markets, per the
+    # Kalshi docs; they are reported separately as a limitation, not counted.
+    markets, mk_trunc = paginate(
+        guard, f"/markets?status=open&mve_filter=exclude&limit={PAGE_LIMIT}", "markets")
     summary = build_summary(events, markets, now_s, ev_trunc, mk_trunc, exchange)
+    summary["status_histogram"] = {
+        "events": dict(Counter((e.get("status") or "(none)") for e in events)),
+        "markets": dict(Counter((m.get("status") or "(none)") for m in markets)),
+    }
+    summary["mve_markets_excluded_by_request"] = True
     summary["requests_made"] = len(guard.calls)
     summary["request_paths_sample"] = guard.calls[:3]
     summary["base_url"] = client.base_url
