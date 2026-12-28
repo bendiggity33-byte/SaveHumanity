@@ -16,4 +16,6 @@
 
 ## Handoff
 
-Integration owner should review the scoped diff, regenerate the root registry/master links after all active patches settle, and decide whether a bounded Actions WS evidence run is appropriate. Live execution remains blocked pending incident #182 reconciliation and an explicit gated strategy run.
+Integration PR: [PR #216](https://github.com/bendiggity33-byte/SaveHumanity/pull/216). The claim is marked `status:needs-review`; it has not been merged over the active integration owner's work.
+
+Integration owner should review the scoped diff, regenerate the root registry/master links after all active patches settle, and decide whether a bounded Actions WS evidence run is appropriate. The tracker ticker file remains an empty template, so no live WS capture was fabricated. Live execution remains blocked pending incident #182 reconciliation and an explicit gated strategy run.
