@@ -297,8 +297,33 @@ def calibration_report(records):
                               "mean_mid": lb_mid}}
 
 
+def base_rates(root: str = ".", top_series: int = 20) -> dict:
+    """Descriptive YES base rates of TRADED, decided settled markets (snapshot = traded rows only)."""
+    rows = [r for r in _read_gz_jsonl(os.path.join(root, MARKETS_PATH))
+            if r.get("result") in ("yes", "no") and (r.get("volume") or 0) > 0]
+
+    def table(key, limit=None):
+        agg = defaultdict(lambda: [0, 0])
+        for r in rows:
+            k = r.get(key) or "unknown"
+            agg[k][0] += 1
+            agg[k][1] += 1 if r["result"] == "yes" else 0
+        items = sorted(agg.items(), key=lambda kv: (-kv[1][0], kv[0]))
+        if limit:
+            items = items[:limit]
+        out = []
+        for k, (n, y) in items:
+            lo, hi = wilson(y, n)
+            out.append({"key": k, "n": n, "yes": y, "yes_rate": y / n, "ci95": [lo, hi]})
+        return out
+
+    return {"n_traded_decided": len(rows), "by_category": table("category"),
+            "by_series_top": table("series_ticker", top_series)}
+
+
 def run_analysis(root: str = ".") -> dict:
     result = {"generated_at": utc_now_iso(), "prereg": PREREG_PATH,
+              "base_rates_traded": base_rates(root),
               "horizons": {}, "verdicts": []}
     try:
         with open(os.path.join(root, PREREG_PATH), "rb") as fh:
@@ -389,6 +414,26 @@ def render_report(result: dict) -> str:
     add(f"- TRAIN n={p['train_n']} ({p['train_period']}) · TEST n={p['test_n']} ({p['test_period']})")
     add(f"- Universe by sampler version: `{json.dumps(p.get('universe_by_sampler', {}), sort_keys=True)}` (v1 = recent-first, v2 = volume-first; see addendum)")
     add(f"- Exclusions: `{json.dumps(p['exclusions'], sort_keys=True)}`")
+    add("")
+    br = result.get("base_rates_traded", {})
+    add("### Base rates of traded settled markets (descriptive, not a strategy)")
+    add("")
+    add(f"Decided, traded (volume > 0) settled markets persisted in the snapshot: **{br.get('n_traded_decided', 0)}**. "
+        "Untraded markets are counted in the run log, not here.")
+    add("")
+    add("| Category | n | YES | YES rate | 95% Wilson CI |")
+    add("|---|---:|---:|---:|---|")
+    for row in br.get("by_category", []):
+        lo, hi = row["ci95"]
+        add(f"| {row['key']} | {row['n']} | {row['yes']} | {_fmt(row['yes_rate'])} | [{_fmt(lo)}, {_fmt(hi)}] |")
+    add("")
+    add("Top series by traded count:")
+    add("")
+    add("| Series | n | YES rate | 95% Wilson CI |")
+    add("|---|---:|---:|---|")
+    for row in br.get("by_series_top", []):
+        lo, hi = row["ci95"]
+        add(f"| {row['key']} | {row['n']} | {_fmt(row['yes_rate'])} | [{_fmt(lo)}, {_fmt(hi)}] |")
     add("")
     add("## 2. Calibration of entry mids (H1, H3)")
     add("")

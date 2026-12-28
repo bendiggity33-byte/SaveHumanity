@@ -192,6 +192,23 @@ def test_report_renders_all_sections(tmp_path, monkeypatch):
     assert open(rpath).read().startswith("# Settled-market gate sweep")
 
 
+def test_base_rates_use_only_traded_decided_rows(tmp_path, monkeypatch):
+    markets = [
+        {"ticker": "A1", "category": "Crypto", "result": "yes", "volume": 5.0, "series_ticker": "KXA",
+         "open_epoch": 0, "close_epoch": 10},
+        {"ticker": "A2", "category": "Crypto", "result": "no", "volume": 1.0, "series_ticker": "KXA",
+         "open_epoch": 0, "close_epoch": 20},
+        {"ticker": "B1", "category": "Sports", "result": "no", "volume": 0.0, "series_ticker": "KXB",
+         "open_epoch": 0, "close_epoch": 30},  # untraded: must not count
+    ]
+    hist._write_gz_jsonl(str(tmp_path / hist.MARKETS_PATH), markets)
+    hist._write_gz_jsonl(str(tmp_path / hist.ENTRIES_PATH), [])
+    br = an.base_rates(str(tmp_path))
+    assert br["n_traded_decided"] == 2
+    crypto = [r for r in br["by_category"] if r["key"] == "Crypto"][0]
+    assert crypto["n"] == 2 and crypto["yes"] == 1 and crypto["yes_rate"] == 0.5
+
+
 def test_empty_store_produces_zero_universe_without_crashing(tmp_path, monkeypatch):
     _write_store(tmp_path, [], [])
     res = _run(tmp_path, monkeypatch)
