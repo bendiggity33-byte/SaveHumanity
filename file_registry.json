@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2076,
+ "count": 2087,
  "files": [
   {
    "bytes": 359,
@@ -540,6 +540,13 @@
    "path": ".github/workflows/sh_e7bad6cb__daily_cycle.yml",
    "sha256": "51f1573d847c57249e364766079089adaed2ec7bd72adb333999a321896c4955",
    "unique_id": "sh-51f1573d847c5724"
+  },
+  {
+   "path": ".github/workflows/strategy_lab_read_only_verification.yml",
+   "logical_name": ".github/workflows/strategy_lab_read_only_verification.yml",
+   "sha256": "54d2a787816e5ff5632c4fca1c17972350776f7c022f3194a6461b0047a690e1",
+   "unique_id": "sh-54d2a787816e5ff5",
+   "bytes": 2610
   },
   {
    "bytes": 739,
@@ -10104,6 +10111,69 @@
    "unique_id": "sh-57db3616d4345eb3"
   },
   {
+   "path": "savehumanity/strategy_lab/__init__.py",
+   "logical_name": "savehumanity/strategy_lab/__init__.py",
+   "sha256": "69b801d4032373c2508693b04f8ed5346c0ec1298a5907629dba641536f82a5c",
+   "unique_id": "sh-69b801d4032373c2",
+   "bytes": 352
+  },
+  {
+   "path": "savehumanity/strategy_lab/__main__.py",
+   "logical_name": "savehumanity/strategy_lab/__main__.py",
+   "sha256": "402877cf82fbc0458e5d0703683f3648d007f8be5ade1b91b3c1862641b6312e",
+   "unique_id": "sh-402877cf82fbc045",
+   "bytes": 3194
+  },
+  {
+   "path": "savehumanity/strategy_lab/backtest.py",
+   "logical_name": "savehumanity/strategy_lab/backtest.py",
+   "sha256": "2082a75afdac8acd80690eac79f11bdd5c5c4c2120a6f7d9eacd134da9885ae3",
+   "unique_id": "sh-2082a75afdac8acd",
+   "bytes": 25920
+  },
+  {
+   "path": "savehumanity/strategy_lab/collect.py",
+   "logical_name": "savehumanity/strategy_lab/collect.py",
+   "sha256": "b128c2da7387e8d497b04e408810c44d79124733deb3086b960b8bebcaa8572b",
+   "unique_id": "sh-b128c2da7387e8d4",
+   "bytes": 4398
+  },
+  {
+   "path": "savehumanity/strategy_lab/data.py",
+   "logical_name": "savehumanity/strategy_lab/data.py",
+   "sha256": "b3aa82da95439b66b74953d697da259a960a4df89d7d7d8e5e3396d44350600d",
+   "unique_id": "sh-b3aa82da95439b66",
+   "bytes": 19394
+  },
+  {
+   "path": "savehumanity/strategy_lab/report.py",
+   "logical_name": "savehumanity/strategy_lab/report.py",
+   "sha256": "23006f2be4e41c6ce5b48eca1f6e488b872984504cf59e8f8112f88d610edc09",
+   "unique_id": "sh-23006f2be4e41c6c",
+   "bytes": 11688
+  },
+  {
+   "path": "savehumanity/strategy_lab/runner.py",
+   "logical_name": "savehumanity/strategy_lab/runner.py",
+   "sha256": "3589f8b384f277315ce3693091815208c3d79cb488b7f9de2018478744d08ef8",
+   "unique_id": "sh-3589f8b384f27731",
+   "bytes": 11890
+  },
+  {
+   "path": "savehumanity/strategy_lab/specs.py",
+   "logical_name": "savehumanity/strategy_lab/specs.py",
+   "sha256": "f100475c44c770a5a326a8ed73a1bc6e3609c51aee3871f50cd18012f702accc",
+   "unique_id": "sh-f100475c44c770a5",
+   "bytes": 9637
+  },
+  {
+   "path": "savehumanity/strategy_lab/verification.py",
+   "logical_name": "savehumanity/strategy_lab/verification.py",
+   "sha256": "aa34a30da63b0308b7d8461e7d60c525b687e449e7a815fd57f99d2983dc3589",
+   "unique_id": "sh-aa34a30da63b0308",
+   "bytes": 19361
+  },
+  {
    "bytes": 6301,
    "logical_name": "savehumanity/tracking.py",
    "path": "savehumanity/tracking.py",
@@ -14414,6 +14484,13 @@
    "path": "tests/test_slate_v2_exits_reports__sh20e0bddf.py",
    "sha256": "b802aebc2dc5fc5221a53cd8578337dd4363fa3858dd9f04caa3472836831125",
    "unique_id": "sh-b802aebc2dc5fc52"
+  },
+  {
+   "path": "tests/test_strategy_lab.py",
+   "logical_name": "tests/test_strategy_lab.py",
+   "sha256": "4f2614c39cdbf3cc7b61ba867190717056d1e020050a828813a8cbc101f37499",
+   "unique_id": "sh-4f2614c39cdbf3cc",
+   "bytes": 15421
   },
   {
    "bytes": 6171,

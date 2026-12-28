@@ -1,0 +1,65 @@
+name: Strategy Lab read-only verification (paper only)
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: Comma-separated ESPN YYYYMMDD dates
+        default: "20261225,20261226,20261227,20261228"
+        required: false
+      leagues:
+        description: Comma-separated public scoreboard leagues
+        default: "NBA,NFL,NCAAF,MBB,WBB"
+        required: false
+  schedule:
+    - cron: "37 */6 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: strategy-lab-read-only-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # This step has no Kalshi credentials and no order client.  A collection
+      # failure is recorded in the manifest; existing immutable feeds remain
+      # available to the verifier.
+      - name: Collect public scoreboard payloads (read-only)
+        id: collect
+        continue-on-error: true
+        run: |
+          python -m savehumanity.strategy_lab --collect-feeds \
+            --dates "${{ inputs.dates || '20261225,20261226,20261227,20261228' }}" \
+            --leagues "${{ inputs.leagues || 'NBA,NFL,NCAAF,MBB,WBB' }}"
+      - name: Audit and freeze verified resolutions
+        run: python -m savehumanity.strategy_lab --prepare-verified
+      - name: Replay frozen paper strategies (no orders)
+        run: python -m savehumanity.strategy_lab \
+          --resolutions data/strategy_lab/verified_resolutions.jsonl
+      - name: Upload raw payloads and complete audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strategy-lab-read-only-evidence
+          path: data/strategy_lab
+          if-no-files-found: error
+      # Raw payloads stay in the Actions artifact; Git receives compact,
+      # reviewable verification and replay outputs, never credentials or DBs.
+      - name: Commit compact Strategy Lab outputs
+        run: |
+          git config user.name "strategy-lab-bot[bot]"
+          git config user.email "strategy-lab-bot@users.noreply.github.com"
+          git add data/strategy_lab/*.json data/strategy_lab/*.jsonl \
+            reports/STRATEGY_LAB_LEADERBOARD.md \
+            reports/snapshots/STRATEGY_LAB_LEADERBOARD__*.md || true
+          if git diff --cached --quiet; then
+            echo "No compact Strategy Lab changes"
+            exit 0
+          fi
+          git commit -m "Strategy Lab verified paper run [skip ci]"
+          git push origin "${GITHUB_REF_NAME}"
