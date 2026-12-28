@@ -1,4 +1,11 @@
 {
-  "generated_at": "2026-12-25T21:13:16Z",
-  "sources": {}
+  "generated_at": "2026-12-28T06:37:21Z",
+  "sources": {
+    "injuries": {
+      "source_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_01_30AM.pdf",
+      "revision_iso": "2026-12-28T01:30:00Z",
+      "retrieved_iso": "2026-12-28T06:37:58Z",
+      "sha256": "140deba28a4d6baedaedff4e603598bfb3bc989345d2afe84faf61dae2740143"
+    }
+  }
 }

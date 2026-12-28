@@ -1,0 +1,268 @@
+{
+ "generated_at": "2026-12-28T06:37:58Z",
+ "nba_official": [
+  {
+   "url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+   "ok": false,
+   "http_status": 403,
+   "error": "HTTP 403 Forbidden",
+   "probe_iso": "2026-12-28T06:37:58Z"
+  },
+  {
+   "url": "https://cdn.nba.com/static/json/liveData/scoreboard/today.json",
+   "ok": false,
+   "http_status": 403,
+   "error": "HTTP 403 Forbidden",
+   "probe_iso": "2026-12-28T06:37:58Z"
+  },
+  {
+   "url": "https://stats.nba.com/stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular%20Season&MeasureType=Base&PerMode=Per100Possessions&PlusMinus=N&DateFrom=&DateTo=&GameSegment=&LastNGames=0&Month=0&OpponentTeamID=0&VsConference=&VsDivision=&Conference=&Division=&GameScope=",
+   "ok": false,
+   "error": "TimeoutError('The read operation timed out')",
+   "probe_iso": "2026-12-28T06:38:18Z"
+  },
+  {
+   "url": "https://official.nba.com/nba-injury-report-2026-27-season/",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 207609,
+   "probe_iso": "2026-12-28T06:38:18Z"
+  }
+ ],
+ "espn_nba": [
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 82836,
+   "events": 4,
+   "completed": 0,
+   "competitor_keys": [
+    "homeAway",
+    "id",
+    "leaders",
+    "order",
+    "records",
+    "score",
+    "statistics",
+    "team",
+    "type",
+    "uid"
+   ],
+   "linescores_in_scoreboard": null,
+   "probe_iso": "2026-12-28T06:38:18Z"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261227",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 285294,
+   "events": 12,
+   "completed": 12,
+   "competitor_keys": [
+    "homeAway",
+    "id",
+    "leaders",
+    "linescores",
+    "order",
+    "records",
+    "score",
+    "statistics",
+    "team",
+    "type",
+    "uid",
+    "winner"
+   ],
+   "linescores_in_scoreboard": [
+    25.0,
+    24.0,
+    36.0,
+    25.0
+   ],
+   "probe_iso": "2026-12-28T06:38:18Z"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261226",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 191906,
+   "events": 8,
+   "completed": 8,
+   "competitor_keys": [
+    "homeAway",
+    "id",
+    "leaders",
+    "linescores",
+    "order",
+    "records",
+    "score",
+    "statistics",
+    "team",
+    "type",
+    "uid",
+    "winner"
+   ],
+   "linescores_in_scoreboard": [
+    19.0,
+    28.0,
+    31.0,
+    22.0
+   ],
+   "probe_iso": "2026-12-28T06:38:19Z"
+  }
+ ],
+ "espn_summary": {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910195",
+  "ok": true,
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "bytes": 425620,
+  "summary_top_level_keys": [
+   "againstTheSpread",
+   "article",
+   "boxscore",
+   "broadcasts",
+   "format",
+   "gameInfo",
+   "header",
+   "injuries",
+   "leaders",
+   "meta",
+   "news",
+   "odds",
+   "pickcenter",
+   "plays",
+   "seasonseries",
+   "standings",
+   "videos",
+   "wallclockAvailable",
+   "winprobability"
+  ],
+  "summary_competitor_keys": [
+   "homeAway",
+   "id",
+   "linescores",
+   "order",
+   "possession",
+   "record",
+   "score",
+   "team",
+   "uid",
+   "winner"
+  ],
+  "linescores_in_summary": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "boxscore_keys": [
+   "players",
+   "teams"
+  ],
+  "event_id": "401910195",
+  "probe_iso": "2026-12-28T06:38:19Z"
+ },
+ "espn_other_leagues": {
+  "NFL": {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261228",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 23340,
+   "events": 1,
+   "completed": 0,
+   "competitor_keys": [
+    "curatedRank",
+    "homeAway",
+    "id",
+    "leaders",
+    "order",
+    "records",
+    "score",
+    "statistics",
+    "team",
+    "type",
+    "uid"
+   ],
+   "linescores_in_scoreboard": null,
+   "probe_iso": "2026-12-28T06:38:19Z"
+  },
+  "NCAAF": {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261228",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 41909,
+   "events": 2,
+   "completed": 0,
+   "competitor_keys": [
+    "curatedRank",
+    "homeAway",
+    "id",
+    "leaders",
+    "order",
+    "records",
+    "score",
+    "statistics",
+    "team",
+    "type",
+    "uid"
+   ],
+   "linescores_in_scoreboard": null,
+   "probe_iso": "2026-12-28T06:38:19Z"
+  },
+  "NCAAM": {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261228",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 95383,
+   "events": 5,
+   "completed": 0,
+   "competitor_keys": [
+    "curatedRank",
+    "homeAway",
+    "id",
+    "leaders",
+    "order",
+    "records",
+    "score",
+    "statistics",
+    "team",
+    "type",
+    "uid"
+   ],
+   "linescores_in_scoreboard": null,
+   "probe_iso": "2026-12-28T06:38:19Z"
+  },
+  "NCAAW": {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261228",
+   "ok": true,
+   "http_status": 200,
+   "content_type": "application/json;charset=UTF-8",
+   "bytes": 96240,
+   "events": 7,
+   "completed": 0,
+   "competitor_keys": [
+    "curatedRank",
+    "homeAway",
+    "id",
+    "leaders",
+    "order",
+    "records",
+    "score",
+    "statistics",
+    "team",
+    "type",
+    "uid"
+   ],
+   "linescores_in_scoreboard": null,
+   "probe_iso": "2026-12-28T06:38:20Z"
+  }
+ }
+}
