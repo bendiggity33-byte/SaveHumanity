@@ -114,3 +114,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 
 ## Session arena/aff3a749 (claim #227)
 - [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**
+## Session arena/d1c84515-savehumanity (2026-12-28, claim #256)
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T28 | Isolated max-exec research cycle: 10-gate/75% replica+ablation audit, 1-unit repricing, time×price microstructure, daily slate (price $ × sec-to-close), weather revision study, 9-of-10 rho parlay engine, stale-resting guard S1, ranked tables + open questions, polished dashboard | needs review (PR) | arena/d1c84515-savehumanity | `savehumanity/session_analysis__shd1c84515a7b3c9e2.py`, `tests/test_session_analysis__shd1c84515a7b3c9e2.py`, `reports/SESSION_2026-12-28__shd1c84515__TRADE_ANALYSIS.md`, `dashboard/shd1c84515a7b3c9e2__index.html`, `file_registry.json` (regen) |
+- Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/256 (checked live claim list first; scopes #229/#224/#211/#209/#208/#206/#236 untouched, no canonical logic edits, DB read-only, no orders).
+- Findings: decision-rule replica 193/193; closed demo PnL -$0.59 (2 trades, ROI -50%/+28%), standardized repricing identical (all Low 0.25u, disagreement 0.167–0.522); drop-one-gate ablation = 0 extra BETs for every gate, flip-hard-gate: PROVENANCE +30, RISK_LIMITS +56; 36,181 ticks / 26,733 tickers (median 1); 4,242 >=$0.10 moves, 89.7% NO_NEWS_FOUND; weather DB rows all SEED_SYNTHETIC (0 real); S1 guard flags 7/8 resting trades (past ticker game dates, 2 pinned last prices); ledger chain OK (672 entries).
+- Live evidence: Kalshi DEMO public GET + ESPN scoreboard via fetch tool (bash egress TLS-blocked, logged); read-only auth-check workflow dispatched from pushed branch (result on PR).
