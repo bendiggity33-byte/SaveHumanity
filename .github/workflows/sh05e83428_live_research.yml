@@ -34,12 +34,25 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Safety check — verify zero POST order calls in sh_05e83428
+      - name: Safety check — verify zero POST/order calls via AST in sh_05e83428
         run: |
-          if grep -rnE "place_order|POST.*orders" sh_05e83428/ scripts/sh_05e83428_*.py; then
-            echo "ERROR: sh_05e83428 must remain strictly read-only on Kalshi"; exit 1;
-          fi
-          echo "Read-only safety boundary verified."
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          files = list(Path("sh_05e83428").glob("*.py")) + list(Path("scripts").glob("sh_05e83428_*.py"))
+          for fp in files:
+              tree = ast.parse(fp.read_text(encoding="utf-8"), filename=str(fp))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Call):
+                      fn = node.func
+                      name = fn.attr if isinstance(fn, ast.Attribute) else (fn.id if isinstance(fn, ast.Name) else "")
+                      if name in ("place_order", "apply_exit", "cancel_order"):
+                          raise SystemExit(f"Forbidden order-mutating call {name} in {fp}")
+                      if name == "request" and node.args and isinstance(node.args[0], ast.Constant):
+                          if str(node.args[0].value).upper() in ("POST", "PUT", "DELETE", "PATCH"):
+                              raise SystemExit(f"Forbidden HTTP write {node.args[0].value} in {fp}")
+          print("AST read-only safety boundary verified across", len(files), "files.")
+          PY
       - name: Run read-only live collector (Kalshi DEMO + NWS + ESPN + NBA PDFs + News RSS)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
