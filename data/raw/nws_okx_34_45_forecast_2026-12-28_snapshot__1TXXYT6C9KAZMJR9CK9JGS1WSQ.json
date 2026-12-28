@@ -1,0 +1,133 @@
+{
+  "source_url": "https://api.weather.gov/gridpoints/OKX/34,45/forecast",
+  "generatedAt": "2026-12-28T06:25:31+00:00",
+  "updateTime": "2026-12-27T18:22:48+00:00",
+  "retrieval": "fetch_page (Arena), chunk 0 of 2; periods 1-12 copied; period 12 shortForecast/detail cut by chunk boundary, temperature and PoP read.",
+  "periods": [
+    {
+      "number": 1,
+      "name": "Overnight",
+      "startTime": "2026-12-28T01:00:00-05:00",
+      "endTime": "2026-12-28T06:00:00-05:00",
+      "temperature_f": 44,
+      "pop_pct": 96,
+      "shortForecast": "Light Rain",
+      "detail": "Low around 44, temperatures rising to around 46 overnight"
+    },
+    {
+      "number": 2,
+      "name": "Monday",
+      "startTime": "2026-12-28T06:00:00-05:00",
+      "endTime": "2026-12-28T18:00:00-05:00",
+      "temperature_f": 49,
+      "pop_pct": 100,
+      "shortForecast": "Rain",
+      "detail": "High near 49, temperatures falling to around 47 in the afternoon; 1-2 inches of rain possible"
+    },
+    {
+      "number": 3,
+      "name": "Monday Night",
+      "startTime": "2026-12-28T18:00:00-05:00",
+      "endTime": "2026-12-29T06:00:00-05:00",
+      "temperature_f": 42,
+      "pop_pct": 96,
+      "shortForecast": "Rain"
+    },
+    {
+      "number": 4,
+      "name": "Tuesday",
+      "startTime": "2026-12-29T06:00:00-05:00",
+      "endTime": "2026-12-29T18:00:00-05:00",
+      "temperature_f": 48,
+      "pop_pct": 42,
+      "shortForecast": "Chance Light Rain then Mostly Sunny"
+    },
+    {
+      "number": 5,
+      "name": "Tuesday Night",
+      "startTime": "2026-12-29T18:00:00-05:00",
+      "endTime": "2026-12-30T06:00:00-05:00",
+      "temperature_f": 38,
+      "pop_pct": 17,
+      "shortForecast": "Mostly Cloudy then Slight Chance Light Snow"
+    },
+    {
+      "number": 6,
+      "name": "Wednesday",
+      "startTime": "2026-12-30T06:00:00-05:00",
+      "endTime": "2026-12-30T18:00:00-05:00",
+      "temperature_f": 45,
+      "pop_pct": 17,
+      "shortForecast": "Slight Chance Light Snow then Mostly Sunny"
+    },
+    {
+      "number": 7,
+      "name": "Wednesday Night",
+      "startTime": "2026-12-30T18:00:00-05:00",
+      "endTime": "2026-12-31T06:00:00-05:00",
+      "temperature_f": 34,
+      "pop_pct": 0,
+      "shortForecast": "Mostly Clear"
+    },
+    {
+      "number": 8,
+      "name": "Thursday",
+      "startTime": "2026-12-31T06:00:00-05:00",
+      "endTime": "2026-12-31T18:00:00-05:00",
+      "temperature_f": 48,
+      "pop_pct": 0,
+      "shortForecast": "Sunny"
+    },
+    {
+      "number": 9,
+      "name": "Thursday Night",
+      "startTime": "2026-12-31T18:00:00-05:00",
+      "endTime": "2027-01-01T06:00:00-05:00",
+      "temperature_f": 34,
+      "pop_pct": 0,
+      "shortForecast": "Mostly Clear"
+    },
+    {
+      "number": 10,
+      "name": "New Year's Day",
+      "startTime": "2027-01-01T06:00:00-05:00",
+      "endTime": "2027-01-01T18:00:00-05:00",
+      "temperature_f": 47,
+      "pop_pct": 3,
+      "shortForecast": "Mostly Sunny"
+    },
+    {
+      "number": 11,
+      "name": "Friday Night",
+      "startTime": "2027-01-01T18:00:00-05:00",
+      "endTime": "2027-01-02T06:00:00-05:00",
+      "temperature_f": 34,
+      "pop_pct": 12,
+      "shortForecast": "Partly Cloudy"
+    },
+    {
+      "number": 12,
+      "name": "Saturday",
+      "startTime": "2027-01-02T06:00:00-05:00",
+      "endTime": "2027-01-02T18:00:00-05:00",
+      "temperature_f": 44,
+      "pop_pct": 12,
+      "shortForecast": "Mostly Sunny (text cut by chunk boundary)"
+    }
+  ],
+  "revision_vs_dec26_file": {
+    "prior_file": "data/raw/nws_okx_34_45_forecast_2026-12-26.json",
+    "prior_generatedAt": "2026-12-26T21:22:17+00:00",
+    "monday_high_f": {
+      "prior": 48,
+      "now": 49,
+      "delta": 1
+    },
+    "monday_pop_pct": {
+      "prior": 99,
+      "now": 100,
+      "delta": 1
+    },
+    "note": "Monday (Dec 28) daytime high revised up 1 F between the two forecasts. The prior snapshot was not captured against a Dec 28 market: the Dec 28 event opened 2026-12-27T10:38Z, after the prior forecast."
+  }
+}

@@ -122,6 +122,23 @@ def record_outcome(res: dict, settled_path: Path = RAW_SETTLED, log_path: Path =
 
 
 
+def record_considered(event: str, ticker: str, snapshot_ref: str, *, side: str, price: float,
+                      reasons: list[str], ts: str, log_path: Path = DECISIONS) -> dict:
+    """Log a position that was considered and NOT taken, with reasons (brief requirement).
+
+    Idempotent per (event, ticker, snapshot_ref). Nothing is sent to Kalshi.
+    """
+    log = ObservationLog(log_path)
+    for r in log.read():
+        pl = r.get("payload", {})
+        if r.get("kind") == "weather_considered_not_taken" and pl.get("event") == event \
+                and pl.get("ticker") == ticker and pl.get("snapshot_ref") == snapshot_ref:
+            return {"skipped": "already recorded", "event": event, "ticker": ticker}
+    payload = {"event": event, "ticker": ticker, "snapshot_ref": snapshot_ref, "side": side,
+               "price_considered": price, "decision": "NOT_TAKEN", "reasons": reasons}
+    return log.append("weather_considered_not_taken", payload, ts)
+
+
 def run(now: datetime | None = None, log_path: Path = DECISIONS, report_path: Path | None = REPORT) -> dict:
     now = now or datetime.now(timezone.utc)
     quotes = json.loads(RAW_QUOTES.read_text(encoding="utf-8"))

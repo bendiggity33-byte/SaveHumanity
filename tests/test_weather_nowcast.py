@@ -90,3 +90,17 @@ class TestSettlementCheck(unittest.TestCase):
             self.assertTrue(first["floor_consistent"])
             self.assertIn("already recorded", second["skipped"])
             self.assertEqual(len(log.read_text().splitlines()), 1)
+
+
+class TestConsidered(unittest.TestCase):
+    def test_considered_not_taken_is_idempotent_and_chained(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "decisions.jsonl"
+            kw = dict(side="NO", price=0.41, reasons=["quote 19 h old"], ts="2026-12-28T06:30:00Z", log_path=log)
+            first = n.record_considered("KXHIGHNY-26DEC28", "KXHIGHNY-26DEC28-T48", "snap1", **kw)
+            second = n.record_considered("KXHIGHNY-26DEC28", "KXHIGHNY-26DEC28-T48", "snap1", **kw)
+            self.assertIn("already recorded", second["skipped"])
+            self.assertEqual(len(log.read_text().splitlines()), 1)
+            self.assertTrue(n.ObservationLog(log).verify()["valid"])
+            third = n.record_considered("KXHIGHNY-26DEC28", "KXHIGHNY-26DEC28-T48", "snap2", **kw)
+            self.assertNotIn("skipped", third)
