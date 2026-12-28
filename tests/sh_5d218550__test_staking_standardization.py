@@ -69,7 +69,16 @@ def test_tier_never_exceeds_one_unit():
 def test_analyze_produces_matches_gate_evaluations():
     out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
     records = out["records"]
+<<<<<<< HEAD
+    # Slate counts are time-sensitive: markets delist after resolution (the
+    # 2026-12-26 slate had 27 records at authoring, 17 after settlement) —
+    # assert a healthy floor + league coverage instead of a frozen count
+    # (defect fix, claim #207: the frozen count blocked the consolidated
+    # canonical cycle's unit-test step).
+    assert len(records) >= 10
+=======
     assert len(records) >= 1  # count grows with the live gate log; invariant below
+>>>>>>> origin/main
     assert {r["league"] for r in records} >= {"NBA", "NFL", "NCAA_FOOTBALL"}
     # every record has the standardized tier present
     for r in records:
@@ -97,10 +106,21 @@ def test_markdown_report_contains_required_sections():
 def test_json_summary_has_summary_and_records():
     out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
     summary = out["summary"]
+<<<<<<< HEAD
+    # summary must agree with the records it summarizes, whatever the slate
+    # size is today (frozen count removed — claim #207)
+    n = len(out["records"])
+    assert n >= 10
+    assert summary["total"]["n"] == n
+    assert "cross_tab" in summary
+    assert summary["cross_tab"]["TRADE_pos"] + summary["cross_tab"]["TRADE_neg"] + \
+        summary["cross_tab"]["NO_TRADE_pos"] + summary["cross_tab"]["NO_TRADE_neg"] == n
+=======
     assert summary["total"]["n"] == len(out["records"])
     assert "cross_tab" in summary
     assert summary["cross_tab"]["TRADE_pos"] + summary["cross_tab"]["TRADE_neg"] + \
         summary["cross_tab"]["NO_TRADE_pos"] + summary["cross_tab"]["NO_TRADE_neg"] == len(out["records"])
+>>>>>>> origin/main
 
 
 def test_v1_integer_ladder_fields_present():
