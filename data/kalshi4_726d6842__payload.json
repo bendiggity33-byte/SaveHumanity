@@ -1,8 +1,10 @@
 {
  "session": "arena/726d6842-savehumanity",
- "generated_at": "2026-12-28T07:02:16.525514+00:00",
+ "generated_at": "2026-12-28T07:14:03.792409+00:00",
  "preregistration": "strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json",
  "resolutions_loaded": 372,
+ "db_resolutions_loaded": 0,
+ "resolution_conflicts_poll_vs_db": [],
  "espn_finals_loaded": 80,
  "demo_auth_check": {
   "authenticated": false,

@@ -31,7 +31,8 @@ def _db(tmp_path):
     CREATE TABLE price_moves (id INTEGER PRIMARY KEY, ticker TEXT, ts REAL, from_price REAL,
       to_price REAL, move_usd REAL, news_urls TEXT, news_status TEXT, notes TEXT);
     CREATE TABLE settlements (id INTEGER PRIMARY KEY);
-    CREATE TABLE market_resolutions (id INTEGER PRIMARY KEY);
+    CREATE TABLE market_resolutions (ticker TEXT, series_ticker TEXT, category TEXT,
+      title TEXT, result TEXT, close_time TEXT, settlement_ts TEXT, source TEXT, retrieved_at REAL);
     CREATE TABLE games (game_id TEXT, league TEXT, date TEXT, tip_time TEXT, away_team TEXT,
       home_team TEXT, status TEXT, away_score INTEGER, home_score INTEGER, q1_away REAL,
       q2_away REAL, q3_away REAL, q4_away REAL, q1_home REAL, q2_home REAL, q3_home REAL,
@@ -197,3 +198,15 @@ def test_tick_jump_study_alignment():
     res = {"KXNBAGAME-X": {"result": "yes", "detected_at": "1970-01-01T01:00:00Z"}}
     out = k4._tick_jump_study(by_ticker, markets, res)
     assert out["n"] == 2 and out["aligned"] == 1 and out["rate"] == 0.5
+
+
+def test_db_resolutions_loader(tmp_path):
+    c, _ = _db(tmp_path)
+    c.execute("INSERT INTO market_resolutions (ticker,result,settlement_ts,source) VALUES "
+              "('KXNBAGAME-26DEC26PHXDAL-PHX','no','2026-12-27T16:15:42Z','kalshi_demo'),"
+              "('BAD','maybe',NULL,'kalshi_demo')")
+    c.commit()
+    out = k4.load_db_resolutions(c)
+    assert out["KXNBAGAME-26DEC26PHXDAL-PHX"]["result"] == "no"
+    assert "BAD" not in out  # non yes/no results never load
+    assert k4.load_db_verified_finals(c) == []  # no verified finals in fixture

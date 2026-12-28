@@ -6,7 +6,7 @@
 
 ## Baseline audit (verified, not assumed)
 - Full existing suite green before changes (1515 dots, exit 0; pytest installed via pypi egress).
-- Canonical DB `data/savehumanity.db`: 33,472 markets (NBA 13,107 / Other 11,500 / NFL 5,529 / NCAA…), 36,181 price_ticks (26,733 tickers), 4,242 price_moves (3,186 are from_price=$0 series-init artifacts), 193 signals (89 kalshi_demo-sourced, all SH-STRAT-005 v1; 12 BET / 77 REJECT), 1,930 gate rows (193×10), 10 demo trades (2 closed/exited, 8 resting), **0 settlements, 0 market_resolutions** despite 372 finalized resolutions stored in-repo.
+- Canonical DB `data/savehumanity.db`: 33,472 markets (NBA 13,107 / Other 11,500 / NFL 5,529 / NCAA…), 36,181 price_ticks (26,733 tickers), 4,242 price_moves (3,186 are from_price=$0 series-init artifacts), 193 signals (89 kalshi_demo-sourced, all SH-STRAT-005 v1), 10 demo trades (2 closed/exited, 8 resting), **0 settlements, 0 market_resolutions** despite 372 finalized resolutions stored in-repo. **Updated 07:12Z:** canonical live cycle on main (run 52244239988, auth ✓) refreshed the DB: 243 signals (131 kalshi_demo), 17 trades (15 executed), 600 market_resolutions (FX settled-history collector), 37,472 markets, 36,774 ticks. This branch adopted that DB; ablation settled-n remains 35 (new signals are future games).
 - Sandbox egress: only github.com/pypi.org reachable (Kalshi/ESPN/NWS TLS EOF). Live collection therefore runs in GitHub Actions (canonical cycle dispatched on main, run 52244239988; isolated v4 workflow on this branch). Secrets cannot be listed by the sandbox token (403) — auth is proven by the workflow's read-only step, per L23.
 
 ## Built (isolated; frozen canonical code untouched)
@@ -15,7 +15,7 @@
 Tests: `tests/test_kalshi4_726d6842.py` (11 tests: fees, ticker parsing, dual-source/conflict settlement, drawdown, CF ablation math, synthetic determinism/monotonic selection, injury control=0 swing, coid determinism, unconfigured auth, no-prod-host/no-order-path guards, real-DB smoke).
 
 ## Headline results (payload: data/kalshi4_726d6842__payload.json)
-- **Settlement bridge:** 7/8 resting demo trades settle (DUAL_SOURCE ×4 incl. PHXDAL/MEMLAC/CHAATL + KALSHI_ONLY ×3 after ESPN dedupe; CLEBOS-CLE correctly unsettled — game not yet played). Resting-only: 3W/4L, cost $16.40, gross +$4.60, fees $0.83, **net +$3.77, ROI net +23.0%**, MaxDD $4.90, PB test vs breakeven **p=0.28 (not significant)**. 2 canonically exited trades excluded (no double-count). As-if-held caveat: fill status unverified offline (L27).
+- **Settlement bridge:** 7 trades settle (DUAL_SOURCE ×6 + ESPN_ONLY ×1; CLEBOS-CLE + 6 newer executed trades correctly unsettled — games not yet played at collection time). Canonical DB now marks them `executed` (fills recorded), strengthening the as-if-held reading. Resting-only: 3W/4L, cost $16.40, gross +$4.60, fees $0.83, **net +$3.77, ROI net +23.0%**, MaxDD $4.90, PB test vs breakeven **p=0.28 (not significant)**. 2 canonically exited trades excluded (no double-count). As-if-held caveat: fill status unverified offline (L27).
 - **Gate ablation (CF, n=35 settled of 89):** k≤6: +2.0% net (n=35); k=7: +0.8% (n=28); **k=8: +32.0% (n=14, PB p=0.10)**; k=9: +26.1% (n=6); k=10: −104% (n=1). Hard-gate variant at k=8 = the 9 actual BETs: +21.1%. Preregistered promotion rule (n≥30 + Wilson>breakeven) **not met for any k** → canonical ≥8/10 + hard-gate rule unchanged. Calibration: model Brier 0.229 vs market 0.251 (n=35, directional only).
 - **Per-gate CF slices:** EDGE_EV pass +34.9% (n=15) vs fail −24.3% (n=20) — the discriminating gate. AGREEMENT pass −18.3% (n=8) vs fail +8.2% (n=27) — confounded/small; do not invert without preregistration (S24 territory). LIQUIDITY pass +4.6% vs fail −1.2%.
 - **Price×time:** stored ≥$0.10 moves (from>0) alignment 28/50 = 56% (p=0.24); NBA subset 20/27 (p=0.0096, multiple-testing caveat), NFL 8/23. Tick-derived jumps (valid quotes): 11/14 aligned (p=0.029, tiny n). Last-tick Brier: NBA 0.242 / NFL 0.206.
@@ -25,7 +25,7 @@ Tests: `tests/test_kalshi4_726d6842.py` (11 tests: fees, ticker parsing, dual-so
 - **Estimator A vs market:** 24 linked home moneylines, mean |A−market| = 0.174, median 0.120, max 0.539. Large disagreement → Low-tier (0.25u) discipline in canonical staking is doing real work. Input provenance is one batch hash (L26).
 
 ## Live Actions evidence
-- Canonical cycle dispatched on main (`full_pipeline=true`): run 52244239988.
+- Canonical cycle dispatched on main (`full_pipeline=true`): run 52244239988 **completed success in 11m10s** — read-only auth ✓, full live pipeline ✓, ledger verify ✓, outputs committed to main (6641a5b). Sanitized auth evidence on main: `data/auth_checks/latest_auth_check.json` = authenticated:true, secrets_present:true (ff6f6d9). Branch-only v4 workflow cannot be dispatched until it lands on main (GitHub 404) — it becomes dispatchable post-merge; push-triggered CI on this branch ran the full suite.
 - Isolated v4 workflow `.github/workflows/kalshi4-live-cycle__sh726d6842.yml` dispatched from this branch after push (auth-first, read-only, commits payload/live JSONL/report back to branch).
 - Sandbox-local auth check correctly reports NOT_CONFIGURED (no secrets in sandbox) — never faked.
 

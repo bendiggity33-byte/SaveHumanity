@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 (session arena/726d6842)
 
-_Generated 2026-12-28T07:02:16.525514+00:00 · Preregistration frozen before analysis: `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json` (sha256 in sidecar). Canonical frozen strategies/gates unchanged by this session. Kalshi DEMO only._
+_Generated 2026-12-28T07:14:03.792409+00:00 · Preregistration frozen before analysis: `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json` (sha256 in sidecar). Canonical frozen strategies/gates unchanged by this session. Kalshi DEMO only._
 
 ## 0. Provenance & honesty box
 - Kalshi resolutions loaded: **372** finalized tickers; ESPN finals loaded: **80**.
@@ -24,7 +24,7 @@ _Generated 2026-12-28T07:02:16.525514+00:00 · Preregistration frozen before ana
 | 10 | `KXNBAGAME-26DEC28CLEBOS-CLE` | resting | UNSETTLED_NO_SOURCE | 11 @ $0.21 | — | — | — | — | Kalshi=None ESPN=None |
 
 **Settled this bridge: n=7, wins=3 (42.86%), gross $4.60, net $3.77, ROI net 22.99%, max drawdown $4.90. Contract-weighted breakeven 0.3191, mean-trade breakeven 0.327, Wilson95 [0.1582, 0.7495], Poisson-binomial test {'expected_wins_at_breakeven': 2.289, 'z': 0.576, 'p_one_sided': 0.28244}. Two canonically CLOSED (exited) trades are excluded from this settlement summary — their realized exit PnL is in the canonical report; counting both exit and settlement would double-count.
-- **Assumed-held caveat:** canonical pipeline treats `resting` demo orders as held positions. Fill status could not be verified offline; live Actions reconciliation (order status read) must confirm fills before this PnL is booked against the demo account. Settlement here is as-if-held.
+- **Assumed-held caveat:** canonical pipeline treats open/resting/executed demo orders as held positions. `executed` in the freshest DB implies a fill was recorded by the live pipeline; `resting` fills remain unverified offline. Live Actions reconciliation (order-status read) must confirm fills before this PnL is booked against the demo account. Settlement here is as-if-held.
 
 ## 2. Gate-count ablation k=0..10 (counterfactual, frozen signals)
 Every stored kalshi_demo signal settled at its stored price/units (rejected 0-unit signals at preregistered Low 0.25u). 'Plain' = gates_passed ≥ k. 'Hard' additionally requires PROVENANCE and RISK_LIMITS passed (canonical hard gates).

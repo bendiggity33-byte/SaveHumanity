@@ -9978,11 +9978,11 @@
    "unique_id": "sh-78436c79eb0a0932"
   },
   {
-   "bytes": 63379,
+   "bytes": 66178,
    "logical_name": "savehumanity/kalshi4_726d6842.py",
    "path": "savehumanity/kalshi4_726d6842.py",
-   "sha256": "1184dd9c1aafe00d1b1664bc7260f79bdc758526e1bd805408ef50ff86719c13",
-   "unique_id": "sh-1184dd9c1aafe00d"
+   "sha256": "548d83e37db89a3df4990e1f3c4ab62deb7f54ff20b1ee4ab790340306e1ecab",
+   "unique_id": "sh-548d83e37db89a3d"
   },
   {
    "bytes": 21160,
@@ -14150,11 +14150,11 @@
    "unique_id": "sh-a872b7ec93277600"
   },
   {
-   "bytes": 10583,
+   "bytes": 11267,
    "logical_name": "tests/test_kalshi4_726d6842.py",
    "path": "tests/test_kalshi4_726d6842.py",
-   "sha256": "1537259bacbc406b21024088322d22e3cd816e5f02a2ac0a1d9f77fc88c00d95",
-   "unique_id": "sh-1537259bacbc406b"
+   "sha256": "c71b5a381ca8f14944eca0c424480966f03c04debb8847db1860ad4ec1c21f47",
+   "unique_id": "sh-c71b5a381ca8f149"
   },
   {
    "bytes": 3901,

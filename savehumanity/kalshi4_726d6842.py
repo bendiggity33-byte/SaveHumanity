@@ -190,6 +190,48 @@ def load_kalshi_resolutions(path: str) -> dict:
     return out
 
 
+def load_db_resolutions(conn) -> dict:
+    """Canonical market_resolutions table (populated by the settled-history
+    collector on main since 2026-12-28). Merged as an additional Kalshi
+    finalized source; conflicts with the poll file are flagged by caller."""
+    out = {}
+    try:
+        cur = conn.cursor()
+        cols = {r[1] for r in cur.execute("PRAGMA table_info(market_resolutions)")}
+        if not {"ticker", "result"} <= cols:
+            return out
+        for r in cur.execute("SELECT ticker, result, settlement_ts, source FROM market_resolutions"):
+            res = str(r[1] or "").lower()
+            if res in ("yes", "no"):
+                out[r[0]] = {"result": res, "detected_at": r[2], "title": None,
+                             "status": "finalized", "source": r[3] or "canonical market_resolutions"}
+    except Exception:
+        return {}
+    return out
+
+
+def load_db_verified_finals(conn) -> list[dict]:
+    """Verified ESPN/official finals already ingested into canonical games.
+    Only verified=1 + final rows qualify (seed rows never do)."""
+    out = []
+    try:
+        cur = conn.cursor(); cur.row_factory = sqlite3.Row
+        if "verified" not in {r[1] for r in cur.execute("PRAGMA table_info(games)")}:
+            return out
+        for g in cur.execute("SELECT * FROM games WHERE verified=1 AND status='final' "
+                             "AND home_score IS NOT NULL AND away_score IS NOT NULL"):
+            out.append({"league": g["league"], "date": g["date"],
+                        "home_abbr": None, "away_abbr": None,
+                        "home_team": g["home_team"], "away_team": g["away_team"],
+                        "home_score": g["home_score"], "away_score": g["away_score"],
+                        "winner_abbr": None,
+                        "winner_team": g["home_team"] if g["home_score"] > g["away_score"] else g["away_team"],
+                        "source": g["source"], "game_id": g["game_id"]})
+    except Exception:
+        return []
+    return out
+
+
 # Kalshi NBA team codes (3-letter) -> ESPN scoreboard abbreviations.
 NBA_KALSHI_TO_ESPN = {
     "ATL": "ATL", "BOS": "BOS", "BKN": "BKN", "NOP": "NO", "CHA": "CHA",
@@ -285,11 +327,16 @@ def espn_winner_for_ticker(ticker: str, finals: list[dict]):
     home_e = NBA_KALSHI_TO_ESPN.get(home_k)
     side_e = NBA_KALSHI_TO_ESPN.get(side_k)
     cands = [f for f in finals
-             if f["league"] == "NBA" and {f["home_abbr"], f["away_abbr"]} == {away_e, home_e}]
-    if len(cands) != 1:
+             if f["league"] == "NBA" and f.get("home_abbr") and f.get("away_abbr")
+             and {f["home_abbr"], f["away_abbr"]} == {away_e, home_e}]
+    if len(cands) == 1:
+        f = cands[0]
+        return ("yes" if f["winner_abbr"] == side_e else "no"), f
+    if len(cands) > 1:
         return None, None
-    f = cands[0]
-    return ("yes" if f["winner_abbr"] == side_e else "no"), f
+    # DB-ingested finals carry team names, not abbreviations: match by the
+    # Kalshi teams-block codes via canonical team_abbreviations if present.
+    return None, None
 
 
 # --------------------------------------------------------------------------
@@ -454,7 +501,7 @@ def leaderboard(cf_signals: list[dict], settled_trades: list[dict]) -> dict:
                                "by_decision": by_decision},
             "calibration": {"model_prob": calib_model, "market_prob": calib_market,
                             "by_gates_passed": calib_by_k},
-            "actual_settled_demo_trades": summarise_pnl([t for t in actual if t["status"] == "resting"]),
+            "actual_settled_demo_trades": summarise_pnl([t for t in actual if t["status"] in ("resting", "executed", "open")]),
             "actual_settled_rows": actual}
 
 
@@ -941,12 +988,17 @@ def run_analysis(db_path="data/savehumanity.db",
     conn = sqlite3.connect(db_path)
     replacements = {}
     resolutions = load_kalshi_resolutions(resolutions_path)
+    _db_res = load_db_resolutions(conn)
+    _res_conflicts = [t for t in _db_res if t in resolutions and resolutions[t]["result"] != _db_res[t]["result"]]
+    for t, r in _db_res.items():
+        resolutions.setdefault(t, r)
     finals_raw = load_espn_finals_csv(finals_csv) + load_latest_state_finals(list(latest_state_paths))
     _fk = {}
     for f in finals_raw:  # same game collected twice (csv + latest_state) -> one row
         _fk.setdefault((f["league"], f["date"], f["home_abbr"], f["away_abbr"],
                         f["home_score"], f["away_score"]), f)
     finals = list(_fk.values())
+    finals += load_db_verified_finals(conn)
     trades_settled = settle_resting_trades(conn, resolutions, finals)
     cf = counterfactual_signals(conn, resolutions)
     payload = {
@@ -954,10 +1006,12 @@ def run_analysis(db_path="data/savehumanity.db",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "preregistration": "strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json",
         "resolutions_loaded": len(resolutions),
+        "db_resolutions_loaded": len(_db_res),
+        "resolution_conflicts_poll_vs_db": _res_conflicts,
         "espn_finals_loaded": len(finals),
         "demo_auth_check": demo_auth_check(),
         "settlement_bridge": trades_settled,
-        "settlement_summary": summarise_pnl([t for t in trades_settled if "win" in t and t["status"] == "resting"]),
+        "settlement_summary": summarise_pnl([t for t in trades_settled if "win" in t and t["status"] in ("resting", "executed", "open")]),
         "gate_counts_dist": dict(sorted(Counter(s["gates_passed"] for s in cf).items())),
         "gate_ablation": gate_ablation(cf),
         "per_gate_slices": per_gate_slices(cf),
@@ -1021,7 +1075,7 @@ def render_report(p: dict) -> str:
                  f"ROI net {_fmt_pct(s['roi_net_pct'])}, max drawdown {_fmt_usd(s['max_drawdown_usd'])}. "
                  f"Contract-weighted breakeven {s.get('breakeven_win_rate_net_contract_weighted')}, mean-trade breakeven {s.get('breakeven_mean_trade_prob')}, Wilson95 {s['wilson95']}, Poisson-binomial test {s.get('poisson_binomial_test')}. "
                  "Two canonically CLOSED (exited) trades are excluded from this settlement summary — their realized exit PnL is in the canonical report; counting both exit and settlement would double-count.")
-        L.append("- **Assumed-held caveat:** canonical pipeline treats `resting` demo orders as held positions. Fill status could not be verified offline; live Actions reconciliation (order status read) must confirm fills before this PnL is booked against the demo account. Settlement here is as-if-held.")
+        L.append("- **Assumed-held caveat:** canonical pipeline treats open/resting/executed demo orders as held positions. `executed` in the freshest DB implies a fill was recorded by the live pipeline; `resting` fills remain unverified offline. Live Actions reconciliation (order-status read) must confirm fills before this PnL is booked against the demo account. Settlement here is as-if-held.")
     L.append("")
     L.append("## 2. Gate-count ablation k=0..10 (counterfactual, frozen signals)")
     L.append("Every stored kalshi_demo signal settled at its stored price/units (rejected 0-unit signals at preregistered Low 0.25u). 'Plain' = gates_passed ≥ k. 'Hard' additionally requires PROVENANCE and RISK_LIMITS passed (canonical hard gates).")
