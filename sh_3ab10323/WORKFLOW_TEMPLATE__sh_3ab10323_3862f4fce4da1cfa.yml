@@ -1,0 +1,47 @@
+# INACTIVE TEMPLATE — not in .github/workflows.
+# Integration owner must review before manually activating anywhere.
+# Dispatch-only; no schedule, push, order, cancellation, settlement, or Pages step.
+name: TEMPLATE arena-3ab10323 offline research audit
+on:
+  workflow_dispatch:
+    inputs:
+      auth_check:
+        description: Optional read-only DEMO GET /portfolio/balance check
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  offline-research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Isolated offline regression tests
+        run: python -m pytest sh_3ab10323/test_research_engine__sh_3ab10323_65aff20dcafd0218.py -q
+      - name: Read-only snapshot audit
+        run: >-
+          python -m sh_3ab10323.audit_cli__sh_3ab10323_b7c800f34d3ca443
+          --db data/savehumanity.db
+          --output-dir research/arena-3ab10323
+      - name: Optional sanitized DEMO auth check (GET only)
+        if: inputs.auth_check == true
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: >-
+          python -m sh_3ab10323.auth_check__sh_3ab10323_a514db00eb024e34
+          --output research/arena-3ab10323/auth_check.json --require-auth
+      - name: Upload sanitized session artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-3ab10323-offline-audit
+          path: research/arena-3ab10323/
+          if-no-files-found: error
