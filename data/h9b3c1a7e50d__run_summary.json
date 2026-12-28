@@ -1,28 +1,28 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798415923.6130538,
-  "finished_at": 1798416022.0189984,
+  "started_at": 1798418382.2879395,
+  "finished_at": 1798418481.8854575,
   "games_evaluated": 17,
-  "trades_placed_this_run": 0,
-  "trades_total": 21,
-  "trades_settled": 12,
-  "realized_pnl_usd": 3.46,
-  "gates_passed_avg": 7.24,
+  "trades_placed_this_run": 1,
+  "trades_total": 22,
+  "trades_settled": 14,
+  "realized_pnl_usd": -0.26,
+  "gates_passed_avg": 7.18,
   "jumps_detected": 20,
   "parlay_legs": 2,
-  "suggestions": 1,
+  "suggestions": 2,
   "ledger_ok": true,
-  "ledger_records": 54,
+  "ledger_records": 58,
   "auth_check": {
     "authenticated": true,
     "simulated": false,
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3112012,
+        "balance": 3112180,
         "balance_breakdown": [
           {
-            "balance": "30982.8892",
+            "balance": "30984.5692",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "31120.1285",
-        "portfolio_value": 295756,
-        "portfolio_value_dollars": "2957.5669",
-        "updated_ts": 1798416004
+        "balance_dollars": "31121.8085",
+        "portfolio_value": 287168,
+        "portfolio_value_dollars": "2871.6886",
+        "updated_ts": 1798418463
       }
     },
     "positions": {
@@ -53,6 +53,14 @@
       "data": {
         "cursor": "",
         "event_positions": [
+          {
+            "event_exposure_dollars": "119.820654",
+            "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
+            "fees_paid_dollars": "3.499500",
+            "realized_pnl_dollars": "-0.799245",
+            "total_cost_dollars": "134.619900",
+            "total_cost_shares_fp": "423.29"
+          },
           {
             "event_exposure_dollars": "9.570000",
             "event_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ",
@@ -236,14 +244,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "9.520000",
             "total_cost_shares_fp": "14.00"
-          },
-          {
-            "event_exposure_dollars": "121.935277",
-            "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
-            "fees_paid_dollars": "3.499500",
-            "realized_pnl_dollars": "-0.364622",
-            "total_cost_dollars": "129.299900",
-            "total_cost_shares_fp": "416.29"
           },
           {
             "event_exposure_dollars": "3.410000",
@@ -777,6 +777,28 @@
         "market_positions": [
           {
             "exchange_index": 0,
+            "fees_paid_dollars": "3.499500",
+            "last_updated_ts": "2026-12-28T00:07:38.053154Z",
+            "market_exposure_dollars": "119.110654",
+            "netting_enabled": false,
+            "position_fp": "394.29",
+            "realized_pnl_dollars": "-0.799245",
+            "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+            "total_traded_dollars": "133.909900"
+          },
+          {
+            "exchange_index": 0,
+            "fees_paid_dollars": "0.000000",
+            "last_updated_ts": "2026-12-25T00:28:49.03123Z",
+            "market_exposure_dollars": "0.710000",
+            "netting_enabled": false,
+            "position_fp": "1.00",
+            "realized_pnl_dollars": "0.000000",
+            "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
+            "total_traded_dollars": "0.710000"
+          },
+          {
+            "exchange_index": 0,
             "fees_paid_dollars": "0.000000",
             "last_updated_ts": "2026-12-27T21:57:57.16958Z",
             "market_exposure_dollars": "9.570000",
@@ -1104,28 +1126,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXHIGHPHIL-26DEC27-B46.5",
             "total_traded_dollars": "9.520000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "3.499500",
-            "last_updated_ts": "2026-12-26T19:45:00.035898Z",
-            "market_exposure_dollars": "121.225277",
-            "netting_enabled": false,
-            "position_fp": "401.29",
-            "realized_pnl_dollars": "-0.364622",
-            "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
-            "total_traded_dollars": "128.589900"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.000000",
-            "last_updated_ts": "2026-12-25T00:28:49.03123Z",
-            "market_exposure_dollars": "0.710000",
-            "netting_enabled": false,
-            "position_fp": "1.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
-            "total_traded_dollars": "0.710000"
           },
           {
             "exchange_index": 0,
@@ -2208,9 +2208,9 @@
         ]
       }
     },
-    "checked_at": 1798416004.962339
+    "checked_at": 1798418463.8164515
   },
-  "limitations_logged": 10,
+  "limitations_logged": 9,
   "time_price_events": 20,
   "backtest_games": 26,
   "backtest_trades": 12,
