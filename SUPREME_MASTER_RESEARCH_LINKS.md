@@ -1261,3 +1261,9 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - Kalshi demo WebSocket: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 - NBA official injury reports: https://official.nba.com (PDFs; URL rotates — set NBA_INJURY_PDF_URL)
 - NWS: https://api.weather.gov · ESPN public API: https://site.api.espn.com (Tier B)
+
+## Session arena/6e70c39b additions (2026-12-26/28)
+- Link: [`SESSION_LOG__sh6e70c39b.md`](./SESSION_LOG__sh6e70c39b.md) — DEFECT #188 dashboard dedupe fix (PR #200) + INCIDENT #182 reconciliation verdict.
+- Link: [`reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md`](./reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md) — 4 confirmed unrecorded canonical demo orders from lost run 52013461482; remediation handed to #88/integration.
+- Link: [`data/reconcile_demo__sh6e70c39b.json`](./data/reconcile_demo__sh6e70c39b.json) — v2 evidence (1,143 executed paginated, complete).
+- Link: [`scripts/reconcile_demo_orders__sh6e70c39b.py`](./scripts/reconcile_demo_orders__sh6e70c39b.py) · Dispatch workflow: [`reconcile-demo__sh6e70c39b.yml`](./.github/workflows/reconcile-demo__sh6e70c39b.yml) (read-only) · Tests: [`tests/test_reconcile_demo__sh6e70c39b.py`](./tests/test_reconcile_demo__sh6e70c39b.py), [`tests/test_dashboard_dedupe__sh6e70c39b.py`](./tests/test_dashboard_dedupe__sh6e70c39b.py)
