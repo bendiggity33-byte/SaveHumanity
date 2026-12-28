@@ -22,3 +22,5 @@
 {"at": "2026-12-25T23:03:43.219138+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
 {"at": "2026-12-25T23:31:17.627864+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
 {"at": "2026-12-25T23:31:17.700122+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
+{"at": "2026-12-28T06:35:18.488931+00:00", "event": "key_loaded", "detail": "type=ed25519", "demo_only": true}
+{"at": "2026-12-28T06:35:18.795191+00:00", "event": "ok", "detail": "GET /portfolio/balance", "demo_only": true}
