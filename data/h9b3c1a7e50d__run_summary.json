@@ -1,14 +1,14 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798425966.0960891,
-  "finished_at": 1798426056.6713774,
+  "started_at": 1798429688.1805458,
+  "finished_at": 1798429776.7382424,
   "games_evaluated": 12,
   "trades_placed_this_run": 0,
   "trades_total": 22,
   "trades_settled": 16,
   "realized_pnl_usd": -0.98,
   "gates_passed_avg": 7.08,
-  "jumps_detected": 20,
+  "jumps_detected": 466,
   "parlay_legs": 2,
   "suggestions": 2,
   "ledger_ok": true,
@@ -19,10 +19,10 @@
     "balance": {
       "ok": true,
       "data": {
-        "balance": 3150860,
+        "balance": 3150960,
         "balance_breakdown": [
           {
-            "balance": "31371.3640",
+            "balance": "31372.3640",
             "exchange_index": 0
           },
           {
@@ -42,10 +42,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "31508.6033",
-        "portfolio_value": 245258,
-        "portfolio_value_dollars": "2452.5811",
-        "updated_ts": 1798426046
+        "balance_dollars": "31509.6033",
+        "portfolio_value": 230900,
+        "portfolio_value_dollars": "2309.0027",
+        "updated_ts": 1798429769
       }
     },
     "positions": {
@@ -334,14 +334,6 @@
             "total_cost_shares_fp": "251.00"
           },
           {
-            "event_exposure_dollars": "56.593611",
-            "event_ticker": "KXNBAGAME-26DEC27ATLSAS",
-            "fees_paid_dollars": "1.283200",
-            "realized_pnl_dollars": "0.503611",
-            "total_cost_dollars": "130.090000",
-            "total_cost_shares_fp": "363.00"
-          },
-          {
             "event_exposure_dollars": "10.080000",
             "event_ticker": "KXNFLSPREAD-26DEC31BALCIN",
             "fees_paid_dollars": "0.642100",
@@ -380,14 +372,6 @@
             "realized_pnl_dollars": "0.000000",
             "total_cost_dollars": "5.000000",
             "total_cost_shares_fp": "10.00"
-          },
-          {
-            "event_exposure_dollars": "0.980000",
-            "event_ticker": "KXNBAGAME-26DEC27PORDET",
-            "fees_paid_dollars": "0.000000",
-            "realized_pnl_dollars": "0.000000",
-            "total_cost_dollars": "0.980000",
-            "total_cost_shares_fp": "2.00"
           },
           {
             "event_exposure_dollars": "24.840000",
@@ -1230,28 +1214,6 @@
           },
           {
             "exchange_index": 0,
-            "fees_paid_dollars": "1.269400",
-            "last_updated_ts": "2026-12-25T19:08:31.377742Z",
-            "market_exposure_dollars": "56.323611",
-            "netting_enabled": false,
-            "position_fp": "214.00",
-            "realized_pnl_dollars": "0.503611",
-            "ticker": "KXNBAGAME-26DEC27ATLSAS-ATL",
-            "total_traded_dollars": "129.820000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.013800",
-            "last_updated_ts": "2026-12-24T21:17:37.109257Z",
-            "market_exposure_dollars": "0.270000",
-            "netting_enabled": false,
-            "position_fp": "-1.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27ATLSAS-SAS",
-            "total_traded_dollars": "0.270000"
-          },
-          {
-            "exchange_index": 0,
             "fees_paid_dollars": "0.642100",
             "last_updated_ts": "2026-12-25T18:44:18.287601Z",
             "market_exposure_dollars": "10.080000",
@@ -1326,28 +1288,6 @@
             "realized_pnl_dollars": "0.000000",
             "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
             "total_traded_dollars": "5.000000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.000000",
-            "last_updated_ts": "2026-12-25T07:48:45.113094Z",
-            "market_exposure_dollars": "0.420000",
-            "netting_enabled": false,
-            "position_fp": "1.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27PORDET-POR",
-            "total_traded_dollars": "0.420000"
-          },
-          {
-            "exchange_index": 0,
-            "fees_paid_dollars": "0.000000",
-            "last_updated_ts": "2026-12-25T04:58:24.121108Z",
-            "market_exposure_dollars": "0.560000",
-            "netting_enabled": false,
-            "position_fp": "1.00",
-            "realized_pnl_dollars": "0.000000",
-            "ticker": "KXNBAGAME-26DEC27PORDET-DET",
-            "total_traded_dollars": "0.560000"
           },
           {
             "exchange_index": 0,
@@ -1990,10 +1930,10 @@
         ]
       }
     },
-    "checked_at": 1798426047.2937064
+    "checked_at": 1798429769.4470558
   },
   "limitations_logged": 8,
-  "time_price_events": 120,
+  "time_price_events": 178,
   "backtest_games": 26,
   "backtest_trades": 12,
   "backtest_pnl_usd": 38.25,

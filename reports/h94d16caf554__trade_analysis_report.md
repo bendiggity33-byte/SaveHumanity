@@ -10,7 +10,7 @@ Demo account only. No real-money trades.
 - Total PnL (demo): $37.27
 - ROI (demo): 31.83%
 - Gate evaluations logged: 38
-- Sharp jumps (>= $0.10) detected: 20
+- Sharp jumps (>= $0.10) detected: 466
 
 ## Best performing trades (ranked)
 
@@ -394,16 +394,16 @@ the rho-adjusted price is the one used for any gated parlay position.
 - KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.55 (+0.25) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
 - KXDEMOFUTHOURLY-26DEC27H22-UP: $0.55 -> $0.30 (-0.25) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
 - KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.56 (+0.27) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
-- KXNBAGAME-26DEC25LALGSW-LAL: $0.41 -> $0.51 (+0.10) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXHIGHNY-26DEC25-T45: $0.45 -> $0.58 (+0.13) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXMVEONEMISS-S2026O25XO246Y73OHYLB-JFXZBOEZJ: $0.45 -> $0.01 (-0.44) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.57 -> $0.77 (+0.20) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.77 -> $0.58 (-0.18) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.63 -> $0.86 (+0.23) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.76 -> $0.30 (-0.46) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.55 (+0.25) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.55 -> $0.30 (-0.25) — sources: https://www.weather.gov, https://www.noaa.gov
-- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.56 (+0.27) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.05 -> $0.63 (+0.58) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.65 -> $0.05 (-0.60) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.05 -> $0.65 (+0.60) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.63 -> $0.05 (-0.58) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.05 -> $0.63 (+0.58) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.63 -> $0.05 (-0.58) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.05 -> $0.63 (+0.58) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.64 -> $0.06 (-0.58) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.06 -> $0.65 (+0.59) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1: $0.65 -> $0.07 (-0.58) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
 
 ## Questions to significantly increase performance
 
