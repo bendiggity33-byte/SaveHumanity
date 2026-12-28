@@ -70,6 +70,8 @@ def test_analyze_produces_matches_gate_evaluations():
     out = mod.analyze(ROOT, "2026-12-26T00:00:00Z")
     records = out["records"]
     assert len(records) >= 1  # count grows with the live gate log; invariant below
+    # (concurrent robustification, claim #207 — same intent as the pack
+    # owner's fix that landed in parallel)
     assert {r["league"] for r in records} >= {"NBA", "NFL", "NCAA_FOOTBALL"}
     # every record has the standardized tier present
     for r in records:
