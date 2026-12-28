@@ -1,0 +1,73 @@
+{
+  "artifact_type": "proposed_registry_entries_not_applied",
+  "currently_absent_from_shared_registry": [
+    "savehumanity/arena_60be4fd6/__init__.py",
+    "savehumanity/arena_60be4fd6/__main__.py",
+    "savehumanity/arena_60be4fd6/audit__sh_60be4fd6_a1.py",
+    "savehumanity/arena_60be4fd6/cli__sh_60be4fd6_a3.py",
+    "savehumanity/arena_60be4fd6/report__sh_60be4fd6_a2.py",
+    "tests/test_arena_60be4fd6__audit.py"
+  ],
+  "entries": [
+    {
+      "bytes": 367,
+      "logical_name": "savehumanity/arena_60be4fd6/__init__.py",
+      "path": "savehumanity/arena_60be4fd6/__init__.py",
+      "sha256": "7629f877c1ab4487cdb2a06c6909608c76b67dab04309009f614021862a7b311",
+      "unique_id": "sh-7629f877c1ab4487"
+    },
+    {
+      "bytes": 64,
+      "logical_name": "savehumanity/arena_60be4fd6/__main__.py",
+      "path": "savehumanity/arena_60be4fd6/__main__.py",
+      "sha256": "f4523d3b9fc1cffd3713660b37241286bde15e06a8210dc2a4543c3a490d6ae2",
+      "unique_id": "sh-f4523d3b9fc1cffd"
+    },
+    {
+      "bytes": 55335,
+      "logical_name": "savehumanity/arena_60be4fd6/audit__sh_60be4fd6_a1.py",
+      "path": "savehumanity/arena_60be4fd6/audit__sh_60be4fd6_a1.py",
+      "sha256": "d3c212fe9f085f0c28ad7f655e25a74592f405888d8c342d6c9cc0597bc59efa",
+      "unique_id": "sh-d3c212fe9f085f0c"
+    },
+    {
+      "bytes": 2741,
+      "logical_name": "savehumanity/arena_60be4fd6/cli__sh_60be4fd6_a3.py",
+      "path": "savehumanity/arena_60be4fd6/cli__sh_60be4fd6_a3.py",
+      "sha256": "a986f643309bd5dc3c5652de2bd74aaf9661c574dc89f530bed655e084c9aa42",
+      "unique_id": "sh-a986f643309bd5dc"
+    },
+    {
+      "bytes": 14326,
+      "logical_name": "savehumanity/arena_60be4fd6/report__sh_60be4fd6_a2.py",
+      "path": "savehumanity/arena_60be4fd6/report__sh_60be4fd6_a2.py",
+      "sha256": "366c2d5b2aad9ce47a12b17dd5a035ca14babbf946737b2ba6ffa13713acd5f9",
+      "unique_id": "sh-366c2d5b2aad9ce4"
+    },
+    {
+      "bytes": 14309,
+      "logical_name": "tests/test_arena_60be4fd6__audit.py",
+      "path": "tests/test_arena_60be4fd6__audit.py",
+      "sha256": "9e2963e55d5f38dbbf286c615f2c64ca0fcc4ec2e26d50623081838e6954a66c",
+      "unique_id": "sh-9e2963e55d5f38db"
+    }
+  ],
+  "generated_at": "2026-12-28T05:39:32.310067Z",
+  "owner_action": [
+    "Review PR #230 and the isolated audit evidence.",
+    "Rebase/refresh onto the current main without overwriting other agents\u2019 work.",
+    "Add or regenerate exactly these current code/test entries in the shared file_registry.json.",
+    "Run the full suite and verify that the registry-drift failure is resolved before merge."
+  ],
+  "pull_request": "https://github.com/bendiggity33-byte/SaveHumanity/pull/230",
+  "reason": "The shared registry does not contain these six code/test paths; the integration owner must apply/refresh after reviewing PR #230.",
+  "scope_note": "This JSON is a session artifact only. It does not modify file_registry.json or any canonical/shared output.",
+  "session_id": "arena/60be4fd6-savehumanity",
+  "source_branch": "arena/60be4fd6-savehumanity",
+  "source_commit": "9a4b16def2a861675977438eab4faad03a484956",
+  "status": "proposed_not_applied",
+  "verification_commands": [
+    ".venv/bin/python -m pytest -o addopts='' -q tests/test_arena_60be4fd6__audit.py",
+    ".venv/bin/python -m pytest -o addopts='' -q"
+  ]
+}
