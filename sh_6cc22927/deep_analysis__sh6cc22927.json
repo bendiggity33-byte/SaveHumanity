@@ -1,0 +1,1083 @@
+{
+  "session": "sh6cc22927",
+  "generated_at": "2026-12-28T00:35:41Z",
+  "db": "data/savehumanity.db",
+  "tables": [
+    "games",
+    "ingestions",
+    "injuries",
+    "injury_diffs",
+    "ledger",
+    "limitations_log",
+    "market_resolutions",
+    "markets",
+    "meta",
+    "player_game_stats",
+    "players",
+    "portfolio_snapshots",
+    "preregistrations",
+    "price_moves",
+    "price_ticks",
+    "research_log",
+    "settlements",
+    "signals",
+    "simulations",
+    "sqlite_sequence",
+    "suggestions",
+    "team_abbreviations",
+    "team_stats",
+    "trades",
+    "validation_gates",
+    "weather_actuals",
+    "weather_events",
+    "weather_revisions"
+  ],
+  "game_sources": [
+    {
+      "source": "kalshi_demo_event_ticker",
+      "n": 24
+    },
+    {
+      "source": "SEED_SYNTHETIC",
+      "n": 6
+    }
+  ],
+  "gate_pass_rates": [
+    {
+      "gate_key": "risk_limits",
+      "display_names": [
+        "RISK_LIMITS"
+      ],
+      "n": 193,
+      "passed": 42,
+      "pass_rate": 0.2176
+    },
+    {
+      "gate_key": "edge_ev",
+      "display_names": [
+        "EDGE_EV"
+      ],
+      "n": 193,
+      "passed": 59,
+      "pass_rate": 0.3057
+    },
+    {
+      "gate_key": "provenance",
+      "display_names": [
+        "PROVENANCE"
+      ],
+      "n": 193,
+      "passed": 89,
+      "pass_rate": 0.4611
+    },
+    {
+      "gate_key": "liquidity",
+      "display_names": [
+        "LIQUIDITY"
+      ],
+      "n": 193,
+      "passed": 91,
+      "pass_rate": 0.4715
+    },
+    {
+      "gate_key": "agreement",
+      "display_names": [
+        "AGREEMENT"
+      ],
+      "n": 193,
+      "passed": 130,
+      "pass_rate": 0.6736
+    },
+    {
+      "gate_key": "edge_vs_market",
+      "display_names": [
+        "EDGE_VS_MARKET"
+      ],
+      "n": 89,
+      "passed": 67,
+      "pass_rate": 0.7528
+    },
+    {
+      "gate_key": "freshness",
+      "display_names": [
+        "FRESHNESS"
+      ],
+      "n": 193,
+      "passed": 170,
+      "pass_rate": 0.8808
+    },
+    {
+      "gate_key": "concentration",
+      "display_names": [
+        "CONCENTRATION"
+      ],
+      "n": 193,
+      "passed": 193,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_key": "event_integrity",
+      "display_names": [
+        "EVENT_INTEGRITY"
+      ],
+      "n": 89,
+      "passed": 89,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_key": "injury_risk",
+      "display_names": [
+        "INJURY_RISK"
+      ],
+      "n": 104,
+      "passed": 104,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_key": "luck_band",
+      "display_names": [
+        "LUCK_BAND"
+      ],
+      "n": 104,
+      "passed": 104,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_key": "sample_mc",
+      "display_names": [
+        "SAMPLE_MC"
+      ],
+      "n": 193,
+      "passed": 193,
+      "pass_rate": 1.0
+    }
+  ],
+  "gate_denominators": {
+    "agreement": 193,
+    "concentration": 193,
+    "edge_ev": 193,
+    "edge_vs_market": 89,
+    "event_integrity": 89,
+    "freshness": 193,
+    "injury_risk": 104,
+    "liquidity": 193,
+    "luck_band": 104,
+    "provenance": 193,
+    "risk_limits": 193,
+    "sample_mc": 193
+  },
+  "gates_per_signal": [
+    {
+      "cnt": 10,
+      "n": 193
+    }
+  ],
+  "risk_limits_failure_decomposition": [
+    {
+      "value": "units=0.0 used_today=2.5 dup=False execution_ready=True",
+      "n": 54,
+      "cause": "units=0 (staking ladder sized no bet)"
+    },
+    {
+      "value": "units=0 used_today=0 dup=False",
+      "n": 30,
+      "cause": "units=0 (staking ladder sized no bet)"
+    },
+    {
+      "value": "units=0.0 used_today=1.25 dup=False execution_ready=True",
+      "n": 12,
+      "cause": "units=0 (staking ladder sized no bet)"
+    },
+    {
+      "value": "units=0.0 used_today=2.5 dup=False execution_ready=False",
+      "n": 10,
+      "cause": "units=0 (staking ladder sized no bet)"
+    },
+    {
+      "value": "units=0.0 used_today=0.0 dup=False execution_ready=True",
+      "n": 10,
+      "cause": "units=0 (staking ladder sized no bet)"
+    },
+    {
+      "value": "units=0.25 used_today=2.5 dup=True execution_ready=True",
+      "n": 8,
+      "cause": "other (see value)"
+    },
+    {
+      "value": "units=0.25 used_today=2.5 dup=False execution_ready=False",
+      "n": 6,
+      "cause": "other (see value)"
+    },
+    {
+      "value": "units=0.0 used_today=0.0 dup=False execution_ready=False",
+      "n": 5,
+      "cause": "units=0 (staking ladder sized no bet)"
+    }
+  ],
+  "risk_limits_failures_top8_units_zero_share": 0.8963,
+  "signals_by_strategy_decision": [
+    {
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+      "decision": "REJECT",
+      "n": 24,
+      "avg_ev": -0.0109,
+      "avg_model": 0.5858,
+      "avg_market": 0.58
+    },
+    {
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+      "decision": "REJECT",
+      "n": 28,
+      "avg_ev": -0.0109,
+      "avg_model": 0.5858,
+      "avg_market": 0.58
+    },
+    {
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "decision": "REJECT",
+      "n": 24,
+      "avg_ev": -0.1265,
+      "avg_model": 0.401,
+      "avg_market": 0.51
+    },
+    {
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "decision": "REJECT",
+      "n": 28,
+      "avg_ev": -0.1265,
+      "avg_model": 0.401,
+      "avg_market": 0.51
+    },
+    {
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "decision": "BET",
+      "n": 12,
+      "avg_ev": 0.0966,
+      "avg_model": 0.4046,
+      "avg_market": 0.2742
+    },
+    {
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "decision": "REJECT",
+      "n": 77,
+      "avg_ev": -0.0571,
+      "avg_model": 0.5024,
+      "avg_market": 0.5106
+    }
+  ],
+  "top_rejected_by_ev": [
+    {
+      "id": 5,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 5,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 13,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 5,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 21,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 5,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 29,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 5,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 37,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 5,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 45,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 5,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 53,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 0.25,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 61,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 0.25,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 69,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 0.25,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 77,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 0.25,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 130,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 0.25,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    },
+    {
+      "id": 182,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+      "ticker": "KXNRA-SEEDP026-PROP",
+      "side": "yes",
+      "price_usd": 0.51,
+      "ev_per_contract": 0.24725700000000003,
+      "units": 0.25,
+      "model_prob": 0.7748,
+      "market_prob": 0.51
+    }
+  ],
+  "bet_count": 12,
+  "bet_units_distribution": {
+    "0.25": 12
+  },
+  "corr_model_vs_market_prob": 0.923,
+  "corr_ev_vs_abs_gap_all_signals": -0.5563,
+  "corr_disagreement_vs_abs_gap": -0.2604,
+  "disagreement_by_decision": {
+    "REJECT": {
+      "n": 104,
+      "mean": 0.146,
+      "max": 0.3857
+    }
+  },
+  "trades": [
+    {
+      "id": 1,
+      "signal_id": 81,
+      "client_order_id": "sh-5e14d7c1bae11646714fbfae",
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "side": "yes",
+      "contracts": 125,
+      "price_usd": 0.02,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "closed",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/contract edge_pct=12.037 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.246; kelly=0.246; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 162878s",
+      "exit_reason": "HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5]",
+      "placed_at": 1798245921.483585,
+      "settled_at": 1798245930.736834,
+      "outcome": null,
+      "pnl_usd": -1.25,
+      "kalshi_order_id": "01a2afcf-30e8-789f-b2f1-be0806be0863",
+      "source": "kalshi_demo",
+      "stake_usd": 2.5,
+      "roi_on_stake": -0.5,
+      "entry_disagreement": 0.5215,
+      "flags": [
+        "entry $0.02 < min_entry $0.10 (pre-edge-sanity incident trade; now hard-blocked by EDGE_VS_MARKET)",
+        "entry disagreement 0.5215 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    },
+    {
+      "id": 2,
+      "signal_id": 82,
+      "client_order_id": "sh-78ca707081117fa91fa9edb3",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "side": "yes",
+      "contracts": 6,
+      "price_usd": 0.39,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "closed",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/contract edge_pct=0.244 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.156; kelly=0.156; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 173678s",
+      "exit_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$-0.032) [exit_coid=sh-fc11038f9d4eb4f23c7768b1]",
+      "placed_at": 1798245921.5200973,
+      "settled_at": 1798319917.2070537,
+      "outcome": null,
+      "pnl_usd": 0.66,
+      "kalshi_order_id": "01a2afcf-30e8-7d64-9403-a2857c637592",
+      "source": "kalshi_demo",
+      "stake_usd": 2.34,
+      "roi_on_stake": 0.2821,
+      "entry_disagreement": 0.2101,
+      "flags": [
+        "entry disagreement 0.2101 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    },
+    {
+      "id": 3,
+      "signal_id": 84,
+      "client_order_id": "sh-0fd08e05026618ad6ffa1f96",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "side": "yes",
+      "contracts": 6,
+      "price_usd": 0.36,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.089/contract at ask $0.36; tier=Low Low tier: disagreement=0.2308 EV=$0.0893/contract edge_pct=0.293 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.165; kelly=0.165; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 260078s",
+      "exit_reason": null,
+      "placed_at": 1798245921.5524793,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-7550-a24e-027982ff1c8e",
+      "source": "kalshi_demo",
+      "stake_usd": 2.16,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.2308,
+      "flags": [
+        "entry disagreement 0.2308 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    },
+    {
+      "id": 4,
+      "signal_id": 87,
+      "client_order_id": "sh-e687a5be1caee52bcd76577a",
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "side": "yes",
+      "contracts": 10,
+      "price_usd": 0.25,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.138/contract at ask $0.25; tier=Low Low tier: disagreement=0.3626 EV=$0.1382/contract edge_pct=0.605 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.202; kelly=0.202; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 269078s",
+      "exit_reason": null,
+      "placed_at": 1798245921.5916078,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-76ab-90c1-b37d380d7f03",
+      "source": "kalshi_demo",
+      "stake_usd": 2.5,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.3626,
+      "flags": [
+        "entry disagreement 0.3626 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    },
+    {
+      "id": 5,
+      "signal_id": 88,
+      "client_order_id": "sh-35beec44562110abff47efd0",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "side": "yes",
+      "contracts": 6,
+      "price_usd": 0.37,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.057/contract at ask $0.37; tier=Low Low tier: disagreement=0.1671 EV=$0.0572/contract edge_pct=0.199 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.117; kelly=0.117; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 243878s",
+      "exit_reason": null,
+      "placed_at": 1798245921.6144245,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-7bfc-8b08-1c29b31fa0c2",
+      "source": "kalshi_demo",
+      "stake_usd": 2.22,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.1671,
+      "flags": []
+    },
+    {
+      "id": 6,
+      "signal_id": 101,
+      "client_order_id": "sh-19ed91a3972192bf1e23af77",
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "side": "yes",
+      "contracts": 8,
+      "price_usd": 0.29,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.29; tier=Low Low tier: disagreement=0.2641 EV=$0.0776/contract edge_pct=0.317 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.130; kelly=0.130; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 350078s",
+      "exit_reason": null,
+      "placed_at": 1798245921.7392037,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-7cef-b25c-723c5dc9e442",
+      "source": "kalshi_demo",
+      "stake_usd": 2.32,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.2641,
+      "flags": [
+        "entry disagreement 0.2641 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    },
+    {
+      "id": 7,
+      "signal_id": 103,
+      "client_order_id": "sh-dcf7b31af62214c959ddb09c",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "side": "yes",
+      "contracts": 7,
+      "price_usd": 0.35,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.063/contract at ask $0.35; tier=Low Low tier: disagreement=0.1981 EV=$0.0631/contract edge_pct=0.226 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.122; kelly=0.122; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 339278s",
+      "exit_reason": null,
+      "placed_at": 1798245921.7709184,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-7e94-8007-39a9caa6a790",
+      "source": "kalshi_demo",
+      "stake_usd": 2.45,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.1981,
+      "flags": []
+    },
+    {
+      "id": 8,
+      "signal_id": 105,
+      "client_order_id": "sh-2918e4c046e838504fcdd474",
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "side": "yes",
+      "contracts": 9,
+      "price_usd": 0.27,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.046/contract at ask $0.27; tier=Low Low tier: disagreement=0.1805 EV=$0.0465/contract edge_pct=0.223 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.083; kelly=0.083; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 339278s",
+      "exit_reason": null,
+      "placed_at": 1798245921.7992241,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-791f-957d-695e76ff02b6",
+      "source": "kalshi_demo",
+      "stake_usd": 2.43,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.1805,
+      "flags": []
+    },
+    {
+      "id": 9,
+      "signal_id": 106,
+      "client_order_id": "sh-ae4027725c9ac5930180364c",
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "side": "yes",
+      "contracts": 8,
+      "price_usd": 0.29,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 8/10; 8/10 gates passed (80%) incl. hard gates; EV=$0.120/contract at ask $0.29; tier=Low Low tier: disagreement=0.2883 EV=$0.1197/contract edge_pct=0.463 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.189; kelly=0.189; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 330278s",
+      "exit_reason": null,
+      "placed_at": 1798245921.8220308,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-73d9-bade-be3ef2181605",
+      "source": "kalshi_demo",
+      "stake_usd": 2.32,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.2883,
+      "flags": [
+        "entry disagreement 0.2883 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    },
+    {
+      "id": 10,
+      "signal_id": 110,
+      "client_order_id": "sh-7bea3b1072f2eead5f02db10",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "side": "yes",
+      "contracts": 11,
+      "price_usd": 0.21,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "resting",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.102/contract at ask $0.21; tier=Low Low tier: disagreement=0.2672 EV=$0.1020/contract edge_pct=0.541 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.144; kelly=0.144; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 432878s",
+      "exit_reason": null,
+      "placed_at": 1798245921.870839,
+      "settled_at": null,
+      "outcome": null,
+      "pnl_usd": null,
+      "kalshi_order_id": "01a2afcf-30e8-73b0-8d33-0147394c8039",
+      "source": "kalshi_demo",
+      "stake_usd": 2.31,
+      "roi_on_stake": null,
+      "entry_disagreement": 0.2672,
+      "flags": [
+        "entry disagreement 0.2672 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    }
+  ],
+  "trade_totals": {
+    "n_trades": 10,
+    "n_closed": 2,
+    "closed_pnl_usd": -0.59,
+    "closed_stake_usd": 4.84,
+    "closed_roi": -0.1219,
+    "resting_stake_usd": 18.71,
+    "warning": "ROI on n_closed<30 is noise; threshold tuning prohibited until settled n>=30"
+  },
+  "roi_by_event_type": [
+    {
+      "category": "NBA",
+      "n": 10,
+      "closed": 2,
+      "pnl": -0.59,
+      "stake": 4.84,
+      "roi": -0.1219
+    }
+  ],
+  "trades_ranked_by_pnl": [
+    {
+      "id": 2,
+      "signal_id": 82,
+      "client_order_id": "sh-78ca707081117fa91fa9edb3",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "side": "yes",
+      "contracts": 6,
+      "price_usd": 0.39,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "closed",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.078/contract at ask $0.39; tier=Low Low tier: disagreement=0.2101 EV=$0.0784/contract edge_pct=0.244 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.156; kelly=0.156; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 173678s",
+      "exit_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.50 adverse=$-0.11 gain=$0.11 EV_now=$-0.032) [exit_coid=sh-fc11038f9d4eb4f23c7768b1]",
+      "placed_at": 1798245921.5200973,
+      "settled_at": 1798319917.2070537,
+      "outcome": null,
+      "pnl_usd": 0.66,
+      "kalshi_order_id": "01a2afcf-30e8-7d64-9403-a2857c637592",
+      "source": "kalshi_demo",
+      "stake_usd": 2.34,
+      "roi_on_stake": 0.2821,
+      "entry_disagreement": 0.2101,
+      "flags": [
+        "entry disagreement 0.2101 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    },
+    {
+      "id": 1,
+      "signal_id": 81,
+      "client_order_id": "sh-5e14d7c1bae11646714fbfae",
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "side": "yes",
+      "contracts": 125,
+      "price_usd": 0.02,
+      "units": 0.25,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "category": "NBA",
+      "league": "NBA",
+      "status": "closed",
+      "entry_reason": "gates 9/10; 9/10 gates passed (90%) incl. hard gates; EV=$0.239/contract at ask $0.02; tier=Low Low tier: disagreement=0.5215 EV=$0.2394/contract edge_pct=12.037 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.246; kelly=0.246; MC n=20000 stderr=0.0035; neutral-venue slate (HCA=0); ratings verified; closes in 162878s",
+      "exit_reason": "HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5]",
+      "placed_at": 1798245921.483585,
+      "settled_at": 1798245930.736834,
+      "outcome": null,
+      "pnl_usd": -1.25,
+      "kalshi_order_id": "01a2afcf-30e8-789f-b2f1-be0806be0863",
+      "source": "kalshi_demo",
+      "stake_usd": 2.5,
+      "roi_on_stake": -0.5,
+      "entry_disagreement": 0.5215,
+      "flags": [
+        "entry $0.02 < min_entry $0.10 (pre-edge-sanity incident trade; now hard-blocked by EDGE_VS_MARKET)",
+        "entry disagreement 0.5215 > max sane gap 0.2 (model-vs-market gap now treated as model error)"
+      ]
+    }
+  ],
+  "settlements_count": 0,
+  "price_ticks": {
+    "n_ticks": 35217,
+    "n_tickers": 26228,
+    "from": "2026-12-26T01:15:13Z",
+    "to": "2026-12-26T21:20:02Z",
+    "median_ticks_per_ticker": 1.0,
+    "tickers_with_ge5_ticks": 754,
+    "limitation": "most tickers carry a single tick; per-ticker time-price slopes are identified only on the >=5-tick subset",
+    "median_corr_seconds_to_close_vs_mid_ge5": -0.497,
+    "n_tickers_ge5_with_corr": 750,
+    "spread_by_seconds_to_close": [
+      {
+        "bucket": "0-1h",
+        "n": 75,
+        "avg_spread": 0.4008
+      },
+      {
+        "bucket": "1h-1d",
+        "n": 1710,
+        "avg_spread": 0.0466
+      },
+      {
+        "bucket": "1d-7d",
+        "n": 28894,
+        "avg_spread": 0.2454
+      },
+      {
+        "bucket": ">7d",
+        "n": 4510,
+        "avg_spread": 0.5328
+      }
+    ],
+    "placeholder_quote_share": 0.1749,
+    "spread_caveat": "placeholder 0/1 quotes (unquoted markets) inflate bucket mean spreads; restrict to quoted ticks (bid>0 or ask<1) before fitting any spread model"
+  },
+  "price_jumps_ge_010": {
+    "n_moves_ge_010": 4231,
+    "with_news_urls": 21,
+    "news_coverage": 0.005,
+    "settlement_like_to_extreme": 54,
+    "settlement_like_share": 0.0128,
+    "interpretation": "settlement-like prints (ending >=0.99/<=0.01) are a small minority; the overwhelming majority of >=$0.10 moves end mid-range and carry no news URL, so news attribution for jumps is currently an ingestion gap, not evidence that jumps are unexplained (see Flagged for Review)"
+  },
+  "top_jumps": [
+    {
+      "ticker": "KXNFLRRYDS-26DEC25BUFDEN-DENJCOLEMAN20-45",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNFLREC-26DEC25BUFDEN-BUFKCOLEMAN0-1",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNFLRRYDS-26DEC25BUFDEN-BUFJCOOK4-75",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-1",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-2",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-3",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNFLRRYDS-26DEC25LARSEA-SEAEWILSON23-56",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNFLRECYDS-26DEC25LARSEA-LARKWILLIAMS23-5",
+      "from_price": 0.0,
+      "to_price": 0.995,
+      "move_usd": 0.995,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    },
+    {
+      "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+      "from_price": 0.0,
+      "to_price": 0.99,
+      "move_usd": 0.99,
+      "news_status": "NO_NEWS_FOUND",
+      "news_urls": ""
+    }
+  ],
+  "weather_revisions_by_ticker_source": [
+    {
+      "ticker": "KXHIGH-SEED-DEMO",
+      "source": "SEED_SYNTHETIC",
+      "n": 18
+    }
+  ],
+  "weather_study": {
+    "status": "insufficient_data",
+    "real_revision_groups": 0,
+    "note": "all stored revisions are SEED_SYNTHETIC (one demo ticker); the forecast-revision event study (dPrice per unit forecast revision, lead/lag) cannot start until live NWS revisions for real KXHIGH/KXLOW tickers are ingested"
+  },
+  "weather_events_sources": [
+    {
+      "source": "SEED_SYNTHETIC",
+      "n": 6
+    }
+  ],
+  "category_counts_stored": {
+    "Other": 10686,
+    "NBA": 9796,
+    "NFL": 4569,
+    "NCAA Football": 368,
+    "NCAA Men's Basketball": 333,
+    "Crypto": 255,
+    "Weather": 120,
+    "NCAA Women's Basketball": 100
+  },
+  "category_counts_reclassified": {
+    "NBA": 9796,
+    "NFL": 4569,
+    "Crypto": 3722,
+    "Multivariate (MVE)": 1959,
+    "Soccer": 1288,
+    "Esports": 1254,
+    "Intl Basketball": 700,
+    "Weather": 607,
+    "NCAA Football": 368,
+    "NHL": 353,
+    "NCAA Men's Basketball": 333,
+    "Commodities": 315,
+    "Culture": 283,
+    "Other": 137,
+    "Economics": 120,
+    "NCAA Women's Basketball": 100,
+    "Tennis": 80,
+    "Baseball": 70,
+    "Politics": 47,
+    "Intl Hockey": 46,
+    "Cricket": 36,
+    "Mentions": 21,
+    "Perps/Futures": 14,
+    "Tech/Science": 9
+  },
+  "category_reclass_pairs_top": [
+    {
+      "stored": "NBA",
+      "current_rule": "NBA",
+      "n": 9796
+    },
+    {
+      "stored": "NFL",
+      "current_rule": "NFL",
+      "n": 4569
+    },
+    {
+      "stored": "Other",
+      "current_rule": "Crypto",
+      "n": 3467
+    },
+    {
+      "stored": "Other",
+      "current_rule": "Multivariate (MVE)",
+      "n": 1959
+    },
+    {
+      "stored": "Other",
+      "current_rule": "Soccer",
+      "n": 1288
+    },
+    {
+      "stored": "Other",
+      "current_rule": "Esports",
+      "n": 1254
+    },
+    {
+      "stored": "Other",
+      "current_rule": "Intl Basketball",
+      "n": 700
+    },
+    {
+      "stored": "Other",
+      "current_rule": "Weather",
+      "n": 487
+    },
+    {
+      "stored": "NCAA Football",
+      "current_rule": "NCAA Football",
+      "n": 368
+    },
+    {
+      "stored": "Other",
+      "current_rule": "NHL",
+      "n": 353
+    },
+    {
+      "stored": "NCAA Men's Basketball",
+      "current_rule": "NCAA Men's Basketball",
+      "n": 333
+    },
+    {
+      "stored": "Other",
+      "current_rule": "Commodities",
+      "n": 315
+    }
+  ],
+  "remaining_other_prefixes_top": [
+    {
+      "prefix": "KXQUICKSETTLE",
+      "example_title": "1+1 = 3"
+    },
+    {
+      "prefix": "KXBIHD1GAME",
+      "example_title": "HKK Siroki wins"
+    },
+    {
+      "prefix": "KXKLSGAME",
+      "example_title": "KK Tamis wins"
+    },
+    {
+      "prefix": "KXPREMMATCH",
+      "example_title": "Northampton Saints wins"
+    },
+    {
+      "prefix": "KXTRUMPVH",
+      "example_title": "Will Donald Trump's VoteHub approval polling average be above 37.0% at 10:00 AM ET on Jan 1, 2027?"
+    },
+    {
+      "prefix": "KXTRUMPENDORSEMENTS",
+      "example_title": "Will Trump endorse at least 3 people on Truth Social this week?"
+    },
+    {
+      "prefix": "KXMAMDANIEO",
+      "example_title": "Will Mamdani sign above 0 executive orders between Dec 27, 2026 and Jan 2, 2027?"
+    },
+    {
+      "prefix": "KXWCBAGAME",
+      "example_title": "Shanxi Zhuyeqing wins"
+    },
+    {
+      "prefix": "KXDBBFGAME",
+      "example_title": "Svendborg Rabbits wins"
+    },
+    {
+      "prefix": "KXLATESTGAME",
+      "example_title": "BC Parnu wins"
+    },
+    {
+      "prefix": "KXPBAGAME",
+      "example_title": "Tropang 5G wins"
+    },
+    {
+      "prefix": "KXBNXTGAME",
+      "example_title": "Leuven Bears wins"
+    }
+  ],
+  "portfolio_last": [
+    {
+      "ts": 1798320098.6690876,
+      "bankroll_usd": 1000.0,
+      "open_exposure_usd": 18.709999999999997,
+      "note": "mode=seed"
+    },
+    {
+      "ts": 1798319917.214082,
+      "bankroll_usd": 1000.0,
+      "open_exposure_usd": 18.709999999999997,
+      "note": "mode=seed"
+    },
+    {
+      "ts": 1798272512.7338376,
+      "bankroll_usd": 1000.0,
+      "open_exposure_usd": 21.05,
+      "note": "mode=live"
+    }
+  ]
+}
