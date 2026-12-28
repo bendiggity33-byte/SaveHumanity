@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 833,
+  "count": 835,
   "files": [
     {
       "bytes": 359,
@@ -1441,8 +1441,8 @@
       "bytes": 16646144,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "ef94d67f8515951487b5f2cce38212cad3ec45907c8287ef5e77503a66167643",
-      "unique_id": "sh-ef94d67f85159514"
+      "sha256": "a3a524d4dbec5d5cefa94b0dd789ba164b2378270df7810df8e6d26d61198f61",
+      "unique_id": "sh-a3a524d4dbec5d5c"
     },
     {
       "bytes": 57344,
@@ -2292,11 +2292,11 @@
       "unique_id": "sh-ee3dc42ef2a386ee"
     },
     {
-      "bytes": 13646,
+      "bytes": 15056,
       "logical_name": "reports/LIMITATIONS.md",
       "path": "reports/LIMITATIONS.md",
-      "sha256": "2fcc0238805533c9c44c017c1f9f205ed8c0a3921016fa144aa5aa42c304c997",
-      "unique_id": "sh-2fcc0238805533c9"
+      "sha256": "7b4d7d0c07a5d51b80bf2ba7e06f480e17147ebdb61d1a453efdc971df67bec0",
+      "unique_id": "sh-7b4d7d0c07a5d51b"
     },
     {
       "bytes": 2946,
@@ -2395,6 +2395,13 @@
       "path": "reports/WEATHER_RESEARCH.md",
       "sha256": "a1ba81d79c7166c75ae550a2378c5e4711d3bda7e23c1b9eeedb46560fe5f1ab",
       "unique_id": "sh-a1ba81d79c7166c7"
+    },
+    {
+      "bytes": 2760,
+      "logical_name": "reports/coverage/CATEGORY_COVERAGE__e2f2e383.md",
+      "path": "reports/coverage/CATEGORY_COVERAGE__e2f2e383.md",
+      "sha256": "5f77789365520daddc711bee372d1dd3da228e27c7f4266517973cf9e78841c6",
+      "unique_id": "sh-5f77789365520dad"
     },
     {
       "bytes": 223442,
@@ -3284,6 +3291,13 @@
       "path": "scripts/cancel_probe_orders.py",
       "sha256": "24d3ee47ba5789d7a3941351873137ad9f53de92245dca6bd5e3b1adfbfce6f1",
       "unique_id": "sh-24d3ee47ba5789d7"
+    },
+    {
+      "bytes": 4122,
+      "logical_name": "scripts/category_coverage_report.py",
+      "path": "scripts/category_coverage_report.py",
+      "sha256": "f37da31e2278d9d059c2a66167137a8f4b812049366bff1e776229c11c0ce340",
+      "unique_id": "sh-f37da31e2278d9d0"
     },
     {
       "bytes": 3373,
