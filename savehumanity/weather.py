@@ -71,11 +71,20 @@ _MONTH_NUM = {
 
 
 def fetch_nws_forecast(lat: float, lon: float, timeout_s: float = 20) -> dict:
+    """Two-hop official NWS grid forecast: ``/points/{lat},{lon}`` -> ``properties.forecast``."""
     req = urllib.request.Request(
-        f"{NWS_BASE}/points/{lat},{lon}/forecast",
+        f"{NWS_BASE}/points/{lat:.4f},{lon:.4f}",
         headers={"User-Agent": NWS_UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout_s) as r:
-        return json.loads(r.read().decode())
+        pts = json.loads(r.read().decode())
+    fc_url = (pts.get("properties") or {}).get("forecast")
+    if not fc_url:
+        raise ValueError(f"NWS /points/{lat},{lon} missing properties.forecast")
+    req2 = urllib.request.Request(
+        fc_url,
+        headers={"User-Agent": NWS_UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req2, timeout=timeout_s) as r2:
+        return json.loads(r2.read().decode())
 
 
 def fetch_nws_observations(station_id: str, timeout_s: float = 20, limit: int = 24) -> dict:

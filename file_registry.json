@@ -10146,9 +10146,9 @@
     {
       "path": "savehumanity/weather.py",
       "logical_name": "savehumanity/weather.py",
-      "sha256": "308318663825d8b403fb1f8dc2da50ca442759495ce51d9ad9733d479de3499d",
-      "unique_id": "sh-308318663825d8b4",
-      "bytes": 28876
+      "sha256": "ca11dd2666c5098dba485af98ffd87499f783c61013695e2266829897048cc5e",
+      "unique_id": "sh-ca11dd2666c5098d",
+      "bytes": 29362
     },
     {
       "path": "savehumanity_534a81c9/__init__.py",
@@ -10818,9 +10818,9 @@
     {
       "path": "sh_05e83428/live_collector.py",
       "logical_name": "sh_05e83428/live_collector.py",
-      "sha256": "46d3cbee9323243aa24990e596b2114b781de082fa7f87a37f5fc336d2a72b4e",
-      "unique_id": "sh-46d3cbee9323243a",
-      "bytes": 18968
+      "sha256": "086f222c6fce7e6ba84b784685eaa915a90414ee222337748a81fbc8d6027228",
+      "unique_id": "sh-086f222c6fce7e6b",
+      "bytes": 19402
     },
     {
       "path": "sh_14e309be/__init__.py",
@@ -14325,9 +14325,9 @@
     {
       "path": "tests/test_sh05e83428_canonical_and_research.py",
       "logical_name": "tests/test_sh05e83428_canonical_and_research.py",
-      "sha256": "f4613cfea5c9b50cd301129cb35f9ba67c959ff44493fcadff1a24ad8d886d5f",
-      "unique_id": "sh-f4613cfea5c9b50c",
-      "bytes": 20754
+      "sha256": "dbf77c3dc5c1ddc54304523c2365568b1dfb9a890f6c5b2a9c6f3a52064c8c83",
+      "unique_id": "sh-dbf77c3dc5c1ddc5",
+      "bytes": 22103
     },
     {
       "path": "tests/test_sh2622c46a_analysis.py",

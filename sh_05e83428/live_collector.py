@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import tempfile
 import time
@@ -89,9 +90,13 @@ def collect_live_snapshot(
         kalshi_client = client
         if kalshi_client is None:
             try:
-                kalshi_client = KalshiClient.from_env()
+                kalshi_client = KalshiClient(
+                    key_id=os.environ.get("KALSHI_KEY_ID"),
+                    private_key_pem=os.environ.get("KALSHI_PRIVATE_KEY"),
+                    base_url=os.environ.get("KALSHI_BASE_URL") or None,
+                )
             except Exception as e:
-                errors.append(f"kalshi_from_env: {e}")
+                errors.append(f"kalshi_client_init: {e}")
 
         reconcile_out: dict[str, Any] = {}
         markets_by_category: dict[str, list[dict]] = {}
@@ -299,7 +304,9 @@ def collect_live_snapshot(
                         "rows": parsed_latest["rows"],
                     }
                 if len(ordered) >= 2:
-                    prev_url = ordered[-2]
+                    # Compare latest vs earliest of the day to maximize intraday diff visibility,
+                    # falling back to consecutive ordered[-2] if needed.
+                    prev_url = ordered[0] if len(ordered) > 2 else ordered[-2]
                     prev_blob = fetch_bytes(prev_url, timeout_s=25)
                     if is_pdf_bytes(prev_blob):
                         parsed_prev = parse_nba_injury_pdf(prev_blob)

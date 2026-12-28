@@ -37,6 +37,7 @@ from savehumanity.sports_data import (
 from savehumanity.weather import (
     contract_prob,
     evaluate_weather_signals,
+    fetch_nws_forecast,
     parse_metar_temp_f,
     parse_nws_forecast_daily_extrema,
     parse_nws_station_observations,
@@ -160,6 +161,41 @@ def test_nws_forecast_metar_and_weather_signals(tmp_path):
     st = station_for_weather_market("KXHIGHNY-26DEC28-B50.5")
     assert st is not None and st["station_id"] == "KNYC"
     assert station_for_weather_market("KXHIGHUNKNOWN-26DEC28-B10") is None
+
+    # Two-hop NWS forecast verification (/points/{lat},{lon} -> properties.forecast)
+    seen_urls = []
+
+    class _FakeNwsResp:
+        def __init__(self, payload):
+            self._payload = payload
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return json.dumps(self._payload).encode("utf-8")
+
+    def _fake_urlopen(req, timeout=20):
+        u = req.full_url if hasattr(req, "full_url") else str(req)
+        seen_urls.append(u)
+        if "/points/" in u:
+            return _FakeNwsResp({"properties": {"forecast": "https://api.weather.gov/gridpoints/OKX/34,38/forecast"}})
+        return _FakeNwsResp({"properties": {"periods": [{"startTime": "2026-12-28T08:00:00-05:00", "isDaytime": True, "temperature": 52, "temperatureUnit": "F"}]}})
+
+    import urllib.request
+    orig_open = urllib.request.urlopen
+    try:
+        urllib.request.urlopen = _fake_urlopen
+        two_hop_fc = fetch_nws_forecast(40.7789, -73.9692)
+    finally:
+        urllib.request.urlopen = orig_open
+    assert len(seen_urls) == 2
+    assert "/points/40.7789,-73.9692" in seen_urls[0]
+    assert seen_urls[1] == "https://api.weather.gov/gridpoints/OKX/34,38/forecast"
+    assert two_hop_fc["properties"]["periods"][0]["temperature"] == 52
 
     fc = parse_nws_forecast_daily_extrema({
         "properties": {
