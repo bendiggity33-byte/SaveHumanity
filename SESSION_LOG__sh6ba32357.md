@@ -17,3 +17,11 @@
 - Verified all 3 test functions in `tests/test_sh_6ba32357__study.py` (PASS; note: `pytest` is not installed in system python3).
 - Ledger audit: 640 entries, 639 hash links checked, 0 broken.
 - Zero live or demo POST orders placed.
+
+## Pass 2 — 10-Gate Ablation, Every-Trade Reasoning & 9-of-10 Parlay Study
+- `scripts/sh_6ba32357__gate_ablation_and_parlays.py` — read-only funnel, single-gate ablation, every-trade reasoning table (all 10 demo trades), 1-unit sizing breakdown, and 9-of-10 player props parlay screen.
+- `data/sh_6ba32357__gate_ablation_results.json` — structured JSON (`sha256:fa74d1e9c75cd397`).
+- `reports/sh_6ba32357__TRADE_ANALYSIS_AND_GATE_ABLATION.md` — full report.
+- `tests/test_sh_6ba32357__gate_ablation.py` — 3 invariant checks (6/6 total `sh_6ba32357` tests PASS).
+- Key findings: 49/193 signals pass ≥75% (vs 1/193 strict 100%); top bottlenecks are `RISK_LIMITS` (+69), `EDGE_EV` (+60), `LIQUIDITY` (+33), `PROVENANCE` (+30), `AGREEMENT` (+17). All 10 placed demo trades are `SH-STRAT-005-market-slate-neutral-fullgame-v1` at `0.25` units (8/10 or 9/10 gates passed; all 10 failed `AGREEMENT`).
+
